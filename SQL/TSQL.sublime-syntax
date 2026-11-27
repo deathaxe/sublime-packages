@@ -101,6 +101,14 @@ contexts:
     - meta_prepend: true
     - include: target-options
 
+  routine-body:
+    # CREATE PROCEDURE/FUNCTION/TRIGGER must be the only statement in a batch,
+    # so the body extends to the batch separator.
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
+    - match: (?=^\s*(?i:go)\b)
+      pop: 1
+    - include: sql
+
   create-other-args:
     - meta_prepend: true
     - match: \b(?i:without\s+\w+)\b
@@ -122,7 +130,7 @@ contexts:
       push:
         - expect-type
     - match: \b(?i:START\s+WITH|INCREMENT\s+BY|(?:NO\s+)?(?:MINVALUE|MAXVALUE|CYCLE|CACHE))\b
-      scope: keyword.other.ddl.basic
+      scope: storage.modifier.sql
     - include: create-common-args
 
   create-table-args:
@@ -936,6 +944,11 @@ contexts:
   maybe-column-modifier:
     - meta_prepend: true
     - include: collate-expressions
+    # IDENTITY [ ( seed , increment ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql-identity-property
+    - match: \b(?i:identity)\b
+      scope: storage.modifier.tsql
+      push: maybe-group
     - match: \b(?i:generated\s+always\s+as\s+row\s+(?:start|end)(?:\s+hidden)?)\b
       scope: keyword.other.tsql
 

@@ -11,12 +11,15 @@ file_extensions:
   - cql
 
 variables:
+  # CREATE MATERIALIZED VIEW ... AS SELECT ... PRIMARY KEY (...)
+  additional_select_statement_end: (?i:primary\s+key)
+
 
   ddl_target_function: |-
     (?xi: function )
 
   ddl_target_other: |-
-    (?xi: keyspace | type | user | (?: materialized \s+ )? view )
+    (?xi: aggregate | keyspace | role | type | user | (?: materialized \s+ )? view )
 
   simple_types: |-
     (?xi:
@@ -61,10 +64,27 @@ contexts:
 
   create-common-args:
     - meta_prepend: true
+    # WITH option = value [ AND option = value ... ]
+    - match: \b({{simple_identifier}})\s*(=)(?!=)
+      captures:
+        1: string.unquoted.cql
+        2: keyword.operator.assignment.sql
     - match: \b(?i:clustering)\b
       scope: keyword.other.cql
+    # WITH CLUSTERING ORDER BY ( column [ ASC | DESC ], ... )
+    - match: \b(?i:order\s+by)\b
+      scope: keyword.other.dml.sql
     - match: \b(?i:with)\b
       scope: keyword.other.cql
+
+  create-query-options:
+    # CREATE MATERIALIZED VIEW ... AS SELECT ... PRIMARY KEY ( ... ) [ WITH ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#create-materialized-view-statement
+    - meta_prepend: true
+    - match: \b(?i:primary\s+key)\b
+      scope: storage.modifier.cql
+      push: maybe-group
+    - include: create-common-args
 
 ###[ DML STATEMENTS ]##########################################################
 

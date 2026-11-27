@@ -436,6 +436,9 @@ contexts:
         2: storage.type.psql
     - match: \b(?i:with)\b(?!\s*\()
       scope: keyword.other.psql
+    - match: \b(?i:owner|authorization)\b
+      scope: storage.modifier.psql
+      push: expect-user-name
     - match: |-
         \b(?xi:
           # roles
@@ -443,9 +446,9 @@ contexts:
         | connection\s+limit | (?:encrypted\s+)?password | valid\s+until
         | in\s+(?:role|group) | admin | sysid
           # databases, schemas
-        | owner | template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
+        | template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
         | icu_locale | icu_rules | collation_version | tablespace | allow_connections
-        | is_template | oid | authorization
+        | is_template | oid
           # sequences
         | increment(?:\s+by)? | (?:no\s+)?(?:minvalue|maxvalue|cycle)
         | start(?:\s+with)? | restart(?:\s+with)? | cache | owned\s+by
@@ -509,7 +512,7 @@ contexts:
     - match: \b(?i:after(?:\s+(?:insert|update|or))+)\b
       scope: keyword.other.psql
       push: maybe-on-table-name
-    - match: \b(?i:for\s+each\s+row\s+execute\s+procedure)\b
+    - match: \b(?i:for\s+each\s+(?:row|statement)\s+execute\s+(?:function|procedure))\b
       scope: keyword.other.psql
 
 ###[ DDL DROP STATEMENTS ]#####################################################
@@ -767,6 +770,12 @@ contexts:
     # DO [ LANGUAGE lang_name ] $tag$ code $tag$
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     # https://www.postgresql.org/docs/current/sql-do.html
+    # https://www.postgresql.org/docs/current/plpgsql-structure.html
+    - match: \b(?i:begin)\b(?!\s+(?i:work|transaction|isolation)\b)
+      scope: keyword.control.flow.begin.sql
+    # https://www.postgresql.org/docs/current/plpgsql-trigger.html
+    - match: \b(?i:new|old)\b
+      scope: variable.language.transition.psql
     - include: sql
 
 ###[ ON TARGET EXPRESSIONS ]###################################################

@@ -220,6 +220,10 @@ contexts:
 
   create-index-args:
     - meta_scope: meta.index.sql
+    # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL)
+    - match: \b(?i:where)\b
+      scope: keyword.other.dml.sql
+      push: conditional-expression
     - include: on-table-names
     - include: create-common-args
 
@@ -243,6 +247,9 @@ contexts:
 
   create-table-args:
     - meta_scope: meta.table.sql
+    - match: \b(?i:as)\b
+      scope: keyword.context.block.sql
+      set: create-query-expression
     - include: create-common-args
 
   create-other:
@@ -265,14 +272,116 @@ contexts:
       set: maybe-column-declaration-list
     - match: \b(?i:as)\b
       scope: keyword.context.block.sql
-      pop: 1
-    - include: grant
+      set: create-query-expression
+    # <trigger definition> ::= CREATE TRIGGER <trigger name> <trigger action time> <trigger event>
+    #   ON <table name> [ REFERENCING <transition table or variable list> ] <triggered action>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-definition
+    - match: \b(?i:(?:before|after|instead\s+of)(?:\s+(?:or\s+)?(?:insert|update|delete|truncate))+)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:for\s+each\s+(?:row|statement))\b(?!\s+(?i:execute)\b)
+      scope: keyword.other.ddl.sql
+      set: triggered-action
+    # <sequence generator options>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#common-sequence-generator-options
+    - match: \b(?i:start\s+with|increment\s+by|restart(?:\s+with)?|(?:no\s+)?(?:minvalue|maxvalue|cycle))\b
+      scope: storage.modifier.sql
     - include: on-table-names
+    # <domain constraint> ::= [ <constraint name definition> ] <check constraint definition>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-definition
+    - include: column-modifiers
+    - include: grant
     - include: create-common-args
+
+  triggered-action:
+    # <triggered action> ::= [ FOR EACH { ROW | STATEMENT } ] [ WHEN ( <search condition> ) ]
+    #   <triggered SQL statement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-action
+    - match: \b(?i:when)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-group
+    # MySQL: { FOLLOWS | PRECEDES } other_trigger_name
+    - match: \b(?i:follows|precedes)\b
+      scope: keyword.other.ddl.sql
+      push: expect-other-name
+    - match: (?=\S)
+      set: routine-body
+
+  create-query-expression:
+    # <view definition> ::=
+    #   CREATE [ RECURSIVE ] VIEW <table name> <view specification> AS <query expression>
+    #   [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
+    # <as subquery clause> ::= [ ( <column name list> ) ] AS <table subquery> <with or without data>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-subquery-clause
+    - include: cte-with
+    - match: \b(?i:select)\b
+      scope: keyword.other.dml.sql
+      set:
+        - create-query-options
+        - select-statement
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - create-query-options
+        - inside-group
+    - match: (?=\S)
+      set: create-other-args
+
+  create-query-options:
+    - match: \b(?i:with\s+(?:(?:cascaded|local)\s+)?check\s+option|with\s+(?:no\s+)?data)\b
+      scope: storage.modifier.sql
+    - include: else-pop
 
   create-common-args:
     - include: expressions
     - include: pop-on-top-level-reserved-word
+
+###[ DDL ROUTINE BODIES ]######################################################
+
+  routine-body:
+    # <routine body> ::= <SQL routine spec> | <external body reference>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-body
+    # <compound statement> ::=
+    #   [ <beginning label> : ] BEGIN [ [ NOT ] ATOMIC ] ... END [ <ending label> ]
+    #   (SQL/PSM, ISO/IEC 9075-4)
+    - match: \b(?i:begin(?:\s+(?:not\s+)?atomic)?)\b(?!\s+(?i:work|tran(?:saction)?)\b)
+      scope: keyword.control.flow.begin.sql
+      set: inside-compound-statement
+    - match: (?=\S)
+      set: routine-statement
+
+  routine-statement:
+    # a single statement body ends with the statement (or before the next DDL statement)
+    - match: (?=;|\b(?i:create|alter|drop|grant|revoke|rename)\b)
+      pop: 1
+    - include: return-statements
+    - include: sql
+
+  return-statements:
+    # <return statement> ::= RETURN <return value>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
+    - match: \b(?i:return)\b
+      scope: keyword.control.flow.return.sql
+    - include: transition-variables
+
+  transition-variables:
+    # trigger bodies: NEW.column / OLD.column
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transition-table-or-variable
+    - match: \b((?i:new|old))\s*(\.)
+      captures:
+        1: variable.language.transition.sql
+        2: punctuation.accessor.dot.sql
+      push: expect-column-name
+
+  inside-compound-statement:
+    - match: \b(?i:end)\b(?!\s+(?i:if|loop|while|repeat|case|for)\b)
+      scope: keyword.control.flow.end.sql
+      pop: 1
+    - match: \b(?i:begin(?:\s+(?:not\s+)?atomic)?)\b(?!\s+(?i:work|tran(?:saction)?)\b)
+      scope: keyword.control.flow.begin.sql
+      push: inside-compound-statement
+    - include: return-statements
+    - include: sql
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
@@ -593,7 +702,9 @@ contexts:
     # UNION/INTERSECT/EXCEPT SELECT ... is part of the same statement
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
-    - match: (?=[;)]|\b(?:{{select_statement_end}}|{{additional_select_statement_end}})\b)
+    - match: |-
+        (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
+               | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b )
       pop: 1
     - include: sql
 
@@ -1274,9 +1385,11 @@ contexts:
 
   expect-function-characteristics:
     - meta_scope: meta.function.sql
-    - match: \b(?i:as|return)\b
+    - match: \b(?i:as)\b
       scope: keyword.context.block.sql
-      pop: 1
+      set: routine-body
+    - match: (?=\b(?i:return|begin)\b)
+      set: routine-body
     - match: \b(?i:language)\b
       scope: storage.modifier.sql
       push: expect-function-language-name
@@ -1372,6 +1485,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-name
     - include: pop-on-top-level-reserved-word
     - match: (?=\b(?i:for\s+(?:update|share|no\s+key|key\s+share))\b)
+      pop: 1
+    - match: (?=\b(?i:with\s+(?:(?:cascaded|local)\s+)?check\s+option|with\s+(?:no\s+)?data)\b)
       pop: 1
     - include: table-timespecs
     - include: table-alias-expression
