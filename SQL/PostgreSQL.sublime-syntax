@@ -75,6 +75,7 @@ contexts:
       scope: keyword.control.loop.sql
     - match: \b(?i:begin(?:\s+(?:work|transaction))?)\b
       scope: keyword.other.luw.sql
+      push: transaction-meta
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.sql
     - match: \b(?i:continue)\b
@@ -88,48 +89,65 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html
     - match: \b(?i:raise)\b
       scope: keyword.control.flow.raise.psql
-      push: raise-level
+      push:
+        - raise-statement
+        - raise-level
     # PERFORM query
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL
     - match: \b(?i:perform)\b
       scope: keyword.other.psql
+      push: perform-statement
     # DO [ LANGUAGE lang_name ] code
     # https://www.postgresql.org/docs/current/sql-do.html
     - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
       scope: keyword.other.psql
-      push: maybe-dollar-quoted-body
+      push:
+        - do-meta
+        - maybe-dollar-quoted-body
     # https://www.postgresql.org/docs/current/sql-explain.html
     - match: \b(?i:explain)\b
       scope: keyword.other.psql
-      push: maintenance-options
+      push:
+        - explain-meta
+        - maintenance-options
     # https://www.postgresql.org/docs/current/sql-vacuum.html
     - match: \b(?i:vacuum|analy[sz]e|cluster|reindex)\b
       scope: keyword.other.psql
-      push: maintenance-options
+      push:
+        - maintenance-statement
+        - maintenance-options
     # CHECKPOINT
     # DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
     # https://www.postgresql.org/docs/current/sql-checkpoint.html
     # https://www.postgresql.org/docs/current/sql-discard.html
     - match: \b(?i:checkpoint|discard\s+(?:all|plans|sequences|temp(?:orary)?))\b
       scope: keyword.other.psql
+      push: maintenance-meta
     # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
     - match: \b(?i:refresh\s+materialized\s+view)\b
       scope: keyword.other.ddl.psql
       push:
+        - refresh-statement
         - expect-table-name
         - maybe-concurrently
     # https://www.postgresql.org/docs/current/sql-show.html
     - match: \b(?i:show|reset)\b
       scope: keyword.other.psql
-      push: expect-setting-name
+      push:
+        - show-meta
+        - expect-setting-name
     # https://www.postgresql.org/docs/current/sql-lock.html
     - match: \b(?i:lock(?:\s+table)?)\b
       scope: keyword.other.psql
-      push: lock-args
+      push:
+        - lock-meta
+        - lock-args
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:copy)\b
       scope: keyword.other.psql
-      push: expect-table-name
+      push:
+        - copy-statement
+        - expect-table-name
     # COPY table_name FROM { 'filename' | PROGRAM 'command' | STDIN } ...
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:stdin|stdout|program)\b
@@ -141,11 +159,69 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-notify.html
     - match: \b(?i:listen|unlisten|notify)\b
       scope: keyword.other.psql
-      push: expect-other-name
+      push:
+        - notify-statement
+        - expect-other-name
     # CALL name ( [ argument ] [, ...] )
     # https://www.postgresql.org/docs/current/sql-call.html
     - match: \b(?i:call)\b
       scope: keyword.other.psql
+      push: call-statement
+
+  raise-statement:
+    - meta_scope: meta.statement.raise.sql
+    - include: statement-end
+    - include: sql
+
+  perform-statement:
+    - meta_scope: meta.statement.perform.sql
+    - include: statement-end
+    - include: sql
+
+  do-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.do.sql
+    - include: immediately-pop
+
+  explain-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.explain.sql
+    - include: immediately-pop
+
+  maintenance-statement:
+    - meta_scope: meta.statement.maintenance.sql
+    - include: statement-end
+    - include: sql
+
+  maintenance-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.maintenance.sql
+    - include: immediately-pop
+
+  refresh-statement:
+    - meta_scope: meta.statement.refresh.sql
+    - include: statement-end
+    - include: sql
+
+  show-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.show.sql
+    - include: immediately-pop
+
+  lock-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.lock.sql
+    - include: immediately-pop
+
+  copy-statement:
+    - meta_scope: meta.statement.copy.sql
+    - include: statement-end
+    - include: sql
+
+  notify-statement:
+    - meta_scope: meta.statement.notify.sql
+    - include: statement-end
+    - include: sql
 
   raise-level:
     # RAISE [ level ] 'format' [, expression [, ...]] [ USING option = expression [, ...] ]
@@ -314,7 +390,14 @@ contexts:
       captures:
         1: keyword.other.ddl.psql
         2: keyword.other.ddl.psql
-      push: comment-target
+      push:
+        - comment-meta
+        - comment-target
+
+  comment-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.comment.sql
+    - include: immediately-pop
 
   comment-target:
     # https://www.postgresql.org/docs/current/sql-comment.html
@@ -1042,6 +1125,9 @@ contexts:
 ###[ VARIABLES ]###############################################################
 
 variables:
+
+  additional_select_statement_end: |-
+    (?xi: (?: {{additional_toplevel_reserved}} ) (?!\s*\() | comment \s+ on )
 
   additional_toplevel_reserved: |-
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}

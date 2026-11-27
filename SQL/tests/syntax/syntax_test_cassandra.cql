@@ -116,6 +116,9 @@ allow filtering;
 --             ^ punctuation.terminator.statement
 
 insert into something_by_countrycode (someid, countrycode) values (:someid, :countrycode);
+-- <- meta.statement.insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                                                                                       ^ - meta.statement
 -- ^^^^^^^^ keyword.other.dml
 --          ^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
 --                                   ^^^^^^^^^^^^^^^^^^^^^ meta.group
@@ -477,6 +480,8 @@ CREATE TYPE user_defined_type (
 --             ^ punctuation.terminator.statement.sql
 
 INSERT INTO something_by_someid (someid, somebool, somemap)
+-- <- meta.statement.insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^ keyword.other.dml.sql
@@ -489,16 +494,24 @@ INSERT INTO something_by_someid (someid, somebool, somemap)
 --                                                 ^^^^^^^ meta.column-name.sql
 --                                                        ^ punctuation.section.group.end.sql
 VALUES (
+-- <- meta.statement.insert.sql
+--^^^^^^ meta.statement.insert.sql
 -- <- keyword.other.dml.II.sql
 --^^^^ keyword.other.dml.II.sql
 --     ^ punctuation.section.group.begin.sql
     583395ca-0845-4517-b0f7-97bb0ea86b53,
+-- <- meta.statement.insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.numeric.uuid.cql
 --                                      ^ punctuation.separator.sequence.sql
     false,
+-- <- meta.statement.insert.sql
+--^^^^^^^^ meta.statement.insert.sql
 --  ^^^^^ constant.language.boolean.false.sql
 --       ^ punctuation.separator.sequence.sql
     {77a969b4-378a-4fb0-b531-83404ee3c395:{id:22f7244c-c6d7-4bd7-aeac-a886c4242cd8,sometext:'text here',empty:{}}}
+-- <- meta.statement.insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
     -- <- meta.braces.cql punctuation.section.braces.begin.cql
     --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.braces.cql - meta.braces meta.braces
     --                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.braces.cql meta.braces.cql
@@ -519,9 +532,12 @@ VALUES (
     --                                                                                                        ^ punctuation.section.braces.begin
     --                                                                                                         ^^^ punctuation.section.braces.end
 );
+-- <- meta.statement.insert.sql
 -- <- punctuation.section.group.end.sql
 
 INSERT INTO something_by_someid (someid, someset)
+-- <- meta.statement.insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^ keyword.other.dml.sql
@@ -532,6 +548,9 @@ INSERT INTO something_by_someid (someid, someset)
 --                                       ^^^^^^^ meta.column-name.sql
 --                                              ^ punctuation.section.group.end.sql
 VALUES (22f7244c-c6d7-4bd7-aeac-a886c4242cd8,{'item1','item2','item3'});
+-- <- meta.statement.insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                                                                     ^ - meta.statement
 --                                           ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.braces.cql
 --                                           ^ punctuation.section.braces.begin
 --                                            ^^^^^^^ string.quoted.single
@@ -683,8 +702,8 @@ join fred -- there are no joins in CQL
 --^^ meta.column-name.sql
 
 USE killrvideo;
--- <- meta.statement.select.sql
---^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.use.sql
+--^^^^^^^^^^^^ meta.statement.use.sql
 --            ^ - meta.statement
 -- <- keyword.context
 --^ keyword.context
@@ -715,6 +734,8 @@ from test_by_example;
 --                  ^ punctuation.terminator.statement.sql
 
 COPY table1 (column1, column2, column3) FROM 'table1data.csv'
+-- <- meta.statement.copy.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql
 -- ^ keyword.other.dml
 --   ^^^^^^ meta.table-name
 --          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
@@ -730,6 +751,9 @@ COPY table1 (column1, column2, column3) FROM 'table1data.csv'
 --                                           ^ punctuation.definition.string.begin
 --                                                          ^ punctuation.definition.string.end
 WITH HEADER=true;
+-- <- meta.statement.copy.sql
+--^^^^^^^^^^^^^^ meta.statement.copy.sql
+--              ^ - meta.statement
 -- ^ keyword.other
 --   ^^^^^^ string.unquoted
 --         ^ keyword.operator
@@ -737,6 +761,9 @@ WITH HEADER=true;
 --              ^ punctuation.terminator.statement
 
 TRUNCATE table1;
+-- <- meta.statement.truncate.sql
+--^^^^^^^^^^^^^ meta.statement.truncate.sql
+--             ^ - meta.statement
 -- ^^^^^ keyword.other.dml
 --       ^^^^^^ meta.table-name
 --             ^ punctuation.terminator.statement
@@ -1071,6 +1098,8 @@ WHERE last_name = 'Jones';
 --                       ^ punctuation.terminator.statement.sql
 
 INSERT INTO cycling.calendar (race_id, race_name, race_start_date, race_end_date)
+-- <- meta.statement.insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^ keyword.other.dml.sql
@@ -1087,6 +1116,8 @@ INSERT INTO cycling.calendar (race_id, race_name, race_start_date, race_end_date
 --                                                                 ^^^^^^^^^^^^^ meta.column-name.sql
 --                                                                              ^ punctuation.section.group.end.sql
 VALUES (200, 'placeholder', '2015-05-27', '2015-05-27')
+-- <- meta.statement.insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 -- <- keyword.other.dml.II.sql
 --^^^^ keyword.other.dml.II.sql
 --     ^ punctuation.section.group.begin.sql
@@ -1105,22 +1136,31 @@ VALUES (200, 'placeholder', '2015-05-27', '2015-05-27')
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                    ^ punctuation.section.group.end.sql
 USING TTL;
+-- <- meta.statement.insert.sql
+--^^^^^^^ meta.statement.insert.sql
+--       ^ - meta.statement
 -- ^^^^^^ keyword.other
 --       ^ punctuation.terminator.statement
 
 UPDATE cycling.calendar
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^ meta.table-name.sql
 --            ^ meta.table-name.sql punctuation.accessor.dot.sql
 --             ^^^^^^^^ meta.table-name.sql
 USING TTL 300
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^ meta.statement.update.sql
 -- ^^^^^^ keyword.other
 --        ^^^ meta.number.integer.decimal constant.numeric.value
 SET race_name = 'dummy'
+-- <- meta.statement.update.sql meta.statement.set.sql
+--^^ meta.statement.update.sql meta.statement.set.sql
+--  ^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 -- <- meta.statement.set.sql
 --^^ meta.statement.set.sql
---  ^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- <- keyword.other.dml
 --  ^^^^^^^^^ meta.column-name.sql
 --            ^ keyword.operator.comparison.sql
@@ -1128,12 +1168,16 @@ SET race_name = 'dummy'
 --               ^^^^^ meta.string.sql string.quoted.single.sql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 WHERE race_id = 200
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 -- <- keyword.other.dml.sql
 --^^^ keyword.other.dml.sql
 --    ^^^^^^^ meta.column-name.sql
 --            ^ keyword.operator.comparison.sql
 --              ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
   AND race_start_date = '2015-05-27'
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --^^^ keyword.operator.logical.sql
 --    ^^^^^^^^^^^^^^^ meta.column-name.sql
 --                    ^ keyword.operator.comparison.sql
@@ -1141,6 +1185,9 @@ WHERE race_id = 200
 --                       ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
   AND race_end_date = '2015-05-27';
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                ^ - meta.statement
 --^^^ keyword.operator.logical.sql
 --    ^^^^^^^^^^^^^ meta.column-name.sql
 --                  ^ keyword.operator.comparison.sql
@@ -1179,6 +1226,9 @@ WHERE race_id=200;
 
 -- https://docs.datastax.com/en/cql-oss/3.x/cql/cql_using/useQueryJSON.html
 select json name, checkin_id, timestamp from checkin;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                  ^ - meta.statement
 -- ^^^ keyword.other.dml
 --     ^^^^ storage.modifier
 --          ^^^^ meta.column-name.sql
@@ -1209,12 +1259,16 @@ select name, checkin_id, toJson(timestamp) from checkin;
 --                                                     ^ punctuation.terminator.statement.sql
 
 update blah.table
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^ meta.statement.update.sql
 --^^^^ keyword.other.dml
 --     ^^^^^^^^^^ meta.table-name
 set x = 4
+-- <- meta.statement.update.sql meta.statement.set.sql
+--^^ meta.statement.update.sql meta.statement.set.sql
+--  ^^^^^ meta.statement.update.sql
 -- <- meta.statement.set.sql
 --^^ meta.statement.set.sql
---  ^^^^^ - meta.statement
 --^ keyword.other.dml
 --  ^ meta.column-name
 --    ^ keyword.operator
@@ -1310,6 +1364,7 @@ CREATE TABLE t (a int, b text, PRIMARY KEY ((a), b)) WITH CLUSTERING ORDER BY (b
 --                                                                                    ^ punctuation.terminator.statement.sql
 
 CREATE MATERIALIZED VIEW mv AS SELECT * FROM t WHERE a IS NOT NULL AND b IS NOT NULL PRIMARY KEY (b, a);
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                                     ^ - meta.statement

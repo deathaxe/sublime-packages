@@ -23,10 +23,15 @@ variables:
     | exec(?:ute)? | for | go | if | insert | merge | on | print | raiserror
     | return | throw | use | waitfor | when | while | with )
 
+  # statements are rarely terminated in T-SQL scripts
+  additional_insert_statement_end: (?i:set)
+
   additional_select_statement_end: |-
     (?xi: backup | begin | break | bulk | continue | declare | else | end
-    | exec(?:ute)? | go | if | print | raiserror | return | throw | use
-    | waitfor | while )
+    | exec(?:ute)? | go | if | print | raiserror | return | throw | use | waitfor | while
+    # cursor statements (not `FETCH NEXT n ROWS ONLY` or columns named open/close)
+    | fetch (?: \s+ \w+ )? \s+ from
+    | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
 
   identifier_for_lookahead: |-
     (?x:
@@ -66,7 +71,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
     - match: \b(?i:declare)\b
       scope: keyword.declaration.variable.sql
-      push: inside-declaration
+      push:
+        - declare-meta
+        - inside-declaration
 
   inside-declaration:
     - match: '{{simple_identifier}}(?=\s+(?i:cursor)\b)'
@@ -103,6 +110,39 @@ contexts:
 
   # T-SQL implements MERGE itself (table hints, OUTPUT clause, ...)
   merge-statements: []
+
+  tsql-merge-statement:
+    # a MERGE statement must be terminated by a semicolon
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
+    - meta_scope: meta.statement.merge.sql
+    - match: (?=;|^\s*(?i:go)\b)
+      pop: 1
+    - include: sql
+
+  cursor-statement:
+    - meta_scope: meta.statement.cursor.sql
+    - include: statement-end
+    - include: sql
+
+  transaction-statement:
+    - meta_scope: meta.statement.transaction.sql
+    - include: statement-end
+    - include: sql
+
+  execute-statement:
+    - meta_scope: meta.statement.execute.sql
+    - include: statement-end
+    - include: sql
+
+  print-statement:
+    - meta_scope: meta.statement.print.sql
+    - include: statement-end
+    - include: sql
+
+  use-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.use.sql
+    - include: immediately-pop
 
   routine-body:
     # CREATE PROCEDURE/FUNCTION/TRIGGER must be the only statement in a batch,
@@ -172,7 +212,9 @@ contexts:
       scope: keyword.other.tsql
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
-      push: expect-table-name
+      push:
+        - insert-statement
+        - expect-table-name
     - match: \b(?i:into)\b(?!\s*@)
       scope: keyword.other.dml.tsql
       push: expect-table-name
@@ -188,10 +230,13 @@ contexts:
       push: maybe-with-group
     - match: \b(?i:open|fetch(?:(?:\s+next)?\s+from)?|close|deallocate)\b
       scope: keyword.other.sql
-      push: expect-cursor-name
+      push:
+        - cursor-statement
+        - expect-cursor-name
     - match: \b(?i:merge(?:\s+into)?)\b
       scope: keyword.other.tsql
       push:
+        - tsql-merge-statement
         - maybe-table-alias
         - expect-table-name
     - match: \b(?i:using)\b  # note: maybe valid only in merge statements
@@ -291,9 +336,12 @@ contexts:
     - include: cte-with
     - match: \b(?i:(?:begin|commit|rollback|save)\s+tran(?:saction)?)\b
       scope: keyword.context.tsql
+      push: transaction-statement
     - match: \b(?i:use)\b
       scope: keyword.context.tsql
-      push: expect-database-name
+      push:
+        - use-meta
+        - expect-database-name
     # control flow keywords
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.tsql
@@ -313,7 +361,7 @@ contexts:
       scope: keyword.control.flow.end.tsql
     - match: \b(?i:exec(?:ute)?)\b
       scope: keyword.control.flow.execute.tsql
-      push: [expect-function-name, execute-args]
+      push: [execute-statement, expect-function-name, execute-args]
     - match: \b(?i:go)\b
       scope: keyword.control.flow.go.tsql
     - match: \b(?i:goto)\b
@@ -329,6 +377,7 @@ contexts:
     # builtin functions
     - match: \b(?i:print)\b
       scope: support.function.tsql
+      push: print-statement
     - match: (?=\b(?i:raiserror)\b)
       push: raiserror-args
     # other keywords

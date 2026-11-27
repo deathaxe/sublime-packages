@@ -12,7 +12,7 @@ file_extensions:
 
 variables:
   # CREATE MATERIALIZED VIEW ... AS SELECT ... PRIMARY KEY (...)
-  additional_select_statement_end: (?i:primary\s+key)
+  additional_select_statement_end: (?i:primary\s+key|use)
 
 
   ddl_target_function: |-
@@ -99,11 +99,13 @@ contexts:
       captures:
         1: keyword.other.dml.sql
         2: storage.modifier.cql
+      push: select-statement
     - match: \b(?i:allow\s+filtering)\b
       scope: keyword.other.dml.cql
     - match: \b(?i:copy)\b
       scope: keyword.other.dml.cql
       push:
+        - copy-statement
         - dml-copy-from
         - maybe-group
         - expect-table-name
@@ -126,9 +128,21 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:use)\b
       scope: keyword.context.sql
-      push: expect-database-name
+      push:
+        - use-meta
+        - expect-database-name
     - match: \b(?i:source)\b
       scope: keyword.other.cql
+
+  copy-statement:
+    - meta_scope: meta.statement.copy.sql
+    - include: statement-end
+    - include: sql
+
+  use-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.use.sql
+    - include: immediately-pop
 
 ###[ EXPRESSIONS ]#############################################################
 

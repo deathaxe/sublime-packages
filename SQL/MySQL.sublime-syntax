@@ -110,7 +110,41 @@ contexts:
     - include: show-statements
     - match: \b(?i:table)\b
       scope: keyword.context.mysql
-      push: expect-table-name
+      push:
+        - table-statement
+        - expect-table-name
+
+  replace-statement:
+    # REPLACE [INTO] tbl_name ... {VALUES | VALUE} ... | SELECT ...
+    # https://dev.mysql.com/doc/refman/8.4/en/replace.html
+    - meta_scope: meta.statement.replace.sql
+    - include: insert-statement-end
+    - match: \b(?i:(?:default\s+)?values?)\b
+      scope: keyword.other.dml.II.sql
+      set: replace-statement-values
+    - include: sql
+
+  replace-statement-values:
+    - meta_content_scope: meta.statement.replace.sql
+    - match: (?=\b(?i:select)\b)
+      pop: 1
+    - include: insert-statement-end
+    - include: sql
+
+  load-statement:
+    - meta_scope: meta.statement.load.sql
+    - include: statement-end
+    - include: sql
+
+  table-statement:
+    - meta_scope: meta.statement.table.sql
+    - include: statement-end
+    - include: sql
+
+  lock-statement:
+    - meta_scope: meta.statement.lock.sql
+    - include: statement-end
+    - include: sql
 
 ###[ COMMENTS ]################################################################
 
@@ -733,16 +767,22 @@ contexts:
     - include: index-hint-lists
     - match: \b(?i:insert(?:\s+ignore)?(?:\s+into)?)\b
       scope: keyword.other.dml.sql
-      push: expect-table-name
+      push:
+        - insert-statement
+        - expect-table-name
     - match: \b(?i:replace\s+(?:into)?)\b
       scope: keyword.other.dml.sql
-      push: expect-table-name
+      push:
+        - replace-statement
+        - expect-table-name
     - include: into
     - match: \b(?i:on\s+duplicate\s+key)\b
       scope: keyword.other.dml.sql
     - match: \b(?i:load\s+data)\b
       scope: keyword.other.dml.mysql
-      push: dml-load-data
+      push:
+        - load-statement
+        - dml-load-data
 
   join-expressions:
     # https://mariadb.com/kb/en/join-syntax
@@ -1113,6 +1153,7 @@ contexts:
       scope: keyword.control.loop.sql
     - match: \b(?i:begin(\s+work)?|start\s+transaction|commit(\s+work)?|rollback(\s+work)?)\b
       scope: keyword.other.luw.sql
+      push: transaction-meta
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.sql
     - match: \b(?i:continue)\b
@@ -1124,6 +1165,7 @@ contexts:
     - match: \b(?i:(?:un)?lock\s+tables?)\b
       scope: keyword.context.resource.mysql
       push:
+        - lock-statement
         - expect-lock-type
         - expect-table-name
 

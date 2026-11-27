@@ -24,6 +24,13 @@ variables:
     | set (?!\s*\() | update (?!\s+{{simple_identifier}}\s*=) )
   additional_select_statement_end: (?:{{additional_toplevel_reserved}})(?!\s*\()
 
+  # keywords starting a new statement, which terminate INSERT, UPDATE and DELETE statements
+  dml_statement_end: |-
+    (?xi: alter | create | delete | drop | grant | insert | merge | revoke | truncate
+    | update (?!\s+{{simple_identifier}}\s*=) | when \s+ (?: not \s+ )? matched )
+  # dialects without mandatory statement terminators add keywords here
+  additional_insert_statement_end: (?!)
+
   ddl_target: |-
     (?xi: {{ddl_target_other}}
     | (?: {{ddl_target_function_modifier}} \s+ )? {{ddl_target_function}}
@@ -708,19 +715,33 @@ contexts:
     - include: merge-statements
     - match: \b(?i:(?:delete(?:\s+from)?))\b
       scope: keyword.other.dml.sql
-      push: dml-delete
+      push:
+        - delete-statement
+        - dml-delete
     # <update statement: searched> ::= UPDATE <target table> SET <set clause list> [ WHERE ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
+    # upsert clause: ... ON DUPLICATE KEY UPDATE col = value
+    - match: \b(?i:update)\b(?=\s+{{simple_identifier}}\s*=)
+      scope: keyword.other.dml.sql
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
-      push: dml-update
+      push:
+        - update-statement
+        - dml-update
     # <insert statement> ::= INSERT INTO <insertion target> <insert columns and source>
     # <truncate table statement> ::= TRUNCATE TABLE <target table> [ <identity column restart option> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#insert-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#truncate-table-statement
-    - match: \b(?i:(?:insert\s+into|truncate))\b
+    - match: \b(?i:insert\s+into)\b
       scope: keyword.other.dml.sql
-      push: expect-table-name
+      push:
+        - insert-statement
+        - expect-table-name
+    - match: \b(?i:truncate(?:\s+table)?)\b
+      scope: keyword.other.dml.sql
+      push:
+        - truncate-statement
+        - expect-table-name
     - include: set-statements
     # expressions
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor
@@ -809,6 +830,68 @@ contexts:
     - match: \b(?i:(?:default\s+)?values)\b
       scope: keyword.other.dml.II.sql
     - include: expressions-or-column-names
+
+  statement-end:
+    # statements end with a terminator or with the first keyword of the next statement
+    - match: |-
+        (?x)(?= [;)] | \b(?: (?i: select | set (?!\s*\() ) | {{dml_statement_end}}
+               | {{additional_select_statement_end}} | {{additional_insert_statement_end}} )\b )
+      pop: 1
+
+  insert-statement:
+    # <insert statement> ::= INSERT INTO <insertion target> <insert columns and source>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#insert-statement
+    - meta_scope: meta.statement.insert.sql
+    - include: insert-statement-end
+    # a query after VALUES starts a new statement
+    - match: \b(?i:(?:default\s+)?values?)\b
+      scope: keyword.other.dml.II.sql
+      set: insert-statement-values
+    - include: sql
+
+  insert-statement-values:
+    # content scope only: the VALUES keyword already carries the scope of `insert-statement`
+    - meta_content_scope: meta.statement.insert.sql
+    - match: (?=\b(?i:select)\b)
+      pop: 1
+    - include: insert-statement-end
+    - include: sql
+
+  insert-statement-end:
+    - match: |-
+        (?x)(?= [;)] | \b(?: {{dml_statement_end}} | {{additional_select_statement_end}}
+               | {{additional_insert_statement_end}} )\b )
+      pop: 1
+    # upsert: ... ON DUPLICATE KEY UPDATE col = value
+    - match: \b(?i:update)\b(?=\s+{{simple_identifier}}\s*=)
+      scope: keyword.other.dml.sql
+
+  update-statement:
+    # <update statement: searched> ::= UPDATE <target table> SET <set clause list> [ WHERE ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
+    - meta_scope: meta.statement.update.sql
+    - include: set-statements
+    - include: dml-statement-end
+    - include: sql
+
+  delete-statement:
+    # <delete statement: searched> ::= DELETE FROM <target table> [ WHERE <search condition> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delete-statement:-searched
+    - meta_scope: meta.statement.delete.sql
+    - include: dml-statement-end
+    - include: sql
+
+  dml-statement-end:
+    # subqueries are parenthesized, so a SELECT at this level starts a new statement
+    - match: |-
+        (?x)(?= [;)] | \b(?: (?i:select) | {{dml_statement_end}} | {{additional_select_statement_end}}
+               | {{additional_insert_statement_end}} )\b )
+      pop: 1
+
+  truncate-statement:
+    - meta_scope: meta.statement.truncate.sql
+    - include: statement-end
+    - include: sql
 
   dml-delete:
     - include: expect-table-name
@@ -1033,7 +1116,14 @@ contexts:
     #   CURSOR [WITH[OUT] HOLD] [WITH[OUT] RETURN] FOR query
     - match: \b(?i:declare)\b
       scope: keyword.declaration.sql
-      push: inside-declaration
+      push:
+        - declare-meta
+        - inside-declaration
+
+  declare-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.declare.sql
+    - include: immediately-pop
 
   inside-declaration:
     - meta_scope: meta.declaration.sql
@@ -1145,6 +1235,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#call-statement
     - match: \b(?i:call)\b
       scope: keyword.other.sql
+      push: call-statement
+
+  call-statement:
+    - meta_scope: meta.statement.call.sql
+    - include: statement-end
+    - include: sql
 
   cursor-statements:
     # <open statement> ::= OPEN <cursor name>
@@ -1155,13 +1251,21 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#close-statement
     - match: \b(?i:open|close)\b
       scope: keyword.other.sql
-      push: expect-cursor-name
+      push:
+        - cursor-meta
+        - expect-cursor-name
     - match: |-
         \b(?xi: fetch (?: \s+ (?: next | prior | first | last | (?: absolute | relative ) \s+ [-+]?\d+ ) )? (?: \s+ from )? )\b
       scope: keyword.other.sql
       push:
+        - cursor-meta
         - fetch-into
         - expect-cursor-name
+
+  cursor-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.cursor.sql
+    - include: immediately-pop
 
   fetch-into:
     - match: \b(?i:into)\b
@@ -1186,13 +1290,24 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#release-savepoint-statement
     - match: \b(?i:start\s+transaction|commit(?:\s+work)?(?:\s+and\s+(?:no\s+)?chain)?)\b
       scope: keyword.other.luw.sql
-      push: transaction-modes
+      push:
+        - transaction-meta
+        - transaction-modes
     - match: \b(?i:rollback(?:\s+work)?)\b
       scope: keyword.other.luw.sql
-      push: maybe-to-savepoint
+      push:
+        - transaction-meta
+        - maybe-to-savepoint
     - match: \b(?i:(?:release\s+)?savepoint)\b
       scope: keyword.other.luw.sql
-      push: expect-savepoint-name
+      push:
+        - transaction-meta
+        - expect-savepoint-name
+
+  transaction-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.transaction.sql
+    - include: immediately-pop
 
   transaction-modes:
     # <transaction characteristics> ::= [ <transaction mode> [ { , <transaction mode> }... ] ]
