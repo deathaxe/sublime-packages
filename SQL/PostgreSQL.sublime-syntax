@@ -29,9 +29,14 @@ contexts:
         4: storage.modifier.psql
     - match: \$\w*\$(?=\s*;)
       scope: punctuation.section.block.end.psql
-    - match: ^\s*(\$\w*\$)
+    - match: ^\s*(\$(\w*)\$)
       captures:
-        1: punctuation.section.block.begin.psql
+        1: meta.block.psql punctuation.section.block.begin.psql
+      embed: dollar-quoted-body
+      embed_scope: meta.block.psql
+      escape: \$\2\$
+      escape_captures:
+        0: meta.block.psql punctuation.section.block.end.psql
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.psql
     - match: \b(?i:for)\b(?!\s+(?i:update|share|no\s+key|key\s+share|each|values)\b)
@@ -644,14 +649,24 @@ contexts:
 
   maybe-dollar-quoted-body:
     # Function bodies and DO blocks are highlighted as code.
-    - match: \$\w*\$
-      scope: punctuation.section.block.begin.psql
-      pop: 1
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    - match: \$(\w*)\$
+      scope: meta.block.psql punctuation.section.block.begin.psql
+      embed: dollar-quoted-body
+      embed_scope: meta.block.psql
+      escape: \$\1\$
+      escape_captures:
+        0: meta.block.psql punctuation.section.block.end.psql
     - match: \b(?i:(language))\s+(\w+)
       captures:
         1: keyword.other.psql
         2: constant.language.psql
+    - match: \b(?i:immutable|stable|volatile|strict|leakproof|parallel\s+(?:safe|unsafe|restricted)|security\s+(?:definer|invoker))\b
+      scope: storage.modifier.psql
     - include: else-pop
+
+  dollar-quoted-body:
+    - include: sql
 
 ###[ ON TARGET EXPRESSIONS ]###################################################
 

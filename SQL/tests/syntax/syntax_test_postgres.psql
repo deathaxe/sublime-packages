@@ -1164,13 +1164,20 @@ CREATE TRIGGER blah AFTER INSERT OR UPDATE
 
 
 CREATE FUNCTION highlight_result_array(vals varchar[], something tsquery, something_else boolean) RETURNS varchar[] AS $$
+--                                                                                                                     ^^ meta.block.psql
 --                                          ^^^^^^^^^ storage.type
 --                                                 ^ punctuation.section.brackets.begin
 --                                                  ^ punctuation.section.brackets.end
 --                                                                                                                     ^^ punctuation.section.block.begin
+-- <- - meta.block
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.block
 DECLARE
+-- <- meta.block.psql
+--^^^^^ meta.block.psql
 -- ^^^^ keyword.declaration
     output varchar[];
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^ meta.block.psql
 -- ^ - variable
 --  ^^^^^^ variable.other
 --        ^ - variable - storage
@@ -1179,8 +1186,12 @@ DECLARE
 --                 ^ punctuation.section.brackets.end
 --                  ^ punctuation.terminator.statement
 BEGIN
+-- <- meta.block.psql
+--^^^ meta.block.psql
 -- ^^ keyword.other.luw
     FOR I IN array_lower(vals, 1)..array_upper(vals, 1) LOOP
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^ keyword.control.loop
 --      ^ variable.other
 --        ^^ keyword.operator.logical
@@ -1189,18 +1200,28 @@ BEGIN
 --                                 ^^^^^^^^^^^ meta.function-call support.function
 --                                                      ^^^^ keyword.control.loop
         output[I] := compute_result(vals[I], something, something_else);
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     END LOOP;
+-- <- meta.block.psql
+--^^^^^^^^^^^ meta.block.psql
 --  ^^^ keyword.control.loop
 --      ^^^^ keyword.control.loop
     RETURN output;
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^ keyword.control.flow.return
 END;
+-- <- meta.block.psql
+--^^ meta.block.psql
 $$ LANGUAGE plpgsql STABLE;
+-- <- meta.block.psql
 -- <- punctuation.section.block.end
 -- ^^^^^^^^ keyword.other
 --          ^^^^^^^ constant.language
 --                  ^^^^^^ storage.modifier
 --                        ^ punctuation.terminator.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.block
 
 DECLARE var varchar[];
 --^^^^^^^^^^^^^^^^^^^ meta.declaration.sql
@@ -1268,9 +1289,16 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
     ROWS 1000
 
 AS $BODY$
+-- ^^^^^^ meta.block.psql
+-- <- - meta.block
+--^ - meta.block
 
 DECLARE
+-- <- meta.block.psql
+--^^^^^ meta.block.psql
     "@@iIndex" INT;
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^^^^^^^^^^^^^^^^^ meta.declaration.sql
 --  ^^^^^^^^^^ variable.other.sql
 --  ^ punctuation.definition.identifier.begin.sql
@@ -1278,6 +1306,8 @@ DECLARE
 --             ^^^ storage.type.sql
 --                ^ punctuation.terminator.statement.sql
     "@@iTotal" INT;
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^^^^^^^^^^^^^^^^^ meta.declaration.sql
 --  ^^^^^^^^^^ variable.other.sql
 --  ^ punctuation.definition.identifier.begin.sql
@@ -1285,6 +1315,8 @@ DECLARE
 --             ^^^ storage.type.sql
 --                ^ punctuation.terminator.statement.sql
     "@@bLog" SMALLINT;
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^^^^^^^^^^^^^^^^^^^^ meta.declaration.sql
 --  ^^^^^^^^ variable.other.sql
 --  ^ punctuation.definition.identifier.begin.sql
@@ -1292,6 +1324,8 @@ DECLARE
 --           ^^^^^^^^ storage.type.sql
 --                   ^ punctuation.terminator.statement.sql
     "@@dtLate" TIMESTAMP;
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.declaration.sql
 --  ^^^^^^^^^^ variable.other.sql
 --  ^ punctuation.definition.identifier.begin.sql
@@ -1299,6 +1333,8 @@ DECLARE
 --             ^^^^^^^^^ storage.type.sql
 --                      ^ punctuation.terminator.statement.sql
     "@@dtEff" TIMESTAMP;
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.declaration.sql
 --  ^^^^^^^^^ variable.other.sql
 --  ^ punctuation.definition.identifier.begin.sql
@@ -1306,14 +1342,24 @@ DECLARE
 --            ^^^^^^^^^ storage.type.sql
 --                     ^ punctuation.terminator.statement.sql
 BEGIN
+-- <- meta.block.psql
+--^^^ meta.block.psql
 -- <- keyword.other.luw.sql
 --^^^ keyword.other.luw.sql
 
   IF "isAuth"("@ValidAccess") = 1 THEN
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     "@sBatchTy" = left("@sBatchTy", 1);
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     "@lBatchNum" = left("@lBatchNum", 10);
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 
     CREATE TEMPORARY TABLE "#ProcParms" (
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - comment
 --  ^^^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table.sql
@@ -1324,7 +1370,11 @@ BEGIN
 --                                    ^ punctuation.definition.identifier.end.sql
 --                                      ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
          "MySPID" VARCHAR(15)
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
         ,"lBatchNum" INT
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --      ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
 --      ^ punctuation.separator.sequence.sql
 --       ^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql - string
@@ -1333,9 +1383,17 @@ BEGIN
 --                   ^^^ storage.type.sql
 
         ,"bLog" SMALLINT
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
         ,"bCPU" SMALLINT
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
         ,"dtEff" TIMESTAMP WITHOUT TIME ZONE
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     )ON COMMIT DROP;
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^ meta.group.table-columns.sql
 --  ^ punctuation.section.group.end.sql
@@ -1346,6 +1404,8 @@ BEGIN
 
 
     CREATE TEMPORARY TABLE "#Order" ON COMMIT DROP AS
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table.sql
@@ -1360,17 +1420,53 @@ BEGIN
 --                                            ^^^^ keyword.other.ddl.sql
 --                                                 ^^ keyword.operator.assignment.alias.sql
     SELECT convert_int( 0) AS "lSeqNum", "lBatchNum", "lRefNum", "sCliID", "sTSID", "sCustID", "sCliAcctNum", "sOrdEmpID", "dtCrdOrder", "cCrdOrdAmt", "bLnRqst", "dtShip", "sCliTrmCd", '   ' AS "sOffID", "sStsCd"
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     FROM "CrdOrdMnl"
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^ meta.block.psql
     WHERE  1 = 2
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^ meta.block.psql
     ;
+-- <- meta.block.psql
+--^^^ meta.block.psql
 
     SELECT convert_int( "@lBatchNum"), 'MYID' || convert_varchar( 6, "@@SPID"()), coalesce( A."iValue1", 0), coalesce( A."lValue1", 0), D."dtValue1"
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     INTO "@@lBatchNum", "@@MySPID", "@@bLog", "@@bCPU", "@@dtEff"
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     FROM "RunControl" AS D
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     , "RunControl" AS A
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     WHERE  D."sKey" = 'dtEff'
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     AND A."sKey" = 'AutApprBLog'
+-- <- meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
     ;
+-- <- meta.block.psql
+--^^^ meta.block.psql
+  END IF;
+-- <- meta.block.psql
+--^^^^^^^ meta.block.psql
+END;
+-- <- meta.block.psql
+--^^ meta.block.psql
+$BODY$;
+-- <- meta.block.psql punctuation.section.block.end.psql
+--^^^^ meta.block.psql punctuation.section.block.end.psql
+-- <- meta.block.psql
+--^^^^ meta.block.psql
+--    ^ - meta.block
+--    ^ - meta.block
+
 
 -- ----------------------------------------------------------------------------
 -- DECLARE Cursor
@@ -1885,11 +1981,15 @@ SELECT $tag$ it's $tag$, $$x$$, U&'d\0061t', B'102', 'a' SIMILAR TO 'b', a ISNUL
 --                                                                         ^^^^^^ keyword.operator.logical.psql
 
 DO $$ BEGIN RAISE NOTICE 'x'; END $$;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 -- <- keyword.other.psql
 -- ^^ punctuation.section.block.begin.psql
 --          ^^^^^ keyword.control.flow.raise.psql
 --                ^^^^^^ constant.language.psql
 --                                ^^ punctuation.section.block.end.psql
+-- <- - meta.block
+--^ - meta.block
+--                                  ^ - meta.block
 
 LISTEN chan; NOTIFY chan, 'msg';
 -- <- keyword.other.psql
@@ -1906,15 +2006,76 @@ CREATE FUNCTION f() RETURNS int AS
 --                              ^^ keyword.other.ddl.sql
 
   $body$ SELECT 1 $body$ LANGUAGE sql;
+--^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^^^^^ punctuation.section.block.begin.psql
 --       ^^^^^^ keyword.other.dml.sql
 --                ^^^^^^ punctuation.section.block.end.psql
 --                                ^^^ constant.language.psql
+--                      ^^^^^^^^^^^^^^ - meta.block
 
 DO LANGUAGE plpgsql $$ BEGIN PERFORM 1; END $$;
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 -- <- keyword.other.psql
 -- ^^^^^^^^ keyword.other.psql
 --          ^^^^^^^ constant.language.psql
 --                  ^^ punctuation.section.block.begin.psql
 --                           ^^^^^^^ keyword.other.psql
 --                                          ^^ punctuation.section.block.end.psql
+-- <- - meta.block
+--^^^^^^^^^^^^^^^^^^ - meta.block
+--                                            ^ - meta.block
+
+-- dollar quoted function bodies are scoped meta.block
+
+CREATE FUNCTION g() RETURNS int AS $fn$
+--                                 ^^^^ meta.block.psql punctuation.section.block.begin.psql
+--                                 ^^^^ meta.block.psql
+--                              ^^ - meta.block
+-- <- - meta.block
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.block
+
+DECLARE
+-- <- meta.block.psql meta.declaration.sql keyword.declaration.sql
+-- <- meta.block.psql
+--^^^^^ meta.block.psql
+
+    x int;
+--  ^ meta.block.psql meta.declaration.sql variable.other.sql
+-- <- meta.block.psql
+--^^^^^^^^ meta.block.psql
+
+BEGIN
+-- <- meta.block.psql keyword.other.luw.sql
+-- <- meta.block.psql
+--^^^ meta.block.psql
+
+    RETURN x;
+--  ^^^^^^ meta.block.psql keyword.control.flow.return.sql
+-- <- meta.block.psql
+--^^^^^^^^^^^ meta.block.psql
+
+END $fn$ LANGUAGE plpgsql IMMUTABLE STRICT;
+-- <- meta.block.psql keyword.control.flow.end.sql
+--  ^^^^ meta.block.psql punctuation.section.block.end.psql
+-- <- meta.block.psql
+--^^^^^^ meta.block.psql
+--       ^^^^^^^^ - meta.block
+--       ^^^^^^^^ keyword.other.psql
+--                ^^^^^^^ constant.language.psql
+--                        ^^^^^^^^^ storage.modifier.psql
+--                                  ^^^^^^ storage.modifier.psql
+--                                        ^ - meta.block
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.block
+
+DO $$ BEGIN PERFORM $q$ x $q$; END $$; SELECT 1;
+-- ^^ meta.block.psql punctuation.section.block.begin.psql
+--                  ^^^^^^^^^ meta.block.psql meta.string.psql string.quoted.dollar.psql
+--                                 ^^ meta.block.psql punctuation.section.block.end.psql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
+--                                     ^^^^^^ - meta.block
+-- <- - meta.block
+--^ - meta.block
+--                                   ^^^^^^^^^^^ - meta.block
+
+SELECT $$ not a block $$;
+--     ^^^^^^^^^^^^^^^^^ meta.string.psql string.quoted.dollar.psql - meta.block
