@@ -1767,7 +1767,8 @@ contexts:
       captures:
         1: punctuation.separator.decimal.sql
         2: punctuation.separator.decimal.sql
-    - match: (?<![\w.])(\.)\d+\b
+    # `\B` ensures no word character precedes the dot (no lookbehind needed)
+    - match: \B(\.)\d+\b
       scope: meta.number.float.decimal.sql constant.numeric.value.sql
       captures:
         1: punctuation.separator.decimal.sql

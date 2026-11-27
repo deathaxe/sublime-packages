@@ -1900,3 +1900,21 @@ REFRESH MATERIALIZED VIEW CONCURRENTLY mv;
 -- <- keyword.other.ddl.psql
 --                        ^^^^^^^^^^^^ keyword.other.ddl.psql
 --                                     ^^ meta.table-name.sql
+
+-- dollar quoted bodies on following lines and after DO LANGUAGE
+CREATE FUNCTION f() RETURNS int AS
+--                              ^^ keyword.other.ddl.sql
+
+  $body$ SELECT 1 $body$ LANGUAGE sql;
+--^^^^^^ punctuation.section.block.begin.psql
+--       ^^^^^^ keyword.other.dml.sql
+--                ^^^^^^ punctuation.section.block.end.psql
+--                                ^^^ constant.language.psql
+
+DO LANGUAGE plpgsql $$ BEGIN PERFORM 1; END $$;
+-- <- keyword.other.psql
+-- ^^^^^^^^ keyword.other.psql
+--          ^^^^^^^ constant.language.psql
+--                  ^^ punctuation.section.block.begin.psql
+--                           ^^^^^^^ keyword.other.psql
+--                                          ^^ punctuation.section.block.end.psql

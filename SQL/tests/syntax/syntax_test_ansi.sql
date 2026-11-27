@@ -233,3 +233,9 @@ RELEASE SAVEPOINT sp1;
 COMMIT WORK;
 -- <- keyword.other.luw.sql
 -- ^^^^^^^^ keyword.other.luw.sql
+
+-- leading-dot numbers must not follow identifiers
+SELECT t.5, x + .5e2;
+--      ^ punctuation.accessor.dot.sql
+--       ^ - constant.numeric
+--              ^^^^ meta.number.float.decimal.sql constant.numeric.value.sql

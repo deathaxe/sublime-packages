@@ -29,8 +29,9 @@ contexts:
         4: storage.modifier.psql
     - match: \$\w*\$(?=\s*;)
       scope: punctuation.section.block.end.psql
-    - match: (?:(?<=\b[Aa][Ss]\s)|(?<=\b[Dd][Oo]\s)|^\s*)\$\w*\$
-      scope: punctuation.section.block.begin.psql
+    - match: ^\s*(\$\w*\$)
+      captures:
+        1: punctuation.section.block.begin.psql
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.psql
     - match: \b(?i:for)\b(?!\s+(?i:update|share|no\s+key|key\s+share|each|values)\b)
@@ -78,8 +79,9 @@ contexts:
       push: raise-level
     - match: \b(?i:perform)\b
       scope: keyword.other.psql
-    - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b))
+    - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
       scope: keyword.other.psql
+      push: maybe-dollar-quoted-body
     # https://www.postgresql.org/docs/current/sql-explain.html
     - match: \b(?i:explain)\b
       scope: keyword.other.psql
@@ -638,7 +640,18 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:as)\b
       scope: keyword.other.ddl.sql
+      set: maybe-dollar-quoted-body
+
+  maybe-dollar-quoted-body:
+    # Function bodies and DO blocks are highlighted as code.
+    - match: \$\w*\$
+      scope: punctuation.section.block.begin.psql
       pop: 1
+    - match: \b(?i:(language))\s+(\w+)
+      captures:
+        1: keyword.other.psql
+        2: constant.language.psql
+    - include: else-pop
 
 ###[ ON TARGET EXPRESSIONS ]###################################################
 
