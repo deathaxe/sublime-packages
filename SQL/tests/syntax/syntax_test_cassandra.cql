@@ -67,8 +67,7 @@ allow filtering;
 --             ^ punctuation.terminator.statement
 
 insert into something_by_countrycode (someid, countrycode) values (:someid, :countrycode);
--- ^^^ keyword.other.dml
---     ^^^^ keyword.other.dml.sql
+-- ^^^^^^^^ keyword.other.dml
 --          ^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
 --                                   ^^^^^^^^^^^^^^^^^^^^^ meta.group
 --                                   ^ punctuation.section.group.begin

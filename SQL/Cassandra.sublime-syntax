@@ -213,6 +213,12 @@ contexts:
       pop: 1
     - include: expect-type
 
+###[ IDENTIFIERS ]#############################################################
+
+  identifier-part:
+    - meta_prepend: true
+    - include: backtick-quoted-identifier-part
+
 ###[ LITERALS ]################################################################
 
   constants:

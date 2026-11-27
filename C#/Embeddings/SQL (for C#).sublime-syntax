@@ -8,3 +8,9 @@ version: 2
 hidden: true
 
 extends: Packages/SQL/TSQL.sublime-syntax
+
+contexts:
+  identifier-part:
+    # C# code often targets MySQL/MariaDB/SQLite, too
+    - meta_prepend: true
+    - include: backtick-quoted-identifier-part

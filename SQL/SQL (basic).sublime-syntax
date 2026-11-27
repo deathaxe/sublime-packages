@@ -6,17 +6,17 @@ version: 2
 hidden: true
 
 variables:
-  string_escape: (?:\\.)
+  # ANSI strings have no escape sequences, quotes are escaped by doubling them
+  string_escape: (?!)
   simple_identifier: (?:\w+)
   simple_identifier_break: (?!\w)
 
   toplevel_reserved: |-
-    (?xi: alter | create | cross | delete | drop | from | grant | group | inner | insert | join
-    | left | on | order | outer | revoke | right | select | set | truncate | union
-    | update | where )
+    (?xi: alter | create | cross | delete | drop | except | fetch | from | grant | group
+    | inner | insert | intersect | join | left | offset | on | order | outer | revoke
+    | right | select | set | truncate | union | update | where | window )
   additional_toplevel_reserved: (?!)
 
-  # TODO: not all are supported by all dialects!
   ddl_target: |-
     (?xi: {{ddl_target_other}}
     | (?: {{ddl_target_function_modifier}} \s+ )? {{ddl_target_function}}
@@ -24,10 +24,10 @@ variables:
     | (?: {{ddl_target_table_modifier}} \s+ )? table )
   ddl_target_function: |-
     (?xi: procedure | function )
+  # ANSI/ISO SQL schema objects
   ddl_target_other: |-
-    (?xi: aggregate | column | constraint | conversion | database | domain | group
-    | language | member | operator\s+class | operator | role | rule | schema | sequence
-    | tablespace | trigger | type | user | view )
+    (?xi: assertion | character\s+set | collation | column | constraint | domain
+    | role | schema | sequence | transform | translation | trigger | type | view )
 
   ddl_target_inside_alter_table: |-
     (?xi: constraint )
@@ -35,24 +35,31 @@ variables:
   ddl_target_function_modifier: |-
     (?xi: aggregate )
   ddl_target_index_modifier: |-
-    (?xi: clustered | fulltext | spatial | unique )
+    (?xi: unique )
   ddl_target_table_modifier: |-
-    (?xi: temp(?:orary)? )
+    (?xi: (?: global | local ) \s+ temporary | temp(?:orary)? )
 
   function_parameter_modifier: |-
     (?xi: inout | in | out )
 
   simple_types: |-
-    (?xi: boolean | bool | year )
+    (?xi: bigint | smallint | integer | int | real | double\s+precision
+    | boolean | date | xml | json
+    | (?: binary | character | national\s+character ) \s+ large \s+ object
+    | n?clob | blob )
 
   types_with_optional_number: |-
-    (?xi: bit | datetime | int | number | n?(?:var)?char | varbinary )
+    (?xi: national\s+char(?:acter)?(?:\s+varying)? | nchar(?:\s+varying)?
+    | char(?:acter)?(?:\s+varying)? | varchar
+    | binary(?:\s+varying)? | varbinary
+    | dec(?:imal)? | numeric | decfloat | float
+    | timestamp | time )
 
   type_modifiers: |-
-    (?xi: signed | unsigned | zerofill )
+    (?xi: with(?:out)?\s+time\s+zone )
 
   builtin_scalar_functions: |-
-    (?xi: current_(?: date | time(?:stamp)? ) )
+    (?xi: current_(?: date | time(?:stamp)? ) | localtime(?:stamp)? )
 
   builtin_user_functions: |-
     (?xi: (?: current | session | system )_user )
@@ -73,6 +80,7 @@ contexts:
     - include: expressions-or-column-names
 
   statements:
+    - include: cte-with
     - include: create-statements
     - include: drop-statements
     - include: alter-statements
@@ -489,7 +497,7 @@ contexts:
   dml-statements:
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
-    - match: \b(?i:union(?:\s+all)?)\b
+    - match: \b(?i:(?:union|intersect|except)(?:\s+(?:all|distinct))?)\b
       scope: keyword.other.dml.sql
     - match: \b(?i:(?:delete(?:\s+from)?))\b
       scope: keyword.other.dml.sql
@@ -497,12 +505,7 @@ contexts:
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
       push: dml-update
-    - match: \b(?i:insert)\b
-      scope: keyword.other.dml.sql
-      push:
-        - expect-table-name
-        - dml-insert
-    - match: \b(?i:truncate)\b
+    - match: \b(?i:(?:insert\s+into|truncate))\b
       scope: keyword.other.dml.sql
       push: expect-table-name
     - include: set-statements
@@ -518,12 +521,10 @@ contexts:
       push: table-name-or-subquery
     - match: \b(?i:asc|desc)\b
       scope: keyword.other.order.sql
-
-  dml-insert:
-    - match: \b(?i:into)\b
-      scope: keyword.other.dml.sql
-    - match: (?=\S)
-      pop: 1
+    - match: \b(?i:nulls\s+(?:first|last))\b
+      scope: keyword.other.order.sql
+    - include: window-clauses
+    - include: row-limiting-clauses
 
   dml-delete:
     - include: expect-table-name
@@ -555,6 +556,107 @@ contexts:
       pop: 1
     - include: expressions
     - include: expect-column-names
+
+###[ DML COMMON TABLE EXPRESSIONS ]############################################
+
+  cte-with:
+    # WITH [RECURSIVE] name [(columns)] AS (query) [, ...]
+    - match: |-
+        (?xi)
+        \b with \b
+        (?= \s+ recursive \b
+          | \s+ (?: {{simple_identifier}} | "[^"]+" ) \s* (?: \( | as \b )
+          | \s*$ )
+      scope: keyword.other.dml.sql
+      push:
+        - cte-as
+        - maybe-column-name-list
+        - expect-cte-table-name
+        - maybe-recursive
+
+  maybe-recursive:
+    - match: \b(?i:recursive)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  cte-as:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.cte.sql
+    - include: pop-on-top-level-reserved-word
+    - match: ','
+      scope: punctuation.separator.sequence.cte.sql
+      push:
+        - maybe-column-name-list
+        - expect-cte-table-name
+    - include: expressions
+
+###[ DML WINDOW CLAUSES ]######################################################
+
+  window-clauses:
+    # WINDOW name AS (specification) [, ...]
+    - match: \b(?i:window)\b
+      scope: keyword.other.dml.sql
+      push: window-definition
+
+  window-definition:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.sql
+      set: window-specification
+    - match: '{{simple_identifier}}'
+      scope: entity.name.window.sql
+    - include: else-pop
+
+  window-expressions:
+    # function() OVER name | OVER (specification)
+    - match: \b(?i:over)\b
+      scope: keyword.other.sql
+      push: window-specification
+
+  window-specification:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-window-specification
+    - include: else-pop
+
+  inside-window-specification:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: \b(?i:partition\s+by|order\s+by)\b
+      scope: keyword.other.sql
+    - match: \b(?i:asc|desc|nulls\s+(?:first|last))\b
+      scope: keyword.other.order.sql
+    - match: |-
+        \b(?xi:
+          (?: rows | range | groups ) (?: \s+ between )?
+        | unbounded | preceding | following | current \s+ row
+        | exclude \s+ (?: current \s+ row | group | ties | no \s+ others )
+        )\b
+      scope: keyword.other.sql
+    - include: expressions-or-column-names
+
+###[ DML ROW LIMITING CLAUSES ]################################################
+
+  row-limiting-clauses:
+    # OFFSET n {ROW|ROWS}
+    - match: \b(?i:offset)\b
+      scope: keyword.other.dml.sql
+      push: offset-rows
+    # FETCH {FIRST|NEXT} [n] {ROW|ROWS} {ONLY|WITH TIES}
+    - match: \b(?i:fetch\s+(?:first|next))\b(?=\s+(?:\S+\s+)?(?i:rows?)\b)
+      scope: keyword.other.dml.sql
+    - match: \b(?i:rows?\s+(?:only|with\s+ties))\b
+      scope: keyword.other.dml.sql
+
+  offset-rows:
+    - match: \b(?i:rows?)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - match: (?=\b(?i:fetch)\b)
+      pop: 1
+    - include: pop-on-top-level-reserved-word
+    - include: expressions
+    - include: else-pop
 
 ###[ DML SET STATEMENTS ]######################################################
 
@@ -603,7 +705,38 @@ contexts:
 
 ###[ OTHER STATEMENTS ]########################################################
 
-  other-statements: []
+  other-statements:
+    - include: transaction-statements
+
+###[ TRANSACTION STATEMENTS ]##################################################
+
+  transaction-statements:
+    - match: \b(?i:start\s+transaction|commit(?:\s+work)?)\b
+      scope: keyword.other.luw.sql
+    - match: \b(?i:rollback(?:\s+work)?)\b
+      scope: keyword.other.luw.sql
+      push: maybe-to-savepoint
+    - match: \b(?i:(?:release\s+)?savepoint)\b
+      scope: keyword.other.luw.sql
+      push: expect-savepoint-name
+
+  maybe-to-savepoint:
+    - match: \b(?i:to(?:\s+savepoint)?)\b
+      scope: keyword.other.luw.sql
+      set: expect-savepoint-name
+    - include: else-pop
+
+  expect-savepoint-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [savepoint-name, single-identifier]
+
+  savepoint-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.savepoint-name.sql
+    - include: immediately-pop
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -621,6 +754,8 @@ contexts:
     - include: collate-expressions
     - include: constraint-expressions
     - include: literals-and-variables
+    - include: window-expressions
+    - include: aggregate-filter-expressions
     - include: function-calls
     - include: illegal-stray-brackets
     - include: illegal-stray-parens
@@ -712,6 +847,46 @@ contexts:
     - match: \b{{builtin_scalar_functions}}\b
       scope: support.function.scalar.sql
       push: function-call-arguments
+    - match: \b(?i:cast)(?=\s*\()
+      scope: support.function.sql
+      push: cast-arguments
+
+  cast-arguments:
+    # CAST(expression AS type)
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-cast-arguments
+    - include: else-pop
+
+  inside-cast-arguments:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - match: \)
+      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+      pop: 1
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.sql
+      push: expect-type
+    - include: expressions-or-column-names
+
+  aggregate-filter-expressions:
+    # aggregate_function(...) FILTER (WHERE condition)
+    - match: \b(?i:filter)\b(?=\s*\(\s*(?i:where)\b)
+      scope: keyword.other.dml.sql
+      push: aggregate-filter
+
+  aggregate-filter:
+    - match: (\()\s*((?i:where))\b
+      captures:
+        1: punctuation.section.group.begin.sql
+        2: keyword.other.dml.sql
+      set: inside-aggregate-filter
+    - include: else-pop
+
+  inside-aggregate-filter:
+    - meta_scope: meta.aggregate-filter.sql meta.group.sql
+    - include: group-end
+    - include: expressions-or-column-names
 
   built-in-user-function-calls:
     - match: \b{{builtin_user_functions}}\b
@@ -819,17 +994,15 @@ contexts:
       push: maybe-group
     - match: |-
         \b(?xi:
-          (?: (?: fulltext | primary | unique ) \s+ )? key
-        | on \s+ (?: delete | update ) (?: \s+ cascade )?
+          (?: (?: primary | unique ) \s+ )? key
+        | on \s+ (?: delete | update )
+          (?: \s+ (?: cascade | restrict | set \s+ (?: null | default ) | no \s+ action ) )?
         )\b
       scope: storage.modifier.sql
     - match: \b(?i:default)\b
       scope: storage.modifier.sql
       push: inside-default-value
-    - match: |-
-        \b(?xi:
-          foreign\s+key
-        )\b
+    - match: \b(?i:foreign\s+key)\b
       scope: storage.modifier.sql
       push: column-name-list
     - match: \b(?i:unique)\b
@@ -1036,9 +1209,6 @@ contexts:
     - include: expect-user-type
 
   built-in-types:
-    - match: \b(?i:enum)\b
-      scope: storage.type.sql
-      push: maybe-group
     - match: |-
         (?x)
         \b(?: {{simple_types}} | {{types_with_optional_number}} )
@@ -1055,9 +1225,6 @@ contexts:
       scope: storage.modifier.sql
 
   built-in-type:
-    - match: \b(?i:enum)\b
-      scope: storage.type.sql
-      set: maybe-group
     - match: |-
         (?x)
         \b(?: {{simple_types}} | {{types_with_optional_number}} )
@@ -1374,6 +1541,18 @@ contexts:
     - meta_scope: entity.name.struct.other.sql
     - include: immediately-pop
 
+  expect-cte-table-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [cte-table-name, single-identifier]
+
+  cte-table-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.cte-table-name.sql
+    - include: immediately-pop
+
   expect-other-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -1425,10 +1604,11 @@ contexts:
     - include: immediately-pop
 
   identifier-part:
+    # ANSI only knows double-quoted "delimited identifiers".
+    # Dialects include `backtick-quoted-identifier-part`
+    # or `single-quoted-identifier-part` as needed.
     - meta_include_prototype: false
-    - include: backtick-quoted-identifier-part
     - include: double-quoted-identifier-part
-    - include: single-quoted-identifier-part
     - include: simple-identifier-part
 
   backtick-quoted-identifier-part:
@@ -1506,6 +1686,16 @@ contexts:
       scope: constant.language.boolean.false.sql
 
   numbers:
+    # approximate numeric literals: 1.5E10, .5e-3, 1E3
+    - match: (?:\b\d+(\.)?\d*|(\.)\d+)[eE][-+]?\d+\b
+      scope: meta.number.float.decimal.sql constant.numeric.value.sql
+      captures:
+        1: punctuation.separator.decimal.sql
+        2: punctuation.separator.decimal.sql
+    - match: (?<![\w.])(\.)\d+\b
+      scope: meta.number.float.decimal.sql constant.numeric.value.sql
+      captures:
+        1: punctuation.separator.decimal.sql
     - match: \b\d+(\.)\d+\b
       scope: meta.number.float.decimal.sql constant.numeric.value.sql
       captures:
@@ -1514,9 +1704,26 @@ contexts:
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
 
   strings:
+    # national character string literal
+    - match: \b(?i:N)\'
+      scope: punctuation.definition.string.begin.sql
+      push: inside-single-quoted-string
+    # binary string literal
+    - match: \b(?i:X)\'
+      scope: punctuation.definition.string.begin.sql
+      push: inside-hex-string
     - match: \'
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
+
+  inside-hex-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.single.sql
+    - match: \'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - match: '[^\h\s'']+'
+      scope: invalid.illegal.not-a-hex-digit.sql
 
   inside-single-quoted-string:
     - meta_include_prototype: false
@@ -1704,11 +1911,17 @@ contexts:
   maybe-operator:
     - meta_include_prototype: false
     - include: comments
-    - match: '<=>|[!<>]?=|<>|<|>'
+    - match: '\|\|'
+      scope: keyword.operator.concatenation.sql
+      pop: 1
+    - match: '[!<>]?=|<>|<|>'
       scope: keyword.operator.comparison.sql
       pop: 1
     - match: '[-+/*]'
       scope: keyword.operator.arithmetic.sql
+      pop: 1
+    - match: \b(?i:is\s+(?:not\s+)?distinct\s+from)\b
+      scope: keyword.operator.logical.sql
       pop: 1
     - match: \b(?i:and|or|having|exists|between|in|not|is)\b
       scope: keyword.operator.logical.sql
@@ -1717,7 +1930,9 @@ contexts:
     - include: else-pop
 
   operators:
-    - match: '<=>|[!<>]?=|<>|<|>'
+    - match: '\|\|'
+      scope: keyword.operator.concatenation.sql
+    - match: '[!<>]?=|<>|<|>'
       scope: keyword.operator.comparison.sql
     - match: '[-+/*]'
       scope: keyword.operator.arithmetic.sql
@@ -1728,6 +1943,8 @@ contexts:
       scope: keyword.operator.assignment.sql
 
   logical-operators:
+    - match: \b(?i:is\s+(?:not\s+)?distinct\s+from)\b
+      scope: keyword.operator.logical.sql
     - match: \b(?i:and|or|having|exists|between|in|not|is)\b
       scope: keyword.operator.logical.sql
 

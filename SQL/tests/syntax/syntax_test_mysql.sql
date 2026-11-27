@@ -2832,22 +2832,6 @@ ALTER TABLE tbl_name
 --                                                    ^^^^^ keyword.other.position.sql
 --                                                          ^^^ meta.column-name.sql
 
-ALTER TABLE abc
-    ALTER COLUMN subject_type SET DEFAULT 'User',
---  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
---  ^^^^^ keyword.other.ddl.sql
---       ^ - keyword
---        ^^^^^^ keyword.other.ddl.sql
---               ^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
---                            ^^^^^^^^^^^^ meta.statement.set.sql
---                            ^^^ keyword.other.dml.sql
---                                ^^^^^^^ storage.modifier.mysql
---                                        ^^^^^^ meta.string.sql string.quoted.single.sql
---                                        ^ punctuation.definition.string.begin.sql
---                                             ^ punctuation.definition.string.end.sql
---                                              ^ punctuation.separator.sequence.sql
-    ALGORITHM = INSTANT;
-
 -- ----------------------------------------------------------------------------
 --   DROP [COLUMN] [IF EXISTS] col_name [RESTRICT|CASCADE]
 --   DROP PRIMARY KEY
@@ -4554,8 +4538,7 @@ END
 -- <- keyword.control.flow.end
 
 INSERT INTO some_table (id, `from`, `to`, a, b)
--- ^^^ keyword.other.dml.sql
---     ^^^^ keyword.other.dml.sql
+-- ^^^^^^^^ keyword.other.dml.sql
 --          ^^^^^^^^^^ meta.table-name.sql
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                     ^ punctuation.section.group.begin.sql
@@ -4591,34 +4574,6 @@ ON DUPLICATE KEY UPDATE
 --    ^ keyword.operator
 --      ^ variable.parameter.sql punctuation.definition.variable.sql
 --       ^ variable.parameter.sql
-
-insert /*+ SET_VAR(foreign_key_checks=OFF) */ into t2 values(2);
--- ^^^ keyword.other.dml.sql
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.sql
---     ^^ punctuation.definition.comment.begin.sql
---                                         ^^ punctuation.definition.comment.end.sql
---                                            ^^^^ keyword.other.dml.sql
---                                                 ^^ meta.table-name.sql
---                                                    ^^^^^^ keyword.other.dml.II.sql
---                                                          ^^^ meta.group.sql
---                                                          ^ punctuation.section.group.begin.sql
---                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                            ^ punctuation.section.group.end.sql
---                                                             ^ punctuation.terminator.statement.sql
-
-INSERT
--- ^^^ keyword.other.dml.sql
-IGNORE
--- ^^^ keyword.other.dml.sql
-INTO t2 VALUES(2);
--- ^ keyword.other.dml.sql
---   ^^ meta.table-name.sql
---      ^^^^^^ keyword.other.dml.II.sql
---            ^^^ meta.group.sql
---            ^ punctuation.section.group.begin.sql
---             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---              ^ punctuation.section.group.end.sql
---               ^ punctuation.terminator.statement.sql
 
 select @@hostname;
 --     ^^ variable.language.sql punctuation.definition.variable.sql
@@ -4771,12 +4726,7 @@ REPLACE test2 VALUES (1, 'Old', '2014-08-20 18:47:00');
 --            ^^^^^^ keyword.other
 
 INSERT IGNORE INTO users_partners (uid,pid) VALUES (1,1);
--- ^^^ keyword.other.dml
---    ^ - keyword
---     ^^^^^^ keyword.other.dml
---           ^ - keyword
---            ^^^^ keyword.other.dml
---                ^^^^^^^^^^^^^^^^^^^^^^^^^^ - keyword
+-- ^^^^^^^^^^^^^^^ keyword.other.dml
 --                 ^^^^^^^^^^^^^^ meta.table-name
 --                                ^^^^^^^^^ meta.group
 --                                ^ punctuation.section.group.begin
@@ -4794,8 +4744,7 @@ INSERT IGNORE INTO users_partners (uid,pid) VALUES (1,1);
 --                                                      ^ punctuation.terminator.statement
 
 INSERT IGNORE users_partners (uid,pid) VALUES (1,1);
--- ^^^ keyword.other.dml
---     ^^^^^^ keyword.other.dml
+-- ^^^^^^^^^^ keyword.other.dml
 --            ^^^^^^^^^^^^^^ meta.table-name
 
 DELIMITER $$

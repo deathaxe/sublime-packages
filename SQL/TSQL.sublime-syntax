@@ -10,6 +10,14 @@ variables:
   string_escape: (?:'')
   simple_identifier_break: (?![\w#@])
 
+  ddl_target_other: |-
+    (?xi: aggregate | column | constraint | conversion | database | domain | group
+    | language | member | operator\s+class | operator | role | rule | schema | sequence
+    | tablespace | trigger | type | user | view )
+
+  ddl_target_index_modifier: |-
+    (?xi: clustered | fulltext | spatial | unique )
+
   additional_toplevel_reserved: |-
     (?xi: backup | begin | break | bulk | continue | declare | else | end
     | exec(?:ute)? | for | go | if | insert | merge | on | print | raiserror
@@ -386,9 +394,6 @@ contexts:
 
   built-in-scalar-function-calls:
     - meta_append: true
-    - match: \b(?i:cast)\b
-      scope: support.function.tsql
-      push: cast-arguments
     - match: \b((?i:convert))\s*(\()
       scope: meta.function-call.sql
       captures:
@@ -893,18 +898,6 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  expect-cte-table-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [cte-table-name, single-identifier]
-
-  cte-table-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.cte-table-name.sql
-    - include: immediately-pop
-
   expect-cursor-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -955,6 +948,7 @@ contexts:
       captures:
         1: punctuation.accessor.dot.tsql
     - include: square-bracketed-identifier-part
+    - include: single-quoted-identifier-part
 
   square-bracketed-identifier-part:
     - match: \[
@@ -990,12 +984,6 @@ contexts:
       captures:
         1: constant.numeric.base.tsql
         2: constant.numeric.value.tsql
-
-  strings:
-    - meta_append: true
-    - match: N'
-      scope: punctuation.definition.string.begin.sql
-      push: inside-single-quoted-string
 
   variables:
     - match: (@){{simple_identifier}}

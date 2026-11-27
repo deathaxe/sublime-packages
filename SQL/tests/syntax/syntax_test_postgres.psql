@@ -354,7 +354,7 @@ SELECT columns FROM table WHERE
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                   ^^^^^^^^^^^ meta.column-name.sql
---                               ^^ keyword.operator.assignment.psql
+--                               ^^ keyword.operator.assignment.sql
 --                                  ^^^^^^^^^^^ support.type.sql
 --                                             ^ punctuation.section.arguments.end.sql
 --                                               ^^ keyword.operator.assignment.is.sql

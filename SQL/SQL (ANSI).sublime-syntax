@@ -1,0 +1,26 @@
+%YAML 1.2
+---
+# ANSI/ISO SQL (ISO/IEC 9075)
+# https://ronsavage.github.io/SQL/sql-2003-2.bnf.html
+#
+# `SQL (basic)` implements the ANSI SQL core shared by all dialects.
+# This syntax adds what's specific to the standard only.
+# No file extensions are assigned, as *.sql files are handled by `SQL`.
+name: SQL (ANSI)
+scope: source.sql.ansi
+version: 2
+
+extends: Packages/SQL/SQL (basic).sublime-syntax
+
+###[ CONTEXTS ]################################################################
+
+contexts:
+
+###[ LITERALS ]################################################################
+
+  strings:
+    - meta_prepend: true
+    # unicode character string literal
+    - match: \b(?i:U&)\'
+      scope: punctuation.definition.string.begin.sql
+      push: inside-single-quoted-string

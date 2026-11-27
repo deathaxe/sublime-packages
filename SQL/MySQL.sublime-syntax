@@ -7,6 +7,19 @@ version: 2
 extends: Packages/SQL/SQL (basic).sublime-syntax
 
 variables:
+  string_escape: (?:\\.)
+
+  ddl_target_other: |-
+    (?xi: aggregate | column | constraint | conversion | database | domain | group
+    | language | member | operator\s+class | operator | role | rule | schema | sequence
+    | tablespace | trigger | type | user | view )
+
+  ddl_target_index_modifier: |-
+    (?xi: fulltext | spatial | unique )
+
+  type_modifiers: |-
+    (?xi: signed | unsigned | zerofill )
+
   additional_toplevel_reserved: |-
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
     | begin | declare | end | rename | show )
@@ -519,9 +532,6 @@ contexts:
     - match: \b(?i:modify)\b
       scope: keyword.other.ddl.sql
       push: alter-table-modify-target
-    - match: \b(?i:alter)\b(?=\s+(?i:column)\b)
-      scope: keyword.other.ddl.sql
-      push: alter-table-modify-target
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
       push: alter-table-rename-target
@@ -663,7 +673,7 @@ contexts:
     - match: (?=\S)
       set:
         - maybe-type-modifier
-        - maybe-type
+        - expect-type
         - expect-column-name-declaration
         - maybe-condition
         - maybe-column
@@ -721,6 +731,9 @@ contexts:
   dml-statements:
     - meta_append: true
     - include: index-hint-lists
+    - match: \b(?i:insert(?:\s+ignore)?(?:\s+into)?)\b
+      scope: keyword.other.dml.sql
+      push: expect-table-name
     - match: \b(?i:replace\s+(?:into)?)\b
       scope: keyword.other.dml.sql
       push: expect-table-name
@@ -732,11 +745,6 @@ contexts:
     - match: \b(?i:load\s+data)\b
       scope: keyword.other.dml.mysql
       push: dml-load-data
-
-  dml-insert:
-    - meta_prepend: true
-    - match: \b(?i:ignore)\b
-      scope: keyword.other.dml.sql
 
   join-expressions:
     # https://mariadb.com/kb/en/join-syntax
@@ -818,8 +826,6 @@ contexts:
       set: set-other-assignment
     - include: variables
     - include: assignment-operators
-    - match: \b(?i:default)\b
-      scope: storage.modifier.mysql
 
   set-password:
     # https://mariadb.com/kb/en/set-password
@@ -1128,10 +1134,10 @@ contexts:
 ###[ OPERATORS ]###############################################################
 
   operators:
-    - meta_append: true
-    - match: \|\|
-      scope: keyword.operator.concatenation.sql
-    - match: \!
+    - meta_prepend: true
+    - match: <=>
+      scope: keyword.operator.comparison.sql
+    - match: \!(?!=)
       scope: keyword.operator.logical.sql
     - match: \b(?i:div|mod)\b
       scope: keyword.operator.arithmetic.sql
@@ -1143,6 +1149,9 @@ contexts:
 
   maybe-operator:
     - meta_prepend: true
+    - match: <=>
+      scope: keyword.operator.comparison.sql
+      pop: 1
     - match: (->>?)(')
       captures:
         1: punctuation.accessor.arrow.mysql
@@ -1202,6 +1211,8 @@ contexts:
 
   column-modifiers:
     - meta_prepend: true
+    - match: \b(?i:fulltext\s+key)\b
+      scope: storage.modifier.sql
     - match: \b(?i:generated\s+always\s+as)\b
       scope: storage.modifier.sql
       push: generated-always-as-expression
@@ -1754,6 +1765,9 @@ contexts:
 
   built-in-types:
     - meta_prepend: true
+    - match: \b(?i:enum)\b
+      scope: storage.type.sql
+      push: maybe-group
     # https://mariadb.com/kb/en/row
     - match: \b(?i:row)\b
       scope: storage.type.sql
@@ -1764,6 +1778,9 @@ contexts:
 
   built-in-type:
     - meta_prepend: true
+    - match: \b(?i:enum)\b
+      scope: storage.type.sql
+      set: maybe-group
     # https://mariadb.com/kb/en/row
     - match: \b(?i:row)\b
       scope: storage.type.sql
@@ -1771,12 +1788,6 @@ contexts:
     - match: \b(?i:set)\b
       scope: storage.type.sql
       set: maybe-group
-
-  maybe-type:
-    - meta_include_prototype: false
-    - match: (?=\b(?i:SET)\b)
-      pop: 1
-    - include: expect-type
 
   maybe-type-modifier:
     - meta_prepend: true
@@ -1852,6 +1863,11 @@ contexts:
         3: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-part
+
+  identifier-part:
+    - meta_prepend: true
+    - include: backtick-quoted-identifier-part
+    - include: single-quoted-identifier-part
 
 ###[ LITERALS ]################################################################
 

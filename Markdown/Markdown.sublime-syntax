@@ -1249,7 +1249,10 @@ contexts:
         2: meta.whitespace.newline.markdown
       pop: 1
     - include: line-emphasis
-    - include: inline-common
+    - include: images
+    - include: literals
+    - include: links
+    - include: markups
 
 ###[ LEAF BLOCKS: SETEXT HEADINGS OR PARAGRAPH ]##############################
 
@@ -1292,7 +1295,10 @@ contexts:
   setext-heading-content:
     - include: setext-hard-line-breaks
     - include: emphasis
-    - include: inline-common
+    - include: images
+    - include: literals
+    - include: links
+    - include: markups
 
   setext-hard-line-breaks:
     # This context consumes what 'hard-line-breaks' does for normal
@@ -2634,7 +2640,12 @@ contexts:
       push: table-cell-emphasis
     - include: table-cell-code-spans
     - include: table-cell-separators
-    - include: inline-common
+    - include: images
+    - include: critics
+    - include: math-inline
+    - include: escapes
+    - include: links
+    - include: markups
 
   table-cell-code-spans:
     # code-spans quoted with up to 6 backticks are supported
@@ -3892,7 +3903,9 @@ contexts:
     - match: ^(?=\s*$)
       pop: 1
     - include: emphasis
-    - include: inline-common
+    - include: images
+    - include: literals
+    - include: links
 
 ###[ EXTENSIONS: MATHJAX ]####################################################
 
