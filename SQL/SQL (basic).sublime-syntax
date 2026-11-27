@@ -81,6 +81,7 @@ contexts:
 
   statements:
     - include: cte-with
+    - include: declare-statements
     - include: create-statements
     - include: drop-statements
     - include: alter-statements
@@ -159,7 +160,7 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   create-statements:
-    - match: \b(?i:create)\b
+    - match: \b(?i:create(?:\s+or\s+replace)?)\b
       scope: keyword.other.ddl.sql
       push:
         - create-meta
@@ -455,7 +456,7 @@ contexts:
         1: keyword.other.ddl.sql
         2: keyword.other.ddl.sql
       push:
-        - maybe-type-modifier
+        - maybe-column-modifier
         - expect-type
         - expect-column-name-declaration
     - match: \b(?i:(drop)(?:\s+(column)\b|(?!\s+{{ddl_target}}\b)))
@@ -675,6 +676,51 @@ contexts:
   set-target:
     - include: else-pop
 
+###[ DECLARE STATEMENTS ]######################################################
+
+  declare-statements:
+    # DECLARE name [SENSITIVE|INSENSITIVE|ASENSITIVE] [[NO] SCROLL]
+    #   CURSOR [WITH[OUT] HOLD] [WITH[OUT] RETURN] FOR query
+    - match: \b(?i:declare)\b
+      scope: keyword.declaration.sql
+      push: inside-declaration
+
+  inside-declaration:
+    - meta_scope: meta.declaration.sql
+    - include: statement-terminators
+    - include: pop-on-top-level-reserved-word
+    - match: (?=\S)
+      push:
+        - variable-declaration-type
+        - variable-declaration-separator
+        - expect-variable-name
+
+  variable-declaration-separator:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-variable-name
+    - include: else-pop
+
+  variable-declaration-type:
+    - match: (?i:(?:a|in)?sensitive|(?:no\s+)?scroll)\b
+      scope: storage.modifier.sql
+    - match: (?i:cursor)\b
+      scope: storage.type.cursor.sql
+      set: cursor-declaration-value
+    - match: (?=\S)
+      set:
+        - maybe-default-value
+        - maybe-type-modifier
+        - expect-type
+
+  cursor-declaration-value:
+    - match: (?i:(?:with(?:out)?\s+)?hold|with(?:out)?\s+return)\b
+      scope: storage.modifier.sql
+    - match: (?i:for)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
 ###[ GRANT STATEMENTS ]########################################################
 
   grant-statements:
@@ -746,6 +792,7 @@ contexts:
     - include: expect-column-names
 
   expressions:
+    - include: like-expressions
     - include: groups
     - include: comma-separators
     - include: operators
@@ -989,6 +1036,10 @@ contexts:
     - include: maybe-type-modifier
 
   column-modifiers:
+    # GENERATED {ALWAYS | BY DEFAULT} AS {IDENTITY | (expression)}
+    - match: \b(?i:generated\s+(?:always|by\s+default)\s+as)\b
+      scope: storage.modifier.sql
+      push: generated-always-as-expression
     - match: \b(?i:check)\b
       scope: keyword.other.sql
       push: maybe-group
@@ -1011,6 +1062,12 @@ contexts:
     - include: logical-operators
     - include: constants
     - include: column-reference-definitions
+
+  generated-always-as-expression:
+    - match: \b(?i:identity)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   column-reference-definitions:
     - match: \b(?i:references)\b
@@ -1715,6 +1772,10 @@ contexts:
     - match: \'
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
+
+  single-string:
+    - include: strings
+    - include: else-pop
 
   inside-hex-string:
     - meta_include_prototype: false

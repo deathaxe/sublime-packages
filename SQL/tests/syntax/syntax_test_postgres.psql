@@ -1012,7 +1012,7 @@ CREATE INDEX ON fancy_table USING gin (fancy_column gin_trgm_ops);
 --           ^^ keyword.other
 --              ^^^^^^^^^^^ meta.table-name
 --                          ^^^^^ keyword.other
---                                ^^^ meta.function-call.sql support.function.sql
+--                                ^^^ constant.language.sql
 
 -- -----------------
 -- CREATE TABLE
@@ -1696,3 +1696,14 @@ SELECT '#';
 
 /* # */
 -- ^ comment.block - keyword.operator
+
+-- JSON operators and positional parameters
+SELECT data->'a'->>'b', data #>> '{a,b}', data @> '{"a":1}', tags ? 'x', $1;
+--         ^^ keyword.operator.psql
+--              ^^^ keyword.operator.psql
+--                 ^^^ string.quoted.single.sql
+--                           ^^^ keyword.operator.psql
+--                                             ^^ keyword.operator.psql
+--                                                                ^ keyword.operator.psql
+--                                                                       ^ variable.parameter.sql punctuation.definition.variable.sql
+--                                                                       ^^ variable.parameter.sql

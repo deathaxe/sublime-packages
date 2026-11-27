@@ -106,7 +106,6 @@ contexts:
 
   statements:
     - meta_prepend: true
-    - include: declare-statements
     - include: rename-statements
     - include: show-statements
     - match: \b(?i:table)\b
@@ -136,11 +135,6 @@ contexts:
     - include: comment-prototype
 
 ###[ DECLARE STATEMENTS ]######################################################
-
-  declare-statements:
-    - match: \b(?i:declare)\b
-      scope: keyword.declaration.sql
-      push: inside-declaration
 
   inside-declaration:
     - meta_scope: meta.declaration.sql
@@ -186,12 +180,6 @@ contexts:
       set: expect-type
     - include: else-pop
 
-  variable-declaration-separator:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-variable-name
-    - include: else-pop
-
   variable-declaration-type:
     - match: (?i:condition)\b
       scope: storage.type.condition.sql
@@ -225,12 +213,6 @@ contexts:
       scope: storage.modifier.sql
     - include: expressions
 
-  cursor-declaration-value:
-    - match: (?i:for)\b
-      scope: keyword.other.sql
-      pop: 1  # todo: single SELECT STATEMENT
-    - include: else-pop
-
   handler-declaration-value:
     - match: (?i:for)\b
       scope: keyword.other.sql
@@ -251,14 +233,6 @@ contexts:
         - identifier-part
 
 ###[ DDL CREATE STATEMENTS ]###################################################
-
-  create-statements:
-    - meta_prepend: true
-    - match: \b(?i:create\s+or\s+replace)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - create-meta
-        - create-target
 
   create-target:
     - meta_prepend: true
@@ -804,10 +778,6 @@ contexts:
   meta-filepath:
     - meta_content_scope: meta.filepath.mysql
     - include: immediately-pop
-
-  single-string:
-    - include: strings
-    - include: else-pop
 
 ###[ DML SET STATEMENTS ]######################################################
 
