@@ -13,8 +13,9 @@ variables:
 
   toplevel_reserved: |-
     (?xi: alter | create | cross | delete | drop | except | fetch | from | grant | group
-    | inner | insert | intersect | join | left | offset | on | order | outer | revoke
-    | right | select | set | truncate | union | update | where | window )
+    | inner | insert | intersect | join | left | limit | offset | on | order | outer
+    | returning | revoke | right | select | set | truncate | union | update | where
+    | window )
   additional_toplevel_reserved: (?!)
 
   ddl_target: |-
@@ -65,7 +66,7 @@ variables:
     (?xi: (?: current | session | system )_user )
 
   like_keyword: |-
-    (?xi: like )
+    (?xi: like | similar\s+to )
 
 contexts:
   prototype:
@@ -526,6 +527,9 @@ contexts:
       scope: keyword.other.order.sql
     - include: window-clauses
     - include: row-limiting-clauses
+    - include: locking-clauses
+    - match: \b(?i:returning)\b
+      scope: keyword.other.dml.sql
 
   dml-delete:
     - include: expect-table-name
@@ -639,6 +643,11 @@ contexts:
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
   row-limiting-clauses:
+    # LIMIT {n | ALL}  (not ANSI, but supported by most dialects)
+    - match: \b(?i:limit(?:\s+(all))?)\b
+      scope: keyword.other.dml.sql
+      captures:
+        1: constant.language.sql
     # OFFSET n {ROW|ROWS}
     - match: \b(?i:offset)\b
       scope: keyword.other.dml.sql
@@ -647,6 +656,13 @@ contexts:
     - match: \b(?i:fetch\s+(?:first|next))\b(?=\s+(?:\S+\s+)?(?i:rows?)\b)
       scope: keyword.other.dml.sql
     - match: \b(?i:rows?\s+(?:only|with\s+ties))\b
+      scope: keyword.other.dml.sql
+
+  locking-clauses:
+    # FOR {UPDATE | SHARE | NO KEY UPDATE | KEY SHARE} [OF tables] [NOWAIT | SKIP LOCKED]
+    - match: \b(?i:for\s+(?:update|share|no\s+key\s+update|key\s+share))\b
+      scope: keyword.other.dml.sql
+    - match: \b(?i:nowait|skip\s+locked)\b
       scope: keyword.other.dml.sql
 
   offset-rows:
@@ -1227,6 +1243,8 @@ contexts:
 
   maybe-table-alias:
     - include: pop-on-top-level-reserved-word
+    - match: (?=\b(?i:for\s+(?:update|share|no\s+key|key\s+share))\b)
+      pop: 1
     - include: table-timespecs
     - include: table-alias-expression
     - include: expect-table-alias-name

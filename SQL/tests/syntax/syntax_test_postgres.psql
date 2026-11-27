@@ -1707,3 +1707,196 @@ SELECT data->'a'->>'b', data #>> '{a,b}', data @> '{"a":1}', tags ? 'x', $1;
 --                                                                ^ keyword.operator.psql
 --                                                                       ^ variable.parameter.sql punctuation.definition.variable.sql
 --                                                                       ^^ variable.parameter.sql
+
+-- ###########################################################################
+-- PostgreSQL specific statements
+-- ###########################################################################
+
+CREATE DATABASE mydb OWNER bob TEMPLATE template0;
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ entity.name.struct.other.sql
+--                   ^^^^^ storage.modifier.psql
+--                             ^^^^^^^^ storage.modifier.psql
+
+CREATE MATERIALIZED VIEW mv AS SELECT 1;
+--     ^^^^^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                       ^^ entity.name.struct.other.sql
+--                          ^^ keyword.context.block.sql
+--                             ^^^^^^ keyword.other.dml.sql
+
+CREATE UNLOGGED TABLE t (id int) PARTITION BY RANGE (id);
+--     ^^^^^^^^ keyword.other.ddl.sql
+--                               ^^^^^^^^^^^^^^^^^^ keyword.other.ddl.psql
+--                                                  ^^^^ meta.group.sql
+
+CREATE TABLE t1 PARTITION OF t FOR VALUES FROM (1) TO (10);
+--              ^^^^^^^^^^^^ keyword.other.ddl.psql
+--                           ^ meta.table-name.sql
+--                             ^^^^^^^^^^^^^^^ keyword.other.ddl.psql
+--                                                 ^^ keyword.other.ddl.psql
+
+CREATE TABLE t2 (a int) INHERITS (t) WITH (fillfactor = 70) TABLESPACE fast;
+--                      ^^^^^^^^ keyword.other.ddl.psql
+--                                   ^^^^ keyword.other.psql
+--                                                          ^^^^^^^^^^ keyword.other.ddl.psql
+--                                                                     ^^^^ meta.other-name.sql
+
+CREATE TYPE mood AS ENUM ('sad', 'ok');
+--               ^^ keyword.context.block.sql
+--                  ^^^^ storage.type.psql
+
+CREATE ROLE bob WITH LOGIN NOSUPERUSER PASSWORD 'x' VALID UNTIL '2030-01-01';
+--              ^^^^ keyword.other.psql
+--                   ^^^^^ storage.modifier.psql
+--                         ^^^^^^^^^^^ storage.modifier.psql
+--                                     ^^^^^^^^ storage.modifier.psql
+--                                                  ^^^^^^^^^^^ storage.modifier.psql
+
+CREATE SEQUENCE s START WITH 1 INCREMENT BY 1 NO CYCLE;
+--                ^^^^^^^^^^ storage.modifier.psql
+--                             ^^^^^^^^^^^^ storage.modifier.psql
+--                                            ^^^^^^^^ storage.modifier.psql
+
+CREATE INDEX i ON t USING btree (a) INCLUDE (b) NULLS NOT DISTINCT;
+--                  ^^^^^ keyword.other.ddl.sql
+--                        ^^^^^ constant.language.sql
+--                                  ^^^^^^^ keyword.other.ddl.psql
+--                                              ^^^^^^^^^^^^^^^^^^ keyword.other.ddl.psql
+
+ALTER TABLE t ALTER COLUMN a SET DATA TYPE bigint USING a::bigint;
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^ meta.column-name.sql
+--                           ^^^^^^^^^^^^^ keyword.other.ddl.psql
+--                                         ^^^^^^ storage.type.sql
+--                                                ^^^^^ keyword.other.ddl.psql
+
+ALTER TABLE t ALTER a SET DEFAULT 0, ALTER b DROP NOT NULL;
+--                    ^^^^^^^^^^^ keyword.other.ddl.psql
+--                                 ^ punctuation.separator.sequence.sql
+--                                           ^^^^^^^^^^^^^ keyword.other.ddl.psql
+
+ALTER TABLE t RENAME COLUMN a TO b;
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^^ keyword.other.ddl.sql
+--                          ^ meta.column-name.sql
+--                            ^^ keyword.other.ddl.sql
+--                               ^ variable.other.member.declaration.sql
+
+ALTER TABLE t OWNER TO bob, SET SCHEMA app;
+--            ^^^^^^^^ keyword.other.ddl.psql
+--                     ^^^ meta.username.sql
+--                          ^^^^^^^^^^ keyword.other.ddl.psql
+--                                     ^^^ meta.schema-name.psql
+
+SELECT DISTINCT ON (a) a FROM t ORDER BY a LIMIT ALL OFFSET 5;
+--     ^^^^^^^^^^^ keyword.other.dml.sql
+--                                         ^^^^^ keyword.other.dml.sql
+--                                               ^^^ constant.language.sql
+--                                                   ^^^^^^ keyword.other.dml.sql
+
+SELECT * FROM t FOR NO KEY UPDATE SKIP LOCKED;
+--              ^^^^^^^^^^^^^^^^^ keyword.other.dml.sql
+--                                ^^^^^^^^^^^ keyword.other.dml.sql
+
+INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b RETURNING id;
+--                           ^^^^^^^^^^^ keyword.other.dml.psql
+--                                           ^^^^^^^^^ keyword.other.dml.psql
+--                                                             ^^^^^^^^ variable.language.psql
+--                                                                        ^^^^^^^^^ keyword.other.dml.sql
+
+INSERT INTO t VALUES (1) ON CONFLICT ON CONSTRAINT pk DO NOTHING;
+--                                   ^^^^^^^^^^^^^ keyword.other.dml.psql
+--                                                 ^^ meta.constraint-name.sql
+--                                                    ^^^^^^^^^^ keyword.other.dml.psql
+
+DELETE FROM t USING u WHERE t.id = u.id RETURNING *;
+--            ^^^^^ keyword.other.dml.psql
+--                  ^ meta.table-name.sql
+--                                      ^^^^^^^^^ keyword.other.dml.sql
+--                                                ^ constant.other.wildcard.asterisk.sql
+
+EXPLAIN (ANALYZE, FORMAT json) SELECT 1;
+-- <- keyword.other.psql
+--      ^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
+--       ^^^^^^^ storage.modifier.psql
+--                ^^^^^^ storage.modifier.psql
+
+VACUUM FULL VERBOSE t;
+-- <- keyword.other.psql
+--     ^^^^ storage.modifier.psql
+--          ^^^^^^^ storage.modifier.psql
+
+SHOW search_path; RESET ALL;
+-- <- keyword.other.psql
+--   ^^^^^^^^^^^ variable.other.sql
+--                ^^^^^ keyword.other.psql
+--                      ^^^ constant.language.psql
+
+SET LOCAL search_path TO app, DEFAULT;
+--  ^^^^^ storage.modifier.psql
+--        ^^^^^^^^^^^ variable.other.sql
+--                    ^^ keyword.operator.assignment.sql
+--                            ^^^^^^^ constant.language.psql
+
+SET ROLE bob;
+--  ^^^^ keyword.other.psql
+--       ^^^ meta.username.sql
+
+LOCK TABLE ONLY t IN ACCESS EXCLUSIVE MODE NOWAIT;
+-- <- keyword.other.psql
+--         ^^^^ keyword.other.psql
+--              ^ meta.table-name.sql
+--                ^^^^^^^^^^^^^^^^^^^^^^^^ keyword.other.psql
+--                                         ^^^^^^ keyword.other.psql
+
+COPY t FROM STDIN WITH (FORMAT csv);
+-- <- keyword.other.psql
+--   ^ meta.table-name.sql
+--          ^^^^^ support.constant.psql
+--                ^^^^ keyword.other.psql
+
+TRUNCATE t RESTART IDENTITY CASCADE;
+--         ^^^^^^^^^^^^^^^^ keyword.other.psql
+--                          ^^^^^^^ keyword.other.psql
+
+GRANT SELECT, USAGE ON ALL TABLES IN SCHEMA app TO bob WITH GRANT OPTION;
+--            ^^^^^ constant.language.sql
+--                  ^^ keyword.other.sql
+--                     ^^^^^^^^^^^^^^^^^^^^ keyword.other.psql
+--                                          ^^^ meta.schema-name.psql
+--                                                     ^^^^^^^^^^^^^^^^^ keyword.other.psql
+
+REVOKE CONNECT ON DATABASE db FROM bob CASCADE;
+--     ^^^^^^^ constant.language.sql
+--                ^^^^^^^^ keyword.other.psql
+--                         ^^ meta.other-name.sql
+--                            ^^^^ keyword.context.sql
+--                                 ^^^ meta.username.sql
+
+SELECT $tag$ it's $tag$, $$x$$, U&'d\0061t', B'102', 'a' SIMILAR TO 'b', a ISNULL;
+--     ^^^^^ punctuation.definition.string.begin.psql
+--           ^^^^ meta.string.psql string.quoted.dollar.psql
+--                ^^^^^ punctuation.definition.string.end.psql
+--                       ^^^^^ meta.string.psql string.quoted.dollar.psql
+--                              ^^^ punctuation.definition.string.begin.sql
+--                                               ^ invalid.illegal.not-a-bit.psql
+--                                                       ^^^^^^^^^^ keyword.operator.comparison.sql
+--                                                                         ^^^^^^ keyword.operator.logical.psql
+
+DO $$ BEGIN RAISE NOTICE 'x'; END $$;
+-- <- keyword.other.psql
+-- ^^ punctuation.section.block.begin.psql
+--          ^^^^^ keyword.control.flow.raise.psql
+--                ^^^^^^ constant.language.psql
+--                                ^^ punctuation.section.block.end.psql
+
+LISTEN chan; NOTIFY chan, 'msg';
+-- <- keyword.other.psql
+--     ^^^^ meta.other-name.sql
+--           ^^^^^^ keyword.other.psql
+
+REFRESH MATERIALIZED VIEW CONCURRENTLY mv;
+-- <- keyword.other.ddl.psql
+--                        ^^^^^^^^^^^^ keyword.other.ddl.psql
+--                                     ^^ meta.table-name.sql

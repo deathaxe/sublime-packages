@@ -19,17 +19,21 @@ contexts:
   statements:
     - meta_prepend: true
     - include: comment-statements
-    - match: (\$\$)\s+(LANGUAGE)\s+(\w+)(?:\s+(IMMUTABLE|STABLE)\b)?
+    # Dollar quoted function bodies are highlighted as code.
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    - match: (\$\w*\$)\s+((?i:language))\s+(\w+)(?:\s+((?i:immutable|stable|volatile))\b)?
       captures:
         1: punctuation.section.block.end.psql
         2: keyword.other.psql
         3: constant.language.psql
         4: storage.modifier.psql
-    - match: \$\$
+    - match: \$\w*\$(?=\s*;)
+      scope: punctuation.section.block.end.psql
+    - match: (?:(?<=\b[Aa][Ss]\s)|(?<=\b[Dd][Oo]\s)|^\s*)\$\w*\$
       scope: punctuation.section.block.begin.psql
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.psql
-    - match: \b(?i:for)\b
+    - match: \b(?i:for)\b(?!\s+(?i:update|share|no\s+key|key\s+share|each|values)\b)
       scope: keyword.control.loop.psql
       push:
         - variable-name
@@ -67,8 +71,170 @@ contexts:
       scope: keyword.control.flow.continue.sql
     - match: \b(?i:exit)\b
       scope: keyword.control.flow.exit.sql
-    - match: \b(?i:return)\b
+    - match: \b(?i:return(?:\s+(?:next|query))?)\b
       scope: keyword.control.flow.return.sql
+    - match: \b(?i:raise)\b
+      scope: keyword.control.flow.raise.psql
+      push: raise-level
+    - match: \b(?i:perform)\b
+      scope: keyword.other.psql
+    - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b))
+      scope: keyword.other.psql
+    # https://www.postgresql.org/docs/current/sql-explain.html
+    - match: \b(?i:explain)\b
+      scope: keyword.other.psql
+      push: maintenance-options
+    # https://www.postgresql.org/docs/current/sql-vacuum.html
+    - match: \b(?i:vacuum|analy[sz]e|cluster|reindex)\b
+      scope: keyword.other.psql
+      push: maintenance-options
+    - match: \b(?i:checkpoint|discard\s+(?:all|plans|sequences|temp(?:orary)?))\b
+      scope: keyword.other.psql
+    - match: \b(?i:refresh\s+materialized\s+view)\b
+      scope: keyword.other.ddl.psql
+      push:
+        - expect-table-name
+        - maybe-concurrently
+    # https://www.postgresql.org/docs/current/sql-show.html
+    - match: \b(?i:show|reset)\b
+      scope: keyword.other.psql
+      push: expect-setting-name
+    # https://www.postgresql.org/docs/current/sql-lock.html
+    - match: \b(?i:lock(?:\s+table)?)\b
+      scope: keyword.other.psql
+      push: lock-args
+    # https://www.postgresql.org/docs/current/sql-copy.html
+    - match: \b(?i:copy)\b
+      scope: keyword.other.psql
+      push: expect-table-name
+    - match: \b(?i:stdin|stdout|program)\b
+      scope: support.constant.psql
+    - match: \b(?i:(?:restart|continue)\s+identity|cascade|restrict)\b
+      scope: keyword.other.psql
+    # https://www.postgresql.org/docs/current/sql-notify.html
+    - match: \b(?i:listen|unlisten|notify)\b
+      scope: keyword.other.psql
+      push: expect-other-name
+    - match: \b(?i:call)\b
+      scope: keyword.other.psql
+
+  raise-level:
+    - match: \b(?i:debug|log|info|notice|warning|exception)\b
+      scope: constant.language.psql
+      pop: 1
+    - include: else-pop
+
+  maintenance-options:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-maintenance-options
+    - match: \b(?i:analy[sz]e|verbose|full|freeze)\b
+      scope: storage.modifier.psql
+    - include: else-pop
+
+  inside-maintenance-options:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: comma-separators
+    - match: \b(?i:on|off)\b
+      scope: constant.language.boolean.psql
+    - include: booleans
+    - include: literals-and-variables
+    - match: '{{simple_identifier}}'
+      scope: storage.modifier.psql
+
+  expect-setting-name:
+    - match: \b(?i:all|session\s+authorization|time\s+zone)\b
+      scope: constant.language.psql
+      pop: 1
+    - match: (?=\S)
+      set: [variable-name, single-identifier]
+
+  lock-args:
+    - match: \b(?i:only)\b
+      scope: keyword.other.psql
+    - match: |-
+        \b(?xi: in \s+
+          (?: access \s+ share | row \s+ share | row \s+ exclusive
+          | share \s+ update \s+ exclusive | share \s+ row \s+ exclusive
+          | share | access \s+ exclusive | exclusive )
+          \s+ mode )\b
+      scope: keyword.other.psql
+    - match: \b(?i:nowait)\b
+      scope: keyword.other.psql
+    - include: comma-separators
+    - include: pop-on-top-level-reserved-word
+    - match: (?=;)
+      pop: 1
+    - include: expect-table-names
+
+  maybe-concurrently:
+    - match: \b(?i:concurrently)\b
+      scope: keyword.other.ddl.psql
+      pop: 1
+    - include: else-pop
+
+###[ GRANT STATEMENTS ]########################################################
+
+  grant:
+    # https://www.postgresql.org/docs/current/sql-grant.html
+    - meta_prepend: true
+    - match: \b(?i:(on)\s+(all\s+(?:tables|sequences|functions|procedures|routines)\s+in\s+schema))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.psql
+      push: expect-schema-name
+    - match: |-
+        \b(?xi: (on) \s+
+          ( database | domain | foreign \s+ (?: data \s+ wrapper | server ) | function
+          | procedure | routine | (?: procedural \s+ )? language | large \s+ object
+          | parameter | schema | sequence | tablespace | type ) )\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.psql
+      push: expect-other-name
+    - match: \b(?i:(on)(?:\s+(table))?)\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.psql
+      push: expect-table-name
+    - match: \b(?i:from)\b
+      scope: keyword.context.sql
+      push: expect-user-name
+    - match: \b(?i:with\s+(?:grant|admin|inherit|set)\s+option|granted\s+by|cascade|restrict)\b
+      scope: keyword.other.psql
+    - match: \b(?i:usage|connect|temp(?:orary)?|references|trigger|maintain|set|alter\s+system)\b
+      scope: constant.language.sql
+
+###[ SET STATEMENTS ]##########################################################
+
+  set-target:
+    # https://www.postgresql.org/docs/current/sql-set.html
+    - meta_prepend: true
+    - match: \b(?i:session|local)\b(?!\s*=)
+      scope: storage.modifier.psql
+    - match: \b(?i:role|session\s+authorization)\b
+      scope: keyword.other.psql
+      set: expect-user-name
+    - match: \b(?i:time\s+zone|schema|names)\b
+      scope: keyword.other.psql
+      pop: 1
+    - match: \b(?i:(?:session\s+characteristics\s+as\s+)?transaction)\b
+      scope: keyword.other.luw.sql
+      pop: 1
+    - match: (?={{simple_identifier}}(?:\.{{simple_identifier}})?\s+(?i:to)\b)
+      set: [set-value, variable-name, single-identifier]
+
+  set-value:
+    - match: \b(?i:to)\b
+      scope: keyword.operator.assignment.sql
+    - match: \b(?i:default)\b
+      scope: constant.language.psql
+    - include: pop-on-top-level-reserved-word
+    - include: comma-separators
+    - include: literals-and-variables
+    - match: (?=\S)
+      push: [column-name, single-identifier]
 
 ###[ DECLARE STATEMENTS ]######################################################
 
@@ -196,15 +362,66 @@ contexts:
     - match: \b(?i:concurrently)\b
       scope: keyword.other.ddl.psql
 
+  create-other-args:
+    - meta_prepend: true
+    - match: \b(?i:(as)\s+(enum|range))\b
+      captures:
+        1: keyword.context.block.sql
+        2: storage.type.psql
+    - match: \b(?i:with)\b(?!\s*\()
+      scope: keyword.other.psql
+    - match: |-
+        \b(?xi:
+          # roles
+          (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
+        | connection\s+limit | (?:encrypted\s+)?password | valid\s+until
+        | in\s+(?:role|group) | admin | sysid
+          # databases, schemas
+        | owner | template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
+        | icu_locale | icu_rules | collation_version | tablespace | allow_connections
+        | is_template | oid | authorization
+          # sequences
+        | increment(?:\s+by)? | (?:no\s+)?(?:minvalue|maxvalue|cycle)
+        | start(?:\s+with)? | restart(?:\s+with)? | cache | owned\s+by
+        )\b
+      scope: storage.modifier.psql
+
   create-index-args:
     - meta_prepend: true
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.sql
       push: index-type-value
+    - match: \b(?i:include)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:nulls\s+(?:not\s+)?distinct)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.ddl.psql
+      push: expect-other-name
 
   create-table-args:
     # https://www.postgresql.org/docs/current/sql-createtable.html
     - meta_prepend: true
+    - match: \b(?i:partition\s+by\s+(?:range|list|hash))\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:partition\s+of)\b
+      scope: keyword.other.ddl.psql
+      push: expect-table-name
+    - match: \b(?i:for\s+values(?:\s+(?:from|in|with))?)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:to)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:modulus|remainder)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:minvalue|maxvalue)\b
+      scope: constant.language.psql
+    - match: \b(?i:inherits)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:with(?:out)?\s+oids)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:tablespace|using)\b
+      scope: keyword.other.ddl.psql
+      push: expect-other-name
     - match: \b(?i:on)\b
       scope: keyword.control.conditional.psql
     - match: \b(?i:commit)\b
@@ -272,7 +489,99 @@ contexts:
     - include: numbers
     - include: else-pop
 
+  alter-table-args:
+    # https://www.postgresql.org/docs/current/sql-altertable.html
+    - meta_prepend: true
+    - match: \b(?i:(alter)(?:\s+(column))?)\b(?!\s+(?i:constraint)\b)
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      push:
+        - alter-column-action
+        - expect-column-name
+    - match: \b(?i:(rename)\s+(to))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      push: expect-table-creation-name
+    - match: \b(?i:(rename)(?:\s+(column))?)\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      push:
+        - rename-column-to
+        - expect-column-name
+    - match: \b(?i:(rename)\s+(constraint))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      push:
+        - rename-column-to
+        - expect-constraint-name
+    - match: \b(?i:drop\s+constraint(?:\s+if\s+exists)?)\b
+      scope: keyword.other.ddl.sql
+      push: expect-constraint-name
+    - match: \b(?i:owner\s+to)\b
+      scope: keyword.other.ddl.psql
+      push: expect-user-name
+    - match: \b(?i:set\s+schema)\b
+      scope: keyword.other.ddl.psql
+      push: expect-schema-name
+    - match: |-
+        \b(?xi:
+          set \s+ (?: tablespace | logged | unlogged | access \s+ method | without \s+ (?: oids | cluster ) )
+        | (?: enable | disable ) (?: \s+ (?: replica | always ) )? \s+ (?: trigger | rule )
+        | (?: enable | disable | force | no \s+ force ) \s+ row \s+ level \s+ security
+        | (?: attach | detach ) \s+ partition | (?: no \s+ )? inherit
+        | validate \s+ constraint | cluster \s+ on | replica \s+ identity
+        )\b
+      scope: keyword.other.ddl.psql
+
+  alter-column-action:
+    - match: \b(?i:(?:set\s+data\s+)?type)\b
+      scope: keyword.other.ddl.psql
+      push: expect-type
+    - match: \b(?i:using)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:(?:set|drop)\s+(?:default|not\s+null|expression|identity))\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:set\s+(?:statistics|storage|compression))\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:add\s+generated\s+(?:always|by\s+default)\s+as\s+identity)\b
+      scope: keyword.other.ddl.psql
+    - match: (?=[,;)])
+      pop: 1
+    - include: pop-on-top-level-reserved-word
+    - include: expressions
+
+  rename-column-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.ddl.sql
+      set: expect-column-name-declaration
+    - include: else-pop
+
 ###[ DML STATEMENTS ]##########################################################
+
+  dml-statements:
+    - meta_prepend: true
+    - match: \b(?i:distinct\s+on)\b
+      scope: keyword.other.dml.sql
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
+    - match: \b(?i:on\s+conflict)\b
+      scope: keyword.other.dml.psql
+    - match: \b(?i:on\s+constraint)\b
+      scope: keyword.other.dml.psql
+      push: expect-constraint-name
+    - match: \b(?i:do\s+(?:nothing|update))\b
+      scope: keyword.other.dml.psql
+    # DELETE FROM t USING u
+    - match: \b(?i:using)\b(?!\s*\()
+      scope: keyword.other.dml.psql
+      push: table-name-or-subquery
+    - match: \b(?i:tablesample)\b
+      scope: keyword.other.dml.psql
+    - match: \b(?i:with\s+ordinality)\b
+      scope: keyword.other.dml.psql
 
   join-expressions:
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
@@ -286,6 +595,10 @@ contexts:
 
   table-name-or-subquery:
     - meta_prepend: true
+    # COPY ... FROM STDIN
+    - match: \b(?i:stdin|program)\b
+      scope: support.constant.psql
+      pop: 1
     - match: \b(?i:lateral)\b
       scope: keyword.other.dml.psql
 
@@ -299,6 +612,10 @@ contexts:
 
   expressions:
     - meta_prepend: true
+    - match: \b(?i:excluded)(?=\s*\.)
+      scope: variable.language.psql
+    - match: \b(?i:with)\b(?=\s*\()
+      scope: keyword.other.psql
     - match: \b(?i:array)\b
       scope: keyword.declaration.psql
     - match: \[
@@ -430,6 +747,8 @@ contexts:
     - match: ':(?!:)'
       scope: keyword.operator.range.psql
     - include: regex-operators
+    - match: \b(?i:isnull|notnull)\b
+      scope: keyword.operator.logical.psql
     - match: \.\.
       scope: keyword.operator.psql
 
@@ -485,6 +804,16 @@ contexts:
 
   strings:
     - meta_prepend: true
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    - match: (\$(\w*)\$)
+      scope: punctuation.definition.string.begin.psql
+      push: inside-dollar-quoted-string
+    - match: \b(?i:U&)\'
+      scope: punctuation.definition.string.begin.sql
+      push: inside-single-quoted-string
+    - match: \b(?i:B)\'
+      scope: punctuation.definition.string.begin.sql
+      push: inside-bit-string
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
     - match: (?i:E)\'
       scope: punctuation.definition.string.begin.sql
@@ -492,6 +821,22 @@ contexts:
     - match: \'(?=[^']+'::bytea\b)
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-bytea-string
+
+  inside-dollar-quoted-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.psql string.quoted.dollar.psql
+    - match: \$\2\$
+      scope: punctuation.definition.string.end.psql
+      pop: 1
+
+  inside-bit-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.single.sql
+    - match: \'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - match: '[^01\s'']+'
+      scope: invalid.illegal.not-a-bit.psql
 
   inside-single-quoted-escape-string:
     - meta_include_prototype: false
@@ -545,7 +890,19 @@ variables:
     (?xi: loop | end\s+loop | while )
 
   like_keyword: |-
-    (?xi: ilike | like )
+    (?xi: ilike | like | similar\s+to )
+
+  ddl_target_other: |-
+    (?xi: access\s+method | aggregate | collation | column | constraint | conversion
+    | database | event\s+trigger | foreign\s+data\s+wrapper | foreign\s+table | group
+    | (?:procedural\s+)?language | materialized\s+view | operator\s+(?:class|family)
+    | operator | policy | publication | role | rule | schema | sequence | server
+    | statistics | subscription | tablespace
+    | text\s+search\s+(?:configuration|dictionary|parser|template) | transform
+    | trigger | type | user\s+mapping | user | view )
+
+  ddl_target_table_modifier: |-
+    (?xi: (?: global | local ) \s+ temp(?:orary)? | temp(?:orary)? | unlogged | foreign )
 
   simple_types: |-
     (?xi: smallint | int(?:eger)? | bigint | real | double\s+precision
