@@ -1110,8 +1110,6 @@ SET column1 = v.column1,
 -- <- meta.statement.update.sql meta.statement.set.sql
 --^^ meta.statement.update.sql meta.statement.set.sql
 --  ^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
--- <- meta.statement.set.sql
---^^ meta.statement.set.sql
 -- <- keyword.other.dml
 --^ keyword.other.dml
 --  ^^^^^^^ meta.column-name.sql
@@ -1204,7 +1202,6 @@ WHERE TableAlias.some_id IN (
 -- <- meta.statement.update.sql
 --^^ meta.statement.update.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.statement.select.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --  ^^^^^^ keyword.other.dml
 --         ^ meta.column-name.sql
 --          ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -1212,8 +1209,6 @@ WHERE TableAlias.some_id IN (
     FROM dbname..table_name_in_default_schema a
 -- <- meta.statement.update.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.statement.select.sql
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --  ^^^^ keyword.other.dml
 --      ^ - meta.table-name
 --       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
@@ -1223,8 +1218,6 @@ WHERE TableAlias.some_id IN (
     WHERE a.another_id_column IS NOT NULL
 -- <- meta.statement.update.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.statement.select.sql
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --  ^^^^^ keyword.other.dml
 --       ^ - meta.column-name - keyword
 --        ^^^^^^^^^^^^^^^^^^^ meta.column-name
@@ -1235,8 +1228,6 @@ WHERE TableAlias.some_id IN (
     AND   a.another_field     IS NOT NULL
 -- <- meta.statement.update.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.statement.select.sql
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --  ^^^ keyword.operator.logical.sql
 --        ^ meta.column-name.sql
 --         ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -1273,17 +1264,14 @@ AND (v.column2 IS NULL OR ISNULL(TableAlias.column1, 0) != v.column1)
 --                                                                  ^ punctuation.section.group.end.sql
 
 drop table foobar
--- <- meta.statement.drop.sql
 --^^^^^^^^^^^^^^^ meta.statement.drop.sql
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^ meta.statement.drop
 -- ^ keyword.other.ddl
 --  ^ - keyword
 --   ^^^^^ keyword.other
 --         ^^^^^^ meta.table-name
 
 alter table foo
--- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^ meta.statement.alter.sql
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^ meta.statement.alter.sql
@@ -1294,14 +1282,12 @@ alter table foo
 --          ^^^ meta.statement.alter meta.table-name
 add bar uniqueidentifier
 -- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --^ keyword.other.ddl.sql
 --  ^^^ meta.column-name
 --      ^^^^^^^^^^^^^^^^ storage.type
 
 alter table foo
--- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^ meta.statement.alter.sql
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^ meta.statement.alter.sql
@@ -1311,7 +1297,6 @@ alter table foo
 --         ^ - keyword
 --          ^^^  meta.table-name
 alter column bar uniqueidentifier not null
--- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
@@ -1460,8 +1445,6 @@ SET Value = Bar.Value
 -- <- meta.statement.update.sql meta.statement.set.sql
 --^^ meta.statement.update.sql meta.statement.set.sql
 --  ^^^^^^^^^^^^^^^^^ meta.statement.update.sql
--- <- meta.statement.set.sql
---^^ meta.statement.set.sql
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^^^^^ meta.column-name.sql
@@ -2570,8 +2553,6 @@ AS
 --^^^^^^^^^^^^ meta.statement.create.sql
 --            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
 --                                    ^^^^^^^^^^^^^^ meta.statement.create.sql
---                                                  ^^^^ meta.statement.create.sql meta.statement.set.sql
---                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- punctuation.terminator.statement
 --^^^ keyword.other.dml
 --    ^^^ meta.cte-table-name
@@ -2723,7 +2704,6 @@ IF @@ERROR != 0
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --                                 ^^^^ meta.statement.update.sql meta.statement.set.sql
 --                                     ^^^^^^^^^^^ meta.statement.update.sql
---                                 ^^^^ meta.statement.set.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^^^^ meta.table-name.sql
 --               ^^ meta.table-name.sql punctuation.accessor.dot.sql
@@ -3810,7 +3790,6 @@ WHEN MATCHED
 --^^^^^^^ meta.statement.merge.sql
 --       ^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --              ^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
---              ^^^ meta.statement.set.sql
 --  ^^^^ keyword.other
 --       ^^^^^^ keyword.other.dml
 --              ^^^ keyword.other.dml
@@ -3818,8 +3797,6 @@ WHEN MATCHED
 -- <- meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
 --^^^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
 --      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
--- <- meta.statement.set.sql
---^^^^^^ meta.statement.set.sql
 --      ^^^^^^^^^^^^^^^ meta.column-name
 --                      ^ keyword.operator
 --                        ^^^^^^^^^^^^^^^ meta.column-name
@@ -4409,7 +4386,6 @@ GO
 -- <- keyword.control.flow.go.tsql
 
 CREATE FUNCTION foo() RETURNS @MyType
--- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -4423,10 +4399,8 @@ CREATE FUNCTION foo() RETURNS @MyType
 --                  ^ punctuation.section.group.end.sql
 
 CREATE FUNCTION foo() RETURNS My@TypeName
--- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^ entity.name.function.sql
@@ -4851,8 +4825,6 @@ SET VacationHours = VacationHours * 1.25
 -- <- meta.statement.update.sql meta.statement.set.sql
 --^^ meta.statement.update.sql meta.statement.set.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
--- <- meta.statement.set.sql
---^^ meta.statement.set.sql
 --                                ^ keyword.operator.arithmetic
 --                                  ^^^^ meta.number.float.decimal constant.numeric.value
 -- <- keyword.other.dml.sql
@@ -5394,7 +5366,6 @@ SELECT @Data = (
 CREATE UNIQUE NONCLUSTERED INDEX IX_some_index ON dbo.some_table(
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create
 -- ^^^ keyword.other.ddl
 --     ^^^^^^ keyword.other
 --            ^^^^^^^^^^^^ keyword.other
@@ -5834,7 +5805,6 @@ WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.Department_History, DATA_CONSI
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                                 ^ - meta.statement
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create
 --^^ keyword.other.dml
 --   ^ punctuation.section.group.begin
 --    ^^^^^^^^^^^^^^^^^ keyword.other
@@ -5956,7 +5926,6 @@ ALTER TABLE inventory
 --          ^^^^^^^^^ meta.table-name.sql
 ADD CONSTRAINT fk_inv_product_id
 -- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --^ keyword.other.ddl.sql
 -- ^ - keyword
@@ -6241,7 +6210,6 @@ GRANT SHOWPLAN TO AuditMonitor;
 
 grant view server state to somebody;
 -- <- meta.statement.grant.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                 ^ - meta.statement
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.authorization.sql
@@ -6252,7 +6220,6 @@ grant view server state to somebody;
 
 grant execute on some_schema.some_procedure to somebody;
 -- <- meta.statement.grant.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                     ^ - meta.statement
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.authorization.sql
@@ -6269,7 +6236,6 @@ ALTER ROLE buyers WITH NAME = purchasing;
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                      ^ - meta.statement
---^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^^ meta.other-name.sql
@@ -6283,7 +6249,6 @@ ALTER ROLE Sales ADD MEMBER Barry;
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                               ^ - meta.statement
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^ meta.other-name.sql
 --               ^^^ keyword.other.ddl.sql
@@ -6294,7 +6259,6 @@ ALTER ROLE Sales ADD MEMBER Barry;
 --^^^ keyword.other.ddl.sql
 ALTER ROLE Sales DROP MEMBER Barry;
 -- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                ^ - meta.statement
 --^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --^^^ keyword.other.ddl.sql
@@ -6310,7 +6274,6 @@ CREATE USER "some-name-here" FROM external provider with OBJECT_ID="ba5615a6-f2c
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                                       ^ - meta.statement
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^^^^^^^^^^^^^ entity.name
@@ -6324,7 +6287,6 @@ ALTER ROLE "db_datareader" ADD MEMBER "some-name-here";
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                                    ^ - meta.statement
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^^^^^^ meta.other-name.sql
@@ -6338,7 +6300,6 @@ ALTER USER [yourUser] WITH DEFAULT_SCHEMA = myschema;
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                                  ^ - meta.statement
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^ meta.other-name.sql
@@ -6366,7 +6327,6 @@ create user user_name_in_sql
 --                                             ^ punctuation.separator.sequence.sql
   type = E;
 -- <- meta.statement.create.sql
---^^^^^^^^ meta.statement.create.sql
 --        ^ - meta.statement
 --^^^^^^^^ meta.statement.create.sql
 -- ^^^ constant.language.with.tsql
@@ -6375,21 +6335,17 @@ create user user_name_in_sql
 --        ^ punctuation.terminator.statement.sql
 
 DROP USER iffy ;
--- <- meta.statement.drop.sql
 --^^^^^^^^^^^^^ meta.statement.drop.sql
 --             ^ - meta.statement
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^ meta.statement.drop.sql
 --   ^^^^ storage.type.sql - meta.username
 --        ^^^^ meta.username.sql
 --             ^ punctuation.terminator.statement.sql
 
 DROP USER IF EXISTS iffy ;
--- <- meta.statement.drop.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                       ^ - meta.statement
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --   ^^^^ storage.type.sql - meta.username
 --        ^^ keyword.control.conditional.if.sql - meta.username
 --           ^^^^^^ keyword.operator.logical.sql - meta.username
@@ -6400,7 +6356,6 @@ DROP USER IF EXISTS "some-name-here";
 -- <- meta.statement.drop.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                                  ^ - meta.statement
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 -- ^ keyword.other.ddl.sql
 --   ^^^^ storage.type.sql
 --        ^^ keyword.control.conditional.if.sql
@@ -6728,7 +6683,6 @@ CREATE CLUSTERED INDEX ix_some_table_some_field_another_field ON dbo.some_table 
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                                         ^ - meta.statement
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                                         ^ punctuation.terminator.statement.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
@@ -6872,7 +6826,6 @@ SELECT NEXT VALUE FOR Test.DecSeq;
 --                               ^ punctuation.terminator.statement.sql
 
 set transaction isolation level read committed;
--- <- meta.statement.set.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql keyword.other.dml.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql constant.language.switch.tsql
@@ -7026,7 +6979,6 @@ when matched then
 --  ^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --         ^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
 --             ^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
---         ^^^^ meta.statement.set.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^ keyword.other.dml.sql
 --             ^^^ meta.column-name.sql
@@ -7173,7 +7125,6 @@ when matched then
 --  ^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --         ^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
 --             ^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
---         ^^^^ meta.statement.set.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^ keyword.other.dml.sql
 --             ^^^ meta.column-name.sql
@@ -7273,7 +7224,6 @@ when matched then
 --  ^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --         ^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
 --             ^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
---         ^^^^ meta.statement.set.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^ keyword.other.dml.sql
 --             ^^^^^^ meta.column-name.sql
@@ -7395,8 +7345,6 @@ INSERT INTO some_schema.some_table
 SELECT main.id, other.another_field
 -- <- meta.statement.insert.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^ meta.column-name.sql
@@ -7409,8 +7357,6 @@ SELECT main.id, other.another_field
 FROM @table_variable AS main
 -- <- meta.statement.insert.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -7420,8 +7366,6 @@ FROM @table_variable AS main
 CROSS JOIN some_func(@param) AS other
 -- <- meta.statement.insert.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 -- ^^^^^^^ keyword.other.dml.sql
 --         ^^^^^^^^^ meta.table-valued-function-name.sql
 --                  ^ punctuation.section.arguments.begin.sql
@@ -7449,7 +7393,6 @@ CREATE TABLE #SampleTempTable (id INT, message nvarchar(50));
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                          ^ - meta.statement
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --           ^^^^^^^^^^^^^^^^ meta.table.sql entity.name.struct.table.sql
 --           ^ punctuation.definition.variable.tsql
@@ -7719,7 +7662,6 @@ ALTER TABLE schema.table
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                ^ - meta.statement
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^ meta.column-name.sql
 --               ^^^^^^^^ storage.type.sql
@@ -7740,7 +7682,6 @@ ALTER TABLE schema.table
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                        ^ - meta.statement
--- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^^^^^ meta.column-name.sql
 --                     ^^^ storage.type.sql
@@ -7766,7 +7707,6 @@ USING (SELECT @name AS name) job
 --^^^^^ meta.statement.merge.sql
 --     ^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.select.sql
 --                         ^^^^^ meta.statement.merge.sql
---     ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 -- <- keyword.context.resource.tsql
 --^^^ keyword.context.resource.tsql
 --    ^ punctuation.section.group.begin.sql
@@ -7815,7 +7755,6 @@ WHEN MATCHED AND (acquired IS NULL OR @now > timeout) THEN
 --^^ meta.statement.merge.sql meta.statement.update.sql
 --  ^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
 --      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
---  ^^^^ meta.statement.set.sql
 --  ^^^ keyword.other.dml.sql
 --      ^^^^^^^^ meta.column-name.sql
 --               ^ keyword.operator.comparison.sql

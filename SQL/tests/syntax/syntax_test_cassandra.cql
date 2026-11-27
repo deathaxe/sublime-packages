@@ -4,7 +4,6 @@ CREATE KEYSPACE killrvideo WITH replication = {'class':'SimpleStrategy', 'replic
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                                ^ - meta.statement
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create
 --^^^^ keyword.other.ddl
 --     ^^^^^^^^ keyword.other
 --              ^^^^^^^^^^ entity.name.struct.other
@@ -367,11 +366,9 @@ CREATE TABLE IF NOT EXISTS date_by_userid (
 
 
 DROP TABLE IF EXISTS userpermissions_by_userid;
--- <- meta.statement.drop.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                                            ^ - meta.statement
 -- <- meta.statement.drop.sql keyword.other.ddl
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 -- ^ keyword.other.ddl
 --   ^^^^^ keyword.other.ddl
 --         ^^ keyword.control.conditional.if
@@ -380,10 +377,8 @@ DROP TABLE IF EXISTS userpermissions_by_userid;
 --                                            ^ punctuation.terminator.statement
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
--- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- meta.statement.create.sql keyword.other.ddl
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.ddl
 --     ^^^^^^^^^^^^ keyword.other.ddl
 --                  ^^^^ keyword.other.ddl
@@ -435,7 +430,6 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 CREATE TYPE user_defined_type (
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create
 --^^^^ keyword.other.ddl
 --     ^^^^ keyword.other
 --          ^^^^^^^^^^^^^^^^^ entity.name.type
@@ -618,7 +612,6 @@ PRIMARY KEY (entityid, datecreated, somefield)
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                          ^ - meta.statement
---^^^^^^^^^^^^^^^^ meta.statement.create
 -- ^^^ keyword.other
 --     ^^^^^^^^^^ keyword.other
 --                ^^^^^^^^ keyword.other.dml
@@ -634,11 +627,9 @@ PRIMARY KEY (entityid, datecreated, somefield)
 -- <- punctuation.section.group.end.sql
 
 ALTER TABLE someentity_by_somefield add usefulfield text;
--- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                                      ^ - meta.statement
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- ^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
@@ -658,7 +649,6 @@ ALTER TABLE someentity_by_somefield
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                      ^ - meta.statement
---  ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter
 --  ^^^ keyword.other.ddl
 --      ^^^^^^^^^^^ meta.column-name
 --                  ^^^^ storage.type
@@ -675,7 +665,6 @@ ALTER TABLE someentity_by_somefield
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                       ^ - meta.statement
---  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter
 --  ^^^^ keyword.other.ddl
 --       ^^^^^^^^^^^^^^^^ meta.column-name
 --                       ^ punctuation.terminator.statement
@@ -840,7 +829,6 @@ CREATE TABLE myschema.users (
 --^ punctuation.terminator.statement.sql
 
 CREATE INDEX user_state
--- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- meta.statement.create.sql keyword.other.ddl
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1159,8 +1147,6 @@ SET race_name = 'dummy'
 -- <- meta.statement.update.sql meta.statement.set.sql
 --^^ meta.statement.update.sql meta.statement.set.sql
 --  ^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
--- <- meta.statement.set.sql
---^^ meta.statement.set.sql
 -- <- keyword.other.dml
 --  ^^^^^^^^^ meta.column-name.sql
 --            ^ keyword.operator.comparison.sql
@@ -1267,29 +1253,23 @@ set x = 4
 -- <- meta.statement.update.sql meta.statement.set.sql
 --^^ meta.statement.update.sql meta.statement.set.sql
 --  ^^^^^ meta.statement.update.sql
--- <- meta.statement.set.sql
---^^ meta.statement.set.sql
 --^ keyword.other.dml
 --  ^ meta.column-name
 --    ^ keyword.operator
 --      ^ meta.number.integer.decimal constant.numeric.value
 
 DROP USER iffy ;
--- <- meta.statement.drop.sql
 --^^^^^^^^^^^^^ meta.statement.drop.sql
 --             ^ - meta.statement
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^ meta.statement.drop.sql
 --        ^^^^ meta.username.sql
 --             ^ punctuation.terminator.statement.sql
 --   ^^^^ storage.type.sql
 
 DROP USER IF EXISTS iffy ;
--- <- meta.statement.drop.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                       ^ - meta.statement
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                  ^^^^ meta.username.sql
 --                       ^ punctuation.terminator.statement.sql
 --   ^^^^ storage.type.sql

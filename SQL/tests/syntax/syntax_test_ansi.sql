@@ -147,7 +147,6 @@ SELECT a || b, a <> b, a <= b, a <=> b;
 -- ###########################################################################
 
 CREATE GLOBAL TEMPORARY TABLE tmp (
--- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 --     ^^^^^^^^^^^^^^^^ meta.statement.create.sql keyword.other.ddl.sql

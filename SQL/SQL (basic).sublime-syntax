@@ -1126,7 +1126,6 @@ contexts:
     - include: immediately-pop
 
   inside-declaration:
-    - meta_scope: meta.declaration.sql
     - include: statement-terminators
     - include: pop-on-top-level-reserved-word
     - match: (?=\S)

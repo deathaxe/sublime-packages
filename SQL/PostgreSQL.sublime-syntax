@@ -365,7 +365,6 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-declarations.html
     # PL/pgSQL declaration sections contain several statements
     # and are terminated by BEGIN.
-    - meta_scope: meta.declaration.sql
     - include: statement-terminators
     - include: pop-on-top-level-reserved-word
     - match: (?=\S)

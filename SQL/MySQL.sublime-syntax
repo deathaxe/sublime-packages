@@ -177,7 +177,6 @@ contexts:
   inside-declaration:
     # DECLARE var_name [, var_name] ... type [DEFAULT value]
     # https://dev.mysql.com/doc/refman/8.4/en/declare-local-variable.html
-    - meta_scope: meta.declaration.sql
     - match: (?i:type)\b
       scope: keyword.declaration.type.sql
       push:
