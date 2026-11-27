@@ -2079,3 +2079,29 @@ DO $$ BEGIN PERFORM $q$ x $q$; END $$; SELECT 1;
 
 SELECT $$ not a block $$;
 --     ^^^^^^^^^^^^^^^^^ meta.string.psql string.quoted.dollar.psql - meta.block
+
+-- ###########################################################################
+-- SELECT statements
+-- ###########################################################################
+
+FOR r IN SELECT * FROM t LOOP
+-- <- - meta.statement.select
+--^^^^^^^ - meta.statement.select
+--       ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                       ^^^^ - meta.statement.select
+END LOOP;
+-- <- - meta.statement.select
+--^^^^^^ - meta.statement.select
+--      ^ - meta.statement
+
+SELECT DISTINCT ON (a) a FROM t LIMIT 1 FOR SHARE;
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                               ^ - meta.statement
+
+DO $$ BEGIN PERFORM 1; END $$; SELECT left(a, 1) FROM t;
+-- <- - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement.select
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                                     ^ - meta.statement
+

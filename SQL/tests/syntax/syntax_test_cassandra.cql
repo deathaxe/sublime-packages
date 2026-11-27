@@ -46,7 +46,7 @@ where token(someid) >= token(d821d7d8-8265-402e-9a72-c61ab8473ab6)
 --                          ^ punctuation.section.arguments.begin
 --                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.numeric.uuid
 --                                                               ^ punctuation.section.arguments.end
---                                                                ^ - meta
+--                                                                ^ - meta.function-call - meta.group
 and token(someid) <= token(cf0acefc-ccff-42a0-8753-65d82e9c9b0f)
 limit 2000;
 -- <- keyword.other.dml

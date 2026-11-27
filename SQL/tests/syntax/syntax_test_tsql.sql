@@ -2695,3 +2695,26 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
 FROM HumanResources.Employee e
 CROSS APPLY e.emp_xml.nodes('EmployeeDetails/StoreDetail/Store') as X(Y)
 
+-- ###########################################################################
+-- SELECT statements
+-- ###########################################################################
+
+SELECT * FROM t WITH (NOLOCK) JOIN u ON t.id = u.id FOR XML AUTO
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+GO
+-- <- - meta.statement.select
+
+SELECT @x = 1
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+SET @y = 2
+-- <- - meta.statement.select
+--^^^^^^^^ - meta.statement.select
+
+IF EXISTS (SELECT 1 FROM t) PRINT 'x'
+-- <- - meta.statement.select
+--^^^^^^^^^ - meta.statement.select
+--         ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                        ^^^^^^^^^^^ - meta.statement.select
+

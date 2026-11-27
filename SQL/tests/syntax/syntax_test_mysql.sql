@@ -5881,3 +5881,27 @@ SELECT
 
     RETURN
 --  ^^^^^^ keyword.control.flow.return.sql
+
+-- ###########################################################################
+-- SELECT statements
+-- ###########################################################################
+
+SELECT IF(a, 1, 2), REPEAT('x', 3) FROM t;
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                       ^ - meta.statement
+
+INSERT INTO t SELECT * FROM u ON DUPLICATE KEY UPDATE a = 1;
+-- <- - meta.statement.select
+--^^^^^^^^^^^^ - meta.statement.select
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                                         ^ - meta.statement
+
+SELECT 1
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+SHOW TABLES;
+-- <- - meta.statement.select
+--^^^^^^^^^ - meta.statement.select
+--         ^ - meta.statement
+

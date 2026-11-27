@@ -18,6 +18,12 @@ variables:
     | window )
   additional_toplevel_reserved: (?!)
 
+  # keywords starting a new statement, which terminate a SELECT statement
+  select_statement_end: |-
+    (?xi: alter | create | delete | drop | grant | insert | merge | revoke | truncate
+    | set (?!\s*\() | update (?!\s+{{simple_identifier}}\s*=) )
+  additional_select_statement_end: (?:{{additional_toplevel_reserved}})(?!\s*\()
+
   ddl_target: |-
     (?xi: {{ddl_target_other}}
     | (?: {{ddl_target_function_modifier}} \s+ )? {{ddl_target_function}}
@@ -499,6 +505,7 @@ contexts:
   dml-statements:
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
+      push: select-statement
     - match: \b(?i:(?:union|intersect|except)(?:\s+(?:all|distinct))?)\b
       scope: keyword.other.dml.sql
     - match: \b(?i:(?:delete(?:\s+from)?))\b
@@ -530,6 +537,15 @@ contexts:
     - include: locking-clauses
     - match: \b(?i:returning)\b
       scope: keyword.other.dml.sql
+
+  select-statement:
+    - meta_scope: meta.statement.select.sql
+    # UNION/INTERSECT/EXCEPT SELECT ... is part of the same statement
+    - match: \b(?i:select)\b
+      scope: keyword.other.dml.sql
+    - match: (?=[;)]|\b(?:{{select_statement_end}}|{{additional_select_statement_end}})\b)
+      pop: 1
+    - include: sql
 
   dml-delete:
     - include: expect-table-name

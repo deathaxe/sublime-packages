@@ -239,3 +239,69 @@ SELECT t.5, x + .5e2;
 --      ^ punctuation.accessor.dot.sql
 --       ^ - constant.numeric
 --              ^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
+
+-- ###########################################################################
+-- SELECT statements
+-- ###########################################################################
+
+SELECT a FROM t WHERE b = 1 ORDER BY a;
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                    ^ - meta.statement
+
+SELECT 1 UNION ALL SELECT 2 EXCEPT SELECT 3;
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                         ^ - meta.statement
+
+SELECT * FROM (SELECT a FROM t) AS x;
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--            ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--             ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                            ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--                             ^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                  ^ - meta.statement
+
+INSERT INTO t SELECT * FROM u;
+-- <- - meta.statement.select
+--^^^^^^^^^^^^ - meta.statement.select
+--            ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                           ^ - meta.statement
+
+WITH c AS (SELECT 1) SELECT * FROM c;
+-- <- - meta.statement.select
+--^^^^^^^^^ - meta.statement.select
+--         ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                 ^^ - meta.statement.select
+--                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                  ^ - meta.statement
+
+SELECT a
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+  FROM t
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+ WHERE x IN (SELECT y FROM u)
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--          ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--           ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                          ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+;
+-- <- - meta.statement
+
+SELECT 1
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+CREATE TABLE x (a int);
+-- <- - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^ - meta.statement.select
+--                    ^ - meta.statement
+
+SELECT * FROM t FOR UPDATE NOWAIT;
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                               ^ - meta.statement
+

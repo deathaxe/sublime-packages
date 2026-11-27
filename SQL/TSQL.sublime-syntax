@@ -23,6 +23,11 @@ variables:
     | exec(?:ute)? | for | go | if | insert | merge | on | print | raiserror
     | return | throw | use | waitfor | when | while | with )
 
+  additional_select_statement_end: |-
+    (?xi: backup | begin | break | bulk | continue | declare | else | end
+    | exec(?:ute)? | go | if | print | raiserror | return | throw | use
+    | waitfor | while )
+
   identifier_for_lookahead: |-
     (?x:
       (?:(?:\b\w+|\[[^]]+\])\.)*

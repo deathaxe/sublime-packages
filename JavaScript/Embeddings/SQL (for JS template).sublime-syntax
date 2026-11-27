@@ -44,5 +44,6 @@ contexts:
     - include: identifier-prototype
 
   literal-string-template-end-ahead:
-    - match: (?=`)
+    # include leading whitespace, so the template's end rule can consume it
+    - match: (?=\s*`)
       pop: 1
