@@ -428,6 +428,7 @@ contexts:
     - match: \b(?i:function|procedure|routine)\b
       scope: keyword.other.ddl.psql
       push:
+        - function-signature-meta
         - expect-function-parameters
         - expect-function-name
     - match: \b(?i:operator\s+(?:class|family))\b
@@ -445,6 +446,12 @@ contexts:
       scope: keyword.other.ddl.psql
       push: expect-other-name
     - include: else-pop
+
+  function-signature-meta:
+    # the parameter list clears this scope (see `inside-function-parameters`)
+    - meta_include_prototype: false
+    - meta_scope: meta.function.sql
+    - include: immediately-pop
 
   constraint-target-type:
     - match: (?i:domain)\b

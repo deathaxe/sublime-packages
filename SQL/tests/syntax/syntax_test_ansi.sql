@@ -1705,9 +1705,9 @@ ALTER TABLE t DROP CONSTRAINT c CASCADE;
 --                                     ^ punctuation.terminator.statement.sql
 
 ALTER SEQUENCE s RESTART WITH 10;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                              ^ - meta.statement
 -- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
---                            ^^^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql

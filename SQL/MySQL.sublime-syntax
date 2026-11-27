@@ -22,7 +22,7 @@ variables:
 
   additional_toplevel_reserved: |-
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
-    | begin | declare | end | rename | show )
+    | begin | declare | describe | end | rename | show )
 
   conditional_keywords: |-
     (?xi: if | end\s+if | else(?:if)? | then )
@@ -288,7 +288,10 @@ contexts:
     - include: else-pop
 
   inside-handler-declaration-value:
-    - include: pop-on-top-level-reserved-word
+    # DECLARE handler_action HANDLER FOR condition_value [, condition_value] ... statement
+    # https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html
+    - match: (?=\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}}|(?i:leave|iterate|signal|resignal|call))\b)
+      set: routine-body
     - match: (?i:sqlstate(?:\s+value)?)\b
       scope: storage.modifier.sql
     - match: (?i:not\s+found|sql(?:exception|warning))\b
@@ -1141,6 +1144,8 @@ contexts:
     - match: \b(?i:for\s+schema)\b
       scope: keyword.other.dml.sql
       push: expect-other-name
+    - include: variables
+    - include: comma-separators
     - include: else-pop
 
   into:

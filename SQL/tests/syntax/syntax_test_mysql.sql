@@ -5981,9 +5981,8 @@ SHOW EXTENDED COLUMNS FROM mydb.mytable;
 --                                     ^ punctuation.terminator.statement.sql
 
 EXPLAIN FORMAT=JSON INTO @myselect 
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
 -- <- meta.statement.explain.sql
--- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
---                       ^^^^^^^^^ - meta.statement
 -- ^^^^ keyword.other.dml.sql
 --      ^^^^^^ variable.parameter.explain.sql
 --            ^ keyword.operator.assignment.sql
@@ -5992,7 +5991,9 @@ EXPLAIN FORMAT=JSON INTO @myselect
 --                       ^ variable.other.sql punctuation.definition.variable.sql
 --                        ^^^^^^^^ variable.other.sql
     SELECT name FROM a WHERE id = 2;
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.explain.sql
+-- ^ meta.statement.explain.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
 --                                 ^ - meta.statement
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^^ meta.column-name.sql
@@ -6012,9 +6013,9 @@ SELECT @myselect
 --      ^^^^^^^^ variable.other.sql
 
 EXPLAIN FORMAT=TREE FOR SCHEMA s1 SELECT * FROM t WHERE c2 > 50;
--- <- meta.statement.select.sql meta.statement.explain.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.explain.sql
---                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.explain.sql meta.statement.select.sql
+-- <- meta.statement.explain.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
 --                                                             ^ - meta.statement
 -- ^^^^ keyword.other.dml.sql
 --      ^^^^^^ variable.parameter.explain.sql
@@ -7858,10 +7859,10 @@ SELECT
 -- ----------------------------------------------------------------------------
 
     DECLARE cursor CURSOR FOR SELECT * FROM table;
+--                            ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 -- <- meta.statement.select.sql
 -- ^ meta.statement.select.sql
---                            ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                               ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
@@ -8047,7 +8048,7 @@ SELECT
 --                                       ^ punctuation.terminator.statement.sql
 
     DECLARE CONTINUE HANDLER FOR SQLWARNING SET done = TRUE;
---                                          ^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                          ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.set.sql
 --                                                         ^ - meta.statement
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql

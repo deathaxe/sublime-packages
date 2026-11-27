@@ -29,6 +29,8 @@ variables:
   additional_select_statement_end: |-
     (?xi: backup | begin | break | bulk | continue | declare | else | end
     | exec(?:ute)? | go | if | print | raiserror | return | throw | use | waitfor | while
+    # common table expressions (not table hints `WITH ( ... )`)
+    | with (?= \s+ (?: \[ [^\]]+ \] | \w+ ) \s* (?: \( | as \b ) )
     # cursor statements (not `FETCH NEXT n ROWS ONLY` or columns named open/close)
     | fetch (?: \s+ \w+ )? \s+ from
     | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
@@ -158,7 +160,23 @@ contexts:
     - meta_scope: meta.statement.merge.sql
     - match: (?=;|^\s*(?i:go)\b)
       pop: 1
+    # merge actions are clauses, not statements:
+    # THEN { UPDATE SET <set clause list> | INSERT [ ( columns ) ] VALUES ( ... ) | DELETE }
+    - match: \b(?i:update)\b
+      scope: keyword.other.dml.sql
+      push: maybe-merge-set-clause-list
+    - match: \b(?i:insert)\b
+      scope: keyword.other.dml.sql
+      push: maybe-column-name-list
+    - match: \b(?i:delete)\b
+      scope: keyword.other.dml.sql
     - include: sql
+
+  maybe-merge-set-clause-list:
+    - match: \b(?i:set)\b
+      scope: keyword.other.dml.sql
+      set: set-clause-list
+    - include: else-pop
 
   cursor-statement:
     - meta_scope: meta.statement.cursor.sql
@@ -186,9 +204,31 @@ contexts:
     - include: immediately-pop
 
   routine-body:
-    # CREATE PROCEDURE/FUNCTION/TRIGGER must be the only statement in a batch,
-    # so the body extends to the batch separator.
+    # CREATE PROCEDURE/FUNCTION/TRIGGER must be the only statement in a batch:
+    # a body without BEGIN extends to the batch separator, a BEGIN ... END body
+    # ends with its block.
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
+    - match: \b(?i:begin)\b(?!\s+(?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)\b)
+      scope: keyword.control.flow.begin.tsql
+      set: routine-block
+    - match: (?=\S)
+      set: routine-statements
+
+  routine-statements:
+    - match: (?=^\s*(?i:go)\b)
+      pop: 1
+    # routines can't be nested, so another one starts a new batch
+    - match: (?=\b(?i:(?:create|alter)(?:\s+or\s+alter)?\s+(?:proc(?:edure)?|function|trigger|view))\b)
+      pop: 1
+    - include: sql
+
+  routine-block:
+    - match: \b(?i:end)\b(?!\s+(?i:try|catch|conversation)\b)
+      scope: keyword.control.flow.end.tsql
+      pop: 1
+    - match: \b(?i:begin)\b(?!\s+(?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)\b)
+      scope: keyword.control.flow.begin.tsql
+      push: routine-block
     - match: (?=^\s*(?i:go)\b)
       pop: 1
     - include: sql

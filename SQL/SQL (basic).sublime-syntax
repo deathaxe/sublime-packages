@@ -23,12 +23,12 @@ variables:
     (?xi: alter | create | delete | drop | grant | insert | merge | revoke | truncate
     | set (?!\s*\() | update (?!\s+{{simple_identifier}}\s*=)
     # FOR <name> AS <query> DO ... (SQL/PSM), ON CONFLICT ... DO
-    | do (?!\s*\() )
+    | do (?!\s*\() | explain )
   additional_select_statement_end: (?:{{additional_toplevel_reserved}})(?!\s*\()
 
   # keywords starting a new statement, which terminate INSERT, UPDATE and DELETE statements
   dml_statement_end: |-
-    (?xi: alter | create | delete | drop | grant | insert | merge | revoke | truncate
+    (?xi: alter | create | delete | drop | explain | grant | insert | merge | revoke | truncate
     | update (?!\s+{{simple_identifier}}\s*=) | when \s+ (?: not \s+ )? matched )
   # dialects without mandatory statement terminators add keywords here
   additional_insert_statement_end: (?!)
@@ -795,6 +795,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-sequence-generator-statement
     - include: sequence-options
     - include: alter-common
+    - include: literals-and-variables
     - include: else-pop
 
   alter-column-action:
@@ -1196,7 +1197,8 @@ contexts:
     - include: immediately-pop
 
   prefixed-statement:
-    # the statement following a prefix like a WITH clause or EXPLAIN
+    # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
+    - include: cte-with
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
       set: select-statement
@@ -1471,9 +1473,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-returnability
     - match: (?i:(?:with(?:out)?\s+)?hold|with(?:out)?\s+return)\b
       scope: storage.modifier.sql
+    # ... CURSOR FOR <query expression>
     - match: (?i:for)\b
       scope: keyword.other.sql
-      pop: 1
+      set: prefixed-statement
     - include: else-pop
 
 ###[ GRANT STATEMENTS ]########################################################

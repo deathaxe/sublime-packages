@@ -1307,9 +1307,7 @@ SELECT columns FROM table WHERE
 --                                              ^ punctuation.terminator.statement.sql
 
     COMMENT ON ROUTINE routine_name (arg int) IS 'comment';
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
---                                  ^^^^^^^^^ - meta.statement
---                                           ^^^^^^^^^^^^^ meta.statement.comment.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
 --                                                        ^ - meta.statement
 --  ^^^^^^^ keyword.other.ddl.psql
 --          ^^ keyword.other.ddl.psql
@@ -2936,8 +2934,8 @@ $BODY$;
 -- ----------------------------------------------------------------------------
 
     DECLARE cursor CURSOR FOR SELECT * FROM table;
---                            ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                               ^ - meta.statement
+--                            ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                                               ^ meta.statement.declare.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
@@ -2950,9 +2948,10 @@ $BODY$;
 --                                               ^ punctuation.terminator.statement.sql
 
     DECLARE cursor CURSOR HOLD FOR SELECT * FROM table;
---                                 ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                                    ^ - meta.statement
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                                 ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                                                    ^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.type.cursor.sql
@@ -2965,9 +2964,10 @@ $BODY$;
 --                                                    ^ punctuation.terminator.statement.sql
 
     DECLARE cursor CURSOR WITH HOLD FOR SELECT * FROM table;
---                                      ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                                         ^ - meta.statement
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                                      ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                                                         ^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.type.cursor.sql
@@ -2980,9 +2980,10 @@ $BODY$;
 --                                                         ^ punctuation.terminator.statement.sql
 
     DECLARE cursor CURSOR WITHOUT HOLD FOR SELECT * FROM table;
---                                         ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                                            ^ - meta.statement
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                                         ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                                                            ^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.type.cursor.sql
@@ -2995,7 +2996,8 @@ $BODY$;
 --                                                            ^ punctuation.terminator.statement.sql
 
     DECLARE cursor ASENSITIVE CURSOR;
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^^^^^ storage.modifier.sql
@@ -3177,10 +3179,10 @@ $BODY$;
 --^^^^^^^^^ meta.statement.declare.sql
 --      ^^^ keyword.other.sql
         SELECT * FROM db.table;
+--      ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                            ^ meta.statement.declare.sql
 -- <- meta.statement.declare.sql
 --^^^^^^ meta.statement.declare.sql
---      ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                            ^ - meta.statement
 --      ^^^^^^ keyword.other.dml.sql
 --             ^ constant.other.wildcard.asterisk.sql
 --               ^^^^ keyword.other.dml.sql
