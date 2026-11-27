@@ -746,6 +746,15 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.other.ddl.sql
       set: maybe-dollar-quoted-body
+    # { IMMUTABLE | STABLE | VOLATILE } | [ NOT ] LEAKPROOF | STRICT | PARALLEL { UNSAFE | RESTRICTED | SAFE }
+    # | [ EXTERNAL ] SECURITY { INVOKER | DEFINER } | COST execution_cost | ROWS result_rows | SUPPORT support_function
+    # https://www.postgresql.org/docs/current/sql-createfunction.html
+    - match: |-
+        \b(?xi: immutable | stable | volatile | (?: not \s+ )? leakproof | strict | window
+        | called \s+ on \s+ null \s+ input | returns \s+ null \s+ on \s+ null \s+ input
+        | (?: external \s+ )? security \s+ (?: invoker | definer )
+        | parallel \s+ (?: unsafe | restricted | safe ) | cost | rows | support )\b
+      scope: storage.modifier.psql
 
   maybe-dollar-quoted-body:
     # Function bodies and DO blocks are highlighted as code.

@@ -12,28 +12,54 @@
 -- ###########################################################################
 
 SELECT "Quoted Column", plain FROM "My Table";
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                           ^ - meta.statement
 --     ^^^^^^^^^^^^^^^ meta.column-name.sql
 --     ^ punctuation.definition.identifier.begin.sql
 --                   ^ punctuation.definition.identifier.end.sql
 --                      ^^^^^ meta.column-name.sql
 --                                 ^^^^^^^^^^ meta.table-name.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--                    ^ punctuation.separator.sequence.sql
+--                            ^^^^ keyword.other.dml.sql
+--                                           ^ punctuation.terminator.statement.sql
 
 SELECT `col` FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                 ^ - meta.statement
 --     ^ - punctuation.definition.identifier
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--      ^^^ meta.column-name.sql
+--           ^^^^ keyword.other.dml.sql
+--                ^ meta.table-name.sql
+--                 ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- STRINGS
 -- ###########################################################################
 
 SELECT 'it''s', 'C:\path\';
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                        ^ - meta.statement
 --     ^^^^^^^ meta.string.sql string.quoted.single.sql
 --        ^^ constant.character.escape.sql
 --              ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                 ^^ - constant.character.escape
 --                       ^ punctuation.definition.string.end.sql
 --                        ^ punctuation.terminator.statement.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--            ^ punctuation.separator.sequence.sql
 
 SELECT N'national', U&'unicode', X'0aFf', X'0g';
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                             ^ - meta.statement
 --     ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --     ^^ punctuation.definition.string.begin.sql
 --                  ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -42,15 +68,36 @@ SELECT N'national', U&'unicode', X'0aFf', X'0g';
 --                                 ^^^^ - invalid
 --                                        ^^^^^ meta.string.sql string.quoted.single.sql
 --                                           ^ invalid.illegal.not-a-hex-digit.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--                ^ punctuation.separator.sequence.sql
+--                             ^ punctuation.separator.sequence.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                             ^ punctuation.terminator.statement.sql
 
 SELECT * FROM t WHERE c = "x";
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                           ^ - meta.statement
 --                        ^^^ meta.column-name.sql - string
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^ meta.column-name.sql
+--                      ^ keyword.operator.comparison.sql
+--                           ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- NUMBERS
 -- ###########################################################################
 
 SELECT 1, 1.5, .5, 1E10, 1.5e-3, .5E+2;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --        ^^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --             ^^ meta.number.float.decimal.sql constant.numeric.value.sql
@@ -58,55 +105,152 @@ SELECT 1, 1.5, .5, 1E10, 1.5e-3, .5E+2;
 --                 ^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --                       ^^^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --                               ^^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--      ^ punctuation.separator.sequence.sql
+--           ^ punctuation.separator.sequence.sql
+--               ^ punctuation.separator.sequence.sql
+--                     ^ punctuation.separator.sequence.sql
+--                             ^ punctuation.separator.sequence.sql
+--                                    ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- OPERATORS
 -- ###########################################################################
 
 SELECT a || b, a <> b, a <= b, a <=> b;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
 --       ^^ keyword.operator.concatenation.sql
 --               ^^ keyword.operator.comparison.sql
 --                       ^^ keyword.operator.comparison.sql
 --                               ^^ keyword.operator.comparison.sql
 --                                 ^ keyword.operator.comparison.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ meta.column-name.sql
+--          ^ meta.column-name.sql
+--           ^ punctuation.separator.sequence.sql
+--             ^ meta.column-name.sql
+--                  ^ meta.column-name.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^ meta.column-name.sql
+--                          ^ meta.column-name.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^ meta.column-name.sql
+--                                   ^ meta.column-name.sql
+--                                    ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- DDL
 -- ###########################################################################
 
 CREATE GLOBAL TEMPORARY TABLE tmp (
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 --     ^^^^^^^^^^^^^^^^ meta.statement.create.sql keyword.other.ddl.sql
 --                      ^^^^^ meta.statement.create.sql keyword.other.ddl.sql
 --                            ^^^ entity.name.struct.table.sql
+--                                ^ punctuation.section.group.begin.sql
     id integer PRIMARY KEY,
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --     ^^^^^^^ storage.type.sql
 --             ^^^^^^^^^^^ storage.modifier.sql
+--  ^^ meta.column-name.sql variable.other.member.declaration.sql
+--                        ^ punctuation.separator.sequence.sql
     name character varying(100) NOT NULL,
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --       ^^^^^^^^^^^^^^^^^^^^^^ storage.type.sql
 --                              ^^^ keyword.operator.logical.sql
 --                                  ^^^^ constant.language.null.sql
+--  ^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                      ^ punctuation.separator.sequence.sql
     price double precision,
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --        ^^^^^^^^^^^^^^^^ storage.type.sql
+--  ^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                        ^ punctuation.separator.sequence.sql
     created timestamp(3) with time zone,
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --          ^^^^^^^^^^^^ storage.type.sql
 --                       ^^^^^^^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                     ^ punctuation.separator.sequence.sql
     doc national character large object,
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ storage.type.sql
+--  ^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                     ^ punctuation.separator.sequence.sql
     kind enum('a', 'b'),
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --       ^^^^ - storage.type
+--  ^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--           ^ punctuation.section.group.begin.sql
+--            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--             ^ meta.string.sql string.quoted.single.sql
+--              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--               ^ punctuation.separator.sequence.sql
+--                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                  ^ meta.string.sql string.quoted.single.sql
+--                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                    ^ punctuation.section.group.end.sql
+--                     ^ punctuation.separator.sequence.sql
+--       ^^^^ support.type.sql
     parent integer REFERENCES tmp (id) ON DELETE SET NULL
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                 ^^^^^^^^^^ storage.modifier.sql
 --                                     ^^^^^^^^^^^^^^^^^^ storage.modifier.sql
+--  ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--         ^^^^^^^ storage.type.sql
+--                            ^^^ meta.table-name.sql
+--                                ^ punctuation.section.group.begin.sql
+--                                 ^^ meta.column-name.sql
+--                                   ^ punctuation.section.group.end.sql
 );
+-- <- meta.statement.create.sql
+-- <- punctuation.section.group.end.sql
 
 CREATE UNIQUE INDEX idx ON tmp (id);
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                 ^ - meta.statement
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^^ entity.name.struct.index.sql
+-- <- keyword.other.ddl.sql
+--^^^^ keyword.other.ddl.sql
+--                      ^^ keyword.other.sql
+--                         ^^^ meta.table-name.sql
+--                             ^ punctuation.section.group.begin.sql
+--                              ^^ meta.column-name.sql
+--                                ^ punctuation.section.group.end.sql
+--                                 ^ punctuation.terminator.statement.sql
 
 CREATE FULLTEXT INDEX idx ON tmp (id);
+-- <- meta.statement.create.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --     ^^^^^^^^ - keyword.other.ddl
+-- <- keyword.other.ddl.sql
+--^^^^ keyword.other.ddl.sql
+--              ^^^^^ meta.column-name.sql
+--                    ^^^ meta.column-name.sql
+--                         ^ meta.column-name.sql
+--                           ^^^ support.function.sql
+--                               ^ punctuation.section.arguments.begin.sql
+--                                ^^ meta.column-name.sql
+--                                  ^ punctuation.section.arguments.end.sql
+--                                   ^ punctuation.terminator.statement.sql
+--     ^^^^^^^^ meta.column-name.sql
 
 -- ###########################################################################
 -- COMMON TABLE EXPRESSIONS
@@ -118,71 +262,182 @@ WITH RECURSIVE tree (id, parent) AS (
 --             ^^^^ meta.cte-table-name.sql
 --                  ^^^^^^^^^^^^ meta.group
 --                               ^^ keyword.operator.assignment.cte.sql
+--                                  ^ punctuation.section.group.begin.sql
+--                  ^ punctuation.section.group.begin.sql
+--                   ^^ meta.column-name.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^^^^^^ meta.column-name.sql
+--                             ^ punctuation.section.group.end.sql
     SELECT id, parent FROM nodes
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --  ^^^^^^ keyword.other.dml.sql
+--         ^^ meta.column-name.sql
+--           ^ punctuation.separator.sequence.sql
+--             ^^^^^^ meta.column-name.sql
+--                    ^^^^ keyword.other.dml.sql
+--                         ^^^^^ meta.table-name.sql
 )
 -- <- punctuation.section.group.end.sql
 , other AS (SELECT 1)
+-- <- - meta.statement
+--^^^^^^^^^^ - meta.statement
+--          ^^^^^^^^ meta.statement.select.sql
+--                  ^ - meta.statement
 -- <- punctuation.separator.sequence.cte.sql
 --^^^^^ meta.cte-table-name.sql
 --      ^^ keyword.operator.assignment.cte.sql
+--         ^ punctuation.section.group.begin.sql
+--          ^^^^^^ keyword.other.dml.sql
+--                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                  ^ punctuation.section.group.end.sql
 SELECT * FROM tree;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                ^ - meta.statement
 -- <- keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^^^^ meta.table-name.sql
+--                ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- SET OPERATIONS
 -- ###########################################################################
 
 SELECT a FROM t UNION ALL SELECT a FROM u INTERSECT SELECT a FROM v EXCEPT DISTINCT SELECT a FROM w;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                 ^ - meta.statement
 --              ^^^^^^^^^ keyword.other.dml.sql
 --                                        ^^^^^^^^^ keyword.other.dml.sql
 --                                                                  ^^^^^^^^^^^^^^^ keyword.other.dml.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--                        ^^^^^^ keyword.other.dml.sql
+--                               ^ meta.column-name.sql
+--                                 ^^^^ keyword.other.dml.sql
+--                                      ^ meta.table-name.sql
+--                                                  ^^^^^^ keyword.other.dml.sql
+--                                                         ^ meta.column-name.sql
+--                                                           ^^^^ keyword.other.dml.sql
+--                                                                ^ meta.table-name.sql
+--                                                                                  ^^^^^^ keyword.other.dml.sql
+--                                                                                         ^ meta.column-name.sql
+--                                                                                           ^^^^ keyword.other.dml.sql
+--                                                                                                ^ meta.table-name.sql
+--                                                                                                 ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- WINDOW FUNCTIONS
 -- ###########################################################################
 
 SELECT SUM(x) OVER (PARTITION BY a ORDER BY b DESC NULLS LAST
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                  ^^^^^^^^^^^^ keyword.other.sql
 --                                 ^^^^^^^^ keyword.other.sql
 --                                            ^^^^ keyword.other.order.sql
 --                                                 ^^^^^^^^^^ keyword.other.order.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^^^ support.function.aggregate.sql
+--        ^ punctuation.section.arguments.begin.sql
+--         ^ meta.column-name.sql
+--          ^ punctuation.section.arguments.end.sql
+--                 ^ punctuation.section.group.begin.sql
+--                               ^ meta.column-name.sql
+--                                          ^ meta.column-name.sql
                     ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                  ^^^^^^^^^^^^ keyword.other.sql
 --                               ^^^^^^^^^ keyword.other.sql
 --                                         ^^^^^^^^^ keyword.other.sql
 --                                                   ^^^ keyword.operator.logical.sql
 --                                                       ^^^^^^^^^^^ keyword.other.sql
                     EXCLUDE TIES) AS s,
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                  ^^^^^^^^^^^^ keyword.other.sql
 --                              ^ punctuation.section.group.end.sql
 --                                ^^ keyword.operator.assignment.alias.sql
+--                                   ^ meta.alias.column.sql
+--                                    ^ punctuation.separator.sequence.sql
        COUNT(*) OVER w
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --              ^^^^ keyword.other.sql
+--     ^^^^^ support.function.aggregate.sql
+--          ^ punctuation.section.arguments.begin.sql
+--           ^ constant.other.wildcard.asterisk.sql
+--            ^ punctuation.section.arguments.end.sql
+--                   ^ meta.column-name.sql
 FROM t
+-- <- meta.statement.select.sql
+--^^^^ meta.statement.select.sql
+-- <- keyword.other.dml.sql
+--^^ keyword.other.dml.sql
+--   ^ meta.table-name.sql
 WINDOW w AS (ORDER BY a);
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                      ^ - meta.statement
 -- <- keyword.other.dml.sql
 --     ^ entity.name.window.sql
 --       ^^ keyword.operator.assignment.sql
 --          ^^^^^^^^^^^^ meta.group.sql
 --           ^^^^^^^^ keyword.other.sql
+--                      ^ punctuation.terminator.statement.sql
+--          ^ punctuation.section.group.begin.sql
+--                    ^ meta.column-name.sql
+--                     ^ punctuation.section.group.end.sql
 
 SELECT COUNT(*) FILTER (WHERE a > 1) FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ - meta.statement
 --              ^^^^^^ keyword.other.dml.sql
 --                     ^^^^^^^^^^^^^ meta.aggregate-filter.sql meta.group.sql
 --                      ^^^^^ keyword.other.dml.sql
 --                                   ^^^^ keyword.other.dml.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^^^^^ support.function.aggregate.sql
+--          ^ punctuation.section.arguments.begin.sql
+--           ^ constant.other.wildcard.asterisk.sql
+--            ^ punctuation.section.arguments.end.sql
+--                                        ^ meta.table-name.sql
+--                                         ^ punctuation.terminator.statement.sql
+--                     ^ punctuation.section.group.begin.sql
+--                            ^ meta.column-name.sql
+--                              ^ keyword.operator.comparison.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^ punctuation.section.group.end.sql
 
 SELECT filter FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                  ^ - meta.statement
 --     ^^^^^^ meta.column-name.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--            ^^^^ keyword.other.dml.sql
+--                 ^ meta.table-name.sql
+--                  ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- ROW LIMITING
 -- ###########################################################################
 
 SELECT a FROM t ORDER BY a NULLS FIRST OFFSET 10 ROWS FETCH FIRST 5 ROWS ONLY;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                           ^ - meta.statement
 --                         ^^^^^^^^^^^ keyword.other.order.sql
 --                                     ^^^^^^ keyword.other.dml.sql
 --                                            ^^ constant.numeric.value.sql
@@ -191,26 +446,61 @@ SELECT a FROM t ORDER BY a NULLS FIRST OFFSET 10 ROWS FETCH FIRST 5 ROWS ONLY;
 --                                                                ^ constant.numeric.value.sql
 --                                                                  ^^^^^^^^^ keyword.other.dml.sql
 --                                                                           ^ punctuation.terminator.statement.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^^ keyword.other.dml.sql
+--                       ^ meta.column-name.sql
 
 SELECT a FROM t FETCH NEXT ROW WITH TIES;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                      ^ - meta.statement
 --              ^^^^^^^^^^ keyword.other.dml.sql
 --                         ^^^^^^^^^^^^^ keyword.other.dml.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--                                      ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- EXPRESSIONS
 -- ###########################################################################
 
 SELECT CAST(a AS character varying(10)), a IS NOT DISTINCT FROM b;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                               ^ - meta.statement
 --     ^^^^ meta.function-call.sql support.function.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql
 --            ^^ keyword.operator.assignment.sql
 --               ^^^^^^^^^^^^^^^^^^^^^ storage.type.sql
 --                                         ^^^^^^^^^^^^^^^^^^^^ keyword.operator.logical.sql
 --                                                              ^ meta.column-name.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^ meta.column-name.sql
+--                                                               ^ punctuation.terminator.statement.sql
+--         ^ punctuation.section.arguments.begin.sql
+--          ^ meta.column-name.sql
+--                                    ^ punctuation.section.arguments.end.sql
 
 SELECT LOCALTIMESTAMP, CURRENT_DATE;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                 ^ - meta.statement
 --     ^^^^^^^^^^^^^^ support.function.scalar.sql
 --                     ^^^^^^^^^^^^ support.function.scalar.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--                   ^ punctuation.separator.sequence.sql
+--                                 ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- TRANSACTIONS
@@ -219,26 +509,43 @@ SELECT LOCALTIMESTAMP, CURRENT_DATE;
 START TRANSACTION;
 -- <- keyword.other.luw.sql
 -- ^^^^^^^^^^^^^^ keyword.other.luw.sql
+--               ^ punctuation.terminator.statement.sql
 SAVEPOINT sp1;
 -- <- keyword.other.luw.sql
 --        ^^^ meta.savepoint-name.sql
+--           ^ punctuation.terminator.statement.sql
 ROLLBACK WORK TO SAVEPOINT sp1;
 -- <- keyword.other.luw.sql
 -- ^^^^^^^^^^ keyword.other.luw.sql
 --            ^^^^^^^^^^^^ keyword.other.luw.sql
 --                         ^^^ meta.savepoint-name.sql
+--                            ^ punctuation.terminator.statement.sql
 RELEASE SAVEPOINT sp1;
 -- <- keyword.other.luw.sql
 --                ^^^ meta.savepoint-name.sql
+--      ^^^^^^^^^ keyword.other.luw.sql
+--                   ^ punctuation.terminator.statement.sql
 COMMIT WORK;
 -- <- keyword.other.luw.sql
 -- ^^^^^^^^ keyword.other.luw.sql
+--         ^ punctuation.terminator.statement.sql
 
 -- leading-dot numbers must not follow identifiers
 SELECT t.5, x + .5e2;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                  ^ - meta.statement
 --      ^ punctuation.accessor.dot.sql
 --       ^ - constant.numeric
 --              ^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ meta.column-name.sql
+--        ^ punctuation.separator.sequence.sql
+--          ^ meta.column-name.sql
+--            ^ keyword.operator.arithmetic.sql
+--                  ^ punctuation.terminator.statement.sql
+--       ^ meta.column-name.sql
 
 -- ###########################################################################
 -- SELECT statements
@@ -310,6 +617,10 @@ INSERT INTO t SELECT * FROM u;
 --                     ^^^^ keyword.other.dml.sql
 --                          ^ meta.table-name.sql
 --                           ^ punctuation.terminator.statement.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^^^^ keyword.other.dml.sql
+--          ^ meta.table-name.sql
 
 WITH c AS (SELECT 1) SELECT * FROM c;
 -- <- - meta.statement.select
@@ -325,6 +636,12 @@ WITH c AS (SELECT 1) SELECT * FROM c;
 --                            ^^^^ keyword.other.dml.sql
 --                                 ^ meta.table-name.sql
 --                                  ^ punctuation.terminator.statement.sql
+-- <- keyword.other.dml.sql
+--^^ keyword.other.dml.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.cte.sql
+--        ^ punctuation.section.group.begin.sql
+--                 ^ punctuation.section.group.end.sql
 
 SELECT a
 -- <- meta.statement.select.sql - meta.statement.select meta.statement.select
@@ -354,6 +671,7 @@ SELECT a
 --                          ^ punctuation.section.group.end.sql
 ;
 -- <- - meta.statement
+-- <- punctuation.terminator.statement.sql
 
 SELECT 1
 -- <- meta.statement.select.sql - meta.statement.select meta.statement.select
@@ -362,9 +680,20 @@ SELECT 1
 --^^^^ keyword.other.dml.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 CREATE TABLE x (a int);
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- - meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^ - meta.statement.select
 --                    ^ - meta.statement
+-- <- keyword.other.ddl.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.table.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^ storage.type.sql
+--                   ^ punctuation.section.group.end.sql
+--                    ^ punctuation.terminator.statement.sql
 
 SELECT * FROM t FOR UPDATE NOWAIT;
 -- <- meta.statement.select.sql - meta.statement.select meta.statement.select
@@ -683,6 +1012,7 @@ SELECT a
 --        ^ meta.column-name.sql
 ;
 -- <- - meta.statement
+-- <- punctuation.terminator.statement.sql
 
 WITH c AS (SELECT * FROM (SELECT 1) AS x) SELECT * FROM c WHERE a IN (SELECT a FROM c);
 -- <- - meta.statement.select
@@ -718,6 +1048,12 @@ WITH c AS (SELECT * FROM (SELECT 1) AS x) SELECT * FROM c WHERE a IN (SELECT a F
 --                                                                                  ^ meta.table-name.sql
 --                                                                                   ^ punctuation.section.group.end.sql
 --                                                                                    ^ punctuation.terminator.statement.sql
+-- <- keyword.other.dml.sql
+--^^ keyword.other.dml.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.cte.sql
+--        ^ punctuation.section.group.begin.sql
+--                                      ^ punctuation.section.group.end.sql
 
 INSERT INTO t SELECT * FROM u WHERE a IN (SELECT a FROM v);
 -- <- - meta.statement.select
@@ -740,6 +1076,10 @@ INSERT INTO t SELECT * FROM u WHERE a IN (SELECT a FROM v);
 --                                                      ^ meta.table-name.sql
 --                                                       ^ punctuation.section.group.end.sql
 --                                                        ^ punctuation.terminator.statement.sql
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^^^^ keyword.other.dml.sql
+--          ^ meta.table-name.sql
 
 SELECT * FROM t WHERE a > ALL (SELECT a FROM u) AND b = SOME (SELECT b FROM v);
 -- <- meta.statement.select.sql - meta.statement.select meta.statement.select
@@ -1154,6 +1494,9 @@ CLOSE c;
 --     ^ punctuation.terminator.statement.sql
 
 SET TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                                     ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^^^^^^^^^^^ keyword.other.luw.sql
@@ -1166,6 +1509,9 @@ SET TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY;
 --                                                     ^ punctuation.terminator.statement.sql
 
 SET SCHEMA 'app';
+-- <- meta.statement.set.sql
+--^^^^^^^^ meta.statement.set.sql
+--         ^^^^^^ - meta.statement
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^^^^^^ keyword.other.sql
@@ -1175,12 +1521,19 @@ SET SCHEMA 'app';
 --              ^ punctuation.terminator.statement.sql
 
 SET ROLE r;
+-- <- meta.statement.set.sql
+--^^^^^^^^ meta.statement.set.sql
+--        ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^^^^ keyword.other.sql
 --        ^ punctuation.terminator.statement.sql
+--       ^ meta.username.sql
 
 SET SESSION AUTHORIZATION 'u';
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                        ^^^^ - meta.statement
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^^^^^^^ keyword.other.sql
@@ -1191,6 +1544,9 @@ SET SESSION AUTHORIZATION 'u';
 --                           ^ punctuation.terminator.statement.sql
 
 SET TIME ZONE LOCAL;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                 ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^^^^ keyword.other.sql
@@ -1199,6 +1555,9 @@ SET TIME ZONE LOCAL;
 --                 ^ punctuation.terminator.statement.sql
 
 DROP TABLE t CASCADE;
+-- <- meta.statement.drop.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                  ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^ keyword.other.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
@@ -1207,6 +1566,9 @@ DROP TABLE t CASCADE;
 --                  ^ punctuation.terminator.statement.sql
 
 DROP VIEW v RESTRICT;
+-- <- meta.statement.drop.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                  ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
@@ -1215,6 +1577,9 @@ DROP VIEW v RESTRICT;
 --                  ^ punctuation.terminator.statement.sql
 
 ALTER TABLE t ALTER COLUMN a SET DEFAULT 0;
+-- <- meta.statement.alter.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                        ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -1228,6 +1593,9 @@ ALTER TABLE t ALTER COLUMN a SET DEFAULT 0;
 --                                        ^ punctuation.terminator.statement.sql
 
 ALTER TABLE t ALTER COLUMN a DROP DEFAULT;
+-- <- meta.statement.alter.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                       ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -1240,6 +1608,9 @@ ALTER TABLE t ALTER COLUMN a DROP DEFAULT;
 --                                       ^ punctuation.terminator.statement.sql
 
 ALTER TABLE t ALTER COLUMN a SET DATA TYPE bigint;
+-- <- meta.statement.alter.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                               ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -1254,6 +1625,9 @@ ALTER TABLE t ALTER COLUMN a SET DATA TYPE bigint;
 --                                               ^ punctuation.terminator.statement.sql
 
 ALTER TABLE t DROP CONSTRAINT c CASCADE;
+-- <- meta.statement.alter.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                     ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -1265,6 +1639,9 @@ ALTER TABLE t DROP CONSTRAINT c CASCADE;
 --                                     ^ punctuation.terminator.statement.sql
 
 ALTER SEQUENCE s RESTART WITH 10;
+-- <- meta.statement.alter.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                            ^^^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
@@ -1275,6 +1652,9 @@ ALTER SEQUENCE s RESTART WITH 10;
 --                              ^ punctuation.terminator.statement.sql
 
 SELECT * FROM a NATURAL JOIN b JOIN c USING (id) FULL OUTER JOIN d ON d.x = a.x CROSS JOIN e;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                          ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -1307,6 +1687,11 @@ SELECT * FROM a NATURAL JOIN b JOIN c USING (id) FULL OUTER JOIN d ON d.x = a.x 
 --                                                                                          ^ punctuation.terminator.statement.sql
 
 SELECT * FROM t, LATERAL (SELECT * FROM u WHERE u.id = t.id) AS l;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--                                                         ^^^^^^ meta.statement.select.sql
+--                                                               ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -1333,6 +1718,9 @@ SELECT * FROM t, LATERAL (SELECT * FROM u WHERE u.id = t.id) AS l;
 --                                                               ^ punctuation.terminator.statement.sql
 
 SELECT * FROM t TABLESAMPLE BERNOULLI (10) REPEATABLE (1);
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                       ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -1350,6 +1738,9 @@ SELECT * FROM t TABLESAMPLE BERNOULLI (10) REPEATABLE (1);
 --                                                       ^ punctuation.terminator.statement.sql
 
 SELECT * FROM UNNEST(ARRAY[1, 2]) WITH ORDINALITY AS x (v, n);
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                           ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -1375,6 +1766,9 @@ SELECT * FROM UNNEST(ARRAY[1, 2]) WITH ORDINALITY AS x (v, n);
 --                                                           ^ punctuation.terminator.statement.sql
 
 SELECT a, b, SUM(c) FROM t GROUP BY GROUPING SETS ((a), (b), ()), ROLLUP (a, b), CUBE (a);
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                       ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^ meta.column-name.sql
@@ -1418,6 +1812,9 @@ SELECT a, b, SUM(c) FROM t GROUP BY GROUPING SETS ((a), (b), ()), ROLLUP (a, b),
 --                                                                                       ^ punctuation.terminator.statement.sql
 
 SELECT DATE '2024-01-01', TIME '12:00:00', TIMESTAMP '2024-01-01 12:00:00', INTERVAL '1' DAY, INTERVAL '1:30' HOUR TO MINUTE;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                          ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^ storage.type.sql
@@ -1452,6 +1849,9 @@ SELECT DATE '2024-01-01', TIME '12:00:00', TIMESTAMP '2024-01-01 12:00:00', INTE
 --                                                                                                                          ^ punctuation.terminator.statement.sql
 
 SELECT EXTRACT(YEAR FROM d), POSITION('a' IN s), SUBSTRING(s FROM 2 FOR 3), TRIM(LEADING ' ' FROM s), OVERLAY(s PLACING 'x' FROM 1 FOR 2);
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                                       ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^ support.function.sql
@@ -1503,6 +1903,9 @@ SELECT EXTRACT(YEAR FROM d), POSITION('a' IN s), SUBSTRING(s FROM 2 FOR 3), TRIM
 --                                                                                                                                       ^ punctuation.terminator.statement.sql
 
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x), LISTAGG(n, ',') WITHIN GROUP (ORDER BY n) FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                     ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^^^^^^^^^ support.function.sql
@@ -1539,6 +1942,9 @@ SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x), LISTAGG(n, ',') WITHIN GR
 --                                                                                                     ^ punctuation.terminator.statement.sql
 
 SELECT * FROM t WHERE a BETWEEN SYMMETRIC 1 AND 5 AND b IS NOT TRUE AND c IS UNKNOWN AND (d1, d2) OVERLAPS (e1, e2);
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                 ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -1575,6 +1981,11 @@ SELECT * FROM t WHERE a BETWEEN SYMMETRIC 1 AND 5 AND b IS NOT TRUE AND c IS UNK
 --                                                                                                                 ^ punctuation.terminator.statement.sql
 
 SELECT * FROM t WHERE UNIQUE (SELECT a FROM u) AND s LIKE_REGEX '^a';
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                            ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                  ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -1597,6 +2008,9 @@ SELECT * FROM t WHERE UNIQUE (SELECT a FROM u) AND s LIKE_REGEX '^a';
 --                                                                  ^ punctuation.terminator.statement.sql
 
 SELECT ARRAY[1, 2], ROW(1, 'a'), MULTISET[1, 2], CARDINALITY(arr), arr[1] FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                              ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^ keyword.declaration.sql
@@ -1636,6 +2050,9 @@ SELECT ARRAY[1, 2], ROW(1, 'a'), MULTISET[1, 2], CARDINALITY(arr), arr[1] FROM t
 --                                                                              ^ punctuation.terminator.statement.sql
 
 SELECT CURRENT_USER, SESSION_USER, CURRENT_ROLE, CURRENT_SCHEMA, CURRENT_DATE, LOCALTIMESTAMP;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                           ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^^^^^^ support.function.user.sql
@@ -1652,6 +2069,9 @@ SELECT CURRENT_USER, SESSION_USER, CURRENT_ROLE, CURRENT_SCHEMA, CURRENT_DATE, L
 --                                                                                           ^ punctuation.terminator.statement.sql
 
 SELECT NULLIF(a, b), COALESCE(a, b), _utf8'x' FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                  ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^ support.function.sql
@@ -1677,6 +2097,12 @@ SELECT NULLIF(a, b), COALESCE(a, b), _utf8'x' FROM t;
 --                                                  ^ punctuation.terminator.statement.sql
 
 WITH RECURSIVE r (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r) SEARCH DEPTH FIRST BY n SET ord CYCLE n SET is_cycle USING path SELECT * FROM r;
+-- <- - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--                                                                                                                               ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                                              ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^^^^^^^^^ keyword.other.dml.sql
@@ -1717,6 +2143,9 @@ WITH RECURSIVE r (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r) SEARCH DEPTH FI
 --                                                                                                                                              ^ punctuation.terminator.statement.sql
 
 CREATE TABLE p (a integer, b integer ARRAY[10], c ROW (x integer, y integer), d INTERVAL DAY TO SECOND, e TIME WITH TIME ZONE);
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                                                                            ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
@@ -1757,6 +2186,9 @@ CREATE TABLE p (a integer, b integer ARRAY[10], c ROW (x integer, y integer), d 
 --                                                                                                                            ^ punctuation.terminator.statement.sql
 
 CREATE TABLE h (a int, s TIMESTAMP GENERATED ALWAYS AS ROW START, e TIMESTAMP GENERATED ALWAYS AS ROW END, PERIOD FOR SYSTEM_TIME (s, e)) WITH SYSTEM VERSIONING;
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                                                                                                              ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
@@ -1796,6 +2228,9 @@ CREATE TABLE h (a int, s TIMESTAMP GENERATED ALWAYS AS ROW START, e TIMESTAMP GE
 --                                                                                                                                                              ^ punctuation.terminator.statement.sql
 
 SELECT * FROM h FOR SYSTEM_TIME AS OF TIMESTAMP '2024-01-01';
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                          ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -1812,6 +2247,11 @@ SELECT * FROM h FOR SYSTEM_TIME AS OF TIMESTAMP '2024-01-01';
 --                                                          ^ punctuation.terminator.statement.sql
 
 CREATE ASSERTION a CHECK (NOT EXISTS (SELECT * FROM t));
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                    ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--                                                   ^^ meta.statement.create.sql
+--                                                     ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
@@ -1830,6 +2270,9 @@ CREATE ASSERTION a CHECK (NOT EXISTS (SELECT * FROM t));
 --                                                     ^ punctuation.terminator.statement.sql
 
 GRANT r TO u WITH ADMIN OPTION;
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                            ^ - meta.statement
 -- <- keyword.other.authorization.sql
 --^^^ keyword.other.authorization.sql
 --    ^ meta.other-name.sql
@@ -1838,8 +2281,12 @@ GRANT r TO u WITH ADMIN OPTION;
 --                ^^^^^ keyword.other.sql
 --                      ^^^^^^ keyword.other.sql
 --                            ^ punctuation.terminator.statement.sql
+--         ^ meta.username.sql
 
 GRANT SELECT, UPDATE (a) ON TABLE t TO PUBLIC;
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                           ^ - meta.statement
 -- <- keyword.other.authorization.sql
 --^^^ keyword.other.authorization.sql
 --    ^^^^^^ constant.language.sql
@@ -1856,6 +2303,9 @@ GRANT SELECT, UPDATE (a) ON TABLE t TO PUBLIC;
 --                                           ^ punctuation.terminator.statement.sql
 
 REVOKE GRANT OPTION FOR SELECT ON t FROM u CASCADE;
+-- <- meta.statement.revoke.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                                ^ - meta.statement
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.sql
@@ -1867,6 +2317,7 @@ REVOKE GRANT OPTION FOR SELECT ON t FROM u CASCADE;
 --                                  ^^^^ keyword.context.sql
 --                                         ^^^^^^^ keyword.other.sql
 --                                                ^ punctuation.terminator.statement.sql
+--                                       ^ meta.username.sql
 
 COMMIT AND NO CHAIN;
 -- <- keyword.other.luw.sql
@@ -1881,6 +2332,9 @@ COMMIT AND NO CHAIN;
 -- ###########################################################################
 
 SELECT ARRAY_AGG(x ORDER BY y DESC NULLS LAST), EXTRACT(TIMEZONE_HOUR FROM ts), CAST(a AS INTERVAL YEAR TO MONTH) FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                      ^ - meta.statement
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^^^ support.function.sql

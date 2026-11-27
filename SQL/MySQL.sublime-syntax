@@ -866,6 +866,9 @@ contexts:
     - include: else-pop
 
   set-other-value:
+    # SET variable = { expr | DEFAULT }
+    - match: \b(?i:default)\b
+      scope: constant.language.default.sql
     - include: expressions
     - include: pop-on-top-level-reserved-word
 
