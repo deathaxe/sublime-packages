@@ -1054,6 +1054,13 @@ contexts:
 ###[ OTHER STATEMENTS ]########################################################
 
   other-statements:
+    # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
+    - match: \b(?i:if)\b(?=\s*\((?![^;]*\b(?i:then)\b))
+      scope: support.function.sql
+      push: function-call-arguments
+    - match: \b(?i:repeat)\b(?=\s*\()
+      scope: support.function.sql
+      push: function-call-arguments
     - match: \b{{conditional_keywords}}\b
       scope: keyword.control.conditional.sql
     - match: \b{{loop_keywords}}\b

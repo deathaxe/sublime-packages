@@ -2702,12 +2702,40 @@ CROSS APPLY e.emp_xml.nodes('EmployeeDetails/StoreDetail/Store') as X(Y)
 SELECT * FROM t WITH (NOLOCK) JOIN u ON t.id = u.id FOR XML AUTO
 -- <- meta.statement.select.sql - meta.statement.select meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^ keyword.other.dml.sql
+--                   ^ punctuation.section.group.begin.sql
+--                    ^^^^^^ constant.language.with.tsql
+--                          ^ punctuation.section.group.end.sql
+--                            ^^^^ keyword.other.dml.sql
+--                                 ^ meta.table-name.sql
+--                                   ^^ keyword.control.conditional.sql
+--                                      ^ meta.column-name.sql
+--                                       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                        ^^ meta.column-name.sql
+--                                           ^ keyword.operator.comparison.sql
+--                                             ^ meta.column-name.sql
+--                                              ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                               ^^ meta.column-name.sql
+--                                                  ^^^^ keyword.other.tsql
+--                                                      ^^^ keyword.other.tsql
+--                                                          ^^^^ keyword.other.tsql
 GO
 -- <- - meta.statement.select
 
 SELECT @x = 1
 -- <- meta.statement.select.sql - meta.statement.select meta.statement.select
 --^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--      ^ variable.other.readwrite.sql
+--        ^ keyword.operator.comparison.sql
+--          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 SET @y = 2
 -- <- - meta.statement.select
 --^^^^^^^^ - meta.statement.select
@@ -2717,4 +2745,75 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 --^^^^^^^^^ - meta.statement.select
 --         ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
 --                        ^^^^^^^^^^^ - meta.statement.select
+--         ^^^^^^ keyword.other.dml.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                  ^^^^ keyword.other.dml.sql
+--                       ^ meta.table-name.sql
+
+-- ###########################################################################
+-- Nested SELECT statements
+-- ###########################################################################
+
+SELECT * FROM t CROSS APPLY (SELECT TOP 1 * FROM u WHERE u.id = t.id) AS a
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select - meta.statement.select meta.statement.select meta.statement.select
+--                                                                  ^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^^ keyword.other.dml.sql
+--                    ^^^^^ keyword.other.dml.sql
+--                          ^ punctuation.section.group.begin.sql
+--                           ^^^^^^ keyword.other.dml.sql
+--                                  ^^^ keyword.other.dml.tsql
+--                                      ^ meta.number.integer.decimal.tsql constant.numeric.value.tsql
+--                                        ^ constant.other.wildcard.asterisk.sql
+--                                          ^^^^ keyword.other.dml.sql
+--                                               ^ meta.table-name.sql
+--                                                 ^^^^^ keyword.other.dml.sql
+--                                                       ^ meta.column-name.sql
+--                                                        ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                         ^^ meta.column-name.sql
+--                                                            ^ keyword.operator.comparison.sql
+--                                                              ^ meta.column-name.sql
+--                                                               ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                ^^ meta.column-name.sql
+--                                                                  ^ punctuation.section.group.end.sql
+--                                                                    ^^ keyword.operator.assignment.alias.sql
+--                                                                       ^ meta.alias.table.sql
+GO
+-- <- - meta.statement.select
+
+SELECT * FROM t WITH (NOLOCK) WHERE a IN (SELECT a FROM u WITH (NOLOCK))
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select - meta.statement.select meta.statement.select meta.statement.select
+--                                                                     ^ meta.statement.select.sql - meta.statement.select meta.statement.select
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^ keyword.other.dml.sql
+--                   ^ punctuation.section.group.begin.sql
+--                    ^^^^^^ constant.language.with.tsql
+--                          ^ punctuation.section.group.end.sql
+--                            ^^^^^ keyword.other.dml.sql
+--                                  ^ meta.column-name.sql
+--                                    ^^ keyword.operator.logical.sql
+--                                       ^ punctuation.section.group.begin.sql
+--                                        ^^^^^^ keyword.other.dml.sql
+--                                               ^ meta.column-name.sql
+--                                                 ^^^^ keyword.other.dml.sql
+--                                                      ^ meta.table-name.sql
+--                                                        ^^^^ keyword.other.dml.sql
+--                                                             ^ punctuation.section.group.begin.sql
+--                                                              ^^^^^^ constant.language.with.tsql
+--                                                                    ^ punctuation.section.group.end.sql
+--                                                                     ^ punctuation.section.group.end.sql
+GO
+-- <- - meta.statement.select
 

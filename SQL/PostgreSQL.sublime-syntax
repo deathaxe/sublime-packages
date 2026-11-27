@@ -41,9 +41,7 @@ contexts:
       scope: keyword.control.conditional.if.psql
     - match: \b(?i:for)\b(?!\s+(?i:update|share|no\s+key|key\s+share|each|values)\b)
       scope: keyword.control.loop.psql
-      push:
-        - variable-name
-        - single-identifier
+      push: expect-variable-name
     - match: \b(?i:loop)\b
       scope: keyword.control.loop.psql
     # TODO: prioritize variables over columns when not in a select statement etc.
@@ -592,7 +590,7 @@ contexts:
 
   join-expressions:
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
-    - match: \b(?i:cross|inner|natural|full|left|right|outer)\b
+    - match: \b(?i:cross|inner|natural|full|left|right|outer)\b(?!\s*\()
       scope: keyword.other.dml.psql
     - match: \b(?i:join)\b
       scope: keyword.other.dml.psql
@@ -619,6 +617,10 @@ contexts:
 
   expressions:
     - meta_prepend: true
+    # FROM t, LATERAL (subquery) [AS] alias
+    - match: \b(?i:lateral)\b
+      scope: keyword.other.dml.psql
+      push: table-name-or-subquery
     - match: \b(?i:excluded)(?=\s*\.)
       scope: variable.language.psql
     - match: \b(?i:with)\b(?=\s*\()

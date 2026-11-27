@@ -997,6 +997,10 @@ contexts:
       pop: 1
     - match: ','
       scope: punctuation.separator.arguments.sql
+    # scalar subquery as function argument, e.g. ARRAY(SELECT ...)
+    - match: \b(?i:select)\b
+      scope: keyword.other.dml.sql
+      push: select-statement
     - include: distinct
     - include: expressions-or-column-names
 
@@ -2040,6 +2044,9 @@ contexts:
 
   logical-operators:
     - match: \b(?i:is\s+(?:not\s+)?distinct\s+from)\b
+      scope: keyword.operator.logical.sql
+    # quantified comparison: a = ANY (subquery)
+    - match: \b(?i:any|some|all)\b(?=\s*\()
       scope: keyword.operator.logical.sql
     - match: \b(?i:and|or|having|exists|between|in|not|is)\b
       scope: keyword.operator.logical.sql

@@ -2089,6 +2089,10 @@ FOR r IN SELECT * FROM t LOOP
 --^^^^^^^ - meta.statement.select
 --       ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
 --                       ^^^^ - meta.statement.select
+--       ^^^^^^ keyword.other.dml.sql
+--              ^ constant.other.wildcard.asterisk.sql
+--                ^^^^ keyword.other.dml.sql
+--                     ^ meta.table-name.sql
 END LOOP;
 -- <- - meta.statement.select
 --^^^^^^ - meta.statement.select
@@ -2098,10 +2102,111 @@ SELECT DISTINCT ON (a) a FROM t LIMIT 1 FOR SHARE;
 -- <- meta.statement.select.sql - meta.statement.select meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
 --                                               ^ - meta.statement
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^^^^^^^^^ keyword.other.dml.sql
+--              ^^ keyword.other.dml.sql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^ meta.column-name.sql
+--                   ^ punctuation.section.group.end.sql
+--                     ^ meta.column-name.sql
+--                       ^^^^ keyword.other.dml.sql
+--                            ^ meta.table-name.sql
+--                              ^^^^^ keyword.other.dml.sql
+--                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^^^^ keyword.other.dml.sql
+--                                          ^^^^^ keyword.other.dml.sql
+--                                               ^ punctuation.terminator.statement.sql
 
 DO $$ BEGIN PERFORM 1; END $$; SELECT left(a, 1) FROM t;
 -- <- - meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement.select
 --                             ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
 --                                                     ^ - meta.statement
+--                             ^^^^^^ keyword.other.dml.sql
+--                                    ^^^^ support.function.sql
+--                                        ^ punctuation.section.arguments.begin.sql
+--                                         ^ meta.column-name.sql
+--                                          ^ punctuation.separator.arguments.sql
+--                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                             ^ punctuation.section.arguments.end.sql
+--                                               ^^^^ keyword.other.dml.sql
+--                                                    ^ meta.table-name.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- ###########################################################################
+-- Nested SELECT statements
+-- ###########################################################################
+
+SELECT * FROM t, LATERAL (SELECT * FROM u WHERE u.id = t.id) AS l;
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select - meta.statement.select meta.statement.select meta.statement.select
+--                                                         ^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                                               ^ - meta.statement
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--             ^ punctuation.separator.sequence.sql
+--               ^^^^^^^ keyword.other.dml.psql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^^^^^^ keyword.other.dml.sql
+--                               ^ constant.other.wildcard.asterisk.sql
+--                                 ^^^^ keyword.other.dml.sql
+--                                      ^ meta.table-name.sql
+--                                        ^^^^^ keyword.other.dml.sql
+--                                              ^ meta.column-name.sql
+--                                               ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                ^^ meta.column-name.sql
+--                                                   ^ keyword.operator.comparison.sql
+--                                                     ^ meta.column-name.sql
+--                                                      ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                       ^^ meta.column-name.sql
+--                                                         ^ punctuation.section.group.end.sql
+--                                                           ^^ keyword.operator.assignment.alias.sql
+--                                                              ^ meta.alias.table.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+SELECT ARRAY(SELECT a FROM t);
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--           ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select - meta.statement.select meta.statement.select meta.statement.select
+--                          ^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                           ^ - meta.statement
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^^^^^ keyword.declaration.psql
+--          ^ punctuation.section.group.begin.sql
+--           ^^^^^^ keyword.other.dml.sql
+--                  ^ meta.column-name.sql
+--                    ^^^^ keyword.other.dml.sql
+--                         ^ meta.table-name.sql
+--                          ^ punctuation.section.group.end.sql
+--                           ^ punctuation.terminator.statement.sql
+
+SELECT a FROM t WHERE a::text = (SELECT $$x$$);
+-- <- meta.statement.select.sql - meta.statement.select meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                               ^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select - meta.statement.select meta.statement.select meta.statement.select
+--                                           ^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                                            ^ - meta.statement
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^ meta.column-name.sql
+--                     ^^ keyword.operator.cast.psql
+--                       ^^^^ storage.type.sql
+--                            ^ keyword.operator.comparison.sql
+--                              ^ punctuation.section.group.begin.sql
+--                               ^^^^^^ keyword.other.dml.sql
+--                                      ^^ meta.string.psql string.quoted.dollar.psql punctuation.definition.string.begin.psql
+--                                        ^ meta.string.psql string.quoted.dollar.psql
+--                                         ^^ meta.string.psql string.quoted.dollar.psql punctuation.definition.string.end.psql
+--                                           ^ punctuation.section.group.end.sql
+--                                            ^ punctuation.terminator.statement.sql
 
