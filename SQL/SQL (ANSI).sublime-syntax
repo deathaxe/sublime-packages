@@ -16,6 +16,16 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
+###[ OPERATORS ]###############################################################
+
+  maybe-operator:
+    # <array element reference> ::= <array value expression> [ <numeric value expression> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-element-reference
+    - meta_prepend: true
+    - match: \[
+      scope: punctuation.section.brackets.begin.sql
+      set: inside-collection-constructor-brackets
+
 ###[ LITERALS ]################################################################
 
   strings:

@@ -2971,3 +2971,69 @@ CREATE SEQUENCE s AS INT START WITH 1 INCREMENT BY 1;
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
+-- ###########################################################################
+-- Inherited ANSI SQL features
+-- ###########################################################################
+
+SELECT TRIM(' x '), SUBSTRING(a, 1, 2), a AS [unknown], [array] FROM t WITH (NOLOCK) WHERE a BETWEEN 1 AND 2
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^^^^ support.function.sql
+--         ^ punctuation.section.arguments.begin.sql
+--          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--            ^ meta.string.sql string.quoted.single.sql
+--              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--               ^ punctuation.section.arguments.end.sql
+--                ^ punctuation.separator.sequence.sql
+--                  ^^^^^^^^^ support.function.sql
+--                           ^ punctuation.section.arguments.begin.sql
+--                            ^ meta.column-name.sql
+--                             ^ punctuation.separator.arguments.sql
+--                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                ^ punctuation.separator.arguments.sql
+--                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                   ^ punctuation.section.arguments.end.sql
+--                                    ^ punctuation.separator.sequence.sql
+--                                      ^ meta.column-name.sql
+--                                        ^^ keyword.operator.assignment.alias.sql
+--                                           ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
+--                                            ^^^^^^^ meta.alias.column.sql
+--                                                   ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--                                                       ^^^^^ meta.column-name.sql
+--                                                            ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                                                              ^^^^ keyword.other.dml.sql
+--                                                                   ^ meta.table-name.sql
+--                                                                     ^^^^ keyword.other.dml.sql
+--                                                                          ^ punctuation.section.group.begin.sql
+--                                                                           ^^^^^^ constant.language.with.tsql
+--                                                                                 ^ punctuation.section.group.end.sql
+--                                                                                   ^^^^^ keyword.other.dml.sql
+--                                                                                         ^ meta.column-name.sql
+--                                                                                           ^^^^^^^ keyword.operator.logical.sql
+--                                                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                     ^^^ keyword.operator.logical.sql
+--                                                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+FETCH NEXT FROM c INTO @a
+-- <- keyword.other.sql
+--^^^ keyword.other.sql
+--    ^^^^ keyword.other.sql
+--         ^^^^ keyword.other.sql
+--              ^ meta.cursor-name.sql
+--                ^^^^ keyword.other.tsql
+--                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--                      ^ variable.other.readwrite.sql
+
+SELECT * FROM t TABLESAMPLE (10 PERCENT)
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^^^^^^^ keyword.other.sql
+--                          ^ punctuation.section.group.begin.sql
+--                           ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^^^^^^^ constant.language.sql
+--                                     ^ punctuation.section.group.end.sql

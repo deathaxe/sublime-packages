@@ -2477,3 +2477,91 @@ CREATE SCHEMA s AUTHORIZATION bob;
 --              ^^^^^^^^^^^^^ storage.modifier.psql
 --                               ^ punctuation.terminator.statement.sql
 
+-- ###########################################################################
+-- Inherited ANSI SQL features
+-- ###########################################################################
+
+SELECT substring(a from 1 for 2), extract(epoch from now()), interval '1 day', interval '1' day, ARRAY[1,2], x[1], a::interval day to second FROM t;
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^^^^^^^^^ support.function.sql
+--              ^ punctuation.section.arguments.begin.sql
+--               ^ meta.column-name.sql
+--                 ^^^^ keyword.other.sql
+--                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                        ^^^ keyword.other.sql
+--                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^ punctuation.section.arguments.end.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^^^^^^^ support.function.sql
+--                                       ^ punctuation.section.arguments.begin.sql
+--                                        ^^^^^ keyword.other.unit.sql
+--                                              ^^^^ keyword.other.sql
+--                                                   ^^^ support.function.sql
+--                                                      ^ punctuation.section.arguments.begin.sql
+--                                                       ^ punctuation.section.arguments.end.sql
+--                                                        ^ punctuation.section.arguments.end.sql
+--                                                         ^ punctuation.separator.sequence.sql
+--                                                           ^^^^^^^^ storage.type.sql
+--                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                     ^ meta.string.sql string.quoted.single.sql
+--                                                                       ^^^ meta.string.sql string.quoted.single.sql
+--                                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                           ^ punctuation.separator.sequence.sql
+--                                                                             ^^^^^^^^ storage.type.sql
+--                                                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                       ^ meta.string.sql string.quoted.single.sql
+--                                                                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                          ^^^ keyword.other.unit.sql
+--                                                                                             ^ punctuation.separator.sequence.sql
+--                                                                                               ^^^^^ keyword.declaration.psql
+--                                                                                                    ^ punctuation.section.brackets.begin.psql
+--                                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                      ^ punctuation.separator.sequence.sql
+--                                                                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                        ^ punctuation.section.brackets.end.psql
+--                                                                                                         ^ punctuation.separator.sequence.sql
+--                                                                                                           ^ meta.column-name.sql
+--                                                                                                            ^ punctuation.section.brackets.begin.psql
+--                                                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                              ^ punctuation.section.brackets.end.psql
+--                                                                                                               ^ punctuation.separator.sequence.sql
+--                                                                                                                 ^ meta.column-name.sql
+--                                                                                                                  ^^ keyword.operator.cast.psql
+--                                                                                                                    ^^^^^^^^ storage.type.sql
+--                                                                                                                             ^^^ storage.modifier.sql
+--                                                                                                                                 ^^ storage.modifier.sql
+--                                                                                                                                    ^^^^^^ storage.modifier.sql
+--                                                                                                                                           ^^^^ keyword.other.dml.sql
+--                                                                                                                                                ^ meta.table-name.sql
+--                                                                                                                                                 ^ punctuation.terminator.statement.sql
+
+SELECT trim(both ' ' from a), a IS UNKNOWN, array_agg(x ORDER BY y) FROM t NATURAL JOIN u;
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^^^^ support.function.sql
+--         ^ punctuation.section.arguments.begin.sql
+--          ^^^^ keyword.other.sql
+--               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                   ^^^^ keyword.other.sql
+--                        ^ meta.column-name.sql
+--                         ^ punctuation.section.arguments.end.sql
+--                          ^ punctuation.separator.sequence.sql
+--                            ^ meta.column-name.sql
+--                              ^^ keyword.operator.logical.sql
+--                                 ^^^^^^^ constant.language.boolean.unknown.sql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^^^^^^^^^ support.function.sql
+--                                                   ^ punctuation.section.arguments.begin.sql
+--                                                    ^ meta.column-name.sql
+--                                                      ^^^^^ keyword.other.dml.sql
+--                                                            ^^ keyword.other.dml.sql
+--                                                               ^ meta.column-name.sql
+--                                                                ^ punctuation.section.arguments.end.sql
+--                                                                  ^^^^ keyword.other.dml.sql
+--                                                                       ^ meta.table-name.sql
+--                                                                         ^^^^^^^ keyword.other.dml.psql
+--                                                                                 ^^^^ keyword.other.dml.psql
+--                                                                                      ^ meta.table-name.sql
+--                                                                                       ^ punctuation.terminator.statement.sql

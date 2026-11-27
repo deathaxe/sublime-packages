@@ -577,6 +577,10 @@ contexts:
         - alter-table-add-index-args
         - expect-index-name
         - maybe-condition
+    # ADD [CONSTRAINT [symbol]] UNIQUE [INDEX | KEY] [index_name] (key_part, ...)
+    - match: \b(?i:unique)\b(?=\s*\()
+      scope: keyword.other.ddl.sql
+      set: alter-table-add-index-args
 
   alter-table-add-index-args:
     - include: column-name-lists
@@ -722,6 +726,10 @@ contexts:
 
   dml-statements:
     - meta_append: true
+    # GROUP BY ... WITH ROLLUP
+    # https://dev.mysql.com/doc/refman/8.4/en/group-by-modifiers.html
+    - match: \b(?i:with\s+rollup)\b
+      scope: keyword.other.dml.sql
     - include: index-hint-lists
     - match: \b(?i:insert(?:\s+ignore)?(?:\s+into)?)\b
       scope: keyword.other.dml.sql

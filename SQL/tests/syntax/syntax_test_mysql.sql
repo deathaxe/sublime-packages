@@ -6253,3 +6253,55 @@ CREATE TRIGGER tr BEFORE INSERT ON t FOR EACH ROW SET NEW.a = 1;
 --                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
+-- ###########################################################################
+-- Inherited ANSI SQL features
+-- ###########################################################################
+
+SELECT * FROM t WHERE MATCH (a, b) AGAINST ('x' IN BOOLEAN MODE);
+-- <- keyword.other.dml.sql
+-- ^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^^^^^ support.function.sql
+--                          ^ punctuation.section.arguments.begin.sql
+--                           ^ meta.column-name.sql
+--                            ^ punctuation.separator.arguments.sql
+--                              ^ meta.column-name.sql
+--                               ^ punctuation.section.arguments.end.sql
+--                                 ^^^^^^^ support.function.sql
+--                                         ^ punctuation.section.arguments.begin.sql
+--                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                           ^ meta.string.sql string.quoted.single.sql
+--                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                              ^^ keyword.operator.logical.sql
+--                                                 ^^^^^^^ storage.type.sql
+--                                                         ^^^^ meta.column-name.sql
+--                                                             ^ punctuation.section.arguments.end.sql
+--                                                              ^ punctuation.terminator.statement.sql
+
+ALTER TABLE t ADD UNIQUE (a);
+-- <- keyword.other.ddl.sql
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.ddl.sql
+--                ^^^^^^ keyword.other.ddl.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^ meta.column-name.sql
+--                         ^ punctuation.section.group.end.sql
+--                          ^ punctuation.terminator.statement.sql
+
+SELECT a FROM t GROUP BY a WITH ROLLUP;
+-- <- keyword.other.dml.sql
+-- ^^^ keyword.other.dml.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^^ keyword.other.dml.sql
+--                       ^ meta.column-name.sql
+--                         ^^^^ keyword.other.dml.sql
+--                              ^^^^^^ keyword.other.dml.sql
+--                                    ^ punctuation.terminator.statement.sql

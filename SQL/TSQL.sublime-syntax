@@ -101,6 +101,9 @@ contexts:
     - meta_prepend: true
     - include: target-options
 
+  # T-SQL implements MERGE itself (table hints, OUTPUT clause, ...)
+  merge-statements: []
+
   routine-body:
     # CREATE PROCEDURE/FUNCTION/TRIGGER must be the only statement in a batch,
     # so the body extends to the batch separator.
@@ -790,6 +793,8 @@ contexts:
 
   maybe-table-alias:
     - meta_prepend: true
+    - match: (?=\b(?i:tablesample)\b)
+      set: maybe-table-sample
     - include: table-timespecs
     - include: with-table-options
     - match: (?=\b(?i:unpivot|pivot)\b)
@@ -953,18 +958,6 @@ contexts:
       scope: keyword.other.tsql
 
 ###[ IDENTIFIERS ]#############################################################
-
-  expect-cursor-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [cursor-name, single-identifier]
-
-  cursor-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.cursor-name.sql
-    - include: immediately-pop
 
   expect-filegroup-name:
     # prevent prototypes from inheriting syntaxes
