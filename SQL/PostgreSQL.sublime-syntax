@@ -109,6 +109,7 @@ contexts:
       scope: keyword.other.psql
       push:
         - explain-meta
+        - prefixed-statement
         - maintenance-options
     # https://www.postgresql.org/docs/current/sql-vacuum.html
     - match: \b(?i:vacuum|analy[sz]e|cluster|reindex)\b
@@ -394,9 +395,9 @@ contexts:
         - comment-target
 
   comment-meta:
-    - meta_include_prototype: false
     - meta_scope: meta.statement.comment.sql
-    - include: immediately-pop
+    - include: statement-end
+    - include: sql
 
   comment-target:
     # https://www.postgresql.org/docs/current/sql-comment.html
@@ -750,8 +751,11 @@ contexts:
     - match: \b(?i:on\s+constraint)\b
       scope: keyword.other.dml.psql
       push: expect-constraint-name
-    - match: \b(?i:do\s+(?:nothing|update))\b
+    - match: \b(?i:do\s+nothing)\b
       scope: keyword.other.dml.psql
+    - match: \b(?i:do\s+update)\b
+      scope: keyword.other.dml.psql
+      push: maybe-set-clause-list
     # DELETE FROM t USING u
     # https://www.postgresql.org/docs/current/sql-delete.html
     - match: \b(?i:using)\b(?!\s*\()
@@ -765,6 +769,12 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-select.html
     - match: \b(?i:with\s+ordinality)\b
       scope: keyword.other.dml.psql
+
+  maybe-set-clause-list:
+    - match: \b(?i:set)\b
+      scope: keyword.other.dml.sql
+      set: set-clause-list
+    - include: else-pop
 
   join-expressions:
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
@@ -856,6 +866,39 @@ contexts:
       scope: storage.modifier.psql
     - include: else-pop
 
+  plpgsql-assignment-target:
+    - match: \b(?i:new|old)\b(?=\s*\.)
+      scope: variable.language.transition.psql
+      set: plpgsql-assignment-member
+    - match: (?=\S)
+      set: expect-variable-name
+
+  plpgsql-assignment-member:
+    - match: \.
+      scope: punctuation.accessor.dot.sql
+      set: expect-column-name
+    - include: else-pop
+
+  plpgsql-assignment-operator:
+    - match: \[
+      scope: punctuation.section.brackets.begin.psql
+      push: plpgsql-assignment-subscript
+    - match: ':='
+      scope: keyword.operator.assignment.psql
+      pop: 1
+    - include: else-pop
+
+  plpgsql-assignment-subscript:
+    - match: \]
+      scope: punctuation.section.brackets.end.psql
+      pop: 1
+    - include: expressions-or-column-names
+
+  plpgsql-assignment:
+    - meta_scope: meta.statement.assignment.sql
+    - include: statement-end
+    - include: sql
+
   dollar-quoted-body:
     # CREATE FUNCTION ... AS $tag$ definition $tag$
     # DO [ LANGUAGE lang_name ] $tag$ code $tag$
@@ -864,6 +907,13 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-structure.html
     - match: \b(?i:begin)\b(?!\s+(?i:work|transaction|isolation)\b)
       scope: keyword.control.flow.begin.sql
+    # target := expression
+    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
+    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
+      push:
+        - plpgsql-assignment
+        - plpgsql-assignment-operator
+        - plpgsql-assignment-target
     # https://www.postgresql.org/docs/current/plpgsql-trigger.html
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.psql

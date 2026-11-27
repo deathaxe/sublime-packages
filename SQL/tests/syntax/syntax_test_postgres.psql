@@ -350,13 +350,13 @@ SELECT '\xDEADBEEF'::bytea;
 --     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^ punctuation.terminator.statement.sql
 SET bytea_output = 'escape';
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                         ^ - meta.statement
 -- <- meta.statement.set.sql
---^^ meta.statement.set.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
---  ^^^^^^^^^^^^ meta.column-name.sql
---               ^ keyword.operator.comparison.sql
+--  ^^^^^^^^^^^^ variable.other.sql
+--               ^ keyword.operator.assignment.sql
 --                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                  ^^^^^^ meta.string.sql string.quoted.single.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -915,9 +915,9 @@ SELECT columns FROM table WHERE
 -- ----------------------------------------------------------------------------
 
     COMMENT ON ACCESS METHOD object_name IS NULL;
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
+--                                              ^ - meta.statement
 --^^ meta.statement.select.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
---                                          ^^^^^ - meta.statement
 -- <- meta.statement.select.sql
 --  ^^^^^^^ keyword.other.ddl.psql
 --          ^^ keyword.other.ddl.psql
@@ -928,8 +928,8 @@ SELECT columns FROM table WHERE
 --                                              ^ punctuation.terminator.statement.sql
 
     COMMENT ON AGGREGATE aggregate_name ( aggregate_signature ) IS 'comment';
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
---                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
+--                                                                          ^ - meta.statement
 --  ^^^^^^^ keyword.other.ddl.psql
 --          ^^ keyword.other.ddl.psql
 --             ^^^^^^^^^ keyword.other.ddl.psql
@@ -2083,11 +2083,12 @@ BEGIN
 --                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                    ^ punctuation.section.arguments.end.sql
         output[I] := compute_result(vals[I], something, something_else);
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.assignment.sql
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- meta.block.psql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
---      ^^^^^^ meta.column-name.sql
+--      ^^^^^^ variable.other.sql
 --            ^ punctuation.section.brackets.begin.psql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.brackets.end.psql
@@ -3822,10 +3823,8 @@ SELECT * FROM t FOR NO KEY UPDATE SKIP LOCKED;
 --                                           ^ punctuation.terminator.statement.sql
 
 INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b RETURNING id;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 -- <- meta.statement.insert.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
---                                                     ^^^^ meta.statement.insert.sql meta.statement.set.sql
---                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --                                                                                    ^ - meta.statement
 --                           ^^^^^^^^^^^ keyword.other.dml.psql
 --                                           ^^^^^^^^^ keyword.other.dml.psql
@@ -3847,7 +3846,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b RETURN
 --                                         ^ punctuation.section.group.end.sql
 --                                                     ^^^ keyword.other.dml.sql
 --                                                         ^ meta.column-name.sql
---                                                           ^ keyword.operator.comparison.sql
+--                                                           ^ keyword.operator.assignment.sql
 --                                                                     ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                      ^ meta.column-name.sql
 --                                                                                  ^^ meta.column-name.sql
@@ -3895,9 +3894,9 @@ DELETE FROM t USING u WHERE t.id = u.id RETURNING *;
 --                                                 ^ punctuation.terminator.statement.sql
 
 EXPLAIN (ANALYZE, FORMAT json) SELECT 1;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
+--                             ^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
 -- <- meta.statement.explain.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
---                             ^^^^^^^^ meta.statement.select.sql
 --                                     ^ - meta.statement
 -- <- keyword.other.psql
 --      ^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql

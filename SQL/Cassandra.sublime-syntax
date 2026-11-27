@@ -133,9 +133,17 @@ contexts:
         - expect-database-name
     - match: \b(?i:source)\b
       scope: keyword.other.cql
+      push: source-statement
 
   copy-statement:
     - meta_scope: meta.statement.copy.sql
+    - include: statement-end
+    - include: sql
+
+  source-statement:
+    # SOURCE 'file' (cqlsh)
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html
+    - meta_scope: meta.statement.source.sql
     - include: statement-end
     - include: sql
 

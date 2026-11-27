@@ -758,6 +758,9 @@ TRUNCATE table1;
 --             ^ punctuation.terminator.statement
 
 SOURCE './myscript.cql';
+-- <- meta.statement.source.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.source.sql
+--                     ^ - meta.statement
 -- ^^^ keyword.other
 --     ^^^^^^^^^^^^^^^^ string.quoted.single
 --                     ^ punctuation.terminator.statement
@@ -1144,12 +1147,11 @@ USING TTL 300
 -- ^^^^^^ keyword.other
 --        ^^^ meta.number.integer.decimal constant.numeric.value
 SET race_name = 'dummy'
--- <- meta.statement.update.sql meta.statement.set.sql
---^^ meta.statement.update.sql meta.statement.set.sql
---  ^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 -- <- keyword.other.dml
 --  ^^^^^^^^^ meta.column-name.sql
---            ^ keyword.operator.comparison.sql
+--            ^ keyword.operator.assignment.sql
 --              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --               ^^^^^ meta.string.sql string.quoted.single.sql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -1250,9 +1252,8 @@ update blah.table
 --^^^^ keyword.other.dml
 --     ^^^^^^^^^^ meta.table-name
 set x = 4
--- <- meta.statement.update.sql meta.statement.set.sql
---^^ meta.statement.update.sql meta.statement.set.sql
---  ^^^^^ meta.statement.update.sql
+-- <- meta.statement.update.sql
+--^^^^^^^ meta.statement.update.sql
 --^ keyword.other.dml
 --  ^ meta.column-name
 --    ^ keyword.operator

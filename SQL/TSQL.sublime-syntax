@@ -78,14 +78,32 @@ contexts:
   inside-declaration:
     - match: '{{simple_identifier}}(?=\s+(?i:cursor)\b)'
       scope: meta.cursor-name.sql
-      pop: 1
+      set: declare-cursor-type
     - match: (@){{simple_identifier}}
       scope: variable.other.readwrite.declaration.tsql
       captures:
         1: punctuation.definition.variable.tsql
       push: expect-type
+    # DECLARE @local_variable [AS] data_type [ = value ]
+    - match: =
+      scope: keyword.operator.assignment.sql
+      push: declare-variable-value
     - match: ','
       scope: punctuation.separator.sequence.tsql
+    - include: else-pop
+
+  declare-variable-value:
+    - match: (?=,)
+      pop: 1
+    - include: statement-end
+    - include: expressions-or-column-names
+
+  declare-cursor-type:
+    # DECLARE cursor_name CURSOR [ options ] FOR select_statement
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
+    - match: \b(?i:cursor)\b
+      scope: support.type.tsql
+      set: inside-cursor-declaration
     - include: else-pop
 
 ###[ DDL CREATE STATEMENTS ]###################################################
@@ -110,6 +128,29 @@ contexts:
 
   # T-SQL implements MERGE itself (table hints, OUTPUT clause, ...)
   merge-statements: []
+
+  bulk-insert-statement:
+    - meta_scope: meta.statement.bulk-insert.sql
+    - include: statement-end
+    - include: sql
+
+  backup-statement:
+    - meta_scope: meta.statement.backup.sql
+    - include: statement-end
+    - include: sql
+
+  raiserror-statement:
+    # RAISERROR ( msg, severity, state [, argument [, ...] ] ) [ WITH option [, ...] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
+    - meta_scope: meta.statement.raiserror.sql
+    - match: \b(?i:raiserror)\b(?=\s*\()
+      scope: support.function.sql
+      push: function-call-arguments
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push: raiserror-options
+    - include: statement-end
+    - include: sql
 
   tsql-merge-statement:
     # a MERGE statement must be terminated by a semicolon
@@ -208,8 +249,10 @@ contexts:
 
   dml-statements:
     - meta_append: true
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
     - match: \b(?i:bulk\s+insert)\b
       scope: keyword.other.tsql
+      push: bulk-insert-statement
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       push:
@@ -307,6 +350,8 @@ contexts:
     - include: onoff-constants
     - include: variables
     - include: augmented-assignment-operators
+    - match: =(?!=)
+      scope: keyword.operator.assignment.sql
     - include: operators
     - match: ','
       scope: punctuation.separator.sequence.tsql
@@ -379,10 +424,12 @@ contexts:
       scope: support.function.tsql
       push: print-statement
     - match: (?=\b(?i:raiserror)\b)
-      push: raiserror-args
+      push: raiserror-statement
     # other keywords
-    - match: \b(?i:backup(?:\s+database)?)\b # https://docs.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql?view=sql-server-ver15
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
+    - match: \b(?i:backup(?:\s+database)?)\b
       scope: keyword.other.tsql
+      push: backup-statement
     - match: \b(?i:to)\b
       scope: keyword.other.tsql
     - match: \b(?i:disk|tape|url)\b
@@ -431,17 +478,39 @@ contexts:
 
 ###[ CTE WITH STATEMENTS ]#####################################################
 
+  prefixed-statement:
+    - meta_prepend: true
+    - match: \b(?i:merge(?:\s+into)?)\b
+      scope: keyword.other.tsql
+      set:
+        - tsql-merge-statement
+        - maybe-table-alias
+        - expect-table-name
+    - match: \b(?i:insert)\b
+      scope: keyword.other.dml.sql
+      set:
+        - insert-statement
+        - expect-table-name
+
+  set-clause-target-variables:
+    - match: (?=@)
+      set: variables
+
   cte-with:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql
     - match: \b(?i:with)\b(?=\s*(?:\[\w+\]|\w+)\s*\()
       scope: keyword.other.dml.sql
       push:
+        - with-meta
+        - prefixed-statement
         - cte-as
         - maybe-column-name-list
         - expect-cte-table-name
     - match: \b(?i:with)\b #(?=\s*(?:\[\w+\]|\w+)\s*\bas\b)
       scope: keyword.other.dml.sql
       push:
+        - with-meta
+        - prefixed-statement
         - cte-as
         - expect-cte-table-name
 
@@ -571,9 +640,25 @@ contexts:
       pop: 1
     - include: sql
 
+  cursor-update-columns:
+    # FOR UPDATE [ OF column_name [ , ...n ] ]
+    - match: (?=\S)
+      set:
+        - cursor-update-more-columns
+        - expect-column-name
+
+  cursor-update-more-columns:
+    - match: ','
+      scope: punctuation.separator.sequence.tsql
+      push: expect-column-name
+    - include: else-pop
+
   after-cursor-select-statement:
     - meta_scope: meta.cursor-declaration.tsql
-    - match: \b(?i:read\s+only|update(?:\s+of)?)\b
+    - match: \b(?i:update\s+of)\b
+      scope: storage.modifier.tsql
+      set: cursor-update-columns
+    - match: \b(?i:read\s+only|update)\b
       scope: storage.modifier.tsql
       pop: 1
     - include: else-pop

@@ -241,9 +241,8 @@ SELECT columns FROM table WHERE
 --                                                ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
 DECLARE @Example INT = 5
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 -- <- meta.statement.declare.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
---                   ^^^ - meta.statement
 -- ^^^^ keyword.declaration.variable
 --      ^^^^^^^^ variable.other.readwrite
 --               ^^^ storage.type
@@ -283,9 +282,8 @@ SELECT TOP(1) @Example = y FROM [dbo].[TableName]
 --                              ^^^^^^^^^^^^^^^^^ meta.table-name
 
 SET @Path = 'X:\nowayout\'
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^ meta.statement.set.sql
---          ^^^^^^^^^^^^^^ - meta.statement
 --^ keyword.other.dml
 --  ^^^^^ variable.other.readwrite
 --        ^ keyword.operator
@@ -295,9 +293,8 @@ SET @Path = 'X:\nowayout\'
 --                        ^ - string
 
 SET @Blah = 'He said, ''hello world''.'
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^ meta.statement.set.sql
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single
 --                                     ^ - string
 --                    ^^ constant.character.escape
@@ -306,12 +303,12 @@ SET @Blah = 'He said, ''hello world''.'
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^ variable.other.readwrite.sql
---        ^ keyword.operator.comparison.sql
+--        ^ keyword.operator.assignment.sql
 
 SET @Blah = CASE WHEN @x = 2 THEN 'Y' CASE WHEN @z = @x THEN 'N' ELSE NULL END
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql meta.statement.conditional.case.sql
 -- <- meta.statement.set.sql
 --^^^^^^^^^^ meta.statement.set.sql
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.case.sql
 --          ^^^^ keyword.control.conditional.case
 --               ^^^^ keyword.control.conditional.when
 --                    ^^ variable.other.readwrite
@@ -329,16 +326,16 @@ SET @Blah = CASE WHEN @x = 2 THEN 'Y' CASE WHEN @z = @x THEN 'N' ELSE NULL END
 --                                                               ^^^^ keyword.control.conditional.else
 --                                                                    ^^^^ constant.language.null
 --                                                                         ^^^ keyword.control.conditional.end
---                                                                             ^ - meta
+--                                                                             ^ - meta.statement.conditional
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^ variable.other.readwrite.sql
---        ^ keyword.operator.comparison.sql
+--        ^ keyword.operator.assignment.sql
 SET @Blah = CASE @x WHEN 2 THEN 'Y' WHEN @z THEN 'N' ELSE NULL END
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql meta.statement.conditional.case.sql
 -- <- meta.statement.set.sql
 --^^^^^^^^^^ meta.statement.set.sql
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.case.sql
 --          ^^^^ keyword.control.conditional.case
 --               ^^ variable.other.readwrite
 --                  ^^^^ keyword.control.conditional.when
@@ -352,12 +349,12 @@ SET @Blah = CASE @x WHEN 2 THEN 'Y' WHEN @z THEN 'N' ELSE NULL END
 --                                                   ^^^^ keyword.control.conditional.else
 --                                                        ^^^^ constant.language.null
 --                                                             ^^^ keyword.control.conditional.end
---                                                                ^ - meta
+--                                                                ^ - meta.statement.conditional
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^ variable.other.readwrite.sql
---        ^ keyword.operator.comparison.sql
+--        ^ keyword.operator.assignment.sql
 
 
 
@@ -401,14 +398,13 @@ DECLARE @fileDate VARCHAR(20) -- used for file name
 --                          ^ storage.type.sql punctuation.section.group.end.tsql
 
 SET @path = 'C:\Backup\'
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^ meta.statement.set.sql
---          ^^^^^^^^^^^^ - meta.statement
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^ variable.other.readwrite.sql
---        ^ keyword.operator.comparison.sql
+--        ^ keyword.operator.assignment.sql
 --          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --           ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -434,9 +430,8 @@ SELECT @fileDate = CONVERT(VARCHAR(20),GETDATE(),112)
 --      ^^^^^^^^ variable.other.readwrite.sql
 
 DECLARE db_cursor CURSOR SCROLL DYNAMIC FOR
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 -- <- meta.statement.declare.sql
---^^^^^^^^^^^^^^^ meta.statement.declare.sql
---                ^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- ^^^^ keyword.declaration.variable
 --      ^^^^^^^^^ meta.cursor-name
 --                ^^^^^^ support.type
@@ -444,12 +439,18 @@ DECLARE db_cursor CURSOR SCROLL DYNAMIC FOR
 --                              ^^^^^^^ storage.modifier
 --                                      ^^^ keyword.other
     SELECT name
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^ keyword.other.dml
 --         ^^^^ meta.column-name
     FROM MASTER.dbo.sysdatabases
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
     -- ^ keyword.other.dml
     --   ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
     WHERE name NOT IN ('master','model','msdb','tempdb')
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
     -- ^^ keyword.other.dml
     --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
     --                 ^^^^^^^^ string.quoted.single
@@ -469,6 +470,8 @@ DECLARE db_cursor CURSOR SCROLL DYNAMIC FOR
 --                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                     ^ punctuation.section.group.end.sql
     FOR UPDATE OF name
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- <- meta.statement.declare.sql
 --  ^^^ meta.cursor-declaration keyword.other
 --      ^^^^^^^^^ storage.modifier
 --                ^^^^ meta.column-name
@@ -503,12 +506,11 @@ WHILE @@FETCH_STATUS = 0
 BEGIN
 -- ^^ keyword.control.flow.begin
       SET @fileName = @path + @name + '_' + @fileDate + '.BAK'
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---                                    ^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --    ^^^ keyword.other.dml.sql
 --        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --         ^^^^^^^^ variable.other.readwrite.sql
---                  ^ keyword.operator.comparison.sql
+--                  ^ keyword.operator.assignment.sql
 --                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                     ^^^^ variable.other.readwrite.sql
 --                          ^ keyword.operator.arithmetic.sql
@@ -526,6 +528,9 @@ BEGIN
 --                                                       ^^^^ meta.string.sql string.quoted.single.sql
 --                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
       BACKUP DATABASE @name TO DISK = @fileName
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+-- <- meta.statement.set.sql
+--^^^^ meta.statement.set.sql
 --    ^^^^^^^^^^^^^^^ keyword.other
 --                    ^^^^^ variable.other.readwrite
 --                          ^^ keyword.other
@@ -535,6 +540,8 @@ BEGIN
 --                                     ^^^^^^^^ variable.other.readwrite.sql
 
       FETCH NEXT FROM db_cursor INTO @name
+-- <- meta.statement.backup.sql
+--^^^^ meta.statement.backup.sql
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
 --    ^^^^^ keyword.other.sql
 --          ^^^^ keyword.other.sql
@@ -561,9 +568,8 @@ GO
 -------
 
 DECLARE db_cursor CURSOR FAST_FORWARD READ_ONLY FOR
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 -- <- meta.statement.declare.sql
---^^^^^^^^^^^^^^^ meta.statement.declare.sql
---                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- ^^^^ keyword.declaration.variable
 --      ^^^^^^^^^ meta.cursor-name
 --                ^^^^^^ support.type
@@ -571,12 +577,18 @@ DECLARE db_cursor CURSOR FAST_FORWARD READ_ONLY FOR
 --                                    ^^^^^^^^^ storage.modifier
 --                                              ^^^ keyword.other
     SELECT name
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^ keyword.other.dml
 --         ^^^^ meta.column-name
     FROM MASTER.dbo.sysdatabases
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
     -- ^ keyword.other.dml
     --   ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
     WHERE name NOT IN ('master','model','msdb','tempdb')
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
     -- ^^ keyword.other.dml
     --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
     --                 ^^^^^^^^ string.quoted.single
@@ -655,6 +667,7 @@ BEGIN
 -- <- keyword.control.flow.begin.tsql
 --^^^ keyword.control.flow.begin.tsql
     RAISERROR ('File "%s" does not exist', 16, -1, @FromFile)
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql
 --  ^^^^^^^^^ support.function.sql
 --            ^ punctuation.section.arguments.begin.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -674,6 +687,9 @@ BEGIN
 --                                                  ^^^^^^^^ variable.other.readwrite.sql
 --                                                          ^ punctuation.section.arguments.end.sql
     RETURN -1
+-- <- meta.statement.raiserror.sql
+--^^ meta.statement.raiserror.sql
+--  ^^^^^^^^^ - meta.statement
     -- ^^^ keyword.control.flow.return
     --     ^ keyword.operator.arithmetic
     --      ^ meta.number.integer.decimal constant.numeric.value
@@ -682,14 +698,13 @@ END
 --^ keyword.control.flow.end.tsql
 
 SET @Message = 'Importing data from file...'
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^^^^ meta.statement.set.sql
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^^^^ variable.other.readwrite.sql
---           ^ keyword.operator.comparison.sql
+--           ^ keyword.operator.assignment.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --              ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                        ^^^^ meta.string.sql string.quoted.single.sql
@@ -697,6 +712,8 @@ SET @Message = 'Importing data from file...'
 --                                  ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 RAISERROR (@Message, 0, 1) WITH NOWAIT
+-- <- meta.statement.raiserror.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql
 -- ^^^^^^ meta.function-call support.function
 --                         ^^^^ keyword.other
 --                              ^^^^^^ keyword.other
@@ -1107,13 +1124,12 @@ UPDATE TableAlias
 -- ^^^ keyword.other.dml
 --     ^^^^^^^^^^ meta.table-name
 SET column1 = v.column1,
--- <- meta.statement.update.sql meta.statement.set.sql
---^^ meta.statement.update.sql meta.statement.set.sql
---  ^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 -- <- keyword.other.dml
 --^ keyword.other.dml
 --  ^^^^^^^ meta.column-name.sql
---          ^ keyword.operator.comparison.sql
+--          ^ keyword.operator.assignment.sql
 --            ^ meta.column-name.sql
 --             ^ meta.column-name.sql punctuation.accessor.dot.sql
 --              ^^^^^^^ meta.column-name.sql
@@ -1145,7 +1161,7 @@ SET column1 = v.column1,
 --        ^^ constant.numeric.base
 --          ^^^^^^^^ constant.numeric.value
 -- ^^^^ meta.column-name.sql
---      ^ keyword.operator.comparison.sql
+--      ^ keyword.operator.assignment.sql
 FROM RealTableName TableAlias WITH (UPDLOCK, SOMETHING)
 -- <- meta.statement.update.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
@@ -1442,13 +1458,12 @@ UPDATE foo
 --^^^^ keyword.other.dml.sql
 --     ^^^ meta.table-name.sql
 SET Value = Bar.Value
--- <- meta.statement.update.sql meta.statement.set.sql
---^^ meta.statement.update.sql meta.statement.set.sql
---  ^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^^^^^ meta.column-name.sql
---        ^ keyword.operator.comparison.sql
+--        ^ keyword.operator.assignment.sql
 --          ^^^ meta.column-name.sql
 --             ^ meta.column-name.sql punctuation.accessor.dot.sql
 --              ^^^^^ meta.column-name.sql
@@ -1783,8 +1798,8 @@ inner join B ON (SELECT TOP 1 C.ID FROM C WHERE C.B LIKE B.C + '%' ORDER BY LEN(
 --                                                                                       ^ punctuation.section.group.end.sql
 
 WITH Sales_CTE (SalesPersonID, TotalSales, SalesYear)
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
 -- ^ keyword.other.dml
 --   ^^^^^^^^^ meta.cte-table-name
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.table-columns
@@ -1796,17 +1811,17 @@ WITH Sales_CTE (SalesPersonID, TotalSales, SalesYear)
 --                                         ^^^^^^^^^ meta.column-name
 --                                                  ^ punctuation.section.group.end.sql
 AS
--- <- meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
 -- <- keyword.operator.assignment.cte
 -- Define the first CTE query.
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-dash
 (
--- <- meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
 -- <- meta.group punctuation.section.group.begin
     SELECT SalesPersonID, SUM(TotalDue) AS TotalSales, YEAR(OrderDate) AS SalesYear
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^ meta.statement.alter.sql meta.statement.select.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
+--^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^^ meta.group keyword.other.dml
 --         ^^^^^^^^^^^^^ meta.column-name.sql
 --                      ^ punctuation.separator.sequence.sql
@@ -1824,23 +1839,23 @@ AS
 --                                                                     ^^ keyword.operator.assignment.alias.sql
 --                                                                        ^^^^^^^^^ meta.alias.column.sql
     FROM Sales.SalesOrderHeader
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^ keyword.other.dml.sql
 --       ^^^^^ meta.table-name.sql
 --            ^ meta.table-name.sql punctuation.accessor.dot.sql
 --             ^^^^^^^^^^^^^^^^ meta.table-name.sql
     WHERE SalesPersonID IS NOT NULL
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^ keyword.other.dml.sql
 --        ^^^^^^^^^^^^^ meta.column-name.sql
 --                      ^^ keyword.operator.logical.sql
 --                         ^^^ keyword.operator.logical.sql
 --                             ^^^^ constant.language.null.sql
        GROUP BY SalesPersonID, YEAR(OrderDate)
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --     ^^^^^ keyword.other.dml.sql
 --           ^^ keyword.other.dml.sql
 --              ^^^^^^^^^^^^^ meta.column-name.sql
@@ -1851,16 +1866,16 @@ AS
 --                                           ^ punctuation.section.arguments.end.sql
 
 )
--- <- meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
 -- <- punctuation.section.group.end.sql
 ,   -- Use a comma to separate multiple CTE definitions.
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
 -- <- punctuation.separator.sequence.cte
 -- Define the second CTE query, which returns sales quota data by year for each sales person.
 Sales_Quota_CTE (BusinessEntityID, SalesQuota, SalesQuotaYear)
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
 -- ^^^^^^^^^^^^ meta.cte-table-name
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.table-columns - meta.group meta.group
 --               ^^^^^^^^^^^^^^^^ meta.column-name
@@ -1871,15 +1886,15 @@ Sales_Quota_CTE (BusinessEntityID, SalesQuota, SalesQuotaYear)
 --                                             ^^^^^^^^^^^^^^ meta.column-name.sql
 --                                                           ^ punctuation.section.group.end.sql
 AS
--- <- meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
 -- <- keyword.operator.assignment.cte
 (
--- <- meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
 -- <- meta.group punctuation.section.group.begin
        SELECT BusinessEntityID, SUM(SalesQuota)AS SalesQuota, YEAR(QuotaDate) AS SalesQuotaYear
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^ meta.statement.alter.sql meta.statement.select.sql
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
+--^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --     ^^^^^^ meta.group keyword.other.dml
 --            ^^^^^^^^^^^^^^^^ meta.column-name.sql
 --                            ^ punctuation.separator.sequence.sql
@@ -1897,15 +1912,15 @@ AS
 --                                                                            ^^ keyword.operator.assignment.alias.sql
 --                                                                               ^^^^^^^^^^^^^^ meta.alias.column.sql
        FROM Sales.SalesPersonQuotaHistory
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --     ^^^^ keyword.other.dml.sql
 --          ^^^^^ meta.table-name.sql
 --               ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name.sql
        GROUP BY BusinessEntityID, YEAR(QuotaDate)
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --     ^^^^^ keyword.other.dml.sql
 --           ^^ keyword.other.dml.sql
 --              ^^^^^^^^^^^^^^^^ meta.column-name.sql
@@ -1915,23 +1930,23 @@ AS
 --                                     ^^^^^^^^^ meta.column-name.sql
 --                                              ^ punctuation.section.arguments.end.sql
 )
--- <- meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql
 -- <- punctuation.section.group.end.sql
 
 -- Define the outer query by referencing columns from both CTEs.
 SELECT SalesPersonID
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 -- ^^^ keyword.other.dml
 --     ^^^^^^^^^^^^^ meta.column-name.sql
   , SalesYear
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --^ punctuation.separator.sequence.sql
 --  ^^^^^^^^^ meta.column-name.sql
   , FORMAT(TotalSales,'C','en-us') AS TotalSales
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --^ punctuation.separator.sequence.sql
 --  ^^^^^^ support.function.sql
 --        ^ punctuation.section.arguments.begin.sql
@@ -1948,13 +1963,13 @@ SELECT SalesPersonID
 --                                 ^^ keyword.operator.assignment.alias.sql
 --                                    ^^^^^^^^^^ meta.alias.column.sql
   , SalesQuotaYear
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --^ punctuation.separator.sequence.sql
 --  ^^^^^^^^^^^^^^ meta.column-name.sql
   , FORMAT (SalesQuota,'C','en-us') AS SalesQuota
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --^ punctuation.separator.sequence.sql
 --  ^^^^^^ support.function.sql
 --         ^ punctuation.section.arguments.begin.sql
@@ -1971,8 +1986,8 @@ SELECT SalesPersonID
 --                                  ^^ keyword.operator.assignment.alias.sql
 --                                     ^^^^^^^^^^ meta.alias.column.sql
   , FORMAT (TotalSales -SalesQuota, 'C','en-us') AS Amt_Above_or_Below_Quota
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --^ punctuation.separator.sequence.sql
 --  ^^^^^^ support.function.sql
 --         ^ punctuation.section.arguments.begin.sql
@@ -1991,14 +2006,14 @@ SELECT SalesPersonID
 --                                               ^^ keyword.operator.assignment.alias.sql
 --                                                  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.alias.column.sql
 FROM Sales_CTE
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^^^^^^^^^ meta.table-name.sql
 JOIN Sales_Quota_CTE ON Sales_Quota_CTE.BusinessEntityID = Sales_CTE.SalesPersonID
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^^^^^^^^^^^^^^^ meta.table-name.sql
@@ -2011,8 +2026,8 @@ JOIN Sales_Quota_CTE ON Sales_Quota_CTE.BusinessEntityID = Sales_CTE.SalesPerson
 --                                                                  ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                   ^^^^^^^^^^^^^ meta.column-name.sql
                     AND Sales_CTE.SalesYear = Sales_Quota_CTE.SalesQuotaYear
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --                  ^^^ keyword.operator.logical.sql
 --                      ^^^^^^^^^ meta.column-name.sql
 --                               ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -2022,8 +2037,8 @@ JOIN Sales_Quota_CTE ON Sales_Quota_CTE.BusinessEntityID = Sales_CTE.SalesPerson
 --                                                           ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                            ^^^^^^^^^^^^^^ meta.column-name.sql
 ORDER BY SalesPersonID, SalesYear;
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 --                               ^ meta.statement.alter.sql
 -- <- keyword.other.dml.sql
 --^^^ keyword.other.dml.sql
@@ -2034,8 +2049,8 @@ ORDER BY SalesPersonID, SalesYear;
 --                               ^ punctuation.terminator.statement.sql
 
 WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^^^^^^^^^^^^^ meta.cte-table-name.sql
@@ -2050,12 +2065,12 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --                                                            ^ punctuation.section.group.end.sql
 --                                                              ^^ keyword.operator.assignment.cte.tsql
 (
--- <- meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
 -- <- punctuation.section.group.begin.sql
     SELECT ManagerID, EmployeeID, Title, 0 AS EmployeeLevel
--- <- meta.statement.alter.sql
---^^ meta.statement.alter.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^ meta.statement.alter.sql meta.statement.with.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^^^^^^^ meta.column-name.sql
 --                  ^ punctuation.separator.sequence.sql
@@ -2067,27 +2082,27 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --                                         ^^ keyword.operator.assignment.alias.sql
 --                                            ^^^^^^^^^^^^^ meta.alias.column.sql
     FROM dbo.MyEmployees
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^ keyword.other.dml.sql
 --       ^^^ meta.table-name.sql
 --          ^ meta.table-name.sql punctuation.accessor.dot.sql
 --           ^^^^^^^^^^^ meta.table-name.sql
     WHERE ManagerID IS NULL
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^ keyword.other.dml.sql
 --        ^^^^^^^^^ meta.column-name.sql
 --                  ^^ keyword.operator.logical.sql
 --                     ^^^^ constant.language.null.sql
     UNION ALL
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^ keyword.other.dml.sql
 --        ^^^ keyword.other.dml.sql
     SELECT e.ManagerID, e.EmployeeID, e.Title, EmployeeLevel + 1
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^ meta.column-name.sql
 --          ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -2105,8 +2120,8 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --                                                           ^ keyword.operator.arithmetic.sql
 --                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     FROM dbo.MyEmployees AS e
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^ keyword.other.dml.sql
 --       ^^^ meta.table-name.sql
 --          ^ meta.table-name.sql punctuation.accessor.dot.sql
@@ -2114,16 +2129,16 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --                       ^^ keyword.operator.assignment.alias.sql
 --                          ^ meta.alias.table.sql
         INNER JOIN DirectReports AS d
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --      ^^^^^ keyword.other.dml.sql
 --            ^^^^ keyword.other.dml.sql
 --                 ^^^^^^^^^^^^^ meta.table-name.sql
 --                               ^^ keyword.operator.assignment.alias.sql
 --                                  ^ meta.alias.table.sql
         ON e.ManagerID = d.EmployeeID
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --      ^^ keyword.control.conditional.sql
 --         ^ meta.column-name.sql
 --          ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -2133,11 +2148,11 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^^^^^^^^^^ meta.column-name.sql
 )
--- <- meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
 -- <- punctuation.section.group.end.sql
 SELECT ManagerID, EmployeeID, Title, EmployeeLevel
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^^^ meta.column-name.sql
@@ -2148,21 +2163,21 @@ SELECT ManagerID, EmployeeID, Title, EmployeeLevel
 --                                 ^ punctuation.separator.sequence.sql
 --                                   ^^^^^^^^^^^^^ meta.column-name.sql
 FROM DirectReports
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^^^^^^^^^^^^^ meta.table-name.sql
 ORDER BY ManagerID
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^^ keyword.other.dml.sql
 --    ^^ keyword.other.dml.sql
 --       ^^^^^^^^^ meta.column-name.sql
 OPTION (MAXRECURSION 3)
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 -- ^^^ keyword.other.dml
 --     ^ meta.group punctuation.section.group.begin
 --      ^^^^^^^^^^^^ meta.group constant.language.with
@@ -2170,10 +2185,10 @@ OPTION (MAXRECURSION 3)
 --                    ^ meta.group punctuation.section.group.end
 
 WITH cte_table AS ( SELECT blah )
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
---                  ^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.select.sql
---                              ^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.with.sql
+--                  ^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--                              ^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.with.sql
 -- ^ keyword.other.dml
 --   ^^^^^^^^^ meta.cte-table-name
 --             ^^ keyword.operator.assignment.cte
@@ -2182,8 +2197,8 @@ WITH cte_table AS ( SELECT blah )
 --                         ^^^^ meta.group meta.column-name
 --                              ^ meta.group punctuation.section.group.end
 SELECT cte_table.* FROM cte_table
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.with.sql meta.statement.select.sql
 -- ^^^ keyword.other.dml
 --     ^^^^^^^^^^ meta.column-name
 --               ^ constant.other.wildcard.asterisk
@@ -2191,24 +2206,24 @@ SELECT cte_table.* FROM cte_table
 --                      ^^^^^^^^^ meta.table-name
 
 ;WITH A AS
+--^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql
 -- <- meta.statement.alter.sql
---^^^^^^^^ meta.statement.alter.sql
 -- <- punctuation.terminator.statement.sql
 --^^^ keyword.other.dml.sql
 --    ^ meta.cte-table-name.sql
 --      ^^ keyword.operator.assignment.cte.tsql
     (
--- <- meta.statement.alter.sql
---^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^ meta.statement.alter.sql meta.statement.with.sql
 --  ^ punctuation.section.group.begin.sql
         SELECT
--- <- meta.statement.alter.sql
---^^^^^^ meta.statement.alter.sql
---      ^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^^^^ meta.statement.alter.sql meta.statement.with.sql
+--      ^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --      ^^^^^^ keyword.other.dml.sql
             Foo.ID AS [FooID],
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --          ^^^ meta.column-name.sql
 --             ^ meta.column-name.sql punctuation.accessor.dot.sql
 --              ^^ meta.column-name.sql
@@ -2218,18 +2233,18 @@ SELECT cte_table.* FROM cte_table
 --                          ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
 --                           ^ punctuation.separator.sequence.sql
             Character,
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --          ^^^^^^^^^ meta.column-name.sql
 --                   ^ punctuation.separator.sequence.sql
             Universe,
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --          ^^^^^^^^ meta.column-name.sql
 --                  ^ punctuation.separator.sequence.sql
             COUNT(Bar.*) AS BarCount
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --          ^^^^^ support.function.aggregate.sql
 --               ^ punctuation.section.arguments.begin.sql
 --                ^^^ meta.column-name.sql
@@ -2239,16 +2254,16 @@ SELECT cte_table.* FROM cte_table
 --                       ^^ keyword.operator.assignment.alias.sql
 --                          ^^^^^^^^ meta.alias.column.sql
         FROM
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --      ^^^^ keyword.other.dml.sql
             Foo
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --          ^^^ meta.table-name.sql
             LEFT JOIN Bar B WITH (NOLOCK) ON B.Something = 1 AND B.Example = Foo.Example AND B.[When] >= @intervalDate_Start AND B.[When] < @intervalDate_End
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --          ^^^^ keyword.other.dml.sql
 --               ^^^^ keyword.other.dml.sql
 --                    ^^^ meta.table-name.sql
@@ -2290,12 +2305,12 @@ SELECT cte_table.* FROM cte_table
 --                                                                                                                                          ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                                                                                                                           ^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
         WHERE
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --      ^^^^^ keyword.other.dml.sql
             @intervalDate_Start <= Foo.CreationTime AND Foo.CreationTime < @intervalDate_End
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --          ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --           ^^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
 --                              ^^ keyword.operator.comparison.sql
@@ -2310,13 +2325,13 @@ SELECT cte_table.* FROM cte_table
 --                                                                         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                                                          ^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
         GROUP BY
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --      ^^^^^ keyword.other.dml.sql
 --            ^^ keyword.other.dml.sql
             ISNULL(Foo.Example, Foo.ID)
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --          ^^^^^^ support.function.sql
 --                ^ punctuation.section.arguments.begin.sql
 --                 ^^^ meta.column-name.sql
@@ -2328,34 +2343,34 @@ SELECT cte_table.* FROM cte_table
 --                                  ^^ meta.column-name.sql
 --                                    ^ punctuation.section.arguments.end.sql
     ),
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^ meta.statement.alter.sql meta.statement.select.sql
---  ^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--  ^^ meta.statement.alter.sql meta.statement.with.sql
 --  ^ punctuation.section.group.end.sql
 --   ^ punctuation.separator.sequence.cte.tsql
     B AS
--- <- meta.statement.alter.sql
---^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^^^^ meta.statement.alter.sql meta.statement.with.sql
 --  ^ meta.cte-table-name
 --    ^^ keyword.operator.assignment.cte
     (
--- <- meta.statement.alter.sql
---^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^ meta.statement.alter.sql meta.statement.with.sql
 --  ^ punctuation.section.group.begin.sql
         SELECT
--- <- meta.statement.alter.sql
---^^^^^^ meta.statement.alter.sql
---      ^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^^^^ meta.statement.alter.sql meta.statement.with.sql
+--      ^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --      ^^^^^^ meta.group keyword.other.dml
             FooID,
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --          ^^^^^ meta.column-name.sql
 --               ^ punctuation.separator.sequence.sql
             CASE WHEN Character = 'Zoidberg'
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
 --          ^^^^ keyword.control.conditional.case.sql
 --               ^^^^ keyword.control.conditional.when.sql
 --                    ^^^^^^^^^ meta.column-name.sql
@@ -2364,12 +2379,12 @@ SELECT cte_table.* FROM cte_table
 --                                 ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
                 THEN
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
 --              ^^^^ keyword.control.conditional.then.sql
                     CASE WHEN SUBSTRING(Universe, 1, 3) IN ('140', '170','290','235')
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
 --                  ^^^^ keyword.control.conditional.case.sql
 --                       ^^^^ keyword.control.conditional.when.sql
 --                            ^^^^^^^^^ support.function.sql
@@ -2399,73 +2414,73 @@ SELECT cte_table.* FROM cte_table
 --                                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                  ^ punctuation.section.group.end.sql
                         THEN 'Futurama'
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
 --                      ^^^^ keyword.control.conditional.then.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
                         ELSE 'Pasturama'
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
 --                      ^^^^ keyword.control.conditional.else.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
                     END
--- <- meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql meta.statement.conditional.case.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql meta.statement.conditional.case.sql
 --                  ^^^ keyword.control.conditional.end.sql
                 ELSE Universe
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
---              ^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--              ^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql
 --              ^^^^ keyword.control.conditional.else.tsql
 --                   ^^^^^^^^ meta.column-name.sql
             END AS Universe,
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql
 --          ^^^ keyword.control.flow.end.tsql
 --              ^^ keyword.operator.assignment.alias.sql
 --                 ^^^^^^^^ meta.alias.column.sql
 --                         ^ punctuation.separator.sequence.sql
             BarCount
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql
 --          ^^^^^^^^ meta.column-name.sql
         FROM
--- <- meta.statement.alter.sql
---^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql
 --      ^^^^ keyword.other.dml.sql
             A a
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql
 --          ^ meta.table-name.sql
 --            ^ meta.alias.table.sql
     )
--- <- meta.statement.alter.sql
---^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^^ meta.statement.alter.sql meta.statement.with.sql
 --  ^ punctuation.section.group.end.sql
     SELECT
--- <- meta.statement.alter.sql
---^^ meta.statement.alter.sql
---  ^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql
+--^^ meta.statement.alter.sql meta.statement.with.sql
+--  ^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^^ keyword.other.dml.sql
         *
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --      ^ constant.other.wildcard.asterisk.sql
     FROM
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^ keyword.other.dml.sql
         B
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --      ^ meta.table-name.sql
     ORDER BY Universe DESC
--- <- meta.statement.alter.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+-- <- meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^ keyword.other.dml.sql
 --        ^^ keyword.other.dml.sql
 --           ^^^^^^^^ meta.column-name.sql
@@ -2546,13 +2561,11 @@ AS
 -- <- meta.statement.create.sql
 -- <- keyword.context.block
 ;WITH CTE AS (SELECT @input1 AS Input1) UPDATE Blah SET X = CTE.Input1 FROM CTE JOIN X ON X.Nonsense = 12.6
---                                      ^^^^^^^^^^^^ meta.statement.create.sql meta.statement.update.sql
---                                                  ^^^^ meta.statement.create.sql meta.statement.update.sql meta.statement.set.sql
---                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.update.sql
+--^^^^^^^^^^^^ meta.statement.create.sql meta.statement.with.sql
+--            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.with.sql meta.statement.select.sql
+--                                    ^^ meta.statement.create.sql meta.statement.with.sql
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.with.sql meta.statement.update.sql
 -- <- meta.statement.create.sql
---^^^^^^^^^^^^ meta.statement.create.sql
---            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
---                                    ^^^^^^^^^^^^^^ meta.statement.create.sql
 -- <- punctuation.terminator.statement
 --^^^ keyword.other.dml
 --    ^^^ meta.cte-table-name
@@ -2570,7 +2583,7 @@ AS
 --                              ^^^^^^ meta.alias.column.sql
 --                                    ^ punctuation.section.group.end.sql
 --                                                      ^ meta.column-name.sql
---                                                        ^ keyword.operator.comparison.sql
+--                                                        ^ keyword.operator.assignment.sql
 --                                                          ^^^ meta.column-name.sql
 --                                                             ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                              ^^^^^^ meta.column-name.sql
@@ -2635,6 +2648,8 @@ CREATE TABLE tempdb..[import] (a varchar(10), b varchar(20) null)
 GO
 -- <- keyword.control.flow.go.tsql
 RAISERROR ('importing file...', 0, 1) WITH NOWAIT
+-- <- meta.statement.raiserror.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql
 -- <- support.function.sql
 --^^^^^^^ support.function.sql
 --        ^ punctuation.section.arguments.begin.sql
@@ -2651,28 +2666,42 @@ RAISERROR ('importing file...', 0, 1) WITH NOWAIT
 --                                         ^^^^^^ keyword.other.tsql
 -- import file
 BULK INSERT
+-- <- meta.statement.bulk-insert.sql
+--^^^^^^^^^ meta.statement.bulk-insert.sql
 --^^^^^^^^^ keyword.other
     tempdb..import
+-- <- meta.statement.bulk-insert.sql
+--^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql
 --  ^^^^^^ meta.column-name.sql
 --        ^^ meta.column-name.sql punctuation.accessor.dot.sql
 --          ^^^^^^ meta.column-name.sql
 FROM
+-- <- meta.statement.bulk-insert.sql
+--^^ meta.statement.bulk-insert.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
     'C:\temp_folder\filename.txt'
+-- <- meta.statement.bulk-insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql
 --  ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name.sql
 --                              ^ meta.table-name.sql punctuation.definition.identifier.end.sql
 WITH (
+-- <- meta.statement.bulk-insert.sql
+--^^^^ meta.statement.bulk-insert.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^ punctuation.section.group.begin.sql
     FIRSTROW        = 1,
+-- <- meta.statement.bulk-insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql
 --  ^^^^^^^^ constant.language.with
 --                  ^ keyword.operator.assignment
 --                    ^ meta.number.integer.decimal constant.numeric.value
 --                     ^ punctuation.separator.sequence
     FIELDTERMINATOR = ';',
+-- <- meta.statement.bulk-insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql
 --  ^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                  ^ keyword.operator.assignment.tsql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2680,11 +2709,15 @@ WITH (
 --                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                       ^ punctuation.separator.sequence.sql
     ROWTERMINATOR   = '\n',
+-- <- meta.statement.bulk-insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql
 --  ^^^^^^^^^^^^^ constant.language.with
 --                  ^ keyword.operator.assignment
 --                    ^^^^ string.quoted.single
 --                        ^ punctuation.separator.sequence
     CODEPAGE        = '1257',
+-- <- meta.statement.bulk-insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql
 --  ^^^^^^^^ constant.language.with.tsql
 --                  ^ keyword.operator.assignment.tsql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2692,8 +2725,11 @@ WITH (
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                          ^ punctuation.separator.sequence.sql
     TABLOCK
+-- <- meta.statement.bulk-insert.sql
+--^^^^^^^^^ meta.statement.bulk-insert.sql
 --  ^^^^^^^ constant.language.with
 )
+-- <- meta.statement.bulk-insert.sql
 -- <- punctuation.section.group.end
 IF @@ERROR != 0
 -- <- keyword.control.conditional
@@ -2701,16 +2737,14 @@ IF @@ERROR != 0
 --         ^^ keyword.operator.comparison
 --            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     UPDATE tempdb..continue_script SET proceed = 0
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
---                                 ^^^^ meta.statement.update.sql meta.statement.set.sql
---                                     ^^^^^^^^^^^ meta.statement.update.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^^^^ meta.table-name.sql
 --               ^^ meta.table-name.sql punctuation.accessor.dot.sql
 --                 ^^^^^^^^^^^^^^^ meta.table-name.sql
 --                                 ^^^ keyword.other.dml.sql
 --                                     ^^^^^^^ meta.column-name.sql
---                                             ^ keyword.operator.comparison.sql
+--                                             ^ keyword.operator.assignment.sql
 --                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 GO
 -- <- keyword.control.flow.go.tsql
@@ -2736,6 +2770,8 @@ IF EXISTS (SELECT proceed FROM tempdb..continue_script WHERE proceed = 0)
     RETURN
 --  ^^^^^^ keyword.control.flow.return.tsql
 RAISERROR ('file imported', 0, 1) WITH NOWAIT
+-- <- meta.statement.raiserror.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql
 -- <- support.function.sql
 --^^^^^^^ support.function.sql
 --        ^ punctuation.section.arguments.begin.sql
@@ -3786,17 +3822,15 @@ WHEN MATCHED
 --^^^^^^^^^^ meta.statement.merge.sql
 -- ^^^^^^^^^ keyword.control.conditional.case
     THEN UPDATE SET
+--       ^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 -- <- meta.statement.merge.sql
 --^^^^^^^ meta.statement.merge.sql
---       ^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
---              ^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
 --  ^^^^ keyword.other
 --       ^^^^^^ keyword.other.dml
 --              ^^^ keyword.other.dml
         t.category_name = s.category_name,
--- <- meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
---^^^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
---      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
+-- <- meta.statement.merge.sql meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --      ^^^^^^^^^^^^^^^ meta.column-name
 --                      ^ keyword.operator
 --                        ^^^^^^^^^^^^^^^ meta.column-name
@@ -4822,15 +4856,14 @@ UPDATE TOP (10) HumanResources.Employee
 --            ^ punctuation.section.parens.end
 --              ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
 SET VacationHours = VacationHours * 1.25
--- <- meta.statement.update.sql meta.statement.set.sql
---^^ meta.statement.update.sql meta.statement.set.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --                                ^ keyword.operator.arithmetic
 --                                  ^^^^ meta.number.float.decimal constant.numeric.value
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^^^^^^^^^^^^^ meta.column-name.sql
---                ^ keyword.operator.comparison.sql
+--                ^ keyword.operator.assignment.sql
 --                  ^^^^^^^^^^^^^ meta.column-name.sql
 OUTPUT INSERTED.BusinessEntityID,
 -- <- meta.statement.update.sql
@@ -4958,6 +4991,8 @@ SET @XmlDocument = N'<ROOT>
    </Order>
 </Customer>
 </ROOT>'
+-- <- meta.statement.set.sql
+--^^^^^^ meta.statement.set.sql
 -- <- meta.string.sql string.quoted.single.sql
 --^^^^^ meta.string.sql string.quoted.single.sql
 --     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -5386,22 +5421,28 @@ CREATE UNIQUE NONCLUSTERED INDEX IX_some_index ON dbo.some_table(
 ;
 -- <- punctuation.terminator.statement.sql
 WITH cols
+-- <- meta.statement.with.sql
+--^^^^^^^ meta.statement.with.sql
 --^^ keyword.other.dml
 --   ^^^^ meta.cte-table-name
 AS
+-- <- meta.statement.with.sql
 -- <- keyword.operator.assignment.cte
 (
+-- <- meta.statement.with.sql
 -- <- punctuation.section.group.begin.sql
     SELECT table_name, column_name,
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql
+--^^ meta.statement.with.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^^^^^^^^ meta.column-name.sql
 --                   ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^^^^^ meta.column-name.sql
 --                                ^ punctuation.separator.sequence.sql
     ROW_NUMBER() OVER(ORDER BY table_name, column_name) AS sequence,
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^^^^^^ support.function.sql
 --            ^ punctuation.section.arguments.begin.sql
 --             ^ punctuation.section.arguments.end.sql
@@ -5417,8 +5458,8 @@ AS
 --                                                         ^^^^^^^^ meta.alias.column.sql
 --                                                                 ^ punctuation.separator.sequence.sql
     COUNT(*) OVER() AS total_columns
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --  ^^^^^ support.function.aggregate.sql
 --       ^ punctuation.section.arguments.begin.sql
 --        ^ constant.other.wildcard.asterisk.sql
@@ -5429,8 +5470,8 @@ AS
 --                  ^^ keyword.operator.assignment.alias.sql
 --                     ^^^^^^^^^^^^^ meta.alias.column.sql
     FROM [INFORMATION_SCHEMA].columns
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --  ^^^^ keyword.other.dml.sql
 --       ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --        ^^^^^^^^^^^^^^^^^^ meta.table-name.sql
@@ -5438,10 +5479,11 @@ AS
 --                           ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                            ^^^^^^^ meta.table-name.sql
 )
+-- <- meta.statement.with.sql
 -- <- punctuation.section.group.end.sql
 SELECT table_name, column_name, total_columns
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^^^^ meta.column-name.sql
@@ -5450,71 +5492,64 @@ SELECT table_name, column_name, total_columns
 --                            ^ punctuation.separator.sequence.sql
 --                              ^^^^^^^^^^^^^ meta.column-name.sql
 FROM cols
--- <- meta.statement.select.sql
---^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^^^^ meta.table-name.sql
 ORDER BY sequence
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^^ keyword.other.dml.sql
 --    ^^ keyword.other.dml.sql
 --       ^^^^^^^^ meta.column-name.sql
 
 set @test += 2
+--^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^^ meta.statement.set.sql
---           ^ - meta.statement
 --^ keyword.other.dml
 --  ^^^^^ variable.other.readwrite
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 set @test -= 2
+--^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^^ meta.statement.set.sql
---           ^ - meta.statement
 --^ keyword.other.dml
 --  ^^^^^ variable.other.readwrite
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 set @test *= 2
+--^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^^ meta.statement.set.sql
---           ^ - meta.statement
 --^ keyword.other.dml
 --  ^^^^^ variable.other.readwrite
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 set @test /= 2
+--^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^^ meta.statement.set.sql
---           ^ - meta.statement
 --^ keyword.other.dml
 --  ^^^^^ variable.other.readwrite
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 set @test %= 2
+--^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^^ meta.statement.set.sql
---           ^ - meta.statement
 --^ keyword.other.dml
 --  ^^^^^ variable.other.readwrite
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 set @test ^= 2
+--^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^^ meta.statement.set.sql
---           ^ - meta.statement
 --^ keyword.other.dml
 --  ^^^^^ variable.other.readwrite
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 set @test |= 2
+--^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^^ meta.statement.set.sql
---           ^ - meta.statement
 --^ keyword.other.dml
 --  ^^^^^ variable.other.readwrite
 --        ^^ keyword.operator.assignment
@@ -6633,9 +6668,8 @@ DECLARE @g geography;
 --         ^^^^^^^^^ support.type.sql
 --                  ^ punctuation.terminator.statement.sql
 SET @g = geography::Point(47.65100, -122.34900, 4326)
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^ meta.statement.set.sql
---       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --       ^^^^^^^^^ storage.type.tsql
 --                ^^ punctuation.accessor.double-colon.tsql
 --                  ^^^^^ meta.function-call.sql support.function.sql
@@ -6643,7 +6677,7 @@ SET @g = geography::Point(47.65100, -122.34900, 4326)
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^ variable.other.readwrite.sql
---     ^ keyword.operator.comparison.sql
+--     ^ keyword.operator.assignment.sql
 --                       ^ punctuation.section.arguments.begin.sql
 --                        ^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --                          ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
@@ -6699,9 +6733,8 @@ CREATE CLUSTERED INDEX ix_some_table_some_field_another_field ON dbo.some_table 
 --                                                                                                        ^ punctuation.section.group.end.sql
 
 SET @local_datetime = cast(t.created_date AT TIME ZONE 'UTC' AT TIME ZONE 'Central European Standard Time' as time)
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --                                        ^^^^^^^^^^^^ storage.modifier.tsql
 --                                                     ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                           ^^^^^^^^^^^^ storage.modifier.tsql
@@ -6712,7 +6745,7 @@ SET @local_datetime = cast(t.created_date AT TIME ZONE 'UTC' AT TIME ZONE 'Centr
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^^^^^^^^^^^ variable.other.readwrite.sql
---                  ^ keyword.operator.comparison.sql
+--                  ^ keyword.operator.assignment.sql
 --                    ^^^^ support.function.sql
 --                        ^ punctuation.section.arguments.begin.sql
 --                         ^ meta.column-name.sql
@@ -6974,17 +7007,15 @@ when matched then
 --   ^^^^^^^ keyword.control.conditional.case.sql
 --           ^^^^ keyword.other.tsql
     update set foo.b = bar.b
+--  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 -- <- meta.statement.merge.sql
 --^^ meta.statement.merge.sql
---  ^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
---         ^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
---             ^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^ keyword.other.dml.sql
 --             ^^^ meta.column-name.sql
 --                ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                 ^ meta.column-name.sql
---                   ^ keyword.operator.comparison.sql
+--                   ^ keyword.operator.assignment.sql
 --                     ^^^ meta.column-name.sql
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.column-name.sql
@@ -7120,17 +7151,15 @@ when matched then
 --   ^^^^^^^ keyword.control.conditional.case.sql
 --           ^^^^ keyword.other.tsql
     update set foo.b = bar.b
+--  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 -- <- meta.statement.merge.sql
 --^^ meta.statement.merge.sql
---  ^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
---         ^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
---             ^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^ keyword.other.dml.sql
 --             ^^^ meta.column-name.sql
 --                ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                 ^ meta.column-name.sql
---                   ^ keyword.operator.comparison.sql
+--                   ^ keyword.operator.assignment.sql
 --                     ^^^ meta.column-name.sql
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.column-name.sql
@@ -7219,17 +7248,15 @@ when matched then
 --   ^^^^^^^ keyword.control.conditional.case.sql
 --           ^^^^ keyword.other.tsql
     update set target.b = source.b
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 -- <- meta.statement.merge.sql
 --^^ meta.statement.merge.sql
---  ^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
---         ^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
---             ^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^^^ keyword.other.dml.sql
 --             ^^^^^^ meta.column-name.sql
 --                   ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                    ^ meta.column-name.sql
---                      ^ keyword.operator.comparison.sql
+--                      ^ keyword.operator.assignment.sql
 --                        ^^^^^^ meta.column-name.sql
 --                              ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                               ^ meta.column-name.sql
@@ -7282,23 +7309,23 @@ DECLARE @deadlock_var NCHAR(3);
 --                           ^ storage.type.sql punctuation.section.group.end.tsql
 --                            ^ punctuation.terminator.statement.sql
 SET @deadlock_var = N'LOW';
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                        ^ - meta.statement
 -- <- meta.statement.set.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---                  ^^^^^^^ - meta.statement
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^^^^^^^^^ variable.other.readwrite.sql
---                ^ keyword.operator.comparison.sql
+--                ^ keyword.operator.assignment.sql
 --                  ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                    ^^^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                        ^ punctuation.terminator.statement.sql
   
 SET DEADLOCK_PRIORITY @deadlock_var;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                 ^ - meta.statement
 -- <- meta.statement.set.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---                    ^^^^^^^^^^^^^^ - meta.statement
 --  ^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
 --                    ^ punctuation.definition.variable.sql
 --                     ^^^^^^^^^^^^ variable.other.readwrite.sql
@@ -7315,9 +7342,9 @@ SET DEADLOCK_PRIORITY NORMAL;
 --^ keyword.other.dml.sql
 --                          ^ punctuation.terminator.statement.sql
 SET DEADLOCK_PRIORITY -10;
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                       ^ - meta.statement
 -- <- meta.statement.set.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---                    ^^^^ - meta.statement
 --  ^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
 --                    ^ keyword.operator.arithmetic.sql
 --                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -7751,18 +7778,16 @@ WHEN MATCHED AND (acquired IS NULL OR @now > timeout) THEN
 --  ^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --  ^^^^^^ keyword.other.dml.sql
     SET acquired = @now, timeout = @timeout
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 -- <- meta.statement.merge.sql meta.statement.update.sql
---^^ meta.statement.merge.sql meta.statement.update.sql
---  ^^^^ meta.statement.merge.sql meta.statement.update.sql meta.statement.set.sql
---      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.statement.update.sql
 --  ^^^ keyword.other.dml.sql
 --      ^^^^^^^^ meta.column-name.sql
---               ^ keyword.operator.comparison.sql
+--               ^ keyword.operator.assignment.sql
 --                 ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                  ^^^ variable.other.readwrite.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^^^^^^^ meta.column-name.sql
---                               ^ keyword.operator.comparison.sql
+--                               ^ keyword.operator.assignment.sql
 --                                 ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                  ^^^^^^^ variable.other.readwrite.sql
 WHEN NOT MATCHED AND @insert_if_missing = 1 THEN
@@ -7806,6 +7831,8 @@ WHEN NOT MATCHED AND @insert_if_missing = 1 THEN
 --                                ^ punctuation.terminator.statement.sql
 
 WITH XMLNAMESPACES ('uri' as ns1)
+-- <- meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^^^^^^^^^^^^^ meta.cte-table-name.sql
@@ -7817,8 +7844,8 @@ WITH XMLNAMESPACES ('uri' as ns1)
 --                           ^^^ meta.alias.column.sql
 --                              ^ punctuation.section.group.end.sql
 SELECT ProductID as 'ns1:ProductID',
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^^^ meta.column-name.sql
@@ -7828,8 +7855,8 @@ SELECT ProductID as 'ns1:ProductID',
 --                                ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
 --                                 ^ punctuation.separator.sequence.sql
        Name      as 'ns1:Name',
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --     ^^^^ meta.column-name.sql
 --               ^^ keyword.operator.assignment.alias.sql
 --                  ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
@@ -7837,24 +7864,24 @@ SELECT ProductID as 'ns1:ProductID',
 --                           ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
 --                            ^ punctuation.separator.sequence.sql
        Color     as 'ns1:Color'
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --     ^^^^^ meta.column-name.sql
 --               ^^ keyword.operator.assignment.alias.sql
 --                  ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                   ^^^^^^^^^ meta.alias.column.sql
 --                            ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
 FROM  Production.Product
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --    ^^^^^^^^^^ meta.table-name.sql
 --              ^ meta.table-name.sql punctuation.accessor.dot.sql
 --               ^^^^^^^ meta.table-name.sql
 WHERE ProductID IN (316, 317)
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^^ keyword.other.dml.sql
 --    ^^^^^^^^^ meta.column-name.sql
@@ -7865,8 +7892,8 @@ WHERE ProductID IN (316, 317)
 --                       ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^ punctuation.section.group.end.sql
 FOR XML RAW ('ns1:Prod'), ELEMENTS;
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --                                ^ - meta.statement
 -- <- keyword.other.tsql
 --^ keyword.other.tsql
@@ -7882,6 +7909,8 @@ FOR XML RAW ('ns1:Prod'), ELEMENTS;
 --                                ^ punctuation.terminator.statement.sql
 
 WITH XMLNAMESPACES ('uri1' as ns1,
+-- <- meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql
 -- ^ keyword.other.dml
 --   ^^^^^^^^^^^^^ meta.cte-table-name.sql
 --                 ^ punctuation.section.group.begin.sql
@@ -7892,6 +7921,8 @@ WITH XMLNAMESPACES ('uri1' as ns1,
 --                            ^^^ meta.alias.column.sql
 --                               ^ punctuation.separator.sequence.sql
                     'uri2' as ns2,
+-- <- meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql
 --                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -7899,38 +7930,40 @@ WITH XMLNAMESPACES ('uri1' as ns1,
 --                            ^^^ meta.alias.column.sql
 --                               ^ punctuation.separator.sequence.sql
                     DEFAULT 'uri2')
+-- <- meta.statement.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.table-columns
 --                  ^^^^^^^ variable.language
 --                          ^^^^^^ meta.string string.quoted.single
 --                                ^ punctuation.section.group.end
 --                                 ^ - meta.group.table-columns
 SELECT ProductID,
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^^^ meta.column-name.sql
 --              ^ punctuation.separator.sequence.sql
       Name,
--- <- meta.statement.select.sql
---^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --    ^^^^ meta.column-name.sql
 --        ^ punctuation.separator.sequence.sql
       Color
--- <- meta.statement.select.sql
---^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --    ^^^^^ meta.column-name.sql
 FROM Production.Product
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^^^^^^^^^^ meta.table-name.sql
 --             ^ meta.table-name.sql punctuation.accessor.dot.sql
 --              ^^^^^^^ meta.table-name.sql
 WHERE ProductID IN (316, 317)
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 -- <- keyword.other.dml.sql
 --^^^ keyword.other.dml.sql
 --    ^^^^^^^^^ meta.column-name.sql
@@ -7941,8 +7974,8 @@ WHERE ProductID IN (316, 317)
 --                       ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^ punctuation.section.group.end.sql
 FOR XML RAW ('ns1:Product'), ROOT('ns2:root'), ELEMENTS;
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.with.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --                                                     ^ - meta.statement
 -- <- keyword.other.tsql
 --^ keyword.other.tsql
@@ -8152,15 +8185,15 @@ SELECT @x = 1
 --        ^ keyword.operator.comparison.sql
 --          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 SET @y = 2
+--^^^^^^^^ meta.statement.set.sql
 -- <- meta.statement.set.sql
---^^^^^^^ meta.statement.set.sql
 -- <- - meta.statement.select
 --^^^^^^^^ - meta.statement.select
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^ variable.other.readwrite.sql
---     ^ keyword.operator.comparison.sql
+--     ^ keyword.operator.assignment.sql
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 IF EXISTS (SELECT 1 FROM t) PRINT 'x'
