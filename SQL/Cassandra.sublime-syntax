@@ -31,6 +31,14 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   create-target:
+    # CREATE KEYSPACE | TABLE | TYPE | INDEX | MATERIALIZED VIEW | FUNCTION | AGGREGATE | ROLE | USER ...
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-keyspace-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#creating-a-udt
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#create-materialized-view-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-function-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
     - meta_prepend: true
     - include: create-type
 
@@ -61,6 +69,11 @@ contexts:
 ###[ DML STATEMENTS ]##########################################################
 
   dml-statements:
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#insert-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#delete_statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
     - meta_prepend: true
     - match: \b(?i:(select)\s+(json))\b
       captures:
@@ -76,6 +89,8 @@ contexts:
         - expect-table-name
 
   dml-copy-from:
+    # COPY table_name [ ( column_list ) ] FROM 'file_name' [ WITH option = 'value' [ AND ... ] ]
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html
     - match: \b(?i:from)\b
       scope: keyword.other.cql
       pop: 1
@@ -86,6 +101,8 @@ contexts:
 ###[ OTHER STATEMENTS ]########################################################
 
   other-statements:
+    # USE keyspace_name
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#use-statement
     - meta_prepend: true
     - match: \b(?i:use)\b
       scope: keyword.context.sql
@@ -117,6 +134,8 @@ contexts:
       push: function-call-arguments
 
   arrays:
+    # [ value, ... ]  list literal
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     - match: \[
       scope: punctuation.section.brackets.begin.cql
       push: inside-array
@@ -129,6 +148,8 @@ contexts:
     - include: expressions
 
   dicts-or-sets:
+    # { value, ... }  set literal | { key: value, ... }  map literal
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     - match: \{
       scope: punctuation.section.braces.begin.cql
       push: inside-dict-or-set
@@ -162,6 +183,8 @@ contexts:
     - include: expect-column-declarations
 
   inside-partition-key:
+    # PRIMARY KEY ( ( partition_key, ... ), clustering_column, ... )
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-statement
     - meta_content_scope: meta.group.partition-key.cql
     - match: \)
       scope: meta.group.partition-key.cql punctuation.section.group.end.cql
@@ -192,6 +215,9 @@ contexts:
       set: maybe-generic
 
   maybe-generic:
+    # list<type> | set<type> | map<type, type> | tuple<type, ...> | frozen<type>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#tuples
     - match: <
       scope: punctuation.definition.generic.begin.cql
       set:
@@ -222,6 +248,7 @@ contexts:
 ###[ LITERALS ]################################################################
 
   constants:
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
     - meta_prepend: true
     - include: booleans
 

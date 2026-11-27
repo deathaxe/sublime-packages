@@ -47,6 +47,8 @@ contexts:
     # TODO: prioritize variables over columns when not in a select statement etc.
 
   built-in-type:
+    # type [ [] ]
+    # https://www.postgresql.org/docs/current/arrays.html
     - meta_prepend: true
     - match: |-
         (?xi)
@@ -63,8 +65,12 @@ contexts:
   other-statements:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
     - meta_prepend: true
+    # IF ... THEN ... [ ELSIF ... THEN ... ] [ ELSE ... ] END IF
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
     - match: \b{{conditional_keywords}}\b
       scope: keyword.control.conditional.sql
+    # [ <<label>> ] LOOP statements END LOOP [ label ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS
     - match: \b{{loop_keywords}}\b
       scope: keyword.control.loop.sql
     - match: \b(?i:begin(?:\s+(?:work|transaction))?)\b
@@ -75,13 +81,20 @@ contexts:
       scope: keyword.control.flow.continue.sql
     - match: \b(?i:exit)\b
       scope: keyword.control.flow.exit.sql
+    # RETURN [ NEXT | QUERY ] expression
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
     - match: \b(?i:return(?:\s+(?:next|query))?)\b
       scope: keyword.control.flow.return.sql
+    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html
     - match: \b(?i:raise)\b
       scope: keyword.control.flow.raise.psql
       push: raise-level
+    # PERFORM query
+    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL
     - match: \b(?i:perform)\b
       scope: keyword.other.psql
+    # DO [ LANGUAGE lang_name ] code
+    # https://www.postgresql.org/docs/current/sql-do.html
     - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
       scope: keyword.other.psql
       push: maybe-dollar-quoted-body
@@ -93,8 +106,13 @@ contexts:
     - match: \b(?i:vacuum|analy[sz]e|cluster|reindex)\b
       scope: keyword.other.psql
       push: maintenance-options
+    # CHECKPOINT
+    # DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
+    # https://www.postgresql.org/docs/current/sql-checkpoint.html
+    # https://www.postgresql.org/docs/current/sql-discard.html
     - match: \b(?i:checkpoint|discard\s+(?:all|plans|sequences|temp(?:orary)?))\b
       scope: keyword.other.psql
+    # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
     - match: \b(?i:refresh\s+materialized\s+view)\b
       scope: keyword.other.ddl.psql
       push:
@@ -112,24 +130,38 @@ contexts:
     - match: \b(?i:copy)\b
       scope: keyword.other.psql
       push: expect-table-name
+    # COPY table_name FROM { 'filename' | PROGRAM 'command' | STDIN } ...
+    # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:stdin|stdout|program)\b
       scope: support.constant.psql
+    # TRUNCATE [ TABLE ] [ ONLY ] name [, ...] [ RESTART | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-truncate.html
     - match: \b(?i:(?:restart|continue)\s+identity|cascade|restrict)\b
       scope: keyword.other.psql
     # https://www.postgresql.org/docs/current/sql-notify.html
     - match: \b(?i:listen|unlisten|notify)\b
       scope: keyword.other.psql
       push: expect-other-name
+    # CALL name ( [ argument ] [, ...] )
+    # https://www.postgresql.org/docs/current/sql-call.html
     - match: \b(?i:call)\b
       scope: keyword.other.psql
 
   raise-level:
+    # RAISE [ level ] 'format' [, expression [, ...]] [ USING option = expression [, ...] ]
+    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html
     - match: \b(?i:debug|log|info|notice|warning|exception)\b
       scope: constant.language.psql
       pop: 1
     - include: else-pop
 
   maintenance-options:
+    # EXPLAIN [ ( option [, ...] ) ] statement
+    # VACUUM [ ( option [, ...] ) ] [ table_and_columns [, ...] ]
+    # ANALYZE [ ( option [, ...] ) ] [ table_and_columns [, ...] ]
+    # https://www.postgresql.org/docs/current/sql-explain.html
+    # https://www.postgresql.org/docs/current/sql-vacuum.html
+    # https://www.postgresql.org/docs/current/sql-analyze.html
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-maintenance-options
@@ -149,6 +181,10 @@ contexts:
       scope: storage.modifier.psql
 
   expect-setting-name:
+    # SHOW name | SHOW ALL
+    # RESET configuration_parameter | RESET ALL
+    # https://www.postgresql.org/docs/current/sql-show.html
+    # https://www.postgresql.org/docs/current/sql-reset.html
     - match: \b(?i:all|session\s+authorization|time\s+zone)\b
       scope: constant.language.psql
       pop: 1
@@ -156,6 +192,8 @@ contexts:
       set: [variable-name, single-identifier]
 
   lock-args:
+    # LOCK [ TABLE ] [ ONLY ] name [ * ] [, ...] [ IN lockmode MODE ] [ NOWAIT ]
+    # https://www.postgresql.org/docs/current/sql-lock.html
     - match: \b(?i:only)\b
       scope: keyword.other.psql
     - match: |-
@@ -174,6 +212,8 @@ contexts:
     - include: expect-table-names
 
   maybe-concurrently:
+    # REFRESH MATERIALIZED VIEW [ CONCURRENTLY ] name [ WITH [ NO ] DATA ]
+    # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
     - match: \b(?i:concurrently)\b
       scope: keyword.other.ddl.psql
       pop: 1
@@ -231,6 +271,8 @@ contexts:
       set: [set-value, variable-name, single-identifier]
 
   set-value:
+    # SET [ SESSION | LOCAL ] configuration_parameter { TO | = } { value | 'value' | DEFAULT }
+    # https://www.postgresql.org/docs/current/sql-set.html
     - match: \b(?i:to)\b
       scope: keyword.operator.assignment.sql
     - match: \b(?i:default)\b
@@ -244,6 +286,7 @@ contexts:
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:
+    # https://www.postgresql.org/docs/current/plpgsql-declarations.html
     # PL/pgSQL declaration sections contain several statements
     # and are terminated by BEGIN.
     - meta_scope: meta.declaration.sql
@@ -256,6 +299,9 @@ contexts:
         - expect-variable-name
 
   variable-declaration-type:
+    # DECLARE name [ BINARY ] [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
+    #     CURSOR [ { WITH | WITHOUT } HOLD ] FOR query
+    # https://www.postgresql.org/docs/current/sql-declare.html
     - meta_prepend: true
     - match: (?i:binary)\b
       scope: storage.modifier.sql
@@ -271,6 +317,7 @@ contexts:
       push: comment-target
 
   comment-target:
+    # https://www.postgresql.org/docs/current/sql-comment.html
     # final comment value
     - match: \b(?i:is)\b
       scope: keyword.operator.assignment.is.sql
@@ -325,6 +372,7 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   inside-column-declaration-list:
+    # https://www.postgresql.org/docs/current/sql-createtable.html
     - meta_prepend: true
     # `comment` is a valid PostgreSQL column name, unlike MySQL's COMMENT modifier.
     - match: (?=\b(?i:comment)\b)
@@ -352,6 +400,9 @@ contexts:
     - include: maybe-condition
 
   create-extension-args:
+    # CREATE EXTENSION [ IF NOT EXISTS ] extension_name
+    #     [ WITH ] [ SCHEMA schema_name ] [ VERSION version ] [ CASCADE ]
+    # https://www.postgresql.org/docs/current/sql-createextension.html
     - meta_scope: meta.extension.sql
     - match: \b(?i:with)\b
       scope: keyword.other.psql
@@ -368,6 +419,16 @@ contexts:
       scope: keyword.other.ddl.psql
 
   create-other-args:
+    # CREATE ROLE name [ [ WITH ] option [ ... ] ]
+    # CREATE DATABASE name [ WITH ] [ OWNER [=] user_name ] [ TEMPLATE [=] template ] ...
+    # CREATE SEQUENCE name [ INCREMENT [ BY ] increment ] [ START [ WITH ] start ] ...
+    # CREATE TYPE name AS ENUM ( [ 'label' [, ... ] ] ) | AS RANGE ( ... )
+    # https://www.postgresql.org/docs/current/sql-createrole.html
+    # https://www.postgresql.org/docs/current/sql-createdatabase.html
+    # https://www.postgresql.org/docs/current/sql-createschema.html
+    # https://www.postgresql.org/docs/current/sql-createsequence.html
+    # https://www.postgresql.org/docs/current/sql-createtype.html
+    # https://www.postgresql.org/docs/current/sql-creatematerializedview.html
     - meta_prepend: true
     - match: \b(?i:(as)\s+(enum|range))\b
       captures:
@@ -392,6 +453,11 @@ contexts:
       scope: storage.modifier.psql
 
   create-index-args:
+    # CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] name ] ON [ ONLY ] table_name
+    #     [ USING method ] ( { column_name | ( expression ) } ... ) [ INCLUDE ( column_name [, ...] ) ]
+    #     [ NULLS [ NOT ] DISTINCT ] [ WITH ( storage_parameter [= value] [, ... ] ) ]
+    #     [ TABLESPACE tablespace_name ] [ WHERE predicate ]
+    # https://www.postgresql.org/docs/current/sql-createindex.html
     - meta_prepend: true
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.sql
@@ -407,6 +473,9 @@ contexts:
   create-table-args:
     # https://www.postgresql.org/docs/current/sql-createtable.html
     - meta_prepend: true
+    # PARTITION BY { RANGE | LIST | HASH } ( { column_name | ( expression ) } [, ... ] )
+    # PARTITION OF parent_table FOR VALUES partition_bound_spec
+    # https://www.postgresql.org/docs/current/ddl-partitioning.html#DDL-PARTITIONING-DECLARATIVE
     - match: \b(?i:partition\s+by\s+(?:range|list|hash))\b
       scope: keyword.other.ddl.psql
     - match: \b(?i:partition\s+of)\b
@@ -433,6 +502,9 @@ contexts:
       scope: variable.language.psql
 
   create-common-args:
+    # CREATE TRIGGER name { BEFORE | AFTER | INSTEAD OF } { event [ OR ... ] } ON table_name
+    #     [ FOR [ EACH ] { ROW | STATEMENT } ] EXECUTE { FUNCTION | PROCEDURE } function_name ( arguments )
+    # https://www.postgresql.org/docs/current/sql-createtrigger.html
     - meta_prepend: true
     - match: \b(?i:after(?:\s+(?:insert|update|or))+)\b
       scope: keyword.other.psql
@@ -460,6 +532,8 @@ contexts:
     - include: maybe-condition
 
   drop-extension-args:
+    # DROP EXTENSION [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropextension.html
     - meta_scope: meta.extension.psql
     - match: ','
       scope: punctuation.separator.sequence.psql
@@ -479,6 +553,10 @@ contexts:
         - expect-extension-name
 
   alter-extension-args:
+    # ALTER EXTENSION name UPDATE [ TO new_version ]
+    # ALTER EXTENSION name SET SCHEMA new_schema
+    # ALTER EXTENSION name { ADD | DROP } member_object
+    # https://www.postgresql.org/docs/current/sql-alterextension.html
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
       push: expect-member-name
@@ -543,6 +621,11 @@ contexts:
       scope: keyword.other.ddl.psql
 
   alter-column-action:
+    # ALTER [ COLUMN ] column_name [ SET DATA ] TYPE data_type [ COLLATE collation ] [ USING expression ]
+    # ALTER [ COLUMN ] column_name { SET DEFAULT expression | DROP DEFAULT }
+    # ALTER [ COLUMN ] column_name { SET | DROP } NOT NULL
+    # ALTER [ COLUMN ] column_name ADD GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY
+    # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:(?:set\s+data\s+)?type)\b
       scope: keyword.other.ddl.psql
       push: expect-type
@@ -560,6 +643,9 @@ contexts:
     - include: expressions
 
   rename-column-to:
+    # RENAME [ COLUMN ] column_name TO new_column_name
+    # RENAME CONSTRAINT constraint_name TO new_constraint_name
+    # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.sql
       set: expect-column-name-declaration
@@ -569,6 +655,8 @@ contexts:
 
   dml-statements:
     - meta_prepend: true
+    # SELECT DISTINCT ON ( expression [, ...] ) ...
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-DISTINCT
     - match: \b(?i:distinct\s+on)\b
       scope: keyword.other.dml.sql
     # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
@@ -580,11 +668,16 @@ contexts:
     - match: \b(?i:do\s+(?:nothing|update))\b
       scope: keyword.other.dml.psql
     # DELETE FROM t USING u
+    # https://www.postgresql.org/docs/current/sql-delete.html
     - match: \b(?i:using)\b(?!\s*\()
       scope: keyword.other.dml.psql
       push: table-name-or-subquery
+    # table_name TABLESAMPLE sampling_method ( argument [, ...] ) [ REPEATABLE ( seed ) ]
+    # https://www.postgresql.org/docs/current/sql-select.html
     - match: \b(?i:tablesample)\b
       scope: keyword.other.dml.psql
+    # function_name ( ... ) [ WITH ORDINALITY ]
+    # https://www.postgresql.org/docs/current/sql-select.html
     - match: \b(?i:with\s+ordinality)\b
       scope: keyword.other.dml.psql
 
@@ -599,6 +692,8 @@ contexts:
         - table-name-or-subquery
 
   table-name-or-subquery:
+    # [ LATERAL ] ( select ) [ AS ] alias
+    # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
     - meta_prepend: true
     # COPY ... FROM STDIN
     - match: \b(?i:stdin|program)\b
@@ -668,6 +763,10 @@ contexts:
     - include: else-pop
 
   dollar-quoted-body:
+    # CREATE FUNCTION ... AS $tag$ definition $tag$
+    # DO [ LANGUAGE lang_name ] $tag$ code $tag$
+    # https://www.postgresql.org/docs/current/sql-createfunction.html
+    # https://www.postgresql.org/docs/current/sql-do.html
     - include: sql
 
 ###[ ON TARGET EXPRESSIONS ]###################################################
@@ -777,6 +876,8 @@ contexts:
     - match: ':(?!:)'
       scope: keyword.operator.range.psql
     - include: regex-operators
+    # expression ISNULL | expression NOTNULL
+    # https://www.postgresql.org/docs/current/functions-comparison.html#FUNCTIONS-COMPARISON-PRED-TABLE
     - match: \b(?i:isnull|notnull)\b
       scope: keyword.operator.logical.psql
     - match: \.\.
@@ -797,6 +898,8 @@ contexts:
       scope: keyword.operator.psql
 
   maybe-operator:
+    # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - meta_prepend: true
     # leave PostgreSQL specific operators to `operators`
     - match: (?=->|@>|<@|::|[#?~]|!~)
@@ -809,6 +912,8 @@ contexts:
       push: expect-regexp
 
   expect-regexp:
+    # string ~ 'pattern'
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - meta_include_prototype: false
     - match: \'
       scope: meta.string.regexp.psql punctuation.definition.string.begin.psql
@@ -823,6 +928,8 @@ contexts:
 ###[ LITERALS ]################################################################
 
   literals-and-variables:
+    # $n  positional parameter
+    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-PARAMETERS-POSITIONAL
     - meta_append: true
     # positional parameters of prepared statements and functions
     - match: (\$)\d+\b
@@ -838,9 +945,13 @@ contexts:
     - match: (\$(\w*)\$)
       scope: punctuation.definition.string.begin.psql
       push: inside-dollar-quoted-string
+    # U&'d\0061t\+000061' [ UESCAPE '!' ]
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
     - match: \b(?i:U&)\'
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
+    # B'1001'
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
     - match: \b(?i:B)\'
       scope: punctuation.definition.string.begin.sql
       push: inside-bit-string
@@ -853,6 +964,8 @@ contexts:
       push: inside-single-quoted-bytea-string
 
   inside-dollar-quoted-string:
+    # $tag$ string content $tag$
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - meta_include_prototype: false
     - meta_scope: meta.string.psql string.quoted.dollar.psql
     - match: \$\2\$
@@ -860,6 +973,8 @@ contexts:
       pop: 1
 
   inside-bit-string:
+    # B'1001'
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
     - match: \'
@@ -869,6 +984,8 @@ contexts:
       scope: invalid.illegal.not-a-bit.psql
 
   inside-single-quoted-escape-string:
+    # E'\n \x41 A'
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
     - match: \'\'
@@ -888,6 +1005,8 @@ contexts:
     - include: string-escapes
 
   inside-single-quoted-bytea-string:
+    # '\xDEADBEEF'::bytea
+    # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
     - match: \'\'

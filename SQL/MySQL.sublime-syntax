@@ -119,11 +119,15 @@ contexts:
     - include: number-sign-comments
 
   double-dash-comments:
+    # -- comment (requires whitespace after --)
+    # https://dev.mysql.com/doc/refman/8.4/en/comments.html
     - match: '--(?=\s)'
       scope: punctuation.definition.comment.sql
       push: inside-double-dash-comment
 
   number-sign-comments:
+    # # comment
+    # https://dev.mysql.com/doc/refman/8.4/en/comments.html
     - match: '#'
       scope: punctuation.definition.comment.sql
       push: inside-number-sign-comment
@@ -137,6 +141,8 @@ contexts:
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:
+    # DECLARE var_name [, var_name] ... type [DEFAULT value]
+    # https://dev.mysql.com/doc/refman/8.4/en/declare-local-variable.html
     - meta_scope: meta.declaration.sql
     - match: (?i:type)\b
       scope: keyword.declaration.type.sql
@@ -202,6 +208,8 @@ contexts:
         - expect-type
 
   condition-declaration-value:
+    # DECLARE condition_name CONDITION FOR { mysql_error_code | SQLSTATE [VALUE] sqlstate_value }
+    # https://dev.mysql.com/doc/refman/8.4/en/declare-condition.html
     - match: (?i:for)\b
       scope: keyword.other.sql
       set: inside-condition-declaration-value
@@ -214,6 +222,8 @@ contexts:
     - include: expressions
 
   handler-declaration-value:
+    # DECLARE { CONTINUE | EXIT | UNDO } HANDLER FOR condition_value [, ...] statement
+    # https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html
     - match: (?i:for)\b
       scope: keyword.other.sql
       set: inside-handler-declaration-value
@@ -494,6 +504,8 @@ contexts:
       scope: keyword.other.ddl.sql
 
   alter-table-args:
+    # ALTER TABLE tbl_name [alter_option [, alter_option] ...] [partition_options]
+    # https://dev.mysql.com/doc/refman/8.4/en/alter-table.html
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
       push: alter-table-add-target
@@ -740,6 +752,8 @@ contexts:
 ###[ DML LOAD STATEMENTS ]#####################################################
 
   dml-load-data:
+    # LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name' [REPLACE | IGNORE] INTO TABLE tbl_name ...
+    # https://dev.mysql.com/doc/refman/8.4/en/load-data.html
     - match: \b(?i:low_priority|concurrent|local)\b
       scope: storage.modifier.mysql
     - match: \b(?i:infile)\b
@@ -819,6 +833,8 @@ contexts:
     - include: expect-user-name
 
   set-other-assignment:
+    # SET variable = expr [, variable = expr] ...
+    # https://dev.mysql.com/doc/refman/8.4/en/set-variable.html
     - match: (?=\b\w+\s*:?=)
       scope: punctuation.accessor.dot.mysql
       push:
@@ -942,6 +958,7 @@ contexts:
 ###[ SHOW STATEMENTS ]#########################################################
 
   show-statements:
+    # https://dev.mysql.com/doc/refman/8.4/en/show.html
     - match: \b(?i:show|describe)\b
       scope: keyword.other.dml.sql
       push:
@@ -1025,6 +1042,8 @@ contexts:
       push: drop-index-args
 
   explain-parameters:
+    # {EXPLAIN | DESCRIBE | DESC} [explain_type] {explainable_stmt | FOR CONNECTION connection_id}
+    # https://dev.mysql.com/doc/refman/8.4/en/explain.html
     - match: \b(?i:format)\b
       scope: variable.parameter.explain.sql
     - include: assignment-operators-constants
@@ -1035,6 +1054,8 @@ contexts:
     - include: else-pop
 
   into:
+    # SELECT ... INTO { @var_name [, ...] | OUTFILE 'file_name' | DUMPFILE 'file_name' }
+    # https://dev.mysql.com/doc/refman/8.4/en/select-into.html
     - match: \b(?i:into\s+outfile)\b
       scope: keyword.other.dml.sql
       push:
@@ -1054,6 +1075,8 @@ contexts:
 ###[ OTHER STATEMENTS ]########################################################
 
   other-statements:
+    # https://dev.mysql.com/doc/refman/8.4/en/flow-control-statements.html
+    # https://dev.mysql.com/doc/refman/8.4/en/lock-tables.html
     # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
     - match: \b(?i:if)\b(?=\s*\((?![^;]*\b(?i:then)\b))
       scope: support.function.sql
@@ -1198,6 +1221,8 @@ contexts:
       push: single-string
 
   generated-always-as-expression:
+    # col_name data_type [GENERATED ALWAYS] AS (expr) [VIRTUAL | STORED]
+    # https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html
     - include: maybe-group
 
 ###[ EVENT EXPRESSIONS ]#######################################################
@@ -1351,6 +1376,7 @@ contexts:
     - include: else-pop
 
   partition-options:
+    # https://dev.mysql.com/doc/refman/8.4/en/partitioning-types.html
     # partition keywords
     - match: \b(?i:(?:sub)?partition by)\b
       scope: keyword.other.sql
@@ -1706,6 +1732,8 @@ contexts:
     - include: else-pop
 
   index-hint-lists:
+    # {USE | IGNORE | FORCE} {INDEX | KEY} [FOR {JOIN | ORDER BY | GROUP BY}] ([index_list])
+    # https://dev.mysql.com/doc/refman/8.4/en/index-hints.html
     - match: \b(?i:(?:force|ignore|use)\s+(?:index|key))\b
       scope: keyword.other.dml.sql
       push:
@@ -1840,6 +1868,8 @@ contexts:
     - include: identifier-part
 
   identifier-part:
+    # `quoted identifier`
+    # https://dev.mysql.com/doc/refman/8.4/en/identifiers.html
     - meta_prepend: true
     - include: backtick-quoted-identifier-part
     - include: single-quoted-identifier-part
@@ -1881,6 +1911,8 @@ contexts:
       scope: keyword.other.unit.sql
 
   variables:
+    # @user_var, @@[global. | session.]system_var
+    # https://dev.mysql.com/doc/refman/8.4/en/user-variables.html
     - match: (:){{simple_identifier}}\b
       scope: variable.parameter.sql
       captures:
@@ -1919,6 +1951,8 @@ contexts:
     - include: interpolations
 
   double-quoted-strings:
+    # "string" (unless ANSI_QUOTES SQL mode is enabled)
+    # https://dev.mysql.com/doc/refman/8.4/en/string-literals.html
     - match: \"
       scope: punctuation.definition.string.begin.sql
       push: inside-double-quoted-string

@@ -20,7 +20,9 @@ contexts:
 
   strings:
     - meta_prepend: true
-    # unicode character string literal
+    # <Unicode character string literal> ::=
+    #   U&<quote> [ <Unicode representation>... ] <quote> [ UESCAPE <escape character> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
     - match: \b(?i:U&)\'
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-string

@@ -62,6 +62,8 @@ contexts:
 ###[ DECLARE STATEMENTS ]######################################################
 
   declare-statements:
+    # DECLARE { @local_variable [AS] data_type [ = value ] | @cursor_variable_name CURSOR } [, ...]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
     - match: \b(?i:declare)\b
       scope: keyword.declaration.variable.sql
       push: inside-declaration
@@ -105,6 +107,8 @@ contexts:
       scope: storage.modifier.tsql
 
   create-sequence:
+    # CREATE SEQUENCE [schema_name.] sequence_name [ AS data_type ] [ START WITH n ] [ INCREMENT BY n ] ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql
     - match: \b(?i:sequence)\b
       scope: keyword.other.ddl.sql
       set:
@@ -122,6 +126,7 @@ contexts:
     - include: create-common-args
 
   create-table-args:
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - meta_prepend: true
     - match: (?=\b(?i:as)\b)
       pop: 1
@@ -139,6 +144,7 @@ contexts:
         - expect-user-name
 
   alter-table-args:
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - meta_prepend: true
     - match: \b(?i:with\s+check\b)
       scope: keyword.other.ddl.tsql
@@ -188,10 +194,12 @@ contexts:
     - include: top
 
   dml-delete:
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/delete-transact-sql
     - meta_prepend: true
     - include: top
 
   dml-update:
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
     - meta_prepend: true
     - include: top
 
@@ -202,6 +210,8 @@ contexts:
       push: table-name-or-subquery
 
   top:
+    # TOP (expression) [PERCENT] [ WITH TIES ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql
     - match: (?i)\b(top)\b(?:\s*(?:(\()\s*)?(\d+)(?:\s*(\)))?(?:\s+(percent\b))?)?
       captures:
         1: keyword.other.dml.tsql
@@ -211,6 +221,8 @@ contexts:
         5: keyword.other.dml.tsql
 
   for-xml:
+    # FOR XML { RAW | AUTO | EXPLICIT | PATH } [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-for-clause-transact-sql
     - match: \b(?i:raw|auto|elements|root|path)\b
       scope: keyword.other.tsql
     - match: \b(?:XSINIL|XMLSCHEMA)\b # case-sensitive?! TODO: need to check
@@ -223,6 +235,7 @@ contexts:
 ###[ DML SET STATEMENTS ]######################################################
 
   set-target:
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statements-transact-sql
     - meta_prepend: true
     - match: \b(?i:nocount|ansi_nulls|quoted_identifier|xact_abort|ansi_warnings|noexec|showplan_(?:all|text|xml))\b
       scope: constant.language.switch.tsql
@@ -243,6 +256,8 @@ contexts:
       scope: punctuation.separator.sequence.tsql
 
   transaction-isolation-level:
+    # SET TRANSACTION ISOLATION LEVEL { READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SNAPSHOT | SERIALIZABLE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
     - match: \b(?i:READ\s+UNCOMMITTED|READ\s+COMMITTED|REPEATABLE\s+READ|SNAPSHOT|SERIALIZABLE)\b
       scope: constant.language.tsql
       pop: 1
@@ -250,6 +265,8 @@ contexts:
       pop: 1
 
   deadlock-priority:
+    # SET DEADLOCK_PRIORITY { LOW | NORMAL | HIGH | <numeric-priority> | @deadlock_var }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-deadlock-priority-transact-sql
     - match: \b(?i:low|normal|high)\b
       scope: constant.language.tsql
       pop: 1
@@ -323,12 +340,16 @@ contexts:
         2: punctuation.definition.label.tsql
 
   execute-args:
+    # EXEC[UTE] [ @return_status = ] module_name [ [ @parameter = ] value [ OUTPUT ] ] [, ...]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - include: pop-on-top-level-reserved-word
     - include: assignment-operators
     - include: expressions
     - include: else-pop
 
   raiserror-args:
+    # RAISERROR ( { msg_id | msg_str | @local_variable }, severity, state [, argument [, ...] ] ) [ WITH option [, ...] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
       set: raiserror-options
@@ -341,6 +362,8 @@ contexts:
     - include: else-pop
 
   waitfor-args:
+    # WAITFOR { DELAY 'time_to_pass' | TIME 'time_to_execute' | ( receive_statement ) [, TIMEOUT timeout] }
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/waitfor-transact-sql
     - match: \b(?i:delay|time)\b
       scope: storage.type.tsql
       pop: 1
@@ -349,6 +372,7 @@ contexts:
 ###[ CTE WITH STATEMENTS ]#####################################################
 
   cte-with:
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql
     - match: \b(?i:with)\b(?=\s*(?:\[\w+\]|\w+)\s*\()
       scope: keyword.other.dml.sql
       push:
@@ -412,6 +436,8 @@ contexts:
       push: function-call-arguments
 
   cast-arguments:
+    # CAST ( expression AS data_type [ ( length ) ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
@@ -429,6 +455,8 @@ contexts:
     - include: expressions-or-column-names
 
   inside-convert-arguments:
+    # CONVERT ( data_type [ ( length ) ] , expression [ , style ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - match: \)
       scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
@@ -455,6 +483,8 @@ contexts:
     - include: immediately-pop
 
   inside-cursor-declaration:
+    # DECLARE cursor_name CURSOR [ LOCAL | GLOBAL ] [ FORWARD_ONLY | SCROLL ] ... FOR select_statement
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
     - meta_content_scope: meta.cursor-declaration.tsql
     - match: |-
         \b(?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | KEYSET | OPTIMISTIC
@@ -489,6 +519,8 @@ contexts:
     - include: else-pop
 
   merge-condition:
+    # WHEN [ NOT ] MATCHED [ BY { TARGET | SOURCE } ] [ AND clause_search_condition ] THEN merge_matched
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
     - match: \b(?i:by\s+(?:source|target))\b
       scope: keyword.other.tsql
     - match: \b(?i:then)\b
@@ -546,6 +578,8 @@ contexts:
     - include: else-pop
 
   with-table-options:
+    # WITH ( table_hint [ [ , ] ...n ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table
     - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
       push: maybe-with-group
@@ -733,6 +767,7 @@ contexts:
       set: inside-openrowset-call
 
   inside-openrowset-call:
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-transact-sql
     - meta_content_scope: meta.group.sql
     - match: \)
       scope: meta.function-call.tsql meta.group.tsql punctuation.section.arguments.end.sql
@@ -758,6 +793,8 @@ contexts:
       set: maybe-table-sample
 
   maybe-table-sample:
+    # TABLESAMPLE [SYSTEM] ( sample_number [ PERCENT | ROWS ] ) [ REPEATABLE ( repeat_seed ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - include: table-hints-without-with
     - include: with-table-options
     - match: \b(?i:tablesample(?:\s+system)?)\b
@@ -832,6 +869,7 @@ contexts:
     - include: expressions-or-column-names
 
   built-in-type:
+    # https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-types-transact-sql
     - meta_prepend: true
     - match: |-
         (?xi)
