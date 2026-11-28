@@ -265,8 +265,7 @@ contexts:
     - match: \b(?i:all|session\s+authorization|time\s+zone)\b
       scope: constant.language.psql
       pop: 1
-    - match: (?=\S)
-      set: [variable-name, single-identifier]
+    - include: expect-variable-name
 
   lock-args:
     # LOCK [ TABLE ] [ ONLY ] name [ * ] [, ...] [ IN lockmode MODE ] [ NOWAIT ]
@@ -284,8 +283,7 @@ contexts:
       scope: keyword.other.psql
     - include: comma-separators
     - include: pop-on-top-level-reserved-word
-    - match: (?=;)
-      pop: 1
+    - include: pop-before-terminator
     - include: expect-table-names
 
   maybe-concurrently:
@@ -321,9 +319,7 @@ contexts:
         1: keyword.other.sql
         2: keyword.other.psql
       push: expect-table-name
-    - match: \b(?i:from)\b
-      scope: keyword.context.sql
-      push: expect-user-name
+    - include: from-user-names
     - match: \b(?i:with\s+(?:grant|admin|inherit|set)\s+option|granted\s+by|cascade|restrict)\b
       scope: keyword.other.psql
     - match: \b(?i:usage|connect|temp(?:orary)?|references|trigger|maintain|set|alter\s+system)\b
@@ -369,11 +365,7 @@ contexts:
     # and are terminated by BEGIN.
     - include: statement-terminators
     - include: pop-on-top-level-reserved-word
-    - match: (?=\S)
-      push:
-        - variable-declaration-type
-        - variable-declaration-separator
-        - expect-variable-name
+    - include: variable-declarations
 
   variable-declaration-type:
     # DECLARE name [ BINARY ] [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
@@ -410,9 +402,7 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: constraint-target-type
-    - match: \b(?i:using)\b
-      scope: keyword.other.ddl.sql
-      push: index-type-value
+    - include: index-methods
     # targets
     - match: \b(?i:cast)\b
       scope: support.function.psql
@@ -556,9 +546,7 @@ contexts:
     #     [ TABLESPACE tablespace_name ] [ WHERE predicate ]
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - meta_prepend: true
-    - match: \b(?i:using)\b
-      scope: keyword.other.ddl.sql
-      push: index-type-value
+    - include: index-methods
     - match: \b(?i:include)\b
       scope: keyword.other.ddl.psql
     - match: \b(?i:nulls\s+(?:not\s+)?distinct)\b
@@ -733,8 +721,7 @@ contexts:
       scope: keyword.other.ddl.psql
     - match: \b(?i:add\s+generated\s+(?:always|by\s+default)\s+as\s+identity)\b
       scope: keyword.other.ddl.psql
-    - match: (?=[,;)])
-      pop: 1
+    - include: alter-column-action-end
     - include: pop-on-top-level-reserved-word
     - include: expressions
 
@@ -781,9 +768,7 @@ contexts:
       scope: keyword.other.dml.psql
 
   maybe-set-clause-list:
-    - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
-      set: set-clause-list
+    - include: set-clauses
     - include: else-pop
 
   join-expressions:
@@ -940,6 +925,13 @@ contexts:
 
 ###[ INDEX EXPRESSIONS ]#####################################################
 
+  index-methods:
+    # USING method (CREATE INDEX, COMMENT ON OPERATOR CLASS | FAMILY)
+    # https://www.postgresql.org/docs/current/sql-createindex.html
+    - match: \b(?i:using)\b
+      scope: keyword.other.ddl.sql
+      push: index-type-value
+
   index-type-value:
     # https://www.postgresql.org/docs/current/indexes-types.html
     - match: \b(?i:btree|hash|gist|spgist|gin|brin)\b
@@ -948,19 +940,6 @@ contexts:
     - include: else-pop
 
 ###[ TYPES ]###################################################################
-
-  maybe-type-group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-type-group
-    - include: else-pop
-
-  inside-type-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: comma-separators
-    - match: (?=\S)
-      push: expect-type
 
 ###[ IDENTIFIERS ]#############################################################
 
@@ -1137,25 +1116,23 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
-    - match: \'
-      scope: punctuation.definition.string.end.sql
-      pop: 1
+    - include: single-quoted-string-end
     - match: '[^01\s'']+'
       scope: invalid.illegal.not-a-bit.psql
+
+  octal-escapes:
+    - match: \\[0-7]{1,3}
+      scope: constant.character.escape.sql
 
   inside-single-quoted-escape-string:
     # E'\n \x41 A'
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
-    - match: \'\'
-      scope: constant.character.escape.sql
-    - match: \'
-      scope: punctuation.definition.string.end.sql
-      pop: 1
+    - include: single-quoted-string-escapes
+    - include: single-quoted-string-end
     - include: string-prototype
-    - match: \\[0-7]{1,3}
-      scope: constant.character.escape.sql
+    - include: octal-escapes
     - match: \\x\h{1,2}
       scope: constant.character.escape.sql
     - match: \\u\h{4}
@@ -1169,14 +1146,10 @@ contexts:
     # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
-    - match: \'\'
-      scope: constant.character.escape.sql
-    - match: \'
-      scope: punctuation.definition.string.end.sql
-      pop: 1
+    - include: single-quoted-string-escapes
+    - include: single-quoted-string-end
     - include: string-prototype
-    - match: \\[0-7]{1,3}
-      scope: constant.character.escape.sql
+    - include: octal-escapes
     - match: \\x\h{8}
       scope: constant.character.escape.sql
     - include: string-escapes

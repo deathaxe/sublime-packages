@@ -72,8 +72,7 @@ contexts:
     - match: \b(?i:clustering)\b
       scope: keyword.other.cql
     # WITH CLUSTERING ORDER BY ( column [ ASC | DESC ], ... )
-    - match: \b(?i:order\s+by)\b
-      scope: keyword.other.dml.sql
+    - include: order-by-keywords
     - match: \b(?i:with)\b
       scope: keyword.other.cql
 
@@ -209,9 +208,7 @@ contexts:
 
   inside-column-declaration-list:
     - meta_scope: meta.group.table-columns.sql
-    - match: \)
-      scope: punctuation.section.group.end.sql
-      pop: 1
+    - include: group-end
     - match: \b(?i:(primary\s+key))\s*(\()
       captures:
         1: storage.modifier.cql

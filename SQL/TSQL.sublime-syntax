@@ -90,13 +90,11 @@ contexts:
     - match: =
       scope: keyword.operator.assignment.sql
       push: declare-variable-value
-    - match: ','
-      scope: punctuation.separator.sequence.tsql
+    - include: tsql-comma-separators
     - include: else-pop
 
   declare-variable-value:
-    - match: (?=,)
-      pop: 1
+    - include: pop-before-comma
     - include: statement-end
     - include: expressions-or-column-names
 
@@ -165,17 +163,11 @@ contexts:
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
       push: maybe-merge-set-clause-list
-    - match: \b(?i:insert)\b
-      scope: keyword.other.dml.sql
-      push: maybe-column-name-list
-    - match: \b(?i:delete)\b
-      scope: keyword.other.dml.sql
+    - include: merge-insert-delete-operations
     - include: sql
 
   maybe-merge-set-clause-list:
-    - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
-      set: set-clause-list
+    - include: set-clauses
     - include: else-pop
 
   cursor-statement:
@@ -214,9 +206,12 @@ contexts:
     - match: (?=\S)
       set: routine-statements
 
-  routine-statements:
+  pop-before-go:
     - match: (?=^\s*(?i:go)\b)
       pop: 1
+
+  routine-statements:
+    - include: pop-before-go
     # routines can't be nested, so another one starts a new batch
     - match: (?=\b(?i:(?:create|alter)(?:\s+or\s+alter)?\s+(?:proc(?:edure)?|function|trigger|view))\b)
       pop: 1
@@ -229,8 +224,7 @@ contexts:
     - match: \b(?i:begin)\b(?!\s+(?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)\b)
       scope: keyword.control.flow.begin.tsql
       push: routine-block
-    - match: (?=^\s*(?i:go)\b)
-      pop: 1
+    - include: pop-before-go
     - include: sql
 
   create-other-args:
@@ -325,8 +319,7 @@ contexts:
     - match: \b(?i:using)\b  # note: maybe valid only in merge statements
       scope: keyword.context.resource.tsql
       push: table-name-or-subquery
-    - match: \b(?i:on)\b
-      scope: keyword.control.conditional.sql
+    - include: merge-on-conditions
     # - match: \b(?i:set)\b
     #   scope: keyword.other.dml.tsql
     #   push: maybe-transaction-isolation-level
@@ -393,6 +386,9 @@ contexts:
     - match: =(?!=)
       scope: keyword.operator.assignment.sql
     - include: operators
+    - include: tsql-comma-separators
+
+  tsql-comma-separators:
     - match: ','
       scope: punctuation.separator.sequence.tsql
 
@@ -402,8 +398,7 @@ contexts:
     - match: \b(?i:READ\s+UNCOMMITTED|READ\s+COMMITTED|REPEATABLE\s+READ|SNAPSHOT|SERIALIZABLE)\b
       scope: constant.language.tsql
       pop: 1
-    - match: (?=\S)
-      pop: 1
+    - include: else-pop
 
   deadlock-priority:
     # SET DEADLOCK_PRIORITY { LOW | NORMAL | HIGH | <numeric-priority> | @deadlock_var }
@@ -604,20 +599,11 @@ contexts:
       scope: support.function.scalar.sql
       push: function-call-arguments
 
-  cast-arguments:
+  inside-cast-arguments:
     # CAST ( expression AS data_type [ ( length ) ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-cast-arguments
-    - include: else-pop
-
-  inside-cast-arguments:
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - match: \)
-      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
-      pop: 1
+    - include: function-call-arguments-end
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.tsql
       push: expect-type
@@ -627,11 +613,8 @@ contexts:
     # CONVERT ( data_type [ ( length ) ] , expression [ , style ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - match: \)
-      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
-      pop: 1
-    - match: ','
-      scope: punctuation.separator.arguments.sql
+    - include: function-call-arguments-end
+    - include: function-call-argument-separators
     - include: expressions-or-column-names
 
   inside-function-call-arguments:
@@ -833,11 +816,14 @@ contexts:
       set: expect-filegroup-name
     - include: else-pop
 
-  inside-index-names-group:
-    - meta_content_scope: meta.group.tsql
+  tsql-group-end:
     - match: \)
       scope: meta.group.tsql punctuation.section.group.end.tsql
       pop: 1
+
+  inside-index-names-group:
+    - meta_content_scope: meta.group.tsql
+    - include: tsql-group-end
     - include: comma-separators
     - include: column-name-list
     - include: literals-and-variables
@@ -845,9 +831,7 @@ contexts:
 
   inside-optimize-for-group:
     - meta_content_scope: meta.group.tsql
-    - match: \)
-      scope: meta.group.tsql punctuation.section.group.end.tsql
-      pop: 1
+    - include: tsql-group-end
     - match: \b(?i:unknown)\b
       scope: keyword.other.tsql
     - include: expressions
@@ -857,9 +841,13 @@ contexts:
     - include: onoff-constants
     - include: else-pop
 
-  with-other-assignment:
+  pop-before-next-item:
+    # list items end before a comma or the closing parenthesis
     - match: (?=[,)])
       pop: 1
+
+  with-other-assignment:
+    - include: pop-before-next-item
     - include: onoff-constants
     - include: pop-on-top-level-reserved-word
     - include: expressions
@@ -999,9 +987,7 @@ contexts:
 
   inside-tablesample-group:
     - meta_scope: meta.group.tablesample.sql
-    - match: \)
-      scope: punctuation.section.group.end.sql
-      pop: 1
+    - include: group-end
     - match: \b(?i:rows|percent)\b
       scope: constant.language.sql
     - include: expressions
@@ -1049,8 +1035,7 @@ contexts:
 
   computed-column-definition:
     - meta_content_scope: meta.computed-column-definition.tsql
-    - match: (?=[,)])
-      pop: 1
+    - include: pop-before-next-item
     - match: (?=\b(?i:constraint)\b)
       pop: 1
     - include: expressions-or-column-names
@@ -1144,13 +1129,6 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.filegroup-name.tsql
     - include: immediately-pop
-
-  expect-label-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [label-name, single-identifier]
 
   label-name:
     - meta_include_prototype: false
