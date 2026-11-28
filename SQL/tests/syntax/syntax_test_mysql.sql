@@ -8628,8 +8628,8 @@ CREATE TRIGGER tr BEFORE INSERT ON t FOR EACH ROW SET NEW.a = 1;
 --                              ^^ keyword.other.sql
 --                                 ^ meta.table-name.sql
 --                                   ^^^ keyword.other.ddl.sql
---                                       ^^^^ keyword.other.ddl.sql
---                                            ^^^ keyword.other.ddl.sql
+--                                       ^^^^ storage.modifier.sql
+--                                            ^^^ storage.modifier.sql
 --                                                ^^^ keyword.other.dml.sql
 --                                                    ^^^ variable.language.transition.sql
 --                                                       ^ punctuation.accessor.dot.sql - meta.column-name
@@ -9193,8 +9193,8 @@ CREATE DEFINER = CURRENT_USER TRIGGER trg BEFORE INSERT ON t FOR EACH ROW SET NE
 --                                                      ^^ keyword.other.sql
 --                                                         ^ meta.table-name.sql
 --                                                           ^^^ keyword.other.ddl.sql
---                                                               ^^^^ keyword.other.ddl.sql
---                                                                    ^^^ keyword.other.ddl.sql
+--                                                               ^^^^ storage.modifier.sql
+--                                                                    ^^^ storage.modifier.sql
 --                                                                        ^^^ keyword.other.dml.sql
 --                                                                            ^^^ variable.language.transition.sql
 --                                                                               ^ punctuation.accessor.dot.sql

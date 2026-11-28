@@ -289,9 +289,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-definition
     - match: \b(?i:(?:before|after|instead\s+of)(?:\s+(?:or\s+)?(?:insert|update|delete|truncate))+)\b
       scope: keyword.other.ddl.sql
-    - match: \b(?i:for\s+each\s+(?:row|statement))\b(?!\s+(?i:execute)\b)
+    - match: \b(?i:for)\b
       scope: keyword.other.ddl.sql
-      set: triggered-action
+      push: create-other-for-clause-args
     - include: sequence-options
     - include: on-table-names
     # <domain constraint> ::= [ <constraint name definition> ] <check constraint definition>
@@ -345,17 +345,14 @@ contexts:
       pop: 1
     - include: else-pop
 
-  sequence-options:
-    # <sequence generator options>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#common-sequence-generator-options
-    - match: \b(?i:(start)\s+(with)|(restart)(?:\s+(with))?)\b
-      captures:
-        1: storage.modifier.sql
-        2: keyword.other.sql
-        3: storage.modifier.sql
-        4: keyword.other.sql
-    - match: \b(?i:increment\s+by|(?:no\s+)?(?:minvalue|maxvalue|cycle))\b
+  create-other-for-clause-args:
+    # <triggered action> ::= [ FOR EACH { ROW | STATEMENT } ] [ WHEN ( <search condition> ) ]
+    #   <triggered SQL statement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-action
+    - match: \b(?i:each\s+(?:row|statement))\b
       scope: storage.modifier.sql
+      set: triggered-action
+    - include: else-pop
 
   triggered-action:
     # <triggered action> ::= [ FOR EACH { ROW | STATEMENT } ] [ WHEN ( <search condition> ) ]
@@ -369,6 +366,18 @@ contexts:
       scope: keyword.other.ddl.sql
       push: expect-other-name
     - include: expect-routine-body
+
+  sequence-options:
+    # <sequence generator options>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#common-sequence-generator-options
+    - match: \b(?i:(start)\s+(with)|(restart)(?:\s+(with))?)\b
+      captures:
+        1: storage.modifier.sql
+        2: keyword.other.sql
+        3: storage.modifier.sql
+        4: keyword.other.sql
+    - match: \b(?i:increment\s+by|(?:no\s+)?(?:minvalue|maxvalue|cycle))\b
+      scope: storage.modifier.sql
 
   create-other-condition:
     - meta_include_prototype: false
@@ -747,6 +756,13 @@ contexts:
     - include: else-pop
 
   alter-common:
+    # <alter table constraint definition> ::= ALTER CONSTRAINT <constraint name> <constraint enforcement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-table-constraint-definition
+    - match: \b(?i:(alter)\s+(constraint))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      push: expect-constraint-name
     # <add table constraint definition> ::= ADD <table constraint definition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-constraint-definition
     - match: \b(?i:(add)\s+(constraint))\b
@@ -786,6 +802,7 @@ contexts:
   alter-table-args:
     - include: alter-columns
     - include: alter-common
+    - include: constraint-characteristics
     - include: pop-on-top-level-reserved-word
     - include: expressions-or-column-names
 
@@ -1322,6 +1339,11 @@ contexts:
     - include: expressions-or-column-names
 
   window-expressions:
+    # <null treatment> ::= RESPECT NULLS | IGNORE NULLS
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-treatment
+    # lead | lag | first_value | last_value | nth_value ( ... ) [ <null treatment> ] OVER ...
+    - match: \b(?i:(?:respect|ignore)\s+nulls)\b
+      scope: keyword.other.sql
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-function
     # function() OVER name | OVER (specification)
     - match: \b(?i:over)\b
@@ -1576,9 +1598,9 @@ contexts:
     #   TO <grantee> [ { , <grantee> }... ] [ WITH ADMIN OPTION ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
     - include: grant
-    - include: role-names
+    - include: other-names
 
-  role-names:
+  other-names:
     - match: (?=[\w"])
       push: expect-other-name
 
@@ -1602,7 +1624,7 @@ contexts:
         2: constant.language.public.sql
     - include: from-user-names
     - include: grant
-    - include: role-names
+    - include: other-names
 
   from-user-names:
     - match: \b(?i:from)\b
@@ -2253,6 +2275,7 @@ contexts:
     - match: \b(?i:unique)\b
       scope: storage.modifier.sql
       push: maybe-column-name-list
+    - include: constraint-characteristics
     - include: logical-operators
     - include: constants
     - include: column-reference-definitions
@@ -2276,6 +2299,19 @@ contexts:
   maybe-column-name-list:
     - include: column-name-list
     - include: else-pop
+
+  constraint-characteristics:
+    # <constraint characteristics> ::=
+    #   <constraint check time> [ [ NOT ] DEFERRABLE ] [ <constraint enforcement> ] | ...
+    # <constraint check time> ::= INITIALLY DEFERRED | INITIALLY IMMEDIATE
+    # <constraint enforcement> ::= [ NOT ] ENFORCED
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-characteristics
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-check-time
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-enforcement
+    - match: \b(?i:deferrable|enforced)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:initially\s+(?:deferred|immediate))\b
+      scope: storage.modifier.sql
 
   generated-as:
     - match: \b(?i:as)\b

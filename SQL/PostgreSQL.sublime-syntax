@@ -56,8 +56,6 @@ contexts:
     - match: \b(?i:after(?:\s+(?:insert|update|or))+)\b
       scope: keyword.other.psql
       push: maybe-on-table-name
-    - match: \b(?i:for\s+each\s+(?:row|statement)\s+execute\s+(?:function|procedure))\b
-      scope: keyword.other.psql
 
   create-extension:
     # https://www.postgresql.org/docs/current/sql-createextension.html
@@ -155,6 +153,7 @@ contexts:
       captures:
         1: storage.modifier.psql
         2: keyword.other.psql
+    - include: replication-object-clauses
 
   create-other-as-args:
     # CREATE TYPE name AS ENUM ( [ 'label' [, ... ] ] ) | AS RANGE ( ... )
@@ -163,6 +162,69 @@ contexts:
     - match: \b(?i:enum|range)\b
       scope: storage.type.psql
       set: create-other-args
+
+  create-other-for-clause-args:
+    # CREATE PUBLICATION name [ FOR { publication_object [, ...] | publication_all_object [, ...] } ]
+    # https://www.postgresql.org/docs/current/sql-createpublication.html
+    - meta_prepend: true
+    - match: \b{{publication_all_objects}}\b
+      scope: keyword.other.ddl.psql
+      set: publication-objects
+    - match: \b(?i:tables\s+in\s+schema)\b
+      scope: keyword.other.ddl.psql
+      set:
+        - publication-objects
+        - expect-other-name
+    - match: \b(?i:table)\b
+      scope: keyword.other.ddl.sql
+      set: publication-objects
+
+  publication-objects:
+    # publication_object: TABLE table_and_columns [, ...] | TABLES IN SCHEMA { schema_name | CURRENT_SCHEMA } [, ...]
+    # publication_all_object: ALL TABLES [ EXCEPT ( TABLE table_object [, ...] ) ] | ALL SEQUENCES
+    # table_and_columns: [ ONLY ] table_name [ * ] [ ( column_name [, ...] ) ] [ WHERE ( expression ) ]
+    - match: \b(?i:except)\b
+      scope: keyword.other.ddl.psql
+      push: publication-except-args
+    - include: publication-tables
+    # next publication object, or the next table of a TABLE list
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: create-other-for-clause-args
+    - include: else-pop
+
+  publication-except-args:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-publication-except-args
+    - include: else-pop
+
+  inside-publication-except-args:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: publication-tables
+    - include: comma-separators
+
+  publication-tables:
+    - match: \b(?i:table)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:only)\b
+      scope: storage.modifier.psql
+    - include: wildcard-identifiers
+    - match: \b(?i:where)\b
+      scope: keyword.other.dml.sql
+      push: maybe-group
+    - include: column-name-list
+    - match: (?=[\w"])
+      push: expect-table-name
+
+  triggered-action:
+    # CREATE TRIGGER ... [ FOR [ EACH ] { ROW | STATEMENT } ] EXECUTE { FUNCTION | PROCEDURE } function_name ( arguments )
+    # https://www.postgresql.org/docs/current/sql-createtrigger.html
+    - meta_prepend: true
+    - match: \b(?i:execute\s+(?:function|procedure))\b
+      scope: keyword.other.psql
+      set: create-common-args
 
   create-other-with-clause-args:
     # CREATE VIEW | MATERIALIZED VIEW ... WITH ( parameter [= value] [, ...] )
@@ -178,6 +240,48 @@ contexts:
     # WITH ( parameter [= value] [, ...] )
     - match: (?=\()
       set: maybe-group
+
+  replication-object-clauses:
+    # CREATE SUBSCRIPTION name { SERVER server_name | CONNECTION 'conninfo' } PUBLICATION name [, ...]
+    # ALTER SUBSCRIPTION name { SERVER server_name | [ ADD | DROP | SET ] PUBLICATION ... |
+    #   REFRESH { PUBLICATION | SEQUENCES } | ... }
+    # https://www.postgresql.org/docs/current/sql-createsubscription.html
+    # https://www.postgresql.org/docs/current/sql-altersubscription.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.ddl.psql
+      push: expect-other-name
+    - match: \b(?i:(?:(?:add|drop|set)\s+)?publication)\b
+      scope: keyword.other.ddl.psql
+      push: publication-names
+    - match: \b(?i:refresh)\b
+      scope: keyword.other.ddl.psql
+      push: subscription-refresh-args
+    # CREATE FOREIGN DATA WRAPPER name [ HANDLER handler_function | NO HANDLER ]
+    #   [ VALIDATOR validator_function | NO VALIDATOR ] [ CONNECTION connection_function | NO CONNECTION ]
+    # https://www.postgresql.org/docs/current/sql-createforeigndatawrapper.html
+    - match: \b(?i:no\s+{{fdw_function_kinds}})\b
+      scope: keyword.other.ddl.psql
+    - match: \b{{fdw_function_kinds}}\b
+      scope: keyword.other.ddl.psql
+      push: maybe-fdw-function-name
+
+  maybe-fdw-function-name:
+    # CONNECTION 'conninfo' of subscriptions is a string
+    - match: (?=[\w"])
+      set: expect-function-name
+    - include: else-pop
+
+  publication-names:
+    - include: other-names
+    - include: comma-separators
+    - include: else-pop
+
+  subscription-refresh-args:
+    # REFRESH { PUBLICATION [ WITH ( refresh_option [= value] [, ... ] ) ] | SEQUENCES }
+    - match: \b(?i:publication|sequences)\b
+      scope: keyword.other.ddl.psql
+      pop: 1
+    - include: else-pop
 
   create-table-args:
     # https://www.postgresql.org/docs/current/sql-createtable.html
@@ -232,6 +336,10 @@ contexts:
     - match: \b(?i:oids)\b
       scope: storage.modifier.psql
       pop: 1
+
+  on-conflict-select-args:
+    - include: locking-clauses
+    - include: else-pop
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
@@ -310,6 +418,10 @@ contexts:
     - include: else-pop
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
+
+  alter-other-args:
+    - meta_prepend: true
+    - include: replication-object-clauses
 
   alter-table-args:
     # https://www.postgresql.org/docs/current/sql-altertable.html
@@ -404,6 +516,10 @@ contexts:
       push: expect-constraint-name
     - match: \b(?i:do\s+nothing)\b
       scope: keyword.other.dml.psql
+    # DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE condition ]
+    - match: \b(?i:do\s+select)\b
+      scope: keyword.other.dml.psql
+      push: on-conflict-select-args
     - match: \b(?i:do\s+update)\b
       scope: keyword.other.dml.psql
       push: maybe-set-clause-list
@@ -615,13 +731,23 @@ contexts:
       push:
         - maintenance-statement
         - maintenance-options
-    # CHECKPOINT
-    # DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
+    # CHECKPOINT [ ( option [, ...] ) ]
     # https://www.postgresql.org/docs/current/sql-checkpoint.html
+    - match: \b(?i:checkpoint)\b
+      scope: keyword.other.psql
+      push:
+        - maintenance-meta
+        - maintenance-options
+    # DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
     # https://www.postgresql.org/docs/current/sql-discard.html
-    - match: \b(?i:checkpoint|discard\s+(?:all|plans|sequences|temp(?:orary)?))\b
+    - match: \b(?i:discard\s+(?:all|plans|sequences|temp(?:orary)?))\b
       scope: keyword.other.psql
       push: maintenance-meta
+    # WAIT FOR LSN 'lsn' [ WITH ( option [, ...] ) ]
+    # https://www.postgresql.org/docs/current/sql-wait.html
+    - match: \b(?i:wait\s+for\s+lsn)\b
+      scope: keyword.other.psql
+      push: wait-statement
     # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
     - match: \b(?i:refresh\s+materialized\s+view)\b
       scope: keyword.other.ddl.psql
@@ -752,7 +878,30 @@ contexts:
   maintenance-statement:
     - meta_scope: meta.statement.maintenance.sql
     - include: statement-end
+    # CLUSTER [ VERBOSE ] [ table_name [ USING index_name ] ]
+    # REPACK [ ( option [, ...] ) ] [ table_and_columns [ USING INDEX [ index_name ] ] ]
+    # https://www.postgresql.org/docs/current/sql-cluster.html
+    # https://www.postgresql.org/docs/current/sql-repack.html
+    - match: \b(?i:using)\b
+      scope: keyword.other.psql
+      push: maintenance-using-args
+    # table_and_columns: table_name [ ( column_name [, ...] ) ]
+    - match: (?=(?:{{simple_identifier}}\s*\.\s*)?{{simple_identifier}}\s*\()
+      push:
+        - maybe-column-name-list
+        - expect-table-name
     - include: sql
+
+  maintenance-using-args:
+    - match: \b(?i:index)\b
+      scope: keyword.other.psql
+      set: maybe-index-name
+    - include: maybe-index-name
+
+  maybe-index-name:
+    - match: (?=[^\s;])
+      set: expect-index-name
+    - include: else-pop
 
   maybe-concurrently:
     # REFRESH MATERIALIZED VIEW [ CONCURRENTLY ] name [ WITH [ NO ] DATA ]
@@ -795,6 +944,12 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.show.sql
     - include: immediately-pop
+
+  wait-statement:
+    - meta_scope: meta.statement.wait.sql
+    - include: with-parameter-group-clauses
+    - include: statement-end
+    - include: sql
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -1383,7 +1538,9 @@ variables:
     | parameter | schema | sequence | tablespace | type )
   function_volatility: (?i:immutable|stable|volatile)
   for_non_loop_keywords: (?i:update|share|no\s+key|key\s+share|each|values)
-  maintenance_commands: (?i:vacuum|analy[sz]e|cluster|reindex)
+  publication_all_objects: (?i:all\s+(?:tables|sequences))
+  fdw_function_kinds: (?i:handler|validator|connection)
+  maintenance_commands: (?i:vacuum|analy[sz]e|cluster|reindex|repack)
   copy_sources: (?i:stdin|stdout|program)
   truncate_options: (?i:(?:restart|continue)\s+identity|cascade|restrict)
   notification_commands: (?i:listen|unlisten|notify)

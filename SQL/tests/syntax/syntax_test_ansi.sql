@@ -3236,3 +3236,96 @@ CREATE PROCEDURE p (IN a INTEGER) BEGIN ATOMIC DELETE FROM t WHERE c = a; END;
 --                                                                      ^ punctuation.terminator.statement.sql
 --                                                                        ^^^ keyword.control.flow.end.sql
 --                                                                           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- Null treatment and constraint characteristics
+-- ----------------------------------------------------------------------------
+
+SELECT lead(a, 1) IGNORE NULLS OVER (ORDER BY b), nth_value(a, 2) RESPECT NULLS OVER w FROM t WINDOW w AS (ORDER BY b);
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                    ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^^^^ support.function.sql
+--         ^ punctuation.section.arguments.begin.sql
+--          ^ meta.column-name.sql
+--           ^ punctuation.separator.arguments.sql
+--             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--              ^ punctuation.section.arguments.end.sql
+--                ^^^^^^ keyword.other.sql
+--                       ^^^^^ keyword.other.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^ punctuation.section.group.begin.sql
+--                                   ^^^^^ keyword.other.sql
+--                                         ^^ keyword.other.sql
+--                                            ^ meta.column-name.sql
+--                                             ^ punctuation.section.group.end.sql
+--                                              ^ punctuation.separator.sequence.sql
+--                                                ^^^^^^^^^ support.function.sql
+--                                                         ^ punctuation.section.arguments.begin.sql
+--                                                          ^ meta.column-name.sql
+--                                                           ^ punctuation.separator.arguments.sql
+--                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                              ^ punctuation.section.arguments.end.sql
+--                                                                ^^^^^^^ keyword.other.sql
+--                                                                        ^^^^^ keyword.other.sql
+--                                                                              ^^^^ keyword.other.sql
+--                                                                                   ^ meta.column-name.sql
+--                                                                                     ^^^^ keyword.other.dml.sql
+--                                                                                          ^ meta.table-name.sql
+--                                                                                            ^^^^^^ keyword.other.dml.sql
+--                                                                                                   ^ entity.name.window.sql
+--                                                                                                     ^^ keyword.operator.assignment.as.sql
+--                                                                                                        ^ punctuation.section.group.begin.sql
+--                                                                                                         ^^^^^ keyword.other.sql
+--                                                                                                               ^^ keyword.other.sql
+--                                                                                                                  ^ meta.column-name.sql
+--                                                                                                                   ^ punctuation.section.group.end.sql
+--                                                                                                                    ^ punctuation.terminator.statement.sql
+
+CREATE TABLE t (a INTEGER CHECK (a > 0) NOT ENFORCED, b INTEGER REFERENCES u (b) INITIALLY DEFERRED DEFERRABLE);
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                                                                                             ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.table.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^^^^^ storage.type.sql
+--                        ^^^^^ keyword.other.sql
+--                              ^ punctuation.section.group.begin.sql
+--                               ^ meta.column-name.sql
+--                                 ^ keyword.operator.comparison.sql
+--                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                    ^ punctuation.section.group.end.sql
+--                                      ^^^ keyword.operator.logical.sql
+--                                          ^^^^^^^^ storage.modifier.sql
+--                                                  ^ punctuation.separator.sequence.sql
+--                                                    ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                      ^^^^^^^ storage.type.sql
+--                                                              ^^^^^^^^^^ storage.modifier.sql
+--                                                                         ^ meta.table-name.sql
+--                                                                           ^ punctuation.section.group.begin.sql
+--                                                                            ^ meta.column-name.sql
+--                                                                             ^ punctuation.section.group.end.sql
+--                                                                               ^^^^^^^^^ storage.modifier.sql
+--                                                                                         ^^^^^^^^ storage.modifier.sql
+--                                                                                                  ^^^^^^^^^^ storage.modifier.sql
+--                                                                                                            ^ punctuation.section.group.end.sql
+--                                                                                                             ^ punctuation.terminator.statement.sql
+
+ALTER TABLE t ALTER CONSTRAINT c NOT ENFORCED;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                           ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^^^^ keyword.other.ddl.sql
+--                             ^ meta.constraint-name.sql
+--                               ^^^ keyword.operator.logical.sql
+--                                   ^^^^^^^^ storage.modifier.sql
+--                                           ^ punctuation.terminator.statement.sql
