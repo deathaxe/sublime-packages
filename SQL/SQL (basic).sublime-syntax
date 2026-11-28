@@ -766,6 +766,13 @@ contexts:
     - match: (?=[,;)])
       pop: 1
 
+  alter-column-action-args:
+    - match: \b(?i:default|expression|identity|scope)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: not-operators
+    - include: null-or-default-value
+
   alter-column-action:
     # <alter column action> ::= <set column default clause> | <drop column default clause>
     #   | <set column not null clause> | <drop column not null clause>
@@ -774,8 +781,9 @@ contexts:
     - match: \b(?i:set\s+data\s+type)\b
       scope: keyword.other.ddl.sql
       push: expect-type
-    - match: \b(?i:(?:set|drop)\s+(?:default|not\s+null|expression)|drop\s+identity|drop\s+scope)\b
+    - match: \b(?i:set|drop)\b
       scope: keyword.other.ddl.sql
+      push: alter-column-action-args
     - match: \b(?i:set\s+generated\s+(?:always|by\s+default)|restart(?:\s+with)?)\b
       scope: keyword.other.ddl.sql
     - include: alter-column-action-end
@@ -1914,7 +1922,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-returning-clause
     - match: \b(?i:returning)\b
       scope: keyword.other.json.sql
-      push: expect-type
+      push:
+        - maybe-default-value
+        - expect-type
     # JSON_TABLE ( ... COLUMNS ( <JSON table column definition> , ... ) )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-columns-clause
     - match: \b(?i:columns)\b
@@ -1923,13 +1933,20 @@ contexts:
     - match: |-
         \b(?xi:
           key | value | passing | format \s+ json (?: \s+ encoding \s+ \w+ )?
-        | (?: absent | null ) \s+ on \s+ null
-        | (?: null | error | empty (?: \s+ (?: array | object ) )? | true | false | unknown ) \s+ on \s+ (?: empty | error )
-        | default (?= \s+ \S+ \s+ on \s+ (?: empty | error ) \b )
-        | on \s+ (?: empty | error )
+        | absent (?= \s+ on \b )
+        | (?: error | empty (?: \s+ (?: array | object ) )? ) (?= \s+ on \b )
         | (?: keep | omit ) \s+ quotes (?: \s+ on \s+ scalar \s+ string )?
         | for \s+ ordinality | nested (?: \s+ path )? | path | plan (?: \s+ default )? )\b
       scope: keyword.other.json.sql
+    # <JSON constructor null clause> ::= NULL ON NULL | ABSENT ON NULL
+    # <JSON value empty behavior> ::= ERROR | NULL | DEFAULT <value expression> ON EMPTY
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-constructor-null-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-empty-behavior
+    - match: \b(?i:default)\b(?=\s+\S+\s+(?i:on\s+(?:empty|error))\b)
+      scope: constant.language.default.sql
+    - match: \b(?i:on)\b(?=\s+(?i:null|empty|error)\b)
+      scope: keyword.other.json.sql
+      push: json-on-clause-args
     # WITH UNIQUE [ KEYS ] | WITH [ CONDITIONAL | UNCONDITIONAL ] [ ARRAY ] WRAPPER
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-query-wrapper-behavior
     - match: \b(?i:with)\b
@@ -1945,6 +1962,12 @@ contexts:
         - json-with-clause-args
     # JSON_OBJECT ( 'name' : value )
     - include: json-key-value-separators
+
+  json-on-clause-args:
+    - match: \b(?i:empty|error)\b
+      scope: keyword.other.json.sql
+      pop: 1
+    - include: null-or-default-value
 
   json-with-clause-args:
     # { WITH | WITHOUT } UNIQUE [ KEYS ]
@@ -2194,15 +2217,15 @@ contexts:
     - match: \b(?i:check)\b
       scope: keyword.other.sql
       push: maybe-group
-    - match: |-
-        \b(?xi:
-          (?: (?: primary | unique ) \s+ )? key
-        | on \s+ (?: delete | update )
-          (?: \s+ (?: cascade | restrict | set \s+ (?: null | default ) | no \s+ action ) )?
-        )\b
+    - match: \b(?i:(?:(?:primary|unique)\s+)?key)\b
       scope: storage.modifier.sql
+    # <referential triggered action> ::= ON UPDATE <referential action> | ON DELETE <referential action>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-triggered-action
+    - match: \b(?i:on)\b(?=\s+(?i:delete|update)\b)
+      scope: keyword.other.sql
+      push: referential-triggered-action
     - match: \b(?i:default)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.ddl.sql
       push: inside-default-value
     - match: \b(?i:foreign\s+key)\b
       scope: storage.modifier.sql
@@ -2213,6 +2236,37 @@ contexts:
     - include: logical-operators
     - include: constants
     - include: column-reference-definitions
+
+  referential-triggered-action:
+    - match: \b(?i:delete|update)\b
+      scope: keyword.other.sql
+      set: referential-action
+    - include: else-pop
+
+  referential-action:
+    # <referential action> ::= CASCADE | SET NULL | SET DEFAULT | RESTRICT | NO ACTION
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-action
+    - match: \b(?i:cascade|restrict|no\s+action)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - match: \b(?i:set)\b
+      scope: keyword.other.sql
+      set: null-or-default-value
+    - include: else-pop
+
+  not-operators:
+    - match: \b(?i:not)\b
+      scope: keyword.operator.logical.sql
+
+  null-or-default-value:
+    # SET NULL | SET DEFAULT, ON NULL, SET | DROP NOT NULL
+    - match: \b(?i:null)\b
+      scope: constant.language.null.sql
+      pop: 1
+    - match: \b(?i:default)\b
+      scope: constant.language.default.sql
+      pop: 1
+    - include: else-pop
 
   generated-always-as-expression:
     # <generation clause> ::= GENERATED ALWAYS AS ( <generation expression> )
@@ -2702,7 +2756,7 @@ contexts:
 
   maybe-default-value:
     - match: \b(?i:default)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.ddl.sql
       set: inside-default-value
     - include: else-pop
 
@@ -3155,9 +3209,17 @@ contexts:
     - include: strings
 
   constants:
+    - include: null-constants
+    - include: booleans
+
+  null-constants:
     - match: \b(?i:null)\b
       scope: constant.language.null.sql
-    - include: booleans
+
+  default-constants:
+    # DEFAULT as a value (e.g. SET var = DEFAULT, table_option = DEFAULT)
+    - match: \b(?i:default)\b
+      scope: constant.language.default.sql
 
   booleans:
     # <boolean literal> ::= TRUE | FALSE | UNKNOWN

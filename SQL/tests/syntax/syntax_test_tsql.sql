@@ -3835,11 +3835,11 @@ CREATE TABLE dbo.T1
 --                ^ - meta.constraint-name
 --                 ^^^^^^^^^^^^ meta.constraint-name
 --                             ^ - meta.constraint-name
---                              ^^^^^^^ storage.modifier
 --                                      ^ punctuation.section.group.begin
 --                                       ^^^^^^^^^^^^^^^^^^^ string.quoted.single
 --                                                          ^ punctuation.section.group.end
 --                                                           ^ punctuation.separator.sequence
+--                              ^^^^^^^ keyword.other.ddl.sql
     column_3 rowversion,
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -4015,7 +4015,6 @@ CREATE TABLE [dbo].[be_Categories](
 --                                                 ^^^^ constant.language.null
 --                                                      ^^^^^^^^^^ storage.modifier
 --                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.constraint-name
---                                                                                               ^^^^^^^ storage.modifier
 --                                                                                                       ^ punctuation.section.group.begin
 --                                                                                                        ^^^^^ meta.function-call support.function
 --                                                                                                             ^ punctuation.section.arguments.begin
@@ -4027,6 +4026,7 @@ CREATE TABLE [dbo].[be_Categories](
 --             ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
 --               ^ storage.type.sql
 --                ^^^^^^^^^^^^^^^^^ storage.type.sql
+--                                                                                               ^^^^^^^ keyword.other.ddl.sql
     [CategoryName] [nvarchar](50) NULL,
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -4149,13 +4149,13 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 --                                                             ^ meta.constraint-name.sql punctuation.definition.identifier.begin.sql
 --                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.constraint-name.sql
 --                                                                                         ^ meta.constraint-name.sql punctuation.definition.identifier.end.sql
---                                                                                           ^^^^^^^ storage.modifier.sql
 --                                                                                                   ^ punctuation.section.group.begin.sql
 --                                                                                                    ^^^^^ support.function.sql
 --                                                                                                         ^ punctuation.section.arguments.begin.sql
 --                                                                                                          ^ punctuation.section.arguments.end.sql
 --                                                                                                           ^ punctuation.section.group.end.sql
 --                                                                                                            ^ punctuation.separator.sequence.sql
+--                                                                                           ^^^^^^^ keyword.other.ddl.sql
     [Data] [nvarchar](MAX) NOT NULL,
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -6113,8 +6113,10 @@ ADD CONSTRAINT fk_inv_product_id
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                   ^ - meta.statement
---  ^^^^^^^^^^^^^^^^^ meta.statement.alter storage.modifier
 --                   ^ punctuation.terminator.statement
+--  ^^ keyword.other.sql
+--     ^^^^^^ keyword.other.sql
+--            ^^^^^^^ storage.modifier.sql
 
 BEGIN TRY
 -- <- keyword.control.exception
@@ -7407,7 +7409,6 @@ when not matched then
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 -- <- meta.statement.merge.sql
 --                                                     ^ - meta.statement
---                                             ^^^^^^^ meta.group.sql variable.language.tsql
 --  ^^^^^^ keyword.other.dml.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^ meta.column-name.sql
@@ -7428,6 +7429,7 @@ when not matched then
 --                                           ^ punctuation.separator.sequence.sql
 --                                                    ^ punctuation.section.group.end.sql
 --                                                     ^ punctuation.terminator.statement.sql
+--                                             ^^^^^^^ constant.language.default.sql
 
 DECLARE @deadlock_var NCHAR(3);
 -- <- meta.statement.declare.sql
@@ -8075,10 +8077,10 @@ WITH XMLNAMESPACES ('uri1' as ns1,
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.table-columns
 --                  ^^^^^^^^^^^^^^^ meta.clause.with.sql
---                  ^^^^^^^ variable.language
 --                          ^^^^^^ meta.string string.quoted.single
 --                                ^ punctuation.section.group.end
 --                                 ^ - meta.group.table-columns
+--                  ^^^^^^^ constant.language.default.sql
 SELECT ProductID,
 -- <- meta.statement.with.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql

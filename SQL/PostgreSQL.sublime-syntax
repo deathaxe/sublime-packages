@@ -362,8 +362,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-set.html
     - match: \b(?i:to)\b
       scope: keyword.operator.assignment.sql
-    - match: \b(?i:default)\b
-      scope: constant.language.psql
+    - include: default-constants
     - include: pop-on-top-level-reserved-word
     - include: comma-separators
     - include: literals-and-variables
@@ -591,6 +590,18 @@ contexts:
     - match: (?=\()
       set: maybe-group
 
+  create-table-on-clause-args:
+    - match: \b(?i:commit)\b
+      scope: keyword.other.psql
+      set: on-commit-action
+    - include: else-pop
+
+  on-commit-action:
+    - match: \b(?i:(?:preserve|delete)\s+rows|drop)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
+
   create-table-with-clause-args:
     # WITH ( storage_parameter [= value] [, ... ] ) | { WITH | WITHOUT } OIDS
     - meta_prepend: true
@@ -646,8 +657,9 @@ contexts:
       scope: keyword.other.ddl.psql
       push: expect-other-name
     # ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP }
-    - match: \b(?i:on\s+commit\s+(?:preserve\s+rows|delete\s+rows|drop))\b
-      scope: storage.modifier.psql
+    - match: \b(?i:on)\b
+      scope: keyword.other.psql
+      push: create-table-on-clause-args
 
   create-common-args:
     # CREATE TRIGGER name { BEFORE | AFTER | INSTEAD OF } { event [ OR ... ] } ON table_name
@@ -795,8 +807,6 @@ contexts:
       push: expect-type
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.psql
-    - match: \b(?i:(?:set|drop)\s+(?:default|not\s+null|expression|identity))\b
-      scope: keyword.other.ddl.psql
     - match: \b(?i:set\s+(?:statistics|storage|compression))\b
       scope: keyword.other.ddl.psql
     - match: \b(?i:add\s+generated\s+(?:always|by\s+default)\s+as\s+identity)\b
@@ -913,10 +923,25 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     - match: |-
         \b(?xi: immutable | stable | volatile | (?: not \s+ )? leakproof | strict | window
-        | called \s+ on \s+ null \s+ input | returns \s+ null \s+ on \s+ null \s+ input
         | (?: external \s+ )? security \s+ (?: invoker | definer )
         | parallel \s+ (?: unsafe | restricted | safe ) | cost | rows | support )\b
       scope: storage.modifier.psql
+    # { CALLED | RETURNS NULL } ON NULL INPUT
+    - match: \b(?i:called)\b(?=\s+(?i:on)\b)
+      scope: storage.modifier.psql
+    - match: \b(?i:returns)\b(?=\s+(?i:null\s+on)\b)
+      scope: keyword.other.ddl.sql
+      push: null-call-clause-args
+    - match: \b(?i:on)\b(?=\s+(?i:null\s+input)\b)
+      scope: keyword.other.psql
+      push: null-call-clause-args
+
+  null-call-clause-args:
+    - include: null-constants
+    - match: \b(?i:input)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
 
   maybe-dollar-quoted-body:
     # Function bodies and DO blocks are highlighted as code.

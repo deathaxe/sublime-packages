@@ -283,11 +283,11 @@ CREATE TABLE IF NOT EXISTS public.dropzone_details
 --     ^^^^ storage.type
 --          ^^^ keyword.operator.logical
 --              ^^^^ constant.language.null
---                   ^^^^^^^ storage.modifier
 --                           ^^^^^^^^^^^^^^^^ meta.function-call support.function
 --                                           ^ meta.function-call meta.group punctuation.section.arguments.begin
 --                                            ^ meta.function-call meta.group punctuation.section.arguments.end
 --                                             ^ punctuation.separator.sequence
+--                   ^^^^^^^ keyword.other.ddl.sql
     name text COLLATE pg_catalog."default",
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1871,9 +1871,9 @@ ALTER TABLE mytable ADD flag VARCHAR(1) CHECK (code IN ('A', 'B', 'C')) DEFAULT 
 --                                                              ^ punctuation.separator.sequence.sql
 --                                                                ^^^ meta.string.sql string.quoted.single.sql
 --                                                                   ^^ punctuation.section.group.end.sql
---                                                                      ^^^^^^^ storage.modifier.sql
 --                                                                              ^^^ meta.string.sql string.quoted.single.sql
 --                                                                                 ^ punctuation.terminator.statement.sql
+--                                                                      ^^^^^^^ keyword.other.ddl.sql
 
 CREATE TABLE test1 (
 -- <- meta.statement.create.sql
@@ -1912,7 +1912,6 @@ CREATE TABLE test1 (
 --                ^^^^^^^ storage.type.sql
 --                              ^^^ keyword.operator.logical.sql
 --                                  ^^^^ constant.language.null.sql
---                                       ^^^^^^^ storage.modifier.sql
 --                                               ^^ meta.string.sql string.quoted.single.sql
 --                                               ^ punctuation.definition.string.begin.sql
 --                                                ^ punctuation.definition.string.end.sql
@@ -1921,11 +1920,11 @@ CREATE TABLE test1 (
 --                ^^^^^^^ storage.type.sql
 --                              ^^^ keyword.operator.logical.sql
 --                                  ^^^^ constant.language.null.sql
---                                       ^^^^^^^ storage.modifier.sql
 --                                               ^^ meta.string.sql string.quoted.single.sql
 --                                               ^ punctuation.definition.string.begin.sql
 --                                                ^ punctuation.definition.string.end.sql
 --                                                 ^ punctuation.separator.sequence.sql
+--                                       ^^^^^^^ keyword.other.ddl.sql
     authors       varchar[],
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1958,9 +1957,13 @@ CREATE TABLE test2 (
 --                                                                 ^ punctuation.section.group.begin
 --                                                                  ^^^^ meta.column-name
 --                                                                      ^ punctuation.section.group.end
---                                                                        ^^^^^^^^^^^^^^^^^ storage.modifier
---                                                                                          ^^^^^^^^^^^^^^^^^ storage.modifier
 --                                                                                                           ^ punctuation.separator.sequence
+--                                                                        ^^ keyword.other.sql
+--                                                                           ^^^^^^ keyword.other.sql
+--                                                                                  ^^^^^^^ storage.modifier.sql
+--                                                                                          ^^ keyword.other.sql
+--                                                                                             ^^^^^^ keyword.other.sql
+--                                                                                                    ^^^^^^^ storage.modifier.sql
     PRIMARY KEY(test1name)
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -2240,7 +2243,6 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
     "@ValidAccess" character varying DEFAULT NULL::character varying)
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---                                   ^^^^^^^ storage.modifier.sql
 --                                           ^^^^ constant.language.null.sql
 --                                               ^^ keyword.operator.cast.psql
 --                                                 ^^^^^^^^^^^^^^^^^ storage.type.sql
@@ -2250,6 +2252,7 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --               ^ variable.parameter.sql punctuation.definition.identifier.end.sql
 --                 ^^^^^^^^^ storage.type.sql
 --                           ^^^^^^^ storage.type.sql
+--                                   ^^^^^^^ keyword.other.ddl.sql
     RETURNS TABLE("sCliTS" character varying, "sCustID" character varying, "sCliAcctNum" character varying, "cCrdOrdAmt" numeric, "bLnRqst" smallint, "sDcsnCd" character varying, "sCrdTy" character varying, "cDecision" numeric, "sRsnCd1" character varying, "sPONum" character varying, "sApprNum" character varying, "dtShip" timestamp without time zone, "dtExp" timestamp without time zone, "sCliCmmt" character varying, "sCustNm" character varying, "sDesc" character varying, "sDcsnDesc" character varying, "sCrdDesc" character varying, "sRsnDesc" character varying, "sCliTrmCd" character varying, "lCARNum" integer, "sNotes" character varying, "sStsCd" character varying)
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -2637,9 +2640,9 @@ BEGIN
 --^^^ meta.group.table-columns.sql
 --  ^ punctuation.section.group.end.sql
 --                 ^ punctuation.terminator.statement.sql
---   ^^ storage.modifier.psql
---      ^^^^^^ storage.modifier.psql
 --             ^^^^ storage.modifier.psql
+--   ^^ keyword.other.psql
+--      ^^^^^^ keyword.other.psql
 
 
     CREATE TEMPORARY TABLE "#Order" ON COMMIT DROP AS
@@ -2655,10 +2658,10 @@ BEGIN
 --                         ^^^^^^^^ entity.name.struct.table.sql
 --                         ^ punctuation.definition.identifier.begin.sql
 --                                ^ punctuation.definition.identifier.end.sql
---                                  ^^ storage.modifier.psql
---                                     ^^^^^^ storage.modifier.psql
 --                                            ^^^^ storage.modifier.psql
 --                                                 ^^ keyword.context.block.sql
+--                                  ^^ keyword.other.psql
+--                                     ^^^^^^ keyword.other.psql
     SELECT convert_int( 0) AS "lSeqNum", "lBatchNum", "lRefNum", "sCliID", "sTSID", "sCustID", "sCliAcctNum", "sOrdEmpID", "dtCrdOrder", "cCrdOrdAmt", "bLnRqst", "dtShip", "sCliTrmCd", '   ' AS "sOffID", "sStsCd"
 -- <- meta.statement.create.sql
 --^^ meta.statement.create.sql
@@ -3761,9 +3764,7 @@ ALTER TABLE t ALTER a SET DEFAULT 0, ALTER b DROP NOT NULL;
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                                        ^ - meta.statement
---                    ^^^^^^^^^^^ keyword.other.ddl.psql
 --                                 ^ punctuation.separator.sequence.sql
---                                           ^^^^^^^^^^^^^ keyword.other.ddl.psql
 -- <- keyword.other.ddl.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -3774,6 +3775,11 @@ ALTER TABLE t ALTER a SET DEFAULT 0, ALTER b DROP NOT NULL;
 --                                   ^^^^^ keyword.other.ddl.sql
 --                                         ^ meta.column-name.sql
 --                                                        ^ punctuation.terminator.statement.sql
+--                    ^^^ keyword.other.ddl.sql
+--                        ^^^^^^^ keyword.other.ddl.sql
+--                                           ^^^^ keyword.other.ddl.sql
+--                                                ^^^ keyword.operator.logical.sql
+--                                                    ^^^^ constant.language.null.sql
 
 ALTER TABLE t RENAME COLUMN a TO b;
 -- <- meta.statement.alter.sql
@@ -3958,12 +3964,12 @@ SET LOCAL search_path TO app, DEFAULT;
 --  ^^^^^ storage.modifier.psql
 --        ^^^^^^^^^^^ variable.other.sql
 --                    ^^ keyword.operator.assignment.sql
---                            ^^^^^^^ constant.language.psql
 -- <- keyword.other.dml.sql
 --^ keyword.other.dml.sql
 --                       ^^^ meta.column-name.sql
 --                          ^ punctuation.separator.sequence.sql
 --                                   ^ punctuation.terminator.statement.sql
+--                            ^^^^^^^ constant.language.default.sql
 
 SET ROLE bob;
 -- <- meta.statement.set.sql
@@ -4833,11 +4839,11 @@ CREATE TEMPORARY TABLE t (a int) ON COMMIT PRESERVE ROWS;
 --                        ^ meta.column-name.sql variable.other.member.declaration.sql
 --                          ^^^ storage.type.sql
 --                             ^ punctuation.section.group.end.sql
---                               ^^ storage.modifier.psql
---                                  ^^^^^^ storage.modifier.psql
 --                                         ^^^^^^^^ storage.modifier.psql
 --                                                  ^^^^ storage.modifier.psql
 --                                                      ^ punctuation.terminator.statement.sql
+--                               ^^ keyword.other.psql
+--                                  ^^^^^^ keyword.other.psql
 
 CREATE TABLE t3 (a int) WITHOUT OIDS;
 -- <- meta.statement.create.sql
@@ -4871,3 +4877,53 @@ ALTER TABLE t3 SET WITHOUT CLUSTER;
 --                 ^^^^^^^ keyword.other.ddl.psql
 --                         ^^^^^^^ storage.modifier.psql
 --                                ^ punctuation.terminator.statement.sql
+
+CREATE FUNCTION f() RETURNS int CALLED ON NULL INPUT AS $$ SELECT 1 $$;
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                         ^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--                                                                  ^^ meta.statement.create.sql
+--                                                                    ^ - meta.statement
+-- <- keyword.other.ddl.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.function.sql
+--               ^ punctuation.section.group.begin.sql
+--                ^ punctuation.section.group.end.sql
+--                  ^^^^^^^ keyword.other.ddl.sql
+--                          ^^^ storage.type.sql
+--                              ^^^^^^ storage.modifier.psql
+--                                     ^^ keyword.other.psql
+--                                             ^^^^^ storage.modifier.psql
+--                                                   ^^ keyword.other.ddl.sql
+--                                                      ^^ punctuation.section.block.begin.psql
+--                                                         ^^^^^^ keyword.other.dml.sql
+--                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                  ^^ punctuation.section.block.end.psql
+--                                                                    ^ punctuation.terminator.statement.sql
+--                                        ^^^^ constant.language.null.sql
+CREATE FUNCTION g() RETURNS int RETURNS NULL ON NULL INPUT AS $$ SELECT 1 $$;
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                               ^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--                                                                        ^^ meta.statement.create.sql
+--                                                                          ^ - meta.statement
+-- <- keyword.other.ddl.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.function.sql
+--               ^ punctuation.section.group.begin.sql
+--                ^ punctuation.section.group.end.sql
+--                  ^^^^^^^ keyword.other.ddl.sql
+--                          ^^^ storage.type.sql
+--                                           ^^ keyword.other.psql
+--                                                   ^^^^^ storage.modifier.psql
+--                                                         ^^ keyword.other.ddl.sql
+--                                                            ^^ punctuation.section.block.begin.psql
+--                                                               ^^^^^^ keyword.other.dml.sql
+--                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                        ^^ punctuation.section.block.end.psql
+--                                                                          ^ punctuation.terminator.statement.sql
+--                              ^^^^^^^ keyword.other.ddl.sql
+--                                      ^^^^ constant.language.null.sql
+--                                              ^^^^ constant.language.null.sql

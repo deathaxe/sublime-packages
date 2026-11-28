@@ -211,13 +211,16 @@ CREATE GLOBAL TEMPORARY TABLE tmp (
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                 ^^^^^^^^^^ storage.modifier.sql
---                                     ^^^^^^^^^^^^^^^^^^ storage.modifier.sql
 --  ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --         ^^^^^^^ storage.type.sql
 --                            ^^^ meta.table-name.sql
 --                                ^ punctuation.section.group.begin.sql
 --                                 ^^ meta.column-name.sql
 --                                   ^ punctuation.section.group.end.sql
+--                                     ^^ keyword.other.sql
+--                                        ^^^^^^ keyword.other.sql
+--                                               ^^^ keyword.other.sql
+--                                                   ^^^^ constant.language.null.sql
 );
 -- <- meta.statement.create.sql
 -- <- punctuation.section.group.end.sql
@@ -1214,11 +1217,11 @@ CREATE TABLE t (
 --                 ^ storage.type.sql punctuation.definition.parens.end.sql
 --                   ^^^ keyword.operator.logical.sql
 --                       ^^^^ constant.language.null.sql
---                            ^^^^^^^ storage.modifier.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                     ^ meta.string.sql string.quoted.single.sql
 --                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                       ^ punctuation.separator.sequence.sql
+--                            ^^^^^^^ keyword.other.ddl.sql
     CONSTRAINT fk FOREIGN KEY (id) REFERENCES u (id) ON DELETE CASCADE
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1234,9 +1237,9 @@ CREATE TABLE t (
 --                                              ^ punctuation.section.group.begin.sql
 --                                               ^^ meta.column-name.sql
 --                                                 ^ punctuation.section.group.end.sql
---                                                   ^^ storage.modifier.sql
---                                                      ^^^^^^ storage.modifier.sql
 --                                                             ^^^^^^^ storage.modifier.sql
+--                                                   ^^ keyword.other.sql
+--                                                      ^^^^^^ keyword.other.sql
 );
 -- <- meta.statement.create.sql
 -- <- punctuation.section.group.end.sql
@@ -2506,9 +2509,9 @@ BEGIN ATOMIC
 --  ^^^^^^^ keyword.declaration.sql
 --          ^ variable.other.sql
 --            ^^^^^^^ storage.type.sql
---                    ^^^^^^^ storage.modifier.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.terminator.statement.sql
+--                    ^^^^^^^ keyword.other.ddl.sql
     DECLARE EXIT HANDLER FOR SQLEXCEPTION RESIGNAL;
 -- <- meta.statement.create.sql
 --^^ meta.statement.create.sql
@@ -2701,7 +2704,6 @@ SELECT JSON_OBJECT(KEY 'a' VALUE 1, 'b' : 2 ABSENT ON NULL RETURNING VARCHAR(100
 --                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^^^^^^ keyword.other.json.sql
 --                                                 ^^ keyword.other.json.sql
---                                                    ^^^^ keyword.other.json.sql
 --                                                         ^^^^^^^^^ keyword.other.json.sql
 --                                                                   ^^^^^^^ storage.type.sql
 --                                                                          ^ storage.type.sql punctuation.definition.parens.begin.sql
@@ -2716,9 +2718,7 @@ SELECT JSON_OBJECT(KEY 'a' VALUE 1, 'b' : 2 ABSENT ON NULL RETURNING VARCHAR(100
 --                                                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                          ^ punctuation.separator.arguments.sql
 --                                                                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                              ^^^^ keyword.other.json.sql
 --                                                                                                                   ^^ keyword.other.json.sql
---                                                                                                                      ^^^^ keyword.other.json.sql
 --                                                                                                                          ^ punctuation.section.arguments.end.sql
 --                                                                                                                           ^ punctuation.separator.sequence.sql
 --                                                                                                                             ^^^^^^^^^^ support.function.sql
@@ -2730,7 +2730,6 @@ SELECT JSON_OBJECT(KEY 'a' VALUE 1, 'b' : 2 ABSENT ON NULL RETURNING VARCHAR(100
 --                                                                                                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                                                                   ^^^^^^^^^ keyword.other.json.sql
 --                                                                                                                                                             ^^^^^^^ storage.type.sql
---                                                                                                                                                                     ^^^^^^^ keyword.other.json.sql
 --                                                                                                                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                                                                               ^^ keyword.other.json.sql
 --                                                                                                                                                                                  ^^^^^ keyword.other.json.sql
@@ -2775,6 +2774,10 @@ SELECT JSON_OBJECT(KEY 'a' VALUE 1, 'b' : 2 ABSENT ON NULL RETURNING VARCHAR(100
 --                                                                                                                                                                                                                                                          ^^^^^^^ storage.modifier.sql
 --                                                                                                                                                                                                                                                                                       ^^^^ keyword.operator.logical.sql
 --                                                                                                                                                                                                                                                                                            ^^^^^^ keyword.operator.logical.sql
+--                                                    ^^^^ constant.language.null.sql
+--                                                                                                              ^^^^ constant.language.null.sql
+--                                                                                                                      ^^^^ constant.language.null.sql
+--                                                                                                                                                                     ^^^^^^^ keyword.other.ddl.sql
 
 SELECT * FROM JSON_TABLE(doc, '$.items[*]' COLUMNS (id FOR ORDINALITY, name VARCHAR(10) PATH '$.name', NESTED PATH '$.tags[*]' COLUMNS (tag VARCHAR(10) PATH '$'))) AS jt;
 -- <- meta.statement.select.sql

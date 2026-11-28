@@ -1063,8 +1063,7 @@ contexts:
 
   set-other-value:
     # SET variable = { expr | DEFAULT }
-    - match: \b(?i:default)\b
-      scope: constant.language.default.sql
+    - include: default-constants
     - include: expressions
     - include: pop-on-top-level-reserved-word
 
@@ -1697,8 +1696,7 @@ contexts:
         | {{simple_identifier}} \s* : \s* (?i: begin | loop | repeat | while )\b
         )
       set: routine-body
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
+    - include: not-operators
     - match: \b(?i:deterministic)\b
       scope: storage.modifier.sql
     - match: \b(?i:(?:contains|no)\s+sql|(?:reads|modifies)\s+sql\s+data)\b
@@ -1951,6 +1949,8 @@ contexts:
       scope: variable.parameter.sql
     - match: \b{{table_row_formats}}\b
       scope: constant.language.sql
+    # table_option = DEFAULT
+    - include: default-constants
 
   insert-method-value:
     - include: equals-assignment-operators
@@ -2115,7 +2115,8 @@ contexts:
       captures:
         1: keyword.other.ddl.sql
         2: keyword.other.ddl.sql
-    - match: \b(?i:default|never)\b
+    - include: default-constants
+    - match: \b(?i:never)\b
       scope: constant.language.sql
     - include: intervals
     - include: time-units

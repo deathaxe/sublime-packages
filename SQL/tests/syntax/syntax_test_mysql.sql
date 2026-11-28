@@ -1306,25 +1306,26 @@ create table IF NOT EXISTS `testing123` (
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                ^^^^^^^^^ storage.type.sql
 --                                           ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
---                                                             ^^^^^^^^^ storage.modifier.sql
 --  ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
 --                          ^^^ keyword.operator.logical.sql
 --                              ^^^^ constant.language.null.sql
---                                   ^^^^^^^ storage.modifier.sql
 --                                                                       ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                                                                                        ^ punctuation.separator.sequence.sql
+--                                                             ^^ keyword.other.sql
+--                                                                ^^^^^^ keyword.other.sql
+--                                   ^^^^^^^ keyword.other.ddl.sql
     `col` bool DEFAULT FALSE,
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --        ^^^^ storage.type.sql
---             ^^^^^^^ storage.modifier.sql
 --                     ^^^^^ constant.language.boolean.false.sql
 --                          ^ punctuation.separator.sequence
 --  ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --   ^^^ meta.column-name.sql variable.other.member.declaration.sql
 --      ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
+--             ^^^^^^^ keyword.other.ddl.sql
     `fkey` INT UNSIGNED NULL REFERENCES test2(id),
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1347,13 +1348,13 @@ create table IF NOT EXISTS `testing123` (
 --  ^ punctuation.definition.identifier.begin.sql
 --          ^ punctuation.definition.identifier.end.sql
 --            ^^^^^^^^ storage.type.sql
---                     ^^^^^^^ storage.modifier.sql
 --                             ^^^^ constant.language.null.sql
 --                                  ^^^^^^^ variable.parameter.sql
 --                                          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                          ^ punctuation.definition.string.begin.sql
 --                                                                  ^ punctuation.definition.string.end.sql
 --                                                                   ^ punctuation.separator.sequence.sql
+--                     ^^^^^^^ keyword.other.ddl.sql
     `percentage` float DEFAULT '0',
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1361,11 +1362,11 @@ create table IF NOT EXISTS `testing123` (
 --   ^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --             ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
 --               ^^^^^ storage.type.sql
---                     ^^^^^^^ storage.modifier.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                              ^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^ punctuation.separator.sequence.sql
+--                     ^^^^^^^ keyword.other.ddl.sql
 
     `set` SET ('value1', 'value2') NOT NULL,
 -- <- meta.statement.create.sql
@@ -1472,24 +1473,23 @@ create table fancy_table (
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --         ^^^^^^^ storage.type.sql
---                 ^^^^^^^ storage.modifier.sql
 --                         ^^^^^ constant.language.boolean.false.sql
 --  ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                              ^ punctuation.separator.sequence.sql
+--                 ^^^^^^^ keyword.other.ddl.sql
     mycount double  precision DEFAULT 1,
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --          ^^^^^^^^^^^^^^^^^ storage.type.sql
 --  ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
---                            ^^^^^^^ storage.modifier.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.separator.sequence.sql
+--                            ^^^^^^^ keyword.other.ddl.sql
     fancy_column character  varying(42) DEFAULT 'nice'::character varying,
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --               ^^^^^^^^^^^^^^^^^^^^^^ storage.type.sql
 --  ^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
---                                      ^^^^^^^ storage.modifier.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^^^^ meta.string.sql string.quoted.single.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -1498,6 +1498,7 @@ create table fancy_table (
 --                                                                ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                       ^ punctuation.separator.sequence.sql
 --                                                    ^ meta.group.table-columns.sql
+--                                      ^^^^^^^ keyword.other.ddl.sql
     mytime timestamp(3) without time zone DEFAULT now(),
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1505,7 +1506,6 @@ create table fancy_table (
 --                                        ^ - meta.clause.without
 --         ^^^^^^^^^^^^ storage.type.sql
 --                   ^ constant.numeric
---                                        ^^^^^^^ storage.modifier
 --                                                ^^^ meta.function-call support.function
 --                                                   ^ punctuation.section.arguments.begin
 --                                                    ^ punctuation.section.arguments.end
@@ -1514,6 +1514,7 @@ create table fancy_table (
 --                      ^^^^^^^ keyword.other.sql
 --                              ^^^^ storage.modifier.sql
 --                                   ^^^^ storage.modifier.sql
+--                                        ^^^^^^^ keyword.other.ddl.sql
     mytime2 timestamp(3) without  time  zone DEFAULT '2008-01-18 00:00:00'::timestamp(3) without time zone, -- TODO: seems like :: is a postgresql cast operator
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1526,7 +1527,6 @@ create table fancy_table (
 --                   ^ storage.type.sql punctuation.definition.parens.begin.sql
 --                    ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ storage.type.sql punctuation.definition.parens.end.sql
---                                           ^^^^^^^ storage.modifier.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                    ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                               ^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -1544,6 +1544,7 @@ create table fancy_table (
 --                                                                                       ^^^^^^^ keyword.other.sql
 --                                                                                               ^^^^ storage.modifier.sql
 --                                                                                                    ^^^^ storage.modifier.sql
+--                                           ^^^^^^^ keyword.other.ddl.sql
     fullname varchar(101) GENERATED ALWAYS AS (CONCAT(first_name,' ',last_name)),
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1578,9 +1579,9 @@ create table fancy_table (
 --                      ^ constant.numeric
 --                       ^ punctuation.separator.sequence
 --                         ^ constant.numeric
---                            ^^^^^^^ storage.modifier
 --                                    ^ meta.number.integer.decimal constant.numeric.value
 --                                     ^ punctuation.separator.sequence.sql
+--                            ^^^^^^^ keyword.other.ddl.sql
     primary key (id),
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1634,13 +1635,13 @@ ALTER TABLE abc
 --                               ^ punctuation.definition.parens.end.sql
 --                                 ^^^ keyword.operator.logical.sql
 --                                     ^^^^ constant.language.null.sql
---                                          ^^^^^^^ storage.modifier.sql
 --                                                  ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                  ^ punctuation.definition.string.begin.sql
 --                                                      ^ punctuation.definition.string.end.sql
 --                                                        ^^^^^ keyword.other.position.sql
 --                                                              ^^^ meta.column-name.sql
 --                                                                 ^ punctuation.separator.sequence.sql
+--                                          ^^^^^^^ keyword.other.ddl.sql
     ADD COLUMN column2 DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) AFTER column1,
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
@@ -1654,7 +1655,6 @@ ALTER TABLE abc
 --                               ^ punctuation.definition.parens.end.sql
 --                                 ^^^ keyword.operator.logical.sql
 --                                     ^^^^ constant.language.null.sql
---                                          ^^^^^^^ storage.modifier.sql
 --                                                  ^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
 --                                                  ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                                                                   ^^^ meta.group.sql
@@ -1664,6 +1664,7 @@ ALTER TABLE abc
 --                                                                       ^^^^^ keyword.other.position.sql
 --                                                                             ^^^^^^^ meta.column-name.sql
 --                                                                                    ^ punctuation.separator.sequence.sql
+--                                          ^^^^^^^ keyword.other.ddl.sql
     ADD COLUMN column3 DATETIME(6) NULL AFTER column2,
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
@@ -1937,18 +1938,21 @@ CREATE TABLE foo (col1, col2)
 --  ^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                    ^ keyword.operator.assignment.sql
 --                             ^ punctuation.separator.sequence.sql
+--                      ^^^^^^^ constant.language.default.sql
     STATS_PERSISTENT = DEFAULT, -- {DEFAULT|0|1}
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                   ^ keyword.operator.assignment.sql
 --                            ^ punctuation.separator.sequence.sql
+--                     ^^^^^^^ constant.language.default.sql
     STATS_SAMPLE_PAGES = DEFAULT, -- {DEFAULT|value}
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                     ^ keyword.operator.assignment.sql
 --                              ^ punctuation.separator.sequence.sql
+--                       ^^^^^^^ constant.language.default.sql
     TABLESPACE tablespace_name,
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
@@ -2472,7 +2476,7 @@ CREATE USER IF NOT EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
 --  ^^^^^^^^ keyword.other.ddl.sql
 --           ^^^^^^ keyword.other.ddl.sql
---                  ^^^^^^^ constant.language.sql
+--                  ^^^^^^^ constant.language.default.sql
 
     PASSWORD EXPIRE NEVER
 -- <- meta.statement.create.sql meta.user.sql
@@ -3812,6 +3816,7 @@ ALTER TABLE tbl_name ALGORITHM = INPLACE
 --          ^^^^^^^^ meta.table-name.sql
 --                             ^ keyword.operator.assignment.sql
 --                               ^^^^^^^ constant.language.sql
+--                   ^^^^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- Alter User Statements
@@ -4012,7 +4017,7 @@ ALTER USER IF EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
 --  ^^^^^^^^ keyword.other.ddl.sql
 --           ^^^^^^ keyword.other.ddl.sql
---                  ^^^^^^^ constant.language.sql
+--                  ^^^^^^^ constant.language.default.sql
 
     PASSWORD EXPIRE NEVER
 -- <- meta.statement.alter.sql meta.user.sql
@@ -8215,11 +8220,11 @@ SELECT
 --                            ^ punctuation.definition.parens.end.sql
 --                              ^^^^^^^ storage.modifier.mysql
 --                                      ^^^^ constant.language.mysql
---                                           ^^^^^^^ storage.modifier.sql
 --                                                   ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                   ^ punctuation.definition.string.begin.sql
 --                                                           ^ punctuation.definition.string.end.sql
 --                                                            ^ punctuation.terminator.statement.sql
+--                                           ^^^^^^^ keyword.other.ddl.sql
 
     DECLARE var INT DEFAULT 0;
 --                           ^ - meta.statement
@@ -8227,9 +8232,9 @@ SELECT
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^ variable.other.sql
 --              ^^^ storage.type.sql
---                  ^^^^^^^ storage.modifier.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^ punctuation.terminator.statement.sql
+--                  ^^^^^^^ keyword.other.ddl.sql
 
     DECLARE foo, bar, baz INT DEFAULT 0;
 --                                     ^ - meta.statement
@@ -8241,9 +8246,9 @@ SELECT
 --                  ^ punctuation.separator.sequence.sql
 --                    ^^^ variable.other.sql
 --                        ^^^ storage.type.sql
---                            ^^^^^^^ storage.modifier.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.terminator.statement.sql
+--                            ^^^^^^^ keyword.other.ddl.sql
 
     DECLARE var TYPE OF table.column DEFAULT 0;
 --                                            ^ - meta.statement
@@ -8253,9 +8258,9 @@ SELECT
 --              ^^^^^^^ keyword.other.sql
 --                      ^^^^^^^^^^^^ meta.column-name.sql
 --                           ^ punctuation.accessor.dot.sql
---                                   ^^^^^^^ storage.modifier.sql
 --                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^ punctuation.terminator.statement.sql
+--                                   ^^^^^^^ keyword.other.ddl.sql
 
     DECLARE var ROW TYPE OF `column` DEFAULT 0;
 --                                            ^ - meta.statement
@@ -8266,9 +8271,9 @@ SELECT
 --                          ^^^^^^^^ meta.column-name.sql
 --                          ^ punctuation.definition.identifier.begin.sql
 --                                 ^ punctuation.definition.identifier.end.sql
---                                   ^^^^^^^ storage.modifier.sql
 --                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^ punctuation.terminator.statement.sql
+--                                   ^^^^^^^ keyword.other.ddl.sql
 
     DECLARE r ROW (c1 INT, c2 VARCHAR(10));
 --                                        ^ - meta.statement
@@ -9236,7 +9241,6 @@ SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name
 --                                                              ^ punctuation.section.arguments.end.sql
 --                                                                ^^^^^^ keyword.other.json.sql
 --                                                                       ^^ keyword.other.json.sql
---                                                                          ^^^^ keyword.other.json.sql
 --                                                                              ^ punctuation.section.arguments.end.sql
 --                                                                                ^^^^ keyword.other.dml.sql
 --                                                                                     ^^^^^^ meta.table-name.sql
@@ -9251,6 +9255,7 @@ SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name
 --                                                                                                              ^^ meta.column-name.sql
 --                                                                                                                ^ punctuation.section.group.end.sql
 --                                                                                                                  ^ punctuation.section.arguments.end.sql
+--                                                                          ^^^^ constant.language.null.sql
 FROM customers AS c;
 -- <- meta.statement.create.sql meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
