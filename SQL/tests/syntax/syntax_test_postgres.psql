@@ -1544,10 +1544,10 @@ CREATE EXTENSION IF NOT EXISTS extension_name WITH SCHEMA schema_name VERSION 1.
 --                                                                                ^^^^^^^ storage.modifier.psql
 --                                                                                       ^ punctuation.terminator.statement.sql
 
--- -----------------
+-- ----------------------------------------------------------------------------
 -- DROP EXTENSION
 -- https://www.postgresql.org/docs/current/sql-dropextension.html
--- -----------------
+-- ----------------------------------------------------------------------------
 
 DROP EXTENSION name CASCADE;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
@@ -1573,10 +1573,10 @@ DROP EXTENSION IF EXISTS name, second RESTRICT;
 --                                    ^^^^^^^^ storage.modifier.psql
 --                                            ^ punctuation.terminator.statement.sql
 
--- -----------------
+-- ----------------------------------------------------------------------------
 -- ALTER EXTENSION
 -- https://www.postgresql.org/docs/current/sql-alterextension.html
--- -----------------
+-- ----------------------------------------------------------------------------
 
 ALTER EXTENSION extension_name UPDATE TO 1.2;
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
@@ -1626,7 +1626,7 @@ ALTER EXTENSION extension_name DROP member_object;
 --                                               ^ punctuation.terminator.statement.sql
 
 
--- -----------------
+-- ----------------------------------------------------------------------------
 -- CREATE INDEX
 -- https://www.postgresql.org/docs/current/sql-createindex.html
 --
@@ -1636,7 +1636,7 @@ ALTER EXTENSION extension_name DROP member_object;
 --    [ WITH ( storage_parameter [= value] [, ... ] ) ]
 --    [ TABLESPACE tablespace_name ]
 --    [ WHERE predicate ]
--- -----------------
+-- ----------------------------------------------------------------------------
 
 CREATE INDEX index_name
 -- <- meta.statement.create.sql keyword.other.ddl.sql
@@ -1720,10 +1720,10 @@ CREATE INDEX ON fancy_table USING gin (fancy_column gin_trgm_ops);
 --                                                              ^ punctuation.section.group.end.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
--- -----------------
+-- ----------------------------------------------------------------------------
 -- CREATE TABLE
 -- https://www.postgresql.org/docs/current/ddl-basics.html
--- -----------------
+-- ----------------------------------------------------------------------------
 
 CREATE TABLE example_table (
 -- <- meta.statement.create.sql keyword.other.ddl.sql
@@ -3444,9 +3444,9 @@ SELECT data->'a'->>'b', data #>> '{a,b}', data @> '{"a":1}', tags ? 'x', $1;
 --                                                                       ^ variable.parameter.sql punctuation.definition.variable.sql
 --                                                                         ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- PostgreSQL specific statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE DATABASE mydb OWNER bob TEMPLATE template0;
 -- <- meta.statement.create.sql keyword.other.ddl.sql
@@ -4138,9 +4138,9 @@ SELECT $$ not a block $$;
 --     ^^^^^^^^^^^^^^^^^ meta.string.psql string.quoted.dollar.psql - meta.block
 --                      ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- SELECT statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 FOR r IN SELECT * FROM t LOOP
 --^^^^^^^ - meta.statement
@@ -4211,9 +4211,9 @@ DO $$ BEGIN PERFORM 1; END $$; SELECT left(a, 1) FROM t;
 --                                                    ^ meta.table-name.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Nested SELECT statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT * FROM t, LATERAL (SELECT * FROM u WHERE u.id = t.id) AS l;
 -- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.select meta.statement.select
@@ -4284,9 +4284,9 @@ SELECT a FROM t WHERE a::text = (SELECT $$x$$);
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- CREATE statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE TABLE t (id serial PRIMARY KEY) PARTITION BY RANGE (id);
 -- <- meta.statement.create.sql keyword.other.ddl.sql
@@ -4548,9 +4548,9 @@ CREATE SCHEMA s AUTHORIZATION bob;
 --                            ^^^ meta.username.sql
 --                               ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Inherited ANSI SQL features
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT substring(a from 1 for 2), extract(epoch from now()), interval '1 day', interval '1' day, ARRAY[1,2], x[1], a::interval day to second FROM t;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -4736,9 +4736,9 @@ CREATE FUNCTION g() RETURNS int RETURNS NULL ON NULL INPUT AS $$ SELECT 1 $$;
 --                                                                        ^^ punctuation.section.block.end.psql
 --                                                                          ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Table-valued functions
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT * FROM generate_series(1, 3) WITH ORDINALITY AS g (n, i);
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -4831,9 +4831,9 @@ SELECT * FROM XMLTABLE('/rows/row' PASSING doc COLUMNS id int PATH '@id') AS x;
 --                                                                           ^ meta.alias.table.sql
 --                                                                            ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Function definitions
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE OR REPLACE FUNCTION f(a int) RETURNS int AS $$ SELECT a $$ LANGUAGE sql IMMUTABLE;
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function

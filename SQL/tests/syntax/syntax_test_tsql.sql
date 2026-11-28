@@ -7919,9 +7919,9 @@ CROSS APPLY e.emp_xml.nodes('EmployeeDetails/StoreDetail/Store') as X(Y)
 --                                                                    ^ meta.column-name.sql
 --                                                                     ^ punctuation.section.group.end.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- SELECT statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT * FROM t WITH (NOLOCK) JOIN u ON t.id = u.id FOR XML AUTO
 -- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.select meta.statement.select
@@ -7987,9 +7987,9 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 --                                 ^ meta.string.sql string.quoted.single.sql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Nested SELECT statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT * FROM t CROSS APPLY (SELECT TOP 1 * FROM u WHERE u.id = t.id) AS a
 -- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.select meta.statement.select
@@ -8055,9 +8055,9 @@ SELECT * FROM t WITH (NOLOCK) WHERE a IN (SELECT a FROM u WITH (NOLOCK))
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- CREATE statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE TABLE dbo.t (id INT IDENTITY(1,1) PRIMARY KEY, n NVARCHAR(50)) ON [PRIMARY]
 -- <- meta.statement.create.sql keyword.other.ddl.sql
@@ -8207,9 +8207,9 @@ CREATE SEQUENCE s AS INT START WITH 1 INCREMENT BY 1;
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Inherited ANSI SQL features
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT TRIM(' x '), SUBSTRING(a, 1, 2), a AS [unknown], [array] FROM t WITH (NOLOCK) WHERE a BETWEEN 1 AND 2
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -8312,9 +8312,9 @@ RAISERROR ('x', 16, 1) WITH LOG, NOWAIT;
 --                               ^^^^^^ constant.language.with.tsql
 --                                     ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Table-valued functions
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT * FROM OPENJSON(@json) WITH (id int '$.id') AS j;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -8379,9 +8379,9 @@ SELECT value FROM GENERATE_SERIES(1, 10) g;
 --                                       ^ meta.alias.table.sql
 --                                        ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Function definitions
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE PROCEDURE dbo.p @a INT, @b INT AS SELECT @a + @b
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function

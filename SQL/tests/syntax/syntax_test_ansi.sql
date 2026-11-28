@@ -7,9 +7,9 @@
 /* block */
 -- <- comment.block.sql punctuation.definition.comment.begin.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- IDENTIFIERS
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT "Quoted Column", plain FROM "My Table";
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -37,9 +37,9 @@ SELECT `col` FROM t;
 --                ^ meta.table-name.sql
 --                 ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- STRINGS
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT 'it''s', 'C:\path\';
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -86,9 +86,9 @@ SELECT * FROM t WHERE c = "x";
 --                        ^^^ meta.column-name.sql - string
 --                           ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- NUMBERS
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT 1, 1.5, .5, 1E10, 1.5e-3, .5E+2;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -109,9 +109,9 @@ SELECT 1, 1.5, .5, 1E10, 1.5e-3, .5E+2;
 --                               ^^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --                                    ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- OPERATORS
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT a || b, a <> b, a <= b, a <=> b;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -136,9 +136,9 @@ SELECT a || b, a <> b, a <= b, a <=> b;
 --                                   ^ meta.column-name.sql
 --                                    ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- DDL
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE GLOBAL TEMPORARY TABLE tmp (
 -- <- meta.statement.create.sql keyword.other.ddl.sql
@@ -247,9 +247,9 @@ CREATE FULLTEXT INDEX idx ON tmp (id);
 --                                  ^ punctuation.section.arguments.end.sql
 --                                   ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- COMMON TABLE EXPRESSIONS
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 WITH RECURSIVE tree (id, parent) AS (
 -- <- meta.statement.with.sql meta.clause.with.sql keyword.other.dml.sql
@@ -296,9 +296,9 @@ SELECT * FROM tree;
 --            ^^^^ meta.table-name.sql
 --                ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- SET OPERATIONS
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT a FROM t UNION ALL SELECT a FROM u INTERSECT SELECT a FROM v EXCEPT DISTINCT SELECT a FROM w;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -325,9 +325,9 @@ SELECT a FROM t UNION ALL SELECT a FROM u INTERSECT SELECT a FROM v EXCEPT DISTI
 --                                                                                                ^ meta.table-name.sql
 --                                                                                                 ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- WINDOW FUNCTIONS
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT SUM(x) OVER (PARTITION BY a ORDER BY b DESC NULLS LAST
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -421,9 +421,9 @@ SELECT filter FROM t;
 --                 ^ meta.table-name.sql
 --                  ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- ROW LIMITING
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT a FROM t ORDER BY a NULLS FIRST OFFSET 10 ROWS FETCH FIRST 5 ROWS ONLY;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -460,9 +460,9 @@ SELECT a FROM t FETCH NEXT ROW WITH TIES;
 --                                  ^^^^ storage.modifier.sql
 --                                      ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- EXPRESSIONS
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT CAST(a AS character varying(10)), a IS NOT DISTINCT FROM b;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -499,9 +499,9 @@ SELECT LOCALTIMESTAMP, CURRENT_DATE;
 --                     ^^^^^^^^^^^^ support.function.scalar.sql
 --                                 ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- TRANSACTIONS
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 START TRANSACTION;
 -- <- meta.statement.transaction.sql keyword.other.luw.sql
@@ -552,9 +552,9 @@ SELECT t.5, x + .5e2;
 --              ^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --                  ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- SELECT statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT a FROM t WHERE b = 1 ORDER BY a;
 -- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.select meta.statement.select
@@ -702,9 +702,9 @@ SELECT * FROM t FOR UPDATE NOWAIT;
 --                         ^^^^^^ keyword.other.dml.sql
 --                               ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Nested SELECT statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT a, (SELECT max(b) FROM u WHERE u.id = t.id) AS m FROM t;
 -- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.select meta.statement.select
@@ -1101,9 +1101,9 @@ SELECT * FROM t WHERE a > ALL (SELECT a FROM u) AND b = SOME (SELECT b FROM v);
 --                                                                           ^ punctuation.section.group.end.sql
 --                                                                            ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- CREATE statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE TABLE t (
 -- <- meta.statement.create.sql keyword.other.ddl.sql
@@ -1378,9 +1378,9 @@ CREATE ROLE r;
 --          ^ entity.name.struct.other.sql
 --           ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- SQL:2016 features
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 MERGE INTO t AS tgt USING s ON tgt.id = s.id WHEN MATCHED AND s.x > 0 THEN UPDATE SET a = s.a WHEN NOT MATCHED THEN INSERT (id, a) VALUES (s.id, s.a);
 -- <- meta.statement.merge.sql keyword.other.dml.sql
@@ -2324,9 +2324,9 @@ COMMIT AND NO CHAIN;
 --            ^^^^^ keyword.other.luw.sql
 --                 ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Inherited ANSI SQL features
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT ARRAY_AGG(x ORDER BY y DESC NULLS LAST), EXTRACT(TIMEZONE_HOUR FROM ts), CAST(a AS INTERVAL YEAR TO MONTH) FROM t;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -2364,9 +2364,9 @@ SELECT ARRAY_AGG(x ORDER BY y DESC NULLS LAST), EXTRACT(TIMEZONE_HOUR FROM ts), 
 --                                                                                                                     ^ meta.table-name.sql
 --                                                                                                                      ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- SQL/PSM, SQL/JSON and row pattern recognition
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE PROCEDURE p (IN n INTEGER)
 -- <- meta.statement.create.sql keyword.other.ddl.sql
@@ -3039,9 +3039,9 @@ SELECT * FROM t AS x TABLESAMPLE BERNOULLI (10) REPEATABLE (1) WHERE x.a = 1;
 --                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                          ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Table-valued functions
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT * FROM TABLE(arr) AS t (v);
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -3061,9 +3061,9 @@ SELECT * FROM TABLE(arr) AS t (v);
 --                              ^ punctuation.section.group.end.sql
 --                               ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Table reference lists
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT * FROM t, u AS v, UNNEST(a) AS w (x) WHERE t.a = u.a;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -3139,9 +3139,9 @@ SELECT * FROM a JOIN b ON a.x = b.x, c LEFT JOIN d ON c.y = d.y, (SELECT 1) AS e
 --                                                                             ^ meta.alias.table.sql
 --                                                                              ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- IS predicates
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT a IS NOT NFKC NORMALIZED, b IS NORMALIZED, c IS NOT JSON SCALAR, d IS NOT TRUE FROM t;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -3171,9 +3171,9 @@ SELECT a IS NOT NFKC NORMALIZED, b IS NORMALIZED, c IS NOT JSON SCALAR, d IS NOT
 --                                                                                         ^ meta.table-name.sql
 --                                                                                          ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Function definitions
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE FUNCTION s.f (x INTEGER) RETURNS INTEGER LANGUAGE SQL RETURN x + 1;
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function

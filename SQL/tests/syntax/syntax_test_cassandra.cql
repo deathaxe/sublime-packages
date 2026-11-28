@@ -1217,9 +1217,9 @@ DROP USER IF EXISTS iffy ;
 --                  ^^^^ meta.username.sql
 --                       ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- CREATE statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE KEYSPACE k WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
 -- <- meta.statement.create.sql keyword.other.ddl.sql

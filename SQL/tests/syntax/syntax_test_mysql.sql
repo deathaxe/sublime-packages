@@ -8264,9 +8264,9 @@ SELECT
     RETURN
 --  ^^^^^^ keyword.control.flow.return.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- SELECT statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT IF(a, 1, 2), REPEAT('x', 3) FROM t;
 -- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.select meta.statement.select
@@ -8328,9 +8328,9 @@ SHOW TABLES;
 --   ^^^^^^ meta.column-name.sql
 --         ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Nested SELECT statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT * FROM t WHERE a = ANY (SELECT a FROM u LIMIT 1) LIMIT 1;
 -- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.select meta.statement.select
@@ -8378,9 +8378,9 @@ SELECT IF((SELECT 1), 1, 2);
 --                        ^ punctuation.section.arguments.end.sql
 --                         ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- CREATE statements
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE TABLE t (a INT AUTO_INCREMENT PRIMARY KEY, b VARCHAR(10)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 -- <- meta.statement.create.sql keyword.other.ddl.sql
@@ -8638,9 +8638,9 @@ CREATE TRIGGER tr BEFORE INSERT ON t FOR EACH ROW SET NEW.a = 1;
 --                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- Inherited ANSI SQL features
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 SELECT * FROM t WHERE MATCH (a, b) AGAINST ('x' IN BOOLEAN MODE);
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -8800,9 +8800,9 @@ GRANT SELECT ON db.* TO u@localhost WITH MAX_QUERIES_PER_HOUR 10 GRANT OPTION;
 --                                                                     ^^^^^^ constant.language.sql
 --                                                                           ^ punctuation.terminator.statement.sql
 
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 -- MySQL 26.10 features
--- ###########################################################################
+-- ----------------------------------------------------------------------------
 
 CREATE TABLE emb (id INT, v VECTOR(3), w VECTOR);
 -- <- meta.statement.create.sql keyword.other.ddl.sql
