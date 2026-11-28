@@ -6441,7 +6441,7 @@ DELIMITER ;
 --        ^ punctuation.terminator.mysql
 
 
--- https://dev.mysql.com/doc/refman/8.4/en/set-variable.html
+-- https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
 SET GLOBAL max_connections = 1000;
 -- <- meta.statement.set.sql
 --                               ^ - meta.statement
@@ -6648,7 +6648,7 @@ SET foreign_key_checks = 0;
 --                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                        ^ punctuation.terminator.statement.sql
 
--- https://dev.mysql.com/doc/refman/8.4/en/load-data.html
+-- https://dev.mysql.com/doc/refman/26.10/en/load-data.html
 LOAD DATA /*LOCAL*/ INFILE "/var/lib/mysql-files/some_pipe_delimited_file.txt"
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
@@ -7375,7 +7375,7 @@ SELECT * FROM (VALUES ROW(2,4,8)) AS t(a,b,c) INTO @x,@y,@z;
 --                                                       ^ punctuation.definition.variable.sql
 --                                                         ^ punctuation.terminator.statement.sql
 
--- https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html
+-- https://dev.mysql.com/doc/refman/26.10/en/lateral-derived-tables.html
 SELECT
 -- <- meta.statement.select.sql
 -- ^^^ meta.statement.select.sql
@@ -7853,7 +7853,7 @@ SELECT
 -- ----------------------------------------------------------------------------
 -- DECLARE CURSOR
 --
--- https://dev.mysql.com/doc/refman/8.4/en/declare-cursor.html
+-- https://dev.mysql.com/doc/refman/26.10/en/declare-cursor.html
 --
 -- DECLARE cursor_name CURSOR FOR select_statement
 -- ----------------------------------------------------------------------------
@@ -8145,7 +8145,7 @@ SELECT
 -- DECLARE Variable
 --
 -- https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-variable
--- https://dev.mysql.com/doc/refman/8.4/en/declare-local-variable.html
+-- https://dev.mysql.com/doc/refman/26.10/en/declare-local-variable.html
 --
 -- DECLARE var_name [, var_name] ... [[ROW] TYPE OF]] type [DEFAULT value]
 -- ----------------------------------------------------------------------------
@@ -8772,3 +8772,674 @@ SELECT a FROM t GROUP BY a WITH ROLLUP;
 --                         ^^^^ keyword.other.dml.sql
 --                              ^^^^^^ keyword.other.dml.sql
 --                                    ^ punctuation.terminator.statement.sql
+
+-- ###########################################################################
+-- MySQL 26.10 features
+-- ###########################################################################
+
+CREATE TABLE emb (id INT, v VECTOR(3), w VECTOR);
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                              ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^^^ entity.name.struct.table.sql
+--               ^ punctuation.section.group.begin.sql
+--                ^^ meta.column-name.sql variable.other.member.declaration.sql
+--                   ^^^ storage.type.sql
+--                      ^ punctuation.separator.sequence.sql
+--                        ^ meta.column-name.sql variable.other.member.declaration.sql
+--                          ^^^^^^ storage.type.sql
+--                                ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                                 ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                  ^ storage.type.sql punctuation.definition.parens.end.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                       ^^^^^^ storage.type.sql
+--                                             ^ punctuation.section.group.end.sql
+--                                              ^ punctuation.terminator.statement.sql
+
+SELECT STRING_TO_VECTOR('[1, 2, 3]'), VECTOR_DIM(v), DISTANCE(v, w, 'COSINE'), VERSION_WITH_UPDATE() FROM emb;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                           ^ - meta.statement
+-- <- keyword.other.dml.sql
+-- ^^^ keyword.other.dml.sql
+--     ^^^^^^^^^^^^^^^^ support.function.sql
+--                     ^ punctuation.section.arguments.begin.sql
+--                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                       ^ meta.string.sql string.quoted.single.sql
+--                        ^^ meta.string.sql string.quoted.single.sql
+--                           ^^ meta.string.sql string.quoted.single.sql
+--                              ^^ meta.string.sql string.quoted.single.sql
+--                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                 ^ punctuation.section.arguments.end.sql
+--                                  ^ punctuation.separator.sequence.sql
+--                                    ^^^^^^^^^^ support.function.sql
+--                                              ^ punctuation.section.arguments.begin.sql
+--                                               ^ meta.column-name.sql
+--                                                ^ punctuation.section.arguments.end.sql
+--                                                 ^ punctuation.separator.sequence.sql
+--                                                   ^^^^^^^^ support.function.sql
+--                                                           ^ punctuation.section.arguments.begin.sql
+--                                                            ^ meta.column-name.sql
+--                                                             ^ punctuation.separator.arguments.sql
+--                                                               ^ meta.column-name.sql
+--                                                                ^ punctuation.separator.arguments.sql
+--                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                   ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                          ^ punctuation.section.arguments.end.sql
+--                                                                           ^ punctuation.separator.sequence.sql
+--                                                                             ^^^^^^^^^^^^^^^^^^^ support.function.sql
+--                                                                                                ^ punctuation.section.arguments.begin.sql
+--                                                                                                 ^ punctuation.section.arguments.end.sql
+--                                                                                                   ^^^^ keyword.other.dml.sql
+--                                                                                                        ^^^ meta.table-name.sql
+--                                                                                                           ^ punctuation.terminator.statement.sql
+
+CREATE LIBRARY IF NOT EXISTS jslib.lib1 LANGUAGE JAVASCRIPT COMMENT "lib" AS $$ export function f(n) { return n } $$;
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                                                                  ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ keyword.control.conditional.if.sql
+--                ^^^ keyword.operator.logical.sql
+--                    ^^^^^^ keyword.operator.logical.sql
+--                           ^^^^^ entity.name.struct.other.sql
+--                                ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                                 ^^^^ entity.name.struct.other.sql
+--                                      ^^^^^^^^ storage.modifier.sql
+--                                               ^^^^^^^^^^ constant.other.language.sql
+--                                                          ^^^^^^^ variable.parameter.sql
+--                                                                  ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                                                                   ^^^ meta.string.sql string.quoted.double.sql
+--                                                                      ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.end.sql
+--                                                                        ^^ keyword.context.block.sql
+--                                                                           ^^ punctuation.section.block.begin.mysql
+--                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.mysql source.js.embedded.sql
+--                                                                                                                ^^ punctuation.section.block.end.mysql
+--                                                                                                                  ^ punctuation.terminator.statement.sql
+
+CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS $$AGFzbQEAAAAB$$;
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                           ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ entity.name.struct.other.sql
+--                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                     ^^^^ entity.name.struct.other.sql
+--                          ^^^^^^^^ storage.modifier.sql
+--                                   ^^^^ constant.other.language.sql
+--                                        ^^ keyword.context.block.sql
+--                                           ^^ meta.string.mysql string.quoted.dollar.mysql punctuation.definition.string.begin.mysql
+--                                             ^^^^^^^^^^^^ meta.string.mysql string.quoted.dollar.mysql
+--                                                         ^^ meta.string.mysql string.quoted.dollar.mysql punctuation.definition.string.end.mysql
+--                                                           ^ punctuation.terminator.statement.sql
+
+ALTER LIBRARY jslib.lib1 COMMENT "x";
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                  ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ meta.other-name.sql
+--                 ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                  ^^^^ meta.other-name.sql
+--                       ^^^^^^^ variable.parameter.sql
+--                               ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                                ^ meta.string.sql string.quoted.double.sql
+--                                 ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.end.sql
+--                                  ^ punctuation.terminator.statement.sql
+
+DROP LIBRARY IF EXISTS jslib.lib1;
+-- <- meta.statement.drop.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                               ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^ keyword.control.conditional.if.sql
+--              ^^^^^^ keyword.operator.logical.sql
+--                     ^^^^^ meta.other-name.sql
+--                          ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                           ^^^^ meta.other-name.sql
+--                               ^ punctuation.terminator.statement.sql
+
+CREATE FUNCTION foo(n INTEGER) RETURNS INTEGER NO SQL LANGUAGE JAVASCRIPT
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^ entity.name.function.sql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^ variable.parameter.sql
+--                    ^^^^^^^ storage.type.sql
+--                           ^ punctuation.section.group.end.sql
+--                             ^^^^^^^ keyword.other.ddl.sql
+--                                     ^^^^^^^ storage.type.sql
+--                                             ^^ storage.modifier.sql
+--                                                ^^^ storage.modifier.sql
+--                                                    ^^^^^^^^ storage.modifier.sql
+--                                                             ^^^^^^^^^^ constant.other.language.sql
+USING (jslib.lib1 AS mylib, jslib.lib2 yourlib, lib3) AS $$ return mylib.f(n) $$;
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                              ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^ keyword.other.ddl.sql
+--    ^ punctuation.section.group.begin.sql
+--     ^^^^^ meta.other-name.sql
+--          ^ meta.other-name.sql punctuation.accessor.dot.sql
+--           ^^^^ meta.other-name.sql
+--                ^^ keyword.operator.assignment.alias.sql
+--                   ^^^^^ meta.alias.library.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^^^^ meta.other-name.sql
+--                               ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                ^^^^ meta.other-name.sql
+--                                     ^^^^^^^ meta.alias.library.sql
+--                                            ^ punctuation.separator.sequence.sql
+--                                              ^^^^ meta.other-name.sql
+--                                                  ^ punctuation.section.group.end.sql
+--                                                    ^^ keyword.context.block.sql
+--                                                       ^^ punctuation.section.block.begin.mysql
+--                                                          ^^^^^^^^^^^^^^^^^ meta.block.mysql source.js.embedded.sql
+--                                                                            ^^ punctuation.section.block.end.mysql
+--                                                                              ^ punctuation.terminator.statement.sql
+
+CREATE PROCEDURE bar(IN n INT) LANGUAGE JAVASCRIPT AS $js$ console.log(n) $js$;
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                            ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^ entity.name.function.sql
+--                  ^ punctuation.section.group.begin.sql
+--                   ^^ storage.modifier.sql
+--                      ^ variable.parameter.sql
+--                        ^^^ storage.type.sql
+--                           ^ punctuation.section.group.end.sql
+--                             ^^^^^^^^ storage.modifier.sql
+--                                      ^^^^^^^^^^ constant.other.language.sql
+--                                                 ^^ keyword.context.block.sql
+--                                                    ^^^^ punctuation.section.block.begin.mysql
+--                                                         ^^^^^^^^^^^^^^ meta.block.mysql source.js.embedded.sql
+--                                                                        ^^^^ punctuation.section.block.end.mysql
+--                                                                            ^ punctuation.terminator.statement.sql
+
+CREATE MASKING POLICY IF NOT EXISTS mask_pw(pass_column)
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^ keyword.other.ddl.sql
+--                    ^^ keyword.control.conditional.if.sql
+--                       ^^^ keyword.operator.logical.sql
+--                           ^^^^^^ keyword.operator.logical.sql
+--                                  ^^^^^^^ entity.name.struct.other.sql
+--                                         ^ punctuation.section.group.begin.sql
+--                                          ^^^^^^^^^^^ variable.parameter.sql
+--                                                     ^ punctuation.section.group.end.sql
+CASE WHEN CURRENT_ROLE_IN('admin') THEN pass_column ELSE sha2(pass_column, 256) END;
+-- <- meta.statement.create.sql meta.statement.conditional.case.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql
+--                                                                                 ^ - meta.statement
+-- <- keyword.control.conditional.case.sql
+-- ^ keyword.control.conditional.case.sql
+--   ^^^^ keyword.control.conditional.when.sql
+--        ^^^^^^^^^^^^^^^ support.function.sql
+--                       ^ punctuation.section.arguments.begin.sql
+--                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                         ^^^^^ meta.string.sql string.quoted.single.sql
+--                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                               ^ punctuation.section.arguments.end.sql
+--                                 ^^^^ keyword.control.conditional.then.sql
+--                                      ^^^^^^^^^^^ meta.column-name.sql
+--                                                  ^^^^ keyword.control.conditional.else.sql
+--                                                       ^^^^ support.function.sql
+--                                                           ^ punctuation.section.arguments.begin.sql
+--                                                            ^^^^^^^^^^^ meta.column-name.sql
+--                                                                       ^ punctuation.separator.arguments.sql
+--                                                                         ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                            ^ punctuation.section.arguments.end.sql
+--                                                                              ^^^ keyword.control.conditional.end.sql
+--                                                                                 ^ punctuation.terminator.statement.sql
+
+DROP MASKING POLICY IF EXISTS mask_pw;
+-- <- meta.statement.drop.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                                   ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^ keyword.other.ddl.sql
+--                  ^^ keyword.control.conditional.if.sql
+--                     ^^^^^^ keyword.operator.logical.sql
+--                            ^^^^^^^ meta.other-name.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+CREATE OR REPLACE ALGORITHM = MERGE SQL SECURITY INVOKER JSON RELATIONAL DUALITY VIEW IF NOT EXISTS db.cv AS
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.ddl.sql
+--                ^^^^^^^^^ keyword.other.mysql
+--                          ^ keyword.operator.assignment.sql
+--                            ^^^^^ constant.language.sql
+--                                  ^^^ storage.modifier.sql
+--                                      ^^^^^^^^ storage.modifier.sql
+--                                               ^^^^^^^ constant.language.user.sql
+--                                                       ^^^^ keyword.other.ddl.sql
+--                                                            ^^^^^^^^^^ keyword.other.ddl.sql
+--                                                                       ^^^^^^^ keyword.other.ddl.sql
+--                                                                               ^^^^ keyword.other.ddl.sql
+--                                                                                    ^^ keyword.control.conditional.if.sql
+--                                                                                       ^^^ keyword.operator.logical.sql
+--                                                                                           ^^^^^^ keyword.operator.logical.sql
+--                                                                                                  ^^ entity.name.struct.other.sql
+--                                                                                                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                                                                                                     ^^ entity.name.struct.other.sql
+--                                                                                                        ^^ keyword.context.block.sql
+SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name WITH (NO CHECK),
+-- <- meta.statement.create.sql meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+-- <- keyword.other.dml.sql
+-- ^^^ keyword.other.dml.sql
+--     ^^^^^^^^^^^^^^^^^^^ support.function.sql
+--                        ^ punctuation.section.arguments.begin.sql
+--                          ^^^^ keyword.other.json.sql
+--                               ^ punctuation.section.group.begin.sql
+--                                ^^^^^^ storage.modifier.mysql
+--                                      ^ punctuation.separator.sequence.sql
+--                                        ^^ storage.modifier.mysql
+--                                           ^^^^^^ storage.modifier.mysql
+--                                                 ^ punctuation.section.group.end.sql
+--                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                    ^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                        ^ punctuation.separator.key-value.sql
+--                                                          ^ meta.column-name.sql
+--                                                           ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                            ^^ meta.column-name.sql
+--                                                              ^ punctuation.separator.arguments.sql
+--                                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                 ^^^^ meta.string.sql string.quoted.single.sql
+--                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                      ^ punctuation.separator.key-value.sql
+--                                                                        ^ meta.column-name.sql
+--                                                                         ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                          ^^^^ meta.column-name.sql
+--                                                                               ^^^^ keyword.other.json.sql
+--                                                                                    ^ punctuation.section.group.begin.sql
+--                                                                                     ^^ storage.modifier.mysql
+--                                                                                        ^^^^^ storage.modifier.mysql
+--                                                                                             ^ punctuation.section.group.end.sql
+--                                                                                              ^ punctuation.separator.arguments.sql
+  'orders': (SELECT JSON_ARRAYAGG(JSON_DUALITY_OBJECT('id': o.id) ABSENT ON NULL) FROM orders o WHERE o.cid = c.id) )
+-- <- meta.statement.create.sql meta.statement.select.sql
+-- ^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql meta.statement.select.sql
+--                                                                                                                ^^^ meta.statement.create.sql meta.statement.select.sql
+-- ^^^^^^ meta.string.sql string.quoted.single.sql
+--       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--        ^ punctuation.separator.key-value.sql
+--          ^ punctuation.section.group.begin.sql
+--           ^^^^^^ keyword.other.dml.sql
+--                  ^^^^^^^^^^^^^ support.function.sql
+--                               ^ punctuation.section.arguments.begin.sql
+--                                ^^^^^^^^^^^^^^^^^^^ support.function.sql
+--                                                   ^ punctuation.section.arguments.begin.sql
+--                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                     ^^ meta.string.sql string.quoted.single.sql
+--                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                        ^ punctuation.separator.key-value.sql
+--                                                          ^ meta.column-name.sql
+--                                                           ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                            ^^ meta.column-name.sql
+--                                                              ^ punctuation.section.arguments.end.sql
+--                                                                ^^^^^^ keyword.other.json.sql
+--                                                                       ^^ keyword.other.json.sql
+--                                                                          ^^^^ keyword.other.json.sql
+--                                                                              ^ punctuation.section.arguments.end.sql
+--                                                                                ^^^^ keyword.other.dml.sql
+--                                                                                     ^^^^^^ meta.table-name.sql
+--                                                                                            ^ meta.alias.table.sql
+--                                                                                              ^^^^^ keyword.other.dml.sql
+--                                                                                                    ^ meta.column-name.sql
+--                                                                                                     ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                                      ^^^ meta.column-name.sql
+--                                                                                                          ^ keyword.operator.comparison.sql
+--                                                                                                            ^ meta.column-name.sql
+--                                                                                                             ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                                              ^^ meta.column-name.sql
+--                                                                                                                ^ punctuation.section.group.end.sql
+--                                                                                                                  ^ punctuation.section.arguments.end.sql
+FROM customers AS c;
+-- <- meta.statement.create.sql meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--                 ^ - meta.statement
+-- <- keyword.other.dml.sql
+-- ^ keyword.other.dml.sql
+--   ^^^^^^^^^ meta.table-name.sql
+--             ^^ keyword.operator.assignment.alias.sql
+--                ^ meta.alias.table.sql
+--                 ^ punctuation.terminator.statement.sql
+
+ALTER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_id': id) FROM customers;
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+--                                                                                ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^ keyword.other.ddl.sql
+--    ^^^^ keyword.other.ddl.sql
+--         ^^^^^^^ keyword.other.ddl.sql
+--                 ^^^^ keyword.other.ddl.sql
+--                      ^^ meta.other-name.sql
+--                         ^^ keyword.context.block.sql
+--                            ^^^^^^ keyword.other.dml.sql
+--                                   ^^^^^^^^^^^^^^^^^^^ support.function.sql
+--                                                      ^ punctuation.section.arguments.begin.sql
+--                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                        ^^^ meta.string.sql string.quoted.single.sql
+--                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                            ^ punctuation.separator.key-value.sql
+--                                                              ^^ meta.column-name.sql
+--                                                                ^ punctuation.section.arguments.end.sql
+--                                                                  ^^^^ keyword.other.dml.sql
+--                                                                       ^^^^^^^^^ meta.table-name.sql
+--                                                                                ^ punctuation.terminator.statement.sql
+
+SHOW CREATE LIBRARY jslib.lib1;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                            ^ - meta.statement
+-- <- keyword.other.dml.sql
+-- ^ keyword.other.dml.sql
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^^^^^ meta.other-name.sql
+--                       ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                        ^^^^ meta.other-name.sql
+--                            ^ punctuation.terminator.statement.sql
+
+SHOW CREATE MASKING POLICY mask_pw;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                                ^ - meta.statement
+-- <- keyword.other.dml.sql
+-- ^ keyword.other.dml.sql
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^^^^^^^ meta.other-name.sql
+--                                ^ punctuation.terminator.statement.sql
+
+SHOW LIBRARY STATUS LIKE 'my%';
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                            ^ - meta.statement
+-- <- keyword.other.dml.sql
+-- ^ keyword.other.dml.sql
+--   ^^^^^^^ constant.language.mysql
+--           ^^^^^^ constant.language.mysql
+--                  ^^^^ keyword.operator.comparison.sql
+--                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                        ^^ meta.string.like.sql string.quoted.single.sql
+--                          ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                            ^ punctuation.terminator.statement.sql
+
+SHOW BINARY LOG STATUS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                    ^ - meta.statement
+-- <- keyword.other.dml.sql
+-- ^ keyword.other.dml.sql
+--   ^^^^^^ constant.language.mysql
+--          ^^^ constant.language.mysql
+--              ^^^^^^ constant.language.mysql
+--                    ^ punctuation.terminator.statement.sql
+
+SHOW REPLICA STATUS FOR CHANNEL 'c';
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                                 ^ - meta.statement
+-- <- keyword.other.dml.sql
+-- ^ keyword.other.dml.sql
+--   ^^^^^^^ constant.language.mysql
+--           ^^^^^^ constant.language.mysql
+--                  ^^^ keyword.other.mysql
+--                      ^^^^^^^ keyword.other.mysql
+--                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                               ^ meta.string.sql string.quoted.single.sql
+--                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+RESET BINARY LOGS AND GTIDS TO 1234;
+-- <- meta.statement.reset.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reset.sql
+--                                 ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.mysql
+--           ^^^^ keyword.other.mysql
+--                ^^^ keyword.other.mysql
+--                    ^^^^^ keyword.other.mysql
+--                          ^^ keyword.other.mysql
+--                             ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+RESET PERSIST IF EXISTS max_connections;
+-- <- meta.statement.reset.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reset.sql
+--                                     ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^ keyword.other.mysql
+--    ^^^^^^^ keyword.other.mysql
+--            ^^ keyword.other.mysql
+--               ^^^^^^ keyword.other.mysql
+--                      ^^^^^^^^^^^^^^^ variable.other.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+RESET PERSIST;
+-- <- meta.statement.reset.sql
+-- ^^^^^^^^^^ meta.statement.reset.sql
+--           ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^ keyword.other.mysql
+--    ^^^^^^^ keyword.other.mysql
+--           ^ punctuation.terminator.statement.sql
+
+RESET REPLICA ALL FOR CHANNEL 'c';
+-- <- meta.statement.reset.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reset.sql
+--                               ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^ keyword.other.mysql
+--    ^^^^^^^ keyword.other.mysql
+--            ^^^ keyword.other.mysql
+--                ^^^ keyword.other.mysql
+--                    ^^^^^^^ keyword.other.mysql
+--                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^ meta.string.sql string.quoted.single.sql
+--                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                               ^ punctuation.terminator.statement.sql
+
+PURGE BINARY LOGS BEFORE '2026-01-01 00:00:00';
+-- <- meta.statement.purge.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.purge.sql
+--                                            ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.mysql
+--           ^^^^ keyword.other.mysql
+--                ^^^^^^ keyword.other.mysql
+--                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                        ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                   ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                            ^ punctuation.terminator.statement.sql
+
+CHANGE REPLICATION SOURCE TO SOURCE_HOST = 'h', SOURCE_PORT = 3306 FOR CHANNEL 'c';
+-- <- meta.statement.change.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
+--                                                                                ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^^ keyword.other.mysql
+--     ^^^^^^^^^^^ keyword.other.mysql
+--                 ^^^^^^ keyword.other.mysql
+--                        ^^ keyword.other.mysql
+--                           ^^^^^^^^^^^ variable.parameter.replication.mysql
+--                                       ^ keyword.operator.assignment.sql
+--                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                          ^ meta.string.sql string.quoted.single.sql
+--                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                            ^ punctuation.separator.sequence.sql
+--                                              ^^^^^^^^^^^ variable.parameter.replication.mysql
+--                                                          ^ keyword.operator.assignment.sql
+--                                                            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                 ^^^ keyword.other.mysql
+--                                                                     ^^^^^^^ keyword.other.mysql
+--                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                              ^ meta.string.sql string.quoted.single.sql
+--                                                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                ^ punctuation.terminator.statement.sql
+
+CHANGE REPLICATION FILTER REPLICATE_DO_DB = (db1, db2);
+-- <- meta.statement.change.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
+--                                                    ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^^ keyword.other.mysql
+--     ^^^^^^^^^^^ keyword.other.mysql
+--                 ^^^^^^ keyword.other.mysql
+--                        ^^^^^^^^^^^^^^^ variable.parameter.replication.mysql
+--                                        ^ keyword.operator.assignment.sql
+--                                          ^ punctuation.section.group.begin.sql
+--                                           ^^^ meta.column-name.sql
+--                                              ^ punctuation.separator.sequence.sql
+--                                                ^^^ meta.column-name.sql
+--                                                   ^ punctuation.section.group.end.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+START REPLICA IO_THREAD FOR CHANNEL 'c';
+-- <- meta.statement.start.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.start.sql
+--                                     ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^ keyword.other.mysql
+--    ^^^^^^^ keyword.other.mysql
+--            ^^^^^^^^^ keyword.other.mysql
+--                      ^^^ keyword.other.mysql
+--                          ^^^^^^^ keyword.other.mysql
+--                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^ meta.string.sql string.quoted.single.sql
+--                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+STOP REPLICA;
+-- <- meta.statement.stop.sql
+-- ^^^^^^^^^ meta.statement.stop.sql
+--          ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^ keyword.other.mysql
+--   ^^^^^^^ keyword.other.mysql
+--          ^ punctuation.terminator.statement.sql
+
+CLONE INSTANCE FROM 'user'@'host':3306 IDENTIFIED BY 'pw' DATA DIRECTORY = '/clone';
+-- <- meta.statement.clone.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.clone.sql
+--                                                                                 ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^ keyword.other.mysql
+--    ^^^^^^^^ keyword.other.mysql
+--             ^^^^ keyword.other.mysql
+--                  ^ meta.username.sql punctuation.definition.identifier.begin.sql
+--                   ^^^^ meta.username.sql
+--                       ^ meta.username.sql punctuation.definition.identifier.end.sql
+--                        ^ meta.username.sql punctuation.accessor.at.sql
+--                         ^ meta.username.sql punctuation.definition.identifier.begin.sql
+--                          ^^^^ meta.username.sql
+--                              ^ meta.username.sql punctuation.definition.identifier.end.sql
+--                               ^ punctuation.separator.port.mysql
+--                                ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                     ^^^^^^^^^^ keyword.other.mysql
+--                                                ^^ keyword.other.mysql
+--                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                    ^^ meta.string.sql string.quoted.single.sql
+--                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                        ^^^^ keyword.other.mysql
+--                                                             ^^^^^^^^^ keyword.other.mysql
+--                                                                       ^ keyword.operator.assignment.sql
+--                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                          ^ meta.string.sql string.quoted.single.sql
+--                                                                           ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                 ^ punctuation.terminator.statement.sql
+
+INSTALL COMPONENT 'file://component_validate_password';
+-- <- meta.statement.install.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.install.sql
+--                                                    ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^^^ keyword.other.mysql
+--      ^^^^^^^^^ keyword.other.mysql
+--                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+UNINSTALL PLUGIN audit_log;
+-- <- meta.statement.uninstall.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.uninstall.sql
+--                        ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^^^^^ keyword.other.mysql
+--        ^^^^^^ keyword.other.mysql
+--               ^^^^^^^^^ meta.other-name.sql
+--                        ^ punctuation.terminator.statement.sql
+
+IMPORT TABLE FROM '/tmp/t1.sdi';
+-- <- meta.statement.import.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.import.sql
+--                             ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^^ keyword.other.mysql
+--     ^^^^^ keyword.other.mysql
+--           ^^^^ keyword.other.mysql
+--                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                 ^ meta.string.sql string.quoted.single.sql
+--                  ^^^ meta.string.sql string.quoted.single.sql
+--                     ^ meta.string.sql string.quoted.single.sql
+--                      ^^^^^^ meta.string.sql string.quoted.single.sql
+--                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                             ^ punctuation.terminator.statement.sql
+
+RESTART;
+-- <- meta.statement.restart.sql
+-- ^^^^ meta.statement.restart.sql
+--     ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^^^ keyword.other.mysql
+--     ^ punctuation.terminator.statement.sql
+
+SHUTDOWN;
+-- <- meta.statement.shutdown.sql
+-- ^^^^^ meta.statement.shutdown.sql
+--      ^ - meta.statement
+-- <- keyword.other.mysql
+-- ^^^^^ keyword.other.mysql
+--      ^ punctuation.terminator.statement.sql
