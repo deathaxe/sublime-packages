@@ -3740,7 +3740,7 @@ contexts:
       pop: 1
 
   pop-at-end-of-line:
-    - match: \n
+    - match: $\n?
       pop: 1
 
   pop-before-comma:
