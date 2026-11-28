@@ -256,7 +256,7 @@ contexts:
   built-in-type:
     - meta_prepend: true
     # https://cassandra.apache.org/doc/latest/cassandra/cql/types.html#collections
-    - match: \b(?i:frozen|list|map|set|tuple)\b
+    - match: \b{{collection_types}}\b
       scope: storage.type.cql
       set: maybe-generic
 
@@ -336,3 +336,6 @@ variables:
     | TIMEUUID | TINYINT | UUID | VARCHAR | VARINT )
 
   types_with_optional_number: (?!)
+
+  # token lists extracted from context patterns
+  collection_types: (?i:frozen|list|map|set|tuple)

@@ -54,10 +54,7 @@ contexts:
 
   flush-statement:
     - meta_scope: meta.statement.flush.sql
-    - match: |-
-        \b(?xi: (?: binary | engine | error | general | relay | slow ) \s+ logs | logs
-        | privileges | optimizer_costs | status | user_resources | hosts
-        | tables (?: \s+ with \s+ read \s+ lock | \s+ for \s+ export )? )\b
+    - match: \b{{flush_options}}\b
       scope: keyword.other.mysql
     - include: statement-end
     - include: sql
@@ -153,7 +150,7 @@ contexts:
         - type-declaration-type
         - type-declaration-is
         - expect-type-creation-name
-    - match: (?i:continue|exit|undo)\b
+    - match: '{{handler_types}}\b'
       scope: entity.name.handler.sql
       push: variable-declaration-type
 
@@ -221,7 +218,7 @@ contexts:
   inside-handler-declaration-value:
     # DECLARE handler_action HANDLER FOR condition_value [, condition_value] ... statement
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
-    - match: (?=\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}}|(?i:leave|iterate|signal|resignal|call))\b)
+    - match: (?=\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}}|{{handler_action_keywords}})\b)
       set: routine-body
     - include: sqlstate-keywords
     - match: (?i:not\s+found|sql(?:exception|warning))\b
@@ -748,7 +745,7 @@ contexts:
         1: keyword.other.ddl.sql
         2: keyword.other.ddl.sql
       set: alter-table-add-index-args
-    - match: \b(?i:(?:(foreign|fulltext|spatial|unique)\s+)?(index|key))\b
+    - match: \b(?i:(?:({{index_kinds}})\s+)?(index|key))\b
       captures:
         1: keyword.other.ddl.sql
         2: keyword.other.ddl.sql
@@ -965,7 +962,7 @@ contexts:
   dml-load-data:
     # LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name' [REPLACE | IGNORE] INTO TABLE tbl_name ...
     # https://dev.mysql.com/doc/refman/26.10/en/load-data.html
-    - match: \b(?i:low_priority|concurrent|local)\b
+    - match: \b{{load_data_modifiers}}\b
       scope: storage.modifier.mysql
     - match: \b(?i:infile)\b
       scope: keyword.other.dml.mysql
@@ -988,7 +985,7 @@ contexts:
     - match: \b(?i:character\s+set)\b
       scope: storage.modifier.mysql
       push: charset
-    - match: \b(?i:fields|columns|lines)\b
+    - match: \b{{load_data_format_keywords}}\b
       scope: storage.modifier.mysql
     - match: \b(?i:(optionally\s+)?(?:terminated|enclosed|escaped|starting)\s+by)\b
       scope: keyword.other.dml.mysql
@@ -1013,10 +1010,10 @@ contexts:
       set: expect-column-name
     - include: set-password
     - include: set-role
-    - match: \b(?i:global|session|local|persist|persist_only)\b
+    - match: \b{{variable_scope_modifiers}}\b
       scope: storage.modifier.mysql
       set: set-other-assignment
-    - match: ((@@)(?i:global|session|local|persist|persist_only))(\.)
+    - match: ((@@){{variable_scope_modifiers}})(\.)
       captures:
         1: variable.language.mysql
         2: punctuation.definition.variable.mysql
@@ -1098,7 +1095,7 @@ contexts:
       set: grant-operations
 
   grant-operations:
-    - match: (?=[;)]|\b(?i:grant|to|with)\b)
+    - match: (?=[;)]|\b{{grant_operations_end}}\b)
       pop: 1
     - include: on-privilege-level
     - include: comma-separators
@@ -1224,9 +1221,7 @@ contexts:
     # SHOW LIBRARY STATUS | SHOW { FUNCTION | PROCEDURE } STATUS
     # https://dev.mysql.com/doc/refman/26.10/en/show-binary-log-status.html
     # https://dev.mysql.com/doc/refman/26.10/en/show-library-status.html
-    - match: |-
-        \b(?xi: (?: binary \s+ log | replica | library | function | procedure | event ) \s+ status
-        | (?: binary | relay ) \s+ logs | binlog \s+ events | relaylog \s+ events | replicas )\b
+    - match: \b{{show_status_targets}}\b
       scope: constant.language.mysql
     - match: \b(?i:status)\b
       scope: constant.language.mysql
@@ -1352,7 +1347,7 @@ contexts:
     - include: replication-statement-args
 
   replication-statement-args:
-    - match: \b(?i:for\s+channel|io_thread|sql_thread|all|to|before)\b
+    - match: \b{{replication_keywords}}\b
       scope: keyword.other.mysql
     - include: statement-end
     - include: replication-option-assignments
@@ -1419,7 +1414,7 @@ contexts:
     - match: \b(?i:from)\b
       scope: keyword.other.mysql
       push: expect-user-name
-    - match: \b(?i:data\s+directory|identified\s+by|require(?:\s+no)?\s+ssl)\b
+    - match: \b{{clone_options}}\b
       scope: keyword.other.mysql
     # 'user'@'host':port
     - match: (:)(\d+)
@@ -1508,7 +1503,7 @@ contexts:
       scope: keyword.control.conditional.sql
     - match: \b{{loop_keywords}}\b
       scope: keyword.control.loop.sql
-    - match: \b(?i:begin(\s+work)?|start\s+transaction|commit(\s+work)?|rollback(\s+work)?)\b
+    - match: \b{{other_keywords_2}}\b
       scope: keyword.other.luw.sql
       push: transaction-meta
     - match: \b(?i:end)\b
@@ -1553,7 +1548,7 @@ contexts:
     - meta_prepend: true
     - match: \b{{other_keywords}}\b
       scope: keyword.other.sql
-    - match: \b(?i:concatenate|convert|lower|substring|translate|trim|upper)\b
+    - match: \b{{string_functions}}\b
       scope: support.function.string.sql
     - match: \b(?i:using)\b
       scope: keyword.other.dml.sql
@@ -1600,7 +1595,7 @@ contexts:
 
   assignment-operators-constants:
     - include: assignment-operators
-    - match: \b(?i:utf8|utf8mb\d|tree|traditional|json)\b
+    - match: \b{{unquoted_option_values}}\b
       scope: string.unquoted.mysql
 
 ###[ ALGORITHM EXPRESSIONS ]###################################################
@@ -1612,7 +1607,7 @@ contexts:
     - include: else-pop
 
   algorithm-value:
-    - match: \b(?i:merge|temptable|undefined)\b
+    - match: \b{{view_algorithms}}\b
       scope: constant.language.sql
       pop: 1
     - include: else-pop
@@ -1690,10 +1685,8 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     - match: |-
         (?x)(?=
-          \b(?i: begin | select | insert | update | delete | replace | set | declare | with
-          | if | case | loop | repeat | while | return | call | leave | iterate
-          | open | fetch | close | signal | resignal )\b
-        | {{simple_identifier}} \s* : \s* (?i: begin | loop | repeat | while )\b
+          \b{{routine_body_start_keywords}}\b
+        | {{simple_identifier}} \s* : \s* {{labeled_routine_statements}}\b
         )
       set: routine-body
     - include: not-operators
@@ -1830,7 +1823,7 @@ contexts:
       push: index-type-value
 
   index-type-value:
-    - match: \b(?i:btree|hash|rtree)\b
+    - match: \b{{index_types}}\b
       scope: constant.language.sql
       pop: 1
     - include: else-pop
@@ -1900,7 +1893,7 @@ contexts:
     # partition arguments
     - match: \b(?i:linear)\b
       scope: storage.modifier.sql
-    - match: \b(?i:hash|range|list)\b
+    - match: \b{{partition_types}}\b
       scope: support.function.sql
       push: maybe-group
     - match: \b(?i:key)\b
@@ -1954,7 +1947,7 @@ contexts:
 
   insert-method-value:
     - include: equals-assignment-operators
-    - match: \b(?i:no|first|last)\b
+    - match: \b{{insert_methods}}\b
       scope: constant.language.sql
       pop: 1
     - include: else-pop
@@ -2083,7 +2076,7 @@ contexts:
     - include: else-pop
 
   user-auth-args:
-    - match: (?=,|\b(?i:account|on|or|require|with)\b)
+    - match: (?=,|\b{{user_auth_end}}\b)
       pop: 1
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.alias.sql
@@ -2136,10 +2129,7 @@ contexts:
     - include: else-pop
 
   user-resource-option-names:
-    - match: |-
-        \b(?xi: max_queries_per_hour | max_updates_per_hour
-        | max_connections_per_hour | max_user_connections
-        | max_statement_time )\b
+    - match: \b{{user_resource_options}}\b
       scope: constant.language.sql
 
   user-tls-options:
@@ -2147,7 +2137,7 @@ contexts:
       scope: keyword.other.ddl.sql
     - match: \b(?i:and)\b
       scope: keyword.operator.logical.sql
-    - match: \b(?i:ssl|x509|cipher|issuer|subject)\b
+    - match: \b{{user_tls_options}}\b
       scope: constant.language.sql
     - include: none-constants
 
@@ -2168,7 +2158,7 @@ contexts:
 
   privilege-level:
     # object type
-    - match: \b(?i:table|function|procedure|package)\b
+    - match: \b{{privilege_object_types}}\b
       scope: storage.type.sql
     # wildcard privilege level
     - match: (\*)\s*(?:(\.)\s*(\*))?
@@ -2242,7 +2232,7 @@ contexts:
 
   maybe-table-alias:
     - meta_prepend: true
-    - match: (?=(?i:force|ignore|on|use|using)\b)
+    - match: (?={{table_alias_end}}\b)
       pop: 1
     - match: \b(?i:partition)\b
       scope: keyword.other.dml.sql
@@ -2512,8 +2502,6 @@ variables:
   conditional_keywords: |-
     (?xi: if | end\s+if | else(?:if)? | then )
 
-  flow_keywords: |-
-    (?xi: continue | exit | return )
 
   loop_keywords: |-
     (?xi: loop | end\s+(?: loop | repeat | while ) | repeat | while | do )
@@ -2585,3 +2573,41 @@ variables:
 
   builtin_user_functions: |-
     (?xi: (?: current | session | system )_(?: role | user ))
+
+  # token lists extracted from context patterns
+  index_kinds: (?:foreign|fulltext|spatial|unique)
+  flush_options: |-
+    (?xi: (?: binary | engine | error | general | relay | slow ) \s+ logs | logs
+    | privileges | optimizer_costs | status | user_resources | hosts
+    | tables (?: \s+ with \s+ read \s+ lock | \s+ for \s+ export )? )
+  handler_action_keywords: (?i:leave|iterate|signal|resignal|call)
+  load_data_modifiers: (?i:low_priority|concurrent|local)
+  load_data_format_keywords: (?i:fields|columns|lines)
+  variable_scope_modifiers: (?i:global|session|local|persist|persist_only)
+  grant_operations_end: (?i:grant|to|with)
+  show_status_targets: |-
+    (?xi: (?: binary \s+ log | replica | library | function | procedure | event ) \s+ status
+    | (?: binary | relay ) \s+ logs | binlog \s+ events | relaylog \s+ events | replicas )
+  replication_keywords: (?i:for\s+channel|io_thread|sql_thread|all|to|before)
+  clone_options: (?i:data\s+directory|identified\s+by|require(?:\s+no)?\s+ssl)
+  other_keywords_2: (?i:begin(\s+work)?|start\s+transaction|commit(\s+work)?|rollback(\s+work)?)
+  string_functions: (?i:concatenate|convert|lower|substring|translate|trim|upper)
+  unquoted_option_values: (?i:utf8|utf8mb\d|tree|traditional|json)
+  view_algorithms: (?i:merge|temptable|undefined)
+  labeled_routine_statements: |-
+    (?i: begin | loop | repeat | while )
+  routine_body_start_keywords: |-
+    (?i: begin | select | insert | update | delete | replace | set | declare | with
+      | if | case | loop | repeat | while | return | call | leave | iterate
+      | open | fetch | close | signal | resignal )
+  index_types: (?i:btree|hash|rtree)
+  partition_types: (?i:hash|range|list)
+  insert_methods: (?i:no|first|last)
+  user_auth_end: (?i:account|on|or|require|with)
+  user_resource_options: |-
+    (?xi: max_queries_per_hour | max_updates_per_hour
+    | max_connections_per_hour | max_user_connections
+    | max_statement_time )
+  user_tls_options: (?i:ssl|x509|cipher|issuer|subject)
+  privilege_object_types: (?i:table|function|procedure|package)
+  table_alias_end: (?i:force|ignore|on|use|using)

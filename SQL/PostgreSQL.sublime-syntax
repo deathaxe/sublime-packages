@@ -19,7 +19,7 @@ contexts:
     - include: comment-statements
     # Dollar quoted function bodies are highlighted as code.
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
-    - match: (\$\w*\$)\s+((?i:language))\s+(\w+)(?:\s+((?i:immutable|stable|volatile))\b)?
+    - match: (\$\w*\$)\s+((?i:language))\s+(\w+)(?:\s+({{function_volatility}})\b)?
       captures:
         1: punctuation.section.block.end.psql
         2: keyword.other.psql
@@ -37,7 +37,7 @@ contexts:
         0: meta.block.psql punctuation.section.block.end.psql
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.psql
-    - match: \b(?i:for)\b(?!\s+(?i:update|share|no\s+key|key\s+share|each|values)\b)
+    - match: \b(?i:for)\b(?!\s+{{for_non_loop_keywords}}\b)
       scope: keyword.control.loop.psql
       push: expect-variable-name
     - match: \b(?i:loop)\b
@@ -110,7 +110,7 @@ contexts:
         - prefixed-statement
         - maintenance-options
     # https://www.postgresql.org/docs/current/sql-vacuum.html
-    - match: \b(?i:vacuum|analy[sz]e|cluster|reindex)\b
+    - match: \b{{maintenance_commands}}\b
       scope: keyword.other.psql
       push:
         - maintenance-statement
@@ -149,14 +149,14 @@ contexts:
         - expect-table-name
     # COPY table_name FROM { 'filename' | PROGRAM 'command' | STDIN } ...
     # https://www.postgresql.org/docs/current/sql-copy.html
-    - match: \b(?i:stdin|stdout|program)\b
+    - match: \b{{copy_sources}}\b
       scope: support.constant.psql
     # TRUNCATE [ TABLE ] [ ONLY ] name [, ...] [ RESTART | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-truncate.html
-    - match: \b(?i:(?:restart|continue)\s+identity|cascade|restrict)\b
+    - match: \b{{truncate_options}}\b
       scope: keyword.other.psql
     # https://www.postgresql.org/docs/current/sql-notify.html
-    - match: \b(?i:listen|unlisten|notify)\b
+    - match: \b{{notification_commands}}\b
       scope: keyword.other.psql
       push:
         - notify-statement
@@ -228,7 +228,7 @@ contexts:
   raise-level:
     # RAISE [ level ] 'format' [, expression [, ...]] [ USING option = expression [, ...] ]
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html
-    - match: \b(?i:debug|log|info|notice|warning|exception)\b
+    - match: \b{{raise_levels}}\b
       scope: constant.language.psql
       pop: 1
     - include: else-pop
@@ -243,7 +243,7 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-maintenance-options
-    - match: \b(?i:analy[sz]e|verbose|full|freeze)\b
+    - match: \b{{maintenance_options}}\b
       scope: storage.modifier.psql
     - include: else-pop
 
@@ -263,7 +263,7 @@ contexts:
     # RESET configuration_parameter | RESET ALL
     # https://www.postgresql.org/docs/current/sql-show.html
     # https://www.postgresql.org/docs/current/sql-reset.html
-    - match: \b(?i:all|session\s+authorization|time\s+zone)\b
+    - match: \b{{special_setting_names}}\b
       scope: constant.language.psql
       pop: 1
     - include: expect-variable-name
@@ -308,9 +308,7 @@ contexts:
       push: expect-schema-name
     - match: |-
         \b(?xi: (on) \s+
-          ( database | domain | foreign \s+ (?: data \s+ wrapper | server ) | function
-          | procedure | routine | (?: procedural \s+ )? language | large \s+ object
-          | parameter | schema | sequence | tablespace | type ) )\b
+          ( {{grant_object_types_psql}} ) )\b
       captures:
         1: keyword.other.sql
         2: keyword.other.psql
@@ -326,9 +324,9 @@ contexts:
       push:
         - with-clause-meta
         - grant-with-clause-args
-    - match: \b(?i:granted\s+by|cascade|restrict)\b
+    - match: \b{{grant_behavior_keywords}}\b
       scope: keyword.other.psql
-    - match: \b(?i:usage|connect|temp(?:orary)?|references|trigger|maintain|set|alter\s+system)\b
+    - match: \b{{object_privileges}}\b
       scope: constant.language.sql
 
   grant-with-clause-args:
@@ -348,7 +346,7 @@ contexts:
     - match: \b(?i:role|session\s+authorization)\b
       scope: keyword.other.psql
       set: expect-user-name
-    - match: \b(?i:time\s+zone|schema|names)\b
+    - match: \b{{setting_targets}}\b
       scope: keyword.other.psql
       pop: 1
     - match: \b(?i:(?:session\s+characteristics\s+as\s+)?transaction)\b
@@ -427,7 +425,7 @@ contexts:
     - match: \b(?i:constraint)\b
       scope: keyword.other.ddl.sql
       push: expect-constraint-name
-    - match: \b(?i:function|procedure|routine)\b
+    - match: \b{{routine_kinds}}\b
       scope: keyword.other.ddl.psql
       push:
         - function-signature-meta
@@ -546,20 +544,7 @@ contexts:
     - match: \b(?i:owner|authorization)\b
       scope: storage.modifier.psql
       push: expect-user-name
-    - match: |-
-        \b(?xi:
-          # roles
-          (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
-        | connection\s+limit | (?:encrypted\s+)?password | valid\s+until
-        | in\s+(?:role|group) | admin | sysid
-          # databases, schemas
-        | template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
-        | icu_locale | icu_rules | collation_version | tablespace | allow_connections
-        | is_template | oid
-          # sequences
-        | increment(?:\s+by)? | (?:no\s+)?(?:minvalue|maxvalue|cycle)
-        | cache | owned\s+by
-        )\b
+    - match: \b{{role_database_sequence_options}}\b
       scope: storage.modifier.psql
     # START [ WITH ] start | RESTART [ [ WITH ] restart ]
     - match: \b(?i:(start|restart)(?:\s+(with))?)\b
@@ -770,14 +755,7 @@ contexts:
     - match: \b(?i:set\s+schema)\b
       scope: keyword.other.ddl.psql
       push: expect-schema-name
-    - match: |-
-        \b(?xi:
-          set \s+ (?: tablespace | logged | unlogged | access \s+ method )
-        | (?: enable | disable ) (?: \s+ (?: replica | always ) )? \s+ (?: trigger | rule )
-        | (?: enable | disable | force | no \s+ force ) \s+ row \s+ level \s+ security
-        | (?: attach | detach ) \s+ partition | (?: no \s+ )? inherit
-        | validate \s+ constraint | cluster \s+ on | replica \s+ identity
-        )\b
+    - match: \b{{alter_table_actions}}\b
       scope: keyword.other.ddl.psql
     # SET WITHOUT { OIDS | CLUSTER }
     - match: \b(?i:set)\b(?=\s+(?i:without\s+(?:oids|cluster))\b)
@@ -860,7 +838,7 @@ contexts:
   join-expressions:
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
     - meta_prepend: true
-    - match: \b(?i:cross|inner|natural|full|left|right|outer)\b(?!\s*\()
+    - match: \b{{join_type_keywords}}\b(?!\s*\()
       scope: keyword.other.dml.psql
     - match: \b(?i:join)\b
       scope: keyword.other.dml.psql
@@ -907,7 +885,7 @@ contexts:
 ###[ EXTENSION EXPRESSIONS ]###################################################
 
   extension-attributes:
-    - match: \b(?i:cascade|restrict|version)\b
+    - match: \b{{extension_options}}\b
       scope: storage.modifier.psql
 
 ###[ FUNCTION EXPRESSIONS ]####################################################
@@ -921,10 +899,7 @@ contexts:
     # { IMMUTABLE | STABLE | VOLATILE } | [ NOT ] LEAKPROOF | STRICT | PARALLEL { UNSAFE | RESTRICTED | SAFE }
     # | [ EXTERNAL ] SECURITY { INVOKER | DEFINER } | COST execution_cost | ROWS result_rows | SUPPORT support_function
     # https://www.postgresql.org/docs/current/sql-createfunction.html
-    - match: |-
-        \b(?xi: immutable | stable | volatile | (?: not \s+ )? leakproof | strict | window
-        | (?: external \s+ )? security \s+ (?: invoker | definer )
-        | parallel \s+ (?: unsafe | restricted | safe ) | cost | rows | support )\b
+    - match: \b{{function_attributes}}\b
       scope: storage.modifier.psql
     # { CALLED | RETURNS NULL } ON NULL INPUT
     - match: \b(?i:called)\b(?=\s+(?i:on)\b)
@@ -957,7 +932,7 @@ contexts:
       captures:
         1: keyword.other.psql
         2: constant.language.psql
-    - match: \b(?i:immutable|stable|volatile|strict|leakproof|parallel\s+(?:safe|unsafe|restricted)|security\s+(?:definer|invoker))\b
+    - match: \b{{inline_function_attributes}}\b
       scope: storage.modifier.psql
     - include: else-pop
 
@@ -1000,7 +975,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     # https://www.postgresql.org/docs/current/sql-do.html
     # https://www.postgresql.org/docs/current/plpgsql-structure.html
-    - match: \b(?i:begin)\b(?!\s+(?i:work|transaction|isolation)\b)
+    - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
       scope: keyword.control.flow.begin.sql
     # target := expression
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
@@ -1035,7 +1010,7 @@ contexts:
 
   index-type-value:
     # https://www.postgresql.org/docs/current/indexes-types.html
-    - match: \b(?i:btree|hash|gist|spgist|gin|brin)\b
+    - match: \b{{index_methods}}\b
       scope: constant.language.sql
       pop: 1
     - include: else-pop
@@ -1269,8 +1244,6 @@ variables:
   conditional_keywords: |-
     (?xi: if | end\s+if | els(?:e|if|eif) | then )
 
-  flow_keywords: |-
-    (?xi: continue | exit | return )
 
   loop_keywords: |-
     (?xi: loop | end\s+loop | while )
@@ -1339,3 +1312,53 @@ variables:
     | type
     | view
     )
+
+  # token lists extracted from context patterns
+  grant_object_types_psql: |-
+    (?xi: database | domain | foreign \s+ (?: data \s+ wrapper | server ) | function
+    | procedure | routine | (?: procedural \s+ )? language | large \s+ object
+    | parameter | schema | sequence | tablespace | type )
+  function_volatility: (?i:immutable|stable|volatile)
+  for_non_loop_keywords: (?i:update|share|no\s+key|key\s+share|each|values)
+  maintenance_commands: (?i:vacuum|analy[sz]e|cluster|reindex)
+  copy_sources: (?i:stdin|stdout|program)
+  truncate_options: (?i:(?:restart|continue)\s+identity|cascade|restrict)
+  notification_commands: (?i:listen|unlisten|notify)
+  raise_levels: (?i:debug|log|info|notice|warning|exception)
+  maintenance_options: (?i:analy[sz]e|verbose|full|freeze)
+  special_setting_names: (?i:all|session\s+authorization|time\s+zone)
+  grant_behavior_keywords: (?i:granted\s+by|cascade|restrict)
+  object_privileges: (?i:usage|connect|temp(?:orary)?|references|trigger|maintain|set|alter\s+system)
+  setting_targets: (?i:time\s+zone|schema|names)
+  routine_kinds: (?i:function|procedure|routine)
+  role_database_sequence_options: |-
+    (?xi:
+      # roles
+      (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
+    | connection\s+limit | (?:encrypted\s+)?password | valid\s+until
+    | in\s+(?:role|group) | admin | sysid
+      # databases, schemas
+    | template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
+    | icu_locale | icu_rules | collation_version | tablespace | allow_connections
+    | is_template | oid
+      # sequences
+    | increment(?:\s+by)? | (?:no\s+)?(?:minvalue|maxvalue|cycle)
+    | cache | owned\s+by
+    )
+  alter_table_actions: |-
+    (?xi:
+      set \s+ (?: tablespace | logged | unlogged | access \s+ method )
+    | (?: enable | disable ) (?: \s+ (?: replica | always ) )? \s+ (?: trigger | rule )
+    | (?: enable | disable | force | no \s+ force ) \s+ row \s+ level \s+ security
+    | (?: attach | detach ) \s+ partition | (?: no \s+ )? inherit
+    | validate \s+ constraint | cluster \s+ on | replica \s+ identity
+    )
+  join_type_keywords: (?i:cross|inner|natural|full|left|right|outer)
+  extension_options: (?i:cascade|restrict|version)
+  function_attributes: |-
+    (?xi: immutable | stable | volatile | (?: not \s+ )? leakproof | strict | window
+    | (?: external \s+ )? security \s+ (?: invoker | definer )
+    | parallel \s+ (?: unsafe | restricted | safe ) | cost | rows | support )
+  inline_function_attributes: (?i:immutable|stable|volatile|strict|leakproof|parallel\s+(?:safe|unsafe|restricted)|security\s+(?:definer|invoker))
+  begin_transaction_keywords: (?i:work|transaction|isolation)
+  index_methods: (?i:btree|hash|gist|spgist|gin|brin)

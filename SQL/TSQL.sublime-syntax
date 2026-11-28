@@ -65,7 +65,7 @@ contexts:
   create-target:
     - meta_prepend: true
     # modifiers
-    - match: \b(?i:unique|clustered|nonclustered)\b
+    - match: \b{{index_modifiers}}\b
       scope: keyword.other.ddl.sql
     - include: create-sequence
 
@@ -260,7 +260,7 @@ contexts:
     - match: \b(?i:option)\b
       scope: keyword.other.dml.tsql
       push: maybe-with-group
-    - match: \b(?i:open|fetch(?:(?:\s+next)?\s+from)?|close|deallocate)\b
+    - match: \b{{cursor_operations}}\b
       scope: keyword.other.sql
       push:
         - cursor-statement
@@ -310,7 +310,7 @@ contexts:
   for-xml:
     # FOR XML { RAW | AUTO | EXPLICIT | PATH } [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-for-clause-transact-sql
-    - match: \b(?i:raw|auto|elements|root|path)\b
+    - match: \b{{for_xml_modes}}\b
       scope: keyword.other.tsql
     - match: \b(?:XSINIL|XMLSCHEMA)\b # case-sensitive?! TODO: need to check
       scope: keyword.other.tsql
@@ -324,7 +324,7 @@ contexts:
   set-target:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statements-transact-sql
     - meta_prepend: true
-    - match: \b(?i:nocount|ansi_nulls|quoted_identifier|xact_abort|ansi_warnings|noexec|showplan_(?:all|text|xml))\b
+    - match: \b{{set_switches}}\b
       scope: constant.language.switch.tsql
     - match: \b(?i:identity_insert)\b
       scope: constant.language.switch.tsql
@@ -350,7 +350,7 @@ contexts:
   transaction-isolation-level:
     # SET TRANSACTION ISOLATION LEVEL { READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SNAPSHOT | SERIALIZABLE }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
-    - match: \b(?i:READ\s+UNCOMMITTED|READ\s+COMMITTED|REPEATABLE\s+READ|SNAPSHOT|SERIALIZABLE)\b
+    - match: \b{{isolation_levels}}\b
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
@@ -358,7 +358,7 @@ contexts:
   deadlock-priority:
     # SET DEADLOCK_PRIORITY { LOW | NORMAL | HIGH | <numeric-priority> | @deadlock_var }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-deadlock-priority-transact-sql
-    - match: \b(?i:low|normal|high)\b
+    - match: \b{{deadlock_priorities}}\b
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
@@ -422,7 +422,7 @@ contexts:
       push: backup-statement
     - match: \b(?i:to)\b
       scope: keyword.other.tsql
-    - match: \b(?i:disk|tape|url)\b
+    - match: \b{{backup_devices}}\b
       scope: keyword.other.tsql
     - match: \b(?i:pivot|unpivot)\b
       scope: keyword.other.tsql
@@ -456,7 +456,7 @@ contexts:
     - include: expressions
 
   raiserror-options:
-    - match: \b(?i:nowait|log|seterror)\b
+    - match: \b{{raiserror_options}}\b
       scope: constant.language.with.tsql
     - include: comma-separators
     - include: else-pop
@@ -530,7 +530,7 @@ contexts:
       scope: storage.modifier.output.tsql
     - match: \b(?i:over|partition\s+by)\b
       scope: keyword.other.sql
-    - match: \b(?i:unbounded|preceding|following|current\s+row|(?:rows|range)\s+between|next\s+value)\b
+    - match: \b{{tsql_window_keywords}}\b
       scope: keyword.other.sql
     - match: \b(?i:cursor)\b
       scope: support.type.tsql
@@ -596,9 +596,7 @@ contexts:
     # DECLARE cursor_name CURSOR [ LOCAL | GLOBAL ] [ FORWARD_ONLY | SCROLL ] ... FOR select_statement
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
     - meta_content_scope: meta.cursor-declaration.tsql
-    - match: |-
-        \b(?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | KEYSET | OPTIMISTIC
-        | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )\b
+    - match: \b{{cursor_options}}\b
       scope: storage.modifier.tsql
     - match: \b(?i:for)\b
       scope: keyword.other.tsql
@@ -669,7 +667,7 @@ contexts:
 
   inside-column-declaration-list:
     - meta_prepend: true
-    - match: \b(?i:rowguidcol|clustered|nonclustered)\b
+    - match: \b{{column_index_modifiers}}\b
       scope: storage.modifier.tsql
     - match: \b(?i:period\s+for\s+system_time)\b
       scope: storage.modifier.tsql
@@ -872,7 +870,7 @@ contexts:
       set:
         - database-name
         - single-identifier
-    - match: \b(?i:(login|role|user))(::)
+    - match: \b(?i:({{principal_types}}))(::)
       captures:
         1: storage.type.tsql
         2: punctuation.accessor.double-colon.tsql
@@ -984,9 +982,7 @@ contexts:
     - match: |-
         (?xi)
         (\() \s*
-        ( nolock | readuncommitted | updlock | repeatableread | serializable
-        | readcommitted | tablock | tablockx | paglock | rowlock | nowait
-        | readpast | xlock | snapshot | noexpand )
+        ( {{legacy_table_hints}} )
         \s* (\))
       scope: meta.group.tsql invalid.deprecated.table-hint-without-with.tsql
       captures:
@@ -1191,9 +1187,9 @@ contexts:
 
   datepart-units:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-transact-sql?view=sql-server-ver16
-    - match: \b(?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)\b(?!\s*\.)
+    - match: \b{{datepart_names}}\b(?!\s*\.)
       scope: constant.language.tsql
-    - match: \b(?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)\b(?!\s*\.)
+    - match: \b{{datepart_abbreviations}}\b(?!\s*\.)
       scope: constant.language.tsql
 
 ###[ LIKE EXPRESSIONS ]########################################################
@@ -1289,3 +1285,25 @@ variables:
 
   builtin_user_functions: |-
     (?xi: (?: current_ | session_ | system_ )? user )
+
+  # token lists extracted from context patterns
+  principal_types: (?:login|role|user)
+  legacy_table_hints: |-
+    (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
+    | readcommitted | tablock | tablockx | paglock | rowlock | nowait
+    | readpast | xlock | snapshot | noexpand )
+  index_modifiers: (?i:unique|clustered|nonclustered)
+  cursor_operations: (?i:open|fetch(?:(?:\s+next)?\s+from)?|close|deallocate)
+  for_xml_modes: (?i:raw|auto|elements|root|path)
+  set_switches: (?i:nocount|ansi_nulls|quoted_identifier|xact_abort|ansi_warnings|noexec|showplan_(?:all|text|xml))
+  isolation_levels: (?i:READ\s+UNCOMMITTED|READ\s+COMMITTED|REPEATABLE\s+READ|SNAPSHOT|SERIALIZABLE)
+  deadlock_priorities: (?i:low|normal|high)
+  backup_devices: (?i:disk|tape|url)
+  raiserror_options: (?i:nowait|log|seterror)
+  tsql_window_keywords: (?i:unbounded|preceding|following|current\s+row|(?:rows|range)\s+between|next\s+value)
+  cursor_options: |-
+    (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | KEYSET | OPTIMISTIC
+    | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
+  column_index_modifiers: (?i:rowguidcol|clustered|nonclustered)
+  datepart_names: (?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)
+  datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)
