@@ -8649,7 +8649,7 @@ SELECT * FROM t WHERE MATCH (a, b) AGAINST ('x' IN BOOLEAN MODE);
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                           ^ meta.string.sql string.quoted.single.sql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                              ^^ keyword.operator.logical.sql
+--                                              ^^ keyword.operator.comparison.sql
 --                                                 ^^^^^^^ storage.type.sql
 --                                                         ^^^^ meta.column-name.sql
 --                                                             ^ punctuation.section.arguments.end.sql

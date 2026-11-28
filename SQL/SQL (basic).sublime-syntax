@@ -3544,6 +3544,11 @@ contexts:
     - match: \b(?i:is)\b
       scope: keyword.operator.comparison.sql
       set: is-predicate-args
+    # <in predicate value> is parenthesized; other IN tokens (e.g. POSITION ( a IN b ))
+    # are left to the enclosing context
+    - match: \b(?i:in)\b(?=\s*\()
+      scope: keyword.operator.comparison.sql
+      pop: 1
     - match: \b{{logical_operator_keywords}}\b
       scope: keyword.operator.logical.sql
       pop: 1
@@ -3574,6 +3579,10 @@ contexts:
     - match: \b(?i:is)\b
       scope: keyword.operator.comparison.sql
       push: is-predicate-args
+    # <in predicate> ::= <row value predicand> [ NOT ] IN <in predicate value>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
     # quantified comparison: a = ANY (subquery)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantified-comparison-predicate
     - match: \b{{quantifiers}}\b(?=\s*\()
@@ -3840,7 +3849,7 @@ variables:
     | initial | seek | running | final )
   system_time_operators: (?i:of|between|and|from|to)
   constraint_name_end: (?i:check|foreign|primary|unique|index|key|using|with)
-  logical_operator_keywords: (?i:and|or|having|exists|between(?:\s+a?symmetric)?|in|not)
+  logical_operator_keywords: (?i:and|or|having|exists|between(?:\s+a?symmetric)?|not)
   normal_forms: (?i:nfc|nfd|nfkc|nfkd)
   json_predicate_types: (?i:value|array|object|scalar)
   quantifiers: (?i:any|some|all)

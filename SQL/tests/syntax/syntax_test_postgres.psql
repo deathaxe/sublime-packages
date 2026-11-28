@@ -1771,7 +1771,7 @@ ALTER TABLE mytable ADD CONSTRAINT verify_code CHECK (code IN ('A', 'AG', 'AL', 
 --                                             ^^^^^ keyword.other
 --                                                   ^ punctuation.section.group.begin
 --                                                    ^^^^ meta.column-name
---                                                         ^^ keyword.operator.logical.sql
+--                                                         ^^ keyword.operator.comparison.sql
 --                                                            ^ punctuation.section.group.begin.sql
 --                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                              ^ meta.string.sql string.quoted.single.sql
@@ -1822,7 +1822,7 @@ ALTER TABLE mytable ADD flag VARCHAR(1) CHECK (code IN ('A', 'B', 'C')) DEFAULT 
 --                                            ^^^^^^^^^ meta.group.sql - meta.group meta.group
 --                                            ^ punctuation.section.group.begin.sql
 --                                             ^^^^ meta.column-name.sql
---                                                  ^^ keyword.operator.logical.sql
+--                                                  ^^ keyword.operator.comparison.sql
 --                                                     ^^^^^^^^^^^^^^^ meta.group.sql meta.group.sql
 --                                                     ^ punctuation.section.group.begin.sql
 --                                                      ^^^ meta.string.sql string.quoted.single.sql
@@ -2015,7 +2015,7 @@ BEGIN
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^ keyword.control.loop
 --      ^ variable.other
---        ^^ keyword.operator.logical
+--        ^^ keyword.operator.comparison
 --           ^^^^^^^^^^^ meta.function-call support.function
 --                      ^ punctuation.section.arguments.begin.sql
 --                       ^^^^ meta.column-name.sql
@@ -4131,7 +4131,7 @@ FOR r IN SELECT * FROM t LOOP
 -- <- keyword.control.loop.psql - meta.statement
 --^ keyword.control.loop.psql
 --  ^ variable.other.sql
---    ^^ keyword.operator.logical.sql
+--    ^^ keyword.operator.comparison.sql
 --       ^^^^^^ keyword.other.dml.sql
 --              ^ constant.other.wildcard.asterisk.sql
 --                ^^^^ keyword.other.dml.sql

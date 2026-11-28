@@ -437,7 +437,7 @@ DECLARE db_cursor CURSOR SCROLL DYNAMIC FOR
     -- ^^ keyword.other.dml
 --        ^^^^ meta.column-name.sql
 --             ^^^ keyword.operator.logical.sql
---                 ^^ keyword.operator.logical.sql
+--                 ^^ keyword.operator.comparison.sql
     --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
 --                    ^ punctuation.section.group.begin.sql
     --                 ^^^^^^^^ string.quoted.single
@@ -574,7 +574,7 @@ DECLARE db_cursor CURSOR FAST_FORWARD READ_ONLY FOR
     -- ^^ keyword.other.dml
 --        ^^^^ meta.column-name.sql
 --             ^^^ keyword.operator.logical.sql
---                 ^^ keyword.operator.logical.sql
+--                 ^^ keyword.operator.comparison.sql
     --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
 --                    ^ punctuation.section.group.begin.sql
     --                 ^^^^^^^^ string.quoted.single
@@ -1189,7 +1189,7 @@ WHERE TableAlias.some_id IN (
 --    ^^^^^^^^^^ meta.column-name.sql
 --              ^ meta.column-name.sql punctuation.accessor.dot.sql
 --               ^^^^^^^ meta.column-name.sql
---                       ^^ keyword.operator.logical
+--                       ^^ keyword.operator.comparison
 --                          ^ meta.group punctuation.section.group.begin
     SELECT a.another_id_column
 -- <- meta.statement.update.sql
@@ -2335,7 +2335,7 @@ SELECT cte_table.* FROM cte_table
 --                                                 ^ punctuation.separator.arguments.sql
 --                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                    ^ punctuation.section.arguments.end.sql
---                                                      ^^ keyword.operator.logical.sql
+--                                                      ^^ keyword.operator.comparison.sql
 --                                                         ^ punctuation.section.group.begin.sql
 --                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                           ^^^ meta.string.sql string.quoted.single.sql
@@ -3181,7 +3181,7 @@ PIVOT
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^ keyword.other
 --    ^^^^^^^^^^^^^^^^^ meta.column-name
---                      ^^ keyword.operator.logical
+--                      ^^ keyword.operator.comparison
 --                         ^ punctuation.section.group.begin
 --                          ^^^ meta.column-name
 --                             ^ punctuation.separator.sequence
@@ -3241,7 +3241,7 @@ UNPIVOT (dDate FOR nDate IN (date1, date2, date3, date4)) AS item
 --       ^^^^^ meta.column-name.sql
 --             ^^^ keyword.other.tsql
 --                 ^^^^^ meta.column-name.sql
---                       ^^ keyword.operator.logical.sql
+--                       ^^ keyword.operator.comparison.sql
 --                          ^ punctuation.section.group.begin.sql
 --                           ^^^^^ meta.column-name.sql
 --                                ^ punctuation.separator.sequence.sql
@@ -3458,7 +3458,7 @@ UNPIVOT
 --  ^^^^^^ meta.column-name
 --         ^^^ keyword.other
 --             ^^^^^^^^ meta.column-name
---                      ^^ keyword.operator.logical
+--                      ^^ keyword.operator.comparison
       (Emp1, Emp2, Emp3, Emp4, Emp5)
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -4211,7 +4211,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmp
 --                                                                                                  ^ punctuation.section.arguments.end.sql
 --                                                                                                    ^^^ keyword.operator.logical.sql
 --                                                                                                        ^^^^ meta.column-name.sql
---                                                                                                             ^^ keyword.operator.logical.sql
+--                                                                                                             ^^ keyword.operator.comparison.sql
 --                                                                                                                ^ punctuation.section.group.begin.sql
 --                                                                                                                 ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                                   ^^ meta.string.sql string.quoted.single.sql
@@ -4512,7 +4512,7 @@ AND r.session_Id NOT IN (@@SPID)  -- Don't include request from current spid.
 --   ^ meta.column-name.sql punctuation.accessor.dot.sql
 --    ^^^^^^^^^^ meta.column-name.sql
 --               ^^^ keyword.operator.logical.sql
---                   ^^ keyword.operator.logical.sql
+--                   ^^ keyword.operator.comparison.sql
 --                      ^ meta.group punctuation.section.group.begin
 --                       ^^^^^^ support.variable.global
 --                       ^^ punctuation.definition.variable
@@ -5891,7 +5891,7 @@ IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
 --                          ^ punctuation.section.arguments.begin.sql
 --                           ^ punctuation.section.arguments.end.sql
 --                            ^ punctuation.section.arguments.end.sql
---                              ^^ keyword.operator.logical
+--                              ^^ keyword.operator.comparison
 --                                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
 --                                 ^ punctuation.section.group.begin.sql
 --                                  ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -7648,7 +7648,7 @@ WHERE ProductID IN (316, 317)
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --^^^ keyword.other.dml.sql
 --    ^^^^^^^^^ meta.column-name.sql
---              ^^ keyword.operator.logical.sql
+--              ^^ keyword.operator.comparison.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.separator.sequence.sql
@@ -7726,7 +7726,7 @@ WHERE ProductID IN (316, 317)
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --^^^ keyword.other.dml.sql
 --    ^^^^^^^^^ meta.column-name.sql
---              ^^ keyword.operator.logical.sql
+--              ^^ keyword.operator.comparison.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.separator.sequence.sql
@@ -8019,7 +8019,7 @@ SELECT * FROM t WITH (NOLOCK) WHERE a IN (SELECT a FROM u WITH (NOLOCK))
 --                          ^ punctuation.section.group.end.sql
 --                            ^^^^^ keyword.other.dml.sql
 --                                  ^ meta.column-name.sql
---                                    ^^ keyword.operator.logical.sql
+--                                    ^^ keyword.operator.comparison.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^^^^^^ keyword.other.dml.sql
 --                                               ^ meta.column-name.sql

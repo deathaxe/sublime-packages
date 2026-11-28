@@ -661,7 +661,7 @@ SELECT a
 --                          ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
 --^^^^ keyword.other.dml.sql
 --     ^ meta.column-name.sql
---       ^^ keyword.operator.logical.sql
+--       ^^ keyword.operator.comparison.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^ keyword.other.dml.sql
 --                  ^ meta.column-name.sql
@@ -761,7 +761,7 @@ SELECT * FROM t WHERE EXISTS (SELECT 1 FROM u WHERE u.id IN (SELECT id FROM v));
 --                                                  ^ meta.column-name.sql
 --                                                   ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                    ^^ meta.column-name.sql
---                                                       ^^ keyword.operator.logical.sql
+--                                                       ^^ keyword.operator.comparison.sql
 --                                                          ^ punctuation.section.group.begin.sql
 --                                                           ^^^^^^ keyword.other.dml.sql
 --                                                                  ^^ meta.column-name.sql
@@ -898,7 +898,7 @@ SELECT * FROM t WHERE a IN (SELECT a FROM u UNION SELECT a FROM v) ORDER BY a;
 --            ^ meta.table-name.sql
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
---                      ^^ keyword.operator.logical.sql
+--                      ^^ keyword.operator.comparison.sql
 --                         ^ punctuation.section.group.begin.sql
 --                          ^^^^^^ keyword.other.dml.sql
 --                                 ^ meta.column-name.sql
@@ -978,7 +978,7 @@ SELECT a
 --                                 ^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.statement.select meta.statement.select
 --      ^^^^^ keyword.other.dml.sql
 --            ^ meta.column-name.sql
---              ^^ keyword.operator.logical.sql
+--              ^^ keyword.operator.comparison.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^^^^^^ keyword.other.dml.sql
 --                         ^ meta.column-name.sql
@@ -1032,7 +1032,7 @@ WITH c AS (SELECT * FROM (SELECT 1) AS x) SELECT * FROM c WHERE a IN (SELECT a F
 --                                                      ^ meta.table-name.sql
 --                                                        ^^^^^ keyword.other.dml.sql
 --                                                              ^ meta.column-name.sql
---                                                                ^^ keyword.operator.logical.sql
+--                                                                ^^ keyword.operator.comparison.sql
 --                                                                   ^^^^^^^^^^^^^^^^^ meta.group.sql
 --                                                                   ^ punctuation.section.group.begin.sql
 --                                                                    ^^^^^^ keyword.other.dml.sql
@@ -1058,7 +1058,7 @@ INSERT INTO t SELECT * FROM u WHERE a IN (SELECT a FROM v);
 --                          ^ meta.table-name.sql
 --                            ^^^^^ keyword.other.dml.sql
 --                                  ^ meta.column-name.sql
---                                    ^^ keyword.operator.logical.sql
+--                                    ^^ keyword.operator.comparison.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^^^^^^ keyword.other.dml.sql
 --                                               ^ meta.column-name.sql
@@ -1872,6 +1872,32 @@ SELECT EXTRACT(YEAR FROM d), POSITION('a' IN s), SUBSTRING(s FROM 2 FOR 3), TRIM
 --                                                                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                                      ^ punctuation.section.arguments.end.sql
 --                                                                                                                                       ^ punctuation.terminator.statement.sql
+
+SELECT POSITION(a IN b), x FROM t WHERE x IN (1, 2);
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                                 ^ - meta.statement
+--     ^^^^^^^^ support.function.sql
+--             ^ punctuation.section.arguments.begin.sql
+--              ^ meta.column-name.sql
+--                ^^ keyword.other.sql
+--                   ^ meta.column-name.sql
+--                    ^ punctuation.section.arguments.end.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^ meta.column-name.sql
+--                         ^^^^ keyword.other.dml.sql
+--                              ^ meta.table-name.sql
+--                                ^^^^^ keyword.other.dml.sql
+--                                      ^ meta.column-name.sql
+--                                        ^^ keyword.operator.comparison.sql
+--                                           ^ punctuation.section.group.begin.sql
+--                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                             ^ punctuation.separator.sequence.sql
+--                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                ^ punctuation.section.group.end.sql
+--                                                 ^ punctuation.terminator.statement.sql
 
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x), LISTAGG(n, ',') WITHIN GROUP (ORDER BY n) FROM t;
 -- <- meta.statement.select.sql keyword.other.dml.sql
