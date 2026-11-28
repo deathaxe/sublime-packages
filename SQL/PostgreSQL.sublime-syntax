@@ -341,7 +341,7 @@ contexts:
   set-target:
     # https://www.postgresql.org/docs/current/sql-set.html
     - meta_prepend: true
-    - match: \b(?i:session|local)\b(?!\s*=)
+    - match: \b(?i:session|local)\b(?!\s*=|\s+(?i:characteristics)\b)
       scope: storage.modifier.psql
     - match: \b(?i:role|session\s+authorization)\b
       scope: keyword.other.psql
@@ -349,7 +349,7 @@ contexts:
     - match: \b{{setting_targets}}\b
       scope: keyword.other.psql
       pop: 1
-    - match: \b(?i:(?:session\s+characteristics\s+as\s+)?transaction)\b
+    - match: \b(?i:transaction)\b
       scope: keyword.other.luw.sql
       pop: 1
     - match: (?={{simple_identifier}}(?:\.{{simple_identifier}})?\s+(?i:to)\b)
@@ -532,10 +532,6 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtype.html
     # https://www.postgresql.org/docs/current/sql-creatematerializedview.html
     - meta_prepend: true
-    - match: \b(?i:(as)\s+(enum|range))\b
-      captures:
-        1: keyword.context.block.sql
-        2: storage.type.psql
     - match: \b(?i:with)\b
       scope: keyword.other.psql
       push:
@@ -600,6 +596,14 @@ contexts:
       set:
         - maybe-table-alias
         - group
+
+  create-other-as-args:
+    # CREATE TYPE name AS ENUM ( [ 'label' [, ... ] ] ) | AS RANGE ( ... )
+    # https://www.postgresql.org/docs/current/sql-createtype.html
+    - meta_prepend: true
+    - match: \b(?i:enum|range)\b
+      scope: storage.type.psql
+      set: create-other-args
 
   create-table-on-clause-args:
     - match: \b(?i:commit)\b
@@ -813,8 +817,9 @@ contexts:
       scope: keyword.other.ddl.psql
     - match: \b(?i:set\s+(?:statistics|storage|compression))\b
       scope: keyword.other.ddl.psql
-    - match: \b(?i:add\s+generated\s+(?:always|by\s+default)\s+as\s+identity)\b
+    - match: \b(?i:add\s+generated\s+(?:always|by\s+default))\b(?=\s+(?i:as)\b)
       scope: keyword.other.ddl.psql
+      push: generated-as
 
   rename-column-to:
     # RENAME [ COLUMN ] column_name TO new_column_name
@@ -920,7 +925,7 @@ contexts:
     # https://mariadb.com/kb/en/create-function
     - meta_prepend: true
     - match: \b(?i:as)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.operator.assignment.as.sql
       set: maybe-dollar-quoted-body
     # { IMMUTABLE | STABLE | VOLATILE } | [ NOT ] LEAKPROOF | STRICT | PARALLEL { UNSAFE | RESTRICTED | SAFE }
     # | [ EXTERNAL ] SECURITY { INVOKER | DEFINER } | COST execution_cost | ROWS result_rows | SUPPORT support_function

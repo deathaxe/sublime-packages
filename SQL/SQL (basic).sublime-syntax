@@ -149,8 +149,7 @@ contexts:
   inside-create-cast-types:
     - meta_scope: meta.group.sql
     - include: group-end
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.sql
+    - include: assignment-as
     - include: type-list-items
 
   create-cast-args:
@@ -160,8 +159,9 @@ contexts:
       push:
         - without-clause-meta
         - cast-function-arguments
-    - match: \b(?i:as\s+(?:assignment|implicit))\b
-      scope: storage.modifier.sql
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: cast-as-args
     - include: create-common-args
 
   create-transform-args:
@@ -188,6 +188,12 @@ contexts:
       push:
         - with-clause-meta
         - cast-function-arguments
+
+  cast-as-args:
+    - match: \b(?i:assignment|implicit)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   cast-function-arguments:
     # WITH [ SPECIFIC ] { ROUTINE | FUNCTION | METHOD } name [ ( types ) ] | WITHOUT FUNCTION | WITH INOUT
@@ -310,12 +316,9 @@ contexts:
     - include: maybe-condition
 
   create-other-args:
-    - match: \b(?i:(as)\s+(table))\b
-      captures:
-        1: keyword.context.block.sql
-        2: support.type.sql
-      set: maybe-column-declaration-list
-    - include: as-query-expressions
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: create-other-as-args
     # <trigger definition> ::= CREATE TRIGGER <trigger name> <trigger action time> <trigger event>
     #   ON <table name> [ REFERENCING <transition table or variable list> ] <triggered action>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-definition
@@ -331,6 +334,13 @@ contexts:
     - include: column-modifiers
     - include: grant
     - include: create-common-args
+
+  create-other-as-args:
+    # AS TABLE ( <column definitions> ) | AS <query expression> | AS <data type>
+    - match: \b(?i:table)\b
+      scope: support.type.sql
+      set: maybe-column-declaration-list
+    - include: create-query-expression
 
   sequence-options:
     # <sequence generator options>
@@ -359,7 +369,7 @@ contexts:
 
   as-query-expressions:
     - match: \b(?i:as)\b
-      scope: keyword.context.block.sql
+      scope: keyword.operator.assignment.as.sql
       set: create-query-expression
 
   create-query-expression:
@@ -509,13 +519,18 @@ contexts:
   psm-for-name:
     - match: (?={{simple_identifier}})
       set:
-        - psm-for-as
+        - maybe-assignment-as
         - expect-variable-name
     - include: else-pop
 
-  psm-for-as:
+  assignment-as:
+    # AS introducing a definition, type, query or body
     - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.sql
+      scope: keyword.operator.assignment.as.sql
+
+  maybe-assignment-as:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
       pop: 1
     - include: else-pop
 
@@ -1261,8 +1276,7 @@ contexts:
     #   [ <search or cycle clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list-element
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-or-cycle-clause
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.cte.sql
+    - include: assignment-as
     - match: \b{{cte_search_cycle_keywords}}\b
       scope: keyword.other.dml.sql
     - include: pop-on-top-level-reserved-word
@@ -1285,7 +1299,7 @@ contexts:
 
   window-definition:
     - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.sql
+      scope: keyword.operator.assignment.as.sql
       set: window-specification
     - match: '{{simple_identifier}}'
       scope: entity.name.window.sql
@@ -1406,9 +1420,12 @@ contexts:
 
   set-target:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transaction-statement
-    - match: \b(?i:(?:local\s+)?transaction|session\s+characteristics\s+as\s+transaction)\b
+    - match: \b(?i:(?:local\s+)?transaction)\b
       scope: keyword.other.luw.sql
       set: transaction-modes
+    - match: \b(?i:session\s+characteristics)\b(?=\s+(?i:as)\b)
+      scope: keyword.other.luw.sql
+      set: session-characteristics-as
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-local-time-zone-statement
     - match: \b(?i:time\s+zone)\b
       scope: keyword.other.sql
@@ -1683,6 +1700,14 @@ contexts:
     - meta_scope: meta.statement.transaction.sql
     - include: immediately-pop
 
+  session-characteristics-as:
+    # SET SESSION CHARACTERISTICS AS TRANSACTION <transaction mode> [, ...]
+    - include: assignment-as
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.luw.sql
+      set: transaction-modes
+    - include: else-pop
+
   transaction-modes:
     # <transaction characteristics> ::= [ <transaction mode> [ { , <transaction mode> }... ] ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-characteristics
@@ -1742,12 +1767,12 @@ contexts:
 
   column-alias-expressions:
     - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.alias.sql
+      scope: keyword.operator.assignment.as.sql
       push: expect-column-alias-name
 
   table-alias-expression:
     - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.alias.sql
+      scope: keyword.operator.assignment.as.sql
       set: expect-table-alias-name
 
   case-expressions:
@@ -1888,7 +1913,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-arguments-end
     - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.sql
+      scope: keyword.operator.assignment.as.sql
       push: expect-type
     - include: expressions-or-column-names
 
@@ -2217,9 +2242,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generation-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#default-clause
     # GENERATED {ALWAYS | BY DEFAULT} AS {IDENTITY | (expression)}
-    - match: \b(?i:generated\s+(?:always|by\s+default)\s+as)\b
+    - match: \b(?i:generated\s+(?:always|by\s+default))\b
       scope: storage.modifier.sql
-      push: generated-always-as-expression
+      push: generated-as
     - match: \b(?i:check)\b
       scope: keyword.other.sql
       push: maybe-group
@@ -2272,6 +2297,12 @@ contexts:
     - match: \b(?i:default)\b
       scope: constant.language.default.sql
       pop: 1
+    - include: else-pop
+
+  generated-as:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: generated-always-as-expression
     - include: else-pop
 
   generated-always-as-expression:
@@ -2355,7 +2386,7 @@ contexts:
   expect-function-characteristics:
     - meta_scope: meta.function.sql
     - match: \b(?i:as)\b
-      scope: keyword.context.block.sql
+      scope: keyword.operator.assignment.as.sql
       set: routine-body
     - match: (?=\b(?i:return|begin)\b)
       set: routine-body
@@ -2575,10 +2606,10 @@ contexts:
         1: variable.other.pattern.sql
         2: keyword.operator.assignment.sql
       push: row-pattern-variable-list
-    - match: \b({{simple_identifier}})\s+((?i:as))\b(?=\s+(?!(?i:[\w.]+\s*(?:,|\))))\S)
+    - match: \b({{simple_identifier}})\s+((?i:as))\b
       captures:
         1: variable.other.pattern.sql
-        2: keyword.operator.assignment.sql
+        2: keyword.operator.assignment.as.sql
     - include: sort-order-keywords
     - include: expressions-or-column-names
 
@@ -2643,6 +2674,7 @@ contexts:
       push: table-timespec-args
 
   table-timespec-args:
+    - include: assignment-as
     - match: \b{{system_time_operators}}\b
       scope: keyword.operator.logical.sql
       push:
@@ -3782,7 +3814,7 @@ variables:
     | (?: show | omit ) \s+ empty \s+ matches | with \s+ unmatched \s+ rows
     | after \s+ match \s+ skip (?: \s+ (?: past \s+ last \s+ row | to \s+ next \s+ row | to \s+ (?: first | last ) ) )?
     | initial | seek | running | final )
-  system_time_operators: (?i:as\s+of|between|and|from|to)
+  system_time_operators: (?i:of|between|and|from|to)
   constraint_name_end: (?i:check|foreign|primary|unique|index|key|using|with)
   logical_operator_keywords: (?i:and|or|having|exists|between(?:\s+a?symmetric)?|in|not|is)
   quantifiers: (?i:any|some|all)

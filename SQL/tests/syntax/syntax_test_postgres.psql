@@ -367,7 +367,7 @@ CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy');
 -- ^^^ keyword.other.ddl
 --     ^^^^ keyword.other
 --          ^^^^ entity.name
---               ^^ keyword.context.block
+--               ^^ keyword.operator.assignment.as.sql
 --                  ^^^^ storage.type.psql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -919,7 +919,7 @@ SELECT columns FROM table WHERE
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                   ^^^^^^^^^^^ meta.column-name.sql
---                               ^^ keyword.operator.assignment.sql
+--                               ^^ keyword.operator.assignment.as.sql
 --                                  ^^^^^^^^^^^ support.type.sql
 --                                             ^ punctuation.section.arguments.end.sql
 --                                               ^^ keyword.operator.assignment.is.sql
@@ -1848,7 +1848,9 @@ CREATE TABLE test1 (
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
 --  ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^^^^ storage.type.sql
---                       ^^^^^^^^^^^^^^^^^^^ storage.modifier.sql
+--                       ^^^^^^^^^ storage.modifier.sql
+--                                 ^^^^^^ storage.modifier.sql
+--                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^^^^^^^^ storage.modifier.sql
 --                                                    ^^^^^^^^^^^ storage.modifier.sql
 --                                                               ^ punctuation.separator.sequence.sql
@@ -1983,7 +1985,7 @@ CREATE FUNCTION highlight_result_array(vals varchar[], something tsquery, someth
 --                                                                                                        ^^^^^^^ storage.type.sql
 --                                                                                                               ^ storage.type.sql punctuation.section.brackets.begin.psql
 --                                                                                                                ^ storage.type.sql punctuation.section.brackets.end.psql
---                                                                                                                  ^^ keyword.other.ddl.sql
+--                                                                                                                  ^^ keyword.operator.assignment.as.sql
 --                                                                                                                     ^^ meta.block.psql
 --                                                                                                                     ^^ punctuation.section.block.begin
 DECLARE
@@ -2362,7 +2364,7 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --       ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 AS $BODY$
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.block
+-- <- meta.statement.create.sql keyword.operator.assignment.as.sql - meta.block
 --^^^^^^^ meta.statement.create.sql
 --^ - meta.block
 -- ^^^^^^ meta.block.psql
@@ -2578,7 +2580,7 @@ BEGIN
 --                                  ^^ keyword.other.psql
 --                                     ^^^^^^ keyword.other.psql
 --                                            ^^^^ storage.modifier.psql
---                                                 ^^ keyword.context.block.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
     SELECT convert_int( 0) AS "lSeqNum", "lBatchNum", "lRefNum", "sCliID", "sTSID", "sCustID", "sCliAcctNum", "sOrdEmpID", "dtCrdOrder", "cCrdOrdAmt", "bLnRqst", "dtShip", "sCliTrmCd", '   ' AS "sOffID", "sStsCd"
 -- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql
 --^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql - meta.statement.select
@@ -2589,7 +2591,7 @@ BEGIN
 --                    ^ punctuation.section.arguments.begin.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ punctuation.section.arguments.end.sql
---                         ^^ keyword.operator.assignment.alias.sql
+--                         ^^ keyword.operator.assignment.as.sql
 --                            ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                             ^^^^^^^ meta.alias.column.sql
 --                                    ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -2644,7 +2646,7 @@ BEGIN
 --                                                                                                                                                                                     ^ punctuation.separator.sequence.sql
 --                                                                                                                                                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                                                                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                                                                                                                             ^^ keyword.operator.assignment.alias.sql
+--                                                                                                                                                                                             ^^ keyword.operator.assignment.as.sql
 --                                                                                                                                                                                                ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                                                                                                                                                                                                 ^^^^^^ meta.alias.column.sql
 --                                                                                                                                                                                                       ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -2762,7 +2764,7 @@ BEGIN
 --       ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --        ^^^^^^^^^^ meta.table-name.sql
 --                  ^ meta.table-name.sql punctuation.definition.identifier.end.sql
---                    ^^ keyword.operator.assignment.alias.sql
+--                    ^^ keyword.operator.assignment.as.sql
 --                       ^ meta.alias.table.sql
     , "RunControl" AS A
 -- <- meta.statement.create.sql meta.block.psql meta.statement.select.sql
@@ -2772,7 +2774,7 @@ BEGIN
 --    ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --     ^^^^^^^^^^ meta.table-name.sql
 --               ^ meta.table-name.sql punctuation.definition.identifier.end.sql
---                 ^^ keyword.operator.assignment.alias.sql
+--                 ^^ keyword.operator.assignment.as.sql
 --                    ^ meta.alias.table.sql
     WHERE  D."sKey" = 'dtEff'
 -- <- meta.statement.create.sql meta.block.psql meta.statement.select.sql
@@ -3205,7 +3207,7 @@ CROSS JOIN LATERAL generate_series(1, 3) AS s;
 --                                  ^ punctuation.separator.arguments.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.section.arguments.end.sql
---                                       ^^ keyword.operator.assignment.alias.sql
+--                                       ^^ keyword.operator.assignment.as.sql
 --                                          ^ meta.alias.table.sql
 --                                           ^ punctuation.terminator.statement.sql
 
@@ -3223,7 +3225,7 @@ SELECT * FROM LATERAL generate_series(1, 3) AS s;
 --                                     ^ punctuation.separator.arguments.sql
 --                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                        ^ punctuation.section.arguments.end.sql
---                                          ^^ keyword.operator.assignment.alias.sql
+--                                          ^^ keyword.operator.assignment.as.sql
 --                                             ^ meta.alias.table.sql
 --                                              ^ punctuation.terminator.statement.sql
 
@@ -3460,7 +3462,7 @@ CREATE MATERIALIZED VIEW mv AS SELECT 1;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                       ^^ entity.name.struct.other.sql
---                          ^^ keyword.context.block.sql
+--                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^ keyword.other.dml.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.terminator.statement.sql
@@ -3537,7 +3539,7 @@ CREATE TYPE mood AS ENUM ('sad', 'ok');
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^ entity.name.struct.other.sql
---               ^^ keyword.context.block.sql
+--               ^^ keyword.operator.assignment.as.sql
 --                  ^^^^ storage.type.psql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -3990,7 +3992,7 @@ CREATE FUNCTION f() RETURNS int AS
 --                ^ punctuation.section.group.end.sql
 --                  ^^^^^^^ keyword.other.ddl.sql
 --                          ^^^ storage.type.sql
---                              ^^ keyword.other.ddl.sql
+--                              ^^ keyword.operator.assignment.as.sql
 
   $body$ SELECT 1 $body$ LANGUAGE sql;
 -- <- meta.statement.create.sql
@@ -4040,7 +4042,7 @@ CREATE FUNCTION g() RETURNS int AS $fn$
 --                ^ punctuation.section.group.end.sql
 --                  ^^^^^^^ keyword.other.ddl.sql
 --                          ^^^ storage.type.sql
---                              ^^ keyword.other.ddl.sql
+--                              ^^ keyword.operator.assignment.as.sql
 --                                 ^^^^ meta.block.psql punctuation.section.block.begin.psql
 --                                 ^^^^ meta.block.psql
 
@@ -4218,7 +4220,7 @@ SELECT * FROM t, LATERAL (SELECT * FROM u WHERE u.id = t.id) AS l;
 --                                                      ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                       ^^ meta.column-name.sql
 --                                                         ^ punctuation.section.group.end.sql
---                                                           ^^ keyword.operator.assignment.alias.sql
+--                                                           ^^ keyword.operator.assignment.as.sql
 --                                                              ^ meta.alias.table.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
@@ -4295,7 +4297,7 @@ CREATE TABLE t2 AS SELECT * FROM t WITH NO DATA;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^ entity.name.struct.table.sql
---              ^^ keyword.context.block.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^ keyword.other.dml.sql
 --                        ^ constant.other.wildcard.asterisk.sql
 --                          ^^^^ keyword.other.dml.sql
@@ -4315,7 +4317,7 @@ CREATE MATERIALIZED VIEW mv AS SELECT 1 WITH DATA;
 --     ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                  ^^^^ keyword.other.ddl.sql
 --                       ^^ entity.name.struct.other.sql
---                          ^^ keyword.context.block.sql
+--                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^ keyword.other.dml.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                      ^^^^ keyword.other.sql
@@ -4332,7 +4334,7 @@ CREATE OR REPLACE VIEW v AS SELECT a FROM t;
 --        ^^^^^^^ keyword.other.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^ entity.name.struct.other.sql
---                       ^^ keyword.context.block.sql
+--                       ^^ keyword.operator.assignment.as.sql
 --                          ^^^^^^ keyword.other.dml.sql
 --                                 ^ meta.column-name.sql
 --                                   ^^^^ keyword.other.dml.sql
@@ -4376,7 +4378,7 @@ CREATE FUNCTION f(x int) RETURNS int AS $$ SELECT x + 1 $$ LANGUAGE sql IMMUTABL
 --                     ^ punctuation.section.group.end.sql
 --                       ^^^^^^^ keyword.other.ddl.sql
 --                               ^^^ storage.type.sql
---                                   ^^ keyword.other.ddl.sql
+--                                   ^^ keyword.operator.assignment.as.sql
 --                                      ^^ punctuation.section.block.begin.psql
 --                                         ^^^^^^ keyword.other.dml.sql
 --                                                ^ meta.column-name.sql
@@ -4400,7 +4402,7 @@ CREATE OR REPLACE FUNCTION g() RETURNS trigger AS $body$
 --                           ^ punctuation.section.group.end.sql
 --                             ^^^^^^^ keyword.other.ddl.sql
 --                                     ^^^^^^^ support.type.sql
---                                             ^^ keyword.other.ddl.sql
+--                                             ^^ keyword.operator.assignment.as.sql
 --                                                ^^^^^^ punctuation.section.block.begin.psql
 BEGIN
 -- <- meta.statement.create.sql keyword.control.flow.begin.sql
@@ -4482,7 +4484,7 @@ CREATE TYPE mood AS ENUM ('a', 'b');
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^ entity.name.struct.other.sql
---               ^^ keyword.context.block.sql
+--               ^^ keyword.operator.assignment.as.sql
 --                  ^^^^ storage.type.psql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4679,7 +4681,7 @@ CREATE FUNCTION f() RETURNS int CALLED ON NULL INPUT AS $$ SELECT 1 $$;
 --                                     ^^ keyword.other.psql
 --                                        ^^^^ constant.language.null.sql
 --                                             ^^^^^ storage.modifier.psql
---                                                   ^^ keyword.other.ddl.sql
+--                                                   ^^ keyword.operator.assignment.as.sql
 --                                                      ^^ punctuation.section.block.begin.psql
 --                                                         ^^^^^^ keyword.other.dml.sql
 --                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -4703,7 +4705,7 @@ CREATE FUNCTION g() RETURNS int RETURNS NULL ON NULL INPUT AS $$ SELECT 1 $$;
 --                                           ^^ keyword.other.psql
 --                                              ^^^^ constant.language.null.sql
 --                                                   ^^^^^ storage.modifier.psql
---                                                         ^^ keyword.other.ddl.sql
+--                                                         ^^ keyword.operator.assignment.as.sql
 --                                                            ^^ punctuation.section.block.begin.psql
 --                                                               ^^^^^^ keyword.other.dml.sql
 --                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -4731,7 +4733,7 @@ SELECT * FROM generate_series(1, 3) WITH ORDINALITY AS g (n, i);
 --                                ^ punctuation.section.arguments.end.sql
 --                                  ^^^^ keyword.other.dml.sql
 --                                       ^^^^^^^^^^ storage.modifier.sql
---                                                  ^^ keyword.operator.assignment.alias.sql
+--                                                  ^^ keyword.operator.assignment.as.sql
 --                                                     ^ meta.alias.table.sql
 --                                                       ^ punctuation.section.group.begin.sql
 --                                                        ^ meta.column-name.sql
@@ -4767,7 +4769,7 @@ SELECT * FROM ROWS FROM (generate_series(1, 2), unnest(ARRAY['a'])) AS r (n, s);
 --                                                              ^ punctuation.section.brackets.end.psql
 --                                                               ^ punctuation.section.arguments.end.sql
 --                                                                ^ punctuation.section.group.end.sql
---                                                                  ^^ keyword.operator.assignment.alias.sql
+--                                                                  ^^ keyword.operator.assignment.as.sql
 --                                                                     ^ meta.alias.table.sql
 --                                                                       ^ punctuation.section.group.begin.sql
 --                                                                        ^ meta.column-name.sql
@@ -4801,6 +4803,6 @@ SELECT * FROM XMLTABLE('/rows/row' PASSING doc COLUMNS id int PATH '@id') AS x;
 --                                                                  ^^^ meta.string.sql string.quoted.single.sql
 --                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                      ^ punctuation.section.arguments.end.sql
---                                                                        ^^ keyword.operator.assignment.alias.sql
+--                                                                        ^^ keyword.operator.assignment.as.sql
 --                                                                           ^ meta.alias.table.sql
 --                                                                            ^ punctuation.terminator.statement.sql

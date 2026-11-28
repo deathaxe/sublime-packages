@@ -725,7 +725,7 @@ SELECT COALESCE(a.field1, b.field2, c.field1) AS Blah, ISNULL(d.field1, 'default
 --                                   ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                    ^^^^^^ meta.column-name.sql
 --                                          ^ punctuation.section.arguments.end.sql
---                                            ^^ keyword.operator.assignment.alias
+--                                            ^^ keyword.operator.assignment.as
 --                                               ^^^^ meta.alias.column.sql
 --                                                   ^ punctuation.separator.sequence.sql
 --                                                     ^^^^^^ meta.function-call support.function
@@ -738,7 +738,7 @@ SELECT COALESCE(a.field1, b.field2, c.field1) AS Blah, ISNULL(d.field1, 'default
 --                                                                       ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                               ^ punctuation.section.arguments.end.sql
---                                                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                                                 ^^ keyword.operator.assignment.as.sql
 --                                                                                    ^^^^^^ meta.alias.column.sql
 -------------------------------
 EXEC @ReturnCode = msdb.dbo.sp_add_jobschedule @job_id=@jobId, @name=N'every 10 seconds',
@@ -1021,7 +1021,7 @@ SELECT  foo AS foobar, COUNT(*) AS tally
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 -- ^^^ keyword.other.dml
 --      ^^^ meta.column-name
---          ^^ keyword.operator.assignment.alias
+--          ^^ keyword.operator.assignment.as
 --             ^^^^^^ meta.alias.column
 --                   ^ punctuation.separator.sequence
 --                     ^^^^^^^^ meta.function-call
@@ -1030,7 +1030,7 @@ SELECT  foo AS foobar, COUNT(*) AS tally
 --                          ^ punctuation.section.arguments.begin
 --                           ^ constant.other.wildcard.asterisk
 --                            ^ punctuation.section.arguments.end
---                              ^^ keyword.operator.assignment.alias
+--                              ^^ keyword.operator.assignment.as
 --                                 ^^^^^ meta.alias.column
 FROM    bar
 -- <- meta.statement.select.sql
@@ -1163,7 +1163,7 @@ INNER JOIN some_view AS AS    WITH (NOLOCK) ON v.some_id = TableAlias.some_id
 --        ^ - meta.table-name
 --         ^^^^^^^^^ meta.table-name
 --                  ^ - meta.table-name
---                   ^^ keyword.operator.assignment.alias
+--                   ^^ keyword.operator.assignment.as
 --                     ^ - meta.alias
 --                      ^^ meta.alias.table
 --                        ^ - meta.alias
@@ -1347,7 +1347,7 @@ SELECT i.ProductID, p.Name, i.LocationID, i.Quantity
 --                                                     ^^^^^^^^ meta.column-name.sql
 --                                                              ^^^^ meta.group keyword.other.order
 --                                                                  ^ punctuation.section.group.end.sql
---                                                                    ^^ keyword.operator.assignment.alias
+--                                                                    ^^ keyword.operator.assignment.as
 --                                                                       ^^^^ meta.alias.column
 FROM Production.ProductInventory AS i
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -1356,7 +1356,7 @@ FROM Production.ProductInventory AS i
 --   ^^^^^^^^^^ meta.table-name.sql
 --             ^ meta.table-name.sql punctuation.accessor.dot.sql
 --              ^^^^^^^^^^^^^^^^ meta.table-name.sql
---                               ^^ keyword.operator.assignment.alias.sql
+--                               ^^ keyword.operator.assignment.as.sql
 --                                  ^ meta.alias.table.sql
 INNER JOIN Production.Product AS p
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -1366,7 +1366,7 @@ INNER JOIN Production.Product AS p
 --         ^^^^^^^^^^ meta.table-name.sql
 --                   ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                    ^^^^^^^ meta.table-name.sql
---                            ^^ keyword.operator.assignment.alias.sql
+--                            ^^ keyword.operator.assignment.as.sql
 --                               ^ meta.alias.table.sql
     ON i.ProductID = p.ProductID
 -- <- meta.statement.select.sql
@@ -1562,7 +1562,7 @@ CREATE OR ALTER PROC CreateOrAlterDemo
 --      ^^^ storage.type
 --          ^^^^^^ storage.modifier.output
 AS
--- <- meta.statement.create.sql keyword.context.block
+-- <- meta.statement.create.sql keyword.operator.assignment.as.sql
 BEGIN
 -- <- meta.statement.create.sql keyword.control.flow.begin
 --^^^ meta.statement.create.sql
@@ -1610,7 +1610,7 @@ ALTER PROC CreateOrAlterDemo
 --      ^^^ storage.type
 --          ^^^^^^ storage.modifier.output
 AS
--- <- meta.statement.alter.sql keyword.context.block
+-- <- meta.statement.alter.sql keyword.operator.assignment.as.sql
 BEGIN
 -- <- meta.statement.alter.sql keyword.control.flow.begin
 --^^^ meta.statement.alter.sql
@@ -1688,7 +1688,7 @@ select A.A
 --                                                                                                                                                          ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                           ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                             ^^^ keyword.control.conditional.end.sql
---                                                                                                                                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                                                                                                                                 ^^ keyword.operator.assignment.as.sql
 --                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^ meta.alias.column.sql
     , B.*
 -- <- meta.statement.select.sql
@@ -1766,7 +1766,7 @@ WITH Sales_CTE (SalesPersonID, TotalSales, SalesYear)
 --                                         ^^^^^^^^^ meta.column-name
 --                                                  ^ punctuation.section.group.end.sql
 AS
--- <- meta.statement.with.sql meta.clause.with.sql keyword.operator.assignment.cte
+-- <- meta.statement.with.sql meta.clause.with.sql keyword.operator.assignment.as
 -- Define the first CTE query.
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-dash
 (
@@ -1782,14 +1782,14 @@ AS
 --                           ^ punctuation.section.arguments.begin.sql
 --                            ^^^^^^^^ meta.column-name.sql
 --                                    ^ punctuation.section.arguments.end.sql
---                                      ^^ keyword.operator.assignment.alias.sql
+--                                      ^^ keyword.operator.assignment.as.sql
 --                                         ^^^^^^^^^^ meta.alias.column.sql
 --                                                   ^ punctuation.separator.sequence.sql
 --                                                     ^^^^ support.function.sql
 --                                                         ^ punctuation.section.arguments.begin.sql
 --                                                          ^^^^^^^^^ meta.column-name.sql
 --                                                                   ^ punctuation.section.arguments.end.sql
---                                                                     ^^ keyword.operator.assignment.alias.sql
+--                                                                     ^^ keyword.operator.assignment.as.sql
 --                                                                        ^^^^^^^^^ meta.alias.column.sql
     FROM Sales.SalesOrderHeader
 -- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
@@ -1837,7 +1837,7 @@ Sales_Quota_CTE (BusinessEntityID, SalesQuota, SalesQuotaYear)
 --                                             ^^^^^^^^^^^^^^ meta.column-name.sql
 --                                                           ^ punctuation.section.group.end.sql
 AS
--- <- meta.statement.with.sql meta.clause.with.sql keyword.operator.assignment.cte
+-- <- meta.statement.with.sql meta.clause.with.sql keyword.operator.assignment.as
 (
 -- <- meta.statement.with.sql meta.clause.with.sql meta.group punctuation.section.group.begin
        SELECT BusinessEntityID, SUM(SalesQuota)AS SalesQuota, YEAR(QuotaDate) AS SalesQuotaYear
@@ -1851,14 +1851,14 @@ AS
 --                                 ^ punctuation.section.arguments.begin.sql
 --                                  ^^^^^^^^^^ meta.column-name.sql
 --                                            ^ punctuation.section.arguments.end.sql
---                                             ^^ keyword.operator.assignment.alias.sql
+--                                             ^^ keyword.operator.assignment.as.sql
 --                                                ^^^^^^^^^^ meta.alias.column.sql
 --                                                          ^ punctuation.separator.sequence.sql
 --                                                            ^^^^ support.function.sql
 --                                                                ^ punctuation.section.arguments.begin.sql
 --                                                                 ^^^^^^^^^ meta.column-name.sql
 --                                                                          ^ punctuation.section.arguments.end.sql
---                                                                            ^^ keyword.operator.assignment.alias.sql
+--                                                                            ^^ keyword.operator.assignment.as.sql
 --                                                                               ^^^^^^^^^^^^^^ meta.alias.column.sql
        FROM Sales.SalesPersonQuotaHistory
 -- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
@@ -1908,7 +1908,7 @@ SELECT SalesPersonID
 --                         ^^^^^ meta.string.sql string.quoted.single.sql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                               ^ punctuation.section.arguments.end.sql
---                                 ^^ keyword.operator.assignment.alias.sql
+--                                 ^^ keyword.operator.assignment.as.sql
 --                                    ^^^^^^^^^^ meta.alias.column.sql
   , SalesQuotaYear
 -- <- meta.statement.with.sql meta.statement.select.sql
@@ -1931,7 +1931,7 @@ SELECT SalesPersonID
 --                          ^^^^^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^ punctuation.section.arguments.end.sql
---                                  ^^ keyword.operator.assignment.alias.sql
+--                                  ^^ keyword.operator.assignment.as.sql
 --                                     ^^^^^^^^^^ meta.alias.column.sql
   , FORMAT (TotalSales -SalesQuota, 'C','en-us') AS Amt_Above_or_Below_Quota
 -- <- meta.statement.with.sql meta.statement.select.sql
@@ -1951,7 +1951,7 @@ SELECT SalesPersonID
 --                                       ^^^^^ meta.string.sql string.quoted.single.sql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                             ^ punctuation.section.arguments.end.sql
---                                               ^^ keyword.operator.assignment.alias.sql
+--                                               ^^ keyword.operator.assignment.as.sql
 --                                                  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.alias.column.sql
 FROM Sales_CTE
 -- <- meta.statement.with.sql meta.statement.select.sql keyword.other.dml.sql
@@ -2007,7 +2007,7 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --                                             ^ punctuation.separator.sequence.sql
 --                                               ^^^^^^^^^^^^^ meta.column-name.sql
 --                                                            ^ punctuation.section.group.end.sql
---                                                              ^^ keyword.operator.assignment.cte.tsql
+--                                                              ^^ keyword.operator.assignment.as.sql
 (
 -- <- meta.statement.with.sql meta.clause.with.sql punctuation.section.group.begin.sql
     SELECT ManagerID, EmployeeID, Title, 0 AS EmployeeLevel
@@ -2022,7 +2022,7 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --                                ^^^^^ meta.column-name.sql
 --                                     ^ punctuation.separator.sequence.sql
 --                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                         ^^ keyword.operator.assignment.alias.sql
+--                                         ^^ keyword.operator.assignment.as.sql
 --                                            ^^^^^^^^^^^^^ meta.alias.column.sql
     FROM dbo.MyEmployees
 -- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
@@ -2069,7 +2069,7 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --       ^^^ meta.table-name.sql
 --          ^ meta.table-name.sql punctuation.accessor.dot.sql
 --           ^^^^^^^^^^^ meta.table-name.sql
---                       ^^ keyword.operator.assignment.alias.sql
+--                       ^^ keyword.operator.assignment.as.sql
 --                          ^ meta.alias.table.sql
         INNER JOIN DirectReports AS d
 -- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
@@ -2077,7 +2077,7 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --      ^^^^^ keyword.other.dml.sql
 --            ^^^^ keyword.other.dml.sql
 --                 ^^^^^^^^^^^^^ meta.table-name.sql
---                               ^^ keyword.operator.assignment.alias.sql
+--                               ^^ keyword.operator.assignment.as.sql
 --                                  ^ meta.alias.table.sql
         ON e.ManagerID = d.EmployeeID
 -- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
@@ -2130,7 +2130,7 @@ WITH cte_table AS ( SELECT blah )
 --                              ^ meta.statement.with.sql meta.clause.with.sql - meta.statement.select
 -- ^ keyword.other.dml
 --   ^^^^^^^^^ meta.cte-table-name
---             ^^ keyword.operator.assignment.cte
+--             ^^ keyword.operator.assignment.as
 --                ^ meta.group punctuation.section.group.begin
 --                  ^^^^^^ meta.group keyword.other.dml
 --                         ^^^^ meta.group meta.column-name
@@ -2149,7 +2149,7 @@ SELECT cte_table.* FROM cte_table
 -- <- punctuation.terminator.statement.sql - meta.statement
 --^^^ keyword.other.dml.sql
 --    ^ meta.cte-table-name.sql
---      ^^ keyword.operator.assignment.cte.tsql
+--      ^^ keyword.operator.assignment.as.sql
     (
 -- <- meta.statement.with.sql meta.clause.with.sql
 --^^^ meta.statement.with.sql meta.clause.with.sql
@@ -2165,7 +2165,7 @@ SELECT cte_table.* FROM cte_table
 --          ^^^ meta.column-name.sql
 --             ^ meta.column-name.sql punctuation.accessor.dot.sql
 --              ^^ meta.column-name.sql
---                 ^^ keyword.operator.assignment.alias.sql
+--                 ^^ keyword.operator.assignment.as.sql
 --                    ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                     ^^^^^ meta.alias.column.sql
 --                          ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -2189,7 +2189,7 @@ SELECT cte_table.* FROM cte_table
 --                   ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                    ^ meta.column-name.sql constant.other.wildcard.asterisk.sql
 --                     ^ punctuation.section.arguments.end.sql
---                       ^^ keyword.operator.assignment.alias.sql
+--                       ^^ keyword.operator.assignment.as.sql
 --                          ^^^^^^^^ meta.alias.column.sql
         FROM
 -- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
@@ -2292,7 +2292,7 @@ SELECT cte_table.* FROM cte_table
 -- <- meta.statement.with.sql meta.clause.with.sql
 --^^^^^^ meta.statement.with.sql meta.clause.with.sql
 --  ^ meta.cte-table-name
---    ^^ keyword.operator.assignment.cte
+--    ^^ keyword.operator.assignment.as
     (
 -- <- meta.statement.with.sql meta.clause.with.sql
 --^^^ meta.statement.with.sql meta.clause.with.sql
@@ -2381,7 +2381,7 @@ SELECT cte_table.* FROM cte_table
 -- <- meta.statement.with.sql meta.clause.with.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql
 --          ^^^ keyword.control.flow.end.tsql
---              ^^ keyword.operator.assignment.alias.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^^^ meta.alias.column.sql
 --                         ^ punctuation.separator.sequence.sql
             BarCount
@@ -2495,7 +2495,7 @@ CREATE PROCEDURE [blah].[test]
 --          ^^^^^^^^^^^^^^^^ storage.type
 --                     ^^^ constant.language.max
 AS
--- <- meta.statement.create.sql keyword.context.block
+-- <- meta.statement.create.sql keyword.operator.assignment.as.sql
 ;WITH CTE AS (SELECT @input1 AS Input1) UPDATE Blah SET X = CTE.Input1 FROM CTE JOIN X ON X.Nonsense = 12.6
 -- <- meta.statement.create.sql punctuation.terminator.statement
 --^^^^^^^^^^^^ meta.statement.create.sql meta.statement.with.sql meta.clause.with.sql - meta.statement.select
@@ -2504,12 +2504,12 @@ AS
 --                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.with.sql meta.statement.update.sql - meta.clause.with
 --^^^ keyword.other.dml
 --    ^^^ meta.cte-table-name
---        ^^ keyword.operator.assignment.cte
+--        ^^ keyword.operator.assignment.as
 --           ^ punctuation.section.group.begin.sql
 --            ^^^^^^ keyword.other.dml.sql
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                    ^^^^^^ variable.other.readwrite.sql
---                           ^^ keyword.operator.assignment.alias.sql
+--                           ^^ keyword.operator.assignment.as.sql
 --                              ^^^^^^ meta.alias.column.sql
 --                                    ^ punctuation.section.group.end.sql
 --                                      ^^^^^^ keyword.other.dml
@@ -3116,7 +3116,7 @@ SELECT 'AverageCost' AS Cost_Sorted_By_Production_Days,
 --     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --      ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                   ^^ keyword.operator.assignment.alias.sql
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.alias.column.sql
 --                                                    ^ punctuation.separator.sequence.sql
   [0], [1], [2], [3], [4]
@@ -3160,7 +3160,7 @@ FROM
 ) AS SourceTable
 -- <- meta.statement.select.sql punctuation.section.group.end.sql
 --^^^^^^^^^^^^^^ meta.statement.select.sql
---^^ keyword.operator.assignment.alias.sql
+--^^ keyword.operator.assignment.as.sql
 --   ^^^^^^^^^^^ meta.alias.table.sql
 PIVOT
 -- <- meta.statement.select.sql
@@ -3205,7 +3205,7 @@ PIVOT
 -- <- meta.statement.select.sql punctuation.section.group.end.sql
 --^^^^^^^^^^^^^ meta.statement.select.sql
 --             ^ - meta.statement
---^^ keyword.operator.assignment.alias
+--^^ keyword.operator.assignment.as
 --   ^^^^^^^^^^ meta.alias.table
 --             ^ punctuation.terminator.statement
 
@@ -3216,7 +3216,7 @@ SELECT  item.ID AS DatePivotID,
 --      ^^^^ meta.column-name.sql
 --          ^ meta.column-name.sql punctuation.accessor.dot.sql
 --           ^^ meta.column-name.sql
---              ^^ keyword.operator.assignment.alias.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^^^^^^ meta.alias.column.sql
 --                            ^ punctuation.separator.sequence.sql
         MAX(dDate) AS LastUpdateDate
@@ -3226,7 +3226,7 @@ SELECT  item.ID AS DatePivotID,
 --         ^ punctuation.section.arguments.begin.sql
 --          ^^^^^ meta.column-name.sql
 --               ^ punctuation.section.arguments.end.sql
---                 ^^ keyword.operator.assignment.alias.sql
+--                 ^^ keyword.operator.assignment.as.sql
 --                    ^^^^^^^^^^^^^^ meta.alias.column.sql
 FROM    Documents
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -3252,7 +3252,7 @@ UNPIVOT (dDate FOR nDate IN (date1, date2, date3, date4)) AS item
 --                                                ^^^^^ meta.column-name.sql
 --                                                     ^ punctuation.section.group.end.sql
 --                                                      ^ punctuation.section.group.end.sql
---                                                        ^^ keyword.operator.assignment.alias
+--                                                        ^^ keyword.operator.assignment.as
 --                                                           ^^^^ meta.alias.table
 GROUP BY item.ID
 -- <- meta.statement.select.sql
@@ -3477,7 +3477,7 @@ UNPIVOT
 -- <- meta.statement.select.sql meta.group punctuation.section.group.end
 --^^^^^^^^ meta.statement.select.sql
 --        ^ - meta.statement
---^^ keyword.operator.assignment.alias
+--^^ keyword.operator.assignment.as
 --   ^^^^^ meta.alias.table
 --        ^ punctuation.terminator.statement
 GO
@@ -3611,7 +3611,7 @@ CREATE TABLE dbo.T1
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^^ meta.column-name
---           ^^ keyword.other
+--           ^^ keyword.operator.assignment.as.sql
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.computed-column-definition
 --              ^^^^^^^^^^^^^^^^^^ string.quoted.single
 --                                 ^ keyword.operator.arithmetic
@@ -3657,7 +3657,7 @@ CREATE TABLE dbo.T1
 -- ^ - meta.column-name
 --  ^^^^^^^^ meta.column-name
 --          ^^^ - meta.column-name - meta.computed-column-definition
---           ^^ keyword.other.tsql
+--           ^^ keyword.operator.assignment.as.sql
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.computed-column-definition
 --              ^^^^^^^^^^^^^^^ string.quoted.single
 --                              ^ keyword.operator.arithmetic
@@ -3961,7 +3961,7 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^^^^^^^^^^ meta.column-name variable.other.member.declaration
---                   ^^ keyword.other
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.computed-column-definition meta.function-call
 --                      ^^^^ support.function
 --                          ^ punctuation.section.arguments.begin
@@ -4245,7 +4245,7 @@ CREATE FUNCTION dbo.fn_GetAllEmployeeOfADepartment(@DeptID AS INT)
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.function.sql
 --                                                ^ punctuation.section.group.begin.sql
 --                                                 ^^^^^^^ variable.parameter.sql
---                                                         ^^ keyword.context.tsql
+--                                                         ^^ keyword.operator.assignment.as.sql
 --                                                            ^^^ storage.type.sql
 --                                                               ^ punctuation.section.group.end.sql
 RETURNS TABLE
@@ -4254,7 +4254,7 @@ RETURNS TABLE
 --^^^^^ keyword.other
 --      ^^^^^ storage.type
 AS
--- <- meta.statement.create.sql keyword.context.block
+-- <- meta.statement.create.sql keyword.operator.assignment.as.sql
 RETURN
 -- <- meta.statement.create.sql
 --^^^^ meta.statement.create.sql
@@ -4322,7 +4322,7 @@ CREATE TYPE some_type AS TABLE (
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^^^^^^ entity.name.struct.other.sql
---                    ^^ keyword.context.block.sql
+--                    ^^ keyword.operator.assignment.as.sql
 --                       ^^^^^ support.type.sql
 --                             ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
     some_id int,
@@ -4424,7 +4424,7 @@ CROSS APPLY dbo.fn_GetAllEmployeeOfADepartment(D.DepartmentID) AS func_call_resu
 --                                            ^ punctuation.section.arguments.begin
 --                                             ^^^^^^^^^^^^^^ meta.column-name
 --                                                           ^ punctuation.section.arguments.end
---                                                             ^^ keyword.operator.assignment.alias - meta.function-call
+--                                                             ^^ keyword.operator.assignment.as - meta.function-call
 --                                                                ^^^^^^^^^^^^^^^^^^^^^^^ meta.alias.table
 GO
 -- <- keyword.control.flow.go.tsql
@@ -4463,7 +4463,7 @@ SELECT DB_NAME(r.database_id) AS [Database], st.[text] AS [Query]
 --              ^ meta.column-name.sql punctuation.accessor.dot.sql
 --               ^^^^^^^^^^^ meta.column-name.sql
 --                          ^ punctuation.section.arguments.end.sql
---                            ^^ keyword.operator.assignment.alias.sql
+--                            ^^ keyword.operator.assignment.as.sql
 --                               ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                                ^^^^^^^^ meta.alias.column.sql
 --                                        ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -4473,7 +4473,7 @@ SELECT DB_NAME(r.database_id) AS [Database], st.[text] AS [Query]
 --                                              ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --                                               ^^^^ meta.column-name.sql
 --                                                   ^ meta.column-name.sql punctuation.definition.identifier.end.sql
---                                                     ^^ keyword.operator.assignment.alias.sql
+--                                                     ^^ keyword.operator.assignment.as.sql
 --                                                        ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                                                         ^^^^^ meta.alias.column.sql
 --                                                              ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -4584,7 +4584,7 @@ FROM   Person.Person AS p TABLESAMPLE (10 PERCENT) REPEATABLE (123)
 --     ^^^^^^ meta.table-name.sql
 --           ^ meta.table-name.sql punctuation.accessor.dot.sql
 --            ^^^^^^ meta.table-name.sql
---                   ^^ keyword.operator.assignment.alias.sql
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^ meta.alias.table
 --                        ^^^^^^^^^^^ keyword.other
 --                                    ^^^^^^^^^^^^ meta.group.tablesample
@@ -4605,7 +4605,7 @@ FROM   Person.Person AS p TABLESAMPLE (10 PERCENT) REPEATABLE (123)
 --                     ^^^^^^ meta.table-name.sql
 --                           ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                            ^^^^^^^^^^^ meta.table-name.sql
---                                        ^^ keyword.operator.assignment.alias.sql
+--                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^^ meta.alias.table
 --                                              ^^^^^^^^^^^^^^^^^^ keyword.other
 --                                                                 ^^^^^^^^^ meta.group.tablesample
@@ -4637,7 +4637,7 @@ JOIN table AS WHERE
 -- <- keyword.other.dml.sql
 --^^ keyword.other.dml.sql
 --   ^^^^^ meta.table-name.sql
---         ^^ keyword.operator.assignment.alias.sql
+--         ^^ keyword.operator.assignment.as.sql
 --            ^^^^^ keyword.other.dml.sql
 
 --------
@@ -5012,7 +5012,7 @@ FROM    table_name AS t1
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^ keyword.other.dml.sql
 --      ^^^^^^^^^^ meta.table-name.sql
---                 ^^ keyword.operator.assignment.alias.sql
+--                 ^^ keyword.operator.assignment.as.sql
 --                    ^^ meta.alias.table.sql
         INNER JOIN  (SELECT foo FROM bar) AS t2(id) ON t2.ID = t1.ID
 -- <- meta.statement.select.sql
@@ -5027,7 +5027,7 @@ FROM    table_name AS t1
 --                              ^^^^ keyword.other.dml.sql
 --                                   ^^^ meta.table-name.sql
 --                                      ^ punctuation.section.group.end.sql
---                                        ^^ keyword.operator.assignment.alias
+--                                        ^^ keyword.operator.assignment.as
 --                                           ^^ meta.alias.table
 --                                             ^^^^ meta.group
 --                                             ^ punctuation.section.group.begin
@@ -5085,7 +5085,7 @@ SELECT a.*
 --                                ^ - meta.statement
 --                 ^^^^^^^^^ meta.column-name.sql
 --                          ^ meta.function-call meta.group punctuation.section.arguments.end
---                            ^^ keyword.operator.assignment.alias - meta.group - meta.function-call
+--                            ^^ keyword.operator.assignment.as - meta.group - meta.function-call
 --                               ^ meta.alias.table
 --                                ^ punctuation.terminator.statement.sql
 
@@ -5115,7 +5115,7 @@ SELECT @Data = (
 --         ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --          ^^^^^^^^^^ meta.column-name.sql
 --                    ^ meta.column-name.sql punctuation.definition.identifier.end.sql
---                      ^^ keyword.operator.assignment.alias.sql
+--                      ^^ keyword.operator.assignment.as.sql
 --                         ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                          ^^^^^^^^^^^ meta.alias.column.sql
 --                                     ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -5168,7 +5168,7 @@ SELECT @Data = (
 --     ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --      ^^^^^^^^^^^^^^^ meta.column-name.sql
 --                     ^ meta.column-name.sql punctuation.definition.identifier.end.sql
---                       ^^ keyword.operator.assignment.alias.sql
+--                       ^^ keyword.operator.assignment.as.sql
 --                          ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                           ^ meta.alias.column.sql
 --                            ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -5257,7 +5257,7 @@ WITH cols
 --^^ keyword.other.dml
 --   ^^^^ meta.cte-table-name
 AS
--- <- meta.statement.with.sql meta.clause.with.sql keyword.operator.assignment.cte
+-- <- meta.statement.with.sql meta.clause.with.sql keyword.operator.assignment.as
 (
 -- <- meta.statement.with.sql meta.clause.with.sql punctuation.section.group.begin.sql
     SELECT table_name, column_name,
@@ -5283,7 +5283,7 @@ AS
 --                                       ^ punctuation.separator.sequence.sql
 --                                         ^^^^^^^^^^^ meta.column-name.sql
 --                                                    ^ punctuation.section.group.end.sql
---                                                      ^^ keyword.operator.assignment.alias.sql
+--                                                      ^^ keyword.operator.assignment.as.sql
 --                                                         ^^^^^^^^ meta.alias.column.sql
 --                                                                 ^ punctuation.separator.sequence.sql
     COUNT(*) OVER() AS total_columns
@@ -5296,7 +5296,7 @@ AS
 --           ^^^^ keyword.other.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^ punctuation.section.group.end.sql
---                  ^^ keyword.operator.assignment.alias.sql
+--                  ^^ keyword.operator.assignment.as.sql
 --                     ^^^^^^^^^^^^^ meta.alias.column.sql
     FROM [INFORMATION_SCHEMA].columns
 -- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
@@ -5409,7 +5409,7 @@ CREATE PROCEDURE dbo.RetrievePersonAddress
 --                        ^^ storage.type.sql constant.numeric.sql
 --                          ^ storage.type.sql punctuation.section.group.end.tsql
 AS
--- <- meta.statement.create.sql keyword.context.block.sql
+-- <- meta.statement.create.sql keyword.operator.assignment.as.sql
 SELECT * FROM Person.Address
 -- <- meta.statement.create.sql meta.statement.select.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
@@ -5553,13 +5553,13 @@ SELECT FLOOR(hours / 24) as days, hours%24 as hours
 --                 ^ keyword.operator.arithmetic.sql
 --                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.section.arguments.end.sql
---                       ^^ keyword.operator.assignment.alias.sql
+--                       ^^ keyword.operator.assignment.as.sql
 --                          ^^^^ meta.alias.column.sql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^^^^^ meta.column-name.sql
 --                                     ^ keyword.operator.arithmetic
 --                                      ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                         ^^ keyword.operator.assignment.alias.sql
+--                                         ^^ keyword.operator.assignment.as.sql
 --                                            ^^^^^ meta.alias.column.sql
 FROM timings
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -5623,7 +5623,12 @@ CREATE TABLE Department
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^^^^^^ meta.column-name variable.other.member.declaration
 --               ^^^^^^^^^ storage.type
---                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ keyword.other
+--                         ^^^^^^^^^ storage.modifier.sql
+--                                   ^^^^^^ storage.modifier.sql
+--                                          ^^ keyword.operator.assignment.as.sql
+--                                             ^^^ storage.modifier.sql
+--                                                 ^^^^^ storage.modifier.sql
+--                                                       ^^^^^^ keyword.other.tsql
 --                                                              ^^^ keyword.operator.logical
 --                                                                  ^^^^ constant.language.null
 --                                                                      ^ punctuation.separator.sequence
@@ -5632,7 +5637,12 @@ CREATE TABLE Department
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^^^^ meta.column-name variable.other.member.declaration
 --             ^^^^^^^^^ storage.type
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ keyword.other
+--                       ^^^^^^^^^ storage.modifier.sql
+--                                 ^^^^^^ storage.modifier.sql
+--                                        ^^ keyword.operator.assignment.as.sql
+--                                           ^^^ storage.modifier.sql
+--                                               ^^^ storage.modifier.sql
+--                                                   ^^^^^^ keyword.other.tsql
 --                                                          ^^^ keyword.operator.logical
 --                                                              ^^^^ constant.language.null
 --                                                                  ^ punctuation.separator.sequence
@@ -6251,7 +6261,7 @@ SELECT  a,
 --                                                        ^^^ keyword.operator.logical.sql
 --                                                            ^^^^^^^^^^^ keyword.other.sql
 --                                                                       ^ punctuation.section.group.end.sql
---                                                                         ^^ keyword.operator.assignment.alias.sql
+--                                                                         ^^ keyword.operator.assignment.as.sql
 --                                                                            ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                                                                             ^^^^ meta.alias.column.sql
 --                                                                                 ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -6277,7 +6287,7 @@ SELECT  a,
 --                                                         ^^^ keyword.operator.logical.sql
 --                                                             ^^^^^^^^^^^ keyword.other.sql
 --                                                                        ^ punctuation.section.group.end.sql
---                                                                          ^^ keyword.operator.assignment.alias.sql
+--                                                                          ^^ keyword.operator.assignment.as.sql
 --                                                                             ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                                                                              ^^^^^ meta.alias.column.sql
 --                                                                                   ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -6292,7 +6302,7 @@ SELECT  a,
 --               ^^^^ keyword.other.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^ punctuation.section.group.end.sql
---                      ^^ keyword.operator.assignment.alias.sql
+--                      ^^ keyword.operator.assignment.as.sql
 --                         ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                          ^^^^^^ meta.alias.column.sql
 --                                ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -6325,7 +6335,7 @@ SELECT STRING_AGG (CONVERT(NVARCHAR(max),FirstName), CHAR(13)) AS csv
 --                                                        ^^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                          ^ storage.type.sql punctuation.definition.parens.end.sql
 --                                                           ^ punctuation.section.arguments.end.sql
---                                                             ^^ keyword.operator.assignment.alias.sql
+--                                                             ^^ keyword.operator.assignment.as.sql
 --                                                                ^^^ meta.alias.column.sql
 FROM Person.Person;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -6366,7 +6376,7 @@ SELECT STRING_AGG(CONVERT(NVARCHAR(max), ISNULL(FirstName,'N/A')), ',') AS csv
 --                                                                  ^ meta.string.sql string.quoted.single.sql
 --                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                    ^ punctuation.section.arguments.end.sql
---                                                                      ^^ keyword.operator.assignment.alias.sql
+--                                                                      ^^ keyword.operator.assignment.as.sql
 --                                                                         ^^^ meta.alias.column.sql
 FROM Person.Person;
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -6408,7 +6418,7 @@ SELECT TOP 10 City, STRING_AGG(CONVERT(NVARCHAR(max), EmailAddress), ';') WITHIN
 --                                                                                               ^^^^^^^^^^^^ meta.group.sql meta.column-name.sql
 --                                                                                                            ^^^ meta.group.sql keyword.other.order.sql
 --                                                                                                               ^ meta.group.sql punctuation.section.group.end.sql
---                                                                                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                                                                                 ^^ keyword.operator.assignment.as.sql
 --                                                                                                                    ^^^^^^ meta.alias.column.sql
 FROM Person.BusinessEntityAddress AS BEA
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -6417,7 +6427,7 @@ FROM Person.BusinessEntityAddress AS BEA
 --   ^^^^^^ meta.table-name.sql
 --         ^ meta.table-name.sql punctuation.accessor.dot.sql
 --          ^^^^^^^^^^^^^^^^^^^^^ meta.table-name.sql
---                                ^^ keyword.operator.assignment.alias.sql
+--                                ^^ keyword.operator.assignment.as.sql
 --                                   ^^^ meta.alias.table.sql
 INNER JOIN Person.Address AS A ON BEA.AddressID = A.AddressID
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -6427,7 +6437,7 @@ INNER JOIN Person.Address AS A ON BEA.AddressID = A.AddressID
 --         ^^^^^^ meta.table-name.sql
 --               ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                ^^^^^^^ meta.table-name.sql
---                        ^^ keyword.operator.assignment.alias.sql
+--                        ^^ keyword.operator.assignment.as.sql
 --                           ^ meta.alias.table.sql
 --                             ^^ keyword.control.conditional.sql
 --                                ^^^ meta.column-name.sql
@@ -6445,7 +6455,7 @@ INNER JOIN Person.EmailAddress AS EA ON BEA.BusinessEntityID = EA.BusinessEntity
 --         ^^^^^^ meta.table-name.sql
 --               ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                ^^^^^^^^^^^^ meta.table-name.sql
---                             ^^ keyword.operator.assignment.alias.sql
+--                             ^^ keyword.operator.assignment.as.sql
 --                                ^^ meta.alias.table.sql
 --                                   ^^ keyword.control.conditional.sql
 --                                      ^^^ meta.column-name.sql
@@ -6553,7 +6563,7 @@ SET @local_datetime = cast(t.created_date AT TIME ZONE 'UTC' AT TIME ZONE 'Centr
 --                                                     ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                           ^^^^^^^^^^^^ storage.modifier.tsql
 --                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
---                                                                                                         ^^ keyword.operator.assignment.tsql
+--                                                                                                         ^^ keyword.operator.assignment.as.sql
 --                                                                                                            ^^^^ storage.type.sql
 --                                                                                                                ^ punctuation.section.arguments.end.sql
 
@@ -6605,7 +6615,7 @@ CREATE SEQUENCE Test.DecSeq
     AS decimal(3,0)
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---  ^^ keyword.context.block.sql
+--  ^^ keyword.operator.assignment.as.sql
 --     ^^^^^^^ storage.type.sql
 --            ^ storage.type.sql punctuation.section.group.begin.tsql
 --             ^ storage.type.sql constant.numeric.sql
@@ -6898,7 +6908,7 @@ using (values (
 --^^^^^^^ meta.statement.merge.sql
 --  ^ meta.group.sql meta.group.sql punctuation.section.group.end.sql
 --   ^ meta.group.sql punctuation.section.group.end.sql - meta.group meta.group
---     ^^ keyword.operator.assignment.alias.sql - meta.group
+--     ^^ keyword.operator.assignment.as.sql - meta.group
     bar (
 -- <- meta.statement.merge.sql
 --^^^^^^^ meta.statement.merge.sql
@@ -7002,14 +7012,14 @@ MERGE INTO some_schema.some_table WITH (holdlock) AS target
 --                                     ^ meta.group.sql punctuation.section.group.begin.sql
 --                                      ^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                              ^ meta.group.sql punctuation.section.group.end.sql
---                                                ^^ keyword.operator.assignment.alias.sql
+--                                                ^^ keyword.operator.assignment.as.sql
 --                                                   ^^^^^^ meta.alias.table.sql
 USING some_schema.another_table AS source
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 -- ^^ keyword.context.resource.tsql
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name.sql
---                              ^^ keyword.operator.assignment.alias.sql
+--                              ^^ keyword.operator.assignment.as.sql
 --                                 ^^^^^^ meta.alias.table.sql
 ON source.some_id = target.some_id
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
@@ -7157,7 +7167,7 @@ FROM @table_variable AS main
 --^^ keyword.other.dml.sql
 --   ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --    ^^^^^^^^^^^^^^ meta.table-name.sql variable.other.readwrite.sql
---                   ^^ keyword.operator.assignment.alias.sql
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^ meta.alias.table.sql
 CROSS JOIN some_func(@param) AS other
 -- <- meta.statement.insert.sql meta.statement.select.sql
@@ -7168,7 +7178,7 @@ CROSS JOIN some_func(@param) AS other
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                    ^^^^^ variable.other.readwrite.sql
 --                         ^ punctuation.section.arguments.end.sql
---                           ^^ keyword.operator.assignment.alias.sql
+--                           ^^ keyword.operator.assignment.as.sql
 --                              ^^^^^ meta.alias.table.sql
 
 DROP TABLE IF EXISTS #SampleTempTable;
@@ -7362,7 +7372,8 @@ SELECT * FROM table FOR SYSTEM_TIME AS OF 131512 alias
 --       ^^^^ keyword.other.dml.sql
 --            ^^^^^ meta.table-name.sql
 --                  ^^^^^^^^^^^^^^^ keyword.other.dml.sql
---                                  ^^^^^ keyword.operator.logical
+--                                  ^^ keyword.operator.assignment.as.sql
+--                                     ^^ keyword.operator.logical.sql
 --                                        ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                               ^^^^^ meta.alias.table.sql
 
@@ -7498,7 +7509,7 @@ USING (SELECT @name AS name) job
 --     ^^^^^^ keyword.other.dml.sql
 --            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --             ^^^^ variable.other.readwrite.sql
---                  ^^ keyword.operator.assignment.alias.sql
+--                  ^^ keyword.operator.assignment.as.sql
 --                     ^^^^ meta.alias.column.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^^ meta.alias.table.sql
@@ -7595,7 +7606,7 @@ WITH XMLNAMESPACES ('uri' as ns1)
 --                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^ meta.string.sql string.quoted.single.sql
 --                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                        ^^ keyword.operator.assignment.alias.sql
+--                        ^^ keyword.operator.assignment.as.sql
 --                           ^^^ meta.alias.column.sql
 --                              ^ punctuation.section.group.end.sql
 SELECT ProductID as 'ns1:ProductID',
@@ -7603,7 +7614,7 @@ SELECT ProductID as 'ns1:ProductID',
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --^^^^ keyword.other.dml.sql
 --     ^^^^^^^^^ meta.column-name.sql
---               ^^ keyword.operator.assignment.alias.sql
+--               ^^ keyword.operator.assignment.as.sql
 --                  ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                   ^^^^^^^^^^^^^ meta.alias.column.sql
 --                                ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -7612,7 +7623,7 @@ SELECT ProductID as 'ns1:ProductID',
 -- <- meta.statement.with.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --     ^^^^ meta.column-name.sql
---               ^^ keyword.operator.assignment.alias.sql
+--               ^^ keyword.operator.assignment.as.sql
 --                  ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                   ^^^^^^^^ meta.alias.column.sql
 --                           ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -7621,7 +7632,7 @@ SELECT ProductID as 'ns1:ProductID',
 -- <- meta.statement.with.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
 --     ^^^^^ meta.column-name.sql
---               ^^ keyword.operator.assignment.alias.sql
+--               ^^ keyword.operator.assignment.as.sql
 --                  ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                   ^^^^^^^^^ meta.alias.column.sql
 --                            ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -7668,7 +7679,7 @@ WITH XMLNAMESPACES ('uri1' as ns1,
 --                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                         ^^ keyword.operator.assignment.alias.sql
+--                         ^^ keyword.operator.assignment.as.sql
 --                            ^^^ meta.alias.column.sql
 --                               ^ punctuation.separator.sequence.sql
                     'uri2' as ns2,
@@ -7677,7 +7688,7 @@ WITH XMLNAMESPACES ('uri1' as ns1,
 --                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                         ^^ keyword.operator.assignment.alias.sql
+--                         ^^ keyword.operator.assignment.as.sql
 --                            ^^^ meta.alias.column.sql
 --                               ^ punctuation.separator.sequence.sql
                     DEFAULT 'uri2')
@@ -7782,7 +7793,7 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
 --                                      ^^^ meta.string.sql string.quoted.single.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                          ^ punctuation.section.arguments.end.sql
---                                            ^^ keyword.operator.assignment.alias.sql
+--                                            ^^ keyword.operator.assignment.as.sql
 --                                               ^^^^^^^^ meta.alias.column.sql
 --                                                       ^ punctuation.separator.sequence.sql
     X.Y.value('(AnnualRevenue)[1]', 'VARCHAR(20)') as AnnualRevenue,
@@ -7805,7 +7816,7 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
 --                                           ^^^ meta.string.sql string.quoted.single.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                               ^ punctuation.section.arguments.end.sql
---                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
 --                                                    ^^^^^^^^^^^^^ meta.alias.column.sql
 --                                                                 ^ punctuation.separator.sequence.sql
     X.Y.value('(BusinessType)[1]', 'VARCHAR(256)') as BusinessType,
@@ -7828,7 +7839,7 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
 --                                          ^^^^ meta.string.sql string.quoted.single.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                               ^ punctuation.section.arguments.end.sql
---                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
 --                                                    ^^^^^^^^^^^^ meta.alias.column.sql
 --                                                                ^ punctuation.separator.sequence.sql
     X.Y.value('(Specialty)[1]', 'VARCHAR(128)') as Specialty
@@ -7851,7 +7862,7 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
 --                                       ^^^^ meta.string.sql string.quoted.single.sql
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^ punctuation.section.arguments.end.sql
---                                              ^^ keyword.operator.assignment.alias.sql
+--                                              ^^ keyword.operator.assignment.as.sql
 --                                                 ^^^^^^^^^ meta.alias.column.sql
 FROM HumanResources.Employee e
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -7880,7 +7891,7 @@ CROSS APPLY e.emp_xml.nodes('EmployeeDetails/StoreDetail/Store') as X(Y)
 --                                                       ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                             ^ punctuation.section.arguments.end.sql
---                                                               ^^ keyword.operator.assignment.alias.sql
+--                                                               ^^ keyword.operator.assignment.as.sql
 --                                                                  ^ meta.alias.table.sql
 --                                                                   ^ punctuation.section.group.begin.sql
 --                                                                    ^ meta.column-name.sql
@@ -7985,7 +7996,7 @@ SELECT * FROM t CROSS APPLY (SELECT TOP 1 * FROM u WHERE u.id = t.id) AS a
 --                                                               ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                ^^ meta.column-name.sql
 --                                                                  ^ punctuation.section.group.end.sql
---                                                                    ^^ keyword.operator.assignment.alias.sql
+--                                                                    ^^ keyword.operator.assignment.as.sql
 --                                                                       ^ meta.alias.table.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
@@ -8066,7 +8077,7 @@ CREATE VIEW v AS SELECT a FROM t
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.struct.other.sql
---            ^^ keyword.context.block.sql
+--            ^^ keyword.operator.assignment.as.sql
 --               ^^^^^^ keyword.other.dml.sql
 --                      ^ meta.column-name.sql
 --                        ^^^^ keyword.other.dml.sql
@@ -8107,7 +8118,7 @@ CREATE PROCEDURE p @x INT
 --                  ^ variable.parameter.tsql
 --                    ^^^ storage.type.sql
 AS
--- <- meta.statement.create.sql keyword.context.block.sql
+-- <- meta.statement.create.sql keyword.operator.assignment.as.sql
 BEGIN
 -- <- meta.statement.create.sql keyword.control.flow.begin.sql
 --^^^ meta.statement.create.sql
@@ -8143,13 +8154,13 @@ CREATE FUNCTION f (@x INT) RETURNS TABLE AS RETURN (SELECT @x AS x)
 --                       ^ punctuation.section.group.end.sql
 --                         ^^^^^^^ keyword.other.ddl.sql
 --                                 ^^^^^ storage.type.sql
---                                       ^^ keyword.context.block.sql
+--                                       ^^ keyword.operator.assignment.as.sql
 --                                          ^^^^^^ keyword.control.flow.return.sql
 --                                                 ^ punctuation.section.group.begin.sql
 --                                                  ^^^^^^ keyword.other.dml.sql
 --                                                         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                                          ^ variable.other.readwrite.sql
---                                                            ^^ keyword.operator.assignment.alias.sql
+--                                                            ^^ keyword.operator.assignment.as.sql
 --                                                               ^ meta.alias.column.sql
 --                                                                ^ punctuation.section.group.end.sql
 GO
@@ -8162,7 +8173,7 @@ CREATE SEQUENCE s AS INT START WITH 1 INCREMENT BY 1;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.struct.other.sql
---                ^^ keyword.context.block.sql
+--                ^^ keyword.operator.assignment.as.sql
 --                   ^^^ storage.type.sql
 --                       ^^^^^ storage.modifier.sql
 --                             ^^^^ keyword.other.tsql
@@ -8199,7 +8210,7 @@ SELECT TRIM(' x '), SUBSTRING(a, 1, 2), a AS [unknown], [array] FROM t WITH (NOL
 --                                   ^ punctuation.section.arguments.end.sql
 --                                    ^ punctuation.separator.sequence.sql
 --                                      ^ meta.column-name.sql
---                                        ^^ keyword.operator.assignment.alias.sql
+--                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
 --                                            ^^^^^^^ meta.alias.column.sql
 --                                                   ^ meta.alias.column.sql punctuation.definition.identifier.end.sql
@@ -8303,7 +8314,7 @@ SELECT * FROM OPENJSON(@json) WITH (id int '$.id') AS j;
 --                                          ^^^^ meta.string.sql string.quoted.single.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                               ^ punctuation.section.group.end.sql
---                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
 --                                                    ^ meta.alias.table.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
@@ -8324,7 +8335,7 @@ SELECT value FROM STRING_SPLIT('a,b', ',') AS s;
 --                                     ^ meta.string.sql string.quoted.single.sql
 --                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                       ^ punctuation.section.arguments.end.sql
---                                         ^^ keyword.operator.assignment.alias.sql
+--                                         ^^ keyword.operator.assignment.as.sql
 --                                            ^ meta.alias.table.sql
 --                                             ^ punctuation.terminator.statement.sql
 

@@ -386,7 +386,7 @@ contexts:
   create-library-common-args:
     - include: language-clauses
     - match: \b(?i:as)\b
-      scope: keyword.context.block.sql
+      scope: keyword.operator.assignment.as.sql
       set: maybe-dollar-quoted-string
     - include: comment-keywords
     - include: strings
@@ -1628,9 +1628,6 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:fulltext\s+key)\b
       scope: storage.modifier.sql
-    - match: \b(?i:generated\s+always\s+as)\b
-      scope: storage.modifier.sql
-      push: generated-always-as-expression
     - match: \b(?i:stored|virtual)\b
       scope: storage.modifier.sql
     - include: comment-keywords
@@ -1744,7 +1741,7 @@ contexts:
 
   maybe-library-alias:
     - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.alias.sql
+      scope: keyword.operator.assignment.as.sql
       set: expect-library-alias
     - include: expect-library-alias
 
@@ -1756,7 +1753,7 @@ contexts:
 
   javascript-routine-bodies:
     - match: \b(?i:as)\b
-      scope: keyword.context.block.sql
+      scope: keyword.operator.assignment.as.sql
       set: javascript-routine-body
 
   javascript-routine-body:
@@ -2078,8 +2075,7 @@ contexts:
   user-auth-args:
     - match: (?=,|\b{{user_auth_end}}\b)
       pop: 1
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.alias.sql
+    - include: assignment-as
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:password)

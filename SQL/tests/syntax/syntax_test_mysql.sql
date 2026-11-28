@@ -1546,7 +1546,9 @@ create table fancy_table (
 --                  ^ punctuation.definition.parens.begin.sql
 --                   ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                      ^ punctuation.definition.parens.end.sql
---                        ^^^^^^^^^^^^^^^^^^^ storage.modifier.sql
+--                        ^^^^^^^^^ storage.modifier.sql
+--                                  ^^^^^^ storage.modifier.sql
+--                                         ^^ keyword.operator.assignment.as.sql
 --                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                                            ^ punctuation.section.group.begin.sql
 --                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
@@ -2361,7 +2363,7 @@ CREATE USER IF NOT EXISTS
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
 --      ^^^^^^^^^^^^ meta.other-name.sql
---                   ^^ keyword.operator.assignment.alias.sql
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                   ^ punctuation.separator.sequence.sql
 
@@ -2377,7 +2379,7 @@ CREATE USER IF NOT EXISTS
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
 --      ^^^^^^^^^^^^ meta.other-name.sql
---                   ^^ keyword.operator.assignment.alias.sql
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
 --                      ^^^^^^^^ support.function.sql
 --                              ^^^^^^^^^^^^ meta.group.sql
@@ -2918,7 +2920,9 @@ ALTER ONLINE IGNORE TABLE IF EXISTS tbl_name WAIT 100
 --                              ^ punctuation.separator.sequence.sql
 --                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                ^ punctuation.definition.parens.end.sql
---                                  ^^^^^^^^^^^^^^^^^^^ storage.modifier.sql
+--                                  ^^^^^^^^^ storage.modifier.sql
+--                                            ^^^^^^ storage.modifier.sql
+--                                                   ^^ keyword.operator.assignment.as.sql
 --                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                                                      ^ punctuation.section.group.begin.sql
 --                                                       ^^^^^^^^ meta.column-name.sql
@@ -3891,7 +3895,7 @@ ALTER USER IF EXISTS
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
 --      ^^^^^^^^^^^^ meta.other-name.sql
---                   ^^ keyword.operator.assignment.alias.sql
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                   ^ punctuation.separator.sequence.sql
 
@@ -3907,7 +3911,7 @@ ALTER USER IF EXISTS
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
 --      ^^^^^^^^^^^^ meta.other-name.sql
---                   ^^ keyword.operator.assignment.alias.sql
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
 --                      ^^^^^^^^ support.function.sql
 --                              ^^^^^^^^^^^^ meta.group.sql
@@ -4932,7 +4936,7 @@ JOIN (table1 alias, table2 AS alias ON (col1=col2), table3 PARTITION(part1) USE 
 --           ^^^^^ meta.alias.table.sql
 --                ^ punctuation.separator.sequence.sql
 --                  ^^^^^^ meta.table-name.sql
---                         ^^ keyword.operator.assignment.alias.sql
+--                         ^^ keyword.operator.assignment.as.sql
 --                            ^^^^^ meta.alias.table.sql
 --                                  ^^ keyword.control.conditional.sql
 --                                     ^^^^^^^^^^^ meta.group.sql
@@ -5039,7 +5043,7 @@ INNER JOIN tbl_name AS alias
 -- ^^ keyword.other.dml.sql
 --    ^^^^ keyword.other.dml.sql
 --         ^^^^^^^^ meta.table-name.sql
---                  ^^ keyword.operator.assignment.alias.sql
+--                  ^^ keyword.operator.assignment.as.sql
 --                     ^^^^^ meta.alias.table.sql
 
 INNER JOIN tbl_name PARTITION () alias
@@ -5062,7 +5066,7 @@ INNER JOIN tbl_name PARTITION () AS alias
 --                            ^^ meta.group.partitions.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ punctuation.section.group.end.sql
---                               ^^ keyword.operator.assignment.alias.sql
+--                               ^^ keyword.operator.assignment.as.sql
 --                                  ^^^^^ meta.alias.table.sql
 
 INNER JOIN tbl_name FOR SYSTEM_TIME ALL alias
@@ -5080,7 +5084,8 @@ INNER JOIN tbl_name FOR SYSTEM_TIME AS OF 20341 alias
 --    ^^^^ keyword.other.dml.sql
 --         ^^^^^^^^ meta.table-name.sql
 --                  ^^^^^^^^^^^^^^^ keyword.other.dml.sql
---                                  ^^^^^ keyword.operator.logical.sql
+--                                  ^^ keyword.operator.assignment.as.sql
+--                                     ^^ keyword.operator.logical.sql
 --                                        ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^^^^^ meta.alias.table.sql
 
@@ -5211,7 +5216,7 @@ INNER JOIN tbl_name AS alias USING (col1, col2)
 -- ^^ keyword.other.dml.sql
 --    ^^^^ keyword.other.dml.sql
 --         ^^^^^^^^ meta.table-name.sql
---                  ^^ keyword.operator.assignment.alias.sql
+--                  ^^ keyword.operator.assignment.as.sql
 --                     ^^^^^ meta.alias.table.sql
 --                           ^^^^^ keyword.other.dml.sql
 --                                 ^^^^^^^^^^^^ meta.group.table-columns.sql
@@ -5496,7 +5501,7 @@ USING a
 ) as result
 -- <- meta.statement.select.sql punctuation.section.group.end.sql
 -- ^^^^^^^^ meta.statement.select.sql
--- ^ keyword.operator.assignment.alias.sql
+-- ^ keyword.operator.assignment.as.sql
 --   ^^^^^^ meta.alias.column.sql
 
 
@@ -5536,7 +5541,7 @@ SELECT  *,
 --      ^ meta.column-name.sql
 --       ^ meta.column-name.sql punctuation.accessor.dot.sql
 --        ^^ meta.column-name.sql
---           ^^ keyword.operator.assignment.alias.sql
+--           ^^ keyword.operator.assignment.as.sql
 --              ^^^^^^^^^^^ meta.alias.column
 FROM    foo
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -5612,7 +5617,7 @@ CREATE ALGORITHM=MERGE VIEW contactPersons(
 ) AS
 -- <- meta.statement.create.sql meta.group punctuation.section.group.end
 -- ^ meta.statement.create.sql
--- ^ keyword.context.block - meta.group
+-- ^ keyword.operator.assignment.as.sql
 SELECT
 -- <- meta.statement.create.sql meta.statement.select.sql
 -- ^^^ meta.statement.create.sql meta.statement.select.sql
@@ -7113,7 +7118,7 @@ SELECT * FROM (VALUES ROW(1,2,3),ROW(4,5,6),ROW(7,8,9)) AS t
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                   ^ punctuation.section.group.end.sql
 --                                                    ^ punctuation.section.group.end.sql
---                                                      ^^ keyword.operator.assignment.alias.sql
+--                                                      ^^ keyword.operator.assignment.as.sql
 --                                                         ^ meta.alias.table.sql
     INTO OUTFILE '/tmp/select-values.txt';
 -- <- meta.statement.select.sql
@@ -7263,7 +7268,7 @@ SELECT * FROM (VALUES ROW(2,4,8)) AS t INTO @x,@y,@z;
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.section.group.end.sql
 --                              ^ punctuation.section.group.end.sql
---                                ^^ keyword.operator.assignment.alias.sql
+--                                ^^ keyword.operator.assignment.as.sql
 --                                   ^ meta.alias.table.sql
 --                                     ^^^^ keyword.other.dml.sql
 --                                          ^^ variable.other.sql
@@ -7296,7 +7301,7 @@ SELECT * FROM (VALUES ROW(2,4,8)) AS t(a,b,c) INTO @x,@y,@z;
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.section.group.end.sql
 --                              ^ punctuation.section.group.end.sql
---                                ^^ keyword.operator.assignment.alias.sql
+--                                ^^ keyword.operator.assignment.as.sql
 --                                   ^ meta.alias.table.sql
 --                                    ^^^^^^^ meta.group.sql
 --                                    ^ punctuation.section.group.begin.sql
@@ -7366,7 +7371,7 @@ FROM
 --             ^ punctuation.section.arguments.begin.sql
 --              ^^^^^^ meta.column-name.sql
 --                    ^ punctuation.section.arguments.end.sql
---                      ^^ keyword.operator.assignment.alias.sql
+--                      ^^ keyword.operator.assignment.as.sql
 --                         ^^^^^^ meta.alias.column.sql
       FROM all_sales
 -- <- meta.statement.select.sql meta.group.sql meta.statement.select.sql
@@ -7389,7 +7394,7 @@ FROM
     AS max_sale,
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^ meta.statement.select.sql
---  ^^ keyword.operator.assignment.alias.sql
+--  ^^ keyword.operator.assignment.as.sql
 --     ^^^^^^^^ meta.alias.table.sql
 --             ^ punctuation.separator.sequence.sql
     -- find customer, reusing cached maximum size
@@ -7442,7 +7447,7 @@ FROM
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                      ^ - meta.statement
---  ^^ keyword.operator.assignment.alias.sql
+--  ^^ keyword.operator.assignment.as.sql
 --     ^^^^^^^^^^^^^^^^^ meta.alias.table.sql
 --                      ^ punctuation.terminator.statement.sql
 
@@ -8417,7 +8422,7 @@ CREATE TABLE t3 AS SELECT * FROM t;
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^ entity.name.struct.table.sql
---              ^^ keyword.context.block.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^ keyword.other.dml.sql
 --                        ^ constant.other.wildcard.asterisk.sql
 --                          ^^^^ keyword.other.dml.sql
@@ -8435,7 +8440,7 @@ CREATE OR REPLACE VIEW v AS SELECT a FROM t WITH LOCAL CHECK OPTION;
 --        ^^^^^^^ keyword.other.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^ entity.name.struct.other.sql
---                       ^^ keyword.context.block.sql
+--                       ^^ keyword.operator.assignment.as.sql
 --                          ^^^^^^ keyword.other.dml.sql
 --                                 ^ meta.column-name.sql
 --                                   ^^^^ keyword.other.dml.sql
@@ -8822,7 +8827,7 @@ CREATE LIBRARY IF NOT EXISTS jslib.lib1 LANGUAGE JAVASCRIPT COMMENT "lib" AS $$ 
 --                                                                  ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.begin.sql
 --                                                                   ^^^ meta.string.sql string.quoted.double.sql
 --                                                                      ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.end.sql
---                                                                        ^^ keyword.context.block.sql
+--                                                                        ^^ keyword.operator.assignment.as.sql
 --                                                                           ^^ punctuation.section.block.begin.mysql
 --                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.mysql source.js.embedded.sql
 --                                                                                                                ^^ punctuation.section.block.end.mysql
@@ -8839,7 +8844,7 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS $$AGFzbQEAAAAB$$;
 --                     ^^^^ entity.name.struct.other.sql
 --                          ^^^^^^^^ storage.modifier.sql
 --                                   ^^^^ constant.other.language.sql
---                                        ^^ keyword.context.block.sql
+--                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^^ meta.string.mysql string.quoted.dollar.mysql punctuation.definition.string.begin.mysql
 --                                             ^^^^^^^^^^^^ meta.string.mysql string.quoted.dollar.mysql
 --                                                         ^^ meta.string.mysql string.quoted.dollar.mysql punctuation.definition.string.end.mysql
@@ -8898,7 +8903,7 @@ USING (jslib.lib1 AS mylib, jslib.lib2 yourlib, lib3) AS $$ return mylib.f(n) $$
 --     ^^^^^ meta.other-name.sql
 --          ^ meta.other-name.sql punctuation.accessor.dot.sql
 --           ^^^^ meta.other-name.sql
---                ^^ keyword.operator.assignment.alias.sql
+--                ^^ keyword.operator.assignment.as.sql
 --                   ^^^^^ meta.alias.library.sql
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^^^^ meta.other-name.sql
@@ -8908,7 +8913,7 @@ USING (jslib.lib1 AS mylib, jslib.lib2 yourlib, lib3) AS $$ return mylib.f(n) $$
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^ meta.other-name.sql
 --                                                  ^ punctuation.section.group.end.sql
---                                                    ^^ keyword.context.block.sql
+--                                                    ^^ keyword.operator.assignment.as.sql
 --                                                       ^^ punctuation.section.block.begin.mysql
 --                                                          ^^^^^^^^^^^^^^^^^ meta.block.mysql source.js.embedded.sql
 --                                                                            ^^ punctuation.section.block.end.mysql
@@ -8928,7 +8933,7 @@ CREATE PROCEDURE bar(IN n INT) LANGUAGE JAVASCRIPT AS $js$ console.log(n) $js$;
 --                           ^ punctuation.section.group.end.sql
 --                             ^^^^^^^^ storage.modifier.sql
 --                                      ^^^^^^^^^^ constant.other.language.sql
---                                                 ^^ keyword.context.block.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
 --                                                    ^^^^ punctuation.section.block.begin.mysql
 --                                                         ^^^^^^^^^^^^^^ meta.block.mysql source.js.embedded.sql
 --                                                                        ^^^^ punctuation.section.block.end.mysql
@@ -9005,7 +9010,7 @@ CREATE OR REPLACE ALGORITHM = MERGE SQL SECURITY INVOKER JSON RELATIONAL DUALITY
 --                                                                                                  ^^ entity.name.struct.other.sql
 --                                                                                                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
 --                                                                                                     ^^ entity.name.struct.other.sql
---                                                                                                        ^^ keyword.context.block.sql
+--                                                                                                        ^^ keyword.operator.assignment.as.sql
 SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name WITH (NO CHECK),
 -- <- meta.statement.create.sql meta.statement.select.sql keyword.other.dml.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql - meta.clause.with
@@ -9089,7 +9094,7 @@ FROM customers AS c;
 --                 ^ - meta.statement
 -- ^ keyword.other.dml.sql
 --   ^^^^^^^^^ meta.table-name.sql
---             ^^ keyword.operator.assignment.alias.sql
+--             ^^ keyword.operator.assignment.as.sql
 --                ^ meta.alias.table.sql
 --                 ^ punctuation.terminator.statement.sql
 
@@ -9103,7 +9108,7 @@ ALTER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_id': id) FROM custome
 --         ^^^^^^^ keyword.other.ddl.sql
 --                 ^^^^ keyword.other.ddl.sql
 --                      ^^ meta.other-name.sql
---                         ^^ keyword.context.block.sql
+--                         ^^ keyword.operator.assignment.as.sql
 --                            ^^^^^^ keyword.other.dml.sql
 --                                   ^^^^^^^^^^^^^^^^^^^ support.function.sql
 --                                                      ^ punctuation.section.arguments.begin.sql
@@ -9159,7 +9164,7 @@ CREATE DEFINER = admin@localhost SQL SECURITY DEFINER VIEW v AS SELECT 1;
 --                                            ^^^^^^^ constant.language.user.sql
 --                                                    ^^^^ keyword.other.ddl.sql
 --                                                         ^ entity.name.struct.other.sql
---                                                           ^^ keyword.context.block.sql
+--                                                           ^^ keyword.operator.assignment.as.sql
 --                                                              ^^^^^^ keyword.other.dml.sql
 --                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                      ^ punctuation.terminator.statement.sql
@@ -9201,7 +9206,7 @@ ALTER ALGORITHM = TEMPTABLE DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v A
 --                                                              ^^^^^^^ constant.language.user.sql
 --                                                                      ^^^^ keyword.other.ddl.sql
 --                                                                           ^ meta.other-name.sql
---                                                                             ^^ keyword.context.block.sql
+--                                                                             ^^ keyword.operator.assignment.as.sql
 --                                                                                ^^^^^^ keyword.other.dml.sql
 --                                                                                       ^ meta.column-name.sql
 --                                                                                         ^^^^ keyword.other.dml.sql
@@ -9221,7 +9226,7 @@ ALTER SQL SECURITY DEFINER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_
 --                              ^^^^^^^ keyword.other.ddl.sql
 --                                      ^^^^ keyword.other.ddl.sql
 --                                           ^^ meta.other-name.sql
---                                              ^^ keyword.context.block.sql
+--                                              ^^ keyword.operator.assignment.as.sql
 --                                                 ^^^^^^ keyword.other.dml.sql
 --                                                        ^^^^^^^^^^^^^^^^^^^ support.function.sql
 --                                                                           ^ punctuation.section.arguments.begin.sql

@@ -331,7 +331,7 @@ SELECT  *,
 /* ^^^ keyword.other.dml.sql */
 /*      ^ constant.other.wildcard.asterisk.sql */
         f.id AS database_id
-/*           ^^ keyword.operator.assignment.alias.sql */
+/*           ^^ keyword.operator.assignment.as.sql */
 FROM    foo
 WHERE   f.a IS NULL
 /* ^^ keyword.other.dml.sql */

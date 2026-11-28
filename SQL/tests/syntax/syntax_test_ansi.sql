@@ -262,7 +262,7 @@ WITH RECURSIVE tree (id, parent) AS (
 --                     ^ punctuation.separator.sequence.sql
 --                       ^^^^^^ meta.column-name.sql
 --                             ^ punctuation.section.group.end.sql
---                               ^^ keyword.operator.assignment.cte.sql
+--                               ^^ keyword.operator.assignment.as.sql
 --                                  ^ punctuation.section.group.begin.sql
     SELECT id, parent FROM nodes
 -- <- meta.statement.with.sql meta.clause.with.sql
@@ -282,7 +282,7 @@ WITH RECURSIVE tree (id, parent) AS (
 --          ^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
 --                  ^ meta.statement.with.sql meta.clause.with.sql - meta.statement.select
 --^^^^^ meta.cte-table-name.sql
---      ^^ keyword.operator.assignment.cte.sql
+--      ^^ keyword.operator.assignment.as.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^^^^^^ keyword.other.dml.sql
 --                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -359,7 +359,7 @@ SELECT SUM(x) OVER (PARTITION BY a ORDER BY b DESC NULLS LAST
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                  ^^^^^^^^^^^^ keyword.other.sql
 --                              ^ punctuation.section.group.end.sql
---                                ^^ keyword.operator.assignment.alias.sql
+--                                ^^ keyword.operator.assignment.as.sql
 --                                   ^ meta.alias.column.sql
 --                                    ^ punctuation.separator.sequence.sql
        COUNT(*) OVER w
@@ -381,7 +381,7 @@ WINDOW w AS (ORDER BY a);
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.dml.sql
 --     ^ entity.name.window.sql
---       ^^ keyword.operator.assignment.sql
+--       ^^ keyword.operator.assignment.as.sql
 --          ^^^^^^^^^^^^ meta.group.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^^^ keyword.other.sql
@@ -473,7 +473,7 @@ SELECT CAST(a AS character varying(10)), a IS NOT DISTINCT FROM b;
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --         ^ punctuation.section.arguments.begin.sql
 --          ^ meta.column-name.sql
---            ^^ keyword.operator.assignment.sql
+--            ^^ keyword.operator.assignment.as.sql
 --               ^^^^^^^^^^^^^^^^^^^^^ storage.type.sql
 --                                ^^^^ meta.parens.sql
 --                                ^ punctuation.definition.parens.begin.sql
@@ -602,7 +602,7 @@ SELECT * FROM (SELECT a FROM t) AS x;
 --                      ^^^^ keyword.other.dml.sql
 --                           ^ meta.table-name.sql
 --                            ^ punctuation.section.group.end.sql
---                              ^^ keyword.operator.assignment.alias.sql
+--                              ^^ keyword.operator.assignment.as.sql
 --                                 ^ meta.alias.table.sql
 --                                  ^ punctuation.terminator.statement.sql
 
@@ -629,7 +629,7 @@ WITH c AS (SELECT 1) SELECT * FROM c;
 --                                  ^ - meta.statement - meta.clause.with
 --^^ keyword.other.dml.sql
 --   ^ meta.cte-table-name.sql
---     ^^ keyword.operator.assignment.cte.sql
+--     ^^ keyword.operator.assignment.as.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.dml.sql
 --                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -729,7 +729,7 @@ SELECT a, (SELECT max(b) FROM u WHERE u.id = t.id) AS m FROM t;
 --                                            ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                             ^^ meta.column-name.sql
 --                                               ^ punctuation.section.group.end.sql
---                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
 --                                                    ^ meta.alias.column.sql
 --                                                      ^^^^ keyword.other.dml.sql
 --                                                           ^ meta.table-name.sql
@@ -786,13 +786,13 @@ SELECT * FROM (SELECT * FROM (SELECT 1 AS a) AS x) AS y;
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^^^^^ keyword.other.dml.sql
 --                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                     ^^ keyword.operator.assignment.alias.sql
+--                                     ^^ keyword.operator.assignment.as.sql
 --                                        ^ meta.alias.column.sql
 --                                         ^ punctuation.section.group.end.sql
---                                           ^^ keyword.operator.assignment.alias.sql
+--                                           ^^ keyword.operator.assignment.as.sql
 --                                              ^ meta.alias.table.sql
 --                                               ^ punctuation.section.group.end.sql
---                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
 --                                                    ^ meta.alias.table.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
@@ -813,7 +813,7 @@ SELECT * FROM t JOIN (SELECT id FROM u) AS s ON s.id = t.id;
 --                              ^^^^ keyword.other.dml.sql
 --                                   ^ meta.table-name.sql
 --                                    ^ punctuation.section.group.end.sql
---                                      ^^ keyword.operator.assignment.alias.sql
+--                                      ^^ keyword.operator.assignment.as.sql
 --                                         ^ meta.alias.table.sql
 --                                           ^^ keyword.control.conditional.sql
 --                                              ^ meta.column-name.sql
@@ -933,7 +933,7 @@ SELECT * FROM (SELECT a FROM t ORDER BY a OFFSET 1 ROWS) AS x;
 --                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                 ^^^^ keyword.other.dml.sql
 --                                                     ^ punctuation.section.group.end.sql
---                                                       ^^ keyword.operator.assignment.alias.sql
+--                                                       ^^ keyword.operator.assignment.as.sql
 --                                                          ^ meta.alias.table.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
@@ -1008,7 +1008,7 @@ WITH c AS (SELECT * FROM (SELECT 1) AS x) SELECT * FROM c WHERE a IN (SELECT a F
 --                                                                                   ^ meta.statement.with.sql meta.statement.select.sql - meta.clause.with - meta.statement.select meta.statement.select
 --^^ keyword.other.dml.sql
 --   ^ meta.cte-table-name.sql
---     ^^ keyword.operator.assignment.cte.sql
+--     ^^ keyword.operator.assignment.as.sql
 --        ^^^^^^^^^^^^^^^ meta.group.sql - meta.group meta.group
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.dml.sql
@@ -1020,7 +1020,7 @@ WITH c AS (SELECT * FROM (SELECT 1) AS x) SELECT * FROM c WHERE a IN (SELECT a F
 --                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                ^ punctuation.section.group.end.sql
 --                                 ^^^^^^ meta.group.sql - meta.group meta.group
---                                  ^^ keyword.operator.assignment.alias.sql
+--                                  ^^ keyword.operator.assignment.as.sql
 --                                     ^ meta.alias.table.sql
 --                                      ^ punctuation.section.group.end.sql
 --                                        ^^^^^^ keyword.other.dml.sql
@@ -1178,7 +1178,7 @@ CREATE TABLE t2 AS (SELECT * FROM t) WITH NO DATA;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^ entity.name.struct.table.sql
---              ^^ keyword.context.block.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^^^^^^ keyword.other.dml.sql
 --                         ^ constant.other.wildcard.asterisk.sql
@@ -1204,7 +1204,7 @@ CREATE VIEW v (a, b) AS SELECT a, b FROM t WITH CASCADED CHECK OPTION;
 --              ^ punctuation.separator.sequence.sql
 --                ^ meta.column-name.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^ keyword.context.block.sql
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^^^ keyword.other.dml.sql
 --                             ^ meta.column-name.sql
 --                              ^ punctuation.separator.sequence.sql
@@ -1228,14 +1228,14 @@ CREATE VIEW w AS WITH c AS (SELECT 1 AS x) SELECT x FROM c;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.struct.other.sql
---            ^^ keyword.context.block.sql
+--            ^^ keyword.operator.assignment.as.sql
 --               ^^^^ keyword.other.dml.sql
 --                    ^ meta.cte-table-name.sql
---                      ^^ keyword.operator.assignment.cte.sql
+--                      ^^ keyword.operator.assignment.as.sql
 --                         ^ punctuation.section.group.begin.sql
 --                          ^^^^^^ keyword.other.dml.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                   ^^ keyword.operator.assignment.alias.sql
+--                                   ^^ keyword.operator.assignment.as.sql
 --                                      ^ meta.alias.column.sql
 --                                       ^ punctuation.section.group.end.sql
 --                                         ^^^^^^ keyword.other.dml.sql
@@ -1292,7 +1292,7 @@ CREATE DOMAIN d AS integer CHECK (VALUE > 0);
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^ entity.name.struct.other.sql
---              ^^ keyword.context.block.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^^ storage.type.sql
 --                         ^^^^^ keyword.other.sql
 --                               ^ punctuation.section.group.begin.sql
@@ -1383,7 +1383,7 @@ MERGE INTO t AS tgt USING s ON tgt.id = s.id WHEN MATCHED AND s.x > 0 THEN UPDAT
 --^^^ keyword.other.dml.sql
 --    ^^^^ keyword.other.dml.sql
 --         ^ meta.table-name.sql
---           ^^ keyword.operator.assignment.alias.sql
+--           ^^ keyword.operator.assignment.as.sql
 --              ^^^ meta.alias.table.sql
 --                  ^^^^^ keyword.other.dml.sql
 --                        ^ meta.table-name.sql
@@ -1684,7 +1684,7 @@ SELECT * FROM t, LATERAL (SELECT * FROM u WHERE u.id = t.id) AS l;
 --                                                      ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                       ^^ meta.column-name.sql
 --                                                         ^ punctuation.section.group.end.sql
---                                                           ^^ keyword.operator.assignment.alias.sql
+--                                                           ^^ keyword.operator.assignment.as.sql
 --                                                              ^ meta.alias.table.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
@@ -1727,7 +1727,7 @@ SELECT * FROM UNNEST(ARRAY[1, 2]) WITH ORDINALITY AS x (v, n);
 --                              ^ punctuation.section.arguments.end.sql
 --                                ^^^^ keyword.other.dml.sql
 --                                     ^^^^^^^^^^ storage.modifier.sql
---                                                ^^ keyword.operator.assignment.alias.sql
+--                                                ^^ keyword.operator.assignment.as.sql
 --                                                   ^ meta.alias.table.sql
 --                                                     ^ punctuation.section.group.begin.sql
 --                                                      ^ meta.column-name.sql
@@ -2071,7 +2071,7 @@ WITH RECURSIVE r (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r) SEARCH DEPTH FI
 --               ^ punctuation.section.group.begin.sql
 --                ^ meta.column-name.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^ keyword.operator.assignment.cte.sql
+--                   ^^ keyword.operator.assignment.as.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^^^^ keyword.other.dml.sql
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -2168,7 +2168,7 @@ CREATE TABLE h (a int, s TIMESTAMP GENERATED ALWAYS AS ROW START, e TIMESTAMP GE
 --                       ^^^^^^^^^ storage.type.sql
 --                                 ^^^^^^^^^ storage.modifier.sql
 --                                           ^^^^^^ storage.modifier.sql
---                                                  ^^ storage.modifier.sql
+--                                                  ^^ keyword.operator.assignment.as.sql
 --                                                     ^^^ storage.modifier.sql
 --                                                         ^^^^^ storage.modifier.sql
 --                                                              ^ punctuation.separator.sequence.sql
@@ -2176,7 +2176,7 @@ CREATE TABLE h (a int, s TIMESTAMP GENERATED ALWAYS AS ROW START, e TIMESTAMP GE
 --                                                                  ^^^^^^^^^ storage.type.sql
 --                                                                            ^^^^^^^^^ storage.modifier.sql
 --                                                                                      ^^^^^^ storage.modifier.sql
---                                                                                             ^^ storage.modifier.sql
+--                                                                                             ^^ keyword.operator.assignment.as.sql
 --                                                                                                ^^^ storage.modifier.sql
 --                                                                                                    ^^^ storage.modifier.sql
 --                                                                                                       ^ punctuation.separator.sequence.sql
@@ -2204,7 +2204,7 @@ SELECT * FROM h FOR SYSTEM_TIME AS OF TIMESTAMP '2024-01-01';
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.dml.sql
 --                  ^^^^^^^^^^^ keyword.other.dml.sql
---                              ^^ keyword.operator.logical.sql
+--                              ^^ keyword.operator.assignment.as.sql
 --                                 ^^ keyword.operator.logical.sql
 --                                    ^^^^^^^^^ storage.type.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2322,7 +2322,7 @@ SELECT ARRAY_AGG(x ORDER BY y DESC NULLS LAST), EXTRACT(TIMEZONE_HOUR FROM ts), 
 --                                                                              ^^^^ support.function.sql
 --                                                                                  ^ punctuation.section.arguments.begin.sql
 --                                                                                   ^ meta.column-name.sql
---                                                                                     ^^ keyword.operator.assignment.sql
+--                                                                                     ^^ keyword.operator.assignment.as.sql
 --                                                                                        ^^^^^^^^ storage.type.sql
 --                                                                                                 ^^^^ storage.modifier.sql
 --                                                                                                      ^^ storage.modifier.sql
@@ -2468,7 +2468,7 @@ BEGIN ATOMIC
 --                                                        ^^^^^^^^^^ meta.statement.create.sql - meta.statement.insert
 --  ^^^ keyword.control.loop.sql
 --      ^ variable.other.sql
---        ^^ keyword.operator.assignment.sql
+--        ^^ keyword.operator.assignment.as.sql
 --           ^^^^^^ keyword.other.dml.sql
 --                  ^ meta.column-name.sql
 --                    ^^^^ keyword.other.dml.sql
@@ -2621,7 +2621,7 @@ SELECT JSON_OBJECT(KEY 'a' VALUE 1, 'b' : 2 ABSENT ON NULL RETURNING VARCHAR(100
 --                                                                                                                                                                                                                                                                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                                                                                                                                                                                                                                           ^^^^^^^ keyword.other.json.sql
 --                                                                                                                                                                                                                                                                                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                                                                                                                                                                                                                                                     ^^ keyword.operator.assignment.alias.sql
+--                                                                                                                                                                                                                                                                                                                                     ^^ keyword.operator.assignment.as.sql
 --                                                                                                                                                                                                                                                                                                                                        ^ meta.alias.column.sql
 --                                                                                                                                                                                                                                                                                                                                         ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                                                                                                                                                                                                           ^^^^ keyword.other.dml.sql
@@ -2677,7 +2677,7 @@ SELECT * FROM JSON_TABLE(doc, '$.items[*]' COLUMNS (id FOR ORDINALITY, name VARC
 --                                                                                                                                                              ^ punctuation.section.group.end.sql
 --                                                                                                                                                               ^ punctuation.section.group.end.sql
 --                                                                                                                                                                ^ punctuation.section.arguments.end.sql
---                                                                                                                                                                  ^^ keyword.operator.assignment.alias.sql
+--                                                                                                                                                                  ^^ keyword.operator.assignment.as.sql
 --                                                                                                                                                                     ^^ meta.alias.table.sql
 --                                                                                                                                                                       ^ punctuation.terminator.statement.sql
 
@@ -2704,7 +2704,7 @@ SELECT * FROM ticker MATCH_RECOGNIZE (PARTITION BY symbol ORDER BY tstamp MEASUR
 --                                                                                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                                         ^^^^^^ meta.column-name.sql
 --                                                                                               ^ punctuation.section.arguments.end.sql
---                                                                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                                                                 ^^ keyword.operator.assignment.as.sql
 --                                                                                                    ^^^^^^^ meta.alias.column.sql
 --                                                                                                           ^ punctuation.separator.sequence.sql
 --                                                                                                             ^^^^ support.function.sql
@@ -2713,7 +2713,7 @@ SELECT * FROM ticker MATCH_RECOGNIZE (PARTITION BY symbol ORDER BY tstamp MEASUR
 --                                                                                                                   ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                                                                    ^^^^^^ meta.column-name.sql
 --                                                                                                                          ^ punctuation.section.arguments.end.sql
---                                                                                                                            ^^ keyword.operator.assignment.alias.sql
+--                                                                                                                            ^^ keyword.operator.assignment.as.sql
 --                                                                                                                               ^^^^^ meta.alias.column.sql
 --                                                                                                                                     ^^^ keyword.other.dml.sql
 --                                                                                                                                         ^^^ keyword.other.dml.sql
@@ -2743,7 +2743,7 @@ SELECT * FROM ticker MATCH_RECOGNIZE (PARTITION BY symbol ORDER BY tstamp MEASUR
 --                                                                                                                                                                                                                         ^ punctuation.section.group.end.sql
 --                                                                                                                                                                                                                           ^^^^^^ keyword.other.dml.sql
 --                                                                                                                                                                                                                                  ^ variable.other.pattern.sql
---                                                                                                                                                                                                                                    ^^ keyword.operator.assignment.sql
+--                                                                                                                                                                                                                                    ^^ keyword.operator.assignment.as.sql
 --                                                                                                                                                                                                                                       ^ meta.column-name.sql
 --                                                                                                                                                                                                                                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                                                                                                                                                                                         ^^^^^ meta.column-name.sql
@@ -2756,7 +2756,7 @@ SELECT * FROM ticker MATCH_RECOGNIZE (PARTITION BY symbol ORDER BY tstamp MEASUR
 --                                                                                                                                                                                                                                                             ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                                                                                                                              ^ punctuation.separator.sequence.sql
 --                                                                                                                                                                                                                                                                ^ variable.other.pattern.sql
---                                                                                                                                                                                                                                                                  ^^ keyword.operator.assignment.sql
+--                                                                                                                                                                                                                                                                  ^^ keyword.operator.assignment.as.sql
 --                                                                                                                                                                                                                                                                     ^ meta.column-name.sql
 --                                                                                                                                                                                                                                                                      ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                                                                                                                                                                                                                       ^^^^^ meta.column-name.sql
@@ -2768,7 +2768,7 @@ SELECT * FROM ticker MATCH_RECOGNIZE (PARTITION BY symbol ORDER BY tstamp MEASUR
 --                                                                                                                                                                                                                                                                                      ^^^^^ meta.column-name.sql
 --                                                                                                                                                                                                                                                                                           ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                                                                                                                                                            ^ punctuation.section.group.end.sql
---                                                                                                                                                                                                                                                                                              ^^ keyword.operator.assignment.alias.sql
+--                                                                                                                                                                                                                                                                                              ^^ keyword.operator.assignment.as.sql
 --                                                                                                                                                                                                                                                                                                 ^^ meta.alias.table.sql
 --                                                                                                                                                                                                                                                                                                   ^ punctuation.terminator.statement.sql
 
@@ -2782,7 +2782,7 @@ CREATE CAST (t1 AS t2) WITH FUNCTION f (t1) AS ASSIGNMENT;
 --     ^^^^ keyword.other.ddl.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^^ support.type.sql
---              ^^ keyword.operator.assignment.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^^ support.type.sql
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^ keyword.other.ddl.sql
@@ -2791,7 +2791,7 @@ CREATE CAST (t1 AS t2) WITH FUNCTION f (t1) AS ASSIGNMENT;
 --                                     ^ punctuation.section.group.begin.sql
 --                                      ^^ support.type.sql
 --                                        ^ punctuation.section.group.end.sql
---                                          ^^ storage.modifier.sql
+--                                          ^^ keyword.operator.assignment.as.sql
 --                                             ^^^^^^^^^^ storage.modifier.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
@@ -2916,7 +2916,7 @@ CREATE CAST (t1 AS t2) WITHOUT FUNCTION;
 --     ^^^^ keyword.other.ddl.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^^ support.type.sql
---              ^^ keyword.operator.assignment.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^^ support.type.sql
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^^^^ keyword.other.ddl.sql
@@ -2933,12 +2933,12 @@ CREATE CAST (t3 AS t4) WITH INOUT AS IMPLICIT;
 --     ^^^^ keyword.other.ddl.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^^ support.type.sql
---              ^^ keyword.operator.assignment.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^^ support.type.sql
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^ keyword.other.ddl.sql
 --                          ^^^^^ storage.modifier.sql
---                                ^^ storage.modifier.sql
+--                                ^^ keyword.operator.assignment.as.sql
 --                                   ^^^^^^^^ storage.modifier.sql
 --                                           ^ punctuation.terminator.statement.sql
 
@@ -2986,7 +2986,7 @@ SELECT * FROM t AS x TABLESAMPLE BERNOULLI (10) REPEATABLE (1) WHERE x.a = 1;
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
---              ^^ keyword.operator.assignment.alias.sql
+--              ^^ keyword.operator.assignment.as.sql
 --                 ^ meta.alias.table.sql
 --                   ^^^^^^^^^^^ keyword.other.dml.sql
 --                               ^^^^^^^^^ support.constant.sql
@@ -3020,7 +3020,7 @@ SELECT * FROM TABLE(arr) AS t (v);
 --                 ^ punctuation.section.arguments.begin.sql
 --                  ^^^ meta.column-name.sql
 --                     ^ punctuation.section.arguments.end.sql
---                       ^^ keyword.operator.assignment.alias.sql
+--                       ^^ keyword.operator.assignment.as.sql
 --                          ^ meta.alias.table.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ meta.column-name.sql
@@ -3041,14 +3041,14 @@ SELECT * FROM t, u AS v, UNNEST(a) AS w (x) WHERE t.a = u.a;
 --            ^ meta.table-name.sql
 --             ^ punctuation.separator.sequence.sql
 --               ^ meta.table-name.sql
---                 ^^ keyword.operator.assignment.alias.sql
+--                 ^^ keyword.operator.assignment.as.sql
 --                    ^ meta.alias.table.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^^^^^^ support.function.sql
 --                             ^ punctuation.section.arguments.begin.sql
 --                              ^ meta.column-name.sql
 --                               ^ punctuation.section.arguments.end.sql
---                                 ^^ keyword.operator.assignment.alias.sql
+--                                 ^^ keyword.operator.assignment.as.sql
 --                                    ^ meta.alias.table.sql
 --                                      ^ punctuation.section.group.begin.sql
 --                                       ^ meta.column-name.sql
@@ -3101,6 +3101,6 @@ SELECT * FROM a JOIN b ON a.x = b.x, c LEFT JOIN d ON c.y = d.y, (SELECT 1) AS e
 --                                                                ^^^^^^ keyword.other.dml.sql
 --                                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                        ^ punctuation.section.group.end.sql
---                                                                          ^^ keyword.operator.assignment.alias.sql
+--                                                                          ^^ keyword.operator.assignment.as.sql
 --                                                                             ^ meta.alias.table.sql
 --                                                                              ^ punctuation.terminator.statement.sql

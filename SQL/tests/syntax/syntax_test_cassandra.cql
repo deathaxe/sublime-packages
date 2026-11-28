@@ -373,7 +373,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 --                          ^^^ keyword.operator.logical
 --                              ^^^^^^ keyword.operator.logical
 --                                     ^^^^^^^^^^ entity.name.struct.other
---                                                ^^ keyword.context.block
+--                                                ^^ keyword.operator.assignment.as.sql
     SELECT *
 -- <- meta.statement.create.sql
 --^^ meta.statement.create.sql - meta.statement.select
@@ -1294,7 +1294,7 @@ CREATE MATERIALIZED VIEW mv AS SELECT * FROM t WHERE a IS NOT NULL AND b IS NOT 
 --     ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                  ^^^^ keyword.other.ddl.sql
 --                       ^^ entity.name.struct.other.sql
---                          ^^ keyword.context.block.sql
+--                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^ keyword.other.dml.sql
 --                                    ^ constant.other.wildcard.asterisk.sql
 --                                      ^^^^ keyword.other.dml.sql
