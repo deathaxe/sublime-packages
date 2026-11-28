@@ -3523,3 +3523,377 @@ WITH RECURSIVE r (id) AS (SELECT 1) CYCLE id SET is_cycle USING path SELECT * FR
 --                                                                            ^^^^ keyword.other.dml.sql
 --                                                                                 ^ meta.table-name.sql
 --                                                                                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- SQL/PGQ property graphs
+-- ----------------------------------------------------------------------------
+
+CREATE PROPERTY GRAPH g
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^ entity.name.struct.other.sql
+
+  VERTEX TABLES (person KEY (id) LABEL "P" PROPERTIES (name, age * 2 AS a2),
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--^^^^^^ keyword.other.ddl.sql
+--       ^^^^^^ keyword.other.ddl.sql
+--              ^ punctuation.section.group.begin.sql
+--               ^^^^^^ meta.table-name.sql
+--                      ^^^ storage.modifier.sql
+--                          ^ punctuation.section.group.begin.sql
+--                           ^^ meta.column-name.sql
+--                             ^ punctuation.section.group.end.sql
+--                               ^^^^^ keyword.other.ddl.sql
+--                                     ^^^ entity.name.label.sql
+--                                         ^^^^^^^^^^ keyword.other.ddl.sql
+--                                                    ^ punctuation.section.group.begin.sql
+--                                                     ^^^^ meta.column-name.sql
+--                                                         ^ punctuation.separator.sequence.sql
+--                                                           ^^^ meta.column-name.sql
+--                                                               ^ keyword.operator.arithmetic.sql
+--                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                   ^^ keyword.operator.assignment.as.sql
+--                                                                      ^^ meta.alias.column.sql
+--                                                                        ^ punctuation.section.group.end.sql
+--                                                                         ^ punctuation.separator.sequence.sql
+
+    account AS acct DEFAULT LABEL NO PROPERTIES)
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--  ^^^^^^^ meta.table-name.sql
+--          ^^ keyword.operator.assignment.as.sql
+--             ^^^^ meta.alias.table.sql
+--                  ^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^ keyword.other.ddl.sql
+--                                ^^ keyword.other.ddl.sql
+--                                   ^^^^^^^^^^ keyword.other.ddl.sql
+--                                             ^ punctuation.section.group.end.sql
+
+  EDGE TABLES (ownerof SOURCE KEY (pid) REFERENCES person (id)
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^^^^^^^ meta.table-name.sql
+--                     ^^^^^^ keyword.other.ddl.sql
+--                            ^^^ storage.modifier.sql
+--                                ^ punctuation.section.group.begin.sql
+--                                 ^^^ meta.column-name.sql
+--                                    ^ punctuation.section.group.end.sql
+--                                      ^^^^^^^^^^ storage.modifier.sql
+--                                                 ^^^^^^ meta.table-name.sql
+--                                                        ^ punctuation.section.group.begin.sql
+--                                                         ^^ meta.column-name.sql
+--                                                           ^ punctuation.section.group.end.sql
+
+    DESTINATION acct LABEL owns PROPERTIES ARE ALL COLUMNS EXCEPT (x));
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                    ^ - meta.statement
+--  ^^^^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ meta.table-name.sql
+--                   ^^^^^ keyword.other.ddl.sql
+--                         ^^^^ entity.name.label.sql
+--                              ^^^^^^^^^^ keyword.other.ddl.sql
+--                                         ^^^ storage.modifier.sql
+--                                             ^^^ storage.modifier.sql
+--                                                 ^^^^^^^ storage.modifier.sql
+--                                                         ^^^^^^ keyword.other.ddl.sql
+--                                                                ^ punctuation.section.group.begin.sql
+--                                                                 ^ meta.column-name.sql
+--                                                                  ^ punctuation.section.group.end.sql
+--                                                                   ^ punctuation.section.group.end.sql
+--                                                                    ^ punctuation.terminator.statement.sql
+
+ALTER PROPERTY GRAPH g ADD NODE TABLES (company);
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                              ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ keyword.other.ddl.sql
+--                   ^ meta.other-name.sql
+--                     ^^^ keyword.other.ddl.sql
+--                         ^^^^ keyword.other.ddl.sql
+--                              ^^^^^^ keyword.other.ddl.sql
+--                                     ^ punctuation.section.group.begin.sql
+--                                      ^^^^^^^ meta.table-name.sql
+--                                             ^ punctuation.section.group.end.sql
+--                                              ^ punctuation.terminator.statement.sql
+
+ALTER PROPERTY GRAPH g DROP RELATIONSHIP TABLES (ownerof) CASCADE;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                               ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ keyword.other.ddl.sql
+--                   ^ meta.other-name.sql
+--                     ^^^^ keyword.other.ddl.sql
+--                          ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                       ^^^^^^ keyword.other.ddl.sql
+--                                              ^ punctuation.section.group.begin.sql
+--                                               ^^^^^^^ meta.table-name.sql
+--                                                      ^ punctuation.section.group.end.sql
+--                                                        ^^^^^^^ keyword.other.ddl.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person ALTER LABEL p ADD PROPERTIES (email);
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                                                   ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ keyword.other.ddl.sql
+--                   ^ meta.other-name.sql
+--                     ^^^^^ keyword.other.ddl.sql
+--                           ^^^^^^ keyword.other.ddl.sql
+--                                  ^^^^^ keyword.other.ddl.sql
+--                                        ^^^^^^ meta.table-name.sql
+--                                               ^^^^^ keyword.other.ddl.sql
+--                                                     ^^^^^ keyword.other.ddl.sql
+--                                                           ^ entity.name.label.sql
+--                                                             ^^^ keyword.other.ddl.sql
+--                                                                 ^^^^^^^^^^ keyword.other.ddl.sql
+--                                                                            ^ punctuation.section.group.begin.sql
+--                                                                             ^^^^^ meta.column-name.sql
+--                                                                                  ^ punctuation.section.group.end.sql
+--                                                                                   ^ punctuation.terminator.statement.sql
+
+DROP PROPERTY GRAPH g RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                            ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^^^^ keyword.other.ddl.sql
+--                            ^ punctuation.terminator.statement.sql
+
+SELECT * FROM GRAPH_TABLE (g
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^^^^^^^^^^^ support.function.sql
+--                        ^ punctuation.section.arguments.begin.sql
+--                         ^ meta.other-name.sql
+
+  MATCH p = ANY SHORTEST (a IS person WHERE a.name = 'Alice') -[:ownerof]-> (:account)
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^ keyword.other.graph.sql
+--      ^ variable.other.graph.sql
+--        ^ keyword.operator.assignment.sql
+--          ^^^ storage.modifier.sql
+--              ^^^^^^^^ storage.modifier.sql
+--                       ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                        ^ meta.graph.vertex.sql variable.other.graph.sql
+--                          ^^ meta.graph.vertex.sql keyword.operator.comparison.sql
+--                             ^^^^^^ meta.graph.vertex.sql storage.type.label.sql
+--                                    ^^^^^ meta.graph.vertex.sql keyword.other.dml.sql
+--                                          ^ meta.graph.vertex.sql meta.column-name.sql
+--                                           ^ meta.graph.vertex.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                                            ^^^^ meta.graph.vertex.sql meta.column-name.sql
+--                                                 ^ meta.graph.vertex.sql keyword.operator.comparison.sql
+--                                                   ^ meta.graph.vertex.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                    ^^^^^ meta.graph.vertex.sql meta.string.sql string.quoted.single.sql
+--                                                         ^ meta.graph.vertex.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                          ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--                                                            ^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                                             ^ meta.graph.edge.sql punctuation.section.brackets.begin.sql
+--                                                              ^ meta.graph.edge.sql punctuation.separator.label.sql
+--                                                               ^^^^^^^ meta.graph.edge.sql storage.type.label.sql
+--                                                                      ^ meta.graph.edge.sql punctuation.section.brackets.end.sql
+--                                                                       ^^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                                                          ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                                                                           ^ meta.graph.vertex.sql punctuation.separator.label.sql
+--                                                                            ^^^^^^^ meta.graph.vertex.sql storage.type.label.sql
+--                                                                                   ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+
+    -[t IS transaction|transfer]- (x) <-[]- (o:person|!company&%)
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--  ^ meta.graph.edge.sql keyword.operator.edge.sql
+--   ^ meta.graph.edge.sql punctuation.section.brackets.begin.sql
+--    ^ meta.graph.edge.sql variable.other.graph.sql
+--      ^^ meta.graph.edge.sql keyword.operator.comparison.sql
+--         ^^^^^^^^^^^ meta.graph.edge.sql storage.type.label.sql
+--                    ^ meta.graph.edge.sql keyword.operator.logical.sql
+--                     ^^^^^^^^ meta.graph.edge.sql storage.type.label.sql
+--                             ^ meta.graph.edge.sql punctuation.section.brackets.end.sql
+--                              ^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                                 ^ meta.graph.vertex.sql variable.other.graph.sql
+--                                  ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--                                    ^^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                      ^ meta.graph.edge.sql punctuation.section.brackets.begin.sql
+--                                       ^ meta.graph.edge.sql punctuation.section.brackets.end.sql
+--                                        ^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                          ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                                           ^ meta.graph.vertex.sql variable.other.graph.sql
+--                                            ^ meta.graph.vertex.sql punctuation.separator.label.sql
+--                                             ^^^^^^ meta.graph.vertex.sql storage.type.label.sql
+--                                                   ^ meta.graph.vertex.sql keyword.operator.logical.sql
+--                                                    ^ meta.graph.vertex.sql keyword.operator.logical.sql
+--                                                     ^^^^^^^ meta.graph.vertex.sql storage.type.label.sql
+--                                                            ^ meta.graph.vertex.sql keyword.operator.logical.sql
+--                                                             ^ meta.graph.vertex.sql constant.other.wildcard.percent.sql
+--                                                              ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+
+  WHERE a.id <> o.id
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^ keyword.other.dml.sql
+--      ^ meta.column-name.sql
+--       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--        ^^ meta.column-name.sql
+--           ^^ keyword.operator.comparison.sql
+--              ^ meta.column-name.sql
+--               ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                ^^ meta.column-name.sql
+
+  COLUMNS (o.name AS owner_name, t.amount)) AS ft;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                               ^ - meta.statement
+--^^^^^^^ keyword.other.graph.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^ meta.column-name.sql
+--          ^ meta.column-name.sql punctuation.accessor.dot.sql
+--           ^^^^ meta.column-name.sql
+--                ^^ keyword.operator.assignment.as.sql
+--                   ^^^^^^^^^^ meta.alias.column.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^ meta.column-name.sql
+--                                ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                 ^^^^^^ meta.column-name.sql
+--                                       ^ punctuation.section.group.end.sql
+--                                        ^ punctuation.section.arguments.end.sql
+--                                          ^^ keyword.operator.assignment.as.sql
+--                                             ^^ meta.alias.table.sql
+--                                               ^ punctuation.terminator.statement.sql
+
+SELECT * FROM GRAPH_TABLE (g MATCH (a) (-[e]-> (x) WHERE x.h > 1){1,3} (b)
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^^^^^^^^^^^ support.function.sql
+--                        ^ punctuation.section.arguments.begin.sql
+--                         ^ meta.other-name.sql
+--                           ^^^^^ keyword.other.graph.sql
+--                                 ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                                  ^ meta.graph.vertex.sql variable.other.graph.sql
+--                                   ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--                                     ^ punctuation.section.group.begin.sql
+--                                      ^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                       ^ meta.graph.edge.sql punctuation.section.brackets.begin.sql
+--                                        ^ meta.graph.edge.sql variable.other.graph.sql
+--                                         ^ meta.graph.edge.sql punctuation.section.brackets.end.sql
+--                                          ^^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                             ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                                              ^ meta.graph.vertex.sql variable.other.graph.sql
+--                                               ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--                                                 ^^^^^ keyword.other.dml.sql
+--                                                       ^ meta.column-name.sql
+--                                                        ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                         ^ meta.column-name.sql
+--                                                           ^ keyword.operator.comparison.sql
+--                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                              ^ punctuation.section.group.end.sql
+--                                                               ^^^^^ keyword.operator.quantifier.sql
+--                                                                     ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                                                                      ^ meta.graph.vertex.sql variable.other.graph.sql
+--                                                                       ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+
+  , (a)->(c)<-(d)~(e)<->(f)-(g) <~[]~ (h) ~[]~> (i) ONE ROW PER VERTEX (v) COLUMNS (b.*))
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^ punctuation.separator.sequence.sql
+--  ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--   ^ meta.graph.vertex.sql variable.other.graph.sql
+--    ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--     ^^ keyword.operator.edge.sql
+--       ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--        ^ meta.graph.vertex.sql variable.other.graph.sql
+--         ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--          ^^ keyword.operator.edge.sql
+--            ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--             ^ meta.graph.vertex.sql variable.other.graph.sql
+--              ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--               ^ keyword.operator.edge.sql
+--                ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                 ^ meta.graph.vertex.sql variable.other.graph.sql
+--                  ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--                   ^^^ keyword.operator.edge.sql
+--                      ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                       ^ meta.graph.vertex.sql variable.other.graph.sql
+--                        ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--                         ^ keyword.operator.edge.sql
+--                          ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                           ^ meta.graph.vertex.sql variable.other.graph.sql
+--                            ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--                              ^^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                ^ meta.graph.edge.sql punctuation.section.brackets.begin.sql
+--                                 ^ meta.graph.edge.sql punctuation.section.brackets.end.sql
+--                                  ^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                    ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                                     ^ meta.graph.vertex.sql variable.other.graph.sql
+--                                      ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--                                        ^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                         ^ meta.graph.edge.sql punctuation.section.brackets.begin.sql
+--                                          ^ meta.graph.edge.sql punctuation.section.brackets.end.sql
+--                                           ^^ meta.graph.edge.sql keyword.operator.edge.sql
+--                                              ^ meta.graph.vertex.sql punctuation.section.group.begin.sql
+--                                               ^ meta.graph.vertex.sql variable.other.graph.sql
+--                                                ^ meta.graph.vertex.sql punctuation.section.group.end.sql
+--                                                  ^^^ keyword.other.graph.sql
+--                                                      ^^^ keyword.other.graph.sql
+--                                                          ^^^ keyword.other.graph.sql
+--                                                              ^^^^^^ keyword.other.graph.sql
+--                                                                     ^ punctuation.section.group.begin.sql
+--                                                                      ^ meta.column-name.sql
+--                                                                       ^ punctuation.section.group.end.sql
+--                                                                         ^^^^^^^ keyword.other.graph.sql
+--                                                                                 ^ punctuation.section.group.begin.sql
+--                                                                                  ^ meta.column-name.sql
+--                                                                                   ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                    ^ meta.column-name.sql constant.other.wildcard.asterisk.sql
+--                                                                                     ^ punctuation.section.group.end.sql
+--                                                                                      ^ punctuation.section.arguments.end.sql
+
+WHERE x IS SOURCE OF e AND y IS NOT LABELED person|company;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                        ^ - meta.statement
+--^^^ keyword.other.dml.sql
+--    ^ meta.column-name.sql
+--      ^^ keyword.operator.comparison.sql
+--         ^^^^^^ keyword.operator.comparison.sql
+--                ^^ keyword.operator.comparison.sql
+--                   ^ meta.column-name.sql
+--                     ^^^ keyword.operator.logical.sql
+--                         ^ meta.column-name.sql
+--                           ^^ keyword.operator.comparison.sql
+--                              ^^^ keyword.operator.logical.sql
+--                                  ^^^^^^^ keyword.operator.comparison.sql
+--                                          ^^^^^^ storage.type.label.sql
+--                                                ^ keyword.operator.logical.sql
+--                                                 ^^^^^^^ storage.type.label.sql
+--                                                        ^ punctuation.terminator.statement.sql
+
+SELECT 1 FROM t WHERE x IS DESTINATION OF e;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^ meta.column-name.sql
+--                      ^^ keyword.operator.comparison.sql
+--                         ^^^^^^^^^^^ keyword.operator.comparison.sql
+--                                     ^^ keyword.operator.comparison.sql
+--                                        ^ meta.column-name.sql
+--                                         ^ punctuation.terminator.statement.sql

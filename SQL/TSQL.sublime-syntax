@@ -777,11 +777,6 @@ contexts:
     - meta_content_scope: string.quoted.tsql
     - include: immediately-pop
 
-  pop-before-next-item:
-    # list items end before a comma or the closing parenthesis
-    - match: (?=[,)])
-      pop: 1
-
   maybe-with-table-options:
     - include: with-table-options
     - include: else-pop

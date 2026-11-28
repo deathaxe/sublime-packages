@@ -298,6 +298,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-definition
     - include: column-modifiers
     - include: grant
+    - include: graph-element-tables-clauses
     - include: create-common-args
 
   create-other-as-args:
@@ -752,6 +753,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-sequence-generator-statement
     - include: sequence-options
     - include: alter-common
+    - include: alter-graph-element-clauses
     - include: literals-and-variables
     - include: else-pop
 
@@ -870,6 +872,165 @@ contexts:
   alter-table-condition:
     - meta_include_prototype: false
     - include: maybe-condition
+
+###[ PROPERTY GRAPH DEFINITIONS ]##############################################
+
+  alter-graph-element-clauses:
+    # SQL/PGQ: <alter property graph statement> ::= ALTER PROPERTY GRAPH <name>
+    #   { ADD <vertex tables clause> | ADD <edge tables clause>
+    #   | DROP { VERTEX | NODE | EDGE | RELATIONSHIP } TABLES ( <alias> [ , ... ] ) <drop behavior>
+    #   | ALTER { VERTEX | NODE | EDGE | RELATIONSHIP } TABLE <alias> <alter element table definition> }
+    # <alter element table definition> ::= ADD LABEL <label name> [ <element table properties> ]
+    #   | DROP LABEL <label name> <drop behavior>
+    #   | ALTER LABEL <label name> { ADD PROPERTIES ( ... ) | DROP PROPERTIES ( ... ) <drop behavior> }
+    # (Oracle implements ALTER PROPERTY GRAPH … COMPILE only)
+    - match: \b(?i:(add|drop)\s+({{graph_element_kinds}}\s+tables))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      push:
+        - drop-behavior
+        - graph-element-table-list
+    - match: \b(?i:(alter)\s+({{graph_element_kinds}}\s+table))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      push: expect-table-name
+    - match: \b(?i:(add|drop|alter)\s+(label))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      push:
+        - drop-behavior
+        - graph-label-definition
+    - match: \b(?i:(add|drop)\s+(properties))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      push:
+        - drop-behavior
+        - graph-properties-args
+    - include: graph-element-labels-and-properties
+
+  graph-element-labels-and-properties:
+    # <element table label and properties> ::= { LABEL <label name> | DEFAULT LABEL }
+    #   [ <element table properties> ] ... | <element table properties>
+    - match: \b(?i:default\s+label)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:label)\b
+      scope: keyword.other.ddl.sql
+      push: graph-label-definition
+    # <element table properties> ::= PROPERTIES ( <derived property> [ , ... ] )
+    #   | PROPERTIES [ ARE ] ALL COLUMNS [ EXCEPT ( <column name list> ) ] | NO PROPERTIES
+    - match: \b(?i:no\s+properties)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:properties)\b
+      scope: keyword.other.ddl.sql
+      push: graph-properties-args
+
+  graph-label-definition:
+    - match: '"[^"]*"|{{simple_identifier}}'
+      scope: entity.name.label.sql
+      pop: 1
+    - include: else-pop
+
+  graph-properties-args:
+    - match: \b(?i:are)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:all\s+columns)\b
+      scope: storage.modifier.sql
+      set: graph-properties-except
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-graph-properties-list
+    - include: else-pop
+
+  graph-properties-except:
+    - match: \b(?i:except)\b
+      scope: keyword.other.ddl.sql
+      set: column-name-list
+    - include: else-pop
+
+  inside-graph-properties-list:
+    # <derived property> ::= <value expression> [ AS <property name> ]
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: comma-separators
+    - include: column-alias-expressions
+    - include: expressions-or-column-names
+
+  graph-element-table-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - inside-graph-element-table-list
+        - expect-graph-element-table
+    - include: else-pop
+
+  expect-graph-element-table:
+    # <vertex table definition> ::= <table name> [ AS <element table alias> ]
+    #   [ <element table key clause> ] [ <element table label and properties> ]
+    # <edge table definition> ::= <table name> [ AS <element table alias> ]
+    #   [ <element table key clause> ] <source vertex table> <destination vertex table>
+    #   [ <element table label and properties> ]
+    - include: comments
+    - include: pop-before-next-item
+    - match: (?=\S)
+      set:
+        - graph-element-table-args
+        - maybe-graph-element-table-alias
+        - expect-table-name
+
+  graph-element-table-args:
+    # <element table key clause> ::= KEY ( <column name list> )
+    - match: \b(?i:key)\b
+      scope: storage.modifier.sql
+      push: column-name-list
+    # <source vertex table> ::= SOURCE [ KEY ( <column name list> ) REFERENCES ]
+    #   <vertex table alias> [ ( <column name list> ) ]
+    # <destination vertex table> ::= DESTINATION ... (likewise)
+    - match: \b(?i:source|destination)\b
+      scope: keyword.other.ddl.sql
+      push: graph-vertex-table-reference
+    - include: graph-element-labels-and-properties
+    - include: else-pop
+
+  graph-vertex-table-reference:
+    - match: \b(?i:key)\b
+      scope: storage.modifier.sql
+      set:
+        - graph-vertex-table-references
+        - column-name-list
+    - match: (?=\S)
+      set:
+        - maybe-column-name-list
+        - expect-table-name
+
+  graph-vertex-table-references:
+    - include: column-reference-definitions
+    - include: else-pop
+
+  maybe-graph-element-table-alias:
+    - include: table-alias-expression
+    - include: else-pop
+
+  inside-graph-element-table-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-graph-element-table
+
+  graph-element-tables-clauses:
+    # SQL/PGQ (ISO/IEC 9075-16:2023, no public grammar; Oracle implements it):
+    # <property graph definition> ::= CREATE PROPERTY GRAPH <property graph name>
+    #   <vertex tables clause> [ <edge tables clause> ]
+    # <vertex tables clause> ::= { VERTEX | NODE } TABLES ( <vertex table definition> [ , ... ] )
+    # <edge tables clause> ::= { EDGE | RELATIONSHIP } TABLES ( <edge table definition> [ , ... ] )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/create-property-graph.html
+    - match: \b(?i:{{graph_element_kinds}}\s+tables)\b
+      scope: keyword.other.ddl.sql
+      push: graph-element-table-list
 
 ###[ DDL STATEMENT PROTOTYPES ]################################################
 
@@ -2716,6 +2877,7 @@ contexts:
     - match: \b(?i:lateral)\b
       scope: keyword.other.dml.sql
     - include: json-table-functions
+    - include: graph-table-functions
     - include: table-functions
     - include: table-subquery
     - include: table-name-or-function-call
@@ -2761,6 +2923,171 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: support.function.sql
     - include: immediately-pop
+
+###[ GRAPH PATTERN EXPRESSIONS ]###############################################
+
+  graph-table-functions:
+    # SQL/PGQ: <graph table> ::= GRAPH_TABLE ( <property graph reference>
+    #   MATCH <graph pattern> [ <graph table rows clause> ] <graph table columns clause> )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/graph_table-operator.html
+    - match: \b(?i:graph_table)(?=\s*\()
+      scope: support.function.sql
+      set:
+        - maybe-table-alias
+        - graph-table-arguments
+
+  graph-table-arguments:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-graph-table-arguments
+        - expect-other-name
+    - include: else-pop
+
+  inside-graph-table-arguments:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-arguments-end
+    - match: \b(?i:match)\b
+      scope: keyword.other.graph.sql
+      push: graph-pattern
+    # <graph table rows clause> ::= ONE ROW PER MATCH
+    #   | ONE ROW PER { VERTEX | STEP } ( <element variable> [ , ... ] ) [ IN <path variable> ]
+    - match: \b(?i:one\s+row\s+per\s+(?:match|vertex|step))\b
+      scope: keyword.other.graph.sql
+      push: maybe-column-name-list
+    # <graph table columns clause> ::= COLUMNS ( <derived column> [ , ... ] )
+    - match: \b(?i:columns)\b
+      scope: keyword.other.graph.sql
+      push: graph-table-columns
+
+  graph-pattern:
+    # <graph pattern> ::= <path pattern list> [ <keep clause> ] [ <graph pattern where clause> ]
+    # <keep clause> ::= KEEP <path pattern prefix>
+    - match: (?=\)|\b{{graph_pattern_end}}\b)
+      pop: 1
+    - match: \b(?i:keep)\b
+      scope: keyword.other.graph.sql
+    - include: graph-path-patterns
+    - include: comma-separators
+
+  graph-path-patterns:
+    # <path pattern> ::= [ <path variable> = ] [ <path pattern prefix> ] <path pattern expression>
+    - match: ({{simple_identifier}})\s*(=)
+      captures:
+        1: variable.other.graph.sql
+        2: keyword.operator.assignment.sql
+    # <path pattern prefix> ::= { WALK | TRAIL | SIMPLE | ACYCLIC } [ PATH | PATHS ]
+    #   | ALL [ <path mode> ] | ANY [ <number of paths> ] | ALL SHORTEST | ANY SHORTEST
+    #   | SHORTEST <number of paths> [ PATH | PATHS ] [ GROUP | GROUPS ]
+    - match: \b{{graph_path_prefixes}}\b
+      scope: storage.modifier.sql
+    - include: numbers
+    # <parenthesized path pattern expression> ::=
+    #   ( [ <subpath variable> = ] [ <path mode prefix> ] <path pattern expression> [ WHERE ... ] )
+    - match: \((?=\s*(?:[-<~(]|{{simple_identifier}}\s*=(?!=)|{{graph_path_prefixes}}\b))
+      scope: punctuation.section.group.begin.sql
+      push: inside-graph-path-group
+    # <node pattern> ::= ( <element pattern filler> )
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-graph-vertex
+    # <full edge pattern> ::= <-[ … ]- | ~[ … ]~ | -[ … ]-> | <~[ … ]~ | ~[ … ]~> | <-[ … ]-> | -[ … ]-
+    - match: (<?[-~])(\[)
+      captures:
+        1: keyword.operator.edge.sql
+        2: punctuation.section.brackets.begin.sql
+      push: inside-graph-edge
+    # <abbreviated edge pattern> ::= <- | ~ | -> | <~ | ~> | <-> | -
+    - match: <->|<-|->|<~|~>|-|~
+      scope: keyword.operator.edge.sql
+    # <graph pattern quantifier> ::= * | + | ? | { [ <lower bound> ] , [ <upper bound> ] } | { n }
+    - match: \{\s*\d*\s*(?:,\s*\d*\s*)?\}|[*+?]
+      scope: keyword.operator.quantifier.sql
+    - include: graph-pattern-where-clause
+
+  graph-pattern-where-clause:
+    # <graph pattern where clause>, <element pattern where clause>, <parenthesized path
+    #   pattern where clause> ::= WHERE <search condition>
+    - match: \b(?i:where)\b
+      scope: keyword.other.dml.sql
+      push: graph-pattern-where-args
+
+  graph-pattern-where-args:
+    - match: (?=\]|\b{{graph_pattern_end}}\b)
+      pop: 1
+    - include: conditional-expression
+
+  inside-graph-edge:
+    - meta_scope: meta.graph.edge.sql
+    - match: (\])([-~]>?)
+      captures:
+        1: punctuation.section.brackets.end.sql
+        2: keyword.operator.edge.sql
+      pop: 1
+    - include: graph-element-pattern-filler
+
+  graph-element-pattern-filler:
+    # <element pattern filler> ::= [ <element variable> ] [ <is label expression> ]
+    #   [ <element pattern where clause> ]
+    # <is label expression> ::= { IS | : } <label expression>
+    - match: \b(?i:is)\b
+      scope: keyword.operator.comparison.sql
+      push: graph-label-expression
+    - match: ':'
+      scope: punctuation.separator.label.sql
+      push: graph-label-expression
+    - include: graph-pattern-where-clause
+    - match: '{{simple_identifier}}'
+      scope: variable.other.graph.sql
+
+  graph-label-expression:
+    - match: (?=\b(?i:where)\b)
+      pop: 1
+    - include: graph-label-expression-items
+    - include: else-pop
+
+  graph-label-expression-items:
+    # <label expression> ::= <label term> | <label expression> "|" <label term>
+    # <label term> ::= <label factor> | <label term> & <label factor>
+    # <label factor> ::= <label primary> | ! <label primary>
+    # <label primary> ::= <label name> | % | ( <label expression> )
+    - match: '[|&!]'
+      scope: keyword.operator.logical.sql
+    - include: percent-wildcards
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-graph-label-group
+    - match: '"[^"]*"|{{simple_identifier}}'
+      scope: storage.type.label.sql
+
+  inside-graph-label-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: graph-label-expression-items
+
+  inside-graph-path-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: graph-path-patterns
+
+  inside-graph-vertex:
+    - meta_scope: meta.graph.vertex.sql
+    - include: group-end
+    - include: graph-element-pattern-filler
+
+  graph-table-columns:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-graph-table-columns
+    - include: else-pop
+
+  inside-graph-table-columns:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: comma-separators
+    - include: column-alias-expressions
+    - include: expressions-or-column-names
 
 ###[ TYPES ]###################################################################
 
@@ -3385,6 +3712,11 @@ contexts:
     - match: \b{{decimal_digits}}\b
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
 
+  percent-wildcards:
+    # LIKE patterns, SQL/PGQ label expressions
+    - match: '%'
+      scope: constant.other.wildcard.percent.sql
+
   strings:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
@@ -3482,8 +3814,7 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - include: single-quoted-string-end
     - include: string-prototype
-    - match: '%'
-      scope: constant.other.wildcard.percent.sql
+    - include: percent-wildcards
     - match: '_'
       scope: constant.other.wildcard.underscore.sql
 
@@ -3669,6 +4000,15 @@ contexts:
     - match: \b(?i:distinct\s+from)\b
       scope: keyword.operator.comparison.sql
       pop: 1
+    # SQL/PGQ: <source/destination predicate> ::= <node reference> IS [ NOT ]
+    #   { SOURCE | DESTINATION } OF <edge reference>
+    - match: \b(?i:(?:source|destination)\s+of)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    # SQL/PGQ: <labeled predicate> ::= <element reference> IS [ NOT ] LABELED <label expression>
+    - match: \b(?i:labeled)\b
+      scope: keyword.operator.comparison.sql
+      set: graph-label-expression
     # <JSON predicate> ::= <value> [ FORMAT JSON ] IS [ NOT ] JSON [ VALUE | ARRAY | OBJECT | SCALAR ]
     #   [ { WITH | WITHOUT } UNIQUE [ KEYS ] ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate
@@ -3783,6 +4123,11 @@ contexts:
     - match: (?=,)
       pop: 1
 
+  pop-before-next-item:
+    # list items end before a comma or the closing parenthesis
+    - match: (?=[,)])
+      pop: 1
+
   pop-before-terminator:
     - match: (?=;)
       pop: 1
@@ -3839,7 +4184,13 @@ variables:
   # ANSI/ISO SQL schema objects
   ddl_target_other: |-
     (?xi: assertion | character\s+set | collation | column | constraint | domain
-    | role | schema | sequence | transform | translation | trigger | type | view )
+    | property\s+graph | role | schema | sequence | transform | translation | trigger
+    | type | view )
+
+  # SQL/PGQ
+  graph_element_kinds: (?i:vertex|node|edge|relationship)
+  graph_path_prefixes: (?i:walk|trail|simple|acyclic|any|all|shortest|paths?|groups?)
+  graph_pattern_end: (?i:columns|one\s+row\s+per)
 
   ddl_target_inside_alter_table: |-
     (?xi: constraint )
