@@ -8649,11 +8649,53 @@ SELECT * FROM t WHERE MATCH (a, b) AGAINST ('x' IN BOOLEAN MODE);
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                           ^ meta.string.sql string.quoted.single.sql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                              ^^ keyword.operator.comparison.sql
---                                                 ^^^^^^^ storage.type.sql
---                                                         ^^^^ meta.column-name.sql
+--                                              ^^ keyword.other.mysql
+--                                                 ^^^^^^^^^^^^ storage.modifier.mysql
 --                                                             ^ punctuation.section.arguments.end.sql
 --                                                              ^ punctuation.terminator.statement.sql
+
+SELECT MATCH (a) AGAINST ('x' IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION), MATCH (a) AGAINST ('y' WITH QUERY EXPANSION) FROM t;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.clause.with
+--              ^ meta.statement.select.sql - meta.function-call
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.clause.with
+--                                                     ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.clause.with.sql
+--                                                                         ^ meta.statement.select.sql meta.function-call.sql - meta.clause.with
+--                                                                          ^^ meta.statement.select.sql - meta.function-call
+--                                                                            ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.clause.with
+--                                                                                     ^ meta.statement.select.sql - meta.function-call
+--                                                                                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.clause.with
+--                                                                                                   ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.clause.with.sql
+--                                                                                                                       ^ meta.statement.select.sql meta.function-call.sql - meta.clause.with
+--                                                                                                                        ^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                                                                                                               ^ - meta.statement
+--     ^^^^^ support.function.sql
+--           ^ punctuation.section.arguments.begin.sql
+--            ^ meta.column-name.sql
+--             ^ punctuation.section.arguments.end.sql
+--               ^^^^^^^ support.function.sql
+--                       ^ punctuation.section.arguments.begin.sql
+--                        ^^^ meta.string.sql string.quoted.single.sql
+--                            ^^ keyword.other.mysql
+--                               ^^^^^^^^^^^^^^^^^^^^^ storage.modifier.mysql
+--                                                     ^^^^ keyword.other.mysql
+--                                                          ^^^^^^^^^^^^^^^ storage.modifier.mysql
+--                                                                         ^ punctuation.section.arguments.end.sql
+--                                                                          ^ punctuation.separator.sequence.sql
+--                                                                            ^^^^^ support.function.sql
+--                                                                                  ^ punctuation.section.arguments.begin.sql
+--                                                                                   ^ meta.column-name.sql
+--                                                                                    ^ punctuation.section.arguments.end.sql
+--                                                                                      ^^^^^^^ support.function.sql
+--                                                                                              ^ punctuation.section.arguments.begin.sql
+--                                                                                               ^^^ meta.string.sql string.quoted.single.sql
+--                                                                                                   ^^^^ keyword.other.mysql
+--                                                                                                        ^^^^^^^^^^^^^^^ storage.modifier.mysql
+--                                                                                                                       ^ punctuation.section.arguments.end.sql
+--                                                                                                                         ^^^^ keyword.other.dml.sql
+--                                                                                                                              ^ meta.table-name.sql
+--                                                                                                                               ^ punctuation.terminator.statement.sql
 
 ALTER TABLE t ADD UNIQUE (a);
 -- <- meta.statement.alter.sql keyword.other.ddl.sql

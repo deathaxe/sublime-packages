@@ -85,6 +85,45 @@ contexts:
     - match: \b(?i:json_duality_object)(?=\s*\()
       scope: support.function.sql
       push: json-duality-object-arguments
+    # MATCH (col1,col2,...) AGAINST (expr [search_modifier])
+    # https://dev.mysql.com/doc/refman/26.10/en/fulltext-search.html
+    - match: \b(?i:against)(?=\s*\()
+      scope: support.function.sql
+      push: against-arguments
+
+  against-arguments:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-against-arguments
+    - include: else-pop
+
+  inside-against-arguments:
+    # search_modifier:
+    #   IN NATURAL LANGUAGE MODE [ WITH QUERY EXPANSION ] | IN BOOLEAN MODE | WITH QUERY EXPANSION
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-arguments-end
+    - match: \b(?i:in)\b
+      scope: keyword.other.mysql
+      push: against-in-args
+    - match: \b(?i:with)\b
+      scope: keyword.other.mysql
+      push:
+        - with-clause-meta
+        - against-with-clause-args
+    - include: expressions-or-column-names
+
+  against-in-args:
+    - match: \b{{fulltext_search_modes}}\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
+
+  against-with-clause-args:
+    - match: \b(?i:query\s+expansion)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
 
   json-duality-object-arguments:
     - meta_scope: meta.function-call.sql
@@ -2472,6 +2511,7 @@ contexts:
 ###############################################################################
 
 variables:
+  fulltext_search_modes: (?i:natural\s+language\s+mode|boolean\s+mode)
 
   string_escape: (?:\\.)
   # -- comment (requires whitespace after --)
