@@ -2621,29 +2621,26 @@ BEGIN
 --                                 ^^^^ storage.modifier.sql
 --                                      ^^^^ storage.modifier.sql
     )ON COMMIT DROP;
---             ^^^^ meta.statement.create.sql meta.statement.drop.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.create.sql
 -- <- meta.statement.create.sql meta.statement.create.sql
---^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.create.sql
 --                 ^ meta.statement.create.sql
 -- <- meta.block.psql
 --^^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^ meta.group.table-columns.sql
 --  ^ punctuation.section.group.end.sql
---   ^^ keyword.control.conditional.psql
---      ^^^^^^ variable.language.psql
---             ^^^^ meta.statement.drop.sql keyword.other.ddl.sql
 --                 ^ punctuation.terminator.statement.sql
+--   ^^ storage.modifier.psql
+--      ^^^^^^ storage.modifier.psql
+--             ^^^^ storage.modifier.psql
 
 
     CREATE TEMPORARY TABLE "#Order" ON COMMIT DROP AS
---                                            ^^^^^ meta.statement.create.sql meta.statement.drop.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.create.sql
 -- <- meta.statement.create.sql
 --^^ meta.statement.create.sql
---                                                 ^^ meta.statement.create.sql
 -- <- meta.block.psql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table.sql
 --         ^^^^^^^^^ keyword.other.ddl.sql
@@ -2651,10 +2648,10 @@ BEGIN
 --                         ^^^^^^^^ entity.name.struct.table.sql
 --                         ^ punctuation.definition.identifier.begin.sql
 --                                ^ punctuation.definition.identifier.end.sql
---                                  ^^ keyword.control.conditional.psql
---                                     ^^^^^^ variable.language.psql
---                                            ^^^^ keyword.other.ddl.sql
---                                                 ^^ keyword.operator.assignment.alias.sql
+--                                  ^^ storage.modifier.psql
+--                                     ^^^^^^ storage.modifier.psql
+--                                            ^^^^ storage.modifier.psql
+--                                                 ^^ keyword.context.block.sql
     SELECT convert_int( 0) AS "lSeqNum", "lBatchNum", "lRefNum", "sCliID", "sTSID", "sCustID", "sCliAcctNum", "sOrdEmpID", "dtCrdOrder", "cCrdOrdAmt", "bLnRqst", "dtShip", "sCliTrmCd", '   ' AS "sOffID", "sStsCd"
 -- <- meta.statement.create.sql
 --^^ meta.statement.create.sql
@@ -4788,3 +4785,22 @@ SELECT trim(both ' ' from a), a IS UNKNOWN, array_agg(x ORDER BY y) FROM t NATUR
 --                                                                                 ^^^^ keyword.other.dml.psql
 --                                                                                      ^ meta.table-name.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
+
+CREATE TEMPORARY TABLE t (a int) ON COMMIT PRESERVE ROWS;
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                      ^ - meta.statement
+-- <- keyword.other.ddl.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^^^ keyword.other.ddl.sql
+--                     ^ entity.name.struct.table.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^ meta.column-name.sql variable.other.member.declaration.sql
+--                          ^^^ storage.type.sql
+--                             ^ punctuation.section.group.end.sql
+--                               ^^ storage.modifier.psql
+--                                  ^^^^^^ storage.modifier.psql
+--                                         ^^^^^^^^ storage.modifier.psql
+--                                                  ^^^^ storage.modifier.psql
+--                                                      ^ punctuation.terminator.statement.sql

@@ -290,6 +290,7 @@ contexts:
 
   maybe-concurrently:
     # REFRESH MATERIALIZED VIEW [ CONCURRENTLY ] name [ WITH [ NO ] DATA ]
+    # CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] ...
     # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
     - match: \b(?i:concurrently)\b
       scope: keyword.other.ddl.psql
@@ -503,10 +504,13 @@ contexts:
     - include: expressions
 
   create-index-condition:
+    # CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] name ] ON ...
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - meta_prepend: true
-    - match: \b(?i:concurrently)\b
-      scope: keyword.other.ddl.psql
+    - match: (?=\b(?i:concurrently)\b)
+      set:
+        - maybe-condition
+        - maybe-concurrently
 
   create-other-args:
     # CREATE ROLE name [ [ WITH ] option [ ... ] ]
@@ -589,10 +593,9 @@ contexts:
     - match: \b(?i:tablespace|using)\b
       scope: keyword.other.ddl.psql
       push: expect-other-name
-    - match: \b(?i:on)\b
-      scope: keyword.control.conditional.psql
-    - match: \b(?i:commit)\b
-      scope: variable.language.psql
+    # ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP }
+    - match: \b(?i:on\s+commit\s+(?:preserve\s+rows|delete\s+rows|drop))\b
+      scope: storage.modifier.psql
 
   create-common-args:
     # CREATE TRIGGER name { BEFORE | AFTER | INSTEAD OF } { event [ OR ... ] } ON table_name

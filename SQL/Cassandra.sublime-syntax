@@ -164,8 +164,6 @@ contexts:
       captures:
         1: keyword.other.cql
         2: string.unquoted.cql
-    - match: \b(?i:primary\s+key)\b
-      scope: storage.modifier.cql
     - match: \b(?i:using\s+ttl)\b
       scope: keyword.other.cql
 

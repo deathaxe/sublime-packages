@@ -109,11 +109,6 @@
 --                                        ^^^^^^ constant.language.sql
 --                                              ^ - constant
 
-    system versioning
--- ^ - constant
---  ^^^^^^^^^^^^^^^^^ constant.language.sql
---                   ^ - constant
-
 -- ----------------------------------------------------------------------------
 -- Data Types
 -- https://mariadb.com/kb/en/data-types
@@ -1349,7 +1344,7 @@ create table IF NOT EXISTS `testing123` (
 --            ^^^^^^^^ storage.type.sql
 --                     ^^^^^^^ storage.modifier.sql
 --                             ^^^^ constant.language.null.sql
---                                  ^^^^^^^ keyword.other.sql
+--                                  ^^^^^^^ variable.parameter.sql
 --                                          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                          ^ punctuation.definition.string.begin.sql
 --                                                                  ^ punctuation.definition.string.end.sql
@@ -1847,7 +1842,7 @@ CREATE TABLE foo (col1, col2)
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^^^ variable.parameter.sql
 --                ^ keyword.operator.assignment.sql
---                  ^^^^^ keyword.other.position.sql
+--                  ^^^^^ constant.language.sql
 --                       ^ punctuation.separator.sequence.sql
     KEY_BLOCK_SIZE = 30,
 -- <- meta.statement.create.sql
@@ -1969,8 +1964,7 @@ CREATE TABLE foo (col1, col2)
     WITH SYSTEM VERSIONING
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^ constant.language.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^ storage.modifier.sql
 ;
 -- <- punctuation.terminator.statement.sql
 
@@ -2137,7 +2131,7 @@ CREATE
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 --          ^^^^^^^ variable.parameter.sql
---                  ^ keyword.operator.comparison.sql
+--                  ^ keyword.operator.assignment.sql
 --                    ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
             DATA DIRECTORY = 'data_dir'
 -- <- meta.statement.create.sql
@@ -8772,6 +8766,46 @@ SELECT a FROM t GROUP BY a WITH ROLLUP;
 --                         ^^^^ keyword.other.dml.sql
 --                              ^^^^^^ keyword.other.dml.sql
 --                                    ^ punctuation.terminator.statement.sql
+
+ALTER TABLE t MODIFY COLUMN a INT UNSIGNED NOT NULL COMMENT 'x' AFTER b, ADD SYSTEM VERSIONING;
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                                                            ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.table-name.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^^ keyword.other.ddl.sql
+--                          ^ meta.column-name.sql variable.other.member.declaration.sql
+--                            ^^^ storage.type.sql
+--                                ^^^^^^^^ storage.modifier.sql
+--                                         ^^^ keyword.operator.logical.sql
+--                                             ^^^^ constant.language.null.sql
+--                                                  ^^^^^^^ variable.parameter.sql
+--                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                           ^ meta.string.sql string.quoted.single.sql
+--                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                              ^^^^^ keyword.other.position.sql
+--                                                                    ^ meta.column-name.sql
+--                                                                     ^ punctuation.separator.sequence.sql
+--                                                                       ^^^ keyword.other.ddl.sql
+--                                                                           ^^^^^^ constant.language.sql
+--                                                                                  ^^^^^^^^^^ constant.language.sql
+--                                                                                            ^ punctuation.terminator.statement.sql
+
+ALTER TABLE t DROP SYSTEM VERSIONING;
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                  ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^ constant.language.sql
+--                        ^^^^^^^^^^ constant.language.sql
+--                                  ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- MySQL 26.10 features

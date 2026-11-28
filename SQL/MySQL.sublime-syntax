@@ -51,7 +51,7 @@ variables:
     (?xi: (?:storage\s+)?engine | (?:default\s+)?(?: char(?:acter\s+)?set | collate )
     | auto_increment | avg_row_length | checksum | connection | data\s+directory
     | delay_key_write | encrypted | encryption_key_id | ietf_quotes | index\s+directory
-    | insert_method | key_block_size | max_rows | min_rows | pack_keys | page_checksum
+    | key_block_size | max_rows | min_rows | pack_keys | page_checksum
     | page_compressed | page_compression_level | password | row_format | sequence
     | stats_auto_recalc | stats_persistent | stats_sample_pages | transactional )
   table_row_formats: |-
@@ -97,8 +97,7 @@ variables:
   builtin_constants: |-
     (?xi: all | maxvalue
     # index algorithm/lock values
-    | inplace | copy | nocopy | instant | exclusive | shared
-    | system\s+versioning )
+    | inplace | copy | nocopy | instant | exclusive | shared )
 
   builtin_user_functions: |-
     (?xi: (?: current | session | system )_(?: role | user ))
@@ -918,7 +917,8 @@ contexts:
   alter-table-change-column:
     - match: (?=\S)
       set:
-        - maybe-type-modifier
+        - maybe-column-position
+        - maybe-column-modifier
         - expect-type
         - expect-column-name-declaration
         - expect-column-name
@@ -969,7 +969,8 @@ contexts:
   alter-table-modify-column:
     - match: (?=\S)
       set:
-        - maybe-type-modifier
+        - maybe-column-position
+        - maybe-column-modifier
         - expect-type
         - expect-column-name-declaration
         - maybe-condition
@@ -1740,9 +1741,7 @@ contexts:
       push: generated-always-as-expression
     - match: \b(?i:stored|virtual)\b
       scope: storage.modifier.sql
-    - match: \b(?i:comment)\b
-      scope: keyword.other.sql
-      push: single-string
+    - include: comment-keywords
 
   generated-always-as-expression:
     # col_name data_type [GENERATED ALWAYS] AS (expr) [VIRTUAL | STORED]
@@ -2037,27 +2036,32 @@ contexts:
     - match: \b(?i:union)\b
       scope: variable.parameter.sql
       push: maybe-table-name-list
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
+    # INSERT_METHOD [=] { NO | FIRST | LAST }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    - match: \b(?i:insert_method)\b
+      scope: variable.parameter.sql
+      push: insert-method-value
     # common table options
     - match: \b{{table_parameters}}\b
       scope: variable.parameter.sql
     - match: \b{{table_row_formats}}\b
       scope: constant.language.sql
-    # common table option values
-    - match: \b(?i:after)\b
-      scope: keyword.other.position.sql
-      push: expect-column-name
-    - match: \b(?i:first|last)\b
-      scope: keyword.other.position.sql
-    - match: \b(?i:system\s+versioning)\b
+
+  insert-method-value:
+    - match: =
+      scope: keyword.operator.assignment.sql
+    - match: \b(?i:no|first|last)\b
       scope: constant.language.sql
+      pop: 1
+    - include: else-pop
 
   maybe-column-position:
+    # column_definition [FIRST | AFTER col_name]
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - match: \b(?i:after)\b
       scope: keyword.other.position.sql
       set: expect-column-name
-    - match: \b(?i:first|last)\b
+    - match: \b(?i:first)\b
       scope: keyword.other.position.sql
       pop: 1
     - include: else-pop
@@ -2494,8 +2498,17 @@ contexts:
     - include: variables
 
   comment-keywords:
+    # COMMENT [=] 'string' (column, index, table, routine, event and library options)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - match: \b(?i:comment)\b
       scope: variable.parameter.sql
+      push: comment-value
+
+  comment-value:
+    - match: =
+      scope: keyword.operator.assignment.sql
+    - match: (?=\S)
+      set: single-string
 
   constants:
     - meta_append: true
