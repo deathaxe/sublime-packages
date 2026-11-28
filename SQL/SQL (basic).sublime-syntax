@@ -1709,28 +1709,21 @@ contexts:
     - include: expect-column-names
 
   expressions:
-    - include: like-expressions
     - include: groups
     - include: comma-separators
     - include: operators
-    - include: column-alias-expressions
+    - include: aggregate-filter-expressions
     - include: case-expressions
     - include: collate-expressions
+    - include: collection-constructors
+    - include: column-alias-expressions
     - include: constraint-expressions
     - include: interval-literals
+    - include: lateral-expressions
+    - include: like-expressions
     - include: literals-and-variables
     - include: window-expressions
-    - include: aggregate-filter-expressions
-    # <within group specification> ::= WITHIN GROUP ( ORDER BY <sort specification list> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#within-group-specification
-    - match: \b(?i:within\s+group)\b
-      scope: keyword.other.sql
-    - include: collection-constructors
-    # FROM t, LATERAL ( <query expression> ) [ AS ] <correlation name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#lateral-derived-table
-    - match: \b(?i:lateral)\b(?=\s*\()
-      scope: keyword.other.dml.sql
-      push: table-name-or-subquery
+    - include: within-group-expressions
     - include: function-calls
     - include: illegal-stray-brackets
     - include: illegal-stray-parens
@@ -1795,6 +1788,19 @@ contexts:
     - match: \b(?i:constraint)\b
       scope: storage.modifier.sql
       push: expect-constraint-name
+
+  lateral-expressions:
+    # FROM t, LATERAL ( <query expression> ) [ AS ] <correlation name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#lateral-derived-table
+    - match: \b(?i:lateral)\b(?=\s*\()
+      scope: keyword.other.dml.sql
+      push: table-name-or-subquery
+
+  within-group-expressions:
+    # <within group specification> ::= WITHIN GROUP ( ORDER BY <sort specification list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#within-group-specification
+    - match: \b(?i:within\s+group)\b
+      scope: keyword.other.sql
 
   maybe-check:
     - match: \b(?i:check)\b
