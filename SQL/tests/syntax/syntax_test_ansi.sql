@@ -1,4 +1,4 @@
--- SYNTAX TEST "Packages/SQL/SQL (ANSI).sublime-syntax"
+-- SYNTAX TEST "Packages/SQL/AnsiSQL.sublime-syntax"
 
 -- comment
 -- <- comment.line.double-dash.sql punctuation.definition.comment.sql
