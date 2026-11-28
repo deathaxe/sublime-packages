@@ -1,6 +1,6 @@
 %YAML 1.2
 ---
-# https://cassandra.apache.org/doc/latest/cassandra/cql/
+# https://cassandra.apache.org/doc/latest/cassandra/developing/cql/
 name: Cassandra Query Language
 scope: source.sql.cql
 version: 2
@@ -15,20 +15,38 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   create-target:
-    # CREATE KEYSPACE | TABLE | TYPE | INDEX | MATERIALIZED VIEW | FUNCTION | AGGREGATE | ROLE | USER ...
+    # <create keyspace statement> ::= CREATE KEYSPACE [ IF NOT EXISTS ] <keyspace name>
+    #   WITH <options>
+    # <create table statement> ::= CREATE TABLE [ IF NOT EXISTS ] <table name>
+    #   ( <column definition> [ , <column definition> ... ]
+    #   [ , PRIMARY KEY ( <primary key> ) ] ) [ WITH <table options> ]
+    # <create index statement> ::= CREATE [ CUSTOM ] INDEX [ IF NOT EXISTS ] [ <index name> ]
+    #   ON <table name> ( <index identifier> )
+    #   [ USING <index type> [ WITH OPTIONS = <map literal> ] ]
+    # <create function statement> ::= CREATE [ OR REPLACE ] FUNCTION [ IF NOT EXISTS ]
+    #   <function name> ( <arguments declaration> ) { CALLED | RETURNS NULL } ON NULL INPUT
+    #   RETURNS <cql type> LANGUAGE <identifier> AS <string>
+    # <create aggregate statement> ::= CREATE [ OR REPLACE ] AGGREGATE [ IF NOT EXISTS ]
+    #   <function name> ( <arguments signature> ) SFUNC <function name> STYPE <cql type>
+    #   [ FINALFUNC <function name> ] [ INITCOND <term> ]
+    # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name>
+    #   [ WITH <role options> ]
+    # <create user statement> ::= CREATE USER [ IF NOT EXISTS ] <role name>
+    #   [ WITH [ HASHED ] PASSWORD <string> ] [ <user option> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-keyspace-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#creating-a-udt
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#create-materialized-view-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-function-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-aggregate-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-user-statement
     - meta_prepend: true
     - include: create-type
 
   create-common-args:
     - meta_prepend: true
     - include: with-option-items
+    # see <options>, <table options>, <role options>
     - match: \b(?i:with)\b
       scope: keyword.other.cql
       push:
@@ -36,7 +54,8 @@ contexts:
         - with-options
 
   create-query-options:
-    # CREATE MATERIALIZED VIEW ... AS SELECT ... PRIMARY KEY ( ... ) [ WITH ... ]
+    # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
+    #   <view name> AS <select statement> PRIMARY KEY ( <primary key> ) WITH <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#create-materialized-view-statement
     - meta_prepend: true
     - match: \b(?i:primary\s+key)\b
@@ -45,12 +64,19 @@ contexts:
     - include: create-common-args
 
   create-table-with-clause-args:
-    # CREATE TABLE ... WITH option = value [ AND ... ]
+    # <table options> ::= COMPACT STORAGE [ AND <table options> ]
+    #   | CLUSTERING ORDER BY ( <clustering order> ) [ AND <table options> ]
+    #   | <options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
     # the base else-pop ends the clause at the first token no option rule matches
     - meta_prepend: true
     - include: with-option-list
 
   create-type:
+    # <create type statement> ::= CREATE TYPE [ IF NOT EXISTS ] <udt name>
+    #   ( <field definition> [ , <field definition> ... ] )
+    # <field definition> ::= <identifier> <cql type>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#creating-a-udt
     - match: \b(?i:type)\b
       scope: keyword.other.ddl.cql
       push:
@@ -70,19 +96,42 @@ contexts:
 ###[ DML STATEMENTS ]##########################################################
 
   dml-statements:
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
+    # <insert statement> ::= INSERT INTO <table name> { <names values> | <json clause> }
+    #   [ IF NOT EXISTS ] [ USING <update parameter> [ AND <update parameter> ... ] ]
+    # <update statement> ::= UPDATE <table name>
+    #   [ USING <update parameter> [ AND <update parameter> ... ] ]
+    #   SET <assignment> [ , <assignment> ... ] WHERE <where clause>
+    #   [ IF { EXISTS | <condition> [ AND <condition> ... ] } ]
+    # <delete statement> ::= DELETE [ <simple selection> [ , <simple selection> ... ] ]
+    #   FROM <table name> [ USING <update parameter> [ AND <update parameter> ... ] ]
+    #   WHERE <where clause> [ IF { EXISTS | <condition> [ AND <condition> ... ] } ]
+    # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
+    #   [ USING <update parameter> [ AND <update parameter> ... ] ]
+    #   <modification statement> [ ; <modification statement> ... ] APPLY BATCH
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#insert-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#delete_statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
     - meta_prepend: true
+    # <select statement> ::= SELECT [ JSON | DISTINCT ] { <select clause> | * }
+    #   FROM <table name> [ WHERE <where clause> ] [ GROUP BY <group by clause> ]
+    #   [ ORDER BY <ordering clause> ] [ PER PARTITION LIMIT { <integer> | <bind marker> } ]
+    #   [ LIMIT { <integer> | <bind marker> } ] [ ALLOW FILTERING ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/json.html#select-json
     - match: \b(?i:(select)\s+(json))\b
       captures:
         1: keyword.other.dml.sql
         2: storage.modifier.cql
       push: select-statement
+    # see <select statement>: [ ALLOW FILTERING ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#allow-filtering
     - match: \b(?i:allow\s+filtering)\b
       scope: keyword.other.dml.cql
+    # <copy statement> ::= COPY <table name> [ ( <column name> [ , <column name> ... ] ) ]
+    #   { FROM | TO } <file name> [ WITH <copy option> = <value> [ AND ... ] ]
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
     - match: \b(?i:copy)\b
       scope: keyword.other.dml.cql
       push:
@@ -92,8 +141,7 @@ contexts:
         - expect-table-name
 
   dml-copy-from:
-    # COPY table_name [ ( column_list ) ] FROM 'file_name' [ WITH option = 'value' [ AND ... ] ]
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html
+    # see <copy statement>: FROM <file name>
     - match: \b(?i:from)\b
       scope: keyword.other.cql
       pop: 1
@@ -109,21 +157,22 @@ contexts:
     - include: sql
 
   other-statements:
-    # USE keyspace_name
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#use-statement
     - meta_prepend: true
+    # <use statement> ::= USE <keyspace name>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#use-statement
     - match: \b(?i:use)\b
       scope: keyword.context.sql
       push:
         - use-meta
         - expect-database-name
+    # <source command> ::= SOURCE <string>
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#source
     - match: \b(?i:source)\b
       scope: keyword.other.cql
       push: source-statement
 
   source-statement:
-    # SOURCE 'file' (cqlsh)
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html
+    # see <source command>
     - meta_scope: meta.statement.source.sql
     - include: statement-end
     - include: sql
@@ -138,20 +187,22 @@ contexts:
     - include: expressions
 
   with-option-items:
-    # WITH option = value [ AND option = value ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
+    # <options> ::= <option> [ AND <option> ... ]
+    # <option> ::= <identifier> = { <identifier> | <constant> | <map literal> }
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#common-definitions
     - match: \b({{simple_identifier}})\s*(=)(?!=)
       captures:
         1: string.unquoted.cql
         2: keyword.operator.assignment.sql
-    # WITH CLUSTERING ORDER BY ( column [ ASC | DESC ], ... )
+    # <table options> ::= ... | CLUSTERING ORDER BY ( <clustering order> ) [ AND <table options> ]
+    # <clustering order> ::= <column name> { ASC | DESC } [ , <column name> { ASC | DESC } ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-order
     - match: \b(?i:clustering)\b
       scope: storage.modifier.cql
     - include: order-by-keywords
 
   with-options:
-    # WITH option = value [ AND option = value ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
+    # see <options>, <table options>, <role options>
     - include: statement-end
     - include: create-common-args
 
@@ -161,8 +212,12 @@ contexts:
     - meta_append: true
     - include: arrays
     - include: dicts-or-sets
+    # see <select statement>: [ PER PARTITION LIMIT { <integer> | <bind marker> } ]
+    #   [ LIMIT { <integer> | <bind marker> } ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#limit-clause
     - match: \b(?i:limit)\b
       scope: keyword.other.dml.cql
+    # see <options>, <table options>, <role options>
     - match: \b((?i:with))\s+(\w+)?
       captures:
         1: keyword.other.cql
@@ -170,11 +225,14 @@ contexts:
       push:
         - with-clause-meta
         - with-options
+    # USING <update parameter> [ AND <update parameter> ... ]
+    # <update parameter> ::= { TIMESTAMP | TTL } { <integer> | <bind marker> }
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
     - match: \b(?i:using\s+ttl)\b
       scope: keyword.other.cql
 
   arrays:
-    # [ value, ... ]  list literal
+    # <list literal> ::= <left bracket> [ <term> [ , <term> ... ] ] <right bracket>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     - match: \[
       scope: punctuation.section.brackets.begin.cql
@@ -188,8 +246,12 @@ contexts:
     - include: expressions
 
   dicts-or-sets:
-    # { value, ... }  set literal | { key: value, ... }  map literal
+    # <map literal> ::= <left brace> [ <term> : <term> [ , <term> : <term> ... ] ] <right brace>
+    # <set literal> ::= <left brace> [ <term> [ , <term> ... ] ] <right brace>
+    # <udt literal> ::= <left brace> <identifier> : <term> [ , <identifier> : <term> ... ]
+    #   <right brace>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#udt-literals
     - match: \{
       scope: punctuation.section.braces.begin.cql
       push: inside-dict-or-set
@@ -209,6 +271,9 @@ contexts:
 
   built-in-scalar-function-calls:
     - meta_append: true
+    # <function call> ::= <identifier> ( [ <term> [ , <term> ... ] ] )
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
     - match: \b(?:token|uuid|now|toJson|TTL|WRITETIME|KEYS|ENTRIES|FULL)(?=\s*\()
       scope: support.function.scalar.cql
       push: function-call-arguments
@@ -217,17 +282,25 @@ contexts:
 
   inside-column-declaration-list:
     - meta_prepend: true
+    # <create table statement> ::= ... [ , PRIMARY KEY ( <primary key> ) ] ) ...
+    # <primary key> ::= <partition key> [ , <clustering columns> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#primary-key
     - match: \b(?i:(primary\s+key))\s*(\()
       captures:
         1: storage.modifier.cql
         2: meta.group.partition-key.cql punctuation.section.group.begin.cql
       push: inside-partition-key
+    # <column definition> ::= <column name> <cql type> [ STATIC ] [ <column mask> ]
+    #   [ PRIMARY KEY ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#column-definition
     - match: \b(?i:primary\s+key)\b
       scope: storage.modifier.cql
 
   inside-partition-key:
-    # PRIMARY KEY ( ( partition_key, ... ), clustering_column, ... )
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-statement
+    # <partition key> ::= <column name> | ( <column name> [ , <column name> ... ] )
+    # <clustering columns> ::= <column name> [ , <column name> ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#partition-key
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-columns
     - meta_content_scope: meta.group.partition-key.cql
     - match: \)
       scope: meta.group.partition-key.cql punctuation.section.group.end.cql
@@ -251,7 +324,13 @@ contexts:
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
   grant-with-clause-args:
-    # CREATE KEYSPACE | ROLE ... WITH option = value [ AND ... ]
+    # <role options> ::= <role option> [ AND <role option> ... ]
+    # <role option> ::= PASSWORD = <string> | HASHED PASSWORD = <string>
+    #   | LOGIN = <boolean> | SUPERUSER = <boolean> | OPTIONS = <map literal>
+    #   | ACCESS TO DATACENTERS <set literal> | ACCESS TO ALL DATACENTERS
+    #   | ACCESS FROM CIDRS <set literal> | ACCESS FROM ALL CIDRS
+    # see <options> (CREATE | ALTER KEYSPACE ... WITH <options>)
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
     - meta_prepend: true
     - include: with-option-list
 
@@ -259,15 +338,20 @@ contexts:
 
   built-in-type:
     - meta_prepend: true
-    # https://cassandra.apache.org/doc/latest/cassandra/cql/types.html#collections
+    # <collection type> ::= MAP <less than operator> <cql type> , <cql type> <greater than operator>
+    #   | SET <less than operator> <cql type> <greater than operator>
+    #   | LIST <less than operator> <cql type> <greater than operator>
+    # <tuple type> ::= TUPLE <less than operator> <cql type> [ , <cql type> ... ]
+    #   <greater than operator>
+    # FROZEN <less than operator> <cql type> <greater than operator>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#tuples
     - match: \b{{collection_types}}\b
       scope: storage.type.cql
       set: maybe-generic
 
   maybe-generic:
-    # list<type> | set<type> | map<type, type> | tuple<type, ...> | frozen<type>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#tuples
+    # see <collection type>, <tuple type>
     - match: <
       scope: punctuation.definition.generic.begin.cql
       set:
@@ -303,10 +387,14 @@ contexts:
 
   numbers:
     - meta_prepend: true
+    # <uuid> ::= <hex>{8} - <hex>{4} - <hex>{4} - <hex>{4} - <hex>{12}
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
     - match: \h{8}(?:-\h{4}){3}-\h{12}
       scope: constant.numeric.uuid.cql
 
   variables:
+    # <bind marker> ::= ? | : <identifier>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#terms
     - match: (:){{simple_identifier}}
       scope: variable.other.constant.cql
       captures:
@@ -316,6 +404,8 @@ contexts:
 
   logical-operators:
     - meta_append: true
+    # <operator> ::= = | < | > | <= | >= | != | IN | CONTAINS | CONTAINS KEY
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#where-clause
     - match: \b(?i:contains(?:\s+key)?)\b
       scope: keyword.operator.logical.cql
 
@@ -323,6 +413,9 @@ contexts:
 
 variables:
   # numeric literals: 0x blobs, no octal/binary integers, no underscores
+  # <integer> ::= [ - ] <digit>...
+  # <blob> ::= 0 { x | X } <hex>...
+  # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
   decimal_digits: \d+
   hex_digits: \h+
   octal_integer_prefix: (?!)
@@ -338,6 +431,10 @@ variables:
   ddl_target_other: |-
     (?xi: aggregate | keyspace | role | type | user | (?: materialized \s+ )? view )
 
+  # <native type> ::= ASCII | BIGINT | BLOB | BOOLEAN | COUNTER | DATE | DECIMAL | DOUBLE
+  #   | DURATION | FLOAT | INET | INT | SMALLINT | TEXT | TIME | TIMESTAMP
+  #   | TIMEUUID | TINYINT | UUID | VARCHAR | VARINT | VECTOR
+  # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#native-types
   simple_types: |-
     (?xi:
       ASCII | BIGINT | BLOB | BOOLEAN | COUNTER | DATE | DECIMAL | DOUBLE

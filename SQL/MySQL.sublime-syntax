@@ -23,7 +23,7 @@ contexts:
     - include: number-sign-comments
 
   number-sign-comments:
-    # # comment
+    # <number sign comment> ::= # [ <comment character> ... ] <newline>
     # https://dev.mysql.com/doc/refman/26.10/en/comments.html
     - match: '#'
       scope: punctuation.definition.comment.sql
@@ -47,6 +47,11 @@ contexts:
     - include: create-user
 
   create-database:
+    # <create database statement> ::= CREATE { DATABASE | SCHEMA } [ IF NOT EXISTS ]
+    #   <database name> [ <create database option> ... ]
+    # <create database option> ::= [ DEFAULT ] { CHARACTER SET [ = ] <character set name>
+    #   | COLLATE [ = ] <collation name> | ENCRYPTION [ = ] { 'Y' | 'N' } }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-database.html
     # https://mariadb.com/kb/en/create-database
     - match: \b(?i:database|schema)\b
       scope: keyword.other.ddl.sql
@@ -69,6 +74,11 @@ contexts:
     - include: maybe-condition
 
   create-event:
+    # <create event statement> ::= CREATE [ DEFINER = <account name> ] EVENT [ IF NOT EXISTS ]
+    #   <event name> ON SCHEDULE <schedule> [ ON COMPLETION [ NOT ] PRESERVE ]
+    #   [ ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE } ] [ COMMENT <string literal> ]
+    #   DO <event body>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
     # https://mariadb.com/kb/en/create-event
     - match: \b(?i:event)\b
       scope: keyword.other.ddl.sql
@@ -87,6 +97,11 @@ contexts:
     - include: maybe-condition
 
   create-index-args:
+    # <create index statement> ::= CREATE [ UNIQUE | FULLTEXT | SPATIAL ] INDEX <index name>
+    #   [ <index type> ] ON <table name> ( <key part> [ , ... ] ) [ <index option> ... ]
+    #   [ <index algorithm option> | <index lock option> ] ...
+    # <key part> ::= { <column name> [ ( <length> ) ] | ( <expression> ) } [ ASC | DESC ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     # https://mariadb.com/kb/en/create-index
     - meta_prepend: true
     - include: index-algorithm-args
@@ -99,8 +114,9 @@ contexts:
     - include: comment-keywords
 
   create-library:
-    # CREATE LIBRARY [IF NOT EXISTS] [database.]library LANGUAGE language
-    #   [COMMENT "comment_text"] AS code
+    # <create library statement> ::= CREATE LIBRARY [ IF NOT EXISTS ]
+    #   [ <database name> . ] <library name> LANGUAGE <language name>
+    #   [ COMMENT <string literal> ] AS <library code>
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
     - match: \b(?i:library)\b
       scope: keyword.other.ddl.sql
@@ -131,8 +147,11 @@ contexts:
     - include: else-pop
 
   create-masking-policy:
-    # CREATE MASKING POLICY [IF NOT EXISTS] policy_name (policy_argument)
-    #   CASE WHEN current_role_or_user_in THEN policy_argument ELSE masking_expr END
+    # <create masking policy statement> ::= CREATE MASKING POLICY [ IF NOT EXISTS ] <policy name>
+    #   ( <policy argument> ) CASE WHEN <current role or user in> THEN <policy argument>
+    #   ELSE <masking expression> END
+    # <current role or user in> ::= CURRENT_ROLE_IN ( <role name> [ , ... ] )
+    #   | CURRENT_USER_IN ( <account name> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/create-masking-policy.html
     - match: \b(?i:(masking)\s+(policy))\b
       captures:
@@ -158,11 +177,15 @@ contexts:
       push: expect-parameter-name
 
   create-other-args:
+    # <view column list> ::= ( <column name> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
     - meta_prepend: true
     - match: (?=\()
       push: column-declaration-list
 
   create-role:
+    # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-role.html
     # https://mariadb.com/kb/en/create-role
     - match: \b(?i:role)\b
       scope: keyword.other.ddl.sql
@@ -180,9 +203,15 @@ contexts:
     - include: maybe-condition
 
   create-table-args:
+    # <create table statement> ::= CREATE [ TEMPORARY ] TABLE [ IF NOT EXISTS ] <table name>
+    #   { [ ( <create definition> [ , ... ] ) ] [ <table options> ] [ <partition options> ]
+    #     [ [ IGNORE | REPLACE ] [ AS ] <query expression> ]
+    #   | LIKE <table name> | ( LIKE <table name> ) }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     # https://mariadb.com/kb/en/create-table
     - meta_prepend: true
-    # CREATE TABLE tbl_name [(create_definition,...)] [IGNORE | REPLACE] [AS] query_expression
+    # <create table select statement> ::= CREATE TABLE <table name>
+    #   [ ( <create definition> [ , ... ] ) ] [ IGNORE | REPLACE ] [ AS ] <query expression>
     # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
     - match: \b(?i:ignore|replace)\b(?=\s+(?:(?i:as)\s+)?(?i:select)\b)
       scope: keyword.other.ddl.sql
@@ -193,6 +222,13 @@ contexts:
     - include: table-options
 
   create-user:
+    # <create user statement> ::= CREATE USER [ IF NOT EXISTS ]
+    #   <account name> [ <authentication option> ]
+    #   [ , <account name> [ <authentication option> ] ] ...
+    #   [ DEFAULT ROLE <role name> [ , ... ] ] [ <tls requirement> ] [ <user resource clause> ]
+    #   [ <password option> | <account lock option> ] ...
+    #   [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     # https://mariadb.com/kb/en/create-user
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
@@ -220,8 +256,14 @@ contexts:
     - include: else-pop
 
   create-view-options:
-    # CREATE [OR REPLACE] [ALGORITHM = {UNDEFINED | MERGE | TEMPTABLE}] [DEFINER = user]
-    #   [SQL SECURITY { DEFINER | INVOKER }] [JSON [RELATIONAL] DUALITY] (?:json\s+(?:relational\s+)?duality\s+)?view ...
+    # <create view statement> ::= CREATE [ OR REPLACE ] [ ALGORITHM = <view algorithm> ]
+    #   [ <definer clause> ] [ <sql security clause> ] VIEW [ IF NOT EXISTS ] <view name>
+    #   [ <view column list> ] AS <query expression> [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
+    # <create json duality view statement> ::= CREATE [ OR REPLACE ]
+    #   [ ALGORITHM = { UNDEFINED | MERGE } ] [ <definer clause> ] [ <sql security clause> ]
+    #   JSON [ RELATIONAL ] DUALITY VIEW [ IF NOT EXISTS ] [ <schema name> . ] <view name>
+    #   AS <json duality select statement>
+    # <view algorithm> ::= UNDEFINED | MERGE | TEMPTABLE
     # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
     # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
     - match: \b(?i:algorithm)\b
@@ -229,7 +271,8 @@ contexts:
       set:
         - create-view-definer
         - algorithm-assignment
-    # CREATE [DEFINER = user] { PROCEDURE | FUNCTION | TRIGGER | EVENT | (?:json\s+(?:relational\s+)?duality\s+)?view } ...
+    # <definer clause> ::= DEFINER = <account name>
+    #   (precedes PROCEDURE | FUNCTION | TRIGGER | EVENT | [ JSON [ RELATIONAL ] DUALITY ] VIEW)
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
     # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
@@ -246,6 +289,13 @@ contexts:
       set: create-view-security
     - include: create-event
     - include: create-function
+    # <create trigger statement> ::= CREATE [ <definer clause> ] TRIGGER [ IF NOT EXISTS ]
+    #   <trigger name> <trigger time> <trigger event> ON <table name> FOR EACH ROW
+    #   [ <trigger order> ] <trigger body>
+    # <trigger time> ::= BEFORE | AFTER
+    # <trigger event> ::= INSERT | UPDATE | DELETE
+    # <trigger order> ::= { FOLLOWS | PRECEDES } <trigger name>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
     - match: \b(?i:trigger)\b
       scope: keyword.other.ddl.sql
       set:
@@ -255,6 +305,8 @@ contexts:
     - include: else-pop
 
   create-view-security:
+    # <sql security clause> ::= SQL SECURITY { DEFINER | INVOKER }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
     - match: \b(?i:(sql\s+security)\s+(definer|invoker))\b
       captures:
         1: storage.modifier.sql
@@ -288,6 +340,8 @@ contexts:
     - include: drop-user
 
   drop-database:
+    # <drop database statement> ::= DROP { DATABASE | SCHEMA } [ IF EXISTS ] <database name>
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-database.html
     # https://mariadb.com/kb/en/drop-database
     - match: \b(?i:database|schema)\b
       scope: keyword.other.ddl.sql
@@ -306,6 +360,8 @@ contexts:
     - include: maybe-condition
 
   drop-event:
+    # <drop event statement> ::= DROP EVENT [ IF EXISTS ] <event name>
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-event.html
     # https://mariadb.com/kb/en/drop-event
     - match: \b(?i:event)\b
       scope: keyword.other.ddl.sql
@@ -324,10 +380,17 @@ contexts:
     - include: maybe-condition
 
   drop-index-args:
+    # <drop index statement> ::= DROP INDEX <index name> ON <table name>
+    #   [ <index algorithm option> | <index lock option> | <wait option> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-index.html
     - meta_prepend: true
     - include: index-wait-args
 
   drop-user:
+    # <drop role statement> ::= DROP ROLE [ IF EXISTS ] <role name> [ , ... ]
+    # <drop user statement> ::= DROP USER [ IF EXISTS ] <account name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-role.html
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
     # https://mariadb.com/kb/en/drop-role
     # https://mariadb.com/kb/en/drop-user
     - match: \b(?i:role|user)\b
@@ -355,8 +418,12 @@ contexts:
     - include: alter-user
 
   alter-view-options:
-    # ALTER [ALGORITHM = {UNDEFINED | MERGE | TEMPTABLE}] [DEFINER = user]
-    #   [SQL SECURITY { DEFINER | INVOKER }] [JSON DUALITY] (?:json\s+(?:relational\s+)?duality\s+)?view ...
+    # <alter view statement> ::= ALTER [ ALGORITHM = <view algorithm> ] [ <definer clause> ]
+    #   [ <sql security clause> ] VIEW <view name> [ <view column list> ] AS <query expression>
+    #   [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
+    # <alter json duality view statement> ::= ALTER [ ALGORITHM = <view algorithm> ]
+    #   [ <definer clause> ] [ <sql security clause> ] JSON DUALITY VIEW <view name>
+    #   AS <json duality select statement> [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
     # https://dev.mysql.com/doc/refman/26.10/en/alter-view.html
     # https://dev.mysql.com/doc/refman/26.10/en/alter-json-duality-view.html
     - match: \b(?i:algorithm)\b
@@ -364,7 +431,7 @@ contexts:
       set:
         - alter-view-definer
         - algorithm-assignment
-    # ALTER [DEFINER = user] { EVENT | (?:json\s+(?:relational\s+)?duality\s+)?view } ...
+    # see <definer clause>, <alter event statement>, <alter view statement>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
     - match: \b(?i:definer)\b
       scope: variable.parameter.definer.sql
@@ -408,6 +475,12 @@ contexts:
 ###[ DDL ALTER DATABASE STATEMENTS ]###########################################
 
   alter-database:
+    # <alter database statement> ::= ALTER { DATABASE | SCHEMA } [ <database name> ]
+    #   { <alter database option> ... | UPGRADE DATA DIRECTORY NAME }
+    # <alter database option> ::= [ DEFAULT ] CHARACTER SET [ = ] <character set name>
+    #   | [ DEFAULT ] COLLATE [ = ] <collation name> | [ DEFAULT ] ENCRYPTION [ = ] { 'Y' | 'N' }
+    #   | READ ONLY [ = ] { DEFAULT | 0 | 1 }
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-database.html
     # https://mariadb.com/kb/en/alter-database
     - match: \b(?i:database|schema)\b
       scope: keyword.other.ddl.sql
@@ -432,6 +505,11 @@ contexts:
 ###[ DDL ALTER EVENT STATEMENTS ]##############################################
 
   alter-event:
+    # <alter event statement> ::= ALTER [ <definer clause> ] EVENT <event name>
+    #   [ ON SCHEDULE <schedule> ] [ ON COMPLETION [ NOT ] PRESERVE ] [ RENAME TO <event name> ]
+    #   [ ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE } ] [ COMMENT <string literal> ]
+    #   [ DO <event body> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
     # https://mariadb.com/kb/en/alter-event
     - match: \b(?i:event)\b
       scope: keyword.other.ddl.sql
@@ -453,21 +531,36 @@ contexts:
 
   alter-other-args:
     - meta_prepend: true
-    # ALTER [JSON DUALITY] VIEW view_name AS select_statement
+    # query of <alter view statement> and <alter json duality view statement>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-view.html
     # https://dev.mysql.com/doc/refman/26.10/en/alter-json-duality-view.html
     - include: as-query-expressions
-    # ALTER LIBRARY library_name COMMENT "comment_text"
+    # <alter library statement> ::= ALTER LIBRARY <library name> COMMENT <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-library.html
     - include: comment-keywords
 
   alter-table:
+    # <alter table statement> ::= ALTER [ ONLINE ] [ IGNORE ] TABLE <table name>
+    #   [ <alter option> [ , ... ] ] [ <partition options> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - meta_prepend: true
     - match: \b(?i:online|ignore)\b
       scope: keyword.other.ddl.sql
 
   alter-table-args:
-    # ALTER TABLE tbl_name [alter_option [, alter_option] ...] [partition_options]
+    # <alter option> ::= <table options>
+    #   | ADD [ COLUMN ] <column name> <column definition> [ <column position> ]
+    #   | ADD [ COLUMN ] ( <column name> <column definition> [ , ... ] )
+    #   | ADD { INDEX | KEY | FULLTEXT | SPATIAL | PRIMARY KEY | UNIQUE | FOREIGN KEY | CHECK } ...
+    #   | ADD PARTITION ( <partition definition> ) | DROP { CHECK | CONSTRAINT } <constraint name>
+    #   | CHANGE [ COLUMN ] <column name> <column name> <column definition> [ <column position> ]
+    #   | DROP [ COLUMN ] <column name> | DROP { INDEX | KEY } <index name> | DROP PRIMARY KEY
+    #   | DROP FOREIGN KEY <constraint name> | DROP PARTITION <partition name> [ , ... ]
+    #   | MODIFY [ COLUMN ] <column name> <column definition> [ <column position> ]
+    #   | RENAME COLUMN <column name> TO <column name>
+    #   | RENAME { INDEX | KEY } <index name> TO <index name> | RENAME [ TO | AS ] <table name>
+    #   | ALGORITHM [ = ] { DEFAULT | INSTANT | INPLACE | COPY }
+    #   | LOCK [ = ] { DEFAULT | NONE | SHARED | EXCLUSIVE } | ...
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - meta_prepend: true
     - match: \b(?i:add)\b
@@ -486,9 +579,11 @@ contexts:
       scope: keyword.other.ddl.sql
       push: alter-table-rename-target
     # drop args
+    # <drop behavior> ::= CASCADE | RESTRICT
     - match: \b(?i:cascade|restrict)\b
       scope: keyword.other.ddl.sql
     # partition commands
+    # <partition option> ::= ... | CHECK PARTITION { <partition name> [ , ... ] | ALL } | ...
     - match: \b(?i:check)\b
       scope: keyword.other.sql
     # table options
@@ -504,6 +599,7 @@ contexts:
     - include: operators
 
   alter-columns:
+    # see <alter option>
     - meta_prepend: true
     - match: \b(?i:(change)\s+(column))\b
       captures:
@@ -541,7 +637,8 @@ contexts:
         - alter-table-add-index-args
         - expect-index-name
         - maybe-condition
-    # ADD [CONSTRAINT [symbol]] UNIQUE [INDEX | KEY] [index_name] (key_part, ...)
+    # see <alter option>: ADD [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ]
+    #   [ <index name> ] [ <index type> ] ( <key part> [ , ... ] ) [ <index option> ... ]
     - match: \b(?i:unique)\b(?=\s*\()
       scope: keyword.other.ddl.sql
       set: alter-table-add-index-args
@@ -568,6 +665,8 @@ contexts:
         - maybe-condition
 
   alter-table-add-period:
+    # <period definition> ::= PERIOD FOR SYSTEM_TIME ( <column name> , <column name> )
+    # https://mariadb.com/kb/en/system-versioned-tables/
     - match: \b(?i:(period)\s+(for)\s+(system_time))\b
       captures:
         1: keyword.other.ddl.sql
@@ -678,6 +777,15 @@ contexts:
 ###[ DDL ALTER USER STATEMENTS ]###############################################
 
   alter-user:
+    # <alter user statement> ::= ALTER USER [ IF EXISTS ]
+    #     <account name> [ <authentication option> ]
+    #     [ , <account name> [ <authentication option> ] ] ...
+    #     [ <tls requirement> ] [ <user resource clause> ]
+    #     [ <password option> | <account lock option> ] ...
+    #     [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
+    #   | ALTER USER [ IF EXISTS ] <account name>
+    #     DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     # https://mariadb.com/kb/en/alter-user
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
@@ -700,7 +808,7 @@ contexts:
 
   dml-statements:
     - meta_append: true
-    # GROUP BY ... WITH ROLLUP
+    # <group by clause> ::= GROUP BY <grouping element> [ , ... ] [ WITH ROLLUP ]
     # https://dev.mysql.com/doc/refman/26.10/en/group-by-modifiers.html
     - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
@@ -708,6 +816,14 @@ contexts:
         - with-clause-meta
         - dml-with-clause-args
     - include: index-hint-lists
+    # <insert statement> ::= INSERT [ LOW_PRIORITY | DELAYED | HIGH_PRIORITY ] [ IGNORE ]
+    #   [ INTO ] <table name> [ PARTITION ( <partition name> [ , ... ] ) ]
+    #   [ ( <column name> [ , ... ] ) ]
+    #   { { VALUES | VALUE } ( <value list> ) [ , ... ] | VALUES <row constructor list>
+    #   | SET <assignment list> | <query expression> | TABLE <table name> }
+    #   [ AS <row alias> [ ( <column alias> [ , ... ] ) ] ]
+    #   [ ON DUPLICATE KEY UPDATE <assignment list> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/insert.html
     - match: \b(?i:insert(?:\s+ignore)?(?:\s+into)?)\b
       scope: keyword.other.dml.sql
       push:
@@ -719,6 +835,8 @@ contexts:
         - replace-statement
         - expect-table-name
     - include: into
+    # <on duplicate key update clause> ::= ON DUPLICATE KEY UPDATE <assignment list>
+    # https://dev.mysql.com/doc/refman/26.10/en/insert-on-duplicate.html
     - match: \b(?i:on\s+duplicate\s+key)\b
       scope: keyword.other.dml.sql
     - match: \b(?i:load\s+data)\b
@@ -734,6 +852,12 @@ contexts:
     - include: else-pop
 
   join-expressions:
+    # <joined table> ::=
+    #     <table reference> { [ INNER | CROSS ] JOIN | STRAIGHT_JOIN } <table factor>
+    #     [ <join specification> ]
+    #   | <table reference> { LEFT | RIGHT } [ OUTER ] JOIN <table reference> <join specification>
+    #   | <table reference> NATURAL [ INNER | { LEFT | RIGHT } [ OUTER ] ] JOIN <table factor>
+    # https://dev.mysql.com/doc/refman/26.10/en/join.html
     # https://mariadb.com/kb/en/join-syntax
     - meta_prepend: true
     - match: \b(?i:(?:(?:cross|inner|(?:natural\s+)?(?:left|right)(?:\s+outer)?)\s+|straight_)?join)(?:\s+lateral)?\b
@@ -748,13 +872,18 @@ contexts:
         - table-name-or-subquery
 
   join-condition:
+    # <join specification> ::= ON <search condition> | USING ( <column name> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/join.html
     - meta_prepend: true
     - match: \b(?i:using)\b
       scope: keyword.other.dml.sql
       set: maybe-column-name-list
 
   replace-statement:
-    # REPLACE [INTO] tbl_name ... {VALUES | VALUE} ... | SELECT ...
+    # <replace statement> ::= REPLACE [ LOW_PRIORITY | DELAYED ] [ INTO ] <table name>
+    #   [ PARTITION ( <partition name> [ , ... ] ) ] [ ( <column name> [ , ... ] ) ]
+    #   { { VALUES | VALUE } ( <value list> ) [ , ... ] | VALUES <row constructor list>
+    #   | SET <assignment list> | <query expression> | TABLE <table name> }
     # https://dev.mysql.com/doc/refman/26.10/en/replace.html
     - meta_scope: meta.statement.replace.sql
     - include: insert-statement-end
@@ -770,7 +899,11 @@ contexts:
 ###[ DML LOAD STATEMENTS ]#####################################################
 
   dml-load-data:
-    # LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name' [REPLACE | IGNORE] INTO TABLE tbl_name ...
+    # <load data statement> ::= LOAD DATA [ LOW_PRIORITY | CONCURRENT ] [ LOCAL ]
+    #   INFILE <file name> [ REPLACE | IGNORE ] INTO TABLE <table name>
+    #   [ PARTITION ( <partition name> [ , ... ] ) ] [ CHARACTER SET <character set name> ]
+    #   [ <export options> ] [ IGNORE <unsigned integer> { LINES | ROWS } ]
+    #   [ ( <column name or user variable> [ , ... ] ) ] [ SET <assignment list> ]
     # https://dev.mysql.com/doc/refman/26.10/en/load-data.html
     - match: \b{{load_data_modifiers}}\b
       scope: storage.modifier.mysql
@@ -792,6 +925,11 @@ contexts:
     - include: import-export-file-params
 
   import-export-file-params:
+    # <export options> ::=
+    #     [ { FIELDS | COLUMNS } [ TERMINATED BY <string literal> ]
+    #       [ [ OPTIONALLY ] ENCLOSED BY <string literal> ] [ ESCAPED BY <string literal> ] ]
+    #     [ LINES [ STARTING BY <string literal> ] [ TERMINATED BY <string literal> ] ]
+    # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
     - match: \b(?i:character\s+set)\b
       scope: storage.modifier.mysql
       push: charset
@@ -817,7 +955,9 @@ contexts:
 
   set-target:
     - meta_prepend: true
-    # SET NEW.col = expr (trigger bodies)
+    # <transition variable assignment> ::= SET NEW . <column name> = <expression>
+    #   (trigger bodies)
+    # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
     - match: \b((?i:new|old))\s*(\.)
       captures:
         1: variable.language.transition.sql
@@ -838,7 +978,12 @@ contexts:
     - include: assignment-operators
 
   set-other-assignment:
-    # SET variable = expr [, variable = expr] ...
+    # <set variable statement> ::= SET <variable> = <expression> [ , <variable> = <expression> ] ...
+    # <variable> ::= <user variable name> | <parameter name> | <local variable name>
+    #   | { GLOBAL | @@GLOBAL. } <system variable name>
+    #   | { PERSIST | @@PERSIST. } <system variable name>
+    #   | { PERSIST_ONLY | @@PERSIST_ONLY. } <system variable name>
+    #   | [ SESSION | @@SESSION. | @@ ] <system variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
     - match: (?=\b\w+\s*:?=)
       scope: punctuation.accessor.dot.mysql
@@ -851,7 +996,7 @@ contexts:
     - include: else-pop
 
   set-other-value:
-    # SET variable = { expr | DEFAULT }
+    # <set variable value> ::= <expression> | DEFAULT
     - include: default-constants
     - include: expressions
     - include: pop-on-top-level-reserved-word
@@ -862,6 +1007,10 @@ contexts:
     - include: immediately-pop
 
   set-password:
+    # <set password statement> ::= SET PASSWORD [ FOR <account name> ] <set password option>
+    #   [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
+    # <set password option> ::= = <string literal> | TO RANDOM
+    # https://dev.mysql.com/doc/refman/26.10/en/set-password.html
     # https://mariadb.com/kb/en/set-password
     - match: \b(?i:password)\b
       scope: keyword.other.dml.sql
@@ -870,6 +1019,13 @@ contexts:
         - maybe-for-user
 
   set-role:
+    # <set role statement> ::= SET ROLE { DEFAULT | NONE | ALL | ALL EXCEPT <role name> [ , ... ]
+    #   | <role name> [ , ... ] }
+    # <set default role statement> ::=
+    #     SET DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] } TO <account name> [ , ... ]
+    #   | SET DEFAULT ROLE { NONE | <role name> } [ FOR <account name> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/set-role.html
+    # https://dev.mysql.com/doc/refman/26.10/en/set-default-role.html
     # https://mariadb.com/kb/en/set-role
     # https://mariadb.com/kb/en/set-default-role
     - match: \b(?i:(?:(default)\s+)?(role))\b
@@ -887,9 +1043,12 @@ contexts:
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:
-    # DECLARE var_name [, var_name] ... type [DEFAULT value]
+    # <local variable declaration> ::= DECLARE <variable name> [ , ... ] <data type>
+    #   [ DEFAULT <value> ]
     # https://dev.mysql.com/doc/refman/26.10/en/declare-local-variable.html
     - meta_prepend: true
+    # <type declaration> ::= TYPE <type name> IS
+    #   { RECORD ( <column definition> [ , ... ] ) | TABLE OF <data type> [ INDEX BY <data type> ] }
     - match: (?i:type)\b
       scope: keyword.declaration.type.sql
       push:
@@ -934,6 +1093,7 @@ contexts:
     - match: (?i:handler)\b
       scope: storage.type.handler.sql
       set: handler-declaration-value
+    # <anchored data type> ::= [ ROW ] TYPE OF <column name>
     - match: (?i:(?:row\s+)?type\s+of)\b
       scope: keyword.other.sql
       set:
@@ -941,7 +1101,8 @@ contexts:
         - expect-column-name
 
   condition-declaration-value:
-    # DECLARE condition_name CONDITION FOR { mysql_error_code | SQLSTATE [VALUE] sqlstate_value }
+    # <condition declaration> ::= DECLARE <condition name> CONDITION
+    #   FOR { <mysql error code> | SQLSTATE [ VALUE ] <sqlstate value> }
     # https://dev.mysql.com/doc/refman/26.10/en/declare-condition.html
     - match: (?i:for)\b
       scope: keyword.other.sql
@@ -954,13 +1115,15 @@ contexts:
     - include: expressions
 
   sqlstate-keywords:
-    # condition_value: SQLSTATE [VALUE] sqlstate_value
+    # see <condition value>
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
     - match: (?i:sqlstate(?:\s+value)?)\b
       scope: storage.modifier.sql
 
   handler-declaration-value:
-    # DECLARE { CONTINUE | EXIT | UNDO } HANDLER FOR condition_value [, ...] statement
+    # <handler declaration> ::= DECLARE <handler action> HANDLER
+    #   FOR <condition value> [ , ... ] <statement>
+    # <handler action> ::= CONTINUE | EXIT | UNDO
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
     - match: (?i:for)\b
       scope: keyword.other.sql
@@ -968,7 +1131,8 @@ contexts:
     - include: else-pop
 
   inside-handler-declaration-value:
-    # DECLARE handler_action HANDLER FOR condition_value [, condition_value] ... statement
+    # <condition value> ::= <mysql error code> | SQLSTATE [ VALUE ] <sqlstate value>
+    #   | <condition name> | SQLWARNING | NOT FOUND | SQLEXCEPTION
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
     - match: (?=\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}}|{{handler_action_keywords}})\b)
       set: routine-body
@@ -985,6 +1149,13 @@ contexts:
 ###[ GRANT STATEMENTS ]########################################################
 
   grant-statements:
+    # <grant statement> ::=
+    #     GRANT <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ]
+    #     ON [ <object type> ] <privilege level> TO <account name> [ , ... ]
+    #     [ WITH GRANT OPTION ] [ AS <account name> [ WITH ROLE ... ] ]
+    #   | GRANT PROXY ON <account name> TO <account name> [ , ... ] [ WITH GRANT OPTION ]
+    #   | GRANT <role name> [ , ... ] TO <account name> [ , ... ] [ WITH ADMIN OPTION ]
+    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
     # https://mariadb.com/kb/en/grant
     - meta_prepend: true
     - match: \b(?i:grant)\b
@@ -996,7 +1167,8 @@ contexts:
         - grant-target
 
   grant-options:
-    # GRANT ... [WITH {GRANT OPTION | resource_option} ...]
+    # <grant with clause> ::= WITH <with option> ...
+    # <with option> ::= GRANT OPTION | ADMIN OPTION | <resource option>
     # https://mariadb.com/kb/en/grant
     - match: \b(?i:with)\b
       scope: keyword.other.ddl.sql
@@ -1044,6 +1216,9 @@ contexts:
 ###[ RENAME STATEMENTS ]#######################################################
 
   rename-statements:
+    # <rename user statement> ::= RENAME USER <account name> TO <account name>
+    #   [ , <account name> TO <account name> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/rename-user.html
     # https://mariadb.com/kb/en/rename-user
     - match: \b(?i:rename)\b
       scope: keyword.other.authorization.sql
@@ -1071,6 +1246,14 @@ contexts:
 ###[ REVOKE STATEMENTS ]#######################################################
 
   revoke-statements:
+    # <revoke statement> ::=
+    #     REVOKE [ IF EXISTS ] <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ]
+    #     ON [ <object type> ] <privilege level> FROM <account name> [ , ... ]
+    #     [ IGNORE UNKNOWN USER ]
+    #   | REVOKE [ IF EXISTS ] ALL [ PRIVILEGES ] , GRANT OPTION FROM <account name> [ , ... ]
+    #   | REVOKE [ IF EXISTS ] PROXY ON <account name> FROM <account name> [ , ... ]
+    #   | REVOKE [ IF EXISTS ] <role name> [ , ... ] FROM <account name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/revoke.html
     # https://mariadb.com/kb/en/revoke
     - meta_prepend: true
     - match: \b(?i:revoke)\b
@@ -1098,12 +1281,22 @@ contexts:
 ###[ SHOW STATEMENTS ]#########################################################
 
   show-statements:
+    # <show statement> ::= SHOW <show target> [ <like or where> ]
+    # <describe statement> ::= { EXPLAIN | DESCRIBE | DESC } <table name> [ <column name> | <wild> ]
+    # <like or where> ::= LIKE <string literal> | WHERE <expression>
     # https://dev.mysql.com/doc/refman/26.10/en/show.html
+    # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:show|describe)\b
       scope: keyword.other.dml.sql
       push:
         - show-meta
         - show-target
+    # <explain statement> ::=
+    #     { EXPLAIN | DESCRIBE | DESC } [ <explain type> ] [ INTO <variable> ]
+    #     { [ <schema spec> ] <explainable statement> | FOR CONNECTION <connection id> }
+    #   | { EXPLAIN | DESCRIBE | DESC } ANALYZE [ FORMAT = { TREE | JSON } ] [ INTO <variable> ]
+    #     [ <schema spec> ] <query expression>
+    # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:explain(?:\s+analyze)?)\b
       scope: keyword.other.dml.sql
       push:
@@ -1124,6 +1317,13 @@ contexts:
     - include: sql
 
   show-target:
+    # <show target> ::= [ FULL ] PROCESSLIST | ENGINE <engine name> { STATUS | MUTEX }
+    #   | OPEN TABLES [ { FROM | IN } <database name> ] | BINARY LOG STATUS | BINARY LOGS
+    #   | BINLOG EVENTS ... | RELAYLOG EVENTS ... | REPLICA STATUS [ <channel option> ] | REPLICAS
+    #   | LIBRARY STATUS | { FUNCTION | PROCEDURE } STATUS | [ GLOBAL | SESSION ] STATUS | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/show.html
+    # https://dev.mysql.com/doc/refman/26.10/en/show-binary-log-status.html
+    # https://dev.mysql.com/doc/refman/26.10/en/show-library-status.html
     - include: show-create
     - include: show-grants
     - include: show-columns
@@ -1135,10 +1335,6 @@ contexts:
       scope: constant.language.mysql
     - match: \b(?i:open\s+tables)\b
       scope: constant.language.mysql
-    # SHOW BINARY LOG STATUS | SHOW BINARY LOGS | SHOW REPLICA STATUS | SHOW REPLICAS
-    # SHOW LIBRARY STATUS | SHOW { FUNCTION | PROCEDURE } STATUS
-    # https://dev.mysql.com/doc/refman/26.10/en/show-binary-log-status.html
-    # https://dev.mysql.com/doc/refman/26.10/en/show-library-status.html
     - match: \b{{show_status_targets}}\b
       scope: constant.language.mysql
     - match: \b(?i:status)\b
@@ -1146,6 +1342,9 @@ contexts:
     - include: else-pop
 
   show-columns:
+    # <show columns statement> ::= SHOW [ EXTENDED ] [ FULL ] { COLUMNS | FIELDS }
+    #   { FROM | IN } <table name> [ { FROM | IN } <database name> ] [ <like or where> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/show-columns.html
     - match: \b(?i:full|extended)\b
       scope: keyword.other.mysql
     - match: \b(?i:columns|fields)\b
@@ -1155,6 +1354,9 @@ contexts:
       set: expect-table-name
 
   show-create:
+    # <show create statement> ::= SHOW CREATE { DATABASE | EVENT | FUNCTION | PROCEDURE | TABLE
+    #   | TRIGGER | USER | VIEW | MASKING POLICY | ... } <object name>
+    # https://dev.mysql.com/doc/refman/26.10/en/show.html
     - match: \b(?i:create)\b
       scope: keyword.other.ddl.sql
       set: show-create-target
@@ -1166,13 +1368,15 @@ contexts:
     - include: else-pop
 
   show-create-event:
+    # <show create event statement> ::= SHOW CREATE EVENT <event name>
+    # https://dev.mysql.com/doc/refman/26.10/en/show-create-event.html
     # https://mariadb.com/kb/en/show-create-event
     - match: \b(?i:event)\b
       scope: keyword.other.ddl.sql
       set: expect-event-name
 
   show-create-other:
-    # SHOW CREATE MASKING POLICY policy_name
+    # <show create masking policy statement> ::= SHOW CREATE MASKING POLICY <policy name>
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-masking-policy.html
     - match: \b(?i:(masking)\s+(policy))\b
       captures:
@@ -1184,49 +1388,72 @@ contexts:
       set: expect-other-name
 
   show-create-user:
+    # <show create user statement> ::= SHOW CREATE USER <account name>
+    # https://dev.mysql.com/doc/refman/26.10/en/show-create-user.html
     # https://mariadb.com/kb/en/show-create-user
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
       set: expect-user-name
 
   show-grants:
+    # <show grants statement> ::= SHOW GRANTS
+    #   [ FOR <account name> [ USING <role name> [ , ... ] ] ]
+    # https://dev.mysql.com/doc/refman/26.10/en/show-grants.html
     # https://mariadb.com/kb/en/show-grants
     - match: \b(?i:grants)\b
       scope: keyword.other.dml.sql
       set: maybe-for-user
 
   show-index:
+    # <show index statement> ::= SHOW [ EXTENDED ] { INDEX | INDEXES | KEYS }
+    #   { FROM | IN } <table name> [ { FROM | IN } <database name> ] [ WHERE <expression> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/show-index.html
     - match: \b(?i:index)\b
       scope: keyword.other.dml.mysql
       push: drop-index-args
 
   show-table:
+    # <show table status statement> ::= SHOW TABLE STATUS [ { FROM | IN } <database name> ]
+    #   [ <like or where> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/show-table-status.html
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.mysql
 
 ###[ REPLICATION STATEMENTS ]##################################################
 
   replication-statements:
-    # CHANGE REPLICATION SOURCE TO option [, option] ... [channel_option]
-    # CHANGE REPLICATION FILTER filter [, filter] ... [, channel_option]
+    # <change replication source statement> ::= CHANGE REPLICATION SOURCE TO
+    #   <replication source option> [ , ... ] [ <channel option> ]
+    # <change replication filter statement> ::= CHANGE REPLICATION FILTER
+    #   <replication filter> [ , ... ] [ <channel option> ]
+    # <channel option> ::= FOR CHANNEL <channel name>
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
     - match: \b(?i:change\s+replication\s+(?:source\s+to|filter))\b
       scope: keyword.other.mysql
       push: change-statement
-    # START REPLICA [thread_types] [until_option] [connection_options] [channel_option]
-    # STOP REPLICA [thread_types] [channel_option]
-    # START GROUP_REPLICATION [...] | STOP GROUP_REPLICATION
+    # <start replica statement> ::= START REPLICA [ <thread type> [ , ... ] ] [ <until option> ]
+    #   [ <connection options> ] [ <channel option> ]
+    # <stop replica statement> ::= STOP REPLICA [ <thread type> [ , ... ] ] [ <channel option> ]
+    # <thread type> ::= IO_THREAD | SQL_THREAD
+    # <start group replication statement> ::= START GROUP_REPLICATION
+    #   [ USER = <string literal> ] [ , PASSWORD = <string literal> ]
+    #   [ , DEFAULT_AUTH = <string literal> ]
+    # <stop group replication statement> ::= STOP GROUP_REPLICATION
     # https://dev.mysql.com/doc/refman/26.10/en/start-replica.html
     # https://dev.mysql.com/doc/refman/26.10/en/stop-replica.html
+    # https://dev.mysql.com/doc/refman/26.10/en/start-group-replication.html
+    # https://dev.mysql.com/doc/refman/26.10/en/stop-group-replication.html
     - match: \b(?i:start\s+(?:replica|group_replication))\b
       scope: keyword.other.mysql
       push: start-statement
     - match: \b(?i:stop\s+(?:replica|group_replication))\b
       scope: keyword.other.mysql
       push: stop-statement
-    # RESET BINARY LOGS AND GTIDS [TO binary_log_file_index_number]
-    # RESET REPLICA [ALL] [channel_option] | RESET PERSIST [[IF EXISTS] system_var_name]
+    # <reset binary logs and gtids statement> ::= RESET BINARY LOGS AND GTIDS
+    #   [ TO <binary log file index number> ]
+    # <reset replica statement> ::= RESET REPLICA [ ALL ] [ <channel option> ]
+    # <reset persist statement> ::= RESET PERSIST [ [ IF EXISTS ] <system variable name> ]
     # https://dev.mysql.com/doc/refman/26.10/en/reset-binary-logs-and-gtids.html
     # https://dev.mysql.com/doc/refman/26.10/en/reset-replica.html
     # https://dev.mysql.com/doc/refman/26.10/en/reset-persist.html
@@ -1238,7 +1465,8 @@ contexts:
     - match: \b(?i:reset\s+(?:binary\s+logs\s+and\s+gtids|replica))\b
       scope: keyword.other.mysql
       push: reset-statement
-    # PURGE BINARY LOGS { TO 'log_name' | BEFORE datetime_expr }
+    # <purge binary logs statement> ::= PURGE BINARY LOGS
+    #   { TO <string literal> | BEFORE <datetime expression> }
     # https://dev.mysql.com/doc/refman/26.10/en/purge-binary-logs.html
     - match: \b(?i:purge\s+binary\s+logs)\b
       scope: keyword.other.mysql
@@ -1257,7 +1485,10 @@ contexts:
     - include: expressions
 
   replication-option-assignments:
-    # option = value | filter = (value_list)
+    # <replication source option> ::= <option name> = <value>
+    # <replication filter> ::= <filter name> = ( [ <value> [ , ... ] ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
+    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
     - match: \b({{simple_identifier}})\s*(=)
       captures:
         1: variable.parameter.replication.mysql
@@ -1282,14 +1513,17 @@ contexts:
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
   administration-statements:
-    # CLONE LOCAL DATA DIRECTORY [=] 'clone_dir'
-    # CLONE INSTANCE FROM 'user'@'host':port IDENTIFIED BY 'password' [DATA DIRECTORY [=] 'clone_dir'] [REQUIRE [NO] SSL]
+    # <clone statement> ::= CLONE <clone action>
+    # <clone action> ::= LOCAL DATA DIRECTORY [ = ] <string literal>
+    #   | INSTANCE FROM <account name> : <port number> IDENTIFIED BY <string literal>
+    #     [ DATA DIRECTORY [ = ] <string literal> ] [ REQUIRE [ NO ] SSL ]
     # https://dev.mysql.com/doc/refman/26.10/en/clone.html
     - match: \b(?i:clone\s+(?:local|instance))\b
       scope: keyword.other.mysql
       push: clone-statement
-    # INSTALL COMPONENT component_name [, component_name ] ... [SET variable = expr [, ...]]
-    # UNINSTALL COMPONENT component_name [, component_name ] ...
+    # <install component statement> ::= INSTALL COMPONENT <component name> [ , ... ]
+    #   [ SET <variable> = <expression> [ , ... ] ]
+    # <uninstall component statement> ::= UNINSTALL COMPONENT <component name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/install-component.html
     # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
     - match: \b(?i:install\s+component)\b
@@ -1298,8 +1532,8 @@ contexts:
     - match: \b(?i:uninstall\s+component)\b
       scope: keyword.other.mysql
       push: uninstall-statement
-    # INSTALL PLUGIN plugin_name SONAME 'shared_library_name'
-    # UNINSTALL PLUGIN plugin_name
+    # <install plugin statement> ::= INSTALL PLUGIN <plugin name> SONAME <string literal>
+    # <uninstall plugin statement> ::= UNINSTALL PLUGIN <plugin name>
     # https://dev.mysql.com/doc/refman/26.10/en/install-plugin.html
     # https://dev.mysql.com/doc/refman/26.10/en/uninstall-plugin.html
     - match: \b(?i:install\s+plugin)\b
@@ -1312,12 +1546,13 @@ contexts:
       push:
         - uninstall-statement
         - expect-other-name
-    # IMPORT TABLE FROM sdi_file [, sdi_file] ...
+    # <import table statement> ::= IMPORT TABLE FROM <sdi file> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
     - match: \b(?i:import\s+table\s+from)\b
       scope: keyword.other.mysql
       push: import-statement
-    # RESTART | SHUTDOWN
+    # <restart statement> ::= RESTART
+    # <shutdown statement> ::= SHUTDOWN
     # https://dev.mysql.com/doc/refman/26.10/en/restart.html
     # https://dev.mysql.com/doc/refman/26.10/en/shutdown.html
     - match: \b(?i:restart)\b(?=\s*(?:;|$))
@@ -1334,7 +1569,7 @@ contexts:
       push: expect-user-name
     - match: \b{{clone_options}}\b
       scope: keyword.other.mysql
-    # 'user'@'host':port
+    # <account name> : <port number>
     - match: (:)(\d+)
       captures:
         1: punctuation.separator.port.mysql
@@ -1372,7 +1607,9 @@ contexts:
     - include: administration-statement-args
 
   explain-parameters:
-    # {EXPLAIN | DESCRIBE | DESC} [explain_type] {explainable_stmt | FOR CONNECTION connection_id}
+    # <explain type> ::= FORMAT = <format name>
+    # <format name> ::= TRADITIONAL | JSON | TREE
+    # <schema spec> ::= FOR { SCHEMA | DATABASE } <schema name>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:format)\b
       scope: variable.parameter.explain.sql
@@ -1386,7 +1623,9 @@ contexts:
     - include: else-pop
 
   into:
-    # SELECT ... INTO { @var_name [, ...] | OUTFILE 'file_name' | DUMPFILE 'file_name' }
+    # <into option> ::=
+    #     INTO OUTFILE <file name> [ CHARACTER SET <character set name> ] <export options>
+    #   | INTO DUMPFILE <file name> | INTO <variable name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
     - match: \b(?i:into\s+outfile)\b
       scope: keyword.other.dml.sql
@@ -1400,6 +1639,10 @@ contexts:
     - include: values
 
   values:
+    # <values statement> ::= VALUES <row constructor list> [ ORDER BY <column designator> ]
+    #   [ LIMIT <unsigned integer> ]
+    # <row constructor list> ::= ROW ( <value list> ) [ , ROW ( <value list> ) ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/values.html
     - match: \b(?i:values|row)\b
       scope: keyword.other.ddl.sql
       push: maybe-group
@@ -1408,22 +1651,43 @@ contexts:
 
   other-statements:
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-statements.html
-    # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
     # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
     - meta_prepend: true
+    # <if function> ::= IF ( <expression> , <expression> , <expression> )
+    # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_if
     - match: \b(?i:if)\b(?=\s*\((?![^;]*\b(?i:then)\b))
       scope: support.function.sql
       push: function-call-arguments
+    # <repeat function> ::= REPEAT ( <string expression> , <count> )
+    # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_repeat
     - match: \b(?i:repeat)\b(?=\s*\()
       scope: support.function.sql
       push: function-call-arguments
+    # <if statement> ::= IF <search condition> THEN <statement list>
+    #   [ ELSEIF <search condition> THEN <statement list> ] ... [ ELSE <statement list> ] END IF
+    # https://dev.mysql.com/doc/refman/26.10/en/if.html
     - match: \b{{conditional_keywords}}\b
       scope: keyword.control.conditional.sql
+    # <loop statement> ::= [ <begin label> : ] LOOP <statement list> END LOOP [ <end label> ]
+    # <repeat statement> ::= [ <begin label> : ] REPEAT <statement list>
+    #   UNTIL <search condition> END REPEAT [ <end label> ]
+    # <while statement> ::= [ <begin label> : ] WHILE <search condition> DO <statement list>
+    #   END WHILE [ <end label> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/loop.html
+    # https://dev.mysql.com/doc/refman/26.10/en/repeat.html
+    # https://dev.mysql.com/doc/refman/26.10/en/while.html
     - match: \b{{loop_keywords}}\b
       scope: keyword.control.loop.sql
+    # <start transaction statement> ::= START TRANSACTION [ <transaction characteristic> [ , ... ] ]
+    #   | BEGIN [ WORK ]
+    # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ] [ [ NO ] RELEASE ]
+    # <rollback statement> ::= ROLLBACK [ WORK ] [ AND [ NO ] CHAIN ] [ [ NO ] RELEASE ]
+    # https://dev.mysql.com/doc/refman/26.10/en/commit.html
     - match: \b{{other_keywords_2}}\b
       scope: keyword.other.luw.sql
       push: transaction-meta
+    # <compound statement> ::= [ <begin label> : ] BEGIN [ <statement list> ] END [ <end label> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/begin-end.html
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.sql
     - match: \b(?i:continue)\b
@@ -1431,18 +1695,24 @@ contexts:
     - match: \b(?i:exit)\b
       scope: keyword.control.flow.exit.sql
     - include: return-keywords
-    # FLUSH [NO_WRITE_TO_BINLOG | LOCAL] flush_option [, flush_option] ...
+    # <flush statement> ::= FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ]
+    #   { <flush option> [ , ... ] | <tables option> }
     # https://dev.mysql.com/doc/refman/26.10/en/flush.html
     - match: \b(?i:flush(?:\s+(?:no_write_to_binlog|local))?)\b
       scope: keyword.other.mysql
       push: flush-statement
-    # DELIMITER delimiter (mysql client command)
+    # <delimiter command> ::= DELIMITER <delimiter> (mysql client command)
     # https://dev.mysql.com/doc/refman/26.10/en/stored-programs-defining.html
     - match: \b(?i:delimiter)\b
       scope: keyword.other.sql
       push:
         - delimiter-meta
         - delimiter-value
+    # <lock tables statement> ::= LOCK { TABLE | TABLES }
+    #   <table name> [ [ AS ] <alias> ] <lock type>
+    #   [ , <table name> [ [ AS ] <alias> ] <lock type> ] ...
+    # <unlock tables statement> ::= UNLOCK { TABLE | TABLES }
+    # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
     - match: \b(?i:(?:un)?lock\s+tables?)\b
       scope: keyword.context.resource.mysql
       push:
@@ -1462,6 +1732,8 @@ contexts:
     - include: else-pop
 
   expect-lock-type:
+    # <lock type> ::= READ [ LOCAL ] | WRITE
+    # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
     - match: \b(?i:read|write)\b
       scope: constant.language.lock-type.mysql
     - match: ','
@@ -1472,6 +1744,11 @@ contexts:
     - include: else-pop
 
   flush-statement:
+    # <flush option> ::= BINARY LOGS | ENGINE LOGS | ERROR LOGS | GENERAL LOGS | LOGS | PRIVILEGES
+    #   | OPTIMIZER_COSTS | RELAY LOGS [ <channel option> ] | SLOW LOGS | STATUS | USER_RESOURCES
+    # <tables option> ::= { TABLE | TABLES } [ <table name> [ , ... ] ]
+    #   [ WITH READ LOCK | FOR EXPORT ]
+    # https://dev.mysql.com/doc/refman/26.10/en/flush.html
     - meta_scope: meta.statement.flush.sql
     - match: \b{{flush_options}}\b
       scope: keyword.other.mysql
@@ -1484,6 +1761,9 @@ contexts:
     - include: sql
 
   table-statements:
+    # <table statement> ::= TABLE <table name> [ ORDER BY <column name> ]
+    #   [ LIMIT <unsigned integer> [ OFFSET <unsigned integer> ] ] [ <into option> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/table.html
     - match: \b(?i:table)\b
       scope: keyword.context.mysql
       push:
@@ -1505,6 +1785,8 @@ contexts:
       scope: support.function.string.sql
     - match: \b(?i:using)\b
       scope: keyword.other.dml.sql
+    # <json table columns clause> ::= COLUMNS ( <json table column> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - match: \b(?i:columns)\s*(?=\()
       scope: keyword.context.block.mysql
       push: column-declaration-list
@@ -1526,7 +1808,8 @@ contexts:
 ###[ FUNCTION EXPRESSIONS ]####################################################
 
   expect-javascript-function-characteristics:
-    # [USING (library_reference [, library_reference] ...)] AS JavaScript statements
+    # <javascript routine characteristics> ::= [ <characteristic> ... ]
+    #   [ USING ( <library reference> [ , ... ] ) ] AS <javascript routine body>
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.sql
@@ -1541,7 +1824,7 @@ contexts:
       set: [function-body-meta, javascript-routine-body]
 
   javascript-routine-body:
-    # AS $$ JavaScript code $$
+    # <javascript routine body> ::= $ [ <tag> ] $ <javascript code> $ [ <tag> ] $
     # https://dev.mysql.com/doc/refman/26.10/en/stored-routines-js.html
     # note: JavaScript is not embedded, because it embeds SQL itself and the cycle
     #       exceeds the recursion limit in syntaxes embedding SQL via with_prototype
@@ -1564,7 +1847,8 @@ contexts:
     - include: else-pop
 
   inside-library-references:
-    # library_reference: [database.]library_name [[AS] alias]
+    # <library reference> ::= [ <database name> . ] <library name> [ [ AS ] <alias> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     - meta_scope: meta.group.sql
     - include: group-end
     - include: comma-separators
@@ -1587,12 +1871,14 @@ contexts:
 
   built-in-scalar-function-calls:
     - meta_prepend: true
-    # JSON_DUALITY_OBJECT( [WITH table_annotations_expression] json_duality_key_value_pairs )
+    # <json duality object expression> ::= JSON_DUALITY_OBJECT (
+    #   [ WITH <table annotations expression> ] <json duality key value pairs> )
     # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
     - match: \b(?i:json_duality_object)(?=\s*\()
       scope: support.function.sql
       push: json-duality-object-arguments
-    # MATCH (col1,col2,...) AGAINST (expr [search_modifier])
+    # <full-text search expression> ::= MATCH ( <column name> [ , ... ] )
+    #   AGAINST ( <expression> [ <search modifier> ] )
     # https://dev.mysql.com/doc/refman/26.10/en/fulltext-search.html
     - match: \b(?i:against)(?=\s*\()
       scope: support.function.sql
@@ -1606,8 +1892,9 @@ contexts:
     - include: else-pop
 
   inside-against-arguments:
-    # search_modifier:
-    #   IN NATURAL LANGUAGE MODE [ WITH QUERY EXPANSION ] | IN BOOLEAN MODE | WITH QUERY EXPANSION
+    # <search modifier> ::= IN NATURAL LANGUAGE MODE [ WITH QUERY EXPANSION ]
+    #   | IN BOOLEAN MODE | WITH QUERY EXPANSION
+    # https://dev.mysql.com/doc/refman/26.10/en/fulltext-search.html
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-arguments-end
     - match: \b(?i:in)\b
@@ -1643,8 +1930,11 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-arguments-end
     - include: function-call-argument-separators
-    # table_annotation: [NO] { INSERT | UPDATE | DELETE | CHECK }
-    # column_annotation: [NO] { UPDATE | CHECK }
+    # <json duality key value pair> ::= <key name> : <value expression>
+    # <table annotations expression> ::= ( <table annotation> [ , ... ] )
+    # <table annotation> ::= [ NO ] { INSERT | UPDATE | DELETE | CHECK }
+    # <column annotation> ::= [ NO ] { UPDATE | CHECK }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
     - match: \b(?i:with)\b
       scope: keyword.other.json.sql
       push:
@@ -1675,7 +1965,8 @@ contexts:
   json-table-functions: []
 
   maybe-dollar-quoted-string:
-    # AS $$ code $$ (libraries of other languages)
+    # <library code> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $ (libraries of other languages)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
     - match: (\$(\w*)\$)
       scope: punctuation.definition.string.begin.mysql
       set: inside-dollar-quoted-string
@@ -1689,8 +1980,9 @@ contexts:
       pop: 1
 
   soname-keywords:
-    # CREATE [AGGREGATE] FUNCTION function_name RETURNS type SONAME shared_library_name
-    # INSTALL PLUGIN plugin_name SONAME 'shared_library_name'
+    # <create loadable function statement> ::= CREATE [ AGGREGATE ] FUNCTION [ IF NOT EXISTS ]
+    #   <function name> RETURNS { STRING | INTEGER | REAL | DECIMAL } SONAME <string literal>
+    # see <install plugin statement>
     # https://dev.mysql.com/doc/refman/26.10/en/create-function-loadable.html
     - match: \b(?i:soname)\b
       scope: keyword.other.ddl.sql
@@ -1698,24 +1990,35 @@ contexts:
 ###[ INDEX EXPRESSIONS ]#######################################################
 
   index-algorithm-args:
+    # <index algorithm option> ::= ALGORITHM [ = ] { DEFAULT | INPLACE | COPY }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b(?i:algorithm)\b
       scope: keyword.other.ddl.sql
 
   index-clustering-args:
+    # see <index option>
     - match: \b(?i:clustering)\b
       scope: keyword.other.ddl.sql
 
   index-lock-args:
+    # <index lock option> ::= LOCK [ = ] { DEFAULT | NONE | SHARED | EXCLUSIVE }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b(?i:lock)\b
       scope: keyword.other.ddl.sql
 
   index-other-args:
+    # <index option> ::= KEY_BLOCK_SIZE [ = ] <value> | <index type> | WITH PARSER <parser name>
+    #   | COMMENT <string literal> | { VISIBLE | INVISIBLE } | [ NOT ] IGNORED
+    #   | CLUSTERING = { YES | NO } | ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b(?i:ignored)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:key_block_size)\b
       scope: keyword.other.ddl.sql
 
   index-parser-args:
+    # see <index option>
     - match: \b(?i:with)\b
       scope: keyword.other.ddl.sql
       push:
@@ -1729,6 +2032,8 @@ contexts:
     - include: else-pop
 
   index-type-args:
+    # <index type> ::= USING { BTREE | HASH | RTREE }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.sql
       push: index-type-value
@@ -1740,6 +2045,7 @@ contexts:
     - include: else-pop
 
   index-wait-args:
+    # <wait option> ::= WAIT <unsigned integer> | NOWAIT
     - match: \b(?i:nowait|wait)\b
       scope: keyword.other.ddl.sql
 
@@ -1755,6 +2061,16 @@ contexts:
     - include: else-pop
 
   inside-partition-declaration-list:
+    # <partition definition> ::= PARTITION <partition name>
+    #   [ VALUES { LESS THAN { ( <expression> | <value list> ) | MAXVALUE }
+    #     | IN ( <value list> ) } ]
+    #   [ [ STORAGE ] ENGINE [ = ] <engine name> ] [ COMMENT [ = ] <string literal> ]
+    #   [ DATA DIRECTORY [ = ] <string literal> ] [ INDEX DIRECTORY [ = ] <string literal> ]
+    #   [ MAX_ROWS [ = ] <unsigned integer> ] [ MIN_ROWS [ = ] <unsigned integer> ]
+    #   [ TABLESPACE [ = ] <tablespace name> ] [ ( <subpartition definition> [ , ... ] ) ]
+    # <subpartition definition> ::= SUBPARTITION <logical name>
+    #   [ [ STORAGE ] ENGINE [ = ] <engine name> ] [ COMMENT [ = ] <string literal> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - meta_scope: meta.group.partitions.sql
     - include: group-end
     # partition and subpartition declarations
@@ -1804,6 +2120,18 @@ contexts:
     - include: expect-partition-names
 
   partition-options:
+    # <partition options> ::= PARTITION BY
+    #     { [ LINEAR ] HASH ( <expression> )
+    #     | [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ] ( <column name> [ , ... ] )
+    #     | RANGE { ( <expression> ) | COLUMNS ( <column name> [ , ... ] ) }
+    #     | LIST { ( <expression> ) | COLUMNS ( <column name> [ , ... ] ) }
+    #     | SYSTEM_TIME [ INTERVAL <interval> | LIMIT <unsigned integer> ] }
+    #   [ PARTITIONS <unsigned integer> ]
+    #   [ SUBPARTITION BY { [ LINEAR ] HASH ( <expression> )
+    #     | [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ] ( <column name> [ , ... ] ) }
+    #     [ SUBPARTITIONS <unsigned integer> ] ]
+    #   [ ( <partition definition> [ , ... ] ) ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     # https://dev.mysql.com/doc/refman/26.10/en/partitioning-types.html
     # partition keywords
     - match: \b(?i:(?:sub)?partition by)\b
@@ -1827,7 +2155,7 @@ contexts:
 ###[ TABLE EXPRESSIONS ]#######################################################
 
   maybe-column-position:
-    # column_definition [FIRST | AFTER col_name]
+    # <column position> ::= FIRST | AFTER <column name>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - match: \b(?i:after)\b
       scope: keyword.other.position.sql
@@ -1838,11 +2166,20 @@ contexts:
     - include: else-pop
 
   system-versioning:
+    # <system versioning clause> ::= { ADD | DROP } SYSTEM VERSIONING
+    # https://mariadb.com/kb/en/system-versioned-tables/
     - match: \b(?i:system\s+versioning)\b
       scope: constant.language.sql
       pop: 1
 
   table-options:
+    # <table options> ::= <table option> [ [ , ] <table option> ] ...
+    # <table option> ::= AUTOEXTEND_SIZE [ = ] <value> | AUTO_INCREMENT [ = ] <value>
+    #   | [ DEFAULT ] CHARACTER SET [ = ] <character set name>
+    #   | [ DEFAULT ] COLLATE [ = ] <collation name> | COMMENT [ = ] <string literal>
+    #   | ENGINE [ = ] <engine name> | ROW_FORMAT [ = ] <row format> | <tablespace option>
+    #   | UNION [ = ] ( <table name> [ , ... ] ) | <insert method option> | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - include: equals-assignment-operators
     - include: comment-keywords
     # table options with special treatment
@@ -1853,7 +2190,7 @@ contexts:
     - match: \b(?i:union)\b
       scope: variable.parameter.sql
       push: maybe-table-name-list
-    # INSERT_METHOD [=] { NO | FIRST | LAST }
+    # <insert method option> ::= INSERT_METHOD [ = ] { NO | FIRST | LAST }
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - match: \b(?i:insert_method)\b
       scope: variable.parameter.sql
@@ -1863,7 +2200,7 @@ contexts:
       scope: variable.parameter.sql
     - match: \b{{table_row_formats}}\b
       scope: constant.language.sql
-    # table_option = DEFAULT
+    # <table option> [ = ] DEFAULT
     - include: default-constants
 
   insert-method-value:
@@ -1889,6 +2226,8 @@ contexts:
     - include: expect-table-names
 
   tablespaces:
+    # <tablespace option> ::= TABLESPACE [ = ] <tablespace name> [ STORAGE { DISK | MEMORY } ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - match: \b(?i:tablespace)\b
       scope: variable.parameter.sql
       push: maybe-tablespace-name
@@ -1903,6 +2242,10 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:auto_increment)\b
       scope: storage.modifier.sql
+    # <json table column> ::= <column name> FOR ORDINALITY
+    #   | <column name> <data type> [ EXISTS ] PATH <string literal> [ <on empty> ] [ <on error> ]
+    #   | NESTED [ PATH ] <string literal> COLUMNS ( <json table column> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - match: \b(?i:(path))\s+(')
       captures:
         1: keyword.context.resource.mysql
@@ -1910,6 +2253,13 @@ contexts:
       push: inside-json-accessor-string
 
   column-modifiers:
+    # <column definition> ::=
+    #     <data type> [ NOT NULL | NULL ] [ DEFAULT { <literal> | ( <expression> ) } ]
+    #     [ VISIBLE | INVISIBLE ] [ AUTO_INCREMENT ] [ UNIQUE [ KEY ] ] [ [ PRIMARY ] KEY ]
+    #     [ COMMENT <string literal> ] [ COLLATE <collation name> ] ...
+    #   | <data type> [ COLLATE <collation name> ] [ GENERATED ALWAYS ] AS ( <expression> )
+    #     [ VIRTUAL | STORED ] [ NOT NULL | NULL ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - meta_prepend: true
     - match: \b(?i:fulltext\s+key)\b
       scope: storage.modifier.sql
@@ -1929,6 +2279,8 @@ contexts:
     - include: event-completion-args
 
   event-completion-args:
+    # <event completion clause> ::= ON COMPLETION [ NOT ] PRESERVE
+    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
     - match: \b(?i:(on)\s+(completion))\b
       captures:
         1: keyword.other.ddl.sql
@@ -1937,6 +2289,8 @@ contexts:
       scope: constant.language.sql
 
   event-enable-args:
+    # <event status clause> ::= ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
     - match: \b(?i:(on)\s+(slave))\b
       captures:
         1: keyword.other.ddl.sql
@@ -1945,6 +2299,11 @@ contexts:
       scope: keyword.other.ddl.sql
 
   event-schedule-args:
+    # <schedule> ::= AT <timestamp> [ + INTERVAL <interval> ] ...
+    #   | EVERY <interval> [ STARTS <timestamp> [ + INTERVAL <interval> ] ... ]
+    #     [ ENDS <timestamp> [ + INTERVAL <interval> ] ... ]
+    # <interval> ::= <quantity> <unit>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
     - match: \b(?i:(on)\s+(schedule))\b
       captures:
         1: keyword.other.ddl.sql
@@ -1961,10 +2320,14 @@ contexts:
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
   expect-function-characteristics:
+    # <characteristic> ::= COMMENT <string literal> | LANGUAGE { SQL | JAVASCRIPT }
+    #   | [ NOT ] DETERMINISTIC | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
+    #   | SQL SECURITY { DEFINER | INVOKER }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     # https://mariadb.com/kb/en/create-function
     - meta_prepend: true
-    # routine_body: a single statement or a BEGIN ... END compound statement
-    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    # <routine body> ::= <sql routine statement> | AS <javascript routine body>
+    #   (a single statement or a BEGIN ... END compound statement)
     - match: |-
         (?x)(?=
           \b{{routine_body_start_keywords}}\b
@@ -1976,14 +2339,11 @@ contexts:
       scope: storage.modifier.sql
     - match: \b(?i:(?:contains|no)\s+sql|(?:reads|modifies)\s+sql\s+data)\b
       scope: storage.modifier.sql
-    # SQL SECURITY { DEFINER | INVOKER }
     - match: \b(?i:(sql\s+security)\s+(definer|invoker))\b
       captures:
         1: storage.modifier.sql
         2: constant.language.user.sql
     - include: soname-keywords
-    # LANGUAGE { SQL | JAVASCRIPT }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     - match: \b(?i:(language)\s+(javascript))\b
       captures:
         1: storage.modifier.sql
@@ -2004,6 +2364,12 @@ contexts:
         - expect-user-name
 
   user-identification:
+    # <authentication option> ::= IDENTIFIED BY <string literal> | IDENTIFIED BY RANDOM PASSWORD
+    #   | IDENTIFIED BY PASSWORD <string literal>
+    #   | IDENTIFIED WITH <authentication plugin>
+    #     [ { BY | AS } <string literal> | BY RANDOM PASSWORD ]
+    #   | IDENTIFIED VIA <authentication rule> [ OR <authentication rule> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:identified|by)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:password)\b
@@ -2018,6 +2384,8 @@ contexts:
     - include: else-pop
 
   user-auth-args:
+    # <authentication rule> ::= <authentication plugin>
+    #   [ { USING | AS } { <string literal> | PASSWORD ( <string literal> ) } ]
     - match: (?=,|\b{{user_auth_end}}\b)
       pop: 1
     - include: assignment-as
@@ -2053,6 +2421,8 @@ contexts:
     - include: else-pop
 
   user-privileges:
+    # <privilege type> ::= ... | SUPER | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html#priv_super
     - meta_append: true
     - match: \b(?i:super)\b
       scope: constant.language.sql
@@ -2075,6 +2445,7 @@ contexts:
     - include: else-pop
 
   maybe-with-admin-user:
+    # <with admin clause> ::= WITH ADMIN { CURRENT_USER | CURRENT_ROLE | <account name> }
     - meta_scope: meta.user.sql
     - match: \b(?i:with)\b
       scope: keyword.other.ddl.sql
@@ -2096,6 +2467,10 @@ contexts:
       set: privilege-level
 
   privilege-level:
+    # <object type> ::= TABLE | EVENT | FUNCTION | LIBRARY | PROCEDURE
+    # <privilege level> ::= * | *.* | <database name> .* | <database name> . <table name>
+    #   | <table name> | <database name> . <routine name>
+    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
     # object type
     - match: \b{{privilege_object_types}}\b
       scope: storage.type.sql
@@ -2126,12 +2501,18 @@ contexts:
     - include: pop-on-top-level-reserved-word
 
   user-account-options:
+    # <account lock option> ::= ACCOUNT LOCK | ACCOUNT UNLOCK
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:account)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:unlock|lock)\b
       scope: constant.language.sql
 
   user-password-options:
+    # <password option> ::= PASSWORD EXPIRE [ DEFAULT | NEVER | INTERVAL <unsigned integer> DAY ]
+    #   | PASSWORD HISTORY { DEFAULT | <unsigned integer> }
+    #   | PASSWORD REUSE INTERVAL { DEFAULT | <unsigned integer> DAY } | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:(password)\s+(expire))\b
       captures:
         1: keyword.other.ddl.sql
@@ -2143,7 +2524,10 @@ contexts:
     - include: time-units
 
   user-resource-options:
-    # WITH resource_option [resource_option] ...
+    # <user resource clause> ::= WITH <resource option> ...
+    # <resource option> ::= MAX_QUERIES_PER_HOUR <count> | MAX_UPDATES_PER_HOUR <count>
+    #   | MAX_CONNECTIONS_PER_HOUR <count> | MAX_USER_CONNECTIONS <count>
+    #   | MAX_STATEMENT_TIME <time>
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:with)\b
       scope: keyword.other.ddl.sql
@@ -2161,6 +2545,10 @@ contexts:
       scope: constant.language.sql
 
   user-tls-options:
+    # <tls requirement> ::= REQUIRE { NONE | <tls option> [ [ AND ] <tls option> ] ... }
+    # <tls option> ::= SSL | X509 | CIPHER <string literal> | ISSUER <string literal>
+    #   | SUBJECT <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:require)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:and)\b
@@ -2172,12 +2560,18 @@ contexts:
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
   after-table-name:
-    # tbl_name [[AS] alias] [index_hint_list]
+    # <table factor> ::=
+    #     <table name> [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <alias> ]
+    #     [ <index hint list> ]
+    #   | [ LATERAL ] <table subquery> [ AS ] <alias> [ ( <column name> [ , ... ] ) ]
+    #   | ( <table references> )
+    # https://dev.mysql.com/doc/refman/26.10/en/join.html
     # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
     - meta_prepend: true
     - include: index-hint-lists
 
   maybe-table-alias:
+    # see <table factor>
     - meta_prepend: true
     - match: (?={{table_alias_end}}\b)
       pop: 1
@@ -2186,6 +2580,8 @@ contexts:
       push: maybe-partition-name-list
 
   table-subquery:
+    # <escaped table reference> ::= <table reference> | { OJ <table reference> }
+    # https://dev.mysql.com/doc/refman/26.10/en/join.html
     # https://mariadb.com/kb/en/join-syntax
     - meta_prepend: true
     - match: \(
@@ -2245,7 +2641,11 @@ contexts:
 ###[ INDEX HINTS ]#############################################################
 
   index-hint-lists:
-    # {USE | IGNORE | FORCE} {INDEX | KEY} [FOR {JOIN | ORDER BY | GROUP BY}] ([index_list])
+    # <index hint list> ::= <index hint> [ [ , ] <index hint> ] ...
+    # <index hint> ::=
+    #     USE { INDEX | KEY } [ FOR { JOIN | ORDER BY | GROUP BY } ] ( [ <index name> [ , ... ] ] )
+    #   | { IGNORE | FORCE } { INDEX | KEY } [ FOR { JOIN | ORDER BY | GROUP BY } ]
+    #     ( <index name> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
     - match: \b(?i:(?:force|ignore|use)\s+(?:index|key))\b
       scope: keyword.other.dml.sql
@@ -2273,7 +2673,7 @@ contexts:
     - include: expect-index-names
 
   maybe-next-index-hint:
-    # index_hint_list: index_hint [, index_hint] ...
+    # see <index hint list>
     - match: ',(?=\s*(?i:(?:force|ignore|use)\s+(?:index|key))\b)'
       scope: punctuation.separator.sequence.sql
       pop: 1
@@ -2283,13 +2683,18 @@ contexts:
 
   built-in-types:
     - meta_prepend: true
+    # <enum type> ::= ENUM ( <string literal> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/enum.html
     - match: \b(?i:enum)\b
       scope: storage.type.sql
       push: maybe-group
+    # <row type> ::= ROW ( <field name> <data type> [ , ... ] )
     # https://mariadb.com/kb/en/row
     - match: \b(?i:row)\b
       scope: storage.type.sql
       push: maybe-column-declaration-list
+    # <set type> ::= SET ( <string literal> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/set.html
     - match: \b(?i:set)(?=\s*\()
       scope: storage.type.sql
       push: maybe-group
@@ -2308,6 +2713,8 @@ contexts:
       set: maybe-group
 
   maybe-type-modifier:
+    # <character set clause> ::= { CHARACTER SET | CHARSET } <character set name>
+    # https://dev.mysql.com/doc/refman/26.10/en/charset-column.html
     - meta_prepend: true
     - match: \b(?i:charset)\b
       scope: storage.modifier.mysql
@@ -2320,19 +2727,24 @@ contexts:
     - include: else-pop
 
   intervals:
+    # <temporal interval> ::= INTERVAL <expression> <unit>
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
     - match: \b(?i:interval)\b
       scope: storage.type.interval.sql
 
 ###[ IDENTIFIERS ]#############################################################
 
   identifier-part:
-    # `quoted identifier`
+    # <quoted identifier> ::= ` <quoted identifier character> ... `
     # https://dev.mysql.com/doc/refman/26.10/en/identifiers.html
     - meta_prepend: true
     - include: backtick-quoted-identifier-part
     - include: single-quoted-identifier-part
 
   user-identifier-accessor:
+    # <account name> ::= <user name> [ @ <host name> ]
+    # <host name> ::= <identifier> | %
+    # https://dev.mysql.com/doc/refman/26.10/en/account-names.html
     # https://mariadb.com/kb/en/grant/#account-names
     - meta_prepend: true
     - match: \s*(@)
@@ -2368,7 +2780,8 @@ contexts:
 ###[ LITERALS ]################################################################
 
   comment-keywords:
-    # COMMENT [=] 'string' (column, index, table, routine, event and library options)
+    # <comment option> ::= COMMENT [ = ] <string literal>
+    #   (column, index, table, routine, event and library options)
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - match: \b(?i:comment)\b
       scope: variable.parameter.sql
@@ -2384,7 +2797,8 @@ contexts:
     - include: double-quoted-strings
 
   double-quoted-strings:
-    # "string" (unless ANSI_QUOTES SQL mode is enabled)
+    # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
+    #   (unless ANSI_QUOTES SQL mode is enabled)
     # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
     - match: \"
       scope: punctuation.definition.string.begin.sql
@@ -2401,6 +2815,8 @@ contexts:
     - include: string-prototype
 
   inside-json-accessor-string:
+    # <json path> ::= ' $ [ { . <key name> | [ <array index> ] } ... ] '
+    # https://dev.mysql.com/doc/refman/26.10/en/json.html
     - meta_include_prototype: false
     - meta_content_scope: meta.string.mysql meta.json-accessor.mysql
     - match: \'
@@ -2436,11 +2852,17 @@ contexts:
       scope: constant.language.null.sql
 
   time-units:
+    # <unit> ::= MICROSECOND | SECOND | MINUTE | HOUR | DAY | WEEK | MONTH | QUARTER | YEAR
+    #   | SECOND_MICROSECOND | MINUTE_MICROSECOND | MINUTE_SECOND | HOUR_MICROSECOND | HOUR_SECOND
+    #   | HOUR_MINUTE | DAY_MICROSECOND | DAY_SECOND | DAY_MINUTE | DAY_HOUR | YEAR_MONTH
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
     - match: \b{{time_units}}(?!\()\b
       scope: keyword.other.unit.sql
 
   variables:
-    # @user_var, @@[global. | session.]system_var
+    # <user variable> ::= @ <variable name>
+    # <system variable> ::= @@ [ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . ] <variable name>
+    # <named parameter marker> ::= : <parameter name>
     # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
     - match: (:){{simple_identifier}}\b
       scope: variable.parameter.sql
@@ -2466,6 +2888,7 @@ contexts:
 ###[ LIKE EXPRESSIONS ]########################################################
 
   inside-like-single-quoted-string-without-escape:
+    # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
     # LIKE 'a\_b' (backslash is the default escape character)
     # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
     - meta_prepend: true
@@ -2479,11 +2902,14 @@ contexts:
       scope: string.unquoted.mysql
 
   assignment-operators:
+    # <assignment operator> ::= = | :=
+    # https://dev.mysql.com/doc/refman/26.10/en/assignment-operators.html#operator_assign-value
     - meta_append: true
     - match: ':='
       scope: keyword.operator.assignment.mysql
 
   maybe-operator:
+    # see <null-safe equal operator>, <json column path>
     - meta_prepend: true
     - match: <=>
       scope: keyword.operator.comparison.sql
@@ -2496,12 +2922,23 @@ contexts:
 
   operators:
     - meta_prepend: true
+    # <null-safe equal operator> ::= <=>
+    # https://dev.mysql.com/doc/refman/26.10/en/comparison-operators.html#operator_equal-to
     - match: <=>
       scope: keyword.operator.comparison.sql
+    # <logical not operator> ::= !
+    # https://dev.mysql.com/doc/refman/26.10/en/logical-operators.html#operator_not
     - match: \!(?!=)
       scope: keyword.operator.logical.sql
+    # <integer division operator> ::= DIV
+    # <modulo operator> ::= MOD | %
+    # https://dev.mysql.com/doc/refman/26.10/en/arithmetic-functions.html#operator_div
+    # https://dev.mysql.com/doc/refman/26.10/en/arithmetic-functions.html#operator_mod
     - match: \b(?i:div|mod)\b
       scope: keyword.operator.arithmetic.sql
+    # <json column path> ::= <column name> { -> | ->> } <json path>
+    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-column-path
+    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-inline-path
     - match: (->>?)(')
       captures:
         1: punctuation.accessor.arrow.mysql
@@ -2509,6 +2946,7 @@ contexts:
       push: inside-json-accessor-string
 
   statement-terminators:
+    # $$ as custom statement delimiter, see <delimiter command>
     - meta_append: true
     - match: '\$\$'
       scope: punctuation.terminator.mysql

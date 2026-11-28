@@ -16,7 +16,11 @@ contexts:
     - meta_prepend: true
     - include: comment-statements
     # Dollar quoted function bodies are highlighted as code.
+    # <dollar-quoted string constant> ::= $ [ <tag> ] $ <string content> $ [ <tag> ] $
+    # <function definition tail> ::= <dollar-quoted string constant> LANGUAGE <language name>
+    #   [ IMMUTABLE | STABLE | VOLATILE ]
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    # https://www.postgresql.org/docs/current/sql-createfunction.html
     - match: (\$\w*\$)\s+((?i:language))\s+(\w+)(?:\s+({{function_volatility}})\b)?
       captures:
         1: punctuation.section.block.end.psql
@@ -33,11 +37,22 @@ contexts:
       escape: \$\2\$
       escape_captures:
         0: meta.block.psql punctuation.section.block.end.psql
+    # <if statement> ::= IF <boolean expression> THEN <statements>
+    #   [ ELSIF <boolean expression> THEN <statements> ... ] [ ELSE <statements> ] END IF
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.psql
+    # <integer for loop> ::= [ << <label> >> ] FOR <variable name> IN [ REVERSE ] <expression>
+    #   .. <expression> [ BY <expression> ] LOOP <statements> END LOOP [ <label> ]
+    # <query for loop> ::= [ << <label> >> ] FOR <target> IN <query expression>
+    #   LOOP <statements> END LOOP [ <label> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-INTEGER-FOR
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING
     - match: \b(?i:for)\b(?!\s+{{for_non_loop_keywords}}\b)
       scope: keyword.control.loop.psql
       push: expect-variable-name
+    # <loop statement> ::= [ << <label> >> ] LOOP <statements> END LOOP [ <label> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
     - match: \b(?i:loop)\b
       scope: keyword.control.loop.psql
     # TODO: prioritize variables over columns when not in a select statement etc.
@@ -49,8 +64,11 @@ contexts:
     - include: create-extension
 
   create-common-args:
-    # CREATE TRIGGER name { BEFORE | AFTER | INSTEAD OF } { event [ OR ... ] } ON table_name
-    #     [ FOR [ EACH ] { ROW | STATEMENT } ] EXECUTE { FUNCTION | PROCEDURE } function_name ( arguments )
+    # <create trigger statement> ::= CREATE [ OR REPLACE ] [ CONSTRAINT ] TRIGGER <trigger name>
+    #   { BEFORE | AFTER | INSTEAD OF } { <trigger event> [ OR ... ] } ON <table name>
+    #   ... [ FOR [ EACH ] { ROW | STATEMENT } ] [ WHEN ( <condition> ) ]
+    #   EXECUTE { FUNCTION | PROCEDURE } <function name> ( <arguments> )
+    # <trigger event> ::= INSERT | UPDATE [ OF <column name> [ , ... ] ] | DELETE | TRUNCATE
     # https://www.postgresql.org/docs/current/sql-createtrigger.html
     - meta_prepend: true
     - match: \b(?i:after(?:\s+(?:insert|update|or))+)\b
@@ -58,7 +76,11 @@ contexts:
       push: maybe-on-table-name
 
   create-extension:
+    # see <create extension statement> (create-extension-args)
+    # <create domain statement> ::= CREATE DOMAIN <domain name> [ AS ] <data type>
+    #   [ COLLATE <collation> ] [ DEFAULT <expression> ] [ <domain constraint> [ ... ] ]
     # https://www.postgresql.org/docs/current/sql-createextension.html
+    # https://www.postgresql.org/docs/current/sql-createdomain.html
     - match: \b(?i:extension|domain)\b
       scope: keyword.other.ddl.psql
       set:
@@ -67,8 +89,8 @@ contexts:
         - create-extension-condition
 
   create-extension-args:
-    # CREATE EXTENSION [ IF NOT EXISTS ] extension_name
-    #     [ WITH ] [ SCHEMA schema_name ] [ VERSION version ] [ CASCADE ]
+    # <create extension statement> ::= CREATE EXTENSION [ IF NOT EXISTS ] <extension name>
+    #   [ WITH ] [ SCHEMA <schema name> ] [ VERSION <version> ] [ CASCADE ]
     # https://www.postgresql.org/docs/current/sql-createextension.html
     - meta_scope: meta.extension.sql
     - match: \b(?i:with)\b
@@ -93,10 +115,12 @@ contexts:
     - include: maybe-condition
 
   create-index-args:
-    # CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] name ] ON [ ONLY ] table_name
-    #     [ USING method ] ( { column_name | ( expression ) } ... ) [ INCLUDE ( column_name [, ...] ) ]
-    #     [ NULLS [ NOT ] DISTINCT ] [ WITH ( storage_parameter [= value] [, ... ] ) ]
-    #     [ TABLESPACE tablespace_name ] [ WHERE predicate ]
+    # <create index statement> ::= CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ]
+    #   [ [ IF NOT EXISTS ] <index name> ] ON [ ONLY ] <table name> [ USING <index method> ]
+    #   ( { <column name> | ( <expression> ) } ... [ , ... ] )
+    #   [ INCLUDE ( <column name> [ , ... ] ) ] [ NULLS [ NOT ] DISTINCT ]
+    #   [ WITH ( <storage parameter> [ = <value> ] [ , ... ] ) ]
+    #   [ TABLESPACE <tablespace name> ] [ WHERE <predicate> ]
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - meta_prepend: true
     - include: index-methods
@@ -109,7 +133,8 @@ contexts:
       push: expect-other-name
 
   with-parameter-group-clauses:
-    # WITH ( parameter [= value] [, ...] ) (CREATE INDEX, COPY)
+    # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )
+    #   (CREATE INDEX, COPY, WAIT)
     - match: \b(?i:with)\b
       scope: keyword.other.psql
       push:
@@ -117,8 +142,7 @@ contexts:
         - maybe-group
 
   create-index-condition:
-    # CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] name ] ON ...
-    # https://www.postgresql.org/docs/current/sql-createindex.html
+    # see <create index statement>: INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] <index name> ]
     - meta_prepend: true
     - match: (?=\b(?i:concurrently)\b)
       set:
@@ -126,10 +150,29 @@ contexts:
         - maybe-concurrently
 
   create-other-args:
-    # CREATE ROLE name [ [ WITH ] option [ ... ] ]
-    # CREATE DATABASE name [ WITH ] [ OWNER [=] user_name ] [ TEMPLATE [=] template ] ...
-    # CREATE SEQUENCE name [ INCREMENT [ BY ] increment ] [ START [ WITH ] start ] ...
-    # CREATE TYPE name AS ENUM ( [ 'label' [, ... ] ] ) | AS RANGE ( ... )
+    # <create role statement> ::= CREATE ROLE <role name> [ [ WITH ] <role option> [ ... ] ]
+    # <role option> ::= SUPERUSER | NOSUPERUSER | CREATEDB | NOCREATEDB | ...
+    #   | CONNECTION LIMIT <connlimit> | [ ENCRYPTED ] PASSWORD '<password>' | PASSWORD NULL
+    #   | VALID UNTIL '<timestamp>' | IN ROLE <role name> [ , ... ] | ROLE <role name> [ , ... ]
+    #   | ADMIN <role name> [ , ... ] | SYSID <uid>
+    # <create database statement> ::= CREATE DATABASE <database name>
+    #   [ WITH ] [ OWNER [ = ] <user name> ] [ TEMPLATE [ = ] <template> ]
+    #   [ ENCODING [ = ] <encoding> ] [ STRATEGY [ = ] <strategy> ] ...
+    #   [ TABLESPACE [ = ] <tablespace name> ] ... [ OID [ = ] <oid> ]
+    # <create schema statement> ::= CREATE SCHEMA [ IF NOT EXISTS ] <schema name>
+    #   [ AUTHORIZATION <role specification> ] [ <schema element> [ ... ] ]
+    #   | CREATE SCHEMA [ IF NOT EXISTS ] AUTHORIZATION <role specification> ...
+    # <create sequence statement> ::= CREATE [ { TEMPORARY | TEMP } | UNLOGGED ] SEQUENCE
+    #   [ IF NOT EXISTS ] <sequence name> [ AS <data type> ] [ INCREMENT [ BY ] <increment> ]
+    #   [ MINVALUE <minvalue> | NO MINVALUE ] [ MAXVALUE <maxvalue> | NO MAXVALUE ]
+    #   [ [ NO ] CYCLE ] [ START [ WITH ] <start> ] [ CACHE <cache> ]
+    #   [ OWNED BY { <table name> . <column name> | NONE } ]
+    # <create type statement> ::= CREATE TYPE <type name> AS ENUM ( [ '<label>' [ , ... ] ] )
+    #   | CREATE TYPE <type name> AS RANGE ( SUBTYPE = <subtype> [ , ... ] ) | ...
+    # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
+    #   <table name> [ ( <column name> [ , ... ] ) ] [ USING <index method> ]
+    #   [ WITH ( <storage parameter> [ = <value> ] [ , ... ] ) ]
+    #   [ TABLESPACE <tablespace name> ] AS <query expression> [ WITH [ NO ] DATA ]
     # https://www.postgresql.org/docs/current/sql-createrole.html
     # https://www.postgresql.org/docs/current/sql-createdatabase.html
     # https://www.postgresql.org/docs/current/sql-createschema.html
@@ -147,7 +190,9 @@ contexts:
       push: expect-user-name
     - match: \b{{role_database_sequence_options}}\b
       scope: storage.modifier.psql
-    # START [ WITH ] start | RESTART [ [ WITH ] restart ]
+    # <sequence start option> ::= START [ WITH ] <start> | RESTART [ [ WITH ] <restart> ]
+    # https://www.postgresql.org/docs/current/sql-createsequence.html
+    # https://www.postgresql.org/docs/current/sql-altersequence.html
     - match: \b(?i:(start|restart)(?:\s+(with))?)\b
       captures:
         1: storage.modifier.psql
@@ -155,7 +200,7 @@ contexts:
     - include: replication-object-clauses
 
   create-other-as-args:
-    # CREATE TYPE name AS ENUM ( [ 'label' [, ... ] ] ) | AS RANGE ( ... )
+    # see <create type statement>: AS { ENUM | RANGE } ( ... )
     # https://www.postgresql.org/docs/current/sql-createtype.html
     - meta_prepend: true
     - match: \b(?i:enum|range)\b
@@ -163,7 +208,9 @@ contexts:
       set: create-other-args
 
   create-other-for-clause-args:
-    # CREATE PUBLICATION name [ FOR { publication_object [, ...] | publication_all_object [, ...] } ]
+    # <create publication statement> ::= CREATE PUBLICATION <publication name>
+    #   [ FOR { <publication object> [ , ... ] | <publication all object> [ , ... ] } ]
+    #   [ WITH ( <publication parameter> [ = <value> ] [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createpublication.html
     - meta_prepend: true
     - match: \b{{publication_all_objects}}\b
@@ -179,9 +226,11 @@ contexts:
       set: publication-objects
 
   publication-objects:
-    # publication_object: TABLE table_and_columns [, ...] | TABLES IN SCHEMA { schema_name | CURRENT_SCHEMA } [, ...]
-    # publication_all_object: ALL TABLES [ EXCEPT ( TABLE table_object [, ...] ) ] | ALL SEQUENCES
-    # table_and_columns: [ ONLY ] table_name [ * ] [ ( column_name [, ...] ) ] [ WHERE ( expression ) ]
+    # <publication object> ::= TABLE <table and columns> [ , ... ]
+    #   | TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA } [ , ... ]
+    # <publication all object> ::= ALL TABLES [ EXCEPT ( <except table object> [ , ... ] ) ]
+    #   | ALL SEQUENCES
+    # https://www.postgresql.org/docs/current/sql-createpublication.html
     - match: \b(?i:except)\b
       scope: keyword.other.ddl.psql
       push: publication-except-args
@@ -193,6 +242,7 @@ contexts:
     - include: else-pop
 
   publication-except-args:
+    # <except table object> ::= TABLE <table object> [ , ... ]
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-publication-except-args
@@ -205,6 +255,9 @@ contexts:
     - include: comma-separators
 
   publication-tables:
+    # <table and columns> ::= <table object> [ ( <column name> [ , ... ] ) ]
+    #   [ WHERE ( <expression> ) ]
+    # <table object> ::= [ ONLY ] <table name> [ * ]
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:only)\b
@@ -218,7 +271,8 @@ contexts:
       push: expect-table-name
 
   triggered-action:
-    # CREATE TRIGGER ... [ FOR [ EACH ] { ROW | STATEMENT } ] EXECUTE { FUNCTION | PROCEDURE } function_name ( arguments )
+    # see <create trigger statement>:
+    #   EXECUTE { FUNCTION | PROCEDURE } <function name> ( <arguments> )
     # https://www.postgresql.org/docs/current/sql-createtrigger.html
     - meta_prepend: true
     - match: \b(?i:execute\s+(?:function|procedure))\b
@@ -226,8 +280,10 @@ contexts:
       set: create-common-args
 
   create-other-with-clause-args:
-    # CREATE VIEW | MATERIALIZED VIEW ... WITH ( parameter [= value] [, ...] )
-    # CREATE ROLE | DATABASE ... [ WITH ] option [ ... ]
+    # <view with options> ::= WITH ( <view option name> [ = <value> ] [ , ... ] )
+    #   (CREATE VIEW | MATERIALIZED VIEW)
+    # CREATE ROLE | DATABASE ... [ WITH ] <option> [ ... ] (see create-other-args)
+    # https://www.postgresql.org/docs/current/sql-createview.html
     - include: with-parameter-groups
     - match: (?=\S)
       set: create-other-with-options
@@ -236,14 +292,19 @@ contexts:
     - include: create-other-args
 
   with-parameter-groups:
-    # WITH ( parameter [= value] [, ...] )
+    # ( <parameter> [ = <value> ] [ , ... ] )
     - match: (?=\()
       set: maybe-group
 
   replication-object-clauses:
-    # CREATE SUBSCRIPTION name { SERVER server_name | CONNECTION 'conninfo' } PUBLICATION name [, ...]
-    # ALTER SUBSCRIPTION name { SERVER server_name | [ ADD | DROP | SET ] PUBLICATION ... |
-    #   REFRESH { PUBLICATION | SEQUENCES } | ... }
+    # <create subscription statement> ::= CREATE SUBSCRIPTION <subscription name>
+    #   { SERVER <server name> | CONNECTION '<conninfo>' }
+    #   PUBLICATION <publication name> [ , ... ]
+    #   [ WITH ( <subscription parameter> [ = <value> ] [ , ... ] ) ]
+    # <alter subscription statement> ::= ALTER SUBSCRIPTION <subscription name>
+    #   { SERVER <server name> | CONNECTION '<conninfo>'
+    #   | { SET | ADD | DROP } PUBLICATION <publication name> [ , ... ] [ WITH ( ... ) ]
+    #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
     # https://www.postgresql.org/docs/current/sql-createsubscription.html
     # https://www.postgresql.org/docs/current/sql-altersubscription.html
     - match: \b(?i:server)\b
@@ -255,8 +316,11 @@ contexts:
     - match: \b(?i:refresh)\b
       scope: keyword.other.ddl.psql
       push: subscription-refresh-args
-    # CREATE FOREIGN DATA WRAPPER name [ HANDLER handler_function | NO HANDLER ]
-    #   [ VALIDATOR validator_function | NO VALIDATOR ] [ CONNECTION connection_function | NO CONNECTION ]
+    # <create foreign data wrapper statement> ::= CREATE FOREIGN DATA WRAPPER
+    #   <foreign data wrapper name> [ HANDLER <handler function> | NO HANDLER ]
+    #   [ VALIDATOR <validator function> | NO VALIDATOR ]
+    #   [ CONNECTION <connection function> | NO CONNECTION ]
+    #   [ OPTIONS ( <option> '<value>' [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createforeigndatawrapper.html
     - match: \b(?i:no\s+{{fdw_function_kinds}})\b
       scope: keyword.other.ddl.psql
@@ -276,23 +340,39 @@ contexts:
     - include: else-pop
 
   subscription-refresh-args:
-    # REFRESH { PUBLICATION [ WITH ( refresh_option [= value] [, ... ] ) ] | SEQUENCES }
+    # <subscription refresh clause> ::= REFRESH PUBLICATION
+    #   [ WITH ( <refresh option> [ = <value> ] [ , ... ] ) ] | REFRESH SEQUENCES
+    # https://www.postgresql.org/docs/current/sql-altersubscription.html
     - match: \b(?i:publication|sequences)\b
       scope: keyword.other.ddl.psql
       pop: 1
     - include: else-pop
 
   create-table-args:
+    # <create table statement> ::= CREATE [ <persistence mode> ] TABLE [ IF NOT EXISTS ]
+    #   <table name> { ( [ <table element> [ , ... ] ] ) [ INHERITS ( <parent table> [ , ... ] ) ]
+    #   | PARTITION OF <parent table> [ ( ... ) ] { FOR VALUES <partition bound spec> | DEFAULT } }
+    #   [ <partition by clause> ] [ USING <table access method> ]
+    #   [ WITH ( <storage parameter> [ = <value> ] [ , ... ] ) | WITHOUT OIDS ]
+    #   [ ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP } ] [ TABLESPACE <tablespace name> ]
     # https://www.postgresql.org/docs/current/sql-createtable.html
     - meta_prepend: true
-    # PARTITION BY { RANGE | LIST | HASH } ( { column_name | ( expression ) } [, ... ] )
-    # PARTITION OF parent_table FOR VALUES partition_bound_spec
+    # <partition by clause> ::= PARTITION BY { RANGE | LIST | HASH }
+    #   ( { <column name> | ( <expression> ) } [ COLLATE <collation> ] [ <opclass> ] [ , ... ] )
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-PARTITION-BY
     # https://www.postgresql.org/docs/current/ddl-partitioning.html#DDL-PARTITIONING-DECLARATIVE
     - match: \b(?i:partition\s+by\s+(?:range|list|hash))\b
       scope: keyword.other.ddl.psql
+    # <partition of clause> ::= PARTITION OF <parent table>
+    #   { FOR VALUES <partition bound spec> | DEFAULT }
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARTITION
     - match: \b(?i:partition\s+of)\b
       scope: keyword.other.ddl.psql
       push: expect-table-name
+    # <partition bound spec> ::= IN ( <partition bound expr> [ , ... ] )
+    #   | FROM ( { <partition bound expr> | MINVALUE | MAXVALUE } [ , ... ] )
+    #     TO ( { <partition bound expr> | MINVALUE | MAXVALUE } [ , ... ] )
+    #   | WITH ( MODULUS <numeric literal> , REMAINDER <numeric literal> )
     - match: \b(?i:for\s+values(?:\s+(?:from|in|with))?)\b
       scope: keyword.other.ddl.psql
     - match: \b(?i:to)\b
@@ -301,17 +381,25 @@ contexts:
       scope: storage.modifier.psql
     - match: \b(?i:minvalue|maxvalue)\b
       scope: constant.language.psql
+    # <inherits clause> ::= INHERITS ( <parent table> [ , ... ] )
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-INHERITS
     - match: \b(?i:inherits)\b
       scope: keyword.other.ddl.psql
+    # <without oids clause> ::= WITHOUT OIDS
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-WITHOUT-OIDS
     - match: \b(?i:without)\b
       scope: keyword.other.psql
       push:
         - without-clause-meta
         - create-table-with-clause-args
+    # <tablespace clause> ::= TABLESPACE <tablespace name>
+    # <table access method clause> ::= USING <table access method>
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-TABLESPACE
     - match: \b(?i:tablespace|using)\b
       scope: keyword.other.ddl.psql
       push: expect-other-name
-    # ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP }
+    # <on commit clause> ::= ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP }
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-ON-COMMIT
     - match: \b(?i:on)\b
       scope: keyword.other.psql
       push: create-table-on-clause-args
@@ -329,7 +417,9 @@ contexts:
     - include: else-pop
 
   create-table-with-clause-args:
-    # WITH ( storage_parameter [= value] [, ... ] ) | { WITH | WITHOUT } OIDS
+    # <table storage clause> ::= WITH ( <storage parameter> [ = <value> ] [ , ... ] )
+    #   | { WITH | WITHOUT } OIDS
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-WITH
     - meta_prepend: true
     - include: with-parameter-groups
     - match: \b(?i:oids)\b
@@ -337,6 +427,7 @@ contexts:
       pop: 1
 
   on-conflict-select-args:
+    # DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] (see <conflict action>)
     - include: locking-clauses
     - include: else-pop
 
@@ -347,7 +438,11 @@ contexts:
     - include: drop-extension
 
   drop-extension:
+    # see <drop extension statement> (drop-extension-args)
+    # <drop domain statement> ::= DROP DOMAIN [ IF EXISTS ] <domain name> [ , ... ]
+    #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropextension.html
+    # https://www.postgresql.org/docs/current/sql-dropdomain.html
     - match: \b(?i:extension|domain)\b
       scope: keyword.other.ddl.psql
       set:
@@ -356,7 +451,8 @@ contexts:
         - drop-extension-condition
 
   drop-extension-args:
-    # DROP EXTENSION [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]
+    # <drop extension statement> ::= DROP EXTENSION [ IF EXISTS ] <extension name> [ , ... ]
+    #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropextension.html
     - meta_scope: meta.extension.psql
     - match: ','
@@ -373,7 +469,16 @@ contexts:
 
   alter-target:
     - meta_prepend: true
+    # see <alter extension statement> (alter-extension-args)
+    # <alter domain statement> ::= ALTER DOMAIN <domain name>
+    #   { { SET DEFAULT <expression> | DROP DEFAULT } | { SET | DROP } NOT NULL
+    #   | ADD <domain constraint> [ NOT VALID ]
+    #   | DROP CONSTRAINT [ IF EXISTS ] <constraint name> [ RESTRICT | CASCADE ]
+    #   | RENAME CONSTRAINT <constraint name> TO <new constraint name>
+    #   | VALIDATE CONSTRAINT <constraint name> | OWNER TO <role specification>
+    #   | RENAME TO <new name> | SET SCHEMA <new schema> }
     # https://www.postgresql.org/docs/current/sql-alterextension.html
+    # https://www.postgresql.org/docs/current/sql-alterdomain.html
     - match: \b(?i:extension|domain)\b
       scope: keyword.other.ddl.psql
       set:
@@ -381,9 +486,12 @@ contexts:
         - expect-extension-name
 
   alter-extension-args:
-    # ALTER EXTENSION name UPDATE [ TO new_version ]
-    # ALTER EXTENSION name SET SCHEMA new_schema
-    # ALTER EXTENSION name { ADD | DROP } member_object
+    # <alter extension statement> ::= ALTER EXTENSION <extension name>
+    #   { UPDATE [ TO <new version> ] | SET SCHEMA <new schema>
+    #   | { ADD | DROP } <member object> }
+    # <member object> ::= ACCESS METHOD <object name>
+    #   | AGGREGATE <aggregate name> ( <aggregate signature> )
+    #   | CAST ( <source type> AS <target type> ) | ... | VIEW <object name>
     # https://www.postgresql.org/docs/current/sql-alterextension.html
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
@@ -401,15 +509,15 @@ contexts:
     - include: else-pop
 
   alter-table-with-clause-args:
-    # SET WITHOUT { OIDS | CLUSTER }
+    # see <set without clause>
     - match: \b(?i:oids|cluster)\b
       scope: storage.modifier.psql
       pop: 1
     - include: else-pop
 
   rename-column-to:
-    # RENAME [ COLUMN ] column_name TO new_column_name
-    # RENAME CONSTRAINT constraint_name TO new_constraint_name
+    # <rename column clause> ::= RENAME [ COLUMN ] <column name> TO <new column name>
+    # <rename constraint clause> ::= RENAME CONSTRAINT <constraint name> TO <new constraint name>
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.sql
@@ -423,8 +531,14 @@ contexts:
     - include: replication-object-clauses
 
   alter-table-args:
+    # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] [ ONLY ] <table name> [ * ]
+    #   { <alter table action> [ , ... ] | <rename column clause> | <rename constraint clause> }
+    #   | ALTER TABLE [ IF EXISTS ] <table name> { RENAME TO <new name> | SET SCHEMA <new schema>
+    #   | ATTACH PARTITION <partition name> { FOR VALUES <partition bound spec> | DEFAULT }
+    #   | DETACH PARTITION <partition name> [ CONCURRENTLY | FINALIZE ] }
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
+    # <alter column clause> ::= ALTER [ COLUMN ] <column name> <alter column action>
     - match: \b(?i:(alter)(?:\s+(column))?)\b(?!\s+(?i:constraint)\b)
       captures:
         1: keyword.other.ddl.sql
@@ -432,11 +546,13 @@ contexts:
       push:
         - alter-column-action
         - expect-column-name
+    # <rename table clause> ::= RENAME TO <new name>
     - match: \b(?i:(rename)\s+(to))\b
       captures:
         1: keyword.other.ddl.sql
         2: keyword.other.ddl.sql
       push: expect-table-creation-name
+    # see <rename column clause> (rename-column-to)
     - match: \b(?i:(rename)(?:\s+(column))?)\b
       captures:
         1: keyword.other.ddl.sql
@@ -451,18 +567,29 @@ contexts:
       push:
         - rename-column-to
         - expect-constraint-name
+    # <drop constraint clause> ::= DROP CONSTRAINT [ IF EXISTS ] <constraint name>
+    #   [ RESTRICT | CASCADE ]
     - match: \b(?i:drop\s+constraint(?:\s+if\s+exists)?)\b
       scope: keyword.other.ddl.sql
       push: expect-constraint-name
+    # <owner to clause> ::= OWNER TO { <new owner> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
     - match: \b(?i:owner\s+to)\b
       scope: keyword.other.ddl.psql
       push: expect-user-name
+    # <set schema clause> ::= SET SCHEMA <new schema>
     - match: \b(?i:set\s+schema)\b
       scope: keyword.other.ddl.psql
       push: expect-schema-name
+    # <alter table action> ::= SET TABLESPACE <new tablespace> | SET { LOGGED | UNLOGGED }
+    #   | SET ACCESS METHOD { <new access method> | DEFAULT }
+    #   | { ENABLE | DISABLE } [ REPLICA | ALWAYS ] { TRIGGER | RULE } ...
+    #   | { ENABLE | DISABLE | FORCE | NO FORCE } ROW LEVEL SECURITY
+    #   | { ATTACH | DETACH } PARTITION ... | [ NO ] INHERIT <parent table>
+    #   | VALIDATE CONSTRAINT <constraint name> | CLUSTER ON <index name>
+    #   | REPLICA IDENTITY { DEFAULT | USING INDEX <index name> | FULL | NOTHING } | ...
     - match: \b{{alter_table_actions}}\b
       scope: keyword.other.ddl.psql
-    # SET WITHOUT { OIDS | CLUSTER }
+    # <set without clause> ::= SET WITHOUT { OIDS | CLUSTER }
     - match: \b(?i:set)\b(?=\s+(?i:without\s+(?:oids|cluster))\b)
       scope: keyword.other.ddl.psql
     - match: \b(?i:without)\b
@@ -472,10 +599,12 @@ contexts:
         - alter-table-with-clause-args
 
   alter-column-action:
-    # ALTER [ COLUMN ] column_name [ SET DATA ] TYPE data_type [ COLLATE collation ] [ USING expression ]
-    # ALTER [ COLUMN ] column_name { SET DEFAULT expression | DROP DEFAULT }
-    # ALTER [ COLUMN ] column_name { SET | DROP } NOT NULL
-    # ALTER [ COLUMN ] column_name ADD GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY
+    # <alter column action> ::= [ SET DATA ] TYPE <data type> [ COLLATE <collation> ]
+    #   [ USING <expression> ] | SET DEFAULT <expression> | DROP DEFAULT
+    #   | { SET | DROP } NOT NULL | SET STATISTICS { <integer> | DEFAULT }
+    #   | SET STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT }
+    #   | SET COMPRESSION <compression method>
+    #   | ADD GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY [ ( <sequence options> ) ] | ...
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
     - match: \b(?i:(?:set\s+data\s+)?type)\b
@@ -492,6 +621,8 @@ contexts:
 ###[ DDL STATEMENT PROTOTYPES ]################################################
 
   on-table-names:
+    # ON [ ONLY ] <table name> (CREATE INDEX)
+    # https://www.postgresql.org/docs/current/sql-createindex.html
     - meta_prepend: true
     - match: \b(?i:(on)(?:\s+(only))?)\b
       captures:
@@ -503,39 +634,53 @@ contexts:
 
   dml-statements:
     - meta_prepend: true
-    # SELECT DISTINCT ON ( expression [, ...] ) ...
+    # <distinct clause> ::= DISTINCT [ ON ( <expression> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-DISTINCT
     - match: \b(?i:distinct\s+on)\b
       scope: keyword.other.dml.sql
+    # <on conflict clause> ::= ON CONFLICT [ <conflict target> ] <conflict action>
     # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
     - match: \b(?i:on\s+conflict)\b
       scope: keyword.other.dml.psql
+    # <conflict target> ::= ( { <index column name> | ( <index expression> ) }
+    #   [ COLLATE <collation> ] [ <opclass> ] [ , ... ] ) [ WHERE <index predicate> ]
+    #   | ON CONSTRAINT <constraint name>
     - match: \b(?i:on\s+constraint)\b
       scope: keyword.other.dml.psql
       push: expect-constraint-name
+    # <conflict action> ::= DO NOTHING
+    #   | DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE <condition> ]
+    #   | DO UPDATE SET <set clause list> [ WHERE <condition> ]
     - match: \b(?i:do\s+nothing)\b
       scope: keyword.other.dml.psql
-    # DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE condition ]
     - match: \b(?i:do\s+select)\b
       scope: keyword.other.dml.psql
       push: on-conflict-select-args
     - match: \b(?i:do\s+update)\b
       scope: keyword.other.dml.psql
       push: maybe-set-clause-list
-    # DELETE FROM t USING u
+    # <delete using clause> ::= USING <from item> [ , ... ]
     # https://www.postgresql.org/docs/current/sql-delete.html
     - match: \b(?i:using)\b(?!\s*\()
       scope: keyword.other.dml.psql
       push: table-name-or-subquery
-    # table_name TABLESAMPLE sampling_method ( argument [, ...] ) [ REPEATABLE ( seed ) ]
-    # https://www.postgresql.org/docs/current/sql-select.html
+    # <tablesample clause> ::= TABLESAMPLE <sampling method> ( <argument> [ , ... ] )
+    #   [ REPEATABLE ( <seed> ) ]
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
     - match: \b(?i:tablesample)\b
       scope: keyword.other.dml.psql
-    # function_name ( ... ) [ WITH ORDINALITY ]
-    # https://www.postgresql.org/docs/current/sql-select.html
+    # <function from item> ::= [ LATERAL ] <function name> ( [ <argument> [ , ... ] ] )
+    #   [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
     - include: with-ordinality
 
   join-expressions:
+    # <joined from item> ::= <from item> <join type> <from item>
+    #   { ON <join condition> | USING ( <join column> [ , ... ] ) [ AS <join using alias> ] }
+    #   | <from item> NATURAL <join type> <from item> | <from item> CROSS JOIN <from item>
+    # <join type> ::= [ INNER ] JOIN | LEFT [ OUTER ] JOIN | RIGHT [ OUTER ] JOIN
+    #   | FULL [ OUTER ] JOIN
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
     - meta_prepend: true
     - match: \b{{join_type_keywords}}\b(?!\s*\()
@@ -553,13 +698,22 @@ contexts:
 ###[ DML SET STATEMENTS ]######################################################
 
   set-target:
+    # <set statement> ::= SET [ SESSION | LOCAL ] <configuration parameter> { TO | = }
+    #   { <value> [ , ... ] | DEFAULT }
+    #   | SET [ SESSION | LOCAL ] TIME ZONE { <value> | LOCAL | DEFAULT }
     # https://www.postgresql.org/docs/current/sql-set.html
     - meta_prepend: true
     - match: \b(?i:session|local)\b(?!\s*=|\s+(?i:characteristics)\b)
       scope: storage.modifier.psql
+    # <set role statement> ::= SET [ SESSION | LOCAL ] ROLE { <role name> | NONE }
+    # <set session authorization statement> ::= SET [ SESSION | LOCAL ]
+    #   SESSION AUTHORIZATION { <user name> | DEFAULT }
+    # https://www.postgresql.org/docs/current/sql-set-role.html
+    # https://www.postgresql.org/docs/current/sql-set-session-authorization.html
     - match: \b(?i:role|session\s+authorization)\b
       scope: keyword.other.psql
       set: expect-user-name
+    # SET { TIME ZONE | SCHEMA | NAMES } <value>
     - match: \b{{setting_targets}}\b
       scope: keyword.other.psql
       pop: 1
@@ -570,8 +724,7 @@ contexts:
       set: [set-value, variable-name, single-identifier]
 
   set-value:
-    # SET [ SESSION | LOCAL ] configuration_parameter { TO | = } { value | 'value' | DEFAULT }
-    # https://www.postgresql.org/docs/current/sql-set.html
+    # see <set statement>: { TO | = } { <value> [ , ... ] | DEFAULT }
     - match: \b(?i:to)\b
       scope: keyword.operator.assignment.sql
     - include: default-constants
@@ -584,6 +737,8 @@ contexts:
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:
+    # <variable declaration> ::= <variable name> [ CONSTANT ] <data type>
+    #   [ COLLATE <collation name> ] [ NOT NULL ] [ { DEFAULT | := | = } <expression> ] ;
     # https://www.postgresql.org/docs/current/plpgsql-declarations.html
     # PL/pgSQL declaration sections contain several statements
     # and are terminated by BEGIN.
@@ -591,8 +746,9 @@ contexts:
     - include: statement-terminators
 
   variable-declaration-type:
-    # DECLARE name [ BINARY ] [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
-    #     CURSOR [ { WITH | WITHOUT } HOLD ] FOR query
+    # <declare cursor statement> ::= DECLARE <cursor name> [ BINARY ]
+    #   [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
+    #   CURSOR [ { WITH | WITHOUT } HOLD ] FOR <query expression>
     # https://www.postgresql.org/docs/current/sql-declare.html
     - meta_prepend: true
     - match: (?i:binary)\b
@@ -601,6 +757,7 @@ contexts:
 ###[ DDL COMMENT STATEMENTS ]##################################################
 
   comment-statements:
+    # <comment statement> ::= COMMENT ON <comment target> IS { <string literal> | NULL }
     # https://www.postgresql.org/docs/current/sql-comment.html
     - match: \b(?i:(comment)\s+(on))\b
       captures:
@@ -616,6 +773,16 @@ contexts:
     - include: sql
 
   comment-target:
+    # <comment target> ::= ACCESS METHOD <object name>
+    #   | AGGREGATE <aggregate name> ( <aggregate signature> )
+    #   | CAST ( <source type> AS <target type> ) | COLUMN <relation name> . <column name>
+    #   | CONSTRAINT <constraint name> ON [ DOMAIN ] { <table name> | <domain name> }
+    #   | EXTENSION <object name> | { FUNCTION | PROCEDURE | ROUTINE } <routine name>
+    #     [ ( [ [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ] ) ]
+    #   | OPERATOR <operator name> ( <left type> , <right type> )
+    #   | OPERATOR { CLASS | FAMILY } <object name> USING <index method>
+    #   | { POLICY | RULE | TRIGGER } <object name> ON <table name>
+    #   | TABLE <object name> | ... | VIEW <object name>
     # https://www.postgresql.org/docs/current/sql-comment.html
     # final comment value
     - match: \b(?i:is)\b
@@ -678,45 +845,62 @@ contexts:
   other-statements:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
     - meta_prepend: true
-    # IF ... THEN ... [ ELSIF ... THEN ... ] [ ELSE ... ] END IF
+    # see <if statement>
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
     - match: \b{{conditional_keywords}}\b
       scope: keyword.control.conditional.sql
-    # [ <<label>> ] LOOP statements END LOOP [ label ]
+    # see <loop statement>
+    # <while statement> ::= [ << <label> >> ] WHILE <boolean expression>
+    #   LOOP <statements> END LOOP [ <label> ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS
     - match: \b{{loop_keywords}}\b
       scope: keyword.control.loop.sql
+    # <begin statement> ::= BEGIN [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
+    # https://www.postgresql.org/docs/current/sql-begin.html
     - match: \b(?i:begin(?:\s+(?:work|transaction))?)\b
       scope: keyword.other.luw.sql
       push: transaction-meta
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.sql
+    # <continue statement> ::= CONTINUE [ <label> ] [ WHEN <boolean expression> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE
     - match: \b(?i:continue)\b
       scope: keyword.control.flow.continue.sql
+    # <exit statement> ::= EXIT [ <label> ] [ WHEN <boolean expression> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
     - match: \b(?i:exit)\b
       scope: keyword.control.flow.exit.sql
-    # RETURN [ NEXT | QUERY ] expression
+    # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
+    #   | RETURN QUERY <query expression>
+    #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
     - match: \b(?i:return(?:\s+(?:next|query))?)\b
       scope: keyword.control.flow.return.sql
-    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html
+    # <raise statement> ::= RAISE [ <level> ] '<format>' [ , <expression> [ , ... ] ]
+    #   [ USING <option> { = | := } <expression> [ , ... ] ]
+    #   | RAISE [ <level> ] <condition name> [ USING ... ]
+    #   | RAISE [ <level> ] SQLSTATE '<sqlstate>' [ USING ... ]
+    #   | RAISE [ <level> ] USING <option> { = | := } <expression> [ , ... ] | RAISE
+    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
     - match: \b(?i:raise)\b
       scope: keyword.control.flow.raise.psql
       push:
         - raise-statement
         - raise-level
-    # PERFORM query
+    # <perform statement> ::= PERFORM <query expression>
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL
     - match: \b(?i:perform)\b
       scope: keyword.other.psql
       push: perform-statement
-    # DO [ LANGUAGE lang_name ] code
+    # <do statement> ::= DO [ LANGUAGE <language name> ] <code>
     # https://www.postgresql.org/docs/current/sql-do.html
     - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
       scope: keyword.other.psql
       push:
         - do-meta
         - maybe-dollar-quoted-body
+    # <explain statement> ::= EXPLAIN [ ( <explain option> [ , ... ] ) ] <statement>
+    #   | EXPLAIN [ ANALYZE ] [ VERBOSE ] <statement>
     # https://www.postgresql.org/docs/current/sql-explain.html
     - match: \b(?i:explain)\b
       scope: keyword.other.psql
@@ -724,29 +908,47 @@ contexts:
         - explain-meta
         - prefixed-statement
         - maintenance-options
+    # <vacuum statement> ::= VACUUM [ ( <vacuum option> [ , ... ] ) ]
+    #   [ <table and columns> [ , ... ] ]
+    # <analyze statement> ::= ANALYZE [ ( <analyze option> [ , ... ] ) ]
+    #   [ <table and columns> [ , ... ] ]
+    # <cluster statement> ::= CLUSTER [ ( <option> [ , ... ] ) ]
+    #   [ <table name> [ USING <index name> ] ]
+    # <reindex statement> ::= REINDEX [ ( <option> [ , ... ] ) ]
+    #   { INDEX | TABLE | SCHEMA | DATABASE | SYSTEM } [ CONCURRENTLY ] [ <name> ]
+    # <repack statement> ::= REPACK [ ( <option> [ , ... ] ) ]
+    #   [ <table and columns> [ USING INDEX [ <index name> ] ] ]
     # https://www.postgresql.org/docs/current/sql-vacuum.html
+    # https://www.postgresql.org/docs/current/sql-analyze.html
+    # https://www.postgresql.org/docs/current/sql-cluster.html
+    # https://www.postgresql.org/docs/current/sql-reindex.html
+    # https://www.postgresql.org/docs/current/sql-repack.html
     - match: \b{{maintenance_commands}}\b
       scope: keyword.other.psql
       push:
         - maintenance-statement
         - maintenance-options
-    # CHECKPOINT [ ( option [, ...] ) ]
+    # <checkpoint statement> ::= CHECKPOINT [ ( <checkpoint option> [ , ... ] ) ]
+    # <checkpoint option> ::= FLUSH_UNLOGGED [ <boolean> ] | MODE { FAST | SPREAD }
     # https://www.postgresql.org/docs/current/sql-checkpoint.html
     - match: \b(?i:checkpoint)\b
       scope: keyword.other.psql
       push:
         - maintenance-meta
         - maintenance-options
-    # DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
+    # <discard statement> ::= DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
     # https://www.postgresql.org/docs/current/sql-discard.html
     - match: \b(?i:discard\s+(?:all|plans|sequences|temp(?:orary)?))\b
       scope: keyword.other.psql
       push: maintenance-meta
-    # WAIT FOR LSN 'lsn' [ WITH ( option [, ...] ) ]
+    # <wait statement> ::= WAIT FOR LSN '<lsn>' [ WITH ( <wait option> [ , ... ] ) ]
+    # <wait option> ::= MODE '<mode>' | TIMEOUT '<timeout>' | NO_THROW
     # https://www.postgresql.org/docs/current/sql-wait.html
     - match: \b(?i:wait\s+for\s+lsn)\b
       scope: keyword.other.psql
       push: wait-statement
+    # <refresh materialized view statement> ::= REFRESH MATERIALIZED VIEW [ CONCURRENTLY ]
+    #   <materialized view name> [ WITH [ NO ] DATA ]
     # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
     - match: \b(?i:refresh\s+materialized\s+view)\b
       scope: keyword.other.ddl.psql
@@ -754,39 +956,56 @@ contexts:
         - refresh-statement
         - expect-table-name
         - maybe-concurrently
+    # <show statement> ::= SHOW <configuration parameter> | SHOW ALL
+    # <reset statement> ::= RESET <configuration parameter> | RESET ALL
     # https://www.postgresql.org/docs/current/sql-show.html
+    # https://www.postgresql.org/docs/current/sql-reset.html
     - match: \b(?i:show|reset)\b
       scope: keyword.other.psql
       push:
         - show-meta
         - expect-setting-name
+    # <lock statement> ::= LOCK [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
+    #   [ IN <lock mode> MODE ] [ NOWAIT ]
     # https://www.postgresql.org/docs/current/sql-lock.html
     - match: \b(?i:lock(?:\s+table)?)\b
       scope: keyword.other.psql
       push:
         - lock-meta
         - lock-args
+    # <copy statement> ::= COPY <table name> [ ( <column name> [ , ... ] ) ]
+    #   FROM { '<filename>' | PROGRAM '<command>' | STDIN }
+    #   [ [ WITH ] ( <copy option> [ , ... ] ) ] [ WHERE <condition> ]
+    #   | COPY { <table name> [ ( <column name> [ , ... ] ) ] | ( <query expression> ) }
+    #   TO { '<filename>' | PROGRAM '<command>' | STDOUT }
+    #   [ [ WITH ] ( <copy option> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:copy)\b
       scope: keyword.other.psql
       push:
         - copy-statement
         - expect-table-name
-    # COPY table_name FROM { 'filename' | PROGRAM 'command' | STDIN } ...
+    # <copy source> ::= '<filename>' | PROGRAM '<command>' | STDIN | STDOUT
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b{{copy_sources}}\b
       scope: support.constant.psql
-    # TRUNCATE [ TABLE ] [ ONLY ] name [, ...] [ RESTART | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
+    # <truncate statement> ::= TRUNCATE [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
+    #   [ RESTART IDENTITY | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-truncate.html
     - match: \b{{truncate_options}}\b
       scope: keyword.other.psql
+    # <notify statement> ::= NOTIFY <channel> [ , <payload> ]
+    # <listen statement> ::= LISTEN <channel>
+    # <unlisten statement> ::= UNLISTEN { <channel> | * }
     # https://www.postgresql.org/docs/current/sql-notify.html
+    # https://www.postgresql.org/docs/current/sql-listen.html
+    # https://www.postgresql.org/docs/current/sql-unlisten.html
     - match: \b{{notification_commands}}\b
       scope: keyword.other.psql
       push:
         - notify-statement
         - expect-other-name
-    # CALL name ( [ argument ] [, ...] )
+    # <call statement> ::= CALL <procedure name> ( [ <argument> ] [ , ... ] )
     # https://www.postgresql.org/docs/current/sql-call.html
     - match: \b(?i:call)\b
       scope: keyword.other.psql
@@ -794,8 +1013,7 @@ contexts:
 
   copy-statement:
     - meta_scope: meta.statement.copy.sql
-    # COPY ... [ [ WITH ] ( option [, ...] ) ]
-    # https://www.postgresql.org/docs/current/sql-copy.html
+    # see <copy statement>: [ [ WITH ] ( <copy option> [ , ... ] ) ]
     - include: with-parameter-group-clauses
     - include: statement-end
     - include: sql
@@ -806,10 +1024,7 @@ contexts:
     - include: immediately-pop
 
   expect-setting-name:
-    # SHOW name | SHOW ALL
-    # RESET configuration_parameter | RESET ALL
-    # https://www.postgresql.org/docs/current/sql-show.html
-    # https://www.postgresql.org/docs/current/sql-reset.html
+    # see <show statement>, <reset statement>: ALL | <configuration parameter>
     - match: \b{{special_setting_names}}\b
       scope: constant.language.psql
       pop: 1
@@ -821,7 +1036,9 @@ contexts:
     - include: immediately-pop
 
   lock-args:
-    # LOCK [ TABLE ] [ ONLY ] name [ * ] [, ...] [ IN lockmode MODE ] [ NOWAIT ]
+    # see <lock statement>
+    # <lock mode> ::= ACCESS SHARE | ROW SHARE | ROW EXCLUSIVE | SHARE UPDATE EXCLUSIVE
+    #   | SHARE | SHARE ROW EXCLUSIVE | EXCLUSIVE | ACCESS EXCLUSIVE
     # https://www.postgresql.org/docs/current/sql-lock.html
     - match: \b(?i:only)\b
       scope: keyword.other.psql
@@ -850,9 +1067,13 @@ contexts:
     - include: immediately-pop
 
   maintenance-options:
-    # EXPLAIN [ ( option [, ...] ) ] statement
-    # VACUUM [ ( option [, ...] ) ] [ table_and_columns [, ...] ]
-    # ANALYZE [ ( option [, ...] ) ] [ table_and_columns [, ...] ]
+    # <maintenance options> ::= ( <option> [ <value> ] [ , ... ] )
+    #   | [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ]
+    #   (EXPLAIN, VACUUM, ANALYZE, CLUSTER, REINDEX, REPACK, CHECKPOINT)
+    # <explain option> ::= ANALYZE [ <boolean> ] | VERBOSE [ <boolean> ] | COSTS [ <boolean> ]
+    #   | ... | FORMAT { TEXT | XML | JSON | YAML }
+    # <vacuum option> ::= FREEZE [ <boolean> ] | VERBOSE [ <boolean> ] | ANALYZE [ <boolean> ]
+    #   | ... | PARALLEL <integer> | BUFFER_USAGE_LIMIT <size> | FULL [ <boolean> ]
     # https://www.postgresql.org/docs/current/sql-explain.html
     # https://www.postgresql.org/docs/current/sql-vacuum.html
     # https://www.postgresql.org/docs/current/sql-analyze.html
@@ -877,14 +1098,15 @@ contexts:
   maintenance-statement:
     - meta_scope: meta.statement.maintenance.sql
     - include: statement-end
-    # CLUSTER [ VERBOSE ] [ table_name [ USING index_name ] ]
-    # REPACK [ ( option [, ...] ) ] [ table_and_columns [ USING INDEX [ index_name ] ] ]
+    # <cluster using clause> ::= USING <index name> (CLUSTER)
+    # <repack using clause> ::= USING INDEX [ <index name> ] (REPACK)
     # https://www.postgresql.org/docs/current/sql-cluster.html
     # https://www.postgresql.org/docs/current/sql-repack.html
     - match: \b(?i:using)\b
       scope: keyword.other.psql
       push: maintenance-using-args
-    # table_and_columns: table_name [ ( column_name [, ...] ) ]
+    # <table and columns> ::= [ ONLY ] <table name> [ * ] [ ( <column name> [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-vacuum.html
     - match: (?=(?:{{simple_identifier}}\s*\.\s*)?{{simple_identifier}}\s*\()
       push:
         - maybe-column-name-list
@@ -903,9 +1125,7 @@ contexts:
     - include: else-pop
 
   maybe-concurrently:
-    # REFRESH MATERIALIZED VIEW [ CONCURRENTLY ] name [ WITH [ NO ] DATA ]
-    # CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] ...
-    # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
+    # see <refresh materialized view statement>, <create index statement>: [ CONCURRENTLY ]
     - match: \b(?i:concurrently)\b
       scope: keyword.other.ddl.psql
       pop: 1
@@ -922,8 +1142,9 @@ contexts:
     - include: sql
 
   raise-level:
-    # RAISE [ level ] 'format' [, expression [, ...]] [ USING option = expression [, ...] ]
-    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html
+    # see <raise statement>
+    # <level> ::= DEBUG | LOG | INFO | NOTICE | WARNING | EXCEPTION
+    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
     - match: \b{{raise_levels}}\b
       scope: constant.language.psql
       pop: 1
@@ -955,13 +1176,23 @@ contexts:
   expressions:
     - meta_prepend: true
     # FROM t, LATERAL (subquery) [AS] alias
+    # <lateral from item> ::= LATERAL ( <query expression> )
+    #   [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
+    # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
     - match: \b(?i:lateral)\b
       scope: keyword.other.dml.psql
       push: table-name-or-subquery
+    # EXCLUDED . <column name> (ON CONFLICT DO UPDATE)
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
     - match: \b(?i:excluded)(?=\s*\.)
       scope: variable.language.psql
+    # <array constructor> ::= ARRAY [ <expression> [ , ... ] ] | ARRAY ( <query expression> )
+    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-ARRAY-CONSTRUCTORS
     - match: \b(?i:array)\b
       scope: keyword.declaration.psql
+    # <subscript> ::= <expression> [ <subscript expression> ]
+    #   | <expression> [ <lower subscript> : <upper subscript> ]
+    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-SUBSCRIPTS
     - match: \[
       scope: punctuation.section.brackets.begin.psql
     - match: \]
@@ -970,6 +1201,8 @@ contexts:
 ###[ EXTENSION EXPRESSIONS ]###################################################
 
   extension-attributes:
+    # VERSION <version> | CASCADE | RESTRICT
+    # (see <create extension statement>, <drop extension statement>)
     - match: \b{{extension_options}}\b
       scope: storage.modifier.psql
 
@@ -980,7 +1213,8 @@ contexts:
       set: [function-body-meta, function-body-definition]
 
   function-body-definition:
-    # AS 'definition' | AS 'obj_file', 'link_symbol' | AS $tag$ definition $tag$
+    # <function definition> ::= '<definition>' | '<obj file>' , '<link symbol>'
+    #   | <dollar-quoted string constant>
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     - include: dollar-quoted-blocks
     - include: strings
@@ -989,6 +1223,7 @@ contexts:
 
   dollar-quoted-blocks:
     # Function bodies and DO blocks are highlighted as code.
+    # see <dollar-quoted string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - match: \$(\w*)\$
       scope: meta.block.psql punctuation.section.block.begin.psql
@@ -999,29 +1234,31 @@ contexts:
         0: meta.block.psql punctuation.section.block.end.psql
 
   dollar-quoted-body:
-    # CREATE FUNCTION ... AS $tag$ definition $tag$
-    # DO [ LANGUAGE lang_name ] $tag$ code $tag$
+    # CREATE FUNCTION ... AS $tag$ <definition> $tag$
+    # DO [ LANGUAGE <language name> ] $tag$ <code> $tag$
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     # https://www.postgresql.org/docs/current/sql-do.html
+    # <block> ::= [ << <label> >> ] [ DECLARE <declarations> ]
+    #   BEGIN <statements> END [ <label> ] ;
     # https://www.postgresql.org/docs/current/plpgsql-structure.html
     - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
       scope: keyword.control.flow.begin.sql
       push: inside-plpgsql-block
-    # target := expression
+    # <assignment> ::= <variable> { := | = } <expression> ;
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
     - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
       push:
         - plpgsql-assignment
         - plpgsql-assignment-operator
         - plpgsql-assignment-target
-    # https://www.postgresql.org/docs/current/plpgsql-trigger.html
+    # <trigger record variable> ::= NEW | OLD
+    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.psql
     - include: sql
 
   inside-plpgsql-block:
-    # [ <<label>> ] [ DECLARE declarations ] BEGIN statements END [ label ];
-    # https://www.postgresql.org/docs/current/plpgsql-structure.html
+    # see <block>: BEGIN <statements> END [ <label> ]
     - meta_scope: meta.block.sql
     - include: compound-statement-end
     - include: dollar-quoted-body
@@ -1060,6 +1297,8 @@ contexts:
     - include: else-pop
 
   maybe-dollar-quoted-body:
+    # <dollar-quoted string constant> [ LANGUAGE <language name> ] [ <function attribute> ... ]
+    # https://www.postgresql.org/docs/current/sql-do.html
     - include: dollar-quoted-blocks
     - match: \b(?i:(language))\s+(\w+)
       captures:
@@ -1070,6 +1309,7 @@ contexts:
     - include: else-pop
 
   null-call-clause-args:
+    # see <null call clause>: ... NULL INPUT
     - include: null-constants
     - match: \b(?i:input)\b
       scope: storage.modifier.psql
@@ -1079,13 +1319,15 @@ contexts:
 ###[ INDEX EXPRESSIONS ]#######################################################
 
   index-methods:
-    # USING method (CREATE INDEX, COMMENT ON OPERATOR CLASS | FAMILY)
+    # <index method clause> ::= USING <index method>
+    #   (CREATE INDEX, COMMENT ON OPERATOR CLASS | FAMILY)
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.sql
       push: index-type-value
 
   index-type-value:
+    # <index method> ::= BTREE | HASH | GIST | SPGIST | GIN | BRIN
     # https://www.postgresql.org/docs/current/indexes-types.html
     - match: \b{{index_methods}}\b
       scope: constant.language.sql
@@ -1095,6 +1337,8 @@ contexts:
 ###[ COLUMN EXPRESSIONS ]######################################################
 
   inside-column-declaration-list:
+    # <column definition> ::= <column name> <data type> [ STORAGE ... ] [ COMPRESSION ... ]
+    #   [ COLLATE <collation> ] [ <column constraint> [ ... ] ]
     # https://www.postgresql.org/docs/current/sql-createtable.html
     - meta_prepend: true
     # `comment` is a valid PostgreSQL column name, unlike MySQL's COMMENT modifier.
@@ -1108,19 +1352,26 @@ contexts:
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
   expect-function-characteristics:
-    # https://mariadb.com/kb/en/create-function
+    # <create function statement> ::= CREATE [ OR REPLACE ] FUNCTION <function name>
+    #   ( [ [ <argmode> ] [ <argname> ] <argtype> [ { DEFAULT | = } <default expr> ] [ , ... ] ] )
+    #   [ RETURNS <rettype> | RETURNS TABLE ( <column name> <column type> [ , ... ] ) ]
+    #   { LANGUAGE <language name> | ... | AS '<definition>' | AS '<obj file>' , '<link symbol>'
+    #   | <sql body> } ...
+    # https://www.postgresql.org/docs/current/sql-createfunction.html
     - meta_prepend: true
+    # see <function definition>
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set:
         - maybe-dollar-quoted-body
         - expect-function-body-definition
-    # { IMMUTABLE | STABLE | VOLATILE } | [ NOT ] LEAKPROOF | STRICT | PARALLEL { UNSAFE | RESTRICTED | SAFE }
-    # | [ EXTERNAL ] SECURITY { INVOKER | DEFINER } | COST execution_cost | ROWS result_rows | SUPPORT support_function
-    # https://www.postgresql.org/docs/current/sql-createfunction.html
+    # <function attribute> ::= WINDOW | { IMMUTABLE | STABLE | VOLATILE } | [ NOT ] LEAKPROOF
+    #   | STRICT | PARALLEL { UNSAFE | RESTRICTED | SAFE }
+    #   | [ EXTERNAL ] SECURITY { INVOKER | DEFINER } | COST <execution cost>
+    #   | ROWS <result rows> | SUPPORT <support function>
     - match: \b{{function_attributes}}\b
       scope: storage.modifier.psql
-    # { CALLED | RETURNS NULL } ON NULL INPUT
+    # <null call clause> ::= CALLED ON NULL INPUT | RETURNS NULL ON NULL INPUT
     - match: \b(?i:called)\b(?=\s+(?i:on)\b)
       scope: storage.modifier.psql
     - match: \b(?i:returns)\b(?=\s+(?i:null\s+on)\b)
@@ -1133,8 +1384,20 @@ contexts:
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
   grant:
+    # <grant statement> ::= GRANT { <privilege> [ , ... ] | ALL [ PRIVILEGES ] }
+    #   ON <grant object> TO <role specification> [ , ... ] [ WITH GRANT OPTION ]
+    #   [ GRANTED BY <role specification> ]
+    #   | GRANT <role name> [ , ... ] TO <role specification> [ , ... ]
+    #   [ WITH { ADMIN | INHERIT | SET } { OPTION | TRUE | FALSE } ] [ GRANTED BY ... ]
+    # <privilege> ::= SELECT | INSERT | UPDATE | DELETE | TRUNCATE | REFERENCES | TRIGGER
+    #   | MAINTAIN | USAGE | CREATE | CONNECT | TEMPORARY | TEMP | EXECUTE | SET | ALTER SYSTEM
     # https://www.postgresql.org/docs/current/sql-grant.html
     - meta_prepend: true
+    # <grant object> ::= [ TABLE ] <table name> [ , ... ]
+    #   | ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES } IN SCHEMA <schema name>
+    #   | { DATABASE | DOMAIN | FOREIGN DATA WRAPPER | FOREIGN SERVER | FUNCTION | PROCEDURE
+    #   | ROUTINE | LANGUAGE | LARGE OBJECT | PARAMETER | SCHEMA | SEQUENCE | TABLESPACE | TYPE }
+    #   <object name> [ , ... ]
     - match: \b(?i:(on)\s+(all\s+(?:tables|sequences|functions|procedures|routines)\s+in\s+schema))\b
       captures:
         1: keyword.other.sql
@@ -1158,6 +1421,8 @@ contexts:
       push:
         - with-clause-meta
         - grant-with-clause-args
+    # GRANTED BY <role specification> | CASCADE | RESTRICT
+    # https://www.postgresql.org/docs/current/sql-revoke.html
     - match: \b{{grant_behavior_keywords}}\b
       scope: keyword.other.psql
     - match: \b{{object_privileges}}\b
@@ -1165,7 +1430,8 @@ contexts:
 
   grant-with-clause-args:
     - meta_prepend: true
-    # WITH { GRANT | ADMIN | INHERIT | SET } OPTION
+    # <grant with clause> ::= WITH { GRANT | ADMIN | INHERIT | SET } OPTION
+    # https://www.postgresql.org/docs/current/sql-grant.html
     - match: \b(?i:(?:grant|admin|inherit|set)\s+option)\b
       scope: storage.modifier.psql
       pop: 1
@@ -1179,7 +1445,10 @@ contexts:
       pop: 1
 
   table-name-or-subquery:
-    # [ LATERAL ] ( select ) [ AS ] alias
+    # <from item> ::= [ ONLY ] <table name> [ * ] [ [ AS ] <alias> ... ]
+    #   | [ LATERAL ] ( <query expression> ) [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
+    #   | [ LATERAL ] <function name> ( [ <argument> [ , ... ] ] ) ... | ...
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
     - meta_prepend: true
     # COPY ... FROM STDIN
@@ -1191,7 +1460,9 @@ contexts:
 
   table-functions:
     - meta_prepend: true
-    # set returning functions: function_name ( ... ) [ WITH ORDINALITY ] [ [ AS ] alias [ ( column_alias [, ...] ) ] ]
+    # set returning functions:
+    # <function from item> ::= <function name> ( [ <argument> [ , ... ] ] )
+    #   [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
     # https://www.postgresql.org/docs/current/functions-srf.html
     # https://www.postgresql.org/docs/current/functions-json.html
     # https://www.postgresql.org/docs/current/functions-matching.html
@@ -1200,14 +1471,19 @@ contexts:
       set:
         - maybe-table-alias
         - function-call-arguments
-    # XMLTABLE ( [ XMLNAMESPACES ( ... ), ] row_expression PASSING document COLUMNS name type [ PATH expr ] ... )
+    # <xmltable> ::= XMLTABLE (
+    #   [ XMLNAMESPACES ( <namespace uri> AS <namespace name> [ , ... ] ) , ]
+    #   <row expression> PASSING [ BY { REF | VALUE } ] <document expression> [ BY { REF | VALUE } ]
+    #   COLUMNS <name> { <type> [ PATH <column expression> ] [ DEFAULT <default expression> ]
+    #   [ NOT NULL | NULL ] | FOR ORDINALITY } [ , ... ] )
     # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-PROCESSING-XMLTABLE
     - match: \b(?i:xmltable)(?=\s*\()
       scope: support.function.psql
       set:
         - maybe-table-alias
         - json-function-arguments
-    # ROWS FROM ( function_call [, ...] ) [ WITH ORDINALITY ] [ [ AS ] alias ... ]
+    # <rows from item> ::= ROWS FROM ( <function call> [ AS ( <column definition> [ , ... ] ) ]
+    #   [ , ... ] ) [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS
     - match: \b(?i:rows\s+from)(?=\s*\()
       scope: keyword.other.dml.psql
@@ -1218,8 +1494,8 @@ contexts:
 ###[ TYPES ]###################################################################
 
   built-in-type:
-    # type [ [] ]
-    # https://www.postgresql.org/docs/current/arrays.html
+    # <array type> ::= <data type> [ ] [ ... ] | <data type> ARRAY [ [ <size> ] ]
+    # https://www.postgresql.org/docs/current/arrays.html#ARRAYS-DECLARATION
     - meta_prepend: true
     - match: |-
         (?xi)
@@ -1296,7 +1572,7 @@ contexts:
 ###[ LITERALS ]################################################################
 
   literals-and-variables:
-    # $n  positional parameter
+    # <positional parameter> ::= $ <unsigned integer>
     # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-PARAMETERS-POSITIONAL
     - meta_append: true
     # positional parameters of prepared statements and functions
@@ -1307,24 +1583,30 @@ contexts:
 
   strings:
     - meta_prepend: true
+    # see <dollar-quoted string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - match: (\$(\w*)\$)
       scope: punctuation.definition.string.begin.psql
       push: inside-dollar-quoted-string
     # U&'d\0061t\+000061' [ UESCAPE '!' ]
+    # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE '<escape character>' ]
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
     - match: \b(?i:U&)\'
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
     # B'1001'
+    # <bit-string constant> ::= B ' [ { 0 | 1 } ... ] ' | X ' [ <hexit> ... ] '
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
     - match: \b(?i:B)\'
       scope: punctuation.definition.string.begin.sql
       push: inside-bit-string
+    # <escape string constant> ::= E ' [ <character> | <backslash escape sequence> ] ... '
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
     - match: (?i:E)\'
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-escape-string
+    # <bytea hex constant> ::= ' \x [ <hexit> <hexit> ... ] ' :: BYTEA
+    # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
     - match: \'(?=[^']+'::bytea\b)
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-bytea-string
@@ -1332,8 +1614,7 @@ contexts:
 ###[ STRINGS ]#################################################################
 
   inside-bit-string:
-    # B'1001'
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
+    # B'1001' (see <bit-string constant>)
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
@@ -1341,8 +1622,7 @@ contexts:
       scope: invalid.illegal.not-a-bit.psql
 
   inside-dollar-quoted-string:
-    # $tag$ string content $tag$
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    # $tag$ string content $tag$ (see <dollar-quoted string constant>)
     - meta_include_prototype: false
     - meta_scope: meta.string.psql string.quoted.dollar.psql
     - match: \$\2\$
@@ -1350,8 +1630,7 @@ contexts:
       pop: 1
 
   inside-single-quoted-bytea-string:
-    # '\xDEADBEEF'::bytea
-    # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
+    # '\xDEADBEEF'::bytea (see <bytea hex constant>)
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-escapes
@@ -1367,8 +1646,10 @@ contexts:
       scope: constant.character.escape.sql
 
   inside-single-quoted-escape-string:
-    # E'\n \x41 A'
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
+    # E'\n \x41 A' (see <escape string constant>)
+    # <backslash escape sequence> ::= \b | \f | \n | \r | \t | \ <octal digit> [ ... ]
+    #   | \x <hexit> [ <hexit> ] | \u xxxx | \U xxxxxxxx | \ <character>
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-BACKSLASH-TABLE
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-escapes
@@ -1395,18 +1676,23 @@ contexts:
 
   operators:
     - meta_prepend: true
+    # <type cast> ::= <expression> :: <data type>
+    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-TYPE-CASTS
     - match: '::'
       scope: keyword.operator.cast.psql
       push: expect-type
+    # see <assignment>
     - match: ':='
       scope: keyword.operator.assignment.psql
+    # array slice: <expression> [ <lower subscript> : <upper subscript> ] (see <subscript>)
     - match: ':(?!:)'
       scope: keyword.operator.range.psql
     - include: regex-operators
-    # expression ISNULL | expression NOTNULL
+    # <null test> ::= <expression> ISNULL | <expression> NOTNULL
     # https://www.postgresql.org/docs/current/functions-comparison.html#FUNCTIONS-COMPARISON-PRED-TABLE
     - match: \b(?i:isnull|notnull)\b
       scope: keyword.operator.logical.psql
+    # integer FOR loop range: <expression> .. <expression> (see <integer for loop>)
     - match: \.\.
       scope: keyword.operator.psql
 
@@ -1418,21 +1704,24 @@ contexts:
       #      |   |   |  |#-|  | |   JSONB path deletion
       #      |   |   |  |  |##| |   Closest geometric point
       #      |   |   |  |  |  |#|   Bitwise XOR, geometric intersection, point count
+      # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-OPERATORS
     - match: '\?#|#>>|#>|#-|##|#'
       scope: keyword.operator.psql
-      # https://www.postgresql.org/docs/current/functions-json.html
+      # <json operator> ::= -> | ->> | @> | <@ | ? | ?| | ?&
+      # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
+      # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSONB-OP-TABLE
     - match: '->>|->|@>|<@|\?\||\?&|\?'
       scope: keyword.operator.psql
 
   regex-operators:
-    # https://www.postgresql.org/docs/7.4/functions-matching.html#FUNCTIONS-POSIX-REGEXP
+    # <posix regex match> ::= <string> { ~ | ~* | !~ | !~* } <pattern>
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - match: '!?~\*?'
       scope: keyword.operator.comparison.psql
       push: expect-regexp
 
   expect-regexp:
-    # string ~ 'pattern'
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
+    # string ~ 'pattern' (see <posix regex match>)
     - meta_include_prototype: false
     - match: \'
       scope: meta.string.regexp.psql punctuation.definition.string.begin.psql

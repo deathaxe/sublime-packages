@@ -18,9 +18,11 @@ contexts:
 
   strings:
     - meta_prepend: true
-    # <Unicode character string literal> ::=
-    #   U&<quote> [ <Unicode representation>... ] <quote> [ UESCAPE <escape character> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
+    # <Unicode character string literal> ::= [ <introducer> <character set specification> ]
+    #   U <ampersand> <quote> [ <Unicode representation> ... ] <quote>
+    #   [ { <separator> <quote> [ <Unicode representation> ... ] <quote> }... ]
+    #   <Unicode escape specifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
     - match: \b(?i:U&)\'
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
@@ -28,7 +30,8 @@ contexts:
 ###[ OPERATORS ]###############################################################
 
   maybe-operator:
-    # <array element reference> ::= <array value expression> [ <numeric value expression> ]
+    # <array element reference> ::= <array value expression>
+    #   <left bracket or trigraph> <numeric value expression> <right bracket or trigraph>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-element-reference
     - meta_prepend: true
     - match: \[
