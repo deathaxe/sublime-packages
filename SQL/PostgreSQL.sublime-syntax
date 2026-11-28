@@ -103,8 +103,7 @@ contexts:
     - include: with-parameter-group-clauses
     - match: \b(?i:include)\b
       scope: keyword.other.ddl.psql
-    - match: \b(?i:nulls\s+(?:not\s+)?distinct)\b
-      scope: keyword.other.ddl.psql
+    - include: unique-null-treatment
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.psql
       push: expect-other-name

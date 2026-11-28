@@ -2516,6 +2516,16 @@ contexts:
 ###############################################################################
 
 variables:
+  # numeric literals: 0x/0b prefixes are case-sensitive, no 0o, no underscores
+  # https://dev.mysql.com/doc/refman/26.10/en/hexadecimal-literals.html
+  # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
+  decimal_digits: \d+
+  hex_integer_prefix: 0x
+  hex_digits: \h+
+  octal_integer_prefix: (?!)
+  binary_integer_prefix: 0b
+  binary_digits: '[01]+'
+
   fulltext_search_modes: (?i:natural\s+language\s+mode|boolean\s+mode)
 
   string_escape: (?:\\.)

@@ -1989,7 +1989,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-object-constructor
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-exists-predicate
-    - match: \b(?i:json_(?:objectagg|object|arrayagg|array|value|query|exists|table|serialize|scalar))(?=\s*\()
+    # SQL:2023 (T801, T802): JSON ( <string> [ FORMAT JSON ] [ { WITH | WITHOUT } UNIQUE [ KEYS ] ] )
+    - match: \b(?i:json(?:_(?:objectagg|object|arrayagg|array|value|query|exists|table|serialize|scalar))?)(?=\s*\()
       scope: support.function.sql
       push: json-function-arguments
     - match: \b{{special_argument_functions}}(?=\s*\()
@@ -2274,7 +2275,9 @@ contexts:
       push: column-name-list
     - match: \b(?i:unique)\b
       scope: storage.modifier.sql
-      push: maybe-column-name-list
+      push:
+        - maybe-column-name-list
+        - maybe-unique-null-treatment
     - include: constraint-characteristics
     - include: logical-operators
     - include: constants
@@ -2333,6 +2336,17 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  maybe-unique-null-treatment:
+    - include: unique-null-treatment
+    - include: else-pop
+
+  unique-null-treatment:
+    # SQL:2023 (F292): <unique specification> ::= UNIQUE [ <unique null treatment> ] | PRIMARY KEY
+    # <unique null treatment> ::= NULLS [ NOT ] DISTINCT
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    - match: \b(?i:nulls\s+(?:not\s+)?distinct)\b
+      scope: storage.modifier.sql
 
   referential-triggered-action:
     - match: \b(?i:delete|update)\b
@@ -3331,22 +3345,44 @@ contexts:
   numbers:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exact-numeric-literal
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#approximate-numeric-literal
+    # SQL:2023 (T661, T662; ISO/IEC 9075-2:2023 5.3 <literal>, no public grammar):
+    # <unsigned integer> ::= <decimal integer> | <hexadecimal integer>
+    #   | <octal integer> | <binary integer>
+    # <hexadecimal integer> ::= 0X [ <underscore> ] <hexit> [ { [ <underscore> ] <hexit> }... ]
+    # <digits> ::= <digit> [ { [ <underscore> ] <digit> }... ]
+    # same rules in PostgreSQL:
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-CONSTANTS-NUMERIC
+    - match: \b({{hex_integer_prefix}})({{hex_digits}})\b
+      scope: meta.number.integer.hexadecimal.sql
+      captures:
+        1: constant.numeric.base.sql
+        2: constant.numeric.value.sql
+    - match: \b({{octal_integer_prefix}})({{octal_digits}})\b
+      scope: meta.number.integer.octal.sql
+      captures:
+        1: constant.numeric.base.sql
+        2: constant.numeric.value.sql
+    - match: \b({{binary_integer_prefix}})({{binary_digits}})\b
+      scope: meta.number.integer.binary.sql
+      captures:
+        1: constant.numeric.base.sql
+        2: constant.numeric.value.sql
     # approximate numeric literals: 1.5E10, .5e-3, 1E3
-    - match: (?:\b\d+(\.)?\d*|(\.)\d+)[eE][-+]?\d+\b
+    - match: (?:\b{{decimal_digits}}(?:(\.)(?:{{decimal_digits}})?)?|(\.){{decimal_digits}})[eE][-+]?{{decimal_digits}}\b
       scope: meta.number.float.decimal.sql constant.numeric.value.sql
       captures:
         1: punctuation.separator.decimal.sql
         2: punctuation.separator.decimal.sql
     # `\B` ensures no word character precedes the dot (no lookbehind needed)
-    - match: \B(\.)\d+\b
+    - match: \B(\.){{decimal_digits}}\b
       scope: meta.number.float.decimal.sql constant.numeric.value.sql
       captures:
         1: punctuation.separator.decimal.sql
-    - match: \b\d+(\.)\d+\b
+    - match: \b{{decimal_digits}}(\.){{decimal_digits}}\b
       scope: meta.number.float.decimal.sql constant.numeric.value.sql
       captures:
         1: punctuation.separator.decimal.sql
-    - match: \b\d+\b
+    - match: \b{{decimal_digits}}\b
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
 
   strings:
@@ -3762,6 +3798,14 @@ variables:
   string_escape: (?!)
   simple_identifier: (?:\w+)
   simple_identifier_break: (?!\w)
+  # numeric literals (SQL:2023 non-decimal integers, underscores between digits)
+  decimal_digits: \d+(?:_\d+)*
+  hex_integer_prefix: 0[xX]
+  hex_digits: (?:_?\h)+
+  octal_integer_prefix: 0[oO]
+  octal_digits: (?:_?[0-7])+
+  binary_integer_prefix: 0[bB]
+  binary_digits: (?:_?[01])+
 
   toplevel_reserved: |-
     (?xi: alter | create | cross | delete | drop | except | fetch | from | full | grant | group
@@ -3888,7 +3932,7 @@ variables:
     )
   set_statement_targets: (?i:schema|catalog|names|path|session\s+authorization|constraints)
   transaction_mode_constants: (?i:read\s+(?:uncommitted|committed|only|write)|repeatable\s+read|serializable|diagnostics\s+size)
-  aggregate_functions: (?i:AVG|COUNT|MIN|MAX|SUM)
+  aggregate_functions: (?i:AVG|COUNT|MIN|MAX|SUM|ANY_VALUE)
   special_argument_functions: (?i:position|substring|trim|overlay)
   special_function_argument_keywords: (?i:from|for|in|placing|leading|trailing|both|using|similar|escape)
   json_clause_keywords: |-

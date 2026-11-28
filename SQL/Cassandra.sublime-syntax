@@ -322,6 +322,11 @@ contexts:
 ###############################################################################
 
 variables:
+  # numeric literals: 0x blobs, no octal/binary integers, no underscores
+  decimal_digits: \d+
+  hex_digits: \h+
+  octal_integer_prefix: (?!)
+  binary_integer_prefix: (?!)
 
   # CREATE MATERIALIZED VIEW ... AS SELECT ... PRIMARY KEY (...)
   additional_select_statement_end: (?i:primary\s+key|use)

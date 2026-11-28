@@ -1265,6 +1265,11 @@ contexts:
       scope: punctuation.accessor.double-colon.tsql
 
 variables:
+  # numeric literals: no octal/binary integers, no underscores (0x binary constants
+  # have their own rule)
+  decimal_digits: \d+
+  octal_integer_prefix: (?!)
+  binary_integer_prefix: (?!)
 
   create_or_replace: (?i:or\s+alter)
   routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)

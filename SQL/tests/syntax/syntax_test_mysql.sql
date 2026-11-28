@@ -9556,3 +9556,27 @@ SHUTDOWN;
 --      ^ - meta.statement
 -- ^^^^^ keyword.other.mysql
 --      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- Numeric literals (no SQL:2023 forms)
+-- ----------------------------------------------------------------------------
+
+SELECT 0xFF, 0b101, 0X1F, 0B1, 0o7, 1_000;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                       ^ - meta.statement
+-- ^^^ keyword.other.dml.sql
+--     ^^ meta.number.integer.hexadecimal.sql constant.numeric.base.sql
+--       ^^ meta.number.integer.hexadecimal.sql constant.numeric.value.sql
+--         ^ punctuation.separator.sequence.sql
+--           ^^ meta.number.integer.binary.sql constant.numeric.base.sql
+--             ^^^ meta.number.integer.binary.sql constant.numeric.value.sql
+--                ^ punctuation.separator.sequence.sql
+--                  ^^^^ - constant.numeric
+--                      ^ punctuation.separator.sequence.sql
+--                        ^^^ - constant.numeric
+--                           ^ punctuation.separator.sequence.sql
+--                             ^^^ - constant.numeric
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^^^^^ - constant.numeric
+--                                       ^ punctuation.terminator.statement.sql
