@@ -1008,12 +1008,17 @@ contexts:
     - match: (?=\b(?i:unpivot|pivot)\b)
       pop: 1
 
-  table-alias-name:
+  after-table-alias-name:
+    # table_source [ [ AS ] table_alias ] [ <tablesample_clause> ] [ WITH ( < table_hint > [ [ , ] ...n ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - meta_prepend: true
-    - match: ''
-      set: maybe-table-sample
+    - include: table-sample-hints
 
   maybe-table-sample:
+    - include: table-sample-hints
+    - include: else-pop
+
+  table-sample-hints:
     # TABLESAMPLE [SYSTEM] ( sample_number [ PERCENT | ROWS ] ) [ REPEATABLE ( repeat_seed ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - include: table-hints-without-with
@@ -1023,7 +1028,6 @@ contexts:
       push:
         - after-tablesample-group
         - maybe-table-sample-group
-    - include: else-pop
 
   maybe-table-sample-group:
     - match: \(

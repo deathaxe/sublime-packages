@@ -2792,7 +2792,14 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [table-alias-name, single-identifier]
+      set: [after-table-alias-name, table-alias-name, single-identifier]
+
+  after-table-alias-name:
+    # <table factor> ::= <table primary> [ <sample clause> ]
+    # (the <table primary> includes the correlation name)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-factor
+    - include: table-sample
+    - include: else-pop
 
   expect-column-alias-name:
     # prevent prototypes from inheriting syntaxes

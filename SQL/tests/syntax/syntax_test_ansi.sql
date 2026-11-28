@@ -3137,3 +3137,31 @@ DECLARE c CURSOR WITHOUT FOR SELECT a FROM t;
 --                                    ^^^^ keyword.other.dml.sql
 --                                         ^ meta.table-name.sql
 --                                          ^ punctuation.terminator.statement.sql
+
+SELECT * FROM t AS x TABLESAMPLE BERNOULLI (10) REPEATABLE (1) WHERE x.a = 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                          ^ - meta.statement
+-- <- keyword.other.dml.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^ keyword.operator.assignment.alias.sql
+--                 ^ meta.alias.table.sql
+--                   ^^^^^^^^^^^ keyword.other.dml.sql
+--                               ^^^^^^^^^ support.constant.sql
+--                                         ^ punctuation.section.group.begin.sql
+--                                          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                            ^ punctuation.section.group.end.sql
+--                                              ^^^^^^^^^^ keyword.other.dml.sql
+--                                                         ^ punctuation.section.group.begin.sql
+--                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                           ^ punctuation.section.group.end.sql
+--                                                             ^^^^^ keyword.other.dml.sql
+--                                                                   ^ meta.column-name.sql
+--                                                                    ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                     ^ meta.column-name.sql
+--                                                                       ^ keyword.operator.comparison.sql
+--                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                          ^ punctuation.terminator.statement.sql
