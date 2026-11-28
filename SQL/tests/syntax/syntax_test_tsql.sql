@@ -486,6 +486,8 @@ WHILE @@FETCH_STATUS = 0
 --                   ^ keyword.operator.comparison
 --                     ^ meta.number.integer.decimal constant.numeric.value
 BEGIN
+-- <- meta.block.sql
+--^^^ meta.block.sql
 -- ^^ keyword.control.flow.begin
       SET @fileName = @path + @name + '_' + @fileDate + '.BAK'
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
@@ -533,7 +535,8 @@ BEGIN
 --                                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                    ^^^^ variable.other.readwrite.sql
 END
--- <- keyword.control.flow.end
+--^ meta.block.sql
+-- <- meta.block.sql keyword.control.flow.end
 
 CLOSE db_cursor
 -- <- meta.statement.cursor.sql
@@ -645,8 +648,9 @@ IF @FileExists = 0
 --             ^ keyword.operator.comparison.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 BEGIN
--- <- keyword.control.flow.begin.tsql
---^^^ keyword.control.flow.begin.tsql
+--^^^ meta.block.sql
+-- <- meta.block.sql keyword.control.flow.begin.sql
+--^^^ keyword.control.flow.begin.sql
     RAISERROR ('File "%s" does not exist', 16, -1, @FromFile)
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql
 --  ^^^^^^^^^ support.function.sql
@@ -675,8 +679,9 @@ BEGIN
     --     ^ keyword.operator.arithmetic
     --      ^ meta.number.integer.decimal constant.numeric.value
 END
--- <- keyword.control.flow.end.tsql
---^ keyword.control.flow.end.tsql
+--^ meta.block.sql
+-- <- meta.block.sql keyword.control.flow.end.sql
+--^ keyword.control.flow.end.sql
 
 SET @Message = 'Importing data from file...'
 -- <- meta.statement.set.sql keyword.other.dml.sql
@@ -1564,7 +1569,8 @@ CREATE OR ALTER PROC CreateOrAlterDemo
 AS
 -- <- meta.statement.create.sql keyword.operator.assignment.as.sql
 BEGIN
--- <- meta.statement.create.sql keyword.control.flow.begin
+--^^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin
 --^^^ meta.statement.create.sql
    SELECT TOP (@Count) * FROM [dbo].[CountryInfoNew]
 -- <- meta.statement.create.sql
@@ -1586,7 +1592,8 @@ BEGIN
 --                                                 ^ punctuation.definition.identifier.end
 
 END
--- <- meta.statement.create.sql keyword.control.flow.end
+--^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end
 --^ meta.statement.create.sql
 GO
 -- <- keyword.control.flow.go
@@ -1612,10 +1619,12 @@ ALTER PROC CreateOrAlterDemo
 AS
 -- <- meta.statement.alter.sql keyword.operator.assignment.as.sql
 BEGIN
--- <- meta.statement.alter.sql keyword.control.flow.begin
+--^^^ meta.block.sql
+-- <- meta.statement.alter.sql meta.block.sql keyword.control.flow.begin
 --^^^ meta.statement.alter.sql
 END
--- <- meta.statement.alter.sql keyword.control.flow.end
+--^ meta.block.sql
+-- <- meta.statement.alter.sql meta.block.sql keyword.control.flow.end
 --^ meta.statement.alter.sql
 ---
 
@@ -4219,8 +4228,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmp
 --                                                                                                                      ^ punctuation.section.group.end.sql
 --                                                                                                                       ^ punctuation.section.group.end.sql
 BEGIN
--- <- keyword.control.flow.begin.tsql
---^^^ keyword.control.flow.begin.tsql
+--^^^ meta.block.sql
+-- <- meta.block.sql keyword.control.flow.begin.sql
+--^^^ keyword.control.flow.begin.sql
    DROP FUNCTION dbo.fn_GetAllEmployeeOfADepartment -- TODO: scope this correctly
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 -- ^^^^ keyword.other.ddl.sql
@@ -4229,8 +4239,9 @@ BEGIN
 --                  ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.procedure-name.sql
 END
--- <- keyword.control.flow.end.tsql
---^ keyword.control.flow.end.tsql
+--^ meta.block.sql
+-- <- meta.block.sql keyword.control.flow.end.sql
+--^ keyword.control.flow.end.sql
 GO
 -- <- keyword.control.flow.go.tsql
 
@@ -5815,7 +5826,8 @@ ADD CONSTRAINT fk_inv_product_id
 --                   ^ punctuation.terminator.statement
 
 BEGIN TRY
--- <- keyword.control.exception
+--^^^^^^^ meta.block.sql
+-- <- meta.block.sql keyword.control.exception
 -- ^^^^^^ keyword.control.exception
     -- Generate divide-by-zero error.
     SELECT 1/0;
@@ -5827,10 +5839,12 @@ BEGIN TRY
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.terminator.statement.sql
 END TRY
--- <- keyword.control.exception
+--^^^^^ meta.block.sql
+-- <- meta.block.sql keyword.control.exception
 -- ^^^^ keyword.control.exception
 BEGIN CATCH
--- <- keyword.control.exception
+--^^^^^^^^^ meta.block.sql
+-- <- meta.block.sql keyword.control.exception
 -- ^^^^^^^^ keyword.control.exception
     -- Execute error retrieval routine.
     EXECUTE usp_GetErrorInfo;
@@ -5840,12 +5854,15 @@ BEGIN CATCH
 --          ^^^^^^^^^^^^^^^^ meta.procedure-name.sql
 --                          ^ punctuation.terminator.statement.sql
 END CATCH;
--- <- keyword.control.exception
+--^^^^^^^ meta.block.sql
+--       ^ - meta.block.sql
+-- <- meta.block.sql keyword.control.exception
 -- ^^^^^^ keyword.control.exception
 --       ^ punctuation.terminator.statement.sql
 
 BEGIN
--- <- keyword.control.flow.begin
+--^^^ meta.block.sql
+-- <- meta.block.sql keyword.control.flow.begin
     WAITFOR DELAY '02:00';
 --  ^^^^^^^ keyword.control.flow.waitfor
 --          ^^^^^ storage.type
@@ -5858,12 +5875,15 @@ BEGIN
 --          ^^^^^^^^^ meta.procedure-name
 --                   ^ punctuation.terminator.statement.sql
 END;
--- <- keyword.control.flow.end.tsql
---^ keyword.control.flow.end.tsql
+--^ meta.block.sql
+-- ^ - meta.block.sql
+-- <- meta.block.sql keyword.control.flow.end.sql
+--^ keyword.control.flow.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 BEGIN
--- <- keyword.control.flow.begin
+--^^^ meta.block.sql
+-- <- meta.block.sql keyword.control.flow.begin
     WAITFOR TIME '22:20';
 --  ^^^^^^^ keyword.control.flow.waitfor
 --          ^^^^ storage.type
@@ -5876,8 +5896,10 @@ BEGIN
 --          ^^^^^^^^^ meta.procedure-name
 --                   ^ punctuation.terminator.statement.sql
 END;
--- <- keyword.control.flow.end.tsql
---^ keyword.control.flow.end.tsql
+--^ meta.block.sql
+-- ^ - meta.block.sql
+-- <- meta.block.sql keyword.control.flow.end.sql
+--^ keyword.control.flow.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
@@ -8120,7 +8142,8 @@ CREATE PROCEDURE p @x INT
 AS
 -- <- meta.statement.create.sql keyword.operator.assignment.as.sql
 BEGIN
--- <- meta.statement.create.sql keyword.control.flow.begin.sql
+--^^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql
 --^^^ meta.statement.create.sql
 --^^^ keyword.control.flow.begin.sql
     SELECT @x;
@@ -8133,7 +8156,8 @@ BEGIN
 --          ^ variable.other.readwrite.sql
 --           ^ punctuation.terminator.statement.sql
 END
--- <- meta.statement.create.sql keyword.control.flow.end.sql
+--^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end.sql
 --^ meta.statement.create.sql
 --^ keyword.control.flow.end.sql
 GO

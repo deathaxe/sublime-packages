@@ -847,6 +847,7 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-structure.html
     - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
       scope: keyword.control.flow.begin.sql
+      push: inside-plpgsql-block
     # target := expression
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
     - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
@@ -858,6 +859,13 @@ contexts:
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.psql
     - include: sql
+
+  inside-plpgsql-block:
+    # [ <<label>> ] [ DECLARE declarations ] BEGIN statements END [ label ];
+    # https://www.postgresql.org/docs/current/plpgsql-structure.html
+    - meta_scope: meta.block.sql
+    - include: compound-statement-end
+    - include: dollar-quoted-body
 
   plpgsql-assignment:
     - meta_scope: meta.statement.assignment.sql

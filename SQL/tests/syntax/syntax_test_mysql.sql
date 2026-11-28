@@ -811,7 +811,8 @@ CREATE PROCEDURE
 --  ^^^^^^^ variable.parameter.sql
 --          ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 BEGIN END
--- <- meta.statement.create.sql keyword.control.flow.begin.sql
+-- ^^^^^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql
 -- ^^^^^^ meta.statement.create.sql
 -- ^^ keyword.control.flow.begin.sql
 --    ^^^ keyword.control.flow.end.sql
@@ -5690,7 +5691,8 @@ CREATE FUNCTION myFunction(id INT) RETURNS TABLE
 --                                 ^^^^^^^ keyword.other.ddl.sql
 --                                         ^^^^^ support.type.sql
 BEGIN
--- <- meta.statement.create.sql keyword.control.flow.begin.sql
+-- ^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql
 -- ^^ meta.statement.create.sql
 -- ^^ keyword.control.flow.begin.sql
    RETURN SELECT * FROM board;
@@ -5705,7 +5707,7 @@ BEGIN
 --                      ^^^^^ meta.table-name.sql
 --                           ^ punctuation.terminator.statement.sql
 END
--- <- meta.statement.create.sql keyword.control.flow.end
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end
 
 INSERT INTO some_table (id, `from`, `to`, a, b)
 -- <- meta.statement.insert.sql
@@ -6262,7 +6264,8 @@ CREATE DEFINER=`root`@`%` FUNCTION `RandString`(length SMALLINT(3), initial_seed
 -- ^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^^^^^^^ storage.modifier.sql
 BEGIN
--- <- meta.statement.create.sql keyword.control.flow.begin.sql
+-- ^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql
 -- ^^ meta.statement.create.sql
 -- ^^ keyword.control.flow.begin.sql
     SET @returnStr = '';
@@ -6415,7 +6418,7 @@ BEGIN
 --          ^^^^^^^^^ variable.other.sql
 --                   ^ punctuation.terminator.statement.sql
 END
--- <- meta.statement.create.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end.sql
 $$
 -- <- punctuation.terminator.mysql
 DELIMITER ;
@@ -8463,7 +8466,8 @@ CREATE PROCEDURE p (IN x INT)
 --                       ^^^ storage.type.sql
 --                          ^ punctuation.section.group.end.sql
 BEGIN
--- <- meta.statement.create.sql keyword.control.flow.begin.sql
+-- ^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql
 -- ^^ meta.statement.create.sql
 -- ^^ keyword.control.flow.begin.sql
     DECLARE y INT;
@@ -8508,7 +8512,8 @@ BEGIN
 --      ^^ keyword.control.conditional.sql
 --        ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql keyword.control.flow.end.sql
+-- ^ - meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end.sql
 -- ^ - meta.statement
 -- ^ punctuation.terminator.statement.sql
 

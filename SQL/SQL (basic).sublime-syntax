@@ -433,15 +433,19 @@ contexts:
       set: routine-statement
 
   inside-compound-statement:
-    - match: \b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b)
-      scope: keyword.control.flow.end.sql
-      pop: 1
+    - meta_scope: meta.block.sql
+    - include: compound-statement-end
     - match: \b(?i:begin(?:\s+(?:not\s+)?atomic)?)\b(?!\s+{{routine_begin_exclusions}}\b)
       scope: keyword.control.flow.begin.sql
       push: inside-compound-statement
     - include: psm-statements
     - include: return-statements
     - include: sql
+
+  compound-statement-end:
+    - match: \b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b)
+      scope: keyword.control.flow.end.sql
+      pop: 1
 
   psm-statements:
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)

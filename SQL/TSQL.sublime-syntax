@@ -432,12 +432,19 @@ contexts:
       scope: keyword.control.conditional.if.tsql
     - match: \b(?i:else)\b
       scope: keyword.control.conditional.else.tsql
-    - match: \b(?i:begin|end)\s+(?i:try|catch)\b
+    # BEGIN TRY ... END TRY BEGIN CATCH ... END CATCH
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
+    - match: \b(?i:begin\s+(?:try|catch))\b
       scope: keyword.control.exception.tsql
+      push: inside-try-catch-block
+    - include: try-catch-block-end
     - match: \b(?i:while)\b
       scope: keyword.control.loop.tsql
-    - match: \b(?i:begin)\b
-      scope: keyword.control.flow.begin.tsql
+    # BEGIN { sql_statement | statement_block } END
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-end-transact-sql
+    - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
+      scope: keyword.control.flow.begin.sql
+      push: inside-compound-statement
     - match: \b(?i:break)\b
       scope: keyword.control.flow.break.tsql
     - match: \b(?i:continue)\b
@@ -493,6 +500,19 @@ contexts:
     - include: assignment-operators
     - include: expressions
     - include: else-pop
+
+  inside-try-catch-block:
+    - meta_scope: meta.block.sql
+    - match: \b(?i:end\s+(?:try|catch))\b
+      scope: keyword.control.exception.tsql
+      pop: 1
+    - include: pop-before-go
+    - include: sql
+
+  try-catch-block-end:
+    # END TRY | END CATCH without matching BEGIN
+    - match: \b(?i:end\s+(?:try|catch))\b
+      scope: keyword.control.exception.tsql
 
   waitfor-args:
     # WAITFOR { DELAY 'time_to_pass' | TIME 'time_to_execute' | ( receive_statement ) [, TIMEOUT timeout] }

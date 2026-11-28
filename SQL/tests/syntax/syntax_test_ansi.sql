@@ -1333,7 +1333,8 @@ CREATE PROCEDURE p ()
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 BEGIN ATOMIC
--- <- meta.statement.create.sql keyword.control.flow.begin.sql
+--^^^^^^^^^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql
 --^^^^^^^^^^ meta.statement.create.sql
 --^^^ keyword.control.flow.begin.sql
 --    ^^^^^^ keyword.control.flow.begin.sql
@@ -1360,7 +1361,9 @@ BEGIN ATOMIC
 --                         ^ punctuation.section.group.end.sql
 --                          ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql keyword.control.flow.end.sql
+--^ meta.block.sql
+-- ^ - meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end.sql
 --^ meta.statement.create.sql
 -- ^ - meta.statement
 --^ keyword.control.flow.end.sql
@@ -2377,8 +2380,8 @@ CREATE PROCEDURE p (IN n INTEGER)
 --                       ^^^^^^^ storage.type.sql
 --                              ^ punctuation.section.group.end.sql
 BEGIN ATOMIC
--- <- meta.statement.create.sql keyword.control.flow.begin.sql
---^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.block.sql
 --^^^ keyword.control.flow.begin.sql
 --    ^^^^^^ keyword.control.flow.begin.sql
     DECLARE i INTEGER DEFAULT 0;
@@ -2553,7 +2556,9 @@ BEGIN ATOMIC
 --                      ^^^^ keyword.control.loop.sql
 --                          ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql keyword.control.flow.end.sql
+--^ meta.block.sql
+-- ^ - meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end.sql
 --^ meta.statement.create.sql
 -- ^ - meta.statement
 --^ keyword.control.flow.end.sql

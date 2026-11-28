@@ -2005,7 +2005,8 @@ DECLARE
 --                 ^ punctuation.section.brackets.end
 --                  ^ punctuation.terminator.statement
 BEGIN
--- <- meta.statement.create.sql meta.block.psql
+--^^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.psql meta.block.sql
 --^^^ meta.statement.create.sql
 --^^^ meta.block.psql
 -- ^^ keyword.control.flow.begin
@@ -2068,7 +2069,9 @@ BEGIN
 --         ^^^^^^ meta.column-name.sql
 --               ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.block.psql keyword.control.flow.end.sql
+--^ meta.block.sql
+-- ^ - meta.block.sql
+-- <- meta.statement.create.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
 --^^ meta.statement.create.sql
 --^^ meta.block.psql
 --^ keyword.control.flow.end.sql
@@ -2431,7 +2434,8 @@ DECLARE
 --            ^^^^^^^^^ storage.type.sql
 --                     ^ punctuation.terminator.statement.sql
 BEGIN
--- <- meta.statement.create.sql meta.block.psql keyword.control.flow.begin.sql
+--^^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
 --^^^ meta.statement.create.sql
 --^^^ meta.block.psql
 --^^^ keyword.control.flow.begin.sql
@@ -2818,7 +2822,9 @@ BEGIN
 --    ^^ keyword.control.conditional.sql
 --      ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.block.psql keyword.control.flow.end.sql
+--^ meta.block.sql
+-- ^ - meta.block.sql
+-- <- meta.statement.create.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
 --^^ meta.statement.create.sql
 --^^ meta.block.psql
 --^ keyword.control.flow.end.sql
@@ -3936,7 +3942,10 @@ SELECT $tag$ it's $tag$, $$x$$, U&'d\0061t', B'102', 'a' SIMILAR TO 'b', a ISNUL
 --                                                                               ^ punctuation.terminator.statement.sql
 
 DO $$ BEGIN RAISE NOTICE 'x'; END $$;
--- <- meta.statement.do.sql keyword.other.psql
+--^^^^ - meta.block.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql
+--                               ^^^^ - meta.block.sql
+-- <- meta.statement.do.sql keyword.other.psql - meta.block.sql
 --^^^^^^^^^^ meta.statement.do.sql - meta.statement.raise
 --          ^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.raise.sql
 --                          ^^^^^^^^ meta.statement.do.sql - meta.statement.raise
@@ -4011,7 +4020,10 @@ CREATE FUNCTION f() RETURNS int AS
 --                                   ^ punctuation.terminator.statement.sql
 
 DO LANGUAGE plpgsql $$ BEGIN PERFORM 1; END $$;
--- <- meta.statement.do.sql keyword.other.psql
+--^^^^^^^^^^^^^^^^^^^^^ - meta.block.sql
+--                     ^^^^^^^^^^^^^^^^^^^^ meta.block.sql
+--                                         ^^^^ - meta.block.sql
+-- <- meta.statement.do.sql keyword.other.psql - meta.block.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql - meta.statement.perform
 --                           ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.perform.sql
 --                                    ^^^^^^^^ meta.statement.do.sql - meta.statement.perform
@@ -4060,7 +4072,8 @@ DECLARE
 --       ^ punctuation.terminator.statement.sql
 
 BEGIN
--- <- meta.statement.create.sql
+--^^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql
 --^^^ meta.statement.create.sql
 -- <- meta.block.psql keyword.control.flow.begin.sql
 -- <- meta.block.psql
@@ -4075,7 +4088,9 @@ BEGIN
 --          ^ punctuation.terminator.statement.sql
 
 END $fn$ LANGUAGE plpgsql IMMUTABLE STRICT;
--- <- meta.statement.create.sql
+--^ meta.block.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                        ^ - meta.statement
 -- <- meta.block.psql keyword.control.flow.end.sql
@@ -4090,6 +4105,9 @@ END $fn$ LANGUAGE plpgsql IMMUTABLE STRICT;
 --                                        ^ punctuation.terminator.statement.sql - meta.block
 
 DO $$ BEGIN PERFORM $q$ x $q$; END $$; SELECT 1;
+--^^^^ - meta.block.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql
+--                                ^^^^^^^^^^^^^^ - meta.block.sql
 -- <- meta.statement.do.sql keyword.other.psql - meta.block
 --^^^^^^^^^^ meta.statement.do.sql - meta.statement.perform
 --          ^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.perform.sql
@@ -4164,7 +4182,10 @@ SELECT DISTINCT ON (a) a FROM t LIMIT 1 FOR SHARE;
 --                                               ^ punctuation.terminator.statement.sql
 
 DO $$ BEGIN PERFORM 1; END $$; SELECT left(a, 1) FROM t;
--- <- meta.statement.do.sql keyword.other.psql - meta.statement.select
+--^^^^ - meta.block.sql
+--    ^^^^^^^^^^^^^^^^^^^^ meta.block.sql
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.block.sql
+-- <- meta.statement.do.sql keyword.other.psql - meta.statement.select - meta.block.sql
 --^^^^^^^^^^ meta.statement.do.sql - meta.statement.perform - meta.statement.select
 --          ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.perform.sql - meta.statement.select
 --                   ^^^^^^^^ meta.statement.do.sql - meta.statement.perform - meta.statement.select
@@ -4405,7 +4426,8 @@ CREATE OR REPLACE FUNCTION g() RETURNS trigger AS $body$
 --                                             ^^ keyword.operator.assignment.as.sql
 --                                                ^^^^^^ punctuation.section.block.begin.psql
 BEGIN
--- <- meta.statement.create.sql keyword.control.flow.begin.sql
+--^^^ meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql
 --^^^ meta.statement.create.sql
 --^^^ keyword.control.flow.begin.sql
     RETURN NEW;
@@ -4415,7 +4437,9 @@ BEGIN
 --         ^^^ variable.language.transition.psql
 --            ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql keyword.control.flow.end.sql
+--^ meta.block.sql
+-- ^ - meta.block.sql
+-- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end.sql
 --^^ meta.statement.create.sql
 --^ keyword.control.flow.end.sql
 -- ^ punctuation.terminator.statement.sql
