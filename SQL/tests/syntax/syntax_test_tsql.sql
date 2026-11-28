@@ -8378,3 +8378,39 @@ SELECT value FROM GENERATE_SERIES(1, 10) g;
 --                                     ^ punctuation.section.arguments.end.sql
 --                                       ^ meta.alias.table.sql
 --                                        ^ punctuation.terminator.statement.sql
+
+-- ###########################################################################
+-- Function definitions
+-- ###########################################################################
+
+CREATE PROCEDURE dbo.p @a INT, @b INT AS SELECT @a + @b
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^^^^^ meta.statement.create.sql meta.function.identifier.sql
+--                    ^ meta.statement.create.sql meta.function.sql
+--                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                                    ^^^ meta.statement.create.sql meta.function.sql
+--                                       ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^ entity.name.function.sql
+--                  ^ entity.name.function.sql punctuation.accessor.dot.sql
+--                   ^ entity.name.function.sql
+--                     ^ variable.parameter.tsql punctuation.definition.variable.tsql
+--                      ^ variable.parameter.tsql
+--                        ^^^ storage.type.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^ variable.parameter.tsql punctuation.definition.variable.tsql
+--                              ^ variable.parameter.tsql
+--                                ^^^ storage.type.sql
+--                                    ^^ keyword.operator.assignment.as.sql
+--                                       ^^^^^^ keyword.other.dml.sql
+--                                              ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--                                               ^ variable.other.readwrite.sql
+--                                                 ^ keyword.operator.arithmetic.sql
+--                                                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--                                                    ^ variable.other.readwrite.sql
+
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement

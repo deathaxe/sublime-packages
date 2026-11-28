@@ -1528,12 +1528,34 @@ contexts:
   expect-javascript-function-characteristics:
     # [USING (library_reference [, library_reference] ...)] AS JavaScript statements
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    - meta_scope: meta.function.sql
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.sql
       push: expect-library-references
-    - include: javascript-routine-bodies
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: expect-javascript-function-body
     - include: expect-function-characteristics
+
+  expect-javascript-function-body:
+    - match: (?=\S)
+      set: [function-body-meta, javascript-routine-body]
+
+  javascript-routine-body:
+    # AS $$ JavaScript code $$
+    # https://dev.mysql.com/doc/refman/26.10/en/stored-routines-js.html
+    # note: JavaScript is not embedded, because it embeds SQL itself and the cycle
+    #       exceeds the recursion limit in syntaxes embedding SQL via with_prototype
+    - match: (\$(\w*)\$)
+      scope: meta.block.mysql punctuation.section.block.begin.mysql
+      set: inside-javascript-routine-body
+    - include: else-pop
+
+  inside-javascript-routine-body:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.block.mysql source.js.embedded.sql
+    - match: \$\2\$
+      scope: meta.block.mysql punctuation.section.block.end.mysql
+      pop: 1
 
   expect-library-references:
     - match: \(
@@ -1562,28 +1584,6 @@ contexts:
       scope: meta.alias.library.sql
       pop: 1
     - include: else-pop
-
-  javascript-routine-bodies:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: javascript-routine-body
-
-  javascript-routine-body:
-    # AS $$ JavaScript code $$
-    # https://dev.mysql.com/doc/refman/26.10/en/stored-routines-js.html
-    # note: JavaScript is not embedded, because it embeds SQL itself and the cycle
-    #       exceeds the recursion limit in syntaxes embedding SQL via with_prototype
-    - match: (\$(\w*)\$)
-      scope: meta.block.mysql punctuation.section.block.begin.mysql
-      set: inside-javascript-routine-body
-    - include: else-pop
-
-  inside-javascript-routine-body:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.block.mysql source.js.embedded.sql
-    - match: \$\2\$
-      scope: meta.block.mysql punctuation.section.block.end.mysql
-      pop: 1
 
   built-in-scalar-function-calls:
     - meta_prepend: true
@@ -1665,6 +1665,11 @@ contexts:
     - include: comma-separators
     - match: \b(?i:(?:no\s+)?(?:insert|update|delete|check))\b
       scope: storage.modifier.mysql
+
+  javascript-routine-bodies:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: javascript-routine-body
 
   # MySQL implements JSON_TABLE itself
   json-table-functions: []
@@ -1965,7 +1970,7 @@ contexts:
           \b{{routine_body_start_keywords}}\b
         | {{simple_identifier}} \s* : \s* {{labeled_routine_statements}}\b
         )
-      set: routine-body
+      set: expect-function-body
     - include: not-operators
     - match: \b(?i:deterministic)\b
       scope: storage.modifier.sql

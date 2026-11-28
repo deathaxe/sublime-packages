@@ -4830,3 +4830,40 @@ SELECT * FROM XMLTABLE('/rows/row' PASSING doc COLUMNS id int PATH '@id') AS x;
 --                                                                        ^^ keyword.operator.assignment.as.sql
 --                                                                           ^ meta.alias.table.sql
 --                                                                            ^ punctuation.terminator.statement.sql
+
+-- ###########################################################################
+-- Function definitions
+-- ###########################################################################
+
+CREATE OR REPLACE FUNCTION f(a int) RETURNS int AS $$ SELECT a $$ LANGUAGE sql IMMUTABLE;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
+--                ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                         ^ meta.statement.create.sql meta.function.identifier.sql
+--                          ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                                 ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                                 ^^^ meta.statement.create.sql meta.function.body.sql
+--                                                    ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                                                             ^^^ meta.statement.create.sql meta.function.body.sql
+--                                                                ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                                                                      ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.ddl.sql
+--                ^^^^^^^^ keyword.other.ddl.sql
+--                         ^ entity.name.function.sql
+--                          ^ punctuation.section.group.begin.sql
+--                           ^ variable.parameter.sql
+--                             ^^^ storage.type.sql
+--                                ^ punctuation.section.group.end.sql
+--                                  ^^^^^^^ keyword.other.ddl.sql
+--                                          ^^^ storage.type.sql
+--                                              ^^ keyword.operator.assignment.as.sql
+--                                                 ^^ meta.block.psql punctuation.section.block.begin.psql
+--                                                    ^^^^^^ meta.block.psql keyword.other.dml.sql
+--                                                           ^ meta.block.psql meta.column-name.sql
+--                                                             ^^ meta.block.psql punctuation.section.block.end.psql
+--                                                                ^^^^^^^^ keyword.other.psql
+--                                                                         ^^^ constant.language.psql
+--                                                                             ^^^^^^^^^ storage.modifier.psql
+--                                                                                      ^ punctuation.terminator.statement.sql

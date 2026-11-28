@@ -821,7 +821,19 @@ contexts:
 
 ###[ FUNCTION EXPRESSIONS ]####################################################
 
-  maybe-dollar-quoted-body:
+  expect-function-body-definition:
+    - match: (?=\S)
+      set: [function-body-meta, function-body-definition]
+
+  function-body-definition:
+    # AS 'definition' | AS 'obj_file', 'link_symbol' | AS $tag$ definition $tag$
+    # https://www.postgresql.org/docs/current/sql-createfunction.html
+    - include: dollar-quoted-blocks
+    - include: strings
+    - include: comma-separators
+    - include: else-pop
+
+  dollar-quoted-blocks:
     # Function bodies and DO blocks are highlighted as code.
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - match: \$(\w*)\$
@@ -831,13 +843,6 @@ contexts:
       escape: \$\1\$
       escape_captures:
         0: meta.block.psql punctuation.section.block.end.psql
-    - match: \b(?i:(language))\s+(\w+)
-      captures:
-        1: keyword.other.psql
-        2: constant.language.psql
-    - match: \b{{inline_function_attributes}}\b
-      scope: storage.modifier.psql
-    - include: else-pop
 
   dollar-quoted-body:
     # CREATE FUNCTION ... AS $tag$ definition $tag$
@@ -900,6 +905,16 @@ contexts:
       set: expect-column-name
     - include: else-pop
 
+  maybe-dollar-quoted-body:
+    - include: dollar-quoted-blocks
+    - match: \b(?i:(language))\s+(\w+)
+      captures:
+        1: keyword.other.psql
+        2: constant.language.psql
+    - match: \b{{inline_function_attributes}}\b
+      scope: storage.modifier.psql
+    - include: else-pop
+
   null-call-clause-args:
     - include: null-constants
     - match: \b(?i:input)\b
@@ -943,7 +958,9 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: maybe-dollar-quoted-body
+      set:
+        - maybe-dollar-quoted-body
+        - expect-function-body-definition
     # { IMMUTABLE | STABLE | VOLATILE } | [ NOT ] LEAKPROOF | STRICT | PARALLEL { UNSAFE | RESTRICTED | SAFE }
     # | [ EXTERNAL ] SECURITY { INVOKER | DEFINER } | COST execution_cost | ROWS result_rows | SUPPORT support_function
     # https://www.postgresql.org/docs/current/sql-createfunction.html

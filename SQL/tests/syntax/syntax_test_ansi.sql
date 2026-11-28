@@ -3170,3 +3170,69 @@ SELECT a IS NOT NFKC NORMALIZED, b IS NORMALIZED, c IS NOT JSON SCALAR, d IS NOT
 --                                                                                    ^^^^ keyword.other.dml.sql
 --                                                                                         ^ meta.table-name.sql
 --                                                                                          ^ punctuation.terminator.statement.sql
+
+-- ###########################################################################
+-- Function definitions
+-- ###########################################################################
+
+CREATE FUNCTION s.f (x INTEGER) RETURNS INTEGER LANGUAGE SQL RETURN x + 1;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--              ^^^ meta.statement.create.sql meta.function.identifier.sql
+--                 ^ meta.statement.create.sql meta.function.sql
+--                  ^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                                           ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                                                                       ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.function.sql
+--               ^ entity.name.function.sql punctuation.accessor.dot.sql
+--                ^ entity.name.function.sql
+--                  ^ punctuation.section.group.begin.sql
+--                   ^ variable.parameter.sql
+--                     ^^^^^^^ storage.type.sql
+--                            ^ punctuation.section.group.end.sql
+--                              ^^^^^^^ keyword.other.ddl.sql
+--                                      ^^^^^^^ storage.type.sql
+--                                              ^^^^^^^^ storage.modifier.sql
+--                                                       ^^^ constant.other.language.sql
+--                                                           ^^^^^^ keyword.control.flow.return.sql
+--                                                                  ^ meta.column-name.sql
+--                                                                    ^ keyword.operator.arithmetic.sql
+--                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                       ^ punctuation.terminator.statement.sql
+
+CREATE PROCEDURE p (IN a INTEGER) BEGIN ATOMIC DELETE FROM t WHERE c = a; END;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function - meta.block
+--^^^^^ meta.statement.create.sql - meta.function - meta.block
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.block
+--                ^ meta.statement.create.sql meta.function.sql - meta.block
+--                 ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql - meta.block
+--                               ^ meta.statement.create.sql meta.function.sql - meta.block
+--                                ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.delete.sql
+--                                                                      ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                                                           ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^^ storage.modifier.sql
+--                     ^ variable.parameter.sql
+--                       ^^^^^^^ storage.type.sql
+--                              ^ punctuation.section.group.end.sql
+--                                ^^^^^ keyword.control.flow.begin.sql
+--                                      ^^^^^^ keyword.control.flow.begin.sql
+--                                             ^^^^^^ keyword.other.dml.sql
+--                                                    ^^^^ keyword.other.dml.sql
+--                                                         ^ meta.table-name.sql
+--                                                           ^^^^^ keyword.other.dml.sql
+--                                                                 ^ meta.column-name.sql
+--                                                                   ^ keyword.operator.comparison.sql
+--                                                                     ^ meta.column-name.sql
+--                                                                      ^ punctuation.terminator.statement.sql
+--                                                                        ^^^ keyword.control.flow.end.sql
+--                                                                           ^ punctuation.terminator.statement.sql

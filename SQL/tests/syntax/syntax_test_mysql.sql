@@ -599,7 +599,9 @@ CREATE EVENT event_name
 CREATE DEFINER = CURRENT_ROLE AGGREGATE FUNCTION foo
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
---                            ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                               ^^^ meta.statement.create.sql meta.function.identifier.sql
+--                                                  ^ meta.statement.create.sql meta.function.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ variable.parameter.definer.sql
 --             ^ keyword.operator.assignment.sql
@@ -611,10 +613,11 @@ CREATE DEFINER = CURRENT_ROLE AGGREGATE FUNCTION foo
 CREATE FUNCTION func_name(IN param_name number, IN OUT out varchar) RETURN
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group
+--              ^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.group
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 --                                                                 ^ meta.statement.create.sql meta.function.sql - meta.group
---                                                                  ^^^^^^ meta.statement.create.sql - meta.function
+--                                                                  ^^^^^^ meta.statement.create.sql meta.function.body.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^^^^ entity.name.function.sql
@@ -641,7 +644,7 @@ CREATE AGGREGATE FUNCTION
     func_name()
 -- <- meta.statement.create.sql meta.function.sql
 -- ^^^^^^^^^^^^^^ meta.statement.create.sql
---  ^^^^^^^^^ meta.function.sql entity.name.function.sql
+--  ^^^^^^^^^ meta.function.identifier.sql entity.name.function.sql
 --           ^ meta.function.parameters.sql meta.group.sql punctuation.section.group.begin.sql
 --            ^ meta.function.parameters.sql meta.group.sql punctuation.section.group.end.sql
 
@@ -707,14 +710,16 @@ CREATE AGGREGATE FUNCTION
     RETURN
 -- <- meta.statement.create.sql meta.function.sql
 -- ^ meta.statement.create.sql meta.function.sql
---  ^^^^^^ meta.statement.create.sql - meta.function
---        ^ meta.statement.create.sql - meta.function
+--  ^^^^^^ meta.statement.create.sql meta.function.body.sql
+--        ^ meta.statement.create.sql meta.function.body.sql
 --  ^^^^^^ keyword.control.flow.return.sql
 
 CREATE FUNCTION function_name RETURNS STRING SONAME 'ha_connect.so';
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--              ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --                                                                 ^ - meta.statement
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^^^^^^^^ entity.name.function.sql
@@ -760,10 +765,12 @@ CREATE PROCEDURE
 CREATE OR REPLACE PROCEDURE sp_name (param int, out args varchar(200)) SELECT foo FROM bar;
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
---                ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group
+--                ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group
+--                          ^^^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.group
+--                                 ^ meta.statement.create.sql meta.function.sql - meta.group
 --                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 --                                                                    ^ meta.statement.create.sql meta.function.sql - meta.group - meta.statement.select
---                                                                     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql - meta.function
+--                                                                     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --                                                                                        ^ - meta.statement
 -- ^^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                ^^^^^^^^^ meta.function.sql keyword.other.ddl.sql
@@ -6227,7 +6234,8 @@ CREATE DEFINER=`root`@`%` FUNCTION `RandString`(length SMALLINT(3), initial_seed
 --                    ^ punctuation.definition.identifier.begin.sql
 --                     ^ constant.other.wildcard.percent.sql
 --                      ^ punctuation.definition.identifier.end.sql
---                        ^^^^^^^^^^^^^^^^^^^^^ meta.function.sql
+--                        ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql
 --                        ^^^^^^^^ keyword.other.ddl.sql
 --                                 ^^^^^^^^^^^^ entity.name.function.sql
 --                                 ^ punctuation.definition.identifier.begin.sql

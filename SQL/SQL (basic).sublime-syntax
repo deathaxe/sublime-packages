@@ -238,6 +238,7 @@ contexts:
         1: keyword.other.ddl.sql
         2: keyword.other.ddl.sql
       set:
+        - function-meta
         - expect-function-characteristics
         - expect-function-parameters
         - expect-function-creation-name
@@ -696,6 +697,7 @@ contexts:
         1: keyword.other.ddl.sql
         2: keyword.other.ddl.sql
       set:
+        - function-meta
         - expect-function-characteristics
         - expect-function-parameters
         - expect-function-name
@@ -2346,12 +2348,11 @@ contexts:
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
   expect-function-characteristics:
-    - meta_scope: meta.function.sql
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: routine-body
+      set: expect-function-body
     - match: (?=\b(?i:return|begin)\b)
-      set: routine-body
+      set: expect-function-body
     - include: language-clauses
     - match: \b(?i:returns)\b
       scope: keyword.other.ddl.sql
@@ -2360,6 +2361,17 @@ contexts:
         - expect-type
     - include: column-modifiers
     - include: create-common-args
+
+  expect-function-body:
+    # separate step, so the scope clearing of the body does not apply to `AS`
+    - match: (?=\S)
+      set: [function-body-meta, routine-body]
+
+  function-body-meta:
+    - meta_include_prototype: false
+    - clear_scopes: 1
+    - meta_scope: meta.function.body.sql
+    - include: immediately-pop
 
   language-clauses:
     # <language clause> ::= LANGUAGE <language name>
@@ -2404,6 +2416,19 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  function-identifier-meta:
+    - meta_include_prototype: false
+    - clear_scopes: 1
+    - meta_scope: meta.function.identifier.sql
+    - include: immediately-pop
+
+  function-meta:
+    # <SQL-invoked routine> from FUNCTION | PROCEDURE to the end of the body;
+    # name, parameters and body replace this scope by their own
+    - meta_include_prototype: false
+    - meta_scope: meta.function.sql
+    - include: immediately-pop
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
@@ -3007,7 +3032,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [procedure-creation-name, single-identifier]
+      set: [function-identifier-meta, procedure-creation-name, single-identifier]
 
   procedure-creation-name:
     - meta_include_prototype: false

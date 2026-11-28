@@ -846,13 +846,11 @@ contexts:
     - include: target-options
 
   expect-function-parameters:
+    # CREATE PROCEDURE name @parameter data_type [ , ...n ] (parameters without parentheses)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     - meta_prepend: true
-    - match: (@){{simple_identifier}}
-      scope: variable.parameter.tsql
-      captures:
-        1: punctuation.definition.variable.tsql
-      push: expect-type
-    - include: comma-separators
+    - match: (?=@)
+      set: unparenthesized-function-parameters
 
   expect-parameter-name:
     # @parameter_name [ AS ] data_type
@@ -862,6 +860,17 @@ contexts:
         0: variable.parameter.sql
         1: punctuation.definition.variable.tsql
       set: maybe-assignment-as
+
+  unparenthesized-function-parameters:
+    - clear_scopes: 1
+    - meta_scope: meta.function.parameters.sql
+    - match: (@){{simple_identifier}}
+      scope: variable.parameter.tsql
+      captures:
+        1: punctuation.definition.variable.tsql
+      push: expect-type
+    - include: comma-separators
+    - include: else-pop
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
