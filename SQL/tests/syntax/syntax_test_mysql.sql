@@ -9162,6 +9162,129 @@ ALTER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_id': id) FROM custome
 --                                                                       ^^^^^^^^^ meta.table-name.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
+CREATE DEFINER = CURRENT_USER TRIGGER trg BEFORE INSERT ON t FOR EACH ROW SET NEW.a = 1;
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.set.sql
+--                                                                                     ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ variable.parameter.definer.sql
+--             ^ keyword.operator.assignment.sql
+--               ^^^^^^^^^^^^ support.function.user.sql
+--                            ^^^^^^^ keyword.other.ddl.sql
+--                                    ^^^ entity.name.struct.other.sql
+--                                        ^^^^^^ keyword.other.ddl.sql
+--                                               ^^^^^^ keyword.other.ddl.sql
+--                                                      ^^ keyword.other.sql
+--                                                         ^ meta.table-name.sql
+--                                                           ^^^ keyword.other.ddl.sql
+--                                                               ^^^^ keyword.other.ddl.sql
+--                                                                    ^^^ keyword.other.ddl.sql
+--                                                                        ^^^ keyword.other.dml.sql
+--                                                                            ^^^ variable.language.transition.sql
+--                                                                               ^ punctuation.accessor.dot.sql
+--                                                                                ^ meta.column-name.sql
+--                                                                                  ^ keyword.operator.assignment.sql
+--                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                     ^ punctuation.terminator.statement.sql
+
+CREATE DEFINER = admin@localhost SQL SECURITY DEFINER VIEW v AS SELECT 1;
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                              ^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--                                                                      ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ variable.parameter.definer.sql
+--             ^ keyword.operator.assignment.sql
+--               ^^^^^ meta.username.sql
+--                    ^ meta.username.sql punctuation.accessor.at.sql
+--                     ^^^^^^^^^ meta.username.sql
+--                               ^^^ storage.modifier.sql
+--                                   ^^^^^^^^ storage.modifier.sql
+--                                            ^^^^^^^ constant.language.user.sql
+--                                                    ^^^^ keyword.other.ddl.sql
+--                                                         ^ entity.name.struct.other.sql
+--                                                           ^^ keyword.context.block.sql
+--                                                              ^^^^^^ keyword.other.dml.sql
+--                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                      ^ punctuation.terminator.statement.sql
+
+CREATE DEFINER = CURRENT_USER PROCEDURE p() SQL SECURITY INVOKER SELECT 1;
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                               ^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--                                                                       ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ variable.parameter.definer.sql
+--             ^ keyword.operator.assignment.sql
+--               ^^^^^^^^^^^^ support.function.user.sql
+--                            ^^^^^^^^^ keyword.other.ddl.sql
+--                                      ^ entity.name.function.sql
+--                                       ^ punctuation.section.group.begin.sql
+--                                        ^ punctuation.section.group.end.sql
+--                                          ^^^ storage.modifier.sql
+--                                              ^^^^^^^^ storage.modifier.sql
+--                                                       ^^^^^^^ constant.language.user.sql
+--                                                               ^^^^^^ keyword.other.dml.sql
+--                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                       ^ punctuation.terminator.statement.sql
+
+ALTER ALGORITHM = TEMPTABLE DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v AS SELECT a FROM t;
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                                                ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+--                                                                                               ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^^^^^ keyword.other.mysql
+--              ^ keyword.operator.assignment.sql
+--                ^^^^^^^^^ constant.language.sql
+--                          ^^^^^^^ variable.parameter.definer.sql
+--                                  ^ keyword.operator.assignment.sql
+--                                    ^^^^^^^^^^^^ support.function.user.sql
+--                                                 ^^^ storage.modifier.sql
+--                                                     ^^^^^^^^ storage.modifier.sql
+--                                                              ^^^^^^^ constant.language.user.sql
+--                                                                      ^^^^ keyword.other.ddl.sql
+--                                                                           ^ meta.other-name.sql
+--                                                                             ^^ keyword.context.block.sql
+--                                                                                ^^^^^^ keyword.other.dml.sql
+--                                                                                       ^ meta.column-name.sql
+--                                                                                         ^^^^ keyword.other.dml.sql
+--                                                                                              ^ meta.table-name.sql
+--                                                                                               ^ punctuation.terminator.statement.sql
+
+ALTER SQL SECURITY DEFINER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_id': id) FROM t;
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+--                                                                                             ^ - meta.statement
+-- <- keyword.other.ddl.sql
+-- ^^ keyword.other.ddl.sql
+--    ^^^ storage.modifier.sql
+--        ^^^^^^^^ storage.modifier.sql
+--                 ^^^^^^^ constant.language.user.sql
+--                         ^^^^ keyword.other.ddl.sql
+--                              ^^^^^^^ keyword.other.ddl.sql
+--                                      ^^^^ keyword.other.ddl.sql
+--                                           ^^ meta.other-name.sql
+--                                              ^^ keyword.context.block.sql
+--                                                 ^^^^^^ keyword.other.dml.sql
+--                                                        ^^^^^^^^^^^^^^^^^^^ support.function.sql
+--                                                                           ^ punctuation.section.arguments.begin.sql
+--                                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                             ^^^ meta.string.sql string.quoted.single.sql
+--                                                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                 ^ punctuation.separator.key-value.sql
+--                                                                                   ^^ meta.column-name.sql
+--                                                                                     ^ punctuation.section.arguments.end.sql
+--                                                                                       ^^^^ keyword.other.dml.sql
+--                                                                                            ^ meta.table-name.sql
+--                                                                                             ^ punctuation.terminator.statement.sql
+
 SHOW CREATE LIBRARY jslib.lib1;
 -- <- meta.statement.show.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql

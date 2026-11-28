@@ -360,17 +360,73 @@ contexts:
 
   create-target:
     - meta_prepend: true
-    - include: algorithms
-    - include: definers
+    - include: create-view-options
     - include: create-database
     - include: create-event
     - include: create-library
     - include: create-masking-policy
     - include: create-role
     - include: create-user
-    # SQL SECURITY { DEFINER | INVOKER } (views)
+
+  create-view-options:
+    # CREATE [OR REPLACE] [ALGORITHM = {UNDEFINED | MERGE | TEMPTABLE}] [DEFINER = user]
+    #   [SQL SECURITY { DEFINER | INVOKER }] [JSON [RELATIONAL] DUALITY] (?:json\s+(?:relational\s+)?duality\s+)?view ...
     # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
-    - include: sql-security
+    # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
+    - match: \b(?i:algorithm)\b
+      scope: keyword.other.mysql
+      set:
+        - create-view-definer
+        - algorithm-assignment
+    # CREATE [DEFINER = user] { PROCEDURE | FUNCTION | TRIGGER | EVENT | (?:json\s+(?:relational\s+)?duality\s+)?view } ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
+    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
+    - match: \b(?i:definer)\b
+      scope: variable.parameter.definer.sql
+      set:
+        - create-definer-target
+        - maybe-user-assignment
+    - match: (?=\b(?i:sql\s+security)\b)
+      set: create-view-security
+
+  create-view-definer:
+    - match: \b(?i:definer)\b
+      scope: variable.parameter.definer.sql
+      set:
+        - create-view-security
+        - maybe-user-assignment
+    - include: create-view-security
+
+  create-view-security:
+    - match: \b(?i:(sql\s+security)\s+(definer|invoker))\b
+      captures:
+        1: storage.modifier.sql
+        2: constant.language.user.sql
+      set: create-view
+    - include: create-view
+
+  create-view:
+    - match: \b(?i:(?:json\s+(?:relational\s+)?duality\s+)?view)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - create-other-args
+        - expect-other-creation-name
+        - create-other-condition
+    - include: else-pop
+
+  create-definer-target:
+    - match: (?=\b(?i:sql\s+security|(?:json\s+(?:relational\s+)?duality\s+)?view)\b)
+      set: create-view-security
+    - include: create-event
+    - include: create-function
+    - match: \b(?i:trigger)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - create-other-args
+        - expect-other-creation-name
+        - create-other-condition
+    - include: else-pop
 
   create-database:
     # https://mariadb.com/kb/en/create-database
@@ -555,7 +611,6 @@ contexts:
 
   drop-target:
     - meta_prepend: true
-    - include: algorithms
     - include: drop-database
     - include: drop-event
     - include: drop-user
@@ -622,12 +677,61 @@ contexts:
 
   alter-target:
     - meta_prepend: true
-    - include: algorithms
-    - include: definers
+    - include: alter-view-options
     - include: alter-database
     - include: alter-event
     - include: alter-user
-    - include: sql-security
+
+  alter-view-options:
+    # ALTER [ALGORITHM = {UNDEFINED | MERGE | TEMPTABLE}] [DEFINER = user]
+    #   [SQL SECURITY { DEFINER | INVOKER }] [JSON DUALITY] (?:json\s+(?:relational\s+)?duality\s+)?view ...
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-view.html
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-json-duality-view.html
+    - match: \b(?i:algorithm)\b
+      scope: keyword.other.mysql
+      set:
+        - alter-view-definer
+        - algorithm-assignment
+    # ALTER [DEFINER = user] { EVENT | (?:json\s+(?:relational\s+)?duality\s+)?view } ...
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
+    - match: \b(?i:definer)\b
+      scope: variable.parameter.definer.sql
+      set:
+        - alter-definer-target
+        - maybe-user-assignment
+    - match: (?=\b(?i:sql\s+security)\b)
+      set: alter-view-security
+
+  alter-view-definer:
+    - match: \b(?i:definer)\b
+      scope: variable.parameter.definer.sql
+      set:
+        - alter-view-security
+        - maybe-user-assignment
+    - include: alter-view-security
+
+  alter-view-security:
+    - match: \b(?i:(sql\s+security)\s+(definer|invoker))\b
+      captures:
+        1: storage.modifier.sql
+        2: constant.language.user.sql
+      set: alter-view
+    - include: alter-view
+
+  alter-view:
+    - match: \b(?i:(?:json\s+(?:relational\s+)?duality\s+)?view)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - alter-other-args
+        - expect-other-name
+        - alter-other-condition
+    - include: else-pop
+
+  alter-definer-target:
+    - match: (?=\b(?i:sql\s+security|(?:json\s+(?:relational\s+)?duality\s+)?view)\b)
+      set: alter-view-security
+    - include: alter-event
+    - include: else-pop
 
   alter-other-args:
     - meta_prepend: true
@@ -1603,11 +1707,6 @@ contexts:
 
 ###[ ALGORITHM EXPRESSIONS ]###################################################
 
-  algorithms:
-    - match: \b(?i:algorithm)\b
-      scope: keyword.other.mysql
-      push: algorithm-assignment
-
   algorithm-assignment:
     - match: =
       scope: keyword.operator.assignment.sql
@@ -1619,11 +1718,6 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: else-pop
-
-  definers:
-    - match: \b(?i:definer)\b
-      scope: variable.parameter.definer.sql
-      push: maybe-user-assignment
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -1717,10 +1811,11 @@ contexts:
       scope: storage.modifier.sql
     - match: \b(?i:(?:contains|no)\s+sql|(?:reads|modifies)\s+sql\s+data)\b
       scope: storage.modifier.sql
-    - match: \b(?i:sql\s+security)\b
-      scope: storage.modifier.sql
-    - match: \b(?i:definer|invoker)\b
-      scope: constant.language.user.sql
+    # SQL SECURITY { DEFINER | INVOKER }
+    - match: \b(?i:(sql\s+security)\s+(definer|invoker))\b
+      captures:
+        1: storage.modifier.sql
+        2: constant.language.user.sql
     - match: \b(?i:soname)\b
       scope: keyword.other.ddl.sql
     # LANGUAGE { SQL | JAVASCRIPT }
@@ -2163,12 +2258,6 @@ contexts:
       pop: 1
     # named privilege level: database, table or method
     - include: expect-other-name
-
-  sql-security:
-    - match: \b(?i:sql\s+security)\b
-      scope: storage.modifier.sql
-    - match: \b(?i:definer|invoker)\b(?!\s*=)
-      scope: constant.language.user.sql
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
