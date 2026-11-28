@@ -921,7 +921,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-clause
     - match: \b(?i:from)\b
       scope: keyword.other.dml.sql
-      push: table-name-or-subquery
+      push:
+        - from-table-references
+        - table-name-or-subquery
     # <ordering specification> ::= ASC | DESC
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sort-specification
     - include: sort-order-keywords
@@ -931,6 +933,15 @@ contexts:
     # RETURNING is a vendor extension (PostgreSQL, SQLite, MariaDB).
     - match: \b(?i:returning)\b
       scope: keyword.other.dml.sql
+
+  from-table-references:
+    # <table reference list> ::= <table reference> [ { <comma> <table reference> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: table-name-or-subquery
+    - include: join-expressions
+    - include: else-pop
 
   select-statements:
     - match: \b(?i:select)\b

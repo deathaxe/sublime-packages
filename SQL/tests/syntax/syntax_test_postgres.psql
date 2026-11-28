@@ -2769,11 +2769,11 @@ BEGIN
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^ punctuation.separator.sequence.sql
---    ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
---     ^^^^^^^^^^ meta.column-name.sql
---               ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--    ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
+--     ^^^^^^^^^^ meta.table-name.sql
+--               ^ meta.table-name.sql punctuation.definition.identifier.end.sql
 --                 ^^ keyword.operator.assignment.alias.sql
---                    ^ meta.alias.column.sql
+--                    ^ meta.alias.table.sql
     WHERE  D."sKey" = 'dtEff'
 -- <- meta.statement.create.sql meta.block.psql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
