@@ -390,7 +390,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
 --  ^^^^^ keyword.other.dml.sql
 --        ^^^ meta.column-name.sql
---            ^^ keyword.operator.logical.sql
+--            ^^ keyword.operator.comparison.sql
 --               ^^^ keyword.operator.logical.sql
 --                   ^^^^ constant.language.null.sql
     PRIMARY KEY (foo_id, bar_id)
@@ -1301,12 +1301,12 @@ CREATE MATERIALIZED VIEW mv AS SELECT * FROM t WHERE a IS NOT NULL AND b IS NOT 
 --                                           ^ meta.table-name.sql
 --                                             ^^^^^ keyword.other.dml.sql
 --                                                   ^ meta.column-name.sql
---                                                     ^^ keyword.operator.logical.sql
+--                                                     ^^ keyword.operator.comparison.sql
 --                                                        ^^^ keyword.operator.logical.sql
 --                                                            ^^^^ constant.language.null.sql
 --                                                                 ^^^ keyword.operator.logical.sql
 --                                                                     ^ meta.column-name.sql
---                                                                       ^^ keyword.operator.logical.sql
+--                                                                       ^^ keyword.operator.comparison.sql
 --                                                                          ^^^ keyword.operator.logical.sql
 --                                                                              ^^^^ constant.language.null.sql
 --                                                                                   ^^^^^^^ storage.modifier.cql

@@ -482,7 +482,10 @@ SELECT CAST(a AS character varying(10)), a IS NOT DISTINCT FROM b;
 --                                    ^ punctuation.section.arguments.end.sql
 --                                     ^ punctuation.separator.sequence.sql
 --                                       ^ meta.column-name.sql
---                                         ^^^^^^^^^^^^^^^^^^^^ keyword.operator.logical.sql
+--                                         ^^ keyword.operator.comparison.sql
+--                                            ^^^ keyword.operator.logical.sql
+--                                                ^^^^^^^^ keyword.operator.comparison.sql
+--                                                         ^^^^ keyword.operator.comparison.sql
 --                                                              ^ meta.column-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
@@ -1925,12 +1928,12 @@ SELECT * FROM t WHERE a BETWEEN SYMMETRIC 1 AND 5 AND b IS NOT TRUE AND c IS UNK
 --                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^^^ keyword.operator.logical.sql
 --                                                    ^ meta.column-name.sql
---                                                      ^^ keyword.operator.logical.sql
+--                                                      ^^ keyword.operator.comparison.sql
 --                                                         ^^^ keyword.operator.logical.sql
 --                                                             ^^^^ constant.language.boolean.true.sql
 --                                                                  ^^^ keyword.operator.logical.sql
 --                                                                      ^ meta.column-name.sql
---                                                                        ^^ keyword.operator.logical.sql
+--                                                                        ^^ keyword.operator.comparison.sql
 --                                                                           ^^^^^^^ constant.language.boolean.unknown.sql
 --                                                                                   ^^^ keyword.operator.logical.sql
 --                                                                                       ^ punctuation.section.group.begin.sql
@@ -2608,9 +2611,9 @@ SELECT JSON_OBJECT(KEY 'a' VALUE 1, 'b' : 2 ABSENT ON NULL RETURNING VARCHAR(100
 --                                                                                                                                                                                                                                                                             ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                                                                                                                                              ^ punctuation.separator.sequence.sql
 --                                                                                                                                                                                                                                                                                ^^^ meta.column-name.sql
---                                                                                                                                                                                                                                                                                    ^^ keyword.operator.logical.sql
---                                                                                                                                                                                                                                                                                       ^^^^ keyword.operator.logical.sql
---                                                                                                                                                                                                                                                                                            ^^^^^^ keyword.operator.logical.sql
+--                                                                                                                                                                                                                                                                                    ^^ keyword.operator.comparison.sql
+--                                                                                                                                                                                                                                                                                       ^^^^ support.type.json.sql
+--                                                                                                                                                                                                                                                                                            ^^^^^^ support.type.json.sql
 --                                                                                                                                                                                                                                                                                                  ^ punctuation.separator.sequence.sql
 --                                                                                                                                                                                                                                                                                                    ^^^^^^^^^^^ support.function.sql
 --                                                                                                                                                                                                                                                                                                               ^ punctuation.section.arguments.begin.sql
@@ -2892,17 +2895,17 @@ SELECT JSON_QUERY(doc, '$.a' WITHOUT ARRAY WRAPPER), JSON_QUERY(doc, '$.b' WITH 
 --                                                                                                        ^ meta.table-name.sql
 --                                                                                                          ^^^^^ keyword.other.dml.sql
 --                                                                                                                ^^^ meta.column-name.sql
---                                                                                                                    ^^ keyword.operator.logical.sql
---                                                                                                                       ^^^^ keyword.operator.logical.sql
---                                                                                                                            ^^^^^^ keyword.operator.logical.sql
+--                                                                                                                    ^^ keyword.operator.comparison.sql
+--                                                                                                                       ^^^^ support.type.json.sql
+--                                                                                                                            ^^^^^^ support.type.json.sql
 --                                                                                                                                   ^^^^^^^ keyword.other.sql
 --                                                                                                                                           ^^^^^^ storage.modifier.sql
 --                                                                                                                                                  ^^^^ storage.modifier.sql
 --                                                                                                                                                       ^^^ keyword.operator.logical.sql
 --                                                                                                                                                           ^^ meta.column-name.sql
---                                                                                                                                                              ^^ keyword.operator.logical.sql
+--                                                                                                                                                              ^^ keyword.operator.comparison.sql
 --                                                                                                                                                                 ^^^ keyword.operator.logical.sql
---                                                                                                                                                                     ^^^^ keyword.operator.logical.sql
+--                                                                                                                                                                     ^^^^ support.type.json.sql
 --                                                                                                                                                                          ^^^^ keyword.other.sql
 --                                                                                                                                                                               ^^^^^^ storage.modifier.sql
 --                                                                                                                                                                                     ^ punctuation.terminator.statement.sql
@@ -3104,3 +3107,35 @@ SELECT * FROM a JOIN b ON a.x = b.x, c LEFT JOIN d ON c.y = d.y, (SELECT 1) AS e
 --                                                                          ^^ keyword.operator.assignment.as.sql
 --                                                                             ^ meta.alias.table.sql
 --                                                                              ^ punctuation.terminator.statement.sql
+
+-- ###########################################################################
+-- IS predicates
+-- ###########################################################################
+
+SELECT a IS NOT NFKC NORMALIZED, b IS NORMALIZED, c IS NOT JSON SCALAR, d IS NOT TRUE FROM t;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                          ^^ - meta.statement
+--     ^ meta.column-name.sql
+--       ^^ keyword.operator.comparison.sql
+--          ^^^ keyword.operator.logical.sql
+--              ^^^^ constant.language.normal-form.sql
+--                   ^^^^^^^^^^ constant.language.normalized.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^ meta.column-name.sql
+--                                 ^^ keyword.operator.comparison.sql
+--                                    ^^^^^^^^^^ constant.language.normalized.sql
+--                                              ^ punctuation.separator.sequence.sql
+--                                                ^ meta.column-name.sql
+--                                                  ^^ keyword.operator.comparison.sql
+--                                                     ^^^ keyword.operator.logical.sql
+--                                                         ^^^^ support.type.json.sql
+--                                                              ^^^^^^ support.type.json.sql
+--                                                                    ^ punctuation.separator.sequence.sql
+--                                                                      ^ meta.column-name.sql
+--                                                                        ^^ keyword.operator.comparison.sql
+--                                                                           ^^^ keyword.operator.logical.sql
+--                                                                               ^^^^ constant.language.boolean.true.sql
+--                                                                                    ^^^^ keyword.other.dml.sql
+--                                                                                         ^ meta.table-name.sql
+--                                                                                          ^ punctuation.terminator.statement.sql

@@ -880,7 +880,7 @@ CREATE UNIQUE INDEX ON fancy_table(fancy_column,mycount) WHERE myflag IS NULL;
 --                                                     ^ meta.group punctuation.section.group.end
 --                                                       ^^^^^ keyword.other.dml.sql
 --                                                             ^^^^^^ meta.column-name.sql
---                                                                    ^^ keyword.operator.logical.sql
+--                                                                    ^^ keyword.operator.comparison.sql
 --                                                                       ^^^^ constant.language.null.sql
 --                                                                           ^ punctuation.terminator.statement.sql
 
@@ -5555,7 +5555,7 @@ WHERE   f.a IS NULL
 --      ^ meta.column-name.sql
 --       ^ meta.column-name.sql punctuation.accessor.dot.sql
 --        ^ meta.column-name.sql
---          ^^ keyword.operator.logical.sql
+--          ^^ keyword.operator.comparison.sql
 --             ^^^^ constant.language.null.sql
         AND f.b IS NOT NULL
 -- <- meta.statement.select.sql
@@ -5564,7 +5564,7 @@ WHERE   f.a IS NULL
 --          ^ meta.column-name.sql
 --           ^ meta.column-name.sql punctuation.accessor.dot.sql
 --            ^ meta.column-name.sql
---              ^^ keyword.operator.logical.sql
+--              ^^ keyword.operator.comparison.sql
 --                 ^^^ keyword.operator.logical.sql
 --                     ^^^^ constant.language.null.sql
 

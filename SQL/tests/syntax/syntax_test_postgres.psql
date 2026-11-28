@@ -56,7 +56,7 @@ JOIN b ON foo.removed_at IS NULL;
 --   ^ meta.table-name.sql
 --     ^^ keyword.control.conditional.sql
 --        ^^^^^^^^^^^^^^ meta.column-name.sql
---                       ^^ keyword.operator.logical.sql
+--                       ^^ keyword.operator.comparison.sql
 --                          ^^^^ constant.language.null.sql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -903,7 +903,7 @@ SELECT columns FROM table WHERE
 --                                      ^ punctuation.section.group.begin.sql
 --                                        ^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
 --                                                            ^ punctuation.section.group.end.sql
---                                                              ^^ keyword.operator.logical.sql
+--                                                              ^^ keyword.operator.comparison.sql
 --                                                                 ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                 ^ punctuation.definition.string.begin.sql
 --                                                                         ^ punctuation.definition.string.end.sql
@@ -4358,7 +4358,7 @@ CREATE INDEX CONCURRENTLY i ON t USING gin (a) WHERE a IS NOT NULL;
 --                                           ^ punctuation.section.group.end.sql
 --                                             ^^^^^ keyword.other.dml.sql
 --                                                   ^ meta.column-name.sql
---                                                     ^^ keyword.operator.logical.sql
+--                                                     ^^ keyword.operator.comparison.sql
 --                                                        ^^^ keyword.operator.logical.sql
 --                                                            ^^^^ constant.language.null.sql
 --                                                                ^ punctuation.terminator.statement.sql
@@ -4600,7 +4600,7 @@ SELECT trim(both ' ' from a), a IS UNKNOWN, array_agg(x ORDER BY y) FROM t NATUR
 --                         ^ punctuation.section.arguments.end.sql
 --                          ^ punctuation.separator.sequence.sql
 --                            ^ meta.column-name.sql
---                              ^^ keyword.operator.logical.sql
+--                              ^^ keyword.operator.comparison.sql
 --                                 ^^^^^^^ constant.language.boolean.unknown.sql
 --                                        ^ punctuation.separator.sequence.sql
 --                                          ^^^^^^^^^ support.function.sql

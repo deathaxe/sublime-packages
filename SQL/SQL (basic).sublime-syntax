@@ -3541,12 +3541,9 @@ contexts:
     - match: '[-+/*]'
       scope: keyword.operator.arithmetic.sql
       pop: 1
-    - match: \b(?i:is\s+(?:not\s+)?distinct\s+from)\b
-      scope: keyword.operator.logical.sql
-      pop: 1
-    # the JSON predicate is matched by logical-operators of the enclosing context
-    - match: (?=\b(?i:is\s+(?:not\s+)?json)\b)
-      pop: 1
+    - match: \b(?i:is)\b
+      scope: keyword.operator.comparison.sql
+      set: is-predicate-args
     - match: \b{{logical_operator_keywords}}\b
       scope: keyword.operator.logical.sql
       pop: 1
@@ -3574,10 +3571,9 @@ contexts:
       scope: keyword.operator.assignment.sql
 
   logical-operators:
-    # <distinct predicate> ::= <row value predicand> IS [ NOT ] DISTINCT FROM <row value predicand>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#distinct-predicate
-    - match: \b(?i:is\s+(?:not\s+)?distinct\s+from)\b
-      scope: keyword.operator.logical.sql
+    - match: \b(?i:is)\b
+      scope: keyword.operator.comparison.sql
+      push: is-predicate-args
     # quantified comparison: a = ANY (subquery)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantified-comparison-predicate
     - match: \b{{quantifiers}}\b(?=\s*\()
@@ -3589,18 +3585,46 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
     - match: \b(?i:overlaps)\b(?=\s*\()
       scope: keyword.operator.logical.sql
-    # <JSON predicate> ::= <value> [ FORMAT JSON ] IS [ NOT ] JSON [ VALUE | ARRAY | OBJECT | SCALAR ]
-    #   [ { WITH | WITHOUT } UNIQUE [ KEYS ] ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate
-    - match: |-
-        \b(?xi: is \s+ (?: not \s+ )? json (?: \s+ (?: value | array | object | scalar ) )? )\b
-      scope: keyword.operator.logical.sql
-      push: maybe-json-unique-keys
     # UNIQUE and MATCH predicates take a table subquery
     - match: \b(?i:unique|match(?:\s+unique)?(?:\s+(?:simple|partial|full))?)\b(?=\s*\(\s*{{subquery_start}}\b)
       scope: keyword.operator.logical.sql
     - match: \b{{logical_operator_keywords}}\b
       scope: keyword.operator.logical.sql
+
+  is-predicate-args:
+    # <null predicate> ::= <row value predicand> IS [ NOT ] NULL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-predicate
+    # <boolean test> ::= <boolean primary> [ IS [ NOT ] <truth value> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-test
+    #   NULL and the truth values are matched as constants by the enclosing context
+    - include: not-operators
+    # <distinct predicate> ::= <row value predicand> IS [ NOT ] DISTINCT FROM <row value predicand>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#distinct-predicate
+    - match: \b(?i:distinct\s+from)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    # <JSON predicate> ::= <value> [ FORMAT JSON ] IS [ NOT ] JSON [ VALUE | ARRAY | OBJECT | SCALAR ]
+    #   [ { WITH | WITHOUT } UNIQUE [ KEYS ] ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate
+    - match: \b(?i:json)\b
+      scope: support.type.json.sql
+      set:
+        - maybe-json-unique-keys
+        - json-predicate-type
+    # <normalized predicate> ::= <row value predicand> IS [ NOT ] [ <normal form> ] NORMALIZED
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normalized-predicate
+    - match: \b{{normal_forms}}\b
+      scope: constant.language.normal-form.sql
+    - match: \b(?i:normalized)\b
+      scope: constant.language.normalized.sql
+      pop: 1
+    - include: else-pop
+
+  json-predicate-type:
+    - match: \b{{json_predicate_types}}\b
+      scope: support.type.json.sql
+      pop: 1
+    - include: else-pop
 
   maybe-json-unique-keys:
     - match: \b(?i:with)\b
@@ -3816,6 +3840,8 @@ variables:
     | initial | seek | running | final )
   system_time_operators: (?i:of|between|and|from|to)
   constraint_name_end: (?i:check|foreign|primary|unique|index|key|using|with)
-  logical_operator_keywords: (?i:and|or|having|exists|between(?:\s+a?symmetric)?|in|not|is)
+  logical_operator_keywords: (?i:and|or|having|exists|between(?:\s+a?symmetric)?|in|not)
+  normal_forms: (?i:nfc|nfd|nfkc|nfkd)
+  json_predicate_types: (?i:value|array|object|scalar)
   quantifiers: (?i:any|some|all)
   subquery_start: (?i:select|with|values)

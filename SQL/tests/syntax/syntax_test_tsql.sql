@@ -1215,7 +1215,7 @@ WHERE TableAlias.some_id IN (
 --       ^ - meta.column-name - keyword
 --        ^^^^^^^^^^^^^^^^^^^ meta.column-name
 --                           ^ - meta.column-name - keyword
---                            ^^ keyword.operator.logical
+--                            ^^ keyword.operator.comparison.sql
 --                               ^^^ keyword.operator.logical
 --                                   ^^^^ constant.language.null
     AND   a.another_field     IS NOT NULL
@@ -1225,7 +1225,7 @@ WHERE TableAlias.some_id IN (
 --        ^ meta.column-name.sql
 --         ^ meta.column-name.sql punctuation.accessor.dot.sql
 --          ^^^^^^^^^^^^^ meta.column-name.sql
---                            ^^ keyword.operator.logical.sql
+--                            ^^ keyword.operator.comparison.sql
 --                               ^^^ keyword.operator.logical.sql
 --                                   ^^^^ constant.language.null.sql
 )
@@ -1237,7 +1237,7 @@ AND (v.column2 IS NULL OR ISNULL(TableAlias.column1, 0) != v.column1)
 --   ^ meta.column-name.sql
 --    ^ meta.column-name.sql punctuation.accessor.dot.sql
 --     ^^^^^^^ meta.column-name.sql
---             ^^ keyword.operator.logical.sql
+--             ^^ keyword.operator.comparison.sql
 --                ^^^^ constant.language.null.sql
 --                     ^^ meta.group keyword.operator.logical
 --                        ^^^^^^ meta.function-call support.function
@@ -1637,7 +1637,7 @@ select A.A
 --              ^ meta.column-name.sql
 --               ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                ^ meta.column-name.sql
---                  ^^ keyword.operator.logical.sql
+--                  ^^ keyword.operator.comparison.sql
 --                     ^^^ keyword.operator.logical.sql
 --                         ^^^^ constant.language.null.sql
 --                              ^^^^ keyword.control.conditional.then.sql
@@ -1803,7 +1803,7 @@ AS
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
 --  ^^^^^ keyword.other.dml.sql
 --        ^^^^^^^^^^^^^ meta.column-name.sql
---                      ^^ keyword.operator.logical.sql
+--                      ^^ keyword.operator.comparison.sql
 --                         ^^^ keyword.operator.logical.sql
 --                             ^^^^ constant.language.null.sql
        GROUP BY SalesPersonID, YEAR(OrderDate)
@@ -2036,7 +2036,7 @@ WITH DirectReports(ManagerID, EmployeeID, Title, EmployeeLevel) AS
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
 --  ^^^^^ keyword.other.dml.sql
 --        ^^^^^^^^^ meta.column-name.sql
---                  ^^ keyword.operator.logical.sql
+--                  ^^ keyword.operator.comparison.sql
 --                     ^^^^ constant.language.null.sql
     UNION ALL
 -- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
@@ -2541,7 +2541,7 @@ IF OBJECT_ID('tempdb..import') IS NOT NULL
 --            ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                           ^ punctuation.section.arguments.end.sql
---                             ^^ keyword.operator.logical.sql
+--                             ^^ keyword.operator.comparison.sql
 --                                ^^^ keyword.operator.logical.sql
 --                                    ^^^^ constant.language.null.sql
     DROP TABLE tempdb..import
@@ -7307,9 +7307,9 @@ SELECT * FROM #SampleTempTable WHERE id IS DISTINCT FROM 17;
 --             ^^^^^^^^^^^^^^^ meta.table-name.sql
 --                             ^^^^^ keyword.other.dml.sql
 --                                   ^^ meta.column-name.sql
---                                      ^^ keyword.operator.logical.sql
---                                         ^^^^^^^^ keyword.operator.logical.sql
---                                                  ^^^^ keyword.operator.logical.sql
+--                                      ^^ keyword.operator.comparison.sql
+--                                         ^^^^^^^^ keyword.operator.comparison.sql
+--                                                  ^^^^ keyword.operator.comparison.sql
 --                                                       ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^ punctuation.terminator.statement.sql
 DROP TABLE IF EXISTS #SampleTempTable;
@@ -7532,7 +7532,7 @@ WHEN MATCHED AND (acquired IS NULL OR @now > timeout) THEN
 --               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^^^^^^^^ meta.column-name.sql
---                         ^^ keyword.operator.logical.sql
+--                         ^^ keyword.operator.comparison.sql
 --                            ^^^^ constant.language.null.sql
 --                                 ^^ keyword.operator.logical.sql
 --                                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql

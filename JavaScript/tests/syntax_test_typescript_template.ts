@@ -336,11 +336,11 @@ SELECT  *,
 FROM    foo
 WHERE   f.a IS NULL
 /* ^^ keyword.other.dml.sql */
-/*          ^^ keyword.operator.logical.sql */
+/*          ^^ keyword.operator.comparison.sql */
 /*             ^^^^ constant.language.null.sql */
         AND f.b IS NOT NULL
 /*      ^^^ keyword.operator.logical.sql */
-/*              ^^ keyword.operator.logical.sql */
+/*              ^^ keyword.operator.comparison.sql */
 /*                 ^^^ keyword.operator.logical.sql */
 /*                     ^^^^ constant.language.null.sql */
 
