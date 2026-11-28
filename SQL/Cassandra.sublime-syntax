@@ -26,23 +26,6 @@ contexts:
     - meta_prepend: true
     - include: create-type
 
-  create-type:
-    - match: \b(?i:type)\b
-      scope: keyword.other.ddl.cql
-      push:
-        - create-type-args
-        - maybe-column-declaration-list
-        - expect-type-creation-name
-        - create-type-condition
-
-  create-type-condition:
-    - meta_include_prototype: false
-    - include: maybe-condition
-
-  create-type-args:
-    - meta_scope: meta.type.sql
-    - include: create-common-args
-
   create-common-args:
     - meta_prepend: true
     - include: with-option-items
@@ -60,6 +43,29 @@ contexts:
       scope: storage.modifier.cql
       push: maybe-group
     - include: create-common-args
+
+  create-table-with-clause-args:
+    # CREATE TABLE ... WITH option = value [ AND ... ]
+    # the base else-pop ends the clause at the first token no option rule matches
+    - meta_prepend: true
+    - include: with-option-list
+
+  create-type:
+    - match: \b(?i:type)\b
+      scope: keyword.other.ddl.cql
+      push:
+        - create-type-args
+        - maybe-column-declaration-list
+        - expect-type-creation-name
+        - create-type-condition
+
+  create-type-args:
+    - meta_scope: meta.type.sql
+    - include: create-common-args
+
+  create-type-condition:
+    - meta_include_prototype: false
+    - include: maybe-condition
 
 ###[ DML STATEMENTS ]##########################################################
 
@@ -97,6 +103,11 @@ contexts:
 
 ###[ OTHER STATEMENTS ]########################################################
 
+  copy-statement:
+    - meta_scope: meta.statement.copy.sql
+    - include: statement-end
+    - include: sql
+
   other-statements:
     # USE keyspace_name
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#use-statement
@@ -110,11 +121,6 @@ contexts:
       scope: keyword.other.cql
       push: source-statement
 
-  copy-statement:
-    - meta_scope: meta.statement.copy.sql
-    - include: statement-end
-    - include: sql
-
   source-statement:
     # SOURCE 'file' (cqlsh)
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html
@@ -126,17 +132,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.use.sql
     - include: immediately-pop
-
-  create-table-with-clause-args:
-    # CREATE TABLE ... WITH option = value [ AND ... ]
-    # the base else-pop ends the clause at the first token no option rule matches
-    - meta_prepend: true
-    - include: with-option-list
-
-  grant-with-clause-args:
-    # CREATE KEYSPACE | ROLE ... WITH option = value [ AND ... ]
-    - meta_prepend: true
-    - include: with-option-list
 
   with-option-list:
     - include: with-option-items
@@ -178,12 +173,6 @@ contexts:
     - match: \b(?i:using\s+ttl)\b
       scope: keyword.other.cql
 
-  built-in-scalar-function-calls:
-    - meta_append: true
-    - match: \b(?:token|uuid|now|toJson|TTL|WRITETIME|KEYS|ENTRIES|FULL)(?=\s*\()
-      scope: support.function.scalar.cql
-      push: function-call-arguments
-
   arrays:
     # [ value, ... ]  list literal
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
@@ -215,6 +204,14 @@ contexts:
     - include: expressions
     - match: '{{simple_identifier}}'
       scope: meta.mapping.key.cql string.unquoted.cql
+
+###[ FUNCTION EXPRESSIONS ]####################################################
+
+  built-in-scalar-function-calls:
+    - meta_append: true
+    - match: \b(?:token|uuid|now|toJson|TTL|WRITETIME|KEYS|ENTRIES|FULL)(?=\s*\()
+      scope: support.function.scalar.cql
+      push: function-call-arguments
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -251,6 +248,13 @@ contexts:
       scope: punctuation.separator.sequence.cql
     - include: expect-column-names
 
+###[ USER MANAGEMENT EXPRESSIONS ]#############################################
+
+  grant-with-clause-args:
+    # CREATE KEYSPACE | ROLE ... WITH option = value [ AND ... ]
+    - meta_prepend: true
+    - include: with-option-list
+
 ###[ TYPES ]###################################################################
 
   built-in-type:
@@ -271,6 +275,11 @@ contexts:
         - expect-generic-type
     - include: else-pop
 
+  expect-generic-type:
+    - match: (?=[,>])
+      pop: 1
+    - include: expect-type
+
   inside-generic:
     - meta_scope: meta.generic.cql
     - match: \>
@@ -279,11 +288,6 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.cql
       push: expect-generic-type
-
-  expect-generic-type:
-    - match: (?=[,>])
-      pop: 1
-    - include: expect-type
 
 ###[ IDENTIFIERS ]#############################################################
 
