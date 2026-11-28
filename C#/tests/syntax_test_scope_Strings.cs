@@ -498,35 +498,35 @@ var query = @"
 ///                   ^ punctuation.definition.string.end.cs
 ///                    ^ punctuation.terminator.statement.cs
 
-var query = @"SELECT * from `{table}` WHERE foo LIKE ""{value}"" AND bar LIKE ""{value}"" GROUP BY `{colname}`";
+var query = @"SELECT * from ""{table}"" WHERE foo LIKE ""{value}"" AND bar LIKE ""{value}"" GROUP BY '{colname}'";
 /// ^^^^^ variable.other.cs
 ///       ^ keyword.operator.assignment.cs
 ///         ^^ meta.string.cs string.quoted.double.verbatim.cs punctuation.definition.string.begin.cs
-///           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.cs source.sql.embedded.cs - string.quoted.double.verbatim
-///                                                                                                           ^ meta.string.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
+///           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.cs source.sql.embedded.cs - string.quoted.double.verbatim
+///                                                                                                             ^ meta.string.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
 ///           ^^^^^^ keyword.other.dml.sql
 ///                  ^ constant.other.wildcard.asterisk.sql
 ///                    ^^^^ keyword.other.dml.sql
-///                         ^^^^^^^^^ meta.table-name.sql
-///                         ^ punctuation.definition.identifier.begin.sql
-///                                 ^ punctuation.definition.identifier.end.sql
-///                                   ^^^^^ keyword.other.dml.sql
-///                                         ^^^ meta.column-name.sql
-///                                             ^^^^ keyword.operator.comparison.sql
-///                                                  ^^^^^^^^^^^ meta.column-name.sql
-///                                                  ^^ punctuation.definition.identifier.begin.sql
-///                                                           ^^ punctuation.definition.identifier.end.sql
-///                                                              ^^^ keyword.operator.logical.sql
-///                                                                  ^^^ meta.column-name.sql
-///                                                                      ^^^^ keyword.operator.comparison.sql
-///                                                                           ^^^^^^^^^^^ meta.column-name.sql
-///                                                                           ^^ punctuation.definition.identifier.begin.sql
-///                                                                                    ^^ punctuation.definition.identifier.end.sql
-///                                                                                       ^^^^^^^^ keyword.other.dml.sql
-///                                                                                                ^^^^^^^^^^^ meta.column-name.sql
-///                                                                                                ^ punctuation.definition.identifier.begin.sql
-///                                                                                                          ^ punctuation.definition.identifier.end.sql
-///                                                                                                            ^ punctuation.terminator.statement.cs
+///                         ^^^^^^^^^^^ meta.table-name.sql
+///                         ^^ punctuation.definition.identifier.begin.sql
+///                                  ^^ punctuation.definition.identifier.end.sql
+///                                     ^^^^^ keyword.other.dml.sql
+///                                           ^^^ meta.column-name.sql
+///                                               ^^^^ keyword.operator.comparison.sql
+///                                                    ^^^^^^^^^^^ meta.column-name.sql
+///                                                    ^^ punctuation.definition.identifier.begin.sql
+///                                                             ^^ punctuation.definition.identifier.end.sql
+///                                                                ^^^ keyword.operator.logical.sql
+///                                                                    ^^^ meta.column-name.sql
+///                                                                        ^^^^ keyword.operator.comparison.sql
+///                                                                             ^^^^^^^^^^^ meta.column-name.sql
+///                                                                             ^^ punctuation.definition.identifier.begin.sql
+///                                                                                      ^^ punctuation.definition.identifier.end.sql
+///                                                                                         ^^^^^^^^ keyword.other.dml.sql
+///                                                                                                  ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+///                                                                                                  ^ punctuation.definition.string.begin.sql
+///                                                                                                            ^ punctuation.definition.string.end.sql
+///                                                                                                              ^ punctuation.terminator.statement.cs
 
 
 /**
@@ -570,7 +570,7 @@ var query = $@"
 ///                     ^ punctuation.definition.string.end.cs
 ///                      ^ punctuation.terminator.statement.cs
 
-var query = @$"SELECT * from `{table}` WHERE foo LIKE ""{value}"" AND bar LIKE ""{value}"" GROUP BY `{colname}`";
+var query = @$"SELECT * from '{table}' WHERE foo LIKE ""{value}"" AND bar LIKE ""{value}"" GROUP BY '{colname}'";
 /// ^^^^^ variable.other.cs
 ///       ^ keyword.operator.assignment.cs
 ///         ^^^ meta.string.interpolated.cs string.quoted.double.verbatim.cs punctuation.definition.string.begin.cs
@@ -600,10 +600,13 @@ var query = @$"SELECT * from `{table}` WHERE foo LIKE ""{value}"" AND bar LIKE "
 ///                                                                               ^^^^^ source.cs variable.language.cs
 ///                                                                                     ^^ punctuation.definition.identifier.end.sql
 ///                                                                                        ^^^^^^^^ keyword.other.dml.sql
-///                                                                                                 ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
-///                                                                                                  ^^^^^^^^^ meta.interpolation.cs
-///                                                                                                   ^^^^^^^ source.cs variable.other.cs
-///                                                                                                           ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+///                                                                                                 ^^^^^^^^^^^ meta.string.sql
+///                                                                                                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+///                                                                                                  ^^^^^^^^^ meta.interpolation.cs - string
+///                                                                                                  ^ punctuation.section.interpolation.begin.cs
+///                                                                                                   ^^^^^^^ source.sql source.cs variable.other.cs
+///                                                                                                          ^ punctuation.section.interpolation.end.cs
+///                                                                                                           ^ string.quoted.single.sql punctuation.definition.string.end.sql
 ///                                                                                                             ^ punctuation.terminator.statement.cs
 
 
