@@ -1716,7 +1716,7 @@ SELECT * FROM UNNEST(ARRAY[1, 2]) WITH ORDINALITY AS x (v, n);
 --^^^^ keyword.other.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.dml.sql
---            ^^^^^^ meta.table-valued-function-name.sql
+--            ^^^^^^ meta.function-call.sql support.function.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                   ^^^^^ keyword.declaration.sql
 --                        ^ punctuation.section.brackets.begin.sql
@@ -3004,3 +3004,25 @@ SELECT * FROM t AS x TABLESAMPLE BERNOULLI (10) REPEATABLE (1) WHERE x.a = 1;
 --                                                                       ^ keyword.operator.comparison.sql
 --                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                          ^ punctuation.terminator.statement.sql
+
+-- ###########################################################################
+-- Table-valued functions
+-- ###########################################################################
+
+SELECT * FROM TABLE(arr) AS t (v);
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                               ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^^^^^ meta.function-call.sql support.function.sql
+--                 ^ punctuation.section.arguments.begin.sql
+--                  ^^^ meta.column-name.sql
+--                     ^ punctuation.section.arguments.end.sql
+--                       ^^ keyword.operator.assignment.alias.sql
+--                          ^ meta.alias.table.sql
+--                            ^ punctuation.section.group.begin.sql
+--                             ^ meta.column-name.sql
+--                              ^ punctuation.section.group.end.sql
+--                               ^ punctuation.terminator.statement.sql

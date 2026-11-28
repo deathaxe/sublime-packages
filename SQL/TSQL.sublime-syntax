@@ -901,17 +901,37 @@ contexts:
 
   table-subquery:
     - meta_append: true
-    - match: \b(?i:openxml)\b
-      scope: meta.table-valued-function-name.sql support.function.tsql
-      set:
-        - maybe-with-column-definition
-        - function-call-arguments
     - match: \b(?i:(openrowset))\s*(\()
       scope: meta.function-call.tsql
       captures:
-        1: meta.table-valued-function-name.sql support.function.tsql
+        1: support.function.tsql
         2: punctuation.section.arguments.begin.tsql
       set: inside-openrowset-call
+
+  table-functions:
+    - meta_prepend: true
+    # OPENXML ( ... ) [ WITH ( SchemaDeclaration | TableName ) ]
+    # OPENJSON ( jsonExpression [ , path ] ) [ WITH ( column_definition , ... ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/openxml-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/openjson-transact-sql
+    - match: \b(?i:openxml|openjson)(?=\s*\()
+      scope: support.function.tsql
+      set:
+        - maybe-table-alias
+        - maybe-with-column-definition
+        - function-call-arguments
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/openquery-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/string-split-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/generate-series-transact-sql
+    # https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/changetable-transact-sql
+    # https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/containstable-transact-sql
+    # https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/freetexttable-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/predict-transact-sql
+    - match: \b{{table_valued_functions}}(?=\s*\()
+      scope: support.function.tsql
+      set:
+        - maybe-table-alias
+        - function-call-arguments
 
   inside-openrowset-call:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-transact-sql
@@ -1287,6 +1307,9 @@ variables:
     (?xi: (?: current_ | session_ | system_ )? user )
 
   # token lists extracted from context patterns
+  table_valued_functions: |-
+    (?xi: openquery | string_split | generate_series | changetable | containstable
+    | freetexttable | predict )
   principal_types: (?:login|role|user)
   legacy_table_hints: |-
     (?xi: nolock | readuncommitted | updlock | repeatableread | serializable

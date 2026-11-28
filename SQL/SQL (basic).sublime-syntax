@@ -2437,8 +2437,21 @@ contexts:
     - match: \b(?i:lateral)\b
       scope: keyword.other.dml.sql
     - include: json-table-functions
+    - include: table-functions
     - include: table-subquery
     - include: table-name-or-function-call
+
+  table-functions:
+    # built-in table-valued functions in FROM (dialects prepend their own)
+    # <collection derived table> ::= UNNEST ( <collection value expression> [ , ... ] ) [ WITH ORDINALITY ]
+    # <table function derived table> ::= TABLE ( <collection value expression> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collection-derived-table
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-function-derived-table
+    - match: \b(?i:unnest|table)(?=\s*\()
+      scope: support.function.sql
+      set:
+        - maybe-table-alias
+        - function-call-arguments
 
   table-subquery:
     # <derived table> ::= <table subquery>
@@ -2487,7 +2500,7 @@ contexts:
 
   table-valued-function-name:
     - meta_include_prototype: false
-    - meta_content_scope: meta.table-valued-function-name.sql
+    - meta_content_scope: support.function.sql
     - include: immediately-pop
 
   maybe-table-alias:

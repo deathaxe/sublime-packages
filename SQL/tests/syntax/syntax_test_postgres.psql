@@ -3199,7 +3199,7 @@ CROSS JOIN LATERAL generate_series(1, 3) AS s;
 --   ^ - keyword
 --    ^^^^ keyword.other.dml.psql
 --         ^^^^^^^ keyword.other.dml.psql
---                 ^^^^^^^^^^^^^^^ meta.table-valued-function-name.sql
+--                 ^^^^^^^^^^^^^^^ meta.function-call.sql support.function.psql
 --                                ^ punctuation.section.arguments.begin.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.separator.arguments.sql
@@ -3217,7 +3217,7 @@ SELECT * FROM LATERAL generate_series(1, 3) AS s;
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.dml.sql
 --            ^^^^^^^ keyword.other.dml.psql
---                    ^^^^^^^^^^^^^^^ meta.table-valued-function-name.sql
+--                    ^^^^^^^^^^^^^^^ meta.function-call.sql support.function.psql
 --                                   ^ punctuation.section.arguments.begin.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.separator.arguments.sql
@@ -4052,7 +4052,6 @@ DECLARE
     x int;
 -- <- meta.statement.create.sql meta.block.psql meta.statement.declare.sql
 --^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.declare.sql
--- <- meta.block.psql
 --^^^^^^^^ meta.block.psql
 --  ^ meta.block.psql variable.other.sql
 --    ^^^ storage.type.sql
@@ -4710,3 +4709,98 @@ CREATE FUNCTION g() RETURNS int RETURNS NULL ON NULL INPUT AS $$ SELECT 1 $$;
 --                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                        ^^ punctuation.section.block.end.psql
 --                                                                          ^ punctuation.terminator.statement.sql
+
+-- ###########################################################################
+-- Table-valued functions
+-- ###########################################################################
+
+SELECT * FROM generate_series(1, 3) WITH ORDINALITY AS g (n, i);
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                  ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--                                                 ^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                                             ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^^^^^^^^^^^^^^^ meta.function-call.sql support.function.psql
+--                           ^ punctuation.section.arguments.begin.sql
+--                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^ punctuation.separator.arguments.sql
+--                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                ^ punctuation.section.arguments.end.sql
+--                                  ^^^^ keyword.other.dml.sql
+--                                       ^^^^^^^^^^ storage.modifier.sql
+--                                                  ^^ keyword.operator.assignment.alias.sql
+--                                                     ^ meta.alias.table.sql
+--                                                       ^ punctuation.section.group.begin.sql
+--                                                        ^ meta.column-name.sql
+--                                                         ^ punctuation.separator.sequence.sql
+--                                                           ^ meta.column-name.sql
+--                                                            ^ punctuation.section.group.end.sql
+--                                                             ^ punctuation.terminator.statement.sql
+
+SELECT * FROM ROWS FROM (generate_series(1, 2), unnest(ARRAY['a'])) AS r (n, s);
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                             ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^^^^ keyword.other.dml.psql
+--                 ^^^^ keyword.other.dml.psql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^^^^^^^^^^^^ support.function.sql
+--                                      ^ punctuation.section.arguments.begin.sql
+--                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                        ^ punctuation.separator.arguments.sql
+--                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                           ^ punctuation.section.arguments.end.sql
+--                                            ^ punctuation.separator.sequence.sql
+--                                              ^^^^^^ support.function.sql
+--                                                    ^ punctuation.section.arguments.begin.sql
+--                                                     ^^^^^ keyword.declaration.psql
+--                                                          ^ punctuation.section.brackets.begin.psql
+--                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                            ^ meta.string.sql string.quoted.single.sql
+--                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                              ^ punctuation.section.brackets.end.psql
+--                                                               ^ punctuation.section.arguments.end.sql
+--                                                                ^ punctuation.section.group.end.sql
+--                                                                  ^^ keyword.operator.assignment.alias.sql
+--                                                                     ^ meta.alias.table.sql
+--                                                                       ^ punctuation.section.group.begin.sql
+--                                                                        ^ meta.column-name.sql
+--                                                                         ^ punctuation.separator.sequence.sql
+--                                                                           ^ meta.column-name.sql
+--                                                                            ^ punctuation.section.group.end.sql
+--                                                                             ^ punctuation.terminator.statement.sql
+
+SELECT * FROM XMLTABLE('/rows/row' PASSING doc COLUMNS id int PATH '@id') AS x;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                            ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^^^^^^^^ meta.function-call.sql support.function.psql
+--                    ^ punctuation.section.arguments.begin.sql
+--                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                      ^ meta.string.sql string.quoted.single.sql
+--                       ^^^^ meta.string.sql string.quoted.single.sql
+--                           ^ meta.string.sql string.quoted.single.sql
+--                            ^^^ meta.string.sql string.quoted.single.sql
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                 ^^^^^^^ keyword.other.json.sql
+--                                         ^^^ meta.column-name.sql
+--                                             ^^^^^^^ keyword.other.json.sql
+--                                                     ^^ meta.column-name.sql
+--                                                        ^^^ storage.type.sql
+--                                                            ^^^^ keyword.other.json.sql
+--                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                  ^^^ meta.string.sql string.quoted.single.sql
+--                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                      ^ punctuation.section.arguments.end.sql
+--                                                                        ^^ keyword.operator.assignment.alias.sql
+--                                                                           ^ meta.alias.table.sql
+--                                                                            ^ punctuation.terminator.statement.sql

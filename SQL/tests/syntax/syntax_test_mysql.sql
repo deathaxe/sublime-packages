@@ -7679,7 +7679,7 @@ from
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
---  ^^^^^^^^^^ meta.table-valued-function-name.sql support.function.mysql
+--  ^^^^^^^^^^ meta.function-call.sql support.function.mysql
 --            ^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --            ^ punctuation.section.arguments.begin.sql
 --             ^^^^ variable.other.sql

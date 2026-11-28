@@ -575,6 +575,32 @@ contexts:
     - match: (?=\()
       set: maybe-group
 
+  table-functions:
+    - meta_prepend: true
+    # set returning functions: function_name ( ... ) [ WITH ORDINALITY ] [ [ AS ] alias [ ( column_alias [, ...] ) ] ]
+    # https://www.postgresql.org/docs/current/functions-srf.html
+    # https://www.postgresql.org/docs/current/functions-json.html
+    # https://www.postgresql.org/docs/current/functions-matching.html
+    - match: \b{{set_returning_functions}}(?=\s*\()
+      scope: support.function.psql
+      set:
+        - maybe-table-alias
+        - function-call-arguments
+    # XMLTABLE ( [ XMLNAMESPACES ( ... ), ] row_expression PASSING document COLUMNS name type [ PATH expr ] ... )
+    # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-PROCESSING-XMLTABLE
+    - match: \b(?i:xmltable)(?=\s*\()
+      scope: support.function.psql
+      set:
+        - maybe-table-alias
+        - json-function-arguments
+    # ROWS FROM ( function_call [, ...] ) [ WITH ORDINALITY ] [ [ AS ] alias ... ]
+    # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS
+    - match: \b(?i:rows\s+from)(?=\s*\()
+      scope: keyword.other.dml.psql
+      set:
+        - maybe-table-alias
+        - group
+
   create-table-on-clause-args:
     - match: \b(?i:commit)\b
       scope: keyword.other.psql
@@ -1314,6 +1340,11 @@ variables:
     )
 
   # token lists extracted from context patterns
+  set_returning_functions: |-
+    (?xi: generate_series | generate_subscripts | regexp_matches | regexp_split_to_table
+    | string_to_table | jsonb?_each(?:_text)? | jsonb?_array_elements(?:_text)?
+    | jsonb?_to_record(?:set)? | jsonb?_populate_record(?:set)? | jsonb?_object_keys
+    | jsonb_path_query | pg_options_to_table | pg_get_keywords | pg_ls_dir )
   grant_object_types_psql: |-
     (?xi: database | domain | foreign \s+ (?: data \s+ wrapper | server ) | function
     | procedure | routine | (?: procedural \s+ )? language | large \s+ object

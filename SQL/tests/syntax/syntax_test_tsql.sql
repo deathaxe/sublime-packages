@@ -4419,7 +4419,7 @@ CROSS APPLY dbo.fn_GetAllEmployeeOfADepartment(D.DepartmentID) AS func_call_resu
 --^^^ keyword.other.dml.sql
 --    ^^^^^ keyword.other.dml.sql
 --          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-valued-function-name
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call support.function
 --                                            ^^^^^^^^^^^^^^^^ meta.group
 --                                            ^ punctuation.section.arguments.begin
 --                                             ^^^^^^^^^^^^^^ meta.column-name
@@ -4442,7 +4442,7 @@ OUTER APPLY dbo.fn_GetAllEmployeeOfADepartment(D.DepartmentID, 123, 'testing123'
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^ keyword.other.dml.sql
 --    ^^^^^ keyword.other.dml.sql
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call meta.table-valued-function-name
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call support.function
 --                                            ^ meta.function-call meta.group punctuation.section.arguments.begin
 --                                             ^^^^^^^^^^^^^^ meta.function-call meta.group meta.column-name
 --                                                           ^ meta.function-call meta.group punctuation.separator.arguments
@@ -4490,7 +4490,7 @@ CROSS APPLY sys.dm_exec_sql_text(r.plan_handle) st
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^ keyword.other.dml.sql
 --    ^^^^^ keyword.other.dml.sql
---          ^^^^^^^^^^^^^^^^^^^^ meta.function-call meta.table-valued-function-name
+--          ^^^^^^^^^^^^^^^^^^^^ meta.function-call support.function
 --                              ^ meta.function-call meta.group punctuation.section.arguments.begin
 --                               ^^^^^^^^^^^^^ meta.function-call meta.group meta.column-name
 --                                            ^ meta.function-call meta.group punctuation.section.arguments.end
@@ -4861,7 +4861,7 @@ FROM      OPENXML (@XmlDocumentHandle, '/ROOT/Customer',2) -- TODO: apply xpath 
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^ keyword.other.dml
 --        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call
---        ^^^^^^^ meta.table-valued-function-name support.function
+--        ^^^^^^^ meta.function-call support.function
 --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
 --                ^ punctuation.section.arguments.begin
 --                 ^^^^^^^^^^^^^^^^^^ variable.other.readwrite
@@ -4929,7 +4929,7 @@ FROM   OPENXML (@idoc, '/ROOT/Customer/Order/OrderDetail',2)
 -- <- meta.statement.select.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^ keyword.other.dml.sql
---     ^^^^^^^ meta.table-valued-function-name.sql support.function.tsql
+--     ^^^^^^^ meta.function-call.sql support.function.tsql
 --             ^ punctuation.section.arguments.begin.sql
 --              ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --               ^^^^ variable.other.readwrite.sql
@@ -5054,7 +5054,7 @@ SELECT a.*
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 -- ^^^^ keyword.other.dml
---      ^^^^^^^^^^ meta.function-call meta.table-valued-function-name support.function
+--      ^^^^^^^^^^ meta.function-call support.function
 --                ^ punctuation.section.arguments.begin
 --                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                  ^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -7163,7 +7163,7 @@ CROSS JOIN some_func(@param) AS other
 -- <- meta.statement.insert.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
 -- ^^^^^^^ keyword.other.dml.sql
---         ^^^^^^^^^ meta.table-valued-function-name.sql
+--         ^^^^^^^^^ meta.function-call.sql support.function.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                    ^^^^^ variable.other.readwrite.sql
@@ -7866,11 +7866,11 @@ CROSS APPLY e.emp_xml.nodes('EmployeeDetails/StoreDetail/Store') as X(Y)
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^ keyword.other.dml.sql
 --    ^^^^^ keyword.other.dml.sql
---          ^ meta.table-valued-function-name.sql
---           ^ meta.table-valued-function-name.sql punctuation.accessor.dot.sql
---            ^^^^^^^ meta.table-valued-function-name.sql
---                   ^ meta.table-valued-function-name.sql punctuation.accessor.dot.sql
---                    ^^^^^ meta.table-valued-function-name.sql
+--          ^ meta.function-call.sql support.function.sql
+--           ^ meta.function-call.sql support.function.sql punctuation.accessor.dot.sql
+--            ^^^^^^^ meta.function-call.sql support.function.sql
+--                   ^ meta.function-call.sql support.function.sql punctuation.accessor.dot.sql
+--                    ^^^^^ meta.function-call.sql support.function.sql
 --                         ^ punctuation.section.arguments.begin.sql
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                           ^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -8276,3 +8276,70 @@ RAISERROR ('x', 16, 1) WITH LOG, NOWAIT;
 --                             ^ punctuation.separator.sequence.sql
 --                               ^^^^^^ constant.language.with.tsql
 --                                     ^ punctuation.terminator.statement.sql
+
+-- ###########################################################################
+-- Table-valued functions
+-- ###########################################################################
+
+SELECT * FROM OPENJSON(@json) WITH (id int '$.id') AS j;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--                                                 ^^^^ meta.statement.select.sql - meta.clause.with
+--                                                     ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^^^^^^^^ meta.function-call.sql support.function.tsql
+--                    ^ punctuation.section.arguments.begin.sql
+--                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--                      ^^^^ variable.other.readwrite.sql
+--                          ^ punctuation.section.arguments.end.sql
+--                            ^^^^ keyword.other.tsql
+--                                 ^ punctuation.section.group.begin.sql
+--                                  ^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                     ^^^ storage.type.sql
+--                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                          ^^^^ meta.string.sql string.quoted.single.sql
+--                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                               ^ punctuation.section.group.end.sql
+--                                                 ^^ keyword.operator.assignment.alias.sql
+--                                                    ^ meta.alias.table.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+SELECT value FROM STRING_SPLIT('a,b', ',') AS s;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                             ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^^^^^ meta.column-name.sql
+--           ^^^^ keyword.other.dml.sql
+--                ^^^^^^^^^^^^ meta.function-call.sql support.function.tsql
+--                            ^ punctuation.section.arguments.begin.sql
+--                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                              ^^^ meta.string.sql string.quoted.single.sql
+--                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                  ^ punctuation.separator.arguments.sql
+--                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                     ^ meta.string.sql string.quoted.single.sql
+--                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                       ^ punctuation.section.arguments.end.sql
+--                                         ^^ keyword.operator.assignment.alias.sql
+--                                            ^ meta.alias.table.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+SELECT value FROM GENERATE_SERIES(1, 10) g;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                        ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^^^^^ meta.column-name.sql
+--           ^^^^ keyword.other.dml.sql
+--                ^^^^^^^^^^^^^^^ meta.function-call.sql support.function.tsql
+--                               ^ punctuation.section.arguments.begin.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^ punctuation.separator.arguments.sql
+--                                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                     ^ punctuation.section.arguments.end.sql
+--                                       ^ meta.alias.table.sql
+--                                        ^ punctuation.terminator.statement.sql
