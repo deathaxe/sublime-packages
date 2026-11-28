@@ -6,67 +6,6 @@ version: 2
 
 extends: Packages/SQL/SQL (basic).sublime-syntax
 
-variables:
-  create_or_replace: (?i:or\s+alter)
-  routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
-  compound_statement_end_exclusions: (?i:try|catch|conversation)
-  routine_statement_end: |-
-    (?x) ^\s*(?i:go)\b
-    | \b(?i:(?:create|alter)(?:\s+or\s+alter)?\s+(?:proc(?:edure)?|function|trigger|view))\b
-
-  string_escape: (?:'')
-  simple_identifier_break: (?![\w#@])
-
-  ddl_target_other: |-
-    (?xi: aggregate | column | constraint | conversion | database | domain | group
-    | language | member | operator\s+class | operator | role | rule | schema | sequence
-    | tablespace | trigger | type | user | view )
-
-  ddl_target_index_modifier: |-
-    (?xi: clustered | fulltext | spatial | unique )
-
-  additional_toplevel_reserved: |-
-    (?xi: backup | begin | break | bulk | continue | declare | else | end
-    | exec(?:ute)? | for | go | if | insert | merge | on | print | raiserror
-    | return | throw | use | waitfor | when | while | with )
-
-  # statements are rarely terminated in T-SQL scripts
-  additional_insert_statement_end: (?i:set)
-
-  additional_select_statement_end: |-
-    (?xi: backup | begin | break | bulk | continue | declare | else | end
-    | exec(?:ute)? | go | if | print | raiserror | return | throw | use | waitfor | while
-    # common table expressions (not table hints `WITH ( ... )`)
-    | with (?= \s+ (?: \[ [^\]]+ \] | \w+ ) \s* (?: \( | as \b ) )
-    # cursor statements (not `FETCH NEXT n ROWS ONLY` or columns named open/close)
-    | fetch (?: \s+ \w+ )? \s+ from
-    | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
-
-  identifier_for_lookahead: |-
-    (?x:
-      (?:(?:\b\w+|\[[^]]+\])\.)*
-      (?:\b\w+|\[[^]]+\])
-    )
-
-  ddl_target_function: |-
-    (?xi: proc(?:edure)? | func(?:tion)? )
-
-  # types
-
-  enclosed_type_begin: \[
-  enclosed_type_end: \]
-
-  simple_types: |-
-    (?xi: bigint | bit | float | int | real | smallint | tinyint
-    | date | datetime | datetime2 | datetimeoffset | smalldatetime | time
-    | geometry | hierarchyid | image | n?text | rowversion | sql_variant
-    | sysname | uniqueidentifier | xml )
-  types_with_optional_number: |-
-    (?xi: n?(?:var)?char | binary | varbinary | decimal | money | numeric )
-
-  builtin_user_functions: |-
-    (?xi: (?: current_ | session_ | system_ )? user )
-
 contexts:
 
 ###[ DECLARE STATEMENTS ]######################################################
@@ -1287,3 +1226,67 @@ contexts:
   augmented-assignment-operators:
     - match: '[-+/*%^|]='
       scope: keyword.operator.assignment.tsql
+
+###############################################################################
+
+variables:
+
+  create_or_replace: (?i:or\s+alter)
+  routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
+  compound_statement_end_exclusions: (?i:try|catch|conversation)
+  routine_statement_end: |-
+    (?x) ^\s*(?i:go)\b
+    | \b(?i:(?:create|alter)(?:\s+or\s+alter)?\s+(?:proc(?:edure)?|function|trigger|view))\b
+
+  string_escape: (?:'')
+  simple_identifier_break: (?![\w#@])
+
+  ddl_target_other: |-
+    (?xi: aggregate | column | constraint | conversion | database | domain | group
+    | language | member | operator\s+class | operator | role | rule | schema | sequence
+    | tablespace | trigger | type | user | view )
+
+  ddl_target_index_modifier: |-
+    (?xi: clustered | fulltext | spatial | unique )
+
+  additional_toplevel_reserved: |-
+    (?xi: backup | begin | break | bulk | continue | declare | else | end
+    | exec(?:ute)? | for | go | if | insert | merge | on | print | raiserror
+    | return | throw | use | waitfor | when | while | with )
+
+  # statements are rarely terminated in T-SQL scripts
+  additional_insert_statement_end: (?i:set)
+
+  additional_select_statement_end: |-
+    (?xi: backup | begin | break | bulk | continue | declare | else | end
+    | exec(?:ute)? | go | if | print | raiserror | return | throw | use | waitfor | while
+    # common table expressions (not table hints `WITH ( ... )`)
+    | with (?= \s+ (?: \[ [^\]]+ \] | \w+ ) \s* (?: \( | as \b ) )
+    # cursor statements (not `FETCH NEXT n ROWS ONLY` or columns named open/close)
+    | fetch (?: \s+ \w+ )? \s+ from
+    | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
+
+  identifier_for_lookahead: |-
+    (?x:
+      (?:(?:\b\w+|\[[^]]+\])\.)*
+      (?:\b\w+|\[[^]]+\])
+    )
+
+  ddl_target_function: |-
+    (?xi: proc(?:edure)? | func(?:tion)? )
+
+  # types
+
+  enclosed_type_begin: \[
+  enclosed_type_end: \]
+
+  simple_types: |-
+    (?xi: bigint | bit | float | int | real | smallint | tinyint
+    | date | datetime | datetime2 | datetimeoffset | smalldatetime | time
+    | geometry | hierarchyid | image | n?text | rowversion | sql_variant
+    | sysname | uniqueidentifier | xml )
+  types_with_optional_number: |-
+    (?xi: n?(?:var)?char | binary | varbinary | decimal | money | numeric )
+
+  builtin_user_functions: |-
+    (?xi: (?: current_ | session_ | system_ )? user )

@@ -12,8 +12,6 @@ version: 2
 
 extends: Packages/SQL/SQL (basic).sublime-syntax
 
-###[ CONTEXTS ]################################################################
-
 contexts:
 
 ###[ OPERATORS ]###############################################################

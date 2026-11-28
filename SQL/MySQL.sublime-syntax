@@ -6,107 +6,8 @@ version: 2
 
 extends: Packages/SQL/SQL (basic).sublime-syntax
 
-variables:
-  string_escape: (?:\\.)
-  # -- comment (requires whitespace after --)
-  double_dash_comment_begin: --(?=\s)
-  # ESCAPE '\\' (backslashes are escaped in MySQL strings)
-  like_escape_backslash: \\\\
-
-  ddl_target_other: |-
-    (?xi: aggregate | column | constraint | conversion | database | domain | group
-    | json \s+ (?: relational \s+ )? duality \s+ view | language | library
-    | masking \s+ policy | member | operator\s+class | operator | role | rule | schema
-    | sequence | tablespace | trigger | type | user | view )
-
-  ddl_target_index_modifier: |-
-    (?xi: fulltext | spatial | unique )
-
-  type_modifiers: |-
-    (?xi: signed | unsigned | zerofill )
-
-  additional_toplevel_reserved: |-
-    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
-    | begin | declare | describe | end | rename | show )
-
-  conditional_keywords: |-
-    (?xi: if | end\s+if | else(?:if)? | then )
-
-  flow_keywords: |-
-    (?xi: continue | exit | return )
-
-  loop_keywords: |-
-    (?xi: loop | end\s+(?: loop | repeat | while ) | repeat | while | do )
-
-  other_keywords: |-
-    (?xi: close | cursor | deallocate | delimiter | execute | fetch
-    | for | found | open | prepare | with )
-
-  function_parameter_modifier: |-
-    (?xi: in\s*out | in | out )
-
-  database_parameters: |-
-    (?xi: (?:default\s+)? (?: char(?:acter\s+)?set | collate ) )
-
-  partition_parameters: |-
-    (?xi: (?:storage\s+)?engine | (?:data|index)\s+directory | max_rows | min_rows | nodegroup )
-
-  table_parameters: |-
-    (?xi: (?:storage\s+)?engine | (?:default\s+)?(?: char(?:acter\s+)?set | collate )
-    | auto_increment | avg_row_length | checksum | connection | data\s+directory
-    | delay_key_write | encrypted | encryption_key_id | ietf_quotes | index\s+directory
-    | key_block_size | max_rows | min_rows | pack_keys | page_checksum
-    | page_compressed | page_compression_level | password | row_format | sequence
-    | stats_auto_recalc | stats_persistent | stats_sample_pages | transactional )
-  table_row_formats: |-
-    (?xi: dynamic | fixed | compressed | redundant | compact | page )
-
-  # https://mariadb.com/kb/en/data-types
-  simple_types: |-
-    (?xi: boolean | bool | uuid | year )
-
-  types_with_optional_number: |-
-    (?xi:
-    # numeric data types
-      (?: big | medium | middle | small | tiny ) int
-    | bit(?: \s+ varying )?
-    | date(?: time )?
-    | dec(?: imal )?
-    | double(?: \s+ precision )?
-    | fixed
-    | float[48]?
-    | int(?: [12348] | eger )?
-    | number
-    | numeric
-    | real
-    | (?: local )?time(?: stamp )?
-    # string data types
-    | (?: long | medium | tiny )? (?: blob | text )
-    | binary (?: \s+ varying )?
-    | char \s+ byte
-    | (?: national \s+ )? char(?: acter )? (?: \s+ varying )?
-    | inet[46]
-    | long(?: \s+ varchar )?
-    | var(?: binary | char (?: acter )? )
-    # VECTOR(N)
-    # https://dev.mysql.com/doc/refman/26.10/en/vector.html
-    | vector
-    )
-
-  time_units: |-
-    (?xi: year(?: _month )? | day(?: _hour | _minute | _second | _microsecond )?
-    | hour(?: _minute | _second  | _microsecond )? | minute(?: _second | _microsecond )?
-    | second(?: _microsecond )? | quarter | month | week )
-
-  builtin_constants: |-
-    (?xi: all | maxvalue
-    # index algorithm/lock values
-    | inplace | copy | nocopy | instant | exclusive | shared )
-
-  builtin_user_functions: |-
-    (?xi: (?: current | session | system )_(?: role | user ))
-
 contexts:
+
   statements:
     - meta_prepend: true
     - include: administration-statements
@@ -2581,4 +2482,105 @@ contexts:
     - meta_prepend: true
     - include: string-escapes
 
-###[ PROTOTYPES ]##############################################################
+###############################################################################
+
+variables:
+
+  string_escape: (?:\\.)
+  # -- comment (requires whitespace after --)
+  double_dash_comment_begin: --(?=\s)
+  # ESCAPE '\\' (backslashes are escaped in MySQL strings)
+  like_escape_backslash: \\\\
+
+  ddl_target_other: |-
+    (?xi: aggregate | column | constraint | conversion | database | domain | group
+    | json \s+ (?: relational \s+ )? duality \s+ view | language | library
+    | masking \s+ policy | member | operator\s+class | operator | role | rule | schema
+    | sequence | tablespace | trigger | type | user | view )
+
+  ddl_target_index_modifier: |-
+    (?xi: fulltext | spatial | unique )
+
+  type_modifiers: |-
+    (?xi: signed | unsigned | zerofill )
+
+  additional_toplevel_reserved: |-
+    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
+    | begin | declare | describe | end | rename | show )
+
+  conditional_keywords: |-
+    (?xi: if | end\s+if | else(?:if)? | then )
+
+  flow_keywords: |-
+    (?xi: continue | exit | return )
+
+  loop_keywords: |-
+    (?xi: loop | end\s+(?: loop | repeat | while ) | repeat | while | do )
+
+  other_keywords: |-
+    (?xi: close | cursor | deallocate | delimiter | execute | fetch
+    | for | found | open | prepare | with )
+
+  function_parameter_modifier: |-
+    (?xi: in\s*out | in | out )
+
+  database_parameters: |-
+    (?xi: (?:default\s+)? (?: char(?:acter\s+)?set | collate ) )
+
+  partition_parameters: |-
+    (?xi: (?:storage\s+)?engine | (?:data|index)\s+directory | max_rows | min_rows | nodegroup )
+
+  table_parameters: |-
+    (?xi: (?:storage\s+)?engine | (?:default\s+)?(?: char(?:acter\s+)?set | collate )
+    | auto_increment | avg_row_length | checksum | connection | data\s+directory
+    | delay_key_write | encrypted | encryption_key_id | ietf_quotes | index\s+directory
+    | key_block_size | max_rows | min_rows | pack_keys | page_checksum
+    | page_compressed | page_compression_level | password | row_format | sequence
+    | stats_auto_recalc | stats_persistent | stats_sample_pages | transactional )
+  table_row_formats: |-
+    (?xi: dynamic | fixed | compressed | redundant | compact | page )
+
+  # https://mariadb.com/kb/en/data-types
+  simple_types: |-
+    (?xi: boolean | bool | uuid | year )
+
+  types_with_optional_number: |-
+    (?xi:
+    # numeric data types
+      (?: big | medium | middle | small | tiny ) int
+    | bit(?: \s+ varying )?
+    | date(?: time )?
+    | dec(?: imal )?
+    | double(?: \s+ precision )?
+    | fixed
+    | float[48]?
+    | int(?: [12348] | eger )?
+    | number
+    | numeric
+    | real
+    | (?: local )?time(?: stamp )?
+    # string data types
+    | (?: long | medium | tiny )? (?: blob | text )
+    | binary (?: \s+ varying )?
+    | char \s+ byte
+    | (?: national \s+ )? char(?: acter )? (?: \s+ varying )?
+    | inet[46]
+    | long(?: \s+ varchar )?
+    | var(?: binary | char (?: acter )? )
+    # VECTOR(N)
+    # https://dev.mysql.com/doc/refman/26.10/en/vector.html
+    | vector
+    )
+
+  time_units: |-
+    (?xi: year(?: _month )? | day(?: _hour | _minute | _second | _microsecond )?
+    | hour(?: _minute | _second  | _microsecond )? | minute(?: _second | _microsecond )?
+    | second(?: _microsecond )? | quarter | month | week )
+
+  builtin_constants: |-
+    (?xi: all | maxvalue
+    # index algorithm/lock values
+    | inplace | copy | nocopy | instant | exclusive | shared )
+
+  builtin_user_functions: |-
+    (?xi: (?: current | session | system )_(?: role | user ))
