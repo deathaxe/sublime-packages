@@ -7,6 +7,13 @@ version: 2
 extends: Packages/SQL/SQL (basic).sublime-syntax
 
 variables:
+  create_or_replace: (?i:or\s+alter)
+  routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
+  compound_statement_end_exclusions: (?i:try|catch|conversation)
+  routine_statement_end: |-
+    (?x) ^\s*(?i:go)\b
+    | \b(?i:(?:create|alter)(?:\s+or\s+alter)?\s+(?:proc(?:edure)?|function|trigger|view))\b
+
   string_escape: (?:'')
   simple_identifier_break: (?![\w#@])
 
@@ -62,15 +69,12 @@ variables:
 
 contexts:
 
-  statements:
-    - meta_prepend: true
-    - include: declare-statements
-
 ###[ DECLARE STATEMENTS ]######################################################
 
   declare-statements:
     # DECLARE { @local_variable [AS] data_type [ = value ] | @cursor_variable_name CURSOR } [, ...]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
+    - meta_prepend: true
     - match: \b(?i:declare)\b
       scope: keyword.declaration.variable.sql
       push:
@@ -78,19 +82,30 @@ contexts:
         - inside-declaration
 
   inside-declaration:
+    - meta_prepend: true
     - match: '{{simple_identifier}}(?=\s+(?i:cursor)\b)'
       scope: meta.cursor-name.sql
       set: declare-cursor-type
+    # DECLARE @local_variable [AS] data_type [ = value ] [, ...]
     - match: (@){{simple_identifier}}
       scope: variable.other.readwrite.declaration.tsql
       captures:
         1: punctuation.definition.variable.tsql
-      push: expect-type
-    # DECLARE @local_variable [AS] data_type [ = value ]
+      set:
+        - maybe-next-declaration
+        - maybe-declare-variable-value
+        - expect-type
+
+  maybe-declare-variable-value:
     - match: =
       scope: keyword.operator.assignment.sql
-      push: declare-variable-value
-    - include: tsql-comma-separators
+      set: declare-variable-value
+    - include: else-pop
+
+  maybe-next-declaration:
+    - match: ','
+      scope: punctuation.separator.sequence.tsql
+      set: inside-declaration
     - include: else-pop
 
   declare-variable-value:
@@ -107,13 +122,6 @@ contexts:
     - include: else-pop
 
 ###[ DDL CREATE STATEMENTS ]###################################################
-
-  create-statements:
-    - match: \b(?i:create(?:\s+or\s+alter)?)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - create-meta
-        - create-target
 
   create-target:
     - meta_prepend: true
@@ -197,37 +205,16 @@ contexts:
     - meta_scope: meta.statement.use.sql
     - include: immediately-pop
 
-  routine-body:
-    # CREATE PROCEDURE/FUNCTION/TRIGGER must be the only statement in a batch:
-    # a body without BEGIN extends to the batch separator, a BEGIN ... END body
-    # ends with its block.
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
-    - match: \b(?i:begin)\b(?!\s+(?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)\b)
-      scope: keyword.control.flow.begin.tsql
-      set: routine-block
-    - match: (?=\S)
-      set: routine-statements
-
   pop-before-go:
     - match: (?=^\s*(?i:go)\b)
       pop: 1
 
-  routine-statements:
-    - include: pop-before-go
-    # routines can't be nested, so another one starts a new batch
-    - match: (?=\b(?i:(?:create|alter)(?:\s+or\s+alter)?\s+(?:proc(?:edure)?|function|trigger|view))\b)
-      pop: 1
-    - include: sql
+  # T-SQL has no SQL/PSM control statements
+  psm-statements: []
 
-  routine-block:
-    - match: \b(?i:end)\b(?!\s+(?i:try|catch|conversation)\b)
-      scope: keyword.control.flow.end.tsql
-      pop: 1
-    - match: \b(?i:begin)\b(?!\s+(?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)\b)
-      scope: keyword.control.flow.begin.tsql
-      push: routine-block
+  inside-compound-statement:
+    - meta_prepend: true
     - include: pop-before-go
-    - include: sql
 
   create-other-args:
     - meta_prepend: true
@@ -560,11 +547,13 @@ contexts:
         - expect-table-name
 
   set-clause-target-variables:
+    - meta_prepend: true
     - match: (?=@)
       set: variables
 
   cte-with:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql
+    - meta_prepend: true
     - match: \b(?i:with)\b(?=\s*(?:\[\w+\]|\w+)\s*\()
       scope: keyword.other.dml.sql
       push:
@@ -584,22 +573,20 @@ contexts:
         - expect-cte-table-name
 
   cte-as:
+    - meta_prepend: true
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.cte.tsql
-    - include: pop-on-top-level-reserved-word
     - match: ','
       scope: punctuation.separator.sequence.cte.tsql
       push:
         - maybe-column-name-list
         - expect-cte-table-name
-    - include: expressions
 
 ###[ EXPRESSIONS ]#############################################################
 
   expressions:
     - meta_prepend: true
     - include: with-table-options
-    - include: like-expressions
     - match: \b(?i:output)\b
       scope: storage.modifier.output.tsql
     - match: \b(?i:over|partition\s+by)\b
@@ -636,12 +623,10 @@ contexts:
   inside-cast-arguments:
     # CAST ( expression AS data_type [ ( length ) ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
+    - meta_prepend: true
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.tsql
       push: expect-type
-    - include: expressions-or-column-names
 
   inside-convert-arguments:
     # CONVERT ( data_type [ ( length ) ] , expression [ , style ] )
@@ -737,14 +722,11 @@ contexts:
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
-  maybe-column-declaration-list:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - maybe-with-table-options
-        - maybe-filegroup
-        - inside-column-declaration-list
-    - include: else-pop
+  after-column-declaration-list:
+    # ( column_definition , ... ) [ ON filegroup ] [ WITH ( table_option , ... ) ]
+    - meta_prepend: true
+    - include: filegroups
+    - include: with-table-options
 
   inside-column-declaration-list:
     - meta_prepend: true
@@ -765,12 +747,18 @@ contexts:
     - include: comma-separators
 
   expect-parameter-name:
+    # @parameter_name [ AS ] data_type
+    - meta_prepend: true
     - match: (@){{simple_identifier}}
       captures:
         0: variable.parameter.sql
         1: punctuation.definition.variable.tsql
+      set: maybe-parameter-as
+
+  maybe-parameter-as:
     - match: \b(?i:as)\b
       scope: keyword.context.tsql
+      pop: 1
     - include: else-pop
 
 ###[ WITH EXPRESSIONS ]########################################################
@@ -857,10 +845,13 @@ contexts:
     - include: comma-separators
 
   maybe-filegroup:
+    - include: filegroups
+    - include: else-pop
+
+  filegroups:
     - match: \b(?i:on)\b(?!\s*{{identifier_for_lookahead}}\s*=)
       scope: keyword.other.tsql
       set: expect-filegroup-name
-    - include: else-pop
 
   tsql-group-end:
     - match: \)
@@ -1003,6 +994,7 @@ contexts:
     - meta_prepend: true
     - match: (?=\b(?i:tablesample)\b)
       set: maybe-table-sample
+    # FOR SYSTEM_TIME must be matched before the base context pops before FOR
     - include: table-timespecs
     - include: with-table-options
     - match: (?=\b(?i:unpivot|pivot)\b)
@@ -1179,11 +1171,6 @@ contexts:
   filegroup-name:
     - meta_include_prototype: false
     - meta_content_scope: meta.filegroup-name.tsql
-    - include: immediately-pop
-
-  label-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.label-name.sql
     - include: immediately-pop
 
   maybe-identifier-accessor:

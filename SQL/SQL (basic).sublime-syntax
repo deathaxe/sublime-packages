@@ -55,6 +55,21 @@ variables:
   ddl_target_table_modifier: |-
     (?xi: (?: global | local ) \s+ temporary | temp(?:orary)? )
 
+  # start of a -- comment
+  double_dash_comment_begin: --
+  # CREATE [ OR REPLACE ]
+  create_or_replace: (?i:or\s+replace)
+
+  # BEGIN of a compound statement (not of a transaction)
+  routine_begin_exclusions: (?i:work|tran(?:saction)?)
+  # END of a compound statement (not of a control flow statement)
+  compound_statement_end_exclusions: (?i:if|loop|while|repeat|case|for)
+  # a single statement routine body ends with the statement or before the next DDL statement
+  routine_statement_end: ;|\b(?i:create|alter|drop|grant|revoke|rename)\b
+
+  # ESCAPE '\' (a backslash in a string literal)
+  like_escape_backslash: \\
+
   function_parameter_modifier: |-
     (?xi: inout | in | out )
 
@@ -128,7 +143,7 @@ contexts:
     - include: merge-conflict-markers
 
   double-dash-comments:
-    - match: '--'
+    - match: '{{double_dash_comment_begin}}'
       scope: punctuation.definition.comment.sql
       push: inside-double-dash-comment
 
@@ -190,7 +205,7 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   create-statements:
-    - match: \b(?i:create(?:\s+or\s+replace)?)\b
+    - match: \b(?i:create(?:\s+{{create_or_replace}})?)\b
       scope: keyword.other.ddl.sql
       push:
         - create-meta
@@ -500,7 +515,7 @@ contexts:
     # <compound statement> ::=
     #   [ <beginning label> : ] BEGIN [ [ NOT ] ATOMIC ] ... END [ <ending label> ]
     #   (SQL/PSM, ISO/IEC 9075-4)
-    - match: \b(?i:begin(?:\s+(?:not\s+)?atomic)?)\b(?!\s+(?i:work|tran(?:saction)?)\b)
+    - match: \b(?i:begin(?:\s+(?:not\s+)?atomic)?)\b(?!\s+{{routine_begin_exclusions}}\b)
       scope: keyword.control.flow.begin.sql
       set: inside-compound-statement
     - match: (?=\S)
@@ -511,8 +526,7 @@ contexts:
       set: routine-body
 
   routine-statement:
-    # a single statement body ends with the statement (or before the next DDL statement)
-    - match: (?=;|\b(?i:create|alter|drop|grant|revoke|rename)\b)
+    - match: (?={{routine_statement_end}})
       pop: 1
     - include: psm-statements
     - include: return-statements
@@ -538,10 +552,10 @@ contexts:
       push: expect-column-name
 
   inside-compound-statement:
-    - match: \b(?i:end)\b(?!\s+(?i:if|loop|while|repeat|case|for)\b)
+    - match: \b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b)
       scope: keyword.control.flow.end.sql
       pop: 1
-    - match: \b(?i:begin(?:\s+(?:not\s+)?atomic)?)\b(?!\s+(?i:work|tran(?:saction)?)\b)
+    - match: \b(?i:begin(?:\s+(?:not\s+)?atomic)?)\b(?!\s+{{routine_begin_exclusions}}\b)
       scope: keyword.control.flow.begin.sql
       push: inside-compound-statement
     - include: psm-statements
@@ -2237,7 +2251,13 @@ contexts:
   column-declaration-list:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: inside-column-declaration-list
+      set:
+        - after-column-declaration-list
+        - inside-column-declaration-list
+
+  after-column-declaration-list:
+    # hook for options following a column declaration list
+    - include: else-pop
 
   inside-column-declaration-list:
     - meta_scope: meta.group.table-columns.sql
@@ -2298,6 +2318,10 @@ contexts:
     - include: column-reference-definitions
 
   generated-always-as-expression:
+    # <generation clause> ::= GENERATED ALWAYS AS ( <generation expression> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generation-clause
+    - match: (?=\()
+      set: group
     - match: \b(?i:identity)\b
       scope: storage.modifier.sql
       pop: 1
@@ -2490,10 +2514,15 @@ contexts:
     - meta_include_prototype: false
     - match: ''
       set:
+        - after-table-name
         - maybe-table-alias
         - table-name-fail-if-function-call
         - table-name
         - single-identifier
+
+  after-table-name:
+    # hook for clauses following a table name and its alias (e.g. index hints)
+    - include: else-pop
 
   table-name-fail-if-function-call:
     - meta_include_prototype: false
@@ -3041,7 +3070,7 @@ contexts:
     - include: comments
     - include: built-in-user-function-call
     - match: (?=\S)
-      set: [user-name, single-identifier]
+      set: [user-name, user-identifier]
 
   user-name:
     - meta_include_prototype: false
@@ -3053,7 +3082,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [user-name-declaration, single-identifier]
+      set: [user-name-declaration, user-identifier]
 
   user-name-declaration:
     - meta_include_prototype: false
@@ -3117,6 +3146,18 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: variable.parameter.sql
     - include: immediately-pop
+
+  user-identifier:
+    - meta_include_prototype: false
+    - include: pop-on-top-level-reserved-word
+    - match: ''
+      set:
+        - user-identifier-accessor
+        - identifier-part
+
+  user-identifier-accessor:
+    # hook for parts of account names (e.g. MySQL user@host)
+    - include: maybe-identifier-accessor
 
   single-identifier:
     - meta_include_prototype: false
@@ -3333,7 +3374,7 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set:
         - like-escape-fail
-        - inside-like-single-quoted-string
+        - inside-like-single-quoted-string-without-escape
     - include: else-pop
 
   like-string-followed-by-escape-slash:
@@ -3375,6 +3416,12 @@ contexts:
         - like-escape
         - inside-like-single-quoted-string
     - include: else-pop
+
+  inside-like-single-quoted-string-without-escape:
+    # hook for escapes of LIKE patterns without ESCAPE clause (e.g. MySQL backslash)
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: inside-like-single-quoted-string
 
   inside-like-single-quoted-string-slash-escape:
     - meta_include_prototype: false
@@ -3446,7 +3493,7 @@ contexts:
 
   like-escape-character-slash:
     - meta_include_prototype: false
-    - match: (\')(\\)(\')
+    - match: (\')({{like_escape_backslash}})(\')
       scope: meta.string.escape.sql string.quoted.single.sql
       captures:
         1: punctuation.definition.string.begin.sql

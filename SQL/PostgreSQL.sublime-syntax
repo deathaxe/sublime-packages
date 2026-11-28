@@ -378,9 +378,8 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-declarations.html
     # PL/pgSQL declaration sections contain several statements
     # and are terminated by BEGIN.
+    - meta_prepend: true
     - include: statement-terminators
-    - include: pop-on-top-level-reserved-word
-    - include: variable-declarations
 
   variable-declaration-type:
     # DECLARE name [ BINARY ] [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
@@ -792,6 +791,7 @@ contexts:
     # ALTER [ COLUMN ] column_name { SET | DROP } NOT NULL
     # ALTER [ COLUMN ] column_name ADD GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY
     # https://www.postgresql.org/docs/current/sql-altertable.html
+    - meta_prepend: true
     - match: \b(?i:(?:set\s+data\s+)?type)\b
       scope: keyword.other.ddl.psql
       push: expect-type
@@ -803,9 +803,6 @@ contexts:
       scope: keyword.other.ddl.psql
     - match: \b(?i:add\s+generated\s+(?:always|by\s+default)\s+as\s+identity)\b
       scope: keyword.other.ddl.psql
-    - include: alter-column-action-end
-    - include: pop-on-top-level-reserved-word
-    - include: expressions
 
   rename-column-to:
     # RENAME [ COLUMN ] column_name TO new_column_name
@@ -854,6 +851,7 @@ contexts:
 
   join-expressions:
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
+    - meta_prepend: true
     - match: \b(?i:cross|inner|natural|full|left|right|outer)\b(?!\s*\()
       scope: keyword.other.dml.psql
     - match: \b(?i:join)\b
@@ -996,6 +994,7 @@ contexts:
 ###[ ON TARGET EXPRESSIONS ]###################################################
 
   on-table-names:
+    - meta_prepend: true
     - match: \b(?i:(on)(?:\s+(only))?)\b
       captures:
         1: keyword.other.sql

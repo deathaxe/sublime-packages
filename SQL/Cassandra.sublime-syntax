@@ -238,8 +238,7 @@ contexts:
 ###[ COLUMN EXPRESSIONS ]######################################################
 
   inside-column-declaration-list:
-    - meta_scope: meta.group.table-columns.sql
-    - include: group-end
+    - meta_prepend: true
     - match: \b(?i:(primary\s+key))\s*(\()
       captures:
         1: storage.modifier.cql
@@ -247,8 +246,6 @@ contexts:
       push: inside-partition-key
     - match: \b(?i:primary\s+key)\b
       scope: storage.modifier.cql
-    - include: expressions
-    - include: expect-column-declarations
 
   inside-partition-key:
     # PRIMARY KEY ( ( partition_key, ... ), clustering_column, ... )
@@ -314,11 +311,6 @@ contexts:
     - include: backtick-quoted-identifier-part
 
 ###[ LITERALS ]################################################################
-
-  constants:
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
-    - meta_prepend: true
-    - include: booleans
 
   literals-and-variables:
     - meta_prepend: true

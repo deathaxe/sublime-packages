@@ -8,6 +8,10 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 variables:
   string_escape: (?:\\.)
+  # -- comment (requires whitespace after --)
+  double_dash_comment_begin: --(?=\s)
+  # ESCAPE '\\' (backslashes are escaped in MySQL strings)
+  like_escape_backslash: \\\\
 
   ddl_target_other: |-
     (?xi: aggregate | column | constraint | conversion | database | domain | group
@@ -224,13 +228,6 @@ contexts:
     - meta_append: true
     - include: number-sign-comments
 
-  double-dash-comments:
-    # -- comment (requires whitespace after --)
-    # https://dev.mysql.com/doc/refman/26.10/en/comments.html
-    - match: '--(?=\s)'
-      scope: punctuation.definition.comment.sql
-      push: inside-double-dash-comment
-
   number-sign-comments:
     # # comment
     # https://dev.mysql.com/doc/refman/26.10/en/comments.html
@@ -248,6 +245,7 @@ contexts:
   inside-declaration:
     # DECLARE var_name [, var_name] ... type [DEFAULT value]
     # https://dev.mysql.com/doc/refman/26.10/en/declare-local-variable.html
+    - meta_prepend: true
     - match: (?i:type)\b
       scope: keyword.declaration.type.sql
       push:
@@ -257,8 +255,6 @@ contexts:
     - match: (?i:continue|exit|undo)\b
       scope: entity.name.handler.sql
       push: variable-declaration-type
-    - include: pop-on-top-level-reserved-word
-    - include: variable-declarations
 
   type-declaration-is:
     - match: (?i:is)\b
@@ -287,10 +283,10 @@ contexts:
     - include: else-pop
 
   variable-declaration-type:
+    - meta_prepend: true
     - match: (?i:condition)\b
       scope: storage.type.condition.sql
       set: condition-declaration-value
-    - include: cursor-declaration-types
     - match: (?i:handler)\b
       scope: storage.type.handler.sql
       set: handler-declaration-value
@@ -299,7 +295,6 @@ contexts:
       set:
         - maybe-default-value
         - expect-column-name
-    - include: expect-variable-type
 
   condition-declaration-value:
     # DECLARE condition_name CONDITION FOR { mysql_error_code | SQLSTATE [VALUE] sqlstate_value }
@@ -792,6 +787,7 @@ contexts:
   alter-table-args:
     # ALTER TABLE tbl_name [alter_option [, alter_option] ...] [partition_options]
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
+    - meta_prepend: true
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
       push: alter-table-add-target
@@ -814,10 +810,12 @@ contexts:
     - match: \b(?i:check)\b
       scope: keyword.other.sql
     # table options
+    - include: index-algorithm-args
+    - include: index-lock-args
     - include: index-wait-args
     - include: partition-options
     - include: table-options
-    # expressions
+    # expressions (statements end before the base context's alter-columns)
     - include: pop-on-top-level-reserved-word
     - include: literals-and-variables
     - include: comma-separators
@@ -1043,6 +1041,7 @@ contexts:
 
   join-expressions:
     # https://mariadb.com/kb/en/join-syntax
+    - meta_prepend: true
     - match: \b(?i:(?:(?:cross|inner|(?:natural\s+)?(?:left|right)(?:\s+outer)?)\s+|straight_)?join)(?:\s+lateral)?\b
       scope: keyword.other.dml.sql
       push:
@@ -1177,6 +1176,7 @@ contexts:
 
   grant-statements:
     # https://mariadb.com/kb/en/grant
+    - meta_prepend: true
     - match: \b(?i:grant)\b
       scope: keyword.other.authorization.sql
       push:
@@ -1262,6 +1262,7 @@ contexts:
 
   revoke-statements:
     # https://mariadb.com/kb/en/revoke
+    - meta_prepend: true
     - match: \b(?i:revoke)\b
       scope: keyword.other.authorization.sql
       push:
@@ -1596,6 +1597,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-statements.html
     # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
     # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
+    - meta_prepend: true
     - match: \b(?i:if)\b(?=\s*\((?![^;]*\b(?i:then)\b))
       scope: support.function.sql
       push: function-call-arguments
@@ -1655,7 +1657,6 @@ contexts:
       scope: support.function.string.sql
     - match: \b(?i:using)\b
       scope: keyword.other.dml.sql
-    - include: like-expressions
     - match: \b(?i:columns)\s*(?=\()
       scope: keyword.context.block.mysql
       push: column-declaration-list
@@ -1738,11 +1739,6 @@ contexts:
     - match: \b(?i:stored|virtual)\b
       scope: storage.modifier.sql
     - include: comment-keywords
-
-  generated-always-as-expression:
-    # col_name data_type [GENERATED ALWAYS] AS (expr) [VIRTUAL | STORED]
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table-generated-columns.html
-    - include: maybe-group
 
 ###[ EVENT EXPRESSIONS ]#######################################################
 
@@ -2287,6 +2283,7 @@ contexts:
 
   table-subquery:
     # https://mariadb.com/kb/en/join-syntax
+    - meta_prepend: true
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: table-subquery-begin
@@ -2341,16 +2338,6 @@ contexts:
         - join-condition
         - table-name-or-subquery
 
-  table-name-not-function-call:
-    - meta_include_prototype: false
-    - match: ''
-      set:
-        - maybe-index-hint-list
-        - maybe-table-alias
-        - table-name-fail-if-function-call
-        - table-name
-        - single-identifier
-
   maybe-table-alias:
     - meta_prepend: true
     - match: (?=(?i:force|ignore|on|use|using)\b)
@@ -2361,11 +2348,11 @@ contexts:
 
 ###[ INDEX HINTS ]#############################################################
 
-  maybe-index-hint-list:
-    # https://mariadb.com/kb/en/join-syntax
+  after-table-name:
+    # tbl_name [[AS] alias] [index_hint_list]
+    # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
+    - meta_prepend: true
     - include: index-hint-lists
-    - include: comma-separators
-    - include: else-pop
 
   index-hint-lists:
     # {USE | IGNORE | FORCE} {INDEX | KEY} [FOR {JOIN | ORDER BY | GROUP BY}] ([index_list])
@@ -2373,8 +2360,16 @@ contexts:
     - match: \b(?i:(?:force|ignore|use)\s+(?:index|key))\b
       scope: keyword.other.dml.sql
       push:
+        - maybe-next-index-hint
         - maybe-index-name-list
         - maybe-index-hint-target
+
+  maybe-next-index-hint:
+    # index_hint_list: index_hint [, index_hint] ...
+    - match: ',(?=\s*(?i:(?:force|ignore|use)\s+(?:index|key))\b)'
+      scope: punctuation.separator.sequence.sql
+      pop: 1
+    - include: else-pop
 
   maybe-index-hint-target:
     - match: \b(?i:for\s+(?:join|(?:group|order)\s+by))\b
@@ -2440,37 +2435,13 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  expect-user-name-declaration:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [user-name-declaration, user-identifier]
-
-  expect-user-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - include: built-in-user-function-call
-    - match: (?=\S)
-      set: [user-name, user-identifier]
-
-  user-identifier:
+  user-identifier-accessor:
     # https://mariadb.com/kb/en/grant/#account-names
-    - meta_include_prototype: false
-    - include: pop-on-top-level-reserved-word
-    - match: ''
-      set:
-        - identifier-host-accessor
-        - identifier-part
-
-  identifier-host-accessor:
-    - meta_include_prototype: false
+    - meta_prepend: true
     - match: \s*(@)
       captures:
         1: punctuation.accessor.at.sql
       set: identifier-host-part
-    - include: immediately-pop
 
   identifier-host-part:
     - meta_include_prototype: false
@@ -2604,24 +2575,10 @@ contexts:
 
 ###[ LIKE EXPRESSIONS ]########################################################
 
-  like-string-not-followed-by-escape:
-    - meta_include_prototype: false
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set:
-        - like-escape-fail
-        - inside-like-single-quoted-string-slash-escape
-    - include: else-pop
-
-  like-escape-character-slash:
-    - meta_include_prototype: false
-    - match: (\')(\\\\)(\')
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
-    - include: like-else-fail
+  inside-like-single-quoted-string-without-escape:
+    # LIKE 'a\_b' (backslash is the default escape character)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
+    - meta_prepend: true
+    - include: string-escapes
 
 ###[ PROTOTYPES ]##############################################################

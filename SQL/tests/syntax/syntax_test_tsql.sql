@@ -4587,7 +4587,7 @@ CREATE FUNCTION dbo.select_something (@input some_type READONLY) RETURNS TABLE
 -- <- meta.statement.create.sql
 --^^^^^^^^^ meta.statement.create.sql
 --         ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
---  ^^^^^^ keyword.control.flow.return.tsql
+--  ^^^^^^ keyword.control.flow.return.sql
 --         ^^^^^^ keyword.other.dml.sql
 --                ^ constant.other.wildcard.asterisk.sql
 --                  ^^^^ keyword.other.dml.sql
@@ -4622,7 +4622,7 @@ CREATE FUNCTION dbo.select_something_else (@input int, @another_input char(2)) R
 -- <- meta.statement.create.sql
 --^^^^^^^^^ meta.statement.create.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
---  ^^^^^^ keyword.control.flow.return.tsql
+--  ^^^^^^ keyword.control.flow.return.sql
 --         ^^^^^^ keyword.other.dml.sql
 --                ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                 ^^^^^ variable.other.readwrite.sql
@@ -8529,8 +8529,8 @@ AS
 BEGIN
 -- <- meta.statement.create.sql
 --^^^ meta.statement.create.sql
--- <- keyword.control.flow.begin.tsql
---^^^ keyword.control.flow.begin.tsql
+-- <- keyword.control.flow.begin.sql
+--^^^ keyword.control.flow.begin.sql
     SELECT @x;
 --  ^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
 -- <- meta.statement.create.sql
@@ -8542,8 +8542,8 @@ BEGIN
 END
 -- <- meta.statement.create.sql
 --^ meta.statement.create.sql
--- <- keyword.control.flow.end.tsql
---^ keyword.control.flow.end.tsql
+-- <- keyword.control.flow.end.sql
+--^ keyword.control.flow.end.sql
 GO
 -- <- - meta.statement
 -- <- keyword.control.flow.go.tsql
@@ -8564,7 +8564,7 @@ CREATE FUNCTION f (@x INT) RETURNS TABLE AS RETURN (SELECT @x AS x)
 --                         ^^^^^^^ keyword.other.ddl.sql
 --                                 ^^^^^ storage.type.sql
 --                                       ^^ keyword.context.block.sql
---                                          ^^^^^^ keyword.control.flow.return.tsql
+--                                          ^^^^^^ keyword.control.flow.return.sql
 --                                                 ^ punctuation.section.group.begin.sql
 --                                                  ^^^^^^ keyword.other.dml.sql
 --                                                         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
