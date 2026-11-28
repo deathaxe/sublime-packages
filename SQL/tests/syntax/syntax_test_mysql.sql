@@ -948,8 +948,10 @@ CREATE INDEX index_name
     WITH PARSER parser_name
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---  ^^^^^^^^^^^ keyword.other.ddl.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --              ^^^^^^^^^^^ meta.other-name.sql
+--  ^^^^ keyword.other.ddl.sql
+--       ^^^^^^ keyword.other.ddl.sql
     CLUSTERING = YES
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
@@ -1030,24 +1032,27 @@ CREATE OR REPLACE ROLE with WITH ADMIN lorinda@localhost
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.user
 --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                     ^^^^ - meta.clause.with
 --                          ^^^^ keyword.other.ddl.sql
---                               ^^^^^ keyword.other.ddl.sql
 --                                     ^^^^^^^^^^^^^^^^^ meta.username.sql
 --                                            ^ punctuation.accessor.at.sql
 --     ^^ keyword.other.ddl.sql
 --        ^^^^^^^ keyword.other.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^^^^ entity.name.user.sql
+--                               ^^^^^ keyword.other.ddl.sql
 
 CREATE ROLE role WITH ADMIN CURRENT_ROLE
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^ meta.statement.create.sql - meta.user
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --               ^^^^ keyword.other.ddl.sql
---                    ^^^^^ keyword.other.ddl.sql
 --                          ^^^^^^^^^^^^ support.function.user.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^ entity.name.user.sql
+--                    ^^^^^ keyword.other.ddl.sql
 
 
 -- ----------------------------------------------------------------------------
@@ -1496,20 +1501,27 @@ create table fancy_table (
     mytime timestamp(3) without time zone DEFAULT now(),
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                      ^^^^^^^^^^^^^^^^^ meta.clause.without.sql
+--                                        ^ - meta.clause.without
 --         ^^^^^^^^^^^^ storage.type.sql
 --                   ^ constant.numeric
---                      ^^^^^^^^^^^^^^^^^ storage.modifier.sql
 --                                        ^^^^^^^ storage.modifier
 --                                                ^^^ meta.function-call support.function
 --                                                   ^ punctuation.section.arguments.begin
 --                                                    ^ punctuation.section.arguments.end
 --                                                     ^ punctuation.separator.sequence
 --  ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                      ^^^^^^^ keyword.other.sql
+--                              ^^^^ storage.modifier.sql
+--                                   ^^^^ storage.modifier.sql
     mytime2 timestamp(3) without  time  zone DEFAULT '2008-01-18 00:00:00'::timestamp(3) without time zone, -- TODO: seems like :: is a postgresql cast operator
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---                       ^^^^^^^^^^^^^^^^^^^ storage.modifier.sql
 --  ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                       ^^^^^^^^^^^^^^^^^^^ meta.clause.without.sql
+--                                                                                       ^^^^^^^^^^^^^^^^^ meta.clause.without.sql
+--                                           ^ - meta.clause.without
+--                                                                                                        ^ - meta.clause.without
 --          ^^^^^^^^^ storage.type.sql
 --                   ^ storage.type.sql punctuation.definition.parens.begin.sql
 --                    ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -1524,11 +1536,14 @@ create table fancy_table (
 --                                                                                   ^ punctuation.section.group.begin.sql
 --                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                     ^ punctuation.section.group.end.sql
---                                                                                       ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
---                                                                                               ^^^^ storage.type.sql
---                                                                                                    ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                                        ^ punctuation.separator.sequence.sql
 --                                                                        ^ meta.group.table-columns.sql
+--                       ^^^^^^^ keyword.other.sql
+--                                ^^^^ storage.modifier.sql
+--                                      ^^^^ storage.modifier.sql
+--                                                                                       ^^^^^^^ keyword.other.sql
+--                                                                                               ^^^^ storage.modifier.sql
+--                                                                                                    ^^^^ storage.modifier.sql
     fullname varchar(101) GENERATED ALWAYS AS (CONCAT(first_name,' ',last_name)),
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -1964,7 +1979,10 @@ CREATE TABLE foo (col1, col2)
     WITH SYSTEM VERSIONING
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--  ^^^^ keyword.other.sql
+--       ^^^^^^ storage.modifier.sql
+--              ^^^^^^^^^^ storage.modifier.sql
 ;
 -- <- punctuation.terminator.statement.sql
 
@@ -2399,6 +2417,7 @@ CREATE USER IF NOT EXISTS
     WITH MAX_QUERIES_PER_HOUR 5
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -2406,6 +2425,7 @@ CREATE USER IF NOT EXISTS
     WITH MAX_UPDATES_PER_HOUR 5
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -2413,6 +2433,7 @@ CREATE USER IF NOT EXISTS
     WITH MAX_CONNECTIONS_PER_HOUR 5
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -2420,6 +2441,7 @@ CREATE USER IF NOT EXISTS
     WITH MAX_USER_CONNECTIONS 5
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -2427,6 +2449,7 @@ CREATE USER IF NOT EXISTS
     WITH MAX_STATEMENT_TIME 5
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3023,6 +3046,8 @@ ALTER TABLE tbl_name
     ADD INDEX index_name (col1, col2, col3) USING BTREE KEY_BLOCK_SIZE 10 WITH PARSER parser CLUSTERING = NO NOT IGNORED
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                                        ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                                           ^ - meta.clause.with
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^ keyword.other.ddl.sql
 --            ^^^^^^^^^^ meta.index-name.sql
@@ -3031,7 +3056,6 @@ ALTER TABLE tbl_name
 --                                                ^^^^^ constant.language.sql
 --                                                      ^^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                        ^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                                    ^^^^^^ meta.other-name.sql
 --                                                                                           ^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                                                      ^ keyword.operator.comparison.sql
@@ -3045,6 +3069,8 @@ ALTER TABLE tbl_name
 --                                  ^ punctuation.separator.sequence.sql
 --                                    ^^^^ meta.column-name.sql
 --                                        ^ punctuation.section.group.end.sql
+--                                                                        ^^^^ keyword.other.ddl.sql
+--                                                                             ^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 --   ADD [CONSTRAINT [symbol]]
@@ -3187,11 +3213,12 @@ ALTER TABLE tbl_name
     ADD PRIMARY KEY (col1, col2) WITH PARSER parser,
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                               ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                 ^ - meta.clause.with
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^ keyword.other.ddl.sql
 --              ^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^^^^^ meta.group.table-columns.sql
---                               ^^^^^^^^^^^ keyword.other.ddl.sql
 --                                           ^^^^^^ meta.other-name.sql
 --                                                 ^ punctuation.separator.sequence.sql
 --                  ^ punctuation.section.group.begin.sql
@@ -3199,16 +3226,19 @@ ALTER TABLE tbl_name
 --                       ^ punctuation.separator.sequence.sql
 --                         ^^^^ meta.column-name.sql
 --                             ^ punctuation.section.group.end.sql
+--                               ^^^^ keyword.other.ddl.sql
+--                                    ^^^^^^ keyword.other.ddl.sql
 
     ADD CONSTRAINT PRIMARY KEY (col1, col2) WITH PARSER parser,
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                          ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                            ^ - meta.clause.with
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^^ keyword.other.ddl.sql
 --                         ^^^ keyword.other.ddl.sql
 --                             ^^^^^^^^^^^^ meta.group.table-columns.sql
---                                          ^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                      ^^^^^^ meta.other-name.sql
 --                             ^ punctuation.section.group.begin.sql
 --                              ^^^^ meta.column-name.sql
@@ -3216,17 +3246,20 @@ ALTER TABLE tbl_name
 --                                    ^^^^ meta.column-name.sql
 --                                        ^ punctuation.section.group.end.sql
 --                                                            ^ punctuation.separator.sequence.sql
+--                                          ^^^^ keyword.other.ddl.sql
+--                                               ^^^^^^ keyword.other.ddl.sql
 
     ADD CONSTRAINT symbol PRIMARY KEY (col1, col2) WITH PARSER parser,
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                 ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                   ^ - meta.clause.with
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^ meta.constraint-name.sql
 --                        ^^^^^^^ keyword.other.ddl.sql
 --                                ^^^ keyword.other.ddl.sql
 --                                    ^^^^^^^^^^^^ meta.group.table-columns.sql
---                                                 ^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                             ^^^^^^ meta.other-name.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^ meta.column-name.sql
@@ -3234,10 +3267,14 @@ ALTER TABLE tbl_name
 --                                           ^^^^ meta.column-name.sql
 --                                               ^ punctuation.section.group.end.sql
 --                                                                   ^ punctuation.separator.sequence.sql
+--                                                 ^^^^ keyword.other.ddl.sql
+--                                                      ^^^^^^ keyword.other.ddl.sql
 
     ADD CONSTRAINT symbol PRIMARY KEY USING BTREE (col1, col2) WITH PARSER parser,
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                             ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                               ^ - meta.clause.with
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^ meta.constraint-name.sql
@@ -3246,7 +3283,6 @@ ALTER TABLE tbl_name
 --                                    ^^^^^ keyword.other.ddl.sql
 --                                          ^^^^^ constant.language.sql
 --                                                ^^^^^^^^^^^^ meta.group.table-columns.sql
---                                                             ^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                         ^^^^^^ meta.other-name.sql
 --                                                ^ punctuation.section.group.begin.sql
 --                                                 ^^^^ meta.column-name.sql
@@ -3254,6 +3290,8 @@ ALTER TABLE tbl_name
 --                                                       ^^^^ meta.column-name.sql
 --                                                           ^ punctuation.section.group.end.sql
 --                                                                               ^ punctuation.separator.sequence.sql
+--                                                             ^^^^ keyword.other.ddl.sql
+--                                                                  ^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 --   ADD [CONSTRAINT [symbol]]
@@ -3272,6 +3310,8 @@ ALTER TABLE tbl_name
     ADD UNIQUE INDEX index_name USING BTREE (col1, col2) WITH PARSER parser,
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- <- meta.statement.alter.sql
+--                                                       ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                         ^ - meta.clause.with
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^ keyword.other.ddl.sql
 --             ^^^^^ keyword.other.ddl.sql
@@ -3279,7 +3319,6 @@ ALTER TABLE tbl_name
 --                              ^^^^^ keyword.other.ddl.sql
 --                                    ^^^^^ constant.language.sql
 --                                          ^^^^^^^^^^^^ meta.group.table-columns.sql
---                                                       ^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                   ^^^^^^ meta.other-name.sql
 --                                                                         ^ punctuation.separator.sequence.sql
 --                                          ^ punctuation.section.group.begin.sql
@@ -3287,10 +3326,14 @@ ALTER TABLE tbl_name
 --                                               ^ punctuation.separator.sequence.sql
 --                                                 ^^^^ meta.column-name.sql
 --                                                     ^ punctuation.section.group.end.sql
+--                                                       ^^^^ keyword.other.ddl.sql
+--                                                            ^^^^^^ keyword.other.ddl.sql
 
     ADD UNIQUE KEY index_name USING BTREE (col1, col2) WITH PARSER parser,
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- <- meta.statement.alter.sql
+--                                                     ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                       ^ - meta.clause.with
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^ keyword.other.ddl.sql
 --             ^^^ keyword.other.ddl.sql
@@ -3298,7 +3341,6 @@ ALTER TABLE tbl_name
 --                            ^^^^^ keyword.other.ddl.sql
 --                                  ^^^^^ constant.language.sql
 --                                        ^^^^^^^^^^^^ meta.group.table-columns.sql
---                                                     ^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                 ^^^^^^ meta.other-name.sql
 --                                                                       ^ punctuation.separator.sequence.sql
 --                                        ^ punctuation.section.group.begin.sql
@@ -3306,10 +3348,14 @@ ALTER TABLE tbl_name
 --                                             ^ punctuation.separator.sequence.sql
 --                                               ^^^^ meta.column-name.sql
 --                                                   ^ punctuation.section.group.end.sql
+--                                                     ^^^^ keyword.other.ddl.sql
+--                                                          ^^^^^^ keyword.other.ddl.sql
 
     ADD CONSTRAINT UNIQUE KEY index_name USING BTREE (col1, col2) WITH PARSER parser,
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- <- meta.statement.alter.sql
+--                                                                ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                                  ^ - meta.clause.with
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^ keyword.other.ddl.sql
@@ -3318,7 +3364,6 @@ ALTER TABLE tbl_name
 --                                       ^^^^^ keyword.other.ddl.sql
 --                                             ^^^^^ constant.language.sql
 --                                                   ^^^^^^^^^^^^ meta.group.table-columns.sql
---                                                                ^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                            ^^^^^^ meta.other-name.sql
 --                                                                                  ^ punctuation.separator.sequence.sql
 --                                                   ^ punctuation.section.group.begin.sql
@@ -3326,10 +3371,14 @@ ALTER TABLE tbl_name
 --                                                        ^ punctuation.separator.sequence.sql
 --                                                          ^^^^ meta.column-name.sql
 --                                                              ^ punctuation.section.group.end.sql
+--                                                                ^^^^ keyword.other.ddl.sql
+--                                                                     ^^^^^^ keyword.other.ddl.sql
 
     ADD CONSTRAINT symbol UNIQUE KEY index_name USING BTREE (col1, col2) WITH PARSER parser,
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- <- meta.statement.alter.sql
+--                                                                       ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                                         ^ - meta.clause.with
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^ meta.constraint-name.sql
@@ -3339,7 +3388,6 @@ ALTER TABLE tbl_name
 --                                              ^^^^^ keyword.other.ddl.sql
 --                                                    ^^^^^ constant.language.sql
 --                                                          ^^^^^^^^^^^^ meta.group.table-columns.sql
---                                                                       ^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                                   ^^^^^^ meta.other-name.sql
 --                                                                                         ^ punctuation.separator.sequence.sql
 --                                                          ^ punctuation.section.group.begin.sql
@@ -3347,6 +3395,8 @@ ALTER TABLE tbl_name
 --                                                               ^ punctuation.separator.sequence.sql
 --                                                                 ^^^^ meta.column-name.sql
 --                                                                     ^ punctuation.section.group.end.sql
+--                                                                       ^^^^ keyword.other.ddl.sql
+--                                                                            ^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 --   ADD PARTITION ...
@@ -3907,6 +3957,7 @@ ALTER USER IF EXISTS
     WITH MAX_QUERIES_PER_HOUR 5
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3914,6 +3965,7 @@ ALTER USER IF EXISTS
     WITH MAX_UPDATES_PER_HOUR 5
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3921,6 +3973,7 @@ ALTER USER IF EXISTS
     WITH MAX_CONNECTIONS_PER_HOUR 5
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3928,6 +3981,7 @@ ALTER USER IF EXISTS
     WITH MAX_USER_CONNECTIONS 5
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3935,6 +3989,7 @@ ALTER USER IF EXISTS
     WITH MAX_STATEMENT_TIME 5
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -4422,6 +4477,8 @@ GRANT PROXY
 --                    ^ - meta.statement
 -- <- meta.statement.grant.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--  ^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                    ^ - meta.clause.with
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^^^^^^^^ constant.language.sql
 --                    ^ punctuation.terminator.statement.sql
@@ -4430,6 +4487,8 @@ GRANT rolename TO role, user IDENTIFIED BY 'password' WITH ADMIN OPTION ;
 --                                                                      ^ - meta.statement
 -- <- meta.statement.grant.sql keyword.other.authorization.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                    ^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                      ^ - meta.clause.with
 -- ^^ keyword.other.authorization.sql
 --    ^^^^^^^^ meta.username.sql
 --             ^^ keyword.context.sql
@@ -8508,6 +8567,8 @@ CREATE OR REPLACE VIEW v AS SELECT a FROM t WITH LOCAL CHECK OPTION;
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                 ^ - meta.statement
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                 ^ - meta.clause.with
 -- <- keyword.other.ddl.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^ keyword.other.ddl.sql
@@ -8519,11 +8580,11 @@ CREATE OR REPLACE VIEW v AS SELECT a FROM t WITH LOCAL CHECK OPTION;
 --                                 ^ meta.column-name.sql
 --                                   ^^^^ keyword.other.dml.sql
 --                                        ^ meta.table-name.sql
---                                          ^^^^ storage.modifier.sql
 --                                               ^^^^^ storage.modifier.sql
 --                                                     ^^^^^ storage.modifier.sql
 --                                                           ^^^^^^ storage.modifier.sql
 --                                                                 ^ punctuation.terminator.statement.sql
+--                                          ^^^^ keyword.other.sql
 
 CREATE PROCEDURE p (IN x INT)
 -- <- meta.statement.create.sql
@@ -8755,6 +8816,8 @@ SELECT a FROM t GROUP BY a WITH ROLLUP;
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                    ^ - meta.statement
+--                         ^^^^^^^^^^^ meta.clause.with.sql
+--                                    ^ - meta.clause.with
 -- <- keyword.other.dml.sql
 -- ^^^ keyword.other.dml.sql
 --     ^ meta.column-name.sql
@@ -8764,8 +8827,8 @@ SELECT a FROM t GROUP BY a WITH ROLLUP;
 --                    ^^ keyword.other.dml.sql
 --                       ^ meta.column-name.sql
 --                         ^^^^ keyword.other.dml.sql
---                              ^^^^^^ keyword.other.dml.sql
 --                                    ^ punctuation.terminator.statement.sql
+--                              ^^^^^^ keyword.other.dml.sql
 
 ALTER TABLE t MODIFY COLUMN a INT UNSIGNED NOT NULL COMMENT 'x' AFTER b, ADD SYSTEM VERSIONING;
 -- <- meta.statement.alter.sql
@@ -8806,6 +8869,30 @@ ALTER TABLE t DROP SYSTEM VERSIONING;
 --                 ^^^^^^ constant.language.sql
 --                        ^^^^^^^^^^ constant.language.sql
 --                                  ^ punctuation.terminator.statement.sql
+
+GRANT SELECT ON db.* TO u@localhost WITH MAX_QUERIES_PER_HOUR 10 GRANT OPTION;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                           ^ - meta.statement
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                           ^ - meta.clause.with
+-- <- keyword.other.authorization.sql
+-- ^^ keyword.other.authorization.sql
+--    ^^^^^^ constant.language.sql
+--           ^^ keyword.context.sql
+--              ^^ meta.other-name.sql
+--                ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                 ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                   ^^ keyword.context.sql
+--                      ^ meta.username.sql
+--                       ^ meta.username.sql punctuation.accessor.at.sql
+--                        ^^^^^^^^^ meta.username.sql
+--                                  ^^^^ keyword.other.ddl.sql
+--                                       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--                                                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                               ^^^^^ constant.language.sql
+--                                                                     ^^^^^^ constant.language.sql
+--                                                                           ^ punctuation.terminator.statement.sql
 
 -- ###########################################################################
 -- MySQL 26.10 features
@@ -9089,6 +9176,10 @@ CREATE OR REPLACE ALGORITHM = MERGE SQL SECURITY INVOKER JSON RELATIONAL DUALITY
 SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name WITH (NO CHECK),
 -- <- meta.statement.create.sql meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                               ^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                   ^ - meta.clause.with
+--                                                                                              ^ - meta.clause.with
 -- <- keyword.other.dml.sql
 -- ^^^ keyword.other.dml.sql
 --     ^^^^^^^^^^^^^^^^^^^ support.function.sql

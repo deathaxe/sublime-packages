@@ -216,6 +216,9 @@ contexts:
 
   copy-statement:
     - meta_scope: meta.statement.copy.sql
+    # COPY ... [ [ WITH ] ( option [, ...] ) ]
+    # https://www.postgresql.org/docs/current/sql-copy.html
+    - include: with-parameter-group-clauses
     - include: statement-end
     - include: sql
 
@@ -320,10 +323,22 @@ contexts:
         2: keyword.other.psql
       push: expect-table-name
     - include: from-user-names
-    - match: \b(?i:with\s+(?:grant|admin|inherit|set)\s+option|granted\s+by|cascade|restrict)\b
+    - match: \b(?i:with)\b
+      scope: keyword.other.psql
+      push:
+        - with-clause-meta
+        - grant-with-clause-args
+    - match: \b(?i:granted\s+by|cascade|restrict)\b
       scope: keyword.other.psql
     - match: \b(?i:usage|connect|temp(?:orary)?|references|trigger|maintain|set|alter\s+system)\b
       scope: constant.language.sql
+
+  grant-with-clause-args:
+    - meta_prepend: true
+    # WITH { GRANT | ADMIN | INHERIT | SET } OPTION
+    - match: \b(?i:(?:grant|admin|inherit|set)\s+option)\b
+      scope: storage.modifier.psql
+      pop: 1
 
 ###[ SET STATEMENTS ]##########################################################
 
@@ -487,6 +502,15 @@ contexts:
     - meta_scope: meta.extension.sql
     - match: \b(?i:with)\b
       scope: keyword.other.psql
+      push:
+        - with-clause-meta
+        - create-extension-with-options
+    - include: create-extension-options
+
+  create-extension-with-options:
+    - include: create-extension-options
+
+  create-extension-options:
     - match: \b(?i:schema)\b
       scope: storage.modifier.psql
       push: expect-schema-name
@@ -518,8 +542,11 @@ contexts:
       captures:
         1: keyword.context.block.sql
         2: storage.type.psql
-    - match: \b(?i:with)\b(?!\s*\()
+    - match: \b(?i:with)\b
       scope: keyword.other.psql
+      push:
+        - with-clause-meta
+        - create-other-with-clause-args
     - match: \b(?i:owner|authorization)\b
       scope: storage.modifier.psql
       push: expect-user-name
@@ -535,9 +562,45 @@ contexts:
         | is_template | oid
           # sequences
         | increment(?:\s+by)? | (?:no\s+)?(?:minvalue|maxvalue|cycle)
-        | start(?:\s+with)? | restart(?:\s+with)? | cache | owned\s+by
+        | cache | owned\s+by
         )\b
       scope: storage.modifier.psql
+    # START [ WITH ] start | RESTART [ [ WITH ] restart ]
+    - match: \b(?i:(start|restart)(?:\s+(with))?)\b
+      captures:
+        1: storage.modifier.psql
+        2: keyword.other.psql
+
+  create-other-with-clause-args:
+    # CREATE VIEW | MATERIALIZED VIEW ... WITH ( parameter [= value] [, ...] )
+    # CREATE ROLE | DATABASE ... [ WITH ] option [ ... ]
+    - include: with-parameter-groups
+    - match: (?=\S)
+      set: create-other-with-options
+
+  create-other-with-options:
+    - include: create-other-args
+
+  with-parameter-group-clauses:
+    # WITH ( parameter [= value] [, ...] ) (CREATE INDEX, COPY)
+    - match: \b(?i:with)\b
+      scope: keyword.other.psql
+      push:
+        - with-clause-meta
+        - maybe-group
+
+  with-parameter-groups:
+    # WITH ( parameter [= value] [, ...] )
+    - match: (?=\()
+      set: maybe-group
+
+  create-table-with-clause-args:
+    # WITH ( storage_parameter [= value] [, ... ] ) | { WITH | WITHOUT } OIDS
+    - meta_prepend: true
+    - include: with-parameter-groups
+    - match: \b(?i:oids)\b
+      scope: storage.modifier.psql
+      pop: 1
 
   create-index-args:
     # CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] name ] ON [ ONLY ] table_name
@@ -547,6 +610,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - meta_prepend: true
     - include: index-methods
+    - include: with-parameter-group-clauses
     - match: \b(?i:include)\b
       scope: keyword.other.ddl.psql
     - match: \b(?i:nulls\s+(?:not\s+)?distinct)\b
@@ -576,8 +640,11 @@ contexts:
       scope: constant.language.psql
     - match: \b(?i:inherits)\b
       scope: keyword.other.ddl.psql
-    - match: \b(?i:with(?:out)?\s+oids)\b
-      scope: storage.modifier.psql
+    - match: \b(?i:without)\b
+      scope: keyword.other.psql
+      push:
+        - without-clause-meta
+        - create-table-with-clause-args
     - match: \b(?i:tablespace|using)\b
       scope: keyword.other.ddl.psql
       push: expect-other-name
@@ -696,13 +763,28 @@ contexts:
       push: expect-schema-name
     - match: |-
         \b(?xi:
-          set \s+ (?: tablespace | logged | unlogged | access \s+ method | without \s+ (?: oids | cluster ) )
+          set \s+ (?: tablespace | logged | unlogged | access \s+ method )
         | (?: enable | disable ) (?: \s+ (?: replica | always ) )? \s+ (?: trigger | rule )
         | (?: enable | disable | force | no \s+ force ) \s+ row \s+ level \s+ security
         | (?: attach | detach ) \s+ partition | (?: no \s+ )? inherit
         | validate \s+ constraint | cluster \s+ on | replica \s+ identity
         )\b
       scope: keyword.other.ddl.psql
+    # SET WITHOUT { OIDS | CLUSTER }
+    - match: \b(?i:set)\b(?=\s+(?i:without\s+(?:oids|cluster))\b)
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:without)\b
+      scope: keyword.other.ddl.psql
+      push:
+        - without-clause-meta
+        - alter-table-with-clause-args
+
+  alter-table-with-clause-args:
+    # SET WITHOUT { OIDS | CLUSTER }
+    - match: \b(?i:oids|cluster)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
 
   alter-column-action:
     # ALTER [ COLUMN ] column_name [ SET DATA ] TYPE data_type [ COLLATE collation ] [ USING expression ]
@@ -764,8 +846,7 @@ contexts:
       scope: keyword.other.dml.psql
     # function_name ( ... ) [ WITH ORDINALITY ]
     # https://www.postgresql.org/docs/current/sql-select.html
-    - match: \b(?i:with\s+ordinality)\b
-      scope: keyword.other.dml.psql
+    - include: with-ordinality
 
   maybe-set-clause-list:
     - include: set-clauses
@@ -808,8 +889,6 @@ contexts:
       push: table-name-or-subquery
     - match: \b(?i:excluded)(?=\s*\.)
       scope: variable.language.psql
-    - match: \b(?i:with)\b(?=\s*\()
-      scope: keyword.other.psql
     - match: \b(?i:array)\b
       scope: keyword.declaration.psql
     - match: \[

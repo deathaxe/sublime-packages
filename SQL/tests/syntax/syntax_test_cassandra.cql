@@ -4,6 +4,8 @@ CREATE KEYSPACE killrvideo WITH replication = {'class':'SimpleStrategy', 'replic
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                                ^ - meta.statement
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                                                ^ - meta.clause.with
 --^^^^ keyword.other.ddl
 --     ^^^^^^^^ keyword.other
 --              ^^^^^^^^^^ entity.name.struct.other
@@ -421,6 +423,8 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                             ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                             ^ - meta.clause.with
 --  ^^^^ keyword.other
 --       ^^^^^^^ string.unquoted
 --               ^ keyword.operator
@@ -612,9 +616,9 @@ PRIMARY KEY (entityid, datecreated, somefield)
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                          ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                          ^ - meta.clause.with
 -- ^^^ keyword.other
---     ^^^^^^^^^^ keyword.other
---                ^^^^^^^^ keyword.other.dml
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
 --                         ^ punctuation.section.group.begin
 --                          ^^^^^^^^^^^ meta.column-name
@@ -625,6 +629,9 @@ PRIMARY KEY (entityid, datecreated, somefield)
 --                                                         ^ punctuation.section.group.end
 --                                                          ^ punctuation.terminator.statement
 -- <- punctuation.section.group.end.sql
+--     ^^^^^^^^^^ storage.modifier.cql
+--                ^^^^^ keyword.other.dml.sql
+--                      ^^ keyword.other.dml.sql
 
 ALTER TABLE someentity_by_somefield add usefulfield text;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
@@ -743,6 +750,9 @@ WITH HEADER=true;
 -- <- meta.statement.copy.sql
 --^^^^^^^^^^^^^^ meta.statement.copy.sql
 --              ^ - meta.statement
+-- <- meta.clause.with.sql
+--^^^^^^^^^^^^^^ meta.clause.with.sql
+--              ^ - meta.clause.with
 -- ^ keyword.other
 --   ^^^^^^ string.unquoted
 --         ^ keyword.operator
@@ -1285,11 +1295,13 @@ CREATE KEYSPACE k WITH replication = {'class': 'SimpleStrategy', 'replication_fa
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                       ^ - meta.statement
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                                       ^ - meta.clause.with
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^ keyword.other.cql
+--                ^^^^ keyword.other.sql
 --                     ^^^^^^^^^^^ string.unquoted.cql
 --                                 ^ keyword.operator.assignment.sql
 --                                   ^ punctuation.section.braces.begin.cql
@@ -1313,6 +1325,8 @@ CREATE TABLE t (a int, b text, PRIMARY KEY ((a), b)) WITH CLUSTERING ORDER BY (b
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                    ^ - meta.statement
+--                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                                    ^ - meta.clause.with
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
@@ -1334,15 +1348,15 @@ CREATE TABLE t (a int, b text, PRIMARY KEY ((a), b)) WITH CLUSTERING ORDER BY (b
 --                                               ^ meta.column-name.sql
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.section.group.end.sql
---                                                   ^^^^ keyword.other.cql
---                                                        ^^^^^^^^^^ keyword.other.cql
---                                                                   ^^^^^ keyword.other.dml.sql
---                                                                         ^^ keyword.other.dml.sql
+--                                                   ^^^^ keyword.other.sql
 --                                                                            ^ punctuation.section.group.begin.sql
 --                                                                             ^ meta.column-name.sql
 --                                                                               ^^^^ keyword.other.order.sql
 --                                                                                   ^ punctuation.section.group.end.sql
 --                                                                                    ^ punctuation.terminator.statement.sql
+--                                                        ^^^^^^^^^^ storage.modifier.cql
+--                                                                   ^^^^^ keyword.other.dml.sql
+--                                                                         ^^ keyword.other.dml.sql
 
 CREATE MATERIALIZED VIEW mv AS SELECT * FROM t WHERE a IS NOT NULL AND b IS NOT NULL PRIMARY KEY (b, a);
 --                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
@@ -1414,11 +1428,13 @@ CREATE ROLE r WITH PASSWORD = 'x' AND LOGIN = true;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                ^ - meta.statement
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                ^ - meta.clause.with
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.struct.other.sql
---            ^^^^ keyword.other.cql
+--            ^^^^ keyword.other.sql
 --                 ^^^^^^^^ string.unquoted.cql
 --                          ^ keyword.operator.assignment.sql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql

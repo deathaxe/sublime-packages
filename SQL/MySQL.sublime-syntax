@@ -197,9 +197,11 @@ contexts:
     - include: function-call-argument-separators
     # table_annotation: [NO] { INSERT | UPDATE | DELETE | CHECK }
     # column_annotation: [NO] { UPDATE | CHECK }
-    - match: \b(?i:with)\b(?=\s*\()
+    - match: \b(?i:with)\b
       scope: keyword.other.json.sql
-      push: json-duality-annotations
+      push:
+        - with-clause-meta
+        - json-duality-annotations
     - include: json-key-value-separators
     - include: expressions-or-column-names
 
@@ -1008,8 +1010,11 @@ contexts:
     - meta_append: true
     # GROUP BY ... WITH ROLLUP
     # https://dev.mysql.com/doc/refman/26.10/en/group-by-modifiers.html
-    - match: \b(?i:with\s+rollup)\b
+    - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
+      push:
+        - with-clause-meta
+        - dml-with-clause-args
     - include: index-hint-lists
     - match: \b(?i:insert(?:\s+ignore)?(?:\s+into)?)\b
       scope: keyword.other.dml.sql
@@ -1029,6 +1034,12 @@ contexts:
       push:
         - load-statement
         - dml-load-data
+
+  dml-with-clause-args:
+    - match: \b(?i:rollup)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
 
   join-expressions:
     # https://mariadb.com/kb/en/join-syntax
@@ -1204,8 +1215,20 @@ contexts:
     - include: expect-user-identification-list
 
   grant-options:
+    # GRANT ... [WITH {GRANT OPTION | resource_option} ...]
+    # https://mariadb.com/kb/en/grant
+    - match: \b(?i:with)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - with-clause-meta
+        - inside-grant-with-options
     - include: user-grant-privileges
-    - include: user-resource-options
+    - include: else-pop
+
+  inside-grant-with-options:
+    - include: user-grant-privileges
+    - include: user-resource-option-names
+    - include: numbers
     - include: else-pop
 
 ###[ RENAME STATEMENTS ]#######################################################
@@ -1894,9 +1917,17 @@ contexts:
       scope: keyword.other.ddl.sql
 
   index-parser-args:
-    - match: \b(?i:with\s+parser)\b
+    - match: \b(?i:with)\b
       scope: keyword.other.ddl.sql
-      push: expect-other-name
+      push:
+        - with-clause-meta
+        - index-parser-with-clause-args
+
+  index-parser-with-clause-args:
+    - match: \b(?i:parser)\b
+      scope: keyword.other.ddl.sql
+      set: expect-other-name
+    - include: else-pop
 
   index-type-args:
     - match: \b(?i:using)\b
@@ -2078,6 +2109,7 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.ddl.sql
       set:
+        - with-clause-meta
         - expect-user-name
         - maybe-admin
     - include: else-pop
@@ -2192,8 +2224,20 @@ contexts:
     - include: time-units
 
   user-resource-options:
+    # WITH resource_option [resource_option] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:with)\b
       scope: keyword.other.ddl.sql
+      push:
+        - with-clause-meta
+        - inside-user-resource-options
+
+  inside-user-resource-options:
+    - include: user-resource-option-names
+    - include: numbers
+    - include: else-pop
+
+  user-resource-option-names:
     - match: |-
         \b(?xi: max_queries_per_hour | max_updates_per_hour
         | max_connections_per_hour | max_user_connections
@@ -2384,9 +2428,6 @@ contexts:
 
   maybe-type-modifier:
     - meta_prepend: true
-    - match: \b(?i:with(?:out)?\s+time\s+zone)\b
-      scope: storage.modifier.sql
-      pop: 1
     - match: \b(?i:charset)\b
       scope: storage.modifier.mysql
       push: charset

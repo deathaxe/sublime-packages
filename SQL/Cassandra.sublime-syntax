@@ -64,17 +64,12 @@ contexts:
 
   create-common-args:
     - meta_prepend: true
-    # WITH option = value [ AND option = value ... ]
-    - match: \b({{simple_identifier}})\s*(=)(?!=)
-      captures:
-        1: string.unquoted.cql
-        2: keyword.operator.assignment.sql
-    - match: \b(?i:clustering)\b
-      scope: keyword.other.cql
-    # WITH CLUSTERING ORDER BY ( column [ ASC | DESC ], ... )
-    - include: order-by-keywords
+    - include: with-option-items
     - match: \b(?i:with)\b
       scope: keyword.other.cql
+      push:
+        - with-clause-meta
+        - with-options
 
   create-query-options:
     # CREATE MATERIALIZED VIEW ... AS SELECT ... PRIMARY KEY ( ... ) [ WITH ... ]
@@ -151,6 +146,39 @@ contexts:
     - meta_scope: meta.statement.use.sql
     - include: immediately-pop
 
+  create-table-with-clause-args:
+    # CREATE TABLE ... WITH option = value [ AND ... ]
+    # the base else-pop ends the clause at the first token no option rule matches
+    - meta_prepend: true
+    - include: with-option-list
+
+  grant-with-clause-args:
+    # CREATE KEYSPACE | ROLE ... WITH option = value [ AND ... ]
+    - meta_prepend: true
+    - include: with-option-list
+
+  with-option-list:
+    - include: with-option-items
+    - include: expressions
+
+  with-option-items:
+    # WITH option = value [ AND option = value ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
+    - match: \b({{simple_identifier}})\s*(=)(?!=)
+      captures:
+        1: string.unquoted.cql
+        2: keyword.operator.assignment.sql
+    # WITH CLUSTERING ORDER BY ( column [ ASC | DESC ], ... )
+    - match: \b(?i:clustering)\b
+      scope: storage.modifier.cql
+    - include: order-by-keywords
+
+  with-options:
+    # WITH option = value [ AND option = value ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
+    - include: statement-end
+    - include: create-common-args
+
 ###[ EXPRESSIONS ]#############################################################
 
   expressions:
@@ -163,6 +191,9 @@ contexts:
       captures:
         1: keyword.other.cql
         2: string.unquoted.cql
+      push:
+        - with-clause-meta
+        - with-options
     - match: \b(?i:using\s+ttl)\b
       scope: keyword.other.cql
 

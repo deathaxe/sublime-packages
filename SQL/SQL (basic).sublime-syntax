@@ -71,8 +71,8 @@ variables:
     | dec(?:imal)? | numeric | decfloat | float
     | timestamp | time )
 
-  type_modifiers: |-
-    (?xi: with(?:out)?\s+time\s+zone )
+  # modifiers following a type name, e.g. UNSIGNED (WITH TIME ZONE has its own rule)
+  type_modifiers: (?!)
 
   builtin_scalar_functions: |-
     (?xi: current_(?: date | time(?:stamp)? | catalog | schema | path ) | localtime(?:stamp)? )
@@ -242,13 +242,12 @@ contexts:
     - include: type-list-items
 
   create-cast-args:
-    - match: \b(?i:with(?:out)?\s+function|with\s+(?:specific\s+)?(?:routine|function|method)|with\s+inout)\b
+    - include: cast-function-with-clauses
+    - match: \b(?i:without)\b
       scope: keyword.other.ddl.sql
       push:
-        - maybe-type-group
-        - expect-function-name
-    - match: \b(?i:without\s+function|with\s+inout)\b
-      scope: keyword.other.ddl.sql
+        - without-clause-meta
+        - cast-function-arguments
     - match: \b(?i:as\s+(?:assignment|implicit))\b
       scope: storage.modifier.sql
     - include: create-common-args
@@ -267,11 +266,33 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: comma-separators
-    - match: \b(?i:(?:from|to)\s+sql\s+with\s+function)\b
+    - match: \b(?i:(?:from|to)\s+sql)\b
+      scope: keyword.other.ddl.sql
+    - include: cast-function-with-clauses
+
+  cast-function-with-clauses:
+    - match: \b(?i:with)\b
       scope: keyword.other.ddl.sql
       push:
+        - with-clause-meta
+        - cast-function-arguments
+
+  cast-function-arguments:
+    # WITH [ SPECIFIC ] { ROUTINE | FUNCTION | METHOD } name [ ( types ) ] | WITHOUT FUNCTION | WITH INOUT
+    - match: \b(?i:specific)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:routine|function|method)\b(?=\s*(?:\(|\w|"|\[|`))(?!\s*(?i:as)\b)
+      scope: keyword.other.ddl.sql
+      set:
         - maybe-type-group
         - expect-function-name
+    - match: \b(?i:function)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - match: \b(?i:inout)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   maybe-type-group:
     - match: \(
@@ -350,10 +371,19 @@ contexts:
     - meta_scope: meta.table.sql
     # <system versioning clause> ::= WITH SYSTEM VERSIONING
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#system-versioning-clause
-    - match: \b(?i:with\s+system\s+versioning)\b
-      scope: storage.modifier.sql
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - create-table-with-clause-args
     - include: as-query-expressions
     - include: create-common-args
+
+  create-table-with-clause-args:
+    - match: \b(?i:system\s+versioning)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   create-other:
     - match: \b{{ddl_target_other}}\b
@@ -393,7 +423,13 @@ contexts:
   sequence-options:
     # <sequence generator options>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#common-sequence-generator-options
-    - match: \b(?i:start\s+with|increment\s+by|restart(?:\s+with)?|(?:no\s+)?(?:minvalue|maxvalue|cycle))\b
+    - match: \b(?i:(start)\s+(with)|(restart)(?:\s+(with))?)\b
+      captures:
+        1: storage.modifier.sql
+        2: keyword.other.sql
+        3: storage.modifier.sql
+        4: keyword.other.sql
+    - match: \b(?i:increment\s+by|(?:no\s+)?(?:minvalue|maxvalue|cycle))\b
       scope: storage.modifier.sql
 
   triggered-action:
@@ -436,8 +472,20 @@ contexts:
       set: create-other-args
 
   create-query-options:
-    - match: \b(?i:with\s+(?:(?:cascaded|local)\s+)?check\s+option|with\s+(?:no\s+)?data)\b
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - create-query-with-clause-args
+    - include: else-pop
+
+  create-query-with-clause-args:
+    # WITH [ CASCADED | LOCAL ] CHECK OPTION | WITH [ NO ] DATA
+    - match: \b(?i:cascaded|local|no)\b
       scope: storage.modifier.sql
+    - match: \b(?i:check\s+option|data)\b
+      scope: storage.modifier.sql
+      pop: 1
     - include: else-pop
 
   create-common-args:
@@ -1207,7 +1255,8 @@ contexts:
 
   cte-with:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-clause
-    # WITH [RECURSIVE] name [(columns)] AS (query) [, ...]
+    # <with clause> ::= WITH [ RECURSIVE ] <with list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-clause
     - match: |-
         (?xi)
         \b with \b
@@ -1218,6 +1267,7 @@ contexts:
       push:
         - with-meta
         - prefixed-statement
+        - with-clause-meta
         - cte-as
         - maybe-column-name-list
         - expect-cte-table-name
@@ -1227,6 +1277,18 @@ contexts:
     # a WITH clause and the statement it prefixes
     - meta_include_prototype: false
     - meta_scope: meta.statement.with.sql
+    - include: immediately-pop
+
+  with-clause-meta:
+    # a WITH clause including its values or arguments
+    - meta_include_prototype: false
+    - meta_scope: meta.clause.with.sql
+    - include: immediately-pop
+
+  without-clause-meta:
+    # a WITHOUT clause including its arguments
+    - meta_include_prototype: false
+    - meta_scope: meta.clause.without.sql
     - include: immediately-pop
 
   prefixed-statement:
@@ -1260,7 +1322,7 @@ contexts:
 
   maybe-recursive:
     - match: \b(?i:recursive)\b
-      scope: keyword.other.dml.sql
+      scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
@@ -1349,8 +1411,26 @@ contexts:
     # FETCH {FIRST|NEXT} [n] {ROW|ROWS} {ONLY|WITH TIES}
     - match: \b(?i:fetch\s+(?:first|next))\b(?=\s+(?:\S+\s+)?(?i:rows?)\b)
       scope: keyword.other.dml.sql
-    - match: \b(?i:rows?\s+(?:only|with\s+ties))\b
+    - match: \b(?i:rows?\s+only)\b
       scope: keyword.other.dml.sql
+    - match: \b(?i:rows?)\b(?=\s+(?i:with)\b)
+      scope: keyword.other.dml.sql
+      push: row-limiting-with-clause
+
+  row-limiting-with-clause:
+    # { ROW | ROWS } WITH TIES
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.sql
+      set:
+        - with-clause-meta
+        - row-limiting-with-clause-args
+    - include: else-pop
+
+  row-limiting-with-clause-args:
+    - match: \b(?i:ties)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   locking-clauses:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#updatability-clause
@@ -1513,12 +1593,28 @@ contexts:
     # <cursor returnability> ::= WITH RETURN | WITHOUT RETURN
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-holdability
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-returnability
-    - match: (?i:(?:with(?:out)?\s+)?hold|with(?:out)?\s+return)\b
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - cursor-with-clause-args
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push:
+        - without-clause-meta
+        - cursor-with-clause-args
+    - match: (?i:hold)\b
       scope: storage.modifier.sql
     # ... CURSOR FOR <query expression>
     - match: (?i:for)\b
       scope: keyword.other.sql
       set: prefixed-statement
+    - include: else-pop
+
+  cursor-with-clause-args:
+    - match: \b(?i:hold|return)\b
+      scope: storage.modifier.sql
+      pop: 1
     - include: else-pop
 
 ###[ GRANT STATEMENTS ]########################################################
@@ -1920,12 +2016,34 @@ contexts:
         | (?: null | error | empty (?: \s+ (?: array | object ) )? | true | false | unknown ) \s+ on \s+ (?: empty | error )
         | default (?= \s+ \S+ \s+ on \s+ (?: empty | error ) \b )
         | on \s+ (?: empty | error )
-        | with (?: out )? \s+ (?: unique (?: \s+ keys )? | (?: (?: conditional | unconditional ) \s+ )? (?: array \s+ )? wrapper )
         | (?: keep | omit ) \s+ quotes (?: \s+ on \s+ scalar \s+ string )?
         | for \s+ ordinality | nested (?: \s+ path )? | path | plan (?: \s+ default )? )\b
       scope: keyword.other.json.sql
+    # WITH UNIQUE [ KEYS ] | WITH [ CONDITIONAL | UNCONDITIONAL ] [ ARRAY ] WRAPPER
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-query-wrapper-behavior
+    - match: \b(?i:with)\b
+      scope: keyword.other.json.sql
+      push:
+        - with-clause-meta
+        - json-with-clause-args
+    # WITHOUT UNIQUE [ KEYS ] | WITHOUT [ ARRAY ] WRAPPER
+    - match: \b(?i:without)\b
+      scope: keyword.other.json.sql
+      push:
+        - without-clause-meta
+        - json-with-clause-args
     # JSON_OBJECT ( 'name' : value )
     - include: json-key-value-separators
+
+  json-with-clause-args:
+    # { WITH | WITHOUT } UNIQUE [ KEYS ]
+    # { WITH | WITHOUT } [ CONDITIONAL | UNCONDITIONAL ] [ ARRAY ] WRAPPER
+    - match: \b(?i:conditional|unconditional|array)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:unique(?:\s+keys)?|wrapper)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   json-key-value-separators:
     - match: ':'
@@ -2306,16 +2424,29 @@ contexts:
       push: expect-table-name
     # <revoke option extension> ::= GRANT OPTION FOR | HIERARCHY OPTION FOR | ADMIN OPTION FOR
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-option-extension
-    - match: \b(?i:(?:grant|hierarchy|admin)\s+option\s+for|with\s+(?:grant|hierarchy|admin)\s+option|granted\s+by|cascade|restrict)\b
+    - match: \b(?i:(?:grant|hierarchy|admin)\s+option\s+for|granted\s+by|cascade|restrict)\b
       scope: keyword.other.sql
+    # WITH { GRANT | HIERARCHY | ADMIN } OPTION
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - grant-with-clause-args
     - include: comma-separators
     - include: user-privileges
     - include: pop-on-top-level-reserved-word
+
+  grant-with-clause-args:
+    - match: \b(?i:(?:grant|hierarchy|admin)\s+option)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   to-user-names:
     - match: \b(?i:to)\b
       scope: keyword.context.sql
       push: expect-user-name
+
 
   user-privileges:
     - include: column-name-lists
@@ -2395,7 +2526,8 @@ contexts:
       pop: 1
     - match: (?=\b(?i:for\s+(?:update|share|no\s+key|key\s+share))\b)
       pop: 1
-    - match: (?=\b(?i:with\s+(?:(?:cascaded|local)\s+)?check\s+option|with\s+(?:no\s+)?data)\b)
+    # WITH is reserved and starts a clause, e.g. WITH CHECK OPTION
+    - match: (?=\b(?i:with)\b)
       pop: 1
     - include: table-timespecs
     - include: table-alias-expression
@@ -2500,8 +2632,17 @@ contexts:
   with-ordinality:
     # <collection derived table> ::= UNNEST ( <collection value expression> ... ) [ WITH ORDINALITY ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collection-derived-table
-    - match: \b(?i:with\s+ordinality)\b
+    - match: \b(?i:with)\b(?=\s+(?i:ordinality)\b)
       scope: keyword.other.dml.sql
+      push:
+        - with-clause-meta
+        - with-ordinality-clause-args
+
+  with-ordinality-clause-args:
+    - match: \b(?i:ordinality)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   table-timespecs:
     - match: \b(?i:for\s+system_time)\b
@@ -2589,8 +2730,27 @@ contexts:
       set: [maybe-group, maybe-type-modifier, inside-user-type]
 
   type-modifier-keywords:
+    # <with or without time zone> ::= WITH TIME ZONE | WITHOUT TIME ZONE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-time-zone
+    - match: \b(?i:with)\b(?=\s+(?i:time\s+zone)\b)
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - type-modifier-with-clause-args
+    - match: \b(?i:without)\b(?=\s+(?i:time\s+zone)\b)
+      scope: keyword.other.sql
+      push:
+        - without-clause-meta
+        - type-modifier-with-clause-args
     - match: \b{{type_modifiers}}\b
       scope: storage.modifier.sql
+
+
+  type-modifier-with-clause-args:
+    - match: \b(?i:time\s+zone)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   inside-user-type:
     # note: may contain foreign variable interpolation
@@ -3326,6 +3486,9 @@ contexts:
     - match: \b(?i:is\s+(?:not\s+)?distinct\s+from)\b
       scope: keyword.operator.logical.sql
       pop: 1
+    # the JSON predicate is matched by logical-operators of the enclosing context
+    - match: (?=\b(?i:is\s+(?:not\s+)?json)\b)
+      pop: 1
     - match: \b(?i:and|or|having|exists|between(?:\s+a?symmetric)?|in|not|is)\b
       scope: keyword.operator.logical.sql
       pop: 1
@@ -3372,14 +3535,27 @@ contexts:
     #   [ { WITH | WITHOUT } UNIQUE [ KEYS ] ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate
     - match: |-
-        \b(?xi: is \s+ (?: not \s+ )? json (?: \s+ (?: value | array | object | scalar ) )?
-          (?: \s+ with (?: out )? \s+ unique (?: \s+ keys )? )? )\b
+        \b(?xi: is \s+ (?: not \s+ )? json (?: \s+ (?: value | array | object | scalar ) )? )\b
       scope: keyword.operator.logical.sql
+      push: maybe-json-unique-keys
     # UNIQUE and MATCH predicates take a table subquery
     - match: \b(?i:unique|match(?:\s+unique)?(?:\s+(?:simple|partial|full))?)\b(?=\s*\(\s*(?i:select|with|values)\b)
       scope: keyword.operator.logical.sql
     - match: \b(?i:and|or|having|exists|between(?:\s+a?symmetric)?|in|not|is)\b
       scope: keyword.operator.logical.sql
+
+  maybe-json-unique-keys:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - json-with-clause-args
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      set:
+        - without-clause-meta
+        - json-with-clause-args
+    - include: else-pop
 
   comma-separators:
     - match: ','

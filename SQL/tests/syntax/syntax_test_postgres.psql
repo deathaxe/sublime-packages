@@ -1564,6 +1564,8 @@ CREATE EXTENSION IF NOT EXISTS extension_name WITH SCHEMA schema_name VERSION 1.
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                       ^ - meta.statement
 -- <- meta.statement.create.sql keyword.other.ddl.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                                       ^ - meta.clause.with
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.psql
 --               ^^ keyword.control.conditional.if.sql
@@ -2251,6 +2253,10 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
     RETURNS TABLE("sCliTS" character varying, "sCustID" character varying, "sCliAcctNum" character varying, "cCrdOrdAmt" numeric, "bLnRqst" smallint, "sDcsnCd" character varying, "sCrdTy" character varying, "cDecision" numeric, "sRsnCd1" character varying, "sPONum" character varying, "sApprNum" character varying, "dtShip" timestamp without time zone, "dtExp" timestamp without time zone, "sCliCmmt" character varying, "sCustNm" character varying, "sDesc" character varying, "sDcsnDesc" character varying, "sCrdDesc" character varying, "sRsnDesc" character varying, "sCliTrmCd" character varying, "lCARNum" integer, "sNotes" character varying, "sStsCd" character varying)
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^ meta.clause.without.sql
+--                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^ meta.clause.without.sql
+--                                                                                                                                                                                                                                                                                                                                                             ^ - meta.clause.without
+--                                                                                                                                                                                                                                                                                                                                                                                                  ^ - meta.clause.without
 --  ^^^^^^^ keyword.other.ddl.sql
 --          ^^^^^ support.type.sql
 --               ^ punctuation.section.group.begin.sql
@@ -2321,7 +2327,6 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --                                                                                                                                                                                                                                                                                                                          ^^^^^^ meta.column-name.sql
 --                                                                                                                                                                                                                                                                                                                                ^ meta.column-name.sql punctuation.definition.identifier.end.sql
 --                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^ storage.type.sql
---                                                                                                                                                                                                                                                                                                                                            ^^^^^^^ storage.modifier.sql
 --                                                                                                                                                                                                                                                                                                                                                    ^^^^ storage.modifier.sql
 --                                                                                                                                                                                                                                                                                                                                                         ^^^^ storage.modifier.sql
 --                                                                                                                                                                                                                                                                                                                                                             ^ punctuation.separator.sequence.sql
@@ -2329,7 +2334,6 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --                                                                                                                                                                                                                                                                                                                                                                ^^^^^ meta.column-name.sql
 --                                                                                                                                                                                                                                                                                                                                                                     ^ meta.column-name.sql punctuation.definition.identifier.end.sql
 --                                                                                                                                                                                                                                                                                                                                                                       ^^^^^^^^^ storage.type.sql
---                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^ storage.modifier.sql
 --                                                                                                                                                                                                                                                                                                                                                                                         ^^^^ storage.modifier.sql
 --                                                                                                                                                                                                                                                                                                                                                                                              ^^^^ storage.modifier.sql
 --                                                                                                                                                                                                                                                                                                                                                                                                  ^ punctuation.separator.sequence.sql
@@ -2392,6 +2396,8 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^^^^^^^^^ storage.type.sql
 --                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^^^^^^^ storage.type.sql
 --                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^ punctuation.section.group.end.sql
+--                                                                                                                                                                                                                                                                                                                                            ^^^^^^^ keyword.other.sql
+--                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^ keyword.other.sql
     LANGUAGE 'plpgsql'
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -2612,14 +2618,15 @@ BEGIN
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.create.sql
 -- <- meta.block.psql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
+--                         ^^^^^^^^^^^^^^^^^ meta.clause.without.sql
 --      ^ punctuation.separator.sequence.sql
 --       ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --        ^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --             ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
 --               ^^^^^^^^^ storage.type.sql
---                         ^^^^^^^ storage.modifier.sql
 --                                 ^^^^ storage.modifier.sql
 --                                      ^^^^ storage.modifier.sql
+--                         ^^^^^^^ keyword.other.sql
     )ON COMMIT DROP;
 --^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.create.sql
 -- <- meta.statement.create.sql meta.statement.create.sql
@@ -2965,32 +2972,38 @@ $BODY$;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                      ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                                         ^ meta.statement.declare.sql
+--                        ^^^^^^^^^ meta.clause.with.sql
+--                                  ^ - meta.clause.with
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.type.cursor.sql
---                        ^^^^^^^^^ storage.modifier.sql
 --                                  ^^^ keyword.other.sql
 --                                      ^^^^^^ keyword.other.dml.sql
 --                                             ^ constant.other.wildcard.asterisk.sql
 --                                               ^^^^ keyword.other.dml.sql
 --                                                    ^^^^^ meta.table-name.sql
 --                                                         ^ punctuation.terminator.statement.sql
+--                        ^^^^ keyword.other.sql
+--                             ^^^^ storage.modifier.sql
 
     DECLARE cursor CURSOR WITHOUT HOLD FOR SELECT * FROM table;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                         ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                                            ^ meta.statement.declare.sql
+--                        ^^^^^^^^^^^^ meta.clause.without.sql
+--                                     ^ - meta.clause.without
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.type.cursor.sql
---                        ^^^^^^^^^^^^ storage.modifier.sql
 --                                     ^^^ keyword.other.sql
 --                                         ^^^^^^ keyword.other.dml.sql
 --                                                ^ constant.other.wildcard.asterisk.sql
 --                                                  ^^^^ keyword.other.dml.sql
 --                                                       ^^^^^ meta.table-name.sql
 --                                                            ^ punctuation.terminator.statement.sql
+--                        ^^^^^^^ keyword.other.sql
+--                                ^^^^ storage.modifier.sql
 
     DECLARE cursor ASENSITIVE CURSOR;
 -- <- meta.statement.declare.sql
@@ -3619,8 +3632,10 @@ CREATE TABLE t2 (a int) INHERITS (t) WITH (fillfactor = 70) TABLESPACE fast;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                         ^ - meta.statement
+--                                   ^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                          ^ - meta.clause.with
 --                      ^^^^^^^^ keyword.other.ddl.psql
---                                   ^^^^ keyword.other.psql
+--                                   ^^^^ keyword.other.sql
 --                                                          ^^^^^^^^^^ keyword.other.ddl.psql
 --                                                                     ^^^^ meta.other-name.sql
 -- <- keyword.other.ddl.sql
@@ -3666,6 +3681,8 @@ CREATE ROLE bob WITH LOGIN NOSUPERUSER PASSWORD 'x' VALID UNTIL '2030-01-01';
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                          ^ - meta.statement
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                          ^ - meta.clause.with
 --              ^^^^ keyword.other.psql
 --                   ^^^^^ storage.modifier.psql
 --                         ^^^^^^^^^^^ storage.modifier.psql
@@ -3687,7 +3704,7 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1 NO CYCLE;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                    ^ - meta.statement
---                ^^^^^^^^^^ storage.modifier.psql
+--                      ^^^^ - meta.clause.with
 --                             ^^^^^^^^^^^^ storage.modifier.psql
 --                                            ^^^^^^^^ storage.modifier.psql
 -- <- keyword.other.ddl.sql
@@ -3697,6 +3714,8 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1 NO CYCLE;
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                    ^ punctuation.terminator.statement.sql
+--                ^^^^^ storage.modifier.psql
+--                      ^^^^ keyword.other.psql
 
 CREATE INDEX i ON t USING btree (a) INCLUDE (b) NULLS NOT DISTINCT;
 -- <- meta.statement.create.sql
@@ -3972,6 +3991,8 @@ COPY t FROM STDIN WITH (FORMAT csv);
 -- <- meta.statement.copy.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql
 --                                 ^ - meta.statement
+--                ^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                 ^ - meta.clause.with
 -- <- keyword.other.psql
 --   ^ meta.table-name.sql
 --          ^^^^^ support.constant.psql
@@ -3998,11 +4019,12 @@ GRANT SELECT, USAGE ON ALL TABLES IN SCHEMA app TO bob WITH GRANT OPTION;
 -- <- meta.statement.grant.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                                      ^ - meta.statement
+--                                                     ^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                                      ^ - meta.clause.with
 --            ^^^^^ constant.language.sql
 --                  ^^ keyword.other.sql
 --                     ^^^^^^^^^^^^^^^^^^^^ keyword.other.psql
 --                                          ^^^ meta.schema-name.psql
---                                                     ^^^^^^^^^^^^^^^^^ keyword.other.psql
 -- <- keyword.other.authorization.sql
 --^^^ keyword.other.authorization.sql
 --    ^^^^^^ constant.language.sql
@@ -4010,6 +4032,9 @@ GRANT SELECT, USAGE ON ALL TABLES IN SCHEMA app TO bob WITH GRANT OPTION;
 --                                              ^^ keyword.context.sql
 --                                                                      ^ punctuation.terminator.statement.sql
 --                                                 ^^^ meta.username.sql
+--                                                     ^^^^ keyword.other.psql
+--                                                          ^^^^^ storage.modifier.psql
+--                                                                ^^^^^^ storage.modifier.psql
 
 REVOKE CONNECT ON DATABASE db FROM bob CASCADE;
 -- <- meta.statement.revoke.sql
@@ -4450,6 +4475,8 @@ CREATE TABLE t2 AS SELECT * FROM t WITH NO DATA;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                             ^ - meta.statement
+--                                 ^^^^^^^^^^^^ meta.clause.with.sql
+--                                             ^ - meta.clause.with
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
@@ -4459,16 +4486,18 @@ CREATE TABLE t2 AS SELECT * FROM t WITH NO DATA;
 --                        ^ constant.other.wildcard.asterisk.sql
 --                          ^^^^ keyword.other.dml.sql
 --                               ^ meta.table-name.sql
---                                 ^^^^ storage.modifier.sql
 --                                      ^^ storage.modifier.sql
 --                                         ^^^^ storage.modifier.sql
 --                                             ^ punctuation.terminator.statement.sql
+--                                 ^^^^ keyword.other.sql
 
 CREATE MATERIALIZED VIEW mv AS SELECT 1 WITH DATA;
 --                             ^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                               ^ - meta.statement
+--                                      ^^^^^^^^^ meta.clause.with.sql
+--                                               ^ - meta.clause.with
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^^ keyword.other.ddl.sql
@@ -4477,9 +4506,9 @@ CREATE MATERIALIZED VIEW mv AS SELECT 1 WITH DATA;
 --                          ^^ keyword.context.block.sql
 --                             ^^^^^^ keyword.other.dml.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                      ^^^^ storage.modifier.sql
 --                                           ^^^^ storage.modifier.sql
 --                                               ^ punctuation.terminator.statement.sql
+--                                      ^^^^ keyword.other.sql
 
 CREATE OR REPLACE VIEW v AS SELECT a FROM t;
 --                          ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
@@ -4617,6 +4646,8 @@ CREATE EXTENSION IF NOT EXISTS hstore WITH SCHEMA public;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                      ^ - meta.statement
+--                                    ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                                      ^ - meta.clause.with
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.psql
@@ -4633,14 +4664,15 @@ CREATE SEQUENCE s START WITH 1;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                            ^ - meta.statement
+--                      ^^^^ - meta.clause.with
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.struct.other.sql
 --                ^^^^^ storage.modifier.psql
---                      ^^^^ storage.modifier.psql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                            ^ punctuation.terminator.statement.sql
+--                      ^^^^ keyword.other.psql
 
 CREATE TYPE mood AS ENUM ('a', 'b');
 -- <- meta.statement.create.sql
@@ -4667,6 +4699,8 @@ CREATE ROLE r WITH LOGIN PASSWORD 'x';
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                   ^ - meta.statement
+--            ^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
+--                                   ^ - meta.clause.with
 -- <- keyword.other.ddl.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -4804,3 +4838,36 @@ CREATE TEMPORARY TABLE t (a int) ON COMMIT PRESERVE ROWS;
 --                                         ^^^^^^^^ storage.modifier.psql
 --                                                  ^^^^ storage.modifier.psql
 --                                                      ^ punctuation.terminator.statement.sql
+
+CREATE TABLE t3 (a int) WITHOUT OIDS;
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                  ^ - meta.statement
+--                      ^^^^^^^^^^^^ meta.clause.without.sql
+--                                  ^ - meta.clause.without
+-- <- keyword.other.ddl.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^^ entity.name.struct.table.sql
+--              ^ punctuation.section.group.begin.sql
+--               ^ meta.column-name.sql variable.other.member.declaration.sql
+--                 ^^^ storage.type.sql
+--                    ^ punctuation.section.group.end.sql
+--                      ^^^^^^^ keyword.other.psql
+--                              ^^^^ storage.modifier.psql
+--                                  ^ punctuation.terminator.statement.sql
+
+ALTER TABLE t3 SET WITHOUT CLUSTER;
+-- <- meta.statement.alter.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                ^ - meta.statement
+--                 ^^^^^^^^^^^^^^^ meta.clause.without.sql
+--                                ^ - meta.clause.without
+-- <- keyword.other.ddl.sql
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^ meta.table-name.sql
+--             ^^^ keyword.other.ddl.psql
+--                 ^^^^^^^ keyword.other.ddl.psql
+--                         ^^^^^^^ storage.modifier.psql
+--                                ^ punctuation.terminator.statement.sql

@@ -148,7 +148,9 @@ contexts:
       push: function-call-arguments
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
-      push: raiserror-options
+      push:
+        - with-clause-meta
+        - raiserror-options
     - include: statement-end
     - include: sql
 
@@ -229,8 +231,18 @@ contexts:
 
   create-other-args:
     - meta_prepend: true
-    - match: \b(?i:without\s+\w+)\b
+    - match: \b(?i:without)\b
+      scope: keyword.other.tsql
+      push:
+        - without-clause-meta
+        - create-other-with-clause-args
+
+  create-other-with-clause-args:
+    # WITHOUT LOGIN
+    - match: \w+
       scope: storage.modifier.tsql
+      pop: 1
+    - include: else-pop
 
   create-sequence:
     # CREATE SEQUENCE [schema_name.] sequence_name [ AS data_type ] [ START WITH n ] [ INCREMENT BY n ] ...
@@ -247,7 +259,11 @@ contexts:
       scope: keyword.context.block.sql
       push:
         - expect-type
-    - match: \b(?i:START\s+WITH|INCREMENT\s+BY|(?:NO\s+)?(?:MINVALUE|MAXVALUE|CYCLE|CACHE))\b
+    - match: \b(?i:(start)\s+(with))\b
+      captures:
+        1: storage.modifier.sql
+        2: keyword.other.tsql
+    - match: \b(?i:increment\s+by|(?:no\s+)?(?:minvalue|maxvalue|cycle|cache))\b
       scope: storage.modifier.sql
     - include: create-common-args
 
@@ -272,8 +288,21 @@ contexts:
   alter-table-args:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - meta_prepend: true
-    - match: \b(?i:with\s+check\b)
+    # ALTER TABLE ... WITH { CHECK | NOCHECK } ADD CONSTRAINT ...
+    - match: \b(?i:with)\b
       scope: keyword.other.ddl.tsql
+      push:
+        - with-clause-meta
+        - alter-table-with-clause-args
+
+  alter-table-with-clause-args:
+    # WITH { CHECK | NOCHECK } | WITH ( rebuild_option [, ...] )
+    - match: \b(?i:(?:no)?check)\b
+      scope: constant.language.with.tsql
+      pop: 1
+    - match: (?=\()
+      set: maybe-with-group
+    - include: else-pop
 
   target-options:
     - meta_prepend: true
@@ -494,13 +523,16 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
-      set: raiserror-options
+      set:
+        - with-clause-meta
+        - raiserror-options
     - include: pop-on-top-level-reserved-word
     - include: expressions
 
   raiserror-options:
     - match: \b(?i:nowait|log|seterror)\b
-      scope: keyword.other.tsql
+      scope: constant.language.with.tsql
+    - include: comma-separators
     - include: else-pop
 
   waitfor-args:
@@ -538,6 +570,7 @@ contexts:
       push:
         - with-meta
         - prefixed-statement
+        - with-clause-meta
         - cte-as
         - maybe-column-name-list
         - expect-cte-table-name
@@ -546,6 +579,7 @@ contexts:
       push:
         - with-meta
         - prefixed-statement
+        - with-clause-meta
         - cte-as
         - expect-cte-table-name
 
@@ -741,16 +775,28 @@ contexts:
 
 ###[ WITH EXPRESSIONS ]########################################################
 
+  encrypted-with:
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      set:
+        - maybe-table-alias
+        - with-clause-meta
+        - maybe-with-group
+    - include: else-pop
+
   maybe-with-table-options:
     - include: with-table-options
     - include: else-pop
 
   with-table-options:
-    # WITH ( table_hint [ [ , ] ...n ] )
+    # WITH ( table_hint [ [ , ] ...n ] ) | WITH ( index_option [ , ...n ] ) [ ON filegroup ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table
     - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
-      push: maybe-with-group
+      push:
+        - maybe-filegroup
+        - with-clause-meta
+        - maybe-with-group
 
   maybe-with-group:
     - include: with-group
@@ -763,9 +809,7 @@ contexts:
 
   inside-with-group:
     - meta_scope: meta.group.sql
-    - match: \)
-      scope: punctuation.section.group.end.sql
-      set: maybe-filegroup
+    - include: group-end
     - match: \b(?i:optimize\s+for\s+unknown)\b
       scope: keyword.other.tsql
     - match: \b((?i:optimize\s+for))\s*(\()
@@ -775,22 +819,22 @@ contexts:
       push: inside-optimize-for-group
     - match: \b((?i:index|forceseek))\s*(\()
       captures:
-        1: keyword.other.tsql
+        1: constant.language.with.tsql
         2: meta.group.tsql punctuation.section.group.begin.tsql
       push: inside-index-names-group
     - match: \b((?i:index))\s*(=)
       captures:
-        1: keyword.other.tsql
+        1: constant.language.with.tsql
         2: keyword.operator.assignment.tsql
       push: expect-index-name
     - match: \b((?i:system_versioning))\s*(=)
       captures:
-        1: keyword.other.tsql
+        1: constant.language.with.tsql
         2: keyword.operator.assignment.tsql
       push: with-group-assignment
     - match: \b((?i:history_table))\s*(=)
       captures:
-        1: keyword.other.tsql
+        1: constant.language.with.tsql
         2: keyword.operator.assignment.tsql
       push: expect-table-name
     - include: with-simple-options
@@ -798,7 +842,9 @@ contexts:
   with-options:
     - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
-      set: with-simple-options
+      set:
+        - with-clause-meta
+        - with-simple-options
 
   with-simple-options:
     - match: (?=;|\b(?i:GO|END)\b)  # NOTE: we cant use the pop-on-top-level-reserved-word context here because it includes things like GRANT which are valid here
@@ -1016,7 +1062,9 @@ contexts:
   maybe-with-column-definition:
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
-      set: maybe-column-declaration-list
+      set:
+        - with-clause-meta
+        - maybe-column-declaration-list
     - include: else-pop
 
   table-timespec-args:
@@ -1097,11 +1145,10 @@ contexts:
 
   maybe-type-modifier:
     - meta_prepend: true
-    - match: \b(?i:encrypted\s+with)\b
+    # ENCRYPTED WITH ( COLUMN_ENCRYPTION_KEY = key_name, ENCRYPTION_TYPE = ..., ALGORITHM = ... )
+    - match: \b(?i:encrypted)\b(?=\s+(?i:with)\b)
       scope: storage.modifier.tsql
-      push:
-        - maybe-table-alias
-        - maybe-with-group
+      push: encrypted-with
     - match: \b(?i:readonly)\b
       scope: storage.modifier.tsql
 
