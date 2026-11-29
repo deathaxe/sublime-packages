@@ -36,15 +36,7 @@ contexts:
     - meta_prepend: true
     - include: create-aggregate
     - include: create-type
-    # <create user statement> ::= CREATE USER [ IF NOT EXISTS ] <role name>
-    #   [ WITH [ HASHED ] PASSWORD <string> ] [ <user option> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-user-statement
-    - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - user-options
-        - expect-other-creation-name
-        - create-other-condition
+    - include: create-user
 
   create-aggregate:
     # <create aggregate statement> ::= CREATE [ OR REPLACE ] AGGREGATE [ IF NOT EXISTS ]
@@ -141,7 +133,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#creating-a-udt
     - match: \b(?i:type)\b
       scope: keyword.other.ddl.cql
-      push:
+      set:
         - create-type-args
         - maybe-column-declaration-list
         - expect-type-creation-name
@@ -154,6 +146,17 @@ contexts:
   create-type-condition:
     - meta_include_prototype: false
     - include: maybe-condition
+
+  create-user:
+    # <create user statement> ::= CREATE USER [ IF NOT EXISTS ] <role name>
+    #   [ WITH [ HASHED ] PASSWORD <string> ] [ <user option> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-user-statement
+    - match: \b(?i:user)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - user-options
+        - expect-other-creation-name
+        - create-other-condition
 
   user-options:
     # see <create user statement>, <alter user statement>
@@ -178,16 +181,19 @@ contexts:
 ###[ DDL DROP STATEMENTS ]#####################################################
 
   drop-target:
-    # <drop function statement> ::= DROP FUNCTION [ IF EXISTS ] <function name>
-    #   [ ( <arguments signature> ) ]
-    # <drop aggregate statement> ::= DROP AGGREGATE [ IF EXISTS ] <function name>
-    #   [ ( <arguments signature> ) ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#drop-function-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#drop-aggregate-statement
     # <drop trigger statement> ::= DROP TRIGGER [ IF EXISTS ] <trigger name> ON <table name>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/triggers.html#drop-trigger-statement
     # (the base chain has no step for the signature)
     - meta_prepend: true
+    - include: drop-function
+
+  drop-function:
+    # <drop aggregate statement> ::= DROP AGGREGATE [ IF EXISTS ] <function name>
+    #   [ ( <arguments signature> ) ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#drop-aggregate-statement
+    # <drop function statement> ::= DROP FUNCTION [ IF EXISTS ] <function name>
+    #   [ ( <arguments signature> ) ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#drop-function-statement
     - match: \b{{ddl_target_function}}\b
       scope: keyword.other.ddl.sql
       set:
@@ -199,10 +205,13 @@ contexts:
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   alter-target:
+    - meta_prepend: true
+    - include: alter-user
+
+  alter-user:
     # <alter user statement> ::= ALTER USER [ IF EXISTS ] <role name>
     #   [ WITH [ HASHED ] PASSWORD <string> ] [ <user option> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-user-statement
-    - meta_prepend: true
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
       set:
