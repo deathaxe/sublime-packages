@@ -12,13 +12,49 @@ contexts:
 
   backup-statement:
     - meta_scope: meta.statement.backup.sql
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - backup-with-clause-args
     - include: statement-end
     - include: sql
 
+  backup-with-clause-args:
+    # see <backup statement>: WITH { DIFFERENTIAL | <general with options> [ , ... ] }
+    - include: statement-end
+    - include: with-simple-options
+
+  backup-target:
+    # see <backup statement>: BACKUP { DATABASE | LOG } { <database name> | <database name var> }
+    - match: \b(?i:database|log)\b
+      scope: keyword.other.tsql
+      set: expect-database-name
+    - include: else-pop
+
+  bulk-insert-keyword:
+    - match: \b(?i:insert)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: else-pop
+
   bulk-insert-statement:
     - meta_scope: meta.statement.bulk-insert.sql
+    - match: \b(?i:from)\b
+      scope: keyword.other.dml.tsql
+      push: maybe-string
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - bulk-insert-with-clause-args
     - include: statement-end
     - include: sql
+
+  bulk-insert-with-clause-args:
+    # see <bulk insert statement>: WITH ( <bulk insert option> [ [ , ] ... ] )
+    - include: with-group
+    - include: else-pop
 
   create-target:
     # <create index statement> ::= CREATE [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ] INDEX <index name>
@@ -39,18 +75,79 @@ contexts:
     #   [ WITH <limited options list> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
     - meta_prepend: true
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - create-other-with-clause-args
     - match: \b(?i:without)\b
       scope: keyword.other.tsql
       push:
         - without-clause-meta
         - create-other-with-clause-args
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: create-other-for-clause-args
 
-  create-other-with-clause-args:
-    # see <create user statement>: WITHOUT LOGIN
-    - match: \w+
+  create-query-expression:
+    # see <create table statement>: AS FILETABLE
+    - meta_prepend: true
+    - match: \b(?i:filetable)\b
       scope: storage.modifier.tsql
+      set: create-table-args
+
+  create-table-args:
+    # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
+    #   ( { <column definition> | <computed column definition> | <table constraint>
+    #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
+    #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
+    #   [ WITH ( <table option> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:filetable)\b
+      scope: storage.modifier.tsql
+
+  create-table-with-clause-args:
+    # see <create table statement>: WITH ( <table option> [ , ... ] )
+    - meta_prepend: true
+    - include: with-group
+
+  create-other-for-clause-args:
+    # see <create user statement>: { FOR | FROM } { LOGIN | CERTIFICATE | ASYMMETRIC KEY }
+    #   | FROM EXTERNAL PROVIDER
+    - meta_prepend: true
+    - match: \b(?i:login)\b
+      scope: storage.type.tsql
+      set: expect-user-name
+    - match: \b(?i:certificate)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - match: \b(?i:asymmetric)\b
+      scope: storage.modifier.tsql
+      set: asymmetric-key-args
+    - match: \b(?i:external)\b
+      scope: storage.modifier.tsql
+      set: external-provider-args
+
+  asymmetric-key-args:
+    - match: \b(?i:key)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - include: else-pop
+
+  external-provider-args:
+    - match: \b(?i:provider)\b
+      scope: storage.type.tsql
       pop: 1
     - include: else-pop
+
+  create-other-with-clause-args:
+    # see <create user statement>: WITHOUT LOGIN, WITH <limited options list> [ , ... ]
+    - match: \b(?i:login)\b
+      scope: storage.modifier.tsql
+      pop: 1
+    - include: statement-end
+    - include: with-simple-options
 
   create-sequence:
     # <create sequence statement> ::= CREATE SEQUENCE [ <schema name> . ] <sequence name>
@@ -65,39 +162,60 @@ contexts:
         - expect-other-creation-name
         - create-other-condition
 
+  sequence-options:
+    # see <create sequence statement>: [ CACHE [ <constant> ] | NO CACHE ]
+    - meta_prepend: true
+    - match: \b(?i:cache)\b
+      scope: storage.modifier.tsql
+
   create-sequence-args:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push:
         - expect-type
-    - match: \b(?i:(start)\s+(with))\b
-      captures:
-        1: storage.modifier.sql
-        2: keyword.other.tsql
-    - match: \b(?i:increment\s+by|(?:no\s+)?(?:minvalue|maxvalue|cycle|cache))\b
-      scope: storage.modifier.sql
+    - include: sequence-options
     - include: create-common-args
-
-  create-table-args:
-    # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
-    #   ( { <column definition> | <computed column definition> | <table constraint>
-    #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
-    #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
-    #   [ WITH ( <table option> [ , ... ] ) ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - meta_prepend: true
-    - match: (?=\b(?i:as)\b)
-      pop: 1
-
-  cursor-statement:
-    - meta_scope: meta.statement.cursor.sql
-    - include: statement-end
-    - include: sql
 
   execute-statement:
     - meta_scope: meta.statement.execute.sql
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - execute-with-clause-args
+    # see <execute statement>: AS { LOGIN | USER } = '<name>'
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: execute-as-args
+    # see <execute statement>: AT <linked server name>
+    - match: \b(?i:at)\b
+      scope: keyword.other.tsql
+      push: expect-other-name
     - include: statement-end
+    # see <execute statement>: <parameter> = <value>
+    - include: assignment-operators
     - include: sql
+
+  execute-as-args:
+    - match: \b(?i:login|user)\b
+      scope: storage.type.tsql
+      pop: 1
+    - include: else-pop
+
+  execute-with-clause-args:
+    # <execute option> ::= RECOMPILE | { RESULT SETS { UNDEFINED | NONE | ( <result sets definition> ) } }
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
+    - include: statement-end
+    - include: with-simple-options
+
+  insert-execute-statement:
+    - include: execute-statements
+    - include: immediately-pop
+
+  insert-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.insert.sql
+    - include: immediately-pop
 
   pop-before-go:
     - match: (?=^\s*(?i:go)\b)
@@ -124,11 +242,6 @@ contexts:
     - include: statement-end
     - include: sql
 
-  transaction-statement:
-    - meta_scope: meta.statement.transaction.sql
-    - include: statement-end
-    - include: sql
-
   tsql-merge-statement:
     # a MERGE statement must be terminated by a semicolon
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
@@ -142,11 +255,39 @@ contexts:
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
       push: maybe-merge-set-clause-list
+    # <merge when clause> ::= WHEN [ NOT ] MATCHED [ BY { TARGET | SOURCE } ]
+    #   [ AND <clause search condition> ] THEN { <merge matched> | <merge not matched> }
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.case.sql
+      push: merge-when-args
     - include: merge-insert-delete-operations
     - include: sql
 
   maybe-merge-set-clause-list:
     - include: set-clauses
+    - include: else-pop
+
+  merge-when-args:
+    - include: not-operators
+    - match: \b(?i:matched)\b
+      scope: keyword.control.conditional.case.sql
+      set: merge-condition
+    - include: else-pop
+
+  merge-condition:
+    - match: \b(?i:by)\b
+      scope: keyword.other.tsql
+      push: merge-by-args
+    - match: \b(?i:then)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: pop-on-top-level-reserved-word
+    - include: expressions-or-column-names
+
+  merge-by-args:
+    - match: \b(?i:source|target)\b
+      scope: keyword.other.tsql
+      pop: 1
     - include: else-pop
 
   use-meta:
@@ -165,19 +306,26 @@ contexts:
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
-  alter-common:
+  alter-other-args:
     # <alter role statement> ::= ALTER ROLE <role name>
     #   { ADD MEMBER <database principal> | DROP MEMBER <database principal>
     #   | WITH NAME = <new name> }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
     - meta_prepend: true
+    - match: \b(?i:add|drop)\b
+      scope: keyword.other.ddl.sql
+      push: alter-other-member-args
+
+  alter-common:
+    # see <alter role statement>: WITH NAME = <new name>
+    - meta_prepend: true
     - include: with-options
-    - match: \b(?i:(add)\s+(member))\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.ddl.sql
-      push:
-        - expect-user-name
+
+  alter-other-member-args:
+    - match: \b(?i:member)\b
+      scope: keyword.other.ddl.sql
+      set: expect-user-name
+    - include: else-pop
 
   alter-table-args:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
@@ -199,8 +347,7 @@ contexts:
     - match: \b(?i:(?:no)?check)\b
       scope: constant.language.with.tsql
       pop: 1
-    - match: (?=\()
-      set: maybe-with-group
+    - include: with-group
     - include: else-pop
 
   target-options:
@@ -214,9 +361,12 @@ contexts:
     # <bulk insert statement> ::= BULK INSERT <table or view name> FROM '<data file>'
     #   [ WITH ( <bulk insert option> [ [ , ] ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
-    - match: \b(?i:bulk\s+insert)\b
+    - match: \b(?i:bulk)\b
       scope: keyword.other.tsql
-      push: bulk-insert-statement
+      push:
+        - bulk-insert-statement
+        - expect-table-name
+        - bulk-insert-keyword
     # <insert statement> ::= [ WITH <common table expression> [ , ... ] ]
     #   INSERT [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
     #   { <object> | <rowset function limited> }
@@ -229,41 +379,24 @@ contexts:
       push:
         - insert-statement
         - expect-table-name
+        - maybe-top-into
     # <into clause> ::= INTO <new table> [ ON <filegroup> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-into-clause-transact-sql
     - match: \b(?i:into)\b(?!\s*@)
       scope: keyword.other.dml.tsql
-      push: expect-table-name
+      push:
+        - maybe-filegroup
+        - expect-table-name
     # INTO <table variable> (see <insert statement>, <output clause>)
     - match: \b(?i:into)\b
       scope: keyword.other.tsql
     - match: \b(?i:off)\b
       scope: keyword.other.tsql
-    # <for clause> ::= FOR { BROWSE | <xml> | <json> }
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-for-clause-transact-sql
-    - match: \b(?i:for\s+xml)\b
-      scope: keyword.other.tsql
-      push: for-xml
     # <option clause> ::= OPTION ( <query hint> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/option-clause-transact-sql
     - match: \b(?i:option)\b
       scope: keyword.other.dml.tsql
       push: maybe-with-group
-    # <open statement> ::= OPEN { [ GLOBAL ] <cursor name> | <cursor variable name> }
-    # <fetch statement> ::= FETCH [ [ NEXT | PRIOR | FIRST | LAST | ABSOLUTE { <n> | <nvar> }
-    #   | RELATIVE { <n> | <nvar> } ] FROM ] { [ GLOBAL ] <cursor name> | <cursor variable name> }
-    #   [ INTO <variable name> [ , ... ] ]
-    # <close statement> ::= CLOSE { [ GLOBAL ] <cursor name> | <cursor variable name> }
-    # <deallocate statement> ::= DEALLOCATE { [ GLOBAL ] <cursor name> | <cursor variable name> }
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/open-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/fetch-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/close-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/deallocate-transact-sql
-    - match: \b{{cursor_operations}}\b
-      scope: keyword.other.sql
-      push:
-        - cursor-statement
-        - expect-cursor-name
     # <merge statement> ::= [ WITH <common table expression> [ , ... ] ]
     #   MERGE [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ] <target table> [ WITH ( <merge hint> ) ]
     #   [ [ AS ] <table alias> ] USING <table source> [ [ AS ] <table alias> ]
@@ -275,12 +408,13 @@ contexts:
     #   THEN <merge matched> ] [ ... ]
     #   [ <output clause> ] [ OPTION ( <query hint> [ , ... ] ) ] ;
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
-    - match: \b(?i:merge(?:\s+into)?)\b
+    - match: \b(?i:merge)\b
       scope: keyword.other.tsql
       push:
         - tsql-merge-statement
         - maybe-table-alias
         - expect-table-name
+        - maybe-top-into
     # see <merge statement>: USING <table source> [ [ AS ] <table alias> ]
     - match: \b(?i:using)\b  # note: maybe valid only in merge statements
       scope: keyword.context.resource.tsql
@@ -304,13 +438,28 @@ contexts:
   top:
     # <top clause> ::= TOP ( <expression> ) [ PERCENT ] [ WITH TIES ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql
-    - match: (?i)\b(top)\b(?:\s*(?:(\()\s*)?(\d+)(?:\s*(\)))?(?:\s+(percent\b))?)?
-      captures:
-        1: keyword.other.dml.tsql
-        2: meta.group.tsql punctuation.section.parens.begin.tsql
-        3: meta.group.tsql meta.number.integer.decimal.tsql constant.numeric.value.tsql
-        4: meta.group.tsql punctuation.section.parens.end.tsql
-        5: keyword.other.dml.tsql
+    - match: \b(?i:top)\b
+      scope: keyword.other.dml.tsql
+      push: top-args
+
+  top-args:
+    - include: groups
+    - include: numbers
+    - include: variables
+    - match: \b(?i:percent)\b
+      scope: keyword.other.dml.tsql
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.tsql
+      set:
+        - with-clause-meta
+        - top-with-clause-args
+    - include: else-pop
+
+  top-with-clause-args:
+    - match: \b(?i:ties)\b
+      scope: storage.modifier.tsql
+      pop: 1
+    - include: else-pop
 
   dml-update:
     # <update statement> ::= [ WITH <common table expression> [ , ... ] ]
@@ -321,31 +470,54 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
     - meta_prepend: true
     - include: top
+    # <update statistics statement> ::= UPDATE STATISTICS <table or indexed view name>
+    #   [ <index or statistics name> ] [ WITH <update statistics option> [ , ... ] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.tsql
+      set:
+        - update-statistics-with-clause
+        - maybe-statistics-name
+        - expect-table-name
 
-  for-xml:
-    # <xml> ::= XML { RAW [ ( '<element name>' ) ] | AUTO | EXPLICIT
-    #   | PATH [ ( '<element name>' ) ] } [ <common directives for xml> ]
-    #   [ , { XMLDATA | XMLSCHEMA [ ( '<target namespace uri>' ) ] } ]
-    #   [ , ELEMENTS [ XSINIL | ABSENT ] ]
-    # <common directives for xml> ::= [ , BINARY BASE64 ] [ , TYPE ]
-    #   [ , ROOT [ ( '<root name>' ) ] ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-for-clause-transact-sql
-    - match: \b{{for_xml_modes}}\b
-      scope: keyword.other.tsql
-    - match: \b(?:XSINIL|XMLSCHEMA)\b # case-sensitive?! TODO: need to check
-      scope: keyword.other.tsql
-    - match: (?=\))
-      pop: 1
-    - include: expressions
+  maybe-statistics-name:
+    - include: statement-end
+    - include: pop-on-top-level-reserved-word
+    - match: (?=[\w\[])
+      set: expect-index-name
     - include: else-pop
+
+  update-statistics-with-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      set:
+        - with-clause-meta
+        - update-statistics-with-clause-args
+    - include: else-pop
+
+  update-statistics-with-clause-args:
+    - include: statement-end
+    - include: with-simple-options
 
   join-expressions:
     # <joined table> ::= ... | <left table source> { CROSS | OUTER } APPLY <right table source>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - meta_append: true
-    - match: \b(?i:(?:(?:cross|outer)\s+)?apply)\b
+    # (CROSS and OUTER of joins are matched by the base rules)
+    - match: \b(?i:cross|outer)\b
+      scope: keyword.other.dml.sql
+    - match: \b(?i:apply)\b
       scope: keyword.other.dml.sql
       push: table-name-or-subquery
+
+  insert-statement:
+    # see <insert statement>: INSERT ... <execute statement>
+    # (the INSERT statement ends with the nested EXECUTE statement)
+    - meta_prepend: true
+    - match: (?=\b(?i:exec(?:ute)?)\b)
+      set:
+        - insert-meta
+        - insert-execute-statement
 
   set-clause-target-variables:
     # <set clause> ::= ... | <local variable> = <expression>
@@ -353,10 +525,35 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
     - meta_prepend: true
     - match: (?=@)
-      set: variables
+      set:
+        - set-clause-variable-column-target
+        - single-identifier
+
+  set-clause-variable-column-target:
+    # see <set clause>: <local variable> = <column name> = <expression>
+    # (the lookahead tells the column name from the start of the expression)
+    - match: =(?=\s*{{identifier_for_lookahead}}\s*=(?!=))
+      scope: keyword.operator.assignment.sql
+      set: expect-column-name
+    - include: else-pop
+
+  maybe-top-into:
+    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
+    - include: top
+    - match: \b(?i:into)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
 
   # T-SQL implements MERGE itself (table hints, OUTPUT clause, ...)
   merge-statements: []
+
+  for-xml-json-args:
+    - match: \b{{for_xml_json_directives}}\b
+      scope: storage.modifier.tsql
+    - include: groups
+    - include: comma-separators
+    - include: else-pop
 
 ###[ DML COMMON TABLE EXPRESSIONS ]############################################
 
@@ -365,47 +562,57 @@ contexts:
     # <common table expression> ::= <expression name> [ ( <column name> [ , ... ] ) ]
     #   AS ( <cte query definition> )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql
+    # (the lookahead tells CTEs from WITH options; this rule adds bracketed names and
+    # names followed by a line break to the base rule)
     - meta_prepend: true
-    - match: \b(?i:with)\b(?=\s*(?:\[\w+\]|\w+)\s*\()
+    - match: \b(?i:with)\b(?=\s*(?:{{simple_identifier}}|\[[^\]]+\])\s*(?:\(|(?i:as)\b|$))
       scope: keyword.other.dml.sql
       push:
         - with-meta
         - prefixed-statement
         - with-clause-meta
         - cte-as
-        - maybe-column-name-list
-        - expect-cte-table-name
-    - match: \b(?i:with)\b #(?=\s*(?:\[\w+\]|\w+)\s*\bas\b)
-      scope: keyword.other.dml.sql
-      push:
-        - with-meta
-        - prefixed-statement
-        - with-clause-meta
-        - cte-as
-        - expect-cte-table-name
-
-  cte-as:
-    - meta_prepend: true
-    - match: ','
-      scope: punctuation.separator.sequence.cte.tsql
-      push:
         - maybe-column-name-list
         - expect-cte-table-name
 
   prefixed-statement:
     # see <merge statement>, <insert statement>
     - meta_prepend: true
-    - match: \b(?i:merge(?:\s+into)?)\b
+    - match: \b(?i:merge)\b
       scope: keyword.other.tsql
       set:
         - tsql-merge-statement
         - maybe-table-alias
         - expect-table-name
+        - maybe-top-into
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       set:
         - insert-statement
         - expect-table-name
+        - maybe-top-into
+
+###[ DML ROW LIMITING CLAUSES ]################################################
+
+  locking-clause-args:
+    # <for clause> ::= FOR { BROWSE | <xml> | <json> }
+    # <xml> ::= XML { RAW [ ( '<element name>' ) ] | AUTO | EXPLICIT
+    #   | PATH [ ( '<element name>' ) ] } [ <common directives for xml> ]
+    #   [ , { XMLDATA | XMLSCHEMA [ ( '<target namespace uri>' ) ] } ]
+    #   [ , ELEMENTS [ XSINIL | ABSENT ] ]
+    # <common directives for xml> ::= [ , BINARY BASE64 ] [ , TYPE ]
+    #   [ , ROOT [ ( '<root name>' ) ] ]
+    # <json> ::= JSON { AUTO | PATH } [ , ROOT [ ( '<root name>' ) ] ]
+    #   [ , INCLUDE_NULL_VALUES ] [ , WITHOUT_ARRAY_WRAPPER ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-for-clause-transact-sql
+    # (the base context covers the cursor <updatability clause>)
+    - meta_prepend: true
+    - match: \b(?i:browse)\b
+      scope: keyword.other.dml.tsql
+      pop: 1
+    - match: \b(?i:xml|json)\b
+      scope: keyword.other.dml.tsql
+      set: for-xml-json-args
 
 ###[ DML SET STATEMENTS ]######################################################
 
@@ -423,9 +630,6 @@ contexts:
     - match: \b(?i:identity_insert)\b
       scope: constant.language.switch.tsql
       push: expect-table-name
-    - match: \b(?i:transaction\s+isolation\s+level)\b
-      scope: constant.language.switch.tsql
-      set: transaction-isolation-level
     - match: \b(?i:deadlock_priority)\b
       scope: constant.language.switch.tsql
       set: deadlock-priority
@@ -447,14 +651,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  transaction-isolation-level:
-    # <set transaction isolation level statement> ::= SET TRANSACTION ISOLATION LEVEL
-    #   { READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SNAPSHOT | SERIALIZABLE }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
-    - match: \b{{isolation_levels}}\b
-      scope: constant.language.tsql
-      pop: 1
-    - include: else-pop
 
   tsql-comma-separators:
     - match: ','
@@ -477,10 +673,6 @@ contexts:
 
   inside-declaration:
     - meta_prepend: true
-    # see <declare cursor statement>
-    - match: '{{simple_identifier}}(?=\s+(?i:cursor)\b)'
-      scope: meta.cursor-name.sql
-      set: declare-cursor-type
     # <local variable declaration> ::= <local variable> [ AS ] <data type> [ = <value> ]
     - match: (@){{simple_identifier}}
       scope: variable.other.readwrite.declaration.tsql
@@ -490,17 +682,18 @@ contexts:
         - maybe-next-declaration
         - maybe-declare-variable-value
         - expect-type
-
-  declare-cursor-type:
+        - maybe-assignment-as
     # <declare cursor statement> ::= DECLARE <cursor name> [ INSENSITIVE ] [ SCROLL ] CURSOR
     #   FOR <select statement> [ FOR { READ_ONLY | UPDATE [ OF <column name> [ , ... ] ] } ]
     #   | DECLARE <cursor name> CURSOR [ <cursor option> ... ] FOR <select statement>
     #   [ FOR UPDATE [ OF <column name> [ , ... ] ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
-    - match: \b(?i:cursor)\b
-      scope: support.type.tsql
-      set: inside-cursor-declaration
-    - include: else-pop
+    # (names without @ are cursor names)
+    - match: (?=\w|\[)
+      set:
+        - variable-declaration-type
+        - cursor-name
+        - single-identifier
 
   maybe-declare-variable-value:
     - match: =
@@ -519,28 +712,20 @@ contexts:
       set: inside-declaration
     - include: else-pop
 
+  cursor-declaration-value:
+    # <cursor option> ::= LOCAL | GLOBAL | FORWARD_ONLY | SCROLL | STATIC | KEYSET | DYNAMIC
+    #   | FAST_FORWARD | READ_ONLY | SCROLL_LOCKS | OPTIMISTIC | TYPE_WARNING
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
+    - meta_prepend: true
+    - match: \b{{cursor_options}}\b
+      scope: storage.modifier.tsql
+
 ###[ OTHER STATEMENTS ]########################################################
 
   other-statements:
     - meta_prepend: true
     # context keywords
     - include: cte-with
-    # <begin transaction statement> ::= BEGIN { TRAN | TRANSACTION }
-    #   [ { <transaction name> | <tran name variable> } [ WITH MARK [ '<description>' ] ] ]
-    # <commit transaction statement> ::= COMMIT [ { TRAN | TRANSACTION }
-    #   [ <transaction name> | <tran name variable> ] ]
-    #   [ WITH ( DELAYED_DURABILITY = { OFF | ON } ) ]
-    # <rollback transaction statement> ::= ROLLBACK { TRAN | TRANSACTION }
-    #   [ <transaction name> | <tran name variable> | <savepoint name> | <savepoint variable> ]
-    # <save transaction statement> ::= SAVE { TRAN | TRANSACTION }
-    #   { <savepoint name> | <savepoint variable> }
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-transaction-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/commit-transaction-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/rollback-transaction-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/save-transaction-transact-sql
-    - match: \b(?i:(?:begin|commit|rollback|save)\s+tran(?:saction)?)\b
-      scope: keyword.context.tsql
-      push: transaction-statement
     # <use statement> ::= USE <database name>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/use-transact-sql
     - match: \b(?i:use)\b
@@ -559,9 +744,12 @@ contexts:
     # <try catch statement> ::= BEGIN TRY { <sql statement> | <statement block> } END TRY
     #   BEGIN CATCH [ { <sql statement> | <statement block> } ] END CATCH
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
-    - match: \b(?i:begin\s+(?:try|catch))\b
+    # (the lookahead tells BEGIN TRY from BEGIN ... END blocks)
+    - match: \b(?i:begin)\b(?=\s+(?i:try|catch)\b)
       scope: keyword.control.exception.tsql
-      push: inside-try-catch-block
+      push:
+        - inside-try-catch-block
+        - try-catch-keyword
     - include: try-catch-block-end
     # <while statement> ::= WHILE <boolean expression>
     #   { <sql statement> | <statement block> | BREAK | CONTINUE }
@@ -583,10 +771,7 @@ contexts:
       scope: keyword.control.flow.continue.tsql
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.tsql
-    # see <execute statement>
-    - match: \b(?i:exec(?:ute)?)\b
-      scope: keyword.control.flow.execute.tsql
-      push: [execute-statement, expect-function-name, execute-args]
+    - include: execute-statements
     # <go command> ::= GO [ <count> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go
     - match: \b(?i:go)\b
@@ -623,9 +808,11 @@ contexts:
     #   [ <file or filegroup> [ , ... ] ] TO <backup device> [ , ... ] [ <mirror to clause> ]
     #   [ WITH { DIFFERENTIAL | <general with options> [ , ... ] } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
-    - match: \b(?i:backup(?:\s+database)?)\b
+    - match: \b(?i:backup)\b
       scope: keyword.other.tsql
-      push: backup-statement
+      push:
+        - backup-statement
+        - backup-target
     # see <backup statement>: TO <backup device> [ , ... ]
     - match: \b(?i:to)\b
       scope: keyword.other.tsql
@@ -643,8 +830,10 @@ contexts:
     - match: \b(?i:pivot|unpivot)\b
       scope: keyword.other.tsql
       push: [maybe-table-alias, maybe-group]
+    # see <for clause>, <cursor update clause> (the base rule needs the next word on the line)
     - match: \b(?i:for)\b
       scope: keyword.other.tsql
+      push: locking-clause-args
     # <scope resolution> ::= <type name> :: <static member>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/scope-resolution-operator-transact-sql
     - match: \b\w+(?=::)
@@ -656,6 +845,37 @@ contexts:
         1: entity.name.label.tsql
         2: punctuation.definition.label.tsql
 
+  cursor-statements:
+    # <open statement> ::= OPEN { [ GLOBAL ] <cursor name> | <cursor variable name> }
+    # <fetch statement> ::= FETCH [ [ NEXT | PRIOR | FIRST | LAST | ABSOLUTE { <n> | <nvar> }
+    #   | RELATIVE { <n> | <nvar> } ] FROM ] { [ GLOBAL ] <cursor name> | <cursor variable name> }
+    #   [ INTO <variable name> [ , ... ] ]
+    # <close statement> ::= CLOSE { [ GLOBAL ] <cursor name> | <cursor variable name> }
+    # <deallocate statement> ::= DEALLOCATE { [ GLOBAL ] <cursor name> | <cursor variable name> }
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/open-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/fetch-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/close-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/deallocate-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:deallocate)\b
+      scope: keyword.other.sql
+      push:
+        - cursor-meta
+        - expect-cursor-name
+
+  fetch-orientation:
+    # see <fetch statement>: ABSOLUTE { <n> | <nvar> } | RELATIVE { <n> | <nvar> }
+    - meta_prepend: true
+    - include: variables
+
+  execute-statements:
+    # see <execute statement>
+    - match: \b(?i:exec(?:ute)?)\b
+      scope: keyword.control.flow.execute.tsql
+      push:
+        - execute-statement
+        - execute-args
+
   execute-args:
     # <execute statement> ::= [ { EXEC | EXECUTE } ] [ <return status> = ]
     #   { <module name> [ ; <number> ] | <module name var> }
@@ -665,22 +885,38 @@ contexts:
     #   [ AS { LOGIN | USER } = '<name>' ] [ AT <linked server name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - include: pop-on-top-level-reserved-word
+    - include: group
+    - include: variables
     - include: assignment-operators
-    - include: expressions
-    - include: else-pop
+    - match: (?=\S)
+      set: expect-function-name
 
   inside-try-catch-block:
     - meta_scope: meta.block.sql
-    - match: \b(?i:end\s+(?:try|catch))\b
+    - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
       scope: keyword.control.exception.tsql
-      pop: 1
+      push: try-catch-block-end-keyword
     - include: pop-before-go
     - include: sql
 
+  try-catch-block-end-keyword:
+    # pops the block as well
+    - match: \b(?i:try|catch)\b
+      scope: keyword.control.exception.tsql
+      pop: 2
+    - include: else-pop
+
   try-catch-block-end:
     # END TRY | END CATCH without matching BEGIN
-    - match: \b(?i:end\s+(?:try|catch))\b
+    - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
       scope: keyword.control.exception.tsql
+      push: try-catch-keyword
+
+  try-catch-keyword:
+    - match: \b(?i:try|catch)\b
+      scope: keyword.control.exception.tsql
+      pop: 1
+    - include: else-pop
 
   waitfor-args:
     # <waitfor statement> ::= WAITFOR { DELAY '<time to pass>' | TIME '<time to execute>'
@@ -709,6 +945,107 @@ contexts:
     - include: comma-separators
     - include: else-pop
 
+###[ TRANSACTION STATEMENTS ]##################################################
+
+  transaction-modes:
+    # <set transaction isolation level statement> ::= SET TRANSACTION ISOLATION LEVEL
+    #   { READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SNAPSHOT | SERIALIZABLE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:snapshot)\b
+      scope: constant.language.transaction.tsql
+
+  transaction-statements:
+    # <begin transaction statement> ::= BEGIN { TRAN | TRANSACTION }
+    #   [ { <transaction name> | <tran name variable> } [ WITH MARK [ '<description>' ] ] ]
+    # <begin distributed transaction statement> ::= BEGIN DISTRIBUTED { TRAN | TRANSACTION }
+    #   [ <transaction name> | <tran name variable> ]
+    # <save transaction statement> ::= SAVE { TRAN | TRANSACTION }
+    #   { <savepoint name> | <savepoint variable> }
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-transaction-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-distributed-transaction-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/save-transaction-transact-sql
+    - meta_prepend: true
+    # (the lookahead tells BEGIN TRAN from BEGIN ... END blocks)
+    - match: \b(?i:begin)\b(?=\s+(?i:distributed|tran(?:saction)?)\b)
+      scope: keyword.other.luw.sql
+      push:
+        - transaction-meta
+        - transaction-with-clause
+        - maybe-transaction-name
+        - transaction-keyword
+    - match: \b(?i:save)\b
+      scope: keyword.other.luw.sql
+      push:
+        - transaction-meta
+        - expect-savepoint-name
+        - transaction-keyword
+
+  maybe-transaction-name:
+    - include: statement-end
+    - include: pop-on-top-level-reserved-word
+    # a label definition on the next line
+    - match: (?={{simple_identifier}}:(?!:))
+      pop: 1
+    - match: (?=[\w@\[])
+      set:
+        - transaction-name
+        - single-identifier
+    - include: else-pop
+
+  transaction-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.transaction-name.tsql
+    - include: immediately-pop
+
+  transaction-chain:
+    # <commit transaction statement> ::= COMMIT [ { TRAN | TRANSACTION }
+    #   [ <transaction name> | <tran name variable> ] ]
+    #   [ WITH ( DELAYED_DURABILITY = { OFF | ON } ) ]
+    # <rollback transaction statement> ::= ROLLBACK { TRAN | TRANSACTION }
+    #   [ <transaction name> | <tran name variable> | <savepoint name> | <savepoint variable> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/commit-transaction-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/rollback-transaction-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:tran(?:saction)?)\b
+      scope: keyword.other.luw.sql
+      set:
+        - transaction-with-clause
+        - maybe-transaction-name
+    - include: transaction-with-clauses
+
+  transaction-with-clause:
+    - include: transaction-with-clauses
+    - include: else-pop
+
+  transaction-with-clauses:
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      set:
+        - with-clause-meta
+        - transaction-with-clause-args
+
+  transaction-with-clause-args:
+    # see <begin transaction statement>: WITH MARK [ '<description>' ]
+    # see <commit transaction statement>: WITH ( DELAYED_DURABILITY = { OFF | ON } )
+    - match: \b(?i:mark)\b
+      scope: constant.language.with.tsql
+      set: maybe-string
+    - include: with-group
+    - include: else-pop
+
+  maybe-string:
+    - include: strings
+    - include: else-pop
+
+  transaction-keyword:
+    - match: \b(?i:distributed)\b
+      scope: storage.modifier.tsql
+    - match: \b(?i:tran(?:saction)?)\b
+      scope: keyword.other.luw.sql
+      pop: 1
+    - include: else-pop
+
 ###[ EXPRESSIONS ]#############################################################
 
   function-name:
@@ -716,11 +1053,22 @@ contexts:
     - meta_content_scope: variable.function.tsql
     - include: immediately-pop
 
+  convert-arguments:
+    - meta_include_prototype: false
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-convert-arguments
+        - expect-type
+    - include: else-pop
+
   inside-convert-arguments:
     # <convert function> ::= CONVERT ( <data type> [ ( <length> ) ] , <expression> [ , <style> ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-arguments-end
+    - include: pop-before-terminator
     - include: function-call-argument-separators
     - include: expressions-or-column-names
 
@@ -732,109 +1080,45 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
     - match: \b(?i:output)\b
       scope: storage.modifier.output.tsql
-    # <over clause> ::= OVER ( [ <partition by clause> ] [ <order by clause> ]
-    #   [ <row or range clause> ] )
-    # <partition by clause> ::= PARTITION BY <value expression> [ , ... ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql
-    - match: \b(?i:over|partition\s+by)\b
-      scope: keyword.other.sql
-    # <row or range clause> ::= { ROWS | RANGE } <window frame extent>
-    # <window frame preceding> ::= UNBOUNDED PRECEDING | <unsigned value specification> PRECEDING
-    #   | CURRENT ROW
-    # <window frame following> ::= UNBOUNDED FOLLOWING | <unsigned value specification> FOLLOWING
-    #   | CURRENT ROW
     # <next value for function> ::= NEXT VALUE FOR [ <database name> . ] [ <schema name> . ]
     #   <sequence name>
     #   [ OVER ( <over order by clause> ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/next-value-for-transact-sql
-    - match: \b{{tsql_window_keywords}}\b
+    # (the lookahead tells the function from columns named next)
+    - match: \b(?i:next)\b(?=\s+(?i:value)\b)
       scope: keyword.other.sql
-    # see <declare cursor statement>
+      push: next-value-args
+    # <set cursor variable> ::= SET <cursor variable> = CURSOR [ <cursor option> ... ]
+    #   FOR <select statement> [ FOR { READ_ONLY | UPDATE [ OF <column name> [ , ... ] ] } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-local-variable-transact-sql
     - match: \b(?i:cursor)\b
-      scope: support.type.tsql
-      push: inside-cursor-declaration
-    - match: \b(?i:when\s+(?:not\s+)?matched)\b
-      scope: keyword.control.conditional.case.sql
-      push: merge-condition
+      scope: storage.type.cursor.sql
+      push: cursor-declaration-value
     # see <create index statement>: INCLUDE ( <column name> [ , ... ] )
     - match: \b(?i:include)\b
       scope: keyword.other.sql
     # <within group clause> ::= WITHIN GROUP ( ORDER BY <order by expression list> [ ASC | DESC ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/string-agg-transact-sql
-    - match: \b(?i:within\s+group)\b
+    - match: \b(?i:within)\b
       scope: keyword.other.tsql
+      push: within-group-args
     # <at time zone expression> ::= <input date> AT TIME ZONE <time zone value>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/at-time-zone-transact-sql
-    - match: \b(?i:at\s+time\s+zone)\b
+    # (the lookahead tells the operator from columns named at)
+    - match: \b(?i:at)\b(?=\s+(?i:time)\b)
       scope: storage.modifier.tsql
+      push: at-time-zone-args
 
-  inside-cursor-declaration:
-    # <cursor option> ::= LOCAL | GLOBAL | FORWARD_ONLY | SCROLL | STATIC | KEYSET | DYNAMIC
-    #   | FAST_FORWARD | READ_ONLY | SCROLL_LOCKS | OPTIMISTIC | TYPE_WARNING
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
-    - meta_content_scope: meta.cursor-declaration.tsql
-    - match: \b{{cursor_options}}\b
+  at-time-zone-args:
+    - match: \b(?i:time|zone)\b
       scope: storage.modifier.tsql
-    - match: \b(?i:for)\b
-      scope: keyword.other.tsql
-      set: cursor-select-statement
     - include: else-pop
 
-  cursor-select-statement:
-    - meta_content_scope: meta.cursor-declaration.tsql
-    - match: \b(?i:select)\b
-      scope: keyword.other.dml.sql
-      set: inside-cursor-select-statement
-    - include: else-pop
-
-  inside-cursor-select-statement:
-    - meta_content_scope: meta.cursor-declaration.tsql
-    - match: \b(?i:for)\b
-      scope: keyword.other.tsql
-      set: after-cursor-select-statement
-    - match: (?=\b(?i:open)\b)
-      pop: 1
-    - include: sql
-
-  after-cursor-select-statement:
-    # <cursor update clause> ::= FOR { READ_ONLY | UPDATE [ OF <column name> [ , ... ] ] }
-    - meta_scope: meta.cursor-declaration.tsql
-    - match: \b(?i:update\s+of)\b
-      scope: storage.modifier.tsql
-      set: cursor-update-columns
-    - match: \b(?i:read\s+only|update)\b
-      scope: storage.modifier.tsql
-      pop: 1
-    - include: else-pop
-
-  cursor-update-columns:
-    # see <cursor update clause>
-    - match: (?=\S)
-      set:
-        - cursor-update-more-columns
-        - expect-column-name
-
-  cursor-update-more-columns:
-    - match: ','
-      scope: punctuation.separator.sequence.tsql
-      push: expect-column-name
-    - include: else-pop
-
-  merge-condition:
-    # <merge when clause> ::= WHEN [ NOT ] MATCHED [ BY { TARGET | SOURCE } ]
-    #   [ AND <clause search condition> ] THEN { <merge matched> | <merge not matched> }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
-    - match: \b(?i:by\s+(?:source|target))\b
-      scope: keyword.other.tsql
-    - match: \b(?i:then)\b
+  within-group-args:
+    - match: \b(?i:group)\b
       scope: keyword.other.tsql
       pop: 1
-    - include: values-or-expressions
-    - include: pop-on-top-level-reserved-word
-
-  values-or-expressions:
-    - include: dml-statements
-    - include: expressions
+    - include: else-pop
 
 ###[ FUNCTION EXPRESSIONS ]####################################################
 
@@ -843,16 +1127,16 @@ contexts:
     - include: datepart-units
 
   built-in-scalar-function-calls:
-    - meta_append: true
+    - meta_prepend: true
+    # <try cast function> ::= TRY_CAST ( <expression> AS <data type> [ ( <length> ) ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/try-cast-transact-sql
+    - match: \b(?i:try_cast)(?=\s*\()
+      scope: support.function.sql
+      push: cast-arguments
     # see <convert function>
-    - match: \b((?i:convert))\s*(\()
-      scope: meta.function-call.sql
-      captures:
-         1: support.function.scalar.sql
-         2: meta.group.sql punctuation.section.arguments.begin.sql
-      push:
-        - inside-convert-arguments
-        - expect-type
+    - match: \b(?i:convert)(?=\s*\()
+      scope: support.function.scalar.sql
+      push: convert-arguments
     # <getdate function> ::= GETDATE ( )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/getdate-transact-sql
     - match: \b(?i:getdate)(?=\s*\()
@@ -866,6 +1150,14 @@ contexts:
         - function-call-arguments
         - function-name
         - single-identifier
+
+  next-value-args:
+    - match: \b(?i:value)\b
+      scope: keyword.other.sql
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: expect-other-name
+    - include: else-pop
 
 ###[ WITH EXPRESSIONS ]########################################################
 
@@ -890,47 +1182,72 @@ contexts:
   inside-with-group:
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     # <query hint> ::= ... | OPTIMIZE FOR ( <local variable> { UNKNOWN | = <literal constant> }
     #   [ , ... ] ) | OPTIMIZE FOR UNKNOWN | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-query
-    - match: \b(?i:optimize\s+for\s+unknown)\b
+    - match: \b(?i:optimize)\b
       scope: keyword.other.tsql
-    - match: \b((?i:optimize\s+for))\s*(\()
-      captures:
-        1: keyword.other.tsql
-        2: meta.group.tsql punctuation.section.group.begin.tsql
-      push: inside-optimize-for-group
-    # see <table hint>: INDEX ( <index value> [ , ... ] )
+      push: optimize-for-args
+    # see <table hint>: INDEX ( <index value> [ , ... ] ) | INDEX = ( <index value> )
     #   | FORCESEEK [ ( <index value> ( <index column name> [ , ... ] ) ) ]
-    - match: \b((?i:index|forceseek))\s*(\()
-      captures:
-        1: constant.language.with.tsql
-        2: meta.group.tsql punctuation.section.group.begin.tsql
-      push: inside-index-names-group
-    # see <table hint>: INDEX = ( <index value> )
-    - match: \b((?i:index))\s*(=)
-      captures:
-        1: constant.language.with.tsql
-        2: keyword.operator.assignment.tsql
-      push: expect-index-name
+    - match: \b(?i:index|forceseek)\b
+      scope: constant.language.with.tsql
+      push: index-hint-args
     # <system versioning option> ::= SYSTEM_VERSIONING = ON [ ( HISTORY_TABLE = <schema name> .
     #   <history table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b((?i:system_versioning))\s*(=)
-      captures:
-        1: constant.language.with.tsql
-        2: keyword.operator.assignment.tsql
-      push: with-group-assignment
-    - match: \b((?i:history_table))\s*(=)
-      captures:
-        1: constant.language.with.tsql
-        2: keyword.operator.assignment.tsql
-      push: expect-table-name
+    - match: \b(?i:system_versioning)\b
+      scope: constant.language.with.tsql
+      push: system-versioning-args
+    - match: \b(?i:history_table)\b
+      scope: constant.language.with.tsql
+      push: history-table-args
     - include: with-simple-options
+
+  history-table-args:
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      set: expect-table-name
+    - include: else-pop
+
+  index-hint-args:
+    - match: \(
+      scope: meta.group.tsql punctuation.section.group.begin.tsql
+      set: inside-index-names-group
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      set: index-hint-value
+    - include: else-pop
+
+  optimize-for-args:
+    - match: \b(?i:for)\b
+      scope: keyword.other.tsql
+    - match: \b(?i:unknown)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - match: \(
+      scope: meta.group.tsql punctuation.section.group.begin.tsql
+      set: inside-optimize-for-group
+    - include: else-pop
+
+  system-versioning-args:
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      set: with-group-assignment
+    - include: else-pop
+
+  index-hint-value:
+    - match: \(
+      scope: meta.group.tsql punctuation.section.group.begin.tsql
+      set: inside-index-names-group
+    - match: (?=\S)
+      set: expect-index-name
 
   inside-index-names-group:
     - meta_content_scope: meta.group.tsql
     - include: tsql-group-end
+    - include: pop-before-terminator
     - include: comma-separators
     - include: column-name-list
     - include: literals-and-variables
@@ -944,6 +1261,7 @@ contexts:
   inside-optimize-for-group:
     - meta_content_scope: meta.group.tsql
     - include: tsql-group-end
+    - include: pop-before-terminator
     - match: \b(?i:unknown)\b
       scope: keyword.other.tsql
     - include: expressions
@@ -965,6 +1283,7 @@ contexts:
 
   with-other-assignment:
     - include: pop-before-next-item
+    - include: pop-before-terminator
     - include: onoff-constants
     - include: pop-on-top-level-reserved-word
     - include: expressions
@@ -1029,7 +1348,6 @@ contexts:
     #   [ WITH ( <table option> [ , ... ] ) ]
     - meta_prepend: true
     - include: filegroups
-    - include: with-table-options
 
   inside-column-declaration-list:
     - meta_prepend: true
@@ -1038,12 +1356,19 @@ contexts:
     # <column constraint> ::= [ CONSTRAINT <constraint name> ] { PRIMARY KEY | UNIQUE }
     #   [ CLUSTERED | NONCLUSTERED ] ... | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b{{column_index_modifiers}}\b
+    - match: \b{{tsql_column_modifiers}}\b
       scope: storage.modifier.tsql
-    # <period for system time> ::= PERIOD FOR SYSTEM_TIME
-    #   ( <system start time column name> , <system end time column name> )
-    - match: \b(?i:period\s+for\s+system_time)\b
+    # see <openjson with clause>: <column name> <type> [ <column path> ] [ AS JSON ]
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: maybe-json-type
+
+  generated-always-as-expression:
+    # see <generated always clause>: AS { ROW | TRANSACTION_ID | SEQUENCE_NUMBER } { START | END }
+    - meta_prepend: true
+    - match: \b(?i:transaction_id|sequence_number)\b
       scope: storage.modifier.tsql
+      set: row-start-end-args
 
   maybe-column-modifier:
     - meta_prepend: true
@@ -1059,11 +1384,54 @@ contexts:
     - match: \b(?i:hidden)\b
       scope: keyword.other.tsql
 
+  maybe-json-type:
+    - match: \b(?i:json)\b
+      scope: support.type.json.sql
+      pop: 1
+    - include: else-pop
+
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
   expect-function-characteristics:
     - meta_prepend: true
+    # see <create procedure statement>: WITH <procedure option> [ , ... ]
+    # <procedure option> ::= ENCRYPTION | RECOMPILE | EXECUTE AS <clause>
+    # <function option> ::= ENCRYPTION | SCHEMABINDING | RETURNS NULL ON NULL INPUT
+    #   | CALLED ON NULL INPUT | EXECUTE AS <clause> | INLINE = { ON | OFF } | ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - function-with-clause-args
     - include: target-options
+    # see <create procedure statement>: FOR REPLICATION
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.tsql
+      push: function-for-clause-args
+
+  expect-returns-type:
+    # <function return> ::= RETURNS <return data type> | RETURNS TABLE
+    #   | RETURNS @<return variable> TABLE <table type definition>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
+    - meta_prepend: true
+    - match: (@){{simple_identifier}}
+      scope: variable.other.readwrite.declaration.tsql
+      captures:
+        1: punctuation.definition.variable.tsql
+      set: maybe-built-in-type
+
+  function-for-clause-args:
+    - match: \b(?i:replication)\b
+      scope: storage.modifier.tsql
+      pop: 1
+    - include: else-pop
+
+  function-with-clause-args:
+    - match: \b{{routine_options}}\b
+      scope: constant.language.with.tsql
+    - include: comma-separators
+    - include: else-pop
 
   expect-function-parameters:
     # <create procedure statement> ::= CREATE [ OR ALTER ] { PROC | PROCEDURE }
@@ -1073,6 +1441,10 @@ contexts:
     # (parameters without parentheses)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     - meta_prepend: true
+    - match: (;)\s*(\d+)
+      captures:
+        1: punctuation.separator.sequence.tsql
+        2: meta.number.integer.decimal.sql constant.numeric.value.sql
     - match: (?=@)
       set: unparenthesized-function-parameters
 
@@ -1093,12 +1465,13 @@ contexts:
   unparenthesized-function-parameters:
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql
-    - match: (@){{simple_identifier}}
-      scope: variable.parameter.tsql
-      captures:
-        1: punctuation.definition.variable.tsql
-      push: expect-type
     - include: comma-separators
+    - match: (?=@)
+      push:
+        - maybe-default-value
+        - maybe-type-modifier
+        - expect-type
+        - expect-parameter-name
     - include: else-pop
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
@@ -1111,11 +1484,13 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.context.resource.tsql
       push: qualified-identifier
-    - include: with-options
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-user-name
 
   qualified-identifier:
     # <class type> ::= LOGIN | DATABASE | OBJECT | ROLE | SCHEMA | USER
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql?view=sql-server-ver16#syntax
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#syntax
     - match: \b(?i:(database|schema))(::)
       captures:
         1: storage.type.tsql
@@ -1130,6 +1505,11 @@ contexts:
       set:
         - user-name
         - single-identifier
+    - match: \b(?i:(object))(::)
+      captures:
+        1: storage.type.tsql
+        2: punctuation.accessor.double-colon.tsql
+      set: expect-table-name
     - match: \b(?i:(\w+))(::)
       captures:
         1: storage.type.tsql
@@ -1137,31 +1517,18 @@ contexts:
       set:
         - other-name
         - single-identifier
+    # securables without class type are objects
     - match: (?=\S)
-      set:
-        - maybe-double-colon-accessor
-        - generic-identifier-name
-        - single-identifier
-
-  maybe-double-colon-accessor:
-    - match: '::'
-      scope: punctuation.accessor.double-colon.tsql
-      set: qualified-identifier
-    - match: (?=\S)
-      pop: true
+      set: expect-table-name
 
   user-privileges:
-    - meta_prepend: true
-    # <permission> ::= CONTROL | SHOWPLAN | VIEW SERVER STATE | ... (see <grant statement>)
-    - match: \b(?i:control)\b
+    - meta_append: true
+    # <permission> ::= ALTER | CONTROL | IMPERSONATE | SHOWPLAN | TAKE OWNERSHIP
+    #   | VIEW DEFINITION | VIEW SERVER STATE | ALTER ANY <securable> | ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
+    # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
+    - match: \b{{tsql_permission_words}}\b
       scope: constant.language.tsql
-    # see <create user statement>
-    - match: \b(?i:from\s+external\s+provider)\b
-      scope: constant.language.tsql
-    - match: \b(?i:showplan)\b
-      scope: constant.language.sql
-    - match: \b(?i:view\s+server\s+state)\b
-      scope: constant.language.sql
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
@@ -1185,11 +1552,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - include: table-hints-without-with
     - include: with-table-options
-    - match: \b(?i:tablesample(?:\s+system)?)\b
+    - match: \b(?i:tablesample)\b
       scope: keyword.other.sql
       push:
         - after-tablesample-group
         - maybe-table-sample-group
+        - maybe-tablesample-system
+
+  maybe-tablesample-system:
+    - match: \b(?i:system)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   after-tablesample-group:
     - match: \b(?i:repeatable)\b
@@ -1206,6 +1580,7 @@ contexts:
   inside-tablesample-group:
     - meta_scope: meta.group.tablesample.sql
     - include: group-end
+    - include: pop-before-terminator
     - match: \b(?i:rows|percent)\b
       scope: constant.language.sql
     - include: expressions
@@ -1230,9 +1605,15 @@ contexts:
     #   | CONTAINED IN ( <start date time> , <end date time> ) | ALL
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - meta_prepend: true
-    - match: \b(?i:contained\s+in)
+    - match: \b(?i:contained)\b
+      scope: keyword.operator.logical.tsql
+      set: contained-in-args
+
+  contained-in-args:
+    - match: \b(?i:in)\b
       scope: keyword.operator.logical.tsql
       set: maybe-group
+    - include: else-pop
 
   table-name-fail-if-function-call:
     - meta_prepend: true
@@ -1247,12 +1628,12 @@ contexts:
     #   ( { <column name> <type> [ <column path> ] [ AS JSON ] } [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openxml-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openjson-transact-sql
-    - match: \b(?i:openxml|openjson)(?=\s*\()
+    - match: \b(?i:openxml|openjson|predict)(?=\s*\()
       scope: support.function.tsql
       set:
         - maybe-table-alias
         - maybe-with-column-definition
-        - function-call-arguments
+        - table-function-arguments
     # <openquery function> ::= OPENQUERY ( <linked server> , '<query>' )
     # <string split function> ::= STRING_SPLIT ( <string> , <separator> [ , <enable ordinal> ] )
     # <generate series function> ::= GENERATE_SERIES ( <start> , <stop> [ , <step> ] )
@@ -1277,7 +1658,7 @@ contexts:
       scope: support.function.tsql
       set:
         - maybe-table-alias
-        - function-call-arguments
+        - table-function-arguments
 
   maybe-with-column-definition:
     - match: \b(?i:with)\b
@@ -1287,14 +1668,37 @@ contexts:
         - maybe-column-declaration-list
     - include: else-pop
 
+  table-function-arguments:
+    - meta_include_prototype: false
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-table-function-arguments
+    - include: else-pop
+
+  inside-table-function-arguments:
+    # see <changetable function>: CHANGES | VERSION ... FORCESEEK
+    # see <containstable function>: LANGUAGE <language term>
+    # see <predict function>: MODEL = ... , DATA = <object> AS <table alias>
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - match: \b{{table_function_keywords}}\b
+      scope: keyword.other.tsql
+    - include: equals-assignment-operators
+    - include: inside-function-call-arguments
+
   table-subquery:
     - meta_append: true
-    - match: \b(?i:(openrowset))\s*(\()
-      scope: meta.function-call.tsql
-      captures:
-        1: support.function.tsql
-        2: punctuation.section.arguments.begin.tsql
+    - match: \b(?i:openrowset)(?=\s*\()
+      scope: support.function.tsql
+      set: openrowset-arguments
+
+  openrowset-arguments:
+    - meta_include_prototype: false
+    - meta_scope: meta.function-call.tsql
+    - match: \(
+      scope: punctuation.section.arguments.begin.tsql
       set: inside-openrowset-call
+    - include: else-pop
 
   inside-openrowset-call:
     # <openrowset function> ::= OPENROWSET ( '<provider name>'
@@ -1348,9 +1752,7 @@ contexts:
         table
         (?:{{enclosed_type_end}}|\b)
       scope: storage.type.sql
-      set:
-        - create-table-args
-        - maybe-column-declaration-list
+      set: maybe-column-declaration-list
     - match: |-
         (?xi)
         {{types_with_optional_number}}
@@ -1378,26 +1780,63 @@ contexts:
 
   computed-column-definition:
     - meta_content_scope: meta.computed-column-definition.tsql
+    # see <computed column definition>: [ PERSISTED [ NOT NULL ] ]
+    - match: \b(?i:persisted)\b
+      scope: storage.modifier.tsql
     - include: pop-before-next-item
+    - include: pop-before-terminator
     - match: (?=\b(?i:constraint)\b)
       pop: 1
     - include: expressions-or-column-names
 
   inside-user-type:
+    # see <data type>: [ <type schema name> . ] <type name>
     - meta_prepend: true
     - include: variables
+    - match: \.
+      scope: punctuation.accessor.dot.sql
 
   maybe-type-modifier:
     - meta_prepend: true
     # <encrypted with clause> ::= ENCRYPTED WITH ( COLUMN_ENCRYPTION_KEY = <key name>
     #   , ENCRYPTION_TYPE = { DETERMINISTIC | RANDOMIZED } , ALGORITHM = '<algorithm name>' )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b(?i:encrypted)\b(?=\s+(?i:with)\b)
+    - match: \b(?i:encrypted)\b
       scope: storage.modifier.tsql
       push: encrypted-with
-    # see <procedure parameter>
-    - match: \b(?i:readonly)\b
+    # see <procedure parameter>: [ VARYING ] [ NULL ] [ = <default> ] [ OUT | OUTPUT | READONLY ]
+    - include: parameter-modifier-keywords
+    - include: null-constants
+    # the default value follows
+    - match: (?==)
+      pop: 1
+
+  parameter-modifier-keywords:
+    - match: \b{{parameter_modifiers}}\b
       scope: storage.modifier.tsql
+
+  maybe-built-in-type:
+    - include: built-in-type
+    - include: else-pop
+
+  maybe-default-value:
+    # see <procedure parameter>: [ = <default> ] [ OUT | OUTPUT | READONLY ]
+    - meta_prepend: true
+    - match: =
+      scope: keyword.operator.assignment.sql
+      set:
+        - parameter-modifiers
+        - parameter-default-value
+
+  parameter-default-value:
+    - include: pop-before-comma
+    - match: (?=\b{{parameter_modifiers}}\b)
+      pop: 1
+    - include: inside-default-value
+
+  parameter-modifiers:
+    - include: parameter-modifier-keywords
+    - include: else-pop
 
 ###[ IDENTIFIERS ]#############################################################
 
@@ -1444,6 +1883,12 @@ contexts:
         1: punctuation.accessor.dot.sql
       set: single-identifier
 
+  expect-cursor-name:
+    # see <open statement>: [ GLOBAL ] <cursor name>
+    - meta_prepend: true
+    - match: \b(?i:global)\b
+      scope: storage.modifier.tsql
+
   expect-filegroup-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -1474,7 +1919,8 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-transact-sql?view=sql-server-ver16
     - match: \b{{datepart_names}}\b(?!\s*\.)
       scope: constant.language.tsql
-    - match: \b{{datepart_abbreviations}}\b(?!\s*\.)
+    # (not the N prefix of national strings)
+    - match: \b{{datepart_abbreviations}}\b(?!\s*\.|')
       scope: constant.language.tsql
 
   literals-and-variables:
@@ -1553,7 +1999,7 @@ contexts:
   augmented-assignment-operators:
     # <compound assignment operator> ::= += | -= | *= | /= | %= | &= | ^= | |=
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/compound-operators-transact-sql
-    - match: '[-+/*%^|]='
+    - match: '[-+/*%&^|]='
       scope: keyword.operator.assignment.tsql
 
   operators:
@@ -1594,16 +2040,17 @@ variables:
     (?xi: clustered | fulltext | spatial | unique )
 
   additional_toplevel_reserved: |-
-    (?xi: backup | begin | break | bulk | continue | declare | else | end
-    | exec(?:ute)? | for | go | if | insert | merge | on | print | raiserror
-    | return | throw | use | waitfor | when | while | with )
+    (?xi: backup | begin | break | bulk | commit | continue | declare | else | end
+    | exec(?:ute)? | for | go | goto | if | insert | merge | on | option | print | raiserror
+    | return | rollback | save | throw | use | waitfor | when | while | with )
 
   # statements are rarely terminated in T-SQL scripts
   additional_insert_statement_end: (?i:set)
 
   additional_select_statement_end: |-
-    (?xi: backup | begin | break | bulk | continue | declare | else | end
-    | exec(?:ute)? | go | if | print | raiserror | return | throw | use | waitfor | while
+    (?xi: backup | begin | break | bulk | commit | continue | declare | else | end
+    | exec(?:ute)? | go | goto | if | print | raiserror | return | rollback | save | throw | use
+    | waitfor | while
     # common table expressions (not table hints `WITH ( ... )`)
     | with (?= \s+ (?: \[ [^\]]+ \] | \w+ ) \s* (?: \( | as \b ) )
     # cursor statements (not `FETCH NEXT n ROWS ONLY` or columns named open/close)
@@ -1638,24 +2085,31 @@ variables:
   # token lists extracted from context patterns
   table_valued_functions: |-
     (?xi: openquery | string_split | generate_series | changetable | containstable
-    | freetexttable | predict )
+    | freetexttable )
+  table_function_keywords: (?i:changes|data|forceseek|language|model|version)
   principal_types: (?:login|role|user)
+  parameter_modifiers: (?i:out(?:put)?|readonly|varying)
+  routine_options: (?i:encryption|native_compilation|recompile|schemabinding|view_metadata)
+  tsql_permission_words: |-
+    (?xi: alter | any | authenticate | connect | control | definition | impersonate
+    | ownership | server | showplan | state | subscribe | take | view )
   legacy_table_hints: |-
     (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
     | readcommitted | tablock | tablockx | paglock | rowlock | nowait
     | readpast | xlock | snapshot | noexpand )
   index_modifiers: (?i:unique|clustered|nonclustered)
-  cursor_operations: (?i:open|fetch(?:(?:\s+next)?\s+from)?|close|deallocate)
-  for_xml_modes: (?i:raw|auto|elements|root|path)
   set_switches: (?i:nocount|ansi_nulls|quoted_identifier|xact_abort|ansi_warnings|noexec|showplan_(?:all|text|xml))
-  isolation_levels: (?i:READ\s+UNCOMMITTED|READ\s+COMMITTED|REPEATABLE\s+READ|SNAPSHOT|SERIALIZABLE)
   deadlock_priorities: (?i:low|normal|high)
   backup_devices: (?i:disk|tape|url)
   raiserror_options: (?i:nowait|log|seterror)
-  tsql_window_keywords: (?i:unbounded|preceding|following|current\s+row|(?:rows|range)\s+between|next\s+value)
   cursor_options: |-
-    (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | KEYSET | OPTIMISTIC
+    (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | GLOBAL | KEYSET | LOCAL | OPTIMISTIC
     | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
-  column_index_modifiers: (?i:rowguidcol|clustered|nonclustered)
+  # <updatability clause> words of cursor declarations
+  locking_clause_words: (?i:update|read_only|browse|xml|json)
+  for_xml_json_directives: |-
+    (?xi: absent | auto | base64 | binary | elements | explicit | include_null_values | path
+    | raw | root | type | without_array_wrapper | xmldata | xmlschema | xsinil )
+  tsql_column_modifiers: (?i:clustered|filestream|nonclustered|rowguidcol|sparse)
   datepart_names: (?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)
   datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)

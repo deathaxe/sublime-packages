@@ -522,7 +522,8 @@ var query = @"SELECT * from ""{table}"" WHERE foo LIKE ""{value}"" AND bar LIKE 
 ///                                                                             ^^^^^^^^^^^ meta.column-name.sql
 ///                                                                             ^^ punctuation.definition.identifier.begin.sql
 ///                                                                                      ^^ punctuation.definition.identifier.end.sql
-///                                                                                         ^^^^^^^^ keyword.other.dml.sql
+///                                                                                         ^^^^^ keyword.other.dml.sql
+///                                                                                               ^^ keyword.other.dml.sql
 ///                                                                                                  ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 ///                                                                                                  ^ punctuation.definition.string.begin.sql
 ///                                                                                                            ^ punctuation.definition.string.end.sql
@@ -599,7 +600,8 @@ var query = @$"SELECT * from '{table}' WHERE foo LIKE ""{value}"" AND bar LIKE "
 ///                                                                              ^^^^^^^ meta.interpolation.cs
 ///                                                                               ^^^^^ source.cs variable.language.cs
 ///                                                                                     ^^ punctuation.definition.identifier.end.sql
-///                                                                                        ^^^^^^^^ keyword.other.dml.sql
+///                                                                                        ^^^^^ keyword.other.dml.sql
+///                                                                                              ^^ keyword.other.dml.sql
 ///                                                                                                 ^^^^^^^^^^^ meta.string.sql
 ///                                                                                                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 ///                                                                                                  ^^^^^^^^^ meta.interpolation.cs - string

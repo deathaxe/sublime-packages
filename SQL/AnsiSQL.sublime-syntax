@@ -37,3 +37,10 @@ contexts:
     - match: \[
       scope: punctuation.section.brackets.begin.sql
       set: inside-collection-constructor-brackets
+
+###############################################################################
+
+variables:
+  # SET ( <assignment target list> ) = <assigned row> (SQL/PSM <multiple variable assignment>)
+  # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
+  set_statement_lookahead: ''
