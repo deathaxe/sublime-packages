@@ -3080,8 +3080,9 @@ contexts:
   generated-always-as-expression:
     # <generation expression> ::= ( <value expression> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generation-expression
-    - match: (?=\()
-      set: group
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-group
     - match: \b(?i:identity)\b
       scope: storage.modifier.sql
       pop: 1
@@ -3556,10 +3557,11 @@ contexts:
   table-subquery:
     # <derived table> ::= <table subquery>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-table
-    - match: (?=\()
+    - match: \(
+      scope: punctuation.section.group.begin.sql
       set:
         - maybe-table-alias
-        - group
+        - inside-group
 
   table-valued-function-call:
     - meta_include_prototype: false
