@@ -1063,7 +1063,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-arguments-end
-    - include: pop-before-terminator
     - include: function-call-argument-separators
     - include: expressions-or-column-names
 
@@ -1256,7 +1255,6 @@ contexts:
   inside-optimize-for-group:
     - meta_content_scope: meta.group.tsql
     - include: tsql-group-end
-    - include: pop-before-terminator
     - match: \b(?i:unknown)\b
       scope: keyword.other.tsql
     - include: expressions
@@ -1278,7 +1276,6 @@ contexts:
 
   with-other-assignment:
     - include: pop-before-next-item
-    - include: pop-before-terminator
     - include: onoff-constants
     - include: pop-on-top-level-reserved-word
     - include: expressions
@@ -1575,7 +1572,6 @@ contexts:
   inside-tablesample-group:
     - meta_scope: meta.group.tablesample.sql
     - include: group-end
-    - include: pop-before-terminator
     - match: \b(?i:rows|percent)\b
       scope: constant.language.sql
     - include: expressions
@@ -1775,13 +1771,12 @@ contexts:
 
   computed-column-definition:
     - meta_content_scope: meta.computed-column-definition.tsql
+    - include: pop-before-next-item
+    - match: (?=\b(?i:constraint)\b)
+      pop: 1
     # see <computed column definition>: [ PERSISTED [ NOT NULL ] ]
     - match: \b(?i:persisted)\b
       scope: storage.modifier.tsql
-    - include: pop-before-next-item
-    - include: pop-before-terminator
-    - match: (?=\b(?i:constraint)\b)
-      pop: 1
     - include: expressions-or-column-names
 
   inside-user-type:

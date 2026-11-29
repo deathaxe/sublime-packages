@@ -71,7 +71,6 @@ contexts:
     # the query of a query FOR loop, or the loop body
     - match: (?=\b{{for_loop_body_begin}}\b)
       pop: 1
-    - include: pop-before-terminator
     - include: expressions-or-column-names
 
 ###[ DDL CREATE STATEMENTS ]###################################################
@@ -156,7 +155,6 @@ contexts:
   inside-parameter-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: expressions-or-column-names
 
   create-index-condition:
@@ -259,7 +257,6 @@ contexts:
   inside-create-type-range-args:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - match: \b(?i:subtype)\b
       scope: storage.modifier.psql
       push: type-option-value
@@ -598,7 +595,6 @@ contexts:
   inside-partition-bound-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - match: \b(?i:modulus|remainder)\b
       scope: storage.modifier.psql
     - match: \b(?i:minvalue|maxvalue)\b
@@ -1117,7 +1113,6 @@ contexts:
     - match: \b(?i:where)\b
       scope: keyword.other.dml.sql
     - include: groups
-    - include: pop-before-terminator
     - include: expressions-or-column-names
 
   conflict-action:
@@ -1764,7 +1759,6 @@ contexts:
       scope: storage.modifier.psql
     - match: ':?='
       scope: keyword.operator.assignment.psql
-    - include: pop-before-terminator
     - include: expressions
 
   refresh-args:
@@ -1929,7 +1923,6 @@ contexts:
     - match: \]
       scope: punctuation.section.brackets.end.psql
       pop: 1
-    - include: pop-before-terminator
     - include: expressions-or-column-names
 
   plpgsql-assignment-target:

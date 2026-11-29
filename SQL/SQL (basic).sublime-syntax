@@ -3523,7 +3523,6 @@ contexts:
   inside-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: sql
 
   group-end:
@@ -3536,7 +3535,6 @@ contexts:
     - include: else-pop
 
   group:
-    - include: pop-before-terminator
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-group
@@ -3669,7 +3667,6 @@ contexts:
   column-name-list:
     # <column name list> ::= <column name> [ { , <column name> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-name-list
-    - include: pop-before-terminator
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-column-name-list
