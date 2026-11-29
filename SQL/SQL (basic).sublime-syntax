@@ -1537,7 +1537,7 @@ contexts:
     - include: else-pop
 
   maybe-graph-element-table-alias:
-    - include: table-alias-expression
+    - include: table-alias-clause
     - include: else-pop
 
   inside-graph-element-table-list:
@@ -3003,11 +3003,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  table-alias-expression:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: expect-table-alias-name
-
   expressions-or-column-names:
     - include: wildcard-identifiers
     - include: expressions
@@ -4176,7 +4171,7 @@ contexts:
     - match: (?=\b(?i:with)\b)
       pop: 1
     - include: table-timespecs
-    - include: table-alias-expression
+    - include: table-alias-clause
     - include: expect-table-alias-name
 
   row-pattern-recognition:
@@ -4267,6 +4262,11 @@ contexts:
     - include: statement-end
     - include: comma-separators
     - include: row-pattern-variables
+
+  table-alias-clause:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: expect-table-alias-name
 
   table-sample:
     # <sample clause> ::= TABLESAMPLE { BERNOULLI | SYSTEM } ( <sample percentage> )
