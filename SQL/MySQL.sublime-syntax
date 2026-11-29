@@ -1936,7 +1936,6 @@ contexts:
       scope: keyword.other.mysql
     - include: statement-end
     - include: replication-option-assignments
-    - include: comma-separators
     - include: expressions
 
   channel-options:
@@ -2070,7 +2069,6 @@ contexts:
 
   administration-statement-args:
     - include: statement-end
-    - include: comma-separators
     - include: expressions
 
   install-statement:

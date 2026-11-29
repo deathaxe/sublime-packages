@@ -1482,7 +1482,6 @@ contexts:
     # <derived property> ::= <value expression> [ AS <property name> ]
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: comma-separators
     - include: column-alias-expressions
     - include: expressions-or-column-names
 
@@ -2476,7 +2475,6 @@ contexts:
         - expect-variable-name
     - match: ':?=(?!=)'
       scope: keyword.operator.assignment.sql
-    - include: comma-separators
     - include: sql
 
   set-assignment-operator:
@@ -3189,7 +3187,6 @@ contexts:
     - match: \]
       scope: punctuation.section.brackets.end.sql
       pop: 1
-    - include: comma-separators
     - include: expressions-or-column-names
 
   function-calls:
@@ -3431,7 +3428,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-regular-column-definition
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: comma-separators
     - include: json-clauses
     # <JSON table column empty behavior> ::= ERROR | NULL | DEFAULT <value expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-column-empty-behavior
@@ -4542,7 +4538,6 @@ contexts:
   inside-graph-table-columns:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: comma-separators
     - include: column-alias-expressions
     - include: expressions-or-column-names
 

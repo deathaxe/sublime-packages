@@ -157,7 +157,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
-    - include: comma-separators
     - include: expressions-or-column-names
 
   create-index-condition:
@@ -261,7 +260,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
-    - include: comma-separators
     - match: \b(?i:subtype)\b
       scope: storage.modifier.psql
       push: type-option-value
@@ -1766,7 +1764,6 @@ contexts:
       scope: storage.modifier.psql
     - match: ':?='
       scope: keyword.operator.assignment.psql
-    - include: comma-separators
     - include: pop-before-terminator
     - include: expressions
 

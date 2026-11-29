@@ -638,8 +638,8 @@ contexts:
     - include: augmented-assignment-operators
     - match: =(?!=)
       scope: keyword.operator.assignment.sql
+    - include: comma-separators
     - include: operators
-    - include: tsql-comma-separators
 
   deadlock-priority:
     # <set deadlock priority statement> ::= SET DEADLOCK_PRIORITY
@@ -650,11 +650,6 @@ contexts:
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
-
-
-  tsql-comma-separators:
-    - match: ','
-      scope: punctuation.separator.sequence.tsql
 
 ###[ DECLARE STATEMENTS ]######################################################
 
