@@ -144,10 +144,10 @@ contexts:
         - maybe-parameter-group
 
   maybe-parameter-group:
-    - include: parameter-groups
+    - include: parameter-group
     - include: else-pop
 
-  parameter-groups:
+  parameter-group:
     # ( <parameter> [ = <value> ] [ , ... ] )
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -330,7 +330,7 @@ contexts:
     #   (CREATE VIEW | MATERIALIZED VIEW)
     # CREATE ROLE | DATABASE ... [ WITH ] <option> [ ... ] (see create-other-args)
     # https://www.postgresql.org/docs/current/sql-createview.html
-    - include: parameter-groups
+    - include: parameter-group
     - match: (?=\S)
       set: create-other-with-options
 
@@ -618,7 +618,7 @@ contexts:
     #   | { WITH | WITHOUT } OIDS
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-WITH
     - meta_prepend: true
-    - include: parameter-groups
+    - include: parameter-group
     - match: \b(?i:oids)\b
       scope: storage.modifier.psql
       pop: 1
