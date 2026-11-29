@@ -10,8 +10,12 @@
 -- ^^^^^^^^^ comment.line.double-dash.sql
 
 -- <bracketed comment> ::= /* <bracketed comment contents> */
-/* block */
--- <- comment.block.sql punctuation.definition.comment.begin.sql
+    /* block */
+-- ^ - comment
+--  ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--    ^^^^^^^ comment.block.sql - punctuation
+--           ^^ comment.block.sql punctuation.definition.comment.end.sql
+--             ^ - comment
 
 -- ----------------------------------------------------------------------------
 -- Expressions
