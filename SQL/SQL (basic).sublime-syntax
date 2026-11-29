@@ -3182,31 +3182,40 @@ contexts:
       pop: 1
 
   collection-constructors:
+    - match: \b(?i:array|multiset)\b
+      scope: keyword.declaration.sql
+      push: collection-constructor-brackets
+
+  collection-constructor-brackets:
     # <array value constructor by enumeration> ::=
     #   ARRAY <left bracket or trigraph> <array element list> <right bracket or trigraph>
     # <multiset value constructor by enumeration> ::=
     #   MULTISET <left bracket or trigraph> <multiset element list> <right bracket or trigraph>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-value-constructor-by-enumeration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-constructor-by-enumeration
-    - match: \b(?i:array|multiset)(?=\s*\[)
-      scope: keyword.declaration.sql
-      push: collection-constructor-brackets
+    - match: \[
+      scope: punctuation.section.brackets.begin.sql
+      set: inside-collection-constructor-brackets
+    - match: \?\?\(
+      scope: punctuation.section.brackets.begin.sql
+      set: inside-collection-constructor-trigraph
     # <array value constructor by query> ::= ARRAY <table subquery>
     # <multiset value constructor by query> ::= MULTISET <table subquery>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-value-constructor-by-query
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-constructor-by-query
-    - match: \b(?i:array|multiset)(?=\s*\()
-      scope: keyword.declaration.sql
-
-  collection-constructor-brackets:
-    - match: \[
-      scope: punctuation.section.brackets.begin.sql
-      set: inside-collection-constructor-brackets
+    - include: table-subquery
     - include: else-pop
 
   inside-collection-constructor-brackets:
     - meta_scope: meta.brackets.sql
     - match: \]
+      scope: punctuation.section.brackets.end.sql
+      pop: 1
+    - include: expressions-or-column-names
+
+  inside-collection-constructor-trigraph:
+    - meta_scope: meta.brackets.sql
+    - match: \?\?\)
       scope: punctuation.section.brackets.end.sql
       pop: 1
     - include: expressions-or-column-names

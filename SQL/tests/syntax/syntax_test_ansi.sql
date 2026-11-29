@@ -14,6 +14,48 @@
 -- <- comment.block.sql punctuation.definition.comment.begin.sql
 
 -- ----------------------------------------------------------------------------
+-- Expressions
+-- ----------------------------------------------------------------------------
+
+    ARRAY[]
+--  ^^^^^ keyword.declaration.sql
+--       ^^ meta.brackets.sql
+--       ^ punctuation.section.brackets.begin.sql
+--        ^ punctuation.section.brackets.end.sql
+
+-- <array value constructor by enumeration> ::=
+--    ARRAY <left bracket> <array element list> <right bracket>
+    ARRAY [ col1, col2 ]
+--  ^^^^^ keyword.declaration.sql
+--        ^^^^^^^^^^^^^^ meta.brackets.sql
+--        ^ punctuation.section.brackets.begin.sql
+--          ^^^^ meta.column-name.sql
+--              ^ punctuation.separator.sequence.sql
+--                ^^^^ meta.column-name.sql
+--                     ^ punctuation.section.brackets.end.sql
+
+-- <array value constructor by enumeration> ::=
+--    ARRAY <left bracket trigraph> <array element list> <right bracket trigraph>
+    ARRAY ??( col1, col2 ??)
+--  ^^^^^ keyword.declaration.sql
+--        ^^^^^^^^^^^^^^^^^^ meta.brackets.sql
+--        ^^^ punctuation.section.brackets.begin.sql
+--            ^^^^ meta.column-name.sql
+--                ^ punctuation.separator.sequence.sql
+--                  ^^^^ meta.column-name.sql
+--                       ^^^ punctuation.section.brackets.end.sql
+
+-- <array value constructor by query> ::= ARRAY <table subquery>
+    ARRAY( SELECT 1 )
+--  ^^^^^ keyword.declaration.sql
+--       ^^^^^^^^^^^^ meta.group.sql
+--       ^ punctuation.section.group.begin.sql
+--         ^^^^^^^^^ meta.statement.select.sql
+--         ^^^^^^ keyword.other.dml.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                  ^ punctuation.section.group.end.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
 -- ----------------------------------------------------------------------------
 
