@@ -1371,7 +1371,7 @@ contexts:
       scope: constant.language.sql
       set: set-role-except
     - include: none-constant
-    - include: pop-before-terminator
+    - include: statement-end
     - match: (?=\S)
       set:
         - user-name-list
@@ -1702,7 +1702,7 @@ contexts:
     #   | REPLACE ... | UPDATE ...
     - match: (?=\b{{explainable_statements}}\b|\()
       set: prefixed-statement
-    - include: pop-before-terminator
+    - include: statement-end
     - match: (?=\S)
       set:
         - describe-column
@@ -1712,7 +1712,7 @@ contexts:
     # see <describe statement>
     - match: (?=')
       set: single-string
-    - include: pop-before-terminator
+    - include: statement-end
     - include: expect-column-name
 
   show-meta:
@@ -2295,7 +2295,7 @@ contexts:
       scope: keyword.other.mysql
       set: flush-tables-for-clause-args
     - include: comma-separators
-    - include: pop-before-terminator
+    - include: statement-end
     - include: expect-table-names
 
   flush-tables-for-clause-args:
@@ -2338,7 +2338,7 @@ contexts:
   lock-tables-list:
     # see <lock tables statement>
     - include: comma-separators
-    - include: pop-before-terminator
+    - include: statement-end
     - match: (?=\S)
       push:
         - lock-type
@@ -2591,7 +2591,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-arguments-end
     - include: function-call-argument-separators
-    - include: pop-before-terminator
+    - include: statement-end
     - match: (?=\S)
       push: expect-user-name
 

@@ -99,7 +99,7 @@ contexts:
         - with-clause-meta
         - create-extension-with-options
     - include: create-extension-options
-    - include: pop-before-terminator
+    - include: statement-end
 
   create-extension-options:
     - match: \b(?i:schema)\b
@@ -342,7 +342,7 @@ contexts:
   inside-publication-except-args:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: publication-tables
     - include: comma-separators
 
@@ -1328,7 +1328,7 @@ contexts:
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: comma-separators
     # a single word is the argument type
     - match: (?={{simple_identifier}}\s*[,)])
@@ -1594,7 +1594,7 @@ contexts:
       scope: keyword.other.psql
     - include: comma-separators
     - include: pop-on-top-level-reserved-word
-    - include: pop-before-terminator
+    - include: statement-end
     - include: expect-table-names
 
   lock-mode:
@@ -1636,7 +1636,7 @@ contexts:
   inside-maintenance-options:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: comma-separators
     - match: \b(?i:on|off)\b
       scope: constant.language.boolean.psql

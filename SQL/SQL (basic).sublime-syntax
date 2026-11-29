@@ -211,7 +211,7 @@ contexts:
   inside-type-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: comma-separators
     - include: type-list-items
 
@@ -239,7 +239,7 @@ contexts:
   inside-create-cast-types:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: assignment-as
     - include: type-list-items
 
@@ -265,7 +265,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-sql
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: comma-separators
     - match: \b(?i:from|to)\b
       scope: keyword.other.ddl.sql
@@ -1543,7 +1543,7 @@ contexts:
   inside-graph-element-table-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-graph-element-table
@@ -2295,7 +2295,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-specification-details
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     # <window partition clause> ::= PARTITION BY <window partition column reference list>
     # <window order clause> ::= ORDER BY <sort specification list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-partition-clause
@@ -2549,16 +2549,16 @@ contexts:
   inside-assignment-target-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: comma-separators
     - include: expect-variable-names
 
   set-constraints-args:
+    - include: statement-end
     - include: constraint-check-times
     - match: \b(?i:all)\b
       scope: constant.language.sql
     - include: comma-separators
-    - include: pop-before-terminator
     - include: expect-constraint-names
 
   set-role-args:
@@ -2605,7 +2605,7 @@ contexts:
 
   inside-declaration:
     # a declaration ends with its statement
-    - include: pop-before-terminator
+    - include: statement-end
     # <handler declaration> ::=
     #   DECLARE <handler type> HANDLER FOR <condition value list> <handler action>
     # <handler type> ::= CONTINUE | EXIT | UNDO
@@ -4004,7 +4004,7 @@ contexts:
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: comma-separators
     - match: (?=\S)
       push:
@@ -4227,7 +4227,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-quantifier
     - meta_scope: meta.group.row-pattern.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: inside-row-pattern
@@ -4255,7 +4255,7 @@ contexts:
   inside-row-pattern-variable-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: comma-separators
     - include: row-pattern-variables
 
@@ -4413,7 +4413,7 @@ contexts:
   inside-graph-table-arguments:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-arguments-end
-    - include: pop-before-terminator
+    - include: statement-end
     - match: \b(?i:match)\b
       scope: keyword.other.graph.sql
       push: graph-pattern
@@ -4432,7 +4432,7 @@ contexts:
     # <keep clause> ::= KEEP <path pattern prefix>
     - match: (?=\)|\b{{graph_pattern_end}}\b)
       pop: 1
-    - include: pop-before-terminator
+    - include: statement-end
     - match: \b(?i:keep)\b
       scope: keyword.other.graph.sql
     - include: graph-path-patterns
@@ -4493,7 +4493,7 @@ contexts:
         1: punctuation.section.brackets.end.sql
         2: keyword.operator.edge.sql
       pop: 1
-    - include: pop-before-terminator
+    - include: statement-end
     - include: graph-element-pattern-filler
 
   graph-element-pattern-filler:
@@ -4533,19 +4533,19 @@ contexts:
   inside-graph-label-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: graph-label-expression-items
 
   inside-graph-path-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: graph-path-patterns
 
   inside-graph-vertex:
     - meta_scope: meta.graph.vertex.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: graph-element-pattern-filler
 
   graph-table-columns:

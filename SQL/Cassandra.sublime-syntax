@@ -77,7 +77,7 @@ contexts:
   inside-index-identifier:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - match: \b{{index_identifier_functions}}\b
       scope: support.function.scalar.cql
       push: function-call-arguments
@@ -763,7 +763,7 @@ contexts:
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: comma-separators
     - include: type-list-items
 

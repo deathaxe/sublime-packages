@@ -1173,7 +1173,7 @@ contexts:
   inside-with-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
+    - include: statement-end
     # <query hint> ::= ... | OPTIMIZE FOR ( <local variable> { UNKNOWN | = <literal constant> }
     #   [ , ... ] ) | OPTIMIZE FOR UNKNOWN | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-query
@@ -1238,7 +1238,7 @@ contexts:
   inside-index-names-group:
     - meta_content_scope: meta.group.tsql
     - include: tsql-group-end
-    - include: pop-before-terminator
+    - include: statement-end
     - include: comma-separators
     - include: column-name-list
     - include: literals-and-variables
