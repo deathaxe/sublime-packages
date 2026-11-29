@@ -484,7 +484,7 @@ contexts:
     - meta_prepend: true
     - include: update-parameter-clauses
 
-###[ DML COMMON TABLE EXPRESSIONS ]############################################
+###[ CTE WITH EXPRESSIONS ]####################################################
 
   # CQL has no WITH queries
   cte-with: []

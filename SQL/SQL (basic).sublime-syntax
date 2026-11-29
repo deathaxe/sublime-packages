@@ -2152,19 +2152,7 @@ contexts:
     - include: values-row-groups
     - include: select-statement
 
-###[ DML COMMON TABLE EXPRESSIONS ]############################################
-
-  without-clause-meta:
-    # a WITHOUT clause including its arguments
-    - meta_include_prototype: false
-    - meta_scope: meta.clause.without.sql
-    - include: immediately-pop
-
-  with-clause-meta:
-    # a WITH clause including its values or arguments
-    - meta_include_prototype: false
-    - meta_scope: meta.clause.with.sql
-    - include: immediately-pop
+###[ CTE WITH EXPRESSIONS ]####################################################
 
   cte-with:
     # <with clause> ::= WITH [ RECURSIVE ] <with list>
@@ -2244,6 +2232,18 @@ contexts:
         - maybe-table-alias
         - expect-table-name
     - include: else-pop
+
+  without-clause-meta:
+    # a WITHOUT clause including its arguments
+    - meta_include_prototype: false
+    - meta_scope: meta.clause.without.sql
+    - include: immediately-pop
+
+  with-clause-meta:
+    # a WITH clause including its values or arguments
+    - meta_include_prototype: false
+    - meta_scope: meta.clause.with.sql
+    - include: immediately-pop
 
   with-meta:
     # a WITH clause and the statement it prefixes
