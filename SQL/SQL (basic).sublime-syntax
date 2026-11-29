@@ -2985,24 +2985,6 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  maybe-check:
-    - match: \b(?i:check)\b
-      scope: keyword.other.sql
-      set: maybe-group
-    - include: else-pop
-
-  maybe-column:
-    - match: \b(?i:column)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-to:
-    - match: \b(?i:to)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
   expressions-or-column-names:
     - include: wildcard-identifiers
     - include: expressions
@@ -4568,6 +4550,26 @@ contexts:
     - include: group-end
     - include: column-alias-expressions
     - include: expressions-or-column-names
+
+###[ KEYWORDS ]################################################################
+
+  maybe-check:
+    - match: \b(?i:check)\b
+      scope: keyword.other.sql
+      set: maybe-group
+    - include: else-pop
+
+  maybe-column:
+    - match: \b(?i:column)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
 
 ###[ TYPES ]###################################################################
 
