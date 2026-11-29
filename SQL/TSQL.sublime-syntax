@@ -1556,8 +1556,6 @@ contexts:
     - match: '[-+/*%^|]='
       scope: keyword.operator.assignment.tsql
 
-###############################################################################
-
   operators:
     - meta_append: true
     # <modulo operation> ::= <dividend> % <divisor>
@@ -1567,6 +1565,8 @@ contexts:
     # see <scope resolution>
     - match: '::'
       scope: punctuation.accessor.double-colon.tsql
+
+###############################################################################
 
 variables:
   # numeric literals: no octal/binary integers, no underscores (0x binary constants
