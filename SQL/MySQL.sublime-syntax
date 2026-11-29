@@ -2933,9 +2933,9 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - match: \b(?i:tablespace)\b
       scope: variable.parameter.sql
-      push: maybe-tablespace-name
+      push: expect-tablespace-name
 
-  maybe-tablespace-name:
+  expect-tablespace-name:
     - include: assignment-operators
     - match: (?=\S)
       set:

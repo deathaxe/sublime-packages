@@ -2551,8 +2551,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
-    - match: (?=\S)
-      push: expect-variable-name
+    - include: expect-variable-names
 
   set-constraints-args:
     - include: constraint-check-times
@@ -2560,8 +2559,7 @@ contexts:
       scope: constant.language.sql
     - include: comma-separators
     - include: pop-before-terminator
-    - match: (?=\S)
-      push: expect-constraint-name
+    - include: expect-constraint-names
 
   set-role-args:
     - match: \b(?i:none)\b
@@ -2824,7 +2822,31 @@ contexts:
     - include: else-pop
 
   fetch-target-list:
-    - include: variable-name-separators
+    # <target specification> ::=
+    #     <host parameter specification>
+    #   | <SQL parameter reference>
+    #   | <column reference>
+    #   | <target array element specification>
+    #   | <dynamic parameter specification>
+    #   | <embedded variable specification>
+    #
+    # <SQL parameter reference> ::=
+    #   <basic identifier chain>
+    #
+    # <column reference> ::=
+    #     <basic identifier chain>
+    #   | MODULE <period> <qualified identifier> <period> <column name>
+    #
+    # <host parameter specification> ::= <host parameter name> [ <indicator parameter> ]
+    #
+    # <dynamic parameter specification> ::= <question mark>
+    #
+    # <embedded variable specification> ::= <embedded variable name> [ <indicator variable> ]
+    #
+    # <target array element specification> ::=
+    #   <target array reference>
+    #       <left bracket or trigraph> <simple value specification> <right bracket or trigraph>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#_6_4_value_specification_and_target_specification
     - match: (?=\S)
       set: [variable-declaration-separator, expect-variable-name]
 
@@ -4783,6 +4805,10 @@ contexts:
     - match: (?=\S)
       push: [maybe-operator, column-name, single-identifier]
 
+  expect-constraint-names:
+    - match: (?=\S)
+      push: [constraint-name, single-identifier]
+
   expect-constraint-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -5068,6 +5094,10 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.user.sql
     - include: immediately-pop
+
+  expect-variable-names:
+    - match: (?=\S)
+      push: [variable-name, single-identifier]
 
   expect-variable-name:
     # prevent prototypes from inheriting syntaxes

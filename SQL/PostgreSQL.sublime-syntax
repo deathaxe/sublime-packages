@@ -206,7 +206,7 @@ contexts:
     # USING <access method> (CREATE MATERIALIZED VIEW, CREATE TABLE AS)
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.psql
-      push: maybe-other-name
+      push: expect-other-name
     # IN { ROLE | GROUP } <role name> [ , ... ] | { ROLE | ADMIN } <role name> [ , ... ]
     - match: \b(?i:in)\b
       scope: storage.modifier.psql
@@ -455,9 +455,7 @@ contexts:
     - match: \b(?i:limit)\b
       scope: storage.modifier.psql
       pop: 1
-    - match: (?=[\w"])
-      set: expect-function-name
-    - include: else-pop
+    - include: expect-function-name
 
   subscription-refresh-args:
     # <subscription refresh clause> ::= REFRESH PUBLICATION
@@ -1676,7 +1674,7 @@ contexts:
     - match: \b(?i:database|system)\b
       scope: keyword.other.psql
       push:
-        - maybe-other-name
+        - expect-other-name
         - maybe-concurrently
     # <table and columns> ::= [ ONLY ] <table name> [ * ] [ ( <column name> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-vacuum.html
@@ -1692,24 +1690,14 @@ contexts:
   maintenance-using-args:
     - match: \b(?i:index)\b
       scope: keyword.other.psql
-      set: maybe-index-name
-    - include: maybe-index-name
-
-  maybe-index-name:
-    - match: (?=[^\s;])
       set: expect-index-name
-    - include: else-pop
+    - include: expect-index-name
 
   maybe-concurrently:
     # see <refresh materialized view statement>, <create index statement>: [ CONCURRENTLY ]
     - match: \b(?i:concurrently)\b
       scope: keyword.other.ddl.psql
       pop: 1
-    - include: else-pop
-
-  maybe-other-name:
-    - match: (?=[\w"])
-      set: expect-other-name
     - include: else-pop
 
   notify-statement:

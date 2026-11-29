@@ -482,10 +482,7 @@ contexts:
 
   maybe-statistics-name:
     - include: statement-end
-    - include: pop-on-top-level-reserved-word
-    - match: (?=[\w\[])
-      set: expect-index-name
-    - include: else-pop
+    - include: expect-index-name
 
   update-statistics-with-clause:
     - match: \b(?i:with)\b
