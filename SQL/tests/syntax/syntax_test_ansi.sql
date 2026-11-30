@@ -2727,7 +2727,7 @@ CREATE SCHEMA s;
 --             ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
---            ^ entity.name.struct.other.sql
+--            ^ entity.name.struct.database.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- CREATE SCHEMA <schema name> AUTHORIZATION <schema authorization identifier>
@@ -2737,7 +2737,7 @@ CREATE SCHEMA s AUTHORIZATION u;
 --                             ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
---            ^ entity.name.struct.other.sql
+--            ^ entity.name.struct.database.sql
 --              ^^^^^^^^^^^^^ storage.modifier.sql
 --                            ^ meta.username.sql
 --                             ^ punctuation.terminator.statement.sql

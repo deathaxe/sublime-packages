@@ -603,7 +603,7 @@ contexts:
   maybe-schema-creation-name:
     - match: (?=\b(?i:authorization)\b)
       pop: 1
-    - include: expect-other-creation-name
+    - include: expect-database-creation-name
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 

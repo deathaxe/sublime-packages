@@ -4838,7 +4838,7 @@ CREATE SCHEMA s AUTHORIZATION bob;
 --                               ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
---            ^ entity.name.struct.other.sql
+--            ^ entity.name.struct.database.sql
 --              ^^^^^^^^^^^^^ storage.modifier.psql
 --                            ^^^ meta.username.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -4850,7 +4850,7 @@ CREATE SCHEMA s;
 --             ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
---            ^ entity.name.struct.other.sql
+--            ^ entity.name.struct.database.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- CREATE SCHEMA IF NOT EXISTS <schema name>
@@ -4863,7 +4863,7 @@ CREATE SCHEMA IF NOT EXISTS s;
 --            ^^ keyword.control.conditional.if.sql
 --               ^^^ keyword.operator.logical.sql
 --                   ^^^^^^ keyword.operator.logical.sql
---                          ^ entity.name.struct.other.sql
+--                          ^ entity.name.struct.database.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
