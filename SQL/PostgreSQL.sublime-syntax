@@ -1268,7 +1268,7 @@ contexts:
     # targets
     - match: \b(?i:cast)\b
       scope: support.function.psql
-      push: cast-arguments
+      push: cast-argument-list
     - match: \b(?i:column)\b
       scope: keyword.other.ddl.sql
       push: expect-column-name
@@ -2192,7 +2192,7 @@ contexts:
       scope: support.function.psql
       set:
         - maybe-table-alias
-        - function-call-arguments
+        - function-call-argument-list
     # <xmltable> ::= XMLTABLE (
     #   [ XMLNAMESPACES ( <namespace uri> AS <namespace name> [ , ... ] ) , ]
     #   <row expression> PASSING [ BY { REF | VALUE } ] <document expression> [ BY { REF | VALUE } ]
@@ -2203,7 +2203,7 @@ contexts:
       scope: support.function.psql
       set:
         - maybe-table-alias
-        - json-function-arguments
+        - json-function-argument-list
     # <rows from item> ::= ROWS FROM ( <function call> [ AS ( <column definition> [ , ... ] ) ]
     #   [ , ... ] ) [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS

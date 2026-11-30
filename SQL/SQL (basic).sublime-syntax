@@ -3063,101 +3063,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  column-alias-expressions:
-    # <as clause> ::= [ AS ] <column name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-clause
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: expect-column-alias-name
-
-  constraint-expressions:
-    # <table constraint definition> ::= [ <constraint name definition> ] <table constraint>
-    #   [ <constraint characteristics> ]
-    # <constraint name definition> ::= CONSTRAINT <constraint name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-constraint-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name-definition
-    - match: \b(?i:constraint)\b
-      scope: storage.modifier.sql
-      push: expect-constraint-name
-
-  lateral-expressions:
-    # see <lateral derived table> (LATERAL after a comma of a FROM list)
-    - match: \b(?i:lateral)\b(?=\s*\()
-      scope: keyword.other.dml.sql
-      push: table-name-or-subquery
-
-  within-group-expressions:
-    # <within group specification> ::= WITHIN GROUP ( ORDER BY <sort specification list> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#within-group-specification
-    - match: \b(?i:within)\b
-      scope: keyword.other.sql
-      push: within-group-args
-
-  within-group-args:
-    - match: \b(?i:group)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-###[ FUNCTION EXPRESSIONS ]####################################################
-
-  aggregate-filter-expressions:
-    # <filter clause> ::= FILTER ( WHERE <search condition> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#filter-clause
-    - match: \b(?i:filter)\b(?=\s*\(\s*(?i:where)\b)
-      scope: keyword.other.dml.sql
-      push: aggregate-filter
-
-  aggregate-filter:
-    - match: (\()\s*((?i:where))\b
-      captures:
-        1: punctuation.section.group.begin.sql
-        2: keyword.other.dml.sql
-      set: inside-aggregate-filter
-    - include: else-pop
-
-  inside-aggregate-filter:
-    - meta_scope: meta.aggregate-filter.sql meta.group.sql
-    - include: group-end
-    - include: expressions-or-column-names
-
-  built-in-user-function-call:
-    - match: \b{{builtin_user_functions}}\b
-      scope: support.function.user.sql
-      set: function-call-arguments
-
-  function-call-arguments:
-    - meta_include_prototype: false
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-function-call-arguments
-    - include: else-pop
-
-  inside-function-call-arguments:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
-    - include: function-call-argument-separators
-    # <array aggregate function> ::=
-    #   ARRAY_AGG ( <value expression> [ ORDER BY <sort specification list> ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-aggregate-function
-    - include: order-by-keywords
-    - include: sort-order-keywords
-    # scalar subquery as function argument, e.g. ARRAY(SELECT ...)
-    - include: select-statements
-    - include: distinct
-    - include: set-quantifier-all
-    - include: expressions-or-column-names
-
-  function-call-argument-separators:
-    - match: ','
-      scope: punctuation.separator.arguments.sql
-
-  function-call-arguments-end:
-    - match: \)
-      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
-      pop: 1
-
   collection-constructors:
     - match: \b(?i:array|multiset)\b
       scope: keyword.declaration.sql
@@ -3197,6 +3102,66 @@ contexts:
       pop: 1
     - include: expressions-or-column-names
 
+  column-alias-expressions:
+    # <as clause> ::= [ AS ] <column name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-clause
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-column-alias-name
+
+  constraint-expressions:
+    # <table constraint definition> ::= [ <constraint name definition> ] <table constraint>
+    #   [ <constraint characteristics> ]
+    # <constraint name definition> ::= CONSTRAINT <constraint name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-constraint-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name-definition
+    - match: \b(?i:constraint)\b
+      scope: storage.modifier.sql
+      push: expect-constraint-name
+
+  lateral-expressions:
+    # see <lateral derived table> (LATERAL after a comma of a FROM list)
+    - match: \b(?i:lateral)\b(?=\s*\()
+      scope: keyword.other.dml.sql
+      push: table-name-or-subquery
+
+  within-group-expressions:
+    # <within group specification> ::= WITHIN GROUP ( ORDER BY <sort specification list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#within-group-specification
+    - match: \b(?i:within)\b
+      scope: keyword.other.sql
+      push: within-group-args
+
+  within-group-args:
+    - match: \b(?i:group)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+###[ FILTER EXPRESSIONS ]######################################################
+
+  aggregate-filter-expressions:
+    # <filter clause> ::= FILTER ( WHERE <search condition> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#filter-clause
+    - match: \b(?i:filter)\b(?=\s*\(\s*(?i:where)\b)
+      scope: keyword.other.dml.sql
+      push: aggregate-filter
+
+  aggregate-filter:
+    - match: (\()\s*((?i:where))\b
+      captures:
+        1: punctuation.section.group.begin.sql
+        2: keyword.other.dml.sql
+      set: inside-aggregate-filter
+    - include: else-pop
+
+  inside-aggregate-filter:
+    - meta_scope: meta.aggregate-filter.sql meta.group.sql
+    - include: group-end
+    - include: expressions-or-column-names
+
+###[ FUNCTION EXPRESSIONS ]####################################################
+
   function-calls:
     - include: built-in-aggregate-function-calls
     - include: built-in-scalar-function-calls
@@ -3212,7 +3177,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-set-function
     - match: \b{{aggregate_functions}}(?=\s*\()
       scope: support.function.aggregate.sql
-      push: function-call-arguments
+      push: function-call-argument-list
 
   built-in-scalar-function-calls:
     # <datetime value function> ::= <current date value function>
@@ -3223,17 +3188,17 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
     - match: \b{{builtin_scalar_functions}}\b
       scope: support.function.scalar.sql
-      push: function-call-arguments
+      push: function-call-argument-list
     # see <cast specification>
     - match: \b(?i:cast)(?=\s*\()
       scope: support.function.sql
-      push: cast-arguments
+      push: cast-argument-list
     # functions with keyword separated arguments
     # <extract expression> ::= EXTRACT ( <extract field> FROM <extract source> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extract-expression
     - match: \b(?i:extract)(?=\s*\()
       scope: support.function.sql
-      push: extract-arguments
+      push: extract-argument-list
     # SQL/JSON functions with keyword clauses
     # <JSON value function> ::= JSON_VALUE ( <JSON API common syntax> [ <JSON returning clause> ]
     #   [ <JSON value empty behavior> ON EMPTY ] [ <JSON value error behavior> ON ERROR ] )
@@ -3262,7 +3227,7 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-json.html
     - match: \b(?i:json(?:_(?:objectagg|object|arrayagg|array|value|query|exists|table|serialize|scalar))?)(?=\s*\()
       scope: support.function.sql
-      push: json-function-arguments
+      push: json-function-argument-list
     # <character position expression> ::= POSITION ( <character value expression 1> IN
     #   <character value expression 2> [ USING <char length units> ] )
     # <character substring function> ::= SUBSTRING ( <character value expression>
@@ -3285,9 +3250,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-overlay-function
     - match: \b{{special_argument_functions}}(?=\s*\()
       scope: support.function.sql
-      push: special-function-arguments
+      push: special-function-argument-list
 
-  cast-arguments:
+  cast-argument-list:
     # <cast specification> ::=
     #   CAST ( <cast operand> AS <cast target> [ FORMAT <cast template> ] )
     # <cast operand> ::= <value expression> | <implicitly typed value specification>
@@ -3296,45 +3261,55 @@ contexts:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-cast-arguments
+      set: inside-cast-argument-list
     - include: else-pop
 
-  inside-cast-arguments:
+  inside-cast-argument-list:
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
+    - include: function-call-argument-list-end
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: expect-type
     - include: expressions-or-column-names
 
-  extract-arguments:
+  extract-argument-list:
     # <extract field> ::= <primary datetime field> | <time zone field>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extract-field
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-extract-arguments
+      set: inside-extract-argument-list
     - include: else-pop
 
-  inside-extract-arguments:
+  inside-extract-argument-list:
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
+    - include: function-call-argument-list-end
     - match: \b{{simple_identifier}}\b(?=\s+(?i:from)\b)
       scope: keyword.other.unit.sql
     - match: \b(?i:from)\b
       scope: keyword.other.sql
     - include: expressions-or-column-names
 
-  json-function-arguments:
+  json-table-functions:
+    # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
+    #   [ <JSON table plan clause> ] [ <JSON table error behavior> ON ERROR ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table
+    - match: \b(?i:json_table)(?=\s*\()
+      scope: support.function.sql
+      set:
+        - maybe-table-alias
+        - json-function-argument-list
+
+  json-function-argument-list:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-json-function-arguments
+      set: inside-json-function-argument-list
     - include: else-pop
 
-  inside-json-function-arguments:
+  inside-json-function-argument-list:
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
+    - include: function-call-argument-list-end
     - include: function-call-argument-separators
     # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
     #   [ <JSON input clause> ] [ <JSON output clause> ] )
@@ -3342,6 +3317,98 @@ contexts:
     - include: select-statements
     - include: json-clauses
     - include: expressions-or-column-names
+
+  special-function-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-special-function-argument-list
+    - include: else-pop
+
+  inside-special-function-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - match: \b{{special_function_argument_keywords}}\b
+      scope: keyword.other.sql
+    - include: expressions-or-column-names
+
+  built-in-user-function-calls:
+    - match: \b{{builtin_user_functions}}\b
+      scope: support.function.user.sql
+      push: function-call-argument-list
+
+  built-in-user-function-call:
+    - match: \b{{builtin_user_functions}}\b
+      scope: support.function.user.sql
+      set: function-call-argument-list
+
+  user-defined-function-calls:
+    # <routine invocation> ::= <routine name> <SQL argument list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
+    - match: \b{{simple_identifier}}(?=\s*\()
+      scope: support.function.sql
+      push: function-call-argument-list
+
+  function-call-argument-list:
+    - meta_include_prototype: false
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-function-call-argument-list
+    - include: else-pop
+
+  inside-function-call-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    # <array aggregate function> ::=
+    #   ARRAY_AGG ( <value expression> [ ORDER BY <sort specification list> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-aggregate-function
+    - include: order-by-keywords
+    - include: sort-order-keywords
+    # scalar subquery as function argument, e.g. ARRAY(SELECT ...)
+    - include: select-statements
+    - include: distinct
+    - include: set-quantifier-all
+    - include: expressions-or-column-names
+
+  function-call-argument-list-end:
+    - match: \)
+      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+      pop: 1
+
+  function-call-argument-separators:
+    - match: ','
+      scope: punctuation.separator.arguments.sql
+
+###[ GROUPS EXPRESSIONS ]######################################################
+
+  groups:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-group
+
+  inside-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: sql
+
+  group-end:
+    - match: \)
+      scope: punctuation.section.group.end.sql
+      pop: 1
+
+  maybe-group:
+    - include: group
+    - include: else-pop
+
+  group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-group
+
+###[ JSON CLAUSES ]############################################################
 
   json-clauses:
     # <JSON returning clause> ::= RETURNING <data type>
@@ -3459,93 +3526,6 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
-
-  special-function-arguments:
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-special-function-arguments
-    - include: else-pop
-
-  inside-special-function-arguments:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
-    - include: function-call-argument-separators
-    - match: \b{{special_function_argument_keywords}}\b
-      scope: keyword.other.sql
-    - include: expressions-or-column-names
-
-  built-in-user-function-calls:
-    - match: \b{{builtin_user_functions}}\b
-      scope: support.function.user.sql
-      push: function-call-arguments
-
-  user-defined-function-calls:
-    # <routine invocation> ::= <routine name> <SQL argument list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
-    - match: \b{{simple_identifier}}(?=\s*\()
-      scope: support.function.sql
-      push: function-call-arguments
-
-  interval-literals:
-    # <interval literal> ::= INTERVAL [ <sign> ] <interval string> <interval qualifier>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-literal
-    - match: \b(?i:interval)\b(?=\s*[-+]?\s*')
-      scope: storage.type.sql
-      push:
-        - interval-literal-qualifier
-        - single-string
-        - maybe-sign
-
-  interval-literal-qualifier:
-    - match: \b{{interval_qualifier}}
-      scope: keyword.other.unit.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-sign:
-    # <sign> ::= <plus sign> | <minus sign>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sign
-    - match: '[-+]'
-      scope: keyword.operator.arithmetic.sql
-      pop: 1
-    - include: else-pop
-
-  json-table-functions:
-    # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
-    #   [ <JSON table plan clause> ] [ <JSON table error behavior> ON ERROR ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table
-    - match: \b(?i:json_table)(?=\s*\()
-      scope: support.function.sql
-      set:
-        - maybe-table-alias
-        - json-function-arguments
-
-###[ GROUPS EXPRESSIONS ]######################################################
-
-  groups:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push: inside-group
-
-  inside-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: sql
-
-  group-end:
-    - match: \)
-      scope: punctuation.section.group.end.sql
-      pop: 1
-
-  maybe-group:
-    - include: group
-    - include: else-pop
-
-  group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-group
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -4347,7 +4327,7 @@ contexts:
       scope: support.function.sql
       set:
         - maybe-table-alias
-        - function-call-arguments
+        - function-call-argument-list
 
   table-name-or-function-call:
     - match: (?=\S)
@@ -4371,7 +4351,7 @@ contexts:
     - match: ''
       set:
         - maybe-table-alias
-        - function-call-arguments
+        - function-call-argument-list
         - table-valued-function-name
         - single-identifier
 
@@ -4403,7 +4383,7 @@ contexts:
 
   inside-graph-table-arguments:
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
+    - include: function-call-argument-list-end
     - include: statement-end
     - match: \b(?i:match)\b
       scope: keyword.other.graph.sql
@@ -4416,7 +4396,7 @@ contexts:
     # <graph table columns clause> ::= COLUMNS ( <derived column> [ , ... ] )
     - match: \b(?i:columns)\b
       scope: keyword.other.graph.sql
-      push: graph-table-columns
+      push: maybe-graph-table-column-list
 
   graph-pattern:
     # <graph pattern> ::= <path pattern list> [ <keep clause> ] [ <graph pattern where clause> ]
@@ -4539,13 +4519,13 @@ contexts:
     - include: statement-end
     - include: graph-element-pattern-filler
 
-  graph-table-columns:
+  maybe-graph-table-column-list:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: inside-graph-table-columns
+      set: inside-graph-table-column-list
     - include: else-pop
 
-  inside-graph-table-columns:
+  inside-graph-table-column-list:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: column-alias-expressions
@@ -4568,6 +4548,32 @@ contexts:
   maybe-to:
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+###[ OTHER EXPRESSIONS ]#######################################################
+
+  interval-literals:
+    # <interval literal> ::= INTERVAL [ <sign> ] <interval string> <interval qualifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-literal
+    - match: \b(?i:interval)\b
+      scope: storage.type.sql
+      push:
+        - interval-literal-qualifier
+        - single-string
+        - maybe-sign
+
+  interval-literal-qualifier:
+    - match: \b{{interval_qualifier}}
+      scope: keyword.other.unit.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-sign:
+    # <sign> ::= <plus sign> | <minus sign>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sign
+    - match: '[-+]'
+      scope: keyword.operator.arithmetic.sql
       pop: 1
     - include: else-pop
 

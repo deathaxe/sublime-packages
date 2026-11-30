@@ -2179,12 +2179,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_if
     - match: \b(?i:if)\b(?=\s*\((?![^;]*\b(?i:then)\b))
       scope: support.function.sql
-      push: function-call-arguments
+      push: function-call-argument-list
     # <repeat function> ::= REPEAT ( <string expression> , <count> )
     # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_repeat
     - match: \b(?i:repeat)\b(?=\s*\()
       scope: support.function.sql
-      push: function-call-arguments
+      push: function-call-argument-list
     # <if statement> ::= IF <search condition> THEN <statement list>
     #   [ ELSEIF <search condition> THEN <statement list> ] ... [ ELSE <statement list> ] END IF
     # https://dev.mysql.com/doc/refman/26.10/en/if.html
@@ -2251,7 +2251,7 @@ contexts:
       captures:
         2: punctuation.accessor.dot.sql
         3: support.function.sql
-      set: function-call-arguments
+      set: function-call-argument-list
     - include: else-pop
 
   delimiter-meta:
@@ -2557,7 +2557,7 @@ contexts:
     #   | IN BOOLEAN MODE | WITH QUERY EXPANSION
     # https://dev.mysql.com/doc/refman/26.10/en/fulltext-search.html
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
+    - include: function-call-argument-list-end
     - match: \b(?i:in)\b
       scope: keyword.other.mysql
       push: against-in-args
@@ -2589,7 +2589,7 @@ contexts:
 
   inside-current-user-in-arguments:
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
+    - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: statement-end
     - match: (?=\S)
@@ -2604,7 +2604,7 @@ contexts:
 
   inside-json-duality-object-arguments:
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
+    - include: function-call-argument-list-end
     - include: function-call-argument-separators
     # <json duality key value pair> ::= <key name> : <value expression>
     # <table annotations expression> ::= ( <table annotation> [ , ... ] )
@@ -3154,7 +3154,7 @@ contexts:
       scope: keyword.other.ddl.sql
     - match: \b(?i:password)
       scope: support.function.sql
-      push: function-call-arguments
+      push: function-call-argument-list
     - include: strings
     - include: pop-on-top-level-reserved-word
 
@@ -3445,7 +3445,7 @@ contexts:
         - maybe-on-table
     - match: \b(?i:json_table)\b
       scope: support.function.mysql
-      set: function-call-arguments
+      set: function-call-argument-list
 
   maybe-on-table:
     - match: \b(?i:on)\b

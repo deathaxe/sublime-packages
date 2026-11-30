@@ -233,7 +233,7 @@ contexts:
     - meta_scope: meta.statement.raiserror.sql
     - match: \b(?i:raiserror)\b(?=\s*\()
       scope: support.function.sql
-      push: function-call-arguments
+      push: function-call-argument-list
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
       push:
@@ -1059,7 +1059,7 @@ contexts:
     # <convert function> ::= CONVERT ( <data type> [ ( <length> ) ] , <expression> [ , <style> ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-arguments-end
+    - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: expressions-or-column-names
 
@@ -1113,7 +1113,7 @@ contexts:
 
 ###[ FUNCTION EXPRESSIONS ]####################################################
 
-  inside-function-call-arguments:
+  inside-function-call-argument-list:
     - meta_prepend: true
     - include: datepart-units
 
@@ -1123,7 +1123,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/try-cast-transact-sql
     - match: \b(?i:try_cast)(?=\s*\()
       scope: support.function.sql
-      push: cast-arguments
+      push: cast-argument-list
     # see <convert function>
     - match: \b(?i:convert)(?=\s*\()
       scope: support.function.scalar.sql
@@ -1132,13 +1132,13 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/getdate-transact-sql
     - match: \b(?i:getdate)(?=\s*\()
       scope: support.function.scalar.sql
-      push: function-call-arguments
+      push: function-call-argument-list
 
   user-defined-function-calls:
     - meta_append: true
     - match: (?={{identifier_for_lookahead}}\s*\()
       push:
-        - function-call-arguments
+        - function-call-argument-list
         - function-name
         - single-identifier
 
@@ -1672,7 +1672,7 @@ contexts:
     - match: \b{{table_function_keywords}}\b
       scope: keyword.other.tsql
     - include: equals-assignment-operators
-    - include: inside-function-call-arguments
+    - include: inside-function-call-argument-list
 
   table-subquery:
     - meta_append: true
@@ -1699,7 +1699,7 @@ contexts:
       set: maybe-table-alias
     - match: ';'
       scope: punctuation.separator.sequence.tsql
-    - include: inside-function-call-arguments
+    - include: inside-function-call-argument-list
 
 ###[ TYPES ]###################################################################
 

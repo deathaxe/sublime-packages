@@ -80,7 +80,7 @@ contexts:
     - include: statement-end
     - match: \b{{index_identifier_functions}}\b
       scope: support.function.scalar.cql
-      push: function-call-arguments
+      push: function-call-argument-list
     - include: expect-column-names
 
   using-class-clauses:
@@ -681,7 +681,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
     - match: \b{{cql_scalar_functions}}(?=\s*\()
       scope: support.function.scalar.cql
-      push: function-call-arguments
+      push: function-call-argument-list
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
