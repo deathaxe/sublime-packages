@@ -933,19 +933,6 @@ contexts:
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
-  drop-behavior-keywords:
-    # a <drop behavior> | <alter routine behavior> in a list of options
-    - match: (?=\b{{drop_behaviors}}\b)
-      push: drop-behavior
-
-  drop-behavior:
-    # <drop behavior> ::= CASCADE | RESTRICT
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
-    - match: \b{{drop_behaviors}}\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
   drop-statements:
     # <SQL schema manipulation statement> ::= <drop schema statement> | <alter table statement>
     #   | <drop table statement> | <drop view statement> | <alter routine statement>
@@ -957,6 +944,19 @@ contexts:
         - drop-meta
         - drop-behavior
         - drop-target
+
+  drop-behaviors:
+    # a <drop behavior> | <alter routine behavior> in a list of options
+    - match: \b{{drop_behaviors}}\b
+      scope: keyword.other.ddl.sql
+
+  drop-behavior:
+    # <drop behavior> ::= CASCADE | RESTRICT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
+    - match: \b{{drop_behaviors}}\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
 
   drop-meta:
     - meta_include_prototype: false
@@ -1351,7 +1351,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-identity-column-generation-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-identity-column-option
     - include: sequence-options
-    - include: drop-behavior-keywords
+    - include: drop-behaviors
     - include: alter-column-action-end
     - include: pop-on-top-level-reserved-word
     - include: expressions
@@ -3916,7 +3916,7 @@ contexts:
       push: expect-function-name
     # <alter routine behavior> ::= RESTRICT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-behavior
-    - include: drop-behavior-keywords
+    - include: drop-behaviors
     - include: column-modifiers
     - include: create-common-args
 

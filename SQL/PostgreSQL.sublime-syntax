@@ -1152,7 +1152,7 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: target-table
     - include: wildcard-identifiers
-    - include: drop-behavior-keywords
+    - include: drop-behaviors
 
 ###[ DML SET STATEMENTS ]######################################################
 
@@ -2056,7 +2056,7 @@ contexts:
         - grant-with-clause-args
     # CASCADE | RESTRICT (REVOKE)
     # https://www.postgresql.org/docs/current/sql-revoke.html
-    - include: drop-behavior-keywords
+    - include: drop-behaviors
     - match: \b{{object_privileges}}\b
       scope: constant.language.sql
 
