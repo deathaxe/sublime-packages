@@ -3896,10 +3896,10 @@ CREATE TRANSFORM FOR t1 g (FROM SQL WITH FUNCTION f1 (t1), TO SQL WITH FUNCTION 
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^ keyword.other.ddl.sql
 --                   ^^ support.type.sql
---                      ^ meta.other-name.sql
+--                      ^ meta.group-name.sql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^ keyword.other.ddl.sql
---                              ^^^ keyword.other.ddl.sql
+--                              ^^^ constant.other.language.sql
 --                                  ^^^^ keyword.other.ddl.sql
 --                                       ^^^^^^^^ keyword.other.ddl.sql
 --                                                ^^ meta.procedure-name.sql
@@ -3908,7 +3908,7 @@ CREATE TRANSFORM FOR t1 g (FROM SQL WITH FUNCTION f1 (t1), TO SQL WITH FUNCTION 
 --                                                      ^ punctuation.section.group.end.sql
 --                                                       ^ punctuation.separator.sequence.sql
 --                                                         ^^ keyword.other.ddl.sql
---                                                            ^^^ keyword.other.ddl.sql
+--                                                            ^^^ constant.other.language.sql
 --                                                                ^^^^ keyword.other.ddl.sql
 --                                                                     ^^^^^^^^ keyword.other.ddl.sql
 --                                                                              ^^ meta.procedure-name.sql
@@ -3929,10 +3929,10 @@ CREATE TRANSFORMS FOR t1 g (TO SQL WITH FUNCTION f2);
 --     ^^^^^^^^^^ keyword.other.ddl.sql
 --                ^^^ keyword.other.ddl.sql
 --                    ^^ support.type.sql
---                       ^ meta.other-name.sql
+--                       ^ meta.group-name.sql
 --                         ^ punctuation.section.group.begin.sql
 --                          ^^ keyword.other.ddl.sql
---                             ^^^ keyword.other.ddl.sql
+--                             ^^^ constant.other.language.sql
 --                                 ^^^^ keyword.other.ddl.sql
 --                                      ^^^^^^^^ keyword.other.ddl.sql
 --                                               ^^ meta.procedure-name.sql

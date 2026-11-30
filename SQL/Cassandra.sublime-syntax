@@ -765,7 +765,7 @@ contexts:
     - include: group-end
     - include: statement-end
     - include: comma-separators
-    - include: type-list-items
+    - include: expect-types
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 

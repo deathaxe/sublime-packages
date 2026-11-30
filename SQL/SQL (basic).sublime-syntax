@@ -127,8 +127,9 @@ contexts:
     - include: create-cast
     - include: create-function
     - include: create-index
-    - include: create-table
     - include: create-schema
+    - include: create-table
+    - include: create-transform
     # see <view definition>
     - match: \b{{ddl_target_other_modifier}}\b
       scope: storage.modifier.sql
@@ -145,16 +146,6 @@ contexts:
       set:
         - create-cast-args
         - create-cast-types
-    # <transform definition> ::= CREATE { TRANSFORM | TRANSFORMS } FOR
-    #   <schema-resolved user-defined type name> <transform group> ...
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-definition
-    - match: \b(?i:(transforms?)\s+(for))\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.ddl.sql
-      set:
-        - create-transform-args
-        - expect-type
 
   create-cast-args:
     - include: cast-function-with-clauses
@@ -213,11 +204,7 @@ contexts:
     - include: group-end
     - include: statement-end
     - include: comma-separators
-    - include: type-list-items
-
-  type-list-items:
-    - match: (?=\S)
-      push: expect-type
+    - include: expect-types
 
   cast-function-with-clauses:
     - match: \b(?i:with)\b
@@ -241,42 +228,7 @@ contexts:
     - include: group-end
     - include: statement-end
     - include: assignment-as
-    - include: type-list-items
-
-  create-transform-args:
-    # <transform group> ::= <group name> ( <transform element list> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group
-    - include: language-clauses
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push: inside-transform-elements
-    - match: (?=\b{{simple_identifier}}\s*\()
-      push: [other-name, single-identifier]
-    - include: create-common-args
-
-  inside-transform-elements:
-    # <transform element list> ::= <transform element> [ , <transform element> ]
-    # <transform element> ::= <to sql> | <from sql>
-    # <to sql> ::= TO SQL WITH <to sql function>
-    # <from sql> ::= FROM SQL WITH <from sql function>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-element-list
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-element
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#to-sql
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-sql
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: statement-end
-    - include: comma-separators
-    - match: \b(?i:from|to)\b
-      scope: keyword.other.ddl.sql
-      push: transform-element-args
-    - include: cast-function-with-clauses
-
-  transform-element-args:
-    - match: \b(?i:sql)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
+    - include: expect-types
 
   create-function:
     # <schema routine> ::= <schema procedure> | <schema function>
@@ -337,6 +289,46 @@ contexts:
   create-index-condition:
     - meta_include_prototype: false
     - include: maybe-condition
+
+  create-transform:
+    # <transform definition> ::= CREATE { TRANSFORM | TRANSFORMS } FOR
+    #   <schema-resolved user-defined type name> <transform group> ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-definition
+    - match: \b(?i:(transforms?)\s+(for))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      set:
+        - maybe-transform-element-list
+        - expect-group-name
+        - expect-type
+
+  maybe-transform-element-list:
+    # <transform group> ::= <group name> ( <transform element list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-transform-element-list
+    - include: else-pop
+
+  inside-transform-element-list:
+    # <transform element list> ::= <transform element> [ , <transform element> ]
+    # <transform element> ::= <to sql> | <from sql>
+    # <to sql> ::= TO SQL WITH <to sql function>
+    # <from sql> ::= FROM SQL WITH <from sql function>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-element-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-element
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#to-sql
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-sql
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: statement-end
+    - include: comma-separators
+    - include: cast-function-with-clauses
+    - match: \b(?i:from|to)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:sql)\b
+      scope: constant.other.language.sql
 
   create-other:
     # <schema element> ::= <table definition> | <view definition> | <domain definition>
@@ -4624,6 +4616,10 @@ contexts:
       pop: 1
     - include: else-pop
 
+  expect-types:
+    - match: (?=\S)
+      push: expect-type
+
   expect-type:
     - meta_include_prototype: false
     - include: comments
@@ -4948,6 +4944,26 @@ contexts:
     - meta_scope: entity.name.struct.index.sql
     - include: immediately-pop
 
+  expect-group-names:
+    - match: (?=\S)
+      push: [group-name, single-identifier]
+
+  expect-group-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [group-name, single-identifier]
+
+  group-name:
+    - meta_include_prototype: false
+    - meta_scope: meta.group-name.sql
+    - include: immediately-pop
+
+  expect-index-names:
+    - match: (?=\S)
+      push: [index-name, single-identifier]
+
   expect-index-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -4959,10 +4975,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.index-name.sql
     - include: immediately-pop
-
-  expect-index-names:
-    - match: (?=\S)
-      push: [index-name, single-identifier]
 
   expect-other-creation-name:
     # prevent prototypes from inheriting syntaxes
