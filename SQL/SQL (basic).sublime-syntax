@@ -141,31 +141,54 @@ contexts:
     #   WITH <cast function> [ AS ASSIGNMENT ]
     # (AS IMPLICIT is a PostgreSQL extension)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-cast-definition
-    - match: \b(?i:cast)\b(?=\s*\()
+    - match: \b(?i:cast)\b
       scope: keyword.other.ddl.sql
       set:
         - create-cast-args
-        - create-cast-types
+        - create-cast-argument-list
+
+  create-cast-argument-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-create-cast-argument-list
+    - include: else-pop
+
+  inside-create-cast-argument-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: statement-end
+    - include: assignment-as
+    - include: expect-types
 
   create-cast-args:
-    - include: cast-function-with-clauses
-    - match: \b(?i:without)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - without-clause-meta
-        - cast-function-arguments
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: cast-as-args
+    - include: cast-as-clauses
+    - include: cast-with-clauses
     - include: create-common-args
 
-  cast-as-args:
+  cast-as-clauses:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: cast-as-clause-args
+
+  cast-as-clause-args:
     - match: \b(?i:assignment|implicit)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
-  cast-function-arguments:
+  cast-with-clauses:
+    - match: \b(?i:without)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - without-clause-meta
+        - cast-with-clause-args
+    - match: \b(?i:with)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - with-clause-meta
+        - cast-with-clause-args
+
+  cast-with-clause-args:
     # <cast function> ::= <specific routine designator>
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
     #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
@@ -206,29 +229,9 @@ contexts:
     - include: comma-separators
     - include: expect-types
 
-  cast-function-with-clauses:
-    - match: \b(?i:with)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - with-clause-meta
-        - cast-function-arguments
-
   create-common-args:
     - include: expressions
     - include: pop-on-top-level-reserved-word
-
-  create-cast-types:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-create-cast-types
-    - include: else-pop
-
-  inside-create-cast-types:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: statement-end
-    - include: assignment-as
-    - include: expect-types
 
   create-function:
     # <schema routine> ::= <schema procedure> | <schema function>
@@ -324,7 +327,7 @@ contexts:
     - include: group-end
     - include: statement-end
     - include: comma-separators
-    - include: cast-function-with-clauses
+    - include: cast-with-clauses
     - match: \b(?i:from|to)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:sql)\b
