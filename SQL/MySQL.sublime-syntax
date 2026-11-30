@@ -143,7 +143,7 @@ contexts:
       set:
         - create-library-args
         - expect-other-creation-name
-        - create-other-condition
+        - maybe-condition
 
   create-library-args:
     - match: \b(?i:(language)\s+(javascript))\b
@@ -181,7 +181,7 @@ contexts:
         - create-common-args
         - expect-masking-policy-parameters
         - expect-other-creation-name
-        - create-other-condition
+        - maybe-condition
 
   expect-masking-policy-parameters:
     - match: \(
@@ -331,7 +331,7 @@ contexts:
       set:
         - create-other-args
         - expect-other-creation-name
-        - create-other-condition
+        - maybe-condition
     - include: else-pop
 
   create-view-security:
@@ -350,7 +350,7 @@ contexts:
       set:
         - create-other-args
         - expect-other-creation-name
-        - create-other-condition
+        - maybe-condition
     - include: else-pop
 
   create-view-definer:

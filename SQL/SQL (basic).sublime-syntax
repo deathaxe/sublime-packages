@@ -359,7 +359,7 @@ contexts:
       set:
         - create-other-args
         - expect-other-creation-name
-        - create-other-condition
+        - maybe-condition
 
   create-other-args:
     - match: \b(?i:as)\b
@@ -584,10 +584,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  create-other-condition:
-    - meta_include_prototype: false
-    - include: maybe-condition
-
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
   create-schema:
@@ -602,7 +598,7 @@ contexts:
       set:
         - create-other-args
         - maybe-schema-creation-name
-        - create-other-condition
+        - maybe-condition
 
   maybe-schema-creation-name:
     - match: (?=\b(?i:authorization)\b)
@@ -1038,14 +1034,10 @@ contexts:
       set:
         - drop-other-args
         - expect-other-name
-        - drop-other-condition
+        - maybe-condition
 
   drop-other-args:
     - include: maybe-on-table-name
-
-  drop-other-condition:
-    - meta_include_prototype: false
-    - include: maybe-condition
 
   drop-table:
     # <drop table statement> ::= DROP TABLE <table name> <drop behavior>

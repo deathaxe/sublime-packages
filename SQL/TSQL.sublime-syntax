@@ -160,7 +160,7 @@ contexts:
       set:
         - create-sequence-args
         - expect-other-creation-name
-        - create-other-condition
+        - maybe-condition
 
   sequence-options:
     # see <create sequence statement>: [ CACHE [ <constant> ] | NO CACHE ]

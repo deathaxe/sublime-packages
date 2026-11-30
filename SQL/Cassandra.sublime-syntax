@@ -156,7 +156,7 @@ contexts:
       set:
         - user-options
         - expect-other-creation-name
-        - create-other-condition
+        - maybe-condition
 
   user-options:
     # see <create user statement>, <alter user statement>
