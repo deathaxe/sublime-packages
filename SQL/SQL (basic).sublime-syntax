@@ -136,6 +136,8 @@ contexts:
     - include: create-other
     - include: else-pop
 
+###[ DDL CREATE CAST STATEMENTS ]##############################################
+
   create-cast:
     # <user-defined cast definition> ::= CREATE CAST ( <source data type> AS <target data type> )
     #   WITH <cast function> [ AS ASSIGNMENT ]
@@ -233,6 +235,8 @@ contexts:
     - include: expressions
     - include: pop-on-top-level-reserved-word
 
+###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
+
   create-function:
     # <schema routine> ::= <schema procedure> | <schema function>
     # <schema procedure> ::= CREATE <SQL-invoked procedure>
@@ -265,6 +269,8 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-condition
 
+###[ DDL CREATE INDEX STATEMENTS ]#############################################
+
   create-index:
     # <create index statement> ::= CREATE [ UNIQUE ] INDEX [ <index name> ] ON <table name>
     #   ( <index element> [ , ... ] ) [ <index predicate> ]
@@ -292,6 +298,8 @@ contexts:
   create-index-condition:
     - meta_include_prototype: false
     - include: maybe-condition
+
+###[ DDL CREATE TRANSFORM STATEMENTS ]#########################################
 
   create-transform:
     # <transform definition> ::= CREATE { TRANSFORM | TRANSFORMS } FOR
@@ -332,6 +340,8 @@ contexts:
       scope: keyword.other.ddl.sql
     - match: \b(?i:sql)\b
       scope: constant.other.language.sql
+
+###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
   create-other:
     # <schema element> ::= <table definition> | <view definition> | <domain definition>
@@ -578,6 +588,8 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-condition
 
+###[ DDL CREATE SCHEMA STATEMENTS ]############################################
+
   create-schema:
     # <schema definition> ::= CREATE SCHEMA <schema name clause>
     #   [ <schema character set or path> ] [ <schema element> ... ]
@@ -596,6 +608,8 @@ contexts:
     - match: (?=\b(?i:authorization)\b)
       pop: 1
     - include: expect-other-creation-name
+
+###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   create-table:
     # <table definition> ::= CREATE [ <table scope> ] TABLE <table name> <table contents source>
