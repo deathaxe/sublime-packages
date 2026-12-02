@@ -1794,14 +1794,12 @@ BEGIN ATOMIC
 --                                                                                                               ^ meta.string.sql string.quoted.single.sql
 --                                                                                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                                 ^ punctuation.terminator.statement.sql
---                                                                                                                   ^^^ keyword.control.conditional.sql
---                                                                                                                       ^^ keyword.control.conditional.sql
+--                                                                                                                   ^^^^^^ keyword.control.conditional.end.sql
 --                                                                                                                         ^ punctuation.terminator.statement.sql
     END WHILE lbl;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql
---  ^^^ keyword.control.loop.sql
---      ^^^^^ keyword.control.loop.sql
+--  ^^^^^^^^^ keyword.control.loop.end.sql
 --            ^^^ meta.label-name.sql
 --               ^ punctuation.terminator.statement.sql
 -- REPEAT <SQL statement list> UNTIL <search condition> END REPEAT
@@ -1822,8 +1820,7 @@ BEGIN ATOMIC
 --                              ^ meta.column-name.sql
 --                                ^ keyword.operator.comparison.sql
 --                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                    ^^^ keyword.control.loop.sql
---                                        ^^^^^^ keyword.control.loop.sql
+--                                    ^^^^^^^^^^ keyword.control.loop.end.sql
 --                                              ^ punctuation.terminator.statement.sql
 -- FOR <for loop variable name> AS <cursor specification> DO <SQL statement list> END FOR
     FOR r AS SELECT a FROM t DO INSERT INTO u VALUES (r.a); END FOR;
@@ -1851,8 +1848,7 @@ BEGIN ATOMIC
 --                                                      ^ meta.column-name.sql
 --                                                       ^ punctuation.section.group.end.sql
 --                                                        ^ punctuation.terminator.statement.sql
---                                                          ^^^ keyword.control.loop.sql
---                                                              ^^^ keyword.control.loop.sql
+--                                                          ^^^^^^^ keyword.control.loop.end.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 -- CASE <case operand> WHEN <when operand list> THEN <SQL statement list>
 --   ELSE <SQL statement list> END CASE
@@ -1879,8 +1875,7 @@ BEGIN ATOMIC
 --                                           ^ keyword.operator.assignment.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^ punctuation.terminator.statement.sql
---                                                ^^^ keyword.control.conditional.case.sql
---                                                    ^^^^ keyword.control.conditional.case.sql
+--                                                ^^^^^^^^ keyword.control.conditional.end.sql
 --                                                        ^ punctuation.terminator.statement.sql
 -- LOOP <SQL statement list> END LOOP
     LOOP LEAVE lbl; END LOOP;
@@ -1890,8 +1885,7 @@ BEGIN ATOMIC
 --       ^^^^^ keyword.control.flow.sql
 --             ^^^ meta.label-name.sql
 --                ^ punctuation.terminator.statement.sql
---                  ^^^ keyword.control.loop.sql
---                      ^^^^ keyword.control.loop.sql
+--                  ^^^^^^^^ keyword.control.loop.end.sql
 --                          ^ punctuation.terminator.statement.sql
 END;
 --^ meta.block.sql
@@ -2177,8 +2171,7 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                                                        ^ keyword.operator.assignment.sql
 --                                                          ^ meta.column-name.sql
 --                                                           ^ punctuation.terminator.statement.sql
---                                                             ^^^ keyword.control.conditional.case.sql
---                                                                 ^^^^ keyword.control.conditional.case.sql
+--                                                             ^^^^^^^^ keyword.control.conditional.end.sql
 --                                                                     ^ punctuation.terminator.statement.sql
 
 END;
@@ -2219,8 +2212,7 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --           ^^^^^ keyword.control.flow.sql
 --                 ^^ meta.label-name.sql
 --                   ^ punctuation.terminator.statement.sql
---                     ^^^ keyword.control.loop.sql
---                         ^^^^ keyword.control.loop.sql
+--                     ^^^^^^^^ keyword.control.loop.end.sql
 --                              ^^ meta.label-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -2244,8 +2236,7 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                                  ^ meta.column-name.sql
 --                                    ^ keyword.operator.comparison.sql
 --                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                        ^^^ keyword.control.loop.sql
---                                            ^^^^^^ keyword.control.loop.sql
+--                                        ^^^^^^^^^^ keyword.control.loop.end.sql
 --                                                   ^^ meta.label-name.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
@@ -2266,8 +2257,7 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                           ^ keyword.operator.arithmetic.sql
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.terminator.statement.sql
---                                ^^^ keyword.control.loop.sql
---                                    ^^^^^ keyword.control.loop.sql
+--                                ^^^^^^^^^ keyword.control.loop.end.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 END;
@@ -2310,8 +2300,7 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                                     ^^^^^ meta.string.sql string.quoted.single.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                           ^ punctuation.terminator.statement.sql
---                                             ^^^ keyword.control.conditional.sql
---                                                 ^^ keyword.control.conditional.sql
+--                                             ^^^^^^ keyword.control.conditional.end.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 END;
@@ -2589,8 +2578,7 @@ BEGIN
     END FOR;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^ keyword.control.loop.sql
---      ^^^ keyword.control.loop.sql
+--  ^^^^^^^ keyword.control.loop.end.sql
 --         ^ punctuation.terminator.statement.sql
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
@@ -9956,6 +9944,59 @@ SCALAR STRING) FROM t;
 --             ^^^^ keyword.other.dml.sql
 --                  ^ meta.table-name.sql
 --                   ^ punctuation.terminator.statement.sql
+
+-- SELECT CASE WHEN <search condition> THEN CASE WHEN <search condition> THEN <result> END
+--   ELSE <result> END AS <column alias> FROM <table name>
+SELECT CASE WHEN a = 1 THEN CASE WHEN b = 2 THEN 3 END ELSE 4 END AS c FROM t;
+-- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.conditional.case
+--^^^^^ meta.statement.select.sql - meta.statement.conditional.case
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql meta.statement.conditional.case.sql
+--                                                    ^^^^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql
+--                                                               ^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional.case
+--                                                                           ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^^^^ keyword.control.conditional.case.sql
+--          ^^^^ keyword.control.conditional.when.sql
+--               ^ meta.column-name.sql
+--                 ^ keyword.operator.comparison.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^^^^ keyword.control.conditional.then.sql
+--                          ^^^^ keyword.control.conditional.case.sql
+--                               ^^^^ keyword.control.conditional.when.sql
+--                                    ^ meta.column-name.sql
+--                                      ^ keyword.operator.comparison.sql
+--                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                          ^^^^ keyword.control.conditional.then.sql
+--                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                 ^^^ keyword.control.conditional.end.sql
+--                                                     ^^^^ keyword.control.conditional.else.sql
+--                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                            ^^^ keyword.control.conditional.end.sql
+--                                                                ^^ keyword.operator.assignment.as.sql
+--                                                                   ^ meta.alias.column.sql
+--                                                                     ^^^^ keyword.other.dml.sql
+--                                                                          ^ meta.table-name.sql
+--                                                                           ^ punctuation.terminator.statement.sql
+
+-- SELECT CASE WHEN <search condition> THEN <result> FROM <table name> (CASE missing its END)
+SELECT CASE WHEN a = 1 THEN 2 FROM t;
+-- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.conditional.case
+--^^^^^ meta.statement.select.sql - meta.statement.conditional.case
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql
+--                            ^^^^^^ meta.statement.select.sql - meta.statement.conditional.case
+--                                  ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^^^^ keyword.control.conditional.case.sql
+--          ^^^^ keyword.control.conditional.when.sql
+--               ^ meta.column-name.sql
+--                 ^ keyword.operator.comparison.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^^^^ keyword.control.conditional.then.sql
+--                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                            ^^^^ keyword.other.dml.sql
+--                                 ^ meta.table-name.sql
+--                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

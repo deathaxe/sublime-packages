@@ -11150,11 +11150,11 @@ SET @Blah = 'He said, ''hello world''.'
 --                                     ^ - string
 
 -- SET <local variable> = CASE WHEN <search condition> THEN ... (incomplete CASE) ... END
+--   (the outer CASE ends with the statement)
 SET @Blah = CASE WHEN @x = 2 THEN 'Y' CASE WHEN @z = @x THEN 'N' ELSE NULL END
 -- <- meta.statement.set.sql keyword.other.dml.sql
 --^^^^^^^^^^ meta.statement.set.sql
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql meta.statement.conditional.case.sql
---                                                                             ^ - meta.statement.conditional
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql meta.statement.conditional.case.sql
 --^ keyword.other.dml.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^ variable.other.readwrite.sql
@@ -12909,37 +12909,38 @@ SELECT cte_table.* FROM cte_table
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql
 --                  ^^^ keyword.control.conditional.end.sql
                 ELSE Universe
--- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---              ^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql - meta.statement.select
---              ^^^^ keyword.control.conditional.else.tsql
+-- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql
+--              ^^^^ keyword.control.conditional.else.sql
 --                   ^^^^^^^^ meta.column-name.sql
             END AS Universe,
--- <- meta.statement.with.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql
---          ^^^ keyword.control.flow.end.tsql
+-- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql
+--             ^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
+--          ^^^ keyword.control.conditional.end.sql
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^^^ meta.alias.column.sql
 --                         ^ punctuation.separator.sequence.sql
             BarCount
--- <- meta.statement.with.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql
+-- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
 --          ^^^^^^^^ meta.column-name.sql
         FROM
--- <- meta.statement.with.sql meta.clause.with.sql
---^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql
+-- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
 --      ^^^^ keyword.other.dml.sql
             A a
--- <- meta.statement.with.sql meta.clause.with.sql
---^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql
+-- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
 --          ^ meta.table-name.sql
 --            ^ meta.alias.table.sql
     )
--- <- meta.statement.with.sql meta.clause.with.sql
---^^^ meta.statement.with.sql meta.clause.with.sql
+-- <- meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--  ^ meta.statement.with.sql meta.clause.with.sql - meta.statement.select
 --  ^ punctuation.section.group.end.sql
     SELECT
--- <- meta.statement.with.sql meta.clause.with.sql
+-- <- meta.statement.with.sql meta.clause.with.sql - meta.statement.select
 --^^ meta.statement.with.sql meta.clause.with.sql - meta.statement.select
 --  ^^^^^^ meta.statement.with.sql meta.statement.select.sql - meta.clause.with
 --  ^^^^^^ keyword.other.dml.sql

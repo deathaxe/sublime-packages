@@ -663,8 +663,7 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 
 -- <if statement> ::= ... END IF
     END IF
---  ^^^ keyword.control.conditional.sql
---      ^^ keyword.control.conditional.sql
+--  ^^^^^^ keyword.control.conditional.end.sql
 
 -- <loop statement> ::= LOOP
     LOOP
@@ -672,8 +671,7 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 
 -- <loop statement> ::= ... END LOOP
     END LOOP
---  ^^^ keyword.control.loop.sql
---      ^^^^ keyword.control.loop.sql
+--  ^^^^^^^^ keyword.control.loop.end.sql
 
 -- <repeat statement> ::= REPEAT
     REPEAT
@@ -681,8 +679,7 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 
 -- <repeat statement> ::= ... END REPEAT
     END REPEAT
---  ^^^ keyword.control.loop.sql
---      ^^^^^^ keyword.control.loop.sql
+--  ^^^^^^^^^^ keyword.control.loop.end.sql
 
 -- <while statement> ::= WHILE <search condition>
     WHILE TRUE
@@ -691,8 +688,7 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 
 -- <while statement> ::= ... END WHILE
     END WHILE
---  ^^^ keyword.control.loop.sql
---      ^^^^^ keyword.control.loop.sql
+--  ^^^^^^^^^ keyword.control.loop.end.sql
 
 -- <handler action> ::= CONTINUE
     CONTINUE
@@ -4242,8 +4238,7 @@ BEGIN
     END WHILE;
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^ meta.statement.create.sql
---  ^^^ keyword.control.loop.sql
---      ^^^^^ keyword.control.loop.sql
+--  ^^^^^^^^^ keyword.control.loop.end.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- RETURN <expression> ; END $$ DELIMITER ;
@@ -5183,8 +5178,7 @@ BEGIN
     END IF;
 -- <- meta.statement.create.sql
 -- ^^^^^^^^ meta.statement.create.sql
---  ^^^ keyword.control.conditional.sql
---      ^^ keyword.control.conditional.sql
+--  ^^^^^^ keyword.control.conditional.end.sql
 --        ^ punctuation.terminator.statement.sql
 END;
 -- ^ - meta.block.sql
@@ -5358,8 +5352,7 @@ BEGIN
 --                         ^ punctuation.terminator.statement.sql
         END IF;
 --      ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---      ^^^ keyword.control.conditional.sql
---          ^^ keyword.control.conditional.sql
+--      ^^^^^^ keyword.control.conditional.end.sql
 --            ^ punctuation.terminator.statement.sql
         ITERATE read_loop;
 --      ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -5368,8 +5361,7 @@ BEGIN
 --                       ^ punctuation.terminator.statement.sql
     END LOOP read_loop;
 --  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^ keyword.control.loop.sql
---      ^^^^ keyword.control.loop.sql
+--  ^^^^^^^^ keyword.control.loop.end.sql
 --           ^^^^^^^^^ meta.label-name.sql
 --                    ^ punctuation.terminator.statement.sql
     CLOSE c;
@@ -5421,8 +5413,7 @@ BEGIN
 --                   ^ punctuation.terminator.statement.sql
     END WHILE w;
 --  ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^ keyword.control.loop.sql
---      ^^^^^ keyword.control.loop.sql
+--  ^^^^^^^^^ keyword.control.loop.end.sql
 --            ^ meta.label-name.sql
 --             ^ punctuation.terminator.statement.sql
     r: REPEAT
@@ -5446,8 +5437,7 @@ BEGIN
 --        ^ meta.column-name.sql
 --          ^ keyword.operator.comparison.sql
 --            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---               ^^^ keyword.control.loop.sql
---                   ^^^^^^ keyword.control.loop.sql
+--               ^^^^^^^^^^ keyword.control.loop.end.sql
 --                          ^ meta.label-name.sql
 --                           ^ punctuation.terminator.statement.sql
 END;
@@ -5496,8 +5486,7 @@ BEGIN
 --                   ^ punctuation.terminator.statement.sql
     END CASE;
 --  ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^ keyword.control.conditional.case.sql
---      ^^^^ keyword.control.conditional.case.sql
+--  ^^^^^^^^ keyword.control.conditional.end.sql
 --          ^ punctuation.terminator.statement.sql
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql

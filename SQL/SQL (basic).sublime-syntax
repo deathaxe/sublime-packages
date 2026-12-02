@@ -920,20 +920,14 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#simple-case-statement-when-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#searched-case-statement-when-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#case-statement-else-clause
-    # (END alone ends a compound statement, hence the lookahead)
-    - match: \b(?i:end)\b(?=\s+(?i:case)\b)
-      scope: keyword.control.conditional.case.sql
-      set: end-case-args
+    # (END alone ends a compound statement, so END CASE is one keyword)
+    - match: \b(?i:end\s+case)\b
+      scope: keyword.control.conditional.end.sql
+      pop: 1
     - include: case-clause-keywords
     - include: psm-statements
     - include: return-statements
     - include: sql
-
-  end-case-args:
-    - match: \b(?i:case)\b
-      scope: keyword.control.conditional.case.sql
-      pop: 1
-    - include: else-pop
 
   return-statements:
     - include: return-keywords
@@ -961,25 +955,12 @@ contexts:
 
   psm-end-keywords:
     # END IF, END { LOOP | WHILE | REPEAT | FOR } [ <ending label> ]
-    # (END alone ends a compound statement, hence the lookaheads)
-    - match: \b(?i:end)\b(?=\s+(?i:if)\b)
-      scope: keyword.control.conditional.sql
-      push: end-if-args
-    - match: \b(?i:end)\b(?=\s+{{psm_end_loop_keywords}}\b)
-      scope: keyword.control.loop.sql
-      push: end-loop-args
-
-  end-if-args:
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.sql
-      pop: 1
-    - include: else-pop
-
-  end-loop-args:
-    - match: \b{{psm_end_loop_keywords}}\b
-      scope: keyword.control.loop.sql
-      set: maybe-label-name
-    - include: else-pop
+    # (END alone ends a compound statement, so these are one keyword each)
+    - match: \b(?i:end\s+if)\b
+      scope: keyword.control.conditional.end.sql
+    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
+      scope: keyword.control.loop.end.sql
+      push: maybe-label-name
 
   psm-for-name:
     - match: (?={{simple_identifier}})
@@ -3397,10 +3378,10 @@ contexts:
     - match: \b(?i:end)\b
       scope: keyword.control.conditional.end.sql
       pop: 1
-    # (recovery: CASE WHEN does not nest, e.g. a CASE missing its END before the next one)
-    - match: \b(?i:case)\b(?=\s+(?i:when)\b)
-      scope: keyword.control.conditional.case.sql
     - include: case-clause-keywords
+    # (a CASE missing its END ends with its statement, but not at functions like LEFT ( ... ))
+    - match: (?=[;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b(?!\s*\())
+      pop: 1
     - include: expressions-or-column-names
 
   case-clause-keywords:
