@@ -919,7 +919,7 @@ CREATE CUSTOM INDEX IF NOT EXISTS i ON t (b) USING 'StorageAttachedIndex' WITH O
 --                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
 --                                                                                                                  ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
---     ^^^^^^ meta.index.sql keyword.other.ddl.sql
+--     ^^^^^^ keyword.other.ddl.sql - meta.index
 --            ^^^^^ meta.index.sql keyword.other.ddl.sql
 --                  ^^ meta.index.sql keyword.control.conditional.if.sql
 --                     ^^^ meta.index.sql keyword.operator.logical.sql

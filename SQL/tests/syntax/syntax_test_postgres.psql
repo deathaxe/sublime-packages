@@ -2249,6 +2249,23 @@ COMMENT ON OPERATOR
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- COMMENT ON TABLE <table name> IS <string literal> (split over lines)
+COMMENT
+-- <- meta.statement.comment.sql keyword.other.ddl.psql
+--^^^^^ meta.statement.comment.sql
+--^^^^^ keyword.other.ddl.psql
+ON TABLE t IS 'x';
+-- <- meta.statement.comment.sql keyword.other.ddl.psql
+--^^^^^^^^^^^^^^^ meta.statement.comment.sql
+--               ^ - meta.statement
+-- ^^^^^ keyword.other.ddl.sql
+--       ^ meta.table-name.sql
+--         ^^ keyword.operator.assignment.is.sql
+--            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--             ^ meta.string.sql string.quoted.single.sql
+--              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--               ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- COPY statements
 -- ----------------------------------------------------------------------------
@@ -3097,7 +3114,8 @@ BEGIN
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql - comment
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^ keyword.other.ddl.sql
---         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table.sql
+--         ^^^^^^^^^^ - meta.table
+--                   ^^^^^^^^^^^^^^^^^^^^ meta.table.sql
 --         ^^^^^^^^^ keyword.other.ddl.sql
 --                   ^^^^^ keyword.other.ddl.sql
 --                         ^^^^^^^^^^^^ entity.name.struct.table.sql
@@ -3174,7 +3192,8 @@ BEGIN
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^ keyword.other.ddl.sql
---         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table.sql
+--         ^^^^^^^^^^ - meta.table
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table.sql
 --         ^^^^^^^^^ keyword.other.ddl.sql
 --                   ^^^^^ keyword.other.ddl.sql
 --                         ^^^^^^^^ entity.name.struct.table.sql
@@ -3547,7 +3566,8 @@ $BODY$;
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^^^^^ storage.modifier.sql
---                            ^^^^^^^^^ storage.modifier.sql
+--                            ^^ storage.modifier.sql
+--                               ^^^^^^ storage.modifier.sql
 --                                      ^^^^^^ storage.type.cursor.sql
 --                                            ^ punctuation.terminator.statement.sql
 
@@ -3579,7 +3599,8 @@ $BODY$;
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^^^^^^ storage.modifier.sql
---                             ^^^^^^^^^ storage.modifier.sql
+--                             ^^ storage.modifier.sql
+--                                ^^^^^^ storage.modifier.sql
 --                                       ^^^^^^ storage.type.cursor.sql
 --                                             ^ punctuation.terminator.statement.sql
 
@@ -3611,7 +3632,8 @@ $BODY$;
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.modifier.sql
---                        ^^^^^^^^^ storage.modifier.sql
+--                        ^^ storage.modifier.sql
+--                           ^^^^^^ storage.modifier.sql
 --                                  ^^^^^^ storage.type.cursor.sql
 --                                        ^ punctuation.terminator.statement.sql
 
@@ -3646,7 +3668,8 @@ $BODY$;
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^ storage.modifier.sql
---                                   ^^^^^^^^^ storage.modifier.sql
+--                                   ^^ storage.modifier.sql
+--                                      ^^^^^^ storage.modifier.sql
 --                                             ^^^^^^ storage.type.cursor.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
@@ -3681,7 +3704,8 @@ $BODY$;
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^^ storage.modifier.sql
---                                    ^^^^^^^^^ storage.modifier.sql
+--                                    ^^ storage.modifier.sql
+--                                       ^^^^^^ storage.modifier.sql
 --                                              ^^^^^^ storage.type.cursor.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
@@ -3705,7 +3729,8 @@ $BODY$;
         NO SCROLL
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^ meta.statement.declare.sql
---      ^^^^^^^^^ storage.modifier.sql
+--      ^^ storage.modifier.sql
+--         ^^^^^^ storage.modifier.sql
         CURSOR
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^ meta.statement.declare.sql
@@ -4409,7 +4434,8 @@ CREATE MATERIALIZED VIEW mv AS SELECT 1;
 --                             ^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
 --                                     ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
---     ^^^^^^^^^^^^^^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                  ^^^^ keyword.other.ddl.sql
 --                       ^^ entity.name.struct.other.sql
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^ keyword.other.dml.sql
@@ -4960,7 +4986,7 @@ CREATE TEMPORARY SEQUENCE IF NOT EXISTS s OWNED BY t.a;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                    ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
---     ^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^^^^^^ keyword.other.ddl.sql
 --                        ^^ keyword.control.conditional.if.sql
 --                           ^^^ keyword.operator.logical.sql
@@ -4978,7 +5004,7 @@ CREATE UNLOGGED SEQUENCE s OWNED
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.ddl.sql
---     ^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^^^ keyword.other.ddl.sql
 --                       ^ entity.name.struct.other.sql
 --                         ^^^^^ storage.modifier.psql
@@ -5810,8 +5836,8 @@ CREATE TABLE t (a int) USING heap;
 -- CREATE TEMP TABLE <table name> ( <table element> ) ON COMMIT DELETE ROWS
 CREATE TEMP TABLE t (a int) ON COMMIT DELETE ROWS;
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
---^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^ meta.statement.create.sql - meta.table
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                               ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -5830,8 +5856,8 @@ CREATE TEMP TABLE t (a int) ON COMMIT DELETE ROWS;
 -- CREATE GLOBAL TEMPORARY TABLE <table name> ( <table element> ) ON COMMIT DROP
 CREATE GLOBAL TEMPORARY TABLE t (a int) ON COMMIT DROP;
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
---^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                    ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
@@ -5994,7 +6020,10 @@ CREATE TRIGGER blah AFTER INSERT OR UPDATE
 -- ^^^ keyword.other.ddl
 --     ^^^^^^^ keyword.other
 --             ^^^^ entity.name.struct.other
---                  ^^^^^^^^^^^^^^^^^^^^^^ keyword.other
+--                  ^^^^^ keyword.other
+--                        ^^^^^^ keyword.other
+--                               ^^ keyword.other
+--                                  ^^^^^^ keyword.other
     ON some_table FOR EACH ROW EXECUTE PROCEDURE some_procedure();
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -6456,7 +6485,7 @@ CREATE TEMPORARY VIEW v (a, b) AS SELECT 1, 2;
 --                                ^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
 --                                           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
---     ^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^^ keyword.other.ddl.sql
 --                    ^ entity.name.struct.other.sql
 --                      ^ punctuation.section.group.begin.sql
@@ -9230,7 +9259,8 @@ SELECT * FROM t FOR NO KEY UPDATE SKIP LOCKED;
 --                  ^^ keyword.other.dml.sql
 --                     ^^^ keyword.other.dml.sql
 --                         ^^^^^^ keyword.other.dml.sql
---                                ^^^^^^^^^^^ keyword.other.dml.sql
+--                                ^^^^ keyword.other.dml.sql
+--                                     ^^^^^^ keyword.other.dml.sql
 --                                           ^ punctuation.terminator.statement.sql
 
 -- SELECT <dollar-quoted string constant> , <dollar-quoted string constant> ,
@@ -9259,7 +9289,8 @@ SELECT $tag$ it's $tag$, $$x$$, U&'d\0061t', B'102', 'a' SIMILAR TO 'b', a ISNUL
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                    ^ meta.string.sql string.quoted.single.sql
 --                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                       ^^^^^^^^^^ keyword.operator.comparison.sql
+--                                                       ^^^^^^^ keyword.operator.comparison.sql
+--                                                               ^^ keyword.operator.comparison.sql
 --                                                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                   ^ meta.string.like.sql string.quoted.single.sql
 --                                                                    ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql

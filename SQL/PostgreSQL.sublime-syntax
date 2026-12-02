@@ -115,6 +115,312 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-condition
 
+  create-table-partition-args:
+    - match: \b(?i:by)\b
+      scope: keyword.other.ddl.psql
+      set: partition-strategy
+    - match: \b(?i:of)\b
+      scope: keyword.other.ddl.psql
+      set:
+        - partition-bound-spec
+        - maybe-column-declaration-list
+        - expect-table-name
+    - include: else-pop
+
+  partition-bound-spec:
+    # <partition bound spec> ::= IN ( <partition bound expr> [ , ... ] )
+    #   | FROM ( { <partition bound expr> | MINVALUE | MAXVALUE } [ , ... ] )
+    #     TO ( { <partition bound expr> | MINVALUE | MAXVALUE } [ , ... ] )
+    #   | WITH ( MODULUS <numeric literal> , REMAINDER <numeric literal> )
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARTITION
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.psql
+      set: partition-bound-for-args
+    - include: null-or-default-value
+
+  partition-bound-for-args:
+    - match: \b(?i:values)\b
+      scope: keyword.other.ddl.psql
+      set: partition-bound-values
+    - include: else-pop
+
+  partition-bound-values:
+    - match: \b{{partition_bound_keywords}}\b
+      scope: keyword.other.ddl.psql
+      push: partition-bound-group
+    - match: \b(?i:with)\b
+      scope: keyword.other.psql
+      push:
+        - with-clause-meta
+        - partition-bound-group
+    - include: else-pop
+
+  partition-bound-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-partition-bound-group
+    - include: else-pop
+
+  inside-partition-bound-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: \b(?i:modulus|remainder)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:minvalue|maxvalue)\b
+      scope: constant.language.psql
+    - include: sql
+
+  partition-strategy:
+    - match: \b{{partition_strategies}}\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
+
+  create-type-range-args:
+    # <range type definition> ::= CREATE TYPE <name> AS RANGE ( SUBTYPE = <subtype>
+    #   [ , SUBTYPE_OPCLASS = <subtype operator class> ] [ , COLLATION = <collation> ]
+    #   [ , CANONICAL = <canonical function> ] [ , SUBTYPE_DIFF = <subtype diff function> ]
+    #   [ , MULTIRANGE_TYPE_NAME = <multirange type name> ] )
+    # https://www.postgresql.org/docs/current/sql-createtype.html
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-create-type-range-args
+    - include: else-pop
+
+  inside-create-type-range-args:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: \b(?i:subtype)\b
+      scope: storage.modifier.psql
+      push: type-option-value
+    - match: \b{{range_type_options}}\b
+      scope: storage.modifier.psql
+    - include: option-assignment
+    - include: expressions-or-column-names
+
+  option-assignment:
+    # <option> [ = ] <value>
+    - match: '='
+      scope: keyword.operator.assignment.psql
+
+  type-option-value:
+    - match: '='
+      scope: keyword.operator.assignment.psql
+      set: expect-type
+    - include: else-pop
+
+  option-other-name:
+    - include: option-assignment
+    - include: expect-other-name
+
+  option-user-name:
+    - include: option-assignment
+    - include: expect-user-name
+
+  publication-all-args:
+    - match: \b(?i:tables|sequences)\b
+      scope: keyword.other.ddl.psql
+      set: publication-objects
+    - include: else-pop
+
+  publication-objects:
+    # <publication object> ::= TABLE <table and columns> [ , ... ]
+    #   | TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA } [ , ... ]
+    # <publication all object> ::= ALL TABLES [ EXCEPT ( <except table object> [ , ... ] ) ]
+    #   | ALL SEQUENCES
+    # https://www.postgresql.org/docs/current/sql-createpublication.html
+    - match: \b(?i:except)\b
+      scope: keyword.other.ddl.psql
+      push: publication-except-args
+    # next publication object, or the next table of a TABLE list
+    - include: publication-object-separators
+    - include: create-other-with-clauses
+    - include: publication-tables
+    - include: else-pop
+
+  create-other-with-clauses:
+    - match: \b(?i:with)\b
+      scope: keyword.other.psql
+      push:
+        - with-clause-meta
+        - create-other-with-clause-args
+
+  create-other-with-clause-args:
+    # <view with options> ::= WITH ( <view option name> [ = <value> ] [ , ... ] )
+    #   (CREATE VIEW | MATERIALIZED VIEW)
+    # CREATE ROLE | DATABASE ... [ WITH ] <option> [ ... ] (see create-other-args)
+    # https://www.postgresql.org/docs/current/sql-createview.html
+    - include: parameter-group
+    - match: (?=\S)
+      set: create-other-with-options
+
+  create-other-with-options:
+    - include: create-other-args
+
+  parameter-group:
+    # ( <parameter> [ = <value> ] [ , ... ] )
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-parameter-group
+
+  inside-parameter-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: expressions-or-column-names
+
+  publication-except-args:
+    # <except table object> ::= TABLE <table object> [ , ... ]
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-publication-except-args
+    - include: else-pop
+
+  inside-publication-except-args:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: statement-end
+    - include: publication-tables
+    - include: comma-separators
+
+  publication-tables:
+    # <table and columns> ::= <table object> [ ( <column name> [ , ... ] ) ]
+    #   [ WHERE ( <expression> ) ]
+    # <table object> ::= [ ONLY ] <table name> [ * ]
+    - match: \b(?i:table)\b
+      scope: keyword.other.ddl.sql
+    - include: only-modifiers
+    - include: wildcard-identifiers
+    - match: \b(?i:where)\b
+      scope: keyword.other.dml.sql
+      push: maybe-group
+    - include: column-name-lists
+    - match: (?=[\w"])
+      push: expect-table-name
+
+  publication-object-separators:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: create-other-for-clause-args
+
+  publication-tables-in-args:
+    - match: \b(?i:in)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:schema)\b
+      scope: keyword.other.ddl.psql
+      set: publication-schemas
+    - include: else-pop
+
+  publication-schemas:
+    # TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA } [ , ... ]
+    - match: \b(?i:current_schema)\b
+      scope: constant.language.psql
+    # next publication object, or the next schema
+    - include: publication-object-separators
+    - include: create-other-with-clauses
+    - match: (?=[\w"])
+      push: expect-schema-name
+    - include: else-pop
+
+  replication-object-clauses:
+    # <create subscription statement> ::= CREATE SUBSCRIPTION <subscription name>
+    #   { SERVER <server name> | CONNECTION '<conninfo>' }
+    #   PUBLICATION <publication name> [ , ... ]
+    #   [ WITH ( <subscription parameter> [ = <value> ] [ , ... ] ) ]
+    # <alter subscription statement> ::= ALTER SUBSCRIPTION <subscription name>
+    #   { SERVER <server name> | CONNECTION '<conninfo>'
+    #   | { SET | ADD | DROP } PUBLICATION <publication name> [ , ... ] [ WITH ( ... ) ]
+    #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
+    # https://www.postgresql.org/docs/current/sql-createsubscription.html
+    # https://www.postgresql.org/docs/current/sql-altersubscription.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.ddl.psql
+      push: expect-other-name
+    # (the lookahead keeps DROP PUBLICATION from starting a new statement)
+    - match: \b{{publication_list_actions}}\b(?=\s+(?i:publication)\b)
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:publication)\b
+      scope: keyword.other.ddl.psql
+      push:
+        - other-name-sequence
+        - expect-other-name
+    - match: \b(?i:refresh)\b
+      scope: keyword.other.ddl.psql
+      push: subscription-refresh-args
+    - include: with-parameter-group-clauses
+    # <create foreign data wrapper statement> ::= CREATE FOREIGN DATA WRAPPER
+    #   <foreign data wrapper name> [ HANDLER <handler function> | NO HANDLER ]
+    #   [ VALIDATOR <validator function> | NO VALIDATOR ]
+    #   [ CONNECTION <connection function> | NO CONNECTION ]
+    #   [ OPTIONS ( <option> '<value>' [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-createforeigndatawrapper.html
+    - match: \b{{fdw_function_kinds}}\b
+      scope: keyword.other.ddl.psql
+      push: maybe-fdw-function-name
+
+  maybe-fdw-function-name:
+    # CONNECTION 'conninfo' of subscriptions is a string
+    # CONNECTION LIMIT <connlimit> (CREATE ROLE, CREATE DATABASE)
+    - match: \b(?i:limit)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: expect-function-name
+
+  subscription-refresh-args:
+    # <subscription refresh clause> ::= REFRESH PUBLICATION
+    #   [ WITH ( <refresh option> [ = <value> ] [ , ... ] ) ] | REFRESH SEQUENCES
+    # https://www.postgresql.org/docs/current/sql-altersubscription.html
+    - match: \b(?i:publication|sequences)\b
+      scope: keyword.other.ddl.psql
+      pop: 1
+    - include: else-pop
+
+  with-parameter-group-clauses:
+    # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )
+    #   (CREATE INDEX, COPY, WAIT)
+    - match: \b(?i:with)\b
+      scope: keyword.other.psql
+      push:
+        - with-clause-meta
+        - maybe-parameter-group
+
+  maybe-parameter-group:
+    - include: parameter-group
+    - include: else-pop
+
+  role-in-args:
+    - match: \b(?i:role|group)\b
+      scope: storage.modifier.psql
+      set:
+        - grantee-list
+        - expect-grantee
+    - include: else-pop
+
+  role-valid-args:
+    - match: \b(?i:until)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
+
+  sequence-owned-args:
+    - match: \b(?i:by)\b
+      scope: storage.modifier.psql
+      set: sequence-owner
+    - include: else-pop
+
+  sequence-owner:
+    - match: \b(?i:none)\b
+      scope: constant.language.psql
+      pop: 1
+    - include: expect-column-name
+
+  triggered-execute-args:
+    - match: \b(?i:function|procedure)\b
+      scope: keyword.other.psql
+      set: create-common-args
+    - include: else-pop
+
+###[ DDL CREATE INDEX STATEMENTS ]#############################################
+
   create-index-args:
     # <create index statement> ::= CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ]
     #   [ [ IF NOT EXISTS ] <index name> ] ON [ ONLY ] <table name> [ USING <index method> ]
@@ -133,30 +439,6 @@ contexts:
       scope: keyword.other.ddl.psql
       push: expect-other-name
 
-  with-parameter-group-clauses:
-    # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )
-    #   (CREATE INDEX, COPY, WAIT)
-    - match: \b(?i:with)\b
-      scope: keyword.other.psql
-      push:
-        - with-clause-meta
-        - maybe-parameter-group
-
-  maybe-parameter-group:
-    - include: parameter-group
-    - include: else-pop
-
-  parameter-group:
-    # ( <parameter> [ = <value> ] [ , ... ] )
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-parameter-group
-
-  inside-parameter-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: expressions-or-column-names
-
   create-index-condition:
     # see <create index statement>: INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] <index name> ]
     - meta_prepend: true
@@ -164,6 +446,8 @@ contexts:
       set:
         - maybe-condition
         - maybe-concurrently
+
+###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
   create-other-args:
     # <create role statement> ::= CREATE ROLE <role name> [ [ WITH ] <role option> [ ... ] ]
@@ -243,39 +527,6 @@ contexts:
       scope: storage.type.psql
       set: create-type-range-args
 
-  create-type-range-args:
-    # <range type definition> ::= CREATE TYPE <name> AS RANGE ( SUBTYPE = <subtype>
-    #   [ , SUBTYPE_OPCLASS = <subtype operator class> ] [ , COLLATION = <collation> ]
-    #   [ , CANONICAL = <canonical function> ] [ , SUBTYPE_DIFF = <subtype diff function> ]
-    #   [ , MULTIRANGE_TYPE_NAME = <multirange type name> ] )
-    # https://www.postgresql.org/docs/current/sql-createtype.html
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-create-type-range-args
-    - include: else-pop
-
-  inside-create-type-range-args:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - match: \b(?i:subtype)\b
-      scope: storage.modifier.psql
-      push: type-option-value
-    - match: \b{{range_type_options}}\b
-      scope: storage.modifier.psql
-    - include: option-assignment
-    - include: expressions-or-column-names
-
-  option-assignment:
-    # <option> [ = ] <value>
-    - match: '='
-      scope: keyword.operator.assignment.psql
-
-  type-option-value:
-    - match: '='
-      scope: keyword.operator.assignment.psql
-      set: expect-type
-    - include: else-pop
-
   create-other-for-clause-args:
     # <create publication statement> ::= CREATE PUBLICATION <publication name>
     #   [ FOR { <publication object> [ , ... ] | <publication all object> [ , ... ] } ]
@@ -292,99 +543,6 @@ contexts:
       scope: keyword.other.ddl.sql
       set: publication-objects
 
-  publication-all-args:
-    - match: \b(?i:tables|sequences)\b
-      scope: keyword.other.ddl.psql
-      set: publication-objects
-    - include: else-pop
-
-  publication-objects:
-    # <publication object> ::= TABLE <table and columns> [ , ... ]
-    #   | TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA } [ , ... ]
-    # <publication all object> ::= ALL TABLES [ EXCEPT ( <except table object> [ , ... ] ) ]
-    #   | ALL SEQUENCES
-    # https://www.postgresql.org/docs/current/sql-createpublication.html
-    - match: \b(?i:except)\b
-      scope: keyword.other.ddl.psql
-      push: publication-except-args
-    # next publication object, or the next table of a TABLE list
-    - include: publication-object-separators
-    - include: create-other-with-clauses
-    - include: publication-tables
-    - include: else-pop
-
-  create-other-with-clauses:
-    - match: \b(?i:with)\b
-      scope: keyword.other.psql
-      push:
-        - with-clause-meta
-        - create-other-with-clause-args
-
-  create-other-with-clause-args:
-    # <view with options> ::= WITH ( <view option name> [ = <value> ] [ , ... ] )
-    #   (CREATE VIEW | MATERIALIZED VIEW)
-    # CREATE ROLE | DATABASE ... [ WITH ] <option> [ ... ] (see create-other-args)
-    # https://www.postgresql.org/docs/current/sql-createview.html
-    - include: parameter-group
-    - match: (?=\S)
-      set: create-other-with-options
-
-  create-other-with-options:
-    - include: create-other-args
-
-  publication-except-args:
-    # <except table object> ::= TABLE <table object> [ , ... ]
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-publication-except-args
-    - include: else-pop
-
-  inside-publication-except-args:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: statement-end
-    - include: publication-tables
-    - include: comma-separators
-
-  publication-tables:
-    # <table and columns> ::= <table object> [ ( <column name> [ , ... ] ) ]
-    #   [ WHERE ( <expression> ) ]
-    # <table object> ::= [ ONLY ] <table name> [ * ]
-    - match: \b(?i:table)\b
-      scope: keyword.other.ddl.sql
-    - include: only-modifiers
-    - include: wildcard-identifiers
-    - match: \b(?i:where)\b
-      scope: keyword.other.dml.sql
-      push: maybe-group
-    - include: column-name-lists
-    - match: (?=[\w"])
-      push: expect-table-name
-
-  publication-object-separators:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: create-other-for-clause-args
-
-  publication-tables-in-args:
-    - match: \b(?i:in)\b
-      scope: keyword.other.ddl.psql
-    - match: \b(?i:schema)\b
-      scope: keyword.other.ddl.psql
-      set: publication-schemas
-    - include: else-pop
-
-  publication-schemas:
-    # TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA } [ , ... ]
-    - match: \b(?i:current_schema)\b
-      scope: constant.language.psql
-    # next publication object, or the next schema
-    - include: publication-object-separators
-    - include: create-other-with-clauses
-    - match: (?=[\w"])
-      push: expect-schema-name
-    - include: else-pop
-
   triggered-action:
     # see <create trigger statement>:
     #   EXECUTE { FUNCTION | PROCEDURE } <function name> ( <arguments> )
@@ -394,92 +552,6 @@ contexts:
       scope: keyword.other.psql
       set: triggered-execute-args
 
-  triggered-execute-args:
-    - match: \b(?i:function|procedure)\b
-      scope: keyword.other.psql
-      set: create-common-args
-    - include: else-pop
-
-  option-other-name:
-    - include: option-assignment
-    - include: expect-other-name
-
-  option-user-name:
-    - include: option-assignment
-    - include: expect-user-name
-
-  replication-object-clauses:
-    # <create subscription statement> ::= CREATE SUBSCRIPTION <subscription name>
-    #   { SERVER <server name> | CONNECTION '<conninfo>' }
-    #   PUBLICATION <publication name> [ , ... ]
-    #   [ WITH ( <subscription parameter> [ = <value> ] [ , ... ] ) ]
-    # <alter subscription statement> ::= ALTER SUBSCRIPTION <subscription name>
-    #   { SERVER <server name> | CONNECTION '<conninfo>'
-    #   | { SET | ADD | DROP } PUBLICATION <publication name> [ , ... ] [ WITH ( ... ) ]
-    #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
-    # https://www.postgresql.org/docs/current/sql-createsubscription.html
-    # https://www.postgresql.org/docs/current/sql-altersubscription.html
-    - match: \b(?i:server)\b
-      scope: keyword.other.ddl.psql
-      push: expect-other-name
-    # (DROP <object> would start a new statement in ALTER)
-    - match: \b({{publication_list_actions}})\s+((?i:publication))\b
-      captures:
-        1: keyword.other.ddl.psql
-        2: keyword.other.ddl.psql
-      push:
-        - other-name-sequence
-        - expect-other-name
-    - match: \b(?i:publication)\b
-      scope: keyword.other.ddl.psql
-      push:
-        - other-name-sequence
-        - expect-other-name
-    - match: \b(?i:refresh)\b
-      scope: keyword.other.ddl.psql
-      push: subscription-refresh-args
-    - include: with-parameter-group-clauses
-    # <create foreign data wrapper statement> ::= CREATE FOREIGN DATA WRAPPER
-    #   <foreign data wrapper name> [ HANDLER <handler function> | NO HANDLER ]
-    #   [ VALIDATOR <validator function> | NO VALIDATOR ]
-    #   [ CONNECTION <connection function> | NO CONNECTION ]
-    #   [ OPTIONS ( <option> '<value>' [ , ... ] ) ]
-    # https://www.postgresql.org/docs/current/sql-createforeigndatawrapper.html
-    - match: \b{{fdw_function_kinds}}\b
-      scope: keyword.other.ddl.psql
-      push: maybe-fdw-function-name
-
-  maybe-fdw-function-name:
-    # CONNECTION 'conninfo' of subscriptions is a string
-    # CONNECTION LIMIT <connlimit> (CREATE ROLE, CREATE DATABASE)
-    - match: \b(?i:limit)\b
-      scope: storage.modifier.psql
-      pop: 1
-    - include: expect-function-name
-
-  subscription-refresh-args:
-    # <subscription refresh clause> ::= REFRESH PUBLICATION
-    #   [ WITH ( <refresh option> [ = <value> ] [ , ... ] ) ] | REFRESH SEQUENCES
-    # https://www.postgresql.org/docs/current/sql-altersubscription.html
-    - match: \b(?i:publication|sequences)\b
-      scope: keyword.other.ddl.psql
-      pop: 1
-    - include: else-pop
-
-  role-in-args:
-    - match: \b(?i:role|group)\b
-      scope: storage.modifier.psql
-      set:
-        - grantee-list
-        - expect-grantee
-    - include: else-pop
-
-  role-valid-args:
-    - match: \b(?i:until)\b
-      scope: storage.modifier.psql
-      pop: 1
-    - include: else-pop
-
   sequence-no-args:
     # NO { HANDLER | VALIDATOR | CONNECTION } (see <create foreign data wrapper statement>)
     - meta_prepend: true
@@ -487,17 +559,7 @@ contexts:
       scope: keyword.other.ddl.psql
       pop: 1
 
-  sequence-owned-args:
-    - match: \b(?i:by)\b
-      scope: storage.modifier.psql
-      set: sequence-owner
-    - include: else-pop
-
-  sequence-owner:
-    - match: \b(?i:none)\b
-      scope: constant.language.psql
-      pop: 1
-    - include: expect-column-name
+###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   create-table-args:
     # <create table statement> ::= CREATE [ <persistence mode> ] TABLE [ IF NOT EXISTS ]
@@ -543,67 +605,6 @@ contexts:
     - match: \b(?i:drop)\b
       scope: storage.modifier.psql
       pop: 1
-
-  create-table-partition-args:
-    - match: \b(?i:by)\b
-      scope: keyword.other.ddl.psql
-      set: partition-strategy
-    - match: \b(?i:of)\b
-      scope: keyword.other.ddl.psql
-      set:
-        - partition-bound-spec
-        - maybe-column-declaration-list
-        - expect-table-name
-    - include: else-pop
-
-  partition-bound-spec:
-    # <partition bound spec> ::= IN ( <partition bound expr> [ , ... ] )
-    #   | FROM ( { <partition bound expr> | MINVALUE | MAXVALUE } [ , ... ] )
-    #     TO ( { <partition bound expr> | MINVALUE | MAXVALUE } [ , ... ] )
-    #   | WITH ( MODULUS <numeric literal> , REMAINDER <numeric literal> )
-    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARTITION
-    - match: \b(?i:for)\b
-      scope: keyword.other.ddl.psql
-      set: partition-bound-for-args
-    - include: null-or-default-value
-
-  partition-bound-for-args:
-    - match: \b(?i:values)\b
-      scope: keyword.other.ddl.psql
-      set: partition-bound-values
-    - include: else-pop
-
-  partition-bound-values:
-    - match: \b{{partition_bound_keywords}}\b
-      scope: keyword.other.ddl.psql
-      push: partition-bound-group
-    - match: \b(?i:with)\b
-      scope: keyword.other.psql
-      push:
-        - with-clause-meta
-        - partition-bound-group
-    - include: else-pop
-
-  partition-bound-group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-partition-bound-group
-    - include: else-pop
-
-  inside-partition-bound-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - match: \b(?i:modulus|remainder)\b
-      scope: storage.modifier.psql
-    - match: \b(?i:minvalue|maxvalue)\b
-      scope: constant.language.psql
-    - include: sql
-
-  partition-strategy:
-    - match: \b{{partition_strategies}}\b
-      scope: storage.modifier.psql
-      pop: 1
-    - include: else-pop
 
   create-table-with-clause-args:
     # <table storage clause> ::= WITH ( <storage parameter> [ = <value> ] [ , ... ] )
@@ -729,17 +730,6 @@ contexts:
     # (RENAME, OWNER TO, SET SCHEMA and ENABLE | DISABLE also apply to ALTER INDEX,
     # SEQUENCE, VIEW, TYPE, SUBSCRIPTION, ...)
     - meta_prepend: true
-    # <drop constraint clause> ::= DROP CONSTRAINT [ IF EXISTS ] <constraint name>
-    #   [ RESTRICT | CASCADE ]
-    # https://www.postgresql.org/docs/current/sql-altertable.html
-    - match: \b(?i:(drop)\s+(constraint))\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.ddl.sql
-      push:
-        - drop-behavior
-        - expect-constraint-name
-        - maybe-condition
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
       push: alter-rename-args
@@ -875,9 +865,7 @@ contexts:
       set: null-or-default-value
 
   alter-validate-args:
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.ddl.sql
-      set: expect-constraint-name
+    - include: alter-constraint-clauses
     - include: else-pop
 
   alter-table-args:
@@ -1179,14 +1167,10 @@ contexts:
     # <set session authorization statement> ::= SET [ SESSION | LOCAL ]
     #   SESSION AUTHORIZATION { <user name> | DEFAULT }
     # https://www.postgresql.org/docs/current/sql-set-session-authorization.html
+    - meta_prepend: true
     - match: \b(?i:authorization)\b
       scope: keyword.other.psql
       set: set-session-authorization-args
-    # see <set transaction statement>
-    - match: \b(?i:characteristics)\b
-      scope: keyword.other.luw.sql
-      set: session-characteristics-as
-    - include: else-pop
 
   set-session-authorization-args:
     - include: default-value-lookahead
@@ -1231,18 +1215,23 @@ contexts:
   comment-statements:
     # <comment statement> ::= COMMENT ON <comment target> IS { <string literal> | NULL }
     # https://www.postgresql.org/docs/current/sql-comment.html
-    - match: \b(?i:(comment)\s+(on))\b
-      captures:
-        1: keyword.other.ddl.psql
-        2: keyword.other.ddl.psql
+    - match: \b(?i:comment)\b
+      scope: keyword.other.ddl.psql
       push:
         - comment-meta
         - comment-target
+        - comment-on-args
 
   comment-meta:
     - meta_scope: meta.statement.comment.sql
     - include: statement-end
     - include: sql
+
+  comment-on-args:
+    - match: \b(?i:on)\b
+      scope: keyword.other.ddl.psql
+      pop: 1
+    - include: else-pop
 
   comment-target:
     # <comment target> ::= ACCESS METHOD <object name>
@@ -2500,19 +2489,20 @@ variables:
     (?xi: loop | while )
 
   like_keyword: |-
-    (?xi: ilike | like | similar\s+to )
+    (?xi: ilike | like | similar )
 
   ddl_target_other: |-
-    (?xi: access\s+method | aggregate | collation | column | constraint | conversion
-    | database | domain | event\s+trigger | foreign\s+data\s+wrapper | foreign\s+table | group
-    | (?:procedural\s+)?language | materialized\s+view | operator\s+(?:class|family)
-    | operator | policy | publication | role | rule | schema | sequence | server
-    | statistics | subscription | tablespace
-    | text\s+search\s+(?:configuration|dictionary|parser|template) | transform
-    | trigger | type | user\s+mapping | user | view )
+    (?xi: aggregate | collation | column | configuration | constraint | conversion | database
+    | dictionary | domain | group | language | method | operator | parser | policy
+    | publication | role | rule | schema | sequence | server | statistics | subscription
+    | tablespace | template | transform | trigger | type | user | view | wrapper )
+  # ACCESS METHOD, EVENT TRIGGER, FOREIGN DATA WRAPPER, PROCEDURAL LANGUAGE,
+  # MATERIALIZED VIEW, TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
+  ddl_target_other_prefixes: (?i:access|data|event|foreign|materialized|procedural|search|text)
+  # OPERATOR { CLASS | FAMILY }, USER MAPPING
+  ddl_target_other_suffixes: (?i:class|family|mapping)
 
-  ddl_target_table_modifier: |-
-    (?xi: (?: global | local ) \s+ temp(?:orary)? | temp(?:orary)? | unlogged | foreign )
+  ddl_target_table_modifier: (?i:global|local|temp(?:orary)?|unlogged|foreign)
 
   simple_types: |-
     (?xi: smallint | int(?:eger)? | bigint | real | double\s+precision
@@ -2576,7 +2566,7 @@ variables:
     )
   range_type_options: |-
     (?xi: subtype_opclass | collation | canonical | subtype_diff | multirange_type_name )
-  ddl_target_other_modifier: (?i:recursive|temp(?:orary)?|unlogged|constraint)
+  ddl_target_other_modifier: (?i:recursive|constraint)
   partition_bound_keywords: (?i:in|from|to)
   partition_strategies: (?i:range|list|hash)
   for_loop_body_begin: (?i:select|execute|loop)
@@ -2584,7 +2574,6 @@ variables:
   grant_option_kinds: (?i:grant|admin|inherit|set)
   publication_list_actions: (?i:add|drop|set)
   column_storage_modes: (?i:plain|external|extended|main)
-  join_type_keywords: (?i:cross|inner|natural|full|left|right|outer)
   extension_options: (?i:cascade|restrict|version)
   function_attributes: |-
     (?xi: immutable | stable | volatile | leakproof | strict | window | external | cost | rows

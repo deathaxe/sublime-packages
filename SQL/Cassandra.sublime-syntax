@@ -14,6 +14,10 @@ contexts:
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
+  create-index-with-clause-args:
+    - include: with-option-list
+    - include: else-pop
+
   create-target:
     # <create keyspace statement> ::= CREATE KEYSPACE [ IF NOT EXISTS ] <keyspace name>
     #   WITH <options>
@@ -51,80 +55,6 @@ contexts:
         - maybe-function-signature
         - expect-function-creation-name
         - create-function-condition
-
-  create-index-args:
-    - meta_prepend: true
-    # <index identifier> ::= <column name> | { KEYS | VALUES | ENTRIES | FULL } ( <column name> )
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push: inside-index-identifier
-    # see <create index statement>: USING <index type>
-    # <index type> ::= 'sai' | 'legacy_local_table' | <fully qualified class name>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#index-types
-    - include: using-class-clauses
-    # see <create index statement>: WITH OPTIONS = <map literal>
-    - match: \b(?i:with)\b
-      scope: keyword.other.cql
-      push:
-        - with-clause-meta
-        - create-index-with-clause-args
-
-  create-index-with-clause-args:
-    - include: with-option-list
-    - include: else-pop
-
-  inside-index-identifier:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: statement-end
-    - match: \b{{index_identifier_functions}}\b
-      scope: support.function.scalar.cql
-      push: function-call-argument-list
-    - include: expect-column-names
-
-  using-class-clauses:
-    # USING <string> (index type, trigger class)
-    - match: \b(?i:using)\b
-      scope: keyword.other.cql
-      push: single-string
-
-  create-other-args:
-    # <create trigger statement> ::= CREATE TRIGGER [ IF NOT EXISTS ] <trigger name>
-    #   ON <table name> USING <string>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/triggers.html#create-trigger-statement
-    # (ON is matched by the base `grant` rules)
-    - meta_prepend: true
-    - include: using-class-clauses
-
-  create-query-options:
-    # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
-    #   <view name> AS <select statement> PRIMARY KEY ( <primary key> ) WITH <table options>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#create-materialized-view-statement
-    - meta_prepend: true
-    - match: \b(?i:primary)\b
-      scope: storage.modifier.cql
-      push: primary-key-args
-
-  create-query-with-clause-args:
-    # see <create materialized view statement>: WITH <table options>
-    - meta_prepend: true
-    - include: with-option-list
-
-  primary-key-args:
-    - match: \b(?i:key)\b
-      scope: storage.modifier.cql
-      set: maybe-partition-key
-    - include: else-pop
-
-  create-table-with-clause-args:
-    # <table options> ::= COMPACT STORAGE [ AND <table options> ]
-    #   | CLUSTERING ORDER BY ( <clustering order> ) [ AND <table options> ]
-    #   | <options>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
-    # the base else-pop ends the clause at the first token no option rule matches
-    - meta_prepend: true
-    - include: with-option-list
 
   create-type:
     # <create type statement> ::= CREATE TYPE [ IF NOT EXISTS ] <udt name>
@@ -177,6 +107,82 @@ contexts:
       scope: storage.modifier.cql
       set: single-string
     - include: else-pop
+
+  inside-index-identifier:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: statement-end
+    - match: \b{{index_identifier_functions}}\b
+      scope: support.function.scalar.cql
+      push: function-call-argument-list
+    - include: expect-column-names
+
+  primary-key-args:
+    - match: \b(?i:key)\b
+      scope: storage.modifier.cql
+      set: maybe-partition-key
+    - include: else-pop
+
+  using-class-clauses:
+    # USING <string> (index type, trigger class)
+    - match: \b(?i:using)\b
+      scope: keyword.other.cql
+      push: single-string
+
+###[ DDL CREATE INDEX STATEMENTS ]#############################################
+
+  create-index-args:
+    - meta_prepend: true
+    # <index identifier> ::= <column name> | { KEYS | VALUES | ENTRIES | FULL } ( <column name> )
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-index-identifier
+    # see <create index statement>: USING <index type>
+    # <index type> ::= 'sai' | 'legacy_local_table' | <fully qualified class name>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#index-types
+    - include: using-class-clauses
+    # see <create index statement>: WITH OPTIONS = <map literal>
+    - match: \b(?i:with)\b
+      scope: keyword.other.cql
+      push:
+        - with-clause-meta
+        - create-index-with-clause-args
+
+###[ DDL CREATE OTHER STATEMENTS ]#############################################
+
+  create-other-args:
+    # <create trigger statement> ::= CREATE TRIGGER [ IF NOT EXISTS ] <trigger name>
+    #   ON <table name> USING <string>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/triggers.html#create-trigger-statement
+    # (ON is matched by the base `grant` rules)
+    - meta_prepend: true
+    - include: using-class-clauses
+
+  create-query-options:
+    # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
+    #   <view name> AS <select statement> PRIMARY KEY ( <primary key> ) WITH <table options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#create-materialized-view-statement
+    - meta_prepend: true
+    - match: \b(?i:primary)\b
+      scope: storage.modifier.cql
+      push: primary-key-args
+
+  create-query-with-clause-args:
+    # see <create materialized view statement>: WITH <table options>
+    - meta_prepend: true
+    - include: with-option-list
+
+###[ DDL CREATE TABLE STATEMENTS ]#############################################
+
+  create-table-with-clause-args:
+    # <table options> ::= COMPACT STORAGE [ AND <table options> ]
+    #   | CLUSTERING ORDER BY ( <clustering order> ) [ AND <table options> ]
+    #   | <options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
+    # the base else-pop ends the clause at the first token no option rule matches
+    - meta_prepend: true
+    - include: with-option-list
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
@@ -769,25 +775,17 @@ contexts:
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
-  grant:
+  grant-on-clause-args:
     # <grant permission statement> ::= GRANT <permissions> ON <resource> TO <role name>
     # <revoke permission statement> ::= REVOKE <permissions> ON <resource> FROM <role name>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#revoke-permission-statement
-    - meta_prepend: true
-    - include: grant-on-clauses
-
-  grant-on-clauses:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: grant-on-clause-args
-
-  grant-on-clause-args:
     # <resource> ::= ALL KEYSPACES | KEYSPACE <keyspace name> | [ TABLE ] <table name>
     #   | ALL ROLES | ROLE <role name> | ALL FUNCTIONS [ IN KEYSPACE <keyspace name> ]
     #   | FUNCTION <function name> ( [ <cql type> [ , <cql type> ... ] ] )
     #   | ALL MBEANS | { MBEAN | MBEANS } <string>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#revoke-permission-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#cql-permissions
+    - meta_prepend: true
     - match: \b(?i:all)\b
       scope: storage.modifier.cql
       set: grant-on-all-args
@@ -803,11 +801,6 @@ contexts:
     - match: \b(?i:mbeans?)\b
       scope: keyword.other.cql
       set: single-string
-    - match: \b(?i:table)\b
-      scope: keyword.other.sql
-      set: expect-table-name
-    - match: (?=\S)
-      set: expect-table-name
 
   grant-on-all-args:
     - match: \b(?i:keyspaces|roles|mbeans)\b
@@ -974,7 +967,9 @@ variables:
   ddl_target_index_modifier: (?i:custom)
 
   ddl_target_other: |-
-    (?xi: keyspace | role | trigger | type | user | (?: materialized \s+ )? view )
+    (?xi: keyspace | role | trigger | type | user | view )
+  # MATERIALIZED VIEW
+  ddl_target_other_prefixes: (?i:materialized)
 
   # <native type> ::= ASCII | BIGINT | BLOB | BOOLEAN | COUNTER | DATE | DECIMAL | DOUBLE
   #   | DURATION | FLOAT | INET | INT | SMALLINT | TEXT | TIME | TIMESTAMP

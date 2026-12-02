@@ -10,6 +10,12 @@ contexts:
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
+  asymmetric-key-args:
+    - match: \b(?i:key)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - include: else-pop
+
   backup-statement:
     - meta_scope: meta.statement.backup.sql
     - match: \b(?i:with)\b
@@ -56,6 +62,14 @@ contexts:
     - include: with-group
     - include: else-pop
 
+  create-other-with-clause-args:
+    # see <create user statement>: WITHOUT LOGIN, WITH <limited options list> [ , ... ]
+    - match: \b(?i:login)\b
+      scope: storage.modifier.tsql
+      pop: 1
+    - include: statement-end
+    - include: with-simple-options
+
   create-target:
     # <create index statement> ::= CREATE [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ] INDEX <index name>
     #   ON <object> ( <column name> [ ASC | DESC ] [ , ... ] )
@@ -67,87 +81,6 @@ contexts:
     - match: \b{{index_modifiers}}\b
       scope: keyword.other.ddl.sql
     - include: create-sequence
-
-  create-other-args:
-    # <create user statement> ::= CREATE USER <user name>
-    #   [ { FOR | FROM } LOGIN <login name> | WITHOUT LOGIN | FROM EXTERNAL PROVIDER
-    #   | { FOR | FROM } CERTIFICATE <cert name> | { FOR | FROM } ASYMMETRIC KEY <asym key name> ]
-    #   [ WITH <limited options list> [ , ... ] ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:with)\b
-      scope: keyword.other.tsql
-      push:
-        - with-clause-meta
-        - create-other-with-clause-args
-    - match: \b(?i:without)\b
-      scope: keyword.other.tsql
-      push:
-        - without-clause-meta
-        - create-other-with-clause-args
-    - match: \b(?i:from)\b
-      scope: keyword.other.ddl.sql
-      push: create-other-for-clause-args
-
-  create-query-expression:
-    # see <create table statement>: AS FILETABLE
-    - meta_prepend: true
-    - match: \b(?i:filetable)\b
-      scope: storage.modifier.tsql
-      set: create-table-args
-
-  create-table-args:
-    # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
-    #   ( { <column definition> | <computed column definition> | <table constraint>
-    #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
-    #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
-    #   [ WITH ( <table option> [ , ... ] ) ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:filetable)\b
-      scope: storage.modifier.tsql
-
-  create-table-with-clause-args:
-    # see <create table statement>: WITH ( <table option> [ , ... ] )
-    - meta_prepend: true
-    - include: with-group
-
-  create-other-for-clause-args:
-    # see <create user statement>: { FOR | FROM } { LOGIN | CERTIFICATE | ASYMMETRIC KEY }
-    #   | FROM EXTERNAL PROVIDER
-    - meta_prepend: true
-    - match: \b(?i:login)\b
-      scope: storage.type.tsql
-      set: expect-user-name
-    - match: \b(?i:certificate)\b
-      scope: storage.type.tsql
-      set: expect-other-name
-    - match: \b(?i:asymmetric)\b
-      scope: storage.modifier.tsql
-      set: asymmetric-key-args
-    - match: \b(?i:external)\b
-      scope: storage.modifier.tsql
-      set: external-provider-args
-
-  asymmetric-key-args:
-    - match: \b(?i:key)\b
-      scope: storage.type.tsql
-      set: expect-other-name
-    - include: else-pop
-
-  external-provider-args:
-    - match: \b(?i:provider)\b
-      scope: storage.type.tsql
-      pop: 1
-    - include: else-pop
-
-  create-other-with-clause-args:
-    # see <create user statement>: WITHOUT LOGIN, WITH <limited options list> [ , ... ]
-    - match: \b(?i:login)\b
-      scope: storage.modifier.tsql
-      pop: 1
-    - include: statement-end
-    - include: with-simple-options
 
   create-sequence:
     # <create sequence statement> ::= CREATE SEQUENCE [ <schema name> . ] <sequence name>
@@ -161,12 +94,6 @@ contexts:
         - create-sequence-args
         - expect-other-creation-name
         - maybe-condition
-
-  sequence-options:
-    # see <create sequence statement>: [ CACHE [ <constant> ] | NO CACHE ]
-    - meta_prepend: true
-    - match: \b(?i:cache)\b
-      scope: storage.modifier.tsql
 
   create-sequence-args:
     - match: \b(?i:as)\b
@@ -208,6 +135,12 @@ contexts:
     - include: statement-end
     - include: with-simple-options
 
+  external-provider-args:
+    - match: \b(?i:provider)\b
+      scope: storage.type.tsql
+      pop: 1
+    - include: else-pop
+
   insert-execute-statement:
     - include: execute-statements
     - include: immediately-pop
@@ -248,24 +181,17 @@ contexts:
     - meta_scope: meta.statement.merge.sql
     - match: (?=;|^\s*(?i:go)\b)
       pop: 1
-    # merge actions are clauses, not statements:
-    # <merge matched> ::= UPDATE SET <set clause> | DELETE
-    # <merge not matched> ::= INSERT [ ( <column list> ) ]
-    #   { VALUES ( <values list> ) | DEFAULT VALUES }
-    - match: \b(?i:update)\b
-      scope: keyword.other.dml.sql
-      push: maybe-merge-set-clause-list
     # <merge when clause> ::= WHEN [ NOT ] MATCHED [ BY { TARGET | SOURCE } ]
     #   [ AND <clause search condition> ] THEN { <merge matched> | <merge not matched> }
     - match: \b(?i:when)\b
       scope: keyword.control.conditional.case.sql
       push: merge-when-args
-    - include: merge-insert-delete-operations
+    # merge actions are clauses, not statements:
+    # <merge matched> ::= UPDATE SET <set clause> | DELETE
+    # <merge not matched> ::= INSERT [ ( <column list> ) ]
+    #   { VALUES ( <values list> ) | DEFAULT VALUES }
+    - include: merge-operations
     - include: sql
-
-  maybe-merge-set-clause-list:
-    - include: set-clauses
-    - include: else-pop
 
   merge-when-args:
     - include: not-operators
@@ -294,6 +220,83 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.use.sql
     - include: immediately-pop
+
+###[ DDL CREATE OTHER STATEMENTS ]#############################################
+
+  create-other-args:
+    # <create user statement> ::= CREATE USER <user name>
+    #   [ { FOR | FROM } LOGIN <login name> | WITHOUT LOGIN | FROM EXTERNAL PROVIDER
+    #   | { FOR | FROM } CERTIFICATE <cert name> | { FOR | FROM } ASYMMETRIC KEY <asym key name> ]
+    #   [ WITH <limited options list> [ , ... ] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - create-other-with-clause-args
+    - match: \b(?i:without)\b
+      scope: keyword.other.tsql
+      push:
+        - without-clause-meta
+        - create-other-with-clause-args
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: create-other-for-clause-args
+
+  create-query-expression:
+    # see <create table statement>: AS FILETABLE
+    - meta_prepend: true
+    - match: \b(?i:filetable)\b
+      scope: storage.modifier.tsql
+      set: create-table-args
+
+  create-other-for-clause-args:
+    # see <create user statement>: { FOR | FROM } { LOGIN | CERTIFICATE | ASYMMETRIC KEY }
+    #   | FROM EXTERNAL PROVIDER
+    - meta_prepend: true
+    - match: \b(?i:login)\b
+      scope: storage.type.tsql
+      set: expect-user-name
+    - match: \b(?i:certificate)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - match: \b(?i:asymmetric)\b
+      scope: storage.modifier.tsql
+      set: asymmetric-key-args
+    - match: \b(?i:external)\b
+      scope: storage.modifier.tsql
+      set: external-provider-args
+
+  sequence-options:
+    # see <create sequence statement>: [ CACHE [ <constant> ] | NO CACHE ]
+    - meta_prepend: true
+    - match: \b(?i:cache)\b
+      scope: storage.modifier.tsql
+
+###[ DDL CREATE TABLE STATEMENTS ]#############################################
+
+  system-versioning-args:
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      set: with-group-assignment
+    - include: else-pop
+
+  create-table-args:
+    # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
+    #   ( { <column definition> | <computed column definition> | <table constraint>
+    #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
+    #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
+    #   [ WITH ( <table option> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:filetable)\b
+      scope: storage.modifier.tsql
+
+  create-table-with-clause-args:
+    # see <create table statement>: WITH ( <table option> [ , ... ] )
+    - meta_prepend: true
+    - include: with-group
 
 ###[ DDL ROUTINE BODIES ]######################################################
 
@@ -367,19 +370,6 @@ contexts:
         - bulk-insert-statement
         - expect-table-name
         - bulk-insert-keyword
-    # <insert statement> ::= [ WITH <common table expression> [ , ... ] ]
-    #   INSERT [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
-    #   { <object> | <rowset function limited> }
-    #   [ WITH ( <table hint limited> [ ... ] ) ] [ ( <column list> ) ] [ <output clause> ]
-    #   { VALUES ( { DEFAULT | NULL | <expression> } [ , ... ] ) [ , ... ] | <derived table>
-    #   | <execute statement> | <dml table source> | DEFAULT VALUES }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql
-    - match: \b(?i:insert)\b
-      scope: keyword.other.dml.sql
-      push:
-        - insert-statement
-        - expect-table-name
-        - maybe-top-into
     # <into clause> ::= INTO <new table> [ ON <filegroup> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-into-clause-transact-sql
     - match: \b(?i:into)\b(?!\s*@)
@@ -425,7 +415,7 @@ contexts:
     #   push: maybe-transaction-isolation-level
     - include: top
 
-  dml-delete:
+  delete-args:
     # <delete statement> ::= [ WITH <common table expression> [ , ... ] ]
     #   DELETE [ TOP ( <expression> ) [ PERCENT ] ] [ FROM ] <table or view name>
     #   [ <output clause> ] [ FROM <table source> [ , ... ] ]
@@ -500,12 +490,21 @@ contexts:
     # <joined table> ::= ... | <left table source> { CROSS | OUTER } APPLY <right table source>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - meta_append: true
-    # (CROSS and OUTER of joins are matched by the base rules)
-    - match: \b(?i:cross|outer)\b
-      scope: keyword.other.dml.sql
+    # (CROSS and OUTER are matched by the base rules)
     - match: \b(?i:apply)\b
       scope: keyword.other.dml.sql
       push: table-name-or-subquery
+
+  insert-args:
+    # <insert statement> ::= [ WITH <common table expression> [ , ... ] ]
+    #   INSERT [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
+    #   { <object> | <rowset function limited> }
+    #   [ WITH ( <table hint limited> [ ... ] ) ] [ ( <column list> ) ] [ <output clause> ]
+    #   { VALUES ( { DEFAULT | NULL | <expression> } [ , ... ] ) [ , ... ] | <derived table>
+    #   | <execute statement> | <dml table source> | DEFAULT VALUES }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql
+    - meta_prepend: true
+    - include: top
 
   insert-statement:
     # see <insert statement>: INSERT ... <execute statement>
@@ -537,10 +536,7 @@ contexts:
   maybe-top-into:
     # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
     - include: top
-    - match: \b(?i:into)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
+    - include: maybe-into
 
   # T-SQL implements MERGE itself (table hints, OUTPUT clause, ...)
   merge-statements: []
@@ -552,7 +548,7 @@ contexts:
     - include: comma-separators
     - include: else-pop
 
-###[ DML COMMON TABLE EXPRESSIONS ]############################################
+###[ CTE WITH EXPRESSIONS ]####################################################
 
   cte-with:
     # <with clause> ::= WITH <common table expression> [ , ... ]
@@ -1040,11 +1036,6 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  function-name:
-    - meta_include_prototype: false
-    - meta_content_scope: variable.function.tsql
-    - include: immediately-pop
-
   convert-arguments:
     - meta_include_prototype: false
     - meta_scope: meta.function-call.sql
@@ -1110,6 +1101,11 @@ contexts:
       scope: keyword.other.tsql
       pop: 1
     - include: else-pop
+
+  function-name:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.function.tsql
+    - include: immediately-pop
 
 ###[ FUNCTION EXPRESSIONS ]####################################################
 
@@ -1211,23 +1207,6 @@ contexts:
       set: index-hint-value
     - include: else-pop
 
-  optimize-for-args:
-    - match: \b(?i:for)\b
-      scope: keyword.other.tsql
-    - match: \b(?i:unknown)\b
-      scope: keyword.other.tsql
-      pop: 1
-    - match: \(
-      scope: meta.group.tsql punctuation.section.group.begin.tsql
-      set: inside-optimize-for-group
-    - include: else-pop
-
-  system-versioning-args:
-    - match: =
-      scope: keyword.operator.assignment.tsql
-      set: with-group-assignment
-    - include: else-pop
-
   index-hint-value:
     - match: \(
       scope: meta.group.tsql punctuation.section.group.begin.tsql
@@ -1249,17 +1228,23 @@ contexts:
       scope: meta.group.tsql punctuation.section.group.end.tsql
       pop: 1
 
+  optimize-for-args:
+    - match: \b(?i:for)\b
+      scope: keyword.other.tsql
+    - match: \b(?i:unknown)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - match: \(
+      scope: meta.group.tsql punctuation.section.group.begin.tsql
+      set: inside-optimize-for-group
+    - include: else-pop
+
   inside-optimize-for-group:
     - meta_content_scope: meta.group.tsql
     - include: tsql-group-end
     - match: \b(?i:unknown)\b
       scope: keyword.other.tsql
     - include: expressions
-
-  with-group-assignment:
-    - include: with-group
-    - include: onoff-constants
-    - include: else-pop
 
   with-simple-options:
     - match: (?=;|\b(?i:GO|END)\b)  # NOTE: we cant use the pop-on-top-level-reserved-word context here because it includes things like GRANT which are valid here
@@ -1322,6 +1307,11 @@ contexts:
     - match: \b(?i:on)\b(?!\s*{{identifier_for_lookahead}}\s*=)
       scope: keyword.other.tsql
       set: expect-filegroup-name
+
+  with-group-assignment:
+    - include: with-group
+    - include: onoff-constants
+    - include: else-pop
 
   with-options:
     - match: \b(?i:with)\b
@@ -1548,12 +1538,6 @@ contexts:
         - maybe-table-sample-group
         - maybe-tablesample-system
 
-  maybe-tablesample-system:
-    - match: \b(?i:system)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
   after-tablesample-group:
     - match: \b(?i:repeatable)\b
       scope: constant.language.sql
@@ -1572,6 +1556,12 @@ contexts:
     - match: \b(?i:rows|percent)\b
       scope: constant.language.sql
     - include: expressions
+
+  maybe-tablesample-system:
+    - match: \b(?i:system)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   table-hints-without-with:
     # deprecated: <table name> ( <table hint> ) without WITH
@@ -2008,7 +1998,7 @@ variables:
   octal_integer_prefix: (?!)
   binary_integer_prefix: (?!)
 
-  create_or_replace: (?i:or\s+alter)
+  create_or_replace: (?i:alter)
   routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
   compound_statement_end_exclusions: (?i:try|catch|conversation)
   routine_statement_end: |-
@@ -2020,8 +2010,10 @@ variables:
 
   ddl_target_other: |-
     (?xi: aggregate | column | constraint | conversion | database | domain | group
-    | language | member | operator\s+class | operator | role | rule | schema | sequence
-    | tablespace | trigger | type | user | view )
+    | language | member | operator | role | rule | schema | sequence | tablespace | trigger
+    | type | user | view )
+  # OPERATOR CLASS
+  ddl_target_other_suffixes: (?i:class)
 
   ddl_target_index_modifier: |-
     (?xi: clustered | fulltext | spatial | unique )

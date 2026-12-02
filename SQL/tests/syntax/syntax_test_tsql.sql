@@ -1712,7 +1712,9 @@ CREATE INDEX i ON t (a) INCLUDE (b) WITH (ONLINE = ON) ON ps (a);
 CREATE OR ALTER PROC CreateOrAlterDemo
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
--- ^^^^^^^^^^^^ keyword.other.ddl
+-- ^^^ keyword.other.ddl
+--     ^^ keyword.other.ddl
+--        ^^^^^ keyword.other.ddl
 --              ^^^^ keyword.other
 --                   ^^^^^^^^^^^^^^^^^ entity.name.function.sql
  @Count SMALLINT
@@ -2635,9 +2637,11 @@ INSERT INTO T1 DEFAULT VALUES;
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --                           ^ - meta.statement
--- ^^^^^^^^ keyword.other.dml
+-- ^^^ keyword.other.dml
+--     ^^^^ keyword.other.dml
 --          ^^ meta.table-name
---             ^^^^^^^^^^^^^^ keyword.other.dml.II
+--             ^^^^^^^ keyword.other.dml.II
+--                     ^^^^^^ keyword.other.dml.II
 --                           ^ punctuation.terminator.statement
 
 -- CREATE TABLE <table name> ( <column definition> <encrypted with clause> ,
@@ -4903,7 +4907,8 @@ GRANT ALL PRIVILEGES
 -- <- meta.statement.grant.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.authorization.sql
---    ^^^^^^^^^^^^^^ constant.language.sql
+--    ^^^ constant.language.sql
+--        ^^^^^^^^^^ constant.language.sql
 
 -- GRANT <permission> TO <principal> ;
 GRANT CREATE TABLE TO MelanieK;
@@ -4911,7 +4916,8 @@ GRANT CREATE TABLE TO MelanieK;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                            ^ - meta.statement
 -- ^^ keyword.other.authorization.sql
---    ^^^^^^^^^^^^ constant.language.sql
+--    ^^^^^^ constant.language.sql
+--           ^^^^^ constant.language.sql
 --                 ^^ keyword.context.sql
 --                    ^^^^^^^^ meta.username.sql
 --                            ^ punctuation.terminator.statement.sql
@@ -5318,7 +5324,8 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 INSERT INTO my_table (foo, bar)
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
--- ^^^^^^^^ keyword.other.dml
+-- ^^^ keyword.other.dml
+--     ^^^^ keyword.other.dml
 --          ^^^^^^^^^^^^^^^^^^^^ - meta.function-call - support
 --          ^^^^^^^^ meta.table-name
 --                   ^ punctuation.section.group.begin
@@ -5353,7 +5360,8 @@ VALUES (2, 'two'),
 INSERT INTO #my_table
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
--- ^^^^^^^^ keyword.other.dml
+-- ^^^ keyword.other.dml
+--     ^^^^ keyword.other.dml
 --          ^^^^^^^^^ meta.table-name - meta.function-call - support
 VALUES (2, 'two'),
 -- <- meta.statement.insert.sql
@@ -5471,7 +5479,8 @@ FROM @table_variable AS main
 CROSS JOIN some_func(@param) AS other
 -- <- meta.statement.insert.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
--- ^^^^^^^ keyword.other.dml.sql
+-- ^^ keyword.other.dml.sql
+--    ^^^^ keyword.other.dml.sql
 --         ^^^^^^^^^ meta.function-call.sql support.function.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -5519,7 +5528,8 @@ INSERT INTO #SampleTempTable VALUES (null, 'hello');
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --                                                 ^ - meta.statement
--- ^^^^^^^^ keyword.other.dml.sql
+-- ^^^ keyword.other.dml.sql
+--     ^^^^ keyword.other.dml.sql
 --          ^ meta.table-name.sql punctuation.definition.variable.tsql
 --           ^^^^^^^^^^^^^^^ meta.table-name.sql - punctuation
 --                           ^^^^^^ keyword.other.dml.II.sql
@@ -7996,7 +8006,9 @@ FROM some_long_table_name s
 LEFT OUTER JOIN another_long_table_name (NOLOCK) a ON s.blah = a.blah AND ISNULL(p.ok, '') = ISNULL(a.ok, '') COLLATE DATABASE_DEFAULT
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
--- ^^^^^^^^^^^^ keyword.other.dml
+-- ^ keyword.other.dml
+--   ^^^^^ keyword.other.dml
+--         ^^^^ keyword.other.dml
 --              ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
 --                                      ^ invalid.deprecated.table-hint-without-with.tsql punctuation.section.group.begin.tsql
 --                                       ^^^^^^ invalid.deprecated.table-hint-without-with.tsql constant.language.table-hint.tsql
@@ -9421,11 +9433,13 @@ SELECT  a,
                          ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS [Rows],
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                       ^^^^^^^^^^^^ keyword.other.sql
+--                       ^^^^ keyword.other.sql
+--                            ^^^^^^^ keyword.other.sql
 --                                    ^^^^^^^^^ keyword.other.sql
 --                                              ^^^^^^^^^ keyword.other.sql
 --                                                        ^^^ keyword.operator.logical.sql
---                                                            ^^^^^^^^^^^ keyword.other.sql
+--                                                            ^^^^^^^ keyword.other.sql
+--                                                                    ^^^ keyword.other.sql
 --                                                                       ^ punctuation.section.group.end.sql
 --                                                                         ^^ keyword.operator.assignment.as.sql
 --                                                                            ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
@@ -9447,11 +9461,13 @@ SELECT  a,
                          RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS [Range],
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                       ^^^^^^^^^^^^^ keyword.other.sql
+--                       ^^^^^ keyword.other.sql
+--                             ^^^^^^^ keyword.other.sql
 --                                     ^^^^^^^^^ keyword.other.sql
 --                                               ^^^^^^^^^ keyword.other.sql
 --                                                         ^^^ keyword.operator.logical.sql
---                                                             ^^^^^^^^^^^ keyword.other.sql
+--                                                             ^^^^^^^ keyword.other.sql
+--                                                                     ^^^ keyword.other.sql
 --                                                                        ^ punctuation.section.group.end.sql
 --                                                                          ^^ keyword.operator.assignment.as.sql
 --                                                                             ^ meta.alias.column.sql punctuation.definition.identifier.begin.sql
@@ -9719,7 +9735,8 @@ SELECT * FROM table FOR SYSTEM_TIME AS OF 131512 alias
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.dml.sql
 --            ^^^^^ meta.table-name.sql
---                  ^^^^^^^^^^^^^^^ keyword.other.dml.sql
+--                  ^^^ keyword.other.dml.sql
+--                      ^^^^^^^^^^^ keyword.other.dml.sql
 --                                  ^^ keyword.operator.assignment.as.sql
 --                                     ^^ keyword.operator.logical.sql
 --                                        ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -11641,7 +11658,8 @@ INNER JOIN some_view AS AS    WITH (NOLOCK) ON v.some_id = TableAlias.some_id
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.clause.with
 --                            ^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql
 --                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.clause.with
--- ^^^^^^^ keyword.other.dml
+-- ^^ keyword.other.dml
+--    ^^^^ keyword.other.dml
 --        ^ - meta.table-name
 --         ^^^^^^^^^ meta.table-name
 --                  ^ - meta.table-name
@@ -11760,7 +11778,8 @@ FROM foo
 INNER JOIN bar (NOLOCK) ON bar.Title = foo.Title COLLATE DATABASE_DEFAULT AND ISNULL(bar.some_id, 0) = ISNULL(foo.some_id, 0)
 -- <- meta.statement.update.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
--- ^^^^^^^ keyword.other.dml
+-- ^^ keyword.other.dml
+--    ^^^^ keyword.other.dml
 --         ^^^ meta.table-name
 --             ^ invalid.deprecated.table-hint-without-with.tsql punctuation.section.group.begin.tsql
 --              ^^^^^^ meta.group invalid.deprecated.table-hint-without-with.tsql constant.language.table-hint.tsql

@@ -116,23 +116,6 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-condition
 
-  create-index-args:
-    # <create index statement> ::= CREATE [ UNIQUE | FULLTEXT | SPATIAL ] INDEX <index name>
-    #   [ <index type> ] ON <table name> ( <key part> [ , ... ] ) [ <index option> ... ]
-    #   [ <index algorithm option> | <index lock option> ] ...
-    # <key part> ::= { <column name> [ ( <length> ) ] | ( <expression> ) } [ ASC | DESC ]
-    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
-    # https://mariadb.com/kb/en/create-index
-    - meta_prepend: true
-    - include: index-algorithm-args
-    - include: index-clustering-args
-    - include: index-lock-args
-    - include: index-parser-args
-    - include: index-type-args
-    - include: index-wait-args
-    - include: index-other-args
-    - include: comment-keywords
-
   create-library:
     # <create library statement> ::= CREATE LIBRARY [ IF NOT EXISTS ]
     #   [ <database name> . ] <library name> LANGUAGE <language name>
@@ -146,15 +129,9 @@ contexts:
         - maybe-condition
 
   create-library-args:
-    - match: \b(?i:(language)\s+(javascript))\b
-      captures:
-        1: storage.modifier.sql
-        2: constant.other.language.sql
-      set: create-javascript-library-args
-    - include: create-library-common-args
-
-  create-javascript-library-args:
-    - include: javascript-routine-bodies
+    - match: \b(?i:language)\b
+      scope: storage.modifier.sql
+      set: create-library-language-args
     - include: create-library-common-args
 
   create-library-common-args:
@@ -166,6 +143,19 @@ contexts:
     - include: strings
     - include: else-pop
 
+  create-library-language-args:
+    - match: \b(?i:javascript)\b
+      scope: constant.other.language.sql
+      set: create-javascript-library-args
+    - match: (?=\S)
+      set:
+        - create-library-common-args
+        - expect-function-language-name
+
+  create-javascript-library-args:
+    - include: javascript-routine-bodies
+    - include: create-library-common-args
+
   create-masking-policy:
     # <create masking policy statement> ::= CREATE MASKING POLICY [ IF NOT EXISTS ] <policy name>
     #   ( <policy argument> ) CASE WHEN <current role or user in> THEN <policy argument>
@@ -173,10 +163,8 @@ contexts:
     # <current role or user in> ::= CURRENT_ROLE_IN ( <role name> [ , ... ] )
     #   | CURRENT_USER_IN ( <account name> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/create-masking-policy.html
-    - match: \b(?i:(masking)\s+(policy))\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.ddl.sql
+    - match: \b(?i:policy)\b
+      scope: keyword.other.ddl.sql
       set:
         - create-common-args
         - expect-masking-policy-parameters
@@ -198,19 +186,6 @@ contexts:
         - maybe-type-modifier
         - expect-type
         - expect-parameter-name
-
-  create-other-args:
-    - meta_prepend: true
-    - include: view-column-lists
-
-  view-column-lists:
-    # <view column list> ::= ( <column name> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push:
-        - after-column-declaration-list
-        - inside-column-declaration-list
 
   create-role:
     # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name> [ , ... ]
@@ -239,25 +214,6 @@ contexts:
         - user-identification
         - expect-user-name-declaration
     - include: else-pop
-
-  create-table-args:
-    # <create table statement> ::= CREATE [ TEMPORARY ] TABLE [ IF NOT EXISTS ] <table name>
-    #   { [ ( <create definition> [ , ... ] ) ] [ <table options> ] [ <partition options> ]
-    #     [ [ IGNORE | REPLACE ] [ AS ] <query expression> ]
-    #   | LIKE <table name> | ( LIKE <table name> ) }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    # https://mariadb.com/kb/en/create-table
-    - meta_prepend: true
-    # <create table select statement> ::= CREATE TABLE <table name>
-    #   [ ( <create definition> [ , ... ] ) ] [ IGNORE | REPLACE ] [ AS ] <query expression>
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
-    - match: \b(?i:ignore|replace)\b(?=\s+(?:(?i:as)\s+)?(?i:select)\b)
-      scope: keyword.other.ddl.sql
-    - match: (?=\b(?i:select)\b)
-      set: create-query-expression
-    - include: partition-declaration-lists
-    - include: partition-options
-    - include: table-options
 
   create-user:
     # <create user statement> ::= CREATE USER [ IF NOT EXISTS ]
@@ -311,12 +267,14 @@ contexts:
       set:
         - create-definer-target
         - maybe-user-assignment
-    - match: (?=\b(?i:sql\s+security)\b)
+    - match: (?=\b(?i:sql)\b)
       set: create-view-security
 
   create-definer-target:
-    - match: (?=\b(?i:sql\s+security|(?:json\s+(?:relational\s+)?duality\s+)?view)\b)
+    - match: (?=\b{{definer_view_begin}}\b)
       set: create-view-security
+    # AGGREGATE FUNCTION
+    - include: ddl-target-modifiers
     - include: create-event
     - include: create-function
     # <create trigger statement> ::= CREATE [ <definer clause> ] TRIGGER [ IF NOT EXISTS ]
@@ -337,15 +295,16 @@ contexts:
   create-view-security:
     # <sql security clause> ::= SQL SECURITY { DEFINER | INVOKER }
     # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
-    - match: \b(?i:(sql\s+security)\s+(definer|invoker))\b
-      captures:
-        1: storage.modifier.sql
-        2: constant.language.user.sql
-      set: create-view
+    - match: \b(?i:sql)\b
+      scope: storage.modifier.sql
+      set:
+        - create-view
+        - routine-characteristic-args
     - include: create-view
 
   create-view:
-    - match: \b(?i:(?:json\s+(?:relational\s+)?duality\s+)?view)\b
+    - include: ddl-target-modifiers
+    - match: \b(?i:view)\b
       scope: keyword.other.ddl.sql
       set:
         - create-other-args
@@ -360,6 +319,61 @@ contexts:
         - create-view-security
         - maybe-user-assignment
     - include: create-view-security
+
+  view-column-lists:
+    # <view column list> ::= ( <column name> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - after-column-declaration-list
+        - inside-column-declaration-list
+
+###[ DDL CREATE INDEX STATEMENTS ]#############################################
+
+  create-index-args:
+    # <create index statement> ::= CREATE [ UNIQUE | FULLTEXT | SPATIAL ] INDEX <index name>
+    #   [ <index type> ] ON <table name> ( <key part> [ , ... ] ) [ <index option> ... ]
+    #   [ <index algorithm option> | <index lock option> ] ...
+    # <key part> ::= { <column name> [ ( <length> ) ] | ( <expression> ) } [ ASC | DESC ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
+    # https://mariadb.com/kb/en/create-index
+    - meta_prepend: true
+    - include: index-algorithm-args
+    - include: index-clustering-args
+    - include: index-lock-args
+    - include: index-parser-args
+    - include: index-type-args
+    - include: index-wait-args
+    - include: index-other-args
+    - include: comment-keywords
+
+###[ DDL CREATE OTHER STATEMENTS ]#############################################
+
+  create-other-args:
+    - meta_prepend: true
+    - include: view-column-lists
+
+###[ DDL CREATE TABLE STATEMENTS ]#############################################
+
+  create-table-args:
+    # <create table statement> ::= CREATE [ TEMPORARY ] TABLE [ IF NOT EXISTS ] <table name>
+    #   { [ ( <create definition> [ , ... ] ) ] [ <table options> ] [ <partition options> ]
+    #     [ [ IGNORE | REPLACE ] [ AS ] <query expression> ]
+    #   | LIKE <table name> | ( LIKE <table name> ) }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    # https://mariadb.com/kb/en/create-table
+    - meta_prepend: true
+    # <create table select statement> ::= CREATE TABLE <table name>
+    #   [ ( <create definition> [ , ... ] ) ] [ IGNORE | REPLACE ] [ AS ] <query expression>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
+    - match: \b(?i:ignore|replace)\b(?=\s+(?:(?i:as)\s+)?(?i:select)\b)
+      scope: keyword.other.ddl.sql
+    - match: (?=\b(?i:select)\b)
+      set: create-query-expression
+    - include: partition-declaration-lists
+    - include: partition-options
+    - include: table-options
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
@@ -496,21 +510,22 @@ contexts:
       set: alter-view-security
 
   alter-definer-target:
-    - match: (?=\b(?i:sql\s+security|(?:json\s+(?:relational\s+)?duality\s+)?view)\b)
+    - match: (?=\b{{definer_view_begin}}\b)
       set: alter-view-security
     - include: alter-event
     - include: else-pop
 
   alter-view-security:
-    - match: \b(?i:(sql\s+security)\s+(definer|invoker))\b
-      captures:
-        1: storage.modifier.sql
-        2: constant.language.user.sql
-      set: alter-view
+    - match: \b(?i:sql)\b
+      scope: storage.modifier.sql
+      set:
+        - alter-view
+        - routine-characteristic-args
     - include: alter-view
 
   alter-view:
-    - match: \b(?i:(?:json\s+(?:relational\s+)?duality\s+)?view)\b
+    - include: ddl-target-modifiers
+    - match: \b(?i:view)\b
       scope: keyword.other.ddl.sql
       set:
         - alter-other-args
@@ -669,21 +684,10 @@ contexts:
     - include: comma-separators
     - include: operators
 
-  alter-columns:
-    # see <alter option>
-    - meta_prepend: true
-    - match: \b(?i:(change)\s+(column))\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.ddl.sql
-      push:
-        - maybe-type-modifier
-        - expect-type
-        - expect-column-name-declaration
-        - expect-column-name
-
   alter-table-add-target:
-    - include: system-versioning
+    # <system versioning clause> ::= { ADD | DROP } SYSTEM VERSIONING
+    # https://mariadb.com/kb/en/system-versioned-tables/
+    - include: add-system-versioning-clauses
     # see <alter option>: ADD [ CONSTRAINT [ <symbol> ] ] CHECK ( <expression> )
     - match: (?=\b(?i:check)\b)
       set: maybe-check
@@ -698,11 +702,11 @@ contexts:
       push:
         - maybe-check
         - expect-constraint-name
-    - match: \b(?i:(primary)\s+(key))\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.ddl.sql
-      set: alter-table-add-index-args
+    - match: \b(?i:primary)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - alter-table-add-index-args
+        - primary-key-args
     - include: alter-table-add-index-keys
     # see <alter option>: ADD [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ]
     #   [ <index name> ] [ <index type> ] ( <key part> [ , ... ] ) [ <index option> ... ]
@@ -737,6 +741,13 @@ contexts:
     - match: (?=\S)
       set: alter-table-add-index-args
 
+  primary-key-args:
+    # KEY of PRIMARY KEY
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
   alter-table-add-partition:
     - match: \b(?i:partition)\b
       scope: keyword.other.ddl.sql
@@ -747,12 +758,16 @@ contexts:
   alter-table-add-period:
     # <period definition> ::= PERIOD FOR SYSTEM_TIME ( <column name> , <column name> )
     # https://mariadb.com/kb/en/system-versioned-tables/
-    - match: \b(?i:(period)\s+(for)\s+(system_time))\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.ddl.sql
-        3: keyword.other.ddl.sql
-      set: maybe-column-name-list
+    - match: \b(?i:period)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-column-name-list
+        - alter-table-add-period-args
+
+  alter-table-add-period-args:
+    - match: \b(?i:for|system_time)\b
+      scope: keyword.other.ddl.sql
+    - include: else-pop
 
   alter-table-change-target:
     - include: alter-table-change-column
@@ -769,7 +784,8 @@ contexts:
         - maybe-column
 
   alter-table-drop-target:
-    - include: system-versioning
+    # see <system versioning clause>
+    - include: add-system-versioning-clauses
     - include: alter-table-drop-constraint
     - include: alter-table-drop-index
     - include: alter-table-drop-partition
@@ -783,10 +799,12 @@ contexts:
         - maybe-condition
 
   alter-table-drop-index:
-    - match: \b(?i:primary\s+key)\b
+    - match: \b(?i:primary)\b
       scope: keyword.other.ddl.sql
-      pop: 1
-    - match: \b(?i:index|(?:foreign\s+)?key)\b
+      set: primary-key-args
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:index|key)\b
       scope: keyword.other.ddl.sql
       set:
         - expect-index-name
@@ -928,7 +946,6 @@ contexts:
     #   [ AS <row alias> [ ( <column alias> [ , ... ] ) ] ]
     #   [ ON DUPLICATE KEY UPDATE <assignment list> ]
     # https://dev.mysql.com/doc/refman/26.10/en/insert.html
-    - include: insert-statements
     - include: replace-statements
     - include: into
     # <on duplicate key update clause> ::= ON DUPLICATE KEY UPDATE <assignment list>
@@ -942,6 +959,15 @@ contexts:
       push:
         - load-statement
         - load-target
+
+  delete-args:
+    # <delete statement> ::= DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name>
+    #   [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <alias> ] [ WHERE <expression> ]
+    #   [ ORDER BY ... ] [ LIMIT <row count> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/delete.html
+    - meta_prepend: true
+    - match: \b{{delete_modifiers}}\b
+      scope: storage.modifier.mysql
 
   delete-statement:
     # <multiple table delete statement> ::=
@@ -989,17 +1015,6 @@ contexts:
         - maybe-table-alias
         - target-table
 
-  dml-delete:
-    # <delete statement> ::= DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name>
-    #   [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <alias> ] [ WHERE <expression> ]
-    #   [ ORDER BY ... ] [ LIMIT <row count> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/delete.html
-    - meta_prepend: true
-    - match: \b{{delete_modifiers}}\b
-      scope: storage.modifier.mysql
-    - match: \b(?i:from)\b
-      scope: keyword.other.dml.sql
-
   dml-update:
     # <update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table reference>
     #   SET <assignment list> [ WHERE <expression> ] [ ORDER BY ... ] [ LIMIT <row count> ]
@@ -1013,6 +1028,12 @@ contexts:
       scope: keyword.other.dml.sql
       pop: 1
     - include: else-pop
+
+  insert-args:
+    # see <insert statement>, <replace statement>
+    - meta_prepend: true
+    - match: \b{{insert_modifiers}}\b
+      scope: storage.modifier.mysql
 
   insert-statement:
     # see <insert statement>
@@ -1048,23 +1069,6 @@ contexts:
       set: insert-set-clause-list
     - include: else-pop
 
-  insert-statements:
-    # see <insert statement>
-    - match: \b(?i:insert)\b
-      scope: keyword.other.dml.sql
-      push:
-        - insert-statement
-        - expect-table-name
-        - insert-modifiers
-
-  insert-modifiers:
-    - match: \b{{insert_modifiers}}\b
-      scope: storage.modifier.mysql
-    - match: \b(?i:into)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
-
   replace-statements:
     # see <replace statement>; not the REPLACE() function
     - match: \b(?i:replace)\b(?!\s*\()
@@ -1072,7 +1076,7 @@ contexts:
       push:
         - replace-statement
         - expect-table-name
-        - insert-modifiers
+        - insert-args
 
   replace-statement:
     # <replace statement> ::= REPLACE [ LOW_PRIORITY | DELAYED ] [ INTO ] <table name>
@@ -1084,7 +1088,12 @@ contexts:
     - include: insert-statement-end
     - include: insert-partition-clauses
     - include: insert-set-clauses
-    - match: \b(?i:(?:default\s+)?values?)\b
+    - match: \b(?i:default)\b
+      scope: keyword.other.dml.II.sql
+      set:
+        - replace-statement-values
+        - default-values-args
+    - match: \b(?i:values?)\b
       scope: keyword.other.dml.II.sql
       set: replace-statement-values
     - include: sql
@@ -1186,7 +1195,7 @@ contexts:
     - meta_content_scope: meta.filepath.mysql
     - include: immediately-pop
 
-###[ DML COMMON TABLE EXPRESSIONS ]############################################
+###[ CTE WITH EXPRESSIONS ]####################################################
 
   prefixed-statement:
     # the explainable statements REPLACE and TABLE of <explain statement>
@@ -1416,26 +1425,37 @@ contexts:
     - match: (?i:is)\b
       scope: keyword.other.is.sql
       pop: 1
-    - match: else-pop
+    - include: else-pop
 
   type-declaration-type:
     - match: (?i:record)\b
       scope: storage.type.struct.sql
       set: column-declaration-list
-    - match: (?i:(table)(?:\s+(of))?)\b
-      captures:
-        1: storage.type.table.sql
-        2: keyword.other.of.sql
+    - match: (?i:table)\b
+      scope: storage.type.table.sql
       set:
         - type-declaration-index-by
         - maybe-type-modifier
         - expect-type
+        - type-declaration-table-args
     - include: else-pop
 
   type-declaration-index-by:
-    - match: (?i:index\s+by)\b
+    - match: (?i:index)\b
+      scope: storage.modifier.table.sql
+      set: type-declaration-index-by-args
+    - include: else-pop
+
+  type-declaration-index-by-args:
+    - match: (?i:by)\b
       scope: storage.modifier.table.sql
       set: expect-type
+    - include: else-pop
+
+  type-declaration-table-args:
+    - match: (?i:of)\b
+      scope: keyword.other.of.sql
+      pop: 1
     - include: else-pop
 
   variable-declaration-type:
@@ -1447,11 +1467,21 @@ contexts:
       scope: storage.type.handler.sql
       set: handler-declaration-value
     # <anchored data type> ::= [ ROW ] TYPE OF <column name>
-    - match: (?i:(?:row\s+)?type\s+of)\b
+    # (ROW is a data type otherwise)
+    - match: (?i:row)\b(?=\s+(?i:type)\b)
+      scope: keyword.other.sql
+    - match: (?i:type)\b
       scope: keyword.other.sql
       set:
         - maybe-default-value
         - expect-column-name
+        - anchored-type-args
+
+  anchored-type-args:
+    - match: (?i:of)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   condition-declaration-value:
     # <condition declaration> ::= DECLARE <condition name> CONDITION
@@ -1470,8 +1500,9 @@ contexts:
   sqlstate-keywords:
     # see <condition value>
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
-    - match: (?i:sqlstate(?:\s+value)?)\b
+    - match: \b(?i:sqlstate)\b
       scope: storage.modifier.sql
+      push: maybe-value
 
   handler-declaration-value:
     # <handler declaration> ::= DECLARE <handler action> HANDLER
@@ -1490,8 +1521,11 @@ contexts:
     - match: (?=\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}}|{{handler_action_keywords}})\b)
       set: routine-body
     - include: sqlstate-keywords
-    - match: (?i:not\s+found|sql(?:exception|warning))\b
+    - match: \b(?i:sql(?:exception|warning))\b
       scope: constant.language.condition.sql
+    - match: \b(?i:not)\b
+      scope: constant.language.condition.sql
+      push: condition-not-args
     - include: expressions
     - match: (?=\S)
       push:
@@ -1791,11 +1825,8 @@ contexts:
   show-create-other:
     # <show create masking policy statement> ::= SHOW CREATE MASKING POLICY <policy name>
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-masking-policy.html
-    - match: \b(?i:(masking)\s+(policy))\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.ddl.sql
-      set: expect-other-name
+    - match: \b(?i:masking)\b
+      scope: keyword.other.ddl.sql
     - match: '{{simple_identifier}}'
       scope: keyword.other.ddl.sql
       set: expect-other-name
@@ -1907,25 +1938,6 @@ contexts:
         - purge-statement
         - replication-target
 
-  replication-target:
-    # CHANGE REPLICATION { SOURCE TO | FILTER } | { START | STOP } { REPLICA | GROUP_REPLICATION }
-    #   | PURGE BINARY LOGS
-    - match: \b{{replication_targets}}\b
-      scope: keyword.other.mysql
-    - include: else-pop
-
-  reset-target:
-    # RESET PERSIST [ [ IF EXISTS ] <system variable name> ] | RESET BINARY LOGS AND GTIDS
-    #   | RESET REPLICA
-    - match: \b(?i:persist)\b
-      scope: keyword.other.mysql
-      set:
-        - expect-variable-name
-        - maybe-condition
-    - match: \b(?i:and|gtids)\b
-      scope: keyword.other.mysql
-    - include: replication-target
-
   change-statement:
     - meta_scope: meta.statement.change.sql
     - include: replication-statement-args
@@ -1970,9 +1982,28 @@ contexts:
     - meta_scope: meta.statement.purge.sql
     - include: replication-statement-args
 
+  replication-target:
+    # CHANGE REPLICATION { SOURCE TO | FILTER } | { START | STOP } { REPLICA | GROUP_REPLICATION }
+    #   | PURGE BINARY LOGS
+    - match: \b{{replication_targets}}\b
+      scope: keyword.other.mysql
+    - include: else-pop
+
   reset-statement:
     - meta_scope: meta.statement.reset.sql
     - include: replication-statement-args
+
+  reset-target:
+    # RESET PERSIST [ [ IF EXISTS ] <system variable name> ] | RESET BINARY LOGS AND GTIDS
+    #   | RESET REPLICA
+    - match: \b(?i:persist)\b
+      scope: keyword.other.mysql
+      set:
+        - expect-variable-name
+        - maybe-condition
+    - match: \b(?i:and|gtids)\b
+      scope: keyword.other.mysql
+    - include: replication-target
 
   start-statement:
     - meta_scope: meta.statement.start.sql
@@ -2046,23 +2077,6 @@ contexts:
     - include: statement-end
     - include: expressions
 
-  import-target:
-    - match: \b(?i:table)\b
-      scope: keyword.other.mysql
-    - match: \b(?i:from)\b
-      scope: keyword.other.mysql
-      pop: 1
-    - include: else-pop
-
-  install-target:
-    - match: \b(?i:component)\b
-      scope: keyword.other.mysql
-      pop: 1
-    - match: \b(?i:plugin)\b
-      scope: keyword.other.mysql
-      set: expect-other-name
-    - include: else-pop
-
   import-statement:
     - meta_scope: meta.statement.import.sql
     - include: administration-statement-args
@@ -2070,6 +2084,14 @@ contexts:
   administration-statement-args:
     - include: statement-end
     - include: expressions
+
+  import-target:
+    - match: \b(?i:table)\b
+      scope: keyword.other.mysql
+    - match: \b(?i:from)\b
+      scope: keyword.other.mysql
+      pop: 1
+    - include: else-pop
 
   install-statement:
     - meta_scope: meta.statement.install.sql
@@ -2083,6 +2105,15 @@ contexts:
   install-set-args:
     # the variable assignments of a SET statement
     - include: set-meta
+
+  install-target:
+    - match: \b(?i:component)\b
+      scope: keyword.other.mysql
+      pop: 1
+    - match: \b(?i:plugin)\b
+      scope: keyword.other.mysql
+      set: expect-other-name
+    - include: else-pop
 
   restart-statement:
     - meta_include_prototype: false
@@ -2190,6 +2221,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/if.html
     - match: \b{{conditional_keywords}}\b
       scope: keyword.control.conditional.sql
+    - include: psm-end-keywords
     # <loop statement> ::= [ <begin label> : ] LOOP <statement list> END LOOP [ <end label> ]
     # <repeat statement> ::= [ <begin label> : ] REPEAT <statement list>
     #   UNTIL <search condition> END REPEAT [ <end label> ]
@@ -2386,12 +2418,6 @@ contexts:
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
-  maybe-transaction-work:
-    - match: \b(?i:work)\b
-      scope: keyword.other.luw.sql
-      pop: 1
-    - include: else-pop
-
   transaction-modes:
     # <start transaction statement> ::= START TRANSACTION [ <transaction characteristic> [ , ... ] ]
     # <transaction characteristic> ::= WITH CONSISTENT SNAPSHOT | READ WRITE | READ ONLY
@@ -2571,11 +2597,15 @@ contexts:
   against-in-args:
     - match: \b{{fulltext_search_modes}}\b
       scope: storage.modifier.mysql
+    - match: \b(?i:mode)\b
+      scope: storage.modifier.mysql
       pop: 1
     - include: else-pop
 
   against-with-clause-args:
-    - match: \b(?i:query\s+expansion)\b
+    - match: \b(?i:query)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:expansion)\b
       scope: storage.modifier.mysql
       pop: 1
     - include: else-pop
@@ -2629,7 +2659,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: comma-separators
-    - match: \b(?i:(?:no\s+)?(?:insert|update|delete|check))\b
+    - match: \b(?i:no|insert|update|delete|check)\b
       scope: storage.modifier.mysql
 
   javascript-routine-bodies:
@@ -2766,6 +2796,7 @@ contexts:
       push: partition-less-than-args
     - match: \b{{partition_parameters}}\b
       scope: variable.parameter.sql
+    - include: table-option-prefixes
     - include: partition-declaration-lists
     - include: comment-keywords
     - include: tablespaces
@@ -2864,13 +2895,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  system-versioning:
-    # <system versioning clause> ::= { ADD | DROP } SYSTEM VERSIONING
-    # https://mariadb.com/kb/en/system-versioned-tables/
-    - match: \b(?i:system\s+versioning)\b
-      scope: constant.language.sql
-      pop: 1
-
   table-options:
     # <table options> ::= <table option> [ [ , ] <table option> ] ...
     # <table option> ::= AUTOEXTEND_SIZE [ = ] <value> | AUTO_INCREMENT [ = ] <value>
@@ -2895,6 +2919,14 @@ contexts:
     # common table options
     - match: \b{{table_parameters}}\b
       scope: variable.parameter.sql
+    - include: table-option-prefixes
+    # [ DEFAULT ] CHARACTER SET | CHARSET | COLLATE
+    # (DEFAULT is a value otherwise)
+    - match: \b(?i:default)\b(?=\s+(?i:char(?:acter)?|charset|collate)\b)
+      scope: variable.parameter.sql
+    - match: \b(?i:char(?:acter)?)\b
+      scope: variable.parameter.sql
+      push: table-option-args
     - match: \b{{table_row_formats}}\b
       scope: constant.language.sql
     # <table option> [ = ] DEFAULT
@@ -2927,6 +2959,18 @@ contexts:
       pop: 1
     - include: comma-separators
     - include: expect-table-names
+
+  table-option-args:
+    - match: \b(?i:engine|directory|set)\b
+      scope: variable.parameter.sql
+      pop: 1
+    - include: else-pop
+
+  table-option-prefixes:
+    # STORAGE ENGINE, DATA DIRECTORY, INDEX DIRECTORY
+    - match: \b(?i:storage|data|index)\b
+      scope: variable.parameter.sql
+      push: table-option-args
 
   tablespaces:
     # <tablespace option> ::= TABLESPACE [ = ] <tablespace name> [ STORAGE { DISK | MEMORY } ]
@@ -3072,6 +3116,20 @@ contexts:
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
+  maybe-parameter-modifier:
+    # <parameter mode> ::= IN | OUT | INOUT | IN OUT
+    # https://mariadb.com/kb/en/create-procedure
+    - meta_prepend: true
+    - match: \b(?i:in)\b
+      scope: storage.modifier.sql
+      set: parameter-mode-in-args
+
+  parameter-mode-in-args:
+    - match: \b(?i:out)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
   expect-function-characteristics:
     # <characteristic> ::= COMMENT <string literal> | LANGUAGE { SQL | JAVASCRIPT }
     #   | [ NOT ] DETERMINISTIC | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
@@ -3090,19 +3148,26 @@ contexts:
     - include: not-operators
     - match: \b(?i:deterministic)\b
       scope: storage.modifier.sql
-    - match: \b(?i:(?:contains|no)\s+sql|(?:reads|modifies)\s+sql\s+data)\b
-      scope: storage.modifier.sql
-    - match: \b(?i:(sql\s+security)\s+(definer|invoker))\b
-      captures:
-        1: storage.modifier.sql
-        2: constant.language.user.sql
     - include: soname-keywords
-    - match: \b(?i:(language)\s+(javascript))\b
-      captures:
-        1: storage.modifier.sql
-        2: constant.other.language.sql
-      set: expect-javascript-function-characteristics
+    - match: \b(?i:language)\b
+      scope: storage.modifier.sql
+      set: function-language-args
     - include: comment-keywords
+
+  function-language-args:
+    - match: \b(?i:javascript)\b
+      scope: constant.other.language.sql
+      set: expect-javascript-function-characteristics
+    - match: (?=\S)
+      set:
+        - expect-function-characteristics
+        - expect-function-language-name
+
+  routine-characteristic-args:
+    # see <sql security clause>
+    - meta_prepend: true
+    - match: \b(?i:definer|invoker)\b
+      scope: constant.language.user.sql
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
@@ -3222,8 +3287,16 @@ contexts:
     - include: user-grant-privileges
 
   user-grant-privileges:
-    - match: \b(?i:(?:grant|admin)\s+option)\b
+    # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
+    - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
       scope: constant.language.sql
+      push: user-grant-privilege-args
+
+  user-grant-privilege-args:
+    - match: \b(?i:option)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
 
   maybe-for-user:
     - match: \b(?i:for)\b
@@ -3498,17 +3571,32 @@ contexts:
     #   | { IGNORE | FORCE } { INDEX | KEY } [ FOR { JOIN | ORDER BY | GROUP BY } ]
     #     ( <index name> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
-    - match: \b(?i:(?:force|ignore|use)\s+(?:index|key))\b
+    # (the lookahead leaves e.g. CREATE TABLE ... IGNORE SELECT alone)
+    - match: \b(?i:force|ignore|use)\b(?=\s+(?i:index|key)\b)
       scope: keyword.other.dml.sql
       push:
         - maybe-next-index-hint
         - maybe-index-name-list
         - maybe-index-hint-target
+        - index-hint-args
 
-  maybe-index-hint-target:
-    - match: \b(?i:for\s+(?:join|(?:group|order)\s+by))\b
+  index-hint-args:
+    - match: \b(?i:index|key)\b
       scope: keyword.other.dml.sql
       pop: 1
+    - include: else-pop
+
+  maybe-index-hint-target:
+    - match: \b(?i:for)\b
+      scope: keyword.other.dml.sql
+      set: index-hint-target-args
+    - include: else-pop
+
+  index-hint-target-args:
+    - match: \b(?i:join)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: order-by-keywords
     - include: else-pop
 
   maybe-index-name-list:
@@ -3643,11 +3731,6 @@ contexts:
     - include: identifier-part
 
 ###[ LITERALS ]################################################################
-
-  all-constant:
-    - match: \b(?i:all)\b
-      scope: constant.language.sql
-      pop: 1
 
   comment-keywords:
     # <comment option> ::= COMMENT [ = ] <string literal>
@@ -3851,7 +3934,9 @@ variables:
   binary_integer_prefix: 0b
   binary_digits: '[01]+'
 
-  fulltext_search_modes: (?i:natural\s+language\s+mode|boolean\s+mode)
+  fulltext_search_modes: (?i:natural|language|boolean)
+  # SQL SECURITY and [ JSON [ RELATIONAL ] DUALITY ] VIEW after a definer clause
+  definer_view_begin: (?i:sql|json|relational|duality|view)
 
   string_escape: (?:\\.)
   # -- comment (requires whitespace after --)
@@ -3860,10 +3945,15 @@ variables:
   like_escape_backslash: \\\\
 
   ddl_target_other: |-
-    (?xi: aggregate | column | constraint | conversion | database | domain | group
-    | json \s+ (?: relational \s+ )? duality \s+ view | language | library
-    | masking \s+ policy | member | operator\s+class | operator | role | rule | schema
-    | sequence | tablespace | trigger | type | user | view )
+    (?xi: column | constraint | conversion | database | domain | group | language | library
+    | member | operator | policy | role | rule | schema | sequence | tablespace | trigger
+    | type | user | view )
+  # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY
+  ddl_target_other_prefixes: (?i:json|relational|duality|masking)
+  # OPERATOR CLASS
+  ddl_target_other_suffixes: (?i:class)
+  # (AGGREGATE FUNCTION: loadable functions)
+  ddl_target_function_modifier: (?i:aggregate|specific)
 
   ddl_target_index_modifier: |-
     (?xi: fulltext | spatial | unique )
@@ -3876,28 +3966,24 @@ variables:
     | begin | declare | describe | end | rename | show )
 
   conditional_keywords: |-
-    (?xi: if | end\s+if | else(?:if)? | then )
+    (?xi: if | else(?:if)? | then )
 
 
   loop_keywords: |-
-    (?xi: loop | end\s+(?: loop | repeat | while ) | repeat | while | do )
+    (?xi: loop | repeat | while | do )
 
   other_keywords: |-
     (?xi: close | cursor | deallocate | delimiter | execute | fetch
     | for | found | open | prepare | with )
 
-  function_parameter_modifier: |-
-    (?xi: in\s*out | in | out )
-
   database_option_words: (?i:character|default|encryption|read)
 
-  partition_parameters: |-
-    (?xi: (?:storage\s+)?engine | (?:data|index)\s+directory | max_rows | min_rows | nodegroup )
+  partition_parameters: (?i:engine|max_rows|min_rows|nodegroup)
 
   table_parameters: |-
-    (?xi: (?:storage\s+)?engine | (?:default\s+)?(?: char(?:acter\s+)?set | collate )
-    | auto_increment | avg_row_length | checksum | connection | data\s+directory
-    | delay_key_write | encrypted | encryption_key_id | ietf_quotes | index\s+directory
+    (?xi: engine | charset | collate
+    | auto_increment | avg_row_length | checksum | connection
+    | delay_key_write | encrypted | encryption_key_id | ietf_quotes
     | key_block_size | max_rows | min_rows | pack_keys | page_checksum
     | page_compressed | page_compression_level | password | row_format | sequence
     | stats_auto_recalc | stats_persistent | stats_sample_pages | transactional )
