@@ -370,7 +370,7 @@ ALTER INDEX ix ON t REORGANIZE PARTITION = 2;
 --                ^ meta.table-name.sql
 --                  ^^^^^^^^^^ keyword.other.ddl.tsql
 --                             ^^^^^^^^^ keyword.other.ddl.tsql
---                                       ^ keyword.operator.assignment.tsql
+--                                       ^ keyword.operator.assignment.sql
 --                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -386,7 +386,7 @@ ALTER INDEX ix ON t REBUILD PARTITION = ALL;
 --                ^ meta.table-name.sql
 --                  ^^^^^^^ keyword.other.ddl.tsql
 --                          ^^^^^^^^^ keyword.other.ddl.tsql
---                                    ^ keyword.operator.assignment.tsql
+--                                    ^ keyword.operator.assignment.sql
 --                                      ^^^ constant.language.all.tsql
 --                                         ^ punctuation.terminator.statement.sql
 
@@ -591,7 +591,7 @@ ALTER ROLE buyers WITH NAME = purchasing;
 --                ^^^^ keyword.other.dml.sql
 --                     ^^^^ constant.language.with.tsql
 --                          ^ keyword.operator.assignment.tsql
---                            ^^^^^^^^^^ string.unquoted.tsql
+--                            ^^^^^^^^^^ string.unquoted.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER ROLE <role name> ADD MEMBER <database principal> ;
@@ -1523,7 +1523,7 @@ CREATE CERTIFICATE c ENCRYPTION BY PASSWORD = 'p' WITH SUBJECT = 's';
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                             ^ meta.string.sql string.quoted.single.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                ^^^^ keyword.other.tsql
+--                                                ^^^^ keyword.other.sql
 --                                                     ^^^^^^^ constant.language.with.tsql
 --                                                             ^ keyword.operator.assignment.tsql
 --                                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -1574,7 +1574,7 @@ CREATE CREDENTIAL c WITH IDENTITY = 'i', SECRET = 's';
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^ keyword.other.ddl.sql
 --                ^ entity.name.struct.other.sql
---                  ^^^^ keyword.other.tsql
+--                  ^^^^ keyword.other.sql
 --                       ^^^^^^^^ constant.language.with.tsql
 --                                ^ keyword.operator.assignment.tsql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2224,7 +2224,7 @@ CREATE LOGIN l WITH PASSWORD = 'p' MUST_CHANGE, CHECK_EXPIRATION = ON;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^ entity.name.struct.other.sql
---             ^^^^ keyword.other.tsql
+--             ^^^^ keyword.other.sql
 --                  ^^^^^^^^ constant.language.with.tsql
 --                           ^ keyword.operator.assignment.tsql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2497,7 +2497,7 @@ AS
 
 -- IF <boolean expression> <sql statement>
 IF OBJECT_ID('tempdb..import') IS NOT NULL
--- <- meta.statement.create.sql keyword.control.conditional.sql
+-- <- meta.statement.create.sql keyword.control.conditional.if.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^^^^^^^ support.function.sql
 --          ^ punctuation.section.arguments.begin.sql
@@ -2652,7 +2652,7 @@ IF EXISTS (SELECT proceed FROM tempdb..continue_script WHERE proceed = 0)
 --^^^^^^^^^ - meta.statement
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                      ^ - meta.statement
--- <- keyword.control.conditional.sql - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement
 -- ^^^^^^ keyword.operator.logical.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.dml.sql
@@ -3182,7 +3182,7 @@ CREATE STATISTICS st ON dbo.t (a, b) WITH FULLSCAN;
 --                              ^ punctuation.separator.sequence.sql
 --                                ^ meta.column-name.sql
 --                                 ^ punctuation.section.group.end.sql
---                                   ^^^^ keyword.other.tsql
+--                                   ^^^^ keyword.other.sql
 --                                        ^^^^^^^^ constant.language.with.tsql
 --                                                ^ punctuation.terminator.statement.sql
 
@@ -3201,10 +3201,10 @@ CREATE SYMMETRIC KEY k WITH ALGORITHM = AES_256 ENCRYPTION BY CERTIFICATE c;
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^ keyword.other.ddl.sql
 --                   ^ entity.name.struct.other.sql
---                     ^^^^ keyword.other.tsql
+--                     ^^^^ keyword.other.sql
 --                          ^^^^^^^^^ constant.language.with.tsql
 --                                    ^ keyword.operator.assignment.tsql
---                                      ^^^^^^^ string.unquoted.tsql
+--                                      ^^^^^^^ string.unquoted.sql
 --                                              ^^^^^^^^^^ constant.language.with.tsql
 --                                                         ^^ keyword.other.tsql
 --                                                            ^^^^^^^^^^^ storage.type.tsql
@@ -3468,14 +3468,14 @@ CREATE TABLE Customers (
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
 --          ^^^^^^^^^^^^^^^^^^^^^ constant.language.with
 --                                ^ keyword.operator.assignment.tsql
---                                  ^^^^^ string.unquoted.tsql
+--                                  ^^^^^ string.unquoted.sql
 --                                       ^ punctuation.separator.sequence.sql
             ENCRYPTION_TYPE = RANDOMIZED,
 -- <- meta.statement.create.sql meta.clause.with.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
 --          ^^^^^^^^^^^^^^^ constant.language.with
 --                          ^ keyword.operator.assignment.tsql
---                            ^^^^^^^^^^ string.unquoted.tsql
+--                            ^^^^^^^^^^ string.unquoted.sql
 --                                      ^ punctuation.separator.sequence.sql
             ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256'
 -- <- meta.statement.create.sql meta.clause.with.sql
@@ -3508,14 +3508,14 @@ CREATE TABLE Customers (
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
 --          ^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                ^ keyword.operator.assignment.tsql
---                                  ^^^^^ string.unquoted.tsql
+--                                  ^^^^^ string.unquoted.sql
 --                                       ^ punctuation.separator.sequence.sql
             ENCRYPTION_TYPE = DETERMINISTIC ,
 -- <- meta.statement.create.sql meta.clause.with.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
 --          ^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                          ^ keyword.operator.assignment.tsql
---                            ^^^^^^^^^^^^^ string.unquoted.tsql
+--                            ^^^^^^^^^^^^^ string.unquoted.sql
 --                                          ^ punctuation.separator.sequence.sql
             ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256'
 -- <- meta.statement.create.sql meta.clause.with.sql
@@ -3690,7 +3690,7 @@ CREATE TABLE t (a INT) WITH (DATA_COMPRESSION = PAGE);
 --                          ^ punctuation.section.group.begin.sql
 --                           ^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                            ^ keyword.operator.assignment.tsql
---                                              ^^^^ string.unquoted.tsql
+--                                              ^^^^ string.unquoted.sql
 --                                                  ^ punctuation.section.group.end.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
@@ -4073,7 +4073,7 @@ CREATE USER "some-name-here" FROM external provider with OBJECT_ID="ba5615a6-f2c
 --                           ^^^^ keyword.other.ddl.sql
 --                                ^^^^^^^^ storage.modifier.tsql
 --                                         ^^^^^^^^ storage.type.tsql
---                                                  ^^^^ keyword.other.tsql
+--                                                  ^^^^ keyword.other.sql
 --                                                       ^^^^^^^^^ constant.language.with.tsql
 --                                                                ^ keyword.operator.assignment.tsql
 --                                                                 ^ string.quoted.tsql punctuation.definition.identifier.begin.sql
@@ -4108,7 +4108,7 @@ ALTER USER [yourUser] WITH DEFAULT_SCHEMA = myschema;
 --                    ^^^^ keyword.other.dml.sql
 --                         ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                        ^ keyword.operator.assignment.tsql
---                                          ^^^^^^^^ string.unquoted.tsql
+--                                          ^^^^^^^^ string.unquoted.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <user name> WITH SID = <binary constant> , TYPE = E ;
@@ -4122,7 +4122,7 @@ create user user_name_in_sql
   with sid = 0x67453e129be8d312a456426614174000,
 -- <- meta.statement.create.sql - meta.clause.with
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---^^^^ keyword.other.tsql
+--^^^^ keyword.other.sql
 --     ^^^ constant.language.with.tsql
 --         ^ keyword.operator.assignment.tsql
 --           ^^ meta.number.integer.hexadecimal.tsql constant.numeric.base.tsql
@@ -4134,7 +4134,7 @@ create user user_name_in_sql
 --        ^ - meta.statement - meta.clause.with
 -- ^^^ constant.language.with.tsql
 --     ^ keyword.operator.assignment.tsql
---       ^ string.unquoted.tsql
+--       ^ string.unquoted.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <user name> WITHOUT LOGIN ;
@@ -4146,7 +4146,7 @@ CREATE USER u WITHOUT LOGIN;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.struct.other.sql
---            ^^^^^^^ keyword.other.tsql
+--            ^^^^^^^ keyword.other.sql
 --                    ^^^^^ storage.modifier.tsql
 --                         ^ punctuation.terminator.statement.sql
 
@@ -5577,9 +5577,9 @@ CREATE USER [foo] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[bar]
 --          ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
 --           ^^^ entity.name.struct.other.sql
 --              ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
---                ^^^^^^^ keyword.other.tsql
+--                ^^^^^^^ keyword.other.sql
 --                        ^^^^^ storage.modifier.tsql
---                              ^^^^ keyword.other.tsql
+--                              ^^^^ keyword.other.sql
 --                                   ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                 ^ keyword.operator.assignment.tsql
 --                                                  ^ string.quoted.tsql punctuation.definition.identifier.begin.sql
@@ -5648,7 +5648,7 @@ SET NOCOUNT OFF
 --          ^^^ constant.language.boolean
 -- IF <boolean expression> BEGIN <sql statement> ... END
 IF @FileExists = 0
--- <- keyword.control.conditional.sql
+-- <- keyword.control.conditional.if.sql
 -- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --  ^^^^^^^^^^ variable.other.readwrite.sql
 --             ^ keyword.operator.comparison.sql
@@ -6472,7 +6472,7 @@ ELSE
 
 -- IF <boolean expression> BEGIN <sql statement> END ELSE BEGIN <sql statement> END
 IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
--- <-  keyword.control.conditional.sql - meta.statement
+-- <-  keyword.control.conditional.if.sql - meta.statement
 --^^^^^^^^ - meta.statement
 --        ^^^^^^ meta.block.sql - meta.statement
 --              ^^^^^^^^ meta.block.sql meta.statement.select.sql
@@ -6490,7 +6490,7 @@ IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                      ^ punctuation.terminator.statement.sql
 --                        ^^^ keyword.control.flow.end.sql
---                            ^^^^ keyword.control.conditional.sql
+--                            ^^^^ keyword.control.conditional.else.sql
 --                                 ^^^^^ keyword.control.flow.begin.sql
 --                                       ^^^^^^ keyword.other.dml.sql
 --                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -6503,7 +6503,7 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 --         ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
 --                        ^^ - meta.statement
 --                          ^^^^^^^^^ meta.statement.print.sql - meta.statement.select
--- <- keyword.control.conditional.sql - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement
 -- ^^^^^^ keyword.operator.logical.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.dml.sql
@@ -7562,7 +7562,7 @@ GO
 --------------------
 -- IF EXISTS ( <query> ) BEGIN DROP FUNCTION <function name> END
 IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmployeeOfADepartment]') AND type IN (N'IF'))
--- <-  keyword.control.conditional.sql - meta.statement
+-- <-  keyword.control.conditional.if.sql - meta.statement
 --^^^^^^^^^ - meta.statement
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                                                       ^ - meta.statement
@@ -9207,7 +9207,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'
 --                                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 -- IF ( <boolean expression> ) GOTO <label>
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
--- <- keyword.control.conditional.sql
+-- <- keyword.control.conditional.if.sql
 -- ^ punctuation.section.group.begin.sql
 --  ^^ support.variable.global.sql punctuation.definition.variable.sql
 --    ^^^^^ support.variable.global.sql
@@ -9243,7 +9243,7 @@ QuitWithRollback:
     IF (@@TRANCOUNT > 0) ROLLBACK TRANSACTION
 --  ^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
---  ^^ keyword.control.conditional.sql
+--  ^^ keyword.control.conditional.if.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^ support.variable.global.sql punctuation.definition.variable.sql
 --        ^^^^^^^^^ support.variable.global.sql
@@ -11925,7 +11925,7 @@ SELECT TOP (10) PERCENT WITH TIES a FROM t ORDER BY a;
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.section.group.end.sql
 --              ^^^^^^^ keyword.other.dml.tsql
---                      ^^^^ keyword.other.dml.tsql
+--                      ^^^^ keyword.other.dml.sql
 --                           ^^^^ storage.modifier.sql
 --                                ^ meta.column-name.sql
 --                                  ^^^^ keyword.other.dml.sql
@@ -11957,7 +11957,7 @@ SELECT
 -- <- meta.statement.select.sql - meta.clause.with
 --^^ meta.statement.select.sql - meta.clause.with
 --  ^^^^ meta.statement.select.sql meta.clause.with.sql
---  ^^^^ keyword.other.dml.tsql
+--  ^^^^ keyword.other.dml.sql
     TIES
 -- <- meta.statement.select.sql meta.clause.with.sql
 --^^^^^^ meta.statement.select.sql meta.clause.with.sql
@@ -13685,7 +13685,7 @@ BEGIN
 --^^^ keyword.control.flow.begin.sql
     IF @i = 5 BREAK;
 --  ^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
---  ^^ keyword.control.conditional.sql
+--  ^^ keyword.control.conditional.if.sql
 --     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --      ^ variable.other.readwrite.sql
 --        ^ keyword.operator.comparison.sql

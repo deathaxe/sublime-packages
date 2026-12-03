@@ -1765,23 +1765,23 @@ BEGIN ATOMIC
         IF i = 5 THEN ITERATE lbl; ELSEIF i > 8 THEN LEAVE lbl; ELSE SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'x'; END IF;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---      ^^ keyword.control.conditional.sql
+--      ^^ keyword.control.conditional.if.sql
 --         ^ meta.column-name.sql
 --           ^ keyword.operator.comparison.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---               ^^^^ keyword.control.conditional.sql
+--               ^^^^ keyword.control.conditional.then.sql
 --                    ^^^^^^^ keyword.control.flow.sql
 --                            ^^^ meta.label-name.sql
 --                               ^ punctuation.terminator.statement.sql
---                                 ^^^^^^ keyword.control.conditional.sql
+--                                 ^^^^^^ keyword.control.conditional.elseif.sql
 --                                        ^ meta.column-name.sql
 --                                          ^ keyword.operator.comparison.sql
 --                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                              ^^^^ keyword.control.conditional.sql
+--                                              ^^^^ keyword.control.conditional.then.sql
 --                                                   ^^^^^ keyword.control.flow.sql
 --                                                         ^^^ meta.label-name.sql
 --                                                            ^ punctuation.terminator.statement.sql
---                                                              ^^^^ keyword.control.conditional.sql
+--                                                              ^^^^ keyword.control.conditional.else.sql
 --                                                                   ^^^^^^ keyword.control.flow.signal.sql
 --                                                                          ^^^^^^^^ keyword.other.sql
 --                                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -1794,7 +1794,7 @@ BEGIN ATOMIC
 --                                                                                                               ^ meta.string.sql string.quoted.single.sql
 --                                                                                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                                 ^ punctuation.terminator.statement.sql
---                                                                                                                   ^^^^^^ keyword.control.conditional.end.sql
+--                                                                                                                   ^^^^^^ keyword.control.conditional.endif.sql
 --                                                                                                                         ^ punctuation.terminator.statement.sql
     END WHILE lbl;
 -- <- meta.statement.create.sql
@@ -2339,18 +2339,18 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 -- IF <search condition> THEN SIGNAL <sqlstate value> ; END IF
     IF x IS NULL THEN SIGNAL SQLSTATE '22000'; END IF;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^ keyword.control.conditional.sql
+--  ^^ keyword.control.conditional.if.sql
 --     ^ meta.column-name.sql
 --       ^^ keyword.operator.comparison.sql
 --          ^^^^ constant.language.null.sql
---               ^^^^ keyword.control.conditional.sql
+--               ^^^^ keyword.control.conditional.then.sql
 --                    ^^^^^^ keyword.control.flow.signal.sql
 --                           ^^^^^^^^ keyword.other.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                     ^^^^^ meta.string.sql string.quoted.single.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                           ^ punctuation.terminator.statement.sql
---                                             ^^^^^^ keyword.control.conditional.end.sql
+--                                             ^^^^^^ keyword.control.conditional.endif.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 END;

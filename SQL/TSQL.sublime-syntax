@@ -81,22 +81,6 @@ contexts:
     - include: with-group
     - include: else-pop
 
-  create-other-with-clause-args:
-    # see <create user statement>: WITHOUT LOGIN, WITH <limited options list> [ , ... ]
-    - match: \b(?i:login)\b
-      scope: storage.modifier.tsql
-      pop: 1
-    # <create symmetric key statement> ::= CREATE SYMMETRIC KEY <key name>
-    #   [ AUTHORIZATION <owner name> ] [ FROM PROVIDER <provider name> ]
-    #   WITH { <key option> | ENCRYPTION BY <encrypting mechanism> } [ , ... ]
-    # (ENCRYPTION alone is a view option)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
-    - match: \b(?i:encryption)\b
-      scope: constant.language.with.tsql
-      push: tsql-encryption-clause-args
-    - include: pop-before-statement-end
-    - include: with-simple-options
-
   create-target:
     # <create index statement> ::= CREATE [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ] INDEX <index name>
     #   ON <object> ( <column name> [ ASC | DESC ] [ , ... ] )
@@ -292,16 +276,7 @@ contexts:
     #   [ WITH <limited options list> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
     - meta_prepend: true
-    - match: \b(?i:with)\b
-      scope: keyword.other.tsql
-      push:
-        - with-clause-meta
-        - create-other-with-clause-args
-    - match: \b(?i:without)\b
-      scope: keyword.other.tsql
-      push:
-        - without-clause-meta
-        - create-other-with-clause-args
+    - include: create-other-with-clauses
     - match: \b(?i:from)\b
       scope: keyword.other.ddl.sql
       push: create-other-for-clause-args
@@ -362,21 +337,22 @@ contexts:
       set: single-string
     - include: else-pop
 
-  sequence-options:
-    # see <create sequence statement>: [ CACHE [ <constant> ] | NO CACHE ]
+  create-other-with-clause-args:
     - meta_prepend: true
-    - match: \b(?i:cache)\b
+    # see <create user statement>: WITHOUT LOGIN, WITH <limited options list> [ , ... ]
+    - match: \b(?i:login)\b
       scope: storage.modifier.tsql
-
-  tsql-encryption-clauses:
-    # <encryption clause> ::= { ENCRYPTION | DECRYPTION } BY <encrypting mechanism> [ , ... ]
-    # <encrypting mechanism> ::= CERTIFICATE <certificate name> | ASYMMETRIC KEY <asym key name>
-    #   | SYMMETRIC KEY <symmetric key name> | PASSWORD = '<password>' | SERVICE MASTER KEY
+      pop: 1
+    # <create symmetric key statement> ::= CREATE SYMMETRIC KEY <key name>
+    #   [ AUTHORIZATION <owner name> ] [ FROM PROVIDER <provider name> ]
+    #   WITH { <key option> | ENCRYPTION BY <encrypting mechanism> } [ , ... ]
+    # (ENCRYPTION alone is a view option)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
-    - match: \b(?i:encryption|decryption)\b
-      scope: keyword.other.tsql
+    - match: \b(?i:encryption)\b
+      scope: constant.language.with.tsql
       push: tsql-encryption-clause-args
+    - include: pop-before-statement-end
+    - include: with-simple-options
 
   tsql-encryption-clause-args:
     - match: \b(?i:by)\b
@@ -395,6 +371,22 @@ contexts:
       scope: storage.type.tsql
       pop: 1
     - include: else-pop
+
+  sequence-options:
+    # see <create sequence statement>: [ CACHE [ <constant> ] | NO CACHE ]
+    - meta_prepend: true
+    - match: \b(?i:cache)\b
+      scope: storage.modifier.tsql
+
+  tsql-encryption-clauses:
+    # <encryption clause> ::= { ENCRYPTION | DECRYPTION } BY <encrypting mechanism> [ , ... ]
+    # <encrypting mechanism> ::= CERTIFICATE <certificate name> | ASYMMETRIC KEY <asym key name>
+    #   | SYMMETRIC KEY <symmetric key name> | PASSWORD = '<password>' | SERVICE MASTER KEY
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
+    - match: \b(?i:encryption|decryption)\b
+      scope: keyword.other.tsql
+      push: tsql-encryption-clause-args
 
   tsql-create-partition-object:
     # <create partition function statement> ::= CREATE PARTITION FUNCTION <partition function name>
@@ -714,8 +706,7 @@ contexts:
         - maybe-with-group
 
   tsql-alter-index-partition-args:
-    - match: =
-      scope: keyword.operator.assignment.tsql
+    - include: equals-assignment-operators
     - match: \b(?i:all)\b
       scope: constant.language.all.tsql
       pop: 1
@@ -870,12 +861,7 @@ contexts:
     - include: variables
     - match: \b(?i:percent)\b
       scope: keyword.other.dml.tsql
-    - match: \b(?i:with)\b
-      scope: keyword.other.dml.tsql
-      set:
-        - with-clause-meta
-        - row-limiting-with-clause-args
-    - include: else-pop
+    - include: row-limiting-with-clause
 
   dml-update:
     # <update statement> ::= [ WITH <common table expression> [ , ... ] ]
@@ -1835,20 +1821,21 @@ contexts:
     - include: else-pop
 
   index-hint-args:
-    - match: \(
-      scope: meta.group.tsql punctuation.section.group.begin.tsql
-      set: inside-index-names-group
+    - include: index-names-group
     - match: =
       scope: keyword.operator.assignment.tsql
       set: index-hint-value
     - include: else-pop
 
   index-hint-value:
+    - include: index-names-group
+    - match: (?=\S)
+      set: expect-index-name
+
+  index-names-group:
     - match: \(
       scope: meta.group.tsql punctuation.section.group.begin.tsql
       set: inside-index-names-group
-    - match: (?=\S)
-      set: expect-index-name
 
   inside-index-names-group:
     - meta_content_scope: meta.group.tsql
@@ -1920,9 +1907,7 @@ contexts:
       set:
         - generic-identifier-name
         - single-identifier
-    - match: \w+
-      scope: string.unquoted.tsql
-      pop: 1
+    - include: unquoted-string
     - match: (?=\[)
       set:
         - generic-identifier-name
@@ -2348,7 +2333,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.function-call.tsql
     - match: \(
-      scope: punctuation.section.arguments.begin.tsql
+      scope: punctuation.section.arguments.begin.sql
       set: inside-openrowset-call
     - include: else-pop
 
@@ -2662,8 +2647,7 @@ contexts:
     - meta_append: true
     # <modulo operation> ::= <dividend> % <divisor>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/modulo-transact-sql
-    - match: '%'
-      scope: keyword.operator.arithmetic.tsql
+    - include: modulo-operators
     # see <scope resolution>
     - match: '::'
       scope: punctuation.accessor.double-colon.tsql

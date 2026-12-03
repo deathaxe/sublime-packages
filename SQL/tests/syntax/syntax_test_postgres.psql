@@ -28,7 +28,7 @@
 value := ts_headline(value, query, E'HighlightAll=TRUE, StartSel="\002", StopSel="\003"');
 -- <- meta.column-name.sql
 --^^^ meta.column-name.sql
---    ^^ keyword.operator.assignment.psql
+--    ^^ keyword.operator.assignment.sql
 --       ^^^^^^^^^^^ support.function.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                   ^^^^^ meta.column-name.sql
@@ -2418,7 +2418,7 @@ CREATE DATABASE d WITH OWNER bob ENCODING 'UTF8' IS_TEMPLATE true;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^ keyword.other.psql
+--                ^^^^ keyword.other.sql
 --                     ^^^^^ storage.modifier.psql
 --                           ^^^ meta.username.sql
 --                               ^^^^^^^^ storage.modifier.psql
@@ -2439,16 +2439,16 @@ CREATE DATABASE d WITH OWNER = bob ENCODING 'UTF8' TABLESPACE = fast;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^ keyword.other.psql
+--                ^^^^ keyword.other.sql
 --                     ^^^^^ storage.modifier.psql
---                           ^ keyword.operator.assignment.psql
+--                           ^ keyword.operator.assignment.sql
 --                             ^^^ meta.username.sql
 --                                 ^^^^^^^^ storage.modifier.psql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                           ^^^^ meta.string.sql string.quoted.single.sql
 --                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                 ^^^^^^^^^^ storage.modifier.psql
---                                                            ^ keyword.operator.assignment.psql
+--                                                            ^ keyword.operator.assignment.sql
 --                                                              ^^^^ meta.other-name.sql
 --                                                                  ^ punctuation.terminator.statement.sql
 
@@ -2660,8 +2660,8 @@ CREATE FUNCTION highlight_result_array(vals varchar[], something tsquery, someth
 --                                                                                              ^ punctuation.section.group.end.sql
 --                                                                                                ^^^^^^^ keyword.other.ddl.sql
 --                                                                                                        ^^^^^^^ storage.type.sql
---                                                                                                               ^ meta.brackets.psql punctuation.section.brackets.begin.psql
---                                                                                                                ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                                                                                                               ^ meta.brackets.psql punctuation.section.brackets.begin.sql
+--                                                                                                                ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                                                                                                                  ^^ keyword.operator.assignment.as.sql
 --                                                                                                                     ^^ meta.block.psql
 --                                                                                                                     ^^ punctuation.section.block.begin
@@ -2715,9 +2715,9 @@ BEGIN
 --                                                                     ^ meta.statement.create.sql - meta.statement.assignment
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --      ^^^^^^ variable.other.sql
---            ^ punctuation.section.brackets.begin.psql
+--            ^ punctuation.section.brackets.begin.sql
 --             ^ meta.column-name.sql
---              ^ punctuation.section.brackets.end.psql
+--              ^ punctuation.section.brackets.end.sql
 --                ^^ keyword.operator.assignment.psql
 --                   ^^^^^^^^^^^^^^ support.function.sql
 --                                 ^ punctuation.section.arguments.begin.sql
@@ -2735,8 +2735,7 @@ BEGIN
 -- <- meta.statement.create.sql meta.block.psql
 --^^^^^^^^^^^ meta.statement.create.sql
 --^^^^^^^^^^^ meta.block.psql
---  ^^^ keyword.control.flow.end.sql
---      ^^^^ keyword.control.loop
+--  ^^^^^^^^ keyword.control.loop.end.sql
 --          ^ punctuation.terminator.statement.sql
     RETURN output;
 -- <- meta.statement.create.sql meta.block.psql
@@ -3061,7 +3060,7 @@ BEGIN
 -- <- meta.statement.create.sql meta.block.psql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
---^^ keyword.control.conditional.sql
+--^^ keyword.control.conditional.if.sql
 --   ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --    ^^^^^^ meta.column-name.sql
 --          ^ meta.column-name.sql punctuation.definition.identifier.end.sql
@@ -3072,7 +3071,7 @@ BEGIN
 --                          ^ punctuation.section.group.end.sql
 --                            ^ keyword.operator.comparison.sql
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                ^^^^ keyword.control.conditional.sql
+--                                ^^^^ keyword.control.conditional.then.sql
     "@sBatchTy" = left("@sBatchTy", 1);
 -- <- meta.statement.create.sql meta.block.psql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
@@ -3436,8 +3435,7 @@ BEGIN
 -- <- meta.statement.create.sql meta.block.psql
 --^^^^^^^ meta.statement.create.sql
 --^^^^^^^ meta.block.psql
---^^^ keyword.control.flow.end.sql
---    ^^ keyword.control.conditional.sql
+--^^^^^^ keyword.control.conditional.endif.sql
 --      ^ punctuation.terminator.statement.sql
 END;
 --^ meta.block.sql
@@ -4094,13 +4092,13 @@ BEGIN
 --            ^ meta.block.psql punctuation.terminator.statement.sql
     IF NEW.b IS NULL THEN
 --  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^ meta.block.psql keyword.control.conditional.sql
+--  ^^ meta.block.psql keyword.control.conditional.if.sql
 --     ^^^ meta.block.psql variable.language.transition.psql
 --        ^ meta.block.psql meta.column-name.sql punctuation.accessor.dot.sql
 --         ^ meta.block.psql meta.column-name.sql
 --           ^^ meta.block.psql keyword.operator.comparison.sql
 --              ^^^^ meta.block.psql constant.language.null.sql
---                   ^^^^ meta.block.psql keyword.control.conditional.sql
+--                   ^^^^ meta.block.psql keyword.control.conditional.then.sql
         RAISE EXCEPTION 'b is null';
 --      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.raise.sql
 --                                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -4114,8 +4112,7 @@ BEGIN
 --                                 ^ meta.block.psql punctuation.terminator.statement.sql
     END IF;
 --  ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^ meta.block.psql keyword.control.flow.end.sql
---      ^^ meta.block.psql keyword.control.conditional.sql
+--  ^^^^^^ meta.block.psql keyword.control.conditional.endif.sql
 --        ^ meta.block.psql punctuation.terminator.statement.sql
     RETURN NEW;
 --  ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -4480,7 +4477,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS mv (a) WITH (fillfactor = 70) AS SELECT 1
 --                                        ^ punctuation.section.group.begin.sql
 --                                         ^ meta.column-name.sql
 --                                          ^ punctuation.section.group.end.sql
---                                            ^^^^ keyword.other.psql
+--                                            ^^^^ keyword.other.sql
 --                                                 ^ punctuation.section.group.begin.sql
 --                                                  ^^^^^^^^^^ meta.column-name.sql
 --                                                             ^ keyword.operator.comparison.sql
@@ -4626,7 +4623,7 @@ CREATE PUBLICATION p FOR TABLE ONLY t (a, b) WHERE (a > 0), u WITH (publish = 'i
 --                                                       ^ punctuation.section.group.end.sql
 --                                                        ^ punctuation.separator.sequence.sql
 --                                                          ^ meta.table-name.sql
---                                                            ^^^^ keyword.other.psql
+--                                                            ^^^^ keyword.other.sql
 --                                                                 ^ punctuation.section.group.begin.sql
 --                                                                  ^^^^^^^ meta.column-name.sql
 --                                                                          ^ keyword.operator.comparison.sql
@@ -4665,7 +4662,7 @@ CREATE PUBLICATION p FOR ALL TABLES WITH (publish = 'insert');
 --                   ^^^ keyword.other.ddl.sql
 --                       ^^^ keyword.other.ddl.psql
 --                           ^^^^^^ keyword.other.ddl.psql
---                                  ^^^^ keyword.other.psql
+--                                  ^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^^^^^^^ meta.column-name.sql
 --                                                ^ keyword.operator.comparison.sql
@@ -4710,7 +4707,7 @@ CREATE ROLE bob WITH LOGIN NOSUPERUSER PASSWORD 'x' VALID UNTIL '2030-01-01';
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^ entity.name.struct.other.sql
---              ^^^^ keyword.other.psql
+--              ^^^^ keyword.other.sql
 --                   ^^^^^ storage.modifier.psql
 --                         ^^^^^^^^^^^ storage.modifier.psql
 --                                     ^^^^^^^^ storage.modifier.psql
@@ -4733,7 +4730,7 @@ CREATE ROLE r WITH LOGIN PASSWORD 'x';
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.struct.other.sql
---            ^^^^ keyword.other.psql
+--            ^^^^ keyword.other.sql
 --                 ^^^^^ storage.modifier.psql
 --                       ^^^^^^^^ storage.modifier.psql
 --                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -5454,17 +5451,17 @@ CREATE TABLE t (a mytype[], b varchar(10)[3], c int ARRAY[4], d int ARRAY);
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^^^^ support.type.sql
---                      ^ meta.brackets.psql punctuation.section.brackets.begin.psql
---                       ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                      ^ meta.brackets.psql punctuation.section.brackets.begin.sql
+--                       ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                        ^ punctuation.separator.sequence.sql
 --                          ^ meta.column-name.sql variable.other.member.declaration.sql
 --                            ^^^^^^^ storage.type.sql
 --                                   ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
 --                                    ^^ storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                      ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
---                                       ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                                       ^ meta.brackets.psql punctuation.section.brackets.begin.sql
 --                                        ^ meta.brackets.psql meta.number.integer.decimal.sql constant.numeric.value.sql
---                                         ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                                         ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                              ^^^ storage.type.sql
@@ -5566,8 +5563,8 @@ CREATE TABLE test1 (
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^^^^^ storage.type.sql
---                       ^ punctuation.section.brackets.begin.psql
---                        ^ punctuation.section.brackets.end.psql
+--                       ^ punctuation.section.brackets.begin.sql
+--                        ^ punctuation.section.brackets.end.sql
 --                         ^ punctuation.separator.sequence.sql
 );
 -- <- meta.statement.create.sql punctuation.section.group.end.sql
@@ -6444,7 +6441,7 @@ CREATE TYPE r AS RANGE (SUBTYPE = float8, SUBTYPE_DIFF = float8mi);
 --                                ^^^^^^ support.type.sql
 --                                      ^ punctuation.separator.sequence.sql
 --                                        ^^^^^^^^^^^^ storage.modifier.psql
---                                                     ^ keyword.operator.assignment.psql
+--                                                     ^ keyword.operator.assignment.sql
 --                                                       ^^^^^^^^ meta.column-name.sql
 --                                                               ^ punctuation.section.group.end.sql
 --                                                                ^ punctuation.terminator.statement.sql
@@ -6482,7 +6479,7 @@ CREATE VIEW v WITH (security_barrier = true) AS SELECT 1;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.struct.other.sql
---            ^^^^ keyword.other.psql
+--            ^^^^ keyword.other.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^^^^^^^^^^^^^^^^ meta.column-name.sql
 --                                   ^ keyword.operator.comparison.sql
@@ -6549,8 +6546,8 @@ DECLARE var varchar[];
 --      ^^^ variable.other.sql
 --         ^ - storage - variable
 --          ^^^^^^^ storage.type.sql
---                 ^ punctuation.section.brackets.begin.psql
---                  ^ punctuation.section.brackets.end.psql
+--                 ^ punctuation.section.brackets.begin.sql
+--                  ^ punctuation.section.brackets.end.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- <variable declaration> ::= <variable name> <data type> DEFAULT <expression> ;
@@ -6846,7 +6843,7 @@ DO $$ BEGIN PERFORM $q$ x $q$; END $$; SELECT 1;
 -- ^^ meta.block.psql punctuation.section.block.begin.psql
 --    ^^^^^ keyword.control.flow.begin.sql
 --          ^^^^^^^ keyword.other.psql
---                  ^^^^^^^^^ meta.block.psql meta.string.psql string.quoted.dollar.psql
+--                  ^^^^^^^^^ meta.block.psql meta.string.sql string.quoted.dollar.sql
 --                           ^ punctuation.terminator.statement.sql
 --                             ^^^ keyword.control.flow.end.sql
 --                                 ^^ meta.block.psql punctuation.section.block.end.psql
@@ -6916,8 +6913,7 @@ BEGIN
 --                ^ meta.block.psql punctuation.terminator.statement.sql
     END LOOP;
 --  ^^^^^^^^^ meta.statement.do.sql meta.block.sql
---  ^^^ meta.block.psql keyword.control.flow.end.sql
---      ^^^^ meta.block.psql keyword.control.loop.sql
+--  ^^^^^^^^ meta.block.psql keyword.control.loop.end.sql
 --          ^ meta.block.psql punctuation.terminator.statement.sql
     LOOP
 --  ^^^^ meta.statement.do.sql meta.block.sql
@@ -6928,8 +6924,7 @@ BEGIN
 --          ^ meta.block.psql punctuation.terminator.statement.sql
     END LOOP;
 --  ^^^^^^^^^ meta.statement.do.sql meta.block.sql
---  ^^^ meta.block.psql keyword.control.flow.end.sql
---      ^^^^ meta.block.psql keyword.control.loop.sql
+--  ^^^^^^^^ meta.block.psql keyword.control.loop.end.sql
 --          ^ meta.block.psql punctuation.terminator.statement.sql
     RETURN;
 --  ^^^^^^^ meta.statement.do.sql meta.block.sql
@@ -7065,15 +7060,15 @@ DROP FUNCTION f (int[], text[3][], numeric(10,2)[]);
 --            ^ meta.procedure-name.sql
 --              ^ punctuation.section.group.begin.sql
 --               ^^^ storage.type.sql
---                  ^ meta.brackets.psql punctuation.section.brackets.begin.psql
---                   ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                  ^ meta.brackets.psql punctuation.section.brackets.begin.sql
+--                   ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                    ^ punctuation.separator.sequence.sql
 --                      ^^^^ storage.type.sql
---                          ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                          ^ meta.brackets.psql punctuation.section.brackets.begin.sql
 --                           ^ meta.brackets.psql meta.number.integer.decimal.sql constant.numeric.value.sql
---                            ^ meta.brackets.psql punctuation.section.brackets.end.psql
---                             ^ meta.brackets.psql punctuation.section.brackets.begin.psql
---                              ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                            ^ meta.brackets.psql punctuation.section.brackets.end.sql
+--                             ^ meta.brackets.psql punctuation.section.brackets.begin.sql
+--                              ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                               ^ punctuation.separator.sequence.sql
 --                                 ^^^^^^^ storage.type.sql
 --                                        ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
@@ -7081,8 +7076,8 @@ DROP FUNCTION f (int[], text[3][], numeric(10,2)[]);
 --                                           ^ storage.type.sql meta.parens.sql punctuation.separator.sequence.sql
 --                                            ^ storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
---                                              ^ meta.brackets.psql punctuation.section.brackets.begin.psql
---                                               ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                                              ^ meta.brackets.psql punctuation.section.brackets.begin.sql
+--                                               ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
@@ -7221,9 +7216,8 @@ FOR r IN SELECT * FROM t LOOP
 --                       ^^^^ keyword.control.loop.sql
 END LOOP;
 --^^^^^^^ - meta.statement
--- <- keyword.control.flow.end.sql - meta.statement
---^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.sql
+-- <- keyword.control.loop.end.sql - meta.statement
+--^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- <integer for loop> ::= FOR <variable name> IN <expression> .. <expression>
@@ -7239,10 +7233,9 @@ FOR i IN 1..10 LOOP
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --             ^^^^ keyword.control.loop.sql
 END LOOP;
--- <-  keyword.control.flow.end.sql - meta.statement
+-- <-  keyword.control.loop.end.sql - meta.statement
 --^^^^^^^ - meta.statement
---^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.sql
+--^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- FOR <variable name> IN REVERSE <expression> .. <expression> BY <expression> LOOP
@@ -7261,10 +7254,9 @@ FOR i IN REVERSE 10..1 BY 2 LOOP
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^^^^ keyword.control.loop.sql
 END LOOP;
--- <-  keyword.control.flow.end.sql - meta.statement
+-- <-  keyword.control.loop.end.sql - meta.statement
 --^^^^^^^ - meta.statement
---^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.sql
+--^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -7290,7 +7282,7 @@ GRANT SELECT, USAGE ON ALL TABLES IN SCHEMA app TO bob WITH GRANT OPTION;
 --                                          ^^^ meta.schema-name.psql
 --                                              ^^ keyword.context.sql
 --                                                 ^^^ meta.username.sql
---                                                     ^^^^ keyword.other.psql
+--                                                     ^^^^ keyword.other.sql
 --                                                          ^^^^^ storage.modifier.sql
 --                                                                ^^^^^^ storage.modifier.sql
 --                                                                      ^ punctuation.terminator.statement.sql
@@ -7394,7 +7386,7 @@ GRANT r TO bob WITH ADMIN OPTION;
 --    ^ meta.other-name.sql
 --      ^^ keyword.context.sql
 --         ^^^ meta.username.sql
---             ^^^^ keyword.other.psql
+--             ^^^^ keyword.other.sql
 --                  ^^^^^ storage.modifier.sql
 --                        ^^^^^^ storage.modifier.sql
 --                              ^ punctuation.terminator.statement.sql
@@ -7475,7 +7467,7 @@ GRANT r TO bob WITH INHERIT TRUE;
 --    ^ meta.other-name.sql
 --      ^^ keyword.context.sql
 --         ^^^ meta.username.sql
---             ^^^^ keyword.other.psql
+--             ^^^^ keyword.other.sql
 --                  ^^^^^^^ storage.modifier.sql
 --                          ^^^^ constant.language.boolean.psql
 --                              ^ punctuation.terminator.statement.sql
@@ -7515,41 +7507,40 @@ GRANT SELECT ON ALL
 -- <if statement> ::= IF <boolean expression> THEN <statements>
 --   ELSIF <boolean expression> THEN <statements> ELSE <statements> END IF
 IF a > 0 THEN
--- <-  keyword.control.conditional.sql - meta.statement
+-- <-  keyword.control.conditional.if.sql - meta.statement
 --^^^^^^^^^^^ - meta.statement
 -- ^ meta.column-name.sql
 --   ^ keyword.operator.comparison.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---       ^^^^ keyword.control.conditional.sql
+--       ^^^^ keyword.control.conditional.then.sql
     NULL;
 --  ^^^^^ - meta.statement
 --  ^^^^ constant.language.null.sql
 --      ^ punctuation.terminator.statement.sql
 ELSIF a < 0 THEN
--- <-  keyword.control.conditional.sql - meta.statement
+-- <-  keyword.control.conditional.elseif.sql - meta.statement
 --^^^^^^^^^^^^^^ - meta.statement
---^^^ keyword.control.conditional.sql
+--^^^ keyword.control.conditional.elseif.sql
 --    ^ meta.column-name.sql
 --      ^ keyword.operator.comparison.sql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---          ^^^^ keyword.control.conditional.sql
+--          ^^^^ keyword.control.conditional.then.sql
     NULL;
 --  ^^^^^ - meta.statement
 --  ^^^^ constant.language.null.sql
 --      ^ punctuation.terminator.statement.sql
 ELSE
--- <-  keyword.control.conditional.sql - meta.statement
+-- <-  keyword.control.conditional.else.sql - meta.statement
 --^^ - meta.statement
---^^ keyword.control.conditional.sql
+--^^ keyword.control.conditional.else.sql
     NULL;
 --  ^^^^^ - meta.statement
 --  ^^^^ constant.language.null.sql
 --      ^ punctuation.terminator.statement.sql
 END IF;
--- <-  keyword.control.flow.end.sql - meta.statement
+-- <-  keyword.control.conditional.endif.sql - meta.statement
 --^^^^^ - meta.statement
---^ keyword.control.flow.end.sql
---  ^^ keyword.control.conditional.sql
+--^^^^ keyword.control.conditional.endif.sql
 --    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -8285,10 +8276,9 @@ LOOP
 --  ^^^^ keyword.control.flow.exit.sql
 --      ^ punctuation.terminator.statement.sql
 END LOOP;
--- <-  keyword.control.flow.end.sql - meta.statement
+-- <-  keyword.control.loop.end.sql - meta.statement
 --^^^^^^^ - meta.statement
---^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.sql
+--^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- <exit statement> ::= EXIT WHEN <boolean expression>
@@ -8315,10 +8305,9 @@ LOOP
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.terminator.statement.sql
 END LOOP;
--- <-  keyword.control.flow.end.sql - meta.statement
+-- <-  keyword.control.loop.end.sql - meta.statement
 --^^^^^^^ - meta.statement
---^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.sql
+--^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -9367,11 +9356,11 @@ SELECT $tag$ it's $tag$, $$x$$, U&'d\0061t', B'102', 'a' SIMILAR TO 'b', a ISNUL
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                               ^ - meta.statement
 --^^^^ keyword.other.dml.sql
---     ^^^^^ punctuation.definition.string.begin.psql
---           ^^^^ meta.string.psql string.quoted.dollar.psql
---                ^^^^^ punctuation.definition.string.end.psql
+--     ^^^^^ punctuation.definition.string.begin.sql
+--           ^^^^ meta.string.sql string.quoted.dollar.sql
+--                ^^^^^ punctuation.definition.string.end.sql
 --                     ^ punctuation.separator.sequence.sql
---                       ^^^^^ meta.string.psql string.quoted.dollar.psql
+--                       ^^^^^ meta.string.sql string.quoted.dollar.sql
 --                            ^ punctuation.separator.sequence.sql
 --                              ^^^ punctuation.definition.string.begin.sql
 --                                 ^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -9401,7 +9390,7 @@ SELECT $$ not a block $$;
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                      ^ - meta.statement
 --^^^^ keyword.other.dml.sql
---     ^^^^^^^^^^^^^^^^^ meta.string.psql string.quoted.dollar.psql - meta.block
+--     ^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.dollar.sql - meta.block
 --                      ^ punctuation.terminator.statement.sql
 
 -- SELECT DISTINCT ON ( <expression> ) <column name> FROM <table name> LIMIT <count> FOR SHARE
@@ -9491,9 +9480,9 @@ SELECT a FROM t WHERE a::text = (SELECT $$x$$);
 --                            ^ keyword.operator.comparison.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^^^^^^ keyword.other.dml.sql
---                                      ^^ meta.string.psql string.quoted.dollar.psql punctuation.definition.string.begin.psql
---                                        ^ meta.string.psql string.quoted.dollar.psql
---                                         ^^ meta.string.psql string.quoted.dollar.psql punctuation.definition.string.end.psql
+--                                      ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.begin.sql
+--                                        ^ meta.string.sql string.quoted.dollar.sql
+--                                         ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.end.sql
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.terminator.statement.sql
 
@@ -9861,8 +9850,8 @@ SELECT a NOTNULL, b::int[] FROM t;
 --                ^ meta.column-name.sql
 --                 ^^ keyword.operator.cast.psql
 --                   ^^^ storage.type.sql
---                      ^ punctuation.section.brackets.begin.psql
---                       ^ punctuation.section.brackets.end.psql
+--                      ^ punctuation.section.brackets.begin.sql
+--                       ^ punctuation.section.brackets.end.sql
 --                         ^^^^ keyword.other.dml.sql
 --                              ^ meta.table-name.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -9878,17 +9867,17 @@ SELECT CAST(a AS int[]), a::text[][] FROM t;
 --          ^ meta.column-name.sql
 --            ^^ keyword.operator.assignment.as.sql
 --               ^^^ storage.type.sql
---                  ^ meta.brackets.psql punctuation.section.brackets.begin.psql
---                   ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                  ^ meta.brackets.psql punctuation.section.brackets.begin.sql
+--                   ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                    ^ punctuation.section.arguments.end.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^ meta.column-name.sql
 --                        ^^ keyword.operator.cast.psql
 --                          ^^^^ storage.type.sql
---                              ^ meta.brackets.psql punctuation.section.brackets.begin.psql
---                               ^ meta.brackets.psql punctuation.section.brackets.end.psql
---                                ^ meta.brackets.psql punctuation.section.brackets.begin.psql
---                                 ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                              ^ meta.brackets.psql punctuation.section.brackets.begin.sql
+--                               ^ meta.brackets.psql punctuation.section.brackets.end.sql
+--                                ^ meta.brackets.psql punctuation.section.brackets.begin.sql
+--                                 ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                                   ^^^^ keyword.other.dml.sql
 --                                        ^ meta.table-name.sql
 --                                         ^ punctuation.terminator.statement.sql
@@ -9976,15 +9965,15 @@ SELECT * FROM t WHERE a ~ '^x' AND b !~* 'y';
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.psql
---                        ^ meta.string.regexp.psql punctuation.definition.string.begin.psql
+--                        ^ meta.string.regexp.psql punctuation.definition.string.begin.sql
 --                         ^^ meta.string.regexp.psql source.regexp
---                           ^ meta.string.regexp.psql punctuation.definition.string.end.psql
+--                           ^ meta.string.regexp.psql punctuation.definition.string.end.sql
 --                             ^^^ keyword.operator.logical.sql
 --                                 ^ meta.column-name.sql
 --                                   ^^^ keyword.operator.comparison.psql
---                                       ^ meta.string.regexp.psql punctuation.definition.string.begin.psql
+--                                       ^ meta.string.regexp.psql punctuation.definition.string.begin.sql
 --                                        ^ meta.string.regexp.psql source.regexp
---                                         ^ meta.string.regexp.psql punctuation.definition.string.end.psql
+--                                         ^ meta.string.regexp.psql punctuation.definition.string.end.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -10435,14 +10424,13 @@ WHILE a < 10 LOOP
     a := a + 1;
 --  ^^^^^^^^^^^ - meta.statement
 --  ^ meta.column-name.sql
---    ^^ keyword.operator.assignment.psql
+--    ^^ keyword.operator.assignment.sql
 --       ^ meta.column-name.sql
 --         ^ keyword.operator.arithmetic.sql
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.terminator.statement.sql
 END LOOP;
--- <-  keyword.control.flow.end.sql - meta.statement
+-- <-  keyword.control.loop.end.sql - meta.statement
 --^^^^^^^ - meta.statement
---^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.sql
+--^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql

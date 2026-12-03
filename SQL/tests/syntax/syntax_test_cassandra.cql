@@ -18,15 +18,15 @@ ALTER KEYSPACE IF EXISTS k WITH replication = {'class': 'SimpleStrategy'} AND du
 --                         ^^^^ keyword.other.cql
 --                              ^^^^^^^^^^^ string.unquoted.cql
 --                                          ^ keyword.operator.assignment.sql
---                                            ^ meta.braces.cql punctuation.section.braces.begin.cql
+--                                            ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                                             ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                              ^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                   ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                    ^ meta.braces.cql punctuation.separator.key-value.cql
+--                                                    ^ meta.braces.cql punctuation.separator.key-value.sql
 --                                                      ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                       ^^^^^^^^^^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                                     ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                      ^ meta.braces.cql punctuation.section.braces.end.cql
+--                                                                      ^ meta.braces.cql punctuation.section.braces.end.sql
 --                                                                        ^^^ keyword.operator.logical.sql
 --                                                                            ^^^^^^^^^^^^^^ string.unquoted.cql
 --                                                                                           ^ keyword.operator.assignment.sql
@@ -212,7 +212,7 @@ ALTER TABLE t RENAME a TO b AND c TO d;
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^ meta.table-name.sql
---            ^^^^^^ keyword.other.ddl.cql
+--            ^^^^^^ keyword.other.ddl.sql
 --                   ^ meta.column-name.sql
 --                     ^^ keyword.other.ddl.sql
 --                        ^ meta.column-name.sql
@@ -322,7 +322,7 @@ ALTER TYPE ty RENAME IF EXISTS a TO b AND c TO d;
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^ meta.other-name.sql
---            ^^^^^^ keyword.other.ddl.cql
+--            ^^^^^^ keyword.other.ddl.sql
 --                   ^^ keyword.control.conditional.if.sql
 --                      ^^^^^^ keyword.operator.logical.sql
 --                             ^ meta.column-name.sql
@@ -744,10 +744,10 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --                                          ^^^^^^^^ storage.modifier.sql
 --                                                   ^^^^ constant.other.language.sql
 --                                                        ^^ keyword.operator.assignment.as.sql
---                                                           ^^ meta.string.sql string.quoted.dollar.cql punctuation.definition.string.begin.cql
---                                                              ^^^^^^ meta.string.sql string.quoted.dollar.cql
---                                                                     ^^ meta.string.sql string.quoted.dollar.cql
---                                                                        ^^ meta.string.sql string.quoted.dollar.cql punctuation.definition.string.end.cql
+--                                                           ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.begin.sql
+--                                                              ^^^^^^ meta.string.sql string.quoted.dollar.sql
+--                                                                     ^^ meta.string.sql string.quoted.dollar.sql
+--                                                                        ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.end.sql
 --                                                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -900,15 +900,15 @@ CREATE INDEX i ON ks.t (b) USING 'sai' WITH OPTIONS = {'case_sensitive': 'false'
 --                                     ^^^^ meta.index.sql keyword.other.cql
 --                                          ^^^^^^^ meta.index.sql storage.modifier.cql
 --                                                  ^ meta.index.sql keyword.operator.assignment.sql
---                                                    ^ meta.index.sql meta.braces.cql punctuation.section.braces.begin.cql
+--                                                    ^ meta.index.sql meta.braces.cql punctuation.section.braces.begin.sql
 --                                                     ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                      ^^^^^^^^^^^^^^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                                    ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                     ^ meta.index.sql meta.braces.cql punctuation.separator.key-value.cql
+--                                                                     ^ meta.index.sql meta.braces.cql punctuation.separator.key-value.sql
 --                                                                       ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                        ^^^^^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                                             ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                              ^ meta.index.sql meta.braces.cql punctuation.section.braces.end.cql
+--                                                                              ^ meta.index.sql meta.braces.cql punctuation.section.braces.end.sql
 --                                                                               ^ punctuation.terminator.statement.sql
 
 -- CREATE CUSTOM INDEX IF NOT EXISTS <index name> ON <table name> ( <index identifier> )
@@ -937,15 +937,15 @@ CREATE CUSTOM INDEX IF NOT EXISTS i ON t (b) USING 'StorageAttachedIndex' WITH O
 --                                                                        ^^^^ meta.index.sql keyword.other.cql
 --                                                                             ^^^^^^^ meta.index.sql storage.modifier.cql
 --                                                                                     ^ meta.index.sql keyword.operator.assignment.sql
---                                                                                       ^ meta.index.sql meta.braces.cql punctuation.section.braces.begin.cql
+--                                                                                       ^ meta.index.sql meta.braces.cql punctuation.section.braces.begin.sql
 --                                                                                        ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                         ^^^^^^^^^^^^^^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                                                                       ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                                        ^ meta.index.sql meta.braces.cql punctuation.separator.key-value.cql
+--                                                                                                        ^ meta.index.sql meta.braces.cql punctuation.separator.key-value.sql
 --                                                                                                          ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                           ^^^^^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                                                                                ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                                                 ^ meta.index.sql meta.braces.cql punctuation.section.braces.end.cql
+--                                                                                                                 ^ meta.index.sql meta.braces.cql punctuation.section.braces.end.sql
 --                                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- CREATE INDEX ON <table name> ( VALUES ( <column name> ) )
@@ -1004,11 +1004,11 @@ CREATE KEYSPACE k WITH replication = {'class': 'SimpleStrategy', 'replication_fa
 --                ^^^^ keyword.other.sql
 --                     ^^^^^^^^^^^ string.unquoted.cql
 --                                 ^ keyword.operator.assignment.sql
---                                   ^ punctuation.section.braces.begin.cql
+--                                   ^ punctuation.section.braces.begin.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                     ^^^^^ meta.string.sql string.quoted.single.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                           ^ punctuation.separator.key-value.cql
+--                                           ^ punctuation.separator.key-value.sql
 --                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                              ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -1016,9 +1016,9 @@ CREATE KEYSPACE k WITH replication = {'class': 'SimpleStrategy', 'replication_fa
 --                                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                   ^ punctuation.separator.key-value.cql
+--                                                                                   ^ punctuation.separator.key-value.sql
 --                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                      ^ punctuation.section.braces.end.cql
+--                                                                                      ^ punctuation.section.braces.end.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
 
 -- CREATE KEYSPACE IF NOT EXISTS <keyspace name> WITH <option> AND <option>
@@ -1039,11 +1039,11 @@ CREATE KEYSPACE IF NOT EXISTS k
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^ string.unquoted.cql
 --                   ^ keyword.operator.assignment.sql
---                     ^ meta.braces.cql punctuation.section.braces.begin.cql
+--                     ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                      ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                       ^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                            ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                             ^ meta.braces.cql punctuation.separator.key-value.cql
+--                             ^ meta.braces.cql punctuation.separator.key-value.sql
 --                               ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                ^^^^^^^^^^^^^^^^^^^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                       ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -1051,9 +1051,9 @@ CREATE KEYSPACE IF NOT EXISTS k
 --                                                          ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                           ^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                              ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                               ^ meta.braces.cql punctuation.separator.key-value.cql
+--                                                               ^ meta.braces.cql punctuation.separator.key-value.sql
 --                                                                 ^ meta.braces.cql meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                  ^ meta.braces.cql punctuation.section.braces.end.cql
+--                                                                  ^ meta.braces.cql punctuation.section.braces.end.sql
 --                                                                    ^^^ keyword.operator.logical.sql
 --                                                                        ^^^^^^^^^^^^^^ string.unquoted.cql
 --                                                                                       ^ keyword.operator.assignment.sql
@@ -1294,15 +1294,15 @@ CREATE ROLE IF NOT EXISTS r WITH SUPERUSER = true AND OPTIONS = {'k': 'v'};
 --                                                ^^^ keyword.operator.logical.sql
 --                                                    ^^^^^^^ storage.modifier.cql
 --                                                            ^ keyword.operator.assignment.sql
---                                                              ^ meta.braces.cql punctuation.section.braces.begin.cql
+--                                                              ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                                                               ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                ^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                                 ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                  ^ meta.braces.cql punctuation.separator.key-value.cql
+--                                                                  ^ meta.braces.cql punctuation.separator.key-value.sql
 --                                                                    ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                     ^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                                      ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                       ^ meta.braces.cql punctuation.section.braces.end.cql
+--                                                                       ^ meta.braces.cql punctuation.section.braces.end.sql
 --                                                                        ^ punctuation.terminator.statement.sql
 
 -- CREATE ROLE <role name> WITH HASHED PASSWORD = <string> AND ACCESS TO DATACENTERS <set literal>
@@ -1325,7 +1325,7 @@ CREATE ROLE r WITH HASHED PASSWORD = 'h' AND ACCESS TO DATACENTERS {'dc1', 'dc2'
 --                                           ^^^^^^ storage.modifier.cql
 --                                                  ^^ keyword.other.cql
 --                                                     ^^^^^^^^^^^ storage.modifier.cql
---                                                                 ^ meta.braces.cql punctuation.section.braces.begin.cql
+--                                                                 ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                                                                  ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                   ^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                                      ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -1333,7 +1333,7 @@ CREATE ROLE r WITH HASHED PASSWORD = 'h' AND ACCESS TO DATACENTERS {'dc1', 'dc2'
 --                                                                         ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                          ^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                                                             ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                              ^ meta.braces.cql punctuation.section.braces.end.cql
+--                                                                              ^ meta.braces.cql punctuation.section.braces.end.sql
 --                                                                               ^ punctuation.terminator.statement.sql
 
 -- CREATE ROLE <role name> WITH ACCESS TO ALL DATACENTERS AND LOGIN = <boolean>
@@ -1513,9 +1513,9 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --  ^^^^^^^ storage.modifier.sql
 --          ^^^ storage.modifier.cql
 --              ^ punctuation.section.group.begin.cql
---               ^ punctuation.section.group.begin.cql
+--               ^ punctuation.section.group.begin.sql
 --                ^^^^^^ meta.column-name.sql
---                      ^ punctuation.section.group.end.cql
+--                      ^ punctuation.section.group.end.sql
 --                       ^ punctuation.separator.sequence.cql
 --                         ^^^^^^^^ meta.column-name.sql
 --                                 ^ punctuation.section.group.end.sql
@@ -1557,11 +1557,11 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --  ^^^^^^^ storage.modifier.sql
 --          ^^^ storage.modifier.cql
 --              ^ punctuation.section.group.begin.cql
---               ^ punctuation.section.group.begin.cql
+--               ^ punctuation.section.group.begin.sql
 --                ^^^^^^ meta.column-name.sql
---                      ^ punctuation.separator.sequence.cql
+--                      ^ punctuation.separator.sequence.sql
 --                        ^^^^^^^^ meta.column-name.sql
---                                ^ punctuation.section.group.end.cql
+--                                ^ punctuation.section.group.end.sql
 --                                 ^ punctuation.separator.sequence.cql
 --                                   ^^^^ meta.column-name.sql
 --                                       ^ punctuation.section.group.end.sql
@@ -1751,9 +1751,9 @@ CREATE TABLE t (a int, b text, PRIMARY KEY ((a), b)) WITH CLUSTERING ORDER BY (b
 --                             ^^^^^^^ storage.modifier.sql
 --                                     ^^^ storage.modifier.cql
 --                                         ^ punctuation.section.group.begin.cql
---                                          ^ punctuation.section.group.begin.cql
+--                                          ^ punctuation.section.group.begin.sql
 --                                           ^ meta.column-name.sql
---                                            ^ punctuation.section.group.end.cql
+--                                            ^ punctuation.section.group.end.sql
 --                                             ^ punctuation.separator.sequence.cql
 --                                               ^ meta.column-name.sql
 --                                                ^ punctuation.section.group.end.sql
@@ -2206,11 +2206,11 @@ DELETE b, m['k'] FROM t USING TIMESTAMP 123 WHERE a = 1 IF EXISTS;
 --     ^ meta.column-name.sql
 --      ^ punctuation.separator.sequence.sql
 --        ^ meta.column-name.sql
---         ^ meta.brackets.cql punctuation.section.brackets.begin.cql
+--         ^ meta.brackets.cql punctuation.section.brackets.begin.sql
 --          ^ meta.brackets.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --           ^ meta.brackets.cql meta.string.sql string.quoted.single.sql
 --            ^ meta.brackets.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---             ^ meta.brackets.cql punctuation.section.brackets.end.cql
+--             ^ meta.brackets.cql punctuation.section.brackets.end.sql
 --               ^^^^ keyword.other.dml.sql
 --                    ^ meta.table-name.sql
 --                      ^^^^^ keyword.other.cql
@@ -2701,7 +2701,7 @@ VALUES (
     {77a969b4-378a-4fb0-b531-83404ee3c395:{id:22f7244c-c6d7-4bd7-aeac-a886c4242cd8,sometext:'text here',empty:{}}}
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
-    -- <- meta.braces.cql punctuation.section.braces.begin.cql
+    -- <- meta.braces.cql punctuation.section.braces.begin.sql
     --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.braces.cql - meta.braces meta.braces
     -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.numeric.uuid
     --                                   ^ punctuation.separator.key-value
@@ -3721,19 +3721,19 @@ UPDATE t SET l = l + [1], s = s - {'x'} WHERE a = 1;
 --             ^ keyword.operator.assignment.sql
 --               ^ meta.column-name.sql
 --                 ^ keyword.operator.arithmetic.sql
---                   ^ meta.brackets.cql punctuation.section.brackets.begin.cql
+--                   ^ meta.brackets.cql punctuation.section.brackets.begin.sql
 --                    ^ meta.brackets.cql meta.number.integer.decimal.sql constant.numeric.value.sql
---                     ^ meta.brackets.cql punctuation.section.brackets.end.cql
+--                     ^ meta.brackets.cql punctuation.section.brackets.end.sql
 --                      ^ punctuation.separator.sequence.sql
 --                        ^ meta.column-name.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^ meta.column-name.sql
 --                              ^ keyword.operator.arithmetic.sql
---                                ^ meta.braces.cql punctuation.section.braces.begin.cql
+--                                ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                                 ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                  ^ meta.braces.cql meta.string.sql string.quoted.single.sql
 --                                   ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                    ^ meta.braces.cql punctuation.section.braces.end.cql
+--                                    ^ meta.braces.cql punctuation.section.braces.end.sql
 --                                      ^^^^^ keyword.other.dml.sql
 --                                            ^ meta.column-name.sql
 --                                              ^ keyword.operator.comparison.sql
@@ -3790,11 +3790,11 @@ UPDATE t SET m['k'] = 'v' WHERE a = 1 IF b = 2 AND c = 3;
 --     ^ meta.table-name.sql
 --       ^^^ keyword.other.dml.sql
 --           ^ meta.column-name.sql
---            ^ meta.brackets.cql punctuation.section.brackets.begin.cql
+--            ^ meta.brackets.cql punctuation.section.brackets.begin.sql
 --             ^ meta.brackets.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --              ^ meta.brackets.cql meta.string.sql string.quoted.single.sql
 --               ^ meta.brackets.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                ^ meta.brackets.cql punctuation.section.brackets.end.cql
+--                ^ meta.brackets.cql punctuation.section.brackets.end.sql
 --                  ^ keyword.operator.assignment.sql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^ meta.string.sql string.quoted.single.sql

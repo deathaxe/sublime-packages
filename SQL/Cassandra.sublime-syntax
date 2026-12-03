@@ -233,18 +233,15 @@ contexts:
     - include: with-option-list
     - include: else-pop
 
-  alter-rename-clauses:
-    - match: \b(?i:rename)\b
-      scope: keyword.other.ddl.cql
-      push: alter-rename-args
-
   alter-rename-args:
+    - meta_prepend: true
     # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
     - include: pop-before-reserved-word
     - include: conditions
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.sql
-    - include: expect-column-names
+    - match: (?=[\w"])
+      push: [maybe-operator, column-name, single-identifier]
 
   alter-table-args:
     # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] <table name> <alter table instruction>
@@ -612,14 +609,12 @@ contexts:
     # <list literal> ::= <left bracket> [ <term> [ , <term> ... ] ] <right bracket>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     - match: \[
-      scope: punctuation.section.brackets.begin.cql
+      scope: punctuation.section.brackets.begin.sql
       push: inside-array
 
   inside-array:
     - meta_scope: meta.brackets.cql
-    - match: \]
-      scope: punctuation.section.brackets.end.cql
-      pop: 1
+    - include: brackets-end
     - include: expressions
 
   dicts-or-sets:
@@ -630,16 +625,13 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#udt-literals
     - match: \{
-      scope: punctuation.section.braces.begin.cql
+      scope: punctuation.section.braces.begin.sql
       push: inside-dict-or-set
 
   inside-dict-or-set:
     - meta_scope: meta.braces.cql
-    - match: \}
-      scope: punctuation.section.braces.end.cql
-      pop: 1
-    - match: ':'
-      scope: punctuation.separator.key-value.cql
+    - include: braces-end
+    - include: key-value-separators
     - include: expressions
     - match: '{{simple_identifier}}'
       scope: meta.mapping.key.cql string.unquoted.cql
@@ -691,7 +683,7 @@ contexts:
       scope: meta.group.partition-key.cql punctuation.section.group.end.cql
       pop: 1
     - match: \(
-      scope: punctuation.section.group.begin.cql
+      scope: punctuation.section.group.begin.sql
       push: inside-partition-key-group
     - match: ','
       scope: punctuation.separator.sequence.cql
@@ -699,11 +691,8 @@ contexts:
     - include: expect-column-names
 
   inside-partition-key-group:
-    - match: \)
-      scope: punctuation.section.group.end.cql
-      pop: 1
-    - match: ','
-      scope: punctuation.separator.sequence.cql
+    - include: group-end
+    - include: comma-separators
     - include: expect-column-names
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
@@ -856,16 +845,7 @@ contexts:
     - meta_prepend: true
     # <string> ::= ' ... ' | $$ <any character other than $$> $$
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
-    - match: \$\$
-      scope: punctuation.definition.string.begin.cql
-      push: inside-dollar-quoted-string
-
-  inside-dollar-quoted-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.dollar.cql
-    - match: \$\$
-      scope: punctuation.definition.string.end.cql
-      pop: 1
+    - include: dollar-quoted-strings
 
   variables:
     # <bind marker> ::= ? | : <identifier>

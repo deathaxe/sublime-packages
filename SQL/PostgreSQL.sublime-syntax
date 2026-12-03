@@ -73,6 +73,9 @@ contexts:
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
+  create-other-with-options:
+    - include: create-other-args
+
   create-target:
     - meta_prepend: true
     - include: create-extension
@@ -193,13 +196,8 @@ contexts:
       push: type-option-value
     - match: \b{{range_type_options}}\b
       scope: storage.modifier.psql
-    - include: option-assignment
+    - include: equals-assignment-operators
     - include: expressions-or-column-names
-
-  option-assignment:
-    # <option> [ = ] <value>
-    - match: '='
-      scope: keyword.operator.assignment.psql
 
   type-option-value:
     - match: '='
@@ -208,11 +206,11 @@ contexts:
     - include: else-pop
 
   option-other-name:
-    - include: option-assignment
+    - include: equals-assignment-operators
     - include: expect-other-name
 
   option-user-name:
-    - include: option-assignment
+    - include: equals-assignment-operators
     - include: expect-user-name
 
   publication-all-args:
@@ -235,36 +233,6 @@ contexts:
     - include: create-other-with-clauses
     - include: publication-tables
     - include: else-pop
-
-  create-other-with-clauses:
-    - match: \b(?i:with)\b
-      scope: keyword.other.psql
-      push:
-        - with-clause-meta
-        - create-other-with-clause-args
-
-  create-other-with-clause-args:
-    # <view with options> ::= WITH ( <view option name> [ = <value> ] [ , ... ] )
-    #   (CREATE VIEW | MATERIALIZED VIEW)
-    # CREATE ROLE | DATABASE ... [ WITH ] <option> [ ... ] (see create-other-args)
-    # https://www.postgresql.org/docs/current/sql-createview.html
-    - include: parameter-group
-    - match: (?=\S)
-      set: create-other-with-options
-
-  create-other-with-options:
-    - include: create-other-args
-
-  parameter-group:
-    # ( <parameter> [ = <value> ] [ , ... ] )
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-parameter-group
-
-  inside-parameter-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: expressions-or-column-names
 
   publication-except-args:
     # <except table object> ::= TABLE <table object> [ , ... ]
@@ -384,6 +352,17 @@ contexts:
   maybe-parameter-group:
     - include: parameter-group
     - include: else-pop
+
+  parameter-group:
+    # ( <parameter> [ = <value> ] [ , ... ] )
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-parameter-group
+
+  inside-parameter-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: expressions-or-column-names
 
   role-in-args:
     - match: \b(?i:role|group)\b
@@ -547,6 +526,16 @@ contexts:
     - match: \b(?i:execute)\b
       scope: keyword.other.psql
       set: triggered-execute-args
+
+  create-other-with-clause-args:
+    # <view with options> ::= WITH ( <view option name> [ = <value> ] [ , ... ] )
+    #   (CREATE VIEW | MATERIALIZED VIEW)
+    # CREATE ROLE | DATABASE ... [ WITH ] <option> [ ... ] (see create-other-args)
+    # https://www.postgresql.org/docs/current/sql-createview.html
+    - meta_prepend: true
+    - include: parameter-group
+    - match: (?={{simple_identifier}})
+      set: create-other-with-options
 
   sequence-no-args:
     # NO { HANDLER | VALIDATOR | CONNECTION } (see <create foreign data wrapper statement>)
@@ -748,9 +737,7 @@ contexts:
     # (RENAME, OWNER TO, SET SCHEMA and ENABLE | DISABLE also apply to ALTER INDEX,
     # SEQUENCE, VIEW, TYPE, SUBSCRIPTION, ...)
     - meta_prepend: true
-    - match: \b(?i:rename)\b
-      scope: keyword.other.ddl.sql
-      push: alter-rename-args
+    - include: alter-rename-clauses
     # <owner to clause> ::= OWNER TO { <new owner> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
     - match: \b(?i:owner)\b
       scope: keyword.other.ddl.psql
@@ -808,6 +795,7 @@ contexts:
     - include: else-pop
 
   alter-rename-args:
+    - meta_prepend: true
     # <rename clause> ::= RENAME TO <new name>
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.sql
@@ -833,7 +821,6 @@ contexts:
       set:
         - rename-column-to
         - expect-column-name
-    - include: else-pop
 
   rename-column-to:
     - match: \b(?i:to)\b
@@ -994,6 +981,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set: expect-table-creation-name
     - include: alter-rename-target
+    - include: else-pop
 
   alter-table-replica-args:
     - match: \b(?i:identity)\b
@@ -1827,7 +1815,7 @@ contexts:
 
   plpgsql-assignment-operator:
     - match: \[
-      scope: punctuation.section.brackets.begin.psql
+      scope: punctuation.section.brackets.begin.sql
       push: plpgsql-assignment-subscript
     - match: ':='
       scope: keyword.operator.assignment.psql
@@ -1835,9 +1823,7 @@ contexts:
     - include: else-pop
 
   plpgsql-assignment-subscript:
-    - match: \]
-      scope: punctuation.section.brackets.end.psql
-      pop: 1
+    - include: brackets-end
     - include: expressions-or-column-names
 
   plpgsql-assignment-target:
@@ -1958,11 +1944,6 @@ contexts:
       scope: keyword.other.sql
       push: grant-on-args
     - include: from-user-names
-    - match: \b(?i:with)\b
-      scope: keyword.other.psql
-      push:
-        - with-clause-meta
-        - grant-with-clause-args
     # CASCADE | RESTRICT (REVOKE)
     # https://www.postgresql.org/docs/current/sql-revoke.html
     - include: drop-behaviors
@@ -2114,14 +2095,12 @@ contexts:
     # https://www.postgresql.org/docs/current/arrays.html#ARRAYS-DECLARATION
     - meta_prepend: true
     - match: \[
-      scope: punctuation.section.brackets.begin.psql
+      scope: punctuation.section.brackets.begin.sql
       push: inside-array-type-bounds
 
   inside-array-type-bounds:
     - meta_scope: meta.brackets.psql
-    - match: \]
-      scope: punctuation.section.brackets.end.psql
-      pop: 1
+    - include: brackets-end
     - include: numbers
     - include: else-pop
 
@@ -2211,10 +2190,7 @@ contexts:
   strings:
     - meta_prepend: true
     # see <dollar-quoted string constant>
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
-    - match: (\$(\w*)\$)
-      scope: punctuation.definition.string.begin.psql
-      push: inside-dollar-quoted-string
+    - include: dollar-quoted-strings
     # U&'d\0061t\+000061' [ UESCAPE '!' ]
     # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE '<escape character>' ]
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
@@ -2249,14 +2225,6 @@ contexts:
     - include: single-quoted-string-end
     - match: '[^01\s'']+'
       scope: invalid.illegal.not-a-bit.psql
-
-  inside-dollar-quoted-string:
-    # $tag$ string content $tag$ (see <dollar-quoted string constant>)
-    - meta_include_prototype: false
-    - meta_scope: meta.string.psql string.quoted.dollar.psql
-    - match: \$\2\$
-      scope: punctuation.definition.string.end.psql
-      pop: 1
 
   inside-single-quoted-bytea-string:
     # '\xDEADBEEF'::bytea (see <bytea hex constant>)
@@ -2320,8 +2288,7 @@ contexts:
       scope: keyword.operator.cast.psql
       push: expect-type
     # see <assignment>
-    - match: ':='
-      scope: keyword.operator.assignment.psql
+    - include: colon-equals-assignment-operators
     # array slice: <expression> [ <lower subscript> : <upper subscript> ] (see <subscript>)
     - match: ':(?!:)'
       scope: keyword.operator.range.psql
@@ -2362,16 +2329,14 @@ contexts:
     # string ~ 'pattern' (see <posix regex match>)
     - meta_include_prototype: false
     - match: \'
-      scope: punctuation.definition.string.begin.psql
+      scope: punctuation.definition.string.begin.sql
       set: inside-regexp-string
     - include: else-pop
 
   inside-regexp-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.regexp.psql
-    - match: \'
-      scope: punctuation.definition.string.end.psql
-      pop: 1
+    - include: single-quoted-string-end
     - match: ''
       embed: scope:source.regexp
       escape: (?=\')

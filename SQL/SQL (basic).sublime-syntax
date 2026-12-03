@@ -648,6 +648,22 @@ contexts:
       scope: keyword.other.ddl.sql
     - include: else-pop
 
+  create-other-with-clauses:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - create-other-with-clause-args
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push:
+        - without-clause-meta
+        - create-other-with-clause-args
+
+  create-other-with-clause-args:
+    # hook for the options of dialect WITH | WITHOUT clauses of CREATE statements
+    - include: else-pop
+
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
   create-schema:
@@ -1449,6 +1465,15 @@ contexts:
   alter-other-condition:
     - meta_include_prototype: false
     - include: maybe-condition
+
+  alter-rename-clauses:
+    - match: \b(?i:rename)\b
+      scope: keyword.other.ddl.sql
+      push: alter-rename-args
+
+  alter-rename-args:
+    # hook for the arguments of dialect RENAME clauses
+    - include: else-pop
 
   alter-table:
     # <alter table statement> ::= ALTER TABLE <table name> <alter table action>
@@ -3124,22 +3149,22 @@ contexts:
   control-flow-keywords:
     # control keywords of procedural code outside SQL/PSM structures
     # (dialects define loop_keywords)
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.sql
+    - include: if-keywords
     - include: if-statement-keywords
     - match: \b{{loop_keywords}}\b
       scope: keyword.control.loop.sql
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.sql
 
+  if-keywords:
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
+
   if-statement-keywords:
     # see <if statement>: THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
     - match: \b(?i:elseif|elsif)\b
       scope: keyword.control.conditional.elseif.sql
-    - match: \b(?i:else)\b
-      scope: keyword.control.conditional.else.sql
-    - match: \b(?i:then)\b
-      scope: keyword.control.conditional.then.sql
+    - include: then-else-keywords
 
   exit-keywords:
     # EXIT of loops (PL/pgSQL) and handlers (MySQL)
@@ -3482,6 +3507,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#else-clause
     - match: \b(?i:when)\b
       scope: keyword.control.conditional.when.sql
+    - include: then-else-keywords
+
+  then-else-keywords:
+    # THEN and ELSE of CASE expressions and IF statements
     - match: \b(?i:then)\b
       scope: keyword.control.conditional.then.sql
     - match: \b(?i:else)\b
@@ -3525,9 +3554,7 @@ contexts:
 
   inside-collection-constructor-brackets:
     - meta_scope: meta.brackets.sql
-    - match: \]
-      scope: punctuation.section.brackets.end.sql
-      pop: 1
+    - include: brackets-end
     - include: expressions-or-column-names
 
   inside-collection-constructor-trigraph:
@@ -3819,6 +3846,16 @@ contexts:
 
 ###[ GROUPS EXPRESSIONS ]######################################################
 
+  braces-end:
+    - match: \}
+      scope: punctuation.section.braces.end.sql
+      pop: 1
+
+  brackets-end:
+    - match: \]
+      scope: punctuation.section.brackets.end.sql
+      pop: 1
+
   groups:
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -3915,7 +3952,7 @@ contexts:
     # <JSON name and value> ::= [ KEY ] <JSON name> VALUE <JSON value expression>
     #   | <JSON name> : <JSON value expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-name-and-value
-    - include: json-key-value-separators
+    - include: key-value-separators
 
   json-clauses-args:
     - match: \b{{json_clause_arguments}}\b
@@ -3927,10 +3964,6 @@ contexts:
     - match: \b(?i:format)\b
       scope: keyword.other.json.sql
       push: json-input-clause-args
-
-  json-key-value-separators:
-    - match: ':'
-      scope: punctuation.separator.key-value.sql
 
   json-on-clause-args:
     - match: \b(?i:empty|error)\b
@@ -4009,6 +4042,10 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  key-value-separators:
+    - match: ':'
+      scope: punctuation.separator.key-value.sql
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -5856,6 +5893,22 @@ contexts:
     - match: \b(?i:default)\b
       scope: constant.language.default.sql
 
+  dollar-quoted-strings:
+    # $tag$ string content $tag$ (PostgreSQL <dollar-quoted string constant>,
+    # MySQL <library code>)
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
+    - match: (\$(\w*)\$)
+      scope: punctuation.definition.string.begin.sql
+      push: inside-dollar-quoted-string
+
+  inside-dollar-quoted-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.dollar.sql
+    - match: \$\2\$
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+
   literals-and-variables:
     - include: built-in-types
     - include: constants
@@ -6004,6 +6057,11 @@ contexts:
   single-string:
     - include: strings
     - include: else-pop
+
+  unquoted-string:
+    - match: \w+
+      scope: string.unquoted.sql
+      pop: 1
 
 ###[ LIKE EXPRESSIONS ]########################################################
 
@@ -6188,6 +6246,10 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
 
+  colon-equals-assignment-operators:
+    - match: ':='
+      scope: keyword.operator.assignment.sql
+
   comma-separators:
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -6215,8 +6277,7 @@ contexts:
   conditions:
     # <if exists clause> ::= IF [ NOT ] EXISTS
     # (vendor extension of CREATE, ALTER and DROP statements, not ISO)
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.sql
+    - include: if-keywords
     - include: logical-operators
 
   logical-operators:
@@ -6400,6 +6461,11 @@ contexts:
   equals-assignment-operators:
     - match: '='
       scope: keyword.operator.assignment.sql
+
+  modulo-operators:
+    # % (MySQL, T-SQL)
+    - match: '%'
+      scope: keyword.operator.arithmetic.sql
 
   operators:
     # <comp op> ::= = | <> | < | > | <= | >=

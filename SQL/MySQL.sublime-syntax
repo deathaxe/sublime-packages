@@ -78,9 +78,7 @@ contexts:
   database-charset-value:
     # [ = ] <character set name> | [ = ] <collation name>
     - include: assignment-operators
-    - match: \w+
-      scope: string.unquoted.mysql
-      pop: 1
+    - include: unquoted-string
     - include: else-pop
 
   database-read-only-value:
@@ -1371,7 +1369,7 @@ contexts:
     - match: \b(?i:all)\b
       scope: constant.language.sql
       set: set-role-except
-    - include: none-constant
+    - include: mysql-none-constant
     - include: pop-before-statement-end
     - match: (?=\S)
       set:
@@ -2624,7 +2622,7 @@ contexts:
       push:
         - with-clause-meta
         - json-duality-annotations
-    - include: json-key-value-separators
+    - include: key-value-separators
     - include: expressions-or-column-names
 
   json-duality-annotations:
@@ -2651,17 +2649,8 @@ contexts:
   maybe-dollar-quoted-string:
     # <library code> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $ (libraries of other languages)
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
-    - match: (\$(\w*)\$)
-      scope: punctuation.definition.string.begin.mysql
-      set: inside-dollar-quoted-string
+    - include: dollar-quoted-strings
     - include: else-pop
-
-  inside-dollar-quoted-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.mysql string.quoted.dollar.mysql
-    - match: \$\2\$
-      scope: punctuation.definition.string.end.mysql
-      pop: 1
 
   soname-keywords:
     # <create loadable function statement> ::= CREATE [ AGGREGATE ] FUNCTION [ IF NOT EXISTS ]
@@ -3358,7 +3347,7 @@ contexts:
 
   expect-role-name-or-all:
     - include: all-constant
-    - include: none-constant
+    - include: mysql-none-constant
     - include: expect-user-name
 
   user-name-list:
@@ -3477,7 +3466,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       set: table-subquery-begin
     - match: \{
-      scope: punctuation.section.braces.begin.mysql
+      scope: punctuation.section.braces.begin.sql
       set:
         - table-braced-subquery-body
         - maybe-on-table
@@ -3493,9 +3482,7 @@ contexts:
 
   table-braced-subquery-body:
     - meta_scope: meta.braces.mysql
-    - match: \}
-      scope: punctuation.section.braces.end.mysql
-      pop: 1
+    - include: braces-end
     - include: join-expressions
 
   table-subquery-begin:
@@ -3807,7 +3794,7 @@ contexts:
       captures:
         1: punctuation.definition.variable.sql
 
-  none-constant:
+  mysql-none-constant:
     - match: \b(?i:none)\b
       scope: constant.language.null.sql
       pop: 1
@@ -3832,8 +3819,7 @@ contexts:
     # <assignment operator> ::= = | :=
     # https://dev.mysql.com/doc/refman/26.10/en/assignment-operators.html#operator_assign-value
     - meta_append: true
-    - match: ':='
-      scope: keyword.operator.assignment.mysql
+    - include: colon-equals-assignment-operators
 
   maybe-operator:
     # see <null-safe equal operator>, <json column path>
@@ -3863,8 +3849,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/arithmetic-functions.html#operator_mod
     - match: \b(?i:div|mod)\b
       scope: keyword.operator.arithmetic.sql
-    - match: '%'
-      scope: keyword.operator.arithmetic.sql
+    - include: modulo-operators
     # <json column path> ::= <column name> { -> | ->> } <json path>
     # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-column-path
     # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-inline-path

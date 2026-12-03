@@ -465,7 +465,7 @@ INNER JOIN {ON tbl_name LEFT OUTER JOIN other1 other2 ON TRUE}
 -- ^^ keyword.other.dml.sql
 --    ^^^^ keyword.other.dml.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.braces.mysql
---         ^ punctuation.section.braces.begin.mysql
+--         ^ punctuation.section.braces.begin.sql
 --          ^^ keyword.other.dml.sql
 --             ^^^^^^^^ meta.table-name.sql
 --                      ^^^^ keyword.other.dml.sql
@@ -475,7 +475,7 @@ INNER JOIN {ON tbl_name LEFT OUTER JOIN other1 other2 ON TRUE}
 --                                             ^^^^^^ meta.alias.table.sql
 --                                                    ^^ keyword.control.conditional.sql
 --                                                       ^^^^ constant.language.boolean.true.sql
---                                                           ^ punctuation.section.braces.end.mysql
+--                                                           ^ punctuation.section.braces.end.sql
 
 -- <joined table> ::= INNER JOIN <table name> ON <search condition>
 INNER JOIN tbl_name ON (t2.a=t1.a AND t3.b=t1.b AND t4.c=t1.c)
@@ -643,27 +643,27 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 
 -- <if statement> ::= IF <search condition> THEN
     IF @var = TRUE THEN
---  ^^ keyword.control.conditional.sql
+--  ^^ keyword.control.conditional.if.sql
 --     ^^^^ variable.other.sql
 --          ^ keyword.operator.comparison.sql
 --            ^^^^ constant.language.boolean.true.sql
---                 ^^^^ keyword.control.conditional.sql
+--                 ^^^^ keyword.control.conditional.then.sql
 
 -- <if statement> ::= ... ELSEIF <search condition> THEN
     ELSEIF @var = FALSE THEN
---  ^^^^^^ keyword.control.conditional.sql
+--  ^^^^^^ keyword.control.conditional.elseif.sql
 --         ^^^^ variable.other.sql
 --              ^ keyword.operator.comparison.sql
 --                ^^^^^ constant.language.boolean.false.sql
---                      ^^^^ keyword.control.conditional.sql
+--                      ^^^^ keyword.control.conditional.then.sql
 
 -- <if statement> ::= ... ELSE
     ELSE
---  ^^^^ keyword.control.conditional.sql
+--  ^^^^ keyword.control.conditional.else.sql
 
 -- <if statement> ::= ... END IF
     END IF
---  ^^^^^^ keyword.control.conditional.end.sql
+--  ^^^^^^ keyword.control.conditional.endif.sql
 
 -- <loop statement> ::= LOOP
     LOOP
@@ -802,7 +802,7 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4;
 --                       ^^^^^^^^^ meta.database.sql variable.parameter.database.sql
 --                                 ^^^ meta.database.sql variable.parameter.database.sql
 --                                     ^ meta.database.sql keyword.operator.assignment.sql
---                                       ^^^^^^^ meta.database.sql string.unquoted.mysql
+--                                       ^^^^^^^ meta.database.sql string.unquoted.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> DEFAULT CHARACTER SET = <character set name> DEFAULT COLLATE = <collation name>
@@ -817,11 +817,11 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4 DEFAULT COLLATE = utf8mb4_bin;
 --                       ^^^^^^^^^ meta.database.sql variable.parameter.database.sql
 --                                 ^^^ meta.database.sql variable.parameter.database.sql
 --                                     ^ meta.database.sql keyword.operator.assignment.sql
---                                       ^^^^^^^ meta.database.sql string.unquoted.mysql
+--                                       ^^^^^^^ meta.database.sql string.unquoted.sql
 --                                               ^^^^^^^ meta.database.sql variable.parameter.database.sql
 --                                                       ^^^^^^^ meta.database.sql variable.parameter.database.sql
 --                                                               ^ meta.database.sql keyword.operator.assignment.sql
---                                                                 ^^^^^^^^^^^ meta.database.sql string.unquoted.mysql
+--                                                                 ^^^^^^^^^^^ meta.database.sql string.unquoted.sql
 --                                                                            ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> ENCRYPTION = 'Y' READ ONLY = 1
@@ -865,7 +865,7 @@ ALTER DATABASE CHARACTER SET utf8mb4;
 --    ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
 --             ^^^^^^^^^ meta.database.sql variable.parameter.database.sql
 --                       ^^^ meta.database.sql variable.parameter.database.sql
---                           ^^^^^^^ meta.database.sql string.unquoted.mysql
+--                           ^^^^^^^ meta.database.sql string.unquoted.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> DEFAULT COLLATE <collation name> (split over lines)
@@ -887,7 +887,7 @@ ALTER DATABASE d
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^ meta.statement.alter.sql
 --           ^ - meta.statement
--- ^^^^^^^^^^ meta.database.sql string.unquoted.mysql
+-- ^^^^^^^^^^ meta.database.sql string.unquoted.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3600,7 +3600,7 @@ CREATE DATABASE IF NOT EXISTS d CHARACTER SET utf8mb4;
 --                            ^ entity.name.struct.database.sql
 --                              ^^^^^^^^^ variable.parameter.database.sql
 --                                        ^^^ variable.parameter.database.sql
---                                            ^^^^^^^ string.unquoted.mysql
+--                                            ^^^^^^^ string.unquoted.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE DATABASE <database name> COLLATE <collation name> DEFAULT ENCRYPTION 'Y'
@@ -3612,7 +3612,7 @@ CREATE DATABASE d COLLATE utf8mb4_bin DEFAULT ENCRYPTION 'Y';
 --     ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
 --              ^ meta.database.sql entity.name.struct.database.sql
 --                ^^^^^^^ meta.database.sql variable.parameter.database.sql
---                        ^^^^^^^^^^^ meta.database.sql string.unquoted.mysql
+--                        ^^^^^^^^^^^ meta.database.sql string.unquoted.sql
 --                                    ^^^^^^^ meta.database.sql variable.parameter.database.sql
 --                                            ^^^^^^^^^^ meta.database.sql variable.parameter.database.sql
 --                                                       ^ meta.database.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4144,7 +4144,7 @@ BEGIN
 --  ^^^ keyword.other.dml.sql
 --      ^^^^^ variable.other.sql
 --      ^ punctuation.definition.variable.sql
---            ^^ keyword.operator.assignment.mysql
+--            ^^ keyword.operator.assignment.sql
 --               ^^^^^^^^^^^^ meta.column-name.sql
 --                           ^ punctuation.terminator.statement.sql
 
@@ -4930,9 +4930,9 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS $$AGFzbQEAAAAB$$;
 --                          ^^^^^^^^ storage.modifier.sql
 --                                   ^^^^ constant.other.language.sql
 --                                        ^^ keyword.operator.assignment.as.sql
---                                           ^^ meta.string.mysql string.quoted.dollar.mysql punctuation.definition.string.begin.mysql
---                                             ^^^^^^^^^^^^ meta.string.mysql string.quoted.dollar.mysql
---                                                         ^^ meta.string.mysql string.quoted.dollar.mysql punctuation.definition.string.end.mysql
+--                                           ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.begin.sql
+--                                             ^^^^^^^^^^^^ meta.string.sql string.quoted.dollar.sql
+--                                                         ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.end.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
 -- CREATE LIBRARY <library name> LANGUAGE <language name> AS <library code>
@@ -5162,11 +5162,11 @@ BEGIN
     IF y > 0 THEN
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^ meta.statement.create.sql
---  ^^ keyword.control.conditional.sql
+--  ^^ keyword.control.conditional.if.sql
 --     ^ meta.column-name.sql
 --       ^ keyword.operator.comparison.sql
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---           ^^^^ keyword.control.conditional.sql
+--           ^^^^ keyword.control.conditional.then.sql
         SELECT y;
 -- <- meta.statement.create.sql
 -- ^^^^^ meta.statement.create.sql - meta.statement.select
@@ -5178,7 +5178,7 @@ BEGIN
     END IF;
 -- <- meta.statement.create.sql
 -- ^^^^^^^^ meta.statement.create.sql
---  ^^^^^^ keyword.control.conditional.end.sql
+--  ^^^^^^ keyword.control.conditional.endif.sql
 --        ^ punctuation.terminator.statement.sql
 END;
 -- ^ - meta.block.sql
@@ -5342,9 +5342,9 @@ BEGIN
 --                    ^ punctuation.terminator.statement.sql
         IF done THEN
 --      ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---      ^^ keyword.control.conditional.sql
+--      ^^ keyword.control.conditional.if.sql
 --         ^^^^ meta.column-name.sql
---              ^^^^ keyword.control.conditional.sql
+--              ^^^^ keyword.control.conditional.then.sql
             LEAVE read_loop;
 --          ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --          ^^^^^ keyword.control.flow.sql
@@ -5352,7 +5352,7 @@ BEGIN
 --                         ^ punctuation.terminator.statement.sql
         END IF;
 --      ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---      ^^^^^^ keyword.control.conditional.end.sql
+--      ^^^^^^ keyword.control.conditional.endif.sql
 --            ^ punctuation.terminator.statement.sql
         ITERATE read_loop;
 --      ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -13424,7 +13424,7 @@ SELECT a <=> b, a DIV 2, a MOD 2, !a, a := 1 FROM t;
 --                                 ^ meta.column-name.sql
 --                                  ^ punctuation.separator.sequence.sql
 --                                    ^ meta.column-name.sql
---                                      ^^ keyword.operator.assignment.mysql
+--                                      ^^ keyword.operator.assignment.sql
 --                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                           ^^^^ keyword.other.dml.sql
 --                                                ^ meta.table-name.sql
