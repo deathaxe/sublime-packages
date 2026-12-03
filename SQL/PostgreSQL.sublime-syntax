@@ -815,7 +815,7 @@ contexts:
     - match: \b(?i:constraint)\b
       scope: keyword.other.ddl.sql
       set:
-        - rename-column-to
+        - rename-constraint-to
         - expect-constraint-name
     - match: \b(?i:column|attribute)\b
       scope: keyword.other.ddl.sql
@@ -832,6 +832,12 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.sql
       set: expect-column-name-declaration
+    - include: else-pop
+
+  rename-constraint-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.ddl.sql
+      set: expect-constraint-name
     - include: else-pop
 
   alter-set-args:

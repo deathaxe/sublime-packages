@@ -132,7 +132,7 @@ ALTER DOMAIN d RENAME CONSTRAINT c TO c2;
 --                    ^^^^^^^^^^ keyword.other.ddl.sql
 --                               ^ meta.constraint-name.sql
 --                                 ^^ keyword.other.ddl.sql
---                                    ^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                    ^^ meta.constraint-name.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER DOMAIN <domain name> VALIDATE CONSTRAINT <constraint name>
@@ -839,7 +839,7 @@ ALTER TABLE t RENAME CONSTRAINT c TO d;
 --                   ^^^^^^^^^^ keyword.other.ddl.sql
 --                              ^ meta.constraint-name.sql
 --                                ^^ keyword.other.ddl.sql
---                                   ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                   ^ meta.constraint-name.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> DROP CONSTRAINT IF EXISTS <constraint name> CASCADE
