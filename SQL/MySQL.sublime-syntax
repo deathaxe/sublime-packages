@@ -1218,13 +1218,9 @@ contexts:
   set-target:
     - meta_prepend: true
     # <transition variable assignment> ::= SET NEW . <column name> = <expression>
-    #   (trigger bodies)
+    #   (trigger bodies; in other expressions NEW and OLD may be aliases: INSERT … AS new)
     # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
-    - match: \b((?i:new|old))\s*(\.)
-      captures:
-        1: variable.language.transition.sql
-        2: punctuation.accessor.dot.sql
-      set: expect-column-name
+    - include: transition-variables
     - include: set-password
     - include: set-role
     - include: set-names
