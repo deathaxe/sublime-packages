@@ -190,7 +190,7 @@ ALTER DOMAIN d SET SCHEMA s;
 --           ^ meta.other-name.sql
 --             ^^^ keyword.other.ddl.psql
 --                 ^^^^^^ storage.modifier.psql
---                        ^ meta.schema-name.psql
+--                        ^ meta.database-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -220,7 +220,7 @@ ALTER EXTENSION extension_name SET SCHEMA new_schema;
 --              ^^^^^^^^^^^^^^ meta.extension-name.psql
 --                             ^^^ keyword.other.ddl.psql
 --                                 ^^^^^^ storage.modifier.psql
---                                        ^^^^^^^^^^ meta.schema-name.psql
+--                                        ^^^^^^^^^^ meta.database-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 --
 
@@ -578,7 +578,7 @@ ALTER TABLE t OWNER TO bob, SET SCHEMA app;
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^^ keyword.other.ddl.psql
 --                              ^^^^^^ storage.modifier.psql
---                                     ^^^ meta.schema-name.psql
+--                                     ^^^ meta.database-name.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> SET WITHOUT CLUSTER
@@ -2502,8 +2502,8 @@ CREATE EXTENSION hstore SCHEMA addons;
 --     ^^^^^^^^^ keyword.other.ddl
 --               ^^^^^^ entity.name.namespace.psql
 --                      ^^^^^^ storage.modifier
---                             ^^^^^^ meta.schema-name
---                                   ^ punctuation.terminator.statement
+--                             ^^^^^^ meta.database-name.sql
+--                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE EXTENSION IF NOT EXISTS <extension name> WITH SCHEMA <schema name>
 --   VERSION <version> CASCADE
@@ -2520,7 +2520,7 @@ CREATE EXTENSION IF NOT EXISTS extension_name WITH SCHEMA schema_name VERSION 1.
 --                             ^^^^^^^^^^^^^^ entity.name.namespace.psql
 --                                            ^^^^ keyword.other.psql
 --                                                 ^^^^^^ storage.modifier.psql
---                                                        ^^^^^^^^^^^ meta.schema-name.psql
+--                                                        ^^^^^^^^^^^ meta.database-name.sql
 --                                                                    ^^^^^^^ storage.modifier.psql
 --                                                                            ^^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --                                                                                ^^^^^^^ storage.modifier.psql
@@ -2540,7 +2540,7 @@ CREATE EXTENSION IF NOT EXISTS hstore WITH SCHEMA public;
 --                             ^^^^^^ entity.name.namespace.psql
 --                                    ^^^^ keyword.other.psql
 --                                         ^^^^^^ storage.modifier.psql
---                                                ^^^^^^ meta.schema-name.psql
+--                                                ^^^^^^ meta.database-name.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- <create extension statement> ::= CREATE EXTENSION <extension name>
@@ -4580,7 +4580,7 @@ CREATE PUBLICATION p FOR TABLES IN SCHEMA s;
 --                       ^^^^^^ keyword.other.ddl.psql
 --                              ^^ keyword.other.ddl.psql
 --                                 ^^^^^^ keyword.other.ddl.psql
---                                        ^ meta.schema-name.psql
+--                                        ^ meta.database-name.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- CREATE PUBLICATION <publication name> FOR ALL TABLES
@@ -4645,7 +4645,7 @@ CREATE PUBLICATION p FOR TABLES IN SCHEMA s, CURRENT_SCHEMA;
 --                       ^^^^^^ keyword.other.ddl.psql
 --                              ^^ keyword.other.ddl.psql
 --                                 ^^^^^^ keyword.other.ddl.psql
---                                        ^ meta.schema-name.psql
+--                                        ^ meta.database-name.sql
 --                                         ^ punctuation.separator.sequence.sql
 --                                           ^^^^^^^^^^^^^^ constant.language.psql
 --                                                         ^ punctuation.terminator.statement.sql
@@ -4690,7 +4690,7 @@ CREATE PUBLICATION p FOR TABLES
 --^^^^^^^^^^ meta.statement.create.sql
 --          ^ - meta.statement
 --  ^^^^^^ keyword.other.ddl.psql
---         ^ meta.schema-name.psql
+--         ^ meta.database-name.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -7279,7 +7279,7 @@ GRANT SELECT, USAGE ON ALL TABLES IN SCHEMA app TO bob WITH GRANT OPTION;
 --                         ^^^^^^ keyword.other.psql
 --                                ^^ keyword.other.psql
 --                                   ^^^^^^ keyword.other.psql
---                                          ^^^ meta.schema-name.psql
+--                                          ^^^ meta.database-name.sql
 --                                              ^^ keyword.context.sql
 --                                                 ^^^ meta.username.sql
 --                                                     ^^^^ keyword.other.sql
@@ -7493,9 +7493,9 @@ GRANT SELECT ON ALL
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                    ^ - meta.statement
 --  ^^^^^^ keyword.other.psql
---         ^ meta.schema-name.psql
+--         ^ meta.database-name.sql
 --          ^ punctuation.separator.sequence.sql
---            ^ meta.schema-name.psql
+--            ^ meta.database-name.sql
 --              ^^ keyword.context.sql
 --                 ^^^ meta.username.sql
 --                    ^ punctuation.terminator.statement.sql
@@ -8585,7 +8585,7 @@ REINDEX SCHEMA s;
 --              ^ - meta.statement
 --^^^^^ keyword.other.psql
 --      ^^^^^^ keyword.other.psql
---             ^ meta.schema-name.psql
+--             ^ meta.database-name.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- REINDEX DATABASE
@@ -8754,7 +8754,7 @@ REVOKE ALL ON ALL TABLES IN SCHEMA s FROM PUBLIC RESTRICT;
 --                ^^^^^^ keyword.other.psql
 --                       ^^ keyword.other.psql
 --                          ^^^^^^ keyword.other.psql
---                                 ^ meta.schema-name.psql
+--                                 ^ meta.database-name.sql
 --                                   ^^^^ keyword.context.sql
 --                                        ^^^^^^ constant.language.public.sql
 --                                               ^^^^^^^^ keyword.other.ddl.sql
