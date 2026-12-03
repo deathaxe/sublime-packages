@@ -18,6 +18,14 @@ contexts:
 
   backup-statement:
     - meta_scope: meta.statement.backup.sql
+    # see <backup statement>: TO <backup device> [ , ... ]
+    - match: \b(?i:to)\b
+      scope: keyword.other.tsql
+    # <backup device> ::= <logical device name> | <logical device name var>
+    #   | { DISK | TAPE | URL } = { '<physical device name>' | <physical device name var> | 'NUL' }
+    - match: \b{{backup_devices}}\b
+      scope: keyword.other.tsql
+      push: backup-device-args
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
       push:
@@ -25,6 +33,12 @@ contexts:
         - backup-with-clause-args
     - include: pop-before-statement-end
     - include: sql
+
+  backup-device-args:
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      pop: 1
+    - include: else-pop
 
   backup-with-clause-args:
     # see <backup statement>: WITH { DIFFERENTIAL | <general with options> [ , ... ] }
@@ -801,13 +815,6 @@ contexts:
       push:
         - backup-statement
         - backup-target
-    # see <backup statement>: TO <backup device> [ , ... ]
-    - match: \b(?i:to)\b
-      scope: keyword.other.tsql
-    # <backup device> ::= <logical device name> | <logical device name var>
-    #   | { DISK | TAPE | URL } = { '<physical device name>' | <physical device name var> | 'NUL' }
-    - match: \b{{backup_devices}}\b
-      scope: keyword.other.tsql
     # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
     # <unpivoted table> ::= <table source> UNPIVOT <unpivot clause> [ [ AS ] <table alias> ]
     # <pivot clause> ::= ( <aggregate function> ( <value column> [ [ , ] ... ] )

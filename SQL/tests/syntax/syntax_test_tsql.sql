@@ -660,7 +660,7 @@ BACKUP DATABASE @db TO DISK = 'C:\b.bak';
 --               ^^ meta.database-name.sql variable.other.readwrite.sql
 --                  ^^ keyword.other.tsql
 --                     ^^^^ keyword.other.tsql
---                          ^ keyword.operator.comparison.sql
+--                          ^ keyword.operator.assignment.tsql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -678,12 +678,12 @@ BACKUP DATABASE @db TO DISK = @f, URL = @g;
 --               ^^ meta.database-name.sql variable.other.readwrite.sql
 --                  ^^ keyword.other.tsql
 --                     ^^^^ keyword.other.tsql
---                          ^ keyword.operator.comparison.sql
+--                          ^ keyword.operator.assignment.tsql
 --                            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                             ^ variable.other.readwrite.sql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^^^ keyword.other.tsql
---                                    ^ keyword.operator.comparison.sql
+--                                    ^ keyword.operator.assignment.tsql
 --                                      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                       ^ variable.other.readwrite.sql
 --                                        ^ punctuation.terminator.statement.sql
@@ -700,7 +700,7 @@ BACKUP DATABASE db TO DISK = 'x' WITH DIFFERENTIAL, NAME = 'n';
 --              ^^ meta.database-name.sql
 --                 ^^ keyword.other.tsql
 --                    ^^^^ keyword.other.tsql
---                         ^ keyword.operator.comparison.sql
+--                         ^ keyword.operator.assignment.tsql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^ meta.string.sql string.quoted.single.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -723,7 +723,7 @@ BACKUP LOG @db TO DISK = 'x'
 --          ^^ meta.database-name.sql variable.other.readwrite.sql
 --             ^^ keyword.other.tsql
 --                ^^^^ keyword.other.tsql
---                     ^ keyword.operator.comparison.sql
+--                     ^ keyword.operator.assignment.tsql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -750,7 +750,7 @@ BACKUP
 --^^^^^^^^^^^^^^^ meta.statement.backup.sql
 --  ^^ keyword.other.tsql
 --     ^^^^ keyword.other.tsql
---          ^ keyword.operator.comparison.sql
+--          ^ keyword.operator.assignment.tsql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^ meta.string.sql string.quoted.single.sql
 --              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -12184,7 +12184,7 @@ BEGIN
 --                     ^^^^ meta.database-name.sql variable.other.readwrite.sql
 --                          ^^ keyword.other.tsql
 --                             ^^^^ keyword.other.tsql
---                                  ^ keyword.operator.comparison.sql
+--                                  ^ keyword.operator.assignment.tsql
 --                                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                     ^^^^^^^^ variable.other.readwrite.sql
 
