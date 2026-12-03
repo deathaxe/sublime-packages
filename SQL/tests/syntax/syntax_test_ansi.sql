@@ -1796,6 +1796,18 @@ BEGIN ATOMIC
 --                                                                                                                 ^ punctuation.terminator.statement.sql
 --                                                                                                                   ^^^^^^ keyword.control.conditional.endif.sql
 --                                                                                                                         ^ punctuation.terminator.statement.sql
+-- ELSIF <search condition> THEN (PL/pgSQL, no SQL/PSM keyword)
+        ELSIF i > 8 THEN LEAVE lbl;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--      ^^^^^ meta.column-name.sql - keyword.control
+--            ^ meta.column-name.sql
+--              ^ keyword.operator.comparison.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                  ^^^^ keyword.control.conditional.then.sql
+--                       ^^^^^ keyword.control.flow.sql
+--                             ^^^ meta.label-name.sql
+--                                ^ punctuation.terminator.statement.sql
     END WHILE lbl;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql

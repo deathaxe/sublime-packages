@@ -750,6 +750,20 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --                                                                        ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.end.sql
 --                                                                          ^ punctuation.terminator.statement.sql
 
+-- <string> ::= $$ <characters> $$ (no tagged dollar quotes)
+SELECT $x$ a $x$ FROM t;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                     ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^^^^^^^^^ - string
+--      ^ meta.column-name.sql
+--         ^ meta.column-name.sql
+--            ^ meta.column-name.sql
+--               ^^^^ keyword.other.dml.sql
+--                    ^ meta.table-name.sql
+--                     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------

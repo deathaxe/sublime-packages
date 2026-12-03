@@ -97,6 +97,12 @@ contexts:
     - meta_prepend: true
     - include: cql-using-class-clauses
 
+  cql-using-class-clauses:
+    # USING <string> (index type, trigger class)
+    - match: \b(?i:using)\b
+      scope: keyword.other.cql
+      push: single-string
+
   create-query-options:
     # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
     #   <view name> AS <select statement> PRIMARY KEY ( <primary key> ) WITH <table options>
@@ -106,22 +112,16 @@ contexts:
       scope: storage.modifier.cql
       push: cql-primary-key-args
 
-  create-query-with-clause-args:
-    # see <create materialized view statement>: WITH <table options>
-    - meta_prepend: true
-    - include: cql-with-option-list
-
   cql-primary-key-args:
     - match: \b(?i:key)\b
       scope: storage.modifier.cql
       set: cql-maybe-partition-key
     - include: else-pop
 
-  cql-using-class-clauses:
-    # USING <string> (index type, trigger class)
-    - match: \b(?i:using)\b
-      scope: keyword.other.cql
-      push: single-string
+  create-query-with-clause-args:
+    # see <create materialized view statement>: WITH <table options>
+    - meta_prepend: true
+    - include: cql-with-option-list
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -882,6 +882,9 @@ contexts:
 ###############################################################################
 
 variables:
+
+  # $$ strings have no tag
+  dollar_quote_tag: ''
   # numeric literals: 0x blobs, no octal/binary integers, no underscores
   # <integer> ::= [ - ] <digit>...
   # <blob> ::= 0 { x | X } <hex>...

@@ -277,6 +277,11 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
     - meta_prepend: true
     - include: create-other-with-clauses
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push:
+        - without-clause-meta
+        - create-other-with-clause-args
     - match: \b(?i:from)\b
       scope: keyword.other.ddl.sql
       push: create-other-for-clause-args
@@ -2660,6 +2665,7 @@ contexts:
       scope: keyword.other.tsql
 
 variables:
+
   # numeric literals: no octal/binary integers, no underscores (0x binary constants
   # have their own rule)
   decimal_digits: \d+

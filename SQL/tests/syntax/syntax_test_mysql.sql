@@ -657,6 +657,16 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 --                ^^^^^ constant.language.boolean.false.sql
 --                      ^^^^ keyword.control.conditional.then.sql
 
+-- ELSIF <search condition> THEN (PL/pgSQL, no MySQL keyword)
+    ELSIF @var = FALSE THEN
+--  ^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--  ^^^^^ meta.column-name.sql - keyword.control
+--        ^ variable.other.sql punctuation.definition.variable.sql
+--         ^^^ variable.other.sql
+--             ^ keyword.operator.comparison.sql
+--               ^^^^^ constant.language.boolean.false.sql
+--                     ^^^^ keyword.control.conditional.then.sql
+
 -- <if statement> ::= ... ELSE
     ELSE
 --  ^^^^ keyword.control.conditional.else.sql

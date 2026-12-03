@@ -2219,6 +2219,7 @@ contexts:
     # (END IF etc. before END)
     - include: psm-end-keywords
     - include: control-flow-keywords
+    - include: if-statement-keywords
     # <loop statement> ::= [ <begin label> : ] LOOP <statement list> END LOOP [ <end label> ]
     # <repeat statement> ::= [ <begin label> : ] REPEAT <statement list>
     #   UNTIL <search condition> END REPEAT [ <end label> ]

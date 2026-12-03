@@ -6470,6 +6470,19 @@ ELSE
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- ELSEIF | ELSIF (no T-SQL keywords, T-SQL writes ELSE IF)
+ELSEIF
+-- <- meta.column-name.sql - meta.statement - keyword.control
+--^^^^ meta.column-name.sql - meta.statement - keyword.control
+ELSIF
+-- <- meta.column-name.sql - meta.statement - keyword.control
+--^^^ meta.column-name.sql - meta.statement - keyword.control
+
+-- THEN (no T-SQL keyword outside CASE)
+THEN
+-- <- meta.column-name.sql - meta.statement - keyword.control
+--^^ meta.column-name.sql - meta.statement - keyword.control
+
 -- IF <boolean expression> BEGIN <sql statement> END ELSE BEGIN <sql statement> END
 IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
 -- <-  keyword.control.conditional.if.sql - meta.statement

@@ -654,11 +654,6 @@ contexts:
       push:
         - with-clause-meta
         - create-other-with-clause-args
-    - match: \b(?i:without)\b
-      scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - create-other-with-clause-args
 
   create-other-with-clause-args:
     # hook for the options of dialect WITH | WITHOUT clauses of CREATE statements
@@ -3147,10 +3142,11 @@ contexts:
     - include: else-pop
 
   control-flow-keywords:
-    # control keywords of procedural code outside SQL/PSM structures
-    # (dialects define loop_keywords)
+    # control keywords of procedural code outside SQL/PSM structures: IF, ELSE,
+    # loops and END (dialects define loop_keywords; with THEN and ELSEIF they
+    # include if-statement-keywords)
     - include: if-keywords
-    - include: if-statement-keywords
+    - include: else-keywords
     - match: \b{{loop_keywords}}\b
       scope: keyword.control.loop.sql
     - match: \b(?i:end)\b
@@ -3159,12 +3155,6 @@ contexts:
   if-keywords:
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.sql
-
-  if-statement-keywords:
-    # see <if statement>: THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
-    - match: \b(?i:elseif|elsif)\b
-      scope: keyword.control.conditional.elseif.sql
-    - include: then-else-keywords
 
   exit-keywords:
     # EXIT of loops (PL/pgSQL) and handlers (MySQL)
@@ -3176,6 +3166,13 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.explain.sql
     - include: immediately-pop
+
+  if-statement-keywords:
+    # see <if statement>: THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
+    - match: \b{{elseif_keywords}}\b
+      scope: keyword.control.conditional.elseif.sql
+    - include: then-keywords
+    - include: else-keywords
 
   other-statements:
     - include: transaction-statements
@@ -3507,14 +3504,18 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#else-clause
     - match: \b(?i:when)\b
       scope: keyword.control.conditional.when.sql
-    - include: then-else-keywords
+    - include: then-keywords
+    - include: else-keywords
 
-  then-else-keywords:
-    # THEN and ELSE of CASE expressions and IF statements
-    - match: \b(?i:then)\b
-      scope: keyword.control.conditional.then.sql
+  else-keywords:
+    # ELSE of CASE expressions and IF statements
     - match: \b(?i:else)\b
       scope: keyword.control.conditional.else.sql
+
+  then-keywords:
+    # THEN of CASE expressions and IF statements
+    - match: \b(?i:then)\b
+      scope: keyword.control.conditional.then.sql
 
   collate-expressions:
     # <collate clause> ::= COLLATE <collation name>
@@ -5898,7 +5899,7 @@ contexts:
     # MySQL <library code>)
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
-    - match: (\$(\w*)\$)
+    - match: (\$({{dollar_quote_tag}})\$)
       scope: punctuation.definition.string.begin.sql
       push: inside-dollar-quoted-string
 
@@ -6715,6 +6716,8 @@ variables:
   # token lists extracted from context patterns
   # flow control keywords ending statements (dialects with SQL/PSM-like bodies)
   grant_option_kinds: (?i:grant|hierarchy|admin)
+  elseif_keywords: (?i:elseif)
+  dollar_quote_tag: \w*
   flow_keywords: |-
     (?xi: continue | exit | return )
   fetch_orientations: (?i:next|prior|first|last|absolute|relative)

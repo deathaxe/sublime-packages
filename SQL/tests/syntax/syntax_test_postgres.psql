@@ -4748,6 +4748,19 @@ CREATE ROLE r;
 --          ^ entity.name.struct.other.sql
 --           ^ punctuation.terminator.statement.sql
 
+-- CREATE ROLE <role name> WITHOUT ... (no WITHOUT clause in PostgreSQL)
+CREATE ROLE r WITHOUT LOGIN;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                         ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^ entity.name.struct.other.sql
+--            ^^^^^^^^^^^^^ - meta.clause.without
+--            ^^^^^^^ - keyword
+--                    ^^^^^ storage.modifier.psql
+--                         ^ punctuation.terminator.statement.sql
+
 -- CREATE ROLE <role name> SUPERUSER CREATEDB NOCREATEROLE INHERIT BYPASSRLS
 --   CONNECTION LIMIT <connlimit>
 CREATE ROLE r SUPERUSER CREATEDB NOCREATEROLE INHERIT BYPASSRLS CONNECTION LIMIT 5;

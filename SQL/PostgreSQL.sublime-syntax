@@ -1297,6 +1297,7 @@ contexts:
     # (END IF etc. before END)
     - include: psm-end-keywords
     - include: control-flow-keywords
+    - include: if-statement-keywords
     # see <loop statement>
     # <while statement> ::= [ << <label> >> ] WHILE <boolean expression>
     #   LOOP <statements> END LOOP [ <label> ]
@@ -2115,18 +2116,6 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  pgsql-expect-extension-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [pgsql-extension-name, single-identifier]
-
-  pgsql-extension-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.extension-name.psql
-    - include: immediately-pop
-
   pgsql-expect-extension-declaration-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -2139,16 +2128,16 @@ contexts:
     - meta_content_scope: entity.name.namespace.psql
     - include: immediately-pop
 
-  pgsql-expect-member-name:
+  pgsql-expect-extension-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [pgsql-member-name, single-identifier]
+      set: [pgsql-extension-name, single-identifier]
 
-  pgsql-member-name:
+  pgsql-extension-name:
     - meta_include_prototype: false
-    - meta_content_scope: meta.member-name.psql
+    - meta_content_scope: meta.extension-name.psql
     - include: immediately-pop
 
   pgsql-expect-member-declaration-name:
@@ -2161,6 +2150,18 @@ contexts:
   pgsql-member-declaration-name:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.member.psql
+    - include: immediately-pop
+
+  pgsql-expect-member-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [pgsql-member-name, single-identifier]
+
+  pgsql-member-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.member-name.psql
     - include: immediately-pop
 
 ###[ LITERALS ]################################################################
@@ -2332,6 +2333,8 @@ contexts:
 ###############################################################################
 
 variables:
+
+  elseif_keywords: (?i:elseif|elsif)
 
   additional_select_statement_end: |-
     (?xi: (?: {{additional_toplevel_reserved}} ) (?!\s*\() | comment \s+ on | on \s+ conflict )
