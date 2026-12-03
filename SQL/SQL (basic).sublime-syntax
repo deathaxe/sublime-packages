@@ -233,13 +233,13 @@ contexts:
   inside-type-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: comma-separators
     - include: expect-types
 
   create-common-args:
     - include: expressions
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
 
   create-cast-argument-list:
     - match: \(
@@ -250,7 +250,7 @@ contexts:
   inside-create-cast-argument-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: assignment-as
     - include: expect-types
 
@@ -352,7 +352,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-sql
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: comma-separators
     - include: cast-with-clauses
     - match: \b(?i:from|to)\b
@@ -1201,7 +1201,7 @@ contexts:
 
   alter-index-args:
     - include: alter-common
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: expressions-or-column-names
 
   alter-index-condition:
@@ -1409,7 +1409,7 @@ contexts:
     - include: alter-columns
     - include: alter-common
     - include: constraint-characteristics
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: expressions-or-column-names
 
   alter-columns:
@@ -1488,13 +1488,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-identity-column-option
     - include: sequence-options
     - include: drop-behaviors
-    - include: alter-column-action-end
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-comma
+    - include: pop-before-reserved-word
     - include: expressions
-
-  alter-column-action-end:
-    - match: (?=[,;)])
-      pop: 1
 
   alter-constraint-clauses:
     # ALTER CONSTRAINT <constraint name> <constraint enforcement>
@@ -1672,7 +1668,7 @@ contexts:
   inside-graph-element-table-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-graph-element-table
@@ -1807,7 +1803,8 @@ contexts:
   delete-statement:
     # see <delete statement: searched>
     - meta_scope: meta.statement.delete.sql
-    - include: dml-statement-end
+    - include: pop-before-query
+    - include: pop-before-dml-statement-end
     - include: current-of-cursor
     - include: sql
 
@@ -1827,13 +1824,6 @@ contexts:
       scope: keyword.other.dml.sql
       set: expect-cursor-name
     - include: else-pop
-
-  dml-statement-end:
-    # subqueries are parenthesized, so a SELECT at this level starts a new statement
-    - match: |-
-        (?x)(?= [;)] | \b(?: (?i:select) | {{dml_statement_end}} | {{additional_select_statement_end}}
-               | {{additional_insert_statement_end}} )\b )
-      pop: 1
 
   distinct:
     # see <set quantifier>
@@ -1878,7 +1868,7 @@ contexts:
     - match: \b(?i:from|to)\b
       scope: keyword.operator.logical.sql
     # <point in time> ::= <value expression> (the correlation name follows)
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: groups
     - include: operators
     - include: interval-literals
@@ -1964,8 +1954,8 @@ contexts:
   conditional-expression:
     # <search condition> ::= <boolean value expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-condition
-    - match: (?=[,;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b)
-      pop: 1
+    - include: pop-before-comma
+    - include: pop-before-reserved-word
     - include: expressions
     - include: expect-column-names
 
@@ -2017,10 +2007,7 @@ contexts:
     - include: else-pop
 
   insert-statement-end:
-    - match: |-
-        (?x)(?= [;)] | \b(?: {{dml_statement_end}} | {{additional_select_statement_end}}
-               | {{additional_insert_statement_end}} )\b )
-      pop: 1
+    - include: pop-before-dml-statement-end
     - include: upsert-set-clauses
 
   upsert-set-clauses:
@@ -2046,9 +2033,7 @@ contexts:
         - set-clause-target
 
   set-clause-list-end:
-    - match: (?=[;)])
-      pop: 1
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - match: (?=\b{{set_clause_list_end}}\b)
       pop: 1
 
@@ -2088,8 +2073,7 @@ contexts:
 
   inside-insert-statement-values:
     # a query after VALUES starts a new statement
-    - match: (?=\b(?i:select)\b)
-      pop: 1
+    - include: pop-before-query
     - include: insert-statement-end
     - include: values-row-groups
     - include: sql
@@ -2138,7 +2122,8 @@ contexts:
 
   merge-statement:
     - meta_scope: meta.statement.merge.sql
-    - match: (?=;|\b{{merge_statement_end}}\b)
+    - include: pop-before-terminator
+    - match: (?=\b{{merge_statement_end}}\b)
       pop: 1
     - match: \b(?i:using)\b
       scope: keyword.other.dml.sql
@@ -2261,6 +2246,8 @@ contexts:
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
     - include: set-quantifier-all
+    # (inline: a SELECT continues after set operations and ends before the
+    # trailing clauses of views)
     - match: |-
         (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
                | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b )
@@ -2310,7 +2297,7 @@ contexts:
     - match: \b(?i:continue|restart)\b
       scope: storage.modifier.sql
       push: identity-restart-args
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   identity-restart-args:
@@ -2319,20 +2306,14 @@ contexts:
       pop: 1
     - include: else-pop
 
-  statement-end:
-    # statements end with a terminator or with the first keyword of the next statement
-    - match: |-
-        (?x)(?= [;)] | \b(?: (?i: select | set {{set_statement_lookahead}} ) | {{dml_statement_end}}
-               | {{additional_select_statement_end}} | {{additional_insert_statement_end}} )\b )
-      pop: 1
-
   update-statement:
     # see <update statement: searched>
     - meta_scope: meta.statement.update.sql
     - match: \b(?i:set)\b
       scope: keyword.other.dml.sql
       push: set-clause-list
-    - include: dml-statement-end
+    - include: pop-before-query
+    - include: pop-before-dml-statement-end
     - include: current-of-cursor
     - include: sql
 
@@ -2405,7 +2386,7 @@ contexts:
       push: cte-search-args
     - match: \b{{cte_cycle_keywords}}\b
       scope: keyword.other.dml.sql
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - match: ','
       scope: punctuation.separator.sequence.cte.sql
       push:
@@ -2510,7 +2491,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-specification-details
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     # <window partition clause> ::= PARTITION BY <window partition column reference list>
     # <window order clause> ::= ORDER BY <sort specification list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-partition-clause
@@ -2705,7 +2686,7 @@ contexts:
       pop: 1
     - match: (?=\b(?i:fetch)\b)
       pop: 1
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: expressions
     - include: else-pop
 
@@ -2743,7 +2724,7 @@ contexts:
 
   set-meta:
     - meta_scope: meta.statement.set.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     # <assignment statement> ::= <singleton variable assignment> | <multiple variable assignment>
     # <singleton variable assignment> ::= SET <assignment target> = <assignment source>
     # <multiple variable assignment> ::= SET <assignment target list> = <assigned row>
@@ -2831,12 +2812,12 @@ contexts:
   inside-assignment-target-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: comma-separators
     - include: expect-variable-names
 
   set-constraints-args:
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: constraint-check-times
     - match: \b(?i:all)\b
       scope: constant.language.sql
@@ -2897,7 +2878,7 @@ contexts:
 
   inside-declaration:
     # a declaration ends with its statement
-    - include: statement-end
+    - include: pop-before-statement-end
     # <handler declaration> ::=
     #   DECLARE <handler type> HANDLER FOR <condition value list> <handler action>
     # <handler type> ::= CONTINUE | EXIT | UNDO
@@ -2913,7 +2894,7 @@ contexts:
         - condition-value-list
         - condition-value
         - handler-declaration-args
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: variable-declarations
 
   handler-declaration-args:
@@ -3094,7 +3075,7 @@ contexts:
   call-statement:
     # see <routine invocation>
     - meta_scope: meta.statement.call.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   cursor-statements:
@@ -4393,7 +4374,7 @@ contexts:
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: comma-separators
     - match: (?=\S)
       push:
@@ -4453,7 +4434,7 @@ contexts:
         - grant-with-clause-args
     - include: comma-separators
     - include: user-privileges
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
 
   grant-on-clauses:
     - match: \b(?i:on)\b
@@ -4573,7 +4554,7 @@ contexts:
     # <correlation name> ::= <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-or-recognition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-name
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: table-sample
     - include: with-ordinality
     - include: row-pattern-recognition
@@ -4668,7 +4649,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-quantifier
     - meta_scope: meta.group.row-pattern.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: inside-row-pattern
@@ -4696,7 +4677,7 @@ contexts:
   inside-row-pattern-variable-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: comma-separators
     - include: row-pattern-variables
 
@@ -4873,7 +4854,7 @@ contexts:
   inside-graph-table-arguments:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: \b(?i:match)\b
       scope: keyword.other.graph.sql
       push: graph-pattern
@@ -4892,7 +4873,7 @@ contexts:
     # <keep clause> ::= KEEP <path pattern prefix>
     - match: (?=\)|\b{{graph_pattern_end}}\b)
       pop: 1
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: \b(?i:keep)\b
       scope: keyword.other.graph.sql
     - include: graph-path-patterns
@@ -4953,7 +4934,7 @@ contexts:
         1: punctuation.section.brackets.end.sql
         2: keyword.operator.edge.sql
       pop: 1
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: graph-element-pattern-filler
 
   graph-element-pattern-filler:
@@ -4993,19 +4974,19 @@ contexts:
   inside-graph-label-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: graph-label-expression-items
 
   inside-graph-path-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: graph-path-patterns
 
   inside-graph-vertex:
     - meta_scope: meta.graph.vertex.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: graph-element-pattern-filler
 
   graph-table-rows-args:
@@ -5220,7 +5201,7 @@ contexts:
     # a <column constraint definition> may follow
     - match: (?=\b{{column_constraint_begin}}\b)
       pop: 1
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: expressions
     - include: else-pop
 
@@ -5255,7 +5236,7 @@ contexts:
 
   single-identifier:
     - meta_include_prototype: false
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - match: ''
       set:
         - maybe-identifier-accessor
@@ -5620,7 +5601,7 @@ contexts:
 
   user-identifier:
     - meta_include_prototype: false
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - match: ''
       set:
         - user-identifier-accessor
@@ -6295,12 +6276,32 @@ contexts:
     - match: (?=[,)])
       pop: 1
 
-  pop-before-terminator:
-    - match: (?=;)
+  pop-before-reserved-word:
+    - match: (?=[;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b)
       pop: 1
 
-  pop-on-top-level-reserved-word:
-    - match: (?=[;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b)
+  pop-before-statement-end:
+    # statements end with a terminator or with the first keyword of the next statement
+    - match: (?=\b(?i:set){{set_statement_lookahead}}\b)
+      pop: 1
+    - include: pop-before-query
+    - include: pop-before-dml-statement-end
+
+  pop-before-dml-statement-end:
+    # INSERT, UPDATE and DELETE statements end with a terminator or with the first
+    # keyword of the next statement
+    - match: |-
+        (?x)(?= [;)] | \b(?: {{dml_statement_end}} | {{additional_select_statement_end}}
+               | {{additional_insert_statement_end}} )\b )
+      pop: 1
+
+  pop-before-query:
+    # subqueries are parenthesized, so a SELECT at this level starts a new statement
+    - match: (?=\b(?i:select)\b)
+      pop: 1
+
+  pop-before-terminator:
+    - match: (?=;)
       pop: 1
 
 ###############################################################################

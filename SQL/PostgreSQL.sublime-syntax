@@ -99,7 +99,7 @@ contexts:
         - with-clause-meta
         - create-extension-with-options
     - include: create-extension-options
-    - include: statement-end
+    - include: pop-before-statement-end
 
   create-extension-options:
     - match: \b(?i:schema)\b
@@ -278,7 +278,7 @@ contexts:
   inside-publication-except-args:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: publication-tables
     - include: comma-separators
 
@@ -1181,7 +1181,7 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.operator.assignment.sql
     - include: default-constants
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: comma-separators
     - include: literals-and-variables
     - match: (?=\S)
@@ -1224,7 +1224,7 @@ contexts:
 
   comment-meta:
     - meta_scope: meta.statement.comment.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   comment-on-args:
@@ -1317,7 +1317,7 @@ contexts:
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: comma-separators
     # a single word is the argument type
     - match: (?={{simple_identifier}}\s*[,)])
@@ -1524,7 +1524,7 @@ contexts:
     # see <copy statement>: TO { '<filename>' | PROGRAM '<command>' | STDOUT }
     - match: \b(?i:to)\b
       scope: keyword.other.dml.psql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   discard-args:
@@ -1582,8 +1582,8 @@ contexts:
     - match: \b(?i:nowait)\b
       scope: keyword.other.psql
     - include: comma-separators
-    - include: pop-on-top-level-reserved-word
-    - include: statement-end
+    - include: pop-before-reserved-word
+    - include: pop-before-statement-end
     - include: expect-table-names
 
   lock-mode:
@@ -1625,7 +1625,7 @@ contexts:
   inside-maintenance-options:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: comma-separators
     - match: \b(?i:on|off)\b
       scope: constant.language.boolean.psql
@@ -1636,7 +1636,7 @@ contexts:
 
   maintenance-statement:
     - meta_scope: meta.statement.maintenance.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     # <cluster using clause> ::= USING <index name> (CLUSTER)
     # <repack using clause> ::= USING INDEX [ <index name> ] (REPACK)
     # https://www.postgresql.org/docs/current/sql-cluster.html
@@ -1691,12 +1691,12 @@ contexts:
 
   notify-statement:
     - meta_scope: meta.statement.notify.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   perform-statement:
     - meta_scope: meta.statement.perform.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   raise-level:
@@ -1722,7 +1722,7 @@ contexts:
 
   raise-statement:
     - meta_scope: meta.statement.raise.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     # see <raise statement>: USING <option> { = | := } <expression> [ , ... ]
     - match: \b(?i:using)\b
       scope: keyword.other.psql
@@ -1751,7 +1751,7 @@ contexts:
 
   refresh-statement:
     - meta_scope: meta.statement.refresh.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   return-args:
@@ -1776,7 +1776,7 @@ contexts:
   wait-statement:
     - meta_scope: meta.statement.wait.sql
     - include: with-parameter-group-clauses
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
 ###[ TRANSACTION STATEMENTS ]##################################################
@@ -1884,7 +1884,7 @@ contexts:
 
   plpgsql-assignment:
     - meta_scope: meta.statement.assignment.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   plpgsql-assignment-operator:

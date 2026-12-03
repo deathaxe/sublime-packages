@@ -23,12 +23,12 @@ contexts:
       push:
         - with-clause-meta
         - backup-with-clause-args
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   backup-with-clause-args:
     # see <backup statement>: WITH { DIFFERENTIAL | <general with options> [ , ... ] }
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: with-simple-options
 
   backup-target:
@@ -54,7 +54,7 @@ contexts:
       push:
         - with-clause-meta
         - bulk-insert-with-clause-args
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   bulk-insert-with-clause-args:
@@ -67,7 +67,7 @@ contexts:
     - match: \b(?i:login)\b
       scope: storage.modifier.tsql
       pop: 1
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: with-simple-options
 
   create-target:
@@ -118,7 +118,7 @@ contexts:
     - match: \b(?i:at)\b
       scope: keyword.other.tsql
       push: expect-other-name
-    - include: statement-end
+    - include: pop-before-statement-end
     # see <execute statement>: <parameter> = <value>
     - include: assignment-operators
     - include: sql
@@ -132,7 +132,7 @@ contexts:
   execute-with-clause-args:
     # <execute option> ::= RECOMPILE | { RESULT SETS { UNDEFINED | NONE | ( <result sets definition> ) } }
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: with-simple-options
 
   external-provider-args:
@@ -150,13 +150,9 @@ contexts:
     - meta_scope: meta.statement.insert.sql
     - include: immediately-pop
 
-  pop-before-go:
-    - match: (?=^\s*(?i:go)\b)
-      pop: 1
-
   print-statement:
     - meta_scope: meta.statement.print.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   raiserror-statement:
@@ -172,15 +168,15 @@ contexts:
       push:
         - with-clause-meta
         - raiserror-options
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   tsql-merge-statement:
     # a MERGE statement must be terminated by a semicolon
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
     - meta_scope: meta.statement.merge.sql
-    - match: (?=;|^\s*(?i:go)\b)
-      pop: 1
+    - include: pop-before-terminator
+    - include: pop-before-go
     # <merge when clause> ::= WHEN [ NOT ] MATCHED [ BY { TARGET | SOURCE } ]
     #   [ AND <clause search condition> ] THEN { <merge matched> | <merge not matched> }
     - match: \b(?i:when)\b
@@ -207,7 +203,7 @@ contexts:
     - match: \b(?i:then)\b
       scope: keyword.other.tsql
       pop: 1
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: expressions-or-column-names
 
   merge-by-args:
@@ -215,6 +211,10 @@ contexts:
       scope: keyword.other.tsql
       pop: 1
     - include: else-pop
+
+  pop-before-go:
+    - match: (?=^\s*(?i:go)\b)
+      pop: 1
 
   use-meta:
     - meta_include_prototype: false
@@ -471,7 +471,7 @@ contexts:
         - expect-table-name
 
   maybe-statistics-name:
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: expect-index-name
 
   update-statistics-with-clause:
@@ -483,7 +483,7 @@ contexts:
     - include: else-pop
 
   update-statistics-with-clause-args:
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: with-simple-options
 
   join-expressions:
@@ -691,7 +691,7 @@ contexts:
 
   declare-variable-value:
     - include: pop-before-comma
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: expressions-or-column-names
 
   maybe-next-declaration:
@@ -872,7 +872,7 @@ contexts:
     #   | { EXEC | EXECUTE } ( { <string variable> | [ N ] '<tsql string>' } [ + ... ] )
     #   [ AS { LOGIN | USER } = '<name>' ] [ AT <linked server name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: group
     - include: variables
     - include: assignment-operators
@@ -923,7 +923,7 @@ contexts:
       set:
         - with-clause-meta
         - raiserror-options
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: expressions
 
   raiserror-options:
@@ -970,8 +970,8 @@ contexts:
         - transaction-keyword
 
   maybe-transaction-name:
-    - include: statement-end
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-statement-end
+    - include: pop-before-reserved-word
     # a label definition on the next line
     - match: (?={{simple_identifier}}:(?!:))
       pop: 1
@@ -1169,7 +1169,7 @@ contexts:
   inside-with-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     # <query hint> ::= ... | OPTIMIZE FOR ( <local variable> { UNKNOWN | = <literal constant> }
     #   [ , ... ] ) | OPTIMIZE FOR UNKNOWN | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-query
@@ -1217,7 +1217,7 @@ contexts:
   inside-index-names-group:
     - meta_content_scope: meta.group.tsql
     - include: tsql-group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: comma-separators
     - include: column-name-list
     - include: literals-and-variables
@@ -1247,8 +1247,10 @@ contexts:
     - include: expressions
 
   with-simple-options:
-    - match: (?=;|\b(?i:GO|END)\b)  # NOTE: we cant use the pop-on-top-level-reserved-word context here because it includes things like GRANT which are valid here
-      pop: true
+    # (inline: pop-before-reserved-word would end the options at words like GRANT)
+    - include: pop-before-terminator
+    - match: (?=\b(?i:go|end)\b)
+      pop: 1
     - match: '{{simple_identifier}}'
       scope: constant.language.with.tsql
     - match: '='
@@ -1259,7 +1261,7 @@ contexts:
   with-other-assignment:
     - include: pop-before-next-item
     - include: onoff-constants
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: expressions
     - match: (?=")
       set:

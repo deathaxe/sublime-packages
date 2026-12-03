@@ -111,7 +111,7 @@ contexts:
   inside-index-identifier:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: \b{{index_identifier_functions}}\b
       scope: support.function.scalar.cql
       push: function-call-argument-list
@@ -264,7 +264,7 @@ contexts:
 
   alter-rename-args:
     # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: conditions
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.sql
@@ -504,7 +504,7 @@ contexts:
       push:
         - with-clause-meta
         - copy-with-clause-args
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   copy-with-clause-args:
@@ -627,7 +627,7 @@ contexts:
   source-statement:
     # see <source command>
     - meta_scope: meta.statement.source.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   use-meta:
@@ -769,7 +769,7 @@ contexts:
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: comma-separators
     - include: expect-types
 

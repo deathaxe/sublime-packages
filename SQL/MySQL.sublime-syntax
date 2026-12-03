@@ -110,7 +110,7 @@ contexts:
   create-event-args:
     - meta_scope: meta.event.sql
     - include: event-options
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
 
   create-event-condition:
     - meta_include_prototype: false
@@ -602,7 +602,7 @@ contexts:
   alter-event-args:
     - meta_scope: meta.event.sql
     - include: event-options
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
 
   alter-event-condition:
     - meta_include_prototype: false
@@ -679,7 +679,7 @@ contexts:
     - include: partition-options
     - include: table-options
     # expressions (statements end before the base context's alter-columns)
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: literals-and-variables
     - include: comma-separators
     - include: operators
@@ -1113,7 +1113,7 @@ contexts:
 
   load-statement:
     - meta_scope: meta.statement.load.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   load-target:
@@ -1177,7 +1177,7 @@ contexts:
       scope: keyword.other.dml.mysql
       push: import-export-by-args
     - include: numbers
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
 
   character-set-args:
     - match: \b(?i:set)\b
@@ -1293,7 +1293,7 @@ contexts:
   set-other-value:
     # <set variable value> ::= <expression> | DEFAULT
     - include: pop-before-comma
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: default-constants
     - include: expressions
 
@@ -1380,7 +1380,7 @@ contexts:
       scope: constant.language.sql
       set: set-role-except
     - include: none-constant
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: (?=\S)
       set:
         - user-name-list
@@ -1493,7 +1493,7 @@ contexts:
     - include: else-pop
 
   inside-condition-declaration-value:
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
     - include: sqlstate-keywords
     - include: expressions
 
@@ -1596,6 +1596,8 @@ contexts:
     - include: expect-user-name
 
   grant-operations:
+    # (inline: privileges and roles end before TO, WITH or the next GRANT, not at
+    # reserved words like SELECT or UPDATE, which are privileges)
     - match: (?=[;)]|\b{{grant_operations_end}}\b)
       pop: 1
     - include: privilege-or-role-names
@@ -1686,6 +1688,8 @@ contexts:
     - include: else-pop
 
   revoke-privileges:
+    # (inline: privileges end before FOR, FROM or IGNORE, not at reserved words
+    # like SELECT or UPDATE, which are privileges)
     - match: (?=[;)]|\b(?i:for|from|ignore)\b)
       pop: 1
     - match: \b(?i:proxy)\b
@@ -1736,7 +1740,7 @@ contexts:
     #   | REPLACE ... | UPDATE ...
     - match: (?=\b{{explainable_statements}}\b|\()
       set: prefixed-statement
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: (?=\S)
       set:
         - describe-column
@@ -1746,13 +1750,13 @@ contexts:
     # see <describe statement>
     - match: (?=')
       set: single-string
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: expect-column-name
 
   show-meta:
     - meta_scope: meta.statement.show.sql
     - include: channel-options
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
   show-target:
@@ -1946,7 +1950,7 @@ contexts:
     - include: channel-options
     - match: \b{{replication_keywords}}\b
       scope: keyword.other.mysql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: replication-option-assignments
     - include: expressions
 
@@ -2074,7 +2078,7 @@ contexts:
         1: punctuation.separator.port.mysql
         2: meta.number.integer.decimal.sql constant.numeric.value.sql
     - include: assignment-operators
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: expressions
 
   import-statement:
@@ -2082,7 +2086,7 @@ contexts:
     - include: administration-statement-args
 
   administration-statement-args:
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: expressions
 
   import-target:
@@ -2304,7 +2308,7 @@ contexts:
     #   [ WITH READ LOCK | FOR EXPORT ]
     # https://dev.mysql.com/doc/refman/26.10/en/flush.html
     - meta_scope: meta.statement.flush.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: \b(?i:no_write_to_binlog|local)\b
       scope: storage.modifier.mysql
     - match: \b{{flush_options}}\b
@@ -2327,7 +2331,7 @@ contexts:
       scope: keyword.other.mysql
       set: flush-tables-for-clause-args
     - include: comma-separators
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: expect-table-names
 
   flush-tables-for-clause-args:
@@ -2346,7 +2350,7 @@ contexts:
 
   lock-statement:
     - meta_scope: meta.statement.lock.sql
-    - include: statement-end
+    - include: pop-before-statement-end
 
   lock-target:
     # <lock instance statement> ::= LOCK INSTANCE FOR BACKUP
@@ -2370,7 +2374,7 @@ contexts:
   lock-tables-list:
     # see <lock tables statement>
     - include: comma-separators
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: (?=\S)
       push:
         - lock-type
@@ -2413,7 +2417,7 @@ contexts:
 
   table-statement:
     - meta_scope: meta.statement.table.sql
-    - include: statement-end
+    - include: pop-before-statement-end
     - include: sql
 
 ###[ TRANSACTION STATEMENTS ]##################################################
@@ -2621,7 +2625,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
-    - include: statement-end
+    - include: pop-before-statement-end
     - match: (?=\S)
       push: expect-user-name
 
@@ -3221,7 +3225,7 @@ contexts:
       scope: support.function.sql
       push: function-call-argument-list
     - include: strings
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
 
   user-auth-by:
     - match: \b(?i:by)\b
@@ -3362,7 +3366,7 @@ contexts:
     - include: time-units
     - include: numbers
     - include: strings
-    - include: pop-on-top-level-reserved-word
+    - include: pop-before-reserved-word
 
   user-account-options:
     # <account lock option> ::= ACCOUNT LOCK | ACCOUNT UNLOCK
