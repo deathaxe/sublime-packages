@@ -184,30 +184,6 @@ contexts:
     - meta_prepend: true
     - include: with-option-list
 
-###[ DDL DROP STATEMENTS ]#####################################################
-
-  drop-target:
-    # <drop trigger statement> ::= DROP TRIGGER [ IF EXISTS ] <trigger name> ON <table name>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/triggers.html#drop-trigger-statement
-    # (the base chain has no step for the signature)
-    - meta_prepend: true
-    - include: drop-function
-
-  drop-function:
-    # <drop aggregate statement> ::= DROP AGGREGATE [ IF EXISTS ] <function name>
-    #   [ ( <arguments signature> ) ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#drop-aggregate-statement
-    # <drop function statement> ::= DROP FUNCTION [ IF EXISTS ] <function name>
-    #   [ ( <arguments signature> ) ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#drop-function-statement
-    - match: \b{{ddl_target_function}}\b
-      scope: keyword.other.ddl.sql
-      set:
-        - drop-function-args
-        - maybe-function-signature
-        - expect-function-name
-        - drop-function-condition
-
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   alter-target:
@@ -756,22 +732,6 @@ contexts:
     # (the term is an expression of the definition)
     - match: \b(?i:initcond)\b
       scope: keyword.other.ddl.cql
-
-  maybe-function-signature:
-    # <arguments signature> ::= <cql type> [ , <cql type> ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#function-signature
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-function-signature
-    - include: else-pop
-
-  inside-function-signature:
-    - clear_scopes: 1
-    - meta_scope: meta.function.parameters.sql meta.group.sql
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: comma-separators
-    - include: expect-types
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 

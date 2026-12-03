@@ -1056,22 +1056,49 @@ contexts:
 
   drop-function:
     # <drop routine statement> ::= DROP <specific routine designator> <drop behavior>
+    # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
+    #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-routine-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
     - match: \b{{ddl_target_function}}\b
       scope: keyword.other.ddl.sql
       set:
-        - drop-function-args
+        - function-meta
+        - maybe-function-signature
         - expect-function-name
         - drop-function-condition
-
-  drop-function-args:
-    - meta_include_prototype: false
-    - meta_scope: meta.function.sql
-    - include: immediately-pop
 
   drop-function-condition:
     - meta_include_prototype: false
     - include: maybe-condition
+
+  maybe-function-signature:
+    # <member name> ::= <member name alternatives> [ <data type list> ]
+    # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#member-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-type-list
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-function-signature
+    # (inline: the function scope ends with the name, not with the whitespace after it)
+    - match: (?=\s*[^\s(])
+      pop: 1
+
+  inside-function-signature:
+    - clear_scopes: 1
+    - meta_scope: meta.function.parameters.sql meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - match: (?=\S)
+      push: function-signature-item
+
+  function-signature-item:
+    # hook: dialects prepend argument modes and names
+    - match: (?=\S)
+      set:
+        - maybe-type-modifier
+        - expect-type
 
   drop-index:
     # <drop index statement> ::= DROP INDEX <index name> [ ON <table name> ]

@@ -6991,6 +6991,33 @@ DROP EXTENSION e;
 --              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP FUNCTION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP FUNCTION IF EXISTS <routine name> ( [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ) CASCADE
+DROP FUNCTION IF EXISTS f (IN a int, text) CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.parameters
+--                        ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql
+--                                        ^^^^^^^^ meta.statement.drop.sql - meta.function
+--                                                ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^ keyword.control.conditional.if.sql
+--               ^^^^^^ keyword.operator.logical.sql
+--                      ^ meta.procedure-name.sql
+--                        ^ punctuation.section.group.begin.sql
+--                         ^^ storage.modifier.sql
+--                            ^ variable.parameter.sql
+--                              ^^^ storage.type.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^^ storage.type.sql
+--                                       ^ punctuation.section.group.end.sql
+--                                         ^^^^^^^ keyword.other.ddl.sql
+--                                                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements
 -- ----------------------------------------------------------------------------
 

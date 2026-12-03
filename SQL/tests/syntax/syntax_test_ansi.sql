@@ -4803,6 +4803,49 @@ DROP FUNCTION f CASCADE;
 --              ^^^^^^^ keyword.other.ddl.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- DROP FUNCTION <member name> ( <data type> [ , ... ] ) CASCADE
+DROP FUNCTION f (INT, VARCHAR(10) ARRAY) CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.parameters
+--              ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql
+--                                      ^^^^^^^^ meta.statement.drop.sql - meta.function
+--                                              ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.procedure-name.sql
+--              ^ punctuation.section.group.begin.sql
+--               ^^^ storage.type.sql
+--                  ^ punctuation.separator.sequence.sql
+--                    ^^^^^^^ storage.type.sql
+--                           ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                            ^^ storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                ^^^^^ storage.type.sql
+--                                     ^ punctuation.section.group.end.sql
+--                                       ^^^^^^^ keyword.other.ddl.sql
+--                                              ^ punctuation.terminator.statement.sql
+
+-- DROP FUNCTION <member name> ( ) RESTRICT
+DROP FUNCTION f
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.procedure-name.sql
+  ()
+-- <- meta.statement.drop.sql meta.function.sql - meta.function.parameters
+--^^ meta.statement.drop.sql meta.function.parameters.sql
+--^ punctuation.section.group.begin.sql
+-- ^ punctuation.section.group.end.sql
+  RESTRICT;
+-- <- meta.statement.drop.sql
+--^^^^^^^^ meta.statement.drop.sql
+--        ^ - meta.statement
+--^^^^^^^^ keyword.other.ddl.sql
+--        ^ punctuation.terminator.statement.sql
+
 -- DROP PROCEDURE <member name> RESTRICT
 DROP PROCEDURE p RESTRICT;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function

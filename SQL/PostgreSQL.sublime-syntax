@@ -646,6 +646,17 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-condition
 
+  function-signature-item:
+    # [ <argmode> ] [ <argname> ] <argtype> (a single word is the argument type)
+    # https://www.postgresql.org/docs/current/sql-dropfunction.html
+    - meta_prepend: true
+    - match: (?=\b{{function_parameter_modifier}}\b|{{simple_identifier}}\s+[^\s,)])
+      set:
+        - maybe-type-modifier
+        - expect-type
+        - expect-parameter-name
+        - maybe-parameter-modifier
+
   drop-other-args:
     # DROP <object type> [ IF EXISTS ] <name> [ , ... ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropdomain.html
@@ -1270,8 +1281,8 @@ contexts:
     - match: \b{{routine_kinds}}\b
       scope: keyword.other.ddl.psql
       push:
-        - function-signature-meta
-        - expect-function-signature
+        - function-meta
+        - maybe-function-signature
         - expect-function-name
     - match: \b(?i:operator)\b
       scope: keyword.other.ddl.psql
@@ -1305,35 +1316,6 @@ contexts:
       scope: keyword.other.ddl.sql
       set: expect-other-name
     - include: expect-table-name
-
-  expect-function-signature:
-    # ( [ [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ] )
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-function-signature
-    - include: else-pop
-
-  inside-function-signature:
-    - clear_scopes: 1
-    - meta_scope: meta.function.parameters.sql meta.group.sql
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: comma-separators
-    # a single word is the argument type
-    - match: (?={{simple_identifier}}\s*[,)])
-      push: expect-type
-    - match: (?=\S)
-      push:
-        - maybe-type-modifier
-        - expect-type
-        - expect-parameter-name
-        - maybe-parameter-modifier
-
-  function-signature-meta:
-    # the parameter list clears this scope (see `inside-function-parameters`)
-    - meta_include_prototype: false
-    - meta_scope: meta.function.sql
-    - include: immediately-pop
 
 ###[ OTHER STATEMENTS ]########################################################
 
