@@ -1788,7 +1788,7 @@ BEGIN ATOMIC
 --                                                                                    ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                           ^^^ keyword.other.dml.sql
---                                                                                               ^^^^^^^^^^^^ meta.column-name.sql
+--                                                                                               ^^^^^^^^^^^^ variable.language.diagnostics.sql
 --                                                                                                            ^ keyword.operator.assignment.sql
 --                                                                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                               ^ meta.string.sql string.quoted.single.sql
@@ -1893,6 +1893,56 @@ END;
 -- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end.sql
 --^ meta.statement.create.sql
 -- ^ - meta.statement
+--^ keyword.control.flow.end.sql
+-- ^ punctuation.terminator.statement.sql
+
+-- CREATE PROCEDURE <routine name> ( ) BEGIN SIGNAL SQLSTATE <sqlstate value>
+--   SET <condition information item name> = <simple value> [ , ... ] ; END
+CREATE PROCEDURE p ()
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
+--                 ^^ meta.statement.create.sql meta.function.parameters.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^ punctuation.section.group.end.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+--^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^ keyword.control.flow.begin.sql
+  SIGNAL SQLSTATE '45000'
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^^^^ keyword.control.flow.signal.sql
+--       ^^^^^^^^ keyword.other.sql
+--                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                 ^^^^^ meta.string.sql string.quoted.single.sql
+--                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+    SET MESSAGE_TEXT = 'x',
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--  ^^^ keyword.other.dml.sql
+--      ^^^^^^^^^^^^ variable.language.diagnostics.sql
+--                   ^ keyword.operator.assignment.sql
+--                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                      ^ meta.string.sql string.quoted.single.sql
+--                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                        ^ punctuation.separator.sequence.sql
+        CLASS_ORIGIN = v;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--      ^^^^^^^^^^^^ variable.language.diagnostics.sql
+--                   ^ keyword.operator.assignment.sql
+--                     ^ meta.column-name.sql
+--                      ^ punctuation.terminator.statement.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+--^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- ^ - meta.statement - meta.block - meta.function.body
 --^ keyword.control.flow.end.sql
 -- ^ punctuation.terminator.statement.sql
 

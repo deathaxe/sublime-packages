@@ -4052,6 +4052,9 @@ variables:
     (?xi: binary | engine | error | general | relay | slow | logs
     | privileges | optimizer_costs | status | user_resources | hosts )
   lock_types: (?i:read|write|low_priority)
+  # MYSQL_ERRNO (SIGNAL ... SET, GET DIAGNOSTICS)
+  # https://dev.mysql.com/doc/refman/26.10/en/signal.html#signal-condition-information-items
+  additional_condition_information_items: (?i:mysql_errno)
   handler_action_keywords: (?i:leave|iterate|signal|resignal|call)
   load_data_modifiers: (?i:low_priority|concurrent|local)
   load_data_format_keywords: (?i:fields|columns|lines)

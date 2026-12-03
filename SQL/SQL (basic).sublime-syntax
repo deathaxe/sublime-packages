@@ -982,17 +982,26 @@ contexts:
 
   signal-arguments:
     # <set signal information> ::= SET <signal information item list>
-    # <signal information item> ::=
-    #   <condition information item name> = <simple value specification>
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#set-signal-information
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item
-    - include: set-clauses
-    - include: else-pop
-
-  set-clauses:
     - match: \b(?i:set)\b
       scope: keyword.other.dml.sql
-      set: set-clause-list
+      set: signal-information-items
+    - include: else-pop
+
+  signal-information-items:
+    # <signal information item list> ::= <signal information item> [ { , <signal information item> }... ]
+    # <signal information item> ::=
+    #   <condition information item name> = <simple value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item-list
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name
+    - match: \b(?:{{condition_information_items}}|{{additional_condition_information_items}})\b
+      scope: variable.language.diagnostics.sql
+      push:
+        - set-clause-value
+        - set-clause-operator
+    - include: comma-separators
+    - include: else-pop
 
   statement-labels:
     # <beginning label> ::= <statement label>
@@ -1013,6 +1022,11 @@ contexts:
     - include: psm-statements
     - include: return-statements
     - include: sql
+
+  set-clauses:
+    - match: \b(?i:set)\b
+      scope: keyword.other.dml.sql
+      set: set-clause-list
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
@@ -6360,6 +6374,16 @@ variables:
     | returning | revoke | right | select | set | truncate | union | update | where
     | window )
   additional_toplevel_reserved: (?!)
+  # <condition information item name> (SIGNAL ... SET, GET DIAGNOSTICS)
+  condition_information_items: |-
+    (?xi: catalog_name | class_origin | column_name | condition_number | connection_name
+    | constraint_catalog
+    | constraint_name | constraint_schema | cursor_name | message_length
+    | message_octet_length | message_text | parameter_mode | parameter_name
+    | parameter_ordinal_position | returned_sqlstate | routine_catalog | routine_name
+    | routine_schema | schema_name | server_name | specific_name | subclass_origin
+    | table_name | trigger_catalog | trigger_name | trigger_schema )
+  additional_condition_information_items: (?!)
 
   # keywords starting a new statement, which terminate a SELECT statement
   select_statement_end: |-
