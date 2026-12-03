@@ -1065,8 +1065,11 @@ contexts:
     - include: drop-function
     - include: drop-index
     - include: drop-table
+    - include: drop-user
     - include: drop-other
     - include: else-pop
+
+###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
   drop-function:
     # <drop routine statement> ::= DROP <specific routine designator> <drop behavior>
@@ -1080,11 +1083,7 @@ contexts:
         - function-meta
         - maybe-function-signature
         - expect-function-name
-        - drop-function-condition
-
-  drop-function-condition:
-    - meta_include_prototype: false
-    - include: maybe-condition
+        - maybe-condition
 
   maybe-function-signature:
     # <member name> ::= <member name alternatives> [ <data type list> ]
@@ -1114,6 +1113,8 @@ contexts:
         - maybe-type-modifier
         - expect-type
 
+###[ DDL DROP INDEX STATEMENTS ]###############################################
+
   drop-index:
     # <drop index statement> ::= DROP INDEX <index name> [ ON <table name> ]
     # (not ISO; ON <table name> is MySQL and T-SQL)
@@ -1123,25 +1124,15 @@ contexts:
       set:
         - drop-index-args
         - expect-index-name
-        - drop-index-condition
+        - maybe-condition
 
   drop-index-args:
     - meta_scope: meta.index.sql
     - include: maybe-on-table-name
 
-  drop-index-condition:
-    - meta_include_prototype: false
-    - include: maybe-condition
+###[ DDL DROP OTHER STATEMENTS ]###############################################
 
   drop-other:
-    # <drop user statement> ::= DROP USER [ IF EXISTS ] <user name> [ , ... ]
-    # (MySQL, not ISO)
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
-    - match: \b(?i:user)\b
-      scope: storage.type.sql
-      set:
-        - expect-user-name
-        - maybe-condition
     # <drop view statement> ::= DROP VIEW <table name> <drop behavior>
     # <drop schema statement> ::= DROP SCHEMA <schema name> <drop behavior>
     # <drop domain statement> ::= DROP DOMAIN <domain name> <drop behavior>
@@ -1167,6 +1158,8 @@ contexts:
   drop-other-args:
     - include: maybe-on-table-name
 
+###[ DDL DROP TABLE STATEMENTS ]###############################################
+
   drop-table:
     # <drop table statement> ::= DROP TABLE <table name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-statement
@@ -1175,16 +1168,24 @@ contexts:
       set:
         - drop-table-args
         - expect-table-name
-        - drop-table-condition
+        - maybe-condition
 
   drop-table-args:
     - meta_include_prototype: false
     - meta_scope: meta.table.sql
     - include: immediately-pop
 
-  drop-table-condition:
-    - meta_include_prototype: false
-    - include: maybe-condition
+###[ DDL DROP USER STATEMENTS ]################################################
+
+  drop-user:
+    # <drop user statement> ::= DROP USER [ IF EXISTS ] <user name> [ , ... ]
+    # (MySQL, not ISO)
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
+    - match: \b(?i:user)\b
+      scope: storage.type.sql
+      set:
+        - expect-user-name
+        - maybe-condition
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
@@ -1713,17 +1714,6 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-graph-element-table
-
-###[ DDL STATEMENT PROTOTYPES ]################################################
-
-  maybe-on-table-name:
-    - include: on-table-names
-    - include: else-pop
-
-  on-table-names:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: expect-table-name
 
 ###[ DML STATEMENTS ]##########################################################
 
@@ -4567,6 +4557,17 @@ contexts:
     - include: else-pop
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
+
+  maybe-on-table-name:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      set: expect-table-name
+    - include: else-pop
+
+  on-table-names:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: expect-table-name
 
   table-name-not-function-call:
     - meta_include_prototype: false

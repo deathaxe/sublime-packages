@@ -383,6 +383,8 @@ contexts:
     - include: drop-event
     - include: drop-user
 
+###[ DDL DROP DATABASE STATEMENTS ]############################################
+
   drop-database:
     # <drop database statement> ::= DROP { DATABASE | SCHEMA } [ IF EXISTS ] <database name>
     # https://dev.mysql.com/doc/refman/26.10/en/drop-database.html
@@ -392,16 +394,14 @@ contexts:
       set:
         - drop-database-args
         - expect-database-name
-        - drop-database-condition
+        - maybe-condition
 
   drop-database-args:
     - meta_include_prototype: false
     - meta_scope: meta.database.sql
     - include: immediately-pop
 
-  drop-database-condition:
-    - meta_include_prototype: false
-    - include: maybe-condition
+###[ DDL DROP EVENT STATEMENTS ]###############################################
 
   drop-event:
     # <drop event statement> ::= DROP EVENT [ IF EXISTS ] <event name>
@@ -412,16 +412,14 @@ contexts:
       set:
         - drop-event-args
         - expect-event-name
-        - drop-event-condition
+        - maybe-condition
 
   drop-event-args:
     - meta_include_prototype: false
     - meta_scope: meta.event.sql
     - include: immediately-pop
 
-  drop-event-condition:
-    - meta_include_prototype: false
-    - include: maybe-condition
+###[ DDL DROP INDEX STATEMENTS ]###############################################
 
   drop-index-args:
     # <drop index statement> ::= DROP INDEX <index name> ON <table name>
@@ -437,6 +435,8 @@ contexts:
     - include: constants
     - include: numbers
 
+###[ DDL DROP OTHER STATEMENTS ]###############################################
+
   drop-other-args:
     # <drop view statement> ::= DROP VIEW [ IF EXISTS ] <view name> [ , ... ] [ RESTRICT | CASCADE ]
     # https://dev.mysql.com/doc/refman/26.10/en/drop-view.html
@@ -444,6 +444,8 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-other-name
+
+###[ DDL DROP TABLE STATEMENTS ]###############################################
 
   drop-table-args:
     # <drop table statement> ::= DROP [ TEMPORARY ] TABLE [ IF EXISTS ] <table name> [ , ... ]
@@ -453,6 +455,8 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-table-name
+
+###[ DDL DROP USER STATEMENTS ]###############################################
 
   drop-user:
     # <drop role statement> ::= DROP ROLE [ IF EXISTS ] <role name> [ , ... ]
@@ -466,15 +470,11 @@ contexts:
       set:
         - drop-user-args
         - expect-user-name
-        - drop-user-condition
+        - maybe-condition
 
   drop-user-args:
     - meta_scope: meta.user.sql
     - include: user-name-list
-
-  drop-user-condition:
-    - meta_include_prototype: false
-    - include: maybe-condition
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 

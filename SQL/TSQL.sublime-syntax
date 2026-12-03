@@ -290,12 +290,6 @@ contexts:
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
-  system-versioning-args:
-    - match: =
-      scope: keyword.operator.assignment.tsql
-      set: with-group-assignment
-    - include: else-pop
-
   create-table-args:
     # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
     #   ( { <column definition> | <computed column definition> | <table constraint>
@@ -321,7 +315,7 @@ contexts:
   # T-SQL has no SQL/PSM control statements
   psm-statements: []
 
-###[ DDL ALTER TABLE STATEMENTS ]##############################################
+###[ DDL ALTER OTHER STATEMENTS ]##############################################
 
   alter-other-args:
     # <alter role statement> ::= ALTER ROLE <role name>
@@ -344,6 +338,8 @@ contexts:
       set: expect-user-name
     - include: else-pop
 
+###[ DDL ALTER TABLE STATEMENTS ]##############################################
+
   alter-table-args:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - meta_prepend: true
@@ -356,8 +352,6 @@ contexts:
         - with-clause-meta
         - alter-table-with-clause-args
 
-###[ DDL STATEMENT PROTOTYPES ]################################################
-
   alter-table-with-clause-args:
     # <alter table with option> ::= WITH { CHECK | NOCHECK } | WITH ( <rebuild option> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
@@ -366,10 +360,6 @@ contexts:
       pop: 1
     - include: with-group
     - include: else-pop
-
-  target-options:
-    - meta_prepend: true
-    - include: with-table-options
 
 ###[ DML STATEMENTS ]##########################################################
 
@@ -1317,6 +1307,12 @@ contexts:
       scope: keyword.other.tsql
       set: expect-filegroup-name
 
+  system-versioning-args:
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      set: with-group-assignment
+    - include: else-pop
+
   with-group-assignment:
     - include: with-group
     - include: onoff-constants
@@ -1392,11 +1388,11 @@ contexts:
       push:
         - with-clause-meta
         - function-with-clause-args
-    - include: target-options
     # see <create procedure statement>: FOR REPLICATION
     - match: \b(?i:for)\b
       scope: keyword.other.ddl.tsql
       push: function-for-clause-args
+    - include: with-table-options
 
   expect-returns-type:
     # <function return> ::= RETURNS <return data type> | RETURNS TABLE
