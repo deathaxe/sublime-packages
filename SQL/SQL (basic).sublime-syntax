@@ -16,7 +16,7 @@ contexts:
     - include: expressions-or-column-names
 
   statements:
-    - include: cte-with
+    - include: with-clauses
     - include: declare-statements
     - include: create-statements
     - include: drop-statements
@@ -116,18 +116,18 @@ contexts:
       scope: keyword.other.ddl.sql
       push:
         - create-meta
-        - create-target
+        - maybe-create-target
 
   create-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.create.sql
     - include: immediately-pop
 
-  create-target:
+  maybe-create-target:
     # OR REPLACE (a vendor extension)
     - match: \b(?i:or)\b
       scope: keyword.other.ddl.sql
-      push: create-or-args
+      push: maybe-create-or-replace-keyword
     - include: ddl-target-modifiers
     - include: create-cast
     - include: create-function
@@ -141,12 +141,6 @@ contexts:
     - include: create-other
     - include: else-pop
 
-  create-or-args:
-    - match: \b{{create_or_replace}}\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
   ddl-target-modifiers:
     # modifiers and first words of multi-word object types
     # (GLOBAL TEMPORARY TABLE, UNIQUE INDEX, SPECIFIC FUNCTION, CHARACTER SET, ...)
@@ -154,6 +148,12 @@ contexts:
         (?x)\b(?: {{ddl_target_table_modifier}} | {{ddl_target_index_modifier}}
                 | {{ddl_target_function_modifier}} | {{ddl_target_other_prefixes}} )\b
       scope: keyword.other.ddl.sql
+
+  maybe-create-or-replace-keyword:
+    - match: \b{{create_or_replace}}\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL CREATE CAST STATEMENTS ]##############################################
 
@@ -165,20 +165,20 @@ contexts:
     - match: \b(?i:cast)\b
       scope: keyword.other.ddl.sql
       set:
-        - create-cast-args
-        - create-cast-argument-list
+        - inside-create-cast-statement
+        - maybe-create-cast-argument-list
 
-  create-cast-args:
+  inside-create-cast-statement:
     - include: cast-as-clauses
     - include: cast-with-clauses
-    - include: create-common-args
+    - include: inside-create-common-statement
 
   cast-as-clauses:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      push: cast-as-clause-args
+      push: maybe-cast-context-keyword
 
-  cast-as-clause-args:
+  maybe-cast-context-keyword:
     - match: \b(?i:assignment|implicit)\b
       scope: storage.modifier.sql
       pop: 1
@@ -189,14 +189,14 @@ contexts:
       scope: keyword.other.ddl.sql
       push:
         - without-clause-meta
-        - cast-with-clause-args
+        - inside-cast-with-clause
     - match: \b(?i:with)\b
       scope: keyword.other.ddl.sql
       push:
         - with-clause-meta
-        - cast-with-clause-args
+        - inside-cast-with-clause
 
-  cast-with-clause-args:
+  inside-cast-with-clause:
     # <cast function> ::= <specific routine designator>
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
     #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
@@ -237,11 +237,11 @@ contexts:
     - include: comma-separators
     - include: expect-types
 
-  create-common-args:
+  inside-create-common-statement:
     - include: expressions
     - include: pop-before-reserved-word
 
-  create-cast-argument-list:
+  maybe-create-cast-argument-list:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-create-cast-argument-list
@@ -251,7 +251,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-statement-end
-    - include: assignment-as
+    - include: assignment-as-operators
     - include: expect-types
 
 ###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
@@ -276,14 +276,14 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - function-meta
-        - expect-function-characteristics
-        - expect-function-parameters
+        - expect-function-characteristic-list
+        - maybe-function-parameter-list
         - expect-function-creation-name
-        - create-function-condition
+        - maybe-create-function-if-exists-clause
 
-  create-function-condition:
+  maybe-create-function-if-exists-clause:
     - meta_include_prototype: false
-    - include: maybe-condition
+    - include: maybe-if-exists-clause
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
@@ -295,11 +295,11 @@ contexts:
     - match: \b(?i:index)\b
       scope: keyword.other.ddl.sql
       set:
-        - create-index-args
+        - inside-create-index-statement
         - expect-index-creation-name
-        - create-index-condition
+        - maybe-create-index-if-exists-clause
 
-  create-index-args:
+  inside-create-index-statement:
     - meta_scope: meta.index.sql
     # <index predicate> ::= WHERE <search condition>
     # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL)
@@ -307,11 +307,11 @@ contexts:
       scope: keyword.other.dml.sql
       push: conditional-expression
     - include: on-table-names
-    - include: create-common-args
+    - include: inside-create-common-statement
 
-  create-index-condition:
+  maybe-create-index-if-exists-clause:
     - meta_include_prototype: false
-    - include: maybe-condition
+    - include: maybe-if-exists-clause
 
   index-methods:
     # <index method clause> ::= USING <index method>
@@ -320,9 +320,9 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.sql
-      push: index-method-name
+      push: maybe-index-method-name
 
-  index-method-name:
+  maybe-index-method-name:
     - match: \b{{index_methods}}\b
       scope: constant.language.sql
       pop: 1
@@ -340,13 +340,7 @@ contexts:
         - maybe-transform-element-list
         - expect-group-name
         - expect-type
-        - create-transform-args
-
-  create-transform-args:
-    - match: \b(?i:for)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
+        - maybe-transform-for-keyword
 
   maybe-transform-element-list:
     # <transform group> ::= <group name> ( <transform element list> )
@@ -375,6 +369,12 @@ contexts:
     - match: \b(?i:sql)\b
       scope: constant.other.language.sql
 
+  maybe-transform-for-keyword:
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
   create-other:
@@ -391,15 +391,15 @@ contexts:
     - match: \b{{ddl_target_other}}\b
       scope: keyword.other.ddl.sql
       set:
-        - create-other-args
+        - inside-create-other-statement
         - expect-other-creation-name
-        - maybe-condition
-        - ddl-target-other-suffix
+        - maybe-if-exists-clause
+        - maybe-ddl-target-other-suffix
 
-  create-other-args:
+  inside-create-other-statement:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: create-other-as-args
+      set: inside-create-other-as-clause
     # <trigger definition> ::= CREATE TRIGGER <trigger name> <trigger action time> <trigger event>
     #   ON <table name> [ REFERENCING <transition table or variable list> ] <triggered action>
     # <trigger action time> ::= BEFORE | AFTER | INSTEAD OF
@@ -411,9 +411,9 @@ contexts:
     - match: \b(?i:before|after|instead)\b
       scope: keyword.other.ddl.sql
       set:
-        - create-trigger-args
-        - trigger-event-list
-        - trigger-action-time-args
+        - inside-create-trigger-statement
+        - maybe-trigger-event-list
+        - maybe-instead-of-keyword
     - include: create-other-for-clauses
     - include: sequence-options
     # see <schema name clause>
@@ -439,72 +439,14 @@ contexts:
     - include: column-modifiers
     - include: grant
     - include: graph-element-tables-clauses
-    - include: create-common-args
-
-  create-other-as-args:
-    # <user-defined type definition> ::= CREATE TYPE <user-defined type body>
-    # <user-defined type body> ::= <schema-resolved user-defined type name> [ <subtype clause> ]
-    #   [ AS <representation> ] [ <user-defined type option list> ]
-    #   [ <method specification list> ]
-    # <representation> ::= <predefined type> | <collection type> | <member list>
-    # <table type definition> ::= CREATE TYPE <type name> AS TABLE ( <column definition> [ , ... ] )
-    # (AS TABLE is T-SQL, not ISO; AS <query expression> belongs to <view definition>)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-body
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#representation
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
-    - match: \b(?i:table)\b
-      scope: support.type.sql
-      set: maybe-column-declaration-list
-    - include: create-query-expression
-
-  create-query-expression:
-    # <view definition> ::=
-    #   CREATE [ RECURSIVE ] VIEW <table name> <view specification> AS <query expression>
-    #   [ WITH [ <levels clause> ] CHECK OPTION ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
-    # <as subquery clause> ::= [ ( <column name list> ) ] AS <table subquery> <with or without data>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-subquery-clause
-    - include: cte-with
-    - match: \b(?i:select)\b
-      scope: keyword.other.dml.sql
-      set:
-        - create-query-options
-        - select-statement
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - create-query-options
-        - inside-group
-    - match: (?=\S)
-      set: create-other-args
-
-  create-query-options:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - create-query-with-clause-args
-    - include: else-pop
-
-  create-query-with-clause-args:
-    # <levels clause> ::= CASCADED | LOCAL
-    # <with or without data> ::= WITH NO DATA | WITH DATA
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#levels-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-data
-    - match: \b{{create_query_option_modifiers}}\b
-      scope: storage.modifier.sql
-    - match: \b(?i:option|data)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
+    - include: inside-create-common-statement
 
   create-other-for-clauses:
     - match: \b(?i:for)\b
       scope: keyword.other.ddl.sql
-      push: create-other-for-clause-args
+      push: inside-create-other-for-clause
 
-  create-other-for-clause-args:
+  inside-create-other-for-clause:
     # <triggered action> ::= [ FOR EACH { ROW | STATEMENT } ] [ WHEN ( <search condition> ) ]
     #   <triggered SQL statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-action
@@ -532,7 +474,65 @@ contexts:
       push: expect-other-name
     - include: expect-routine-body
 
-  create-trigger-args:
+  inside-create-other-as-clause:
+    # <user-defined type definition> ::= CREATE TYPE <user-defined type body>
+    # <user-defined type body> ::= <schema-resolved user-defined type name> [ <subtype clause> ]
+    #   [ AS <representation> ] [ <user-defined type option list> ]
+    #   [ <method specification list> ]
+    # <representation> ::= <predefined type> | <collection type> | <member list>
+    # <table type definition> ::= CREATE TYPE <type name> AS TABLE ( <column definition> [ , ... ] )
+    # (AS TABLE is T-SQL, not ISO; AS <query expression> belongs to <view definition>)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-body
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#representation
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
+    - match: \b(?i:table)\b
+      scope: support.type.sql
+      set: maybe-column-declaration-list
+    - include: create-query-expression
+
+  create-query-expression:
+    # <view definition> ::=
+    #   CREATE [ RECURSIVE ] VIEW <table name> <view specification> AS <query expression>
+    #   [ WITH [ <levels clause> ] CHECK OPTION ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
+    # <as subquery clause> ::= [ ( <column name list> ) ] AS <table subquery> <with or without data>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-subquery-clause
+    - include: with-clauses
+    - match: \b(?i:select)\b
+      scope: keyword.other.dml.sql
+      set:
+        - maybe-create-query-options
+        - select-statement
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-create-query-options
+        - inside-group
+    - match: (?=\S)
+      set: inside-create-other-statement
+
+  maybe-create-query-options:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - inside-create-query-with-clause
+    - include: else-pop
+
+  inside-create-query-with-clause:
+    # <levels clause> ::= CASCADED | LOCAL
+    # <with or without data> ::= WITH NO DATA | WITH DATA
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#levels-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-data
+    - match: \b{{create_query_option_modifiers}}\b
+      scope: storage.modifier.sql
+    - match: \b(?i:option|data)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  inside-create-trigger-statement:
     # see <trigger definition>
     # <trigger event> ::= INSERT | DELETE | UPDATE [ OF <trigger column list> ]
     # <trigger column list> ::= <column name list>
@@ -541,37 +541,50 @@ contexts:
     - match: \b(?i:of)\b
       scope: keyword.other.ddl.sql
       push:
-        - column-name-sequence
+        - maybe-column-name-sequence
         - expect-column-name
     - include: on-table-names
     # <transition table or variable list> ::= <transition table or variable> ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transition-table-or-variable-list
     - match: \b(?i:referencing)\b
       scope: keyword.other.ddl.sql
-      push: transition-table-or-variable-list
+      push: inside-create-trigger-referencing-clause
     - include: create-other-for-clauses
     - include: triggered-action
 
-  column-name-sequence:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-column-name
-    - include: else-pop
-
-  transition-table-or-variable-list:
+  inside-create-trigger-referencing-clause:
     # see <transition table or variable>
     - match: \b(?i:old|new)\b
       scope: storage.modifier.sql
       push:
         - expect-variable-name
         - maybe-assignment-as
-        - transition-table-or-variable-args
+        - maybe-transition-table-or-variable-keyword
     - include: else-pop
 
-  transition-table-or-variable-args:
+  maybe-transition-table-or-variable-keyword:
     - match: \b(?i:row|table)\b
       scope: storage.modifier.sql
       pop: 1
+    - include: else-pop
+
+  maybe-column-name-sequence:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-column-name
+    - include: else-pop
+
+  maybe-instead-of-keyword:
+    # OF of INSTEAD OF
+    - match: \b(?i:of)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-trigger-event-list:
+    # <trigger event> [ OR <trigger event> ... ]
+    - match: \b(?i:insert|update|delete|truncate|or)\b
+      scope: keyword.other.ddl.sql
     - include: else-pop
 
   sequence-options:
@@ -601,48 +614,35 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-cycle-option
     - match: \b(?i:start|restart)\b
       scope: storage.modifier.sql
-      push: sequence-start-args
+      push: maybe-start-with-keyword
     - match: \b(?i:increment)\b
       scope: storage.modifier.sql
-      push: sequence-increment-args
+      push: maybe-increment-by-keyword
     - match: \b(?i:no)\b
       scope: storage.modifier.sql
-      push: sequence-no-args
+      push: maybe-no-sequence-option-keyword
     - match: \b{{sequence_option_keywords}}\b
       scope: storage.modifier.sql
 
-  sequence-increment-args:
+  maybe-increment-by-keyword:
     - match: \b(?i:by)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
-  sequence-no-args:
+  maybe-no-sequence-option-keyword:
     - match: \b{{sequence_option_keywords}}\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
-  sequence-start-args:
+  maybe-start-with-keyword:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
-  trigger-action-time-args:
-    # OF of INSTEAD OF
-    - match: \b(?i:of)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
-  trigger-event-list:
-    # <trigger event> [ OR <trigger event> ... ]
-    - match: \b(?i:insert|update|delete|truncate|or)\b
-      scope: keyword.other.ddl.sql
-    - include: else-pop
-
-  ddl-target-other-suffix:
+  maybe-ddl-target-other-suffix:
     # last words of multi-word object types starting with an object type (OPERATOR CLASS)
     - match: \b{{ddl_target_other_suffixes}}\b
       scope: keyword.other.ddl.sql
@@ -653,9 +653,9 @@ contexts:
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - create-other-with-clause-args
+        - inside-create-other-with-clause
 
-  create-other-with-clause-args:
+  inside-create-other-with-clause:
     # hook for the options of dialect WITH | WITHOUT clauses of CREATE statements
     - include: else-pop
 
@@ -671,9 +671,9 @@ contexts:
     - match: \b(?i:schema)\b
       scope: keyword.other.ddl.sql
       set:
-        - create-other-args
+        - inside-create-other-statement
         - maybe-schema-creation-name
-        - maybe-condition
+        - maybe-if-exists-clause
 
   maybe-schema-creation-name:
     - match: (?=\b(?i:authorization)\b)
@@ -682,18 +682,18 @@ contexts:
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
-  add-system-versioning-clauses:
+  add-system-versioning-clause:
     # see <add system versioning clause> (SYSTEM can be a column name)
     - match: (?=\b{{system_versioning_begin}}\b)
-      set: system-versioning-keywords
+      set: maybe-system-versioning-clause
 
-  system-versioning-keywords:
+  maybe-system-versioning-clause:
     - match: \b(?i:system)\b
       scope: storage.modifier.sql
-      set: system-versioning-args
+      set: inside-system-versioning-clause
     - include: else-pop
 
-  system-versioning-args:
+  inside-system-versioning-clause:
     - match: \b(?i:versioning)\b
       scope: storage.modifier.sql
       pop: 1
@@ -712,12 +712,12 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set:
-        - create-table-args
+        - inside-create-table-statement
         - maybe-column-declaration-list
         - expect-table-creation-name
-        - create-table-condition
+        - maybe-create-table-if-exists-clause
 
-  create-table-args:
+  inside-create-table-statement:
     - meta_scope: meta.table.sql
     # <system versioning clause> ::= WITH SYSTEM VERSIONING
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#system-versioning-clause
@@ -725,80 +725,40 @@ contexts:
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - create-table-with-clause-args
+        - inside-create-table-with-clause
     # <table commit action> ::= PRESERVE | DELETE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-commit-action
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      push: create-table-on-clause-args
-    - include: as-query-expressions
-    - include: create-common-args
+      push: inside-create-table-on-clause
+    - include: as-subquery-clause
+    - include: inside-create-common-statement
 
-  as-query-expressions:
+  as-subquery-clause:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: create-query-expression
 
-  create-table-on-clause-args:
+  inside-create-table-on-clause:
     - match: \b(?i:commit)\b
       scope: keyword.other.sql
-      set: on-commit-action
+      set: maybe-on-commit-action
     - include: else-pop
 
-  on-commit-action:
+  maybe-on-commit-action:
     - match: \b(?i:preserve|delete)\b
       scope: storage.modifier.sql
     - include: maybe-rows
 
-  create-table-with-clause-args:
-    - include: system-versioning-keywords
+  inside-create-table-with-clause:
+    - include: maybe-system-versioning-clause
     - include: else-pop
 
-  create-table-condition:
+  maybe-create-table-if-exists-clause:
     - meta_include_prototype: false
-    - include: maybe-condition
+    - include: maybe-if-exists-clause
 
 ###[ DDL ROUTINE BODIES ]######################################################
-
-  condition-value-list:
-    # <condition value list> ::= <condition value> [ { , <condition value> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value-list
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: condition-value
-    - include: else-pop
-
-  condition-value:
-    # <condition value> ::= <sqlstate value> | <condition name> | SQLEXCEPTION | SQLWARNING
-    #   | NOT FOUND
-    # <sqlstate value> ::= SQLSTATE [ VALUE ] <character string literal>
-    # (the <condition name> of RESIGNAL is optional)
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#sqlstate-value
-    - match: \b(?i:sqlstate)\b
-      scope: keyword.other.sql
-      set:
-        - single-string
-        - sqlstate-args
-    - match: \b{{psm_condition_values}}\b
-      scope: constant.language.condition.sql
-      pop: 1
-    - match: \b(?i:not)\b
-      scope: constant.language.condition.sql
-      set: condition-not-args
-    - include: expect-variable-name
-
-  condition-not-args:
-    - match: \b(?i:found)\b
-      scope: constant.language.condition.sql
-      pop: 1
-    - include: else-pop
-
-  sqlstate-args:
-    - match: \b(?i:value)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
 
   expect-routine-body:
     - match: (?=\S)
@@ -819,18 +779,9 @@ contexts:
       scope: keyword.control.flow.begin.sql
       set:
         - inside-compound-statement
-        - begin-args
+        - maybe-begin-atomic-keyword
     - match: (?=\S)
       set: routine-statement
-
-  begin-args:
-    # see <compound statement>: [ [ NOT ] ATOMIC ]
-    - match: \b(?i:not)\b
-      scope: keyword.control.flow.begin.sql
-    - match: \b(?i:atomic)\b
-      scope: keyword.control.flow.begin.sql
-      pop: 1
-    - include: else-pop
 
   inside-compound-statement:
     - meta_scope: meta.block.sql
@@ -839,7 +790,7 @@ contexts:
       scope: keyword.control.flow.begin.sql
       push:
         - inside-compound-statement
-        - begin-args
+        - maybe-begin-atomic-keyword
     - include: psm-statements
     - include: return-statements
     - include: sql
@@ -869,6 +820,15 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.label-name.sql
     - include: immediately-pop
+
+  maybe-begin-atomic-keyword:
+    # see <compound statement>: [ [ NOT ] ATOMIC ]
+    - match: \b(?i:not)\b
+      scope: keyword.control.flow.begin.sql
+    - match: \b(?i:atomic)\b
+      scope: keyword.control.flow.begin.sql
+      pop: 1
+    - include: else-pop
 
   psm-statements:
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
@@ -915,7 +875,7 @@ contexts:
       scope: keyword.control.loop.sql
     - match: \b(?i:for)\b(?=\s+{{simple_identifier}}\s+(?i:as)\b)
       scope: keyword.control.loop.sql
-      push: psm-for-name
+      push: maybe-psm-for-name
     - match: \b(?i:do)\b
       scope: keyword.control.loop.sql
     # <leave statement> ::= LEAVE <statement label>
@@ -934,8 +894,81 @@ contexts:
     - match: \b(?i:signal|resignal)\b
       scope: keyword.control.flow.signal.sql
       push:
-        - signal-arguments
+        - maybe-set-signal-information
         - condition-value
+
+  condition-value:
+    # <condition value> ::= <sqlstate value> | <condition name> | SQLEXCEPTION | SQLWARNING
+    #   | NOT FOUND
+    # <sqlstate value> ::= SQLSTATE [ VALUE ] <character string literal>
+    # (the <condition name> of RESIGNAL is optional)
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#sqlstate-value
+    - match: \b(?i:sqlstate)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-single-string
+        - maybe-sqlstate-value-keyword
+    - match: \b{{psm_condition_values}}\b
+      scope: constant.language.condition.sql
+      pop: 1
+    - match: \b(?i:not)\b
+      scope: constant.language.condition.sql
+      set: maybe-not-found-keyword
+    - include: expect-variable-name
+
+  maybe-not-found-keyword:
+    - match: \b(?i:found)\b
+      scope: constant.language.condition.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-sqlstate-value-keyword:
+    - match: \b(?i:value)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-psm-for-name:
+    - match: (?={{simple_identifier}})
+      set:
+        - psm-for-cursor
+        - maybe-assignment-as
+        - expect-variable-name
+    - include: else-pop
+
+  psm-for-cursor:
+    # [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
+    # (the cursor specification is a query)
+    - match: (?=\(|\b{{subquery_start}}\b)
+      pop: 1
+    - match: (?=\S)
+      set:
+        - variable-declaration-type
+        - expect-cursor-name
+
+  maybe-set-signal-information:
+    # <set signal information> ::= SET <signal information item list>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#set-signal-information
+    - match: \b(?i:set)\b
+      scope: keyword.other.dml.sql
+      set: maybe-signal-information-item-list
+    - include: else-pop
+
+  maybe-signal-information-item-list:
+    # <signal information item list> ::= <signal information item> [ { , <signal information item> }... ]
+    # <signal information item> ::=
+    #   <condition information item name> = <simple value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item-list
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name
+    - match: \b(?:{{condition_information_items}}|{{additional_condition_information_items}})\b
+      scope: variable.language.diagnostics.sql
+      push:
+        - set-clause-value
+        - maybe-set-clause-operator
+    - include: comma-separators
+    - include: else-pop
 
   psm-case-statement:
     # <simple case statement when clause> ::= WHEN <when operand list> THEN <SQL statement list>
@@ -963,9 +996,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
     - match: \b(?i:return)\b
       scope: keyword.control.flow.return.sql
-      push: return-args
+      push: maybe-return-keyword
 
-  return-args:
+  maybe-return-keyword:
     # hook for dialect return variants (PostgreSQL RETURN NEXT | QUERY)
     - include: else-pop
 
@@ -992,47 +1025,6 @@ contexts:
       scope: keyword.control.loop.end.sql
       push: maybe-label-name
 
-  psm-for-name:
-    - match: (?={{simple_identifier}})
-      set:
-        - psm-for-cursor
-        - maybe-assignment-as
-        - expect-variable-name
-    - include: else-pop
-
-  psm-for-cursor:
-    # [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
-    # (the cursor specification is a query)
-    - match: (?=\(|\b{{subquery_start}}\b)
-      pop: 1
-    - match: (?=\S)
-      set:
-        - variable-declaration-type
-        - expect-cursor-name
-
-  signal-arguments:
-    # <set signal information> ::= SET <signal information item list>
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#set-signal-information
-    - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
-      set: signal-information-items
-    - include: else-pop
-
-  signal-information-items:
-    # <signal information item list> ::= <signal information item> [ { , <signal information item> }... ]
-    # <signal information item> ::=
-    #   <condition information item name> = <simple value specification>
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item-list
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name
-    - match: \b(?:{{condition_information_items}}|{{additional_condition_information_items}})\b
-      scope: variable.language.diagnostics.sql
-      push:
-        - set-clause-value
-        - set-clause-operator
-    - include: comma-separators
-    - include: else-pop
-
   statement-labels:
     # <beginning label> ::= <statement label>
     # <statement label> ::= <identifier>
@@ -1053,7 +1045,15 @@ contexts:
     - include: return-statements
     - include: sql
 
-  set-clauses:
+  maybe-condition-value-list:
+    # <condition value list> ::= <condition value> [ { , <condition value> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value-list
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: condition-value
+    - include: else-pop
+
+  set-clause:
     - match: \b(?i:set)\b
       scope: keyword.other.dml.sql
       set: set-clause-list
@@ -1074,10 +1074,15 @@ contexts:
       scope: keyword.other.ddl.sql
       push:
         - drop-meta
-        - drop-behavior
-        - drop-target
+        - maybe-drop-behavior
+        - maybe-drop-target
 
-  drop-behavior:
+  drop-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.drop.sql
+    - include: immediately-pop
+
+  maybe-drop-behavior:
     # <drop behavior> ::= CASCADE | RESTRICT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
     - match: \b{{drop_behaviors}}\b
@@ -1085,12 +1090,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  drop-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.drop.sql
-    - include: immediately-pop
-
-  drop-target:
+  maybe-drop-target:
     - include: ddl-target-modifiers
     - include: drop-function
     - include: drop-index
@@ -1113,7 +1113,7 @@ contexts:
         - function-meta
         - maybe-function-signature
         - expect-function-name
-        - maybe-condition
+        - maybe-if-exists-clause
 
   maybe-function-signature:
     # <member name> ::= <member name alternatives> [ <data type list> ]
@@ -1152,11 +1152,11 @@ contexts:
     - match: \b(?i:index)\b
       scope: keyword.other.ddl.sql
       set:
-        - drop-index-args
+        - inside-drop-index-statement
         - expect-index-name
-        - maybe-condition
+        - maybe-if-exists-clause
 
-  drop-index-args:
+  inside-drop-index-statement:
     - meta_scope: meta.index.sql
     - include: maybe-on-table-name
 
@@ -1180,12 +1180,12 @@ contexts:
     - match: \b{{ddl_target_other}}\b
       scope: keyword.other.ddl.sql
       set:
-        - drop-other-args
+        - inside-drop-other-statement
         - expect-other-name
-        - maybe-condition
-        - ddl-target-other-suffix
+        - maybe-if-exists-clause
+        - maybe-ddl-target-other-suffix
 
-  drop-other-args:
+  inside-drop-other-statement:
     - include: maybe-on-table-name
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
@@ -1196,11 +1196,11 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set:
-        - drop-table-args
+        - inside-drop-table-statement
         - expect-table-name
-        - maybe-condition
+        - maybe-if-exists-clause
 
-  drop-table-args:
+  inside-drop-table-statement:
     - meta_include_prototype: false
     - meta_scope: meta.table.sql
     - include: immediately-pop
@@ -1215,7 +1215,7 @@ contexts:
       scope: storage.type.sql
       set:
         - expect-user-name
-        - maybe-condition
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
@@ -1224,14 +1224,14 @@ contexts:
       scope: keyword.other.ddl.sql
       push:
         - alter-meta
-        - alter-target
+        - maybe-alter-target
 
   alter-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.alter.sql
     - include: immediately-pop
 
-  alter-target:
+  maybe-alter-target:
     - include: ddl-target-modifiers
     - include: alter-function
     - include: alter-index
@@ -1249,14 +1249,14 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - function-meta
-        - expect-function-characteristics
-        - expect-function-parameters
+        - expect-function-characteristic-list
+        - maybe-function-parameter-list
         - expect-function-name
-        - alter-function-condition
+        - maybe-alter-function-if-exists-clause
 
-  alter-function-condition:
+  maybe-alter-function-if-exists-clause:
     - meta_include_prototype: false
-    - include: maybe-condition
+    - include: maybe-if-exists-clause
 
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 
@@ -1267,18 +1267,18 @@ contexts:
     - match: \b(?i:index)\b
       scope: keyword.other.ddl.sql
       set:
-        - alter-index-args
+        - inside-alter-index-statement
         - expect-index-name
-        - alter-index-condition
+        - maybe-alter-index-if-exists-clause
 
-  alter-index-args:
+  inside-alter-index-statement:
     - include: alter-common
     - include: pop-before-reserved-word
     - include: expressions-or-column-names
 
-  alter-index-condition:
+  maybe-alter-index-if-exists-clause:
     - meta_include_prototype: false
-    - include: maybe-condition
+    - include: maybe-if-exists-clause
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -1291,12 +1291,12 @@ contexts:
     - match: \b{{ddl_target_other}}\b
       scope: keyword.other.ddl.sql
       set:
-        - alter-other-args
+        - inside-alter-other-statement
         - expect-other-name
-        - alter-other-condition
-        - ddl-target-other-suffix
+        - maybe-alter-other-if-exists-clause
+        - maybe-ddl-target-other-suffix
 
-  alter-other-args:
+  inside-alter-other-statement:
     # <alter sequence generator statement> ::=
     #   ALTER SEQUENCE <sequence generator name> <alter sequence generator options>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-sequence-generator-statement
@@ -1309,7 +1309,7 @@ contexts:
     - include: graph-element-labels-and-properties
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
-      push: alter-other-add-args
+      push: inside-alter-other-add-action
     # <set domain default clause> ::= SET <default clause>
     # <drop domain default clause> ::= DROP DEFAULT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-domain-default-clause
@@ -1317,15 +1317,18 @@ contexts:
     # (DROP <object> starts a new statement)
     - match: \b(?i:set|drop{{alter_clause_lookahead}})\b
       scope: keyword.other.ddl.sql
-      push: alter-column-action-args
+      push: inside-alter-column-action
     # see <alter property graph statement>
     - match: \b(?i:alter){{alter_clause_lookahead}}\b
       scope: keyword.other.ddl.sql
-      push: alter-other-alter-args
+      push: inside-alter-other-alter-action
     - include: literals-and-variables
     - include: else-pop
 
-  alter-column-action-args:
+  # clauses of all ALTER statements (dialects prepend theirs)
+  alter-common: []
+
+  inside-alter-column-action:
     # <set column default clause> ::= SET <default clause>
     # <drop column default clause> ::= DROP DEFAULT
     # <set column not null clause> ::= SET NOT NULL
@@ -1343,27 +1346,40 @@ contexts:
     - match: \b{{alter_column_action_targets}}\b
       scope: keyword.other.ddl.sql
       pop: 1
-    - include: drop-constraint-clauses
-    - include: alter-graph-element-args
+    - include: drop-constraint-clause
+    - include: inside-alter-graph-element-action
     # see <alter column data type clause>
     - match: \b(?i:data)\b
       scope: keyword.other.ddl.sql
-      set: data-type-args
+      set: inside-data-type-clause
     # see <drop attribute definition>
     - match: \b(?i:attribute)\b
       scope: keyword.other.ddl.sql
       set:
-        - drop-behavior
+        - maybe-drop-behavior
         - expect-column-name
     # see <set identity column generation clause>, <alter identity column option>
     - match: \b(?i:generated)\b
       scope: storage.modifier.sql
-      set: identity-generation-args
+      set: maybe-identity-generation-keyword
     - include: sequence-options
     - include: not-operators
-    - include: null-or-default-value
+    - include: maybe-null-or-default-value
 
-  alter-graph-element-args:
+  drop-constraint-clause:
+    # <drop table constraint definition> ::= DROP CONSTRAINT <constraint name> <drop behavior>
+    # <drop domain constraint definition> ::= DROP CONSTRAINT <constraint name>
+    # (IF EXISTS is a vendor extension)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-constraint-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-constraint-definition
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-drop-behavior
+        - expect-constraint-name
+        - maybe-if-exists-clause
+
+  inside-alter-graph-element-action:
     # SQL/PGQ: <alter property graph statement> ::= ALTER PROPERTY GRAPH <property graph name>
     #   { ADD <vertex tables clause> | ADD <edge tables clause>
     #   | DROP { VERTEX | NODE | EDGE | RELATIONSHIP } TABLES ( <element table alias> [ , ... ] )
@@ -1381,42 +1397,29 @@ contexts:
     - match: \b(?i:tables)\b
       scope: keyword.other.ddl.sql
       set:
-        - drop-behavior
-        - graph-element-table-list
+        - maybe-drop-behavior
+        - maybe-graph-element-table-list
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set: expect-table-name
     - match: \b(?i:label)\b
       scope: keyword.other.ddl.sql
       set:
-        - drop-behavior
-        - graph-label-definition
+        - maybe-drop-behavior
+        - maybe-graph-label-definition
     - match: \b(?i:properties)\b
       scope: keyword.other.ddl.sql
       set:
-        - drop-behavior
-        - graph-properties-args
+        - maybe-drop-behavior
+        - inside-graph-properties-clause
 
-  data-type-args:
+  inside-data-type-clause:
     - match: \b(?i:type)\b
       scope: keyword.other.ddl.sql
       set: expect-type
     - include: else-pop
 
-  drop-constraint-clauses:
-    # <drop table constraint definition> ::= DROP CONSTRAINT <constraint name> <drop behavior>
-    # <drop domain constraint definition> ::= DROP CONSTRAINT <constraint name>
-    # (IF EXISTS is a vendor extension)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-constraint-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-constraint-definition
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - drop-behavior
-        - expect-constraint-name
-        - maybe-condition
-
-  identity-generation-args:
+  maybe-identity-generation-keyword:
     # ALWAYS | BY DEFAULT
     - match: \b(?i:always|default)\b
       scope: storage.modifier.sql
@@ -1425,12 +1428,9 @@ contexts:
       scope: storage.modifier.sql
     - include: else-pop
 
-  # clauses of all ALTER statements (dialects prepend theirs)
-  alter-common: []
-
-  alter-other-add-args:
-    - include: add-constraint-clauses
-    - include: alter-graph-element-args
+  inside-alter-other-add-action:
+    - include: add-constraint-clause
+    - include: inside-alter-graph-element-action
     - match: \b(?i:attribute)\b
       scope: keyword.other.ddl.sql
       set:
@@ -1439,7 +1439,7 @@ contexts:
         - expect-column-name-declaration
     - include: else-pop
 
-  add-constraint-clauses:
+  add-constraint-clause:
     # <add table constraint definition> ::= ADD <table constraint definition>
     # <add domain constraint definition> ::= ADD <domain constraint>
     # <table constraint definition> ::= [ <constraint name definition> ] <table constraint>
@@ -1453,20 +1453,20 @@ contexts:
         - maybe-column-modifier
         - expect-constraint-name
 
-  alter-other-alter-args:
-    - include: alter-graph-element-args
+  inside-alter-other-alter-action:
+    - include: inside-alter-graph-element-action
     - include: else-pop
 
-  alter-other-condition:
+  maybe-alter-other-if-exists-clause:
     - meta_include_prototype: false
-    - include: maybe-condition
+    - include: maybe-if-exists-clause
 
   alter-rename-clauses:
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
-      push: alter-rename-args
+      push: inside-alter-rename-clause
 
-  alter-rename-args:
+  inside-alter-rename-clause:
     # hook for the arguments of dialect RENAME clauses
     - include: else-pop
 
@@ -1476,11 +1476,11 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set:
-        - alter-table-args
+        - inside-alter-table-statement
         - expect-table-name
-        - alter-table-condition
+        - maybe-alter-table-if-exists-clause
 
-  alter-table-args:
+  inside-alter-table-statement:
     # <alter table action> ::= <add column definition> | <alter column definition>
     #   | <drop column definition> | <add table constraint definition>
     #   | <alter table constraint definition> | <drop table constraint definition>
@@ -1506,15 +1506,15 @@ contexts:
     # (ALTER TABLE and DROP <object> start new statements)
     - match: \b(?i:alter)\b(?!\s+(?i:table)\b)
       scope: keyword.other.ddl.sql
-      push: alter-table-alter-args
+      push: inside-alter-table-alter-action
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
-      push: alter-table-add-args
+      push: inside-alter-table-add-action
     - match: \b(?i:drop){{alter_clause_lookahead}}\b
       scope: keyword.other.ddl.sql
-      push: alter-table-drop-args
+      push: inside-alter-table-drop-action
 
-  alter-table-add-args:
+  inside-alter-table-add-action:
     # <add table constraint definition> ::= ADD <table constraint definition>
     # <add table period definition> ::= ADD <table period definition>
     #   [ <add system time period column list> ]
@@ -1523,12 +1523,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-period-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-system-versioning-clause
     - include: column-keywords
-    - include: add-constraint-clauses
+    - include: add-constraint-clause
     - match: (?=\b{{table_constraint_begin}}\b)
       set: maybe-column-modifier
     - match: (?=\b{{table_period_begin}}\b)
       set: table-period-definition
-    - include: add-system-versioning-clauses
+    - include: add-system-versioning-clause
     - match: (?=\S)
       set:
         - maybe-column-modifier
@@ -1540,9 +1540,9 @@ contexts:
     - match: \b(?i:column)\b
       scope: keyword.other.ddl.sql
 
-  alter-table-alter-args:
+  inside-alter-table-alter-action:
     - include: column-keywords
-    - include: alter-constraint-clauses
+    - include: alter-constraint-clause
     - match: (?=\S)
       set:
         - alter-column-action
@@ -1557,7 +1557,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-column-data-type-clause
     - match: \b(?i:set|drop)\b
       scope: keyword.other.ddl.sql
-      push: alter-column-action-args
+      push: inside-alter-column-action
     # <alter identity column specification> ::=
     #   <set identity column generation clause> [ <alter identity column option> ... ]
     #   | <alter identity column option> ...
@@ -1573,13 +1573,13 @@ contexts:
     - include: pop-before-reserved-word
     - include: expressions
 
-  alter-constraint-clauses:
+  alter-constraint-clause:
     # ALTER CONSTRAINT <constraint name> <constraint enforcement>
     - match: \b(?i:constraint)\b
       scope: keyword.other.ddl.sql
       set: expect-constraint-name
 
-  alter-table-drop-args:
+  inside-alter-table-drop-action:
     # <drop table period definition> ::= DROP <system or application time period specification>
     #   <drop behavior>
     # <drop system versioning clause> ::= DROP SYSTEM VERSIONING <drop behavior>
@@ -1587,24 +1587,24 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-system-versioning-clause
     # (PERIOD and SYSTEM can be column names)
     - include: column-keywords
-    - include: drop-constraint-clauses
+    - include: drop-constraint-clause
     - match: (?=\b{{table_period_begin}}\b)
       set:
-        - drop-behavior
+        - maybe-drop-behavior
         - expect-other-name
-        - table-period-keywords
+        - maybe-table-period-keyword
     - match: (?=\b{{system_versioning_begin}}\b)
       set:
-        - drop-behavior
-        - system-versioning-keywords
+        - maybe-drop-behavior
+        - maybe-system-versioning-clause
     - match: (?=\S)
       set:
-        - drop-behavior
+        - maybe-drop-behavior
         - expect-column-name
 
-  alter-table-condition:
+  maybe-alter-table-if-exists-clause:
     - meta_include_prototype: false
-    - include: maybe-condition
+    - include: maybe-if-exists-clause
 
 ###[ PROPERTY GRAPH DEFINITIONS ]##############################################
 
@@ -1617,15 +1617,15 @@ contexts:
     # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/create-property-graph.html
     - match: \b{{graph_element_kinds}}\b
       scope: keyword.other.ddl.sql
-      push: graph-element-tables-args
+      push: inside-graph-element-tables-clause
 
-  graph-element-tables-args:
+  inside-graph-element-tables-clause:
     - match: \b(?i:tables)\b
       scope: keyword.other.ddl.sql
-      set: graph-element-table-list
+      set: maybe-graph-element-table-list
     - include: else-pop
 
-  graph-element-table-list:
+  maybe-graph-element-table-list:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
@@ -1643,11 +1643,11 @@ contexts:
     - include: pop-before-next-item
     - match: (?=\S)
       set:
-        - graph-element-table-args
+        - inside-graph-element-table-clause
         - maybe-graph-element-table-alias
         - expect-table-name
 
-  graph-element-table-args:
+  inside-graph-element-table-clause:
     # <element table key clause> ::= KEY ( <column name list> )
     - match: \b(?i:key)\b
       scope: storage.modifier.sql
@@ -1666,55 +1666,37 @@ contexts:
     #   [ <element table properties> ] ... | <element table properties>
     - match: \b(?i:default)\b
       scope: keyword.other.ddl.sql
-      push: graph-element-default-args
+      push: maybe-default-label-keyword
     - match: \b(?i:label)\b
       scope: keyword.other.ddl.sql
-      push: graph-label-definition
+      push: maybe-graph-label-definition
     # <element table properties> ::= PROPERTIES ( <derived property> [ , ... ] )
     #   | PROPERTIES [ ARE ] ALL COLUMNS [ EXCEPT ( <column name list> ) ] | NO PROPERTIES
     - match: \b(?i:no)\b
       scope: keyword.other.ddl.sql
-      push: graph-element-no-args
+      push: maybe-no-properties-keyword
     - match: \b(?i:properties)\b
       scope: keyword.other.ddl.sql
-      push: graph-properties-args
+      push: inside-graph-properties-clause
 
-  graph-element-default-args:
-    - match: \b(?i:label)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
-  graph-element-no-args:
-    - match: \b(?i:properties)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
-  graph-label-definition:
-    - match: '"[^"]*"|{{simple_identifier}}'
-      scope: entity.name.label.sql
-      pop: 1
-    - include: else-pop
-
-  graph-properties-args:
+  inside-graph-properties-clause:
     - match: \b(?i:are)\b
       scope: storage.modifier.sql
     - match: \b(?i:all)\b
       scope: storage.modifier.sql
-      set: graph-properties-all-args
+      set: inside-graph-properties-all-clause
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-graph-properties-list
     - include: else-pop
 
-  graph-properties-all-args:
+  inside-graph-properties-all-clause:
     - match: \b(?i:columns)\b
       scope: storage.modifier.sql
-      set: graph-properties-except
+      set: maybe-graph-properties-except
     - include: else-pop
 
-  graph-properties-except:
+  maybe-graph-properties-except:
     - match: \b(?i:except)\b
       scope: keyword.other.ddl.sql
       set: column-name-list
@@ -1724,21 +1706,39 @@ contexts:
     # <derived property> ::= <value expression> [ AS <property name> ]
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: column-alias-expressions
+    - include: column-alias-clauses
     - include: expressions-or-column-names
+
+  maybe-default-label-keyword:
+    - match: \b(?i:label)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-graph-label-definition:
+    - match: '"[^"]*"|{{simple_identifier}}'
+      scope: entity.name.label.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-no-properties-keyword:
+    - match: \b(?i:properties)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
 
   graph-vertex-table-reference:
     - match: \b(?i:key)\b
       scope: storage.modifier.sql
       set:
-        - graph-vertex-table-references
+        - maybe-graph-vertex-table-references-clause
         - column-name-list
     - match: (?=\S)
       set:
         - maybe-column-name-list
         - expect-table-name
 
-  graph-vertex-table-references:
+  maybe-graph-vertex-table-references-clause:
     - include: column-reference-definitions
     - include: else-pop
 
@@ -1767,7 +1767,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-term
     - match: \b(?i:union|intersect|except)\b
       scope: keyword.other.dml.sql
-      push: set-operation-args
+      push: maybe-set-quantifier-keyword
     - include: merge-statements
     # <delete statement: searched> ::= DELETE FROM <target table>
     #   [ FOR PORTION OF <application time period name> FROM <point in time 1>
@@ -1781,7 +1781,7 @@ contexts:
       push:
         - delete-statement
         - dml-delete
-        - delete-args
+        - maybe-delete-from-keyword
     # see <on duplicate key update clause>
     - include: upsert-set-clauses
     # <update statement: searched> ::= UPDATE <target table>
@@ -1801,7 +1801,7 @@ contexts:
       push:
         - insert-statement
         - expect-table-name
-        - insert-args
+        - inside-insert-clause
     # <truncate table statement> ::=
     #   TRUNCATE TABLE <target table> [ <identity column restart option> ]
     # <identity column restart option> ::= CONTINUE IDENTITY | RESTART IDENTITY
@@ -1813,14 +1813,14 @@ contexts:
       push:
         - truncate-statement
         - target-table
-        - truncate-args
+        - maybe-truncate-table-keyword
     - include: set-statements
     # expressions
     # <table value constructor> ::= VALUES <row value expression list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor
     - include: values-keywords
-    - include: distinct
-    - include: join-expressions
+    - include: distinct-quantifiers
+    - include: join-clauses
     # <where clause> ::= WHERE <search condition>
     # <group by clause> ::= GROUP BY [ <set quantifier> ] <grouping element list>
     # <having clause> ::= HAVING <search condition>
@@ -1841,7 +1841,7 @@ contexts:
     # (GROUPING ( ... ) is a function, ROLLUP and CUBE are column names without parentheses)
     - match: \b(?i:grouping)\b(?!\s*\()
       scope: keyword.other.dml.sql
-      push: grouping-args
+      push: maybe-grouping-sets-keyword
     - match: \b(?i:rollup|cube)\b(?=\s*\()
       scope: keyword.other.dml.sql
     # <from clause> ::= FROM <table reference list>
@@ -1849,7 +1849,7 @@ contexts:
     - match: \b(?i:from)\b
       scope: keyword.other.dml.sql
       push:
-        - from-table-references
+        - maybe-table-reference-list
         - table-name-or-subquery
     # see <ordering specification>
     - include: sort-order-keywords
@@ -1863,22 +1863,15 @@ contexts:
     - match: \b(?i:returning)\b
       scope: keyword.other.dml.sql
 
-  delete-args:
-    # see <delete statement: searched>: FROM (dialects prepend their modifiers)
-    - match: \b(?i:from)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
-
   delete-statement:
     # see <delete statement: searched>
     - meta_scope: meta.statement.delete.sql
     - include: pop-before-query
     - include: pop-before-dml-statement-end
-    - include: current-of-cursor
+    - include: current-of-clauses
     - include: sql
 
-  current-of-cursor:
+  current-of-clauses:
     # <delete statement: positioned> ::= DELETE FROM <target table>
     #   [ [ AS ] <correlation name> ] WHERE CURRENT OF <cursor name>
     # <update statement: positioned> ::= UPDATE <target table>
@@ -1887,23 +1880,23 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-positioned
     - match: \b(?i:current)\b
       scope: keyword.other.dml.sql
-      push: current-of-args
+      push: inside-current-of-clause
 
-  current-of-args:
+  inside-current-of-clause:
     - match: \b(?i:of)\b
       scope: keyword.other.dml.sql
       set: expect-cursor-name
     - include: else-pop
 
-  distinct:
+  distinct-quantifiers:
     # see <set quantifier>
     - match: \b(?i:distinct)\b
       scope: keyword.other.dml.sql
 
   dml-delete:
-    - include: target-table-clauses
+    - include: target-table-clause
 
-  target-table-clauses:
+  target-table-clause:
     # <target table> [ FOR PORTION OF ... ] [ [ AS ] <correlation name> ]
     # of DELETE and UPDATE statements
     - match: (?=\S)
@@ -1917,24 +1910,24 @@ contexts:
     # (see <delete statement: searched>, <update statement: searched>)
     - match: \b(?i:for)\b
       scope: keyword.other.dml.sql
-      set: target-table-for-clause-args
+      set: inside-target-table-for-clause
     - include: else-pop
 
-  target-table-for-clause-args:
+  inside-target-table-for-clause:
     - match: \b(?i:portion)\b
       scope: keyword.other.dml.sql
-      set: for-portion-args
+      set: inside-for-portion-clause
     - include: else-pop
 
-  for-portion-args:
+  inside-for-portion-clause:
     - match: \b(?i:of)\b
       scope: keyword.other.dml.sql
       set:
-        - for-portion-of-args
+        - inside-for-portion-of-clause
         - expect-other-name
     - include: else-pop
 
-  for-portion-of-args:
+  inside-for-portion-of-clause:
     - match: \b(?i:from|to)\b
       scope: keyword.operator.comparison.sql
     # <point in time> ::= <value expression> (the correlation name follows)
@@ -1959,11 +1952,11 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
-        - inside-only-table-name
+        - maybe-inside-only-table-name
         - expect-table-name
     - include: expect-table-name
 
-  inside-only-table-name:
+  maybe-inside-only-table-name:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: else-pop
@@ -1971,80 +1964,7 @@ contexts:
   dml-update:
     - match: (?={{simple_identifier}}\s*=|\b(?i:set)\b)
       pop: 1
-    - include: target-table-clauses
-
-  from-table-references:
-    # <table reference list> ::= <table reference> [ { <comma> <table reference> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: table-name-or-subquery
-    - include: join-expressions
-    - include: else-pop
-
-  join-expressions:
-    # <joined table> ::= <cross join> | <qualified join> | <natural join>
-    # <cross join> ::= <table reference> CROSS JOIN <table factor>
-    # <qualified join> ::= { <table reference> | <partitioned join table> } [ <join type> ] JOIN
-    #   { <table reference> | <partitioned join table> } <join specification>
-    # <natural join> ::= { <table reference> | <partitioned join table> }
-    #   NATURAL [ <join type> ] JOIN { <table factor> | <partitioned join table> }
-    # <join type> ::= INNER | <outer join type> [ OUTER ]
-    # <outer join type> ::= LEFT | RIGHT | FULL
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#joined-table
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cross-join
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#qualified-join
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#natural-join
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#join-type
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#outer-join-type
-    # (LEFT ( ... ) and RIGHT ( ... ) are functions)
-    - match: \b{{join_type_keywords}}\b(?!\s*\()
-      scope: keyword.other.dml.sql
-    - match: \b(?i:join)\b
-      scope: keyword.other.dml.sql
-      push:
-        - join-condition
-        - table-name-or-subquery
-
-  join-condition:
-    # <join condition> ::= ON <search condition>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#join-condition
-    - match: \b(?i:on)\b
-      scope: keyword.control.conditional.sql
-      set: conditional-expression
-    # <named columns join> ::= USING ( <join column list> ) [ AS <join correlation name> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#named-columns-join
-    - match: \b(?i:using)\b
-      scope: keyword.other.dml.sql
-      set:
-        - maybe-table-alias
-        - column-name-list
-    - include: else-pop
-
-  conditional-expression:
-    # <search condition> ::= <boolean value expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-condition
-    - include: pop-before-comma
-    - include: pop-before-reserved-word
-    - include: expressions
-    - include: expect-column-names
-
-  grouping-args:
-    # see <grouping sets specification>: SETS
-    - match: \b(?i:sets)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
-
-  insert-args:
-    # see <insert statement>: INTO (dialects prepend their modifiers)
-    - include: maybe-into
-
-  maybe-into:
-    - match: \b(?i:into)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
+    - include: target-table-clause
 
   insert-statement:
     # see <insert statement>
@@ -2063,18 +1983,24 @@ contexts:
     - match: \b(?i:default)\b
       scope: keyword.other.dml.II.sql
       set:
-        - insert-statement-values
-        - default-values-args
+        - insert-columns-and-source
+        - maybe-default-values-keyword
     - match: \b(?i:values?)\b
       scope: keyword.other.dml.II.sql
-      set: insert-statement-values
+      set: insert-columns-and-source
     - include: sql
 
-  default-values-args:
-    - match: \b(?i:values)\b
-      scope: keyword.other.dml.II.sql
-      pop: 1
-    - include: else-pop
+  insert-columns-and-source:
+    # content scope only: the VALUES keyword already carries the scope of `insert-statement`
+    - meta_content_scope: meta.statement.insert.sql
+    - include: inside-insert-columns-and-source
+
+  inside-insert-columns-and-source:
+    # a query after VALUES starts a new statement
+    - include: pop-before-query
+    - include: insert-statement-end
+    - include: values-row-groups
+    - include: sql
 
   insert-statement-end:
     - include: pop-before-dml-statement-end
@@ -2099,19 +2025,19 @@ contexts:
     - match: (?=\S)
       push:
         - set-clause-value
-        - set-clause-operator
+        - maybe-set-clause-operator
         - set-clause-target
+
+  maybe-set-clause-operator:
+    - match: '[-+*/%&|^]?='
+      scope: keyword.operator.assignment.sql
+      pop: 1
+    - include: else-pop
 
   set-clause-list-end:
     - include: pop-before-reserved-word
     - match: (?=\b{{set_clause_list_end}}\b)
       pop: 1
-
-  set-clause-operator:
-    - match: '[-+*/%&|^]?='
-      scope: keyword.operator.assignment.sql
-      pop: 1
-    - include: else-pop
 
   set-clause-target:
     # <set target> ::= <update target> | <mutated set clause>
@@ -2121,12 +2047,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiple-column-assignment
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-target-list
     - include: column-name-list
-    - include: set-clause-target-variables
+    - include: set-clause-target-variable
     - match: (?=\S)
       set: expect-column-name
 
   # dialects with variables as SET targets (e.g. T-SQL `SET @var = ...`)
-  set-clause-target-variables: []
+  set-clause-target-variable: []
 
   set-clause-value:
     # <update source> ::= <value expression> | <contextually typed value specification>
@@ -2135,18 +2061,6 @@ contexts:
     - include: set-clause-list-end
     - include: default-constants
     - include: expressions-or-column-names
-
-  insert-statement-values:
-    # content scope only: the VALUES keyword already carries the scope of `insert-statement`
-    - meta_content_scope: meta.statement.insert.sql
-    - include: inside-insert-statement-values
-
-  inside-insert-statement-values:
-    # a query after VALUES starts a new statement
-    - include: pop-before-query
-    - include: insert-statement-end
-    - include: values-row-groups
-    - include: sql
 
   values-row-groups:
     # <row value constructor> ::= ( <row value constructor element list> ) | ...
@@ -2166,17 +2080,117 @@ contexts:
     - include: default-constants
     - include: inside-group
 
+  maybe-default-values-keyword:
+    - match: \b(?i:values)\b
+      scope: keyword.other.dml.II.sql
+      pop: 1
+    - include: else-pop
+
   override-clauses:
     # <override clause> ::= OVERRIDING USER VALUE | OVERRIDING SYSTEM VALUE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#override-clause
     - match: \b(?i:overriding)\b
       scope: keyword.other.dml.sql
-      push: override-clause-args
+      push: inside-override-clause
 
-  override-clause-args:
+  inside-override-clause:
     - match: \b(?i:system|user)\b
       scope: storage.modifier.sql
     - include: maybe-value
+
+  inside-insert-clause:
+    # see <insert statement>: INTO (dialects prepend their modifiers)
+    - include: maybe-into
+
+  maybe-into:
+    - match: \b(?i:into)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  join-clauses:
+    # <joined table> ::= <cross join> | <qualified join> | <natural join>
+    # <cross join> ::= <table reference> CROSS JOIN <table factor>
+    # <qualified join> ::= { <table reference> | <partitioned join table> } [ <join type> ] JOIN
+    #   { <table reference> | <partitioned join table> } <join specification>
+    # <natural join> ::= { <table reference> | <partitioned join table> }
+    #   NATURAL [ <join type> ] JOIN { <table factor> | <partitioned join table> }
+    # <join type> ::= INNER | <outer join type> [ OUTER ]
+    # <outer join type> ::= LEFT | RIGHT | FULL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#joined-table
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cross-join
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#qualified-join
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#natural-join
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#join-type
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#outer-join-type
+    # (LEFT ( ... ) and RIGHT ( ... ) are functions)
+    - match: \b{{join_type_keywords}}\b(?!\s*\()
+      scope: keyword.other.dml.sql
+    - match: \b(?i:join)\b
+      scope: keyword.other.dml.sql
+      push:
+        - maybe-join-condition
+        - table-name-or-subquery
+
+  maybe-join-condition:
+    # <join condition> ::= ON <search condition>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#join-condition
+    - match: \b(?i:on)\b
+      scope: keyword.control.conditional.sql
+      set: conditional-expression
+    # <named columns join> ::= USING ( <join column list> ) [ AS <join correlation name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#named-columns-join
+    - match: \b(?i:using)\b
+      scope: keyword.other.dml.sql
+      set:
+        - maybe-table-alias
+        - column-name-list
+    - include: else-pop
+
+  conditional-expression:
+    # <search condition> ::= <boolean value expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-condition
+    - include: pop-before-comma
+    - include: pop-before-reserved-word
+    - include: expressions
+    - include: expect-column-names
+
+  maybe-delete-from-keyword:
+    # see <delete statement: searched>: FROM (dialects prepend their modifiers)
+    - match: \b(?i:from)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-grouping-sets-keyword:
+    # see <grouping sets specification>: SETS
+    - match: \b(?i:sets)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-set-quantifier-keyword:
+    # see <query expression body>: [ ALL | DISTINCT ]
+    - match: \b(?i:all|distinct)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-table-reference-list:
+    # <table reference list> ::= <table reference> [ { <comma> <table reference> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: table-name-or-subquery
+    - include: join-clauses
+    - include: else-pop
+
+  maybe-truncate-table-keyword:
+    # see <truncate table statement>: TABLE
+    - match: \b(?i:table)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
 
   merge-statements:
     # <merge statement> ::= MERGE INTO <target table> [ [ AS ] <merge correlation name> ]
@@ -2211,13 +2225,34 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
     - match: \b(?i:when)\b
       scope: keyword.control.conditional.sql
-      push: merge-when-clause-args
+      push: maybe-merge-when-matched-keyword
     - match: \b(?i:then)\b
       scope: keyword.control.conditional.sql
     - include: merge-operations
     - include: values-keywords
     - include: values-row-groups
     - include: expressions-or-column-names
+
+  maybe-merge-when-matched-keyword:
+    # see <merge when clause>: [ NOT ] MATCHED [ BY { SOURCE | TARGET } ]
+    - match: \b(?i:not)\b
+      scope: keyword.control.conditional.sql
+    - match: \b(?i:matched)\b
+      scope: keyword.control.conditional.sql
+      set: maybe-merge-matched-by-keyword
+    - include: else-pop
+
+  maybe-merge-matched-by-keyword:
+    - match: \b(?i:by)\b
+      scope: keyword.control.conditional.sql
+      set: maybe-merge-matched-by-source-keyword
+    - include: else-pop
+
+  maybe-merge-matched-by-source-keyword:
+    - match: \b(?i:source|target)\b
+      scope: keyword.control.conditional.sql
+      pop: 1
+    - include: else-pop
 
   merge-on-conditions:
     # see <merge statement>
@@ -2243,39 +2278,18 @@ contexts:
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       push:
-        - merge-insert-source
+        - maybe-merge-insert-source
         - maybe-column-name-list
 
-  maybe-set-clause-list:
-    - include: set-clauses
-    - include: else-pop
-
-  merge-insert-source:
+  maybe-merge-insert-source:
     # [ <override clause> ] VALUES <merge insert value list> (a clause, not a statement)
     - include: override-clauses
     - match: \b(?i:default)\b
       scope: keyword.other.dml.II.sql
-    - include: default-values-args
+    - include: maybe-default-values-keyword
 
-  merge-when-clause-args:
-    # see <merge when clause>: [ NOT ] MATCHED [ BY { SOURCE | TARGET } ]
-    - match: \b(?i:not)\b
-      scope: keyword.control.conditional.sql
-    - match: \b(?i:matched)\b
-      scope: keyword.control.conditional.sql
-      set: merge-matched-args
-    - include: else-pop
-
-  merge-matched-args:
-    - match: \b(?i:by)\b
-      scope: keyword.control.conditional.sql
-      set: merge-matched-by-args
-    - include: else-pop
-
-  merge-matched-by-args:
-    - match: \b(?i:source|target)\b
-      scope: keyword.control.conditional.sql
-      pop: 1
+  maybe-set-clause-list:
+    - include: set-clause
     - include: else-pop
 
   values-keywords:
@@ -2288,15 +2302,15 @@ contexts:
     # (DEFAULT is a value elsewhere, hence the lookahead)
     - match: \b(?i:default)\b(?=\s+(?i:values)\b)
       scope: keyword.other.dml.II.sql
-      push: default-values-args
+      push: maybe-default-values-keyword
 
   order-by-keywords:
     # GROUP BY, ORDER BY
     - match: \b(?i:group|order)\b
       scope: keyword.other.dml.sql
-      push: dml-by-args
+      push: maybe-dml-by-keyword
 
-  dml-by-args:
+  maybe-dml-by-keyword:
     - match: \b(?i:by)\b
       scope: keyword.other.dml.sql
       pop: 1
@@ -2315,7 +2329,7 @@ contexts:
     # UNION/INTERSECT/EXCEPT SELECT ... is part of the same statement
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
-    - include: set-quantifier-all
+    - include: all-quantifiers
     # (inline: a SELECT continues after set operations and ends before the
     # trailing clauses of views)
     - match: |-
@@ -2324,19 +2338,12 @@ contexts:
       pop: 1
     - include: sql
 
-  set-quantifier-all:
+  all-quantifiers:
     # <set quantifier> ::= DISTINCT | ALL
     # (DISTINCT is matched by all statements, ALL followed by a parenthesis is a <quantifier>)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-quantifier
     - match: \b(?i:all)\b(?!\s*\()
       scope: keyword.other.dml.sql
-
-  set-operation-args:
-    # see <query expression body>: [ ALL | DISTINCT ]
-    - match: \b(?i:all|distinct)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
 
   sort-order-keywords:
     # <ordering specification> ::= ASC | DESC
@@ -2346,18 +2353,11 @@ contexts:
       scope: keyword.other.order.sql
     - match: \b(?i:nulls)\b
       scope: keyword.other.order.sql
-      push: null-ordering-args
+      push: maybe-null-ordering-keyword
 
-  null-ordering-args:
+  maybe-null-ordering-keyword:
     - match: \b(?i:first|last)\b
       scope: keyword.other.order.sql
-      pop: 1
-    - include: else-pop
-
-  truncate-args:
-    # see <truncate table statement>: TABLE
-    - match: \b(?i:table)\b
-      scope: keyword.other.dml.sql
       pop: 1
     - include: else-pop
 
@@ -2366,11 +2366,11 @@ contexts:
     # see <identity column restart option>
     - match: \b(?i:continue|restart)\b
       scope: storage.modifier.sql
-      push: identity-restart-args
+      push: maybe-identity-restart-keyword
     - include: pop-before-statement-end
     - include: sql
 
-  identity-restart-args:
+  maybe-identity-restart-keyword:
     - match: \b(?i:identity)\b
       scope: storage.modifier.sql
       pop: 1
@@ -2384,7 +2384,7 @@ contexts:
       push: set-clause-list
     - include: pop-before-query
     - include: pop-before-dml-statement-end
-    - include: current-of-cursor
+    - include: current-of-clauses
     - include: sql
 
   values-statements:
@@ -2418,7 +2418,7 @@ contexts:
     - meta_scope: meta.clause.with.sql
     - include: immediately-pop
 
-  cte-with:
+  with-clauses:
     # <with clause> ::= WITH [ RECURSIVE ] <with list>
     # <with list> ::= <with list element> [ { , <with list element> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list
@@ -2432,56 +2432,16 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - with-meta
-        - prefixed-statement
+        - maybe-prefixed-statement
         - with-clause-meta
-        - cte-as
+        - with-list-element
         - maybe-column-name-list
-        - expect-cte-table-name
+        - expect-query-name
         - maybe-recursive
 
-  cte-as:
-    # <with list element> ::= <query name> [ ( <column list> ) ] AS <table subquery>
-    #   [ <search or cycle clause> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list-element
-    - include: assignment-as
-    # <search or cycle clause> ::= <search clause> | <cycle clause> | <search clause> <cycle clause>
-    # <search clause> ::= SEARCH <recursive search order> SET <sequence column>
-    # <cycle clause> ::= CYCLE <cycle column list> SET <cycle mark column> TO <cycle mark value>
-    #   DEFAULT <non-cycle mark value> USING <path column>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-or-cycle-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cycle-clause
-    - match: \b(?i:search)\b
-      scope: keyword.other.dml.sql
-      push: cte-search-args
-    - match: \b{{cte_cycle_keywords}}\b
-      scope: keyword.other.dml.sql
-    - include: pop-before-reserved-word
-    - match: ','
-      scope: punctuation.separator.sequence.cte.sql
-      push:
-        - maybe-column-name-list
-        - expect-cte-table-name
-    - include: expressions
-    - include: expect-column-names
-
-  cte-search-args:
-    # <recursive search order> ::= DEPTH FIRST BY <column name list>
-    #   | BREADTH FIRST BY <column name list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#recursive-search-order
-    - match: \b(?i:depth|breadth|first)\b
-      scope: keyword.other.dml.sql
-    - include: dml-by-args
-
-  maybe-recursive:
-    - match: \b(?i:recursive)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  prefixed-statement:
+  maybe-prefixed-statement:
     # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
-    - include: cte-with
+    - include: with-clauses
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
       set: select-statement
@@ -2490,7 +2450,7 @@ contexts:
       set:
         - insert-statement
         - expect-table-name
-        - insert-args
+        - inside-insert-clause
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
       set:
@@ -2501,7 +2461,7 @@ contexts:
       set:
         - delete-statement
         - dml-delete
-        - delete-args
+        - maybe-delete-from-keyword
     - match: \b(?i:merge)\b
       scope: keyword.other.dml.sql
       set:
@@ -2510,6 +2470,46 @@ contexts:
         - expect-table-name
         - maybe-into
     - include: else-pop
+
+  maybe-recursive:
+    - match: \b(?i:recursive)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  with-list-element:
+    # <with list element> ::= <query name> [ ( <column list> ) ] AS <table subquery>
+    #   [ <search or cycle clause> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list-element
+    - include: assignment-as-operators
+    # <search or cycle clause> ::= <search clause> | <cycle clause> | <search clause> <cycle clause>
+    # <search clause> ::= SEARCH <recursive search order> SET <sequence column>
+    # <cycle clause> ::= CYCLE <cycle column list> SET <cycle mark column> TO <cycle mark value>
+    #   DEFAULT <non-cycle mark value> USING <path column>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-or-cycle-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cycle-clause
+    - match: \b(?i:search)\b
+      scope: keyword.other.dml.sql
+      push: inside-cte-search-clause
+    - match: \b{{cte_cycle_keywords}}\b
+      scope: keyword.other.dml.sql
+    - include: pop-before-reserved-word
+    - match: ','
+      scope: punctuation.separator.sequence.cte.sql
+      push:
+        - maybe-column-name-list
+        - expect-query-name
+    - include: expressions
+    - include: expect-column-names
+
+  inside-cte-search-clause:
+    # <recursive search order> ::= DEPTH FIRST BY <column name list>
+    #   | BREADTH FIRST BY <column name list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#recursive-search-order
+    - match: \b(?i:depth|breadth|first)\b
+      scope: keyword.other.dml.sql
+    - include: maybe-dml-by-keyword
 
   with-meta:
     # a WITH clause and the statement it prefixes
@@ -2529,18 +2529,18 @@ contexts:
     - match: \b(?i:window)\b
       scope: keyword.other.dml.sql
       push:
-        - window-definition-list
-        - window-definition
+        - maybe-window-definition-list
+        - maybe-window-definition
 
-  window-definition:
+  maybe-window-definition:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: window-specification
+      set: maybe-window-specification
     - match: '{{simple_identifier}}'
       scope: entity.name.window.sql
     - include: else-pop
 
-  window-specification:
+  maybe-window-specification:
     # <window specification> ::= ( <window specification details> )
     # <window name or specification> ::= <window name> | <in-line window specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-specification
@@ -2568,7 +2568,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-order-clause
     - match: \b(?i:partition|order)\b
       scope: keyword.other.sql
-      push: window-by-args
+      push: maybe-window-by-keyword
     - include: sort-order-keywords
     # <window frame clause> ::= [ <row pattern measures> ] <window frame units>
     #   <window frame extent> [ <window frame exclusion> ] [ <row pattern common syntax> ]
@@ -2586,49 +2586,49 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-frame-exclusion
     - match: \b{{window_frame_units}}\b
       scope: keyword.other.sql
-      push: window-frame-units-args
+      push: maybe-window-frame-between-keyword
     - match: \b(?i:unbounded|preceding|following)\b
       scope: keyword.other.sql
     - match: \b(?i:current)\b
       scope: keyword.other.sql
-      push: window-frame-current-args
+      push: maybe-current-row-keyword
     - match: \b(?i:exclude)\b
       scope: keyword.other.sql
-      push: window-frame-exclusion-args
+      push: maybe-window-frame-exclusion-keyword
     - include: expressions-or-column-names
 
-  window-by-args:
-    - match: \b(?i:by)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  window-frame-current-args:
+  maybe-current-row-keyword:
     - match: \b(?i:row)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
-  window-frame-exclusion-args:
+  maybe-window-by-keyword:
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-window-frame-between-keyword:
+    - match: \b(?i:between)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-window-frame-exclusion-keyword:
     - match: \b(?i:current)\b
       scope: keyword.other.sql
-      set: window-frame-current-args
+      set: maybe-current-row-keyword
     - match: \b(?i:group|ties)\b
       scope: keyword.other.sql
       pop: 1
     - match: \b(?i:no)\b
       scope: keyword.other.sql
-      set: window-frame-exclusion-no-args
+      set: maybe-no-others-keyword
     - include: else-pop
 
-  window-frame-exclusion-no-args:
+  maybe-no-others-keyword:
     - match: \b(?i:others)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  window-frame-units-args:
-    - match: \b(?i:between)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
@@ -2640,28 +2640,28 @@ contexts:
       pop: 1
     - include: expect-window-name
 
-  window-definition-list:
+  maybe-window-definition-list:
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push: window-definition
+      push: maybe-window-definition
     - include: else-pop
 
-  window-expressions:
+  window-function-clauses:
     # <null treatment> ::= RESPECT NULLS | IGNORE NULLS
     # (after LEAD, LAG, FIRST_VALUE, LAST_VALUE and NTH_VALUE)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-treatment
     - match: \b(?i:respect|ignore)\b
       scope: keyword.other.sql
-      push: null-treatment-args
+      push: maybe-null-treatment-keyword
     # <window function> ::= <window function type> OVER <window name or specification>
     # <window name or specification> ::= <window name> | <in-line window specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-name-or-specification
     - match: \b(?i:over)\b
       scope: keyword.other.sql
-      push: window-specification
+      push: maybe-window-specification
 
-  null-treatment-args:
+  maybe-null-treatment-keyword:
     - match: \b(?i:nulls)\b
       scope: keyword.other.sql
       pop: 1
@@ -2679,14 +2679,14 @@ contexts:
     # (the lookahead tells the clause from other FOR clauses)
     - match: \b(?i:for)\b(?=\s+{{locking_clause_words}}\b)
       scope: keyword.other.dml.sql
-      push: locking-clause-args
+      push: inside-locking-clause
     - match: \b(?i:nowait)\b
       scope: keyword.other.dml.sql
     - match: \b(?i:skip)\b
       scope: keyword.other.dml.sql
-      push: locking-skip-args
+      push: maybe-skip-locked-keyword
 
-  locking-clause-args:
+  inside-locking-clause:
     # { READ ONLY | UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } [ OF <column name list> ]
     - match: \b{{locking_clause_words}}\b
       scope: keyword.other.dml.sql
@@ -2695,7 +2695,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  locking-skip-args:
+  maybe-skip-locked-keyword:
     - match: \b(?i:locked)\b
       scope: keyword.other.dml.sql
       pop: 1
@@ -2707,12 +2707,12 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-LIMIT
     - match: \b(?i:limit)\b
       scope: keyword.other.dml.sql
-      push: limit-args
+      push: maybe-limit-value
     # <result offset clause> ::= OFFSET <offset row count> { ROW | ROWS }
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#result-offset-clause
     - match: \b(?i:offset)\b
       scope: keyword.other.dml.sql
-      push: offset-rows
+      push: maybe-offset-row-count
     # <fetch first clause> ::= FETCH { FIRST | NEXT } [ <fetch first quantity> ] { ROW | ROWS }
     #   { ONLY | WITH TIES }
     # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
@@ -2726,31 +2726,31 @@ contexts:
         (?= \s+ (?i: first | next ) \s+ (?: \S+ \s+ )? (?: (?i: percent ) \s+ )? (?i: rows? ) \b )
       scope: keyword.other.dml.sql
       push:
-        - fetch-first-quantity
-        - fetch-first-args
+        - maybe-fetch-first-quantity
+        - maybe-fetch-orientation-keyword
     # (ROW is a row value constructor otherwise)
     - match: \b(?i:rows?)\b(?=\s+(?i:only|with)\b)
       scope: keyword.other.dml.sql
-      push: row-limiting-rows-args
+      push: maybe-rows-only-keyword
 
-  fetch-first-args:
-    - match: \b(?i:first|next)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
-
-  fetch-first-quantity:
+  maybe-fetch-first-quantity:
     - match: \b(?i:percent)\b
       scope: keyword.other.dml.sql
       pop: 1
     - include: numbers
     - include: else-pop
 
-  limit-args:
+  maybe-fetch-orientation-keyword:
+    - match: \b(?i:first|next)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-limit-value:
     - include: all-constant
     - include: else-pop
 
-  offset-rows:
+  maybe-offset-row-count:
     - match: \b(?i:rows?)\b
       scope: keyword.other.dml.sql
       pop: 1
@@ -2760,23 +2760,23 @@ contexts:
     - include: expressions
     - include: else-pop
 
-  row-limiting-rows-args:
+  maybe-rows-only-keyword:
     # ONLY | WITH TIES
     - match: \b(?i:only)\b
       scope: keyword.other.dml.sql
       pop: 1
-    - include: row-limiting-with-clause
+    - include: maybe-row-limiting-with-clause
 
-  row-limiting-with-clause:
+  maybe-row-limiting-with-clause:
     # WITH TIES of <fetch first clause>
     - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
       set:
         - with-clause-meta
-        - row-limiting-with-clause-args
+        - inside-row-limiting-with-clause
     - include: else-pop
 
-  row-limiting-with-clause-args:
+  inside-row-limiting-with-clause:
     - match: \b(?i:ties)\b
       scope: storage.modifier.sql
       pop: 1
@@ -2790,64 +2790,40 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - set-meta
-        - set-target
+        - maybe-set-target
 
-  set-meta:
-    - meta_scope: meta.statement.set.sql
-    - include: pop-before-statement-end
-    # <assignment statement> ::= <singleton variable assignment> | <multiple variable assignment>
-    # <singleton variable assignment> ::= SET <assignment target> = <assignment source>
-    # <multiple variable assignment> ::= SET <assignment target list> = <assigned row>
-    # (SQL/PSM; := is a vendor extension)
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-statement
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#singleton-variable-assignment
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
-    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}\s*:?=(?!=))
-      push:
-        - set-assignment-operator
-        - expect-variable-name
-    - match: ':?=(?!=)'
-      scope: keyword.operator.assignment.sql
-    - include: sql
-
-  set-assignment-operator:
-    - match: ':?=(?!=)'
-      scope: keyword.operator.assignment.sql
-      pop: 1
-    - include: else-pop
-
-  set-target:
+  maybe-set-target:
     # see <multiple variable assignment>
     # <assignment target list> ::= ( <assignment target> [ { , <assignment target> }... ] )
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-target-list
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
-        - set-assignment-operator
+        - maybe-set-assignment-operator
         - inside-assignment-target-list
     # <set transaction statement> ::= SET [ LOCAL ] TRANSACTION <transaction characteristics>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transaction-statement
     - match: \b(?i:local)\b
       scope: keyword.other.luw.sql
-    - include: transaction-keywords
+    - include: transaction-keyword
     # <set session characteristics statement> ::=
     #   SET SESSION CHARACTERISTICS AS <session characteristic list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-characteristics-statement
     - match: \b(?i:session)\b
       scope: keyword.other.sql
-      set: set-session-args
+      set: inside-set-session-clause
     # <set local time zone statement> ::= SET TIME ZONE <set time zone value>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-local-time-zone-statement
     - match: \b(?i:time)\b
       scope: keyword.other.sql
-      set: set-time-zone-args
+      set: inside-set-time-zone-clause
     # <set role statement> ::= SET ROLE <role specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-role-statement
     # <role specification> ::= <value specification> | NONE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-specification
     - match: \b(?i:role)\b
       scope: keyword.other.sql
-      set: set-role-args
+      set: expect-set-role-value
     # <set constraints mode statement> ::=
     #   SET CONSTRAINTS <constraint name list> { DEFERRED | IMMEDIATE }
     # <constraint name list> ::= ALL | <constraint name> [ { , <constraint name> }... ]
@@ -2855,7 +2831,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name-list
     - match: \b(?i:constraints)\b
       scope: keyword.other.sql
-      set: set-constraints-args
+      set: inside-set-constraints-statement
     # <set schema statement> ::= SET <schema name characteristic>
     # <schema name characteristic> ::= SCHEMA <value specification>
     # <set catalog statement> ::= SET <catalog name characteristic>
@@ -2879,6 +2855,10 @@ contexts:
       pop: 1
     - include: else-pop
 
+  expect-set-role-value:
+    - include: none-constant
+    - include: expect-user-name
+
   inside-assignment-target-list:
     - meta_scope: meta.group.sql
     - include: group-end
@@ -2886,41 +2866,61 @@ contexts:
     - include: comma-separators
     - include: expect-variable-names
 
-  set-constraints-args:
+  inside-set-constraints-statement:
     - include: pop-before-statement-end
-    - include: constraint-check-times
+    - include: constraint-check-time
     - match: \b(?i:all)\b
       scope: constant.language.sql
     - include: comma-separators
     - include: expect-constraint-names
 
-  set-role-args:
-    - include: none-constant
-    - include: expect-user-name
-
-  set-session-args:
+  inside-set-session-clause:
     # see <set session characteristics statement>, <set session user identifier statement>
     - match: \b(?i:authorization)\b
       scope: keyword.other.sql
       pop: 1
     - match: \b(?i:characteristics)\b
       scope: keyword.other.luw.sql
-      set: session-characteristics-as
+      set: maybe-session-characteristics-as
     - include: else-pop
 
-  set-time-zone-args:
+  inside-set-time-zone-clause:
     - match: \b(?i:zone)\b
       scope: keyword.other.sql
-      set: set-time-zone-value
+      set: maybe-set-time-zone-value
     - include: else-pop
 
-  set-time-zone-value:
+  maybe-set-time-zone-value:
     # <set time zone value> ::= <interval value expression> | LOCAL
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-time-zone-value
     - match: \b(?i:local)\b
       scope: constant.language.sql
       pop: 1
     - include: else-pop
+
+  maybe-set-assignment-operator:
+    - match: ':?=(?!=)'
+      scope: keyword.operator.assignment.sql
+      pop: 1
+    - include: else-pop
+
+  set-meta:
+    - meta_scope: meta.statement.set.sql
+    - include: pop-before-statement-end
+    # <assignment statement> ::= <singleton variable assignment> | <multiple variable assignment>
+    # <singleton variable assignment> ::= SET <assignment target> = <assignment source>
+    # <multiple variable assignment> ::= SET <assignment target list> = <assigned row>
+    # (SQL/PSM; := is a vendor extension)
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-statement
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#singleton-variable-assignment
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
+    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}\s*:?=(?!=))
+      push:
+        - maybe-set-assignment-operator
+        - expect-variable-name
+    - match: ':?=(?!=)'
+      scope: keyword.operator.assignment.sql
+    - include: sql
 
 ###[ DECLARE STATEMENTS ]######################################################
 
@@ -2959,13 +2959,13 @@ contexts:
       scope: storage.modifier.handler.sql
       set:
         - expect-routine-body
-        - condition-value-list
+        - maybe-condition-value-list
         - condition-value
-        - handler-declaration-args
+        - maybe-handler-for-keyword
     - include: pop-before-reserved-word
     - include: variable-declarations
 
-  handler-declaration-args:
+  maybe-handler-for-keyword:
     - match: \b(?i:handler)\b
       scope: storage.type.handler.sql
     - include: maybe-for
@@ -2974,10 +2974,10 @@ contexts:
     - match: (?=\S)
       push:
         - variable-declaration-type
-        - variable-declaration-separator
+        - maybe-variable-declaration-separator
         - expect-variable-name
 
-  variable-declaration-separator:
+  maybe-variable-declaration-separator:
     - include: variable-name-separators
     - include: else-pop
 
@@ -2993,26 +2993,20 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-scrollability
     - match: (?i:(?:a|in)?sensitive|no|scroll)\b
       scope: storage.modifier.sql
-    - include: cursor-declaration-types
+    - include: cursor-declaration-type
     # <condition declaration> ::= DECLARE <condition name> CONDITION [ FOR <sqlstate value> ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-declaration
     - match: (?i:condition)\b
       scope: storage.type.condition.sql
-      set: condition-declaration
+      set: maybe-condition-declaration
     - include: expect-variable-type
 
-  condition-declaration:
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      set: condition-value
-    - include: else-pop
-
-  cursor-declaration-types:
+  cursor-declaration-type:
     - match: (?i:cursor)\b
       scope: storage.type.cursor.sql
-      set: cursor-declaration-value
+      set: maybe-cursor-declaration-value
 
-  cursor-declaration-value:
+  maybe-cursor-declaration-value:
     # <cursor holdability> ::= WITH HOLD | WITHOUT HOLD
     # <cursor returnability> ::= WITH RETURN | WITHOUT RETURN
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-holdability
@@ -3021,22 +3015,22 @@ contexts:
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - cursor-with-clause-args
+        - inside-cursor-with-clause
     - match: \b(?i:without)\b
       scope: keyword.other.sql
       push:
         - without-clause-meta
-        - cursor-with-clause-args
+        - inside-cursor-with-clause
     - match: (?i:hold)\b
       scope: storage.modifier.sql
     # <cursor specification> ::= <query expression> [ <updatability clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-specification
     - match: (?i:for)\b
       scope: keyword.other.sql
-      set: prefixed-statement
+      set: maybe-prefixed-statement
     - include: else-pop
 
-  cursor-with-clause-args:
+  inside-cursor-with-clause:
     - match: \b(?i:hold|return)\b
       scope: storage.modifier.sql
       pop: 1
@@ -3048,6 +3042,12 @@ contexts:
         - maybe-default-value
         - maybe-type-modifier
         - expect-type
+
+  maybe-condition-declaration:
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: condition-value
+    - include: else-pop
 
 ###[ GRANT STATEMENTS ]########################################################
 
@@ -3097,10 +3097,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-option-extension
     - match: \b(?i:grant|hierarchy|admin)\b
       scope: keyword.other.sql
-      set: revoke-option-extension-args
+      set: maybe-revoke-option-for-keyword
     - include: else-pop
 
-  revoke-option-extension-args:
+  maybe-revoke-option-for-keyword:
     - match: \b(?i:option)\b
       scope: keyword.other.sql
     - include: maybe-for
@@ -3121,7 +3121,7 @@ contexts:
     - match: \b(?i:from)\b
       scope: keyword.context.sql
       push:
-        - grantee-list
+        - maybe-grantee-list
         - expect-grantee
 
   revoke-meta:
@@ -3135,9 +3135,9 @@ contexts:
     # CONTINUE of loops (T-SQL, PL/pgSQL) and handlers (MySQL)
     - match: \b(?i:continue)\b
       scope: keyword.control.flow.continue.sql
-      push: exit-args
+      push: inside-exit-statement
 
-  exit-args:
+  inside-exit-statement:
     # hook for the arguments of CONTINUE and EXIT (PostgreSQL label and condition)
     - include: else-pop
 
@@ -3160,7 +3160,7 @@ contexts:
     # EXIT of loops (PL/pgSQL) and handlers (MySQL)
     - match: \b(?i:exit)\b
       scope: keyword.control.flow.exit.sql
-      push: exit-args
+      push: inside-exit-statement
 
   explain-meta:
     - meta_include_prototype: false
@@ -3206,16 +3206,16 @@ contexts:
       scope: keyword.other.sql
       push:
         - cursor-meta
-        - fetch-into
+        - maybe-fetch-into
         - expect-cursor-name
-        - fetch-orientation
+        - maybe-fetch-orientation
 
   cursor-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.cursor.sql
     - include: immediately-pop
 
-  fetch-into:
+  maybe-fetch-into:
     # <fetch target list> ::= <target specification> [ { , <target specification> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-target-list
     - match: \b(?i:into)\b
@@ -3250,9 +3250,9 @@ contexts:
     #       <left bracket or trigraph> <simple value specification> <right bracket or trigraph>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#_6_4_value_specification_and_target_specification
     - match: (?=\S)
-      set: [variable-declaration-separator, expect-variable-name]
+      set: [maybe-variable-declaration-separator, expect-variable-name]
 
-  fetch-orientation:
+  maybe-fetch-orientation:
     # <fetch orientation> ::= NEXT | PRIOR | FIRST | LAST
     #   | { ABSOLUTE | RELATIVE } <simple value specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-orientation
@@ -3288,7 +3288,7 @@ contexts:
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
-  session-characteristics-as:
+  maybe-session-characteristics-as:
     # <session characteristic list> ::=
     #   <session characteristic> [ { , <session characteristic> }... ]
     # <session characteristic> ::= <session transaction characteristics>
@@ -3297,16 +3297,16 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#session-characteristic-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#session-characteristic
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#session-transaction-characteristics
-    - include: assignment-as
-    - include: transaction-keywords
+    - include: assignment-as-operators
+    - include: transaction-keyword
     - include: else-pop
 
-  transaction-keywords:
+  transaction-keyword:
     - match: \b(?i:transaction)\b
       scope: keyword.other.luw.sql
-      set: transaction-modes
+      set: maybe-transaction-characteristics
 
-  transaction-modes:
+  maybe-transaction-characteristics:
     # <transaction characteristics> ::= [ <transaction mode> [ { , <transaction mode> }... ] ]
     # <transaction mode> ::= <isolation level> | <transaction access mode> | <diagnostics size>
     # <isolation level> ::= ISOLATION LEVEL <level of isolation>
@@ -3321,21 +3321,21 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#diagnostics-size
     - match: \b(?i:isolation)\b
       scope: keyword.other.luw.sql
-      push: isolation-level-args
+      push: maybe-isolation-level-keyword
     - match: \b{{transaction_mode_constants}}\b
       scope: constant.language.transaction.sql
-      push: transaction-modes-args
+      push: maybe-transaction-mode-keyword
     - include: comma-separators
     - include: numbers
     - include: else-pop
 
-  isolation-level-args:
+  maybe-isolation-level-keyword:
     - match: \b(?i:level)\b
       scope: keyword.other.luw.sql
       pop: 1
     - include: else-pop
 
-  transaction-modes-args:
+  maybe-transaction-mode-keyword:
     - match: \b{{transaction_mode_arguments}}\b
       scope: constant.language.transaction.sql
       pop: 1
@@ -3350,13 +3350,13 @@ contexts:
       scope: keyword.other.luw.sql
       push:
         - transaction-meta
-        - transaction-modes
-        - start-transaction-args
+        - maybe-transaction-characteristics
+        - maybe-start-transaction-keyword
     - match: \b(?i:commit)\b
       scope: keyword.other.luw.sql
       push:
         - transaction-meta
-        - transaction-chain
+        - maybe-transaction-chain
         - maybe-transaction-work
     # <rollback statement> ::= ROLLBACK [ WORK ] [ AND [ NO ] CHAIN ] [ <savepoint clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rollback-statement
@@ -3365,7 +3365,7 @@ contexts:
       push:
         - transaction-meta
         - maybe-to-savepoint
-        - transaction-chain
+        - maybe-transaction-chain
         - maybe-transaction-work
     # <savepoint statement> ::= SAVEPOINT <savepoint specifier>
     # <release savepoint statement> ::= RELEASE SAVEPOINT <savepoint specifier>
@@ -3401,6 +3401,12 @@ contexts:
       pop: 1
     - include: else-pop
 
+  maybe-start-transaction-keyword:
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.luw.sql
+      pop: 1
+    - include: else-pop
+
   maybe-to-savepoint:
     # <savepoint clause> ::= TO SAVEPOINT <savepoint specifier>
     # (TO without SAVEPOINT is a vendor extension)
@@ -3412,29 +3418,23 @@ contexts:
         - maybe-savepoint-keyword
     - include: else-pop
 
-  maybe-transaction-work:
-    - match: \b(?i:work)\b
-      scope: keyword.other.luw.sql
-      pop: 1
-    - include: else-pop
-
-  start-transaction-args:
-    - match: \b(?i:transaction)\b
-      scope: keyword.other.luw.sql
-      pop: 1
-    - include: else-pop
-
-  transaction-chain:
+  maybe-transaction-chain:
     # [ AND [ NO ] CHAIN ] of <commit statement> and <rollback statement>
     - match: \b(?i:and)\b
       scope: keyword.other.luw.sql
-      set: transaction-chain-args
+      set: maybe-and-chain-keyword
     - include: else-pop
 
-  transaction-chain-args:
+  maybe-and-chain-keyword:
     - match: \b(?i:no)\b
       scope: keyword.other.luw.sql
     - match: \b(?i:chain)\b
+      scope: keyword.other.luw.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-transaction-work:
+    - match: \b(?i:work)\b
       scope: keyword.other.luw.sql
       pop: 1
     - include: else-pop
@@ -3455,18 +3455,18 @@ contexts:
     - include: groups
     - include: comma-separators
     - include: operators
-    - include: aggregate-filter-expressions
+    - include: aggregate-filter-clauses
     - include: case-expressions
-    - include: collate-expressions
+    - include: collate-clauses
     - include: collection-constructors
-    - include: column-alias-expressions
-    - include: constraint-expressions
+    - include: column-alias-clauses
+    - include: constraint-clauses
     - include: interval-literals
     - include: lateral-expressions
     - include: like-expressions
     - include: literals-and-variables
-    - include: window-expressions
-    - include: within-group-expressions
+    - include: window-function-clauses
+    - include: within-group-clauses
     - include: function-calls
     - include: illegal-stray-brackets
     - include: illegal-stray-parens
@@ -3517,7 +3517,7 @@ contexts:
     - match: \b(?i:then)\b
       scope: keyword.control.conditional.then.sql
 
-  collate-expressions:
+  collate-clauses:
     # <collate clause> ::= COLLATE <collation name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collate-clause
     - match: \b(?i:collate)\b
@@ -3527,16 +3527,16 @@ contexts:
   collection-constructors:
     - match: \b(?i:array|multiset)\b
       scope: keyword.declaration.sql
-      push: collection-constructor-brackets
+      push: maybe-collection-value-constructor
 
-  collection-constructor-brackets:
+  maybe-collection-value-constructor:
     # <array value constructor by enumeration> ::=
     #   ARRAY <left bracket or trigraph> <array element list> <right bracket or trigraph>
     # <multiset value constructor by enumeration> ::=
     #   MULTISET <left bracket or trigraph> <multiset element list> <right bracket or trigraph>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-value-constructor-by-enumeration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-constructor-by-enumeration
-    - include: collection-brackets
+    - include: collection-constructor-begin
     # <array value constructor by query> ::= ARRAY <table subquery>
     # <multiset value constructor by query> ::= MULTISET <table subquery>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-value-constructor-by-query
@@ -3544,35 +3544,35 @@ contexts:
     - include: table-subquery
     - include: else-pop
 
-  collection-brackets:
+  collection-constructor-begin:
     # <left bracket or trigraph> ... <right bracket or trigraph>
     - match: \[
       scope: punctuation.section.brackets.begin.sql
-      set: inside-collection-constructor-brackets
+      set: inside-collection-element-list
     - match: \?\?\(
       scope: punctuation.section.brackets.begin.sql
-      set: inside-collection-constructor-trigraph
+      set: inside-collection-element-list-trigraph
 
-  inside-collection-constructor-brackets:
+  inside-collection-element-list:
     - meta_scope: meta.brackets.sql
     - include: brackets-end
     - include: expressions-or-column-names
 
-  inside-collection-constructor-trigraph:
+  inside-collection-element-list-trigraph:
     - meta_scope: meta.brackets.sql
     - match: \?\?\)
       scope: punctuation.section.brackets.end.sql
       pop: 1
     - include: expressions-or-column-names
 
-  column-alias-expressions:
+  column-alias-clauses:
     # <as clause> ::= [ AS ] <column name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-clause
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: expect-column-alias-name
 
-  constraint-expressions:
+  constraint-clauses:
     # <table constraint definition> ::= [ <constraint name definition> ] <table constraint>
     #   [ <constraint characteristics> ]
     # <constraint name definition> ::= CONSTRAINT <constraint name>
@@ -3588,14 +3588,14 @@ contexts:
       scope: keyword.other.dml.sql
       push: table-name-or-subquery
 
-  within-group-expressions:
+  within-group-clauses:
     # <within group specification> ::= WITHIN GROUP ( ORDER BY <sort specification list> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#within-group-specification
     - match: \b(?i:within)\b
       scope: keyword.other.sql
-      push: within-group-args
+      push: maybe-within-group-keyword
 
-  within-group-args:
+  maybe-within-group-keyword:
     - match: \b(?i:group)\b
       scope: keyword.other.sql
       pop: 1
@@ -3603,14 +3603,14 @@ contexts:
 
 ###[ FILTER EXPRESSIONS ]######################################################
 
-  aggregate-filter-expressions:
+  aggregate-filter-clauses:
     # <filter clause> ::= FILTER ( WHERE <search condition> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#filter-clause
     - match: \b(?i:filter)\b(?=\s*\(\s*(?i:where)\b)
       scope: keyword.other.dml.sql
-      push: aggregate-filter
+      push: maybe-aggregate-filter
 
-  aggregate-filter:
+  maybe-aggregate-filter:
     - match: (\()\s*((?i:where))\b
       captures:
         1: punctuation.section.group.begin.sql
@@ -3628,9 +3628,9 @@ contexts:
   built-in-user-function-call:
     - match: \b{{builtin_user_functions}}\b
       scope: support.function.user.sql
-      set: function-call-argument-list
+      set: maybe-function-call-argument-list
 
-  function-call-argument-list:
+  maybe-function-call-argument-list:
     - meta_include_prototype: false
     - meta_scope: meta.function-call.sql
     - match: \(
@@ -3649,8 +3649,8 @@ contexts:
     - include: sort-order-keywords
     # scalar subquery as function argument, e.g. ARRAY(SELECT ...)
     - include: select-statements
-    - include: distinct
-    - include: set-quantifier-all
+    - include: distinct-quantifiers
+    - include: all-quantifiers
     - include: expressions-or-column-names
 
   function-call-argument-list-end:
@@ -3677,7 +3677,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-set-function
     - match: \b{{aggregate_functions}}(?=\s*\()
       scope: support.function.aggregate.sql
-      push: function-call-argument-list
+      push: maybe-function-call-argument-list
 
   built-in-scalar-function-calls:
     # <datetime value function> ::= <current date value function>
@@ -3688,17 +3688,17 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
     - match: \b{{builtin_scalar_functions}}\b
       scope: support.function.scalar.sql
-      push: function-call-argument-list
+      push: maybe-function-call-argument-list
     # see <cast specification>
     - match: \b(?i:cast)(?=\s*\()
       scope: support.function.sql
-      push: cast-argument-list
+      push: maybe-cast-argument-list
     # functions with keyword separated arguments
     # <extract expression> ::= EXTRACT ( <extract field> FROM <extract source> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extract-expression
     - match: \b(?i:extract)(?=\s*\()
       scope: support.function.sql
-      push: extract-argument-list
+      push: maybe-extract-argument-list
     # SQL/JSON functions with keyword clauses
     # <JSON value function> ::= JSON_VALUE ( <JSON API common syntax> [ <JSON returning clause> ]
     #   [ <JSON value empty behavior> ON EMPTY ] [ <JSON value error behavior> ON ERROR ] )
@@ -3727,7 +3727,7 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-json.html
     - match: \b(?i:json(?:_(?:objectagg|object|arrayagg|array|value|query|exists|table|serialize|scalar))?)(?=\s*\()
       scope: support.function.sql
-      push: json-function-argument-list
+      push: maybe-json-function-argument-list
     # <character position expression> ::= POSITION ( <character value expression 1> IN
     #   <character value expression 2> [ USING <char length units> ] )
     # <character substring function> ::= SUBSTRING ( <character value expression>
@@ -3750,9 +3750,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-overlay-function
     - match: \b{{special_argument_functions}}(?=\s*\()
       scope: support.function.sql
-      push: special-function-argument-list
+      push: maybe-special-function-argument-list
 
-  cast-argument-list:
+  maybe-cast-argument-list:
     # <cast specification> ::=
     #   CAST ( <cast operand> AS <cast target> [ FORMAT <cast template> ] )
     # <cast operand> ::= <value expression> | <implicitly typed value specification>
@@ -3772,7 +3772,7 @@ contexts:
       push: expect-type
     - include: expressions-or-column-names
 
-  extract-argument-list:
+  maybe-extract-argument-list:
     # <extract field> ::= <primary datetime field> | <time zone field>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extract-field
     - meta_scope: meta.function-call.sql
@@ -3790,7 +3790,7 @@ contexts:
       scope: keyword.other.sql
     - include: expressions-or-column-names
 
-  json-function-argument-list:
+  maybe-json-function-argument-list:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
@@ -3808,7 +3808,7 @@ contexts:
     - include: json-clauses
     - include: expressions-or-column-names
 
-  special-function-argument-list:
+  maybe-special-function-argument-list:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
@@ -3826,16 +3826,16 @@ contexts:
   built-in-user-function-calls:
     - match: \b{{builtin_user_functions}}\b
       scope: support.function.user.sql
-      push: function-call-argument-list
+      push: maybe-function-call-argument-list
 
   user-defined-function-calls:
     # <routine invocation> ::= <routine name> <SQL argument list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
     - match: \b{{simple_identifier}}(?=\s*\()
       scope: support.function.sql
-      push: function-call-argument-list
+      push: maybe-function-call-argument-list
 
-  json-table-functions:
+  json-table-function:
     # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
     #   [ <JSON table plan clause> ] [ <JSON table error behavior> ON ERROR ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table
@@ -3843,7 +3843,7 @@ contexts:
       scope: support.function.sql
       set:
         - maybe-table-alias
-        - json-function-argument-list
+        - maybe-json-function-argument-list
 
 ###[ GROUPS EXPRESSIONS ]######################################################
 
@@ -3898,7 +3898,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-columns-clause
     - match: \b(?i:columns)\b
       scope: keyword.other.json.sql
-      push: json-table-columns
+      push: maybe-json-table-columns-clause
     # <JSON passing clause> ::= PASSING <JSON argument> [ { , <JSON argument> }... ]
     # <JSON input clause> ::= FORMAT <JSON representation>
     # <JSON representation> ::= JSON [ ENCODING { UTF8 | UTF16 | UTF32 } ]
@@ -3921,10 +3921,10 @@ contexts:
     - include: json-input-clauses
     - match: \b{{json_clause_prefixes}}\b
       scope: keyword.other.json.sql
-      push: json-clauses-args
+      push: maybe-json-clause-keyword
     - match: \b(?i:keep|omit)\b
       scope: keyword.other.json.sql
-      push: json-quotes-behavior-args
+      push: maybe-json-quotes-keyword
     # <JSON constructor null clause> ::= NULL ON NULL | ABSENT ON NULL
     # <JSON value empty behavior> ::= ERROR | NULL | DEFAULT <value expression> ON EMPTY
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-constructor-null-clause
@@ -3933,7 +3933,7 @@ contexts:
       scope: constant.language.default.sql
     - match: \b(?i:on)\b(?=\s+{{json_behavior_events}}\b)
       scope: keyword.other.json.sql
-      push: json-on-clause-args
+      push: maybe-json-on-keyword
     # <JSON query wrapper behavior> ::= WITHOUT [ ARRAY ]
     #   | WITH [ CONDITIONAL | UNCONDITIONAL ] [ ARRAY ]
     # <JSON key uniqueness constraint> ::= WITH UNIQUE [ KEYS ] | WITHOUT UNIQUE [ KEYS ]
@@ -3943,49 +3943,71 @@ contexts:
       scope: keyword.other.json.sql
       push:
         - with-clause-meta
-        - json-with-clause-args
+        - inside-json-with-clause
     # see <JSON query wrapper behavior>, <JSON key uniqueness constraint>
     - match: \b(?i:without)\b
       scope: keyword.other.json.sql
       push:
         - without-clause-meta
-        - json-with-clause-args
+        - inside-json-with-clause
     # <JSON name and value> ::= [ KEY ] <JSON name> VALUE <JSON value expression>
     #   | <JSON name> : <JSON value expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-name-and-value
     - include: key-value-separators
 
-  json-clauses-args:
-    - match: \b{{json_clause_arguments}}\b
-      scope: keyword.other.json.sql
+  inside-json-with-clause:
+    # see <JSON key uniqueness constraint>, <JSON query wrapper behavior>
+    - match: \b{{json_wrapper_modifiers}}\b
+      scope: storage.modifier.sql
+    - match: \b(?i:unique)\b
+      scope: storage.modifier.sql
+      set: maybe-unique-keys-keyword
+    - match: \b(?i:wrapper)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-unique-keys-keyword:
+    - match: \b(?i:keys)\b
+      scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
   json-input-clauses:
     - match: \b(?i:format)\b
       scope: keyword.other.json.sql
-      push: json-input-clause-args
+      push: maybe-json-input-format-keyword
 
-  json-on-clause-args:
+  key-value-separators:
+    - match: ':'
+      scope: punctuation.separator.key-value.sql
+
+  maybe-json-clause-keyword:
+    - match: \b{{json_clause_arguments}}\b
+      scope: keyword.other.json.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-json-on-keyword:
     - match: \b(?i:empty|error)\b
       scope: keyword.other.json.sql
       pop: 1
-    - include: null-or-default-value
+    - include: maybe-null-or-default-value
 
-  json-quotes-behavior-args:
+  maybe-json-quotes-keyword:
     # see <JSON query quotes behavior>: { KEEP | OMIT } QUOTES [ ON SCALAR STRING ]
     - match: \b(?i:quotes)\b
       scope: keyword.other.json.sql
-      set: json-quotes-behavior-on
+      set: maybe-json-quotes-behavior-on
     - include: else-pop
 
-  json-quotes-behavior-on:
+  maybe-json-quotes-behavior-on:
     - match: \b(?i:on)\b
       scope: keyword.other.json.sql
-      set: json-quotes-behavior-on-args
+      set: maybe-json-on-scalar-string-keyword
     - include: else-pop
 
-  json-quotes-behavior-on-args:
+  maybe-json-on-scalar-string-keyword:
     - match: \b(?i:scalar)\b
       scope: keyword.other.json.sql
     - match: \b(?i:string)\b
@@ -3993,13 +4015,13 @@ contexts:
       pop: 1
     - include: else-pop
 
-  json-table-columns:
+  maybe-json-table-columns-clause:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: inside-json-table-columns
+      set: inside-json-table-columns-clause
     - include: else-pop
 
-  inside-json-table-columns:
+  inside-json-table-columns-clause:
     # <JSON table column definition> ::= <JSON table ordinality column definition>
     #   | <JSON table regular column definition> | <JSON table formatted column definition>
     #   | <JSON table nested columns>
@@ -4025,28 +4047,6 @@ contexts:
     - match: (?=\b(?i:for)\b)
       pop: 1
     - include: expect-type
-
-  json-with-clause-args:
-    # see <JSON key uniqueness constraint>, <JSON query wrapper behavior>
-    - match: \b{{json_wrapper_modifiers}}\b
-      scope: storage.modifier.sql
-    - match: \b(?i:unique)\b
-      scope: storage.modifier.sql
-      set: json-unique-args
-    - match: \b(?i:wrapper)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  json-unique-args:
-    - match: \b(?i:keys)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  key-value-separators:
-    - match: ':'
-      scope: punctuation.separator.key-value.sql
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -4078,12 +4078,8 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
-        - after-column-declaration-list
+        - maybe-after-column-declaration-list
         - inside-column-declaration-list
-
-  after-column-declaration-list:
-    # hook for options following a column declaration list
-    - include: else-pop
 
   inside-column-declaration-list:
     - meta_scope: meta.group.table-columns.sql
@@ -4118,8 +4114,8 @@ contexts:
     - match: \b(?i:generated)\b
       scope: storage.modifier.sql
       push:
-        - generated-as
-        - generated-args
+        - maybe-generated-as
+        - maybe-generated-always-keyword
     # <check constraint definition> ::= CHECK ( <search condition> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#check-constraint-definition
     - match: \b(?i:check)\b
@@ -4134,18 +4130,18 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-triggered-action
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      push: referential-triggered-action
+      push: maybe-referential-triggered-action
     # <default clause> ::= DEFAULT <default option>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#default-clause
     - match: \b(?i:default)\b
       scope: keyword.other.ddl.sql
-      push: inside-default-value
+      push: maybe-inside-default-value
     # <referential constraint definition> ::= FOREIGN KEY ( <referencing column list>
     #   [ , <referencing period specification> ] ) <references specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-constraint-definition
     - match: \b(?i:foreign)\b
       scope: storage.modifier.sql
-      push: foreign-key-args
+      push: inside-foreign-key-clause
     # <unique constraint definition> ::= <unique specification> ( <unique column list>
     #   [ , <without overlap specification> ] ) | UNIQUE ( VALUE )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-constraint-definition
@@ -4167,7 +4163,7 @@ contexts:
     - match: \b(?i:references)\b
       scope: storage.modifier.sql
       push:
-        - maybe-match-type
+        - maybe-match-clause
         - maybe-column-name-list
         - expect-table-name
 
@@ -4182,15 +4178,15 @@ contexts:
       scope: punctuation.section.group.begin.sql
       set: inside-column-name-list
 
-  maybe-match-type:
+  maybe-match-clause:
     # <match type> ::= FULL | PARTIAL | SIMPLE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-type
     - match: \b(?i:match)\b
       scope: keyword.other.sql
-      set: match-type
+      set: maybe-match-type
     - include: else-pop
 
-  match-type:
+  maybe-match-type:
     - match: \b(?i:full|partial|simple)\b
       scope: storage.modifier.sql
       pop: 1
@@ -4208,110 +4204,88 @@ contexts:
       scope: storage.modifier.sql
     - match: \b(?i:initially)\b
       scope: storage.modifier.sql
-      push: constraint-check-time-args
+      push: maybe-constraint-check-time-keyword
 
-  constraint-check-time-args:
-    - include: constraint-check-times
+  maybe-constraint-check-time-keyword:
+    - include: constraint-check-time
     - include: else-pop
 
-  constraint-check-times:
+  constraint-check-time:
     # DEFERRED | IMMEDIATE
     - match: \b(?i:deferred|immediate)\b
       scope: storage.modifier.sql
       pop: 1
 
-  foreign-key-args:
+  inside-foreign-key-clause:
     - match: \b(?i:key)\b
       scope: storage.modifier.sql
       set: maybe-column-name-list
     - include: else-pop
 
-  generated-args:
+  maybe-generated-always-keyword:
     # see <identity column specification>: GENERATED { ALWAYS | BY DEFAULT }
     - match: \b(?i:always)\b
       scope: storage.modifier.sql
       pop: 1
     - match: \b(?i:by)\b
       scope: storage.modifier.sql
-      set: generated-by-args
+      set: maybe-generated-by-default-keyword
     - include: else-pop
 
-  generated-by-args:
+  maybe-generated-by-default-keyword:
     - match: \b(?i:default)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
-  generated-as:
+  maybe-generated-as:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: generated-always-as-expression
+      set: inside-generated-as-clause
     - include: else-pop
 
-  generated-always-as-expression:
+  inside-generated-as-clause:
     # <generation expression> ::= ( <value expression> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generation-expression
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-group
+    - include: group
     - match: \b(?i:identity)\b
       scope: storage.modifier.sql
-      set: maybe-identity-options
+      set: maybe-identity-option-list
     # <system time period start column specification> ::= <timestamp generation rule> AS ROW START
     # <system time period end column specification> ::= <timestamp generation rule> AS ROW END
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#system-time-period-start-column-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#system-time-period-end-column-specification
     - match: \b(?i:row)\b
       scope: storage.modifier.sql
-      set: row-start-end-args
+      set: maybe-row-start-end-keyword
     - include: else-pop
 
-  maybe-identity-options:
+  maybe-identity-option-list:
     # see <identity column specification>: [ ( <common sequence generator options> ) ]
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: inside-identity-options
+      set: inside-identity-option-list
     - include: else-pop
 
-  inside-identity-options:
+  inside-identity-option-list:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: sequence-options
     - include: expressions
 
-  row-start-end-args:
+  maybe-row-start-end-keyword:
     - match: \b(?i:start|end)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
-  maybe-unique-null-treatment:
-    - include: unique-null-treatment
-    - include: else-pop
-
-  unique-null-treatment:
-    # SQL:2023 (F292): <unique specification> ::= UNIQUE [ <unique null treatment> ] | PRIMARY KEY
-    # <unique null treatment> ::= NULLS [ NOT ] DISTINCT
-    # https://www.postgresql.org/docs/current/sql-createtable.html
-    - match: \b(?i:nulls)\b
-      scope: storage.modifier.sql
-      push: unique-null-treatment-args
-
-  unique-null-treatment-args:
-    - match: \b(?i:not)\b
-      scope: storage.modifier.sql
-    - match: \b(?i:distinct)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  referential-triggered-action:
+  maybe-referential-triggered-action:
     - match: \b(?i:delete|update)\b
       scope: keyword.other.sql
-      set: referential-action
+      set: maybe-referential-action
     - include: else-pop
 
-  referential-action:
+  maybe-referential-action:
     # <referential action> ::= CASCADE | SET NULL | SET DEFAULT | RESTRICT | NO ACTION
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-action
     - match: \b{{referential_action_modifiers}}\b
@@ -4319,13 +4293,19 @@ contexts:
       pop: 1
     - match: \b(?i:no)\b
       scope: storage.modifier.sql
-      set: referential-action-no-args
+      set: maybe-no-action-keyword
     - match: \b(?i:set)\b
       scope: keyword.other.sql
-      set: null-or-default-value
+      set: maybe-null-or-default-value
     - include: else-pop
 
-  null-or-default-value:
+  maybe-no-action-keyword:
+    - match: \b(?i:action)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-null-or-default-value:
     # SET NULL | SET DEFAULT, ON NULL, SET | DROP NOT NULL
     - include: null-value
     - match: \b(?i:default)\b
@@ -4338,8 +4318,22 @@ contexts:
       scope: constant.language.null.sql
       pop: 1
 
-  referential-action-no-args:
-    - match: \b(?i:action)\b
+  maybe-unique-null-treatment:
+    - include: unique-null-treatments
+    - include: else-pop
+
+  unique-null-treatments:
+    # SQL:2023 (F292): <unique specification> ::= UNIQUE [ <unique null treatment> ] | PRIMARY KEY
+    # <unique null treatment> ::= NULLS [ NOT ] DISTINCT
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    - match: \b(?i:nulls)\b
+      scope: storage.modifier.sql
+      push: maybe-nulls-distinct-keyword
+
+  maybe-nulls-distinct-keyword:
+    - match: \b(?i:not)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:distinct)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
@@ -4366,26 +4360,30 @@ contexts:
     - match: (?=\S)
       set:
         - maybe-column-name-list
-        - period-name-declaration
-        - table-period-keywords
+        - maybe-period-name-declaration
+        - maybe-table-period-keyword
 
-  period-name-declaration:
+  maybe-period-name-declaration:
     - match: '{{simple_identifier}}'
       scope: entity.name.period.sql
       pop: 1
     - include: else-pop
 
-  table-period-keywords:
+  maybe-table-period-keyword:
     # PERIOD FOR
     - match: \b(?i:period)\b
       scope: storage.modifier.sql
-      set: table-period-for
+      set: maybe-table-period-for
     - include: else-pop
 
-  table-period-for:
+  maybe-table-period-for:
     - match: \b(?i:for)\b
       scope: storage.modifier.sql
       pop: 1
+    - include: else-pop
+
+  maybe-after-column-declaration-list:
+    # hook for options following a column declaration list
     - include: else-pop
 
   maybe-column-declaration-list:
@@ -4398,7 +4396,7 @@ contexts:
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
-  expect-function-characteristics:
+  expect-function-characteristic-list:
     # <routine characteristics> ::= [ <routine characteristic> ... ]
     # <routine characteristic> ::= <language clause> | <parameter style clause>
     #   | SPECIFIC <specific name> | <deterministic characteristic>
@@ -4445,10 +4443,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-call-clause
     - match: \b{{routine_characteristic_keywords}}\b
       scope: storage.modifier.sql
-      push: routine-characteristic-args
+      push: maybe-routine-characteristic-keyword
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      push: null-call-clause-args
+      push: maybe-null-call-keyword
     # SPECIFIC <specific name>
     - match: \b(?i:specific)\b
       scope: keyword.other.ddl.sql
@@ -4457,7 +4455,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-behavior
     - include: drop-behaviors
     - include: column-modifiers
-    - include: create-common-args
+    - include: inside-create-common-statement
 
   expect-function-body:
     # separate step, so the scope clearing of the body does not apply to `AS`
@@ -4480,15 +4478,15 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#language-clause
     - match: \b(?i:language)\b
       scope: storage.modifier.sql
-      push: expect-function-language-name
+      push: maybe-function-language-name
 
-  expect-function-language-name:
+  maybe-function-language-name:
     - match: '{{simple_identifier}}'
       scope: constant.other.language.sql
       pop: 1
     - include: else-pop
 
-  null-call-clause-args:
+  maybe-null-call-keyword:
     # see <null-call clause>: ... NULL INPUT
     - include: null-constants
     - match: \b(?i:input)\b
@@ -4496,13 +4494,26 @@ contexts:
       pop: 1
     - include: else-pop
 
-  routine-characteristic-args:
+  maybe-routine-characteristic-keyword:
     # the further words of a <routine characteristic>
     - match: \b{{routine_characteristic_arguments}}\b
       scope: storage.modifier.sql
     - include: else-pop
 
-  expect-function-parameters:
+  function-identifier-meta:
+    - meta_include_prototype: false
+    - clear_scopes: 1
+    - meta_scope: meta.function.identifier.sql
+    - include: immediately-pop
+
+  function-meta:
+    # <SQL-invoked routine> from FUNCTION | PROCEDURE to the end of the body;
+    # name, parameters and body replace this scope by their own
+    - meta_include_prototype: false
+    - meta_scope: meta.function.sql
+    - include: immediately-pop
+
+  maybe-function-parameter-list:
     # <SQL parameter declaration list> ::=
     #   ( [ <SQL parameter declaration> [ { , <SQL parameter declaration> }... ] ] )
     # <SQL parameter declaration> ::= [ <parameter mode> ] [ <SQL parameter name> ]
@@ -4511,10 +4522,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: inside-function-parameters
+      set: inside-function-parameter-list
     - include: else-pop
 
-  inside-function-parameters:
+  inside-function-parameter-list:
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
@@ -4542,19 +4553,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  function-identifier-meta:
-    - meta_include_prototype: false
-    - clear_scopes: 1
-    - meta_scope: meta.function.identifier.sql
-    - include: immediately-pop
-
-  function-meta:
-    # <SQL-invoked routine> from FUNCTION | PROCEDURE to the end of the body;
-    # name, parameters and body replace this scope by their own
-    - meta_include_prototype: false
-    - meta_scope: meta.function.sql
-    - include: immediately-pop
-
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
   grant:
@@ -4569,13 +4567,13 @@ contexts:
       scope: keyword.other.sql
     - match: \b(?i:granted)\b
       scope: keyword.other.sql
-      push: granted-by-args
+      push: inside-granted-by-clause
     # see <grant privilege statement>, <grant role statement>
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - grant-with-clause-args
+        - inside-grant-with-clause
     - include: comma-separators
     - include: user-privileges
     - include: pop-before-reserved-word
@@ -4583,9 +4581,9 @@ contexts:
   grant-on-clauses:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      push: grant-on-clause-args
+      push: inside-grant-on-clause
 
-  grant-on-clause-args:
+  inside-grant-on-clause:
     - match: \b{{grant_object_type_prefixes}}\b
       scope: keyword.other.sql
     - match: \b{{grant_object_types}}\b
@@ -4596,23 +4594,23 @@ contexts:
       set: expect-table-name
     - include: expect-table-name
 
-  grant-with-clause-args:
+  inside-grant-with-clause:
     # WITH { GRANT | HIERARCHY | ADMIN } OPTION
     # <role definition> ::= CREATE ROLE <role name> [ WITH ADMIN <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
     - match: \b{{grant_option_kinds}}\b
       scope: storage.modifier.sql
-      set: grant-with-option-args
+      set: inside-grant-with-option-clause
     - include: else-pop
 
-  grant-with-option-args:
+  inside-grant-with-option-clause:
     # OPTION, or the <grantor> of WITH ADMIN <grantor>
     - match: \b(?i:option)\b
       scope: storage.modifier.sql
       pop: 1
     - include: expect-user-name
 
-  granted-by-args:
+  inside-granted-by-clause:
     - match: \b(?i:by)\b
       scope: keyword.other.sql
       set: expect-user-name
@@ -4622,7 +4620,7 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.context.sql
       push:
-        - grantee-list
+        - maybe-grantee-list
         - expect-grantee
 
   expect-grantee:
@@ -4633,7 +4631,7 @@ contexts:
       pop: 1
     - include: expect-user-name
 
-  grantee-list:
+  maybe-grantee-list:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-grantee
@@ -4651,21 +4649,21 @@ contexts:
     - include: column-name-lists
     - match: \b(?i:all)\b
       scope: constant.language.sql
-      push: all-privileges-args
+      push: maybe-all-privileges-keyword
     # (the lookahead leaves ALTER, CREATE, ... without object type to the dialects)
     - match: \b(?i:alter|create|drop|grant|revoke)\b(?=\s+{{ddl_target}}\b)
       scope: constant.language.sql
-      push: privilege-target-args
+      push: maybe-privilege-target-keyword
     - match: \b{{object_privilege_actions}}\b
       scope: constant.language.sql
 
-  all-privileges-args:
+  maybe-all-privileges-keyword:
     - match: \b(?i:privileges)\b
       scope: constant.language.sql
       pop: 1
     - include: else-pop
 
-  privilege-target-args:
+  maybe-privilege-target-keyword:
     # the object type of ALTER | CREATE | DROP | GRANT | REVOKE <object type> privileges
     - match: |-
         (?x)\b(?: {{ddl_target_table_modifier}} | {{ddl_target_index_modifier}}
@@ -4699,13 +4697,13 @@ contexts:
     - meta_include_prototype: false
     - match: ''
       set:
-        - after-table-name
+        - maybe-after-table-name
         - maybe-table-alias
-        - table-name-fail-if-function-call
+        - maybe-table-name-fail-if-function-call
         - table-name
         - single-identifier
 
-  after-table-name:
+  maybe-after-table-name:
     # hook for clauses following a table name and its alias (e.g. index hints)
     - include: else-pop
 
@@ -4716,9 +4714,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-or-recognition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-name
     - include: pop-before-reserved-word
-    - include: table-sample
-    - include: with-ordinality
-    - include: row-pattern-recognition
+    - include: sample-clauses
+    - include: with-ordinality-clauses
+    - include: row-pattern-recognition-clauses
     - match: (?=\b{{table_alias_stop}}\b)
       pop: 1
     - match: (?=\b(?i:for)\s+{{locking_clause_words}}\b)
@@ -4730,16 +4728,16 @@ contexts:
     - include: table-alias-clause
     - include: expect-table-alias-name
 
-  row-pattern-recognition:
+  row-pattern-recognition-clauses:
     # <row pattern recognition clause> ::= MATCH_RECOGNIZE ( [ PARTITION BY ... ] [ ORDER BY ... ]
     #   [ MEASURES ... ] [ ONE ROW PER MATCH | ALL ROWS PER MATCH ... ] [ AFTER MATCH SKIP ... ]
     #   PATTERN ( <row pattern> ) [ SUBSET ... ] DEFINE <row pattern definition list> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-recognition-clause
     - match: \b(?i:match_recognize)\b
       scope: keyword.other.dml.sql
-      push: match-recognize-group
+      push: maybe-match-recognize-group
 
-  match-recognize-group:
+  maybe-match-recognize-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-match-recognize
@@ -4750,20 +4748,20 @@ contexts:
     - include: group-end
     - match: \b(?i:partition|order)\b
       scope: keyword.other.dml.sql
-      push: dml-by-args
+      push: maybe-dml-by-keyword
     - match: \b{{match_recognize_keywords}}\b
       scope: keyword.other.dml.sql
     - match: \b{{match_recognize_option_keywords}}\b
       scope: keyword.other.dml.sql
-      push: match-recognize-args
+      push: maybe-match-recognize-option-keyword
     - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
       push:
         - with-clause-meta
-        - match-recognize-with-clause-args
+        - inside-match-recognize-with-clause
     - match: \b(?i:pattern)\b
       scope: keyword.other.dml.sql
-      push: row-pattern-group
+      push: maybe-row-pattern-group
     # <row pattern subset item> ::=
     #   <row pattern subset item variable name> = ( <row pattern subset rhs> )
     # <row pattern definition> ::=
@@ -4774,7 +4772,7 @@ contexts:
       captures:
         1: variable.other.pattern.sql
         2: keyword.operator.assignment.sql
-      push: row-pattern-variable-list
+      push: maybe-row-pattern-variable-list
     - match: \b({{simple_identifier}})\s+((?i:as))\b
       captures:
         1: variable.other.pattern.sql
@@ -4782,19 +4780,19 @@ contexts:
     - include: sort-order-keywords
     - include: expressions-or-column-names
 
-  match-recognize-args:
-    # see <row pattern rows per match>, <row pattern skip to>
-    - match: \b{{match_recognize_option_arguments}}\b
-      scope: keyword.other.dml.sql
-    - include: else-pop
-
-  match-recognize-with-clause-args:
+  inside-match-recognize-with-clause:
     # see <row pattern rows per match>: ALL ROWS PER MATCH WITH UNMATCHED ROWS
     - match: \b(?i:unmatched)\b
       scope: storage.modifier.sql
     - include: maybe-rows
 
-  row-pattern-group:
+  maybe-match-recognize-option-keyword:
+    # see <row pattern rows per match>, <row pattern skip to>
+    - match: \b{{match_recognize_option_arguments}}\b
+      scope: keyword.other.dml.sql
+    - include: else-pop
+
+  maybe-row-pattern-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-row-pattern
@@ -4829,7 +4827,7 @@ contexts:
     - match: '{{simple_identifier}}'
       scope: variable.other.pattern.sql
 
-  row-pattern-variable-list:
+  maybe-row-pattern-variable-list:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-row-pattern-variable-list
@@ -4842,12 +4840,7 @@ contexts:
     - include: comma-separators
     - include: row-pattern-variables
 
-  table-alias-clause:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: expect-table-alias-name
-
-  table-sample:
+  sample-clauses:
     # <sample clause> ::= TABLESAMPLE { BERNOULLI | SYSTEM } ( <sample percentage> )
     #   [ REPEATABLE ( <repeat argument> ) ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sample-clause
@@ -4855,17 +4848,22 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - maybe-group
-        - table-sample-args
+        - maybe-table-sample-method
     - match: \b(?i:repeatable)\b
       scope: keyword.other.dml.sql
       push: maybe-group
 
-  table-sample-args:
+  maybe-table-sample-method:
     # see <sample clause>: <sample method> ::= BERNOULLI | SYSTEM
     - match: \w+
       scope: support.constant.sql
       pop: 1
     - include: else-pop
+
+  table-alias-clause:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: expect-table-alias-name
 
   table-timespecs:
     # <query system time period specification> ::= FOR SYSTEM_TIME AS OF <point in time 1>
@@ -4877,51 +4875,51 @@ contexts:
     # (the lookahead leaves FOR UPDATE | SHARE to the locking clause)
     - match: \b(?i:for)\b(?=\s+(?i:system_time)\b)
       scope: keyword.other.dml.sql
-      push: table-timespec-for-args
+      push: inside-table-timespec-for-clause
 
-  table-timespec-for-args:
+  inside-table-timespec-for-clause:
     - match: \b(?i:system_time)\b
       scope: keyword.other.dml.sql
-      set: table-timespec-args
+      set: inside-table-timespec-clause
     - include: else-pop
 
-  table-timespec-args:
-    - include: assignment-as
+  inside-table-timespec-clause:
+    - include: assignment-as-operators
     - match: \b{{system_time_operators}}\b
       scope: keyword.operator.comparison.sql
       push:
         - table-timespec-expression
-        - table-timespec-type
+        - maybe-table-timespec-type
     - match: \b(?i:all)\b
       scope: constant.other.sql
       pop: 1
+    - include: else-pop
+
+  maybe-table-timespec-type:
+    - match: \b(?i:timestamp|transaction)\b
+      scope: storage.type.sql
+      set: else-pop
     - include: else-pop
 
   table-timespec-expression:
     - include: expressions
     - include: immediately-pop
 
-  table-timespec-type:
-    - match: \b(?i:timestamp|transaction)\b
-      scope: storage.type.sql
-      set: else-pop
-    - include: else-pop
-
-  with-ordinality:
+  with-ordinality-clauses:
     # see <collection derived table>
     - match: \b(?i:with)\b(?=\s+(?i:ordinality)\b)
       scope: keyword.other.dml.sql
       push:
         - with-clause-meta
-        - with-ordinality-clause-args
+        - inside-with-ordinality-clause
 
-  with-ordinality-clause-args:
+  inside-with-ordinality-clause:
     - match: \b(?i:ordinality)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
-  table-name-fail-if-function-call:
+  maybe-table-name-fail-if-function-call:
     - meta_include_prototype: false
     - match: (?=\()
       fail: table-name-or-function-call
@@ -4938,16 +4936,16 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#only-spec
     - match: (?=\b(?i:only)\b)
       set:
-        - after-table-name
+        - maybe-after-table-name
         - maybe-table-alias
         - target-table
-    - include: json-table-functions
-    - include: graph-table-functions
-    - include: table-functions
+    - include: json-table-function
+    - include: graph-table-function
+    - include: table-function
     - include: table-subquery
     - include: table-name-or-function-call
 
-  table-functions:
+  table-function:
     # built-in table-valued functions in FROM (dialects prepend their own)
     # <collection derived table> ::= UNNEST ( <collection value expression> [ , ... ] )
     #   [ WITH ORDINALITY ]
@@ -4958,7 +4956,7 @@ contexts:
       scope: support.function.sql
       set:
         - maybe-table-alias
-        - function-call-argument-list
+        - maybe-function-call-argument-list
 
   table-name-or-function-call:
     - match: (?=\S)
@@ -4982,7 +4980,7 @@ contexts:
     - match: ''
       set:
         - maybe-table-alias
-        - function-call-argument-list
+        - maybe-function-call-argument-list
         - table-valued-function-name
         - single-identifier
 
@@ -4993,7 +4991,7 @@ contexts:
 
 ###[ GRAPH PATTERN EXPRESSIONS ]###############################################
 
-  graph-table-functions:
+  graph-table-function:
     # SQL/PGQ: <graph table> ::= GRAPH_TABLE ( <property graph reference>
     #   MATCH <graph pattern> [ <graph table rows clause> ] <graph table columns clause> )
     # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/graph_table-operator.html
@@ -5001,18 +4999,18 @@ contexts:
       scope: support.function.sql
       set:
         - maybe-table-alias
-        - graph-table-arguments
+        - maybe-graph-table-argument-list
 
-  graph-table-arguments:
+  maybe-graph-table-argument-list:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
-        - inside-graph-table-arguments
+        - inside-graph-table-argument-list
         - expect-other-name
     - include: else-pop
 
-  inside-graph-table-arguments:
+  inside-graph-table-argument-list:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: pop-before-statement-end
@@ -5023,7 +5021,7 @@ contexts:
     #   | ONE ROW PER { VERTEX | STEP } ( <element variable> [ , ... ] ) [ IN <path variable> ]
     - match: \b(?i:one)\b
       scope: keyword.other.graph.sql
-      push: graph-table-rows-args
+      push: inside-graph-table-rows-clause
     # <graph table columns clause> ::= COLUMNS ( <derived column> [ , ... ] )
     - match: \b(?i:columns)\b
       scope: keyword.other.graph.sql
@@ -5074,16 +5072,16 @@ contexts:
     # <graph pattern quantifier> ::= * | + | ? | { [ <lower bound> ] , [ <upper bound> ] } | { n }
     - match: \{\s*\d*\s*(?:,\s*\d*\s*)?\}|[*+?]
       scope: keyword.operator.quantifier.sql
-    - include: graph-pattern-where-clause
+    - include: graph-pattern-where-clauses
 
-  graph-pattern-where-clause:
+  graph-pattern-where-clauses:
     # <graph pattern where clause>, <element pattern where clause>, <parenthesized path
     #   pattern where clause> ::= WHERE <search condition>
     - match: \b(?i:where)\b
       scope: keyword.other.dml.sql
-      push: graph-pattern-where-args
+      push: inside-graph-pattern-where-clause
 
-  graph-pattern-where-args:
+  inside-graph-pattern-where-clause:
     - match: (?=\]|\b{{graph_pattern_end}}\b)
       pop: 1
     - include: conditional-expression
@@ -5096,23 +5094,23 @@ contexts:
         2: keyword.operator.edge.sql
       pop: 1
     - include: pop-before-statement-end
-    - include: graph-element-pattern-filler
+    - include: graph-element-pattern-fillers
 
-  graph-element-pattern-filler:
+  graph-element-pattern-fillers:
     # <element pattern filler> ::= [ <element variable> ] [ <is label expression> ]
     #   [ <element pattern where clause> ]
     # <is label expression> ::= { IS | : } <label expression>
     - match: \b(?i:is)\b
       scope: keyword.operator.comparison.sql
-      push: graph-label-expression
+      push: maybe-graph-label-expression
     - match: ':'
       scope: punctuation.separator.label.sql
-      push: graph-label-expression
-    - include: graph-pattern-where-clause
+      push: maybe-graph-label-expression
+    - include: graph-pattern-where-clauses
     - match: '{{simple_identifier}}'
       scope: variable.other.graph.sql
 
-  graph-label-expression:
+  maybe-graph-label-expression:
     - match: (?=\b(?i:where)\b)
       pop: 1
     - include: graph-label-expression-items
@@ -5148,9 +5146,9 @@ contexts:
     - meta_scope: meta.graph.vertex.sql
     - include: group-end
     - include: pop-before-statement-end
-    - include: graph-element-pattern-filler
+    - include: graph-element-pattern-fillers
 
-  graph-table-rows-args:
+  inside-graph-table-rows-clause:
     - match: \b(?i:row|per)\b
       scope: keyword.other.graph.sql
     - match: \b(?i:match|vertex|step)\b
@@ -5167,7 +5165,7 @@ contexts:
   inside-graph-table-column-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: column-alias-expressions
+    - include: column-alias-clauses
     - include: expressions-or-column-names
 
 ###[ KEYWORDS ]################################################################
@@ -5216,11 +5214,11 @@ contexts:
     - match: \b(?i:interval)\b
       scope: storage.type.sql
       push:
-        - interval-literal-qualifier
-        - single-string
+        - maybe-interval-literal-qualifier
+        - maybe-single-string
         - maybe-sign
 
-  interval-literal-qualifier:
+  maybe-interval-literal-qualifier:
     - match: \b{{interval_qualifier}}
       scope: keyword.other.unit.sql
       pop: 1
@@ -5260,22 +5258,22 @@ contexts:
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - type-modifier-with-clause-args
+        - inside-type-modifier-with-clause
     - match: \b(?i:without)\b(?=\s+(?i:time)\b)
       scope: keyword.other.sql
       push:
         - without-clause-meta
-        - type-modifier-with-clause-args
+        - inside-type-modifier-with-clause
     - match: \b{{type_modifiers}}\b
       scope: storage.modifier.sql
 
-  type-modifier-with-clause-args:
+  inside-type-modifier-with-clause:
     - match: \b(?i:time)\b
       scope: storage.modifier.sql
-      set: type-modifier-time-zone-args
+      set: maybe-time-zone-keyword
     - include: else-pop
 
-  type-modifier-time-zone-args:
+  maybe-time-zone-keyword:
     - match: \b(?i:zone)\b
       scope: storage.modifier.sql
       pop: 1
@@ -5300,13 +5298,13 @@ contexts:
     - match: \b(?i:row)\b(?=\s*\()
       scope: storage.type.sql
       set:
-        - after-type
+        - maybe-after-type
         - maybe-column-declaration-list
     - match: \b(?i:interval)\b
       scope: storage.type.sql
       set:
-        - after-type
-        - interval-type-qualifier
+        - maybe-after-type
+        - maybe-interval-type-qualifier
     - match: |-
         (?x)
         \b(?: {{simple_types}} | {{types_with_optional_number}} )
@@ -5319,13 +5317,13 @@ contexts:
         4: punctuation.separator.sequence.sql
         5: meta.number.integer.decimal.sql constant.numeric.value.sql
         6: punctuation.definition.parens.end.sql
-      set: after-type
+      set: maybe-after-type
 
-  after-type:
+  maybe-after-type:
     # hook: dialects prepend type suffixes (PostgreSQL array bounds)
     - include: else-pop
 
-  interval-type-qualifier:
+  maybe-interval-type-qualifier:
     - match: \b{{interval_qualifier}}
       scope: storage.modifier.sql
       pop: 1
@@ -5333,7 +5331,7 @@ contexts:
 
   expect-user-type:
     - match: (?=\S)
-      set: [after-type, maybe-group, maybe-type-modifier, inside-user-type]
+      set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-type]
 
   inside-user-type:
     # note: may contain foreign variable interpolation
@@ -5355,7 +5353,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-type
     - match: \b(?i:array|multiset)\b
       scope: storage.type.sql
-      push: collection-constructor-brackets
+      push: maybe-collection-value-constructor
     - include: assignment-operators
     - include: else-pop
 
@@ -5363,10 +5361,10 @@ contexts:
     # see <default clause>
     - match: \b(?i:default)\b
       scope: keyword.other.ddl.sql
-      set: inside-default-value
+      set: maybe-inside-default-value
     - include: else-pop
 
-  inside-default-value:
+  maybe-inside-default-value:
     # a <column constraint definition> may follow
     - match: (?=\b{{column_constraint_begin}}\b)
       pop: 1
@@ -5522,18 +5520,6 @@ contexts:
     - match: (?=\S)
       push: [constraint-name, single-identifier]
 
-  expect-cte-table-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [cte-table-name, single-identifier]
-
-  cte-table-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.cte-table-name.sql
-    - include: immediately-pop
-
   expect-cursor-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -5599,9 +5585,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [function-identifier-meta, procedure-creation-name, single-identifier]
+      set: [function-identifier-meta, function-creation-name, single-identifier]
 
-  procedure-creation-name:
+  function-creation-name:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.function.sql
     - include: immediately-pop
@@ -5611,9 +5597,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [procedure-name, single-identifier]
+      set: [function-name, single-identifier]
 
-  procedure-name:
+  function-name:
     - meta_include_prototype: false
     - meta_content_scope: meta.procedure-name.sql
     - include: immediately-pop
@@ -5702,18 +5688,30 @@ contexts:
     - match: (?=\S)
       push: [partition-name, single-identifier]
 
+  expect-query-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [query-name, single-identifier]
+
+  query-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.cte-table-name.sql
+    - include: immediately-pop
+
   expect-table-alias-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [after-table-alias-name, table-alias-name, single-identifier]
+      set: [maybe-after-table-alias-name, table-alias-name, single-identifier]
 
-  after-table-alias-name:
+  maybe-after-table-alias-name:
     # <table factor> ::= <table primary> [ <sample clause> ]
     # (the <table primary> includes the correlation name)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-factor
-    - include: table-sample
+    - include: sample-clauses
     - include: else-pop
 
   table-alias-name:
@@ -5819,7 +5817,7 @@ contexts:
     - meta_content_scope: meta.window-name.sql
     - include: immediately-pop
 
-  other-name-sequence:
+  maybe-other-name-sequence:
     - include: other-name-separators
     - include: else-pop
 
@@ -5841,20 +5839,7 @@ contexts:
     - meta_scope: meta.other-name.sql
     - include: immediately-pop
 
-  single-quoted-identifier-part:
-    - match: \'
-      scope: punctuation.definition.identifier.begin.sql
-      set: inside-single-quoted-identifier-part
-
-  inside-single-quoted-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - match: \'
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
-
-  table-name-sequence:
+  maybe-table-name-sequence:
     - include: table-name-separators
     - include: else-pop
 
@@ -5870,6 +5855,19 @@ contexts:
     - include: comments
     - match: (?=\S)
       set: [table-name, single-identifier]
+
+  single-quoted-identifier-part:
+    - match: \'
+      scope: punctuation.definition.identifier.begin.sql
+      set: inside-single-quoted-identifier-part
+
+  inside-single-quoted-identifier-part:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - match: \'
+      scope: punctuation.definition.identifier.end.sql
+      pop: 1
+    - include: identifier-prototype
 
   variable-parameter:
     - meta_include_prototype: false
@@ -6041,6 +6039,10 @@ contexts:
 
   string-prototype: []
 
+  maybe-single-string:
+    - include: strings
+    - include: else-pop
+
   none-constant:
     - match: \b(?i:none)\b
       scope: constant.language.sql
@@ -6054,10 +6056,6 @@ contexts:
     # LIKE patterns, SQL/PGQ label expressions
     - match: '%'
       scope: constant.other.wildcard.percent.sql
-
-  single-string:
-    - include: strings
-    - include: else-pop
 
   unquoted-string:
     - match: \w+
@@ -6080,20 +6078,20 @@ contexts:
       scope: keyword.operator.comparison.sql
       branch_point: like-expressions
       branch:
-        - like-string-not-followed-by-escape
-        - like-string-followed-by-escape-slash
-        - like-string-followed-by-escape-caret
-        - like-string-followed-by-escape-hash
-        - like-string-followed-by-unknown-escape
+        - maybe-like-string-not-followed-by-escape
+        - maybe-like-string-followed-by-escape-slash
+        - maybe-like-string-followed-by-escape-caret
+        - maybe-like-string-followed-by-escape-hash
+        - maybe-like-string-followed-by-unknown-escape
 
-  like-string-followed-by-escape-caret:
+  maybe-like-string-followed-by-escape-caret:
     - meta_include_prototype: false
-    - include: similar-predicate-to
+    - include: similar-predicate-keywords
     - match: \'
       scope: punctuation.definition.string.begin.sql
       set:
         - like-escape-character-caret
-        - like-escape
+        - maybe-like-escape
         - inside-like-single-quoted-string-caret-escape
     - include: else-pop
 
@@ -6113,12 +6111,6 @@ contexts:
     - match: '_'
       scope: constant.other.wildcard.underscore.sql
 
-  like-escape:
-    - match: \b(?i:escape)\b
-      scope: keyword.operator.word.sql
-      pop: 1
-    - include: else-pop
-
   like-escape-character-caret:
     - meta_include_prototype: false
     - match: (\')(\^)(\')
@@ -6134,19 +6126,25 @@ contexts:
     - match: (?=\S)
       fail: like-expressions
 
-  similar-predicate-to:
+  maybe-like-escape:
+    - match: \b(?i:escape)\b
+      scope: keyword.operator.word.sql
+      pop: 1
+    - include: else-pop
+
+  similar-predicate-keywords:
     # see <similar predicate>: SIMILAR TO <pattern>
     - match: \b(?i:to)\b
       scope: keyword.operator.comparison.sql
 
-  like-string-followed-by-escape-hash:
+  maybe-like-string-followed-by-escape-hash:
     - meta_include_prototype: false
-    - include: similar-predicate-to
+    - include: similar-predicate-keywords
     - match: \'
       scope: punctuation.definition.string.begin.sql
       set:
         - like-escape-character-hash
-        - like-escape
+        - maybe-like-escape
         - inside-like-single-quoted-string-hash-escape
     - include: else-pop
 
@@ -6168,14 +6166,14 @@ contexts:
       pop: 1
     - include: like-else-fail
 
-  like-string-followed-by-escape-slash:
+  maybe-like-string-followed-by-escape-slash:
     - meta_include_prototype: false
-    - include: similar-predicate-to
+    - include: similar-predicate-keywords
     - match: \'
       scope: punctuation.definition.string.begin.sql
       set:
         - like-escape-character-slash
-        - like-escape
+        - maybe-like-escape
         - inside-like-single-quoted-string-slash-escape
     - include: else-pop
 
@@ -6197,18 +6195,18 @@ contexts:
       pop: 1
     - include: like-else-fail
 
-  like-string-followed-by-unknown-escape:
+  maybe-like-string-followed-by-unknown-escape:
     - meta_include_prototype: false
-    - include: similar-predicate-to
+    - include: similar-predicate-keywords
     - match: \'
       scope: punctuation.definition.string.begin.sql
       set:
-        - like-escape-character-any
-        - like-escape
+        - maybe-like-escape-character-any
+        - maybe-like-escape
         - inside-like-single-quoted-string
     - include: else-pop
 
-  like-escape-character-any:
+  maybe-like-escape-character-any:
     - meta_include_prototype: false
     - match: (\')([^'])(\')
       scope: meta.string.escape.sql string.quoted.single.sql
@@ -6219,13 +6217,13 @@ contexts:
       pop: 1
     - include: else-pop
 
-  like-string-not-followed-by-escape:
+  maybe-like-string-not-followed-by-escape:
     - meta_include_prototype: false
-    - include: similar-predicate-to
+    - include: similar-predicate-keywords
     - match: \'
       scope: punctuation.definition.string.begin.sql
       set:
-        - like-escape-fail
+        - maybe-like-escape-fail
         - inside-like-single-quoted-string-without-escape
     - include: else-pop
 
@@ -6235,14 +6233,14 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - include: inside-like-single-quoted-string
 
-  like-escape-fail:
+  maybe-like-escape-fail:
     - match: \b(?i:escape)\b
       fail: like-expressions
     - include: else-pop
 
 ###[ OPERATORS ]###############################################################
 
-  assignment-as:
+  assignment-as-operators:
     # AS introducing a definition, type, query or body
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -6255,27 +6253,18 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
 
-  json-input-clause-args:
-    # <JSON representation> ::= JSON [ ENCODING { UTF8 | UTF16 | UTF32 } ]
-    - match: \b(?i:json|encoding)\b
-      scope: keyword.other.json.sql
-    - match: \b(?i:utf8|utf16|utf32)\b
-      scope: keyword.other.json.sql
-      pop: 1
-    - include: else-pop
-
   maybe-assignment-as:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       pop: 1
     - include: else-pop
 
-  maybe-condition:
+  maybe-if-exists-clause:
     - meta_include_prototype: false
-    - include: conditions
+    - include: if-exists-clauses
     - include: else-pop
 
-  conditions:
+  if-exists-clauses:
     # <if exists clause> ::= IF [ NOT ] EXISTS
     # (vendor extension of CREATE, ALTER and DROP statements, not ISO)
     - include: if-keywords
@@ -6284,7 +6273,7 @@ contexts:
   logical-operators:
     - match: \b(?i:is)\b
       scope: keyword.operator.comparison.sql
-      push: is-predicate-args
+      push: inside-is-predicate
     # <in predicate> ::= <row value predicand> [ NOT ] IN <in predicate value>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
     - match: \b(?i:in)\b
@@ -6313,7 +6302,7 @@ contexts:
         (?x)\b(?i:match)\b
         (?= \s+ (?i: unique | simple | partial | full ) \b | \s* \( \s* {{subquery_start}} \b )
       scope: keyword.operator.logical.sql
-      push: match-predicate-args
+      push: maybe-match-predicate-keyword
     # <between predicate part 2> ::= [ NOT ] BETWEEN [ ASYMMETRIC | SYMMETRIC ]
     #   <row value predicand> AND <row value predicand>
     # <exists predicate> ::= EXISTS <table subquery>
@@ -6330,9 +6319,9 @@ contexts:
       scope: keyword.operator.logical.sql
     - match: \b(?i:between)\b
       scope: keyword.operator.comparison.sql
-      push: between-predicate-args
+      push: inside-between-predicate
 
-  between-predicate-args:
+  inside-between-predicate:
     # see <between predicate part 2>: the lower bound ends at its AND
     - match: \b(?i:asymmetric|symmetric)\b
       scope: keyword.operator.comparison.sql
@@ -6343,7 +6332,7 @@ contexts:
     - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
-  is-predicate-args:
+  inside-is-predicate:
     # <null predicate> ::= <row value predicand> IS [ NOT ] NULL
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-predicate
     # <boolean test> ::= <boolean primary> [ IS [ NOT ] <truth value> ]
@@ -6354,16 +6343,16 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#distinct-predicate
     - match: \b(?i:distinct)\b
       scope: keyword.operator.comparison.sql
-      set: distinct-predicate-args
+      set: maybe-distinct-from-keyword
     # SQL/PGQ: <source/destination predicate> ::= <node reference> IS [ NOT ]
     #   { SOURCE | DESTINATION } OF <edge reference>
     - match: \b(?i:source|destination)\b
       scope: keyword.operator.comparison.sql
-      set: source-destination-predicate-args
+      set: maybe-source-destination-of-keyword
     # SQL/PGQ: <labeled predicate> ::= <element reference> IS [ NOT ] LABELED <label expression>
     - match: \b(?i:labeled)\b
       scope: keyword.operator.comparison.sql
-      set: graph-label-expression
+      set: maybe-graph-label-expression
     # <JSON predicate> ::= <string value expression> [ <JSON input clause> ] IS [ NOT ] JSON
     #   [ <JSON predicate type constraint> ] [ <JSON key uniqueness constraint> ]
     # <JSON predicate type constraint> ::= VALUE | ARRAY | OBJECT | SCALAR
@@ -6372,8 +6361,8 @@ contexts:
     - match: \b(?i:json)\b
       scope: support.type.json.sql
       set:
-        - maybe-json-unique-keys
-        - json-predicate-type
+        - maybe-json-key-uniqueness-constraint
+        - maybe-json-predicate-type
     # <normalized predicate> ::= <row value predicand> IS [ NOT ] [ <normal form> ] NORMALIZED
     # <normal form> ::= NFC | NFD | NFKC | NFKD
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normalized-predicate
@@ -6385,40 +6374,49 @@ contexts:
       pop: 1
     - include: else-pop
 
-  distinct-predicate-args:
+  maybe-distinct-from-keyword:
     - match: \b(?i:from)\b
       scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
 
-  json-predicate-type:
+  maybe-json-key-uniqueness-constraint:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - inside-json-with-clause
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      set:
+        - without-clause-meta
+        - inside-json-with-clause
+    - include: else-pop
+
+  maybe-json-predicate-type:
     - match: \b{{json_predicate_types}}\b
       scope: support.type.json.sql
       pop: 1
     - include: else-pop
 
-  maybe-json-unique-keys:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - json-with-clause-args
-    - match: \b(?i:without)\b
-      scope: keyword.other.sql
-      set:
-        - without-clause-meta
-        - json-with-clause-args
-    - include: else-pop
-
-  source-destination-predicate-args:
+  maybe-source-destination-of-keyword:
     - match: \b(?i:of)\b
       scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
 
-  match-predicate-args:
+  maybe-match-predicate-keyword:
     - match: \b(?i:unique|simple|partial|full)\b
       scope: keyword.operator.logical.sql
+    - include: else-pop
+
+  maybe-json-input-format-keyword:
+    # <JSON representation> ::= JSON [ ENCODING { UTF8 | UTF16 | UTF32 } ]
+    - match: \b(?i:json|encoding)\b
+      scope: keyword.other.json.sql
+    - match: \b(?i:utf8|utf16|utf32)\b
+      scope: keyword.other.json.sql
+      pop: 1
     - include: else-pop
 
   maybe-operator:
@@ -6435,7 +6433,7 @@ contexts:
       pop: 1
     - match: \b(?i:is)\b
       scope: keyword.operator.comparison.sql
-      set: is-predicate-args
+      set: inside-is-predicate
     # <JSON input clause> of a <JSON predicate>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate
     - include: json-input-clauses
@@ -6452,7 +6450,7 @@ contexts:
       pop: 1
     - match: \b(?i:between)\b
       scope: keyword.operator.comparison.sql
-      set: between-predicate-args
+      set: inside-between-predicate
     - include: assignment-operators
     - include: else-pop
 

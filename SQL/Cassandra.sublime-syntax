@@ -14,7 +14,7 @@ contexts:
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
-  create-target:
+  maybe-create-target:
     # <create keyspace statement> ::= CREATE KEYSPACE [ IF NOT EXISTS ] <keyspace name>
     #   WITH <options>
     # <create table statement> ::= CREATE TABLE [ IF NOT EXISTS ] <table name>
@@ -49,14 +49,14 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - function-meta
-        - expect-function-characteristics
+        - expect-function-characteristic-list
         - maybe-function-signature
         - expect-function-creation-name
-        - create-function-condition
+        - maybe-create-function-if-exists-clause
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
-  create-index-args:
+  inside-create-index-statement:
     - meta_prepend: true
     # <index identifier> ::= <column name> | { KEYS | VALUES | ENTRIES | FULL } ( <column name> )
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
@@ -72,9 +72,9 @@ contexts:
       scope: keyword.other.cql
       push:
         - with-clause-meta
-        - cql-create-index-with-clause-args
+        - cql-inside-create-index-with-clause
 
-  cql-create-index-with-clause-args:
+  cql-inside-create-index-with-clause:
     - include: cql-with-option-list
     - include: else-pop
 
@@ -84,12 +84,12 @@ contexts:
     - include: pop-before-statement-end
     - match: \b{{index_identifier_functions}}\b
       scope: support.function.scalar.cql
-      push: function-call-argument-list
+      push: maybe-function-call-argument-list
     - include: expect-column-names
 
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
-  create-other-args:
+  inside-create-other-statement:
     # <create trigger statement> ::= CREATE TRIGGER [ IF NOT EXISTS ] <trigger name>
     #   ON <table name> USING <string>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/triggers.html#create-trigger-statement
@@ -101,31 +101,31 @@ contexts:
     # USING <string> (index type, trigger class)
     - match: \b(?i:using)\b
       scope: keyword.other.cql
-      push: single-string
+      push: maybe-single-string
 
-  create-query-options:
+  maybe-create-query-options:
     # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
     #   <view name> AS <select statement> PRIMARY KEY ( <primary key> ) WITH <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#create-materialized-view-statement
     - meta_prepend: true
     - match: \b(?i:primary)\b
       scope: storage.modifier.cql
-      push: cql-primary-key-args
+      push: cql-inside-primary-key-clause
 
-  cql-primary-key-args:
+  cql-inside-primary-key-clause:
     - match: \b(?i:key)\b
       scope: storage.modifier.cql
       set: cql-maybe-partition-key
     - include: else-pop
 
-  create-query-with-clause-args:
+  inside-create-query-with-clause:
     # see <create materialized view statement>: WITH <table options>
     - meta_prepend: true
     - include: cql-with-option-list
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
-  create-table-with-clause-args:
+  inside-create-table-with-clause:
     # <table options> ::= COMPACT STORAGE [ AND <table options> ]
     #   | CLUSTERING ORDER BY ( <clustering order> ) [ AND <table options> ]
     #   | <options>
@@ -144,18 +144,18 @@ contexts:
     - match: \b(?i:type)\b
       scope: keyword.other.ddl.cql
       set:
-        - cql-create-type-args
+        - cql-inside-create-type-statement
         - maybe-column-declaration-list
         - expect-type-creation-name
-        - cql-create-type-condition
+        - cql-maybe-create-type-if-exists-clause
 
-  cql-create-type-args:
+  cql-inside-create-type-statement:
     - meta_scope: meta.type.sql
-    - include: create-common-args
+    - include: inside-create-common-statement
 
-  cql-create-type-condition:
+  cql-maybe-create-type-if-exists-clause:
     - meta_include_prototype: false
-    - include: maybe-condition
+    - include: maybe-if-exists-clause
 
 ###[ DDL CREATE USER STATEMENTS ]##############################################
 
@@ -166,33 +166,33 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
       set:
-        - cql-user-options
+        - cql-maybe-user-options
         - expect-other-creation-name
-        - maybe-condition
+        - maybe-if-exists-clause
 
-  cql-user-options:
+  cql-maybe-user-options:
     # see <create user statement>, <alter user statement>
     # <user option> ::= SUPERUSER | NOSUPERUSER
     - match: \b(?i:with)\b
       scope: keyword.other.cql
       push:
         - with-clause-meta
-        - cql-user-options-with-clause-args
+        - cql-inside-user-options-with-clause
     - match: \b{{user_option_keywords}}\b
       scope: storage.modifier.cql
     - include: else-pop
 
-  cql-user-options-with-clause-args:
+  cql-inside-user-options-with-clause:
     # WITH [ HASHED ] PASSWORD <string>
     - include: cql-hashed-password-modifiers
     - match: \b(?i:password)\b
       scope: storage.modifier.cql
-      set: single-string
+      set: maybe-single-string
     - include: else-pop
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
-  alter-target:
+  maybe-alter-target:
     - meta_prepend: true
     - include: cql-alter-user
 
@@ -203,13 +203,13 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
       set:
-        - cql-user-options
+        - cql-maybe-user-options
         - expect-other-name
-        - alter-other-condition
+        - maybe-alter-other-if-exists-clause
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
-  alter-other-args:
+  inside-alter-other-statement:
     # <alter keyspace statement> ::= ALTER KEYSPACE [ IF EXISTS ] <keyspace name> WITH <options>
     # <alter materialized view statement> ::= ALTER MATERIALIZED VIEW [ IF EXISTS ] <view name>
     #   WITH <table options>
@@ -226,30 +226,30 @@ contexts:
       scope: keyword.other.cql
       push:
         - with-clause-meta
-        - cql-alter-other-with-clause-args
+        - cql-inside-alter-other-with-clause
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
       push:
         - expect-type
         - expect-column-name-declaration
-        - maybe-condition
+        - maybe-if-exists-clause
     - include: alter-rename-clauses
 
-  alter-rename-args:
+  inside-alter-rename-clause:
     - meta_prepend: true
     # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
     - include: pop-before-reserved-word
-    - include: conditions
+    - include: if-exists-clauses
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.sql
     - match: (?=[\w"])
       push: [maybe-operator, column-name, single-identifier]
 
-  cql-alter-other-with-clause-args:
+  cql-inside-alter-other-with-clause:
     - include: cql-with-option-list
     - include: else-pop
 
-  alter-table-args:
+  inside-alter-table-statement:
     # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] <table name> <alter table instruction>
     # <alter table instruction> ::= ADD [ IF NOT EXISTS ] <column definition> [ , ... ]
     #   | DROP [ IF EXISTS ] <column name> [ , ... ]
@@ -261,20 +261,20 @@ contexts:
       scope: keyword.other.cql
       push:
         - with-clause-meta
-        - cql-alter-table-with-clause-args
+        - cql-inside-alter-table-with-clause
     - include: alter-rename-clauses
 
-  alter-table-add-args:
+  inside-alter-table-add-action:
     # see <alter table instruction>: ADD [ IF NOT EXISTS ] <column definition>
     - meta_prepend: true
-    - include: conditions
+    - include: if-exists-clauses
 
-  alter-table-drop-args:
+  inside-alter-table-drop-action:
     # see <alter table instruction>: DROP [ IF EXISTS ] <column name>
     - meta_prepend: true
-    - include: conditions
+    - include: if-exists-clauses
 
-  cql-alter-table-with-clause-args:
+  cql-inside-alter-table-with-clause:
     - include: cql-with-option-list
     - include: else-pop
 
@@ -290,7 +290,7 @@ contexts:
       scope: keyword.other.dml.cql
       push:
         - cql-batch-statement
-        - cql-batch-type
+        - cql-maybe-batch-type
     # <delete statement> ::= DELETE [ <simple selection> [ , <simple selection> ... ] ]
     #   FROM <table name> [ USING <update parameter> [ AND <update parameter> ... ] ]
     #   WHERE <where clause> [ IF { EXISTS | <condition> [ AND <condition> ... ] } ]
@@ -310,7 +310,7 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - select-statement
-        - cql-select-json-modifier
+        - cql-maybe-select-json-modifier
     # <copy statement> ::= COPY <table name> [ ( <column name> [ , <column name> ... ] ) ]
     #   { FROM | TO } <file name> [ WITH <copy option> = <value> [ AND ... ] ]
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
@@ -319,7 +319,7 @@ contexts:
       scope: keyword.other.dml.cql
       push:
         - cql-copy-statement
-        - cql-copy-direction
+        - cql-maybe-copy-direction
         - maybe-group
         - expect-table-name
 
@@ -345,35 +345,19 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
     - match: \b(?i:using)\b
       scope: keyword.other.cql
-      push: cql-update-parameters
+      push: cql-maybe-update-parameters
     # IF NOT EXISTS | IF { EXISTS | <condition> [ AND <condition> ... ] }
     # <condition> ::= <simple selection> <operator> <term>
     # (the conditions are expressions of the statement)
-    - include: conditions
+    - include: if-exists-clauses
 
-  cql-update-parameters:
+  cql-maybe-update-parameters:
     # <update parameter> ::= { TIMESTAMP | TTL } { <integer> | <bind marker> }
     - match: \b(?i:timestamp|ttl)\b
       scope: storage.modifier.cql
     - include: logical-operators
     - include: numbers
     - include: cql-variables
-    - include: else-pop
-
-  cql-batch-type:
-    # see <batch statement>: [ UNLOGGED | COUNTER ] BATCH
-    - match: \b(?i:unlogged|counter)\b
-      scope: storage.modifier.cql
-    - match: \b(?i:batch)\b
-      scope: keyword.other.dml.cql
-      pop: 1
-    - include: else-pop
-
-  cql-copy-direction:
-    # see <copy statement>: { FROM | TO } <file name>
-    - match: \b(?i:from|to)\b
-      scope: keyword.other.cql
-      pop: 1
     - include: else-pop
 
   cql-delete-selection:
@@ -383,7 +367,23 @@ contexts:
       set: dml-delete
     - include: expressions-or-column-names
 
-  cql-select-json-modifier:
+  cql-maybe-batch-type:
+    # see <batch statement>: [ UNLOGGED | COUNTER ] BATCH
+    - match: \b(?i:unlogged|counter)\b
+      scope: storage.modifier.cql
+    - match: \b(?i:batch)\b
+      scope: keyword.other.dml.cql
+      pop: 1
+    - include: else-pop
+
+  cql-maybe-copy-direction:
+    # see <copy statement>: { FROM | TO } <file name>
+    - match: \b(?i:from|to)\b
+      scope: keyword.other.cql
+      pop: 1
+    - include: else-pop
+
+  cql-maybe-select-json-modifier:
     # see <select statement>: SELECT [ JSON | DISTINCT ]
     - match: \b(?i:json)\b
       scope: storage.modifier.cql
@@ -393,8 +393,6 @@ contexts:
   delete-statement:
     - meta_prepend: true
     - include: cql-update-parameter-clauses
-
-  join-expressions: []
 
   insert-statement:
     # <insert statement> ::= INSERT INTO <table name> { <names values> | <json clause> }
@@ -406,34 +404,36 @@ contexts:
     - match: \b(?i:json)\b
       scope: storage.modifier.cql
       push:
-        - cql-insert-json-default
-        - single-string
+        - cql-maybe-insert-json-default
+        - maybe-single-string
     - include: cql-update-parameter-clauses
 
-  cql-insert-json-default:
+  cql-maybe-insert-json-default:
     # see <json clause>: [ DEFAULT { NULL | UNSET } ]
     - match: \b(?i:default)\b
       scope: keyword.other.dml.cql
-      set: cql-insert-json-default-value
+      set: cql-maybe-insert-json-default-value
     - include: else-pop
 
-  cql-insert-json-default-value:
+  cql-maybe-insert-json-default-value:
     - match: \b(?i:unset)\b
       scope: constant.language.unset.cql
       pop: 1
     - include: null-value
     - include: else-pop
 
-  set-clause-operator:
+  inside-insert-columns-and-source:
+    - meta_prepend: true
+    - include: cql-update-parameter-clauses
+
+  maybe-set-clause-operator:
     # <assignment> ::= <simple selection> = <term> | ...
     # <simple selection> ::= <column name> | <column name> [ <term> ] | <column name> . <field name>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
     - meta_prepend: true
     - include: cql-arrays
 
-  inside-insert-statement-values:
-    - meta_prepend: true
-    - include: cql-update-parameter-clauses
+  join-clauses: []
 
   select-statement:
     - meta_prepend: true
@@ -441,20 +441,20 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#limit-clause
     - match: \b(?i:per)\b
       scope: keyword.other.dml.cql
-      push: cql-per-partition-args
+      push: cql-maybe-per-partition-keyword
     # see <select statement>: [ ALLOW FILTERING ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#allow-filtering
     - match: \b(?i:allow)\b
       scope: keyword.other.dml.cql
-      push: cql-allow-filtering-args
+      push: cql-maybe-allow-filtering-keyword
 
-  cql-allow-filtering-args:
+  cql-maybe-allow-filtering-keyword:
     - match: \b(?i:filtering)\b
       scope: keyword.other.dml.cql
       pop: 1
     - include: else-pop
 
-  cql-per-partition-args:
+  cql-maybe-per-partition-keyword:
     - match: \b(?i:partition)\b
       scope: keyword.other.dml.cql
       pop: 1
@@ -472,7 +472,7 @@ contexts:
 ###[ CTE WITH EXPRESSIONS ]####################################################
 
   # CQL has no WITH queries
-  cte-with: []
+  with-clauses: []
 
 ###[ OTHER STATEMENTS ]########################################################
 
@@ -482,11 +482,11 @@ contexts:
       scope: keyword.other.cql
       push:
         - with-clause-meta
-        - cql-copy-with-clause-args
+        - cql-inside-copy-with-clause
     - include: pop-before-statement-end
     - include: sql
 
-  cql-copy-with-clause-args:
+  cql-inside-copy-with-clause:
     # see <copy statement>: WITH <copy option> = <value> [ AND ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
     - include: cql-with-option-list
@@ -513,12 +513,12 @@ contexts:
     - include: cql-hashed-password-modifiers
     - match: \b(?i:access)\b
       scope: storage.modifier.cql
-      push: cql-role-access-args
+      push: cql-maybe-role-access-keyword
     # <table options> ::= COMPACT STORAGE [ AND <table options> ] | ...
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
     - match: \b(?i:compact)\b
       scope: storage.modifier.cql
-      push: cql-compact-storage-args
+      push: cql-maybe-compact-storage-keyword
     # (the assignment decides whether an identifier is an option name)
     - match: \b({{simple_identifier}})\s*(=)(?!=)
       captures:
@@ -531,15 +531,15 @@ contexts:
       scope: storage.modifier.cql
     - include: order-by-keywords
 
-  cql-compact-storage-args:
+  cql-hashed-password-modifiers:
+    - match: \b(?i:hashed)\b
+      scope: storage.modifier.cql
+
+  cql-maybe-compact-storage-keyword:
     - match: \b(?i:storage)\b
       scope: storage.modifier.cql
       pop: 1
     - include: else-pop
-
-  cql-hashed-password-modifiers:
-    - match: \b(?i:hashed)\b
-      scope: storage.modifier.cql
 
   cql-maybe-option-assignment:
     - match: =(?!=)
@@ -547,7 +547,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  cql-role-access-args:
+  cql-maybe-role-access-keyword:
     # ACCESS { TO | FROM } [ ALL ] { DATACENTERS | CIDRS }
     - match: \b(?i:to|from)\b
       scope: keyword.other.cql
@@ -579,9 +579,9 @@ contexts:
       scope: keyword.other.cql
       push:
         - cql-list-meta
-        - cql-list-args
+        - cql-inside-list-statement
 
-  cql-list-args:
+  cql-inside-list-statement:
     - match: \b{{list_statement_targets}}\b
       scope: keyword.other.cql
     - match: \b(?i:of)\b
@@ -651,7 +651,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
     - match: \b{{cql_scalar_functions}}(?=\s*\()
       scope: support.function.scalar.cql
-      push: function-call-argument-list
+      push: maybe-function-call-argument-list
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -703,7 +703,7 @@ contexts:
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
-  expect-function-characteristics:
+  expect-function-characteristic-list:
     # see <create aggregate statement>: SFUNC <function name> STYPE <cql type>
     #   [ FINALFUNC <function name> ] [ INITCOND <term> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-aggregate-statement
@@ -720,7 +720,7 @@ contexts:
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
-  grant-on-clause-args:
+  inside-grant-on-clause:
     # <grant permission statement> ::= GRANT <permissions> ON <resource> TO <role name>
     # <revoke permission statement> ::= REVOKE <permissions> ON <resource> FROM <role name>
     # <resource> ::= ALL KEYSPACES | KEYSPACE <keyspace name> | [ TABLE ] <table name>
@@ -733,8 +733,8 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:all)\b
       scope: storage.modifier.cql
-      set: cql-grant-on-all-args
-    - include: cql-keyspace-resources
+      set: cql-inside-grant-on-all-clause
+    - include: cql-keyspace-resource
     - match: \b(?i:role)\b
       scope: keyword.other.cql
       set: expect-user-name
@@ -745,30 +745,30 @@ contexts:
         - expect-function-name
     - match: \b(?i:mbeans?)\b
       scope: keyword.other.cql
-      set: single-string
+      set: maybe-single-string
 
-  cql-grant-on-all-args:
+  cql-inside-grant-on-all-clause:
     - match: \b(?i:keyspaces|roles|mbeans)\b
       scope: keyword.other.cql
       pop: 1
     - match: \b(?i:functions)\b
       scope: keyword.other.cql
-      set: cql-grant-on-all-functions-args
+      set: cql-inside-grant-on-all-functions-clause
     - include: else-pop
 
-  cql-grant-on-all-functions-args:
+  cql-inside-grant-on-all-functions-clause:
     # [ IN KEYSPACE <keyspace name> ]
     - match: \b(?i:in)\b
       scope: keyword.other.cql
-    - include: cql-keyspace-resources
+    - include: cql-keyspace-resource
     - include: else-pop
 
-  cql-keyspace-resources:
+  cql-keyspace-resource:
     - match: \b(?i:keyspace)\b
       scope: keyword.other.cql
       set: expect-other-name
 
-  grant-with-clause-args:
+  inside-grant-with-clause:
     # see <options> (CREATE KEYSPACE ... WITH <options>), <role options>
     # (CREATE KEYSPACE | ROLE reach WITH through the base `grant` rules)
     - meta_prepend: true
@@ -871,9 +871,9 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#where-clause
     - match: \b(?i:contains)\b
       scope: keyword.operator.comparison.cql
-      push: cql-contains-key-args
+      push: cql-maybe-contains-key-keyword
 
-  cql-contains-key-args:
+  cql-maybe-contains-key-keyword:
     - match: \b(?i:key)\b
       scope: keyword.operator.comparison.cql
       pop: 1
