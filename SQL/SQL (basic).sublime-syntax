@@ -3411,13 +3411,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collate-clause
     - match: \b(?i:collate)\b
       scope: keyword.other.sql
-      push: inside-collate-expression
-
-  inside-collate-expression:
-    - match: '{{simple_identifier}}'
-      scope: support.constant.sql
-      pop: 1
-    - include: else-pop
+      push: expect-collation-name
 
   collection-constructors:
     - match: \b(?i:array|multiset)\b
@@ -5249,16 +5243,17 @@ contexts:
 
   identifier-prototype: []
 
-  expect-column-alias-name:
-    # prevent prototypes from inheriting syntaxes
+  expect-collation-name:
+    # <collation name> ::= <schema qualified name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collation-name
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [column-alias-name, single-identifier]
+      set: [collation-name, single-identifier]
 
-  column-alias-name:
+  collation-name:
     - meta_include_prototype: false
-    - meta_content_scope: meta.alias.column.sql
+    - meta_scope: support.constant.sql
     - include: immediately-pop
 
   single-identifier:
@@ -5319,6 +5314,18 @@ contexts:
       captures:
         1: punctuation.accessor.dot.sql
       set: single-identifier
+    - include: immediately-pop
+
+  expect-column-alias-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [column-alias-name, single-identifier]
+
+  column-alias-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.alias.column.sql
     - include: immediately-pop
 
   expect-column-name:

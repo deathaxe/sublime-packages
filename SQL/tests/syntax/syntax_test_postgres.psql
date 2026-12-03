@@ -5238,11 +5238,9 @@ CREATE TABLE IF NOT EXISTS public.dropzone_details
 --  ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --       ^^^^ storage.type.sql
 --            ^^^^^^^ keyword.other.sql
---                    ^^^^^^^^^^ support.constant.sql
---                              ^^^^^^^^^^ - keyword
+--                    ^^^^^^^^^^^^^^^^^^^^ support.constant.sql
 --                              ^ punctuation.accessor.dot.sql
 --                               ^ punctuation.definition.identifier.begin.sql
---                                ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                       ^ punctuation.definition.identifier.end.sql
 --                                        ^ punctuation.separator.sequence.sql
     doc jsonb,

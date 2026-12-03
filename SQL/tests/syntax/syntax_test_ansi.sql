@@ -8574,6 +8574,27 @@ SELECT a FROM t ORDER BY a COLLATE c1;
 --                                 ^^ support.constant.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- SELECT <column name> FROM <table name> ORDER BY <column name> COLLATE <schema name> . <collation name>
+SELECT a FROM t ORDER BY a COLLATE s."c 1";
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                        ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^^ keyword.other.dml.sql
+--                       ^ meta.column-name.sql
+--                         ^^^^^^^ keyword.other.sql
+--                                 ^ support.constant.sql
+--                                  ^ support.constant.sql punctuation.accessor.dot.sql
+--                                   ^ support.constant.sql punctuation.definition.identifier.begin.sql
+--                                    ^ support.constant.sql
+--                                      ^ support.constant.sql
+--                                       ^ support.constant.sql punctuation.definition.identifier.end.sql
+--                                        ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM <table name> TABLESAMPLE SYSTEM ( <sample percentage> )
 SELECT * FROM t TABLESAMPLE SYSTEM (5);
 -- <- meta.statement.select.sql keyword.other.dml.sql
