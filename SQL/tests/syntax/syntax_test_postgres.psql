@@ -2648,7 +2648,7 @@ CREATE FUNCTION highlight_result_array(vals varchar[], something tsquery, someth
 --              ^^^^^^^^^^^^^^^^^^^^^^ entity.name.function.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^ variable.parameter.sql
---                                          ^^^^^^^^^ storage.type
+--                                          ^^^^^^^ storage.type
 --                                                 ^ punctuation.section.brackets.begin
 --                                                  ^ punctuation.section.brackets.end
 --                                                   ^ punctuation.separator.sequence.sql
@@ -2660,8 +2660,8 @@ CREATE FUNCTION highlight_result_array(vals varchar[], something tsquery, someth
 --                                                                                              ^ punctuation.section.group.end.sql
 --                                                                                                ^^^^^^^ keyword.other.ddl.sql
 --                                                                                                        ^^^^^^^ storage.type.sql
---                                                                                                               ^ storage.type.sql punctuation.section.brackets.begin.psql
---                                                                                                                ^ storage.type.sql punctuation.section.brackets.end.psql
+--                                                                                                               ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                                                                                                                ^ meta.brackets.psql punctuation.section.brackets.end.psql
 --                                                                                                                  ^^ keyword.operator.assignment.as.sql
 --                                                                                                                     ^^ meta.block.psql
 --                                                                                                                     ^^ punctuation.section.block.begin
@@ -5441,6 +5441,44 @@ CREATE TABLE sal_emp (
 );
 -- <- meta.statement.create.sql punctuation.section.group.end.sql
 
+-- CREATE TABLE <table name> ( <column name> <user type> [ ] , <column name> <data type> ( <length> ) [ <size> ] ,
+--   <column name> <data type> ARRAY [ <size> ] , <column name> <data type> ARRAY )
+CREATE TABLE t (a mytype[], b varchar(10)[3], c int ARRAY[4], d int ARRAY);
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                                                        ^ - meta.statement - meta.table
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.table.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^^^^ support.type.sql
+--                      ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                       ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^ meta.column-name.sql variable.other.member.declaration.sql
+--                            ^^^^^^^ storage.type.sql
+--                                   ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                                    ^^ storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                       ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                                        ^ meta.brackets.psql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                         ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                                          ^ punctuation.separator.sequence.sql
+--                                            ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                              ^^^ storage.type.sql
+--                                                  ^^^^^ storage.type.sql
+--                                                       ^ meta.brackets.sql punctuation.section.brackets.begin.sql
+--                                                        ^ meta.brackets.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                         ^ meta.brackets.sql punctuation.section.brackets.end.sql
+--                                                          ^ punctuation.separator.sequence.sql
+--                                                            ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                              ^^^ storage.type.sql
+--                                                                  ^^^^^ storage.type.sql
+--                                                                       ^ punctuation.section.group.end.sql
+--                                                                        ^ punctuation.terminator.statement.sql
+
 -- CREATE TABLE <table name> ( <column name> <data type> CONSTRAINT <constraint name>
 --   CHECK ( <posix regex match> ) )
 CREATE TABLE example_table (
@@ -5527,7 +5565,7 @@ CREATE TABLE test1 (
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
---                ^^^^^^^^^ storage.type.sql
+--                ^^^^^^^ storage.type.sql
 --                       ^ punctuation.section.brackets.begin.psql
 --                        ^ punctuation.section.brackets.end.psql
 --                         ^ punctuation.separator.sequence.sql
@@ -6510,7 +6548,7 @@ DECLARE var varchar[];
 --     ^ - keyword - variable
 --      ^^^ variable.other.sql
 --         ^ - storage - variable
---          ^^^^^^^^^ storage.type.sql
+--          ^^^^^^^ storage.type.sql
 --                 ^ punctuation.section.brackets.begin.psql
 --                  ^ punctuation.section.brackets.end.psql
 --                   ^ punctuation.terminator.statement.sql
@@ -7014,6 +7052,39 @@ DROP FUNCTION IF EXISTS f (IN a int, text) CASCADE;
 --                                       ^ punctuation.section.group.end.sql
 --                                         ^^^^^^^ keyword.other.ddl.sql
 --                                                ^ punctuation.terminator.statement.sql
+
+-- DROP FUNCTION <routine name> ( <argtype> [ ] , <argtype> [ <size> ] [ ] , <argtype> ( <precision> , <scale> ) [ ] )
+DROP FUNCTION f (int[], text[3][], numeric(10,2)[]);
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.parameters
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql
+--                                                 ^ - meta.statement - meta.function.parameters
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.procedure-name.sql
+--              ^ punctuation.section.group.begin.sql
+--               ^^^ storage.type.sql
+--                  ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                   ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                    ^ punctuation.separator.sequence.sql
+--                      ^^^^ storage.type.sql
+--                          ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                           ^ meta.brackets.psql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                            ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                             ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                              ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^^^^^^^ storage.type.sql
+--                                        ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                                         ^^ storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                           ^ storage.type.sql meta.parens.sql punctuation.separator.sequence.sql
+--                                            ^ storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                             ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                              ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                                               ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                                                ^ punctuation.section.group.end.sql
+--                                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements
@@ -9795,6 +9866,32 @@ SELECT a NOTNULL, b::int[] FROM t;
 --                         ^^^^ keyword.other.dml.sql
 --                              ^ meta.table-name.sql
 --                               ^ punctuation.terminator.statement.sql
+
+-- SELECT CAST ( <expression> AS <data type> [ ] ) , <expression> :: <data type> [ ] [ ] FROM <table name>
+SELECT CAST(a AS int[]), a::text[][] FROM t;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^^^^ support.function.sql
+--         ^ punctuation.section.arguments.begin.sql
+--          ^ meta.column-name.sql
+--            ^^ keyword.operator.assignment.as.sql
+--               ^^^ storage.type.sql
+--                  ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                   ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                    ^ punctuation.section.arguments.end.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^ meta.column-name.sql
+--                        ^^ keyword.operator.cast.psql
+--                          ^^^^ storage.type.sql
+--                              ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                               ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                                ^ meta.brackets.psql punctuation.section.brackets.begin.psql
+--                                 ^ meta.brackets.psql punctuation.section.brackets.end.psql
+--                                   ^^^^ keyword.other.dml.sql
+--                                        ^ meta.table-name.sql
+--                                         ^ punctuation.terminator.statement.sql
 
 -- <escape string constant> ::= E ' \x <hexit> <hexit> \ <octal digit> ... '
 SELECT E'\x41\101';

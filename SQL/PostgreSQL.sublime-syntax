@@ -2194,19 +2194,21 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
-  built-in-type:
-    # <array type> ::= <data type> [ ] [ ... ] | <data type> ARRAY [ [ <size> ] ]
+  after-type:
+    # <array type> ::= <data type> [ [ <size> ] ] [ ... ] | <data type> ARRAY [ [ <size> ] ]
     # https://www.postgresql.org/docs/current/arrays.html#ARRAYS-DECLARATION
     - meta_prepend: true
-    - match: |-
-        (?xi)
-        \b{{types_with_optional_number}}\b
-        (\[)(\])
-      scope: storage.type.sql
-      captures:
-        1: punctuation.section.brackets.begin.psql
-        2: punctuation.section.brackets.end.psql
-      set: maybe-group
+    - match: \[
+      scope: punctuation.section.brackets.begin.psql
+      push: inside-array-type-bounds
+
+  inside-array-type-bounds:
+    - meta_scope: meta.brackets.psql
+    - match: \]
+      scope: punctuation.section.brackets.end.psql
+      pop: 1
+    - include: numbers
+    - include: else-pop
 
   maybe-default-value:
     # see <variable declaration>: [ NOT NULL ] [ { DEFAULT | := | = } <expression> ]

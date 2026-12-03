@@ -5173,10 +5173,14 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-type-body
     - match: \b(?i:row)\b(?=\s*\()
       scope: storage.type.sql
-      set: maybe-column-declaration-list
+      set:
+        - after-type
+        - maybe-column-declaration-list
     - match: \b(?i:interval)\b
       scope: storage.type.sql
-      set: interval-type-qualifier
+      set:
+        - after-type
+        - interval-type-qualifier
     - match: |-
         (?x)
         \b(?: {{simple_types}} | {{types_with_optional_number}} )
@@ -5189,7 +5193,11 @@ contexts:
         4: punctuation.separator.sequence.sql
         5: meta.number.integer.decimal.sql constant.numeric.value.sql
         6: punctuation.definition.parens.end.sql
-      pop: 1
+      set: after-type
+
+  after-type:
+    # hook: dialects prepend type suffixes (PostgreSQL array bounds)
+    - include: else-pop
 
   interval-type-qualifier:
     - match: \b{{interval_qualifier}}
@@ -5199,7 +5207,7 @@ contexts:
 
   expect-user-type:
     - match: (?=\S)
-      set: [maybe-group, maybe-type-modifier, inside-user-type]
+      set: [after-type, maybe-group, maybe-type-modifier, inside-user-type]
 
   inside-user-type:
     # note: may contain foreign variable interpolation
