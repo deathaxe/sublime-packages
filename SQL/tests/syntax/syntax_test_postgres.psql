@@ -9392,7 +9392,7 @@ SELECT $tag$ it's $tag$, $$x$$, U&'d\0061t', B'102', 'a' SIMILAR TO 'b', a ISNUL
 --                                                                    ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                     ^ punctuation.separator.sequence.sql
 --                                                                       ^ meta.column-name.sql
---                                                                         ^^^^^^ keyword.operator.logical.psql
+--                                                                         ^^^^^^ keyword.operator.comparison.psql
 --                                                                               ^ punctuation.terminator.statement.sql
 
 -- SELECT <dollar-quoted string constant>
@@ -9856,7 +9856,7 @@ SELECT a NOTNULL, b::int[] FROM t;
 --                               ^ - meta.statement
 --^^^^ keyword.other.dml.sql
 --     ^ meta.column-name.sql
---       ^^^^^^^ keyword.operator.logical.psql
+--       ^^^^^^^ keyword.operator.comparison.psql
 --              ^ punctuation.separator.sequence.sql
 --                ^ meta.column-name.sql
 --                 ^^ keyword.operator.cast.psql

@@ -3236,7 +3236,7 @@ WHERE tags CONTAINS 'blues';
 --                         ^ - meta.statement
 --^^^ keyword.other.dml.sql
 --    ^^^^ meta.column-name.sql
---         ^^^^^^^^ keyword.operator.logical
+--         ^^^^^^^^ keyword.operator.comparison
 --                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^^^ meta.string.sql string.quoted.single.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -3259,8 +3259,8 @@ WHERE venue CONTAINS KEY '2014-09-22 22:00:00-0700';
 --                                                 ^ - meta.statement
 --^^^ keyword.other.dml.sql
 --    ^^^^^ meta.column-name.sql
---          ^^^^^^^^ keyword.operator.logical.cql
---                   ^^^ keyword.operator.logical.cql
+--          ^^^^^^^^ keyword.operator.comparison.cql
+--                   ^^^ keyword.operator.comparison.cql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                   ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -3596,12 +3596,12 @@ SELECT a FROM t WHERE m CONTAINS
 --            ^ meta.table-name.sql
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
---                      ^^^^^^^^ keyword.operator.logical.cql
+--                      ^^^^^^^^ keyword.operator.comparison.cql
   KEY 'k';
 -- <- meta.statement.select.sql
 --^^^^^^^ meta.statement.select.sql
 --       ^ - meta.statement
---^^^ keyword.operator.logical.cql
+--^^^ keyword.operator.comparison.cql
 --    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --     ^ meta.string.sql string.quoted.single.sql
 --      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql

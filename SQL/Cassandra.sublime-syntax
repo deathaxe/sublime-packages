@@ -894,12 +894,12 @@ contexts:
     # <operator> ::= = | < | > | <= | >= | != | IN | CONTAINS | CONTAINS KEY
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#where-clause
     - match: \b(?i:contains)\b
-      scope: keyword.operator.logical.cql
+      scope: keyword.operator.comparison.cql
       push: contains-key-args
 
   contains-key-args:
     - match: \b(?i:key)\b
-      scope: keyword.operator.logical.cql
+      scope: keyword.operator.comparison.cql
       pop: 1
     - include: else-pop
 

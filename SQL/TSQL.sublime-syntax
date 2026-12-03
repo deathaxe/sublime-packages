@@ -1593,12 +1593,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - meta_prepend: true
     - match: \b(?i:contained)\b
-      scope: keyword.operator.logical.tsql
+      scope: keyword.operator.comparison.tsql
       set: contained-in-args
 
   contained-in-args:
     - match: \b(?i:in)\b
-      scope: keyword.operator.logical.tsql
+      scope: keyword.operator.comparison.tsql
       set: maybe-group
     - include: else-pop
 

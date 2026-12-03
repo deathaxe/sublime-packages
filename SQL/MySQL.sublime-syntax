@@ -2789,10 +2789,10 @@ contexts:
     # partition parameters
     - include: values
     - match: \b(?i:in)\b
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
       push: maybe-group
     - match: \b(?i:less)\b
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
       push: partition-less-than-args
     - match: \b{{partition_parameters}}\b
       scope: variable.parameter.sql
@@ -2817,7 +2817,7 @@ contexts:
 
   partition-less-than-args:
     - match: \b(?i:than)\b
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
       set: maybe-group
     - include: else-pop
 

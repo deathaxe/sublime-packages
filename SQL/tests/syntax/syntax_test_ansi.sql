@@ -4733,12 +4733,12 @@ DELETE FROM t FOR PORTION OF p FROM DATE '2024-01-01' TO DATE '2025-01-01';
 --                ^^^^^^^ keyword.other.dml.sql
 --                        ^^ keyword.other.dml.sql
 --                           ^ meta.other-name.sql
---                             ^^^^ keyword.operator.logical.sql
+--                             ^^^^ keyword.operator.comparison.sql
 --                                  ^^^^ storage.type.sql
 --                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                        ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                    ^^ keyword.operator.logical.sql
+--                                                    ^^ keyword.operator.comparison.sql
 --                                                       ^^^^ storage.type.sql
 --                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                             ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -4762,12 +4762,12 @@ DELETE FROM t FOR
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
 --  ^^ keyword.other.dml.sql
 --     ^ meta.other-name.sql
---       ^^^^ keyword.operator.logical.sql
+--       ^^^^ keyword.operator.comparison.sql
 --            ^^^^ storage.type.sql
 --                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                  ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                              ^^ keyword.operator.logical.sql
+--                              ^^ keyword.operator.comparison.sql
 --                                 ^^^^ storage.type.sql
 --                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                       ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -6846,7 +6846,7 @@ SELECT * FROM t WHERE a > ALL (SELECT a FROM u) AND b = SOME (SELECT b FROM v);
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
---                        ^^^ keyword.operator.logical.sql
+--                        ^^^ keyword.operator.comparison.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^^^^^ keyword.other.dml.sql
 --                                    ^ meta.column-name.sql
@@ -6856,7 +6856,7 @@ SELECT * FROM t WHERE a > ALL (SELECT a FROM u) AND b = SOME (SELECT b FROM v);
 --                                              ^^^ keyword.operator.logical.sql
 --                                                  ^ meta.column-name.sql
 --                                                    ^ keyword.operator.comparison.sql
---                                                      ^^^^ keyword.operator.logical.sql
+--                                                      ^^^^ keyword.operator.comparison.sql
 --                                                           ^ punctuation.section.group.begin.sql
 --                                                            ^^^^^^ keyword.other.dml.sql
 --                                                                   ^ meta.column-name.sql
@@ -7203,10 +7203,10 @@ SELECT * FROM t WHERE a BETWEEN SYMMETRIC 1 AND 5 AND b IS NOT TRUE AND c IS UNK
 --            ^ meta.table-name.sql
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
---                      ^^^^^^^ keyword.operator.logical.sql
---                              ^^^^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^^^^^^^^ keyword.operator.comparison.sql
 --                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                          ^^^ keyword.operator.logical.sql
+--                                          ^^^ keyword.operator.comparison.sql
 --                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^^^ keyword.operator.logical.sql
 --                                                    ^ meta.column-name.sql
@@ -7223,7 +7223,7 @@ SELECT * FROM t WHERE a BETWEEN SYMMETRIC 1 AND 5 AND b IS NOT TRUE AND c IS UNK
 --                                                                                          ^ punctuation.separator.sequence.sql
 --                                                                                            ^^ meta.column-name.sql
 --                                                                                              ^ punctuation.section.group.end.sql
---                                                                                                ^^^^^^^^ keyword.operator.logical.sql
+--                                                                                                ^^^^^^^^ keyword.operator.comparison.sql
 --                                                                                                         ^ punctuation.section.group.begin.sql
 --                                                                                                          ^^ meta.column-name.sql
 --                                                                                                            ^ punctuation.separator.sequence.sql
@@ -7363,7 +7363,7 @@ SELECT * FROM h FOR SYSTEM_TIME AS OF TIMESTAMP '2024-01-01';
 --              ^^^ keyword.other.dml.sql
 --                  ^^^^^^^^^^^ keyword.other.dml.sql
 --                              ^^ keyword.operator.assignment.as.sql
---                                 ^^ keyword.operator.logical.sql
+--                                 ^^ keyword.operator.comparison.sql
 --                                    ^^^^^^^^^ storage.type.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -8412,10 +8412,10 @@ SELECT * FROM t WHERE a NOT BETWEEN ASYMMETRIC 1 AND 5 AND b NOT IN (1, 2);
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
 --                      ^^^ keyword.operator.logical.sql
---                          ^^^^^^^ keyword.operator.logical.sql
---                                  ^^^^^^^^^^ keyword.operator.logical.sql
+--                          ^^^^^^^ keyword.operator.comparison.sql
+--                                  ^^^^^^^^^^ keyword.operator.comparison.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                               ^^^ keyword.operator.logical.sql
+--                                               ^^^ keyword.operator.comparison.sql
 --                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                     ^^^ keyword.operator.logical.sql
 --                                                         ^ meta.column-name.sql
@@ -8501,7 +8501,7 @@ SELECT * FROM t WHERE a = ANY (SELECT a FROM u);
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
---                        ^^^ keyword.operator.logical.sql
+--                        ^^^ keyword.operator.comparison.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^^^^^ keyword.other.dml.sql
 --                                    ^ meta.column-name.sql
@@ -9222,12 +9222,12 @@ SELECT * FROM h FOR SYSTEM_TIME BETWEEN TIMESTAMP '2024-01-01' AND TIMESTAMP '20
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.dml.sql
 --                  ^^^^^^^^^^^ keyword.other.dml.sql
---                              ^^^^^^^ keyword.operator.logical.sql
+--                              ^^^^^^^ keyword.operator.comparison.sql
 --                                      ^^^^^^^^^ storage.type.sql
 --                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                 ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                             ^^^ keyword.operator.logical.sql
+--                                                             ^^^ keyword.operator.comparison.sql
 --                                                                 ^^^^^^^^^ storage.type.sql
 --                                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                            ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -9246,12 +9246,12 @@ SELECT * FROM h FOR SYSTEM_TIME FROM TIMESTAMP '2024-01-01' TO TIMESTAMP '2025-0
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.dml.sql
 --                  ^^^^^^^^^^^ keyword.other.dml.sql
---                              ^^^^ keyword.operator.logical.sql
+--                              ^^^^ keyword.operator.comparison.sql
 --                                   ^^^^^^^^^ storage.type.sql
 --                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                              ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                          ^^ keyword.operator.logical.sql
+--                                                          ^^ keyword.operator.comparison.sql
 --                                                             ^^^^^^^^^ storage.type.sql
 --                                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                        ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -9970,14 +9970,14 @@ SELECT * FROM t WHERE a BETWEEN
 --            ^ meta.table-name.sql
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
---                      ^^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^^^ keyword.operator.comparison.sql
 SYMMETRIC 1 AND 2 AND b SIMILAR TO 'x%';
--- <- meta.statement.select.sql keyword.operator.logical.sql
+-- <- meta.statement.select.sql keyword.operator.comparison.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                     ^ - meta.statement
---^^^^^^^ keyword.operator.logical.sql
+--^^^^^^^ keyword.operator.comparison.sql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---          ^^^ keyword.operator.logical.sql
+--          ^^^ keyword.operator.comparison.sql
 --              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^^^ keyword.operator.logical.sql
 --                    ^ meta.column-name.sql
@@ -9988,6 +9988,74 @@ SYMMETRIC 1 AND 2 AND b SIMILAR TO 'x%';
 --                                   ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                    ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                     ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM <table name> WHERE <column name> BETWEEN <column name> AND <column name> + <value>
+--   AND <column name>
+SELECT * FROM t WHERE a BETWEEN b AND c + 1 AND d;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                               ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^ meta.column-name.sql
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^ meta.column-name.sql
+--                                ^^^ keyword.operator.comparison.sql
+--                                    ^ meta.column-name.sql
+--                                      ^ keyword.operator.arithmetic.sql
+--                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                          ^^^ keyword.operator.logical.sql
+--                                              ^ meta.column-name.sql
+--                                               ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM <table name> WHERE <column name> BETWEEN LEFT ( <column name> , <value> ) + <value>
+--   AND <column name> (split over lines)
+SELECT * FROM t WHERE a BETWEEN LEFT(b, 1) + 1
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^ meta.column-name.sql
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^^^ support.function.sql
+--                                  ^ punctuation.section.arguments.begin.sql
+--                                   ^ meta.column-name.sql
+--                                    ^ punctuation.separator.arguments.sql
+--                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                       ^ punctuation.section.arguments.end.sql
+--                                         ^ keyword.operator.arithmetic.sql
+--                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+AND c;
+-- <- meta.statement.select.sql keyword.operator.comparison.sql
+--^^^ meta.statement.select.sql
+--   ^ - meta.statement
+--^ keyword.operator.comparison.sql
+--  ^ meta.column-name.sql
+--   ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM <table name> WHERE <column name> BETWEEN <value> ORDER BY <column name> (missing AND)
+SELECT * FROM t WHERE a BETWEEN 1 ORDER BY a;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                          ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^ meta.column-name.sql
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                ^^^^^ keyword.other.dml.sql
+--                                      ^^ keyword.other.dml.sql
+--                                         ^ meta.column-name.sql
+--                                          ^ punctuation.terminator.statement.sql
 
 -- SELECT SUM ( <column name> ) OVER ( ORDER BY <column name> ROWS BETWEEN UNBOUNDED PRECEDING
 --   AND CURRENT ROW EXCLUDE NO OTHERS ) FROM <table name> (split over lines)
@@ -10634,12 +10702,12 @@ UPDATE t FOR PORTION OF p FROM DATE '2024-01-01' TO DATE '2025-01-01' AS x SET a
 --           ^^^^^^^ keyword.other.dml.sql
 --                   ^^ keyword.other.dml.sql
 --                      ^ meta.other-name.sql
---                        ^^^^ keyword.operator.logical.sql
+--                        ^^^^ keyword.operator.comparison.sql
 --                             ^^^^ storage.type.sql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                   ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                               ^^ keyword.operator.logical.sql
+--                                               ^^ keyword.operator.comparison.sql
 --                                                  ^^^^ storage.type.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                        ^^^^^^^^^^ meta.string.sql string.quoted.single.sql

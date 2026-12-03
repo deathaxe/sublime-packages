@@ -2414,7 +2414,7 @@ contexts:
     # <null test> ::= <expression> ISNULL | <expression> NOTNULL
     # https://www.postgresql.org/docs/current/functions-comparison.html#FUNCTIONS-COMPARISON-PRED-TABLE
     - match: \b(?i:isnull|notnull)\b
-      scope: keyword.operator.logical.psql
+      scope: keyword.operator.comparison.psql
     # integer FOR loop range: <expression> .. <expression> (see <integer for loop>)
     - match: \.\.
       scope: keyword.operator.psql

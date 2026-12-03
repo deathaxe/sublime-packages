@@ -1907,7 +1907,7 @@ contexts:
 
   for-portion-of-args:
     - match: \b(?i:from|to)\b
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
     # <point in time> ::= <value expression> (the correlation name follows)
     - include: pop-before-reserved-word
     - include: groups
@@ -3401,9 +3401,8 @@ contexts:
       scope: keyword.control.conditional.end.sql
       pop: 1
     - include: case-clause-keywords
-    # (a CASE missing its END ends with its statement, but not at functions like LEFT ( ... ))
-    - match: (?=[;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b(?!\s*\())
-      pop: 1
+    # (a CASE missing its END ends with its statement)
+    - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
   case-clause-keywords:
@@ -4762,7 +4761,7 @@ contexts:
   table-timespec-args:
     - include: assignment-as
     - match: \b{{system_time_operators}}\b
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
       push:
         - table-timespec-expression
         - table-timespec-type
@@ -6117,11 +6116,11 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantified-comparison-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantifier
     - match: \b{{quantifiers}}\b(?=\s*\()
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
     # <overlaps predicate part 2> ::= OVERLAPS <row value predicand 2>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
     - match: \b(?i:overlaps)\b(?=\s*\()
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
     # <unique predicate> ::= UNIQUE <table subquery>
     # <match predicate part 2> ::= MATCH [ UNIQUE ] [ SIMPLE | PARTIAL | FULL ] <table subquery>
     # UNIQUE and MATCH predicates take a table subquery
@@ -6150,14 +6149,19 @@ contexts:
     - match: \b{{logical_operator_keywords}}\b
       scope: keyword.operator.logical.sql
     - match: \b(?i:between)\b
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
       push: between-predicate-args
 
   between-predicate-args:
+    # see <between predicate part 2>: the lower bound ends at its AND
     - match: \b(?i:asymmetric|symmetric)\b
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
+    - match: \b(?i:and)\b
+      scope: keyword.operator.comparison.sql
       pop: 1
-    - include: else-pop
+    # (a BETWEEN missing its AND ends with its statement)
+    - include: pop-before-reserved-word-except-call
+    - include: expressions-or-column-names
 
   is-predicate-args:
     # <null predicate> ::= <row value predicand> IS [ NOT ] NULL
@@ -6260,11 +6264,14 @@ contexts:
     - match: \b(?i:in)\b(?=\s*\()
       scope: keyword.operator.comparison.sql
       pop: 1
+    # (AND is left to the enclosing context, it may end the lower bound of a BETWEEN predicate)
+    - match: (?=\b(?i:and)\b)
+      pop: 1
     - match: \b{{logical_operator_keywords}}\b
       scope: keyword.operator.logical.sql
       pop: 1
     - match: \b(?i:between)\b
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
       set: between-predicate-args
     - include: assignment-operators
     - include: else-pop
@@ -6334,6 +6341,11 @@ contexts:
 
   pop-before-reserved-word:
     - match: (?=[;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b)
+      pop: 1
+
+  pop-before-reserved-word-except-call:
+    # (contexts with a meta scope or a closing word must not end at functions like LEFT ( ... ))
+    - match: (?=[;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b(?!\s*\())
       pop: 1
 
   pop-before-statement-end:

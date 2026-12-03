@@ -9738,7 +9738,7 @@ SELECT * FROM table FOR SYSTEM_TIME AS OF 131512 alias
 --                  ^^^ keyword.other.dml.sql
 --                      ^^^^^^^^^^^ keyword.other.dml.sql
 --                                  ^^ keyword.operator.assignment.as.sql
---                                     ^^ keyword.operator.logical.sql
+--                                     ^^ keyword.operator.comparison.sql
 --                                        ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                               ^^^^^ meta.alias.table.sql
 
@@ -9753,8 +9753,8 @@ SELECT * FROM table FOR SYSTEM_TIME CONTAINED IN (131512, 231) alias
 --            ^^^^^ meta.table-name.sql
 --                  ^^^ keyword.other.dml.sql
 --                      ^^^^^^^^^^^ keyword.other.dml.sql
---                                  ^^^^^^^^^ keyword.operator.logical.tsql
---                                            ^^ keyword.operator.logical.tsql
+--                                  ^^^^^^^^^ keyword.operator.comparison.tsql
+--                                            ^^ keyword.operator.comparison.tsql
 --                                               ^ punctuation.section.group.begin.sql
 --                                                ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                      ^ punctuation.separator.sequence.sql
@@ -10066,9 +10066,9 @@ SELECT TRIM(' x '), SUBSTRING(a, 1, 2), a AS [unknown], [array] FROM t WITH (NOL
 --                                                                                 ^ punctuation.section.group.end.sql
 --                                                                                   ^^^^^ keyword.other.dml.sql
 --                                                                                         ^ meta.column-name.sql
---                                                                                           ^^^^^^^ keyword.operator.logical.sql
+--                                                                                           ^^^^^^^ keyword.operator.comparison.sql
 --                                                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                     ^^^ keyword.operator.logical.sql
+--                                                                                                     ^^^ keyword.operator.comparison.sql
 --                                                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- SELECT * FROM <table name> TABLESAMPLE ( <sample number> PERCENT )
@@ -10194,11 +10194,11 @@ SELECT * FROM t FOR SYSTEM_TIME FROM '2020-01-01' TO '2021-01-01' AS h;
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.dml.sql
 --                  ^^^^^^^^^^^ keyword.other.dml.sql
---                              ^^^^ keyword.operator.logical.sql
+--                              ^^^^ keyword.operator.comparison.sql
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                    ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                ^^ keyword.operator.logical.sql
+--                                                ^^ keyword.operator.comparison.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                    ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -10218,11 +10218,11 @@ SELECT * FROM t FOR SYSTEM_TIME BETWEEN '2020-01-01' AND '2021-01-01' AS h;
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.dml.sql
 --                  ^^^^^^^^^^^ keyword.other.dml.sql
---                              ^^^^^^^ keyword.operator.logical.sql
+--                              ^^^^^^^ keyword.operator.comparison.sql
 --                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                       ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                   ^^^ keyword.operator.logical.sql
+--                                                   ^^^ keyword.operator.comparison.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                        ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -10979,12 +10979,12 @@ SELECT a FROM t FOR SYSTEM_TIME
     CONTAINED
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^ meta.statement.select.sql
---  ^^^^^^^^^ keyword.operator.logical.tsql
+--  ^^^^^^^^^ keyword.operator.comparison.tsql
     IN (1, 2);
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^ meta.statement.select.sql
 --           ^ - meta.statement
---  ^^ keyword.operator.logical.tsql
+--  ^^ keyword.operator.comparison.tsql
 --     ^ punctuation.section.group.begin.sql
 --      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --       ^ punctuation.separator.sequence.sql
@@ -12009,9 +12009,9 @@ WHERE i.LocationID BETWEEN 3 AND 4
 --    ^ meta.column-name.sql
 --     ^ meta.column-name.sql punctuation.accessor.dot.sql
 --      ^^^^^^^^^^ meta.column-name.sql
---                 ^^^^^^^ keyword.operator.logical
+--                 ^^^^^^^ keyword.operator.comparison
 --                         ^ meta.number.integer.decimal constant.numeric.value
---                           ^^^ keyword.operator.logical
+--                           ^^^ keyword.operator.comparison
 --                               ^ meta.number.integer.decimal constant.numeric.value
 ORDER BY i.LocationID;
 -- <- meta.statement.select.sql keyword.other.dml.sql

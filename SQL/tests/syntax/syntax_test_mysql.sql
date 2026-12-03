@@ -394,7 +394,7 @@ INNER JOIN tbl_name FOR SYSTEM_TIME AS OF 20341 alias
 --                  ^^^ keyword.other.dml.sql
 --                      ^^^^^^^^^^^ keyword.other.dml.sql
 --                                  ^^ keyword.operator.assignment.as.sql
---                                     ^^ keyword.operator.logical.sql
+--                                     ^^ keyword.operator.comparison.sql
 --                                        ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^^^^^ meta.alias.table.sql
 
@@ -407,9 +407,9 @@ INNER JOIN tbl_name FOR SYSTEM_TIME FROM 20341 TO 423204 alias
 --         ^^^^^^^^ meta.table-name.sql
 --                  ^^^ keyword.other.dml.sql
 --                      ^^^^^^^^^^^ keyword.other.dml.sql
---                                  ^^^^ keyword.operator.logical.sql
+--                                  ^^^^ keyword.operator.comparison.sql
 --                                       ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                             ^^ keyword.operator.logical.sql
+--                                             ^^ keyword.operator.comparison.sql
 --                                                ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                       ^^^^^ meta.alias.table.sql
 
@@ -1986,8 +1986,8 @@ ALTER TABLE tbl_name
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --          ^^^^^^ keyword.other.ddl.sql
---                 ^^^^ keyword.operator.logical.sql
---                      ^^^^ keyword.operator.logical.sql
+--                 ^^^^ keyword.operator.comparison.sql
+--                      ^^^^ keyword.operator.comparison.sql
 --                           ^^^^^^^^ constant.language.sql
     ),
 -- <- meta.statement.alter.sql
@@ -6650,16 +6650,16 @@ CREATE
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 --          ^^^^^^ keyword.other.ddl.sql
---                 ^^^^ keyword.operator.logical.sql
---                      ^^^^ keyword.operator.logical.sql
+--                 ^^^^ keyword.operator.comparison.sql
+--                      ^^^^ keyword.operator.comparison.sql
 --                           ^^^^^^^^ constant.language.sql
             VALUES LESS THAN (20)
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 --          ^^^^^^ keyword.other.ddl.sql
---                 ^^^^ keyword.operator.logical.sql
---                      ^^^^ keyword.operator.logical.sql
+--                 ^^^^ keyword.operator.comparison.sql
+--                      ^^^^ keyword.operator.comparison.sql
 --                           ^^^^ meta.group.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -6772,7 +6772,7 @@ CREATE
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 --          ^^^^^^ keyword.other.ddl.sql
---                 ^^ keyword.operator.logical.sql
+--                 ^^ keyword.operator.comparison.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                    ^ punctuation.section.group.begin.sql
 --                     ^^^^^^^^ meta.string.sql string.quoted.double.sql
@@ -7458,8 +7458,8 @@ CREATE TABLE t (a INT) PARTITION BY RANGE COLUMNS (a) (PARTITION p0 VALUES LESS 
 --                                                     ^^^^^^^^^ keyword.other.ddl.sql
 --                                                               ^^ entity.name.struct.partition.sql
 --                                                                  ^^^^^^ keyword.other.ddl.sql
---                                                                         ^^^^ keyword.operator.logical.sql
---                                                                              ^^^^ keyword.operator.logical.sql
+--                                                                         ^^^^ keyword.operator.comparison.sql
+--                                                                              ^^^^ keyword.operator.comparison.sql
 --                                                                                   ^ punctuation.section.group.begin.sql
 --                                                                                    ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                      ^ punctuation.section.group.end.sql
@@ -7568,12 +7568,12 @@ CREATE TABLE t (a INT)
    LESS
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^ meta.statement.create.sql meta.table.sql
--- ^^^^ keyword.operator.logical.sql
+-- ^^^^ keyword.operator.comparison.sql
    THAN (10));
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --           ^ - meta.statement - meta.table
--- ^^^^ keyword.operator.logical.sql
+-- ^^^^ keyword.operator.comparison.sql
 --      ^ punctuation.section.group.begin.sql
 --       ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --         ^ punctuation.section.group.end.sql
@@ -12842,7 +12842,7 @@ SELECT * FROM t WHERE a = ANY (SELECT a FROM u LIMIT 1) LIMIT 1;
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
---                        ^^^ keyword.operator.logical.sql
+--                        ^^^ keyword.operator.comparison.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^^^^^ keyword.other.dml.sql
 --                                    ^ meta.column-name.sql
@@ -13369,9 +13369,9 @@ SELECT * FROM t WHERE a BETWEEN 1 AND 2 OR b IS NOT NULL;
 --            ^ meta.table-name.sql
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
---                      ^^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^^^ keyword.operator.comparison.sql
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                ^^^ keyword.operator.logical.sql
+--                                ^^^ keyword.operator.comparison.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                      ^^ keyword.operator.logical.sql
 --                                         ^ meta.column-name.sql
