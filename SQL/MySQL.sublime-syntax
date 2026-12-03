@@ -2224,10 +2224,8 @@ contexts:
         - maybe-transaction-work
     # <compound statement> ::= [ <begin label> : ] BEGIN [ <statement list> ] END [ <end label> ]
     # https://dev.mysql.com/doc/refman/26.10/en/begin-end.html
-    - match: \b(?i:continue)\b
-      scope: keyword.control.flow.continue.sql
-    - match: \b(?i:exit)\b
-      scope: keyword.control.flow.exit.sql
+    - include: continue-keywords
+    - include: exit-keywords
     - include: return-keywords
     # <flush statement> ::= FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ]
     #   { <flush option> [ , ... ] | <tables option> }
@@ -3611,7 +3609,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - match: \b(?i:for)\b
       scope: keyword.other.mysql
-      set: json-table-for-clause-args
+      set: with-ordinality-clause-args
     - match: \b(?i:enum)\b
       scope: storage.type.sql
       set: maybe-group
@@ -3622,12 +3620,6 @@ contexts:
     - match: \b(?i:set)\b
       scope: storage.type.sql
       set: maybe-group
-
-  json-table-for-clause-args:
-    - match: \b(?i:ordinality)\b
-      scope: storage.modifier.mysql
-      pop: 1
-    - include: else-pop
 
   maybe-type-modifier:
     # <character set clause> ::= { CHARACTER SET | CHARSET } <character set name>

@@ -557,13 +557,8 @@ contexts:
 
   other-statements:
     - meta_prepend: true
-    # <use statement> ::= USE <keyspace name>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#use-statement
-    - match: \b(?i:use)\b
-      scope: keyword.context.sql
-      push:
-        - use-meta
-        - expect-database-name
+    # see <use statement>
+    - include: use-statements
     # <source command> ::= SOURCE <string>
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#source
     - match: \b(?i:source)\b

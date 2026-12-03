@@ -874,13 +874,7 @@ contexts:
       scope: keyword.other.dml.tsql
       set:
         - with-clause-meta
-        - top-with-clause-args
-    - include: else-pop
-
-  top-with-clause-args:
-    - match: \b(?i:ties)\b
-      scope: storage.modifier.tsql
-      pop: 1
+        - row-limiting-with-clause-args
     - include: else-pop
 
   dml-update:
@@ -1164,21 +1158,8 @@ contexts:
     - meta_prepend: true
     # context keywords
     - include: cte-with
-    # <use statement> ::= USE <database name>
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/use-transact-sql
-    - match: \b(?i:use)\b
-      scope: keyword.context.tsql
-      push:
-        - use-meta
-        - expect-database-name
+    - include: use-statements
     # control flow keywords
-    # <if statement> ::= IF <boolean expression> { <sql statement> | <statement block> }
-    #   [ ELSE { <sql statement> | <statement block> } ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.tsql
-    - match: \b(?i:else)\b
-      scope: keyword.control.conditional.else.tsql
     # <try catch statement> ::= BEGIN TRY { <sql statement> | <statement block> } END TRY
     #   BEGIN CATCH [ { <sql statement> | <statement block> } ] END CATCH
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
@@ -1189,11 +1170,6 @@ contexts:
         - inside-try-catch-block
         - try-catch-keyword
     - include: try-catch-block-end
-    # <while statement> ::= WHILE <boolean expression>
-    #   { <sql statement> | <statement block> | BREAK | CONTINUE }
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
-    - match: \b(?i:while)\b
-      scope: keyword.control.loop.tsql
     # <begin end block> ::= BEGIN { <sql statement> | <statement block> } END
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-end-transact-sql
     - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
@@ -1205,10 +1181,15 @@ contexts:
       scope: keyword.control.flow.break.tsql
     # <continue statement> ::= CONTINUE
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/continue-transact-sql
-    - match: \b(?i:continue)\b
-      scope: keyword.control.flow.continue.tsql
-    - match: \b(?i:end)\b
-      scope: keyword.control.flow.end.tsql
+    - include: continue-keywords
+    # <if statement> ::= IF <boolean expression> { <sql statement> | <statement block> }
+    #   [ ELSE { <sql statement> | <statement block> } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
+    # <while statement> ::= WHILE <boolean expression>
+    #   { <sql statement> | <statement block> | BREAK | CONTINUE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
+    # (IF, ELSE, WHILE and END: after try-catch-block-end, which takes END TRY | CATCH)
+    - include: control-flow-keywords
     - include: execute-statements
     # <go command> ::= GO [ <count> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go
@@ -1221,8 +1202,7 @@ contexts:
       push: expect-label-name
     # <return statement> ::= RETURN [ <integer expression> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/return-transact-sql
-    - match: \b(?i:return)\b
-      scope: keyword.control.flow.return.tsql
+    - include: return-keywords
     # <throw statement> ::= THROW [ { <error number> | <local variable> }
     #   , { <message> | <local variable> } , { <state> | <local variable> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/throw-transact-sql
@@ -1739,9 +1719,6 @@ contexts:
       scope: keyword.other.sql
     # <within group clause> ::= WITHIN GROUP ( ORDER BY <order by expression list> [ ASC | DESC ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/string-agg-transact-sql
-    - match: \b(?i:within)\b
-      scope: keyword.other.tsql
-      push: within-group-args
     # <at time zone expression> ::= <input date> AT TIME ZONE <time zone value>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/at-time-zone-transact-sql
     # (the lookahead tells the operator from columns named at)
@@ -1752,12 +1729,6 @@ contexts:
   at-time-zone-args:
     - match: \b(?i:time|zone)\b
       scope: storage.modifier.tsql
-    - include: else-pop
-
-  within-group-args:
-    - match: \b(?i:group)\b
-      scope: keyword.other.tsql
-      pop: 1
     - include: else-pop
 
   function-name:
@@ -2658,10 +2629,6 @@ contexts:
       scope: punctuation.accessor.dot.tsql
     - include: immediately-pop
 
-  onoff-constants:
-    - match: \b(?i:on|off)\b
-      scope: constant.language.boolean.tsql
-
 ###[ LIKE EXPRESSIONS ]########################################################
 
   inside-like-single-quoted-string:
@@ -2812,6 +2779,8 @@ variables:
     (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | GLOBAL | KEYSET | LOCAL | OPTIMISTIC
     | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
   # <updatability clause> words of cursor declarations
+  conditional_keywords: (?i:if|else)
+  loop_keywords: (?i:while)
   locking_clause_words: (?i:update|read_only|browse|xml|json)
   for_xml_json_directives: |-
     (?xi: absent | auto | base64 | binary | elements | explicit | include_null_values | path

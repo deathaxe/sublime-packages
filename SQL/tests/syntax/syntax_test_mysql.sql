@@ -13820,7 +13820,7 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (rn FOR ORDINALITY, NESTED PATH '$.b[
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                             ^^^ keyword.other.mysql
---                                                 ^^^^^^^^^^ storage.modifier.mysql
+--                                                 ^^^^^^^^^^ storage.modifier.sql
 --                                                           ^ punctuation.separator.sequence.sql
 --                                                             ^^^^^^ keyword.context.resource.mysql
 --                                                                    ^^^^ keyword.context.resource.mysql

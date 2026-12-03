@@ -17,10 +17,10 @@ JOIN table AS WHERE
 
 -- USE <database name> ;
 USE AdventureWorks2012;
--- <- meta.statement.use.sql keyword.context.tsql
+-- <- meta.statement.use.sql keyword.context.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.use.sql
 --                    ^ - meta.statement
---^ keyword.context.tsql
+--^ keyword.context.sql
 --  ^^^^^^^^^^^^^^^^^^ meta.database-name.sql
 --                    ^ punctuation.terminator.statement.sql
 GO
@@ -354,7 +354,7 @@ ALTER INDEX ALL ON dbo.t REBUILD WITH (ONLINE = ON);
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^^^ constant.language.with.tsql
 --                                            ^ keyword.operator.assignment.tsql
---                                              ^^ constant.language.boolean.tsql
+--                                              ^^ constant.language.boolean.sql
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
@@ -404,7 +404,7 @@ ALTER INDEX ix ON t SET (ALLOW_PAGE_LOCKS = OFF);
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                        ^ keyword.operator.assignment.tsql
---                                          ^^^ constant.language.boolean.tsql
+--                                          ^^^ constant.language.boolean.sql
 --                                             ^ punctuation.section.group.end.sql
 --                                              ^ punctuation.terminator.statement.sql
 
@@ -1434,7 +1434,7 @@ COMMIT TRANSACTION t WITH (DELAYED_DURABILITY = ON);
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                            ^ keyword.operator.assignment.tsql
---                                              ^^ constant.language.boolean.tsql
+--                                              ^^ constant.language.boolean.sql
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 -- COMMIT WITH ( DELAYED_DURABILITY = OFF ) ;
@@ -1448,7 +1448,7 @@ COMMIT WITH (DELAYED_DURABILITY = OFF);
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                              ^ keyword.operator.assignment.tsql
---                                ^^^ constant.language.boolean.tsql
+--                                ^^^ constant.language.boolean.sql
 --                                   ^ punctuation.section.group.end.sql
 --                                    ^ punctuation.terminator.statement.sql
 -- COMMIT TRANSACTION <transaction name>
@@ -2134,7 +2134,7 @@ CREATE UNIQUE CLUSTERED INDEX i ON t (a DESC) WITH (FILLFACTOR = 80, ONLINE = ON
 --                                                                 ^ meta.index.sql punctuation.separator.sequence.sql
 --                                                                   ^^^^^^ meta.index.sql constant.language.with.tsql
 --                                                                          ^ meta.index.sql keyword.operator.assignment.tsql
---                                                                            ^^ meta.index.sql constant.language.boolean.tsql
+--                                                                            ^^ meta.index.sql constant.language.boolean.sql
 --                                                                              ^ meta.index.sql punctuation.section.group.end.sql
 --                                                                                ^^ meta.index.sql keyword.other.tsql
 --                                                                                   ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
@@ -2166,7 +2166,7 @@ CREATE INDEX i ON t (a) INCLUDE (b) WITH (ONLINE = ON) ON ps (a);
 --                                       ^ meta.index.sql punctuation.section.group.begin.sql
 --                                        ^^^^^^ meta.index.sql constant.language.with.tsql
 --                                               ^ meta.index.sql keyword.operator.assignment.tsql
---                                                 ^^ meta.index.sql constant.language.boolean.tsql
+--                                                 ^^ meta.index.sql constant.language.boolean.sql
 --                                                   ^ meta.index.sql punctuation.section.group.end.sql
 --                                                     ^^ meta.index.sql keyword.other.tsql
 --                                                        ^^ meta.index.sql meta.filegroup-name.tsql
@@ -2234,7 +2234,7 @@ CREATE LOGIN l WITH PASSWORD = 'p' MUST_CHANGE, CHECK_EXPIRATION = ON;
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                               ^ keyword.operator.assignment.tsql
---                                                                 ^^ constant.language.boolean.tsql
+--                                                                 ^^ constant.language.boolean.sql
 --                                                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE LOGIN <login name> FROM WINDOWS ;
@@ -2497,7 +2497,7 @@ AS
 
 -- IF <boolean expression> <sql statement>
 IF OBJECT_ID('tempdb..import') IS NOT NULL
--- <- meta.statement.create.sql keyword.control.conditional.if.tsql
+-- <- meta.statement.create.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^^^^^^^ support.function.sql
 --          ^ punctuation.section.arguments.begin.sql
@@ -2652,7 +2652,7 @@ IF EXISTS (SELECT proceed FROM tempdb..continue_script WHERE proceed = 0)
 --^^^^^^^^^ - meta.statement
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                      ^ - meta.statement
--- <- keyword.control.conditional.if.tsql - meta.statement
+-- <- keyword.control.conditional.sql - meta.statement
 -- ^^^^^^ keyword.operator.logical.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.dml.sql
@@ -2667,7 +2667,7 @@ IF EXISTS (SELECT proceed FROM tempdb..continue_script WHERE proceed = 0)
 --                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                      ^ punctuation.section.group.end.sql
     RETURN
---  ^^^^^^ keyword.control.flow.return.tsql
+--  ^^^^^^ keyword.control.flow.return.sql
 -- RAISERROR ( <msg str> , <severity> , <state> ) WITH NOWAIT
 RAISERROR ('file imported', 0, 1) WITH NOWAIT
 -- <- meta.statement.raiserror.sql support.function.sql
@@ -3714,7 +3714,7 @@ CREATE TABLE t (a INT NOT NULL) WITH (SYSTEM_VERSIONING = ON);
 --                                   ^ punctuation.section.group.begin.sql
 --                                    ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                      ^ keyword.operator.assignment.tsql
---                                                        ^^ constant.language.boolean.tsql
+--                                                        ^^ constant.language.boolean.sql
 --                                                          ^ punctuation.section.group.end.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
@@ -5648,7 +5648,7 @@ SET NOCOUNT OFF
 --          ^^^ constant.language.boolean
 -- IF <boolean expression> BEGIN <sql statement> ... END
 IF @FileExists = 0
--- <- keyword.control.conditional.if.tsql
+-- <- keyword.control.conditional.sql
 -- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --  ^^^^^^^^^^ variable.other.readwrite.sql
 --             ^ keyword.operator.comparison.sql
@@ -6472,7 +6472,7 @@ ELSE
 
 -- IF <boolean expression> BEGIN <sql statement> END ELSE BEGIN <sql statement> END
 IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
--- <-  keyword.control.conditional.if.tsql - meta.statement
+-- <-  keyword.control.conditional.sql - meta.statement
 --^^^^^^^^ - meta.statement
 --        ^^^^^^ meta.block.sql - meta.statement
 --              ^^^^^^^^ meta.block.sql meta.statement.select.sql
@@ -6490,7 +6490,7 @@ IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                      ^ punctuation.terminator.statement.sql
 --                        ^^^ keyword.control.flow.end.sql
---                            ^^^^ keyword.control.conditional.else.tsql
+--                            ^^^^ keyword.control.conditional.sql
 --                                 ^^^^^ keyword.control.flow.begin.sql
 --                                       ^^^^^^ keyword.other.dml.sql
 --                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -6503,7 +6503,7 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 --         ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
 --                        ^^ - meta.statement
 --                          ^^^^^^^^^ meta.statement.print.sql - meta.statement.select
--- <- keyword.control.conditional.if.tsql - meta.statement
+-- <- keyword.control.conditional.sql - meta.statement
 -- ^^^^^^ keyword.operator.logical.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.dml.sql
@@ -7246,11 +7246,11 @@ CREATE TABLE [dbo].[be_Categories](
 --                         ^ punctuation.separator.sequence
 --                           ^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                  ^ keyword.operator.assignment.tsql
---                                                    ^^^ constant.language.boolean.tsql
+--                                                    ^^^ constant.language.boolean.sql
 --                                                       ^ punctuation.separator.sequence.sql
 --                                                         ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                        ^ keyword.operator.assignment.tsql
---                                                                          ^^^ constant.language.boolean.tsql
+--                                                                          ^^^ constant.language.boolean.sql
 --                                                                             ^ punctuation.separator.sequence.sql
 --                                                                               ^^^^^^^^^^^^^^^ constant.language.with
 --                                                                                               ^ keyword.operator.assignment
@@ -7372,11 +7372,11 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 --                         ^ punctuation.separator.sequence
 --                           ^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                  ^ keyword.operator.assignment.tsql
---                                                    ^^^ constant.language.boolean.tsql
+--                                                    ^^^ constant.language.boolean.sql
 --                                                       ^ punctuation.separator.sequence.sql
 --                                                         ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                        ^ keyword.operator.assignment.tsql
---                                                                          ^^^ constant.language.boolean.tsql
+--                                                                          ^^^ constant.language.boolean.sql
 --                                                                             ^ punctuation.separator.sequence.sql
 --                                                                               ^^^^^^^^^^^^^^^ constant.language.with
 --                                                                                               ^ keyword.operator.assignment
@@ -7562,7 +7562,7 @@ GO
 --------------------
 -- IF EXISTS ( <query> ) BEGIN DROP FUNCTION <function name> END
 IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmployeeOfADepartment]') AND type IN (N'IF'))
--- <-  keyword.control.conditional.if.tsql - meta.statement
+-- <-  keyword.control.conditional.sql - meta.statement
 --^^^^^^^^^ - meta.statement
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                                                       ^ - meta.statement
@@ -8579,16 +8579,16 @@ RESTORE HEADERONLY FROM DISK = 'x.bak';
 
 -- RETURN ;
 RETURN;
--- <-  keyword.control.flow.return.tsql - meta.statement
+-- <-  keyword.control.flow.return.sql - meta.statement
 --^^^^^ - meta.statement
---^^^^ keyword.control.flow.return.tsql
+--^^^^ keyword.control.flow.return.sql
 --    ^ punctuation.terminator.statement.sql
 
 -- RETURN <integer expression> ;
 RETURN 1;
--- <-  keyword.control.flow.return.tsql - meta.statement
+-- <-  keyword.control.flow.return.sql - meta.statement
 --^^^^^^^ - meta.statement
---^^^^ keyword.control.flow.return.tsql
+--^^^^ keyword.control.flow.return.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.terminator.statement.sql
 
@@ -9207,7 +9207,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'
 --                                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 -- IF ( <boolean expression> ) GOTO <label>
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
--- <- keyword.control.conditional.if.tsql
+-- <- keyword.control.conditional.sql
 -- ^ punctuation.section.group.begin.sql
 --  ^^ support.variable.global.sql punctuation.definition.variable.sql
 --    ^^^^^ support.variable.global.sql
@@ -9243,7 +9243,7 @@ QuitWithRollback:
     IF (@@TRANCOUNT > 0) ROLLBACK TRANSACTION
 --  ^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
---  ^^ keyword.control.conditional.if.tsql
+--  ^^ keyword.control.conditional.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^ support.variable.global.sql punctuation.definition.variable.sql
 --        ^^^^^^^^^ support.variable.global.sql
@@ -9402,9 +9402,9 @@ LEFT OUTER JOIN another_long_table_name (NOLOCK) a ON s.blah = a.blah AND ISNULL
 
 -- USE <database name>
 USE MSSQLTipsDemo
--- <- meta.statement.use.sql keyword.context.tsql
+-- <- meta.statement.use.sql keyword.context.sql
 --^^^^^^^^^^^^^^^ meta.statement.use.sql
---^ keyword.context.tsql
+--^ keyword.context.sql
 --  ^^^^^^^^^^^^^ meta.database-name.sql
 GO
 -- <- keyword.control.flow.go.tsql
@@ -10745,7 +10745,7 @@ WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.Department_History, DATA_CONSI
 --   ^ punctuation.section.group.begin.sql
 --    ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                      ^ keyword.operator.assignment.tsql
---                        ^^ constant.language.boolean.tsql
+--                        ^^ constant.language.boolean.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^^^^^^^^^^^^ constant.language.with.tsql
 --                                          ^ keyword.operator.assignment.tsql
@@ -10755,7 +10755,7 @@ WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.Department_History, DATA_CONSI
 --                                                                  ^ punctuation.separator.sequence.sql
 --                                                                    ^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                                           ^ keyword.operator.assignment.tsql
---                                                                                             ^^ constant.language.boolean.tsql
+--                                                                                             ^^ constant.language.boolean.sql
 --                                                                                               ^ punctuation.section.group.end.sql
 --                                                                                                ^ punctuation.section.group.end.sql
 --                                                                                                 ^ punctuation.terminator.statement.sql
@@ -10955,8 +10955,8 @@ SELECT TOP 10 City, STRING_AGG(CONVERT(NVARCHAR(max), EmailAddress), ';') WITHIN
 --                                                                    ^ meta.string.sql string.quoted.single.sql
 --                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                      ^ punctuation.section.arguments.end.sql
---                                                                        ^^^^^^ keyword.other.tsql
---                                                                               ^^^^^ keyword.other.tsql
+--                                                                        ^^^^^^ keyword.other.sql
+--                                                                               ^^^^^ keyword.other.sql
 --                                                                                     ^ punctuation.section.group.begin.sql
 --                                                                                      ^^^^^ keyword.other.dml.sql
 --                                                                                            ^^ keyword.other.dml.sql
@@ -11926,7 +11926,7 @@ SELECT TOP (10) PERCENT WITH TIES a FROM t ORDER BY a;
 --            ^ punctuation.section.group.end.sql
 --              ^^^^^^^ keyword.other.dml.tsql
 --                      ^^^^ keyword.other.dml.tsql
---                           ^^^^ storage.modifier.tsql
+--                           ^^^^ storage.modifier.sql
 --                                ^ meta.column-name.sql
 --                                  ^^^^ keyword.other.dml.sql
 --                                       ^ meta.table-name.sql
@@ -11961,7 +11961,7 @@ SELECT
     TIES
 -- <- meta.statement.select.sql meta.clause.with.sql
 --^^^^^^ meta.statement.select.sql meta.clause.with.sql
---  ^^^^ storage.modifier.tsql
+--  ^^^^ storage.modifier.sql
     a FROM t;
 -- <- meta.statement.select.sql
 --^^^^^^^^^^ meta.statement.select.sql
@@ -12365,11 +12365,11 @@ SELECT STRING_AGG(a, ',')
     WITHIN
 -- <- meta.statement.select.sql
 --^^^^^^^^ meta.statement.select.sql
---  ^^^^^^ keyword.other.tsql
+--  ^^^^^^ keyword.other.sql
     GROUP (ORDER BY a)
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---  ^^^^^ keyword.other.tsql
+--  ^^^^^ keyword.other.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^ keyword.other.dml.sql
 --               ^^ keyword.other.dml.sql
@@ -12777,7 +12777,7 @@ SET IDENTITY_INSERT dbo.t OFF;
 --                  ^^^ meta.table-name.sql
 --                     ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                      ^ meta.table-name.sql
---                        ^^^ constant.language.boolean.tsql
+--                        ^^^ constant.language.boolean.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- SET <local variable> . <property name> = <expression> ;
@@ -13357,10 +13357,10 @@ USE master
 
 -- USE <database name> ;
 USE AdventureWorks2012;
--- <- meta.statement.use.sql keyword.context.tsql
+-- <- meta.statement.use.sql keyword.context.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.use.sql
 --                    ^ - meta.statement
---^ keyword.context.tsql
+--^ keyword.context.sql
 --  ^^^^^^^^^^^^^^^^^^ meta.database-name.sql
 --                    ^ punctuation.terminator.statement.sql
 GO
@@ -13463,9 +13463,9 @@ ORDER BY i.LocationID;
 
 -- USE <delimited identifier>
 USE [AdventureWorks]
--- <- meta.statement.use.sql keyword.context.tsql
+-- <- meta.statement.use.sql keyword.context.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.use.sql
---^ keyword.context.tsql
+--^ keyword.context.sql
 --  ^ meta.database-name.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^^^^^^^^^ meta.database-name.sql
 --                 ^ meta.database-name.sql punctuation.definition.identifier.end.sql
@@ -13654,11 +13654,11 @@ END
 
 -- WHILE <boolean expression> <sql statement>
 WHILE @i < 10 SET @i += 1;
--- <-  keyword.control.loop.tsql - meta.statement
+-- <-  keyword.control.loop.sql - meta.statement
 --^^^^^^^^^^^^ - meta.statement
 --            ^^^^^^^^^^^ meta.statement.set.sql
 --                       ^ - meta.statement
---^^^ keyword.control.loop.tsql
+--^^^ keyword.control.loop.sql
 --    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --     ^ variable.other.readwrite.sql
 --       ^ keyword.operator.comparison.sql
@@ -13672,9 +13672,9 @@ WHILE @i < 10 SET @i += 1;
 
 -- WHILE <boolean expression> BEGIN IF <boolean expression> BREAK ; <sql statement> CONTINUE ; END
 WHILE @i < 10
--- <-  keyword.control.loop.tsql - meta.statement
+-- <-  keyword.control.loop.sql - meta.statement
 --^^^^^^^^^^^ - meta.statement
---^^^ keyword.control.loop.tsql
+--^^^ keyword.control.loop.sql
 --    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --     ^ variable.other.readwrite.sql
 --       ^ keyword.operator.comparison.sql
@@ -13685,7 +13685,7 @@ BEGIN
 --^^^ keyword.control.flow.begin.sql
     IF @i = 5 BREAK;
 --  ^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
---  ^^ keyword.control.conditional.if.tsql
+--  ^^ keyword.control.conditional.sql
 --     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --      ^ variable.other.readwrite.sql
 --        ^ keyword.operator.comparison.sql
@@ -13703,7 +13703,7 @@ BEGIN
 --             ^ punctuation.terminator.statement.sql
     CONTINUE;
 --  ^^^^^^^^^ meta.block.sql - meta.statement
---  ^^^^^^^^ keyword.control.flow.continue.tsql
+--  ^^^^^^^^ keyword.control.flow.continue.sql
 --          ^ punctuation.terminator.statement.sql
 END
 -- <- meta.block.sql keyword.control.flow.end.sql - meta.statement

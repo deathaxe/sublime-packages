@@ -37,8 +37,7 @@ contexts:
     # <if statement> ::= IF <boolean expression> THEN <statements>
     #   [ ELSIF <boolean expression> THEN <statements> ... ] [ ELSE <statements> ] END IF
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.psql
+    # (IF, ELSIF, ELSE and THEN: see control-flow-keywords)
     # <integer for loop> ::= [ << <label> >> ] FOR <variable name> IN [ REVERSE ] <expression>
     #   .. <expression> [ BY <expression> ] LOOP <statements> END LOOP [ <label> ]
     # <query for loop> ::= [ << <label> >> ] FOR <target> IN <query expression>
@@ -52,8 +51,7 @@ contexts:
         - expect-variable-name
     # <loop statement> ::= [ << <label> >> ] LOOP <statements> END LOOP [ <label> ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
-    - match: \b(?i:loop)\b
-      scope: keyword.control.loop.psql
+    # (LOOP and WHILE: see control-flow-keywords)
     # TODO: prioritize variables over columns when not in a select statement etc.
 
   for-loop-args:
@@ -408,9 +406,7 @@ contexts:
     - include: else-pop
 
   sequence-owner:
-    - match: \b(?i:none)\b
-      scope: constant.language.psql
-      pop: 1
+    - include: none-constant
     - include: expect-column-name
 
   triggered-execute-args:
@@ -614,6 +610,15 @@ contexts:
     - include: parameter-group
     - match: \b(?i:oids)\b
       scope: storage.modifier.psql
+      pop: 1
+
+###[ DDL ROUTINE BODIES ]######################################################
+
+  return-args:
+    # see <return statement>: RETURN NEXT | RETURN QUERY
+    - meta_prepend: true
+    - match: \b(?i:next|query)\b
+      scope: keyword.control.flow.return.sql
       pop: 1
 
 ###[ DDL DROP STATEMENTS ]#####################################################
@@ -1064,23 +1069,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  join-expressions:
-    # <joined from item> ::= <from item> <join type> <from item>
-    #   { ON <join condition> | USING ( <join column> [ , ... ] ) [ AS <join using alias> ] }
-    #   | <from item> NATURAL <join type> <from item> | <from item> CROSS JOIN <from item>
-    # <join type> ::= [ INNER ] JOIN | LEFT [ OUTER ] JOIN | RIGHT [ OUTER ] JOIN
-    #   | FULL [ OUTER ] JOIN
-    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
-    # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
-    - meta_prepend: true
-    - match: \b{{join_type_keywords}}\b(?!\s*\()
-      scope: keyword.other.dml.psql
-    - match: \b(?i:join)\b
-      scope: keyword.other.dml.psql
-      push:
-        - join-condition
-        - table-name-or-subquery
-
   insert-statement-end:
     # <on conflict clause> ::= ON CONFLICT [ <conflict target> ] <conflict action>
     # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
@@ -1332,21 +1320,15 @@ contexts:
         - begin-transaction-args
     # <continue statement> ::= CONTINUE [ <label> ] [ WHEN <boolean expression> ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE
-    - match: \b(?i:continue)\b
-      scope: keyword.control.flow.continue.sql
-      push: exit-args
+    - include: continue-keywords
     # <exit statement> ::= EXIT [ <label> ] [ WHEN <boolean expression> ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
-    - match: \b(?i:exit)\b
-      scope: keyword.control.flow.exit.sql
-      push: exit-args
+    - include: exit-keywords
     # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
     #   | RETURN QUERY <query expression>
     #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
-    - match: \b(?i:return)\b
-      scope: keyword.control.flow.return.sql
-      push: return-args
+    - include: return-keywords
     # <raise statement> ::= RAISE [ <level> ] '<format>' [ , <expression> [ , ... ] ]
     #   [ USING <option> { = | := } <expression> [ , ... ] ]
     #   | RAISE [ <level> ] <condition name> [ USING ... ]
@@ -1477,9 +1459,6 @@ contexts:
         - expect-other-name
     # <call statement> ::= CALL <procedure name> ( [ <argument> ] [ , ... ] )
     # https://www.postgresql.org/docs/current/sql-call.html
-    - match: \b(?i:call)\b
-      scope: keyword.other.psql
-      push: call-statement
 
   begin-transaction-args:
     # see <begin statement>: [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
@@ -1487,6 +1466,15 @@ contexts:
       scope: keyword.other.luw.sql
       set: transaction-modes
     - include: transaction-modes
+
+  exit-args:
+    # see <exit statement>, <continue statement>: [ <label> ] [ WHEN <boolean expression> ]
+    - meta_prepend: true
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.when.psql
+      pop: 1
+    - match: '{{simple_identifier}}'
+      scope: entity.name.label.psql
 
   copy-statement:
     - meta_scope: meta.statement.copy.sql
@@ -1509,21 +1497,10 @@ contexts:
     - meta_scope: meta.statement.do.sql
     - include: immediately-pop
 
-  exit-args:
-    # see <exit statement>, <continue statement>: [ <label> ] [ WHEN <boolean expression> ]
-    - match: \b(?i:when)\b
-      scope: keyword.control.conditional.when.psql
-      pop: 1
-    - match: '{{simple_identifier}}'
-      scope: entity.name.label.psql
-    - include: else-pop
-
   expect-setting-name:
     # see <show statement>, <reset statement>: ALL | <configuration parameter>
     #   | TIME ZONE | SESSION AUTHORIZATION
-    - match: \b(?i:all)\b
-      scope: constant.language.psql
-      pop: 1
+    - include: all-constant
     - match: \b(?i:time|session)\b
       scope: constant.language.psql
       set: special-setting-name-args
@@ -1593,8 +1570,7 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
-    - match: \b(?i:on|off)\b
-      scope: constant.language.boolean.psql
+    - include: onoff-constants
     - include: booleans
     - include: literals-and-variables
     - match: '{{simple_identifier}}'
@@ -1719,12 +1695,6 @@ contexts:
     - meta_scope: meta.statement.refresh.sql
     - include: pop-before-statement-end
     - include: sql
-
-  return-args:
-    - match: \b(?i:next|query)\b
-      scope: keyword.control.flow.return.sql
-      pop: 1
-    - include: else-pop
 
   show-meta:
     - meta_include_prototype: false
@@ -2062,23 +2032,13 @@ contexts:
       pop: 1
     - include: else-pop
 
-  grant-with-clause-args:
-    - meta_prepend: true
-    # <grant with clause> ::= WITH { GRANT | ADMIN | INHERIT | SET } OPTION
+  grant-with-option-args:
+    # <grant with clause> ::= WITH { GRANT | ADMIN | INHERIT | SET } { OPTION | TRUE | FALSE }
     # https://www.postgresql.org/docs/current/sql-grant.html
-    - match: \b{{grant_option_kinds}}\b
-      scope: storage.modifier.psql
-      set: grant-option-value
-
-  grant-option-value:
-    # { OPTION | TRUE | FALSE }
-    - match: \b(?i:option)\b
-      scope: storage.modifier.psql
-      pop: 1
+    - meta_prepend: true
     - match: \b(?i:true|false)\b
       scope: constant.language.boolean.psql
       pop: 1
-    - include: else-pop
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
@@ -2109,8 +2069,6 @@ contexts:
     - match: \b(?i:stdin|program)\b
       scope: support.constant.psql
       pop: 1
-    - match: \b(?i:lateral)\b
-      scope: keyword.other.dml.psql
 
   table-functions:
     - meta_prepend: true

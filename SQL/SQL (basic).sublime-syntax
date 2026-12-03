@@ -953,6 +953,11 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
     - match: \b(?i:return)\b
       scope: keyword.control.flow.return.sql
+      push: return-args
+
+  return-args:
+    # hook for dialect return variants (PostgreSQL RETURN NEXT | QUERY)
+    - include: else-pop
 
   transition-variables:
     # <transition table or variable> ::= OLD [ ROW ] [ AS ] <old transition variable name>
@@ -2871,9 +2876,7 @@ contexts:
     - include: expect-constraint-names
 
   set-role-args:
-    - match: \b(?i:none)\b
-      scope: constant.language.sql
-      pop: 1
+    - include: none-constant
     - include: expect-user-name
 
   set-session-args:
@@ -3109,6 +3112,16 @@ contexts:
 
 ###[ OTHER STATEMENTS ]########################################################
 
+  continue-keywords:
+    # CONTINUE of loops (T-SQL, PL/pgSQL) and handlers (MySQL)
+    - match: \b(?i:continue)\b
+      scope: keyword.control.flow.continue.sql
+      push: exit-args
+
+  exit-args:
+    # hook for the arguments of CONTINUE and EXIT (PostgreSQL label and condition)
+    - include: else-pop
+
   control-flow-keywords:
     # control keywords of procedural code outside SQL/PSM structures
     # (dialects define conditional_keywords and loop_keywords)
@@ -3118,6 +3131,12 @@ contexts:
       scope: keyword.control.loop.sql
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.sql
+
+  exit-keywords:
+    # EXIT of loops (PL/pgSQL) and handlers (MySQL)
+    - match: \b(?i:exit)\b
+      scope: keyword.control.flow.exit.sql
+      push: exit-args
 
   explain-meta:
     - meta_include_prototype: false
@@ -3220,6 +3239,16 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.shutdown.sql
     - include: immediately-pop
+
+  use-statements:
+    # <use statement> ::= USE <database name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/use-transact-sql
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#use-statement
+    - match: \b(?i:use)\b
+      scope: keyword.context.sql
+      push:
+        - use-meta
+        - expect-database-name
 
   use-meta:
     - meta_include_prototype: false
@@ -4524,7 +4553,7 @@ contexts:
     # WITH { GRANT | HIERARCHY | ADMIN } OPTION
     # <role definition> ::= CREATE ROLE <role name> [ WITH ADMIN <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
-    - match: \b(?i:grant|hierarchy|admin)\b
+    - match: \b{{grant_option_kinds}}\b
       scope: storage.modifier.sql
       set: grant-with-option-args
     - include: else-pop
@@ -5949,6 +5978,15 @@ contexts:
 
   string-prototype: []
 
+  none-constant:
+    - match: \b(?i:none)\b
+      scope: constant.language.sql
+      pop: 1
+
+  onoff-constants:
+    - match: \b(?i:on|off)\b
+      scope: constant.language.boolean.sql
+
   percent-wildcards:
     # LIKE patterns, SQL/PGQ label expressions
     - match: '%'
@@ -6602,6 +6640,7 @@ variables:
 
   # token lists extracted from context patterns
   # flow control keywords ending statements (dialects with SQL/PSM-like bodies)
+  grant_option_kinds: (?i:grant|hierarchy|admin)
   flow_keywords: |-
     (?xi: continue | exit | return )
   fetch_orientations: (?i:next|prior|first|last|absolute|relative)

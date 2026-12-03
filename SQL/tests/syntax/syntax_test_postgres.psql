@@ -1316,10 +1316,10 @@ BEGIN
 
 -- <call statement> ::= CALL <procedure name> ( )
 CALL p();
--- <- meta.statement.call.sql keyword.other.psql
+-- <- meta.statement.call.sql keyword.other.sql
 --^^^^^^ meta.statement.call.sql
 --      ^ - meta.statement
---^^ keyword.other.psql
+--^^ keyword.other.sql
 --   ^ support.function.sql
 --    ^ punctuation.section.arguments.begin.sql
 --     ^ punctuation.section.arguments.end.sql
@@ -1327,10 +1327,10 @@ CALL p();
 
 -- CALL <procedure name> ( <argument> [ , ... ] )
 CALL p(1, 'a');
--- <- meta.statement.call.sql keyword.other.psql
+-- <- meta.statement.call.sql keyword.other.sql
 --^^^^^^^^^^^^ meta.statement.call.sql
 --            ^ - meta.statement
---^^ keyword.other.psql
+--^^ keyword.other.sql
 --   ^ support.function.sql
 --    ^ punctuation.section.arguments.begin.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3061,7 +3061,7 @@ BEGIN
 -- <- meta.statement.create.sql meta.block.psql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
---^^ keyword.control.conditional.if.psql
+--^^ keyword.control.conditional.sql
 --   ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --    ^^^^^^ meta.column-name.sql
 --          ^ meta.column-name.sql punctuation.definition.identifier.end.sql
@@ -3437,7 +3437,7 @@ BEGIN
 --^^^^^^^ meta.statement.create.sql
 --^^^^^^^ meta.block.psql
 --^^^ keyword.control.flow.end.sql
---    ^^ keyword.control.conditional.if.psql
+--    ^^ keyword.control.conditional.sql
 --      ^ punctuation.terminator.statement.sql
 END;
 --^ meta.block.sql
@@ -4094,7 +4094,7 @@ BEGIN
 --            ^ meta.block.psql punctuation.terminator.statement.sql
     IF NEW.b IS NULL THEN
 --  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^ meta.block.psql keyword.control.conditional.if.psql
+--  ^^ meta.block.psql keyword.control.conditional.sql
 --     ^^^ meta.block.psql variable.language.transition.psql
 --        ^ meta.block.psql meta.column-name.sql punctuation.accessor.dot.sql
 --         ^ meta.block.psql meta.column-name.sql
@@ -4115,7 +4115,7 @@ BEGIN
     END IF;
 --  ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --  ^^^ meta.block.psql keyword.control.flow.end.sql
---      ^^ meta.block.psql keyword.control.conditional.if.psql
+--      ^^ meta.block.psql keyword.control.conditional.sql
 --        ^ meta.block.psql punctuation.terminator.statement.sql
     RETURN NEW;
 --  ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -5013,7 +5013,7 @@ CREATE UNLOGGED SEQUENCE s OWNED
 --^^^^^^^^^ meta.statement.create.sql
 --         ^ - meta.statement
 --  ^^ storage.modifier.psql
---     ^^^^ constant.language.psql
+--     ^^^^ constant.language.sql
 --         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -6904,7 +6904,7 @@ BEGIN
 --        ^ meta.block.psql meta.column-name.sql
 --          ^ meta.block.psql keyword.operator.comparison.sql
 --            ^^ meta.block.psql meta.number.integer.decimal.sql constant.numeric.value.sql
---               ^^^^ meta.block.psql keyword.control.loop.psql
+--               ^^^^ meta.block.psql keyword.control.loop.sql
         i := i + 1;
 --      ^^^^^^^^^^ meta.statement.do.sql meta.block.sql meta.statement.assignment.sql
 --                ^ meta.statement.do.sql meta.block.sql
@@ -6917,11 +6917,11 @@ BEGIN
     END LOOP;
 --  ^^^^^^^^^ meta.statement.do.sql meta.block.sql
 --  ^^^ meta.block.psql keyword.control.flow.end.sql
---      ^^^^ meta.block.psql keyword.control.loop.psql
+--      ^^^^ meta.block.psql keyword.control.loop.sql
 --          ^ meta.block.psql punctuation.terminator.statement.sql
     LOOP
 --  ^^^^ meta.statement.do.sql meta.block.sql
---  ^^^^ meta.block.psql keyword.control.loop.psql
+--  ^^^^ meta.block.psql keyword.control.loop.sql
         EXIT;
 --      ^^^^^ meta.statement.do.sql meta.block.sql
 --      ^^^^ meta.block.psql keyword.control.flow.exit.sql
@@ -6929,7 +6929,7 @@ BEGIN
     END LOOP;
 --  ^^^^^^^^^ meta.statement.do.sql meta.block.sql
 --  ^^^ meta.block.psql keyword.control.flow.end.sql
---      ^^^^ meta.block.psql keyword.control.loop.psql
+--      ^^^^ meta.block.psql keyword.control.loop.sql
 --          ^ meta.block.psql punctuation.terminator.statement.sql
     RETURN;
 --  ^^^^^^^ meta.statement.do.sql meta.block.sql
@@ -7187,7 +7187,7 @@ EXPLAIN (COSTS false, BUFFERS on, FORMAT yaml) INSERT INTO t VALUES (1);
 --             ^^^^^ constant.language.boolean.false.sql
 --                  ^ punctuation.separator.sequence.sql
 --                    ^^^^^^^ storage.modifier.psql
---                            ^^ constant.language.boolean.psql
+--                            ^^ constant.language.boolean.sql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^^^^^^ storage.modifier.psql
 --                                       ^^^^ storage.modifier.psql
@@ -7218,12 +7218,12 @@ FOR r IN SELECT * FROM t LOOP
 --              ^ constant.other.wildcard.asterisk.sql
 --                ^^^^ keyword.other.dml.sql
 --                     ^ meta.table-name.sql
---                       ^^^^ keyword.control.loop.psql
+--                       ^^^^ keyword.control.loop.sql
 END LOOP;
 --^^^^^^^ - meta.statement
 -- <- keyword.control.flow.end.sql - meta.statement
 --^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.psql
+--  ^^^^ keyword.control.loop.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- <integer for loop> ::= FOR <variable name> IN <expression> .. <expression>
@@ -7237,12 +7237,12 @@ FOR i IN 1..10 LOOP
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --        ^^ keyword.operator.psql
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---             ^^^^ keyword.control.loop.psql
+--             ^^^^ keyword.control.loop.sql
 END LOOP;
 -- <-  keyword.control.flow.end.sql - meta.statement
 --^^^^^^^ - meta.statement
 --^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.psql
+--  ^^^^ keyword.control.loop.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- FOR <variable name> IN REVERSE <expression> .. <expression> BY <expression> LOOP
@@ -7259,12 +7259,12 @@ FOR i IN REVERSE 10..1 BY 2 LOOP
 --                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^^ keyword.other.psql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                          ^^^^ keyword.control.loop.psql
+--                          ^^^^ keyword.control.loop.sql
 END LOOP;
 -- <-  keyword.control.flow.end.sql - meta.statement
 --^^^^^^^ - meta.statement
 --^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.psql
+--  ^^^^ keyword.control.loop.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -7291,8 +7291,8 @@ GRANT SELECT, USAGE ON ALL TABLES IN SCHEMA app TO bob WITH GRANT OPTION;
 --                                              ^^ keyword.context.sql
 --                                                 ^^^ meta.username.sql
 --                                                     ^^^^ keyword.other.psql
---                                                          ^^^^^ storage.modifier.psql
---                                                                ^^^^^^ storage.modifier.psql
+--                                                          ^^^^^ storage.modifier.sql
+--                                                                ^^^^^^ storage.modifier.sql
 --                                                                      ^ punctuation.terminator.statement.sql
 
 -- GRANT ALL PRIVILEGES ON TABLE <table name> TO <role specification>
@@ -7395,8 +7395,8 @@ GRANT r TO bob WITH ADMIN OPTION;
 --      ^^ keyword.context.sql
 --         ^^^ meta.username.sql
 --             ^^^^ keyword.other.psql
---                  ^^^^^ storage.modifier.psql
---                        ^^^^^^ storage.modifier.psql
+--                  ^^^^^ storage.modifier.sql
+--                        ^^^^^^ storage.modifier.sql
 --                              ^ punctuation.terminator.statement.sql
 
 -- GRANT CREATE , CONNECT ON DATABASE <object name> TO <role specification>
@@ -7476,7 +7476,7 @@ GRANT r TO bob WITH INHERIT TRUE;
 --      ^^ keyword.context.sql
 --         ^^^ meta.username.sql
 --             ^^^^ keyword.other.psql
---                  ^^^^^^^ storage.modifier.psql
+--                  ^^^^^^^ storage.modifier.sql
 --                          ^^^^ constant.language.boolean.psql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -7515,7 +7515,7 @@ GRANT SELECT ON ALL
 -- <if statement> ::= IF <boolean expression> THEN <statements>
 --   ELSIF <boolean expression> THEN <statements> ELSE <statements> END IF
 IF a > 0 THEN
--- <-  keyword.control.conditional.if.psql - meta.statement
+-- <-  keyword.control.conditional.sql - meta.statement
 --^^^^^^^^^^^ - meta.statement
 -- ^ meta.column-name.sql
 --   ^ keyword.operator.comparison.sql
@@ -7549,7 +7549,7 @@ END IF;
 -- <-  keyword.control.flow.end.sql - meta.statement
 --^^^^^ - meta.statement
 --^ keyword.control.flow.end.sql
---  ^^ keyword.control.conditional.if.psql
+--  ^^ keyword.control.conditional.sql
 --    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -8065,7 +8065,7 @@ INSERT INTO t SELECT * FROM u JOIN v ON u.id = v.id ON CONFLICT DO NOTHING;
 --                   ^ constant.other.wildcard.asterisk.sql
 --                     ^^^^ keyword.other.dml.sql
 --                          ^ meta.table-name.sql
---                            ^^^^ keyword.other.dml.psql
+--                            ^^^^ keyword.other.dml.sql
 --                                 ^ meta.table-name.sql
 --                                   ^^ keyword.control.conditional.sql
 --                                      ^ meta.column-name.sql
@@ -8277,9 +8277,9 @@ LOCK t IN ACCESS
 -- <loop statement> ::= LOOP <statements> END LOOP
 -- <exit statement> ::= EXIT
 LOOP
--- <-  keyword.control.loop.psql - meta.statement
+-- <-  keyword.control.loop.sql - meta.statement
 --^^ - meta.statement
---^^ keyword.control.loop.psql
+--^^ keyword.control.loop.sql
     EXIT;
 --  ^^^^^ - meta.statement
 --  ^^^^ keyword.control.flow.exit.sql
@@ -8288,15 +8288,15 @@ END LOOP;
 -- <-  keyword.control.flow.end.sql - meta.statement
 --^^^^^^^ - meta.statement
 --^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.psql
+--  ^^^^ keyword.control.loop.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- <exit statement> ::= EXIT WHEN <boolean expression>
 -- <continue statement> ::= CONTINUE <label> WHEN <boolean expression>
 LOOP
--- <-  keyword.control.loop.psql - meta.statement
+-- <-  keyword.control.loop.sql - meta.statement
 --^^ - meta.statement
---^^ keyword.control.loop.psql
+--^^ keyword.control.loop.sql
     EXIT WHEN a > 10;
 --  ^^^^^^^^^^^^^^^^^ - meta.statement
 --  ^^^^ keyword.control.flow.exit.sql
@@ -8318,7 +8318,7 @@ END LOOP;
 -- <-  keyword.control.flow.end.sql - meta.statement
 --^^^^^^^ - meta.statement
 --^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.psql
+--  ^^^^ keyword.control.loop.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -8817,10 +8817,10 @@ FROM a x
 --   ^ meta.table-name.sql
 --     ^ meta.alias.table.sql
 JOIN b ON foo.removed_at IS NULL;
--- <- meta.statement.select.sql keyword.other.dml.psql
+-- <- meta.statement.select.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                              ^ - meta.statement
---^^ keyword.other.dml.psql
+--^^ keyword.other.dml.sql
 --   ^ meta.table-name.sql
 --     ^^ keyword.control.conditional.sql
 --        ^^^^^^^^^^^^^^ meta.column-name.sql
@@ -9052,12 +9052,12 @@ FROM sal_emp e
 --   ^^^^^^^ meta.table-name.sql
 --           ^ meta.alias.table.sql
 LEFT JOIN LATERAL (
--- <- meta.statement.select.sql keyword.other.dml.psql
+-- <- meta.statement.select.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --  ^ - keyword
---   ^^^^ keyword.other.dml.psql
+--   ^^^^ keyword.other.dml.sql
 --       ^ - keyword
---        ^^^^^^^ keyword.other.dml.psql
+--        ^^^^^^^ keyword.other.dml.sql
 --               ^ - keyword
 --                ^ punctuation.section.group.begin.sql
   SELECT p.name
@@ -9076,7 +9076,7 @@ LEFT JOIN LATERAL (
   JOIN test1 t ON true
 -- <- meta.statement.select.sql meta.group.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
---^^^^ keyword.other.dml.psql
+--^^^^ keyword.other.dml.sql
 --     ^^^^^ meta.table-name.sql
 --           ^ meta.alias.table.sql
 --             ^^ keyword.control.conditional.sql
@@ -9110,15 +9110,15 @@ SELECT * FROM sal_emp
 --       ^^^^ keyword.other.dml.sql
 --            ^^^^^^^ meta.table-name.sql
 NATURAL LEFT OUTER JOIN person;
--- <- meta.statement.select.sql keyword.other.dml.psql
+-- <- meta.statement.select.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                            ^ - meta.statement
 --     ^ - keyword
---      ^^^^ keyword.other.dml.psql
+--      ^^^^ keyword.other.dml.sql
 --          ^ - keyword
---           ^^^^^ keyword.other.dml.psql
+--           ^^^^^ keyword.other.dml.sql
 --                ^ - keyword
---                 ^^^^ keyword.other.dml.psql
+--                 ^^^^ keyword.other.dml.sql
 --                      ^^^^^^ meta.table-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -9131,12 +9131,12 @@ SELECT * FROM sal_emp
 --       ^^^^ keyword.other.dml.sql
 --            ^^^^^^^ meta.table-name.sql
 CROSS JOIN LATERAL generate_series(1, 3) AS s;
--- <- meta.statement.select.sql keyword.other.dml.psql
+-- <- meta.statement.select.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                           ^ - meta.statement
 --   ^ - keyword
---    ^^^^ keyword.other.dml.psql
---         ^^^^^^^ keyword.other.dml.psql
+--    ^^^^ keyword.other.dml.sql
+--         ^^^^^^^ keyword.other.dml.sql
 --                 ^^^^^^^^^^^^^^^ meta.function-call.sql support.function.psql
 --                                ^ punctuation.section.arguments.begin.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -9155,7 +9155,7 @@ SELECT * FROM LATERAL generate_series(1, 3) AS s;
 --^^^^ keyword.other.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.dml.sql
---            ^^^^^^^ keyword.other.dml.psql
+--            ^^^^^^^ keyword.other.dml.sql
 --                    ^^^^^^^^^^^^^^^ meta.function-call.sql support.function.psql
 --                                   ^ punctuation.section.arguments.begin.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -9436,7 +9436,7 @@ SELECT * FROM t, LATERAL (SELECT * FROM u WHERE u.id = t.id) AS l;
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --             ^ punctuation.separator.sequence.sql
---               ^^^^^^^ keyword.other.dml.psql
+--               ^^^^^^^ keyword.other.dml.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^^^^^^ keyword.other.dml.sql
 --                               ^ constant.other.wildcard.asterisk.sql
@@ -9587,8 +9587,8 @@ SELECT trim(both ' ' from a), a IS UNKNOWN, array_agg(x ORDER BY y) FROM t NATUR
 --                                                                ^ punctuation.section.arguments.end.sql
 --                                                                  ^^^^ keyword.other.dml.sql
 --                                                                       ^ meta.table-name.sql
---                                                                         ^^^^^^^ keyword.other.dml.psql
---                                                                                 ^^^^ keyword.other.dml.psql
+--                                                                         ^^^^^^^ keyword.other.dml.sql
+--                                                                                 ^^^^ keyword.other.dml.sql
 --                                                                                      ^ meta.table-name.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
 
@@ -9772,9 +9772,9 @@ SELECT * FROM t RIGHT OUTER JOIN u USING (id);
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
---              ^^^^^ keyword.other.dml.psql
---                    ^^^^^ keyword.other.dml.psql
---                          ^^^^ keyword.other.dml.psql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^^^^^ keyword.other.dml.sql
+--                          ^^^^ keyword.other.dml.sql
 --                               ^ meta.table-name.sql
 --                                 ^^^^^ keyword.other.dml.sql
 --                                       ^ punctuation.section.group.begin.sql
@@ -9791,8 +9791,8 @@ SELECT * FROM t FULL JOIN u ON t.id = u.id;
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
---              ^^^^ keyword.other.dml.psql
---                   ^^^^ keyword.other.dml.psql
+--              ^^^^ keyword.other.dml.sql
+--                   ^^^^ keyword.other.dml.sql
 --                        ^ meta.table-name.sql
 --                          ^^ keyword.control.conditional.sql
 --                             ^ meta.column-name.sql
@@ -9813,8 +9813,8 @@ SELECT * FROM t INNER JOIN u ON true;
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
---              ^^^^^ keyword.other.dml.psql
---                    ^^^^ keyword.other.dml.psql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^^^^ keyword.other.dml.sql
 --                         ^ meta.table-name.sql
 --                           ^^ keyword.control.conditional.sql
 --                              ^^^^ constant.language.boolean.true.sql
@@ -10178,7 +10178,7 @@ SHOW search_path; RESET ALL;
 --   ^^^^^^^^^^^ variable.other.sql
 --              ^ punctuation.terminator.statement.sql
 --                ^^^^^ keyword.other.psql
---                      ^^^ constant.language.psql
+--                      ^^^ constant.language.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- <show statement> ::= SHOW ALL
@@ -10187,7 +10187,7 @@ SHOW ALL;
 --^^^^^^ meta.statement.show.sql
 --      ^ - meta.statement
 --^^ keyword.other.psql
---   ^^^ constant.language.psql
+--   ^^^ constant.language.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- SHOW TIME ZONE
@@ -10431,7 +10431,7 @@ WHILE a < 10 LOOP
 --    ^ meta.column-name.sql
 --      ^ keyword.operator.comparison.sql
 --        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---           ^^^^ keyword.control.loop.psql
+--           ^^^^ keyword.control.loop.sql
     a := a + 1;
 --  ^^^^^^^^^^^ - meta.statement
 --  ^ meta.column-name.sql
@@ -10444,5 +10444,5 @@ END LOOP;
 -- <-  keyword.control.flow.end.sql - meta.statement
 --^^^^^^^ - meta.statement
 --^ keyword.control.flow.end.sql
---  ^^^^ keyword.control.loop.psql
+--  ^^^^ keyword.control.loop.sql
 --      ^ punctuation.terminator.statement.sql
