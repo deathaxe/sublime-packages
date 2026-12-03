@@ -343,7 +343,7 @@ contexts:
     - include: index-clustering-args
     - include: index-lock-args
     - include: index-parser-args
-    - include: index-type-args
+    - include: index-methods
     - include: index-wait-args
     - include: index-other-args
     - include: comment-keywords
@@ -441,9 +441,7 @@ contexts:
     # <drop view statement> ::= DROP VIEW [ IF EXISTS ] <view name> [ , ... ] [ RESTRICT | CASCADE ]
     # https://dev.mysql.com/doc/refman/26.10/en/drop-view.html
     - meta_prepend: true
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-other-name
+    - include: other-name-separators
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
@@ -452,9 +450,7 @@ contexts:
     #   [ RESTRICT | CASCADE ]
     # https://dev.mysql.com/doc/refman/26.10/en/drop-table.html
     - meta_prepend: true
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-table-name
+    - include: table-name-separators
 
 ###[ DDL DROP USER STATEMENTS ]###############################################
 
@@ -722,7 +718,7 @@ contexts:
     - include: index-clustering-args
     - include: index-lock-args
     - include: index-parser-args
-    - include: index-type-args
+    - include: index-methods
     - include: index-other-args
     - include: literals-and-variables
     - include: operators
@@ -1560,9 +1556,7 @@ contexts:
         - inside-grant-with-options
     # AS <account name> [ WITH ROLE { DEFAULT | NONE | ALL [ EXCEPT <role name> [ , ... ] ]
     #   | <role name> [ , ... ] } ]
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: expect-user-name
+    - include: grant-as-clauses
     - include: user-grant-privileges
     - include: else-pop
 
@@ -1725,11 +1719,6 @@ contexts:
         - explain-meta
         - explain-target
         - explain-parameters
-
-  explain-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.explain.sql
-    - include: immediately-pop
 
   explain-target:
     # <explainable statement> ::= <select statement> | TABLE ... | DELETE ... | INSERT ...
@@ -2059,7 +2048,7 @@ contexts:
       push: restart-statement
     - match: \b(?i:shutdown)\b(?=\s*(?:;|$))
       scope: keyword.other.mysql
-      push: shutdown-statement
+      push: shutdown-meta
 
   clone-statement:
     - meta_scope: meta.statement.clone.sql
@@ -2118,11 +2107,6 @@ contexts:
   restart-statement:
     - meta_include_prototype: false
     - meta_scope: meta.statement.restart.sql
-    - include: immediately-pop
-
-  shutdown-statement:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.shutdown.sql
     - include: immediately-pop
 
   uninstall-statement:
@@ -2219,9 +2203,9 @@ contexts:
     # <if statement> ::= IF <search condition> THEN <statement list>
     #   [ ELSEIF <search condition> THEN <statement list> ] ... [ ELSE <statement list> ] END IF
     # https://dev.mysql.com/doc/refman/26.10/en/if.html
-    - match: \b{{conditional_keywords}}\b
-      scope: keyword.control.conditional.sql
+    # (END IF etc. before END)
     - include: psm-end-keywords
+    - include: control-flow-keywords
     # <loop statement> ::= [ <begin label> : ] LOOP <statement list> END LOOP [ <end label> ]
     # <repeat statement> ::= [ <begin label> : ] REPEAT <statement list>
     #   UNTIL <search condition> END REPEAT [ <end label> ]
@@ -2230,8 +2214,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/loop.html
     # https://dev.mysql.com/doc/refman/26.10/en/repeat.html
     # https://dev.mysql.com/doc/refman/26.10/en/while.html
-    - match: \b{{loop_keywords}}\b
-      scope: keyword.control.loop.sql
     # <begin statement> ::= BEGIN [ WORK ]
     #   (START TRANSACTION, COMMIT and ROLLBACK: see the base transaction-statements)
     # https://dev.mysql.com/doc/refman/26.10/en/commit.html
@@ -2242,8 +2224,6 @@ contexts:
         - maybe-transaction-work
     # <compound statement> ::= [ <begin label> : ] BEGIN [ <statement list> ] END [ <end label> ]
     # https://dev.mysql.com/doc/refman/26.10/en/begin-end.html
-    - match: \b(?i:end)\b
-      scope: keyword.control.flow.end.sql
     - match: \b(?i:continue)\b
       scope: keyword.control.flow.continue.sql
     - match: \b(?i:exit)\b
@@ -2736,19 +2716,6 @@ contexts:
     - match: \b(?i:parser)\b
       scope: keyword.other.ddl.sql
       set: expect-other-name
-    - include: else-pop
-
-  index-type-args:
-    # <index type> ::= USING { BTREE | HASH | RTREE }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
-    - match: \b(?i:using)\b
-      scope: keyword.other.ddl.sql
-      push: index-type-value
-
-  index-type-value:
-    - match: \b{{index_types}}\b
-      scope: constant.language.sql
-      pop: 1
     - include: else-pop
 
   index-wait-args:
@@ -4084,7 +4051,7 @@ variables:
     (?i: begin | select | insert | update | delete | replace | set | declare | with
       | if | case | loop | repeat | while | return | call | leave | iterate
       | open | fetch | close | signal | resignal )
-  index_types: (?i:btree|hash|rtree)
+  index_methods: (?i:btree|hash|rtree)
   partition_types: (?i:hash|range|list)
   insert_methods: (?i:no|first|last)
   user_auth_end: (?i:account|on|or|require|with)

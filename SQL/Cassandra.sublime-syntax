@@ -606,11 +606,6 @@ contexts:
     - include: pop-before-statement-end
     - include: sql
 
-  use-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.use.sql
-    - include: immediately-pop
-
 ###[ EXPRESSIONS ]#############################################################
 
   expressions:

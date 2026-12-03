@@ -1023,16 +1023,6 @@ contexts:
 
 ###[ DDL STATEMENT PROTOTYPES ]################################################
 
-  on-table-names:
-    # ON [ ONLY ] <table name> (CREATE INDEX)
-    # https://www.postgresql.org/docs/current/sql-createindex.html
-    - meta_prepend: true
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push:
-        - expect-table-name
-        - maybe-only
-
   maybe-only:
     - match: \b(?i:only)\b
       scope: storage.modifier.sql
@@ -1133,10 +1123,6 @@ contexts:
     - match: \b(?i:update)\b
       scope: keyword.other.dml.psql
       set: maybe-set-clause-list
-    - include: else-pop
-
-  maybe-set-clause-list:
-    - include: set-clauses
     - include: else-pop
 
   on-conflict-select-args:
@@ -1332,14 +1318,11 @@ contexts:
     - meta_prepend: true
     # see <if statement>
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
-    - match: \b{{conditional_keywords}}\b
-      scope: keyword.control.conditional.sql
+    - include: control-flow-keywords
     # see <loop statement>
     # <while statement> ::= [ << <label> >> ] WHILE <boolean expression>
     #   LOOP <statements> END LOOP [ <label> ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS
-    - match: \b{{loop_keywords}}\b
-      scope: keyword.control.loop.sql
     # <begin statement> ::= BEGIN [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
     # https://www.postgresql.org/docs/current/sql-begin.html
     - match: \b(?i:begin)\b
@@ -1347,8 +1330,6 @@ contexts:
       push:
         - transaction-meta
         - begin-transaction-args
-    - match: \b(?i:end)\b
-      scope: keyword.control.flow.end.sql
     # <continue statement> ::= CONTINUE [ <label> ] [ WHEN <boolean expression> ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE
     - match: \b(?i:continue)\b
@@ -1553,11 +1534,6 @@ contexts:
       scope: constant.language.psql
       pop: 1
     - include: else-pop
-
-  explain-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.explain.sql
-    - include: immediately-pop
 
   lock-args:
     # see <lock statement>
@@ -1913,24 +1889,6 @@ contexts:
     - include: function-attributes
     - include: else-pop
 
-###[ INDEX EXPRESSIONS ]#######################################################
-
-  index-methods:
-    # <index method clause> ::= USING <index method>
-    #   (CREATE INDEX, COMMENT ON OPERATOR CLASS | FAMILY)
-    # https://www.postgresql.org/docs/current/sql-createindex.html
-    - match: \b(?i:using)\b
-      scope: keyword.other.ddl.sql
-      push: index-type-value
-
-  index-type-value:
-    # <index method> ::= BTREE | HASH | GIST | SPGIST | GIN | BRIN
-    # https://www.postgresql.org/docs/current/indexes-types.html
-    - match: \b{{index_methods}}\b
-      scope: constant.language.sql
-      pop: 1
-    - include: else-pop
-
 ###[ COLUMN EXPRESSIONS ]######################################################
 
   inside-column-declaration-list:
@@ -2097,26 +2055,11 @@ contexts:
         - expect-other-name
     - include: else-pop
 
-  other-name-sequence:
-    - include: other-name-separators
-    - include: else-pop
-
-  other-name-separators:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-other-name
-
   grant-on-large-args:
     # LARGE OBJECT <large object oid> [ , ... ]
     - match: \b(?i:object)\b
       scope: keyword.other.psql
       pop: 1
-    - include: else-pop
-
-  table-name-sequence:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-table-name
     - include: else-pop
 
   grant-with-clause-args:
@@ -2138,6 +2081,16 @@ contexts:
     - include: else-pop
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
+
+  on-table-names:
+    # ON [ ONLY ] <table name> (CREATE INDEX)
+    # https://www.postgresql.org/docs/current/sql-createindex.html
+    - meta_prepend: true
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push:
+        - expect-table-name
+        - maybe-only
 
   maybe-table-alias:
     - meta_prepend: true

@@ -34,9 +34,7 @@ contexts:
     #   <left bracket or trigraph> <numeric value expression> <right bracket or trigraph>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-element-reference
     - meta_prepend: true
-    - match: \[
-      scope: punctuation.section.brackets.begin.sql
-      set: inside-collection-constructor-brackets
+    - include: collection-brackets
 
 ###############################################################################
 

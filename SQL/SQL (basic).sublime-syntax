@@ -313,6 +313,21 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-condition
 
+  index-methods:
+    # <index method clause> ::= USING <index method>
+    # (not ISO; dialects define index_methods)
+    # https://www.postgresql.org/docs/current/sql-createindex.html
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
+    - match: \b(?i:using)\b
+      scope: keyword.other.ddl.sql
+      push: index-method-name
+
+  index-method-name:
+    - match: \b{{index_methods}}\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
+
 ###[ DDL CREATE TRANSFORM STATEMENTS ]#########################################
 
   create-transform:
@@ -2198,7 +2213,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-insert-specification
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
-      push: maybe-merge-set-clause-list
+      push: maybe-set-clause-list
     - match: \b(?i:delete)\b
       scope: keyword.other.dml.sql
     - match: \b(?i:insert)\b
@@ -2207,7 +2222,7 @@ contexts:
         - merge-insert-source
         - maybe-column-name-list
 
-  maybe-merge-set-clause-list:
+  maybe-set-clause-list:
     - include: set-clauses
     - include: else-pop
 
@@ -3094,6 +3109,21 @@ contexts:
 
 ###[ OTHER STATEMENTS ]########################################################
 
+  control-flow-keywords:
+    # control keywords of procedural code outside SQL/PSM structures
+    # (dialects define conditional_keywords and loop_keywords)
+    - match: \b{{conditional_keywords}}\b
+      scope: keyword.control.conditional.sql
+    - match: \b{{loop_keywords}}\b
+      scope: keyword.control.loop.sql
+    - match: \b(?i:end)\b
+      scope: keyword.control.flow.end.sql
+
+  explain-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.explain.sql
+    - include: immediately-pop
+
   other-statements:
     - include: transaction-statements
     - include: cursor-statements
@@ -3185,6 +3215,16 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
+
+  shutdown-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.shutdown.sql
+    - include: immediately-pop
+
+  use-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.use.sql
+    - include: immediately-pop
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
@@ -3428,18 +3468,22 @@ contexts:
     #   MULTISET <left bracket or trigraph> <multiset element list> <right bracket or trigraph>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-value-constructor-by-enumeration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-constructor-by-enumeration
-    - match: \[
-      scope: punctuation.section.brackets.begin.sql
-      set: inside-collection-constructor-brackets
-    - match: \?\?\(
-      scope: punctuation.section.brackets.begin.sql
-      set: inside-collection-constructor-trigraph
+    - include: collection-brackets
     # <array value constructor by query> ::= ARRAY <table subquery>
     # <multiset value constructor by query> ::= MULTISET <table subquery>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-value-constructor-by-query
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-constructor-by-query
     - include: table-subquery
     - include: else-pop
+
+  collection-brackets:
+    # <left bracket or trigraph> ... <right bracket or trigraph>
+    - match: \[
+      scope: punctuation.section.brackets.begin.sql
+      set: inside-collection-constructor-brackets
+    - match: \?\?\(
+      scope: punctuation.section.brackets.begin.sql
+      set: inside-collection-constructor-trigraph
 
   inside-collection-constructor-brackets:
     - meta_scope: meta.brackets.sql
@@ -4556,6 +4600,12 @@ contexts:
       pop: 1
     - include: else-pop
 
+  grant-as-clauses:
+    # AS <grantor> of GRANT (not ISO: MySQL, T-SQL)
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-user-name
+
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
   maybe-on-table-name:
@@ -5548,18 +5598,6 @@ contexts:
     - meta_scope: entity.name.struct.other.sql
     - include: immediately-pop
 
-  expect-other-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [other-name, single-identifier]
-
-  other-name:
-    - meta_include_prototype: false
-    - meta_scope: meta.other-name.sql
-    - include: immediately-pop
-
   expect-partition-creation-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -5619,21 +5657,14 @@ contexts:
     - meta_scope: entity.name.struct.table.sql
     - include: immediately-pop
 
-  expect-table-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
+  expect-table-names:
     - match: (?=\S)
-      set: [table-name, single-identifier]
+      push: [table-name, single-identifier]
 
   table-name:
     - meta_include_prototype: false
     - meta_content_scope: meta.table-name.sql
     - include: immediately-pop
-
-  expect-table-names:
-    - match: (?=\S)
-      push: [table-name, single-identifier]
 
   expect-type-creation-name:
     # prevent prototypes from inheriting syntaxes
@@ -5712,6 +5743,28 @@ contexts:
     - meta_content_scope: meta.window-name.sql
     - include: immediately-pop
 
+  other-name-sequence:
+    - include: other-name-separators
+    - include: else-pop
+
+  other-name-separators:
+    # <name> [ , ... ] (lists of objects, e.g. DROP VIEW a, b in MySQL, PostgreSQL, T-SQL)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-other-name
+
+  expect-other-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [other-name, single-identifier]
+
+  other-name:
+    - meta_include_prototype: false
+    - meta_scope: meta.other-name.sql
+    - include: immediately-pop
+
   single-quoted-identifier-part:
     - match: \'
       scope: punctuation.definition.identifier.begin.sql
@@ -5724,6 +5777,23 @@ contexts:
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
+
+  table-name-sequence:
+    - include: table-name-separators
+    - include: else-pop
+
+  table-name-separators:
+    # <table name> [ , ... ] (lists of tables, e.g. DROP TABLE a, b in MySQL, PostgreSQL)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-table-name
+
+  expect-table-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [table-name, single-identifier]
 
   variable-parameter:
     - meta_include_prototype: false
@@ -6388,6 +6458,12 @@ variables:
   octal_digits: (?:_?[0-7])+
   binary_integer_prefix: 0[bB]
   binary_digits: (?:_?[01])+
+
+  # control keywords of procedural dialects (control-flow-keywords)
+  conditional_keywords: (?!)
+  loop_keywords: (?!)
+  # USING <index method> (index-methods)
+  index_methods: (?!)
 
   toplevel_reserved: |-
     (?xi: alter | create | cross | delete | drop | except | fetch | from | full | grant | group

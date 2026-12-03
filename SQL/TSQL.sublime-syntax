@@ -67,7 +67,7 @@ contexts:
     - meta_scope: meta.statement.bulk-insert.sql
     - match: \b(?i:from)\b
       scope: keyword.other.dml.tsql
-      push: maybe-string
+      push: single-string
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
       push:
@@ -283,11 +283,6 @@ contexts:
     - match: (?=^\s*(?i:go)\b)
       pop: 1
 
-  use-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.use.sql
-    - include: immediately-pop
-
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
   create-other-args:
@@ -364,7 +359,7 @@ contexts:
     # = '<string>'
     - match: =
       scope: keyword.operator.assignment.tsql
-      set: maybe-string
+      set: single-string
     - include: else-pop
 
   sequence-options:
@@ -1685,12 +1680,8 @@ contexts:
     # see <commit transaction statement>: WITH ( DELAYED_DURABILITY = { OFF | ON } )
     - match: \b(?i:mark)\b
       scope: constant.language.with.tsql
-      set: maybe-string
+      set: single-string
     - include: with-group
-    - include: else-pop
-
-  maybe-string:
-    - include: strings
     - include: else-pop
 
   transaction-keyword:
@@ -2124,7 +2115,7 @@ contexts:
     - match: \b(?i:caller|self|owner)\b
       scope: constant.language.tsql
       pop: 1
-    - include: maybe-string
+    - include: single-string
 
   expect-function-parameters:
     # <create procedure statement> ::= CREATE [ OR ALTER ] { PROC | PROCEDURE }
@@ -2177,9 +2168,7 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.context.resource.tsql
       push: qualified-identifier
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: expect-user-name
+    - include: grant-as-clauses
 
   qualified-identifier:
     # <class type> ::= LOGIN | DATABASE | OBJECT | ROLE | SCHEMA | USER
