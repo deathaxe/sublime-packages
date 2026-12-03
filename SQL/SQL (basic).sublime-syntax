@@ -873,9 +873,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-elseif-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-else-clause
     - match: \b(?i:if)\b(?!\s*\((?![^;]*\b(?i:then)\b))
-      scope: keyword.control.conditional.sql
-    - match: \b{{psm_if_keywords}}\b
-      scope: keyword.control.conditional.sql
+      scope: keyword.control.conditional.if.sql
+    - include: if-statement-keywords
     - include: psm-end-keywords
     # <case statement> ::= <simple case statement> | <searched case statement>
     # <simple case statement> ::= CASE <case operand> <simple case statement when clause> ...
@@ -977,7 +976,7 @@ contexts:
     # END IF, END { LOOP | WHILE | REPEAT | FOR } [ <ending label> ]
     # (END alone ends a compound statement, so these are one keyword each)
     - match: \b(?i:end\s+if)\b
-      scope: keyword.control.conditional.end.sql
+      scope: keyword.control.conditional.endif.sql
     - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
       scope: keyword.control.loop.end.sql
       push: maybe-label-name
@@ -3124,13 +3123,23 @@ contexts:
 
   control-flow-keywords:
     # control keywords of procedural code outside SQL/PSM structures
-    # (dialects define conditional_keywords and loop_keywords)
-    - match: \b{{conditional_keywords}}\b
-      scope: keyword.control.conditional.sql
+    # (dialects define loop_keywords)
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
+    - include: if-statement-keywords
     - match: \b{{loop_keywords}}\b
       scope: keyword.control.loop.sql
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.sql
+
+  if-statement-keywords:
+    # see <if statement>: THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
+    - match: \b(?i:elseif|elsif)\b
+      scope: keyword.control.conditional.elseif.sql
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+    - match: \b(?i:then)\b
+      scope: keyword.control.conditional.then.sql
 
   exit-keywords:
     # EXIT of loops (PL/pgSQL) and handlers (MySQL)
@@ -6498,7 +6507,6 @@ variables:
   binary_digits: (?:_?[01])+
 
   # control keywords of procedural dialects (control-flow-keywords)
-  conditional_keywords: (?!)
   loop_keywords: (?!)
   # USING <index method> (index-methods)
   index_methods: (?!)
@@ -6669,7 +6677,6 @@ variables:
   cast_function_kinds: (?i:routine|function|method)
   create_query_option_modifiers: (?i:cascaded|local|no|check)
   psm_labeled_statements: (?i:begin|loop|while|repeat|for)
-  psm_if_keywords: (?i:elseif|then|else)
   psm_loop_keywords: (?i:loop|while|repeat|until)
   psm_end_loop_keywords: (?i:loop|while|repeat|for)
   psm_condition_values: (?i:sqlexception|sqlwarning)

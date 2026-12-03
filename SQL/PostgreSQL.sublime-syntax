@@ -1306,6 +1306,8 @@ contexts:
     - meta_prepend: true
     # see <if statement>
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
+    # (END IF etc. before END)
+    - include: psm-end-keywords
     - include: control-flow-keywords
     # see <loop statement>
     # <while statement> ::= [ << <label> >> ] WHILE <boolean expression>

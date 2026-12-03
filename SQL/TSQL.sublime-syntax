@@ -2779,7 +2779,6 @@ variables:
     (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | GLOBAL | KEYSET | LOCAL | OPTIMISTIC
     | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
   # <updatability clause> words of cursor declarations
-  conditional_keywords: (?i:if|else)
   loop_keywords: (?i:while)
   locking_clause_words: (?i:update|read_only|browse|xml|json)
   for_xml_json_directives: |-
