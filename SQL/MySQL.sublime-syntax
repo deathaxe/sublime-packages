@@ -3708,6 +3708,11 @@ contexts:
     - match: \b(?i:none)\b
       scope: constant.language.null.sql
 
+  mysql-none-constant:
+    - match: \b(?i:none)\b
+      scope: constant.language.null.sql
+      pop: 1
+
   mysql-time-units:
     # <unit> ::= MICROSECOND | SECOND | MINUTE | HOUR | DAY | WEEK | MONTH | QUARTER | YEAR
     #   | SECOND_MICROSECOND | MINUTE_MICROSECOND | MINUTE_SECOND | HOUR_MICROSECOND | HOUR_SECOND
@@ -3800,11 +3805,6 @@ contexts:
       scope: punctuation.accessor.mysql
     - match: \w+
       scope: variable.other.member.mysql
-
-  mysql-none-constant:
-    - match: \b(?i:none)\b
-      scope: constant.language.null.sql
-      pop: 1
 
 ###[ LIKE EXPRESSIONS ]########################################################
 

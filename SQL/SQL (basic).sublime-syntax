@@ -3719,10 +3719,22 @@ contexts:
 
 ###[ FUNCTION EXPRESSIONS ]####################################################
 
-  built-in-user-function-call:
-    - match: \b{{builtin_user_functions}}\b
-      scope: support.function.user.sql
-      set: maybe-function-call-argument-list
+  function-calls:
+    - include: built-in-aggregate-function-calls
+    - include: built-in-scalar-function-calls
+    - include: built-in-user-function-calls
+    - include: user-defined-function-calls
+
+  built-in-aggregate-function-calls:
+    # <aggregate function> ::= COUNT ( * ) [ <filter clause> ]
+    #   | <general set function> [ <filter clause> ] | ...
+    # <general set function> ::= <set function type> ( [ <set quantifier> ] <value expression> )
+    # (ANY_VALUE is SQL:2023, T626)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#aggregate-function
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-set-function
+    - match: \b{{aggregate_functions}}(?=\s*\()
+      scope: support.function.aggregate.sql
+      push: maybe-function-call-argument-list
 
   maybe-function-call-argument-list:
     - meta_include_prototype: false
@@ -3755,23 +3767,6 @@ contexts:
   function-call-argument-separators:
     - match: ','
       scope: punctuation.separator.arguments.sql
-
-  function-calls:
-    - include: built-in-aggregate-function-calls
-    - include: built-in-scalar-function-calls
-    - include: built-in-user-function-calls
-    - include: user-defined-function-calls
-
-  built-in-aggregate-function-calls:
-    # <aggregate function> ::= COUNT ( * ) [ <filter clause> ]
-    #   | <general set function> [ <filter clause> ] | ...
-    # <general set function> ::= <set function type> ( [ <set quantifier> ] <value expression> )
-    # (ANY_VALUE is SQL:2023, T626)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#aggregate-function
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-set-function
-    - match: \b{{aggregate_functions}}(?=\s*\()
-      scope: support.function.aggregate.sql
-      push: maybe-function-call-argument-list
 
   built-in-scalar-function-calls:
     # <datetime value function> ::= <current date value function>
@@ -3922,6 +3917,11 @@ contexts:
       scope: support.function.user.sql
       push: maybe-function-call-argument-list
 
+  built-in-user-function-call:
+    - match: \b{{builtin_user_functions}}\b
+      scope: support.function.user.sql
+      set: maybe-function-call-argument-list
+
   user-defined-function-calls:
     # <routine invocation> ::= <routine name> <SQL argument list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
@@ -3956,6 +3956,11 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push: inside-group
 
+  group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-group
+
   inside-group:
     - meta_scope: meta.group.sql
     - include: group-end
@@ -3969,11 +3974,6 @@ contexts:
   maybe-group:
     - include: group
     - include: else-pop
-
-  group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-group
 
 ###[ JSON CLAUSES ]############################################################
 
@@ -4149,19 +4149,21 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push: inside-column-name-list
 
+  column-name-list:
+    # <column name list> ::= <column name> [ { , <column name> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-name-list
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-column-name-list
+
   inside-column-name-list:
     - meta_scope: meta.group.table-columns.sql
     - include: group-end
     - include: expressions-or-column-names
 
-  expect-column-declaration:
+  maybe-column-declaration-list:
     - include: column-declaration-list
-    - match: (?=\S)
-      set:
-        - maybe-column-modifier
-        - expect-type
-        - column-name-declaration
-        - single-identifier
+    - include: else-pop
 
   column-declaration-list:
     # <table element list> ::= ( <table element> [ { , <table element> }... ] )
@@ -4264,13 +4266,6 @@ contexts:
   maybe-column-name-list:
     - include: column-name-list
     - include: else-pop
-
-  column-name-list:
-    # <column name list> ::= <column name> [ { , <column name> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-name-list
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-column-name-list
 
   maybe-match-clause:
     # <match type> ::= FULL | PARTIAL | SIMPLE
@@ -4446,6 +4441,15 @@ contexts:
         - column-name-declaration
         - single-identifier
 
+  expect-column-declaration:
+    - include: column-declaration-list
+    - match: (?=\S)
+      set:
+        - maybe-column-modifier
+        - expect-type
+        - column-name-declaration
+        - single-identifier
+
   maybe-column-modifier:
     - include: column-modifiers
     - include: maybe-type-modifier
@@ -4478,10 +4482,6 @@ contexts:
 
   maybe-after-column-declaration-list:
     # hook for options following a column declaration list
-    - include: else-pop
-
-  maybe-column-declaration-list:
-    - include: column-declaration-list
     - include: else-pop
 
   not-operators:
@@ -5345,44 +5345,6 @@ contexts:
         6: punctuation.definition.parens.end.sql
     - include: type-modifier-keywords
 
-  type-modifier-keywords:
-    # <with or without time zone> ::= WITH TIME ZONE | WITHOUT TIME ZONE
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-time-zone
-    - match: \b(?i:with)\b(?=\s+(?i:time)\b)
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-type-modifier-with-clause
-    - match: \b(?i:without)\b(?=\s+(?i:time)\b)
-      scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - inside-type-modifier-with-clause
-    - match: \b{{type_modifiers}}\b
-      scope: storage.modifier.sql
-
-  inside-type-modifier-with-clause:
-    - match: \b(?i:time)\b
-      scope: storage.modifier.sql
-      set: maybe-time-zone-keyword
-    - include: else-pop
-
-  maybe-time-zone-keyword:
-    - match: \b(?i:zone)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  expect-types:
-    - match: (?=\S)
-      push: expect-type
-
-  expect-type:
-    - meta_include_prototype: false
-    - include: comments
-    - include: built-in-type
-    - include: expect-user-type
-
   built-in-type:
     # see <predefined type>
     # <row type> ::= ROW <row type body>
@@ -5422,6 +5384,44 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  type-modifier-keywords:
+    # <with or without time zone> ::= WITH TIME ZONE | WITHOUT TIME ZONE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-time-zone
+    - match: \b(?i:with)\b(?=\s+(?i:time)\b)
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - inside-type-modifier-with-clause
+    - match: \b(?i:without)\b(?=\s+(?i:time)\b)
+      scope: keyword.other.sql
+      push:
+        - without-clause-meta
+        - inside-type-modifier-with-clause
+    - match: \b{{type_modifiers}}\b
+      scope: storage.modifier.sql
+
+  inside-type-modifier-with-clause:
+    - match: \b(?i:time)\b
+      scope: storage.modifier.sql
+      set: maybe-time-zone-keyword
+    - include: else-pop
+
+  maybe-time-zone-keyword:
+    - match: \b(?i:zone)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  expect-types:
+    - match: (?=\S)
+      push: expect-type
+
+  expect-type:
+    - meta_include_prototype: false
+    - include: comments
+    - include: built-in-type
+    - include: expect-user-type
 
   expect-user-type:
     - match: (?=\S)
@@ -5568,18 +5568,6 @@ contexts:
     - meta_content_scope: meta.alias.column.sql
     - include: immediately-pop
 
-  expect-column-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [column-name, single-identifier]
-
-  column-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.column-name.sql
-    - include: immediately-pop
-
   expect-column-name-declaration:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -5596,6 +5584,22 @@ contexts:
     - match: (?=\S)
       push: [maybe-operator, column-name, single-identifier]
 
+  expect-column-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [column-name, single-identifier]
+
+  column-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.column-name.sql
+    - include: immediately-pop
+
+  expect-constraint-names:
+    - match: (?=\S)
+      push: [constraint-name, single-identifier]
+
   expect-constraint-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -5609,10 +5613,6 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.constraint-name.sql
     - include: immediately-pop
-
-  expect-constraint-names:
-    - match: (?=\S)
-      push: [constraint-name, single-identifier]
 
   expect-cursor-name:
     # prevent prototypes from inheriting syntaxes
@@ -5698,6 +5698,10 @@ contexts:
     - meta_content_scope: meta.procedure-name.sql
     - include: immediately-pop
 
+  expect-group-names:
+    - match: (?=\S)
+      push: [group-name, single-identifier]
+
   expect-group-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -5709,10 +5713,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.group-name.sql
     - include: immediately-pop
-
-  expect-group-names:
-    - match: (?=\S)
-      push: [group-name, single-identifier]
 
   expect-index-creation-name:
     # prevent prototypes from inheriting syntaxes
@@ -5726,6 +5726,10 @@ contexts:
     - meta_scope: entity.name.struct.index.sql
     - include: immediately-pop
 
+  expect-index-names:
+    - match: (?=\S)
+      push: [index-name, single-identifier]
+
   expect-index-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -5737,10 +5741,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.index-name.sql
     - include: immediately-pop
-
-  expect-index-names:
-    - match: (?=\S)
-      push: [index-name, single-identifier]
 
   expect-other-creation-name:
     # prevent prototypes from inheriting syntaxes
@@ -5766,6 +5766,10 @@ contexts:
     - meta_scope: entity.name.struct.partition.sql
     - include: immediately-pop
 
+  expect-partition-names:
+    - match: (?=\S)
+      push: [partition-name, single-identifier]
+
   expect-partition-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -5777,10 +5781,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.partition-name.sql
     - include: immediately-pop
-
-  expect-partition-names:
-    - match: (?=\S)
-      push: [partition-name, single-identifier]
 
   expect-query-name:
     # prevent prototypes from inheriting syntaxes
@@ -5828,6 +5828,13 @@ contexts:
   expect-table-names:
     - match: (?=\S)
       push: [table-name, single-identifier]
+
+  expect-table-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [table-name, single-identifier]
 
   table-name:
     - meta_include_prototype: false
@@ -5883,6 +5890,10 @@ contexts:
     - meta_content_scope: entity.name.user.sql
     - include: immediately-pop
 
+  expect-variable-names:
+    - match: (?=\S)
+      push: [variable-name, single-identifier]
+
   expect-variable-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -5894,10 +5905,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: variable.other.sql
     - include: immediately-pop
-
-  expect-variable-names:
-    - match: (?=\S)
-      push: [variable-name, single-identifier]
 
   expect-window-name:
     # prevent prototypes from inheriting syntaxes
@@ -5942,13 +5949,6 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-table-name
-
-  expect-table-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [table-name, single-identifier]
 
   single-quoted-identifier-part:
     - match: \'

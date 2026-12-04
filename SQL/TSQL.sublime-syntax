@@ -2335,15 +2335,6 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
-  expect-type:
-    # <computed column definition> ::= <column name> AS <computed column expression>
-    #   [ PERSISTED [ NOT NULL ] ] ...
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: tsql-computed-column-definition
-
   built-in-type:
     # <data type> ::= [ <type schema name> . ] <type name>
     #   [ ( <precision> [ , <scale> ] | MAX ) ] (optionally enclosed in brackets)
@@ -2397,6 +2388,15 @@ contexts:
         6: punctuation.section.group.end.tsql
       pop: 1
     - include: else-pop
+
+  expect-type:
+    # <computed column definition> ::= <column name> AS <computed column expression>
+    #   [ PERSISTED [ NOT NULL ] ] ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: tsql-computed-column-definition
 
   inside-user-type:
     # see <data type>: [ <type schema name> . ] <type name>
