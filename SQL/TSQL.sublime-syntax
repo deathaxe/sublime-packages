@@ -17,6 +17,22 @@ contexts:
     #   scope: keyword.other.dml.tsql
     #   push: maybe-transaction-isolation-level
 
+  other-statements:
+    - meta_prepend: true
+    - include: use-statements
+    - include: tsql-administration-statements
+    - include: tsql-backup-statements
+    - include: tsql-control-flow-statements
+    - include: tsql-execute-statements
+    - include: tsql-print-statements
+    - include: tsql-raiserror-statements
+    - include: tsql-trigger-statements
+    # (after the statements: FOR of other statements, words followed by :: or :)
+    - include: tsql-pivot-clauses
+    - include: tsql-for-clauses
+    - include: tsql-scope-resolution-operators
+    - include: tsql-label-definitions
+
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
@@ -790,6 +806,12 @@ contexts:
       scope: keyword.other.dml.tsql
     - include: maybe-row-limiting-with-clause
 
+  tsql-for-clauses:
+    # see <for clause>, <cursor update clause> (the base rule needs the next word on the line)
+    - match: \b(?i:for)\b
+      scope: keyword.other.tsql
+      push: inside-locking-clause
+
   tsql-maybe-update-statistics-with-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
@@ -801,6 +823,18 @@ contexts:
   tsql-inside-update-statistics-with-clause:
     - include: pop-before-statement-end
     - include: tsql-with-simple-option-list
+
+  tsql-pivot-clauses:
+    # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
+    # <unpivoted table> ::= <table source> UNPIVOT <unpivot clause> [ [ AS ] <table alias> ]
+    # <pivot clause> ::= ( <aggregate function> ( <value column> [ [ , ] ... ] )
+    #   FOR <pivot column> IN ( <column list> ) )
+    # <unpivot clause> ::= ( <value column> FOR <pivot column> IN ( <column list> ) )
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot
+    - match: \b(?i:pivot|unpivot)\b
+      scope: keyword.other.tsql
+      push: [maybe-table-alias, maybe-group]
 
   set-clause-target-variable:
     # <set clause> ::= ... | <local variable> = <expression>
@@ -875,178 +909,9 @@ contexts:
     # see <table hint clause> (WITH at the end of a line, options on the next one)
     - include: tsql-with-group
 
-###[ DECLARE STATEMENTS ]######################################################
+###[ ADMINISTRATION STATEMENTS ]###############################################
 
-  declare-statements:
-    # <declare local variable statement> ::= DECLARE
-    #   { <local variable> [ AS ] <data type> [ = <value> ] | <cursor variable name> CURSOR
-    #   | <table variable name> [ AS ] <table type definition> }
-    #   [ , ... ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:declare)\b
-      scope: keyword.declaration.variable.sql
-      push:
-        - declare-meta
-        - inside-declaration
-
-  inside-declaration:
-    - meta_prepend: true
-    # <local variable declaration> ::= <local variable> [ AS ] <data type> [ = <value> ]
-    - match: (@){{simple_identifier}}
-      scope: variable.other.readwrite.declaration.tsql
-      captures:
-        1: punctuation.definition.variable.tsql
-      set:
-        - tsql-maybe-next-declaration
-        - tsql-maybe-declare-variable-value
-        - expect-type
-        - maybe-assignment-as
-    # <declare cursor statement> ::= DECLARE <cursor name> [ INSENSITIVE ] [ SCROLL ] CURSOR
-    #   FOR <select statement> [ FOR { READ_ONLY | UPDATE [ OF <column name> [ , ... ] ] } ]
-    #   | DECLARE <cursor name> CURSOR [ <cursor option> ... ] FOR <select statement>
-    #   [ FOR UPDATE [ OF <column name> [ , ... ] ] ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
-    # (names without @ are cursor names)
-    - match: (?=\w|\[)
-      set:
-        - variable-declaration-type
-        - cursor-name
-        - single-identifier
-
-  tsql-maybe-declare-variable-value:
-    - match: =
-      scope: keyword.operator.assignment.sql
-      set: tsql-declare-variable-value
-    - include: else-pop
-
-  tsql-declare-variable-value:
-    - include: pop-before-comma
-    - include: pop-before-statement-end
-    - include: expressions-or-column-names
-
-  tsql-maybe-next-declaration:
-    - match: ','
-      scope: punctuation.separator.sequence.tsql
-      set: inside-declaration
-    - include: else-pop
-
-  maybe-cursor-declaration-value:
-    # <cursor option> ::= LOCAL | GLOBAL | FORWARD_ONLY | SCROLL | STATIC | KEYSET | DYNAMIC
-    #   | FAST_FORWARD | READ_ONLY | SCROLL_LOCKS | OPTIMISTIC | TYPE_WARNING
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
-    - meta_prepend: true
-    - match: \b{{cursor_options}}\b
-      scope: storage.modifier.tsql
-
-###[ GRANT STATEMENTS ]########################################################
-
-  grant-statements:
-    # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <securable> ]
-    #   TO <principal> [ , ... ] [ CASCADE ] [ AS <principal> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/deny-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:deny)\b
-      scope: keyword.other.authorization.tsql
-      push:
-        - tsql-deny-meta
-        - inside-grant-statement
-
-  tsql-deny-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.deny.sql
-    - include: immediately-pop
-
-###[ OTHER STATEMENTS ]########################################################
-
-  other-statements:
-    - meta_prepend: true
-    # context keywords
-    - include: use-statements
-    # control flow keywords
-    # <try catch statement> ::= BEGIN TRY { <sql statement> | <statement block> } END TRY
-    #   BEGIN CATCH [ { <sql statement> | <statement block> } ] END CATCH
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
-    # (the lookahead tells BEGIN TRY from BEGIN ... END blocks)
-    - match: \b(?i:begin)\b(?=\s+(?i:try|catch)\b)
-      scope: keyword.control.exception.tsql
-      push:
-        - tsql-inside-try-catch-block
-        - tsql-maybe-try-catch-keyword
-    - include: tsql-end-try-catch-keywords
-    # <begin end block> ::= BEGIN { <sql statement> | <statement block> } END
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-end-transact-sql
-    - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
-      scope: keyword.control.flow.begin.sql
-      push: inside-compound-statement
-    # <break statement> ::= BREAK
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/break-transact-sql
-    - match: \b(?i:break)\b
-      scope: keyword.control.flow.break.tsql
-    # <continue statement> ::= CONTINUE
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/continue-transact-sql
-    - include: continue-keywords
-    # <if statement> ::= IF <boolean expression> { <sql statement> | <statement block> }
-    #   [ ELSE { <sql statement> | <statement block> } ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
-    # <while statement> ::= WHILE <boolean expression>
-    #   { <sql statement> | <statement block> | BREAK | CONTINUE }
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
-    # (IF, ELSE, WHILE and END: after tsql-end-try-catch-keywords, which takes END TRY | CATCH)
-    - include: control-flow-keywords
-    - include: tsql-execute-statements
-    # <go command> ::= GO [ <count> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go
-    - match: \b(?i:go)\b
-      scope: keyword.control.flow.go.tsql
-    # <goto statement> ::= GOTO <label>
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
-    - match: \b(?i:goto)\b
-      scope: keyword.control.flow.goto.tsql
-      push: expect-label-name
-    # <return statement> ::= RETURN [ <integer expression> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/return-transact-sql
-    - include: return-keywords
-    # <throw statement> ::= THROW [ { <error number> | <local variable> }
-    #   , { <message> | <local variable> } , { <state> | <local variable> } ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/throw-transact-sql
-    - match: \b(?i:throw)\b
-      scope: keyword.control.flow.throw.tsql
-    # see <waitfor statement>
-    - match: \b(?i:waitfor)\b
-      scope: keyword.control.flow.waitfor.tsql
-      push: tsql-maybe-waitfor-keyword
-    # builtin functions
-    # <print statement> ::= PRINT <msg str> | <local variable> | <string expr>
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/print-transact-sql
-    - match: \b(?i:print)\b
-      scope: support.function.tsql
-      push: tsql-inside-print-statement
-    # see <raiserror statement>
-    - match: (?=\b(?i:raiserror)\b)
-      push: tsql-inside-raiserror-statement
-    # other keywords
-    # <backup statement> ::= BACKUP DATABASE { <database name> | <database name var> }
-    #   [ <file or filegroup> [ , ... ] ] TO <backup device> [ , ... ] [ <mirror to clause> ]
-    #   [ WITH { DIFFERENTIAL | <general with options> [ , ... ] } ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
-    - match: \b(?i:backup)\b
-      scope: keyword.other.tsql
-      push:
-        - tsql-inside-backup-statement
-        - tsql-maybe-backup-target
-    # <restore statement> ::= RESTORE { DATABASE | LOG } { <database name> | <database name var> }
-    #   [ <file or filegroup> [ , ... ] ] [ FROM <backup device> [ , ... ] ]
-    #   [ WITH { RECOVERY | NORECOVERY | STANDBY = <standby file name> } [ , ... ]
-    #   [ , <general with options> [ , ... ] ] ]
-    # <restore information statement> ::= RESTORE { FILELISTONLY | HEADERONLY | LABELONLY
-    #   | VERIFYONLY } FROM <backup device> [ WITH <general with options> [ , ... ] ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
-    - match: \b(?i:restore)\b
-      scope: keyword.other.tsql
-      push:
-        - tsql-inside-restore-statement
-        - tsql-maybe-restore-target
+  tsql-administration-statements:
     # <checkpoint statement> ::= CHECKPOINT [ <checkpoint duration> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/checkpoint-transact-sql
     - match: \b(?i:checkpoint)\b
@@ -1097,49 +962,236 @@ contexts:
     - match: \b(?i:shutdown)\b
       scope: keyword.other.tsql
       push:
-        - tsql-shutdown-meta
+        - shutdown-meta
         - tsql-inside-admin-statement
-    # <enable trigger statement> ::= ENABLE TRIGGER { [ <schema name> . ] <trigger name> [ , ... ]
-    #   | ALL } ON { <object name> | DATABASE | ALL SERVER }
-    # <disable trigger statement> ::= DISABLE TRIGGER { [ <schema name> . ] <trigger name>
-    #   [ , ... ] | ALL } ON { <object name> | DATABASE | ALL SERVER }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/enable-trigger-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/disable-trigger-transact-sql
-    # (the lookahead tells the statements from columns named enable or disable)
-    - match: \b(?i:enable)\b(?=\s+(?i:trigger)\b)
-      scope: keyword.other.ddl.tsql
-      push:
-        - tsql-enable-meta
-        - tsql-inside-enable-trigger-clause
-    - match: \b(?i:disable)\b(?=\s+(?i:trigger)\b)
-      scope: keyword.other.ddl.tsql
-      push:
-        - tsql-disable-meta
-        - tsql-inside-enable-trigger-clause
-    # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
-    # <unpivoted table> ::= <table source> UNPIVOT <unpivot clause> [ [ AS ] <table alias> ]
-    # <pivot clause> ::= ( <aggregate function> ( <value column> [ [ , ] ... ] )
-    #   FOR <pivot column> IN ( <column list> ) )
-    # <unpivot clause> ::= ( <value column> FOR <pivot column> IN ( <column list> ) )
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot
-    - match: \b(?i:pivot|unpivot)\b
+
+  tsql-checkpoint-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.checkpoint.sql
+    - include: immediately-pop
+
+  tsql-dbcc-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.dbcc.sql
+    - include: immediately-pop
+
+  tsql-inside-admin-statement:
+    # [ <argument> ] [ WITH <option> [ , ... ] ]
+    - match: \b(?i:with)\b
       scope: keyword.other.tsql
-      push: [maybe-table-alias, maybe-group]
-    # see <for clause>, <cursor update clause> (the base rule needs the next word on the line)
-    - match: \b(?i:for)\b
+      push:
+        - with-clause-meta
+        - tsql-with-simple-option-list
+    - include: pop-before-statement-end
+    - include: expressions
+
+  tsql-kill-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.kill.sql
+    - include: immediately-pop
+
+  tsql-maybe-dbcc-command:
+    - match: '{{simple_identifier}}'
+      scope: support.function.dbcc.tsql
+      set: maybe-function-call-argument-list
+    - include: else-pop
+
+  tsql-reconfigure-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.reconfigure.sql
+    - include: immediately-pop
+
+  tsql-revert-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.revert.sql
+    - include: immediately-pop
+
+  tsql-setuser-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.setuser.sql
+    - include: immediately-pop
+
+###[ BACKUP STATEMENTS ]#######################################################
+
+  tsql-backup-statements:
+    # <backup statement> ::= BACKUP DATABASE { <database name> | <database name var> }
+    #   [ <file or filegroup> [ , ... ] ] TO <backup device> [ , ... ] [ <mirror to clause> ]
+    #   [ WITH { DIFFERENTIAL | <general with options> [ , ... ] } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
+    - match: \b(?i:backup)\b
       scope: keyword.other.tsql
-      push: inside-locking-clause
-    # <scope resolution> ::= <type name> :: <static member>
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/scope-resolution-operator-transact-sql
-    - match: \b\w+(?=::)
+      push:
+        - tsql-inside-backup-statement
+        - tsql-maybe-backup-target
+    # <restore statement> ::= RESTORE { DATABASE | LOG } { <database name> | <database name var> }
+    #   [ <file or filegroup> [ , ... ] ] [ FROM <backup device> [ , ... ] ]
+    #   [ WITH { RECOVERY | NORECOVERY | STANDBY = <standby file name> } [ , ... ]
+    #   [ , <general with options> [ , ... ] ] ]
+    # <restore information statement> ::= RESTORE { FILELISTONLY | HEADERONLY | LABELONLY
+    #   | VERIFYONLY } FROM <backup device> [ WITH <general with options> [ , ... ] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
+    - match: \b(?i:restore)\b
+      scope: keyword.other.tsql
+      push:
+        - tsql-inside-restore-statement
+        - tsql-maybe-restore-target
+
+  tsql-inside-backup-statement:
+    - meta_scope: meta.statement.backup.sql
+    - include: tsql-backup-clause-list
+
+  tsql-backup-clause-list:
+    # see <backup statement>: TO <backup device> [ , ... ]
+    - include: tsql-to-keywords
+    # <backup device> ::= <logical device name> | <logical device name var>
+    #   | { DISK | TAPE | URL } = { '<physical device name>' | <physical device name var> | 'NUL' }
+    - match: \b{{backup_devices}}\b
+      scope: keyword.other.tsql
+      push: tsql-maybe-backup-device-assignment-operator
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - tsql-inside-backup-with-clause
+    - include: pop-before-statement-end
+    - include: sql
+
+  tsql-inside-backup-with-clause:
+    # see <backup statement>: WITH { DIFFERENTIAL | <general with options> [ , ... ] }
+    # see <restore statement>: WITH MOVE '<logical file name>' TO '<operating system file name>'
+    - include: pop-before-statement-end
+    - include: tsql-to-keywords
+    - include: strings
+    - include: tsql-with-simple-option-list
+
+  tsql-maybe-backup-device-assignment-operator:
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-inside-restore-statement:
+    - meta_scope: meta.statement.restore.sql
+    # see <restore statement>: FROM <backup device> [ , ... ]
+    - match: \b(?i:from)\b
+      scope: keyword.other.tsql
+    - include: tsql-backup-clause-list
+
+  tsql-maybe-backup-target:
+    # see <backup statement>: BACKUP { DATABASE | LOG } { <database name> | <database name var> }
+    - match: \b(?i:database|log)\b
+      scope: keyword.other.tsql
+      set: expect-database-name
+    - include: else-pop
+
+  tsql-maybe-restore-target:
+    # see <restore information statement>
+    - match: \b(?i:filelistonly|headeronly|labelonly|verifyonly)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: tsql-maybe-backup-target
+
+###[ CONTROL FLOW STATEMENTS ]#################################################
+
+  tsql-control-flow-statements:
+    # <try catch statement> ::= BEGIN TRY { <sql statement> | <statement block> } END TRY
+    #   BEGIN CATCH [ { <sql statement> | <statement block> } ] END CATCH
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
+    # (the lookahead tells BEGIN TRY from BEGIN ... END blocks)
+    - match: \b(?i:begin)\b(?=\s+(?i:try|catch)\b)
+      scope: keyword.control.exception.tsql
+      push:
+        - tsql-inside-try-catch-block
+        - tsql-maybe-try-catch-keyword
+    - include: tsql-end-try-catch-keywords
+    # <begin end block> ::= BEGIN { <sql statement> | <statement block> } END
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-end-transact-sql
+    - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
+      scope: keyword.control.flow.begin.sql
+      push: inside-compound-statement
+    # <break statement> ::= BREAK
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/break-transact-sql
+    - match: \b(?i:break)\b
+      scope: keyword.control.flow.break.tsql
+    # <continue statement> ::= CONTINUE
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/continue-transact-sql
+    - include: continue-keywords
+    # <if statement> ::= IF <boolean expression> { <sql statement> | <statement block> }
+    #   [ ELSE { <sql statement> | <statement block> } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
+    # <while statement> ::= WHILE <boolean expression>
+    #   { <sql statement> | <statement block> | BREAK | CONTINUE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
+    # (IF, ELSE, WHILE and END: after tsql-end-try-catch-keywords, which takes END TRY | CATCH)
+    - include: control-flow-keywords
+    # <go command> ::= GO [ <count> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go
+    - match: \b(?i:go)\b
+      scope: keyword.control.flow.go.tsql
+    # <goto statement> ::= GOTO <label>
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
+    - match: \b(?i:goto)\b
+      scope: keyword.control.flow.goto.tsql
+      push: expect-label-name
+    # <return statement> ::= RETURN [ <integer expression> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/return-transact-sql
+    - include: return-keywords
+    # <throw statement> ::= THROW [ { <error number> | <local variable> }
+    #   , { <message> | <local variable> } , { <state> | <local variable> } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/throw-transact-sql
+    - match: \b(?i:throw)\b
+      scope: keyword.control.flow.throw.tsql
+    # see <waitfor statement>
+    - match: \b(?i:waitfor)\b
+      scope: keyword.control.flow.waitfor.tsql
+      push: tsql-maybe-waitfor-keyword
+
+  tsql-end-try-catch-keywords:
+    # END TRY | END CATCH without matching BEGIN
+    - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
+      scope: keyword.control.exception.tsql
+      push: tsql-maybe-try-catch-keyword
+
+  tsql-maybe-try-catch-keyword:
+    - match: \b(?i:try|catch)\b
+      scope: keyword.control.exception.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-inside-try-catch-block:
+    - meta_scope: meta.block.sql
+    - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
+      scope: keyword.control.exception.tsql
+      push: tsql-maybe-try-catch-block-end-keyword
+    - include: tsql-pop-before-go
+    - include: sql
+
+  tsql-maybe-try-catch-block-end-keyword:
+    # pops the block as well
+    - match: \b(?i:try|catch)\b
+      scope: keyword.control.exception.tsql
+      pop: 2
+    - include: else-pop
+
+  tsql-maybe-waitfor-keyword:
+    # <waitfor statement> ::= WAITFOR { DELAY '<time to pass>' | TIME '<time to execute>'
+    #   | [ ( <receive statement> ) | ( <get conversation group statement> ) ]
+    #   [ , TIMEOUT <timeout> ] }
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/waitfor-transact-sql
+    - match: \b(?i:delay|time)\b
       scope: storage.type.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-label-definitions:
     # <label definition> ::= <label> :
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
     - match: \b(\w+)(:)
       captures:
         1: entity.name.label.tsql
         2: punctuation.definition.label.tsql
+
+###[ CURSOR STATEMENTS ]#######################################################
 
   cursor-statements:
     # <open statement> ::= OPEN { [ GLOBAL ] <cursor name> | <cursor variable name> }
@@ -1206,37 +1258,71 @@ contexts:
     - meta_scope: meta.statement.open.sql
     - include: immediately-pop
 
-  tsql-checkpoint-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.checkpoint.sql
-    - include: immediately-pop
+###[ DECLARE STATEMENTS ]######################################################
 
-  tsql-dbcc-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.dbcc.sql
-    - include: immediately-pop
+  declare-statements:
+    # <declare local variable statement> ::= DECLARE
+    #   { <local variable> [ AS ] <data type> [ = <value> ] | <cursor variable name> CURSOR
+    #   | <table variable name> [ AS ] <table type definition> }
+    #   [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:declare)\b
+      scope: keyword.declaration.variable.sql
+      push:
+        - declare-meta
+        - inside-declaration
 
-  tsql-disable-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.disable.sql
-    - include: immediately-pop
+  inside-declaration:
+    - meta_prepend: true
+    # <local variable declaration> ::= <local variable> [ AS ] <data type> [ = <value> ]
+    - match: (@){{simple_identifier}}
+      scope: variable.other.readwrite.declaration.tsql
+      captures:
+        1: punctuation.definition.variable.tsql
+      set:
+        - tsql-maybe-next-declaration
+        - tsql-maybe-declare-variable-value
+        - expect-type
+        - maybe-assignment-as
+    # <declare cursor statement> ::= DECLARE <cursor name> [ INSENSITIVE ] [ SCROLL ] CURSOR
+    #   FOR <select statement> [ FOR { READ_ONLY | UPDATE [ OF <column name> [ , ... ] ] } ]
+    #   | DECLARE <cursor name> CURSOR [ <cursor option> ... ] FOR <select statement>
+    #   [ FOR UPDATE [ OF <column name> [ , ... ] ] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
+    # (names without @ are cursor names)
+    - match: (?=\w|\[)
+      set:
+        - variable-declaration-type
+        - cursor-name
+        - single-identifier
 
-  tsql-enable-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.enable.sql
-    - include: immediately-pop
-
-  tsql-end-try-catch-keywords:
-    # END TRY | END CATCH without matching BEGIN
-    - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
-      scope: keyword.control.exception.tsql
-      push: tsql-maybe-try-catch-keyword
-
-  tsql-maybe-try-catch-keyword:
-    - match: \b(?i:try|catch)\b
-      scope: keyword.control.exception.tsql
-      pop: 1
+  tsql-maybe-declare-variable-value:
+    - match: =
+      scope: keyword.operator.assignment.sql
+      set: tsql-declare-variable-value
     - include: else-pop
+
+  tsql-declare-variable-value:
+    - include: pop-before-comma
+    - include: pop-before-statement-end
+    - include: expressions-or-column-names
+
+  tsql-maybe-next-declaration:
+    - match: ','
+      scope: punctuation.separator.sequence.tsql
+      set: inside-declaration
+    - include: else-pop
+
+  maybe-cursor-declaration-value:
+    # <cursor option> ::= LOCAL | GLOBAL | FORWARD_ONLY | SCROLL | STATIC | KEYSET | DYNAMIC
+    #   | FAST_FORWARD | READ_ONLY | SCROLL_LOCKS | OPTIMISTIC | TYPE_WARNING
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
+    - meta_prepend: true
+    - match: \b{{cursor_options}}\b
+      scope: storage.modifier.tsql
+
+###[ EXECUTE STATEMENTS ]######################################################
 
   tsql-execute-statements:
     # see <execute statement>
@@ -1333,70 +1419,44 @@ contexts:
       pop: 1
     - include: else-pop
 
-  tsql-inside-admin-statement:
-    # [ <argument> ] [ WITH <option> [ , ... ] ]
-    - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+###[ GRANT STATEMENTS ]########################################################
+
+  grant-statements:
+    # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <securable> ]
+    #   TO <principal> [ , ... ] [ CASCADE ] [ AS <principal> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/deny-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:deny)\b
+      scope: keyword.other.authorization.tsql
       push:
-        - with-clause-meta
-        - tsql-with-simple-option-list
-    - include: pop-before-statement-end
-    - include: expressions
+        - tsql-deny-meta
+        - inside-grant-statement
 
-  tsql-inside-backup-statement:
-    - meta_scope: meta.statement.backup.sql
-    - include: tsql-backup-clause-list
+  tsql-deny-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.deny.sql
+    - include: immediately-pop
 
-  tsql-backup-clause-list:
-    # see <backup statement>: TO <backup device> [ , ... ]
-    - include: tsql-to-keywords
-    # <backup device> ::= <logical device name> | <logical device name var>
-    #   | { DISK | TAPE | URL } = { '<physical device name>' | <physical device name var> | 'NUL' }
-    - match: \b{{backup_devices}}\b
-      scope: keyword.other.tsql
-      push: tsql-maybe-backup-device-assignment-operator
-    - match: \b(?i:with)\b
-      scope: keyword.other.tsql
-      push:
-        - with-clause-meta
-        - tsql-inside-backup-with-clause
-    - include: pop-before-statement-end
-    - include: sql
+###[ PRINT STATEMENTS ]########################################################
 
-  tsql-inside-backup-with-clause:
-    # see <backup statement>: WITH { DIFFERENTIAL | <general with options> [ , ... ] }
-    # see <restore statement>: WITH MOVE '<logical file name>' TO '<operating system file name>'
-    - include: pop-before-statement-end
-    - include: tsql-to-keywords
-    - include: strings
-    - include: tsql-with-simple-option-list
-
-  tsql-maybe-backup-device-assignment-operator:
-    - match: =
-      scope: keyword.operator.assignment.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-inside-enable-trigger-clause:
-    - match: \b(?i:trigger)\b
-      scope: keyword.other.ddl.sql
-      set: tsql-maybe-trigger-name-list
-    - include: else-pop
-
-  tsql-maybe-trigger-name-list:
-    # see <enable trigger statement>: { <trigger name> [ , ... ] | ALL } ON <target>
-    - match: \b(?i:all)\b
-      scope: constant.language.all.tsql
-    - include: tsql-trigger-on-clause
-    - include: comma-separators
-    - include: pop-before-statement-end
-    - include: other-names
-    - include: else-pop
+  tsql-print-statements:
+    # <print statement> ::= PRINT <msg str> | <local variable> | <string expr>
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/print-transact-sql
+    - match: \b(?i:print)\b
+      scope: support.function.tsql
+      push: tsql-inside-print-statement
 
   tsql-inside-print-statement:
     - meta_scope: meta.statement.print.sql
     - include: pop-before-statement-end
     - include: sql
+
+###[ RAISERROR STATEMENTS ]####################################################
+
+  tsql-raiserror-statements:
+    # see <raiserror statement>
+    - match: (?=\b(?i:raiserror)\b)
+      push: tsql-inside-raiserror-statement
 
   tsql-inside-raiserror-statement:
     # <raiserror statement> ::= RAISERROR ( { <msg id> | <msg str> | <local variable> }
@@ -1420,83 +1480,6 @@ contexts:
       scope: constant.language.with.tsql
     - include: comma-separators
     - include: else-pop
-
-  tsql-inside-restore-statement:
-    - meta_scope: meta.statement.restore.sql
-    # see <restore statement>: FROM <backup device> [ , ... ]
-    - match: \b(?i:from)\b
-      scope: keyword.other.tsql
-    - include: tsql-backup-clause-list
-
-  tsql-inside-try-catch-block:
-    - meta_scope: meta.block.sql
-    - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
-      scope: keyword.control.exception.tsql
-      push: tsql-maybe-try-catch-block-end-keyword
-    - include: tsql-pop-before-go
-    - include: sql
-
-  tsql-maybe-try-catch-block-end-keyword:
-    # pops the block as well
-    - match: \b(?i:try|catch)\b
-      scope: keyword.control.exception.tsql
-      pop: 2
-    - include: else-pop
-
-  tsql-kill-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.kill.sql
-    - include: immediately-pop
-
-  tsql-maybe-backup-target:
-    # see <backup statement>: BACKUP { DATABASE | LOG } { <database name> | <database name var> }
-    - match: \b(?i:database|log)\b
-      scope: keyword.other.tsql
-      set: expect-database-name
-    - include: else-pop
-
-  tsql-maybe-dbcc-command:
-    - match: '{{simple_identifier}}'
-      scope: support.function.dbcc.tsql
-      set: maybe-function-call-argument-list
-    - include: else-pop
-
-  tsql-maybe-restore-target:
-    # see <restore information statement>
-    - match: \b(?i:filelistonly|headeronly|labelonly|verifyonly)\b
-      scope: keyword.other.tsql
-      pop: 1
-    - include: tsql-maybe-backup-target
-
-  tsql-maybe-waitfor-keyword:
-    # <waitfor statement> ::= WAITFOR { DELAY '<time to pass>' | TIME '<time to execute>'
-    #   | [ ( <receive statement> ) | ( <get conversation group statement> ) ]
-    #   [ , TIMEOUT <timeout> ] }
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/waitfor-transact-sql
-    - match: \b(?i:delay|time)\b
-      scope: storage.type.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-reconfigure-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.reconfigure.sql
-    - include: immediately-pop
-
-  tsql-revert-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.revert.sql
-    - include: immediately-pop
-
-  tsql-setuser-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.setuser.sql
-    - include: immediately-pop
-
-  tsql-shutdown-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.shutdown.sql
-    - include: immediately-pop
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
@@ -1593,6 +1576,53 @@ contexts:
     - match: \b(?i:tran(?:saction)?)\b
       scope: keyword.other.luw.sql
       pop: 1
+    - include: else-pop
+
+###[ TRIGGER STATEMENTS ]######################################################
+
+  tsql-trigger-statements:
+    # <enable trigger statement> ::= ENABLE TRIGGER { [ <schema name> . ] <trigger name> [ , ... ]
+    #   | ALL } ON { <object name> | DATABASE | ALL SERVER }
+    # <disable trigger statement> ::= DISABLE TRIGGER { [ <schema name> . ] <trigger name>
+    #   [ , ... ] | ALL } ON { <object name> | DATABASE | ALL SERVER }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/enable-trigger-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/disable-trigger-transact-sql
+    # (the lookahead tells the statements from columns named enable or disable)
+    - match: \b(?i:enable)\b(?=\s+(?i:trigger)\b)
+      scope: keyword.other.ddl.tsql
+      push:
+        - tsql-enable-meta
+        - tsql-inside-enable-trigger-clause
+    - match: \b(?i:disable)\b(?=\s+(?i:trigger)\b)
+      scope: keyword.other.ddl.tsql
+      push:
+        - tsql-disable-meta
+        - tsql-inside-enable-trigger-clause
+
+  tsql-disable-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.disable.sql
+    - include: immediately-pop
+
+  tsql-enable-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.enable.sql
+    - include: immediately-pop
+
+  tsql-inside-enable-trigger-clause:
+    - match: \b(?i:trigger)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-trigger-name-list
+    - include: else-pop
+
+  tsql-maybe-trigger-name-list:
+    # see <enable trigger statement>: { <trigger name> [ , ... ] | ALL } ON <target>
+    - match: \b(?i:all)\b
+      scope: constant.language.all.tsql
+    - include: tsql-trigger-on-clause
+    - include: comma-separators
+    - include: pop-before-statement-end
+    - include: other-names
     - include: else-pop
 
 ###[ EXPRESSIONS ]#############################################################
@@ -2584,6 +2614,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/compound-operators-transact-sql
     - match: '[-+/*%&^|]='
       scope: keyword.operator.assignment.tsql
+
+  tsql-scope-resolution-operators:
+    # <scope resolution> ::= <type name> :: <static member>
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/scope-resolution-operator-transact-sql
+    - match: \b\w+(?=::)
+      scope: storage.type.tsql
 
   tsql-to-keywords:
     # TO of BACKUP ... TO, MOVE ... TO, <range>

@@ -38,6 +38,20 @@ contexts:
     - meta_append: true
     - include: pgsql-explain-statements
 
+  other-statements:
+    - meta_prepend: true
+    - include: pgsql-comment-statements
+    - include: pgsql-control-flow-statements
+    - include: pgsql-copy-statements
+    - include: pgsql-do-statements
+    - include: pgsql-lock-statements
+    - include: pgsql-maintenance-statements
+    - include: pgsql-notify-statements
+    - include: pgsql-perform-statements
+    - include: pgsql-refresh-statements
+    - include: pgsql-show-statements
+    - include: pgsql-wait-statements
+
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
@@ -1237,6 +1251,146 @@ contexts:
     - include: locking-clauses
     - include: else-pop
 
+###[ CONTROL FLOW STATEMENTS ]#################################################
+
+  pgsql-control-flow-statements:
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
+    # <if statement> ::= IF <boolean expression> THEN <statements>
+    #   [ ELSIF <boolean expression> THEN <statements> ... ] [ ELSE <statements> ] END IF
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
+    # (IF, ELSIF, ELSE and THEN: see control-flow-keywords)
+    # <integer for loop> ::= [ << <label> >> ] FOR <variable name> IN [ REVERSE ] <expression>
+    #   .. <expression> [ BY <expression> ] LOOP <statements> END LOOP [ <label> ]
+    # <query for loop> ::= [ << <label> >> ] FOR <target> IN <query expression>
+    #   LOOP <statements> END LOOP [ <label> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-INTEGER-FOR
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING
+    - match: \b(?i:for)\b(?!\s+{{for_non_loop_keywords}}\b)
+      scope: keyword.control.loop.psql
+      push:
+        - pgsql-inside-for-loop-clause
+        - expect-variable-name
+    # <loop statement> ::= [ << <label> >> ] LOOP <statements> END LOOP [ <label> ]
+    # <while statement> ::= [ << <label> >> ] WHILE <boolean expression>
+    #   LOOP <statements> END LOOP [ <label> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS
+    # (LOOP and WHILE: see control-flow-keywords)
+    # TODO: prioritize variables over columns when not in a select statement etc.
+    # see <if statement>
+    # (END IF etc. before END)
+    - include: psm-end-keywords
+    - include: control-flow-keywords
+    - include: if-statement-keywords
+    # <continue statement> ::= CONTINUE [ <label> ] [ WHEN <boolean expression> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE
+    - include: continue-keywords
+    # <exit statement> ::= EXIT [ <label> ] [ WHEN <boolean expression> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
+    - include: exit-keywords
+    # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
+    #   | RETURN QUERY <query expression>
+    #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
+    - include: return-keywords
+    # <raise statement> ::= RAISE [ <level> ] '<format>' [ , <expression> [ , ... ] ]
+    #   [ USING <option> { = | := } <expression> [ , ... ] ]
+    #   | RAISE [ <level> ] <condition name> [ USING ... ]
+    #   | RAISE [ <level> ] SQLSTATE '<sqlstate>' [ USING ... ]
+    #   | RAISE [ <level> ] USING <option> { = | := } <expression> [ , ... ] | RAISE
+    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
+    - match: \b(?i:raise)\b
+      scope: keyword.control.flow.raise.psql
+      push:
+        - pgsql-inside-raise-statement
+        - pgsql-maybe-raise-level
+
+  pgsql-inside-for-loop-clause:
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
+      set: pgsql-for-loop-range
+    - include: else-pop
+
+  pgsql-for-loop-range:
+    # see <integer for loop>: [ REVERSE ] <expression> .. <expression> [ BY <expression> ]
+    - match: \b(?i:reverse)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:by)\b
+      scope: keyword.other.psql
+    # the query of a query FOR loop, or the loop body
+    - match: (?=\b{{for_loop_body_begin}}\b)
+      pop: 1
+    - include: expressions-or-column-names
+
+  pgsql-inside-raise-statement:
+    - meta_scope: meta.statement.raise.sql
+    - include: pop-before-statement-end
+    # see <raise statement>: USING <option> { = | := } <expression> [ , ... ]
+    - match: \b(?i:using)\b
+      scope: keyword.other.psql
+      push: pgsql-raise-using-option-list
+    - include: sql
+
+  pgsql-raise-using-option-list:
+    # <option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
+    #   | SCHEMA
+    - match: \b{{raise_options}}\b
+      scope: storage.modifier.psql
+    - match: ':?='
+      scope: keyword.operator.assignment.psql
+    - include: expressions
+
+  pgsql-maybe-raise-level:
+    # see <raise statement>
+    # <level> ::= DEBUG | LOG | INFO | NOTICE | WARNING | EXCEPTION
+    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
+    - match: \b{{raise_levels}}\b
+      scope: constant.language.psql
+      set: pgsql-maybe-raise-condition
+    - include: pgsql-maybe-raise-condition
+
+  pgsql-maybe-raise-condition:
+    # RAISE [ <level> ] { <condition name> | SQLSTATE '<sqlstate>' }
+    - match: \b(?i:sqlstate)\b
+      scope: keyword.other.psql
+      pop: 1
+    - match: (?=\b(?i:using)\b)
+      pop: 1
+    - match: '{{simple_identifier}}'
+      scope: constant.other.condition.psql
+      pop: 1
+    - include: else-pop
+
+###[ COPY STATEMENTS ]#########################################################
+
+  pgsql-copy-statements:
+    # <copy statement> ::= COPY <table name> [ ( <column name> [ , ... ] ) ]
+    #   FROM { '<filename>' | PROGRAM '<command>' | STDIN }
+    #   [ [ WITH ] ( <copy option> [ , ... ] ) ] [ WHERE <condition> ]
+    #   | COPY { <table name> [ ( <column name> [ , ... ] ) ] | ( <query expression> ) }
+    #   TO { '<filename>' | PROGRAM '<command>' | STDOUT }
+    #   [ [ WITH ] ( <copy option> [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-copy.html
+    - match: \b(?i:copy)\b
+      scope: keyword.other.psql
+      push:
+        - pgsql-inside-copy-statement
+        - expect-table-name
+    # <copy source> ::= '<filename>' | PROGRAM '<command>' | STDIN | STDOUT
+    # https://www.postgresql.org/docs/current/sql-copy.html
+    - match: \b{{copy_sources}}\b
+      scope: support.constant.psql
+
+  pgsql-inside-copy-statement:
+    - meta_scope: meta.statement.copy.sql
+    # see <copy statement>: [ [ WITH ] ( <copy option> [ , ... ] ) ]
+    - include: pgsql-with-parameter-group-clauses
+    # see <copy statement>: TO { '<filename>' | PROGRAM '<command>' | STDOUT }
+    - match: \b(?i:to)\b
+      scope: keyword.other.dml.psql
+    - include: pop-before-statement-end
+    - include: sql
+
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:
@@ -1260,75 +1414,9 @@ contexts:
     - match: (?i:constant)\b
       scope: storage.modifier.psql
 
-###[ OTHER STATEMENTS ]########################################################
+###[ DO STATEMENTS ]###########################################################
 
-  other-statements:
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
-    - meta_prepend: true
-    - include: pgsql-comment-statements
-    # <if statement> ::= IF <boolean expression> THEN <statements>
-    #   [ ELSIF <boolean expression> THEN <statements> ... ] [ ELSE <statements> ] END IF
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
-    # (IF, ELSIF, ELSE and THEN: see control-flow-keywords)
-    # <integer for loop> ::= [ << <label> >> ] FOR <variable name> IN [ REVERSE ] <expression>
-    #   .. <expression> [ BY <expression> ] LOOP <statements> END LOOP [ <label> ]
-    # <query for loop> ::= [ << <label> >> ] FOR <target> IN <query expression>
-    #   LOOP <statements> END LOOP [ <label> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-INTEGER-FOR
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING
-    - match: \b(?i:for)\b(?!\s+{{for_non_loop_keywords}}\b)
-      scope: keyword.control.loop.psql
-      push:
-        - pgsql-inside-for-loop-clause
-        - expect-variable-name
-    # <loop statement> ::= [ << <label> >> ] LOOP <statements> END LOOP [ <label> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
-    # (LOOP and WHILE: see control-flow-keywords)
-    # TODO: prioritize variables over columns when not in a select statement etc.
-    # see <if statement>
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
-    # (END IF etc. before END)
-    - include: psm-end-keywords
-    - include: control-flow-keywords
-    - include: if-statement-keywords
-    # see <loop statement>
-    # <while statement> ::= [ << <label> >> ] WHILE <boolean expression>
-    #   LOOP <statements> END LOOP [ <label> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS
-    # <begin statement> ::= BEGIN [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
-    # https://www.postgresql.org/docs/current/sql-begin.html
-    - match: \b(?i:begin)\b
-      scope: keyword.other.luw.sql
-      push:
-        - transaction-meta
-        - pgsql-inside-begin-statement
-    # <continue statement> ::= CONTINUE [ <label> ] [ WHEN <boolean expression> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE
-    - include: continue-keywords
-    # <exit statement> ::= EXIT [ <label> ] [ WHEN <boolean expression> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
-    - include: exit-keywords
-    # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
-    #   | RETURN QUERY <query expression>
-    #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
-    - include: return-keywords
-    # <raise statement> ::= RAISE [ <level> ] '<format>' [ , <expression> [ , ... ] ]
-    #   [ USING <option> { = | := } <expression> [ , ... ] ]
-    #   | RAISE [ <level> ] <condition name> [ USING ... ]
-    #   | RAISE [ <level> ] SQLSTATE '<sqlstate>' [ USING ... ]
-    #   | RAISE [ <level> ] USING <option> { = | := } <expression> [ , ... ] | RAISE
-    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
-    - match: \b(?i:raise)\b
-      scope: keyword.control.flow.raise.psql
-      push:
-        - pgsql-inside-raise-statement
-        - pgsql-maybe-raise-level
-    # <perform statement> ::= PERFORM <query expression>
-    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL
-    - match: \b(?i:perform)\b
-      scope: keyword.other.psql
-      push: pgsql-inside-perform-statement
+  pgsql-do-statements:
     # <do statement> ::= DO [ LANGUAGE <language name> ] <code>
     # https://www.postgresql.org/docs/current/sql-do.html
     - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
@@ -1336,6 +1424,57 @@ contexts:
       push:
         - pgsql-do-meta
         - pgsql-maybe-dollar-quoted-body
+
+  pgsql-do-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.do.sql
+    - include: immediately-pop
+
+###[ LOCK STATEMENTS ]#########################################################
+
+  pgsql-lock-statements:
+    # <lock statement> ::= LOCK [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
+    #   [ IN <lock mode> MODE ] [ NOWAIT ]
+    # https://www.postgresql.org/docs/current/sql-lock.html
+    - match: \b(?i:lock)\b
+      scope: keyword.other.psql
+      push:
+        - pgsql-lock-meta
+        - pgsql-inside-lock-statement
+
+  pgsql-inside-lock-statement:
+    # see <lock statement>
+    # <lock mode> ::= ACCESS SHARE | ROW SHARE | ROW EXCLUSIVE | SHARE UPDATE EXCLUSIVE
+    #   | SHARE | SHARE ROW EXCLUSIVE | EXCLUSIVE | ACCESS EXCLUSIVE
+    # https://www.postgresql.org/docs/current/sql-lock.html
+    - match: \b(?i:only|table)\b
+      scope: keyword.other.psql
+    - match: \b(?i:in)\b
+      scope: keyword.other.psql
+      push: pgsql-maybe-lock-mode
+    - match: \b(?i:nowait)\b
+      scope: keyword.other.psql
+    - include: comma-separators
+    - include: pop-before-reserved-word
+    - include: pop-before-statement-end
+    - include: expect-table-names
+
+  pgsql-maybe-lock-mode:
+    - match: \b{{lock_mode_words}}\b
+      scope: keyword.other.psql
+    - match: \b(?i:mode)\b
+      scope: keyword.other.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-lock-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.lock.sql
+    - include: immediately-pop
+
+###[ MAINTENANCE STATEMENTS ]##################################################
+
+  pgsql-maintenance-statements:
     # <vacuum statement> ::= VACUUM [ ( <vacuum option> [ , ... ] ) ]
     #   [ <table and columns> [ , ... ] ]
     # <analyze statement> ::= ANALYZE [ ( <analyze option> [ , ... ] ) ]
@@ -1371,157 +1510,6 @@ contexts:
       push:
         - pgsql-maintenance-meta
         - pgsql-maybe-discard-target-keyword
-    # <wait statement> ::= WAIT FOR LSN '<lsn>' [ WITH ( <wait option> [ , ... ] ) ]
-    # <wait option> ::= MODE '<mode>' | TIMEOUT '<timeout>' | NO_THROW
-    # https://www.postgresql.org/docs/current/sql-wait.html
-    # (statements are reachable from expressions: the lookaheads keep column names)
-    - match: \b(?i:wait)\b(?=\s+(?i:for)\b)
-      scope: keyword.other.psql
-      push:
-        - pgsql-inside-wait-statement
-        - pgsql-maybe-wait-for-lsn-keyword
-    # <refresh materialized view statement> ::= REFRESH MATERIALIZED VIEW [ CONCURRENTLY ]
-    #   <materialized view name> [ WITH [ NO ] DATA ]
-    # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
-    - match: \b(?i:refresh)\b(?=\s+(?i:materialized)\b)
-      scope: keyword.other.ddl.psql
-      push:
-        - pgsql-inside-refresh-statement
-        - pgsql-maybe-refresh-target
-    # <show statement> ::= SHOW <configuration parameter> | SHOW ALL
-    # <reset statement> ::= RESET <configuration parameter> | RESET ALL
-    # https://www.postgresql.org/docs/current/sql-show.html
-    # https://www.postgresql.org/docs/current/sql-reset.html
-    - match: \b(?i:show|reset)\b
-      scope: keyword.other.psql
-      push:
-        - pgsql-show-meta
-        - pgsql-expect-setting-name
-    # <lock statement> ::= LOCK [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
-    #   [ IN <lock mode> MODE ] [ NOWAIT ]
-    # https://www.postgresql.org/docs/current/sql-lock.html
-    - match: \b(?i:lock)\b
-      scope: keyword.other.psql
-      push:
-        - pgsql-lock-meta
-        - pgsql-inside-lock-statement
-    # <copy statement> ::= COPY <table name> [ ( <column name> [ , ... ] ) ]
-    #   FROM { '<filename>' | PROGRAM '<command>' | STDIN }
-    #   [ [ WITH ] ( <copy option> [ , ... ] ) ] [ WHERE <condition> ]
-    #   | COPY { <table name> [ ( <column name> [ , ... ] ) ] | ( <query expression> ) }
-    #   TO { '<filename>' | PROGRAM '<command>' | STDOUT }
-    #   [ [ WITH ] ( <copy option> [ , ... ] ) ]
-    # https://www.postgresql.org/docs/current/sql-copy.html
-    - match: \b(?i:copy)\b
-      scope: keyword.other.psql
-      push:
-        - pgsql-inside-copy-statement
-        - expect-table-name
-    # <copy source> ::= '<filename>' | PROGRAM '<command>' | STDIN | STDOUT
-    # https://www.postgresql.org/docs/current/sql-copy.html
-    - match: \b{{copy_sources}}\b
-      scope: support.constant.psql
-    # <notify statement> ::= NOTIFY <channel> [ , <payload> ]
-    # <listen statement> ::= LISTEN <channel>
-    # <unlisten statement> ::= UNLISTEN { <channel> | * }
-    # https://www.postgresql.org/docs/current/sql-notify.html
-    # https://www.postgresql.org/docs/current/sql-listen.html
-    # https://www.postgresql.org/docs/current/sql-unlisten.html
-    - match: \b{{notification_commands}}\b
-      scope: keyword.other.psql
-      push:
-        - pgsql-inside-notify-statement
-        - expect-other-name
-    # <call statement> ::= CALL <procedure name> ( [ <argument> ] [ , ... ] )
-    # https://www.postgresql.org/docs/current/sql-call.html
-
-  inside-exit-statement:
-    # see <exit statement>, <continue statement>: [ <label> ] [ WHEN <boolean expression> ]
-    - meta_prepend: true
-    - match: \b(?i:when)\b
-      scope: keyword.control.conditional.when.psql
-      pop: 1
-    - match: '{{simple_identifier}}'
-      scope: entity.name.label.psql
-
-  pgsql-do-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.do.sql
-    - include: immediately-pop
-
-  pgsql-expect-setting-name:
-    # see <show statement>, <reset statement>: ALL | <configuration parameter>
-    #   | TIME ZONE | SESSION AUTHORIZATION
-    - include: all-constant
-    - match: \b(?i:time|session)\b
-      scope: constant.language.psql
-      set: pgsql-maybe-special-setting-name-keyword
-    - include: expect-variable-name
-
-  pgsql-maybe-special-setting-name-keyword:
-    - match: \b(?i:zone|authorization)\b
-      scope: constant.language.psql
-      pop: 1
-    - include: else-pop
-
-  pgsql-inside-begin-statement:
-    # see <begin statement>: [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
-    - match: \b(?i:work|transaction)\b
-      scope: keyword.other.luw.sql
-      set: maybe-transaction-characteristics
-    - include: maybe-transaction-characteristics
-
-  pgsql-inside-copy-statement:
-    - meta_scope: meta.statement.copy.sql
-    # see <copy statement>: [ [ WITH ] ( <copy option> [ , ... ] ) ]
-    - include: pgsql-with-parameter-group-clauses
-    # see <copy statement>: TO { '<filename>' | PROGRAM '<command>' | STDOUT }
-    - match: \b(?i:to)\b
-      scope: keyword.other.dml.psql
-    - include: pop-before-statement-end
-    - include: sql
-
-  pgsql-inside-for-loop-clause:
-    - match: \b(?i:in)\b
-      scope: keyword.operator.comparison.sql
-      set: pgsql-for-loop-range
-    - include: else-pop
-
-  pgsql-for-loop-range:
-    # see <integer for loop>: [ REVERSE ] <expression> .. <expression> [ BY <expression> ]
-    - match: \b(?i:reverse)\b
-      scope: storage.modifier.psql
-    - match: \b(?i:by)\b
-      scope: keyword.other.psql
-    # the query of a query FOR loop, or the loop body
-    - match: (?=\b{{for_loop_body_begin}}\b)
-      pop: 1
-    - include: expressions-or-column-names
-
-  pgsql-inside-lock-statement:
-    # see <lock statement>
-    # <lock mode> ::= ACCESS SHARE | ROW SHARE | ROW EXCLUSIVE | SHARE UPDATE EXCLUSIVE
-    #   | SHARE | SHARE ROW EXCLUSIVE | EXCLUSIVE | ACCESS EXCLUSIVE
-    # https://www.postgresql.org/docs/current/sql-lock.html
-    - match: \b(?i:only|table)\b
-      scope: keyword.other.psql
-    - match: \b(?i:in)\b
-      scope: keyword.other.psql
-      push: pgsql-maybe-lock-mode
-    - match: \b(?i:nowait)\b
-      scope: keyword.other.psql
-    - include: comma-separators
-    - include: pop-before-reserved-word
-    - include: pop-before-statement-end
-    - include: expect-table-names
-
-  pgsql-maybe-lock-mode:
-    - match: \b{{lock_mode_words}}\b
-      scope: keyword.other.psql
-    - match: \b(?i:mode)\b
-      scope: keyword.other.psql
-      pop: 1
-    - include: else-pop
 
   pgsql-inside-maintenance-statement:
     - meta_scope: meta.statement.maintenance.sql
@@ -1578,50 +1566,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  pgsql-inside-notify-statement:
-    - meta_scope: meta.statement.notify.sql
-    - include: pop-before-statement-end
-    - include: sql
-
-  pgsql-inside-perform-statement:
-    - meta_scope: meta.statement.perform.sql
-    - include: pop-before-statement-end
-    - include: sql
-
-  pgsql-inside-raise-statement:
-    - meta_scope: meta.statement.raise.sql
-    - include: pop-before-statement-end
-    # see <raise statement>: USING <option> { = | := } <expression> [ , ... ]
-    - match: \b(?i:using)\b
-      scope: keyword.other.psql
-      push: pgsql-raise-using-option-list
-    - include: sql
-
-  pgsql-raise-using-option-list:
-    # <option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
-    #   | SCHEMA
-    - match: \b{{raise_options}}\b
-      scope: storage.modifier.psql
-    - match: ':?='
-      scope: keyword.operator.assignment.psql
-    - include: expressions
-
-  pgsql-inside-refresh-statement:
-    - meta_scope: meta.statement.refresh.sql
-    - include: pop-before-statement-end
-    - include: sql
-
-  pgsql-inside-wait-statement:
-    - meta_scope: meta.statement.wait.sql
-    - include: pgsql-with-parameter-group-clauses
-    - include: pop-before-statement-end
-    - include: sql
-
-  pgsql-lock-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.lock.sql
-    - include: immediately-pop
-
   pgsql-maintenance-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.maintenance.sql
@@ -1662,26 +1606,56 @@ contexts:
     - match: '{{simple_identifier}}'
       scope: storage.modifier.psql
 
-  pgsql-maybe-raise-level:
-    # see <raise statement>
-    # <level> ::= DEBUG | LOG | INFO | NOTICE | WARNING | EXCEPTION
-    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
-    - match: \b{{raise_levels}}\b
-      scope: constant.language.psql
-      set: pgsql-maybe-raise-condition
-    - include: pgsql-maybe-raise-condition
+###[ NOTIFY STATEMENTS ]#######################################################
 
-  pgsql-maybe-raise-condition:
-    # RAISE [ <level> ] { <condition name> | SQLSTATE '<sqlstate>' }
-    - match: \b(?i:sqlstate)\b
+  pgsql-notify-statements:
+    # <notify statement> ::= NOTIFY <channel> [ , <payload> ]
+    # <listen statement> ::= LISTEN <channel>
+    # <unlisten statement> ::= UNLISTEN { <channel> | * }
+    # https://www.postgresql.org/docs/current/sql-notify.html
+    # https://www.postgresql.org/docs/current/sql-listen.html
+    # https://www.postgresql.org/docs/current/sql-unlisten.html
+    - match: \b{{notification_commands}}\b
       scope: keyword.other.psql
-      pop: 1
-    - match: (?=\b(?i:using)\b)
-      pop: 1
-    - match: '{{simple_identifier}}'
-      scope: constant.other.condition.psql
-      pop: 1
-    - include: else-pop
+      push:
+        - pgsql-inside-notify-statement
+        - expect-other-name
+
+  pgsql-inside-notify-statement:
+    - meta_scope: meta.statement.notify.sql
+    - include: pop-before-statement-end
+    - include: sql
+
+###[ PERFORM STATEMENTS ]######################################################
+
+  pgsql-perform-statements:
+    # <perform statement> ::= PERFORM <query expression>
+    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL
+    - match: \b(?i:perform)\b
+      scope: keyword.other.psql
+      push: pgsql-inside-perform-statement
+
+  pgsql-inside-perform-statement:
+    - meta_scope: meta.statement.perform.sql
+    - include: pop-before-statement-end
+    - include: sql
+
+###[ REFRESH STATEMENTS ]######################################################
+
+  pgsql-refresh-statements:
+    # <refresh materialized view statement> ::= REFRESH MATERIALIZED VIEW [ CONCURRENTLY ]
+    #   <materialized view name> [ WITH [ NO ] DATA ]
+    # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
+    - match: \b(?i:refresh)\b(?=\s+(?i:materialized)\b)
+      scope: keyword.other.ddl.psql
+      push:
+        - pgsql-inside-refresh-statement
+        - pgsql-maybe-refresh-target
+
+  pgsql-inside-refresh-statement:
+    - meta_scope: meta.statement.refresh.sql
+    - include: pop-before-statement-end
+    - include: sql
 
   pgsql-maybe-refresh-target:
     - match: \b(?i:materialized)\b
@@ -1694,11 +1668,31 @@ contexts:
         - pgsql-maybe-concurrently
     - include: else-pop
 
-  pgsql-maybe-wait-for-lsn-keyword:
-    - match: \b(?i:for)\b
+###[ SHOW STATEMENTS ]#########################################################
+
+  pgsql-show-statements:
+    # <show statement> ::= SHOW <configuration parameter> | SHOW ALL
+    # <reset statement> ::= RESET <configuration parameter> | RESET ALL
+    # https://www.postgresql.org/docs/current/sql-show.html
+    # https://www.postgresql.org/docs/current/sql-reset.html
+    - match: \b(?i:show|reset)\b
       scope: keyword.other.psql
-    - match: \b(?i:lsn)\b
-      scope: keyword.other.psql
+      push:
+        - pgsql-show-meta
+        - pgsql-expect-setting-name
+
+  pgsql-expect-setting-name:
+    # see <show statement>, <reset statement>: ALL | <configuration parameter>
+    #   | TIME ZONE | SESSION AUTHORIZATION
+    - include: all-constant
+    - match: \b(?i:time|session)\b
+      scope: constant.language.psql
+      set: pgsql-maybe-special-setting-name-keyword
+    - include: expect-variable-name
+
+  pgsql-maybe-special-setting-name-keyword:
+    - match: \b(?i:zone|authorization)\b
+      scope: constant.language.psql
       pop: 1
     - include: else-pop
 
@@ -1709,6 +1703,16 @@ contexts:
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
+  transaction-statements:
+    # <begin statement> ::= BEGIN [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
+    # https://www.postgresql.org/docs/current/sql-begin.html
+    - meta_prepend: true
+    - match: \b(?i:begin)\b
+      scope: keyword.other.luw.sql
+      push:
+        - transaction-meta
+        - pgsql-inside-begin-statement
+
   maybe-transaction-characteristics:
     # <transaction mode> ::= ISOLATION LEVEL <level> | READ WRITE | READ ONLY
     #   | [ NOT ] DEFERRABLE
@@ -1717,6 +1721,40 @@ contexts:
     - include: not-operators
     - match: \b(?i:deferrable)\b
       scope: constant.language.transaction.psql
+
+  pgsql-inside-begin-statement:
+    # see <begin statement>: [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
+    - match: \b(?i:work|transaction)\b
+      scope: keyword.other.luw.sql
+      set: maybe-transaction-characteristics
+    - include: maybe-transaction-characteristics
+
+###[ WAIT STATEMENTS ]#########################################################
+
+  pgsql-wait-statements:
+    # <wait statement> ::= WAIT FOR LSN '<lsn>' [ WITH ( <wait option> [ , ... ] ) ]
+    # <wait option> ::= MODE '<mode>' | TIMEOUT '<timeout>' | NO_THROW
+    # https://www.postgresql.org/docs/current/sql-wait.html
+    # (statements are reachable from expressions: the lookaheads keep column names)
+    - match: \b(?i:wait)\b(?=\s+(?i:for)\b)
+      scope: keyword.other.psql
+      push:
+        - pgsql-inside-wait-statement
+        - pgsql-maybe-wait-for-lsn-keyword
+
+  pgsql-inside-wait-statement:
+    - meta_scope: meta.statement.wait.sql
+    - include: pgsql-with-parameter-group-clauses
+    - include: pop-before-statement-end
+    - include: sql
+
+  pgsql-maybe-wait-for-lsn-keyword:
+    - match: \b(?i:for)\b
+      scope: keyword.other.psql
+    - match: \b(?i:lsn)\b
+      scope: keyword.other.psql
+      pop: 1
+    - include: else-pop
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -2087,6 +2125,17 @@ contexts:
     - match: \b(?i:true|false)\b
       scope: constant.language.boolean.psql
       pop: 1
+
+###[ KEYWORDS ]################################################################
+
+  inside-exit-statement:
+    # see <exit statement>, <continue statement>: [ <label> ] [ WHEN <boolean expression> ]
+    - meta_prepend: true
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.when.psql
+      pop: 1
+    - match: '{{simple_identifier}}'
+      scope: entity.name.label.psql
 
 ###[ TYPES ]###################################################################
 

@@ -17,6 +17,13 @@ contexts:
     - include: cql-batch-statements
     - include: cql-copy-statements
 
+  other-statements:
+    - meta_prepend: true
+    # see <use statement>
+    - include: use-statements
+    - include: cql-list-statements
+    - include: cql-source-statements
+
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
@@ -507,17 +514,9 @@ contexts:
   # CQL has no WITH queries
   with-clauses: []
 
-###[ OTHER STATEMENTS ]########################################################
+###[ LIST STATEMENTS ]#########################################################
 
-  other-statements:
-    - meta_prepend: true
-    # see <use statement>
-    - include: use-statements
-    # <source command> ::= SOURCE <string>
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#source
-    - match: \b(?i:source)\b
-      scope: keyword.other.cql
-      push: cql-inside-source-statement
+  cql-list-statements:
     # <list roles statement> ::= LIST ROLES [ OF <role name> ] [ NORECURSIVE ]
     # <list users statement> ::= LIST USERS
     # <list permissions statement> ::= LIST <permissions> [ ON <resource> ]
@@ -544,16 +543,25 @@ contexts:
     - include: user-privileges
     - include: else-pop
 
+  cql-list-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.list.sql
+    - include: immediately-pop
+
+###[ SOURCE STATEMENTS ]#######################################################
+
+  cql-source-statements:
+    # <source command> ::= SOURCE <string>
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#source
+    - match: \b(?i:source)\b
+      scope: keyword.other.cql
+      push: cql-inside-source-statement
+
   cql-inside-source-statement:
     # see <source command>
     - meta_scope: meta.statement.source.sql
     - include: pop-before-statement-end
     - include: sql
-
-  cql-list-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.list.sql
-    - include: immediately-pop
 
 ###[ EXPRESSIONS ]#############################################################
 

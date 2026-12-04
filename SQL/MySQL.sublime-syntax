@@ -15,6 +15,17 @@ contexts:
     - include: mysql-replace-statements
     - include: mysql-table-statements
 
+  other-statements:
+    - meta_prepend: true
+    - include: mysql-administration-statements
+    - include: mysql-control-flow-statements
+    - include: mysql-delimiter-statements
+    - include: mysql-flush-statements
+    - include: mysql-lock-statements
+    - include: mysql-rename-statements
+    - include: mysql-replication-statements
+    - include: mysql-show-statements
+
   maybe-prefixed-statement:
     # the explainable statements REPLACE and TABLE of <explain statement>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
@@ -1542,6 +1553,153 @@ contexts:
       scope: keyword.other.dml.sql
       pop: 1
 
+###[ ADMINISTRATION STATEMENTS ]###############################################
+
+  mysql-administration-statements:
+    # <clone statement> ::= CLONE <clone action>
+    # <clone action> ::= LOCAL DATA DIRECTORY [ = ] <string literal>
+    #   | INSTANCE FROM <account name> : <port number> IDENTIFIED BY <string literal>
+    #     [ DATA DIRECTORY [ = ] <string literal> ] [ REQUIRE [ NO ] SSL ]
+    # https://dev.mysql.com/doc/refman/26.10/en/clone.html
+    - match: \b(?i:clone)\b
+      scope: keyword.other.mysql
+      push: mysql-inside-clone-statement
+    # <install component statement> ::= INSTALL COMPONENT <component name> [ , ... ]
+    #   [ SET <variable> = <expression> [ , ... ] ]
+    # <uninstall component statement> ::= UNINSTALL COMPONENT <component name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/install-component.html
+    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
+    - match: \b(?i:install)\b
+      scope: keyword.other.mysql
+      push:
+        - mysql-inside-install-statement
+        - mysql-maybe-install-target
+    - match: \b(?i:uninstall)\b
+      scope: keyword.other.mysql
+      push:
+        - mysql-inside-uninstall-statement
+        - mysql-maybe-install-target
+    # <install plugin statement> ::= INSTALL PLUGIN <plugin name> SONAME <string literal>
+    # <uninstall plugin statement> ::= UNINSTALL PLUGIN <plugin name>
+    # https://dev.mysql.com/doc/refman/26.10/en/install-plugin.html
+    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-plugin.html
+    # <import table statement> ::= IMPORT TABLE FROM <sdi file> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
+    - match: \b(?i:import)\b
+      scope: keyword.other.mysql
+      push:
+        - mysql-inside-import-statement
+        - mysql-maybe-import-target
+    # <restart statement> ::= RESTART
+    # <shutdown statement> ::= SHUTDOWN
+    # https://dev.mysql.com/doc/refman/26.10/en/restart.html
+    # https://dev.mysql.com/doc/refman/26.10/en/shutdown.html
+    - match: \b(?i:restart)\b(?=\s*(?:;|$))
+      scope: keyword.other.mysql
+      push: mysql-inside-restart-statement
+    - match: \b(?i:shutdown)\b(?=\s*(?:;|$))
+      scope: keyword.other.mysql
+      push: shutdown-meta
+
+  mysql-inside-clone-statement:
+    - meta_scope: meta.statement.clone.sql
+    - match: \b(?i:from)\b
+      scope: keyword.other.mysql
+      push: expect-user-name
+    - match: \b{{clone_options}}\b
+      scope: keyword.other.mysql
+    # <account name> : <port number>
+    - match: (:)(\d+)
+      captures:
+        1: punctuation.separator.port.mysql
+        2: meta.number.integer.decimal.sql constant.numeric.value.sql
+    - include: assignment-operators
+    - include: pop-before-statement-end
+    - include: expressions
+
+  mysql-inside-import-statement:
+    - meta_scope: meta.statement.import.sql
+    - include: mysql-inside-administration-statement
+
+  mysql-inside-administration-statement:
+    - include: pop-before-statement-end
+    - include: expressions
+
+  mysql-inside-install-statement:
+    - meta_scope: meta.statement.install.sql
+    # see <install component statement>
+    - match: \b(?i:set)\b
+      scope: keyword.other.dml.sql
+      push: mysql-inside-install-set-clause
+    - include: mysql-soname-keywords
+    - include: mysql-inside-administration-statement
+
+  mysql-inside-install-set-clause:
+    # the variable assignments of a SET statement
+    - include: set-meta
+
+  mysql-inside-restart-statement:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.restart.sql
+    - include: immediately-pop
+
+  mysql-inside-uninstall-statement:
+    - meta_scope: meta.statement.uninstall.sql
+    - include: mysql-inside-administration-statement
+
+  mysql-maybe-import-target:
+    - match: \b(?i:table)\b
+      scope: keyword.other.mysql
+    - match: \b(?i:from)\b
+      scope: keyword.other.mysql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-install-target:
+    - match: \b(?i:component)\b
+      scope: keyword.other.mysql
+      pop: 1
+    - match: \b(?i:plugin)\b
+      scope: keyword.other.mysql
+      set: expect-other-name
+    - include: else-pop
+
+###[ CONTROL FLOW STATEMENTS ]#################################################
+
+  mysql-control-flow-statements:
+    # https://dev.mysql.com/doc/refman/26.10/en/flow-control-statements.html
+    # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
+    # <if function> ::= IF ( <expression> , <expression> , <expression> )
+    # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_if
+    - match: \b(?i:if)\b(?=\s*\((?![^;]*\b(?i:then)\b))
+      scope: support.function.sql
+      push: maybe-function-call-argument-list
+    # <repeat function> ::= REPEAT ( <string expression> , <count> )
+    # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_repeat
+    - match: \b(?i:repeat)\b(?=\s*\()
+      scope: support.function.sql
+      push: maybe-function-call-argument-list
+    # <if statement> ::= IF <search condition> THEN <statement list>
+    #   [ ELSEIF <search condition> THEN <statement list> ] ... [ ELSE <statement list> ] END IF
+    # https://dev.mysql.com/doc/refman/26.10/en/if.html
+    # (END IF etc. before END)
+    - include: psm-end-keywords
+    - include: control-flow-keywords
+    - include: if-statement-keywords
+    # <loop statement> ::= [ <begin label> : ] LOOP <statement list> END LOOP [ <end label> ]
+    # <repeat statement> ::= [ <begin label> : ] REPEAT <statement list>
+    #   UNTIL <search condition> END REPEAT [ <end label> ]
+    # <while statement> ::= [ <begin label> : ] WHILE <search condition> DO <statement list>
+    #   END WHILE [ <end label> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/loop.html
+    # https://dev.mysql.com/doc/refman/26.10/en/repeat.html
+    # https://dev.mysql.com/doc/refman/26.10/en/while.html
+    # <compound statement> ::= [ <begin label> : ] BEGIN [ <statement list> ] END [ <end label> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/begin-end.html
+    - include: continue-keywords
+    - include: exit-keywords
+    - include: return-keywords
+
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:
@@ -1673,6 +1831,85 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DELIMITER STATEMENTS ]####################################################
+
+  mysql-delimiter-statements:
+    # <delimiter command> ::= DELIMITER <delimiter> (mysql client command)
+    # https://dev.mysql.com/doc/refman/26.10/en/stored-programs-defining.html
+    - match: \b(?i:delimiter)\b
+      scope: keyword.other.sql
+      push:
+        - mysql-delimiter-meta
+        - mysql-maybe-delimiter-value
+
+  mysql-delimiter-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.delimiter.sql
+    - include: immediately-pop
+
+  mysql-maybe-delimiter-value:
+    - match: \S+
+      scope: punctuation.terminator.mysql
+      pop: 1
+    - include: else-pop
+
+###[ FLUSH STATEMENTS ]########################################################
+
+  mysql-flush-statements:
+    # <flush statement> ::= FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ]
+    #   { <flush option> [ , ... ] | <tables option> }
+    # https://dev.mysql.com/doc/refman/26.10/en/flush.html
+    - match: \b(?i:flush)\b
+      scope: keyword.other.mysql
+      push: mysql-inside-flush-statement
+
+  mysql-inside-flush-statement:
+    # <flush option> ::= BINARY LOGS | ENGINE LOGS | ERROR LOGS | GENERAL LOGS | LOGS | PRIVILEGES
+    #   | OPTIMIZER_COSTS | RELAY LOGS [ <channel option> ] | SLOW LOGS | STATUS | USER_RESOURCES
+    # <tables option> ::= { TABLE | TABLES } [ <table name> [ , ... ] ]
+    #   [ WITH READ LOCK | FOR EXPORT ]
+    # https://dev.mysql.com/doc/refman/26.10/en/flush.html
+    - meta_scope: meta.statement.flush.sql
+    - include: pop-before-statement-end
+    - match: \b(?i:no_write_to_binlog|local)\b
+      scope: storage.modifier.mysql
+    - match: \b{{flush_options}}\b
+      scope: keyword.other.mysql
+    - match: \b(?i:tables?)\b
+      scope: keyword.other.mysql
+      push: mysql-inside-flush-tables-statement
+    - include: mysql-channel-options
+    - include: comma-separators
+    - include: strings
+
+  mysql-inside-flush-tables-statement:
+    # see <tables option>
+    - match: \b(?i:with)\b
+      scope: keyword.other.mysql
+      set:
+        - with-clause-meta
+        - mysql-inside-flush-tables-with-clause
+    - match: \b(?i:for)\b
+      scope: keyword.other.mysql
+      set: mysql-inside-flush-tables-for-clause
+    - include: comma-separators
+    - include: pop-before-statement-end
+    - include: expect-table-names
+
+  mysql-inside-flush-tables-for-clause:
+    - match: \b(?i:export)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
+
+  mysql-inside-flush-tables-with-clause:
+    - match: \b(?i:read)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:lock)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
+
 ###[ GRANT STATEMENTS ]########################################################
 
   grant-statements:
@@ -1754,6 +1991,82 @@ contexts:
     - include: numbers
     - include: else-pop
 
+###[ LOCK STATEMENTS ]#########################################################
+
+  mysql-lock-statements:
+    # <lock tables statement> ::= LOCK { TABLE | TABLES }
+    #   <table name> [ [ AS ] <alias> ] <lock type>
+    #   [ , <table name> [ [ AS ] <alias> ] <lock type> ] ...
+    # <unlock tables statement> ::= UNLOCK { TABLE | TABLES }
+    # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
+    - match: \b(?i:lock)\b
+      scope: keyword.context.resource.mysql
+      push:
+        - mysql-inside-lock-statement
+        - mysql-maybe-lock-target
+    - match: \b(?i:unlock)\b
+      scope: keyword.context.resource.mysql
+      push:
+        - mysql-inside-lock-statement
+        - mysql-maybe-unlock-target
+
+  mysql-inside-lock-statement:
+    - meta_scope: meta.statement.lock.sql
+    - include: pop-before-statement-end
+
+  mysql-maybe-lock-target:
+    # <lock instance statement> ::= LOCK INSTANCE FOR BACKUP
+    # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
+    - match: \b(?i:instance)\b
+      scope: keyword.context.resource.mysql
+      set: mysql-maybe-instance-for-backup-keyword
+    - match: \b(?i:tables?)\b
+      scope: keyword.context.resource.mysql
+      set: mysql-lock-tables-list
+    - include: else-pop
+
+  mysql-lock-tables-list:
+    # see <lock tables statement>
+    - include: comma-separators
+    - include: pop-before-statement-end
+    - match: (?=\S)
+      push:
+        - mysql-maybe-lock-type
+        - mysql-lock-table-alias
+        - expect-table-name
+
+  mysql-lock-table-alias:
+    - match: (?=\b{{lock_types}}\b)
+      pop: 1
+    - include: assignment-as-operators
+    - match: (?=\S)
+      set: [table-alias-name, single-identifier]
+
+  mysql-maybe-lock-type:
+    # <lock type> ::= READ [ LOCAL ] | [ LOW_PRIORITY ] WRITE
+    # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
+    - match: \b(?i:read|write)\b
+      scope: constant.language.lock-type.mysql
+    - match: \b(?i:local|low_priority)\b
+      scope: storage.modifier.mysql
+    - include: else-pop
+
+  mysql-maybe-instance-for-backup-keyword:
+    - match: \b(?i:for)\b
+      scope: keyword.context.resource.mysql
+    - match: \b(?i:backup)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-unlock-target:
+    # <unlock instance statement> ::= UNLOCK INSTANCE
+    # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
+    - match: \b(?i:instance|tables?)\b
+      scope: keyword.context.resource.mysql
+      pop: 1
+    - include: else-pop
+
 ###[ RENAME STATEMENTS ]#######################################################
 
   mysql-rename-statements:
@@ -1783,6 +2096,140 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.rename.sql
     - include: immediately-pop
+
+###[ REPLICATION STATEMENTS ]##################################################
+
+  mysql-replication-statements:
+    # <change replication source statement> ::= CHANGE REPLICATION SOURCE TO
+    #   <replication source option> [ , ... ] [ <channel option> ]
+    # <change replication filter statement> ::= CHANGE REPLICATION FILTER
+    #   <replication filter> [ , ... ] [ <channel option> ]
+    # <channel option> ::= FOR CHANNEL <channel name>
+    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
+    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
+    - match: \b(?i:change)\b
+      scope: keyword.other.mysql
+      push:
+        - mysql-inside-change-statement
+        - mysql-maybe-replication-target
+    # <start replica statement> ::= START REPLICA [ <thread type> [ , ... ] ] [ <until option> ]
+    #   [ <connection options> ] [ <channel option> ]
+    # <stop replica statement> ::= STOP REPLICA [ <thread type> [ , ... ] ] [ <channel option> ]
+    # <thread type> ::= IO_THREAD | SQL_THREAD
+    # <start group replication statement> ::= START GROUP_REPLICATION
+    #   [ USER = <string literal> ] [ , PASSWORD = <string literal> ]
+    #   [ , DEFAULT_AUTH = <string literal> ]
+    # <stop group replication statement> ::= STOP GROUP_REPLICATION
+    # https://dev.mysql.com/doc/refman/26.10/en/start-replica.html
+    # https://dev.mysql.com/doc/refman/26.10/en/stop-replica.html
+    # https://dev.mysql.com/doc/refman/26.10/en/start-group-replication.html
+    # https://dev.mysql.com/doc/refman/26.10/en/stop-group-replication.html
+    # (START TRANSACTION is a transaction statement, hence the lookahead)
+    - match: \b(?i:start)\b(?=\s+{{replication_targets}}\b)
+      scope: keyword.other.mysql
+      push:
+        - mysql-inside-start-statement
+        - mysql-maybe-replication-target
+    - match: \b(?i:stop)\b
+      scope: keyword.other.mysql
+      push:
+        - mysql-inside-stop-statement
+        - mysql-maybe-replication-target
+    # <reset binary logs and gtids statement> ::= RESET BINARY LOGS AND GTIDS
+    #   [ TO <binary log file index number> ]
+    # <reset replica statement> ::= RESET REPLICA [ ALL ] [ <channel option> ]
+    # <reset persist statement> ::= RESET PERSIST [ [ IF EXISTS ] <system variable name> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/reset-binary-logs-and-gtids.html
+    # https://dev.mysql.com/doc/refman/26.10/en/reset-replica.html
+    # https://dev.mysql.com/doc/refman/26.10/en/reset-persist.html
+    - match: \b(?i:reset)\b
+      scope: keyword.other.mysql
+      push:
+        - mysql-inside-reset-statement
+        - mysql-maybe-reset-target
+    # <purge binary logs statement> ::= PURGE BINARY LOGS
+    #   { TO <string literal> | BEFORE <datetime expression> }
+    # https://dev.mysql.com/doc/refman/26.10/en/purge-binary-logs.html
+    - match: \b(?i:purge)\b
+      scope: keyword.other.mysql
+      push:
+        - mysql-inside-purge-statement
+        - mysql-maybe-replication-target
+
+  mysql-inside-change-statement:
+    - meta_scope: meta.statement.change.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-replication-statement:
+    - include: mysql-channel-options
+    - match: \b{{replication_keywords}}\b
+      scope: keyword.other.mysql
+    - include: pop-before-statement-end
+    - include: mysql-replication-option-assignments
+    - include: expressions
+
+  mysql-channel-options:
+    # <channel option> ::= FOR CHANNEL <channel name>
+    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
+    - match: \b(?i:for)\b
+      scope: keyword.other.mysql
+      push: mysql-inside-channel-for-clause
+
+  mysql-inside-channel-for-clause:
+    - match: \b(?i:channel)\b
+      scope: keyword.other.mysql
+      set: mysql-expect-channel-name
+    - include: else-pop
+
+  mysql-expect-channel-name:
+    - match: (?=['"])
+      pop: 1
+    - include: expect-other-name
+
+  mysql-replication-option-assignments:
+    # <replication source option> ::= <option name> = <value>
+    # <replication filter> ::= <filter name> = ( [ <value> [ , ... ] ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
+    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
+    - match: \b({{simple_identifier}})\s*(=)
+      captures:
+        1: variable.parameter.replication.mysql
+        2: keyword.operator.assignment.sql
+
+  mysql-inside-purge-statement:
+    - meta_scope: meta.statement.purge.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-reset-statement:
+    - meta_scope: meta.statement.reset.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-start-statement:
+    - meta_scope: meta.statement.start.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-stop-statement:
+    - meta_scope: meta.statement.stop.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-maybe-replication-target:
+    # CHANGE REPLICATION { SOURCE TO | FILTER } | { START | STOP } { REPLICA | GROUP_REPLICATION }
+    #   | PURGE BINARY LOGS
+    - match: \b{{replication_targets}}\b
+      scope: keyword.other.mysql
+    - include: else-pop
+
+  mysql-maybe-reset-target:
+    # RESET PERSIST [ [ IF EXISTS ] <system variable name> ] | RESET BINARY LOGS AND GTIDS
+    #   | RESET REPLICA
+    - match: \b(?i:persist)\b
+      scope: keyword.other.mysql
+      set:
+        - expect-variable-name
+        - maybe-if-exists-clause
+    - match: \b(?i:and|gtids)\b
+      scope: keyword.other.mysql
+    - include: mysql-maybe-replication-target
 
 ###[ REVOKE STATEMENTS ]#######################################################
 
@@ -1977,444 +2424,18 @@ contexts:
     - include: pop-before-statement-end
     - include: sql
 
-###[ REPLICATION STATEMENTS ]##################################################
+###[ TRANSACTION STATEMENTS ]##################################################
 
-  mysql-replication-statements:
-    # <change replication source statement> ::= CHANGE REPLICATION SOURCE TO
-    #   <replication source option> [ , ... ] [ <channel option> ]
-    # <change replication filter statement> ::= CHANGE REPLICATION FILTER
-    #   <replication filter> [ , ... ] [ <channel option> ]
-    # <channel option> ::= FOR CHANNEL <channel name>
-    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
-    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
-    - match: \b(?i:change)\b
-      scope: keyword.other.mysql
-      push:
-        - mysql-inside-change-statement
-        - mysql-maybe-replication-target
-    # <start replica statement> ::= START REPLICA [ <thread type> [ , ... ] ] [ <until option> ]
-    #   [ <connection options> ] [ <channel option> ]
-    # <stop replica statement> ::= STOP REPLICA [ <thread type> [ , ... ] ] [ <channel option> ]
-    # <thread type> ::= IO_THREAD | SQL_THREAD
-    # <start group replication statement> ::= START GROUP_REPLICATION
-    #   [ USER = <string literal> ] [ , PASSWORD = <string literal> ]
-    #   [ , DEFAULT_AUTH = <string literal> ]
-    # <stop group replication statement> ::= STOP GROUP_REPLICATION
-    # https://dev.mysql.com/doc/refman/26.10/en/start-replica.html
-    # https://dev.mysql.com/doc/refman/26.10/en/stop-replica.html
-    # https://dev.mysql.com/doc/refman/26.10/en/start-group-replication.html
-    # https://dev.mysql.com/doc/refman/26.10/en/stop-group-replication.html
-    # (START TRANSACTION is a transaction statement, hence the lookahead)
-    - match: \b(?i:start)\b(?=\s+{{replication_targets}}\b)
-      scope: keyword.other.mysql
-      push:
-        - mysql-inside-start-statement
-        - mysql-maybe-replication-target
-    - match: \b(?i:stop)\b
-      scope: keyword.other.mysql
-      push:
-        - mysql-inside-stop-statement
-        - mysql-maybe-replication-target
-    # <reset binary logs and gtids statement> ::= RESET BINARY LOGS AND GTIDS
-    #   [ TO <binary log file index number> ]
-    # <reset replica statement> ::= RESET REPLICA [ ALL ] [ <channel option> ]
-    # <reset persist statement> ::= RESET PERSIST [ [ IF EXISTS ] <system variable name> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/reset-binary-logs-and-gtids.html
-    # https://dev.mysql.com/doc/refman/26.10/en/reset-replica.html
-    # https://dev.mysql.com/doc/refman/26.10/en/reset-persist.html
-    - match: \b(?i:reset)\b
-      scope: keyword.other.mysql
-      push:
-        - mysql-inside-reset-statement
-        - mysql-maybe-reset-target
-    # <purge binary logs statement> ::= PURGE BINARY LOGS
-    #   { TO <string literal> | BEFORE <datetime expression> }
-    # https://dev.mysql.com/doc/refman/26.10/en/purge-binary-logs.html
-    - match: \b(?i:purge)\b
-      scope: keyword.other.mysql
-      push:
-        - mysql-inside-purge-statement
-        - mysql-maybe-replication-target
-
-  mysql-inside-change-statement:
-    - meta_scope: meta.statement.change.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-inside-replication-statement:
-    - include: mysql-channel-options
-    - match: \b{{replication_keywords}}\b
-      scope: keyword.other.mysql
-    - include: pop-before-statement-end
-    - include: mysql-replication-option-assignments
-    - include: expressions
-
-  mysql-channel-options:
-    # <channel option> ::= FOR CHANNEL <channel name>
-    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
-    - match: \b(?i:for)\b
-      scope: keyword.other.mysql
-      push: mysql-inside-channel-for-clause
-
-  mysql-inside-channel-for-clause:
-    - match: \b(?i:channel)\b
-      scope: keyword.other.mysql
-      set: mysql-expect-channel-name
-    - include: else-pop
-
-  mysql-expect-channel-name:
-    - match: (?=['"])
-      pop: 1
-    - include: expect-other-name
-
-  mysql-replication-option-assignments:
-    # <replication source option> ::= <option name> = <value>
-    # <replication filter> ::= <filter name> = ( [ <value> [ , ... ] ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
-    # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
-    - match: \b({{simple_identifier}})\s*(=)
-      captures:
-        1: variable.parameter.replication.mysql
-        2: keyword.operator.assignment.sql
-
-  mysql-inside-purge-statement:
-    - meta_scope: meta.statement.purge.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-inside-reset-statement:
-    - meta_scope: meta.statement.reset.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-inside-start-statement:
-    - meta_scope: meta.statement.start.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-inside-stop-statement:
-    - meta_scope: meta.statement.stop.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-maybe-replication-target:
-    # CHANGE REPLICATION { SOURCE TO | FILTER } | { START | STOP } { REPLICA | GROUP_REPLICATION }
-    #   | PURGE BINARY LOGS
-    - match: \b{{replication_targets}}\b
-      scope: keyword.other.mysql
-    - include: else-pop
-
-  mysql-maybe-reset-target:
-    # RESET PERSIST [ [ IF EXISTS ] <system variable name> ] | RESET BINARY LOGS AND GTIDS
-    #   | RESET REPLICA
-    - match: \b(?i:persist)\b
-      scope: keyword.other.mysql
-      set:
-        - expect-variable-name
-        - maybe-if-exists-clause
-    - match: \b(?i:and|gtids)\b
-      scope: keyword.other.mysql
-    - include: mysql-maybe-replication-target
-
-###[ ADMINISTRATION STATEMENTS ]###############################################
-
-  mysql-administration-statements:
-    # <clone statement> ::= CLONE <clone action>
-    # <clone action> ::= LOCAL DATA DIRECTORY [ = ] <string literal>
-    #   | INSTANCE FROM <account name> : <port number> IDENTIFIED BY <string literal>
-    #     [ DATA DIRECTORY [ = ] <string literal> ] [ REQUIRE [ NO ] SSL ]
-    # https://dev.mysql.com/doc/refman/26.10/en/clone.html
-    - match: \b(?i:clone)\b
-      scope: keyword.other.mysql
-      push: mysql-inside-clone-statement
-    # <install component statement> ::= INSTALL COMPONENT <component name> [ , ... ]
-    #   [ SET <variable> = <expression> [ , ... ] ]
-    # <uninstall component statement> ::= UNINSTALL COMPONENT <component name> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/install-component.html
-    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
-    - match: \b(?i:install)\b
-      scope: keyword.other.mysql
-      push:
-        - mysql-inside-install-statement
-        - mysql-maybe-install-target
-    - match: \b(?i:uninstall)\b
-      scope: keyword.other.mysql
-      push:
-        - mysql-inside-uninstall-statement
-        - mysql-maybe-install-target
-    # <install plugin statement> ::= INSTALL PLUGIN <plugin name> SONAME <string literal>
-    # <uninstall plugin statement> ::= UNINSTALL PLUGIN <plugin name>
-    # https://dev.mysql.com/doc/refman/26.10/en/install-plugin.html
-    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-plugin.html
-    # <import table statement> ::= IMPORT TABLE FROM <sdi file> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
-    - match: \b(?i:import)\b
-      scope: keyword.other.mysql
-      push:
-        - mysql-inside-import-statement
-        - mysql-maybe-import-target
-    # <restart statement> ::= RESTART
-    # <shutdown statement> ::= SHUTDOWN
-    # https://dev.mysql.com/doc/refman/26.10/en/restart.html
-    # https://dev.mysql.com/doc/refman/26.10/en/shutdown.html
-    - match: \b(?i:restart)\b(?=\s*(?:;|$))
-      scope: keyword.other.mysql
-      push: mysql-inside-restart-statement
-    - match: \b(?i:shutdown)\b(?=\s*(?:;|$))
-      scope: keyword.other.mysql
-      push: shutdown-meta
-
-  mysql-inside-clone-statement:
-    - meta_scope: meta.statement.clone.sql
-    - match: \b(?i:from)\b
-      scope: keyword.other.mysql
-      push: expect-user-name
-    - match: \b{{clone_options}}\b
-      scope: keyword.other.mysql
-    # <account name> : <port number>
-    - match: (:)(\d+)
-      captures:
-        1: punctuation.separator.port.mysql
-        2: meta.number.integer.decimal.sql constant.numeric.value.sql
-    - include: assignment-operators
-    - include: pop-before-statement-end
-    - include: expressions
-
-  mysql-inside-import-statement:
-    - meta_scope: meta.statement.import.sql
-    - include: mysql-inside-administration-statement
-
-  mysql-inside-administration-statement:
-    - include: pop-before-statement-end
-    - include: expressions
-
-  mysql-inside-install-statement:
-    - meta_scope: meta.statement.install.sql
-    # see <install component statement>
-    - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
-      push: mysql-inside-install-set-clause
-    - include: mysql-soname-keywords
-    - include: mysql-inside-administration-statement
-
-  mysql-inside-install-set-clause:
-    # the variable assignments of a SET statement
-    - include: set-meta
-
-  mysql-inside-restart-statement:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.restart.sql
-    - include: immediately-pop
-
-  mysql-inside-uninstall-statement:
-    - meta_scope: meta.statement.uninstall.sql
-    - include: mysql-inside-administration-statement
-
-  mysql-maybe-import-target:
-    - match: \b(?i:table)\b
-      scope: keyword.other.mysql
-    - match: \b(?i:from)\b
-      scope: keyword.other.mysql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-install-target:
-    - match: \b(?i:component)\b
-      scope: keyword.other.mysql
-      pop: 1
-    - match: \b(?i:plugin)\b
-      scope: keyword.other.mysql
-      set: expect-other-name
-    - include: else-pop
-
-###[ OTHER STATEMENTS ]########################################################
-
-  other-statements:
-    # https://dev.mysql.com/doc/refman/26.10/en/flow-control-statements.html
-    # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
-    - meta_prepend: true
-    - include: mysql-administration-statements
-    - include: mysql-rename-statements
-    - include: mysql-replication-statements
-    - include: mysql-show-statements
-    # <if function> ::= IF ( <expression> , <expression> , <expression> )
-    # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_if
-    - match: \b(?i:if)\b(?=\s*\((?![^;]*\b(?i:then)\b))
-      scope: support.function.sql
-      push: maybe-function-call-argument-list
-    # <repeat function> ::= REPEAT ( <string expression> , <count> )
-    # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_repeat
-    - match: \b(?i:repeat)\b(?=\s*\()
-      scope: support.function.sql
-      push: maybe-function-call-argument-list
-    # <if statement> ::= IF <search condition> THEN <statement list>
-    #   [ ELSEIF <search condition> THEN <statement list> ] ... [ ELSE <statement list> ] END IF
-    # https://dev.mysql.com/doc/refman/26.10/en/if.html
-    # (END IF etc. before END)
-    - include: psm-end-keywords
-    - include: control-flow-keywords
-    - include: if-statement-keywords
-    # <loop statement> ::= [ <begin label> : ] LOOP <statement list> END LOOP [ <end label> ]
-    # <repeat statement> ::= [ <begin label> : ] REPEAT <statement list>
-    #   UNTIL <search condition> END REPEAT [ <end label> ]
-    # <while statement> ::= [ <begin label> : ] WHILE <search condition> DO <statement list>
-    #   END WHILE [ <end label> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/loop.html
-    # https://dev.mysql.com/doc/refman/26.10/en/repeat.html
-    # https://dev.mysql.com/doc/refman/26.10/en/while.html
+  transaction-statements:
     # <begin statement> ::= BEGIN [ WORK ]
     #   (START TRANSACTION, COMMIT and ROLLBACK: see the base transaction-statements)
     # https://dev.mysql.com/doc/refman/26.10/en/commit.html
+    - meta_prepend: true
     - match: \b(?i:begin)\b
       scope: keyword.other.luw.sql
       push:
         - transaction-meta
         - maybe-transaction-work
-    # <compound statement> ::= [ <begin label> : ] BEGIN [ <statement list> ] END [ <end label> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/begin-end.html
-    - include: continue-keywords
-    - include: exit-keywords
-    - include: return-keywords
-    # <flush statement> ::= FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ]
-    #   { <flush option> [ , ... ] | <tables option> }
-    # https://dev.mysql.com/doc/refman/26.10/en/flush.html
-    - match: \b(?i:flush)\b
-      scope: keyword.other.mysql
-      push: mysql-inside-flush-statement
-    # <delimiter command> ::= DELIMITER <delimiter> (mysql client command)
-    # https://dev.mysql.com/doc/refman/26.10/en/stored-programs-defining.html
-    - match: \b(?i:delimiter)\b
-      scope: keyword.other.sql
-      push:
-        - mysql-delimiter-meta
-        - mysql-maybe-delimiter-value
-    # <lock tables statement> ::= LOCK { TABLE | TABLES }
-    #   <table name> [ [ AS ] <alias> ] <lock type>
-    #   [ , <table name> [ [ AS ] <alias> ] <lock type> ] ...
-    # <unlock tables statement> ::= UNLOCK { TABLE | TABLES }
-    # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
-    - match: \b(?i:lock)\b
-      scope: keyword.context.resource.mysql
-      push:
-        - mysql-inside-lock-statement
-        - mysql-maybe-lock-target
-    - match: \b(?i:unlock)\b
-      scope: keyword.context.resource.mysql
-      push:
-        - mysql-inside-lock-statement
-        - mysql-maybe-unlock-target
-
-  mysql-delimiter-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.delimiter.sql
-    - include: immediately-pop
-
-  mysql-inside-flush-statement:
-    # <flush option> ::= BINARY LOGS | ENGINE LOGS | ERROR LOGS | GENERAL LOGS | LOGS | PRIVILEGES
-    #   | OPTIMIZER_COSTS | RELAY LOGS [ <channel option> ] | SLOW LOGS | STATUS | USER_RESOURCES
-    # <tables option> ::= { TABLE | TABLES } [ <table name> [ , ... ] ]
-    #   [ WITH READ LOCK | FOR EXPORT ]
-    # https://dev.mysql.com/doc/refman/26.10/en/flush.html
-    - meta_scope: meta.statement.flush.sql
-    - include: pop-before-statement-end
-    - match: \b(?i:no_write_to_binlog|local)\b
-      scope: storage.modifier.mysql
-    - match: \b{{flush_options}}\b
-      scope: keyword.other.mysql
-    - match: \b(?i:tables?)\b
-      scope: keyword.other.mysql
-      push: mysql-inside-flush-tables-statement
-    - include: mysql-channel-options
-    - include: comma-separators
-    - include: strings
-
-  mysql-inside-flush-tables-statement:
-    # see <tables option>
-    - match: \b(?i:with)\b
-      scope: keyword.other.mysql
-      set:
-        - with-clause-meta
-        - mysql-inside-flush-tables-with-clause
-    - match: \b(?i:for)\b
-      scope: keyword.other.mysql
-      set: mysql-inside-flush-tables-for-clause
-    - include: comma-separators
-    - include: pop-before-statement-end
-    - include: expect-table-names
-
-  mysql-inside-flush-tables-for-clause:
-    - match: \b(?i:export)\b
-      scope: storage.modifier.mysql
-      pop: 1
-    - include: else-pop
-
-  mysql-inside-flush-tables-with-clause:
-    - match: \b(?i:read)\b
-      scope: storage.modifier.mysql
-    - match: \b(?i:lock)\b
-      scope: storage.modifier.mysql
-      pop: 1
-    - include: else-pop
-
-  mysql-inside-lock-statement:
-    - meta_scope: meta.statement.lock.sql
-    - include: pop-before-statement-end
-
-  mysql-maybe-delimiter-value:
-    - match: \S+
-      scope: punctuation.terminator.mysql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-lock-target:
-    # <lock instance statement> ::= LOCK INSTANCE FOR BACKUP
-    # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
-    - match: \b(?i:instance)\b
-      scope: keyword.context.resource.mysql
-      set: mysql-maybe-instance-for-backup-keyword
-    - match: \b(?i:tables?)\b
-      scope: keyword.context.resource.mysql
-      set: mysql-lock-tables-list
-    - include: else-pop
-
-  mysql-lock-tables-list:
-    # see <lock tables statement>
-    - include: comma-separators
-    - include: pop-before-statement-end
-    - match: (?=\S)
-      push:
-        - mysql-maybe-lock-type
-        - mysql-lock-table-alias
-        - expect-table-name
-
-  mysql-lock-table-alias:
-    - match: (?=\b{{lock_types}}\b)
-      pop: 1
-    - include: assignment-as-operators
-    - match: (?=\S)
-      set: [table-alias-name, single-identifier]
-
-  mysql-maybe-lock-type:
-    # <lock type> ::= READ [ LOCAL ] | [ LOW_PRIORITY ] WRITE
-    # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
-    - match: \b(?i:read|write)\b
-      scope: constant.language.lock-type.mysql
-    - match: \b(?i:local|low_priority)\b
-      scope: storage.modifier.mysql
-    - include: else-pop
-
-  mysql-maybe-instance-for-backup-keyword:
-    - match: \b(?i:for)\b
-      scope: keyword.context.resource.mysql
-    - match: \b(?i:backup)\b
-      scope: storage.modifier.mysql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-unlock-target:
-    # <unlock instance statement> ::= UNLOCK INSTANCE
-    # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
-    - match: \b(?i:instance|tables?)\b
-      scope: keyword.context.resource.mysql
-      pop: 1
-    - include: else-pop
-
-###[ TRANSACTION STATEMENTS ]##################################################
 
   maybe-transaction-chain:
     # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ] [ [ NO ] RELEASE ]
