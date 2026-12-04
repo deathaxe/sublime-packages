@@ -6,6 +6,8 @@ version: 2
 hidden: true
 
 contexts:
+  prototype:
+    - include: comments
 
   main:
     - include: sql
@@ -29,8 +31,29 @@ contexts:
     - include: revoke-statements
     - include: other-statements
 
-  prototype:
-    - include: comments
+  dml-statements:
+    # see <query specification>
+    - include: select-statements
+    - include: merge-statements
+    - include: delete-statements
+    # see <on duplicate key update clause>
+    # (a clause, but before UPDATE statements: matched from UPDATE <column name> =)
+    - include: upsert-set-clauses
+    - include: update-statements
+    - include: insert-statements
+    - include: truncate-statements
+    - include: set-statements
+
+  maybe-prefixed-statement:
+    # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
+    # (a WITH query after EXPLAIN or CURSOR FOR)
+    - include: with-clauses
+    - include: select-statement
+    - include: insert-statement
+    - include: update-statement
+    - include: delete-statement
+    - include: merge-statement
+    - include: else-pop
 
 ###[ COMMENTS ]################################################################
 
@@ -1765,19 +1788,6 @@ contexts:
     - match: \b(?i:all)\b(?!\s*\()
       scope: keyword.other.dml.sql
 
-  dml-statements:
-    # see <query specification>
-    - include: select-statements
-    - include: merge-statements
-    - include: delete-statements
-    # see <on duplicate key update clause>
-    # (a clause, but before UPDATE statements: matched from UPDATE <column name> =)
-    - include: upsert-set-clauses
-    - include: update-statements
-    - include: insert-statements
-    - include: truncate-statements
-    - include: set-statements
-
   maybe-into:
     - match: \b(?i:into)\b
       scope: keyword.other.dml.sql
@@ -2071,113 +2081,6 @@ contexts:
       pop: 1
     - include: sql
 
-###[ DML TRUNCATE STATEMENTS ]#################################################
-
-  truncate-statements:
-    # <truncate table statement> ::=
-    #   TRUNCATE TABLE <target table> [ <identity column restart option> ]
-    # <identity column restart option> ::= CONTINUE IDENTITY | RESTART IDENTITY
-    # (TRUNCATE without TABLE is a vendor extension)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#truncate-table-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identity-column-restart-option
-    - match: \b(?i:truncate)\b
-      scope: keyword.other.dml.sql
-      push:
-        - inside-truncate-statement
-        - target-table
-        - maybe-truncate-table-keyword
-
-  inside-truncate-statement:
-    - meta_scope: meta.statement.truncate.sql
-    # see <identity column restart option>
-    - match: \b(?i:continue|restart)\b
-      scope: storage.modifier.sql
-      push: maybe-identity-restart-keyword
-    - include: pop-before-statement-end
-    - include: sql
-
-  maybe-identity-restart-keyword:
-    - match: \b(?i:identity)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-truncate-table-keyword:
-    # see <truncate table statement>: TABLE
-    - match: \b(?i:table)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
-
-###[ DML UPDATE STATEMENTS ]###################################################
-
-  update-statements:
-    # <update statement: searched> ::= UPDATE <target table>
-    #   [ FOR PORTION OF <application time period name> FROM <point in time 1>
-    #     TO <point in time 2> ] [ [ AS ] <correlation name> ] SET <set clause list>
-    #   [ WHERE <search condition> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
-    - match: \b(?i:update)\b
-      scope: keyword.other.dml.sql
-      push:
-        - inside-update-statement
-        - dml-update
-
-  update-statement:
-    - match: \b(?i:update)\b
-      scope: keyword.other.dml.sql
-      set:
-        - inside-update-statement
-        - dml-update
-
-  dml-update:
-    - match: (?={{simple_identifier}}\s*=|\b(?i:set)\b)
-      pop: 1
-    - include: target-table-clause
-
-  inside-update-statement:
-    # see <update statement: searched>
-    - meta_scope: meta.statement.update.sql
-    - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
-      push: set-clause-list
-    - include: pop-before-query
-    - include: pop-before-dml-statement-end
-    - include: current-of-clauses
-    - include: sql
-
-###[ DML VALUES STATEMENTS ]###################################################
-
-  values-statements:
-    # <table value constructor> ::= VALUES <row value expression list>
-    # <row value expression list> ::= <table row value expression>
-    #   [ { , <table row value expression> }... ]
-    # (a <query expression body> like a SELECT statement)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-expression-list
-    - include: default-values-keywords
-    - match: \b(?i:values)\b
-      scope: keyword.other.dml.II.sql
-      push: inside-values-statement
-
-  inside-values-statement:
-    - meta_scope: meta.statement.values.sql
-    - include: values-row-groups
-    - include: inside-select-statement
-
-###[ PREFIXED DML STATEMENTS ]#################################################
-
-  maybe-prefixed-statement:
-    # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
-    # (a WITH query after EXPLAIN or CURSOR FOR)
-    - include: with-clauses
-    - include: select-statement
-    - include: insert-statement
-    - include: update-statement
-    - include: delete-statement
-    - include: merge-statement
-    - include: else-pop
-
 ###[ DML SET STATEMENTS ]######################################################
 
   set-statements:
@@ -2318,163 +2221,99 @@ contexts:
       scope: keyword.operator.assignment.sql
     - include: sql
 
-###[ DML WITH CLAUSES ]########################################################
+###[ DML TRUNCATE STATEMENTS ]#################################################
 
-  with-clauses:
-    # <with clause> ::= WITH [ RECURSIVE ] <with list>
-    # <with list> ::= <with list element> [ { , <with list element> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-clause
-    # <query expression> ::= [ <with clause> ] <query expression body> ...
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
-    # (the WITH clause belongs to the statement following it, each kind tried in turn;
-    # other or incomplete statements nest in a WITH statement; a WITH without AS after
-    # the first query name is a WITH clause of another construct; WITH options start
-    # with a bracket, a <with list element> never does)
-    - match: (?=\b(?i:with)\b(?!\s*\())
-      branch_point: with-clause
-      branch:
-        - with-select-statement
-        - with-insert-statement
-        - with-update-statement
-        - with-delete-statement
-        - with-merge-statement
-        - with-other-statement
-        - with-other-clause
-
-  with-delete-statement:
-    - meta_content_scope: meta.statement.delete.sql
-    - include: delete-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-clause-else-fail:
-    - match: (?=\S)
-      fail: with-clause
-
-  with-clause-keywords:
-    - match: \b(?i:with)\b
+  truncate-statements:
+    # <truncate table statement> ::=
+    #   TRUNCATE TABLE <target table> [ <identity column restart option> ]
+    # <identity column restart option> ::= CONTINUE IDENTITY | RESTART IDENTITY
+    # (TRUNCATE without TABLE is a vendor extension)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#truncate-table-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identity-column-restart-option
+    - match: \b(?i:truncate)\b
       scope: keyword.other.dml.sql
       push:
-        - with-clause-meta
-        - with-list-element
-        - expect-first-with-list-element
-        - maybe-recursive
+        - inside-truncate-statement
+        - target-table
+        - maybe-truncate-table-keyword
 
-  expect-first-with-list-element:
-    # (AS after the first query name tells a <with list element> from WITH clauses of
-    # other constructs)
-    - match: (?=\S)
-      set:
-        - expect-with-list-element-as
-        - maybe-column-name-list
-        - expect-query-name
+  inside-truncate-statement:
+    - meta_scope: meta.statement.truncate.sql
+    # see <identity column restart option>
+    - match: \b(?i:continue|restart)\b
+      scope: storage.modifier.sql
+      push: maybe-identity-restart-keyword
+    - include: pop-before-statement-end
+    - include: sql
 
-  expect-with-list-element-as:
-    # (AS is consumed by the with-list-element)
-    - include: pop-before-as
-    - include: with-clause-else-fail
-
-  maybe-recursive:
-    - match: \b(?i:recursive)\b
+  maybe-identity-restart-keyword:
+    - match: \b(?i:identity)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
-  with-clause-meta:
-    # a WITH clause including its values or arguments
-    - meta_include_prototype: false
-    - meta_scope: meta.clause.with.sql
-    - include: immediately-pop
-
-  with-list-element:
-    # <with list element> ::= <query name> [ ( <column list> ) ] AS <table subquery>
-    #   [ <search or cycle clause> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list-element
-    - include: assignment-as-operators
-    # <search or cycle clause> ::= <search clause> | <cycle clause> | <search clause> <cycle clause>
-    # <search clause> ::= SEARCH <recursive search order> SET <sequence column>
-    # <cycle clause> ::= CYCLE <cycle column list> SET <cycle mark column> TO <cycle mark value>
-    #   DEFAULT <non-cycle mark value> USING <path column>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-or-cycle-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cycle-clause
-    - match: \b(?i:search)\b
+  maybe-truncate-table-keyword:
+    # see <truncate table statement>: TABLE
+    - match: \b(?i:table)\b
       scope: keyword.other.dml.sql
-      push: inside-cte-search-clause
-    - match: \b{{cte_cycle_keywords}}\b
-      scope: keyword.other.dml.sql
-    - include: pop-before-reserved-word
-    - match: ','
-      scope: punctuation.separator.sequence.cte.sql
-      push:
-        - maybe-column-name-list
-        - expect-query-name
-    - include: expressions
-    - include: expect-column-names
-
-  inside-cte-search-clause:
-    # <recursive search order> ::= DEPTH FIRST BY <column name list>
-    #   | BREADTH FIRST BY <column name list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#recursive-search-order
-    - match: \b(?i:depth|breadth|first)\b
-      scope: keyword.other.dml.sql
-    - include: maybe-dml-by-keyword
-
-  with-insert-statement:
-    - meta_content_scope: meta.statement.insert.sql
-    - include: insert-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-merge-statement:
-    - meta_content_scope: meta.statement.merge.sql
-    - include: merge-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-other-clause:
-    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
-    - match: \b(?i:with)\b
-      scope: keyword.other.dml.sql
-      set:
-        - with-clause-meta
-        - inside-other-with-clause
-
-  inside-other-with-clause:
+      pop: 1
     - include: else-pop
 
-  with-other-statement:
-    - meta_scope: meta.statement.with.sql
-    - include: with-clause-keywords
-    - match: ''
+###[ DML UPDATE STATEMENTS ]###################################################
+
+  update-statements:
+    # <update statement: searched> ::= UPDATE <target table>
+    #   [ FOR PORTION OF <application time period name> FROM <point in time 1>
+    #     TO <point in time 2> ] [ [ AS ] <correlation name> ] SET <set clause list>
+    #   [ WHERE <search condition> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
+    - match: \b(?i:update)\b
+      scope: keyword.other.dml.sql
+      push:
+        - inside-update-statement
+        - dml-update
+
+  update-statement:
+    - match: \b(?i:update)\b
+      scope: keyword.other.dml.sql
       set:
-        - with-meta
-        - maybe-prefixed-statement
+        - inside-update-statement
+        - dml-update
 
-  with-meta:
-    # a WITH clause and the statement it prefixes
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.with.sql
-    - include: immediately-pop
+  dml-update:
+    - match: (?={{simple_identifier}}\s*=|\b(?i:set)\b)
+      pop: 1
+    - include: target-table-clause
 
-  with-select-statement:
-    - meta_content_scope: meta.statement.select.sql
-    - include: select-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
+  inside-update-statement:
+    # see <update statement: searched>
+    - meta_scope: meta.statement.update.sql
+    - match: \b(?i:set)\b
+      scope: keyword.other.dml.sql
+      push: set-clause-list
+    - include: pop-before-query
+    - include: pop-before-dml-statement-end
+    - include: current-of-clauses
+    - include: sql
 
-  with-update-statement:
-    - meta_content_scope: meta.statement.update.sql
-    - include: update-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
+###[ DML VALUES STATEMENTS ]###################################################
 
-  without-clause-meta:
-    # a WITHOUT clause including its arguments
-    - meta_include_prototype: false
-    - meta_scope: meta.clause.without.sql
-    - include: immediately-pop
+  values-statements:
+    # <table value constructor> ::= VALUES <row value expression list>
+    # <row value expression list> ::= <table row value expression>
+    #   [ { , <table row value expression> }... ]
+    # (a <query expression body> like a SELECT statement)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-expression-list
+    - include: default-values-keywords
+    - match: \b(?i:values)\b
+      scope: keyword.other.dml.II.sql
+      push: inside-values-statement
+
+  inside-values-statement:
+    - meta_scope: meta.statement.values.sql
+    - include: values-row-groups
+    - include: inside-select-statement
 
 ###[ DML CLAUSES ]#############################################################
 
@@ -2786,6 +2625,121 @@ contexts:
     - include: expressions
     - include: expect-column-names
 
+###[ DML ROW LIMITING CLAUSES ]################################################
+
+  locking-clauses:
+    # <updatability clause> ::= FOR { READ ONLY | UPDATE [ OF <column name list> ] }
+    # <locking clause> ::= FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE }
+    #   [ OF <table name> [ , ... ] ] [ NOWAIT | SKIP LOCKED ]
+    # (the locking clause is PostgreSQL and MySQL, not ISO)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#updatability-clause
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE
+    # (the lookahead tells the clause from other FOR clauses)
+    - match: \b(?i:for)\b(?=\s+{{locking_clause_words}}\b)
+      scope: keyword.other.dml.sql
+      push: inside-locking-clause
+    - match: \b(?i:nowait)\b
+      scope: keyword.other.dml.sql
+    - match: \b(?i:skip)\b
+      scope: keyword.other.dml.sql
+      push: maybe-skip-locked-keyword
+
+  inside-locking-clause:
+    # { READ ONLY | UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } [ OF <column name list> ]
+    - match: \b{{locking_clause_words}}\b
+      scope: keyword.other.dml.sql
+    - match: \b(?i:of)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-skip-locked-keyword:
+    - match: \b(?i:locked)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  row-limiting-clauses:
+    # <limit clause> ::= LIMIT { <row count> | ALL }
+    # (not ISO, but supported by most dialects)
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-LIMIT
+    - match: \b(?i:limit)\b
+      scope: keyword.other.dml.sql
+      push: maybe-limit-value
+    # <result offset clause> ::= OFFSET <offset row count> { ROW | ROWS }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#result-offset-clause
+    - match: \b(?i:offset)\b
+      scope: keyword.other.dml.sql
+      push: maybe-offset-row-count
+    # <fetch first clause> ::= FETCH { FIRST | NEXT } [ <fetch first quantity> ] { ROW | ROWS }
+    #   { ONLY | WITH TIES }
+    # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
+    # <fetch first percentage> ::= <simple value specification> PERCENT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-quantity
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-percentage
+    # (the lookahead distinguishes it from the FETCH statement)
+    - match: |-
+        (?x)\b(?i:fetch)\b
+        (?= \s+ (?i: first | next ) \s+ (?: \S+ \s+ )? (?: (?i: percent ) \s+ )? (?i: rows? ) \b )
+      scope: keyword.other.dml.sql
+      push:
+        - maybe-fetch-first-quantity
+        - maybe-fetch-orientation-keyword
+    # (ROW is a row value constructor otherwise)
+    - match: \b(?i:rows?)\b(?=\s+(?i:only|with)\b)
+      scope: keyword.other.dml.sql
+      push: maybe-rows-only-keyword
+
+  maybe-fetch-first-quantity:
+    - match: \b(?i:percent)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: numbers
+    - include: else-pop
+
+  maybe-fetch-orientation-keyword:
+    - match: \b(?i:first|next)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-limit-value:
+    - include: all-constant
+    - include: else-pop
+
+  maybe-offset-row-count:
+    - match: \b(?i:rows?)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - match: (?=\b(?i:fetch)\b)
+      pop: 1
+    - include: pop-before-reserved-word
+    - include: expressions
+    - include: else-pop
+
+  maybe-rows-only-keyword:
+    # ONLY | WITH TIES
+    - match: \b(?i:only)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: maybe-row-limiting-with-clause
+
+  maybe-row-limiting-with-clause:
+    # WITH TIES of <fetch first clause>
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.sql
+      set:
+        - with-clause-meta
+        - inside-row-limiting-with-clause
+    - include: else-pop
+
+  inside-row-limiting-with-clause:
+    - match: \b(?i:ties)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
 ###[ DML WINDOW CLAUSES ]######################################################
 
   window-clauses:
@@ -2936,120 +2890,163 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ DML ROW LIMITING CLAUSES ]################################################
+###[ DML WITH CLAUSES ]########################################################
 
-  locking-clauses:
-    # <updatability clause> ::= FOR { READ ONLY | UPDATE [ OF <column name list> ] }
-    # <locking clause> ::= FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE }
-    #   [ OF <table name> [ , ... ] ] [ NOWAIT | SKIP LOCKED ]
-    # (the locking clause is PostgreSQL and MySQL, not ISO)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#updatability-clause
-    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE
-    # (the lookahead tells the clause from other FOR clauses)
-    - match: \b(?i:for)\b(?=\s+{{locking_clause_words}}\b)
-      scope: keyword.other.dml.sql
-      push: inside-locking-clause
-    - match: \b(?i:nowait)\b
-      scope: keyword.other.dml.sql
-    - match: \b(?i:skip)\b
-      scope: keyword.other.dml.sql
-      push: maybe-skip-locked-keyword
+  with-clauses:
+    # <with clause> ::= WITH [ RECURSIVE ] <with list>
+    # <with list> ::= <with list element> [ { , <with list element> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-clause
+    # <query expression> ::= [ <with clause> ] <query expression body> ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
+    # (the WITH clause belongs to the statement following it, each kind tried in turn;
+    # other or incomplete statements nest in a WITH statement; a WITH without AS after
+    # the first query name is a WITH clause of another construct; WITH options start
+    # with a bracket, a <with list element> never does)
+    - match: (?=\b(?i:with)\b(?!\s*\())
+      branch_point: with-clause
+      branch:
+        - with-select-statement
+        - with-insert-statement
+        - with-update-statement
+        - with-delete-statement
+        - with-merge-statement
+        - with-other-statement
+        - with-other-clause
 
-  inside-locking-clause:
-    # { READ ONLY | UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } [ OF <column name list> ]
-    - match: \b{{locking_clause_words}}\b
-      scope: keyword.other.dml.sql
-    - match: \b(?i:of)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
+  with-delete-statement:
+    - meta_content_scope: meta.statement.delete.sql
+    - include: delete-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
 
-  maybe-skip-locked-keyword:
-    - match: \b(?i:locked)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
+  with-clause-else-fail:
+    - match: (?=\S)
+      fail: with-clause
 
-  row-limiting-clauses:
-    # <limit clause> ::= LIMIT { <row count> | ALL }
-    # (not ISO, but supported by most dialects)
-    # https://www.postgresql.org/docs/current/sql-select.html#SQL-LIMIT
-    - match: \b(?i:limit)\b
-      scope: keyword.other.dml.sql
-      push: maybe-limit-value
-    # <result offset clause> ::= OFFSET <offset row count> { ROW | ROWS }
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#result-offset-clause
-    - match: \b(?i:offset)\b
-      scope: keyword.other.dml.sql
-      push: maybe-offset-row-count
-    # <fetch first clause> ::= FETCH { FIRST | NEXT } [ <fetch first quantity> ] { ROW | ROWS }
-    #   { ONLY | WITH TIES }
-    # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
-    # <fetch first percentage> ::= <simple value specification> PERCENT
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-quantity
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-percentage
-    # (the lookahead distinguishes it from the FETCH statement)
-    - match: |-
-        (?x)\b(?i:fetch)\b
-        (?= \s+ (?i: first | next ) \s+ (?: \S+ \s+ )? (?: (?i: percent ) \s+ )? (?i: rows? ) \b )
+  with-clause-keywords:
+    - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
       push:
-        - maybe-fetch-first-quantity
-        - maybe-fetch-orientation-keyword
-    # (ROW is a row value constructor otherwise)
-    - match: \b(?i:rows?)\b(?=\s+(?i:only|with)\b)
-      scope: keyword.other.dml.sql
-      push: maybe-rows-only-keyword
+        - with-clause-meta
+        - with-list-element
+        - expect-first-with-list-element
+        - maybe-recursive
 
-  maybe-fetch-first-quantity:
-    - match: \b(?i:percent)\b
-      scope: keyword.other.dml.sql
+  expect-first-with-list-element:
+    # (AS after the first query name tells a <with list element> from WITH clauses of
+    # other constructs)
+    - match: (?=\S)
+      set:
+        - expect-with-list-element-as
+        - maybe-column-name-list
+        - expect-query-name
+
+  expect-with-list-element-as:
+    # (AS is consumed by the with-list-element)
+    - include: pop-before-as
+    - include: with-clause-else-fail
+
+  maybe-recursive:
+    - match: \b(?i:recursive)\b
+      scope: storage.modifier.sql
       pop: 1
-    - include: numbers
     - include: else-pop
 
-  maybe-fetch-orientation-keyword:
-    - match: \b(?i:first|next)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
+  with-clause-meta:
+    # a WITH clause including its values or arguments
+    - meta_include_prototype: false
+    - meta_scope: meta.clause.with.sql
+    - include: immediately-pop
 
-  maybe-limit-value:
-    - include: all-constant
-    - include: else-pop
-
-  maybe-offset-row-count:
-    - match: \b(?i:rows?)\b
+  with-list-element:
+    # <with list element> ::= <query name> [ ( <column list> ) ] AS <table subquery>
+    #   [ <search or cycle clause> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list-element
+    - include: assignment-as-operators
+    # <search or cycle clause> ::= <search clause> | <cycle clause> | <search clause> <cycle clause>
+    # <search clause> ::= SEARCH <recursive search order> SET <sequence column>
+    # <cycle clause> ::= CYCLE <cycle column list> SET <cycle mark column> TO <cycle mark value>
+    #   DEFAULT <non-cycle mark value> USING <path column>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-or-cycle-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cycle-clause
+    - match: \b(?i:search)\b
       scope: keyword.other.dml.sql
-      pop: 1
-    - match: (?=\b(?i:fetch)\b)
-      pop: 1
+      push: inside-cte-search-clause
+    - match: \b{{cte_cycle_keywords}}\b
+      scope: keyword.other.dml.sql
     - include: pop-before-reserved-word
+    - match: ','
+      scope: punctuation.separator.sequence.cte.sql
+      push:
+        - maybe-column-name-list
+        - expect-query-name
     - include: expressions
-    - include: else-pop
+    - include: expect-column-names
 
-  maybe-rows-only-keyword:
-    # ONLY | WITH TIES
-    - match: \b(?i:only)\b
+  inside-cte-search-clause:
+    # <recursive search order> ::= DEPTH FIRST BY <column name list>
+    #   | BREADTH FIRST BY <column name list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#recursive-search-order
+    - match: \b(?i:depth|breadth|first)\b
       scope: keyword.other.dml.sql
-      pop: 1
-    - include: maybe-row-limiting-with-clause
+    - include: maybe-dml-by-keyword
 
-  maybe-row-limiting-with-clause:
-    # WITH TIES of <fetch first clause>
+  with-insert-statement:
+    - meta_content_scope: meta.statement.insert.sql
+    - include: insert-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-merge-statement:
+    - meta_content_scope: meta.statement.merge.sql
+    - include: merge-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-other-clause:
+    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
     - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
       set:
         - with-clause-meta
-        - inside-row-limiting-with-clause
+        - inside-other-with-clause
+
+  inside-other-with-clause:
     - include: else-pop
 
-  inside-row-limiting-with-clause:
-    - match: \b(?i:ties)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
+  with-other-statement:
+    - meta_scope: meta.statement.with.sql
+    - include: with-clause-keywords
+    - match: ''
+      set:
+        - with-meta
+        - maybe-prefixed-statement
+
+  with-meta:
+    # a WITH clause and the statement it prefixes
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.with.sql
+    - include: immediately-pop
+
+  with-select-statement:
+    - meta_content_scope: meta.statement.select.sql
+    - include: select-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-update-statement:
+    - meta_content_scope: meta.statement.update.sql
+    - include: update-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  without-clause-meta:
+    # a WITHOUT clause including its arguments
+    - meta_include_prototype: false
+    - meta_scope: meta.clause.without.sql
+    - include: immediately-pop
 
 ###[ DECLARE STATEMENTS ]######################################################
 

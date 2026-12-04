@@ -1128,19 +1128,6 @@ contexts:
       scope: keyword.other.dml.psql
       push: pgsql-inside-on-conflict-clause
 
-###[ DML TRUNCATE STATEMENTS ]#################################################
-
-  inside-truncate-statement:
-    # <truncate statement> ::= TRUNCATE [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
-    #   [ RESTART IDENTITY | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
-    # https://www.postgresql.org/docs/current/sql-truncate.html
-    - meta_prepend: true
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: target-table
-    - include: wildcard-identifiers
-    - include: drop-behaviors
-
 ###[ DML SET STATEMENTS ]######################################################
 
   maybe-set-target:
@@ -1185,6 +1172,19 @@ contexts:
     - include: literals-and-variables
     - match: (?=\S)
       push: [column-name, single-identifier]
+
+###[ DML TRUNCATE STATEMENTS ]#################################################
+
+  inside-truncate-statement:
+    # <truncate statement> ::= TRUNCATE [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
+    #   [ RESTART IDENTITY | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-truncate.html
+    - meta_prepend: true
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: target-table
+    - include: wildcard-identifiers
+    - include: drop-behaviors
 
 ###[ DML CLAUSES ]#############################################################
 

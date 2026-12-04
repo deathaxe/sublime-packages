@@ -12,6 +12,13 @@ file_extensions:
 
 contexts:
 
+  dml-statements:
+    - meta_prepend: true
+    - include: cql-batch-statements
+    - include: cql-delete-statements
+    - include: cql-select-statements
+    - include: cql-copy-statements
+
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
@@ -278,57 +285,18 @@ contexts:
     - include: cql-with-option-list
     - include: else-pop
 
-###[ DML STATEMENTS ]##########################################################
+###[ DML BATCH STATEMENTS ]####################################################
 
-  dml-statements:
+  cql-batch-statements:
     # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
     #   [ USING <update parameter> [ AND <update parameter> ... ] ]
     #   <modification statement> [ ; <modification statement> ... ] APPLY BATCH
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
-    - meta_prepend: true
     - match: \b(?i:begin)\b
       scope: keyword.other.dml.cql
       push:
         - cql-inside-batch-statement
         - cql-maybe-batch-type
-    # <delete statement> ::= DELETE [ <simple selection> [ , <simple selection> ... ] ]
-    #   FROM <table name> [ USING <update parameter> [ AND <update parameter> ... ] ]
-    #   WHERE <where clause> [ IF { EXISTS | <condition> [ AND <condition> ... ] } ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#delete_statement
-    - match: \b(?i:delete)\b
-      scope: keyword.other.dml.sql
-      push:
-        - inside-delete-statement
-        - cql-delete-selection
-    # <select statement> ::= SELECT [ JSON | DISTINCT ] { <select clause> | * }
-    #   FROM <table name> [ WHERE <where clause> ] [ GROUP BY <group by clause> ]
-    #   [ ORDER BY <ordering clause> ] [ PER PARTITION LIMIT { <integer> | <bind marker> } ]
-    #   [ LIMIT { <integer> | <bind marker> } ] [ ALLOW FILTERING ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/json.html#select-json
-    - match: \b(?i:select)\b
-      scope: keyword.other.dml.sql
-      push:
-        - inside-select-statement
-        - cql-maybe-select-json-modifier
-    # <copy statement> ::= COPY <table name> [ ( <column name> [ , <column name> ... ] ) ]
-    #   { FROM | TO } <file name> [ WITH <copy option> = <value> [ AND ... ] ]
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
-    - match: \b(?i:copy)\b
-      scope: keyword.other.dml.cql
-      push:
-        - cql-inside-copy-statement
-        - cql-maybe-copy-direction
-        - maybe-group
-        - expect-table-name
-
-  cql-delete-selection:
-    # see <delete statement>: [ <simple selection> [ , <simple selection> ... ] ] FROM
-    - match: \b(?i:from)\b
-      scope: keyword.other.dml.sql
-      set: dml-delete
-    - include: expressions-or-column-names
 
   cql-inside-batch-statement:
     # see <batch statement>; the modification statements are terminated inside
@@ -356,6 +324,37 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DML COPY STATEMENTS ]#####################################################
+
+  cql-copy-statements:
+    # <copy statement> ::= COPY <table name> [ ( <column name> [ , <column name> ... ] ) ]
+    #   { FROM | TO } <file name> [ WITH <copy option> = <value> [ AND ... ] ]
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
+    - match: \b(?i:copy)\b
+      scope: keyword.other.dml.cql
+      push:
+        - cql-inside-copy-statement
+        - cql-maybe-copy-direction
+        - maybe-group
+        - expect-table-name
+
+  cql-inside-copy-statement:
+    - meta_scope: meta.statement.copy.sql
+    - match: \b(?i:with)\b
+      scope: keyword.other.cql
+      push:
+        - with-clause-meta
+        - cql-inside-copy-with-clause
+    - include: pop-before-statement-end
+    - include: sql
+
+  cql-inside-copy-with-clause:
+    # see <copy statement>: WITH <copy option> = <value> [ AND ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
+    - include: cql-with-option-list
+    - include: else-pop
+
   cql-maybe-copy-direction:
     # see <copy statement>: { FROM | TO } <file name>
     - match: \b(?i:from|to)\b
@@ -363,14 +362,25 @@ contexts:
       pop: 1
     - include: else-pop
 
-  cql-maybe-select-json-modifier:
-    # see <select statement>: SELECT [ JSON | DISTINCT ]
-    - match: \b(?i:json)\b
-      scope: storage.modifier.cql
-      pop: 1
-    - include: else-pop
-
 ###[ DML DELETE STATEMENTS ]###################################################
+
+  cql-delete-statements:
+    # <delete statement> ::= DELETE [ <simple selection> [ , <simple selection> ... ] ]
+    #   FROM <table name> [ USING <update parameter> [ AND <update parameter> ... ] ]
+    #   WHERE <where clause> [ IF { EXISTS | <condition> [ AND <condition> ... ] } ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#delete_statement
+    - match: \b(?i:delete)\b
+      scope: keyword.other.dml.sql
+      push:
+        - inside-delete-statement
+        - cql-delete-selection
+
+  cql-delete-selection:
+    # see <delete statement>: [ <simple selection> [ , <simple selection> ... ] ] FROM
+    - match: \b(?i:from)\b
+      scope: keyword.other.dml.sql
+      set: dml-delete
+    - include: expressions-or-column-names
 
   inside-delete-statement:
     - meta_prepend: true
@@ -398,6 +408,26 @@ contexts:
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
+  cql-select-statements:
+    # <select statement> ::= SELECT [ JSON | DISTINCT ] { <select clause> | * }
+    #   FROM <table name> [ WHERE <where clause> ] [ GROUP BY <group by clause> ]
+    #   [ ORDER BY <ordering clause> ] [ PER PARTITION LIMIT { <integer> | <bind marker> } ]
+    #   [ LIMIT { <integer> | <bind marker> } ] [ ALLOW FILTERING ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/json.html#select-json
+    - match: \b(?i:select)\b
+      scope: keyword.other.dml.sql
+      push:
+        - inside-select-statement
+        - cql-maybe-select-json-modifier
+
+  cql-maybe-select-json-modifier:
+    # see <select statement>: SELECT [ JSON | DISTINCT ]
+    - match: \b(?i:json)\b
+      scope: storage.modifier.cql
+      pop: 1
+    - include: else-pop
+
   inside-select-statement:
     - meta_prepend: true
     # see <select statement>: [ PER PARTITION LIMIT { <integer> | <bind marker> } ]
@@ -421,11 +451,6 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
     - meta_prepend: true
     - include: cql-update-parameter-clauses
-
-###[ DML WITH CLAUSES ]########################################################
-
-  # CQL has no WITH queries
-  with-clauses: []
 
 ###[ DML CLAUSES ]#############################################################
 
@@ -486,23 +511,12 @@ contexts:
 
   join-clauses: []
 
+###[ DML WITH CLAUSES ]########################################################
+
+  # CQL has no WITH queries
+  with-clauses: []
+
 ###[ OTHER STATEMENTS ]########################################################
-
-  cql-inside-copy-statement:
-    - meta_scope: meta.statement.copy.sql
-    - match: \b(?i:with)\b
-      scope: keyword.other.cql
-      push:
-        - with-clause-meta
-        - cql-inside-copy-with-clause
-    - include: pop-before-statement-end
-    - include: sql
-
-  cql-inside-copy-with-clause:
-    # see <copy statement>: WITH <copy option> = <value> [ AND ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
-    - include: cql-with-option-list
-    - include: else-pop
 
   cql-with-option-list:
     - include: cql-with-option-items

@@ -8,6 +8,16 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
+  dml-statements:
+    - meta_append: true
+    - include: tsql-bulk-insert-statements
+    - match: \b(?i:off)\b
+      scope: keyword.other.tsql
+    - include: tsql-merge-statements
+    # - match: \b(?i:set)\b
+    #   scope: keyword.other.dml.tsql
+    #   push: maybe-transaction-isolation-level
+
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
@@ -92,24 +102,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  tsql-inside-bulk-insert-statement:
-    - meta_scope: meta.statement.bulk-insert.sql
-    - match: \b(?i:from)\b
-      scope: keyword.other.dml.tsql
-      push: maybe-single-string
-    - match: \b(?i:with)\b
-      scope: keyword.other.tsql
-      push:
-        - with-clause-meta
-        - tsql-inside-bulk-insert-with-clause
-    - include: pop-before-statement-end
-    - include: sql
-
-  tsql-inside-bulk-insert-with-clause:
-    # see <bulk insert statement>: WITH ( <bulk insert option> [ [ , ] ... ] )
-    - include: tsql-with-group
-    - include: else-pop
-
   tsql-inside-execute-statement:
     - meta_scope: meta.statement.execute.sql
     - match: \b(?i:with)\b
@@ -182,51 +174,6 @@ contexts:
     - include: tsql-execute-statements
     - include: immediately-pop
 
-  tsql-inside-merge-statement:
-    # a MERGE statement must be terminated by a semicolon
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
-    - meta_scope: meta.statement.merge.sql
-    - include: pop-before-terminator
-    - include: tsql-pop-before-go
-    # <merge when clause> ::= WHEN [ NOT ] MATCHED [ BY { TARGET | SOURCE } ]
-    #   [ AND <clause search condition> ] THEN { <merge matched> | <merge not matched> }
-    - match: \b(?i:when)\b
-      scope: keyword.control.conditional.case.sql
-      push: tsql-maybe-merge-when-matched-keyword
-    # merge actions are clauses, not statements:
-    # <merge matched> ::= UPDATE SET <set clause> | DELETE
-    # <merge not matched> ::= INSERT [ ( <column list> ) ]
-    #   { VALUES ( <values list> ) | DEFAULT VALUES }
-    - include: merge-operations
-    - include: sql
-
-  tsql-maybe-merge-when-matched-keyword:
-    - include: not-operators
-    - match: \b(?i:matched)\b
-      scope: keyword.control.conditional.case.sql
-      set: tsql-merge-condition
-    - include: else-pop
-
-  tsql-merge-condition:
-    - match: \b(?i:by)\b
-      scope: keyword.other.tsql
-      push: tsql-maybe-merge-matched-by-source-keyword
-    - match: \b(?i:then)\b
-      scope: keyword.other.tsql
-      pop: 1
-    - include: pop-before-reserved-word
-    - include: expressions-or-column-names
-
-  tsql-maybe-merge-matched-by-source-keyword:
-    - match: \b(?i:source|target)\b
-      scope: keyword.other.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-pop-before-go:
-    - match: (?=^\s*(?i:go)\b)
-      pop: 1
-
   tsql-inside-print-statement:
     - meta_scope: meta.statement.print.sql
     - include: pop-before-statement-end
@@ -255,17 +202,15 @@ contexts:
       set: expect-database-name
     - include: else-pop
 
-  tsql-maybe-bulk-insert-keyword:
-    - match: \b(?i:insert)\b
-      scope: keyword.other.tsql
-      pop: 1
-    - include: else-pop
-
   tsql-maybe-external-provider-keyword:
     - match: \b(?i:provider)\b
       scope: storage.type.tsql
       pop: 1
     - include: else-pop
+
+  tsql-pop-before-go:
+    - match: (?=^\s*(?i:go)\b)
+      pop: 1
 
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
@@ -787,10 +732,9 @@ contexts:
     - include: tsql-with-group
     - include: else-pop
 
-###[ DML STATEMENTS ]##########################################################
+###[ DML BULK INSERT STATEMENTS ]##############################################
 
-  dml-statements:
-    - meta_append: true
+  tsql-bulk-insert-statements:
     # <bulk insert statement> ::= BULK INSERT <table or view name> FROM '<data file>'
     #   [ WITH ( <bulk insert option> [ [ , ] ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
@@ -800,33 +744,30 @@ contexts:
         - tsql-inside-bulk-insert-statement
         - expect-table-name
         - tsql-maybe-bulk-insert-keyword
-    - match: \b(?i:off)\b
-      scope: keyword.other.tsql
-    # <merge statement> ::= [ WITH <common table expression> [ , ... ] ]
-    #   MERGE [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ] <target table> [ WITH ( <merge hint> ) ]
-    #   [ [ AS ] <table alias> ] USING <table source> [ [ AS ] <table alias> ]
-    #   ON <merge search condition>
-    #   [ WHEN MATCHED [ AND <clause search condition> ] THEN <merge matched> ] [ ... ]
-    #   [ WHEN NOT MATCHED [ BY TARGET ] [ AND <clause search condition> ]
-    #   THEN <merge not matched> ]
-    #   [ WHEN NOT MATCHED BY SOURCE [ AND <clause search condition> ]
-    #   THEN <merge matched> ] [ ... ]
-    #   [ <output clause> ] [ OPTION ( <query hint> [ , ... ] ) ] ;
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
-    - match: \b(?i:merge)\b
+
+  tsql-inside-bulk-insert-statement:
+    - meta_scope: meta.statement.bulk-insert.sql
+    - match: \b(?i:from)\b
+      scope: keyword.other.dml.tsql
+      push: maybe-single-string
+    - match: \b(?i:with)\b
       scope: keyword.other.tsql
       push:
-        - tsql-inside-merge-statement
-        - maybe-table-alias
-        - expect-table-name
-        - tsql-maybe-top-into
-    # - match: \b(?i:set)\b
-    #   scope: keyword.other.dml.tsql
-    #   push: maybe-transaction-isolation-level
-
-  tsql-maybe-statistics-name:
+        - with-clause-meta
+        - tsql-inside-bulk-insert-with-clause
     - include: pop-before-statement-end
-    - include: expect-index-name
+    - include: sql
+
+  tsql-inside-bulk-insert-with-clause:
+    # see <bulk insert statement>: WITH ( <bulk insert option> [ [ , ] ... ] )
+    - include: tsql-with-group
+    - include: else-pop
+
+  tsql-maybe-bulk-insert-keyword:
+    - match: \b(?i:insert)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: else-pop
 
 ###[ DML DELETE STATEMENTS ]###################################################
 
@@ -888,26 +829,66 @@ contexts:
         - expect-table-name
         - tsql-maybe-top-into
 
-###[ DML UPDATE STATEMENTS ]###################################################
+  tsql-inside-merge-statement:
+    # a MERGE statement must be terminated by a semicolon
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
+    - meta_scope: meta.statement.merge.sql
+    - include: pop-before-terminator
+    - include: tsql-pop-before-go
+    # <merge when clause> ::= WHEN [ NOT ] MATCHED [ BY { TARGET | SOURCE } ]
+    #   [ AND <clause search condition> ] THEN { <merge matched> | <merge not matched> }
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.case.sql
+      push: tsql-maybe-merge-when-matched-keyword
+    # merge actions are clauses, not statements:
+    # <merge matched> ::= UPDATE SET <set clause> | DELETE
+    # <merge not matched> ::= INSERT [ ( <column list> ) ]
+    #   { VALUES ( <values list> ) | DEFAULT VALUES }
+    - include: merge-operations
+    - include: sql
 
-  dml-update:
-    # <update statement> ::= [ WITH <common table expression> [ , ... ] ]
-    #   UPDATE [ TOP ( <expression> ) [ PERCENT ] ] <table or view name> SET <set clause> [ , ... ]
-    #   [ <output clause> ] [ FROM <table source> [ , ... ] ]
-    #   [ WHERE { <search condition> | CURRENT OF <cursor name> } ]
-    #   [ OPTION ( <query hint> [ , ... ] ) ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
-    - meta_prepend: true
-    - include: tsql-top-clauses
-    # <update statistics statement> ::= UPDATE STATISTICS <table or indexed view name>
-    #   [ <index or statistics name> ] [ WITH <update statistics option> [ , ... ] ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
-    - match: \b(?i:statistics)\b
+  tsql-maybe-merge-when-matched-keyword:
+    - include: not-operators
+    - match: \b(?i:matched)\b
+      scope: keyword.control.conditional.case.sql
+      set: tsql-merge-condition
+    - include: else-pop
+
+  tsql-merge-condition:
+    - match: \b(?i:by)\b
       scope: keyword.other.tsql
-      set:
-        - tsql-maybe-update-statistics-with-clause
-        - tsql-maybe-statistics-name
+      push: tsql-maybe-merge-matched-by-source-keyword
+    - match: \b(?i:then)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: pop-before-reserved-word
+    - include: expressions-or-column-names
+
+  tsql-maybe-merge-matched-by-source-keyword:
+    - match: \b(?i:source|target)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-merge-statements:
+    # <merge statement> ::= [ WITH <common table expression> [ , ... ] ]
+    #   MERGE [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ] <target table> [ WITH ( <merge hint> ) ]
+    #   [ [ AS ] <table alias> ] USING <table source> [ [ AS ] <table alias> ]
+    #   ON <merge search condition>
+    #   [ WHEN MATCHED [ AND <clause search condition> ] THEN <merge matched> ] [ ... ]
+    #   [ WHEN NOT MATCHED [ BY TARGET ] [ AND <clause search condition> ]
+    #   THEN <merge not matched> ]
+    #   [ WHEN NOT MATCHED BY SOURCE [ AND <clause search condition> ]
+    #   THEN <merge matched> ] [ ... ]
+    #   [ <output clause> ] [ OPTION ( <query hint> [ , ... ] ) ] ;
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
+    - match: \b(?i:merge)\b
+      scope: keyword.other.tsql
+      push:
+        - tsql-inside-merge-statement
+        - maybe-table-alias
         - expect-table-name
+        - tsql-maybe-top-into
 
 ###[ DML SET STATEMENTS ]######################################################
 
@@ -946,20 +927,30 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ DML WITH CLAUSES ]########################################################
+###[ DML UPDATE STATEMENTS ]###################################################
 
-  expect-first-with-list-element:
+  dml-update:
+    # <update statement> ::= [ WITH <common table expression> [ , ... ] ]
+    #   UPDATE [ TOP ( <expression> ) [ PERCENT ] ] <table or view name> SET <set clause> [ , ... ]
+    #   [ <output clause> ] [ FROM <table source> [ , ... ] ]
+    #   [ WHERE { <search condition> | CURRENT OF <cursor name> } ]
+    #   [ OPTION ( <query hint> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
     - meta_prepend: true
-    # <with xmlnamespaces> ::= WITH XMLNAMESPACES ( <xmlnamespace declaration item> [ , ... ] )
-    # https://learn.microsoft.com/en-us/sql/t-sql/xml/with-xmlnamespaces
-    - match: \b(?i:xmlnamespaces)\b
-      scope: meta.cte-table-name.sql
-      set: maybe-column-name-list
+    - include: tsql-top-clauses
+    # <update statistics statement> ::= UPDATE STATISTICS <table or indexed view name>
+    #   [ <index or statistics name> ] [ WITH <update statistics option> [ , ... ] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.tsql
+      set:
+        - tsql-maybe-update-statistics-with-clause
+        - tsql-maybe-statistics-name
+        - expect-table-name
 
-  inside-other-with-clause:
-    - meta_prepend: true
-    # see <table hint clause> (WITH at the end of a line, options on the next one)
-    - include: tsql-with-group
+  tsql-maybe-statistics-name:
+    - include: pop-before-statement-end
+    - include: expect-index-name
 
 ###[ DML CLAUSES ]#############################################################
 
@@ -1076,6 +1067,21 @@ contexts:
     - include: groups
     - include: comma-separators
     - include: else-pop
+
+###[ DML WITH CLAUSES ]########################################################
+
+  expect-first-with-list-element:
+    - meta_prepend: true
+    # <with xmlnamespaces> ::= WITH XMLNAMESPACES ( <xmlnamespace declaration item> [ , ... ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/xml/with-xmlnamespaces
+    - match: \b(?i:xmlnamespaces)\b
+      scope: meta.cte-table-name.sql
+      set: maybe-column-name-list
+
+  inside-other-with-clause:
+    - meta_prepend: true
+    # see <table hint clause> (WITH at the end of a line, options on the next one)
+    - include: tsql-with-group
 
 ###[ DECLARE STATEMENTS ]######################################################
 
