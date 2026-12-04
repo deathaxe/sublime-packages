@@ -924,13 +924,6 @@ contexts:
 
   dml-statements:
     - meta_append: true
-    # <group by clause> ::= GROUP BY <grouping element> [ , ... ] [ WITH ROLLUP ]
-    # https://dev.mysql.com/doc/refman/26.10/en/group-by-modifiers.html
-    - match: \b(?i:with)\b
-      scope: keyword.other.dml.sql
-      push:
-        - with-clause-meta
-        - mysql-inside-dml-with-clause
     - include: mysql-index-hint-lists
     # <insert statement> ::= INSERT [ LOW_PRIORITY | DELAYED | HIGH_PRIORITY ] [ IGNORE ]
     #   [ INTO ] <table name> [ PARTITION ( <partition name> [ , ... ] ) ]
@@ -976,12 +969,6 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.dml.sql
       set: maybe-column-name-list
-
-  mysql-inside-dml-with-clause:
-    - match: \b(?i:rollup)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
 
   mysql-inside-on-duplicate-key-clause:
     - match: \b(?i:duplicate|key)\b
@@ -1194,6 +1181,16 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/update.html
     - meta_prepend: true
     - include: mysql-multiple-table-targets
+
+###[ DML WITH CLAUSES ]########################################################
+
+  inside-other-with-clause:
+    - meta_prepend: true
+    # <group by clause> ::= GROUP BY <grouping element> [ , ... ] [ WITH ROLLUP ]
+    # https://dev.mysql.com/doc/refman/26.10/en/group-by-modifiers.html
+    - match: \b(?i:rollup)\b
+      scope: keyword.other.dml.sql
+      pop: 1
 
 ###[ PREFIXED DML STATEMENTS ]#################################################
 

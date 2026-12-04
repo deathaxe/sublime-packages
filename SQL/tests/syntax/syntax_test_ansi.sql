@@ -11177,3 +11177,23 @@ WITH c AS (SELECT 1);
 --         ^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
 --                 ^ meta.statement.with.sql meta.clause.with.sql - meta.statement.select
 --                  ^ - meta.statement
+
+-- WITH <query name>  (incomplete, no <with clause>)
+WITH c;
+-- <- meta.clause.with.sql keyword.other.dml.sql - meta.statement
+--^^ meta.clause.with.sql keyword.other.dml.sql - meta.statement
+--   ^^ - meta.clause.with - meta.statement - meta.cte-table-name
+
+-- WITH <query name> AS <table subquery> <query expression body>  (line breaks)
+WITH c
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.with
+--^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.with
+--   ^ meta.cte-table-name.sql
+    AS (SELECT 1)
+-- <- meta.statement.select.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--  ^^ keyword.operator.assignment.as.sql
+SELECT * FROM c;
+-- <- meta.statement.select.sql keyword.other.dml.sql - meta.clause
+--^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.select meta.statement.select
+--             ^ - meta.statement

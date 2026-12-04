@@ -773,11 +773,13 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.ddl.tsql
       push:
+        - tsql-maybe-filegroup
         - with-clause-meta
         - tsql-inside-alter-table-with-clause
 
   tsql-inside-alter-table-with-clause:
     # <alter table with option> ::= WITH { CHECK | NOCHECK } | WITH ( <rebuild option> [ , ... ] )
+    #   | WITH ( <index option> [ , ... ] ) [ ON <filegroup> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:(?:no)?check)\b
       scope: constant.language.with.tsql
@@ -994,6 +996,21 @@ contexts:
         - tsql-maybe-statistics-name
         - expect-table-name
 
+###[ DML WITH CLAUSES ]########################################################
+
+  expect-first-with-list-element:
+    - meta_prepend: true
+    # <with xmlnamespaces> ::= WITH XMLNAMESPACES ( <xmlnamespace declaration item> [ , ... ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/xml/with-xmlnamespaces
+    - match: \b(?i:xmlnamespaces)\b
+      scope: meta.cte-table-name.sql
+      set: maybe-column-name-list
+
+  inside-other-with-clause:
+    - meta_prepend: true
+    # see <table hint clause> (WITH at the end of a line, options on the next one)
+    - include: tsql-with-group
+
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
   inside-locking-clause:
@@ -1140,7 +1157,6 @@ contexts:
   other-statements:
     - meta_prepend: true
     # context keywords
-    - include: with-clauses
     - include: use-statements
     # control flow keywords
     # <try catch statement> ::= BEGIN TRY { <sql statement> | <statement block> } END TRY
@@ -1437,8 +1453,7 @@ contexts:
     # <execute as statement> ::= { EXEC | EXECUTE } AS { LOGIN | USER } = '<name>'
     #   [ WITH { NO REVERT | COOKIE INTO @<varbinary variable> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/execute-as-transact-sql
-    - match: (?=\b(?i:as)\b)
-      pop: 1
+    - include: pop-before-as
     - include: group
     - include: tsql-variables
     - include: assignment-operators
@@ -2650,18 +2665,6 @@ variables:
   octal_integer_prefix: (?!)
   binary_integer_prefix: (?!)
 
-  # <with clause> ::= WITH <common table expression> [ , ... ]
-  # <common table expression> ::= <expression name> [ ( <column name> [ , ... ] ) ]
-  #   AS ( <cte query definition> )
-  # https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql
-  # (the lookahead tells CTEs from WITH options; T-SQL adds bracketed names and names
-  # followed by a line break)
-  with_clause_begin: |-
-    (?xi: \b with \b
-      (?= \s+ recursive \b
-        | \s+ (?: {{simple_identifier}} | "[^"]+" ) \s* (?: \( | as \b )
-        | \s*$
-        | \s* (?: {{simple_identifier}} | \[[^\]]+\] ) \s* (?: \( | as \b | $ ) ) )
   create_or_replace: (?i:alter)
   routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
   compound_statement_end_exclusions: (?i:try|catch|conversation)

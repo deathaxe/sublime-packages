@@ -2477,8 +2477,10 @@ contexts:
     # <query expression> ::= [ <with clause> ] <query expression body> ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
     # (the WITH clause belongs to the statement following it, each kind tried in turn;
-    # other or incomplete statements nest in a WITH statement)
-    - match: (?={{with_clause_begin}})
+    # other or incomplete statements nest in a WITH statement; a WITH without AS after
+    # the first query name is a WITH clause of another construct; WITH options start
+    # with a bracket, a <with list element> never does)
+    - match: (?=\b(?i:with)\b(?!\s*\())
       branch_point: with-clause
       branch:
         - with-select-statement
@@ -2487,6 +2489,7 @@ contexts:
         - with-delete-statement
         - with-merge-statement
         - with-other-statement
+        - with-other-clause
 
   with-delete-statement:
     - meta_content_scope: meta.statement.delete.sql
@@ -2504,9 +2507,22 @@ contexts:
       push:
         - with-clause-meta
         - with-list-element
+        - expect-first-with-list-element
+        - maybe-recursive
+
+  expect-first-with-list-element:
+    # (AS after the first query name tells a <with list element> from WITH clauses of
+    # other constructs)
+    - match: (?=\S)
+      set:
+        - expect-with-list-element-as
         - maybe-column-name-list
         - expect-query-name
-        - maybe-recursive
+
+  expect-with-list-element-as:
+    # (AS is consumed by the with-list-element)
+    - include: pop-before-as
+    - include: with-clause-else-fail
 
   maybe-recursive:
     - match: \b(?i:recursive)\b
@@ -2565,6 +2581,17 @@ contexts:
     - include: merge-statement
     - include: with-clause-keywords
     - include: with-clause-else-fail
+
+  with-other-clause:
+    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.sql
+      set:
+        - with-clause-meta
+        - inside-other-with-clause
+
+  inside-other-with-clause:
+    - include: else-pop
 
   with-other-statement:
     - meta_scope: meta.statement.with.sql
@@ -6607,6 +6634,10 @@ contexts:
     - match: $\n?
       pop: 1
 
+  pop-before-as:
+    - match: (?=\b(?i:as)\b)
+      pop: 1
+
   pop-before-comma:
     - match: (?=,)
       pop: 1
@@ -6656,12 +6687,6 @@ variables:
   string_escape: (?!)
   simple_identifier: (?:\w+)
   simple_identifier_break: (?!\w)
-  # a WITH clause, told from other WITH clauses by RECURSIVE or the first query name
-  with_clause_begin: |-
-    (?xi: \b with \b
-      (?= \s+ recursive \b
-        | \s+ (?: {{simple_identifier}} | "[^"]+" ) \s* (?: \( | as \b )
-        | \s*$ ) )
   # numeric literals (SQL:2023 non-decimal integers, underscores between digits)
   decimal_digits: \d+(?:_\d+)*
   hex_integer_prefix: 0[xX]

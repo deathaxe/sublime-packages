@@ -848,6 +848,24 @@ ALTER TABLE t WITH NOCHECK ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES u (a);
 --                                                                          ^ punctuation.section.group.end.sql
 --                                                                           ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> PRIMARY KEY CLUSTERED
+--   ( <column name> ) WITH ( <index option> ) ON <filegroup> ;
+ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80) ON [PRIMARY];
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+--                                                                              ^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
+--                                                                                           ^ - meta.statement
+--                                                        ^^^^ keyword.other.ddl.tsql
+--                                                             ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                              ^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                                             ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                               ^^ keyword.other.tsql
+--                                                                                  ^ meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
+--                                                                                   ^^^^^^^ meta.filegroup-name.tsql
+--                                                                                          ^ meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
+--                                                                                           ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ADD <column name> <data type> NOT NULL ;
 ALTER TABLE schema.table
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
@@ -2141,6 +2159,29 @@ CREATE UNIQUE CLUSTERED INDEX i ON t (a DESC) WITH (FILLFACTOR = 80, ONLINE = ON
 --                                                                                    ^^^^^^^ meta.index.sql meta.filegroup-name.tsql
 --                                                                                           ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
 --                                                                                            ^ punctuation.terminator.statement.sql
+
+-- CREATE INDEX <index name> ON <object> ( <column name> ) WITH ( <relational index option> )
+--   ON <filegroup> ;  (line breaks)
+CREATE INDEX i ON t (a) WITH
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+--                      ^^^^^ meta.statement.create.sql meta.clause.with.sql
+--                      ^^^^ meta.index.sql keyword.other.dml.sql
+    (ONLINE = ON) ON [PRIMARY];
+-- <- meta.statement.create.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+--               ^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+--                            ^ - meta.statement
+--  ^ meta.index.sql punctuation.section.group.begin.sql
+--   ^^^^^^ meta.index.sql constant.language.with.tsql
+--          ^ meta.index.sql keyword.operator.assignment.tsql
+--            ^^ meta.index.sql constant.language.boolean.sql
+--              ^ meta.index.sql punctuation.section.group.end.sql
+--                ^^ meta.index.sql keyword.other.tsql
+--                   ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
+--                    ^^^^^^^ meta.index.sql meta.filegroup-name.tsql
+--                           ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
+--                            ^ punctuation.terminator.statement.sql
 
 -- CREATE INDEX <index name> ON <object> ( <column name> ) INCLUDE ( <column name> )
 --   WITH ( <relational index option> ) ON <partition scheme name> ( <column name> ) ;
@@ -4716,6 +4757,17 @@ CREATE UNIQUE NONCLUSTERED INDEX IX_some_index ON dbo.some_table(
 --^ - meta.group
 ;
 -- <- punctuation.terminator.statement.sql
+
+-- WITH <expression name> AS ( <cte query definition> ) <select statement>  (bracketed name)
+WITH [c] AS (SELECT 1) SELECT * FROM [c];
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.with
+--                     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.select meta.statement.select
+--                                      ^ - meta.statement
+--   ^^^ meta.cte-table-name.sql
+--       ^^ keyword.operator.assignment.as.sql
+--                     ^^^^^^ keyword.other.dml.sql
+
 -- WITH <common table expression> <select statement>
 WITH cols
 -- <- meta.statement.select.sql meta.clause.with.sql
@@ -12997,6 +13049,24 @@ TRUNCATE TABLE t WITH (PARTITIONS (1, 3 TO 5));
 --                                          ^ punctuation.section.group.end.sql
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.terminator.statement.sql
+
+-- TRUNCATE TABLE <table name> WITH ( PARTITIONS ( <partition number expression> ) )  (line breaks)
+TRUNCATE TABLE t WITH
+-- <- meta.statement.truncate.sql keyword.other.dml.sql - meta.clause.with
+--^^^^^^^^^^^^^^^ meta.statement.truncate.sql - meta.clause.with
+--               ^^^^^ meta.statement.truncate.sql meta.clause.with.sql - meta.statement.with
+--               ^^^^ keyword.other.dml.sql
+    (PARTITIONS (1));
+-- <- meta.statement.truncate.sql meta.clause.with.sql - meta.statement.with
+--^^^^^^^^^^^^^^^^^^ meta.statement.truncate.sql meta.clause.with.sql - meta.statement.with
+--                  ^ - meta.statement - meta.clause.with
+--  ^ meta.group.sql punctuation.section.group.begin.sql
+--   ^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--              ^ punctuation.section.group.begin.sql
+--               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                ^ punctuation.section.group.end.sql
+--                 ^ meta.group.sql punctuation.section.group.end.sql
+--                  ^ punctuation.terminator.statement.sql - meta.group
 
 -- ----------------------------------------------------------------------------
 -- UPDATE statements
