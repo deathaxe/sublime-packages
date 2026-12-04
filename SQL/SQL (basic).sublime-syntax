@@ -868,13 +868,10 @@ contexts:
     # <if statement then clause> ::= THEN <SQL statement list>
     # <if statement elseif clause> ::= ELSEIF <search condition> THEN <SQL statement list>
     # <if statement else clause> ::= ELSE <SQL statement list>
-    # (not the IF() function of MySQL)
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-then-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-elseif-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-else-clause
-    - match: \b(?i:if)\b(?!\s*\((?![^;]*\b(?i:then)\b))
-      scope: keyword.control.conditional.if.sql
     - include: if-statement-keywords
     - include: psm-end-keywords
     # <case statement> ::= <simple case statement> | <searched case statement>
@@ -959,13 +956,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  if-statement-keywords:
-    # see <if statement>: THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
-    - match: \b{{elseif_keywords}}\b
-      scope: keyword.control.conditional.elseif.sql
-    - include: then-keywords
-    - include: else-keywords
-
   maybe-psm-for-name:
     - match: (?={{simple_identifier}})
       set:
@@ -1007,15 +997,6 @@ contexts:
     - include: comma-separators
     - include: else-pop
 
-  psm-end-keywords:
-    # END IF, END { LOOP | WHILE | REPEAT | FOR } [ <ending label> ]
-    # (END alone ends a compound statement, so these are one keyword each)
-    - match: \b(?i:end\s+if)\b
-      scope: keyword.control.conditional.endif.sql
-    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
-      scope: keyword.control.loop.end.sql
-      push: maybe-label-name
-
   psm-inside-case-statement:
     # <simple case statement when clause> ::= WHEN <when operand list> THEN <SQL statement list>
     # <searched case statement when clause> ::= WHEN <search condition>
@@ -1036,17 +1017,6 @@ contexts:
   return-statements:
     - include: return-keywords
     - include: transition-variables
-
-  return-keywords:
-    # <return statement> ::= RETURN <return value>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
-    - match: \b(?i:return)\b
-      scope: keyword.control.flow.return.sql
-      push: maybe-return-keyword
-
-  maybe-return-keyword:
-    # hook for dialect return variants (PostgreSQL RETURN NEXT | QUERY)
-    - include: else-pop
 
   transition-variables:
     # <transition table or variable> ::= OLD [ ROW ] [ AS ] <old transition variable name>
@@ -3121,6 +3091,89 @@ contexts:
       set: maybe-function-call-argument-list
     - include: else-pop
 
+###[ CONDITIONAL STATEMENTS ]##################################################
+
+  control-flow-statements:
+    # control flow of procedural code outside SQL/PSM routine bodies (dialects include
+    # it in other-statements and extend it)
+    # (END IF etc. before END)
+    - include: psm-end-keywords
+    - include: control-flow-keywords
+    - include: if-statement-keywords
+    - include: continue-statements
+    - include: exit-statements
+    - include: return-keywords
+
+  continue-statements:
+    # CONTINUE of loops (T-SQL, PL/pgSQL) and handlers (MySQL)
+    - match: \b(?i:continue)\b
+      scope: keyword.control.flow.continue.sql
+      push: inside-exit-statement
+
+  inside-exit-statement:
+    # hook for the arguments of CONTINUE and EXIT (PostgreSQL label and condition)
+    - include: else-pop
+
+  control-flow-keywords:
+    # control keywords of procedural code outside SQL/PSM structures: IF, ELSE,
+    # loops and END (dialects define loop_keywords; control-flow-statements adds
+    # THEN and ELSEIF)
+    - include: if-keywords
+    - include: else-keywords
+    - match: \b{{loop_keywords}}\b
+      scope: keyword.control.loop.sql
+    - match: \b(?i:end)\b
+      scope: keyword.control.flow.end.sql
+
+  else-keywords:
+    # ELSE of CASE expressions and IF statements
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+
+  if-keywords:
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
+
+  exit-statements:
+    # EXIT of loops (PL/pgSQL) and handlers (MySQL)
+    - match: \b(?i:exit)\b
+      scope: keyword.control.flow.exit.sql
+      push: inside-exit-statement
+
+  if-statement-keywords:
+    # see <if statement>: IF (not the IF() function of MySQL), THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
+    - match: \b(?i:if)\b(?!{{if_function_args}})
+      scope: keyword.control.conditional.if.sql
+    - match: \b{{elseif_keywords}}\b
+      scope: keyword.control.conditional.elseif.sql
+    - include: then-keywords
+    - include: else-keywords
+
+  then-keywords:
+    # THEN of CASE expressions and IF statements
+    - match: \b(?i:then)\b
+      scope: keyword.control.conditional.then.sql
+
+  psm-end-keywords:
+    # END IF, END { LOOP | WHILE | REPEAT | FOR } [ <ending label> ]
+    # (END alone ends a compound statement, so these are one keyword each)
+    - match: \b(?i:end\s+if)\b
+      scope: keyword.control.conditional.endif.sql
+    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
+      scope: keyword.control.loop.end.sql
+      push: maybe-label-name
+
+  return-keywords:
+    # <return statement> ::= RETURN <return value>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
+    - match: \b(?i:return)\b
+      scope: keyword.control.flow.return.sql
+      push: maybe-return-keyword
+
+  maybe-return-keyword:
+    # hook for dialect return variants (PostgreSQL RETURN NEXT | QUERY)
+    - include: else-pop
+
 ###[ CURSOR STATEMENTS ]#######################################################
 
   cursor-statements:
@@ -3634,16 +3687,6 @@ contexts:
       scope: keyword.control.conditional.when.sql
     - include: then-keywords
     - include: else-keywords
-
-  else-keywords:
-    # ELSE of CASE expressions and IF statements
-    - match: \b(?i:else)\b
-      scope: keyword.control.conditional.else.sql
-
-  then-keywords:
-    # THEN of CASE expressions and IF statements
-    - match: \b(?i:then)\b
-      scope: keyword.control.conditional.then.sql
 
   collate-clauses:
     # <collate clause> ::= COLLATE <collation name>
@@ -5511,37 +5554,6 @@ contexts:
 
 ###[ KEYWORDS ]################################################################
 
-  continue-keywords:
-    # CONTINUE of loops (T-SQL, PL/pgSQL) and handlers (MySQL)
-    - match: \b(?i:continue)\b
-      scope: keyword.control.flow.continue.sql
-      push: inside-exit-statement
-
-  exit-keywords:
-    # EXIT of loops (PL/pgSQL) and handlers (MySQL)
-    - match: \b(?i:exit)\b
-      scope: keyword.control.flow.exit.sql
-      push: inside-exit-statement
-
-  inside-exit-statement:
-    # hook for the arguments of CONTINUE and EXIT (PostgreSQL label and condition)
-    - include: else-pop
-
-  control-flow-keywords:
-    # control keywords of procedural code outside SQL/PSM structures: IF, ELSE,
-    # loops and END (dialects define loop_keywords; with THEN and ELSEIF they
-    # include if-statement-keywords)
-    - include: if-keywords
-    - include: else-keywords
-    - match: \b{{loop_keywords}}\b
-      scope: keyword.control.loop.sql
-    - match: \b(?i:end)\b
-      scope: keyword.control.flow.end.sql
-
-  if-keywords:
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.sql
-
   maybe-check:
     - match: \b(?i:check)\b
       scope: keyword.other.sql
@@ -6886,6 +6898,8 @@ variables:
   # flow control keywords ending statements (dialects with SQL/PSM-like bodies)
   grant_option_kinds: (?i:grant|hierarchy|admin)
   elseif_keywords: (?i:elseif)
+  # IF ( ... ) without THEN: the IF() function of MySQL, no IF statement
+  if_function_args: \s*\((?![^;]*\b(?i:then)\b)
   dollar_quote_tag: \w*
   flow_keywords: |-
     (?xi: continue | exit | return )
@@ -6916,6 +6930,7 @@ variables:
   create_query_option_modifiers: (?i:cascaded|local|no|check)
   psm_labeled_statements: (?i:begin|loop|while|repeat|for)
   psm_loop_keywords: (?i:loop|while|repeat|until)
+  # END <loop keyword> of the loops a dialect has
   psm_end_loop_keywords: (?i:loop|while|repeat|for)
   psm_condition_values: (?i:sqlexception|sqlwarning)
   alter_column_action_targets: (?i:default|expression|identity|scope)

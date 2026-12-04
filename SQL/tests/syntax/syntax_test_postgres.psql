@@ -8395,6 +8395,12 @@ END LOOP;
 --^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
+-- END WHILE (no PL/pgSQL keyword: all loops end with END LOOP)
+END WHILE;
+-- <- keyword.control.flow.end.sql - keyword.control.loop.end
+--^ keyword.control.flow.end.sql
+--  ^^^^^ keyword.control.loop.sql
+
 -- ----------------------------------------------------------------------------
 -- PERFORM statements
 -- ----------------------------------------------------------------------------

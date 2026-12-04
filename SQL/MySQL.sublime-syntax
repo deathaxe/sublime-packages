@@ -17,8 +17,8 @@ contexts:
 
   other-statements:
     - meta_prepend: true
+    - include: control-flow-statements
     - include: mysql-administration-statements
-    - include: mysql-control-flow-statements
     - include: mysql-delimiter-statements
     - include: mysql-flush-statements
     - include: mysql-lock-statements
@@ -1664,28 +1664,14 @@ contexts:
       set: expect-other-name
     - include: else-pop
 
-###[ CONTROL FLOW STATEMENTS ]#################################################
+###[ CONDITIONAL STATEMENTS ]##################################################
 
-  mysql-control-flow-statements:
+  control-flow-statements:
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-statements.html
     # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
-    # <if function> ::= IF ( <expression> , <expression> , <expression> )
-    # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_if
-    - match: \b(?i:if)\b(?=\s*\((?![^;]*\b(?i:then)\b))
-      scope: support.function.sql
-      push: maybe-function-call-argument-list
-    # <repeat function> ::= REPEAT ( <string expression> , <count> )
-    # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_repeat
-    - match: \b(?i:repeat)\b(?=\s*\()
-      scope: support.function.sql
-      push: maybe-function-call-argument-list
     # <if statement> ::= IF <search condition> THEN <statement list>
     #   [ ELSEIF <search condition> THEN <statement list> ] ... [ ELSE <statement list> ] END IF
     # https://dev.mysql.com/doc/refman/26.10/en/if.html
-    # (END IF etc. before END)
-    - include: psm-end-keywords
-    - include: control-flow-keywords
-    - include: if-statement-keywords
     # <loop statement> ::= [ <begin label> : ] LOOP <statement list> END LOOP [ <end label> ]
     # <repeat statement> ::= [ <begin label> : ] REPEAT <statement list>
     #   UNTIL <search condition> END REPEAT [ <end label> ]
@@ -1696,9 +1682,17 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/while.html
     # <compound statement> ::= [ <begin label> : ] BEGIN [ <statement list> ] END [ <end label> ]
     # https://dev.mysql.com/doc/refman/26.10/en/begin-end.html
-    - include: continue-keywords
-    - include: exit-keywords
-    - include: return-keywords
+    - meta_prepend: true
+    # <if function> ::= IF ( <expression> , <expression> , <expression> )
+    # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_if
+    - match: \b(?i:if)\b(?={{if_function_args}})
+      scope: support.function.sql
+      push: maybe-function-call-argument-list
+    # <repeat function> ::= REPEAT ( <string expression> , <count> )
+    # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_repeat
+    - match: \b(?i:repeat)\b(?=\s*\()
+      scope: support.function.sql
+      push: maybe-function-call-argument-list
 
 ###[ DECLARE STATEMENTS ]######################################################
 
@@ -3943,6 +3937,8 @@ variables:
 
   loop_keywords: |-
     (?xi: loop | repeat | while | do )
+  # no FOR loop
+  psm_end_loop_keywords: (?i:loop|repeat|while)
 
   other_keywords: |-
     (?xi: close | cursor | deallocate | delimiter | execute | fetch

@@ -40,8 +40,8 @@ contexts:
 
   other-statements:
     - meta_prepend: true
+    - include: control-flow-statements
     - include: pgsql-comment-statements
-    - include: pgsql-control-flow-statements
     - include: pgsql-copy-statements
     - include: pgsql-do-statements
     - include: pgsql-lock-statements
@@ -581,15 +581,6 @@ contexts:
       scope: storage.modifier.psql
       pop: 1
     - include: else-pop
-
-###[ DDL ROUTINE BODIES ]######################################################
-
-  maybe-return-keyword:
-    # see <return statement>: RETURN NEXT | RETURN QUERY
-    - meta_prepend: true
-    - match: \b(?i:next|query)\b
-      scope: keyword.control.flow.return.sql
-      pop: 1
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
@@ -1251,14 +1242,30 @@ contexts:
     - include: locking-clauses
     - include: else-pop
 
-###[ CONTROL FLOW STATEMENTS ]#################################################
+###[ CONDITIONAL STATEMENTS ]##################################################
 
-  pgsql-control-flow-statements:
+  control-flow-statements:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
     # <if statement> ::= IF <boolean expression> THEN <statements>
     #   [ ELSIF <boolean expression> THEN <statements> ... ] [ ELSE <statements> ] END IF
+    # <loop statement> ::= [ << <label> >> ] LOOP <statements> END LOOP [ <label> ]
+    # <while statement> ::= [ << <label> >> ] WHILE <boolean expression>
+    #   LOOP <statements> END LOOP [ <label> ]
+    # <continue statement> ::= CONTINUE [ <label> ] [ WHEN <boolean expression> ]
+    # <exit statement> ::= EXIT [ <label> ] [ WHEN <boolean expression> ]
+    # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
+    #   | RETURN QUERY <query expression>
+    #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
-    # (IF, ELSIF, ELSE and THEN: see control-flow-keywords)
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
+    # (keywords: base rules; labels and WHEN: inside-exit-statement; RETURN NEXT | QUERY:
+    # maybe-return-keyword)
+    # TODO: prioritize variables over columns when not in a select statement etc.
+    - meta_prepend: true
     # <integer for loop> ::= [ << <label> >> ] FOR <variable name> IN [ REVERSE ] <expression>
     #   .. <expression> [ BY <expression> ] LOOP <statements> END LOOP [ <label> ]
     # <query for loop> ::= [ << <label> >> ] FOR <target> IN <query expression>
@@ -1270,29 +1277,6 @@ contexts:
       push:
         - pgsql-inside-for-loop-clause
         - expect-variable-name
-    # <loop statement> ::= [ << <label> >> ] LOOP <statements> END LOOP [ <label> ]
-    # <while statement> ::= [ << <label> >> ] WHILE <boolean expression>
-    #   LOOP <statements> END LOOP [ <label> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS
-    # (LOOP and WHILE: see control-flow-keywords)
-    # TODO: prioritize variables over columns when not in a select statement etc.
-    # see <if statement>
-    # (END IF etc. before END)
-    - include: psm-end-keywords
-    - include: control-flow-keywords
-    - include: if-statement-keywords
-    # <continue statement> ::= CONTINUE [ <label> ] [ WHEN <boolean expression> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE
-    - include: continue-keywords
-    # <exit statement> ::= EXIT [ <label> ] [ WHEN <boolean expression> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
-    - include: exit-keywords
-    # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
-    #   | RETURN QUERY <query expression>
-    #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
-    - include: return-keywords
     # <raise statement> ::= RAISE [ <level> ] '<format>' [ , <expression> [ , ... ] ]
     #   [ USING <option> { = | := } <expression> [ , ... ] ]
     #   | RAISE [ <level> ] <condition name> [ USING ... ]
@@ -1304,6 +1288,15 @@ contexts:
       push:
         - pgsql-inside-raise-statement
         - pgsql-maybe-raise-level
+
+  inside-exit-statement:
+    # see <exit statement>, <continue statement>: [ <label> ] [ WHEN <boolean expression> ]
+    - meta_prepend: true
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.when.psql
+      pop: 1
+    - match: '{{simple_identifier}}'
+      scope: entity.name.label.psql
 
   pgsql-inside-for-loop-clause:
     - match: \b(?i:in)\b
@@ -1360,6 +1353,13 @@ contexts:
       scope: constant.other.condition.psql
       pop: 1
     - include: else-pop
+
+  maybe-return-keyword:
+    # see <return statement>: RETURN NEXT | RETURN QUERY
+    - meta_prepend: true
+    - match: \b(?i:next|query)\b
+      scope: keyword.control.flow.return.sql
+      pop: 1
 
 ###[ COPY STATEMENTS ]#########################################################
 
@@ -2126,17 +2126,6 @@ contexts:
       scope: constant.language.boolean.psql
       pop: 1
 
-###[ KEYWORDS ]################################################################
-
-  inside-exit-statement:
-    # see <exit statement>, <continue statement>: [ <label> ] [ WHEN <boolean expression> ]
-    - meta_prepend: true
-    - match: \b(?i:when)\b
-      scope: keyword.control.conditional.when.psql
-      pop: 1
-    - match: '{{simple_identifier}}'
-      scope: entity.name.label.psql
-
 ###[ TYPES ]###################################################################
 
   maybe-after-type:
@@ -2396,6 +2385,8 @@ variables:
 
   loop_keywords: |-
     (?xi: loop | while )
+  # all PL/pgSQL loops end with END LOOP
+  psm_end_loop_keywords: (?i:loop)
 
   like_keyword: |-
     (?xi: ilike | like | similar )

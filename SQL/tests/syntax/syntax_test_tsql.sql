@@ -6535,6 +6535,18 @@ THEN
 -- <- meta.column-name.sql - meta.statement - keyword.control
 --^^ meta.column-name.sql - meta.statement - keyword.control
 
+-- IF <boolean expression> BEGIN <sql statement> END IF <boolean expression> <sql statement>
+-- (END IF is no T-SQL keyword: END ends the block, IF starts the next statement)
+IF @a = 1 BEGIN SELECT 1; END IF @b = 2 SELECT 2;
+--                        ^^^^^^ - keyword.control.conditional.endif
+--                        ^^^ meta.block.sql keyword.control.flow.end.sql
+--                           ^ - meta.block
+--                            ^^ keyword.control.conditional.if.sql - meta.block
+END IF
+-- <- keyword.control.flow.end.sql - keyword.control.conditional.endif
+--^ keyword.control.flow.end.sql
+--  ^^ keyword.control.conditional.if.sql
+
 -- IF <boolean expression> BEGIN <sql statement> END ELSE BEGIN <sql statement> END
 IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
 -- <-  keyword.control.conditional.if.sql - meta.statement
@@ -13875,6 +13887,17 @@ END
 -- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
 --^ meta.block.sql - meta.statement
 --^ keyword.control.flow.end.sql
+
+-- END WHILE (no T-SQL keyword)
+END WHILE
+-- <- keyword.control.flow.end.sql - keyword.control.loop.end
+--^ keyword.control.flow.end.sql
+--  ^^^^^ keyword.control.loop.sql
+
+-- EXIT (no T-SQL keyword, T-SQL leaves loops with BREAK)
+EXIT
+-- <- meta.column-name.sql - keyword.control
+--^^ meta.column-name.sql - keyword.control
 
 -- ----------------------------------------------------------------------------
 -- WITH statements

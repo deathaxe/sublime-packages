@@ -700,6 +700,11 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
     END WHILE
 --  ^^^^^^^^^ keyword.control.loop.end.sql
 
+-- END FOR (no MySQL keyword: MySQL has no FOR loop)
+    END FOR
+--  ^^^ keyword.control.flow.end.sql
+--  ^^^^^^^ - keyword.control.loop.end
+
 -- <handler action> ::= CONTINUE
     CONTINUE
 --  ^^^^^^^^ keyword.control.flow.continue.sql
