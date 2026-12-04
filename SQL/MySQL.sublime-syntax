@@ -951,10 +951,18 @@ contexts:
     - match: \b(?i:load)\b
       scope: keyword.other.dml.mysql
       push:
-        - mysql-load-statement
+        - mysql-inside-load-statement
         - mysql-maybe-load-target
 
-  delete-statement:
+  dml-update:
+    # <update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table reference>
+    #   SET <assignment list> [ WHERE <expression> ] [ ORDER BY ... ] [ LIMIT <row count> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/update.html
+    - meta_prepend: true
+    - match: \b{{update_modifiers}}\b
+      scope: storage.modifier.mysql
+
+  inside-delete-statement:
     # <multiple table delete statement> ::=
     #     DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] <table name> [ .* ] [ , ... ]
     #     FROM <table references> [ WHERE <expression> ]
@@ -1000,15 +1008,13 @@ contexts:
         - maybe-table-alias
         - target-table
 
-  dml-update:
-    # <update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table reference>
-    #   SET <assignment list> [ WHERE <expression> ] [ ORDER BY ... ] [ LIMIT <row count> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/update.html
+  inside-insert-clause:
+    # see <insert statement>, <replace statement>
     - meta_prepend: true
-    - match: \b{{update_modifiers}}\b
+    - match: \b{{insert_modifiers}}\b
       scope: storage.modifier.mysql
 
-  insert-statement:
+  inside-insert-statement:
     # see <insert statement>
     - meta_prepend: true
     - include: mysql-insert-partition-clauses
@@ -1042,11 +1048,12 @@ contexts:
       set: mysql-insert-set-clause-list
     - include: else-pop
 
-  inside-insert-clause:
-    # see <insert statement>, <replace statement>
+  inside-update-statement:
+    # <multiple table update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table references>
+    #   SET <assignment list> [ WHERE <expression> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/update.html
     - meta_prepend: true
-    - match: \b{{insert_modifiers}}\b
-      scope: storage.modifier.mysql
+    - include: mysql-multiple-table-targets
 
   maybe-delete-from-keyword:
     # <delete statement> ::= DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name>
@@ -1068,11 +1075,11 @@ contexts:
     - match: \b(?i:replace)\b(?!\s*\()
       scope: keyword.other.dml.sql
       push:
-        - mysql-replace-statement
+        - mysql-inside-replace-statement
         - expect-table-name
         - inside-insert-clause
 
-  mysql-replace-statement:
+  mysql-inside-replace-statement:
     # <replace statement> ::= REPLACE [ LOW_PRIORITY | DELAYED ] [ INTO ] <table name>
     #   [ PARTITION ( <partition name> [ , ... ] ) ] [ ( <column name> [ , ... ] ) ]
     #   { { VALUES | VALUE } ( <value list> ) [ , ... ] | VALUES <row constructor list>
@@ -1096,16 +1103,9 @@ contexts:
     - meta_content_scope: meta.statement.replace.sql
     - include: inside-insert-columns-and-source
 
-  update-statement:
-    # <multiple table update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table references>
-    #   SET <assignment list> [ WHERE <expression> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/update.html
-    - meta_prepend: true
-    - include: mysql-multiple-table-targets
-
 ###[ DML LOAD STATEMENTS ]#####################################################
 
-  mysql-load-statement:
+  mysql-inside-load-statement:
     - meta_scope: meta.statement.load.sql
     - include: pop-before-statement-end
     - include: sql
@@ -1189,7 +1189,7 @@ contexts:
     - meta_content_scope: meta.filepath.mysql
     - include: immediately-pop
 
-###[ PREFIXED STATEMENTS ]#####################################################
+###[ PREFIXED DML STATEMENTS ]#################################################
 
   maybe-prefixed-statement:
     # the explainable statements REPLACE and TABLE of <explain statement>
@@ -1879,7 +1879,7 @@ contexts:
     - match: \b(?i:change)\b
       scope: keyword.other.mysql
       push:
-        - mysql-change-statement
+        - mysql-inside-change-statement
         - mysql-maybe-replication-target
     # <start replica statement> ::= START REPLICA [ <thread type> [ , ... ] ] [ <until option> ]
     #   [ <connection options> ] [ <channel option> ]
@@ -1897,12 +1897,12 @@ contexts:
     - match: \b(?i:start)\b(?=\s+{{replication_targets}}\b)
       scope: keyword.other.mysql
       push:
-        - mysql-start-statement
+        - mysql-inside-start-statement
         - mysql-maybe-replication-target
     - match: \b(?i:stop)\b
       scope: keyword.other.mysql
       push:
-        - mysql-stop-statement
+        - mysql-inside-stop-statement
         - mysql-maybe-replication-target
     # <reset binary logs and gtids statement> ::= RESET BINARY LOGS AND GTIDS
     #   [ TO <binary log file index number> ]
@@ -1914,7 +1914,7 @@ contexts:
     - match: \b(?i:reset)\b
       scope: keyword.other.mysql
       push:
-        - mysql-reset-statement
+        - mysql-inside-reset-statement
         - mysql-maybe-reset-target
     # <purge binary logs statement> ::= PURGE BINARY LOGS
     #   { TO <string literal> | BEFORE <datetime expression> }
@@ -1922,10 +1922,10 @@ contexts:
     - match: \b(?i:purge)\b
       scope: keyword.other.mysql
       push:
-        - mysql-purge-statement
+        - mysql-inside-purge-statement
         - mysql-maybe-replication-target
 
-  mysql-change-statement:
+  mysql-inside-change-statement:
     - meta_scope: meta.statement.change.sql
     - include: mysql-inside-replication-statement
 
@@ -1965,6 +1965,22 @@ contexts:
         1: variable.parameter.replication.mysql
         2: keyword.operator.assignment.sql
 
+  mysql-inside-purge-statement:
+    - meta_scope: meta.statement.purge.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-reset-statement:
+    - meta_scope: meta.statement.reset.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-start-statement:
+    - meta_scope: meta.statement.start.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-stop-statement:
+    - meta_scope: meta.statement.stop.sql
+    - include: mysql-inside-replication-statement
+
   mysql-maybe-replication-target:
     # CHANGE REPLICATION { SOURCE TO | FILTER } | { START | STOP } { REPLICA | GROUP_REPLICATION }
     #   | PURGE BINARY LOGS
@@ -1984,22 +2000,6 @@ contexts:
       scope: keyword.other.mysql
     - include: mysql-maybe-replication-target
 
-  mysql-purge-statement:
-    - meta_scope: meta.statement.purge.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-reset-statement:
-    - meta_scope: meta.statement.reset.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-start-statement:
-    - meta_scope: meta.statement.start.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-stop-statement:
-    - meta_scope: meta.statement.stop.sql
-    - include: mysql-inside-replication-statement
-
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
   mysql-administration-statements:
@@ -2010,7 +2010,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/clone.html
     - match: \b(?i:clone)\b
       scope: keyword.other.mysql
-      push: mysql-clone-statement
+      push: mysql-inside-clone-statement
     # <install component statement> ::= INSTALL COMPONENT <component name> [ , ... ]
     #   [ SET <variable> = <expression> [ , ... ] ]
     # <uninstall component statement> ::= UNINSTALL COMPONENT <component name> [ , ... ]
@@ -2019,12 +2019,12 @@ contexts:
     - match: \b(?i:install)\b
       scope: keyword.other.mysql
       push:
-        - mysql-install-statement
+        - mysql-inside-install-statement
         - mysql-maybe-install-target
     - match: \b(?i:uninstall)\b
       scope: keyword.other.mysql
       push:
-        - mysql-uninstall-statement
+        - mysql-inside-uninstall-statement
         - mysql-maybe-install-target
     # <install plugin statement> ::= INSTALL PLUGIN <plugin name> SONAME <string literal>
     # <uninstall plugin statement> ::= UNINSTALL PLUGIN <plugin name>
@@ -2035,7 +2035,7 @@ contexts:
     - match: \b(?i:import)\b
       scope: keyword.other.mysql
       push:
-        - mysql-import-statement
+        - mysql-inside-import-statement
         - mysql-maybe-import-target
     # <restart statement> ::= RESTART
     # <shutdown statement> ::= SHUTDOWN
@@ -2043,12 +2043,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/shutdown.html
     - match: \b(?i:restart)\b(?=\s*(?:;|$))
       scope: keyword.other.mysql
-      push: mysql-restart-statement
+      push: mysql-inside-restart-statement
     - match: \b(?i:shutdown)\b(?=\s*(?:;|$))
       scope: keyword.other.mysql
       push: shutdown-meta
 
-  mysql-clone-statement:
+  mysql-inside-clone-statement:
     - meta_scope: meta.statement.clone.sql
     - match: \b(?i:from)\b
       scope: keyword.other.mysql
@@ -2064,7 +2064,7 @@ contexts:
     - include: pop-before-statement-end
     - include: expressions
 
-  mysql-import-statement:
+  mysql-inside-import-statement:
     - meta_scope: meta.statement.import.sql
     - include: mysql-inside-administration-statement
 
@@ -2072,7 +2072,7 @@ contexts:
     - include: pop-before-statement-end
     - include: expressions
 
-  mysql-install-statement:
+  mysql-inside-install-statement:
     - meta_scope: meta.statement.install.sql
     # see <install component statement>
     - match: \b(?i:set)\b
@@ -2084,6 +2084,15 @@ contexts:
   mysql-inside-install-set-clause:
     # the variable assignments of a SET statement
     - include: set-meta
+
+  mysql-inside-restart-statement:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.restart.sql
+    - include: immediately-pop
+
+  mysql-inside-uninstall-statement:
+    - meta_scope: meta.statement.uninstall.sql
+    - include: mysql-inside-administration-statement
 
   mysql-maybe-import-target:
     - match: \b(?i:table)\b
@@ -2101,15 +2110,6 @@ contexts:
       scope: keyword.other.mysql
       set: expect-other-name
     - include: else-pop
-
-  mysql-restart-statement:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.restart.sql
-    - include: immediately-pop
-
-  mysql-uninstall-statement:
-    - meta_scope: meta.statement.uninstall.sql
-    - include: mysql-inside-administration-statement
 
   mysql-maybe-explain-options:
     # <explain type> ::= FORMAT = <format name>
@@ -2184,10 +2184,10 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.context.mysql
       push:
-        - mysql-table-statement
+        - mysql-inside-table-statement
         - expect-table-name
 
-  mysql-table-statement:
+  mysql-inside-table-statement:
     - meta_scope: meta.statement.table.sql
     - include: pop-before-statement-end
     - include: sql
@@ -2201,7 +2201,7 @@ contexts:
     - match: \b(?i:call)\b
       scope: keyword.other.sql
       push:
-        - call-statement
+        - inside-call-statement
         - mysql-maybe-call-procedure-name
     # <if function> ::= IF ( <expression> , <expression> , <expression> )
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_if
@@ -2246,7 +2246,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/flush.html
     - match: \b(?i:flush)\b
       scope: keyword.other.mysql
-      push: mysql-flush-statement
+      push: mysql-inside-flush-statement
     # <delimiter command> ::= DELIMITER <delimiter> (mysql client command)
     # https://dev.mysql.com/doc/refman/26.10/en/stored-programs-defining.html
     - match: \b(?i:delimiter)\b
@@ -2262,12 +2262,12 @@ contexts:
     - match: \b(?i:lock)\b
       scope: keyword.context.resource.mysql
       push:
-        - mysql-lock-statement
+        - mysql-inside-lock-statement
         - mysql-maybe-lock-target
     - match: \b(?i:unlock)\b
       scope: keyword.context.resource.mysql
       push:
-        - mysql-lock-statement
+        - mysql-inside-lock-statement
         - mysql-maybe-unlock-target
 
   mysql-delimiter-meta:
@@ -2275,7 +2275,7 @@ contexts:
     - meta_scope: meta.statement.delimiter.sql
     - include: immediately-pop
 
-  mysql-flush-statement:
+  mysql-inside-flush-statement:
     # <flush option> ::= BINARY LOGS | ENGINE LOGS | ERROR LOGS | GENERAL LOGS | LOGS | PRIVILEGES
     #   | OPTIMIZER_COSTS | RELAY LOGS [ <channel option> ] | SLOW LOGS | STATUS | USER_RESOURCES
     # <tables option> ::= { TABLE | TABLES } [ <table name> [ , ... ] ]
@@ -2322,7 +2322,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  mysql-lock-statement:
+  mysql-inside-lock-statement:
     - meta_scope: meta.statement.lock.sql
     - include: pop-before-statement-end
 

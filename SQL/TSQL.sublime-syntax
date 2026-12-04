@@ -47,7 +47,18 @@ contexts:
     - include: sequence-options
     - include: inside-create-common-statement
 
-  tsql-backup-statement:
+  tsql-insert-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.insert.sql
+    - include: immediately-pop
+
+  tsql-inside-asymmetric-key-clause:
+    - match: \b(?i:key)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - include: else-pop
+
+  tsql-inside-backup-statement:
     - meta_scope: meta.statement.backup.sql
     - include: tsql-backup-clause-list
 
@@ -81,7 +92,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  tsql-bulk-insert-statement:
+  tsql-inside-bulk-insert-statement:
     - meta_scope: meta.statement.bulk-insert.sql
     - match: \b(?i:from)\b
       scope: keyword.other.dml.tsql
@@ -99,7 +110,7 @@ contexts:
     - include: tsql-with-group
     - include: else-pop
 
-  tsql-execute-statement:
+  tsql-inside-execute-statement:
     - meta_scope: meta.statement.execute.sql
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
@@ -167,41 +178,11 @@ contexts:
       pop: 1
     - include: else-pop
 
-  tsql-insert-execute-statement:
+  tsql-inside-insert-execute-statement:
     - include: tsql-execute-statements
     - include: immediately-pop
 
-  tsql-insert-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.insert.sql
-    - include: immediately-pop
-
-  tsql-inside-asymmetric-key-clause:
-    - match: \b(?i:key)\b
-      scope: storage.type.tsql
-      set: expect-other-name
-    - include: else-pop
-
-  tsql-maybe-backup-target:
-    # see <backup statement>: BACKUP { DATABASE | LOG } { <database name> | <database name var> }
-    - match: \b(?i:database|log)\b
-      scope: keyword.other.tsql
-      set: expect-database-name
-    - include: else-pop
-
-  tsql-maybe-bulk-insert-keyword:
-    - match: \b(?i:insert)\b
-      scope: keyword.other.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-maybe-external-provider-keyword:
-    - match: \b(?i:provider)\b
-      scope: storage.type.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-merge-statement:
+  tsql-inside-merge-statement:
     # a MERGE statement must be terminated by a semicolon
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
     - meta_scope: meta.statement.merge.sql
@@ -246,12 +227,12 @@ contexts:
     - match: (?=^\s*(?i:go)\b)
       pop: 1
 
-  tsql-print-statement:
+  tsql-inside-print-statement:
     - meta_scope: meta.statement.print.sql
     - include: pop-before-statement-end
     - include: sql
 
-  tsql-raiserror-statement:
+  tsql-inside-raiserror-statement:
     # <raiserror statement> ::= RAISERROR ( { <msg id> | <msg str> | <local variable> }
     #   , <severity> , <state> [ , <argument> [ , ... ] ] ) [ WITH <raiserror option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
@@ -266,6 +247,25 @@ contexts:
         - tsql-maybe-raiserror-option-list
     - include: pop-before-statement-end
     - include: sql
+
+  tsql-maybe-backup-target:
+    # see <backup statement>: BACKUP { DATABASE | LOG } { <database name> | <database name var> }
+    - match: \b(?i:database|log)\b
+      scope: keyword.other.tsql
+      set: expect-database-name
+    - include: else-pop
+
+  tsql-maybe-bulk-insert-keyword:
+    - match: \b(?i:insert)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-external-provider-keyword:
+    - match: \b(?i:provider)\b
+      scope: storage.type.tsql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
@@ -651,7 +651,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-authorization-transact-sql
     - match: \b(?i:authorization)\b
       scope: keyword.other.ddl.sql
-      set: grant-statement
+      set: inside-grant-statement
 
   tsql-alter-trigger:
     # <alter trigger statement> ::= ALTER TRIGGER [ <schema name> . ] <trigger name>
@@ -795,7 +795,7 @@ contexts:
     - match: \b(?i:bulk)\b
       scope: keyword.other.tsql
       push:
-        - tsql-bulk-insert-statement
+        - tsql-inside-bulk-insert-statement
         - expect-table-name
         - tsql-maybe-bulk-insert-keyword
     # <into clause> ::= INTO <new table> [ ON <filegroup> ]
@@ -829,7 +829,7 @@ contexts:
     - match: \b(?i:merge)\b
       scope: keyword.other.tsql
       push:
-        - tsql-merge-statement
+        - tsql-inside-merge-statement
         - maybe-table-alias
         - expect-table-name
         - tsql-maybe-top-into
@@ -893,14 +893,25 @@ contexts:
       scope: keyword.other.dml.tsql
     - include: maybe-row-limiting-with-clause
 
-  insert-statement:
+  inside-insert-clause:
+    # <insert statement> ::= [ WITH <common table expression> [ , ... ] ]
+    #   INSERT [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
+    #   { <object> | <rowset function limited> }
+    #   [ WITH ( <table hint limited> [ ... ] ) ] [ ( <column list> ) ] [ <output clause> ]
+    #   { VALUES ( { DEFAULT | NULL | <expression> } [ , ... ] ) [ , ... ] | <derived table>
+    #   | <execute statement> | <dml table source> | DEFAULT VALUES }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql
+    - meta_prepend: true
+    - include: tsql-top-clauses
+
+  inside-insert-statement:
     # see <insert statement>: INSERT ... <execute statement>
     # (the INSERT statement ends with the nested EXECUTE statement)
     - meta_prepend: true
     - match: (?=\b(?i:exec(?:ute)?)\b)
       set:
         - tsql-insert-meta
-        - tsql-insert-execute-statement
+        - tsql-inside-insert-execute-statement
 
   set-clause-target-variable:
     # <set clause> ::= ... | <local variable> = <expression>
@@ -919,17 +930,6 @@ contexts:
       scope: keyword.operator.assignment.sql
       set: expect-column-name
     - include: else-pop
-
-  inside-insert-clause:
-    # <insert statement> ::= [ WITH <common table expression> [ , ... ] ]
-    #   INSERT [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
-    #   { <object> | <rowset function limited> }
-    #   [ WITH ( <table hint limited> [ ... ] ) ] [ ( <column list> ) ] [ <output clause> ]
-    #   { VALUES ( { DEFAULT | NULL | <expression> } [ , ... ] ) [ , ... ] | <derived table>
-    #   | <execute statement> | <dml table source> | DEFAULT VALUES }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql
-    - meta_prepend: true
-    - include: tsql-top-clauses
 
   join-clauses:
     # <joined table> ::= ... | <left table source> { CROSS | OUTER } APPLY <right table source>
@@ -965,7 +965,7 @@ contexts:
     - include: comma-separators
     - include: else-pop
 
-###[ PREFIXED STATEMENTS ]#####################################################
+###[ PREFIXED DML STATEMENTS ]#################################################
 
   prefixed-insert-statement:
     # see <insert statement>
@@ -973,7 +973,7 @@ contexts:
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       set:
-        - insert-statement
+        - inside-insert-statement
         - expect-table-name
         - tsql-maybe-top-into
 
@@ -983,7 +983,7 @@ contexts:
     - match: \b(?i:merge)\b
       scope: keyword.other.tsql
       set:
-        - tsql-merge-statement
+        - tsql-inside-merge-statement
         - maybe-table-alias
         - expect-table-name
         - tsql-maybe-top-into
@@ -1122,7 +1122,7 @@ contexts:
       scope: keyword.other.authorization.tsql
       push:
         - tsql-deny-meta
-        - grant-statement
+        - inside-grant-statement
 
   tsql-deny-meta:
     - meta_include_prototype: false
@@ -1194,10 +1194,10 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/print-transact-sql
     - match: \b(?i:print)\b
       scope: support.function.tsql
-      push: tsql-print-statement
+      push: tsql-inside-print-statement
     # see <raiserror statement>
     - match: (?=\b(?i:raiserror)\b)
-      push: tsql-raiserror-statement
+      push: tsql-inside-raiserror-statement
     # other keywords
     # <backup statement> ::= BACKUP DATABASE { <database name> | <database name var> }
     #   [ <file or filegroup> [ , ... ] ] TO <backup device> [ , ... ] [ <mirror to clause> ]
@@ -1206,7 +1206,7 @@ contexts:
     - match: \b(?i:backup)\b
       scope: keyword.other.tsql
       push:
-        - tsql-backup-statement
+        - tsql-inside-backup-statement
         - tsql-maybe-backup-target
     # <restore statement> ::= RESTORE { DATABASE | LOG } { <database name> | <database name var> }
     #   [ <file or filegroup> [ , ... ] ] [ FROM <backup device> [ , ... ] ]
@@ -1218,7 +1218,7 @@ contexts:
     - match: \b(?i:restore)\b
       scope: keyword.other.tsql
       push:
-        - tsql-restore-statement
+        - tsql-inside-restore-statement
         - tsql-maybe-restore-target
     # <checkpoint statement> ::= CHECKPOINT [ <checkpoint duration> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/checkpoint-transact-sql
@@ -1416,10 +1416,10 @@ contexts:
     - match: \b(?i:exec(?:ute)?)\b
       scope: keyword.control.flow.execute.tsql
       push:
-        - tsql-execute-statement
         - tsql-inside-execute-statement
+        - tsql-expect-execute-module
 
-  tsql-inside-execute-statement:
+  tsql-expect-execute-module:
     # <execute statement> ::= [ { EXEC | EXECUTE } ] [ <return status> = ]
     #   { <module name> [ ; <number> ] | <module name var> }
     #   [ [ <parameter> = ] { <value> | <variable> [ OUTPUT ] | [ DEFAULT ] } ] [ , ... ]
@@ -1464,6 +1464,13 @@ contexts:
     - include: pop-before-statement-end
     - include: other-names
     - include: else-pop
+
+  tsql-inside-restore-statement:
+    - meta_scope: meta.statement.restore.sql
+    # see <restore statement>: FROM <backup device> [ , ... ]
+    - match: \b(?i:from)\b
+      scope: keyword.other.tsql
+    - include: tsql-backup-clause-list
 
   tsql-inside-try-catch-block:
     - meta_scope: meta.block.sql
@@ -1513,13 +1520,6 @@ contexts:
     - meta_scope: meta.statement.reconfigure.sql
     - include: immediately-pop
 
-  tsql-restore-statement:
-    - meta_scope: meta.statement.restore.sql
-    # see <restore statement>: FROM <backup device> [ , ... ]
-    - match: \b(?i:from)\b
-      scope: keyword.other.tsql
-    - include: tsql-backup-clause-list
-
   tsql-revert-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.revert.sql
@@ -1534,16 +1534,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.shutdown.sql
     - include: immediately-pop
-
-  tsql-inside-raiserror-statement:
-    # see <raiserror statement>
-    - match: \b(?i:with)\b
-      scope: keyword.other.tsql
-      set:
-        - with-clause-meta
-        - tsql-maybe-raiserror-option-list
-    - include: pop-before-reserved-word
-    - include: expressions
 
   tsql-maybe-raiserror-option-list:
     # <raiserror option> ::= LOG | NOWAIT | SETERROR

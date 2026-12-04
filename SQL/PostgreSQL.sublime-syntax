@@ -1112,7 +1112,7 @@ contexts:
     - include: locking-clauses
     - include: else-pop
 
-  truncate-statement:
+  inside-truncate-statement:
     # <truncate statement> ::= TRUNCATE [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
     #   [ RESTART IDENTITY | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-truncate.html
@@ -1329,13 +1329,13 @@ contexts:
     - match: \b(?i:raise)\b
       scope: keyword.control.flow.raise.psql
       push:
-        - pgsql-raise-statement
+        - pgsql-inside-raise-statement
         - pgsql-maybe-raise-level
     # <perform statement> ::= PERFORM <query expression>
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL
     - match: \b(?i:perform)\b
       scope: keyword.other.psql
-      push: pgsql-perform-statement
+      push: pgsql-inside-perform-statement
     # <do statement> ::= DO [ LANGUAGE <language name> ] <code>
     # https://www.postgresql.org/docs/current/sql-do.html
     - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
@@ -1370,7 +1370,7 @@ contexts:
     - match: \b{{maintenance_commands}}\b
       scope: keyword.other.psql
       push:
-        - pgsql-maintenance-statement
+        - pgsql-inside-maintenance-statement
         - pgsql-maybe-maintenance-option-list
     # <checkpoint statement> ::= CHECKPOINT [ ( <checkpoint option> [ , ... ] ) ]
     # <checkpoint option> ::= FLUSH_UNLOGGED [ <boolean> ] | MODE { FAST | SPREAD }
@@ -1394,7 +1394,7 @@ contexts:
     - match: \b(?i:wait)\b(?=\s+(?i:for)\b)
       scope: keyword.other.psql
       push:
-        - pgsql-wait-statement
+        - pgsql-inside-wait-statement
         - pgsql-maybe-wait-for-lsn-keyword
     # <refresh materialized view statement> ::= REFRESH MATERIALIZED VIEW [ CONCURRENTLY ]
     #   <materialized view name> [ WITH [ NO ] DATA ]
@@ -1402,8 +1402,8 @@ contexts:
     - match: \b(?i:refresh)\b(?=\s+(?i:materialized)\b)
       scope: keyword.other.ddl.psql
       push:
-        - pgsql-refresh-statement
         - pgsql-inside-refresh-statement
+        - pgsql-maybe-refresh-target
     # <show statement> ::= SHOW <configuration parameter> | SHOW ALL
     # <reset statement> ::= RESET <configuration parameter> | RESET ALL
     # https://www.postgresql.org/docs/current/sql-show.html
@@ -1431,7 +1431,7 @@ contexts:
     - match: \b(?i:copy)\b
       scope: keyword.other.psql
       push:
-        - pgsql-copy-statement
+        - pgsql-inside-copy-statement
         - expect-table-name
     # <copy source> ::= '<filename>' | PROGRAM '<command>' | STDIN | STDOUT
     # https://www.postgresql.org/docs/current/sql-copy.html
@@ -1446,7 +1446,7 @@ contexts:
     - match: \b{{notification_commands}}\b
       scope: keyword.other.psql
       push:
-        - pgsql-notify-statement
+        - pgsql-inside-notify-statement
         - expect-other-name
     # <call statement> ::= CALL <procedure name> ( [ <argument> ] [ , ... ] )
     # https://www.postgresql.org/docs/current/sql-call.html
@@ -1459,16 +1459,6 @@ contexts:
       pop: 1
     - match: '{{simple_identifier}}'
       scope: entity.name.label.psql
-
-  pgsql-copy-statement:
-    - meta_scope: meta.statement.copy.sql
-    # see <copy statement>: [ [ WITH ] ( <copy option> [ , ... ] ) ]
-    - include: pgsql-with-parameter-group-clauses
-    # see <copy statement>: TO { '<filename>' | PROGRAM '<command>' | STDOUT }
-    - match: \b(?i:to)\b
-      scope: keyword.other.dml.psql
-    - include: pop-before-statement-end
-    - include: sql
 
   pgsql-do-meta:
     - meta_include_prototype: false
@@ -1497,6 +1487,16 @@ contexts:
       set: maybe-transaction-characteristics
     - include: maybe-transaction-characteristics
 
+  pgsql-inside-copy-statement:
+    - meta_scope: meta.statement.copy.sql
+    # see <copy statement>: [ [ WITH ] ( <copy option> [ , ... ] ) ]
+    - include: pgsql-with-parameter-group-clauses
+    # see <copy statement>: TO { '<filename>' | PROGRAM '<command>' | STDOUT }
+    - match: \b(?i:to)\b
+      scope: keyword.other.dml.psql
+    - include: pop-before-statement-end
+    - include: sql
+
   pgsql-inside-lock-statement:
     # see <lock statement>
     # <lock mode> ::= ACCESS SHARE | ROW SHARE | ROW EXCLUSIVE | SHARE UPDATE EXCLUSIVE
@@ -1522,35 +1522,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  pgsql-inside-refresh-statement:
-    - match: \b(?i:materialized)\b
-      scope: keyword.other.ddl.psql
-    - match: \b(?i:view)\b
-      scope: keyword.other.ddl.psql
-      set:
-        - maybe-create-query-options
-        - expect-table-name
-        - pgsql-maybe-concurrently
-    - include: else-pop
-
-  pgsql-maybe-concurrently:
-    # see <refresh materialized view statement>, <create index statement>: [ CONCURRENTLY ]
-    - match: \b(?i:concurrently)\b
-      scope: keyword.other.ddl.psql
-      pop: 1
-    - include: else-pop
-
-  pgsql-lock-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.lock.sql
-    - include: immediately-pop
-
-  pgsql-maintenance-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.maintenance.sql
-    - include: immediately-pop
-
-  pgsql-maintenance-statement:
+  pgsql-inside-maintenance-statement:
     - meta_scope: meta.statement.maintenance.sql
     - include: pop-before-statement-end
     # <cluster using clause> ::= USING <index name> (CLUSTER)
@@ -1597,6 +1569,62 @@ contexts:
       scope: keyword.other.psql
       set: expect-index-name
     - include: expect-index-name
+
+  pgsql-maybe-concurrently:
+    # see <refresh materialized view statement>, <create index statement>: [ CONCURRENTLY ]
+    - match: \b(?i:concurrently)\b
+      scope: keyword.other.ddl.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-inside-notify-statement:
+    - meta_scope: meta.statement.notify.sql
+    - include: pop-before-statement-end
+    - include: sql
+
+  pgsql-inside-perform-statement:
+    - meta_scope: meta.statement.perform.sql
+    - include: pop-before-statement-end
+    - include: sql
+
+  pgsql-inside-raise-statement:
+    - meta_scope: meta.statement.raise.sql
+    - include: pop-before-statement-end
+    # see <raise statement>: USING <option> { = | := } <expression> [ , ... ]
+    - match: \b(?i:using)\b
+      scope: keyword.other.psql
+      push: pgsql-raise-using-option-list
+    - include: sql
+
+  pgsql-raise-using-option-list:
+    # <option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
+    #   | SCHEMA
+    - match: \b{{raise_options}}\b
+      scope: storage.modifier.psql
+    - match: ':?='
+      scope: keyword.operator.assignment.psql
+    - include: expressions
+
+  pgsql-inside-refresh-statement:
+    - meta_scope: meta.statement.refresh.sql
+    - include: pop-before-statement-end
+    - include: sql
+
+  pgsql-inside-wait-statement:
+    - meta_scope: meta.statement.wait.sql
+    - include: pgsql-with-parameter-group-clauses
+    - include: pop-before-statement-end
+    - include: sql
+
+  pgsql-lock-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.lock.sql
+    - include: immediately-pop
+
+  pgsql-maintenance-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.maintenance.sql
+    - include: immediately-pop
 
   pgsql-maybe-discard-target-keyword:
     - match: \b{{discard_targets}}\b
@@ -1654,6 +1682,17 @@ contexts:
       pop: 1
     - include: else-pop
 
+  pgsql-maybe-refresh-target:
+    - match: \b(?i:materialized)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:view)\b
+      scope: keyword.other.ddl.psql
+      set:
+        - maybe-create-query-options
+        - expect-table-name
+        - pgsql-maybe-concurrently
+    - include: else-pop
+
   pgsql-maybe-wait-for-lsn-keyword:
     - match: \b(?i:for)\b
       scope: keyword.other.psql
@@ -1662,49 +1701,10 @@ contexts:
       pop: 1
     - include: else-pop
 
-  pgsql-notify-statement:
-    - meta_scope: meta.statement.notify.sql
-    - include: pop-before-statement-end
-    - include: sql
-
-  pgsql-perform-statement:
-    - meta_scope: meta.statement.perform.sql
-    - include: pop-before-statement-end
-    - include: sql
-
-  pgsql-raise-statement:
-    - meta_scope: meta.statement.raise.sql
-    - include: pop-before-statement-end
-    # see <raise statement>: USING <option> { = | := } <expression> [ , ... ]
-    - match: \b(?i:using)\b
-      scope: keyword.other.psql
-      push: pgsql-raise-using-option-list
-    - include: sql
-
-  pgsql-raise-using-option-list:
-    # <option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
-    #   | SCHEMA
-    - match: \b{{raise_options}}\b
-      scope: storage.modifier.psql
-    - match: ':?='
-      scope: keyword.operator.assignment.psql
-    - include: expressions
-
-  pgsql-refresh-statement:
-    - meta_scope: meta.statement.refresh.sql
-    - include: pop-before-statement-end
-    - include: sql
-
   pgsql-show-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.show.sql
     - include: immediately-pop
-
-  pgsql-wait-statement:
-    - meta_scope: meta.statement.wait.sql
-    - include: pgsql-with-parameter-group-clauses
-    - include: pop-before-statement-end
-    - include: sql
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 

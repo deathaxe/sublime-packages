@@ -503,7 +503,7 @@ contexts:
       scope: keyword.other.dml.sql
       set:
         - maybe-create-query-options
-        - select-statement
+        - inside-select-statement
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
@@ -857,7 +857,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#searched-case-statement
     - match: \b(?i:case)\b
       scope: keyword.control.conditional.case.sql
-      push: psm-case-statement
+      push: psm-inside-case-statement
     # <loop statement> ::= [ <beginning label> : ] LOOP <SQL statement list>
     #   END LOOP [ <ending label> ]
     # <while statement> ::= [ <beginning label> : ] WHILE <search condition> DO
@@ -970,7 +970,16 @@ contexts:
     - include: comma-separators
     - include: else-pop
 
-  psm-case-statement:
+  psm-end-keywords:
+    # END IF, END { LOOP | WHILE | REPEAT | FOR } [ <ending label> ]
+    # (END alone ends a compound statement, so these are one keyword each)
+    - match: \b(?i:end\s+if)\b
+      scope: keyword.control.conditional.endif.sql
+    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
+      scope: keyword.control.loop.end.sql
+      push: maybe-label-name
+
+  psm-inside-case-statement:
     # <simple case statement when clause> ::= WHEN <when operand list> THEN <SQL statement list>
     # <searched case statement when clause> ::= WHEN <search condition>
     #   THEN <SQL statement list>
@@ -1015,15 +1024,6 @@ contexts:
         1: variable.language.transition.sql
         2: punctuation.accessor.dot.sql
       push: expect-column-name
-
-  psm-end-keywords:
-    # END IF, END { LOOP | WHILE | REPEAT | FOR } [ <ending label> ]
-    # (END alone ends a compound statement, so these are one keyword each)
-    - match: \b(?i:end\s+if)\b
-      scope: keyword.control.conditional.endif.sql
-    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
-      scope: keyword.control.loop.end.sql
-      push: maybe-label-name
 
   statement-labels:
     # <beginning label> ::= <statement label>
@@ -1779,7 +1779,7 @@ contexts:
     - match: \b(?i:delete)\b
       scope: keyword.other.dml.sql
       push:
-        - delete-statement
+        - inside-delete-statement
         - dml-delete
         - maybe-delete-from-keyword
     # see <on duplicate key update clause>
@@ -1792,14 +1792,14 @@ contexts:
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
       push:
-        - update-statement
+        - inside-update-statement
         - dml-update
     # <insert statement> ::= INSERT INTO <insertion target> <insert columns and source>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#insert-statement
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       push:
-        - insert-statement
+        - inside-insert-statement
         - expect-table-name
         - inside-insert-clause
     # <truncate table statement> ::=
@@ -1811,7 +1811,7 @@ contexts:
     - match: \b(?i:truncate)\b
       scope: keyword.other.dml.sql
       push:
-        - truncate-statement
+        - inside-truncate-statement
         - target-table
         - maybe-truncate-table-keyword
     - include: set-statements
@@ -1862,31 +1862,6 @@ contexts:
     # https://www.postgresql.org/docs/current/dml-returning.html
     - match: \b(?i:returning)\b
       scope: keyword.other.dml.sql
-
-  delete-statement:
-    # see <delete statement: searched>
-    - meta_scope: meta.statement.delete.sql
-    - include: pop-before-query
-    - include: pop-before-dml-statement-end
-    - include: current-of-clauses
-    - include: sql
-
-  current-of-clauses:
-    # <delete statement: positioned> ::= DELETE FROM <target table>
-    #   [ [ AS ] <correlation name> ] WHERE CURRENT OF <cursor name>
-    # <update statement: positioned> ::= UPDATE <target table>
-    #   [ [ AS ] <correlation name> ] SET <set clause list> WHERE CURRENT OF <cursor name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delete-statement:-positioned
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-positioned
-    - match: \b(?i:current)\b
-      scope: keyword.other.dml.sql
-      push: inside-current-of-clause
-
-  inside-current-of-clause:
-    - match: \b(?i:of)\b
-      scope: keyword.other.dml.sql
-      set: expect-cursor-name
-    - include: else-pop
 
   distinct-quantifiers:
     # see <set quantifier>
@@ -1966,7 +1941,42 @@ contexts:
       pop: 1
     - include: target-table-clause
 
-  insert-statement:
+  inside-delete-statement:
+    # see <delete statement: searched>
+    - meta_scope: meta.statement.delete.sql
+    - include: pop-before-query
+    - include: pop-before-dml-statement-end
+    - include: current-of-clauses
+    - include: sql
+
+  current-of-clauses:
+    # <delete statement: positioned> ::= DELETE FROM <target table>
+    #   [ [ AS ] <correlation name> ] WHERE CURRENT OF <cursor name>
+    # <update statement: positioned> ::= UPDATE <target table>
+    #   [ [ AS ] <correlation name> ] SET <set clause list> WHERE CURRENT OF <cursor name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delete-statement:-positioned
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-positioned
+    - match: \b(?i:current)\b
+      scope: keyword.other.dml.sql
+      push: inside-current-of-clause
+
+  inside-current-of-clause:
+    - match: \b(?i:of)\b
+      scope: keyword.other.dml.sql
+      set: expect-cursor-name
+    - include: else-pop
+
+  inside-insert-clause:
+    # see <insert statement>: INTO (dialects prepend their modifiers)
+    - include: maybe-into
+
+  maybe-into:
+    - match: \b(?i:into)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  inside-insert-statement:
     # see <insert statement>
     - meta_scope: meta.statement.insert.sql
     - include: insert-statement-end
@@ -1991,7 +2001,7 @@ contexts:
     - include: sql
 
   insert-columns-and-source:
-    # content scope only: the VALUES keyword already carries the scope of `insert-statement`
+    # content scope only: the VALUES keyword already carries the scope of `inside-insert-statement`
     - meta_content_scope: meta.statement.insert.sql
     - include: inside-insert-columns-and-source
 
@@ -2098,15 +2108,31 @@ contexts:
       scope: storage.modifier.sql
     - include: maybe-value
 
-  inside-insert-clause:
-    # see <insert statement>: INTO (dialects prepend their modifiers)
-    - include: maybe-into
+  inside-truncate-statement:
+    - meta_scope: meta.statement.truncate.sql
+    # see <identity column restart option>
+    - match: \b(?i:continue|restart)\b
+      scope: storage.modifier.sql
+      push: maybe-identity-restart-keyword
+    - include: pop-before-statement-end
+    - include: sql
 
-  maybe-into:
-    - match: \b(?i:into)\b
-      scope: keyword.other.dml.sql
+  maybe-identity-restart-keyword:
+    - match: \b(?i:identity)\b
+      scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  inside-update-statement:
+    # see <update statement: searched>
+    - meta_scope: meta.statement.update.sql
+    - match: \b(?i:set)\b
+      scope: keyword.other.dml.sql
+      push: set-clause-list
+    - include: pop-before-query
+    - include: pop-before-dml-statement-end
+    - include: current-of-clauses
+    - include: sql
 
   join-clauses:
     # <joined table> ::= <cross join> | <qualified join> | <natural join>
@@ -2199,12 +2225,12 @@ contexts:
     - match: \b(?i:merge)\b
       scope: keyword.other.dml.sql
       push:
-        - merge-statement
+        - inside-merge-statement
         - maybe-table-alias
         - expect-table-name
         - maybe-into
 
-  merge-statement:
+  inside-merge-statement:
     - meta_scope: meta.statement.merge.sql
     - include: pop-before-terminator
     - match: (?=\b{{merge_statement_end}}\b)
@@ -2319,9 +2345,9 @@ contexts:
   select-statements:
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
-      push: select-statement
+      push: inside-select-statement
 
-  select-statement:
+  inside-select-statement:
     # <query specification> ::=
     #   SELECT [ <set quantifier> ] <select list> <table expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-specification
@@ -2361,32 +2387,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  truncate-statement:
-    - meta_scope: meta.statement.truncate.sql
-    # see <identity column restart option>
-    - match: \b(?i:continue|restart)\b
-      scope: storage.modifier.sql
-      push: maybe-identity-restart-keyword
-    - include: pop-before-statement-end
-    - include: sql
-
-  maybe-identity-restart-keyword:
-    - match: \b(?i:identity)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  update-statement:
-    # see <update statement: searched>
-    - meta_scope: meta.statement.update.sql
-    - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
-      push: set-clause-list
-    - include: pop-before-query
-    - include: pop-before-dml-statement-end
-    - include: current-of-clauses
-    - include: sql
-
   values-statements:
     # <table value constructor> ::= VALUES <row value expression list>
     # <row value expression list> ::= <table row value expression>
@@ -2397,12 +2397,12 @@ contexts:
     - include: default-values-keywords
     - match: \b(?i:values)\b
       scope: keyword.other.dml.II.sql
-      push: values-statement
+      push: inside-values-statement
 
-  values-statement:
+  inside-values-statement:
     - meta_scope: meta.statement.values.sql
     - include: values-row-groups
-    - include: select-statement
+    - include: inside-select-statement
 
 ###[ DML WITH CLAUSES ]########################################################
 
@@ -2552,7 +2552,7 @@ contexts:
     - match: \b(?i:delete)\b
       scope: keyword.other.dml.sql
       set:
-        - delete-statement
+        - inside-delete-statement
         - dml-delete
         - maybe-delete-from-keyword
 
@@ -2560,7 +2560,7 @@ contexts:
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       set:
-        - insert-statement
+        - inside-insert-statement
         - expect-table-name
         - inside-insert-clause
 
@@ -2568,7 +2568,7 @@ contexts:
     - match: \b(?i:merge)\b
       scope: keyword.other.dml.sql
       set:
-        - merge-statement
+        - inside-merge-statement
         - maybe-table-alias
         - expect-table-name
         - maybe-into
@@ -2576,13 +2576,13 @@ contexts:
   prefixed-select-statement:
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
-      set: select-statement
+      set: inside-select-statement
 
   prefixed-update-statement:
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
       set:
-        - update-statement
+        - inside-update-statement
         - dml-update
 
 ###[ DML WINDOW CLAUSES ]######################################################
@@ -3129,14 +3129,14 @@ contexts:
       scope: keyword.other.authorization.sql
       push:
         - grant-meta
-        - grant-statement
+        - inside-grant-statement
 
   grant-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.grant.sql
     - include: immediately-pop
 
-  grant-statement:
+  inside-grant-statement:
     # <grant role statement> ::= GRANT <role granted> [ { , <role granted> }... ]
     #   TO <grantee> [ { , <grantee> }... ] [ WITH ADMIN OPTION ] [ GRANTED BY <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
@@ -3249,13 +3249,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#call-statement
     - match: \b(?i:call)\b
       scope: keyword.other.sql
-      push: call-statement
-
-  call-statement:
-    # see <routine invocation>
-    - meta_scope: meta.statement.call.sql
-    - include: pop-before-statement-end
-    - include: sql
+      push: inside-call-statement
 
   cursor-statements:
     # <open statement> ::= OPEN <cursor name>
@@ -3333,6 +3327,12 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
+
+  inside-call-statement:
+    # see <routine invocation>
+    - meta_scope: meta.statement.call.sql
+    - include: pop-before-statement-end
+    - include: sql
 
   shutdown-meta:
     - meta_include_prototype: false
