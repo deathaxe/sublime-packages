@@ -2230,6 +2230,15 @@ contexts:
         - expect-table-name
         - maybe-into
 
+  merge-statement:
+    - match: \b(?i:merge)\b
+      scope: keyword.other.dml.sql
+      set:
+        - inside-merge-statement
+        - maybe-table-alias
+        - expect-table-name
+        - maybe-into
+
   inside-merge-statement:
     - meta_scope: meta.statement.merge.sql
     - include: pop-before-terminator
@@ -2347,6 +2356,11 @@ contexts:
       scope: keyword.other.dml.sql
       push: inside-select-statement
 
+  select-statement:
+    - match: \b(?i:select)\b
+      scope: keyword.other.dml.sql
+      set: inside-select-statement
+
   inside-select-statement:
     # <query specification> ::=
     #   SELECT [ <set quantifier> ] <select list> <table expression>
@@ -2427,7 +2441,7 @@ contexts:
 
   with-delete-statement:
     - meta_content_scope: meta.statement.delete.sql
-    - include: prefixed-delete-statement
+    - include: delete-statement
     - include: with-clause-keywords
     - include: with-clause-else-fail
 
@@ -2493,13 +2507,13 @@ contexts:
 
   with-insert-statement:
     - meta_content_scope: meta.statement.insert.sql
-    - include: prefixed-insert-statement
+    - include: insert-statement
     - include: with-clause-keywords
     - include: with-clause-else-fail
 
   with-merge-statement:
     - meta_content_scope: meta.statement.merge.sql
-    - include: prefixed-merge-statement
+    - include: merge-statement
     - include: with-clause-keywords
     - include: with-clause-else-fail
 
@@ -2519,13 +2533,13 @@ contexts:
 
   with-select-statement:
     - meta_content_scope: meta.statement.select.sql
-    - include: prefixed-select-statement
+    - include: select-statement
     - include: with-clause-keywords
     - include: with-clause-else-fail
 
   with-update-statement:
     - meta_content_scope: meta.statement.update.sql
-    - include: prefixed-update-statement
+    - include: update-statement
     - include: with-clause-keywords
     - include: with-clause-else-fail
 
@@ -2541,14 +2555,14 @@ contexts:
     # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
     # (a WITH query after EXPLAIN or CURSOR FOR)
     - include: with-clauses
-    - include: prefixed-select-statement
-    - include: prefixed-insert-statement
-    - include: prefixed-update-statement
-    - include: prefixed-delete-statement
-    - include: prefixed-merge-statement
+    - include: select-statement
+    - include: insert-statement
+    - include: update-statement
+    - include: delete-statement
+    - include: merge-statement
     - include: else-pop
 
-  prefixed-delete-statement:
+  delete-statement:
     - match: \b(?i:delete)\b
       scope: keyword.other.dml.sql
       set:
@@ -2556,7 +2570,7 @@ contexts:
         - dml-delete
         - maybe-delete-from-keyword
 
-  prefixed-insert-statement:
+  insert-statement:
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       set:
@@ -2564,21 +2578,7 @@ contexts:
         - expect-table-name
         - inside-insert-clause
 
-  prefixed-merge-statement:
-    - match: \b(?i:merge)\b
-      scope: keyword.other.dml.sql
-      set:
-        - inside-merge-statement
-        - maybe-table-alias
-        - expect-table-name
-        - maybe-into
-
-  prefixed-select-statement:
-    - match: \b(?i:select)\b
-      scope: keyword.other.dml.sql
-      set: inside-select-statement
-
-  prefixed-update-statement:
+  update-statement:
     - match: \b(?i:update)\b
       scope: keyword.other.dml.sql
       set:

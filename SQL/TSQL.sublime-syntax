@@ -953,6 +953,17 @@ contexts:
   # T-SQL implements MERGE itself (table hints, OUTPUT clause, ...)
   merge-statements: []
 
+  merge-statement:
+    # see <merge statement>
+    - meta_prepend: true
+    - match: \b(?i:merge)\b
+      scope: keyword.other.tsql
+      set:
+        - tsql-inside-merge-statement
+        - maybe-table-alias
+        - expect-table-name
+        - tsql-maybe-top-into
+
   tsql-maybe-top-into:
     # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
     - include: tsql-top-clauses
@@ -967,24 +978,13 @@ contexts:
 
 ###[ PREFIXED DML STATEMENTS ]#################################################
 
-  prefixed-insert-statement:
+  insert-statement:
     # see <insert statement>
     - meta_prepend: true
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       set:
         - inside-insert-statement
-        - expect-table-name
-        - tsql-maybe-top-into
-
-  prefixed-merge-statement:
-    # see <merge statement>
-    - meta_prepend: true
-    - match: \b(?i:merge)\b
-      scope: keyword.other.tsql
-      set:
-        - tsql-inside-merge-statement
-        - maybe-table-alias
         - expect-table-name
         - tsql-maybe-top-into
 
