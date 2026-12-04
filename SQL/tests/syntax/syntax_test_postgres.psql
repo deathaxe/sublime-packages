@@ -7536,6 +7536,55 @@ GRANT SELECT ON ALL
 --                 ^^^ meta.username.sql
 --                    ^ punctuation.terminator.statement.sql
 
+-- GRANT USAGE ON SCHEMA <schema name> , <schema name> TO <role specification>
+GRANT USAGE ON SCHEMA s, t TO bob;
+-- <- meta.statement.grant.sql keyword.other.authorization.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                               ^ - meta.statement
+--^^^ keyword.other.authorization.sql
+--    ^^^^^ constant.language.sql
+--          ^^ keyword.other.sql
+--             ^^^^^^ keyword.other.sql
+--                    ^ meta.other-name.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^ meta.other-name.sql
+--                         ^^ keyword.context.sql
+--                            ^^^ meta.username.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- GRANT SELECT ON TABLE <table name> , <table name> TO <role specification>
+GRANT SELECT ON TABLE t, u TO bob;
+-- <- meta.statement.grant.sql keyword.other.authorization.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                               ^ - meta.statement
+--^^^ keyword.other.authorization.sql
+--    ^^^^^^ constant.language.sql
+--           ^^ keyword.other.sql
+--              ^^^^^ keyword.other.sql
+--                    ^ meta.table-name.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^ meta.table-name.sql
+--                         ^^ keyword.context.sql
+--                            ^^^ meta.username.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- GRANT SELECT ON LARGE OBJECT <large object oid> , <large object oid> TO <role specification>
+GRANT SELECT ON LARGE OBJECT 1234, 5678 TO bob;
+-- <- meta.statement.grant.sql keyword.other.authorization.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                            ^ - meta.statement
+--^^^ keyword.other.authorization.sql
+--    ^^^^^^ constant.language.sql
+--           ^^ keyword.other.sql
+--              ^^^^^ keyword.other.psql
+--                    ^^^^^^ keyword.other.psql
+--                           ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^^ keyword.context.sql
+--                                         ^^^ meta.username.sql
+--                                            ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- IF statements
 -- ----------------------------------------------------------------------------

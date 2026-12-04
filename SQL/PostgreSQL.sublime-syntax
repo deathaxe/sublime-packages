@@ -2037,8 +2037,6 @@ contexts:
     - match: \b(?i:large)\b
       scope: keyword.other.psql
       set: pgsql-maybe-large-object-keyword
-    - match: \b(?i:procedural)\b
-      scope: keyword.other.psql
 
   pgsql-inside-grant-on-all-clause:
     # ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES } IN SCHEMA <schema name> [ , ... ]
@@ -2074,7 +2072,12 @@ contexts:
     # LARGE OBJECT <large object oid> [ , ... ]
     - match: \b(?i:object)\b
       scope: keyword.other.psql
-      pop: 1
+      set: pgsql-maybe-large-object-oid-list
+    - include: else-pop
+
+  pgsql-maybe-large-object-oid-list:
+    - include: numbers
+    - include: comma-separators
     - include: else-pop
 
   inside-grant-with-option-clause:

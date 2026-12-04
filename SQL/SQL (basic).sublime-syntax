@@ -5232,9 +5232,7 @@ contexts:
       scope: keyword.other.sql
     - match: \b{{grant_object_types}}\b
       scope: keyword.other.sql
-      set:
-        - maybe-other-name-sequence
-        - expect-other-name
+      set: expect-other-name
     - match: \b(?i:table)\b
       scope: keyword.other.sql
       set:

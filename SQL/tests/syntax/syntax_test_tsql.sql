@@ -8374,6 +8374,65 @@ WHEN
 --       ^^^^^^ keyword.other.dml.sql
 --             ^ punctuation.terminator.statement.sql
 
+-- MERGE <target table> USING <table source> ON <merge search condition>
+--   WHEN MATCHED THEN DELETE (without terminator, ends before the next statement)
+MERGE t USING u ON t.a = u.a WHEN MATCHED THEN DELETE
+-- <- meta.statement.merge.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
+--^^^ keyword.other.dml.sql
+--    ^ meta.table-name.sql
+--      ^^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^ keyword.control.conditional.sql
+--                 ^ meta.column-name.sql
+--                  ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                   ^ meta.column-name.sql
+--                     ^ keyword.operator.comparison.sql
+--                       ^ meta.column-name.sql
+--                        ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                         ^ meta.column-name.sql
+--                           ^^^^ keyword.control.conditional.sql
+--                                ^^^^^^^ keyword.control.conditional.sql
+--                                        ^^^^ keyword.control.conditional.sql
+--                                             ^^^^^^ keyword.other.dml.sql
+CREATE TABLE x (a INT);
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table - meta.statement.merge
+--^^^^^ meta.statement.create.sql - meta.table - meta.statement.merge
+--     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.merge
+--                    ^ - meta.statement - meta.table
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.table.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^ storage.type.sql
+--                   ^ punctuation.section.group.end.sql
+--                    ^ punctuation.terminator.statement.sql
+
+-- MERGE <target table> USING <table source> ON <merge search condition>
+--   WHEN MATCHED THEN DELETE (without terminator, ends before GO)
+MERGE t USING u ON t.a = u.a WHEN MATCHED THEN DELETE
+-- <- meta.statement.merge.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
+--^^^ keyword.other.dml.sql
+--    ^ meta.table-name.sql
+--      ^^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^ keyword.control.conditional.sql
+--                 ^ meta.column-name.sql
+--                  ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                   ^ meta.column-name.sql
+--                     ^ keyword.operator.comparison.sql
+--                       ^ meta.column-name.sql
+--                        ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                         ^ meta.column-name.sql
+--                           ^^^^ keyword.control.conditional.sql
+--                                ^^^^^^^ keyword.control.conditional.sql
+--                                        ^^^^ keyword.control.conditional.sql
+--                                             ^^^^^^ keyword.other.dml.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- OPEN statements
 -- ----------------------------------------------------------------------------
