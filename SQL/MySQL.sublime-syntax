@@ -147,6 +147,12 @@ contexts:
     - include: strings
     - include: else-pop
 
+  mysql-maybe-dollar-quoted-string:
+    # <library code> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $ (libraries of other languages)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
+    - include: dollar-quoted-strings
+    - include: else-pop
+
   mysql-inside-create-library-language-clause:
     - match: \b(?i:javascript)\b
       scope: constant.other.language.sql
@@ -159,6 +165,11 @@ contexts:
   mysql-inside-create-javascript-library-statement:
     - include: mysql-expect-javascript-routine-body
     - include: mysql-inside-create-library-common-statement
+
+  mysql-expect-javascript-routine-body:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: mysql-maybe-javascript-routine-body
 
   mysql-create-masking-policy:
     # <create masking policy statement> ::= CREATE MASKING POLICY [ IF NOT EXISTS ] <policy name>
@@ -324,15 +335,6 @@ contexts:
         - mysql-maybe-user-assignment
     - include: mysql-maybe-create-view-security
 
-  mysql-view-column-lists:
-    # <view column list> ::= ( <column name> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push:
-        - maybe-after-column-declaration-list
-        - inside-column-declaration-list
-
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
   inside-create-index-statement:
@@ -357,6 +359,15 @@ contexts:
   inside-create-other-statement:
     - meta_prepend: true
     - include: mysql-view-column-lists
+
+  mysql-view-column-lists:
+    # <view column list> ::= ( <column name> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - maybe-after-column-declaration-list
+        - inside-column-declaration-list
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -608,7 +619,7 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
-###[ DDL ALTER TABLE STATEMENTS ]##############################################
+###[ DDL ALTER OTHER STATEMENTS ]##############################################
 
   inside-alter-other-statement:
     - meta_prepend: true
@@ -621,6 +632,8 @@ contexts:
     # <alter library statement> ::= ALTER LIBRARY <library name> COMMENT <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-library.html
     - include: mysql-comment-keywords
+
+###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
   alter-table:
     # <alter table statement> ::= ALTER [ ONLINE ] [ IGNORE ] TABLE <table name>
@@ -694,7 +707,27 @@ contexts:
     - include: mysql-alter-table-add-index
     - include: mysql-alter-table-add-partition
     - include: mysql-alter-table-add-period
-    - include: mysql-alter-table-add-column # must be the last one
+    # (must be the last one)
+    - include: mysql-alter-table-add-column
+
+  mysql-alter-table-add-column:
+    - match: (?=\S)
+      set:
+        - mysql-maybe-column-position
+        - expect-column-declaration
+        - maybe-if-exists-clause
+        - maybe-column
+
+  mysql-maybe-column-position:
+    # <column position> ::= FIRST | AFTER <column name>
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
+    - match: \b(?i:after)\b
+      scope: keyword.other.position.sql
+      set: expect-column-name
+    - match: \b(?i:first)\b
+      scope: keyword.other.position.sql
+      pop: 1
+    - include: else-pop
 
   mysql-alter-table-add-index:
     - match: \b(?i:constraint)\b
@@ -789,7 +822,15 @@ contexts:
     - include: mysql-alter-table-drop-constraint
     - include: mysql-alter-table-drop-index
     - include: mysql-alter-table-drop-partition
-    - include: mysql-alter-table-drop-column # must be the last one
+    # (must be the last one)
+    - include: mysql-alter-table-drop-column
+
+  mysql-alter-table-drop-column:
+    - match: (?=\S)
+      set:
+        - expect-column-name
+        - maybe-if-exists-clause
+        - maybe-column
 
   mysql-alter-table-drop-constraint:
     - match: \b(?i:check|constraint)\b
@@ -847,7 +888,8 @@ contexts:
   mysql-alter-table-rename-target:
     - include: mysql-alter-table-rename-column
     - include: mysql-alter-table-rename-index
-    - include: mysql-alter-table-rename-table # must be the last one
+    # (must be the last one)
+    - include: mysql-alter-table-rename-table
 
   mysql-alter-table-rename-column:
     - match: \b(?i:column)\b
@@ -865,6 +907,13 @@ contexts:
         - maybe-to
         - expect-index-name
 
+  mysql-alter-table-rename-table:
+    - match: (?=\S)
+      set:
+        - expect-table-name
+        - maybe-to
+        - maybe-assignment-as
+
   mysql-inside-alter-table-partition-action:
     - match: \b(?i:partition)\b
       scope: keyword.other.ddl.sql
@@ -873,28 +922,6 @@ contexts:
       scope: keyword.other.ddl.sql
       pop: 1
     - include: else-pop
-
-  mysql-alter-table-add-column:
-    - match: (?=\S)
-      set:
-        - mysql-maybe-column-position
-        - expect-column-declaration
-        - maybe-if-exists-clause
-        - maybe-column
-
-  mysql-alter-table-drop-column:
-    - match: (?=\S)
-      set:
-        - expect-column-name
-        - maybe-if-exists-clause
-        - maybe-column
-
-  mysql-alter-table-rename-table:
-    - match: (?=\S)
-      set:
-        - expect-table-name
-        - maybe-to
-        - maybe-assignment-as
 
 ###[ DDL ALTER USER STATEMENTS ]###############################################
 
@@ -986,6 +1013,13 @@ contexts:
       set:
         - mysql-describe-column
         - expect-table-name
+
+  mysql-describe-column:
+    # see <describe statement>
+    - match: (?=')
+      set: maybe-single-string
+    - include: pop-before-statement-end
+    - include: expect-column-name
 
   mysql-maybe-explain-options:
     # <explain type> ::= FORMAT = <format name>
@@ -1393,6 +1427,17 @@ contexts:
     - meta_prepend: true
     - include: mysql-multiple-table-targets
 
+###[ DML VALUES STATEMENTS ]###################################################
+
+  mysql-values:
+    # <values statement> ::= VALUES <row constructor list> [ ORDER BY <column designator> ]
+    #   [ LIMIT <unsigned integer> ]
+    # <row constructor list> ::= ROW ( <value list> ) [ , ROW ( <value list> ) ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/values.html
+    - match: \b(?i:values|row)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-group
+
 ###[ DML CLAUSES ]#############################################################
 
   dml-clauses:
@@ -1424,6 +1469,30 @@ contexts:
 
   mysql-insert-set-clause-list:
     - include: set-clause-list
+
+  mysql-into-clauses:
+    # <into option> ::=
+    #     INTO OUTFILE <file name> [ CHARACTER SET <character set name> ] <export options>
+    #   | INTO DUMPFILE <file name> | INTO <variable name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
+    - match: \b(?i:into)\b
+      scope: keyword.other.dml.sql
+      push: mysql-into-target
+    - include: mysql-values
+
+  mysql-into-target:
+    - match: \b(?i:outfile)\b
+      scope: keyword.other.dml.sql
+      set:
+        - mysql-import-export-file-param-list
+        - mysql-meta-filepath
+        - maybe-single-string
+    - match: \b(?i:dumpfile)\b
+      scope: keyword.other.dml.sql
+      set:
+        - mysql-meta-filepath
+        - maybe-single-string
+    - include: expect-table-name
 
   mysql-insert-partition-clauses:
     # [ PARTITION ( <partition name> [ , ... ] ) ] of <insert statement>, <replace statement>
@@ -1767,13 +1836,6 @@ contexts:
     - include: mysql-privilege-or-role-name-list
 
 ###[ SHOW STATEMENTS ]#########################################################
-
-  mysql-describe-column:
-    # see <describe statement>
-    - match: (?=')
-      set: maybe-single-string
-    - include: pop-before-statement-end
-    - include: expect-column-name
 
   mysql-show-statements:
     # <show statement> ::= SHOW <show target> [ <like or where> ]
@@ -2160,39 +2222,6 @@ contexts:
       set: expect-other-name
     - include: else-pop
 
-  mysql-into-clauses:
-    # <into option> ::=
-    #     INTO OUTFILE <file name> [ CHARACTER SET <character set name> ] <export options>
-    #   | INTO DUMPFILE <file name> | INTO <variable name> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
-    - match: \b(?i:into)\b
-      scope: keyword.other.dml.sql
-      push: mysql-into-target
-    - include: mysql-values
-
-  mysql-into-target:
-    - match: \b(?i:outfile)\b
-      scope: keyword.other.dml.sql
-      set:
-        - mysql-import-export-file-param-list
-        - mysql-meta-filepath
-        - maybe-single-string
-    - match: \b(?i:dumpfile)\b
-      scope: keyword.other.dml.sql
-      set:
-        - mysql-meta-filepath
-        - maybe-single-string
-    - include: expect-table-name
-
-  mysql-values:
-    # <values statement> ::= VALUES <row constructor list> [ ORDER BY <column designator> ]
-    #   [ LIMIT <unsigned integer> ]
-    # <row constructor list> ::= ROW ( <value list> ) [ , ROW ( <value list> ) ] ...
-    # https://dev.mysql.com/doc/refman/26.10/en/values.html
-    - match: \b(?i:values|row)\b
-      scope: keyword.other.ddl.sql
-      push: maybe-group
-
 ###[ OTHER STATEMENTS ]########################################################
 
   other-statements:
@@ -2387,6 +2416,23 @@ contexts:
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
+  maybe-transaction-chain:
+    # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ] [ [ NO ] RELEASE ]
+    # <rollback statement> ::= ROLLBACK [ WORK ] [ AND [ NO ] CHAIN ] [ [ NO ] RELEASE ]
+    # https://dev.mysql.com/doc/refman/26.10/en/commit.html
+    - meta_prepend: true
+    - match: (?=\b(?i:no|release)\b)
+      set: maybe-and-chain-keyword
+
+  maybe-and-chain-keyword:
+    # see <commit statement>: [ NO ] RELEASE may follow AND [ NO ] CHAIN
+    - meta_prepend: true
+    - match: \b(?i:chain)\b
+      scope: keyword.other.luw.sql
+    - match: \b(?i:release)\b
+      scope: keyword.other.luw.sql
+      pop: 1
+
   maybe-transaction-characteristics:
     # <start transaction statement> ::= START TRANSACTION [ <transaction characteristic> [ , ... ] ]
     # <transaction characteristic> ::= WITH CONSISTENT SNAPSHOT | READ WRITE | READ ONLY
@@ -2405,23 +2451,6 @@ contexts:
       scope: storage.modifier.mysql
       pop: 1
     - include: else-pop
-
-  maybe-transaction-chain:
-    # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ] [ [ NO ] RELEASE ]
-    # <rollback statement> ::= ROLLBACK [ WORK ] [ AND [ NO ] CHAIN ] [ [ NO ] RELEASE ]
-    # https://dev.mysql.com/doc/refman/26.10/en/commit.html
-    - meta_prepend: true
-    - match: (?=\b(?i:no|release)\b)
-      set: maybe-and-chain-keyword
-
-  maybe-and-chain-keyword:
-    # see <commit statement>: [ NO ] RELEASE may follow AND [ NO ] CHAIN
-    - meta_prepend: true
-    - match: \b(?i:chain)\b
-      scope: keyword.other.luw.sql
-    - match: \b(?i:release)\b
-      scope: keyword.other.luw.sql
-      pop: 1
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -2688,6 +2717,61 @@ contexts:
   # MySQL implements JSON_TABLE itself
   json-table-function: []
 
+###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
+
+  maybe-parameter-modifier:
+    # <parameter mode> ::= IN | OUT | INOUT | IN OUT
+    # https://mariadb.com/kb/en/create-procedure
+    - meta_prepend: true
+    - match: \b(?i:in)\b
+      scope: storage.modifier.sql
+      set: mysql-maybe-in-out-keyword
+
+  mysql-maybe-in-out-keyword:
+    - match: \b(?i:out)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  expect-function-characteristic-list:
+    # <characteristic> ::= COMMENT <string literal> | LANGUAGE { SQL | JAVASCRIPT }
+    #   | [ NOT ] DETERMINISTIC | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
+    #   | SQL SECURITY { DEFINER | INVOKER }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    # https://mariadb.com/kb/en/create-function
+    - meta_prepend: true
+    # <routine body> ::= <sql routine statement> | AS <javascript routine body>
+    #   (a single statement or a BEGIN ... END compound statement)
+    - match: |-
+        (?x)(?=
+          \b{{routine_body_start_keywords}}\b
+        | {{simple_identifier}} \s* : \s* {{labeled_routine_statements}}\b
+        )
+      set: expect-function-body
+    - include: not-operators
+    - match: \b(?i:deterministic)\b
+      scope: storage.modifier.sql
+    - include: mysql-soname-keywords
+    - match: \b(?i:language)\b
+      scope: storage.modifier.sql
+      set: mysql-inside-function-language-clause
+    - include: mysql-comment-keywords
+
+  maybe-routine-characteristic-keyword:
+    # see <sql security clause>
+    - meta_prepend: true
+    - match: \b(?i:definer|invoker)\b
+      scope: constant.language.user.sql
+
+  mysql-inside-function-language-clause:
+    - match: \b(?i:javascript)\b
+      scope: constant.other.language.sql
+      set: mysql-expect-javascript-function-characteristic-list
+    - match: (?=\S)
+      set:
+        - expect-function-characteristic-list
+        - maybe-function-language-name
+
   mysql-expect-javascript-function-characteristic-list:
     # <javascript routine characteristics> ::= [ <characteristic> ... ]
     #   [ USING ( <library reference> [ , ... ] ) ] AS <javascript routine body>
@@ -2750,17 +2834,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  mysql-expect-javascript-routine-body:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: mysql-maybe-javascript-routine-body
-
-  mysql-maybe-dollar-quoted-string:
-    # <library code> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $ (libraries of other languages)
-    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
-    - include: dollar-quoted-strings
-    - include: else-pop
-
   mysql-soname-keywords:
     # <create loadable function statement> ::= CREATE [ AGGREGATE ] FUNCTION [ IF NOT EXISTS ]
     #   <function name> RETURNS { STRING | INTEGER | REAL | DECIMAL } SONAME <string literal>
@@ -2768,61 +2841,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-function-loadable.html
     - match: \b(?i:soname)\b
       scope: keyword.other.ddl.sql
-
-###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
-
-  maybe-parameter-modifier:
-    # <parameter mode> ::= IN | OUT | INOUT | IN OUT
-    # https://mariadb.com/kb/en/create-procedure
-    - meta_prepend: true
-    - match: \b(?i:in)\b
-      scope: storage.modifier.sql
-      set: mysql-maybe-in-out-keyword
-
-  mysql-maybe-in-out-keyword:
-    - match: \b(?i:out)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  expect-function-characteristic-list:
-    # <characteristic> ::= COMMENT <string literal> | LANGUAGE { SQL | JAVASCRIPT }
-    #   | [ NOT ] DETERMINISTIC | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
-    #   | SQL SECURITY { DEFINER | INVOKER }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    # https://mariadb.com/kb/en/create-function
-    - meta_prepend: true
-    # <routine body> ::= <sql routine statement> | AS <javascript routine body>
-    #   (a single statement or a BEGIN ... END compound statement)
-    - match: |-
-        (?x)(?=
-          \b{{routine_body_start_keywords}}\b
-        | {{simple_identifier}} \s* : \s* {{labeled_routine_statements}}\b
-        )
-      set: expect-function-body
-    - include: not-operators
-    - match: \b(?i:deterministic)\b
-      scope: storage.modifier.sql
-    - include: mysql-soname-keywords
-    - match: \b(?i:language)\b
-      scope: storage.modifier.sql
-      set: mysql-inside-function-language-clause
-    - include: mysql-comment-keywords
-
-  maybe-routine-characteristic-keyword:
-    # see <sql security clause>
-    - meta_prepend: true
-    - match: \b(?i:definer|invoker)\b
-      scope: constant.language.user.sql
-
-  mysql-inside-function-language-clause:
-    - match: \b(?i:javascript)\b
-      scope: constant.other.language.sql
-      set: mysql-expect-javascript-function-characteristic-list
-    - match: (?=\S)
-      set:
-        - expect-function-characteristic-list
-        - maybe-function-language-name
 
 ###[ INDEX EXPRESSIONS ]#######################################################
 
@@ -3010,17 +3028,6 @@ contexts:
     - include: else-pop
 
 ###[ TABLE EXPRESSIONS ]#######################################################
-
-  mysql-maybe-column-position:
-    # <column position> ::= FIRST | AFTER <column name>
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
-    - match: \b(?i:after)\b
-      scope: keyword.other.position.sql
-      set: expect-column-name
-    - match: \b(?i:first)\b
-      scope: keyword.other.position.sql
-      pop: 1
-    - include: else-pop
 
   mysql-table-options:
     # <table options> ::= <table option> [ [ , ] <table option> ] ...

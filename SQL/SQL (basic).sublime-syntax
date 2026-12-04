@@ -6,6 +6,7 @@ version: 2
 hidden: true
 
 contexts:
+
   prototype:
     - include: comments
 
@@ -708,23 +709,6 @@ contexts:
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
-  add-system-versioning-clause:
-    # see <add system versioning clause> (SYSTEM can be a column name)
-    - match: (?=\b{{system_versioning_begin}}\b)
-      set: maybe-system-versioning-clause
-
-  maybe-system-versioning-clause:
-    - match: \b(?i:system)\b
-      scope: storage.modifier.sql
-      set: inside-system-versioning-clause
-    - include: else-pop
-
-  inside-system-versioning-clause:
-    - match: \b(?i:versioning)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
   create-table:
     # <table definition> ::= CREATE [ <table scope> ] TABLE <table name> <table contents source>
     #   [ WITH <system versioning clause> ] [ ON COMMIT <table commit action> ROWS ]
@@ -778,6 +762,18 @@ contexts:
 
   inside-create-table-with-clause:
     - include: maybe-system-versioning-clause
+    - include: else-pop
+
+  maybe-system-versioning-clause:
+    - match: \b(?i:system)\b
+      scope: storage.modifier.sql
+      set: inside-system-versioning-clause
+    - include: else-pop
+
+  inside-system-versioning-clause:
+    - match: \b(?i:versioning)\b
+      scope: storage.modifier.sql
+      pop: 1
     - include: else-pop
 
   maybe-create-table-if-exists-clause:
@@ -955,6 +951,13 @@ contexts:
       pop: 1
     - include: else-pop
 
+  if-statement-keywords:
+    # see <if statement>: THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
+    - match: \b{{elseif_keywords}}\b
+      scope: keyword.control.conditional.elseif.sql
+    - include: then-keywords
+    - include: else-keywords
+
   maybe-psm-for-name:
     - match: (?={{simple_identifier}})
       set:
@@ -1071,25 +1074,7 @@ contexts:
     - include: return-statements
     - include: sql
 
-  maybe-condition-value-list:
-    # <condition value list> ::= <condition value> [ { , <condition value> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value-list
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: condition-value
-    - include: else-pop
-
-  set-clause:
-    - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
-      set: set-clause-list
-
 ###[ DDL DROP STATEMENTS ]#####################################################
-
-  drop-behaviors:
-    # a <drop behavior> | <alter routine behavior> in a list of options
-    - match: \b{{drop_behaviors}}\b
-      scope: keyword.other.ddl.sql
 
   drop-statements:
     # <SQL schema manipulation statement> ::= <drop schema statement> | <alter table statement>
@@ -1111,10 +1096,13 @@ contexts:
   maybe-drop-behavior:
     # <drop behavior> ::= CASCADE | RESTRICT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
+    - include: drop-behaviors
+    - include: else-pop
+
+  drop-behaviors:
+    # a <drop behavior> | <alter routine behavior> in a list of options
     - match: \b{{drop_behaviors}}\b
       scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
 
   maybe-drop-target:
     - include: ddl-target-modifiers
@@ -1306,7 +1294,7 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
-###[ DDL ALTER TABLE STATEMENTS ]##############################################
+###[ DDL ALTER OTHER STATEMENTS ]##############################################
 
   alter-other:
     # <alter domain statement> ::= ALTER DOMAIN <domain name> <alter domain action>
@@ -1496,6 +1484,8 @@ contexts:
     # hook for the arguments of dialect RENAME clauses
     - include: else-pop
 
+###[ DDL ALTER TABLE STATEMENTS ]##############################################
+
   alter-table:
     # <alter table statement> ::= ALTER TABLE <table name> <alter table action>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-table-statement
@@ -1560,6 +1550,11 @@ contexts:
         - maybe-column-modifier
         - expect-type
         - expect-column-name-declaration
+
+  add-system-versioning-clause:
+    # see <add system versioning clause> (SYSTEM can be a column name)
+    - match: (?=\b{{system_versioning_begin}}\b)
+      set: maybe-system-versioning-clause
 
   column-keywords:
     # COLUMN of ADD [ COLUMN ], ALTER [ COLUMN ], DROP [ COLUMN ]
@@ -1788,6 +1783,11 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-quantifier
     - match: \b(?i:all)\b(?!\s*\()
       scope: keyword.other.dml.sql
+
+  explain-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.explain.sql
+    - include: immediately-pop
 
   maybe-into:
     - match: \b(?i:into)\b
@@ -2053,6 +2053,11 @@ contexts:
     - include: set-clause
     - include: else-pop
 
+  set-clause:
+    - match: \b(?i:set)\b
+      scope: keyword.other.dml.sql
+      set: set-clause-list
+
 ###[ DML SELECT STATEMENTS ]###################################################
 
   select-statements:
@@ -2068,10 +2073,6 @@ contexts:
       set:
         - inside-select-statement
         - maybe-select-modifiers
-
-  maybe-select-modifiers:
-    # the modifiers right after SELECT (dialects prepend theirs)
-    - include: else-pop
 
   inside-select-statement:
     # <query specification> ::=
@@ -2089,6 +2090,10 @@ contexts:
                | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b )
       pop: 1
     - include: sql
+
+  maybe-select-modifiers:
+    # the modifiers right after SELECT (dialects prepend theirs)
+    - include: else-pop
 
 ###[ DML SET STATEMENTS ]######################################################
 
@@ -2191,6 +2196,24 @@ contexts:
       scope: keyword.other.luw.sql
       set: maybe-session-characteristics-as
     - include: else-pop
+
+  maybe-session-characteristics-as:
+    # <session characteristic list> ::=
+    #   <session characteristic> [ { , <session characteristic> }... ]
+    # <session characteristic> ::= <session transaction characteristics>
+    # <session transaction characteristics> ::=
+    #   TRANSACTION <transaction mode> [ { , <transaction mode> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#session-characteristic-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#session-characteristic
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#session-transaction-characteristics
+    - include: assignment-as-operators
+    - include: transaction-keyword
+    - include: else-pop
+
+  transaction-keyword:
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.luw.sql
+      set: maybe-transaction-characteristics
 
   inside-set-time-zone-clause:
     - match: \b(?i:zone)\b
@@ -3100,6 +3123,14 @@ contexts:
     - include: pop-before-reserved-word
     - include: variable-declarations
 
+  maybe-condition-value-list:
+    # <condition value list> ::= <condition value> [ { , <condition value> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value-list
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: condition-value
+    - include: else-pop
+
   maybe-handler-for-keyword:
     - match: \b(?i:handler)\b
       scope: storage.type.handler.sql
@@ -3297,18 +3328,6 @@ contexts:
       scope: keyword.control.flow.exit.sql
       push: inside-exit-statement
 
-  explain-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.explain.sql
-    - include: immediately-pop
-
-  if-statement-keywords:
-    # see <if statement>: THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
-    - match: \b{{elseif_keywords}}\b
-      scope: keyword.control.conditional.elseif.sql
-    - include: then-keywords
-    - include: else-keywords
-
   other-statements:
     - include: transaction-statements
     - include: cursor-statements
@@ -3434,59 +3453,6 @@ contexts:
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
-  maybe-session-characteristics-as:
-    # <session characteristic list> ::=
-    #   <session characteristic> [ { , <session characteristic> }... ]
-    # <session characteristic> ::= <session transaction characteristics>
-    # <session transaction characteristics> ::=
-    #   TRANSACTION <transaction mode> [ { , <transaction mode> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#session-characteristic-list
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#session-characteristic
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#session-transaction-characteristics
-    - include: assignment-as-operators
-    - include: transaction-keyword
-    - include: else-pop
-
-  transaction-keyword:
-    - match: \b(?i:transaction)\b
-      scope: keyword.other.luw.sql
-      set: maybe-transaction-characteristics
-
-  maybe-transaction-characteristics:
-    # <transaction characteristics> ::= [ <transaction mode> [ { , <transaction mode> }... ] ]
-    # <transaction mode> ::= <isolation level> | <transaction access mode> | <diagnostics size>
-    # <isolation level> ::= ISOLATION LEVEL <level of isolation>
-    # <level of isolation> ::= READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SERIALIZABLE
-    # <transaction access mode> ::= READ ONLY | READ WRITE
-    # <diagnostics size> ::= DIAGNOSTICS SIZE <number of conditions>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-characteristics
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-mode
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#isolation-level
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#level-of-isolation
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-access-mode
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#diagnostics-size
-    - match: \b(?i:isolation)\b
-      scope: keyword.other.luw.sql
-      push: maybe-isolation-level-keyword
-    - match: \b{{transaction_mode_constants}}\b
-      scope: constant.language.transaction.sql
-      push: maybe-transaction-mode-keyword
-    - include: comma-separators
-    - include: numbers
-    - include: else-pop
-
-  maybe-isolation-level-keyword:
-    - match: \b(?i:level)\b
-      scope: keyword.other.luw.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-transaction-mode-keyword:
-    - match: \b{{transaction_mode_arguments}}\b
-      scope: constant.language.transaction.sql
-      pop: 1
-    - include: else-pop
-
   transaction-statements:
     # <start transaction statement> ::= START TRANSACTION [ <transaction characteristics> ]
     # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ]
@@ -3576,6 +3542,41 @@ contexts:
       scope: keyword.other.luw.sql
     - match: \b(?i:chain)\b
       scope: keyword.other.luw.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-transaction-characteristics:
+    # <transaction characteristics> ::= [ <transaction mode> [ { , <transaction mode> }... ] ]
+    # <transaction mode> ::= <isolation level> | <transaction access mode> | <diagnostics size>
+    # <isolation level> ::= ISOLATION LEVEL <level of isolation>
+    # <level of isolation> ::= READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SERIALIZABLE
+    # <transaction access mode> ::= READ ONLY | READ WRITE
+    # <diagnostics size> ::= DIAGNOSTICS SIZE <number of conditions>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-characteristics
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-mode
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#isolation-level
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#level-of-isolation
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-access-mode
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#diagnostics-size
+    - match: \b(?i:isolation)\b
+      scope: keyword.other.luw.sql
+      push: maybe-isolation-level-keyword
+    - match: \b{{transaction_mode_constants}}\b
+      scope: constant.language.transaction.sql
+      push: maybe-transaction-mode-keyword
+    - include: comma-separators
+    - include: numbers
+    - include: else-pop
+
+  maybe-isolation-level-keyword:
+    - match: \b(?i:level)\b
+      scope: keyword.other.luw.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-transaction-mode-keyword:
+    - match: \b{{transaction_mode_arguments}}\b
+      scope: constant.language.transaction.sql
       pop: 1
     - include: else-pop
 
@@ -4088,10 +4089,6 @@ contexts:
   maybe-after-column-declaration-list:
     # hook for options following a column declaration list
     - include: else-pop
-
-  not-operators:
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
 
 ###[ FILTER EXPRESSIONS ]######################################################
 
@@ -5452,6 +5449,15 @@ contexts:
       scope: keyword.other.json.sql
       push: maybe-json-input-format-keyword
 
+  maybe-json-input-format-keyword:
+    # <JSON representation> ::= JSON [ ENCODING { UTF8 | UTF16 | UTF32 } ]
+    - match: \b(?i:json|encoding)\b
+      scope: keyword.other.json.sql
+    - match: \b(?i:utf8|utf16|utf32)\b
+      scope: keyword.other.json.sql
+      pop: 1
+    - include: else-pop
+
   key-value-separators:
     - match: ':'
       scope: punctuation.separator.key-value.sql
@@ -5772,10 +5778,6 @@ contexts:
     - meta_include_prototype: false
     - include: identifier-prototype
     - include: pop-on-identifier-break
-
-  pop-on-identifier-break:
-    - match: '{{simple_identifier_break}}'
-      pop: 1
 
   maybe-identifier-accessor:
     - meta_include_prototype: false
@@ -6557,18 +6559,13 @@ contexts:
       pop: 1
     - include: else-pop
 
+  not-operators:
+    - match: \b(?i:not)\b
+      scope: keyword.operator.logical.sql
+
   maybe-match-predicate-keyword:
     - match: \b(?i:unique|simple|partial|full)\b
       scope: keyword.operator.logical.sql
-    - include: else-pop
-
-  maybe-json-input-format-keyword:
-    # <JSON representation> ::= JSON [ ENCODING { UTF8 | UTF16 | UTF32 } ]
-    - match: \b(?i:json|encoding)\b
-      scope: keyword.other.json.sql
-    - match: \b(?i:utf8|utf16|utf32)\b
-      scope: keyword.other.json.sql
-      pop: 1
     - include: else-pop
 
   maybe-operator:
@@ -6709,6 +6706,12 @@ contexts:
 
   pop-before-terminator:
     - match: (?=;)
+      pop: 1
+
+###############################################################################
+
+  pop-on-identifier-break:
+    - match: '{{simple_identifier_break}}'
       pop: 1
 
 ###############################################################################

@@ -212,7 +212,7 @@ contexts:
         - expect-other-name
         - maybe-alter-other-if-exists-clause
 
-###[ DDL ALTER TABLE STATEMENTS ]##############################################
+###[ DDL ALTER OTHER STATEMENTS ]##############################################
 
   inside-alter-other-statement:
     # <alter keyspace statement> ::= ALTER KEYSPACE [ IF EXISTS ] <keyspace name> WITH <options>
@@ -253,6 +253,8 @@ contexts:
   cql-inside-alter-other-with-clause:
     - include: cql-with-option-list
     - include: else-pop
+
+###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
   inside-alter-table-statement:
     # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] <table name> <alter table instruction>
@@ -507,72 +509,6 @@ contexts:
 
 ###[ OTHER STATEMENTS ]########################################################
 
-  cql-with-option-list:
-    - include: cql-with-option-items
-    - include: expressions
-
-  cql-with-option-items:
-    # <options> ::= <option> [ AND <option> ... ]
-    # <option> ::= <identifier> = { <identifier> | <constant> | <map literal> }
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#common-definitions
-    # <role options> ::= <role option> [ AND <role option> ... ]
-    # <role option> ::= PASSWORD = <string> | HASHED PASSWORD = <string>
-    #   | LOGIN = <boolean> | SUPERUSER = <boolean> | OPTIONS = <map literal>
-    #   | ACCESS TO DATACENTERS <set literal> | ACCESS TO ALL DATACENTERS
-    #   | ACCESS FROM CIDRS <set literal> | ACCESS FROM ALL CIDRS
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
-    # (OPTIONS = <map literal> is also the option of CREATE INDEX)
-    - match: \b{{role_option_keywords}}\b
-      scope: storage.modifier.cql
-      push: cql-maybe-option-assignment
-    - include: cql-hashed-password-modifiers
-    - match: \b(?i:access)\b
-      scope: storage.modifier.cql
-      push: cql-maybe-role-access-keyword
-    # <table options> ::= COMPACT STORAGE [ AND <table options> ] | ...
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
-    - match: \b(?i:compact)\b
-      scope: storage.modifier.cql
-      push: cql-maybe-compact-storage-keyword
-    # (the assignment decides whether an identifier is an option name)
-    - match: \b({{simple_identifier}})\s*(=)(?!=)
-      captures:
-        1: string.unquoted.cql
-        2: keyword.operator.assignment.sql
-    # <table options> ::= ... | CLUSTERING ORDER BY ( <clustering order> ) [ AND <table options> ]
-    # <clustering order> ::= <column name> { ASC | DESC } [ , <column name> { ASC | DESC } ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-order
-    - match: \b(?i:clustering)\b
-      scope: storage.modifier.cql
-    - include: order-by-keywords
-
-  cql-hashed-password-modifiers:
-    - match: \b(?i:hashed)\b
-      scope: storage.modifier.cql
-
-  cql-maybe-compact-storage-keyword:
-    - match: \b(?i:storage)\b
-      scope: storage.modifier.cql
-      pop: 1
-    - include: else-pop
-
-  cql-maybe-option-assignment:
-    - match: =(?!=)
-      scope: keyword.operator.assignment.sql
-      pop: 1
-    - include: else-pop
-
-  cql-maybe-role-access-keyword:
-    # ACCESS { TO | FROM } [ ALL ] { DATACENTERS | CIDRS }
-    - match: \b(?i:to|from)\b
-      scope: keyword.other.cql
-    - match: \b(?i:all)\b
-      scope: storage.modifier.cql
-    - match: \b(?i:datacenters|cidrs)\b
-      scope: storage.modifier.cql
-      pop: 1
-    - include: else-pop
-
   other-statements:
     - meta_prepend: true
     # see <use statement>
@@ -797,6 +733,74 @@ contexts:
     - meta_prepend: true
     - match: \b{{cql_permissions}}\b
       scope: constant.language.cql
+
+###[ WITH EXPRESSIONS ]########################################################
+
+  cql-with-option-list:
+    - include: cql-with-option-items
+    - include: expressions
+
+  cql-with-option-items:
+    # <options> ::= <option> [ AND <option> ... ]
+    # <option> ::= <identifier> = { <identifier> | <constant> | <map literal> }
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#common-definitions
+    # <role options> ::= <role option> [ AND <role option> ... ]
+    # <role option> ::= PASSWORD = <string> | HASHED PASSWORD = <string>
+    #   | LOGIN = <boolean> | SUPERUSER = <boolean> | OPTIONS = <map literal>
+    #   | ACCESS TO DATACENTERS <set literal> | ACCESS TO ALL DATACENTERS
+    #   | ACCESS FROM CIDRS <set literal> | ACCESS FROM ALL CIDRS
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
+    # (OPTIONS = <map literal> is also the option of CREATE INDEX)
+    - match: \b{{role_option_keywords}}\b
+      scope: storage.modifier.cql
+      push: cql-maybe-option-assignment
+    - include: cql-hashed-password-modifiers
+    - match: \b(?i:access)\b
+      scope: storage.modifier.cql
+      push: cql-maybe-role-access-keyword
+    # <table options> ::= COMPACT STORAGE [ AND <table options> ] | ...
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
+    - match: \b(?i:compact)\b
+      scope: storage.modifier.cql
+      push: cql-maybe-compact-storage-keyword
+    # (the assignment decides whether an identifier is an option name)
+    - match: \b({{simple_identifier}})\s*(=)(?!=)
+      captures:
+        1: string.unquoted.cql
+        2: keyword.operator.assignment.sql
+    # <table options> ::= ... | CLUSTERING ORDER BY ( <clustering order> ) [ AND <table options> ]
+    # <clustering order> ::= <column name> { ASC | DESC } [ , <column name> { ASC | DESC } ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-order
+    - match: \b(?i:clustering)\b
+      scope: storage.modifier.cql
+    - include: order-by-keywords
+
+  cql-hashed-password-modifiers:
+    - match: \b(?i:hashed)\b
+      scope: storage.modifier.cql
+
+  cql-maybe-compact-storage-keyword:
+    - match: \b(?i:storage)\b
+      scope: storage.modifier.cql
+      pop: 1
+    - include: else-pop
+
+  cql-maybe-option-assignment:
+    - match: =(?!=)
+      scope: keyword.operator.assignment.sql
+      pop: 1
+    - include: else-pop
+
+  cql-maybe-role-access-keyword:
+    # ACCESS { TO | FROM } [ ALL ] { DATACENTERS | CIDRS }
+    - match: \b(?i:to|from)\b
+      scope: keyword.other.cql
+    - match: \b(?i:all)\b
+      scope: storage.modifier.cql
+    - match: \b(?i:datacenters|cidrs)\b
+      scope: storage.modifier.cql
+      pop: 1
+    - include: else-pop
 
 ###[ TYPES ]###################################################################
 
