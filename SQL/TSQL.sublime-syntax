@@ -965,40 +965,26 @@ contexts:
     - include: comma-separators
     - include: else-pop
 
-###[ CTE WITH EXPRESSIONS ]####################################################
+###[ PREFIXED STATEMENTS ]#####################################################
 
-  with-clauses:
-    # <with clause> ::= WITH <common table expression> [ , ... ]
-    # <common table expression> ::= <expression name> [ ( <column name> [ , ... ] ) ]
-    #   AS ( <cte query definition> )
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql
-    # (the lookahead tells CTEs from WITH options; this rule adds bracketed names and
-    # names followed by a line break to the base rule)
+  prefixed-insert-statement:
+    # see <insert statement>
     - meta_prepend: true
-    - match: \b(?i:with)\b(?=\s*(?:{{simple_identifier}}|\[[^\]]+\])\s*(?:\(|(?i:as)\b|$))
+    - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
-      push:
-        - with-meta
-        - maybe-prefixed-statement
-        - with-clause-meta
-        - with-list-element
-        - maybe-column-name-list
-        - expect-query-name
+      set:
+        - insert-statement
+        - expect-table-name
+        - tsql-maybe-top-into
 
-  maybe-prefixed-statement:
-    # see <merge statement>, <insert statement>
+  prefixed-merge-statement:
+    # see <merge statement>
     - meta_prepend: true
     - match: \b(?i:merge)\b
       scope: keyword.other.tsql
       set:
         - tsql-merge-statement
         - maybe-table-alias
-        - expect-table-name
-        - tsql-maybe-top-into
-    - match: \b(?i:insert)\b
-      scope: keyword.other.dml.sql
-      set:
-        - insert-statement
         - expect-table-name
         - tsql-maybe-top-into
 
@@ -2668,6 +2654,18 @@ variables:
   octal_integer_prefix: (?!)
   binary_integer_prefix: (?!)
 
+  # <with clause> ::= WITH <common table expression> [ , ... ]
+  # <common table expression> ::= <expression name> [ ( <column name> [ , ... ] ) ]
+  #   AS ( <cte query definition> )
+  # https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql
+  # (the lookahead tells CTEs from WITH options; T-SQL adds bracketed names and names
+  # followed by a line break)
+  with_clause_begin: |-
+    (?xi: \b with \b
+      (?= \s+ recursive \b
+        | \s+ (?: {{simple_identifier}} | "[^"]+" ) \s* (?: \( | as \b )
+        | \s*$
+        | \s* (?: {{simple_identifier}} | \[[^\]]+\] ) \s* (?: \( | as \b | $ ) ) )
   create_or_replace: (?i:alter)
   routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
   compound_statement_end_exclusions: (?i:try|catch|conversation)

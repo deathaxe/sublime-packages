@@ -9259,6 +9259,29 @@ DROP VIEW IF EXISTS v1, v2 RESTRICT;
 -- EXPLAIN statements
 -- ----------------------------------------------------------------------------
 
+-- EXPLAIN <with clause> <select statement>
+EXPLAIN WITH c AS (SELECT 1) SELECT * FROM c;
+-- <- meta.statement.explain.sql keyword.other.dml.sql - meta.statement.select - meta.clause.with
+-- ^^^^^ meta.statement.explain.sql - meta.statement.select - meta.clause.with
+--      ^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql meta.clause.with.sql
+--                 ^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
+--                         ^^ meta.statement.explain.sql meta.statement.select.sql meta.clause.with.sql
+--                           ^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql - meta.clause.with
+--                                          ^ - meta.statement
+-- ^^^^ keyword.other.dml.sql
+--      ^^^^ keyword.other.dml.sql
+--           ^ meta.cte-table-name.sql
+--             ^^ keyword.operator.assignment.as.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^^^^^^ keyword.other.dml.sql
+--                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^ punctuation.section.group.end.sql
+--                           ^^^^^^ keyword.other.dml.sql
+--                                  ^ constant.other.wildcard.asterisk.sql
+--                                    ^^^^ keyword.other.dml.sql
+--                                         ^ meta.table-name.sql
+--                                          ^ punctuation.terminator.statement.sql
+
 -- EXPLAIN <explain type> INTO <variable> <explainable statement>
 EXPLAIN FORMAT=JSON INTO @myselect 
 -- <- meta.statement.explain.sql
@@ -13625,11 +13648,11 @@ SELECT a FROM t1 UNION DISTINCT SELECT a FROM t2 EXCEPT SELECT a FROM t3 INTERSE
 
 -- WITH <with list element> <query expression>
 WITH cte AS (SELECT 1) SELECT * FROM cte;
--- <- meta.statement.with.sql meta.clause.with.sql keyword.other.dml.sql
--- ^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql
---           ^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.statement.select.sql
---                   ^^ meta.statement.with.sql meta.clause.with.sql
---                     ^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql
+-- ^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--           ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
+--                   ^^ meta.statement.select.sql meta.clause.with.sql
+--                     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                      ^ - meta.statement
 -- ^ keyword.other.dml.sql
 --   ^^^ meta.cte-table-name.sql
@@ -13646,11 +13669,11 @@ WITH cte AS (SELECT 1) SELECT * FROM cte;
 
 -- WITH RECURSIVE <query name> ( <column name> ) AS ( <query expression> ) <query expression>
 WITH RECURSIVE cte (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM cte WHERE n < 5) SELECT * FROM cte;
--- <- meta.statement.with.sql meta.clause.with.sql keyword.other.dml.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql
---                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.statement.select.sql
---                                                                             ^^ meta.statement.with.sql meta.clause.with.sql
---                                                                               ^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.statement.select.sql
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
+--                                                                             ^^ meta.statement.select.sql meta.clause.with.sql
+--                                                                               ^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                                ^ - meta.statement
 -- ^ keyword.other.dml.sql
 --   ^^^^^^^^^ storage.modifier.sql

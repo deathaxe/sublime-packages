@@ -469,7 +469,7 @@ contexts:
     - meta_prepend: true
     - include: cql-update-parameter-clauses
 
-###[ CTE WITH EXPRESSIONS ]####################################################
+###[ DML WITH CLAUSES ]########################################################
 
   # CQL has no WITH queries
   with-clauses: []

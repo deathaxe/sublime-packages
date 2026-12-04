@@ -1189,7 +1189,7 @@ contexts:
     - meta_content_scope: meta.filepath.mysql
     - include: immediately-pop
 
-###[ CTE WITH EXPRESSIONS ]####################################################
+###[ PREFIXED STATEMENTS ]#####################################################
 
   maybe-prefixed-statement:
     # the explainable statements REPLACE and TABLE of <explain statement>

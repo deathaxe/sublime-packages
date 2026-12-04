@@ -2404,78 +2404,58 @@ contexts:
     - include: values-row-groups
     - include: select-statement
 
-###[ CTE WITH EXPRESSIONS ]####################################################
-
-  without-clause-meta:
-    # a WITHOUT clause including its arguments
-    - meta_include_prototype: false
-    - meta_scope: meta.clause.without.sql
-    - include: immediately-pop
-
-  with-clause-meta:
-    # a WITH clause including its values or arguments
-    - meta_include_prototype: false
-    - meta_scope: meta.clause.with.sql
-    - include: immediately-pop
+###[ DML WITH CLAUSES ]########################################################
 
   with-clauses:
     # <with clause> ::= WITH [ RECURSIVE ] <with list>
     # <with list> ::= <with list element> [ { , <with list element> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-clause
-    - match: |-
-        (?xi)
-        \b with \b
-        (?= \s+ recursive \b
-          | \s+ (?: {{simple_identifier}} | "[^"]+" ) \s* (?: \( | as \b )
-          | \s*$ )
+    # <query expression> ::= [ <with clause> ] <query expression body> ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
+    # (the WITH clause belongs to the statement following it, each kind tried in turn;
+    # other or incomplete statements nest in a WITH statement)
+    - match: (?={{with_clause_begin}})
+      branch_point: with-clause
+      branch:
+        - with-select-statement
+        - with-insert-statement
+        - with-update-statement
+        - with-delete-statement
+        - with-merge-statement
+        - with-other-statement
+
+  with-delete-statement:
+    - meta_content_scope: meta.statement.delete.sql
+    - include: prefixed-delete-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-clause-else-fail:
+    - match: (?=\S)
+      fail: with-clause
+
+  with-clause-keywords:
+    - match: \b(?i:with)\b
       scope: keyword.other.dml.sql
       push:
-        - with-meta
-        - maybe-prefixed-statement
         - with-clause-meta
         - with-list-element
         - maybe-column-name-list
         - expect-query-name
         - maybe-recursive
 
-  maybe-prefixed-statement:
-    # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
-    - include: with-clauses
-    - match: \b(?i:select)\b
-      scope: keyword.other.dml.sql
-      set: select-statement
-    - match: \b(?i:insert)\b
-      scope: keyword.other.dml.sql
-      set:
-        - insert-statement
-        - expect-table-name
-        - inside-insert-clause
-    - match: \b(?i:update)\b
-      scope: keyword.other.dml.sql
-      set:
-        - update-statement
-        - dml-update
-    - match: \b(?i:delete)\b
-      scope: keyword.other.dml.sql
-      set:
-        - delete-statement
-        - dml-delete
-        - maybe-delete-from-keyword
-    - match: \b(?i:merge)\b
-      scope: keyword.other.dml.sql
-      set:
-        - merge-statement
-        - maybe-table-alias
-        - expect-table-name
-        - maybe-into
-    - include: else-pop
-
   maybe-recursive:
     - match: \b(?i:recursive)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  with-clause-meta:
+    # a WITH clause including its values or arguments
+    - meta_include_prototype: false
+    - meta_scope: meta.clause.with.sql
+    - include: immediately-pop
 
   with-list-element:
     # <with list element> ::= <query name> [ ( <column list> ) ] AS <table subquery>
@@ -2511,11 +2491,99 @@ contexts:
       scope: keyword.other.dml.sql
     - include: maybe-dml-by-keyword
 
+  with-insert-statement:
+    - meta_content_scope: meta.statement.insert.sql
+    - include: prefixed-insert-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-merge-statement:
+    - meta_content_scope: meta.statement.merge.sql
+    - include: prefixed-merge-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-other-statement:
+    - meta_scope: meta.statement.with.sql
+    - include: with-clause-keywords
+    - match: ''
+      set:
+        - with-meta
+        - maybe-prefixed-statement
+
   with-meta:
     # a WITH clause and the statement it prefixes
     - meta_include_prototype: false
     - meta_scope: meta.statement.with.sql
     - include: immediately-pop
+
+  with-select-statement:
+    - meta_content_scope: meta.statement.select.sql
+    - include: prefixed-select-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-update-statement:
+    - meta_content_scope: meta.statement.update.sql
+    - include: prefixed-update-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  without-clause-meta:
+    # a WITHOUT clause including its arguments
+    - meta_include_prototype: false
+    - meta_scope: meta.clause.without.sql
+    - include: immediately-pop
+
+###[ PREFIXED DML STATEMENTS ]#################################################
+
+  maybe-prefixed-statement:
+    # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
+    # (a WITH query after EXPLAIN or CURSOR FOR)
+    - include: with-clauses
+    - include: prefixed-select-statement
+    - include: prefixed-insert-statement
+    - include: prefixed-update-statement
+    - include: prefixed-delete-statement
+    - include: prefixed-merge-statement
+    - include: else-pop
+
+  prefixed-delete-statement:
+    - match: \b(?i:delete)\b
+      scope: keyword.other.dml.sql
+      set:
+        - delete-statement
+        - dml-delete
+        - maybe-delete-from-keyword
+
+  prefixed-insert-statement:
+    - match: \b(?i:insert)\b
+      scope: keyword.other.dml.sql
+      set:
+        - insert-statement
+        - expect-table-name
+        - inside-insert-clause
+
+  prefixed-merge-statement:
+    - match: \b(?i:merge)\b
+      scope: keyword.other.dml.sql
+      set:
+        - merge-statement
+        - maybe-table-alias
+        - expect-table-name
+        - maybe-into
+
+  prefixed-select-statement:
+    - match: \b(?i:select)\b
+      scope: keyword.other.dml.sql
+      set: select-statement
+
+  prefixed-update-statement:
+    - match: \b(?i:update)\b
+      scope: keyword.other.dml.sql
+      set:
+        - update-statement
+        - dml-update
 
 ###[ DML WINDOW CLAUSES ]######################################################
 
@@ -6562,6 +6630,12 @@ variables:
   string_escape: (?!)
   simple_identifier: (?:\w+)
   simple_identifier_break: (?!\w)
+  # a WITH clause, told from other WITH clauses by RECURSIVE or the first query name
+  with_clause_begin: |-
+    (?xi: \b with \b
+      (?= \s+ recursive \b
+        | \s+ (?: {{simple_identifier}} | "[^"]+" ) \s* (?: \( | as \b )
+        | \s*$ ) )
   # numeric literals (SQL:2023 non-decimal integers, underscores between digits)
   decimal_digits: \d+(?:_\d+)*
   hex_integer_prefix: 0[xX]
