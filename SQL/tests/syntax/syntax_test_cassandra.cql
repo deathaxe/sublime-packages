@@ -2522,7 +2522,7 @@ DROP USER iffy ;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^ meta.statement.drop.sql
 --             ^ - meta.statement
---   ^^^^ storage.type.sql
+--   ^^^^ keyword.other.ddl.sql
 --        ^^^^ meta.username.sql
 --             ^ punctuation.terminator.statement.sql
 
@@ -2531,7 +2531,7 @@ DROP USER IF EXISTS iffy ;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                       ^ - meta.statement
---   ^^^^ storage.type.sql
+--   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ keyword.operator.logical.sql
 --                  ^^^^ meta.username.sql

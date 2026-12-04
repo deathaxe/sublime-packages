@@ -5577,7 +5577,7 @@ DROP USER iffy ;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^ meta.statement.drop.sql
 --             ^ - meta.statement
---   ^^^^ storage.type.sql - meta.username
+--   ^^^^ keyword.other.ddl.sql - meta.username
 --        ^^^^ meta.username.sql
 --             ^ punctuation.terminator.statement.sql
 
@@ -5586,7 +5586,7 @@ DROP USER IF EXISTS iffy ;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                       ^ - meta.statement
---   ^^^^ storage.type.sql - meta.username
+--   ^^^^ keyword.other.ddl.sql - meta.username
 --        ^^ keyword.control.conditional.if.sql - meta.username
 --           ^^^^^^ keyword.operator.logical.sql - meta.username
 --                  ^^^^ meta.username.sql
@@ -5598,7 +5598,7 @@ DROP USER IF EXISTS "some-name-here";
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                                  ^ - meta.statement
 -- ^ keyword.other.ddl.sql
---   ^^^^ storage.type.sql
+--   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ keyword.operator.logical.sql - meta.username
 --                  ^ punctuation.definition.identifier.begin.sql
@@ -5611,7 +5611,7 @@ DROP USER IF EXISTS [foo]
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --^^ keyword.other.ddl.sql
---   ^^^^ storage.type.sql
+--   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ keyword.operator.logical.sql
 --                  ^ punctuation.definition.identifier.begin.sql
@@ -7109,7 +7109,7 @@ WITH c AS (SELECT 1 AS a) MERGE INTO t USING c ON t.a = c.a WHEN MATCHED THEN DE
 --                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.clause - meta.statement.merge meta.statement.merge
 --                                                                                  ^ - meta.statement
 --^^ keyword.other.dml.sql
---                        ^^^^^ keyword.other.tsql
+--                        ^^^^^ keyword.other.dml.sql
 
 -- MERGE <target table> <table alias> USING <table source> <table alias> ON <merge search condition>
 --   WHEN MATCHED THEN UPDATE SET <set clause> WHEN NOT MATCHED BY TARGET THEN INSERT ...
@@ -7126,7 +7126,7 @@ MERGE sales.category t
     USING sales.category_staging s
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---  ^^^^^ keyword.context.resource.tsql
+--  ^^^^^ keyword.other.dml.sql
 --       ^ - meta.table-name
 --        ^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
 --                              ^ - meta.table-name - meta.alias
@@ -7142,14 +7142,14 @@ ON (s.category_id = t.category_id)
 --                  ^^^^^^^^^^^^^ meta.column-name
 --                               ^ punctuation.section.group.end.sql
 WHEN MATCHED
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^^^^^ keyword.control.conditional.case.sql
+--^^ keyword.control.conditional.sql
+--   ^^^^^^^ keyword.control.conditional.sql
     THEN UPDATE SET
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---  ^^^^ keyword.other
+--  ^^^^ keyword.control.conditional.sql
 --       ^^^^^^ keyword.other.dml
 --              ^^^ keyword.other.dml
         t.category_name = s.category_name,
@@ -7166,17 +7166,17 @@ WHEN MATCHED
 --               ^ keyword.operator
 --                 ^^^^^^^^ meta.column-name
 WHEN NOT MATCHED BY TARGET
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^ keyword.operator.logical.sql
---       ^^^^^^^ keyword.control.conditional.case.sql
---               ^^ keyword.other.tsql
---                  ^^^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^ keyword.control.conditional.sql
+--       ^^^^^^^ keyword.control.conditional.sql
+--               ^^ keyword.control.conditional.sql
+--                  ^^^^^^ keyword.control.conditional.sql
     THEN INSERT (category_id, category_name, amount)
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---  ^^^^ keyword.other
+--  ^^^^ keyword.control.conditional.sql
 --       ^^^^^^ keyword.other.dml
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
 --              ^ punctuation.section.group.begin
@@ -7198,18 +7198,18 @@ WHEN NOT MATCHED BY TARGET
 --                                               ^^^^^^^^ meta.column-name
 --                                                       ^ punctuation.section.group.end
 WHEN NOT MATCHED BY SOURCE
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^ keyword.operator.logical.sql
---       ^^^^^^^ keyword.control.conditional.case.sql
---               ^^ keyword.other.tsql
---                  ^^^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^ keyword.control.conditional.sql
+--       ^^^^^^^ keyword.control.conditional.sql
+--               ^^ keyword.control.conditional.sql
+--                  ^^^^^^ keyword.control.conditional.sql
     THEN DELETE;
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^ meta.statement.merge.sql
 --             ^ - meta.statement
---  ^^^^ keyword.other
+--  ^^^^ keyword.control.conditional.sql
 --       ^^^^^^ keyword.other.dml
 --             ^ punctuation.terminator.statement
 
@@ -7705,16 +7705,16 @@ GO
 --   WHEN MATCHED THEN UPDATE SET <set clause> WHEN NOT MATCHED THEN INSERT ( ... ) VALUES ( ... )
 --   OUTPUT $action , INSERTED . * INTO <table variable> ;
 merge @foo foo
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^^^^^ meta.statement.merge.sql
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --     ^^^ meta.table-name.sql variable.other.readwrite.sql
 --         ^^^ meta.alias.table.sql
 using @bar bar
--- <- meta.statement.merge.sql keyword.context.resource.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^^^^^ meta.statement.merge.sql
---^^^ keyword.context.resource.tsql
+--^^^ keyword.other.dml.sql
 --    ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --     ^^^ meta.table-name.sql variable.other.readwrite.sql
 --         ^^^ meta.alias.table.sql
@@ -7730,11 +7730,11 @@ using @bar bar
 --                ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                 ^ meta.column-name.sql
 when matched then
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^^^^^ keyword.control.conditional.case.sql
---           ^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^^^^^ keyword.control.conditional.sql
+--           ^^^^ keyword.control.conditional.sql
     update set foo.b = bar.b
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -7748,12 +7748,12 @@ when matched then
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.column-name.sql
 when not matched then
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^ keyword.operator.logical.sql
---       ^^^^^^^ keyword.control.conditional.case.sql
---               ^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^ keyword.control.conditional.sql
+--       ^^^^^^^ keyword.control.conditional.sql
+--               ^^^^ keyword.control.conditional.sql
     insert (a,b) values (bar.a, bar.b)
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -7795,9 +7795,9 @@ into @inserted
 --   ON <merge search condition> WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...
 --   <output clause> ;
 merge into @foo foo
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^^^^ keyword.other.dml.sql
 --         ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --          ^^^ meta.table-name.sql variable.other.readwrite.sql
@@ -7805,7 +7805,7 @@ merge into @foo foo
 using (values (
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^ meta.statement.merge.sql
--- ^^ keyword.context.resource.tsql
+-- ^^ keyword.other.dml.sql
 --    ^ meta.group.sql punctuation.section.group.begin.sql
 --     ^^^^^^ keyword.other.dml
 --            ^ punctuation.section.group.begin.sql
@@ -7854,11 +7854,11 @@ using (values (
 --                ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                 ^ meta.column-name.sql
 when matched then
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^^^^^ keyword.control.conditional.case.sql
---           ^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^^^^^ keyword.control.conditional.sql
+--           ^^^^ keyword.control.conditional.sql
     update set foo.b = bar.b
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -7872,12 +7872,12 @@ when matched then
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.column-name.sql
 when not matched then
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^ keyword.operator.logical.sql
---       ^^^^^^^ keyword.control.conditional.case.sql
---               ^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^ keyword.control.conditional.sql
+--       ^^^^^^^ keyword.control.conditional.sql
+--               ^^^^ keyword.control.conditional.sql
     insert (a,b) values (bar.a, bar.b)
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -7921,11 +7921,11 @@ into @inserted
 --   ON <merge search condition> WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...
 --   VALUES ( ... , DEFAULT ) ;
 MERGE INTO some_schema.some_table WITH (holdlock) AS target
--- <- meta.statement.merge.sql keyword.other.tsql - meta.clause.with
+-- <- meta.statement.merge.sql keyword.other.dml.sql - meta.clause.with
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.clause.with
 --                                ^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.clause.with.sql
 --                                               ^^^^^^^^^^ meta.statement.merge.sql - meta.clause.with
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^^^^ keyword.other.dml.sql
 --         ^^^^^^^^^^^ meta.table-name.sql
 --                    ^ meta.table-name.sql punctuation.accessor.dot.sql
@@ -7939,7 +7939,7 @@ MERGE INTO some_schema.some_table WITH (holdlock) AS target
 USING some_schema.another_table AS source
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
--- ^^ keyword.context.resource.tsql
+-- ^^ keyword.other.dml.sql
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name.sql
 --                              ^^ keyword.operator.assignment.as.sql
 --                                 ^^^^^^ meta.alias.table.sql
@@ -7954,11 +7954,11 @@ ON source.some_id = target.some_id
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^^^^^^^ meta.column-name.sql
 when matched then
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^^^^^ keyword.control.conditional.case.sql
---           ^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^^^^^ keyword.control.conditional.sql
+--           ^^^^ keyword.control.conditional.sql
     update set target.b = source.b
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -7972,12 +7972,12 @@ when matched then
 --                              ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                               ^ meta.column-name.sql
 when not matched then
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^ keyword.operator.logical.sql
---       ^^^^^^^ keyword.control.conditional.case.sql
---               ^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^ keyword.control.conditional.sql
+--       ^^^^^^^ keyword.control.conditional.sql
+--               ^^^^ keyword.control.conditional.sql
     insert (a,b,c) values (source.a, source.b, default);
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -8009,11 +8009,11 @@ when not matched then
 --   ON <merge search condition> WHEN MATCHED AND <clause search condition> THEN UPDATE SET ...
 --   WHEN NOT MATCHED AND <clause search condition> THEN INSERT ( ... ) VALUES ( ... ) ;
 MERGE a.b WITH (HOLDLOCK, UPDLOCK) lock
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^ meta.statement.merge.sql - meta.clause.with
 --        ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.clause.with.sql
 --                                ^^^^^ meta.statement.merge.sql - meta.clause.with
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^ meta.table-name.sql
 --     ^ meta.table-name.sql punctuation.accessor.dot.sql
 --      ^ meta.table-name.sql
@@ -8025,11 +8025,11 @@ MERGE a.b WITH (HOLDLOCK, UPDLOCK) lock
 --                               ^ punctuation.section.group.end.sql
 --                                 ^^^^ meta.alias.table.sql
 USING (SELECT @name AS name) job
--- <- meta.statement.merge.sql keyword.context.resource.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^ meta.statement.merge.sql - meta.statement.select
 --     ^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.group.sql meta.statement.select.sql
 --                         ^^^^^ meta.statement.merge.sql - meta.statement.select
---^^^ keyword.context.resource.tsql
+--^^^ keyword.other.dml.sql
 --    ^ punctuation.section.group.begin.sql
 --     ^^^^^^ keyword.other.dml.sql
 --            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -8050,10 +8050,10 @@ USING (SELECT @name AS name) job
 --                    ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                     ^^^^ meta.column-name.sql
 WHEN MATCHED AND (acquired IS NULL OR @now > timeout) THEN
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^^^^^ keyword.control.conditional.case.sql
+--^^ keyword.control.conditional.sql
+--   ^^^^^^^ keyword.control.conditional.sql
 --           ^^^ keyword.operator.logical.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^^^^^^^^ meta.column-name.sql
@@ -8065,7 +8065,7 @@ WHEN MATCHED AND (acquired IS NULL OR @now > timeout) THEN
 --                                         ^ keyword.operator.comparison.sql
 --                                           ^^^^^^^ meta.column-name.sql
 --                                                  ^ punctuation.section.group.end.sql
---                                                    ^^^^ keyword.other.tsql
+--                                                    ^^^^ keyword.control.conditional.sql
     UPDATE
 -- <- meta.statement.merge.sql
 --^^^^^^^^ meta.statement.merge.sql
@@ -8084,17 +8084,17 @@ WHEN MATCHED AND (acquired IS NULL OR @now > timeout) THEN
 --                                 ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                  ^^^^^^^ variable.other.readwrite.sql
 WHEN NOT MATCHED AND @insert_if_missing = 1 THEN
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^ keyword.operator.logical.sql
---       ^^^^^^^ keyword.control.conditional.case.sql
+--^^ keyword.control.conditional.sql
+--   ^^^ keyword.control.conditional.sql
+--       ^^^^^^^ keyword.control.conditional.sql
 --               ^^^ keyword.operator.logical.sql
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                    ^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
 --                                      ^ keyword.operator.comparison.sql
 --                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                          ^^^^ keyword.other.tsql
+--                                          ^^^^ keyword.control.conditional.sql
     INSERT (name, acquired, timeout)
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -8127,15 +8127,15 @@ WHEN NOT MATCHED AND @insert_if_missing = 1 THEN
 -- MERGE INTO <target table> AS <table alias> USING <table source> AS <table alias>
 --   ON <merge search condition> WHEN MATCHED THEN DELETE OPTION ( <query hint> ) ;
 MERGE INTO t AS tgt USING u AS src ON tgt.a = src.a WHEN MATCHED THEN DELETE OPTION (MAXDOP 1);
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --                                                                                            ^ - meta.statement
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^^^^ keyword.other.dml.sql
 --         ^ meta.table-name.sql
 --           ^^ keyword.operator.assignment.as.sql
 --              ^^^ meta.alias.table.sql
---                  ^^^^^ keyword.context.resource.tsql
+--                  ^^^^^ keyword.other.dml.sql
 --                        ^ meta.table-name.sql
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^ meta.alias.table.sql
@@ -8147,9 +8147,9 @@ MERGE INTO t AS tgt USING u AS src ON tgt.a = src.a WHEN MATCHED THEN DELETE OPT
 --                                            ^^^ meta.column-name.sql
 --                                               ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                ^ meta.column-name.sql
---                                                  ^^^^ keyword.control.conditional.case.sql
---                                                       ^^^^^^^ keyword.control.conditional.case.sql
---                                                               ^^^^ keyword.other.tsql
+--                                                  ^^^^ keyword.control.conditional.sql
+--                                                       ^^^^^^^ keyword.control.conditional.sql
+--                                                               ^^^^ keyword.control.conditional.sql
 --                                                                    ^^^^^^ keyword.other.dml.sql
 --                                                                           ^^^^^^ keyword.other.dml.tsql
 --                                                                                  ^ punctuation.section.group.begin.sql
@@ -8162,11 +8162,11 @@ MERGE INTO t AS tgt USING u AS src ON tgt.a = src.a WHEN MATCHED THEN DELETE OPT
 --   WHEN NOT MATCHED BY TARGET AND <clause search condition> THEN INSERT DEFAULT VALUES
 --   WHEN NOT MATCHED BY SOURCE AND <clause search condition> THEN UPDATE SET <set clause> ;
 MERGE t USING u ON t.a = u.a
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^ meta.table-name.sql
---      ^^^^^ keyword.context.resource.tsql
+--      ^^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^ keyword.control.conditional.sql
 --                 ^ meta.column-name.sql
@@ -8177,13 +8177,13 @@ MERGE t USING u ON t.a = u.a
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.column-name.sql
 WHEN NOT MATCHED BY TARGET AND (u.b > 0) THEN INSERT DEFAULT VALUES
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
---   ^^^ keyword.operator.logical.sql
---       ^^^^^^^ keyword.control.conditional.case.sql
---               ^^ keyword.other.tsql
---                  ^^^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^ keyword.control.conditional.sql
+--       ^^^^^^^ keyword.control.conditional.sql
+--               ^^ keyword.control.conditional.sql
+--                  ^^^^^^ keyword.control.conditional.sql
 --                         ^^^ keyword.operator.logical.sql
 --                             ^ punctuation.section.group.begin.sql
 --                              ^ meta.column-name.sql
@@ -8192,19 +8192,19 @@ WHEN NOT MATCHED BY TARGET AND (u.b > 0) THEN INSERT DEFAULT VALUES
 --                                  ^ keyword.operator.comparison.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.section.group.end.sql
---                                       ^^^^ keyword.other.tsql
+--                                       ^^^^ keyword.control.conditional.sql
 --                                            ^^^^^^ keyword.other.dml.sql
 --                                                   ^^^^^^^ keyword.other.dml.II.sql
 --                                                           ^^^^^^ keyword.other.dml.II.sql
 WHEN NOT MATCHED BY SOURCE AND (t.b > 0) THEN UPDATE SET t.b = 0;
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --                                                              ^ - meta.statement
---^^ keyword.control.conditional.case.sql
---   ^^^ keyword.operator.logical.sql
---       ^^^^^^^ keyword.control.conditional.case.sql
---               ^^ keyword.other.tsql
---                  ^^^^^^ keyword.other.tsql
+--^^ keyword.control.conditional.sql
+--   ^^^ keyword.control.conditional.sql
+--       ^^^^^^^ keyword.control.conditional.sql
+--               ^^ keyword.control.conditional.sql
+--                  ^^^^^^ keyword.control.conditional.sql
 --                         ^^^ keyword.operator.logical.sql
 --                             ^ punctuation.section.group.begin.sql
 --                              ^ meta.column-name.sql
@@ -8213,7 +8213,7 @@ WHEN NOT MATCHED BY SOURCE AND (t.b > 0) THEN UPDATE SET t.b = 0;
 --                                  ^ keyword.operator.comparison.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.section.group.end.sql
---                                       ^^^^ keyword.other.tsql
+--                                       ^^^^ keyword.control.conditional.sql
 --                                            ^^^^^^ keyword.other.dml.sql
 --                                                   ^^^ keyword.other.dml.sql
 --                                                       ^ meta.column-name.sql
@@ -8226,10 +8226,10 @@ WHEN NOT MATCHED BY SOURCE AND (t.b > 0) THEN UPDATE SET t.b = 0;
 -- MERGE TOP ( <expression> ) PERCENT INTO <target table> USING <table source>
 --   ON <merge search condition> WHEN MATCHED THEN DELETE ;
 MERGE TOP (10) PERCENT INTO t USING u ON t.a = u.a WHEN MATCHED THEN DELETE;
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --                                                                         ^ - meta.statement
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^^^ keyword.other.dml.tsql
 --        ^ punctuation.section.group.begin.sql
 --         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -8237,7 +8237,7 @@ MERGE TOP (10) PERCENT INTO t USING u ON t.a = u.a WHEN MATCHED THEN DELETE;
 --             ^^^^^^^ keyword.other.dml.tsql
 --                     ^^^^ keyword.other.dml.sql
 --                          ^ meta.table-name.sql
---                            ^^^^^ keyword.context.resource.tsql
+--                            ^^^^^ keyword.other.dml.sql
 --                                  ^ meta.table-name.sql
 --                                    ^^ keyword.control.conditional.sql
 --                                       ^ meta.column-name.sql
@@ -8247,20 +8247,20 @@ MERGE TOP (10) PERCENT INTO t USING u ON t.a = u.a WHEN MATCHED THEN DELETE;
 --                                             ^ meta.column-name.sql
 --                                              ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                               ^ meta.column-name.sql
---                                                 ^^^^ keyword.control.conditional.case.sql
---                                                      ^^^^^^^ keyword.control.conditional.case.sql
---                                                              ^^^^ keyword.other.tsql
+--                                                 ^^^^ keyword.control.conditional.sql
+--                                                      ^^^^^^^ keyword.control.conditional.sql
+--                                                              ^^^^ keyword.control.conditional.sql
 --                                                                   ^^^^^^ keyword.other.dml.sql
 --                                                                         ^ punctuation.terminator.statement.sql
 -- MERGE <target table> USING <table source> ON <merge search condition>
 --   WHEN MATCHED THEN DELETE ;
 MERGE t USING u ON t.a = u.a WHEN MATCHED THEN DELETE;
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --                                                   ^ - meta.statement
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^ meta.table-name.sql
---      ^^^^^ keyword.context.resource.tsql
+--      ^^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^ keyword.control.conditional.sql
 --                 ^ meta.column-name.sql
@@ -8270,9 +8270,9 @@ MERGE t USING u ON t.a = u.a WHEN MATCHED THEN DELETE;
 --                       ^ meta.column-name.sql
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.column-name.sql
---                           ^^^^ keyword.control.conditional.case.sql
---                                ^^^^^^^ keyword.control.conditional.case.sql
---                                        ^^^^ keyword.other.tsql
+--                           ^^^^ keyword.control.conditional.sql
+--                                ^^^^^^^ keyword.control.conditional.sql
+--                                        ^^^^ keyword.control.conditional.sql
 --                                             ^^^^^^ keyword.other.dml.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
@@ -8281,12 +8281,12 @@ MERGE t USING u ON t.a = u.a WHEN MATCHED THEN DELETE;
 --   WHEN NOT MATCHED BY TARGET AND <clause search condition> THEN
 --   INSERT ( <column list> ) VALUES ( <values list> ) ;
 MERGE t USING u ON t.a = u.a WHEN MATCHED AND u.b > 0 THEN DELETE WHEN NOT MATCHED BY TARGET AND u.c = 1 THEN INSERT (a) VALUES (u.a);
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --                                                                                                                                   ^ - meta.statement
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^ meta.table-name.sql
---      ^^^^^ keyword.context.resource.tsql
+--      ^^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^ keyword.control.conditional.sql
 --                 ^ meta.column-name.sql
@@ -8296,28 +8296,28 @@ MERGE t USING u ON t.a = u.a WHEN MATCHED AND u.b > 0 THEN DELETE WHEN NOT MATCH
 --                       ^ meta.column-name.sql
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.column-name.sql
---                           ^^^^ keyword.control.conditional.case.sql
---                                ^^^^^^^ keyword.control.conditional.case.sql
+--                           ^^^^ keyword.control.conditional.sql
+--                                ^^^^^^^ keyword.control.conditional.sql
 --                                        ^^^ keyword.operator.logical.sql
 --                                            ^ meta.column-name.sql
 --                                             ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                              ^ meta.column-name.sql
 --                                                ^ keyword.operator.comparison.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                    ^^^^ keyword.other.tsql
+--                                                    ^^^^ keyword.control.conditional.sql
 --                                                         ^^^^^^ keyword.other.dml.sql
---                                                                ^^^^ keyword.control.conditional.case.sql
---                                                                     ^^^ keyword.operator.logical.sql
---                                                                         ^^^^^^^ keyword.control.conditional.case.sql
---                                                                                 ^^ keyword.other.tsql
---                                                                                    ^^^^^^ keyword.other.tsql
+--                                                                ^^^^ keyword.control.conditional.sql
+--                                                                     ^^^ keyword.control.conditional.sql
+--                                                                         ^^^^^^^ keyword.control.conditional.sql
+--                                                                                 ^^ keyword.control.conditional.sql
+--                                                                                    ^^^^^^ keyword.control.conditional.sql
 --                                                                                           ^^^ keyword.operator.logical.sql
 --                                                                                               ^ meta.column-name.sql
 --                                                                                                ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                                                 ^ meta.column-name.sql
 --                                                                                                   ^ keyword.operator.comparison.sql
 --                                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                       ^^^^ keyword.other.tsql
+--                                                                                                       ^^^^ keyword.control.conditional.sql
 --                                                                                                            ^^^^^^ keyword.other.dml.sql
 --                                                                                                                   ^ punctuation.section.group.begin.sql
 --                                                                                                                    ^ meta.column-name.sql
@@ -8332,11 +8332,11 @@ MERGE t USING u ON t.a = u.a WHEN MATCHED AND u.b > 0 THEN DELETE WHEN NOT MATCH
 -- MERGE <target table> USING <table source> ON <merge search condition>
 --   WHEN NOT MATCHED BY SOURCE THEN DELETE ;
 MERGE t USING u ON t.a = u.a
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---^^^ keyword.other.tsql
+--^^^ keyword.other.dml.sql
 --    ^ meta.table-name.sql
---      ^^^^^ keyword.context.resource.tsql
+--      ^^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^ keyword.control.conditional.sql
 --                 ^ meta.column-name.sql
@@ -8347,30 +8347,30 @@ MERGE t USING u ON t.a = u.a
 --                        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.column-name.sql
 WHEN
--- <- meta.statement.merge.sql keyword.control.conditional.case.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^ meta.statement.merge.sql
---^^ keyword.control.conditional.case.sql
+--^^ keyword.control.conditional.sql
     NOT
 -- <- meta.statement.merge.sql
 --^^^^^ meta.statement.merge.sql
---  ^^^ keyword.operator.logical.sql
+--  ^^^ keyword.control.conditional.sql
     MATCHED
 -- <- meta.statement.merge.sql
 --^^^^^^^^^ meta.statement.merge.sql
---  ^^^^^^^ keyword.control.conditional.case.sql
+--  ^^^^^^^ keyword.control.conditional.sql
     BY
 -- <- meta.statement.merge.sql
 --^^^^ meta.statement.merge.sql
---  ^^ keyword.other.tsql
+--  ^^ keyword.control.conditional.sql
     SOURCE
 -- <- meta.statement.merge.sql
 --^^^^^^^^ meta.statement.merge.sql
---  ^^^^^^ keyword.other.tsql
+--  ^^^^^^ keyword.control.conditional.sql
     THEN DELETE;
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^ meta.statement.merge.sql
 --             ^ - meta.statement
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.control.conditional.sql
 --       ^^^^^^ keyword.other.dml.sql
 --             ^ punctuation.terminator.statement.sql
 

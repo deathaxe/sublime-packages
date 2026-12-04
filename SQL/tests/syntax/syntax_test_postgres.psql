@@ -7332,7 +7332,7 @@ GRANT ALL PRIVILEGES ON TABLE t TO bob;
 --    ^^^ constant.language.sql
 --        ^^^^^^^^^^ constant.language.sql
 --                   ^^ keyword.other.sql
---                      ^^^^^ keyword.other.psql
+--                      ^^^^^ keyword.other.sql
 --                            ^ meta.table-name.sql
 --                              ^^ keyword.context.sql
 --                                 ^^^ meta.username.sql
@@ -7372,7 +7372,7 @@ GRANT EXECUTE ON FUNCTION f TO bob;
 --^^^ keyword.other.authorization.sql
 --    ^^^^^^^ constant.language.sql
 --            ^^ keyword.other.sql
---               ^^^^^^^^ keyword.other.psql
+--               ^^^^^^^^ keyword.other.sql
 --                        ^ meta.other-name.sql
 --                          ^^ keyword.context.sql
 --                             ^^^ meta.username.sql
@@ -7386,7 +7386,7 @@ GRANT USAGE ON SCHEMA s TO bob;
 --^^^ keyword.other.authorization.sql
 --    ^^^^^ constant.language.sql
 --          ^^ keyword.other.sql
---             ^^^^^^ keyword.other.psql
+--             ^^^^^^ keyword.other.sql
 --                    ^ meta.other-name.sql
 --                      ^^ keyword.context.sql
 --                         ^^^ meta.username.sql
@@ -7403,7 +7403,7 @@ GRANT CONNECT, TEMPORARY ON DATABASE d TO bob GRANTED BY admin;
 --           ^ punctuation.separator.sequence.sql
 --             ^^^^^^^^^ constant.language.sql
 --                       ^^ keyword.other.sql
---                          ^^^^^^^^ keyword.other.psql
+--                          ^^^^^^^^ keyword.other.sql
 --                                   ^ meta.other-name.sql
 --                                     ^^ keyword.context.sql
 --                                        ^^^ meta.username.sql
@@ -7437,7 +7437,7 @@ GRANT CREATE, CONNECT ON DATABASE d TO bob;
 --          ^ punctuation.separator.sequence.sql
 --            ^^^^^^^ constant.language.sql
 --                    ^^ keyword.other.sql
---                       ^^^^^^^^ keyword.other.psql
+--                       ^^^^^^^^ keyword.other.sql
 --                                ^ meta.other-name.sql
 --                                  ^^ keyword.context.sql
 --                                     ^^^ meta.username.sql
@@ -7487,7 +7487,7 @@ GRANT SET, ALTER SYSTEM ON PARAMETER work_mem TO bob;
 --         ^^^^^ constant.language.sql
 --               ^^^^^^ constant.language.sql
 --                      ^^ keyword.other.sql
---                         ^^^^^^^^^ keyword.other.psql
+--                         ^^^^^^^^^ keyword.other.sql
 --                                   ^^^^^^^^ meta.other-name.sql
 --                                            ^^ keyword.context.sql
 --                                               ^^^ meta.username.sql
@@ -8758,7 +8758,7 @@ REVOKE CONNECT ON DATABASE db FROM bob CASCADE;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^ constant.language.sql
 --             ^^ keyword.other.sql
---                ^^^^^^^^ keyword.other.psql
+--                ^^^^^^^^ keyword.other.sql
 --                         ^^ meta.other-name.sql
 --                            ^^^^ keyword.context.sql
 --                                 ^^^ meta.username.sql

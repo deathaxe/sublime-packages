@@ -529,6 +529,7 @@ contexts:
       set:
         - maybe-create-query-options
         - inside-select-statement
+        - maybe-select-modifiers
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
@@ -1234,10 +1235,10 @@ contexts:
 
   drop-user:
     # <drop user statement> ::= DROP USER [ IF EXISTS ] <user name> [ , ... ]
-    # (MySQL, not ISO)
+    # (not ISO: MySQL, PostgreSQL, T-SQL, CQL)
     # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
     - match: \b(?i:user)\b
-      scope: storage.type.sql
+      scope: keyword.other.ddl.sql
       set:
         - expect-user-name
         - maybe-if-exists-clause
@@ -1991,7 +1992,7 @@ contexts:
     - include: merge-operations
     - include: values-keywords
     - include: values-row-groups
-    - include: expressions-or-column-names
+    - include: sql
 
   maybe-merge-when-matched-keyword:
     # see <merge when clause>: [ NOT ] MATCHED [ BY { SOURCE | TARGET } ]
@@ -2057,12 +2058,20 @@ contexts:
   select-statements:
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
-      push: inside-select-statement
+      push:
+        - inside-select-statement
+        - maybe-select-modifiers
 
   select-statement:
     - match: \b(?i:select)\b
       scope: keyword.other.dml.sql
-      set: inside-select-statement
+      set:
+        - inside-select-statement
+        - maybe-select-modifiers
+
+  maybe-select-modifiers:
+    # the modifiers right after SELECT (dialects prepend theirs)
+    - include: else-pop
 
   inside-select-statement:
     # <query specification> ::=
@@ -3307,7 +3316,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#call-statement
     - match: \b(?i:call)\b
       scope: keyword.other.sql
-      push: inside-call-statement
+      push:
+        - inside-call-statement
+        - maybe-call-routine-name
 
   cursor-statements:
     # <open statement> ::= OPEN <cursor name>
@@ -3391,6 +3402,15 @@ contexts:
     - meta_scope: meta.statement.call.sql
     - include: pop-before-statement-end
     - include: sql
+
+  maybe-call-routine-name:
+    # see <routine invocation>: <routine name> (MySQL also without <SQL argument list>)
+    - match: (?:({{simple_identifier}})\s*(\.)\s*)?({{simple_identifier}})
+      captures:
+        2: punctuation.accessor.dot.sql
+        3: support.function.sql
+      set: maybe-function-call-argument-list
+    - include: else-pop
 
   shutdown-meta:
     - meta_include_prototype: false
@@ -5207,15 +5227,23 @@ contexts:
       push: inside-grant-on-clause
 
   inside-grant-on-clause:
+    # (lists of objects: PostgreSQL)
     - match: \b{{grant_object_type_prefixes}}\b
       scope: keyword.other.sql
     - match: \b{{grant_object_types}}\b
       scope: keyword.other.sql
-      set: expect-other-name
+      set:
+        - maybe-other-name-sequence
+        - expect-other-name
     - match: \b(?i:table)\b
       scope: keyword.other.sql
-      set: expect-table-name
-    - include: expect-table-name
+      set:
+        - maybe-table-name-sequence
+        - expect-table-name
+    - match: (?=\S)
+      set:
+        - maybe-table-name-sequence
+        - expect-table-name
 
   inside-grant-with-clause:
     # WITH { GRANT | HIERARCHY | ADMIN } OPTION

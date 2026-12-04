@@ -1029,6 +1029,20 @@ CALL p();
 --     ^ punctuation.section.arguments.end.sql
 --      ^ punctuation.terminator.statement.sql
 
+-- CALL <schema name> . <routine name> ( <SQL argument> )
+CALL s.p(1);
+-- <- meta.statement.call.sql keyword.other.sql
+--^^^^^^^^^ meta.statement.call.sql
+--         ^ - meta.statement
+--^^ keyword.other.sql
+--   ^ - meta.column-name - support
+--    ^ punctuation.accessor.dot.sql
+--     ^ support.function.sql
+--      ^ punctuation.section.arguments.begin.sql
+--       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--        ^ punctuation.section.arguments.end.sql
+--         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CLOSE statements
 -- ----------------------------------------------------------------------------

@@ -13,7 +13,6 @@ contexts:
     - include: tsql-bulk-insert-statements
     - match: \b(?i:off)\b
       scope: keyword.other.tsql
-    - include: tsql-merge-statements
     # - match: \b(?i:set)\b
     #   scope: keyword.other.dml.tsql
     #   push: maybe-transaction-isolation-level
@@ -769,6 +768,13 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DML STATEMENTS ]##########################################################
+
+  maybe-into:
+    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
+    - meta_prepend: true
+    - include: tsql-top-clauses
+
 ###[ DML DELETE STATEMENTS ]###################################################
 
   maybe-delete-from-keyword:
@@ -783,17 +789,7 @@ contexts:
 
 ###[ DML INSERT STATEMENTS ]###################################################
 
-  insert-statement:
-    # see <insert statement>
-    - meta_prepend: true
-    - match: \b(?i:insert)\b
-      scope: keyword.other.dml.sql
-      set:
-        - inside-insert-statement
-        - expect-table-name
-        - tsql-maybe-top-into
-
-  inside-insert-clause:
+  inside-insert-statement:
     # <insert statement> ::= [ WITH <common table expression> [ , ... ] ]
     #   INSERT [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
     #   { <object> | <rowset function limited> }
@@ -802,12 +798,7 @@ contexts:
     #   | <execute statement> | <dml table source> | DEFAULT VALUES }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql
     - meta_prepend: true
-    - include: tsql-top-clauses
-
-  inside-insert-statement:
-    # see <insert statement>: INSERT ... <execute statement>
     # (the INSERT statement ends with the nested EXECUTE statement)
-    - meta_prepend: true
     - match: (?=\b(?i:exec(?:ute)?)\b)
       set:
         - tsql-insert-meta
@@ -815,62 +806,7 @@ contexts:
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
-  # T-SQL implements MERGE itself (table hints, OUTPUT clause, ...)
-  merge-statements: []
-
-  merge-statement:
-    # see <merge statement>
-    - meta_prepend: true
-    - match: \b(?i:merge)\b
-      scope: keyword.other.tsql
-      set:
-        - tsql-inside-merge-statement
-        - maybe-table-alias
-        - expect-table-name
-        - tsql-maybe-top-into
-
-  tsql-inside-merge-statement:
-    # a MERGE statement must be terminated by a semicolon
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
-    - meta_scope: meta.statement.merge.sql
-    - include: pop-before-terminator
-    - include: tsql-pop-before-go
-    # <merge when clause> ::= WHEN [ NOT ] MATCHED [ BY { TARGET | SOURCE } ]
-    #   [ AND <clause search condition> ] THEN { <merge matched> | <merge not matched> }
-    - match: \b(?i:when)\b
-      scope: keyword.control.conditional.case.sql
-      push: tsql-maybe-merge-when-matched-keyword
-    # merge actions are clauses, not statements:
-    # <merge matched> ::= UPDATE SET <set clause> | DELETE
-    # <merge not matched> ::= INSERT [ ( <column list> ) ]
-    #   { VALUES ( <values list> ) | DEFAULT VALUES }
-    - include: merge-operations
-    - include: sql
-
-  tsql-maybe-merge-when-matched-keyword:
-    - include: not-operators
-    - match: \b(?i:matched)\b
-      scope: keyword.control.conditional.case.sql
-      set: tsql-merge-condition
-    - include: else-pop
-
-  tsql-merge-condition:
-    - match: \b(?i:by)\b
-      scope: keyword.other.tsql
-      push: tsql-maybe-merge-matched-by-source-keyword
-    - match: \b(?i:then)\b
-      scope: keyword.other.tsql
-      pop: 1
-    - include: pop-before-reserved-word
-    - include: expressions-or-column-names
-
-  tsql-maybe-merge-matched-by-source-keyword:
-    - match: \b(?i:source|target)\b
-      scope: keyword.other.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-merge-statements:
+  inside-merge-statement:
     # <merge statement> ::= [ WITH <common table expression> [ , ... ] ]
     #   MERGE [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ] <target table> [ WITH ( <merge hint> ) ]
     #   [ [ AS ] <table alias> ] USING <table source> [ [ AS ] <table alias> ]
@@ -882,13 +818,8 @@ contexts:
     #   THEN <merge matched> ] [ ... ]
     #   [ <output clause> ] [ OPTION ( <query hint> [ , ... ] ) ] ;
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
-    - match: \b(?i:merge)\b
-      scope: keyword.other.tsql
-      push:
-        - tsql-inside-merge-statement
-        - maybe-table-alias
-        - expect-table-name
-        - tsql-maybe-top-into
+    - meta_prepend: true
+    - include: tsql-pop-before-go
 
 ###[ DML SET STATEMENTS ]######################################################
 
@@ -992,11 +923,6 @@ contexts:
     - match: \b(?i:percent)\b
       scope: keyword.other.dml.tsql
     - include: maybe-row-limiting-with-clause
-
-  tsql-maybe-top-into:
-    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
-    - include: tsql-top-clauses
-    - include: maybe-into
 
   tsql-maybe-update-statistics-with-clause:
     - match: \b(?i:with)\b

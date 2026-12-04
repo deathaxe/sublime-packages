@@ -14,7 +14,6 @@ contexts:
 
   statements:
     - meta_prepend: true
-    - include: pgsql-comment-statements
     # Dollar quoted function bodies are highlighted as code.
     # <dollar-quoted string constant> ::= $ [ <tag> ] $ <string content> $ [ <tag> ] $
     # <function definition tail> ::= <dollar-quoted string constant> LANGUAGE <language name>
@@ -34,42 +33,10 @@ contexts:
       escape: \$\2\$
       escape_captures:
         0: meta.block.psql punctuation.section.block.end.psql
-    # <if statement> ::= IF <boolean expression> THEN <statements>
-    #   [ ELSIF <boolean expression> THEN <statements> ... ] [ ELSE <statements> ] END IF
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
-    # (IF, ELSIF, ELSE and THEN: see control-flow-keywords)
-    # <integer for loop> ::= [ << <label> >> ] FOR <variable name> IN [ REVERSE ] <expression>
-    #   .. <expression> [ BY <expression> ] LOOP <statements> END LOOP [ <label> ]
-    # <query for loop> ::= [ << <label> >> ] FOR <target> IN <query expression>
-    #   LOOP <statements> END LOOP [ <label> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-INTEGER-FOR
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING
-    - match: \b(?i:for)\b(?!\s+{{for_non_loop_keywords}}\b)
-      scope: keyword.control.loop.psql
-      push:
-        - pgsql-inside-for-loop-clause
-        - expect-variable-name
-    # <loop statement> ::= [ << <label> >> ] LOOP <statements> END LOOP [ <label> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
-    # (LOOP and WHILE: see control-flow-keywords)
-    # TODO: prioritize variables over columns when not in a select statement etc.
 
-  pgsql-inside-for-loop-clause:
-    - match: \b(?i:in)\b
-      scope: keyword.operator.comparison.sql
-      set: pgsql-for-loop-range
-    - include: else-pop
-
-  pgsql-for-loop-range:
-    # see <integer for loop>: [ REVERSE ] <expression> .. <expression> [ BY <expression> ]
-    - match: \b(?i:reverse)\b
-      scope: storage.modifier.psql
-    - match: \b(?i:by)\b
-      scope: keyword.other.psql
-    # the query of a query FOR loop, or the loop body
-    - match: (?=\b{{for_loop_body_begin}}\b)
-      pop: 1
-    - include: expressions-or-column-names
+  dml-statements:
+    - meta_append: true
+    - include: pgsql-explain-statements
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
@@ -1118,6 +1085,19 @@ contexts:
         - maybe-type-group
         - expect-other-name
 
+###[ DML EXPLAIN STATEMENTS ]##################################################
+
+  pgsql-explain-statements:
+    # <explain statement> ::= EXPLAIN [ ( <explain option> [ , ... ] ) ] <statement>
+    #   | EXPLAIN [ ANALYZE ] [ VERBOSE ] <statement>
+    # https://www.postgresql.org/docs/current/sql-explain.html
+    - match: \b(?i:explain)\b
+      scope: keyword.other.psql
+      push:
+        - explain-meta
+        - maybe-prefixed-statement
+        - pgsql-maybe-maintenance-option-list
+
 ###[ DML INSERT STATEMENTS ]###################################################
 
   insert-statement-end:
@@ -1296,6 +1276,26 @@ contexts:
   other-statements:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
     - meta_prepend: true
+    - include: pgsql-comment-statements
+    # <if statement> ::= IF <boolean expression> THEN <statements>
+    #   [ ELSIF <boolean expression> THEN <statements> ... ] [ ELSE <statements> ] END IF
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
+    # (IF, ELSIF, ELSE and THEN: see control-flow-keywords)
+    # <integer for loop> ::= [ << <label> >> ] FOR <variable name> IN [ REVERSE ] <expression>
+    #   .. <expression> [ BY <expression> ] LOOP <statements> END LOOP [ <label> ]
+    # <query for loop> ::= [ << <label> >> ] FOR <target> IN <query expression>
+    #   LOOP <statements> END LOOP [ <label> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-INTEGER-FOR
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING
+    - match: \b(?i:for)\b(?!\s+{{for_non_loop_keywords}}\b)
+      scope: keyword.control.loop.psql
+      push:
+        - pgsql-inside-for-loop-clause
+        - expect-variable-name
+    # <loop statement> ::= [ << <label> >> ] LOOP <statements> END LOOP [ <label> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
+    # (LOOP and WHILE: see control-flow-keywords)
+    # TODO: prioritize variables over columns when not in a select statement etc.
     # see <if statement>
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
     # (END IF etc. before END)
@@ -1347,15 +1347,6 @@ contexts:
       push:
         - pgsql-do-meta
         - pgsql-maybe-dollar-quoted-body
-    # <explain statement> ::= EXPLAIN [ ( <explain option> [ , ... ] ) ] <statement>
-    #   | EXPLAIN [ ANALYZE ] [ VERBOSE ] <statement>
-    # https://www.postgresql.org/docs/current/sql-explain.html
-    - match: \b(?i:explain)\b
-      scope: keyword.other.psql
-      push:
-        - explain-meta
-        - maybe-prefixed-statement
-        - pgsql-maybe-maintenance-option-list
     # <vacuum statement> ::= VACUUM [ ( <vacuum option> [ , ... ] ) ]
     #   [ <table and columns> [ , ... ] ]
     # <analyze statement> ::= ANALYZE [ ( <analyze option> [ , ... ] ) ]
@@ -1500,6 +1491,23 @@ contexts:
       scope: keyword.other.dml.psql
     - include: pop-before-statement-end
     - include: sql
+
+  pgsql-inside-for-loop-clause:
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
+      set: pgsql-for-loop-range
+    - include: else-pop
+
+  pgsql-for-loop-range:
+    # see <integer for loop>: [ REVERSE ] <expression> .. <expression> [ BY <expression> ]
+    - match: \b(?i:reverse)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:by)\b
+      scope: keyword.other.psql
+    # the query of a query FOR loop, or the loop body
+    - match: (?=\b{{for_loop_body_begin}}\b)
+      pop: 1
+    - include: expressions-or-column-names
 
   pgsql-inside-lock-statement:
     # see <lock statement>
@@ -2010,9 +2018,6 @@ contexts:
     #   | { DATABASE | DOMAIN | FOREIGN DATA WRAPPER | FOREIGN SERVER | FUNCTION | PROCEDURE
     #   | ROUTINE | LANGUAGE | LARGE OBJECT | PARAMETER | SCHEMA | SEQUENCE | TABLESPACE | TYPE }
     #   <object name> [ , ... ]
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: pgsql-inside-grant-on-clause
     - include: from-user-names
     # CASCADE | RESTRICT (REVOKE)
     # https://www.postgresql.org/docs/current/sql-revoke.html
@@ -2020,23 +2025,12 @@ contexts:
     - match: \b{{object_privileges}}\b
       scope: constant.language.sql
 
-  inside-grant-with-option-clause:
-    # <grant with clause> ::= WITH { GRANT | ADMIN | INHERIT | SET } { OPTION | TRUE | FALSE }
-    # https://www.postgresql.org/docs/current/sql-grant.html
+  inside-grant-on-clause:
+    # see <grant object>
     - meta_prepend: true
-    - match: \b(?i:true|false)\b
-      scope: constant.language.boolean.psql
-      pop: 1
-
-  pgsql-inside-grant-on-clause:
     - match: \b(?i:all)\b
       scope: keyword.other.psql
       set: pgsql-inside-grant-on-all-clause
-    - match: \b(?i:table)\b
-      scope: keyword.other.psql
-      set:
-        - maybe-table-name-sequence
-        - expect-table-name
     - match: \b(?i:foreign)\b
       scope: keyword.other.psql
       set: pgsql-inside-grant-on-foreign-clause
@@ -2045,16 +2039,6 @@ contexts:
       set: pgsql-maybe-large-object-keyword
     - match: \b(?i:procedural)\b
       scope: keyword.other.psql
-    - match: \b{{grant_object_types_psql}}\b
-      scope: keyword.other.psql
-      set:
-        - maybe-other-name-sequence
-        - expect-other-name
-    - match: (?=[\w"])
-      set:
-        - maybe-table-name-sequence
-        - expect-table-name
-    - include: else-pop
 
   pgsql-inside-grant-on-all-clause:
     # ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES } IN SCHEMA <schema name> [ , ... ]
@@ -2092,6 +2076,14 @@ contexts:
       scope: keyword.other.psql
       pop: 1
     - include: else-pop
+
+  inside-grant-with-option-clause:
+    # <grant with clause> ::= WITH { GRANT | ADMIN | INHERIT | SET } { OPTION | TRUE | FALSE }
+    # https://www.postgresql.org/docs/current/sql-grant.html
+    - meta_prepend: true
+    - match: \b(?i:true|false)\b
+      scope: constant.language.boolean.psql
+      pop: 1
 
 ###[ TYPES ]###################################################################
 
@@ -2401,7 +2393,7 @@ variables:
     | string_to_table | jsonb?_each(?:_text)? | jsonb?_array_elements(?:_text)?
     | jsonb?_to_record(?:set)? | jsonb?_populate_record(?:set)? | jsonb?_object_keys
     | jsonb_path_query | pg_options_to_table | pg_get_keywords | pg_ls_dir )
-  grant_object_types_psql: |-
+  grant_object_types: |-
     (?xi: database | domain | function | procedure | routine | language | parameter | schema
     | sequence | tablespace | type )
   grant_object_kinds_psql: (?i:tables|sequences|functions|procedures|routines)

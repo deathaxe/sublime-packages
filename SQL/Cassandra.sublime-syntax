@@ -15,8 +15,6 @@ contexts:
   dml-statements:
     - meta_prepend: true
     - include: cql-batch-statements
-    - include: cql-delete-statements
-    - include: cql-select-statements
     - include: cql-copy-statements
 
 ###[ DDL CREATE STATEMENTS ]###################################################
@@ -364,27 +362,26 @@ contexts:
 
 ###[ DML DELETE STATEMENTS ]###################################################
 
-  cql-delete-statements:
+  inside-delete-statement:
+    - meta_prepend: true
+    - include: cql-update-parameter-clauses
+
+  maybe-delete-from-keyword:
     # <delete statement> ::= DELETE [ <simple selection> [ , <simple selection> ... ] ]
     #   FROM <table name> [ USING <update parameter> [ AND <update parameter> ... ] ]
     #   WHERE <where clause> [ IF { EXISTS | <condition> [ AND <condition> ... ] } ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#delete_statement
-    - match: \b(?i:delete)\b
-      scope: keyword.other.dml.sql
-      push:
-        - inside-delete-statement
-        - cql-delete-selection
+    - meta_prepend: true
+    # (the selection comes before the required FROM)
+    - match: (?=\b(?!(?i:from)\b)\w)
+      push: cql-delete-selection
 
   cql-delete-selection:
     # see <delete statement>: [ <simple selection> [ , <simple selection> ... ] ] FROM
-    - match: \b(?i:from)\b
-      scope: keyword.other.dml.sql
-      set: dml-delete
+    - match: (?=\b(?i:from)\b)
+      pop: 1
+    - include: pop-before-terminator
     - include: expressions-or-column-names
-
-  inside-delete-statement:
-    - meta_prepend: true
-    - include: cql-update-parameter-clauses
 
 ###[ DML INSERT STATEMENTS ]###################################################
 
@@ -408,26 +405,6 @@ contexts:
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
-  cql-select-statements:
-    # <select statement> ::= SELECT [ JSON | DISTINCT ] { <select clause> | * }
-    #   FROM <table name> [ WHERE <where clause> ] [ GROUP BY <group by clause> ]
-    #   [ ORDER BY <ordering clause> ] [ PER PARTITION LIMIT { <integer> | <bind marker> } ]
-    #   [ LIMIT { <integer> | <bind marker> } ] [ ALLOW FILTERING ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/json.html#select-json
-    - match: \b(?i:select)\b
-      scope: keyword.other.dml.sql
-      push:
-        - inside-select-statement
-        - cql-maybe-select-json-modifier
-
-  cql-maybe-select-json-modifier:
-    # see <select statement>: SELECT [ JSON | DISTINCT ]
-    - match: \b(?i:json)\b
-      scope: storage.modifier.cql
-      pop: 1
-    - include: else-pop
-
   inside-select-statement:
     - meta_prepend: true
     # see <select statement>: [ PER PARTITION LIMIT { <integer> | <bind marker> } ]
@@ -440,6 +417,18 @@ contexts:
     - match: \b(?i:allow)\b
       scope: keyword.other.dml.cql
       push: cql-maybe-allow-filtering-keyword
+
+  maybe-select-modifiers:
+    # <select statement> ::= SELECT [ JSON | DISTINCT ] { <select clause> | * }
+    #   FROM <table name> [ WHERE <where clause> ] [ GROUP BY <group by clause> ]
+    #   [ ORDER BY <ordering clause> ] [ PER PARTITION LIMIT { <integer> | <bind marker> } ]
+    #   [ LIMIT { <integer> | <bind marker> } ] [ ALLOW FILTERING ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/json.html#select-json
+    - meta_prepend: true
+    - match: \b(?i:json)\b
+      scope: storage.modifier.cql
+      pop: 1
 
 ###[ DML UPDATE STATEMENTS ]###################################################
 

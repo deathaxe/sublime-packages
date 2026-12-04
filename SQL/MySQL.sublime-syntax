@@ -8,18 +8,12 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
-  statements:
-    - meta_prepend: true
-    - include: mysql-administration-statements
-    - include: mysql-rename-statements
-    - include: mysql-replication-statements
-    - include: mysql-show-statements
-    - include: mysql-table-statements
-
   dml-statements:
     - meta_append: true
+    - include: mysql-explain-statements
     - include: mysql-load-statements
     - include: mysql-replace-statements
+    - include: mysql-table-statements
 
   maybe-prefixed-statement:
     # the explainable statements REPLACE and TABLE of <explain statement>
@@ -958,6 +952,72 @@ contexts:
     - match: \b{{delete_modifiers}}\b
       scope: storage.modifier.mysql
 
+###[ DML EXPLAIN STATEMENTS ]##################################################
+
+  mysql-explain-statements:
+    # <describe statement> ::= { EXPLAIN | DESCRIBE | DESC } <table name> [ <column name> | <wild> ]
+    # <explain statement> ::=
+    #     { EXPLAIN | DESCRIBE | DESC } [ <explain type> ] [ INTO <variable> ]
+    #     { [ <schema spec> ] <explainable statement> | FOR CONNECTION <connection id> }
+    #   | { EXPLAIN | DESCRIBE | DESC } ANALYZE [ FORMAT = { TREE | JSON } ] [ INTO <variable> ]
+    #     [ <schema spec> ] <query expression>
+    # https://dev.mysql.com/doc/refman/26.10/en/explain.html
+    - match: \b(?i:explain|describe)\b
+      scope: keyword.other.dml.sql
+      push:
+        - explain-meta
+        - mysql-explain-target
+        - mysql-maybe-explain-options
+    # DESC is also a sort order: it starts a statement only if a statement or a table name follows
+    - match: \b(?i:desc)\b{{desc_statement_lookahead}}
+      scope: keyword.other.dml.sql
+      push:
+        - explain-meta
+        - mysql-explain-target
+        - mysql-maybe-explain-options
+
+  mysql-explain-target:
+    # <explainable statement> ::= <select statement> | TABLE ... | DELETE ... | INSERT ...
+    #   | REPLACE ... | UPDATE ...
+    - match: (?=\b{{explainable_statements}}\b|\()
+      set: maybe-prefixed-statement
+    - include: pop-before-statement-end
+    - match: (?=\S)
+      set:
+        - mysql-describe-column
+        - expect-table-name
+
+  mysql-maybe-explain-options:
+    # <explain type> ::= FORMAT = <format name>
+    # <format name> ::= TRADITIONAL | JSON | TREE
+    # <schema spec> ::= FOR { SCHEMA | DATABASE } <schema name>
+    # https://dev.mysql.com/doc/refman/26.10/en/explain.html
+    - match: \b(?i:analyze)\b
+      scope: keyword.other.dml.sql
+    - match: \b(?i:format)\b
+      scope: variable.parameter.explain.sql
+    - include: mysql-assignment-operators-constants
+    - include: mysql-into-clauses
+    - match: \b(?i:for)\b
+      scope: keyword.other.dml.sql
+      push: mysql-inside-explain-for-clause
+    - include: mysql-variables
+    - include: comma-separators
+    - include: else-pop
+
+  mysql-inside-explain-for-clause:
+    - match: \b(?i:schema|database)\b
+      scope: keyword.other.dml.sql
+      set: expect-database-name
+    - match: \b(?i:connection)\b
+      scope: keyword.other.dml.sql
+      set: mysql-maybe-explain-connection-id
+    - include: else-pop
+
+  mysql-maybe-explain-connection-id:
+    - include: numbers
+    - include: else-pop
+
 ###[ DML INSERT STATEMENTS ]###################################################
 
   inside-insert-clause:
@@ -1298,6 +1358,23 @@ contexts:
   mysql-variable-scope-modifiers:
     - match: \b{{variable_scope_modifiers}}\b
       scope: storage.modifier.mysql
+
+###[ DML TABLE STATEMENTS ]####################################################
+
+  mysql-table-statements:
+    # <table statement> ::= TABLE <table name> [ ORDER BY <column name> ]
+    #   [ LIMIT <unsigned integer> [ OFFSET <unsigned integer> ] ] [ <into option> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/table.html
+    - match: \b(?i:table)\b
+      scope: keyword.context.mysql
+      push:
+        - mysql-inside-table-statement
+        - expect-table-name
+
+  mysql-inside-table-statement:
+    - meta_scope: meta.statement.table.sql
+    - include: pop-before-statement-end
+    - include: sql
 
 ###[ DML UPDATE STATEMENTS ]###################################################
 
@@ -1691,54 +1768,22 @@ contexts:
 
 ###[ SHOW STATEMENTS ]#########################################################
 
-  mysql-show-statements:
-    # <show statement> ::= SHOW <show target> [ <like or where> ]
-    # <describe statement> ::= { EXPLAIN | DESCRIBE | DESC } <table name> [ <column name> | <wild> ]
-    # <like or where> ::= LIKE <string literal> | WHERE <expression>
-    # https://dev.mysql.com/doc/refman/26.10/en/show.html
-    # https://dev.mysql.com/doc/refman/26.10/en/explain.html
-    - match: \b(?i:show)\b
-      scope: keyword.other.dml.sql
-      push:
-        - mysql-show-meta
-        - mysql-maybe-show-target
-    # <explain statement> ::=
-    #     { EXPLAIN | DESCRIBE | DESC } [ <explain type> ] [ INTO <variable> ]
-    #     { [ <schema spec> ] <explainable statement> | FOR CONNECTION <connection id> }
-    #   | { EXPLAIN | DESCRIBE | DESC } ANALYZE [ FORMAT = { TREE | JSON } ] [ INTO <variable> ]
-    #     [ <schema spec> ] <query expression>
-    # https://dev.mysql.com/doc/refman/26.10/en/explain.html
-    - match: \b(?i:explain|describe)\b
-      scope: keyword.other.dml.sql
-      push:
-        - explain-meta
-        - mysql-explain-target
-        - mysql-maybe-explain-options
-    # DESC is also a sort order: it starts a statement only if a statement or a table name follows
-    - match: \b(?i:desc)\b{{desc_statement_lookahead}}
-      scope: keyword.other.dml.sql
-      push:
-        - explain-meta
-        - mysql-explain-target
-        - mysql-maybe-explain-options
-
-  mysql-explain-target:
-    # <explainable statement> ::= <select statement> | TABLE ... | DELETE ... | INSERT ...
-    #   | REPLACE ... | UPDATE ...
-    - match: (?=\b{{explainable_statements}}\b|\()
-      set: maybe-prefixed-statement
-    - include: pop-before-statement-end
-    - match: (?=\S)
-      set:
-        - mysql-describe-column
-        - expect-table-name
-
   mysql-describe-column:
     # see <describe statement>
     - match: (?=')
       set: maybe-single-string
     - include: pop-before-statement-end
     - include: expect-column-name
+
+  mysql-show-statements:
+    # <show statement> ::= SHOW <show target> [ <like or where> ]
+    # <like or where> ::= LIKE <string literal> | WHERE <expression>
+    # https://dev.mysql.com/doc/refman/26.10/en/show.html
+    - match: \b(?i:show)\b
+      scope: keyword.other.dml.sql
+      push:
+        - mysql-show-meta
+        - mysql-maybe-show-target
 
   mysql-maybe-show-target:
     # <show target> ::= [ FULL ] PROCESSLIST | ENGINE <engine name> { STATUS | MUTEX }
@@ -2115,37 +2160,6 @@ contexts:
       set: expect-other-name
     - include: else-pop
 
-  mysql-maybe-explain-options:
-    # <explain type> ::= FORMAT = <format name>
-    # <format name> ::= TRADITIONAL | JSON | TREE
-    # <schema spec> ::= FOR { SCHEMA | DATABASE } <schema name>
-    # https://dev.mysql.com/doc/refman/26.10/en/explain.html
-    - match: \b(?i:analyze)\b
-      scope: keyword.other.dml.sql
-    - match: \b(?i:format)\b
-      scope: variable.parameter.explain.sql
-    - include: mysql-assignment-operators-constants
-    - include: mysql-into-clauses
-    - match: \b(?i:for)\b
-      scope: keyword.other.dml.sql
-      push: mysql-inside-explain-for-clause
-    - include: mysql-variables
-    - include: comma-separators
-    - include: else-pop
-
-  mysql-inside-explain-for-clause:
-    - match: \b(?i:schema|database)\b
-      scope: keyword.other.dml.sql
-      set: expect-database-name
-    - match: \b(?i:connection)\b
-      scope: keyword.other.dml.sql
-      set: mysql-maybe-explain-connection-id
-    - include: else-pop
-
-  mysql-maybe-explain-connection-id:
-    - include: numbers
-    - include: else-pop
-
   mysql-into-clauses:
     # <into option> ::=
     #     INTO OUTFILE <file name> [ CHARACTER SET <character set name> ] <export options>
@@ -2181,32 +2195,14 @@ contexts:
 
 ###[ OTHER STATEMENTS ]########################################################
 
-  mysql-table-statements:
-    # <table statement> ::= TABLE <table name> [ ORDER BY <column name> ]
-    #   [ LIMIT <unsigned integer> [ OFFSET <unsigned integer> ] ] [ <into option> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/table.html
-    - match: \b(?i:table)\b
-      scope: keyword.context.mysql
-      push:
-        - mysql-inside-table-statement
-        - expect-table-name
-
-  mysql-inside-table-statement:
-    - meta_scope: meta.statement.table.sql
-    - include: pop-before-statement-end
-    - include: sql
-
   other-statements:
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-statements.html
     # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
     - meta_prepend: true
-    # <call statement> ::= CALL <procedure name> [ ( [ <parameter> [ , ... ] ] ) ]
-    # https://dev.mysql.com/doc/refman/26.10/en/call.html
-    - match: \b(?i:call)\b
-      scope: keyword.other.sql
-      push:
-        - inside-call-statement
-        - mysql-maybe-call-procedure-name
+    - include: mysql-administration-statements
+    - include: mysql-rename-statements
+    - include: mysql-replication-statements
+    - include: mysql-show-statements
     # <if function> ::= IF ( <expression> , <expression> , <expression> )
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_if
     - match: \b(?i:if)\b(?=\s*\((?![^;]*\b(?i:then)\b))
@@ -2329,14 +2325,6 @@ contexts:
   mysql-inside-lock-statement:
     - meta_scope: meta.statement.lock.sql
     - include: pop-before-statement-end
-
-  mysql-maybe-call-procedure-name:
-    - match: (?:({{simple_identifier}})\s*(\.)\s*)?({{simple_identifier}})
-      captures:
-        2: punctuation.accessor.dot.sql
-        3: support.function.sql
-      set: maybe-function-call-argument-list
-    - include: else-pop
 
   mysql-maybe-delimiter-value:
     - match: \S+
@@ -3924,7 +3912,6 @@ variables:
 
   conditional_keywords: |-
     (?xi: if | else(?:if)? | then )
-
 
   loop_keywords: |-
     (?xi: loop | repeat | while | do )
