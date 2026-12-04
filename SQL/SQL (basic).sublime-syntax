@@ -21,9 +21,7 @@ contexts:
   statements:
     - include: with-clauses
     - include: declare-statements
-    - include: create-statements
-    - include: drop-statements
-    - include: alter-statements
+    - include: ddl-statements
     - include: values-statements
     - include: dml-statements
     # (DML clauses before other statements: FETCH FIRST vs FETCH, T-SQL FOR XML vs FOR)
@@ -31,6 +29,11 @@ contexts:
     - include: grant-statements
     - include: revoke-statements
     - include: other-statements
+
+  ddl-statements:
+    - include: create-statements
+    - include: drop-statements
+    - include: alter-statements
 
   dml-statements:
     # see <query specification>
