@@ -280,6 +280,32 @@ contexts:
 
 ###[ DML STATEMENTS ]##########################################################
 
+  cql-maybe-allow-filtering-keyword:
+    - match: \b(?i:filtering)\b
+      scope: keyword.other.dml.cql
+      pop: 1
+    - include: else-pop
+
+  cql-maybe-insert-json-default:
+    # see <json clause>: [ DEFAULT { NULL | UNSET } ]
+    - match: \b(?i:default)\b
+      scope: keyword.other.dml.cql
+      set: cql-maybe-insert-json-default-value
+    - include: else-pop
+
+  cql-maybe-insert-json-default-value:
+    - match: \b(?i:unset)\b
+      scope: constant.language.unset.cql
+      pop: 1
+    - include: null-value
+    - include: else-pop
+
+  cql-maybe-per-partition-keyword:
+    - match: \b(?i:partition)\b
+      scope: keyword.other.dml.cql
+      pop: 1
+    - include: else-pop
+
   dml-statements:
     # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
     #   [ USING <update parameter> [ AND <update parameter> ... ] ]
@@ -390,9 +416,22 @@ contexts:
       pop: 1
     - include: else-pop
 
+  join-clauses: []
+
+  maybe-set-clause-operator:
+    # <assignment> ::= <simple selection> = <term> | ...
+    # <simple selection> ::= <column name> | <column name> [ <term> ] | <column name> . <field name>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
+    - meta_prepend: true
+    - include: cql-arrays
+
+###[ DML DELETE STATEMENTS ]###################################################
+
   inside-delete-statement:
     - meta_prepend: true
     - include: cql-update-parameter-clauses
+
+###[ DML INSERT STATEMENTS ]###################################################
 
   inside-insert-statement:
     # <insert statement> ::= INSERT INTO <table name> { <names values> | <json clause> }
@@ -408,30 +447,11 @@ contexts:
         - maybe-single-string
     - include: cql-update-parameter-clauses
 
-  cql-maybe-insert-json-default:
-    # see <json clause>: [ DEFAULT { NULL | UNSET } ]
-    - match: \b(?i:default)\b
-      scope: keyword.other.dml.cql
-      set: cql-maybe-insert-json-default-value
-    - include: else-pop
-
-  cql-maybe-insert-json-default-value:
-    - match: \b(?i:unset)\b
-      scope: constant.language.unset.cql
-      pop: 1
-    - include: null-value
-    - include: else-pop
-
   inside-insert-columns-and-source:
     - meta_prepend: true
     - include: cql-update-parameter-clauses
 
-  maybe-set-clause-operator:
-    # <assignment> ::= <simple selection> = <term> | ...
-    # <simple selection> ::= <column name> | <column name> [ <term> ] | <column name> . <field name>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
-    - meta_prepend: true
-    - include: cql-arrays
+###[ DML SELECT STATEMENTS ]###################################################
 
   inside-select-statement:
     - meta_prepend: true
@@ -446,17 +466,7 @@ contexts:
       scope: keyword.other.dml.cql
       push: cql-maybe-allow-filtering-keyword
 
-  cql-maybe-allow-filtering-keyword:
-    - match: \b(?i:filtering)\b
-      scope: keyword.other.dml.cql
-      pop: 1
-    - include: else-pop
-
-  cql-maybe-per-partition-keyword:
-    - match: \b(?i:partition)\b
-      scope: keyword.other.dml.cql
-      pop: 1
-    - include: else-pop
+###[ DML UPDATE STATEMENTS ]###################################################
 
   inside-update-statement:
     # <update statement> ::= UPDATE <table name>
@@ -466,8 +476,6 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
     - meta_prepend: true
     - include: cql-update-parameter-clauses
-
-  join-clauses: []
 
 ###[ DML WITH CLAUSES ]########################################################
 

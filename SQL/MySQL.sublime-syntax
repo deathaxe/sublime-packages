@@ -954,29 +954,6 @@ contexts:
         - mysql-inside-load-statement
         - mysql-maybe-load-target
 
-  dml-update:
-    # <update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table reference>
-    #   SET <assignment list> [ WHERE <expression> ] [ ORDER BY ... ] [ LIMIT <row count> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/update.html
-    - meta_prepend: true
-    - match: \b{{update_modifiers}}\b
-      scope: storage.modifier.mysql
-
-  inside-delete-statement:
-    # <multiple table delete statement> ::=
-    #     DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] <table name> [ .* ] [ , ... ]
-    #     FROM <table references> [ WHERE <expression> ]
-    #   | DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name> [ .* ] [ , ... ]
-    #     USING <table references> [ WHERE <expression> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/delete.html
-    - meta_prepend: true
-    - include: mysql-multiple-table-targets
-    - match: \b(?i:from|using)\b
-      scope: keyword.other.dml.sql
-      push:
-        - maybe-table-reference-list
-        - table-name-or-subquery
-
   join-clauses:
     # <joined table> ::=
     #     <table reference> { [ INNER | CROSS ] JOIN | STRAIGHT_JOIN } <table factor>
@@ -1000,45 +977,11 @@ contexts:
       scope: keyword.other.dml.sql
       set: maybe-column-name-list
 
-  mysql-multiple-table-targets:
-    # <table name> [ , <table name> ] ... of multiple table DELETE and UPDATE statements
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - maybe-table-alias
-        - target-table
-
-  inside-insert-clause:
-    # see <insert statement>, <replace statement>
-    - meta_prepend: true
-    - match: \b{{insert_modifiers}}\b
-      scope: storage.modifier.mysql
-
-  inside-insert-statement:
-    # see <insert statement>
-    - meta_prepend: true
-    - include: mysql-insert-partition-clauses
-    - include: mysql-insert-set-clauses
-    # see <on duplicate key update clause>
-    - match: \b(?i:on)\b
+  mysql-inside-dml-with-clause:
+    - match: \b(?i:rollup)\b
       scope: keyword.other.dml.sql
-      push: mysql-inside-on-duplicate-key-clause
-
-  mysql-insert-partition-clauses:
-    # [ PARTITION ( <partition name> [ , ... ] ) ] of <insert statement>, <replace statement>
-    # and <table factor>
-    - match: \b(?i:partition)\b
-      scope: keyword.other.dml.sql
-      push: mysql-maybe-partition-name-list
-
-  mysql-insert-set-clauses:
-    # SET <assignment list> of <insert statement> and <replace statement>
-    - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
-      push: mysql-insert-set-clause-list
-
-  mysql-insert-set-clause-list:
-    - include: set-clause-list
+      pop: 1
+    - include: else-pop
 
   mysql-inside-on-duplicate-key-clause:
     - match: \b(?i:duplicate|key)\b
@@ -1048,27 +991,8 @@ contexts:
       set: mysql-insert-set-clause-list
     - include: else-pop
 
-  inside-update-statement:
-    # <multiple table update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table references>
-    #   SET <assignment list> [ WHERE <expression> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/update.html
-    - meta_prepend: true
-    - include: mysql-multiple-table-targets
-
-  maybe-delete-from-keyword:
-    # <delete statement> ::= DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name>
-    #   [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <alias> ] [ WHERE <expression> ]
-    #   [ ORDER BY ... ] [ LIMIT <row count> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/delete.html
-    - meta_prepend: true
-    - match: \b{{delete_modifiers}}\b
-      scope: storage.modifier.mysql
-
-  mysql-inside-dml-with-clause:
-    - match: \b(?i:rollup)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
+  mysql-insert-set-clause-list:
+    - include: set-clause-list
 
   mysql-replace-statements:
     # see <replace statement>; not the REPLACE() function
@@ -1099,9 +1023,30 @@ contexts:
       set: mysql-replace-columns-and-source
     - include: sql
 
+  mysql-insert-partition-clauses:
+    # [ PARTITION ( <partition name> [ , ... ] ) ] of <insert statement>, <replace statement>
+    # and <table factor>
+    - match: \b(?i:partition)\b
+      scope: keyword.other.dml.sql
+      push: mysql-maybe-partition-name-list
+
+  mysql-insert-set-clauses:
+    # SET <assignment list> of <insert statement> and <replace statement>
+    - match: \b(?i:set)\b
+      scope: keyword.other.dml.sql
+      push: mysql-insert-set-clause-list
+
   mysql-replace-columns-and-source:
     - meta_content_scope: meta.statement.replace.sql
     - include: inside-insert-columns-and-source
+
+  mysql-multiple-table-targets:
+    # <table name> [ , <table name> ] ... of multiple table DELETE and UPDATE statements
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - maybe-table-alias
+        - target-table
 
 ###[ DML LOAD STATEMENTS ]#####################################################
 
@@ -1188,6 +1133,67 @@ contexts:
   mysql-meta-filepath:
     - meta_content_scope: meta.filepath.mysql
     - include: immediately-pop
+
+###[ DML DELETE STATEMENTS ]###################################################
+
+  inside-delete-statement:
+    # <multiple table delete statement> ::=
+    #     DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] <table name> [ .* ] [ , ... ]
+    #     FROM <table references> [ WHERE <expression> ]
+    #   | DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name> [ .* ] [ , ... ]
+    #     USING <table references> [ WHERE <expression> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/delete.html
+    - meta_prepend: true
+    - include: mysql-multiple-table-targets
+    - match: \b(?i:from|using)\b
+      scope: keyword.other.dml.sql
+      push:
+        - maybe-table-reference-list
+        - table-name-or-subquery
+
+  maybe-delete-from-keyword:
+    # <delete statement> ::= DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name>
+    #   [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <alias> ] [ WHERE <expression> ]
+    #   [ ORDER BY ... ] [ LIMIT <row count> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/delete.html
+    - meta_prepend: true
+    - match: \b{{delete_modifiers}}\b
+      scope: storage.modifier.mysql
+
+###[ DML INSERT STATEMENTS ]###################################################
+
+  inside-insert-clause:
+    # see <insert statement>, <replace statement>
+    - meta_prepend: true
+    - match: \b{{insert_modifiers}}\b
+      scope: storage.modifier.mysql
+
+  inside-insert-statement:
+    # see <insert statement>
+    - meta_prepend: true
+    - include: mysql-insert-partition-clauses
+    - include: mysql-insert-set-clauses
+    # see <on duplicate key update clause>
+    - match: \b(?i:on)\b
+      scope: keyword.other.dml.sql
+      push: mysql-inside-on-duplicate-key-clause
+
+###[ DML UPDATE STATEMENTS ]###################################################
+
+  dml-update:
+    # <update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table reference>
+    #   SET <assignment list> [ WHERE <expression> ] [ ORDER BY ... ] [ LIMIT <row count> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/update.html
+    - meta_prepend: true
+    - match: \b{{update_modifiers}}\b
+      scope: storage.modifier.mysql
+
+  inside-update-statement:
+    # <multiple table update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table references>
+    #   SET <assignment list> [ WHERE <expression> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/update.html
+    - meta_prepend: true
+    - include: mysql-multiple-table-targets
 
 ###[ PREFIXED DML STATEMENTS ]#################################################
 

@@ -1057,14 +1057,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  insert-statement-end:
-    # <on conflict clause> ::= ON CONFLICT [ <conflict target> ] <conflict action>
-    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
-    - meta_prepend: true
-    - match: \b(?i:on)\b
-      scope: keyword.other.dml.psql
-      push: pgsql-inside-on-conflict-clause
-
   pgsql-inside-on-conflict-clause:
     - match: \b(?i:conflict)\b
       scope: keyword.other.dml.psql
@@ -1111,6 +1103,18 @@ contexts:
     # DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] (see <conflict action>)
     - include: locking-clauses
     - include: else-pop
+
+###[ DML INSERT STATEMENTS ]###################################################
+
+  insert-statement-end:
+    # <on conflict clause> ::= ON CONFLICT [ <conflict target> ] <conflict action>
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
+    - meta_prepend: true
+    - match: \b(?i:on)\b
+      scope: keyword.other.dml.psql
+      push: pgsql-inside-on-conflict-clause
+
+###[ DML TRUNCATE STATEMENTS ]#################################################
 
   inside-truncate-statement:
     # <truncate statement> ::= TRUNCATE [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]

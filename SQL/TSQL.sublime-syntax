@@ -843,24 +843,59 @@ contexts:
     #   push: maybe-transaction-isolation-level
     - include: tsql-top-clauses
 
-  dml-update:
-    # <update statement> ::= [ WITH <common table expression> [ , ... ] ]
-    #   UPDATE [ TOP ( <expression> ) [ PERCENT ] ] <table or view name> SET <set clause> [ , ... ]
-    #   [ <output clause> ] [ FROM <table source> [ , ... ] ]
-    #   [ WHERE { <search condition> | CURRENT OF <cursor name> } ]
-    #   [ OPTION ( <query hint> [ , ... ] ) ]
+  join-clauses:
+    # <joined table> ::= ... | <left table source> { CROSS | OUTER } APPLY <right table source>
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
+    - meta_append: true
+    # (CROSS and OUTER are matched by the base rules)
+    - match: \b(?i:apply)\b
+      scope: keyword.other.dml.sql
+      push: table-name-or-subquery
+
+  tsql-maybe-top-into:
+    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
+    - include: tsql-top-clauses
+    - include: maybe-into
+
+  tsql-top-clauses:
+    # <top clause> ::= TOP ( <expression> ) [ PERCENT ] [ WITH TIES ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql
+    - match: \b(?i:top)\b
+      scope: keyword.other.dml.tsql
+      push: tsql-maybe-top-value
+
+  tsql-maybe-top-value:
+    - include: groups
+    - include: numbers
+    - include: tsql-variables
+    - match: \b(?i:percent)\b
+      scope: keyword.other.dml.tsql
+    - include: maybe-row-limiting-with-clause
+
+  set-clause-target-variable:
+    # <set clause> ::= ... | <local variable> = <expression>
+    #   | <local variable> = <column name> = <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
     - meta_prepend: true
-    - include: tsql-top-clauses
-    # <update statistics statement> ::= UPDATE STATISTICS <table or indexed view name>
-    #   [ <index or statistics name> ] [ WITH <update statistics option> [ , ... ] ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
-    - match: \b(?i:statistics)\b
-      scope: keyword.other.tsql
+    - match: (?=@)
       set:
-        - tsql-maybe-update-statistics-with-clause
-        - tsql-maybe-statistics-name
-        - expect-table-name
+        - tsql-maybe-set-clause-variable-column-target
+        - single-identifier
+
+  tsql-maybe-set-clause-variable-column-target:
+    # see <set clause>: <local variable> = <column name> = <expression>
+    # (the lookahead tells the column name from the start of the expression)
+    - match: =(?=\s*{{identifier_for_lookahead}}\s*=(?!=))
+      scope: keyword.operator.assignment.sql
+      set: expect-column-name
+    - include: else-pop
+
+  tsql-inside-for-xml-json-clause:
+    - match: \b{{for_xml_json_directives}}\b
+      scope: storage.modifier.tsql
+    - include: groups
+    - include: comma-separators
+    - include: else-pop
 
   tsql-maybe-statistics-name:
     - include: pop-before-statement-end
@@ -878,20 +913,29 @@ contexts:
     - include: pop-before-statement-end
     - include: tsql-with-simple-option-list
 
-  tsql-top-clauses:
-    # <top clause> ::= TOP ( <expression> ) [ PERCENT ] [ WITH TIES ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql
-    - match: \b(?i:top)\b
-      scope: keyword.other.dml.tsql
-      push: tsql-maybe-top-value
+###[ DML DELETE STATEMENTS ]###################################################
 
-  tsql-maybe-top-value:
-    - include: groups
-    - include: numbers
-    - include: tsql-variables
-    - match: \b(?i:percent)\b
-      scope: keyword.other.dml.tsql
-    - include: maybe-row-limiting-with-clause
+  maybe-delete-from-keyword:
+    # <delete statement> ::= [ WITH <common table expression> [ , ... ] ]
+    #   DELETE [ TOP ( <expression> ) [ PERCENT ] ] [ FROM ] <table or view name>
+    #   [ <output clause> ] [ FROM <table source> [ , ... ] ]
+    #   [ WHERE { <search condition> | CURRENT OF <cursor name> } ]
+    #   [ OPTION ( <query hint> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/delete-transact-sql
+    - meta_prepend: true
+    - include: tsql-top-clauses
+
+###[ DML INSERT STATEMENTS ]###################################################
+
+  insert-statement:
+    # see <insert statement>
+    - meta_prepend: true
+    - match: \b(?i:insert)\b
+      scope: keyword.other.dml.sql
+      set:
+        - inside-insert-statement
+        - expect-table-name
+        - tsql-maybe-top-into
 
   inside-insert-clause:
     # <insert statement> ::= [ WITH <common table expression> [ , ... ] ]
@@ -913,42 +957,7 @@ contexts:
         - tsql-insert-meta
         - tsql-inside-insert-execute-statement
 
-  set-clause-target-variable:
-    # <set clause> ::= ... | <local variable> = <expression>
-    #   | <local variable> = <column name> = <expression>
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
-    - meta_prepend: true
-    - match: (?=@)
-      set:
-        - tsql-maybe-set-clause-variable-column-target
-        - single-identifier
-
-  tsql-maybe-set-clause-variable-column-target:
-    # see <set clause>: <local variable> = <column name> = <expression>
-    # (the lookahead tells the column name from the start of the expression)
-    - match: =(?=\s*{{identifier_for_lookahead}}\s*=(?!=))
-      scope: keyword.operator.assignment.sql
-      set: expect-column-name
-    - include: else-pop
-
-  join-clauses:
-    # <joined table> ::= ... | <left table source> { CROSS | OUTER } APPLY <right table source>
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
-    - meta_append: true
-    # (CROSS and OUTER are matched by the base rules)
-    - match: \b(?i:apply)\b
-      scope: keyword.other.dml.sql
-      push: table-name-or-subquery
-
-  maybe-delete-from-keyword:
-    # <delete statement> ::= [ WITH <common table expression> [ , ... ] ]
-    #   DELETE [ TOP ( <expression> ) [ PERCENT ] ] [ FROM ] <table or view name>
-    #   [ <output clause> ] [ FROM <table source> [ , ... ] ]
-    #   [ WHERE { <search condition> | CURRENT OF <cursor name> } ]
-    #   [ OPTION ( <query hint> [ , ... ] ) ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/delete-transact-sql
-    - meta_prepend: true
-    - include: tsql-top-clauses
+###[ DML MERGE STATEMENTS ]####################################################
 
   # T-SQL implements MERGE itself (table hints, OUTPUT clause, ...)
   merge-statements: []
@@ -964,29 +973,26 @@ contexts:
         - expect-table-name
         - tsql-maybe-top-into
 
-  tsql-maybe-top-into:
-    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
-    - include: tsql-top-clauses
-    - include: maybe-into
+###[ DML UPDATE STATEMENTS ]###################################################
 
-  tsql-inside-for-xml-json-clause:
-    - match: \b{{for_xml_json_directives}}\b
-      scope: storage.modifier.tsql
-    - include: groups
-    - include: comma-separators
-    - include: else-pop
-
-###[ PREFIXED DML STATEMENTS ]#################################################
-
-  insert-statement:
-    # see <insert statement>
+  dml-update:
+    # <update statement> ::= [ WITH <common table expression> [ , ... ] ]
+    #   UPDATE [ TOP ( <expression> ) [ PERCENT ] ] <table or view name> SET <set clause> [ , ... ]
+    #   [ <output clause> ] [ FROM <table source> [ , ... ] ]
+    #   [ WHERE { <search condition> | CURRENT OF <cursor name> } ]
+    #   [ OPTION ( <query hint> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
     - meta_prepend: true
-    - match: \b(?i:insert)\b
-      scope: keyword.other.dml.sql
+    - include: tsql-top-clauses
+    # <update statistics statement> ::= UPDATE STATISTICS <table or indexed view name>
+    #   [ <index or statistics name> ] [ WITH <update statistics option> [ , ... ] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.tsql
       set:
-        - inside-insert-statement
+        - tsql-maybe-update-statistics-with-clause
+        - tsql-maybe-statistics-name
         - expect-table-name
-        - tsql-maybe-top-into
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
