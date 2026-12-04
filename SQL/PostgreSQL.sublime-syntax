@@ -1022,179 +1022,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ DML STATEMENTS ]##########################################################
-
-  dml-statements:
-    - meta_prepend: true
-    # <delete using clause> ::= USING <from item> [ , ... ]
-    # https://www.postgresql.org/docs/current/sql-delete.html
-    - match: \b(?i:using)\b(?!\s*\()
-      scope: keyword.other.dml.psql
-      push:
-        - maybe-table-reference-list
-        - table-name-or-subquery
-    # <tablesample clause> ::= TABLESAMPLE <sampling method> ( <argument> [ , ... ] )
-    #   [ REPEATABLE ( <seed> ) ]
-    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
-    - match: \b(?i:tablesample)\b
-      scope: keyword.other.dml.psql
-    # <function from item> ::= [ LATERAL ] <function name> ( [ <argument> [ , ... ] ] )
-    #   [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
-    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
-    - include: with-ordinality-clauses
-
-  distinct-quantifiers:
-    # <distinct clause> ::= DISTINCT [ ON ( <expression> [ , ... ] ) ]
-    # https://www.postgresql.org/docs/current/sql-select.html#SQL-DISTINCT
-    - meta_prepend: true
-    - match: \b(?i:distinct)\b
-      scope: keyword.other.dml.sql
-      push: pgsql-maybe-distinct-on-keyword
-
-  pgsql-maybe-distinct-on-keyword:
-    - match: \b(?i:on)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
-
-  pgsql-inside-on-conflict-clause:
-    - match: \b(?i:conflict)\b
-      scope: keyword.other.dml.psql
-      set: pgsql-conflict-target
-    - include: else-pop
-
-  pgsql-conflict-target:
-    # <conflict target> ::= ( { <index column name> | ( <index expression> ) }
-    #   [ COLLATE <collation> ] [ <opclass> ] [ , ... ] ) [ WHERE <index predicate> ]
-    #   | ON CONSTRAINT <constraint name>
-    - match: \b(?i:do)\b
-      scope: keyword.other.dml.psql
-      set: pgsql-maybe-conflict-action
-    - match: \b(?i:on)\b
-      scope: keyword.other.dml.psql
-      push: pgsql-inside-conflict-on-clause
-    - match: \b(?i:where)\b
-      scope: keyword.other.dml.sql
-    - include: groups
-    - include: expressions-or-column-names
-
-  pgsql-inside-conflict-on-clause:
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.dml.psql
-      set: expect-constraint-name
-    - include: else-pop
-
-  pgsql-maybe-conflict-action:
-    # <conflict action> ::= DO NOTHING
-    #   | DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE <condition> ]
-    #   | DO UPDATE SET <set clause list> [ WHERE <condition> ]
-    - match: \b(?i:nothing)\b
-      scope: keyword.other.dml.psql
-      pop: 1
-    - match: \b(?i:select)\b
-      scope: keyword.other.dml.psql
-      set: pgsql-inside-on-conflict-select-clause
-    - match: \b(?i:update)\b
-      scope: keyword.other.dml.psql
-      set: maybe-set-clause-list
-    - include: else-pop
-
-  pgsql-inside-on-conflict-select-clause:
-    # DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] (see <conflict action>)
-    - include: locking-clauses
-    - include: else-pop
-
-###[ DML INSERT STATEMENTS ]###################################################
-
-  insert-statement-end:
-    # <on conflict clause> ::= ON CONFLICT [ <conflict target> ] <conflict action>
-    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
-    - meta_prepend: true
-    - match: \b(?i:on)\b
-      scope: keyword.other.dml.psql
-      push: pgsql-inside-on-conflict-clause
-
-###[ DML TRUNCATE STATEMENTS ]#################################################
-
-  inside-truncate-statement:
-    # <truncate statement> ::= TRUNCATE [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
-    #   [ RESTART IDENTITY | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
-    # https://www.postgresql.org/docs/current/sql-truncate.html
-    - meta_prepend: true
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: target-table
-    - include: wildcard-identifiers
-    - include: drop-behaviors
-
-###[ DML SET STATEMENTS ]######################################################
-
-  maybe-set-target:
-    # <set statement> ::= SET [ SESSION | LOCAL ] <configuration parameter> { TO | = }
-    #   { <value> [ , ... ] | DEFAULT }
-    #   | SET [ SESSION | LOCAL ] TIME ZONE { <value> | LOCAL | DEFAULT }
-    # https://www.postgresql.org/docs/current/sql-set.html
-    # <set role statement> ::= SET [ SESSION | LOCAL ] ROLE { <role name> | NONE }
-    # <set transaction statement> ::= SET TRANSACTION <transaction mode> [ , ... ]
-    #   | SET SESSION CHARACTERISTICS AS TRANSACTION <transaction mode> [ , ... ]
-    # https://www.postgresql.org/docs/current/sql-set-role.html
-    # https://www.postgresql.org/docs/current/sql-set-transaction.html
-    - meta_prepend: true
-    - match: \b(?i:local)\b
-      scope: storage.modifier.psql
-    - match: \b(?i:session)\b
-      scope: storage.modifier.psql
-      push: inside-set-session-clause
-    - match: (?={{simple_identifier}}(?:\.{{simple_identifier}})?\s+(?i:to)\b)
-      set: [pgsql-set-value, variable-name, single-identifier]
-
-  inside-set-session-clause:
-    # <set session authorization statement> ::= SET [ SESSION | LOCAL ]
-    #   SESSION AUTHORIZATION { <user name> | DEFAULT }
-    # https://www.postgresql.org/docs/current/sql-set-session-authorization.html
-    - meta_prepend: true
-    - match: \b(?i:authorization)\b
-      scope: keyword.other.psql
-      set: pgsql-expect-session-authorization-value
-
-  pgsql-expect-session-authorization-value:
-    - include: pgsql-default-value-lookahead
-    - include: expect-user-name
-
-  pgsql-set-value:
-    # see <set statement>: { TO | = } { <value> [ , ... ] | DEFAULT }
-    - match: \b(?i:to)\b
-      scope: keyword.operator.assignment.sql
-    - include: default-constants
-    - include: pop-before-reserved-word
-    - include: comma-separators
-    - include: literals-and-variables
-    - match: (?=\S)
-      push: [column-name, single-identifier]
-
-###[ DECLARE STATEMENTS ]######################################################
-
-  inside-declaration:
-    # <variable declaration> ::= <variable name> [ CONSTANT ] <data type>
-    #   [ COLLATE <collation name> ] [ NOT NULL ] [ { DEFAULT | := | = } <expression> ] ;
-    # https://www.postgresql.org/docs/current/plpgsql-declarations.html
-    # PL/pgSQL declaration sections contain several statements
-    # and are terminated by BEGIN.
-    - meta_prepend: true
-    - include: statement-terminators
-
-  variable-declaration-type:
-    # <declare cursor statement> ::= DECLARE <cursor name> [ BINARY ]
-    #   [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
-    #   CURSOR [ { WITH | WITHOUT } HOLD ] FOR <query expression>
-    # https://www.postgresql.org/docs/current/sql-declare.html
-    - meta_prepend: true
-    - match: (?i:binary)\b
-      scope: storage.modifier.sql
-    # see <variable declaration>: [ CONSTANT ]
-    - match: (?i:constant)\b
-      scope: storage.modifier.psql
-
 ###[ DDL COMMENT STATEMENTS ]##################################################
 
   pgsql-comment-statements:
@@ -1290,6 +1117,179 @@ contexts:
       set:
         - maybe-type-group
         - expect-other-name
+
+###[ DML INSERT STATEMENTS ]###################################################
+
+  insert-statement-end:
+    # <on conflict clause> ::= ON CONFLICT [ <conflict target> ] <conflict action>
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
+    - meta_prepend: true
+    - match: \b(?i:on)\b
+      scope: keyword.other.dml.psql
+      push: pgsql-inside-on-conflict-clause
+
+###[ DML TRUNCATE STATEMENTS ]#################################################
+
+  inside-truncate-statement:
+    # <truncate statement> ::= TRUNCATE [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
+    #   [ RESTART IDENTITY | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-truncate.html
+    - meta_prepend: true
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: target-table
+    - include: wildcard-identifiers
+    - include: drop-behaviors
+
+###[ DML SET STATEMENTS ]######################################################
+
+  maybe-set-target:
+    # <set statement> ::= SET [ SESSION | LOCAL ] <configuration parameter> { TO | = }
+    #   { <value> [ , ... ] | DEFAULT }
+    #   | SET [ SESSION | LOCAL ] TIME ZONE { <value> | LOCAL | DEFAULT }
+    # https://www.postgresql.org/docs/current/sql-set.html
+    # <set role statement> ::= SET [ SESSION | LOCAL ] ROLE { <role name> | NONE }
+    # <set transaction statement> ::= SET TRANSACTION <transaction mode> [ , ... ]
+    #   | SET SESSION CHARACTERISTICS AS TRANSACTION <transaction mode> [ , ... ]
+    # https://www.postgresql.org/docs/current/sql-set-role.html
+    # https://www.postgresql.org/docs/current/sql-set-transaction.html
+    - meta_prepend: true
+    - match: \b(?i:local)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:session)\b
+      scope: storage.modifier.psql
+      push: inside-set-session-clause
+    - match: (?={{simple_identifier}}(?:\.{{simple_identifier}})?\s+(?i:to)\b)
+      set: [pgsql-set-value, variable-name, single-identifier]
+
+  inside-set-session-clause:
+    # <set session authorization statement> ::= SET [ SESSION | LOCAL ]
+    #   SESSION AUTHORIZATION { <user name> | DEFAULT }
+    # https://www.postgresql.org/docs/current/sql-set-session-authorization.html
+    - meta_prepend: true
+    - match: \b(?i:authorization)\b
+      scope: keyword.other.psql
+      set: pgsql-expect-session-authorization-value
+
+  pgsql-expect-session-authorization-value:
+    - include: pgsql-default-value-lookahead
+    - include: expect-user-name
+
+  pgsql-set-value:
+    # see <set statement>: { TO | = } { <value> [ , ... ] | DEFAULT }
+    - match: \b(?i:to)\b
+      scope: keyword.operator.assignment.sql
+    - include: default-constants
+    - include: pop-before-reserved-word
+    - include: comma-separators
+    - include: literals-and-variables
+    - match: (?=\S)
+      push: [column-name, single-identifier]
+
+###[ DML CLAUSES ]#############################################################
+
+  dml-clauses:
+    - meta_prepend: true
+    # <delete using clause> ::= USING <from item> [ , ... ]
+    # https://www.postgresql.org/docs/current/sql-delete.html
+    - match: \b(?i:using)\b(?!\s*\()
+      scope: keyword.other.dml.psql
+      push:
+        - maybe-table-reference-list
+        - table-name-or-subquery
+    # <tablesample clause> ::= TABLESAMPLE <sampling method> ( <argument> [ , ... ] )
+    #   [ REPEATABLE ( <seed> ) ]
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
+    - match: \b(?i:tablesample)\b
+      scope: keyword.other.dml.psql
+    # <function from item> ::= [ LATERAL ] <function name> ( [ <argument> [ , ... ] ] )
+    #   [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
+    - include: with-ordinality-clauses
+
+  distinct-quantifiers:
+    # <distinct clause> ::= DISTINCT [ ON ( <expression> [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-DISTINCT
+    - meta_prepend: true
+    - match: \b(?i:distinct)\b
+      scope: keyword.other.dml.sql
+      push: pgsql-maybe-distinct-on-keyword
+
+  pgsql-maybe-distinct-on-keyword:
+    - match: \b(?i:on)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-inside-on-conflict-clause:
+    - match: \b(?i:conflict)\b
+      scope: keyword.other.dml.psql
+      set: pgsql-conflict-target
+    - include: else-pop
+
+  pgsql-conflict-target:
+    # <conflict target> ::= ( { <index column name> | ( <index expression> ) }
+    #   [ COLLATE <collation> ] [ <opclass> ] [ , ... ] ) [ WHERE <index predicate> ]
+    #   | ON CONSTRAINT <constraint name>
+    - match: \b(?i:do)\b
+      scope: keyword.other.dml.psql
+      set: pgsql-maybe-conflict-action
+    - match: \b(?i:on)\b
+      scope: keyword.other.dml.psql
+      push: pgsql-inside-conflict-on-clause
+    - match: \b(?i:where)\b
+      scope: keyword.other.dml.sql
+    - include: groups
+    - include: expressions-or-column-names
+
+  pgsql-inside-conflict-on-clause:
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.dml.psql
+      set: expect-constraint-name
+    - include: else-pop
+
+  pgsql-maybe-conflict-action:
+    # <conflict action> ::= DO NOTHING
+    #   | DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE <condition> ]
+    #   | DO UPDATE SET <set clause list> [ WHERE <condition> ]
+    - match: \b(?i:nothing)\b
+      scope: keyword.other.dml.psql
+      pop: 1
+    - match: \b(?i:select)\b
+      scope: keyword.other.dml.psql
+      set: pgsql-inside-on-conflict-select-clause
+    - match: \b(?i:update)\b
+      scope: keyword.other.dml.psql
+      set: maybe-set-clause-list
+    - include: else-pop
+
+  pgsql-inside-on-conflict-select-clause:
+    # DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] (see <conflict action>)
+    - include: locking-clauses
+    - include: else-pop
+
+###[ DECLARE STATEMENTS ]######################################################
+
+  inside-declaration:
+    # <variable declaration> ::= <variable name> [ CONSTANT ] <data type>
+    #   [ COLLATE <collation name> ] [ NOT NULL ] [ { DEFAULT | := | = } <expression> ] ;
+    # https://www.postgresql.org/docs/current/plpgsql-declarations.html
+    # PL/pgSQL declaration sections contain several statements
+    # and are terminated by BEGIN.
+    - meta_prepend: true
+    - include: statement-terminators
+
+  variable-declaration-type:
+    # <declare cursor statement> ::= DECLARE <cursor name> [ BINARY ]
+    #   [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
+    #   CURSOR [ { WITH | WITHOUT } HOLD ] FOR <query expression>
+    # https://www.postgresql.org/docs/current/sql-declare.html
+    - meta_prepend: true
+    - match: (?i:binary)\b
+      scope: storage.modifier.sql
+    # see <variable declaration>: [ CONSTANT ]
+    - match: (?i:constant)\b
+      scope: storage.modifier.psql
 
 ###[ OTHER STATEMENTS ]########################################################
 
@@ -1748,6 +1748,46 @@ contexts:
     - match: \]
       scope: punctuation.section.brackets.end.psql
 
+###[ COLUMN EXPRESSIONS ]######################################################
+
+  inside-column-declaration-list:
+    # <column definition> ::= <column name> <data type> [ STORAGE ... ] [ COMPRESSION ... ]
+    #   [ COLLATE <collation> ] [ <column constraint> [ ... ] ]
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    - meta_prepend: true
+    # `comment` is a valid PostgreSQL column name, unlike MySQL's COMMENT modifier.
+    - match: (?=\b(?i:comment)\b)
+      push:
+        - maybe-column-modifier
+        - expect-type
+        - column-name-declaration
+        - single-identifier
+
+  column-modifiers:
+    # <column definition> ::= <column name> <data type>
+    #   [ STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT } ]
+    #   [ COMPRESSION <compression method> ] [ COLLATE <collation> ] [ <column constraint> ... ]
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    - meta_prepend: true
+    - match: \b(?i:storage)\b
+      scope: storage.modifier.psql
+      push: pgsql-maybe-column-storage-mode
+    - match: \b(?i:compression)\b
+      scope: storage.modifier.psql
+      push: pgsql-maybe-column-compression-method
+
+  pgsql-maybe-column-compression-method:
+    - match: '{{simple_identifier}}'
+      scope: constant.other.compression.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-column-storage-mode:
+    - match: \b{{column_storage_modes}}\b
+      scope: constant.language.psql
+      pop: 1
+    - include: maybe-null-or-default-value
+
 ###[ EXTENSION EXPRESSIONS ]###################################################
 
   pgsql-extension-attributes:
@@ -1756,7 +1796,7 @@ contexts:
     - match: \b{{extension_options}}\b
       scope: storage.modifier.psql
 
-###[ FUNCTION EXPRESSIONS ]####################################################
+###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
   pgsql-expect-function-body-definition:
     - match: (?=\S)
@@ -1852,46 +1892,6 @@ contexts:
     - include: pgsql-function-attributes
     - include: else-pop
 
-###[ COLUMN EXPRESSIONS ]######################################################
-
-  inside-column-declaration-list:
-    # <column definition> ::= <column name> <data type> [ STORAGE ... ] [ COMPRESSION ... ]
-    #   [ COLLATE <collation> ] [ <column constraint> [ ... ] ]
-    # https://www.postgresql.org/docs/current/sql-createtable.html
-    - meta_prepend: true
-    # `comment` is a valid PostgreSQL column name, unlike MySQL's COMMENT modifier.
-    - match: (?=\b(?i:comment)\b)
-      push:
-        - maybe-column-modifier
-        - expect-type
-        - column-name-declaration
-        - single-identifier
-
-  column-modifiers:
-    # <column definition> ::= <column name> <data type>
-    #   [ STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT } ]
-    #   [ COMPRESSION <compression method> ] [ COLLATE <collation> ] [ <column constraint> ... ]
-    # https://www.postgresql.org/docs/current/sql-createtable.html
-    - meta_prepend: true
-    - match: \b(?i:storage)\b
-      scope: storage.modifier.psql
-      push: pgsql-maybe-column-storage-mode
-    - match: \b(?i:compression)\b
-      scope: storage.modifier.psql
-      push: pgsql-maybe-column-compression-method
-
-  pgsql-maybe-column-compression-method:
-    - match: '{{simple_identifier}}'
-      scope: constant.other.compression.psql
-      pop: 1
-    - include: else-pop
-
-  pgsql-maybe-column-storage-mode:
-    - match: \b{{column_storage_modes}}\b
-      scope: constant.language.psql
-      pop: 1
-    - include: maybe-null-or-default-value
-
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
   expect-function-characteristic-list:
@@ -1927,6 +1927,71 @@ contexts:
       scope: storage.modifier.psql
       pop: 1
     - include: else-pop
+
+###[ TABLE NAMES OR SUBQUERIES ]###############################################
+
+  on-table-names:
+    # ON [ ONLY ] <table name> (CREATE INDEX)
+    # https://www.postgresql.org/docs/current/sql-createindex.html
+    - meta_prepend: true
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push:
+        - expect-table-name
+        - pgsql-maybe-only
+
+  maybe-table-alias:
+    - meta_prepend: true
+    # Leave NATURAL for the following join expression.
+    - match: (?=\b(?i:natural)\b)
+      pop: 1
+
+  table-name-or-subquery:
+    # <from item> ::= [ ONLY ] <table name> [ * ] [ [ AS ] <alias> ... ]
+    #   | [ LATERAL ] ( <query expression> ) [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
+    #   | [ LATERAL ] <function name> ( [ <argument> [ , ... ] ] ) ... | ...
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
+    # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
+    - meta_prepend: true
+    # COPY ... FROM STDIN
+    - match: \b(?i:stdin|program)\b
+      scope: support.constant.psql
+      pop: 1
+
+  table-function:
+    - meta_prepend: true
+    # set returning functions:
+    # <function from item> ::= <function name> ( [ <argument> [ , ... ] ] )
+    #   [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
+    # https://www.postgresql.org/docs/current/functions-srf.html
+    # https://www.postgresql.org/docs/current/functions-json.html
+    # https://www.postgresql.org/docs/current/functions-matching.html
+    - match: \b{{set_returning_functions}}(?=\s*\()
+      scope: support.function.psql
+      set:
+        - maybe-table-alias
+        - maybe-function-call-argument-list
+    # <xmltable> ::= XMLTABLE (
+    #   [ XMLNAMESPACES ( <namespace uri> AS <namespace name> [ , ... ] ) , ]
+    #   <row expression> PASSING [ BY { REF | VALUE } ] <document expression> [ BY { REF | VALUE } ]
+    #   COLUMNS <name> { <type> [ PATH <column expression> ] [ DEFAULT <default expression> ]
+    #   [ NOT NULL | NULL ] | FOR ORDINALITY } [ , ... ] )
+    # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-PROCESSING-XMLTABLE
+    - match: \b(?i:xmltable)(?=\s*\()
+      scope: support.function.psql
+      set:
+        - maybe-table-alias
+        - maybe-json-function-argument-list
+    # <rows from item> ::= ROWS FROM ( <function call> [ AS ( <column definition> [ , ... ] ) ]
+    #   [ , ... ] ) [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
+    # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS
+    - match: \b(?i:(rows)\s+(from))(?=\s*\()
+      captures:
+        1: keyword.other.dml.psql
+        2: keyword.other.dml.psql
+      set:
+        - maybe-table-alias
+        - group
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
@@ -2027,71 +2092,6 @@ contexts:
       scope: keyword.other.psql
       pop: 1
     - include: else-pop
-
-###[ TABLE NAMES OR SUBQUERIES ]###############################################
-
-  on-table-names:
-    # ON [ ONLY ] <table name> (CREATE INDEX)
-    # https://www.postgresql.org/docs/current/sql-createindex.html
-    - meta_prepend: true
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push:
-        - expect-table-name
-        - pgsql-maybe-only
-
-  maybe-table-alias:
-    - meta_prepend: true
-    # Leave NATURAL for the following join expression.
-    - match: (?=\b(?i:natural)\b)
-      pop: 1
-
-  table-name-or-subquery:
-    # <from item> ::= [ ONLY ] <table name> [ * ] [ [ AS ] <alias> ... ]
-    #   | [ LATERAL ] ( <query expression> ) [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
-    #   | [ LATERAL ] <function name> ( [ <argument> [ , ... ] ] ) ... | ...
-    # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
-    # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
-    - meta_prepend: true
-    # COPY ... FROM STDIN
-    - match: \b(?i:stdin|program)\b
-      scope: support.constant.psql
-      pop: 1
-
-  table-function:
-    - meta_prepend: true
-    # set returning functions:
-    # <function from item> ::= <function name> ( [ <argument> [ , ... ] ] )
-    #   [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
-    # https://www.postgresql.org/docs/current/functions-srf.html
-    # https://www.postgresql.org/docs/current/functions-json.html
-    # https://www.postgresql.org/docs/current/functions-matching.html
-    - match: \b{{set_returning_functions}}(?=\s*\()
-      scope: support.function.psql
-      set:
-        - maybe-table-alias
-        - maybe-function-call-argument-list
-    # <xmltable> ::= XMLTABLE (
-    #   [ XMLNAMESPACES ( <namespace uri> AS <namespace name> [ , ... ] ) , ]
-    #   <row expression> PASSING [ BY { REF | VALUE } ] <document expression> [ BY { REF | VALUE } ]
-    #   COLUMNS <name> { <type> [ PATH <column expression> ] [ DEFAULT <default expression> ]
-    #   [ NOT NULL | NULL ] | FOR ORDINALITY } [ , ... ] )
-    # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-PROCESSING-XMLTABLE
-    - match: \b(?i:xmltable)(?=\s*\()
-      scope: support.function.psql
-      set:
-        - maybe-table-alias
-        - maybe-json-function-argument-list
-    # <rows from item> ::= ROWS FROM ( <function call> [ AS ( <column definition> [ , ... ] ) ]
-    #   [ , ... ] ) [ WITH ORDINALITY ] [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
-    # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS
-    - match: \b(?i:(rows)\s+(from))(?=\s*\()
-      captures:
-        1: keyword.other.dml.psql
-        2: keyword.other.dml.psql
-      set:
-        - maybe-table-alias
-        - group
 
 ###[ TYPES ]###################################################################
 

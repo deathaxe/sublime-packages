@@ -280,32 +280,6 @@ contexts:
 
 ###[ DML STATEMENTS ]##########################################################
 
-  cql-maybe-allow-filtering-keyword:
-    - match: \b(?i:filtering)\b
-      scope: keyword.other.dml.cql
-      pop: 1
-    - include: else-pop
-
-  cql-maybe-insert-json-default:
-    # see <json clause>: [ DEFAULT { NULL | UNSET } ]
-    - match: \b(?i:default)\b
-      scope: keyword.other.dml.cql
-      set: cql-maybe-insert-json-default-value
-    - include: else-pop
-
-  cql-maybe-insert-json-default-value:
-    - match: \b(?i:unset)\b
-      scope: constant.language.unset.cql
-      pop: 1
-    - include: null-value
-    - include: else-pop
-
-  cql-maybe-per-partition-keyword:
-    - match: \b(?i:partition)\b
-      scope: keyword.other.dml.cql
-      pop: 1
-    - include: else-pop
-
   dml-statements:
     # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
     #   [ USING <update parameter> [ AND <update parameter> ... ] ]
@@ -373,26 +347,6 @@ contexts:
     - match: (?=\S)
       pop: 2
 
-  cql-update-parameter-clauses:
-    # USING <update parameter> [ AND <update parameter> ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
-    - match: \b(?i:using)\b
-      scope: keyword.other.cql
-      push: cql-maybe-update-parameters
-    # IF NOT EXISTS | IF { EXISTS | <condition> [ AND <condition> ... ] }
-    # <condition> ::= <simple selection> <operator> <term>
-    # (the conditions are expressions of the statement)
-    - include: if-exists-clauses
-
-  cql-maybe-update-parameters:
-    # <update parameter> ::= { TIMESTAMP | TTL } { <integer> | <bind marker> }
-    - match: \b(?i:timestamp|ttl)\b
-      scope: storage.modifier.cql
-    - include: logical-operators
-    - include: numbers
-    - include: cql-variables
-    - include: else-pop
-
   cql-maybe-batch-type:
     # see <batch statement>: [ UNLOGGED | COUNTER ] BATCH
     - match: \b(?i:unlogged|counter)\b
@@ -415,15 +369,6 @@ contexts:
       scope: storage.modifier.cql
       pop: 1
     - include: else-pop
-
-  join-clauses: []
-
-  maybe-set-clause-operator:
-    # <assignment> ::= <simple selection> = <term> | ...
-    # <simple selection> ::= <column name> | <column name> [ <term> ] | <column name> . <field name>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
-    - meta_prepend: true
-    - include: cql-arrays
 
 ###[ DML DELETE STATEMENTS ]###################################################
 
@@ -481,6 +426,65 @@ contexts:
 
   # CQL has no WITH queries
   with-clauses: []
+
+###[ DML CLAUSES ]#############################################################
+
+  cql-maybe-allow-filtering-keyword:
+    - match: \b(?i:filtering)\b
+      scope: keyword.other.dml.cql
+      pop: 1
+    - include: else-pop
+
+  cql-maybe-insert-json-default:
+    # see <json clause>: [ DEFAULT { NULL | UNSET } ]
+    - match: \b(?i:default)\b
+      scope: keyword.other.dml.cql
+      set: cql-maybe-insert-json-default-value
+    - include: else-pop
+
+  cql-maybe-insert-json-default-value:
+    - match: \b(?i:unset)\b
+      scope: constant.language.unset.cql
+      pop: 1
+    - include: null-value
+    - include: else-pop
+
+  cql-maybe-per-partition-keyword:
+    - match: \b(?i:partition)\b
+      scope: keyword.other.dml.cql
+      pop: 1
+    - include: else-pop
+
+  cql-update-parameter-clauses:
+    # USING <update parameter> [ AND <update parameter> ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
+    - match: \b(?i:using)\b
+      scope: keyword.other.cql
+      push: cql-maybe-update-parameters
+    # IF NOT EXISTS | IF { EXISTS | <condition> [ AND <condition> ... ] }
+    # <condition> ::= <simple selection> <operator> <term>
+    # (the conditions are expressions of the statement)
+    - include: if-exists-clauses
+
+  cql-maybe-update-parameters:
+    # <update parameter> ::= { TIMESTAMP | TTL } { <integer> | <bind marker> }
+    - match: \b(?i:timestamp|ttl)\b
+      scope: storage.modifier.cql
+    - include: logical-operators
+    - include: numbers
+    - include: cql-variables
+    - include: else-pop
+
+  maybe-set-clause-operator:
+    # <assignment> ::= <simple selection> = <term> | ...
+    # <simple selection> ::= <column name> | <column name> [ <term> ] | <column name> . <field name>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
+    - meta_prepend: true
+    - include: cql-arrays
+
+###[ DML JOIN CLAUSES ]########################################################
+
+  join-clauses: []
 
 ###[ OTHER STATEMENTS ]########################################################
 
@@ -650,17 +654,6 @@ contexts:
     - match: '{{simple_identifier}}'
       scope: meta.mapping.key.cql string.unquoted.cql
 
-###[ FUNCTION EXPRESSIONS ]####################################################
-
-  built-in-scalar-function-calls:
-    - meta_append: true
-    # <function call> ::= <identifier> ( [ <term> [ , <term> ... ] ] )
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
-    - match: \b{{cql_scalar_functions}}(?=\s*\()
-      scope: support.function.scalar.cql
-      push: maybe-function-call-argument-list
-
 ###[ COLUMN EXPRESSIONS ]######################################################
 
   inside-column-declaration-list:
@@ -708,6 +701,17 @@ contexts:
     - include: group-end
     - include: comma-separators
     - include: expect-column-names
+
+###[ FUNCTION CALL EXPRESSIONS ]###############################################
+
+  built-in-scalar-function-calls:
+    - meta_append: true
+    # <function call> ::= <identifier> ( [ <term> [ , <term> ... ] ] )
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
+    - match: \b{{cql_scalar_functions}}(?=\s*\()
+      scope: support.function.scalar.cql
+      push: maybe-function-call-argument-list
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
