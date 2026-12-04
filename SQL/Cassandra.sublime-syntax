@@ -389,7 +389,6 @@ contexts:
     # see <delete statement>: [ <simple selection> [ , <simple selection> ... ] ] FROM
     - match: (?=\b(?i:from)\b)
       pop: 1
-    - include: pop-before-terminator
     - include: expressions-or-column-names
 
 ###[ DML INSERT STATEMENTS ]###################################################
@@ -469,7 +468,6 @@ contexts:
     - match: \b(?i:unset)\b
       scope: constant.language.unset.cql
       pop: 1
-    - include: null-value
     - include: else-pop
 
   cql-maybe-per-partition-keyword:
@@ -838,8 +836,6 @@ contexts:
     - include: else-pop
 
   cql-expect-generic-type:
-    - match: (?=[,>])
-      pop: 1
     # the dimension of a <vector type>
     - match: '{{decimal_digits}}'
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql

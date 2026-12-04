@@ -11,11 +11,6 @@ contexts:
   dml-statements:
     - meta_append: true
     - include: tsql-bulk-insert-statements
-    - match: \b(?i:off)\b
-      scope: keyword.other.tsql
-    # - match: \b(?i:set)\b
-    #   scope: keyword.other.dml.tsql
-    #   push: maybe-transaction-isolation-level
 
   other-statements:
     - meta_prepend: true
@@ -188,7 +183,12 @@ contexts:
     - include: else-pop
 
   create-query-expression:
-    # see <create table statement>: AS FILETABLE
+    # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
+    #   ( { <column definition> | <computed column definition> | <table constraint>
+    #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
+    #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
+    #   [ WITH ( <table option> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - meta_prepend: true
     - match: \b(?i:filetable)\b
       scope: storage.modifier.tsql
@@ -278,7 +278,6 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
-    - include: built-in-types
     - include: literals-and-variables
     - match: (?=\S)
       push: tsql-expect-filegroup-name
@@ -406,17 +405,6 @@ contexts:
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
-  inside-create-table-statement:
-    # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
-    #   ( { <column definition> | <computed column definition> | <table constraint>
-    #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
-    #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
-    #   [ WITH ( <table option> [ , ... ] ) ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:filetable)\b
-      scope: storage.modifier.tsql
-
   inside-create-table-with-clause:
     # see <create table statement>: WITH ( <table option> [ , ... ] )
     - meta_prepend: true
@@ -532,7 +520,6 @@ contexts:
     - match: \b(?i:all)\b
       scope: constant.language.all.tsql
       pop: 1
-    - include: numbers
     - include: else-pop
 
   maybe-alter-index-if-exists-clause:
@@ -628,7 +615,6 @@ contexts:
         - with-clause-meta
         - tsql-inside-bulk-insert-with-clause
     - include: pop-before-statement-end
-    - include: sql
 
   tsql-inside-bulk-insert-with-clause:
     # see <bulk insert statement>: WITH ( <bulk insert option> [ [ , ] ... ] )
@@ -728,7 +714,6 @@ contexts:
     - match: =(?!=)
       scope: keyword.operator.assignment.sql
     - include: comma-separators
-    - include: operators
 
   tsql-maybe-deadlock-priority:
     # <set deadlock priority statement> ::= SET DEADLOCK_PRIORITY
@@ -784,10 +769,6 @@ contexts:
     - match: \b(?i:option)\b
       scope: keyword.other.dml.tsql
       push: tsql-maybe-with-group
-    # see <merge statement>: USING <table source> [ [ AS ] <table alias> ]
-    - match: \b(?i:using)\b  # note: maybe valid only in merge statements
-      scope: keyword.context.resource.tsql
-      push: table-name-or-subquery
     - include: merge-on-conditions
     - include: tsql-top-clauses
 
@@ -801,10 +782,27 @@ contexts:
   tsql-maybe-top-value:
     - include: groups
     - include: numbers
-    - include: tsql-variables
     - match: \b(?i:percent)\b
       scope: keyword.other.dml.tsql
     - include: maybe-row-limiting-with-clause
+
+  set-clause-target-variable:
+    # <set clause> ::= ... | <local variable> = <expression>
+    #   | <local variable> = <column name> = <expression>
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
+    - meta_prepend: true
+    - match: (?=@)
+      set:
+        - tsql-maybe-set-clause-variable-column-target
+        - single-identifier
+
+  tsql-maybe-set-clause-variable-column-target:
+    # see <set clause>: <local variable> = <column name> = <expression>
+    # (the lookahead tells the column name from the start of the expression)
+    - match: =(?=\s*{{identifier_for_lookahead}}\s*=(?!=))
+      scope: keyword.operator.assignment.sql
+      set: expect-column-name
+    - include: else-pop
 
   tsql-for-clauses:
     # see <for clause>, <cursor update clause> (the base rule needs the next word on the line)
@@ -835,24 +833,6 @@ contexts:
     - match: \b(?i:pivot|unpivot)\b
       scope: keyword.other.tsql
       push: [maybe-table-alias, maybe-group]
-
-  set-clause-target-variable:
-    # <set clause> ::= ... | <local variable> = <expression>
-    #   | <local variable> = <column name> = <expression>
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
-    - meta_prepend: true
-    - match: (?=@)
-      set:
-        - tsql-maybe-set-clause-variable-column-target
-        - single-identifier
-
-  tsql-maybe-set-clause-variable-column-target:
-    # see <set clause>: <local variable> = <column name> = <expression>
-    # (the lookahead tells the column name from the start of the expression)
-    - match: =(?=\s*{{identifier_for_lookahead}}\s*=(?!=))
-      scope: keyword.operator.assignment.sql
-      set: expect-column-name
-    - include: else-pop
 
 ###[ DML JOIN CLAUSES ]########################################################
 
@@ -1351,7 +1331,6 @@ contexts:
     #   [ WITH { NO REVERT | COOKIE INTO @<varbinary variable> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/execute-as-transact-sql
     - include: pop-before-as
-    - include: group
     - include: tsql-variables
     - include: assignment-operators
     - match: (?=\S)
@@ -1396,9 +1375,6 @@ contexts:
     #   | AS FOR XML }
     - match: \b(?i:sets)\b
       scope: constant.language.with.tsql
-    - match: \b(?i:none|undefined)\b
-      scope: constant.language.with.tsql
-      pop: 1
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: tsql-inside-result-sets-group
@@ -1460,25 +1436,23 @@ contexts:
 ###[ RAISERROR STATEMENTS ]####################################################
 
   tsql-raiserror-statements:
-    # see <raiserror statement>
-    - match: (?=\b(?i:raiserror)\b)
-      push: tsql-inside-raiserror-statement
-
-  tsql-inside-raiserror-statement:
     # <raiserror statement> ::= RAISERROR ( { <msg id> | <msg str> | <local variable> }
     #   , <severity> , <state> [ , <argument> [ , ... ] ] ) [ WITH <raiserror option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
-    - meta_scope: meta.statement.raiserror.sql
-    - match: \b(?i:raiserror)\b(?=\s*\()
+    - match: \b(?i:raiserror)\b
       scope: support.function.sql
-      push: maybe-function-call-argument-list
+      push:
+        - tsql-inside-raiserror-statement
+        - maybe-function-call-argument-list
+
+  tsql-inside-raiserror-statement:
+    - meta_scope: meta.statement.raiserror.sql
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
       push:
         - with-clause-meta
         - tsql-maybe-raiserror-option-list
     - include: pop-before-statement-end
-    - include: sql
 
   tsql-maybe-raiserror-option-list:
     # <raiserror option> ::= LOG | NOWAIT | SETERROR
@@ -1797,7 +1771,6 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.ddl.tsql
       push: tsql-inside-function-for-clause
-    - include: tsql-with-table-options
 
   expect-returns-type:
     # <function return> ::= RETURNS <return data type> | RETURNS TABLE
@@ -1945,7 +1918,6 @@ contexts:
     #   [ REPEATABLE ( <repeat seed> ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - include: tsql-legacy-table-hints
-    - include: tsql-with-table-options
     - match: \b(?i:tablesample)\b
       scope: keyword.other.sql
       push:
@@ -2261,9 +2233,7 @@ contexts:
   tsql-inside-partitions-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: tsql-to-keywords
-    - include: comma-separators
     - include: expressions
 
   tsql-with-simple-option-list:
@@ -2499,16 +2469,6 @@ contexts:
       scope: punctuation.definition.identifier.end.sql
       pop: 1
 
-  maybe-identifier-accessor:
-    # <multipart name> ::= <server name> . [ <database name> ] . [ <schema name> ] . <object name>
-    #   | <database name> . [ <schema name> ] . <object name> | ...
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/transact-sql-syntax-conventions-transact-sql#multipart-names
-    - meta_prepend: true
-    - match: \s*(\.{2,})\s*
-      captures:
-        1: punctuation.accessor.dot.sql
-      set: single-identifier
-
   expect-cursor-name:
     # see <open statement>: [ GLOBAL ] <cursor name>
     - meta_prepend: true
@@ -2665,8 +2625,6 @@ variables:
     | user | view )
   # ASYMMETRIC KEY, SYMMETRIC KEY (FULLTEXT CATALOG: FULLTEXT is an index modifier)
   ddl_target_other_prefixes: (?i:asymmetric|symmetric)
-  # OPERATOR CLASS
-  ddl_target_other_suffixes: (?i:class)
 
   ddl_target_index_modifier: |-
     (?xi: clustered | fulltext | spatial | unique )

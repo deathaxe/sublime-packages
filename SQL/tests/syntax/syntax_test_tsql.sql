@@ -594,6 +594,33 @@ ALTER ROLE buyers WITH NAME = purchasing;
 --                            ^^^^^^^^^^ string.unquoted.sql
 --                                      ^ punctuation.terminator.statement.sql
 
+-- ALTER ROLE <role name> WITH NAME = <new name> (ends before GO)
+ALTER ROLE r WITH NAME = n
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with
+--^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
+--           ^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+--^^^ keyword.other.ddl.sql
+--    ^^^^ keyword.other.ddl.sql
+--         ^ meta.other-name.sql
+--           ^^^^ keyword.other.dml.sql
+--                ^^^^ constant.language.with.tsql
+--                     ^ keyword.operator.assignment.tsql
+--                       ^ string.unquoted.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement - meta.clause.with
+
+-- BEGIN ALTER ROLE <role name> WITH NAME = <new name> END (ends before END)
+BEGIN
+    ALTER ROLE r WITH NAME = n
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^^^^^^^^^ meta.block.sql meta.statement.alter.sql - meta.clause.with
+--               ^^^^^^^^^^^^^ meta.block.sql meta.statement.alter.sql meta.clause.with.sql
+END;
+-- <- meta.block.sql keyword.control.flow.end.sql - meta.statement - meta.clause.with
+--^ meta.block.sql keyword.control.flow.end.sql - meta.statement - meta.clause.with
+-- ^ punctuation.terminator.statement.sql - meta.block - meta.statement
+
 -- ALTER ROLE <role name> ADD MEMBER <database principal> ;
 ALTER ROLE Sales ADD MEMBER Barry;
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
@@ -672,6 +699,22 @@ ALTER SCHEMA s TRANSFER OBJECT::dbo.t;
 --                                 ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                                  ^ meta.table-name.sql
 --                                   ^ punctuation.terminator.statement.sql
+
+-- ALTER SCHEMA <schema name> TRANSFER TYPE :: <type name> ;
+ALTER SCHEMA s TRANSFER TYPE::dbo.t;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                 ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^ meta.other-name.sql
+--             ^^^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^ storage.type.tsql
+--                          ^^ punctuation.accessor.double-colon.tsql
+--                            ^^^ meta.other-name.sql
+--                               ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                ^ meta.other-name.sql
+--                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER SYMMETRIC KEY statements
@@ -1313,6 +1356,39 @@ END CATCH
 --^^^^^^^ meta.block.sql - meta.statement
 --^ keyword.control.exception.tsql
 --  ^^^^^ keyword.control.exception.tsql
+
+-- <begin end block> ::= BEGIN <sql statement> (missing END, ends before GO)
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql
+--^^^ meta.block.sql keyword.control.flow.begin.sql
+    SELECT 1;
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^^^^^ meta.block.sql meta.statement.select.sql
+--          ^ meta.block.sql - meta.statement
+GO
+-- <- keyword.control.flow.go.tsql - meta.block
+
+-- <try catch statement> ::= BEGIN TRY <sql statement> (missing END TRY, ends before GO)
+BEGIN TRY
+-- <- meta.block.sql keyword.control.exception.tsql
+--^^^^^^^ meta.block.sql
+--^^^ keyword.control.exception.tsql
+--    ^^^ keyword.control.exception.tsql
+    SELECT 1;
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^^^^^ meta.block.sql meta.statement.select.sql
+--          ^ meta.block.sql - meta.statement
+GO
+-- <- keyword.control.flow.go.tsql - meta.block
+
+-- END TRY (without BEGIN TRY)
+END TRY
+-- <- keyword.control.exception.tsql - meta.block
+--^^^^^ - meta.block
+--^ keyword.control.exception.tsql
+--  ^^^ keyword.control.exception.tsql
 
 -- ----------------------------------------------------------------------------
 -- CHECKPOINT statements
@@ -4096,6 +4172,16 @@ CREATE TYPE some_type AS TABLE (
 );
 -- <- meta.statement.create.sql punctuation.section.group.end.sql
 
+-- CREATE TYPE <type name> FROM <base type>
+CREATE TYPE class FROM int;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                        ^ - meta.statement
+--     ^^^^ keyword.other.ddl.sql
+--          ^^^^^ entity.name.struct.other.sql - keyword
+--                     ^^^ storage.type.sql
+--                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE USER statements
 -- ----------------------------------------------------------------------------
@@ -5999,6 +6085,31 @@ EXEC p WITH RESULT SETS ((a int, b varchar(10)));
 --                                             ^ punctuation.section.group.end.sql
 --                                              ^ punctuation.terminator.statement.sql
 
+-- EXEC <module name> WITH RESULT SETS ( ( <column name> <data type> )
+--   , ( <column name> <data type> ) ) ;
+EXEC p WITH RESULT SETS ((a int), (b int));
+-- <- meta.statement.execute.sql keyword.control.flow.execute.tsql - meta.clause.with
+--^^^^^ meta.statement.execute.sql - meta.clause.with
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql meta.clause.with.sql
+--                                        ^ - meta.statement - meta.clause.with
+--^^ keyword.control.flow.execute.tsql
+--   ^ meta.procedure-name.sql
+--     ^^^^ keyword.other.tsql
+--          ^^^^^^ constant.language.with.tsql
+--                 ^^^^ constant.language.with.tsql
+--                      ^ meta.group.sql punctuation.section.group.begin.sql
+--                       ^ meta.group.sql punctuation.section.group.begin.sql
+--                        ^ meta.column-name.sql variable.other.member.declaration.sql
+--                          ^^^ storage.type.sql
+--                             ^ meta.group.sql punctuation.section.group.end.sql
+--                              ^ meta.group.sql punctuation.separator.sequence.sql
+--                                ^ meta.group.sql punctuation.section.group.begin.sql
+--                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                   ^^^ storage.type.sql
+--                                      ^ meta.group.sql punctuation.section.group.end.sql
+--                                       ^ meta.group.sql punctuation.section.group.end.sql
+--                                        ^ punctuation.terminator.statement.sql
+
 -- EXEC <module name> WITH RESULT SETS NONE ;
 EXEC p WITH RESULT SETS NONE;
 -- <- meta.statement.execute.sql keyword.control.flow.execute.tsql - meta.clause.with
@@ -6173,6 +6284,18 @@ GRANT CREATE TABLE TO MelanieK;
 --                 ^^ keyword.context.sql
 --                    ^^^^^^^^ meta.username.sql
 --                            ^ punctuation.terminator.statement.sql
+
+-- GRANT CREATE ASYMMETRIC KEY TO <principal> ;
+GRANT CREATE ASYMMETRIC KEY TO u;
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                              ^ - meta.statement
+--    ^^^^^^ constant.language.sql
+--           ^^^^^^^^^^ constant.language.sql
+--                      ^^^ constant.language.sql
+--                          ^^ keyword.context.sql
+--                             ^ meta.username.sql
+--                              ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> , <permission> TO <principal>
 GRANT DROP TABLE, ALTER COLUMN TO me
@@ -6475,6 +6598,21 @@ GRANT TAKE
 --     ^ - meta.statement
 --  ^^^ meta.username.sql
 --     ^ punctuation.terminator.statement.sql
+
+-- GRANT <permission> ON ASSEMBLY :: <assembly name> TO <principal> ;
+GRANT CONTROL ON ASSEMBLY::a TO u;
+-- <- meta.statement.grant.sql keyword.other.authorization.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                               ^ - meta.statement
+--^^^ keyword.other.authorization.sql
+--    ^^^^^^^ constant.language.tsql
+--            ^^ keyword.context.resource.tsql
+--               ^^^^^^^^ storage.type.tsql
+--                       ^^ punctuation.accessor.double-colon.tsql
+--                         ^ meta.other-name.sql
+--                           ^^ keyword.context.sql
+--                              ^ meta.username.sql
+--                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- IF statements
@@ -8649,6 +8787,22 @@ RAISERROR (50001, 16, 1, N'abc');
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                             ^ punctuation.section.arguments.end.sql
 --                              ^ punctuation.terminator.statement.sql
+
+-- RAISERROR ( <msg str> , <severity> , <state> ) (arguments on the next line; assertion
+-- lines in between would end the function call)
+RAISERROR
+    ('x', 16, 1);
+-- <- meta.statement.raiserror.sql meta.function-call.sql - meta.statement meta.statement
+--^^^^^^^^^^^^^^ meta.statement.raiserror.sql meta.function-call.sql - meta.statement meta.statement
+--              ^ - meta.statement - meta.function-call
+--  ^ meta.group.sql punctuation.section.arguments.begin.sql
+--   ^^^ meta.group.sql meta.string.sql string.quoted.single.sql
+--      ^ meta.group.sql punctuation.separator.arguments.sql
+--        ^^ meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--          ^ meta.group.sql punctuation.separator.arguments.sql
+--            ^ meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--             ^ meta.group.sql punctuation.section.arguments.end.sql
+--              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- RECONFIGURE statements
@@ -12657,6 +12811,23 @@ SELECT $IDENTITY, $ROWGUID, $PARTITION.pf(a) FROM t;
 --                                           ^^^^ keyword.other.dml.sql
 --                                                ^ meta.table-name.sql
 --                                                 ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM <table name> AS <table alias> ( <table hint> ) ;
+SELECT * FROM t AS a (NOLOCK);
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                           ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^ meta.alias.table.sql
+--                   ^^^^^^^^ meta.group.tsql invalid.deprecated.table-hint-without-with.tsql
+--                   ^ punctuation.section.group.begin.tsql
+--                    ^^^^^^ constant.language.table-hint.tsql
+--                          ^ punctuation.section.group.end.tsql
+--                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

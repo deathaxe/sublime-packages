@@ -508,6 +508,29 @@ BATCH;
 --^^^ keyword.other.dml.cql
 --   ^ punctuation.terminator.statement.sql
 
+-- BEGIN BATCH <modification statement> ; APPLY (incomplete, ends the batch statement)
+BEGIN BATCH INSERT INTO t (a) VALUES (1); APPLY;
+-- <- meta.statement.batch.sql keyword.other.dml.cql - meta.statement.insert
+--^^^^^^^^^^ meta.statement.batch.sql - meta.statement.insert
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.insert.sql
+--                                      ^^^^^^^ meta.statement.batch.sql - meta.statement.insert
+--                                             ^ - meta.statement
+--^^^ keyword.other.dml.cql
+--    ^^^^^ keyword.other.dml.cql
+--          ^^^^^^ keyword.other.dml.sql
+--                 ^^^^ keyword.other.dml.sql
+--                      ^ meta.table-name.sql
+--                        ^ punctuation.section.group.begin.sql
+--                         ^ meta.column-name.sql
+--                          ^ punctuation.section.group.end.sql
+--                            ^^^^^^ keyword.other.dml.II.sql
+--                                   ^ punctuation.section.group.begin.sql
+--                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                     ^ punctuation.section.group.end.sql
+--                                      ^ punctuation.terminator.statement.sql
+--                                        ^^^^^ keyword.other.dml.cql
+--                                             ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- COPY statements
 -- ----------------------------------------------------------------------------
@@ -3721,6 +3744,31 @@ WHERE race_id = 200
 --                     ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^ punctuation.terminator.statement.sql
+
+-- UPDATE <table name> USING TTL <bind marker> AND TIMESTAMP <bind marker>
+--   SET <assignment> WHERE <where clause>
+UPDATE t USING TTL ? AND TIMESTAMP :ts SET a = 1 WHERE b = 2;
+-- <- meta.statement.update.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                                          ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ meta.table-name.sql
+--       ^^^^^ keyword.other.cql
+--             ^^^ storage.modifier.cql
+--                 ^ variable.other.constant.cql
+--                   ^^^ keyword.operator.logical.sql
+--                       ^^^^^^^^^ storage.modifier.cql
+--                                 ^ variable.other.constant.cql punctuation.definition.variable.cql
+--                                  ^^ variable.other.constant.cql
+--                                     ^^^ keyword.other.dml.sql
+--                                         ^ meta.column-name.sql
+--                                           ^ keyword.operator.assignment.sql
+--                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                               ^^^^^ keyword.other.dml.sql
+--                                                     ^ meta.column-name.sql
+--                                                       ^ keyword.operator.comparison.sql
+--                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                          ^ punctuation.terminator.statement.sql
 
 -- UPDATE <table name> SET <column name> = <column name> + <list literal> ,
 --   <column name> = <column name> - <set literal> WHERE <where clause>

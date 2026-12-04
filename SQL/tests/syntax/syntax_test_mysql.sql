@@ -1,6 +1,26 @@
 -- SYNTAX TEST "Packages/SQL/MySQL.sublime-syntax"
 
 -- ----------------------------------------------------------------------------
+-- Comments
+-- ----------------------------------------------------------------------------
+
+-- <number sign comment> ::= # [ <comment character> ... ] <newline>
+# comment
+-- <- comment.line.number-sign.sql punctuation.definition.comment.sql - meta.statement
+-- ^^^^^^^ comment.line.number-sign.sql - meta.statement
+
+-- <select statement> ; <number sign comment>
+SELECT 1; # comment
+-- <- meta.statement.select.sql keyword.other.dml.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^^^^^^^^^^^ - meta.statement
+-- ^^^ keyword.other.dml.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
+--        ^ comment.line.number-sign.sql punctuation.definition.comment.sql
+--          ^^^^^^^ comment.line.number-sign.sql
+
+-- ----------------------------------------------------------------------------
 -- Expressions
 -- ----------------------------------------------------------------------------
 
@@ -764,6 +784,18 @@ SELECT a % 2;
 --       ^ keyword.operator.arithmetic.sql
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
+
+-- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
+SELECT b'0102';
+-- <- meta.statement.select.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^ meta.statement.select.sql
+--            ^ - meta.statement
+-- ^^^ keyword.other.dml.sql
+--     ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--       ^^^ meta.string.sql string.quoted.single.sql
+--          ^ meta.string.sql string.quoted.single.sql invalid.illegal.not-a-bit.sql
+--           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE statements
@@ -2696,6 +2728,59 @@ ALTER TABLE t ADD
 --          ^ punctuation.section.group.end.sql
 --           ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD INDEX <index name> ( <column name> ) COMMENT <string literal>
+--   INVISIBLE KEY_BLOCK_SIZE = <unsigned integer> WITH PARSER <parser name>
+ALTER TABLE t ADD INDEX i (a) COMMENT 'x' INVISIBLE KEY_BLOCK_SIZE = 4 WITH PARSER ngram;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
+--                                                                     ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+--                                                                                      ^ - meta.statement - meta.clause.with
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.ddl.sql
+--                ^^^^^ keyword.other.ddl.sql
+--                      ^ meta.index-name.sql
+--                        ^ punctuation.section.group.begin.sql
+--                         ^ meta.column-name.sql
+--                          ^ punctuation.section.group.end.sql
+--                            ^^^^^^^ variable.parameter.sql
+--                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                     ^ meta.string.sql string.quoted.single.sql
+--                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                        ^^^^^^^^^ storage.modifier.sql
+--                                                  ^^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                                                 ^ keyword.operator.assignment.sql
+--                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                     ^^^^ keyword.other.ddl.sql
+--                                                                          ^^^^^^ keyword.other.ddl.sql
+--                                                                                 ^^^^^ meta.other-name.sql
+--                                                                                      ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> REMOVE PARTITIONING
+ALTER TABLE t REMOVE PARTITIONING;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                               ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.table-name.sql
+--            ^^^^^^ keyword.other.sql
+--                   ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DISCARD TABLESPACE
+ALTER TABLE t DISCARD TABLESPACE;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                              ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.table-name.sql
+--            ^^^^^^^ keyword.other.sql
+--                    ^^^^^^^^^^ keyword.other.ddl.sql
+--                              ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER USER statements
 -- ----------------------------------------------------------------------------
@@ -3078,6 +3163,34 @@ ALTER USER u IDENTIFIED BY 'x' REPLACE 'y' RETAIN CURRENT PASSWORD;
 --                                                        ^^^^^^^^ meta.user.sql storage.modifier.mysql
 --                                                                ^ punctuation.terminator.statement.sql
 
+-- ALTER USER <account name> PASSWORD REQUIRE CURRENT OPTIONAL
+ALTER USER u PASSWORD REQUIRE CURRENT OPTIONAL;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                            ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
+--    ^^^^ meta.user.sql keyword.other.ddl.sql
+--         ^ meta.user.sql meta.username.sql
+--           ^^^^^^^^ meta.user.sql keyword.other.ddl.sql
+--                    ^^^^^^^ meta.user.sql keyword.other.ddl.sql
+--                            ^^^^^^^ meta.user.sql keyword.other.ddl.sql
+--                                    ^^^^^^^^ meta.user.sql constant.language.sql
+--                                            ^ punctuation.terminator.statement.sql
+
+-- ALTER USER <account name> PASSWORD REQUIRE CURRENT DEFAULT
+ALTER USER u PASSWORD REQUIRE CURRENT DEFAULT;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                           ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
+--    ^^^^ meta.user.sql keyword.other.ddl.sql
+--         ^ meta.user.sql meta.username.sql
+--           ^^^^^^^^ meta.user.sql keyword.other.ddl.sql
+--                    ^^^^^^^ meta.user.sql keyword.other.ddl.sql
+--                            ^^^^^^^ meta.user.sql keyword.other.ddl.sql
+--                                    ^^^^^^^ meta.user.sql constant.language.default.sql
+--                                           ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
 -- ----------------------------------------------------------------------------
@@ -3187,6 +3300,28 @@ ALTER VIEW v (a, b) AS SELECT 1, 2 WITH CASCADED CHECK OPTION;
 --                                               ^^^^^ storage.modifier.sql
 --                                                     ^^^^^^ storage.modifier.sql
 --                                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER DEFINER = <account name> SQL SECURITY INVOKER VIEW <view name> AS <query expression>
+ALTER DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v AS SELECT 1;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.select
+--                                                             ^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
+--                                                                     ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^^^ variable.parameter.definer.sql
+--            ^ keyword.operator.assignment.sql
+--              ^^^^^ meta.username.sql
+--                   ^ meta.username.sql punctuation.accessor.at.sql
+--                    ^^^^^^^^^ meta.username.sql
+--                              ^^^ storage.modifier.sql
+--                                  ^^^^^^^^ storage.modifier.sql
+--                                           ^^^^^^^ constant.language.user.sql
+--                                                   ^^^^ keyword.other.ddl.sql
+--                                                        ^ meta.other-name.sql
+--                                                          ^^ keyword.operator.assignment.as.sql
+--                                                             ^^^^^^ keyword.other.dml.sql
+--                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
@@ -3565,6 +3700,22 @@ COMMIT
 --       ^ - meta.statement
 -- ^^^^^^ keyword.other.luw.sql
 --       ^ punctuation.terminator.statement.sql
+
+-- COMMIT AND CHAIN RELEASE (unterminated, ends before the next statement)
+COMMIT AND CHAIN RELEASE
+-- <- meta.statement.transaction.sql keyword.other.luw.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- ^^^ keyword.other.luw.sql
+--     ^^^ keyword.other.luw.sql
+--         ^^^^^ keyword.other.luw.sql
+--               ^^^^^^^ keyword.other.luw.sql
+FLUSH TABLES;
+-- <- meta.statement.flush.sql keyword.other.mysql
+-- ^^^^^^^^^ meta.statement.flush.sql
+--          ^ - meta.statement
+-- ^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.mysql
+--          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE statements
@@ -4458,6 +4609,38 @@ SECURITY DEFINER RETURN 1;
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ punctuation.terminator.statement.sql
 
+-- CREATE FUNCTION <function name> ( <parameter name> <data type> ) RETURNS <data type>
+--   LANGUAGE JAVASCRIPT DETERMINISTIC COMMENT <string literal> AS <javascript routine body>
+CREATE FUNCTION f(n INT) RETURNS INT LANGUAGE JAVASCRIPT DETERMINISTIC COMMENT 'x' AS $$ return n $$;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function - meta.block
+-- ^^^^ meta.statement.create.sql - meta.function - meta.block
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.block - meta.function.parameters
+--               ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql - meta.block - meta.function.identifier
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body - meta.function.parameters
+--                                                                                    ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.mysql
+--                                                                                                  ^ - meta.statement - meta.block - meta.function.body
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.function.sql
+--               ^ punctuation.section.group.begin.sql
+--                ^ variable.parameter.sql
+--                  ^^^ storage.type.sql
+--                     ^ punctuation.section.group.end.sql
+--                       ^^^^^^^ keyword.other.ddl.sql
+--                               ^^^ storage.type.sql
+--                                   ^^^^^^^^ storage.modifier.sql
+--                                            ^^^^^^^^^^ constant.other.language.sql
+--                                                       ^^^^^^^^^^^^^ storage.modifier.sql
+--                                                                     ^^^^^^^ variable.parameter.sql
+--                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                              ^ meta.string.sql string.quoted.single.sql
+--                                                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                 ^^ keyword.operator.assignment.as.sql
+--                                                                                    ^^ punctuation.section.block.begin.mysql
+--                                                                                                ^^ punctuation.section.block.end.mysql
+--                                                                                                  ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
@@ -4969,6 +5152,52 @@ CREATE LIBRARY lib1 LANGUAGE JAVASCRIPT AS $$ export const a = 1 $$;
 --                                                             ^ meta.block.mysql
 --                                                               ^^ meta.block.mysql punctuation.section.block.end.mysql
 --                                                                 ^ punctuation.terminator.statement.sql
+
+-- CREATE LIBRARY <library name> (incomplete)
+CREATE LIBRARY lib1;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                 ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^^^ entity.name.struct.other.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- CREATE LIBRARY <database name> . <library name> LANGUAGE <language name> AS <string literal>
+CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS 'AGFzbQ==';
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                     ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ entity.name.struct.other.sql
+--                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                     ^^^^ entity.name.struct.other.sql
+--                          ^^^^^^^^ storage.modifier.sql
+--                                   ^^^^ constant.other.language.sql
+--                                        ^^ keyword.operator.assignment.as.sql
+--                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                            ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE LIBRARY <database name> . <library name> LANGUAGE <language name> AS <hexadecimal literal>
+CREATE LIBRARY wasmlib.lib2 LANGUAGE WASM AS X'0061';
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                  ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ entity.name.struct.other.sql
+--                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                     ^^^^ entity.name.struct.other.sql
+--                          ^^^^^^^^ storage.modifier.sql
+--                                   ^^^^ constant.other.language.sql
+--                                        ^^ keyword.operator.assignment.as.sql
+--                                           ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                             ^^^^ meta.string.sql string.quoted.single.sql
+--                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE MASKING POLICY statements
@@ -5570,6 +5799,30 @@ CREATE PROCEDURE p () BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'x', MYSQ
 --                                                                                            ^ punctuation.terminator.statement.sql
 --                                                                                              ^^^ keyword.control.flow.end.sql
 --                                                                                                 ^ punctuation.terminator.statement.sql
+
+-- CREATE PROCEDURE <procedure name> ( ) <replace statement>
+CREATE PROCEDURE p() REPLACE INTO t VALUES (1);
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.statement.replace - meta.function.body - meta.function.parameters
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.replace.sql
+--                                            ^ - meta.statement - meta.function.body
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^^^ keyword.other.dml.sql
+--                           ^^^^ keyword.other.dml.sql
+--                                ^ meta.table-name.sql
+--                                  ^^^^^^ keyword.other.dml.II.sql
+--                                         ^ punctuation.section.group.begin.sql
+--                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                           ^ punctuation.section.group.end.sql
+--                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
@@ -7975,6 +8228,36 @@ CREATE USER u
 --     ^^ meta.user.sql meta.username.sql
 --       ^ punctuation.terminator.statement.sql
 
+-- CREATE USER <account name> FAILED_LOGIN_ATTEMPTS <unsigned integer> PASSWORD_LOCK_TIME UNBOUNDED
+CREATE USER u FAILED_LOGIN_ATTEMPTS 3 PASSWORD_LOCK_TIME UNBOUNDED;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^ meta.user.sql keyword.other.ddl.sql
+--          ^ meta.user.sql entity.name.user.sql
+--            ^^^^^^^^^^^^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
+--                                  ^ meta.user.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                    ^^^^^^^^^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
+--                                                       ^^^^^^^^^ meta.user.sql constant.language.sql
+--                                                                ^ punctuation.terminator.statement.sql
+
+-- CREATE USER <user name> @ " % "
+CREATE USER 'u'@"%";
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                 ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^ meta.user.sql keyword.other.ddl.sql
+--          ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.begin.sql
+--           ^ meta.user.sql entity.name.user.sql
+--            ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.end.sql
+--             ^ meta.user.sql entity.name.user.sql punctuation.accessor.at.sql
+--              ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.begin.sql
+--               ^ meta.user.sql entity.name.user.sql constant.other.wildcard.percent.sql
+--                ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.end.sql
+--                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------
@@ -8203,6 +8486,32 @@ SECURITY INVOKER VIEW v AS SELECT 1;
 --                         ^^^^^^ keyword.other.dml.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- CREATE ALGORITHM = MERGE DEFINER = <account name> SQL SECURITY INVOKER VIEW <view name>
+--   AS <query expression>
+CREATE ALGORITHM = MERGE DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
+--                                                                                ^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--                                                                                        ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.mysql
+--               ^ keyword.operator.assignment.sql
+--                 ^^^^^ constant.language.sql
+--                       ^^^^^^^ variable.parameter.definer.sql
+--                               ^ keyword.operator.assignment.sql
+--                                 ^^^^^ meta.username.sql
+--                                      ^ meta.username.sql punctuation.accessor.at.sql
+--                                       ^^^^^^^^^ meta.username.sql
+--                                                 ^^^ storage.modifier.sql
+--                                                     ^^^^^^^^ storage.modifier.sql
+--                                                              ^^^^^^^ constant.language.user.sql
+--                                                                      ^^^^ keyword.other.ddl.sql
+--                                                                           ^ entity.name.struct.other.sql
+--                                                                             ^^ keyword.operator.assignment.as.sql
+--                                                                                ^^^^^^ keyword.other.dml.sql
+--                                                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DECLARE statements
@@ -8555,6 +8864,23 @@ SECURITY INVOKER VIEW v AS SELECT 1;
 --                                      ^ punctuation.definition.parens.end.sql
 --                                       ^ punctuation.section.group.end.sql
 --                                        ^ punctuation.terminator.statement.sql
+
+-- <local variable declaration> ::= DECLARE <variable name> <row type> (split over lines)
+    DECLARE s ROW
+--  ^^^^^^^^^^^^^ meta.statement.declare.sql
+--  ^^^^^^^ keyword.declaration.sql
+--          ^ variable.other.sql
+--            ^^^ storage.type.sql
+      (c INT);
+-- <- meta.statement.declare.sql
+-- ^^^^^^^^^^ meta.statement.declare.sql
+--           ^ - meta.statement
+--    ^^^^^^^ meta.group.table-columns.sql
+--    ^ punctuation.section.group.begin.sql
+--     ^ meta.column-name.sql variable.other.member.declaration.sql
+--       ^^^ storage.type.sql
+--          ^ punctuation.section.group.end.sql
+--           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DELETE statements
@@ -9156,6 +9482,20 @@ DROP TABLE t1, t2 CASCADE;
 --             ^^ meta.table-name.sql
 --                ^^^^^^^ keyword.other.ddl.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TABLESPACE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TABLESPACE <tablespace name>
+DROP TABLESPACE class;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                   ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ meta.other-name.sql - keyword
+--                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements
@@ -11054,6 +11394,42 @@ LOAD
 --    ^ meta.string.sql string.quoted.single.sql
 --     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --      ^ punctuation.terminator.statement.sql
+
+-- LOAD DATA INFILE <file name> INTO TABLE <table name> CHARSET <character set name>
+--   FIELDS TERMINATED BY <string literal>
+LOAD DATA INFILE 'f' INTO TABLE t CHARSET utf8mb4 FIELDS TERMINATED BY ',';
+-- <- meta.statement.load.sql keyword.other.dml.mysql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
+--                                                                        ^ - meta.statement
+-- ^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.mysql
+--        ^^^^^^ keyword.other.dml.mysql
+--               ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
+--                 ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                   ^^^^ keyword.other.dml.mysql
+--                        ^^^^^ keyword.other.dml.mysql
+--                              ^ meta.table-name.sql
+--                                ^^^^^^^ storage.modifier.mysql
+--                                        ^^^^^^^ constant.language.mysql
+--                                                ^^^^^^ storage.modifier.mysql
+--                                                       ^^^^^^^^^^ keyword.other.dml.mysql
+--                                                                  ^^ keyword.other.dml.mysql
+--                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                      ^ meta.string.sql string.quoted.single.sql
+--                                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                        ^ punctuation.terminator.statement.sql
+
+-- LOAD XML INFILE <file name> INTO TABLE <table name> (generic statement)
+LOAD XML INFILE 'f.xml' INTO TABLE t;
+-- <- meta.statement.load.sql keyword.other.dml.mysql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
+--                                  ^ - meta.statement
+-- ^ keyword.other.dml.mysql
+--              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--               ^^^^^ meta.string.sql string.quoted.single.sql
+--                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- LOCK statements
@@ -13923,6 +14299,50 @@ EXPANSION);
 --       ^ punctuation.section.arguments.end.sql
 --        ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM JSON_TABLE ( <expression> , <json path> COLUMNS ( NESTED PATH <json path>
+--   COLUMNS ( <json table column> ) ) ) AS <alias> (split over lines)
+SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED PATH '$.c' COLUMNS
+-- <- meta.statement.select.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- ^^^ keyword.other.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^^^^^^^^^^ support.function.mysql
+--                      ^ punctuation.section.arguments.begin.sql
+--                       ^ meta.column-name.sql
+--                        ^ punctuation.separator.arguments.sql
+--                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                           ^^^^ meta.string.sql string.quoted.single.sql
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                 ^^^^^^^ keyword.context.block.mysql
+--                                         ^ punctuation.section.group.begin.sql
+--                                          ^^^^^^ keyword.context.resource.mysql
+--                                                 ^^^^ keyword.context.resource.mysql
+--                                                      ^ meta.string.mysql punctuation.definition.string.begin.mysql
+--                                                       ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--                                                        ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--                                                         ^ meta.string.mysql meta.json-accessor.mysql variable.other.member.mysql
+--                                                          ^ meta.string.mysql punctuation.definition.string.end.mysql
+--                                                            ^^^^^^^ keyword.context.block.mysql
+    (c INT PATH '$'))) AS jt;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                          ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^ meta.group.table-columns.sql meta.group.table-columns.sql
+--  ^ punctuation.section.group.begin.sql
+--   ^ meta.column-name.sql variable.other.member.declaration.sql
+--     ^^^ storage.type.sql
+--         ^^^^ keyword.context.resource.mysql
+--              ^ meta.string.mysql punctuation.definition.string.begin.mysql
+--               ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--                ^ meta.string.mysql punctuation.definition.string.end.mysql
+--                 ^ punctuation.section.group.end.sql
+--                  ^ punctuation.section.group.end.sql
+--                   ^ punctuation.section.arguments.end.sql
+--                     ^^ keyword.operator.assignment.as.sql
+--                        ^^ meta.alias.column.sql
+--                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -14528,6 +14948,51 @@ SET CHARACTER SET DEFAULT;
 --            ^^^ keyword.other.sql
 --                ^^^^^^^ constant.language.default.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- SET <user variable> = <column name>
+SET @a = names;
+-- <- meta.statement.set.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^ meta.statement.set.sql
+--            ^ - meta.statement
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
+--     ^ keyword.operator.assignment.sql
+--       ^^^^^ meta.column-name.sql
+--            ^ punctuation.terminator.statement.sql
+
+-- SET NAMES <string literal> COLLATE <string literal>
+SET NAMES 'utf8mb4' COLLATE 'utf8mb4_bin';
+-- <- meta.statement.set.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                       ^ - meta.statement
+--  ^^^^^ keyword.other.sql
+--        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--         ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                  ^^^^^^^ keyword.other.sql
+--                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                           ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- SET PASSWORD = <string literal> REPLACE <string literal> RETAIN CURRENT PASSWORD
+SET PASSWORD = 'new' REPLACE 'old' RETAIN CURRENT PASSWORD;
+-- <- meta.statement.set.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                                        ^ - meta.statement
+--  ^^^^^^^^ keyword.other.dml.sql
+--           ^ keyword.operator.assignment.sql
+--             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--              ^^^ meta.string.sql string.quoted.single.sql
+--                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                   ^^^^^^^ keyword.other.dml.sql
+--                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                            ^^^ meta.string.sql string.quoted.single.sql
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                 ^^^^^^ keyword.other.dml.sql
+--                                        ^^^^^^^ storage.modifier.mysql
+--                                                ^^^^^^^^ storage.modifier.mysql
+--                                                        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- SHOW statements

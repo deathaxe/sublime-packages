@@ -150,18 +150,18 @@ contexts:
     - include: mysql-inside-create-library-common-statement
 
   mysql-inside-create-library-common-statement:
-    - include: language-clauses
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: mysql-maybe-dollar-quoted-string
+      set: mysql-maybe-library-code
     - include: mysql-comment-keywords
-    - include: strings
     - include: else-pop
 
-  mysql-maybe-dollar-quoted-string:
-    # <library code> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $ (libraries of other languages)
+  mysql-maybe-library-code:
+    # <library code> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $ | <string literal>
+    #   | <hexadecimal literal> (libraries of other languages)
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
     - include: dollar-quoted-strings
+    - include: strings
     - include: else-pop
 
   mysql-inside-create-library-language-clause:
@@ -206,7 +206,6 @@ contexts:
   mysql-inside-masking-policy-parameter-list:
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
-    - include: comma-separators
     - match: (?=\S)
       push:
         - maybe-type-modifier
@@ -713,8 +712,9 @@ contexts:
     # https://mariadb.com/kb/en/system-versioned-tables/
     - include: add-system-versioning-clause
     # see <alter option>: ADD [ CONSTRAINT [ <symbol> ] ] CHECK ( <expression> )
+    # (the statement scopes CHECK and its condition)
     - match: (?=\b(?i:check)\b)
-      set: maybe-check
+      pop: 1
     - include: mysql-alter-table-add-index
     - include: mysql-alter-table-add-partition
     - include: mysql-alter-table-add-period
@@ -743,9 +743,7 @@ contexts:
   mysql-alter-table-add-index:
     - match: \b(?i:constraint)\b
       scope: keyword.other.ddl.sql
-      push:
-        - maybe-check
-        - expect-constraint-name
+      push: expect-constraint-name
     - match: \b(?i:primary)\b
       scope: keyword.other.ddl.sql
       set:
@@ -770,9 +768,7 @@ contexts:
     - include: column-name-lists
     - include: column-reference-definitions
     - include: mysql-comment-keywords
-    - include: mysql-index-algorithm-options
     - include: mysql-index-clustering-options
-    - include: mysql-index-lock-options
     - include: mysql-index-parser-options
     - include: index-methods
     - include: mysql-index-other-options
@@ -1047,7 +1043,6 @@ contexts:
       scope: keyword.other.dml.sql
       push: mysql-inside-explain-for-clause
     - include: mysql-variables
-    - include: comma-separators
     - include: else-pop
 
   mysql-inside-explain-for-clause:
@@ -1196,11 +1191,6 @@ contexts:
     - include: insert-statement-end
     - include: mysql-insert-partition-clauses
     - include: mysql-insert-set-clauses
-    - match: \b(?i:default)\b
-      scope: keyword.other.dml.II.sql
-      set:
-        - mysql-replace-columns-and-source
-        - maybe-default-values-keyword
     - match: \b(?i:values?)\b
       scope: keyword.other.dml.II.sql
       set: mysql-replace-columns-and-source
@@ -1230,8 +1220,6 @@ contexts:
         2: punctuation.definition.variable.mysql
         3: punctuation.accessor.dot.mysql
       set: mysql-maybe-set-other-assignment
-    - include: mysql-variables
-    - include: assignment-operators
 
   mysql-maybe-set-other-assignment:
     # <set variable statement> ::= SET <variable> = <expression> [ , <variable> = <expression> ] ...
@@ -1326,7 +1314,9 @@ contexts:
     - include: else-pop
 
   mysql-maybe-set-password-value:
-    - include: mysql-set-other-assignment-operator
+    - match: =
+      scope: keyword.operator.assignment.sql
+      set: maybe-single-string
     - match: \b(?i:to)\b
       scope: keyword.other.dml.sql
       set: mysql-maybe-password-to-random-keyword
@@ -1534,14 +1524,6 @@ contexts:
       push:
         - maybe-join-condition
         - table-name-or-subquery
-
-  maybe-join-condition:
-    # <join specification> ::= ON <search condition> | USING ( <column name> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/join.html
-    - meta_prepend: true
-    - match: \b(?i:using)\b
-      scope: keyword.other.dml.sql
-      set: maybe-column-name-list
 
 ###[ DML WITH CLAUSES ]########################################################
 
@@ -1971,7 +1953,6 @@ contexts:
     # AS <account name> [ WITH ROLE { DEFAULT | NONE | ALL [ EXCEPT <role name> [ , ... ] ]
     #   | <role name> [ , ... ] } ]
     - include: grant-as-clauses
-    - include: mysql-user-grant-privileges
     - include: else-pop
 
   mysql-inside-grant-with-clause:
@@ -2330,7 +2311,6 @@ contexts:
       scope: keyword.other.mysql
       push: mysql-show-database-name
     - include: strings
-    - include: numbers
     - include: else-pop
 
   mysql-maybe-show-from-table:
@@ -2612,7 +2592,6 @@ contexts:
       scope: keyword.other.ddl.sql
     - match: \b(?i:every)\b
       scope: keyword.other.ddl.sql
-    - include: mysql-intervals
     - include: expressions
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
@@ -2763,14 +2742,10 @@ contexts:
         | {{simple_identifier}} \s* : \s* {{labeled_routine_statements}}\b
         )
       set: expect-function-body
-    - include: not-operators
-    - match: \b(?i:deterministic)\b
-      scope: storage.modifier.sql
     - include: mysql-soname-keywords
     - match: \b(?i:language)\b
       scope: storage.modifier.sql
       set: mysql-inside-function-language-clause
-    - include: mysql-comment-keywords
 
   maybe-routine-characteristic-keyword:
     # see <sql security clause>
@@ -3032,8 +3007,6 @@ contexts:
         - mysql-maybe-partition-key-algorithm
     - match: \b(?i:limit|system_time)\b
       scope: keyword.other.sql
-    - include: mysql-intervals
-    - include: mysql-time-units
 
   mysql-maybe-partition-key-algorithm:
     # [ LINEAR ] KEY [ ALGORITHM = { 1 | 2 } ]
@@ -3477,7 +3450,6 @@ contexts:
     - include: mysql-user-resource-options
     - include: mysql-user-tls-options
     - include: mysql-comment-keywords
-    - include: mysql-intervals
     - include: mysql-time-units
     - include: numbers
     - include: strings
@@ -3611,11 +3583,6 @@ contexts:
     - match: \b(?i:enum)\b
       scope: storage.type.sql
       push: maybe-group
-    # <row type> ::= ROW ( <field name> <data type> [ , ... ] )
-    # https://mariadb.com/kb/en/row
-    - match: \b(?i:row)\b
-      scope: storage.type.sql
-      push: maybe-column-declaration-list
     # <set type> ::= SET ( <string literal> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/set.html
     - match: \b(?i:set)(?=\s*\()
@@ -3632,6 +3599,7 @@ contexts:
     - match: \b(?i:enum)\b
       scope: storage.type.sql
       set: maybe-group
+    # <row type> ::= ROW ( <field name> <data type> [ , ... ] )
     # https://mariadb.com/kb/en/row
     - match: \b(?i:row)\b
       scope: storage.type.sql
@@ -3724,7 +3692,6 @@ contexts:
 
   mysql-bool-constants:
     # MariaDB option values, e.g. CLUSTERING = YES, ENCRYPTED = NO
-    - include: booleans
     - match: \b(?i:yes|no)\b
       scope: constant.language.boolean.sql
 
@@ -3834,11 +3801,14 @@ contexts:
 ###[ OPERATORS ]###############################################################
 
   maybe-operator:
-    # see <null-safe equal operator>, <json column path>
+    # see <null-safe equal operator>
     - meta_prepend: true
     - match: <=>
       scope: keyword.operator.comparison.sql
       pop: 1
+    # <json column path> ::= <column name> { -> | ->> } <json path>
+    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-column-path
+    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-inline-path
     - match: (->>?)(')
       captures:
         1: punctuation.accessor.arrow.mysql
@@ -3873,14 +3843,6 @@ contexts:
     - match: \b(?i:div|mod)\b
       scope: keyword.operator.arithmetic.sql
     - include: modulo-operators
-    # <json column path> ::= <column name> { -> | ->> } <json path>
-    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-column-path
-    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-inline-path
-    - match: (->>?)(')
-      captures:
-        1: punctuation.accessor.arrow.mysql
-        2: meta.string.mysql punctuation.definition.string.begin.mysql
-      push: mysql-inside-json-accessor-string
 
   statement-terminators:
     # $$ as custom statement delimiter, see <delimiter command>
@@ -3917,8 +3879,6 @@ variables:
     | type | user | view )
   # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY
   ddl_target_other_prefixes: (?i:json|relational|duality|masking)
-  # OPERATOR CLASS
-  ddl_target_other_suffixes: (?i:class)
   # (AGGREGATE FUNCTION: loadable functions)
   ddl_target_function_modifier: (?i:aggregate|specific)
 
