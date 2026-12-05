@@ -1177,6 +1177,82 @@ ALTER TRIGGER tr ON dbo.t AFTER INSERT AS SELECT 1;
 GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
 
+-- ALTER TRIGGER <schema name> . <trigger name> ON <table name> WITH ENCRYPTION
+--   INSTEAD OF INSERT AS <sql statement> ;
+ALTER TRIGGER s.tr ON t WITH ENCRYPTION INSTEAD OF INSERT AS SELECT 1;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                      ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.clause.with.sql
+--                                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                                           ^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.statement.select.sql
+--                                                                   ^ meta.statement.alter.sql meta.trigger.sql
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.other-name.sql
+--             ^ meta.other-name.sql punctuation.accessor.dot.sql
+--              ^^ meta.other-name.sql
+--                 ^^ keyword.other.sql
+--                    ^ meta.table-name.sql
+--                      ^^^^ keyword.other.tsql
+--                           ^^^^^^^^^^ constant.language.with.tsql
+--                                      ^^^^^^^ keyword.other.ddl.sql
+--                                              ^^ keyword.other.ddl.sql
+--                                                 ^^^^^^ keyword.other.ddl.sql
+--                                                        ^^ keyword.operator.assignment.as.sql
+--                                                           ^^^^^^ keyword.other.dml.sql
+--                                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                   ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
+-- ALTER TRIGGER <trigger name> ON DATABASE FOR <event type> AS <sql statement> ;
+ALTER TRIGGER tr ON DATABASE FOR DROP_TABLE AS PRINT 'x';
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                             ^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.statement.print.sql
+--                                                      ^ meta.statement.alter.sql meta.trigger.sql
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^^ meta.other-name.sql
+--               ^^ keyword.other.sql
+--                  ^^^^^^^^ storage.type.tsql
+--                           ^^^ keyword.other.ddl.sql
+--                               ^^^^^^^^^^ constant.language.event.tsql
+--                                          ^^ keyword.operator.assignment.as.sql
+--                                             ^^^^^ support.function.tsql
+--                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                    ^ meta.string.sql string.quoted.single.sql
+--                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                      ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
+-- ALTER TRIGGER <trigger name> ON ALL SERVER FOR LOGON AS <sql statement> ;
+ALTER TRIGGER tr ON ALL SERVER FOR LOGON AS PRINT 'x';
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                          ^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.statement.print.sql
+--                                                   ^ meta.statement.alter.sql meta.trigger.sql
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^^ meta.other-name.sql
+--               ^^ keyword.other.sql
+--                  ^^^ storage.modifier.tsql
+--                      ^^^^^^ storage.type.tsql
+--                             ^^^ keyword.other.ddl.sql
+--                                 ^^^^^ constant.language.event.tsql
+--                                       ^^ keyword.operator.assignment.as.sql
+--                                          ^^^^^ support.function.tsql
+--                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                 ^ meta.string.sql string.quoted.single.sql
+--                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                   ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER TYPE statements
 -- ----------------------------------------------------------------------------
@@ -4784,6 +4860,94 @@ CREATE TRIGGER tr ON ALL SERVER FOR LOGON AS PRINT 1;
 GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
 
+-- CREATE TRIGGER <trigger name> ON <view name> INSTEAD OF DELETE AS <sql statement> ;
+CREATE TRIGGER tr ON v INSTEAD OF DELETE AS DELETE FROM t WHERE a IN (SELECT a FROM deleted);
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.delete.sql
+--                                                                    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.delete.sql meta.statement.select.sql
+--                                                                                         ^ meta.statement.create.sql meta.trigger.sql meta.statement.delete.sql
+--                                                                                          ^ meta.statement.create.sql meta.trigger.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^^^^^^^ keyword.other.ddl.sql
+--                             ^^ keyword.other.ddl.sql
+--                                ^^^^^^ keyword.other.ddl.sql
+--                                       ^^ keyword.operator.assignment.as.sql
+--                                          ^^^^^^ keyword.other.dml.sql
+--                                                 ^^^^ keyword.other.dml.sql
+--                                                      ^ meta.table-name.sql
+--                                                        ^^^^^ keyword.other.dml.sql
+--                                                              ^ meta.column-name.sql
+--                                                                ^^ keyword.operator.comparison.sql
+--                                                                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                    ^^^^^^ meta.group.sql keyword.other.dml.sql
+--                                                                           ^ meta.group.sql meta.column-name.sql
+--                                                                             ^^^^ meta.group.sql keyword.other.dml.sql
+--                                                                                  ^^^^^^^ meta.group.sql meta.table-name.sql
+--                                                                                         ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                          ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
+-- CREATE TRIGGER <trigger name> ON <table name> AFTER INSERT , UPDATE , DELETE
+--   NOT FOR REPLICATION AS <sql statement> ;
+CREATE TRIGGER tr ON t AFTER INSERT, UPDATE, DELETE NOT FOR REPLICATION AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                         ^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.select.sql
+--                                                                                 ^ meta.statement.create.sql meta.trigger.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^^^^^ keyword.other.ddl.sql
+--                           ^^^^^^ keyword.other.ddl.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^^^^ keyword.other.ddl.sql
+--                                         ^ punctuation.separator.sequence.sql
+--                                           ^^^^^^ keyword.other.ddl.sql
+--                                                  ^^^ keyword.operator.logical.sql
+--                                                      ^^^ keyword.other.ddl.sql
+--                                                          ^^^^^^^^^^^ storage.modifier.tsql
+--                                                                      ^^ keyword.operator.assignment.as.sql
+--                                                                         ^^^^^^ keyword.other.dml.sql
+--                                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                 ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
+-- CREATE TRIGGER <trigger name> ON <table name> FOR UPDATE WITH APPEND AS <sql statement> ;
+CREATE TRIGGER tr ON t FOR UPDATE WITH APPEND AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                ^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.clause.with.sql
+--                                            ^^^ meta.statement.create.sql meta.trigger.sql
+--                                               ^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.select.sql
+--                                                       ^ meta.statement.create.sql meta.trigger.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^^^ keyword.other.ddl.sql
+--                         ^^^^^^ keyword.other.ddl.sql
+--                                ^^^^ keyword.other.tsql
+--                                     ^^^^^^ constant.language.with.tsql
+--                                            ^^ keyword.operator.assignment.as.sql
+--                                               ^^^^^^ keyword.other.dml.sql
+--                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                       ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
 -- CREATE TRIGGER <trigger name> ON <table name> AFTER INSERT
 --   AS EXTERNAL NAME <assembly name> . <class name> . <method name> ;
 CREATE TRIGGER tr ON t AFTER INSERT AS EXTERNAL NAME a.c.m;
@@ -4806,6 +4970,39 @@ CREATE TRIGGER tr ON t AFTER INSERT AS EXTERNAL NAME a.c.m;
 --                                                      ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                                                       ^ meta.other-name.sql
 --                                                        ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
+-- CREATE TRIGGER <trigger name> ON ALL SERVER WITH EXECUTE AS <string> AFTER <event group>
+--   AS <sql statement> ;
+CREATE TRIGGER tr ON ALL SERVER WITH EXECUTE AS 'u' AFTER DDL_DATABASE_LEVEL_EVENTS AS PRINT 'x';
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                              ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.clause.with.sql
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                     ^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.print.sql
+--                                                                                              ^ meta.statement.create.sql meta.trigger.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^ keyword.other.sql
+--                   ^^^ storage.modifier.tsql
+--                       ^^^^^^ storage.type.tsql
+--                              ^^^^ keyword.other.tsql
+--                                   ^^^^^^^ constant.language.with.tsql
+--                                           ^^ keyword.operator.assignment.as.sql
+--                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                               ^ meta.string.sql string.quoted.single.sql
+--                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                  ^^^^^ keyword.other.ddl.sql
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.event.tsql
+--                                                                                  ^^ keyword.operator.assignment.as.sql
+--                                                                                     ^^^^^ support.function.tsql
+--                                                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                            ^ meta.string.sql string.quoted.single.sql
+--                                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                              ^ punctuation.terminator.statement.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
@@ -6674,6 +6871,24 @@ DROP TRIGGER tr, tr2 ON DATABASE;
 --                   ^^ keyword.other.sql
 --                      ^^^^^^^^ storage.type.tsql
 --                              ^ punctuation.terminator.statement.sql
+
+-- DROP TRIGGER IF EXISTS <trigger name> ON ALL SERVER ;
+DROP TRIGGER IF EXISTS tr
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^ keyword.control.conditional.if.sql
+--              ^^^^^^ keyword.operator.logical.sql
+--                     ^^ meta.other-name.sql
+    ON ALL SERVER;
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--               ^ - meta.statement
+--  ^^ keyword.other.sql
+--     ^^^ storage.modifier.tsql
+--         ^^^^^^ storage.type.tsql
+--               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TYPE statements

@@ -8457,6 +8457,144 @@ END;
 -- ^ - meta.statement
 -- ^ punctuation.terminator.statement.sql
 
+-- CREATE TRIGGER <trigger name> BEFORE INSERT ON <schema name> . <table name> FOR EACH ROW
+--   <trigger body>
+CREATE TRIGGER tr BEFORE INSERT ON s.t FOR EACH ROW SET NEW.a = 1;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+-- ^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                  ^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.set.sql
+--                                                               ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^^^^^ keyword.other.ddl.sql
+--                       ^^^^^^ keyword.other.ddl.sql
+--                              ^^ keyword.other.sql
+--                                 ^ meta.table-name.sql
+--                                  ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                                   ^ meta.table-name.sql
+--                                     ^^^ keyword.other.ddl.sql
+--                                         ^^^^ storage.modifier.sql
+--                                              ^^^ storage.modifier.sql
+--                                                  ^^^ keyword.other.dml.sql
+--                                                      ^^^ variable.language.transition.sql
+--                                                         ^ punctuation.accessor.dot.sql
+--                                                          ^ meta.column-name.sql
+--                                                            ^ keyword.operator.assignment.sql
+--                                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- CREATE TRIGGER <trigger name> AFTER UPDATE ON <table name> FOR EACH ROW
+--   PRECEDES <schema name> . <trigger name> <trigger body>
+CREATE TRIGGER tr AFTER UPDATE ON t FOR EACH ROW PRECEDES s.tr2 INSERT INTO log VALUES (NEW.a);
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+-- ^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.insert.sql
+--                                                                                            ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^^^^ keyword.other.ddl.sql
+--                      ^^^^^^ keyword.other.ddl.sql
+--                             ^^ keyword.other.sql
+--                                ^ meta.table-name.sql
+--                                  ^^^ keyword.other.ddl.sql
+--                                      ^^^^ storage.modifier.sql
+--                                           ^^^ storage.modifier.sql
+--                                               ^^^^^^^^ keyword.other.ddl.sql
+--                                                        ^ meta.other-name.sql
+--                                                         ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                          ^^^ meta.other-name.sql
+--                                                              ^^^^^^ keyword.other.dml.sql
+--                                                                     ^^^^ keyword.other.dml.sql
+--                                                                          ^^^ meta.table-name.sql
+--                                                                              ^^^^^^ keyword.other.dml.II.sql
+--                                                                                     ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                                      ^^^ meta.group.sql meta.column-name.sql
+--                                                                                         ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                          ^ meta.group.sql meta.column-name.sql
+--                                                                                           ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                            ^ punctuation.terminator.statement.sql
+
+-- CREATE OR REPLACE TRIGGER <trigger name> BEFORE DELETE ON <table name> FOR EACH ROW
+--   <trigger body> (MariaDB)
+CREATE OR REPLACE TRIGGER tr BEFORE DELETE ON t FOR EACH ROW SET @a = OLD.a;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+-- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                           ^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.set.sql
+--                                                                         ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.ddl.sql
+--                ^^^^^^^ keyword.other.ddl.sql
+--                        ^^ entity.name.struct.other.sql
+--                           ^^^^^^ keyword.other.ddl.sql
+--                                  ^^^^^^ keyword.other.ddl.sql
+--                                         ^^ keyword.other.sql
+--                                            ^ meta.table-name.sql
+--                                              ^^^ keyword.other.ddl.sql
+--                                                  ^^^^ storage.modifier.sql
+--                                                       ^^^ storage.modifier.sql
+--                                                           ^^^ keyword.other.dml.sql
+--                                                               ^ variable.other.sql punctuation.definition.variable.sql
+--                                                                ^ variable.other.sql
+--                                                                  ^ keyword.operator.assignment.sql
+--                                                                    ^^^ meta.column-name.sql
+--                                                                       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                        ^ meta.column-name.sql
+--                                                                         ^ punctuation.terminator.statement.sql
+
+-- CREATE <definer clause> TRIGGER <schema name> . <trigger name> AFTER INSERT ON <table name>
+--   FOR EACH ROW FOLLOWS <trigger name> <trigger body> (split over lines)
+CREATE DEFINER = CURRENT_USER TRIGGER s.tr
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--                            ^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^ variable.parameter.definer.sql
+--             ^ keyword.operator.assignment.sql
+--               ^^^^^^^^^^^^ meta.function-call.sql support.function.user.sql
+--                            ^^^^^^^ keyword.other.ddl.sql
+--                                    ^ entity.name.struct.other.sql
+--                                     ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                                      ^^ entity.name.struct.other.sql
+    AFTER INSERT
+-- ^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^^^ keyword.other.ddl.sql
+--        ^^^^^^ keyword.other.ddl.sql
+    ON t
+-- ^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^ keyword.other.sql
+--     ^ meta.table-name.sql
+    FOR EACH
+-- ^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^ keyword.other.ddl.sql
+--      ^^^^ storage.modifier.sql
+    ROW
+-- ^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^ storage.modifier.sql
+    FOLLOWS tr2
+-- ^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^^^^^ keyword.other.ddl.sql
+--          ^^^ meta.other-name.sql
+    INSERT INTO u VALUES (NEW.a);
+-- ^ meta.statement.create.sql meta.trigger.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.insert.sql
+--                              ^ - meta.statement
+--  ^^^^^^ keyword.other.dml.sql
+--         ^^^^ keyword.other.dml.sql
+--              ^ meta.table-name.sql
+--                ^^^^^^ keyword.other.dml.II.sql
+--                       ^ meta.group.sql punctuation.section.group.begin.sql
+--                        ^^^ meta.group.sql meta.column-name.sql
+--                           ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                            ^ meta.group.sql meta.column-name.sql
+--                             ^ meta.group.sql punctuation.section.group.end.sql
+--                              ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TYPE statements
 -- ----------------------------------------------------------------------------
@@ -10106,6 +10244,19 @@ DROP TRIGGER IF EXISTS s.tr;
 --                      ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                       ^^ meta.other-name.sql
 --                         ^ punctuation.terminator.statement.sql
+
+-- DROP TRIGGER <schema name> . <trigger name>
+DROP TRIGGER s.tr;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+-- ^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--               ^ - meta.statement
+-- ^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^ meta.other-name.sql
+--            ^ meta.other-name.sql punctuation.accessor.dot.sql
+--             ^^ meta.other-name.sql
+--               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP USER statements

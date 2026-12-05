@@ -4815,6 +4815,171 @@ SELECT 1;
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.terminator.statement.sql
 
+-- CREATE TRIGGER <schema name> . <trigger name> AFTER UPDATE OF <trigger column list>
+--   ON <table name> REFERENCING OLD ROW AS <name> NEW ROW AS <name> FOR EACH ROW
+--   WHEN ( <search condition> ) <triggered SQL statement>
+CREATE TRIGGER s.tr AFTER UPDATE OF a, b ON s.t REFERENCING OLD ROW AS o NEW ROW AS n FOR EACH ROW WHEN (o.a <> n.a) INSERT INTO log VALUES (n.a);
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.insert.sql
+--                                                                                                                                               ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^ entity.name.struct.other.sql
+--              ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--               ^^ entity.name.struct.other.sql
+--                  ^^^^^ keyword.other.ddl.sql
+--                        ^^^^^^ keyword.other.ddl.sql
+--                               ^^ keyword.other.ddl.sql
+--                                  ^ meta.column-name.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^ meta.column-name.sql
+--                                       ^^ keyword.other.sql
+--                                          ^ meta.table-name.sql
+--                                           ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                                            ^ meta.table-name.sql
+--                                              ^^^^^^^^^^^ keyword.other.ddl.sql
+--                                                          ^^^ storage.modifier.sql
+--                                                              ^^^ storage.modifier.sql
+--                                                                  ^^ keyword.operator.assignment.as.sql
+--                                                                     ^ variable.other.sql
+--                                                                       ^^^ storage.modifier.sql
+--                                                                           ^^^ storage.modifier.sql
+--                                                                               ^^ keyword.operator.assignment.as.sql
+--                                                                                  ^ variable.other.sql
+--                                                                                    ^^^ keyword.other.ddl.sql
+--                                                                                        ^^^^ storage.modifier.sql
+--                                                                                             ^^^ storage.modifier.sql
+--                                                                                                 ^^^^ keyword.other.ddl.sql
+--                                                                                                      ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                                                       ^ meta.group.sql meta.column-name.sql
+--                                                                                                        ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                                         ^ meta.group.sql meta.column-name.sql
+--                                                                                                           ^^ meta.group.sql keyword.operator.comparison.sql
+--                                                                                                              ^ meta.group.sql meta.column-name.sql
+--                                                                                                               ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                                                ^ meta.group.sql meta.column-name.sql
+--                                                                                                                 ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                                                   ^^^^^^ keyword.other.dml.sql
+--                                                                                                                          ^^^^ keyword.other.dml.sql
+--                                                                                                                               ^^^ meta.table-name.sql
+--                                                                                                                                   ^^^^^^ keyword.other.dml.II.sql
+--                                                                                                                                          ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                                                                                           ^ meta.group.sql meta.column-name.sql
+--                                                                                                                                            ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                                                                             ^ meta.group.sql meta.column-name.sql
+--                                                                                                                                              ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                                                                               ^ punctuation.terminator.statement.sql
+
+-- CREATE TRIGGER <trigger name> AFTER INSERT ON <table name> REFERENCING NEW TABLE AS <name>
+--   FOR EACH STATEMENT BEGIN ATOMIC <SQL procedure statement> ; ... END
+CREATE TRIGGER tr AFTER INSERT ON t REFERENCING NEW TABLE AS nt FOR EACH STATEMENT BEGIN ATOMIC DELETE FROM u; INSERT INTO u SELECT * FROM nt; END;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                              ^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.delete.sql
+--                                                                                                           ^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                                             ^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.insert.sql
+--                                                                                                                           ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.insert.sql meta.statement.select.sql
+--                                                                                                                                           ^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                                                                                ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^^^^ keyword.other.ddl.sql
+--                      ^^^^^^ keyword.other.ddl.sql
+--                             ^^ keyword.other.sql
+--                                ^ meta.table-name.sql
+--                                  ^^^^^^^^^^^ keyword.other.ddl.sql
+--                                              ^^^ storage.modifier.sql
+--                                                  ^^^^^ storage.modifier.sql
+--                                                        ^^ keyword.operator.assignment.as.sql
+--                                                           ^^ variable.other.sql
+--                                                              ^^^ keyword.other.ddl.sql
+--                                                                  ^^^^ storage.modifier.sql
+--                                                                       ^^^^^^^^^ storage.modifier.sql
+--                                                                                 ^^^^^ meta.block.sql keyword.control.flow.begin.sql
+--                                                                                       ^^^^^^ meta.block.sql keyword.control.flow.begin.sql
+--                                                                                              ^^^^^^ meta.block.sql keyword.other.dml.sql
+--                                                                                                     ^^^^ meta.block.sql keyword.other.dml.sql
+--                                                                                                          ^ meta.block.sql meta.table-name.sql
+--                                                                                                           ^ meta.block.sql punctuation.terminator.statement.sql
+--                                                                                                             ^^^^^^ meta.block.sql keyword.other.dml.sql
+--                                                                                                                    ^^^^ meta.block.sql keyword.other.dml.sql
+--                                                                                                                         ^ meta.block.sql meta.table-name.sql
+--                                                                                                                           ^^^^^^ meta.block.sql keyword.other.dml.sql
+--                                                                                                                                  ^ meta.block.sql constant.other.wildcard.asterisk.sql
+--                                                                                                                                    ^^^^ meta.block.sql keyword.other.dml.sql
+--                                                                                                                                         ^^ meta.block.sql meta.table-name.sql
+--                                                                                                                                           ^ meta.block.sql punctuation.terminator.statement.sql
+--                                                                                                                                             ^^^ meta.block.sql keyword.control.flow.end.sql
+--                                                                                                                                                ^ punctuation.terminator.statement.sql
+
+-- CREATE TRIGGER <trigger name> BEFORE DELETE ON <table name> REFERENCING OLD <name>
+--   FOR EACH ROW WHEN ( <search condition> ) <triggered SQL statement>
+CREATE TRIGGER tr BEFORE DELETE ON t REFERENCING OLD o FOR EACH ROW WHEN (o.a > 0) SET o.a = 0;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                 ^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.set.sql
+--                                                                                            ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^^^^^ keyword.other.ddl.sql
+--                       ^^^^^^ keyword.other.ddl.sql
+--                              ^^ keyword.other.sql
+--                                 ^ meta.table-name.sql
+--                                   ^^^^^^^^^^^ keyword.other.ddl.sql
+--                                               ^^^ storage.modifier.sql
+--                                                   ^ variable.other.sql
+--                                                     ^^^ keyword.other.ddl.sql
+--                                                         ^^^^ storage.modifier.sql
+--                                                              ^^^ storage.modifier.sql
+--                                                                  ^^^^ keyword.other.ddl.sql
+--                                                                       ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                        ^ meta.group.sql meta.column-name.sql
+--                                                                         ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                          ^ meta.group.sql meta.column-name.sql
+--                                                                            ^ meta.group.sql keyword.operator.comparison.sql
+--                                                                              ^ meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                               ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                 ^^^ keyword.other.dml.sql
+--                                                                                     ^ variable.other.sql
+--                                                                                      ^ variable.other.sql punctuation.accessor.dot.sql
+--                                                                                       ^ variable.other.sql
+--                                                                                         ^ keyword.operator.assignment.sql
+--                                                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                            ^ punctuation.terminator.statement.sql
+
+-- CREATE TRIGGER <trigger name> AFTER DELETE ON <table name> REFERENCING OLD TABLE <name>
+--   FOR EACH STATEMENT <triggered SQL statement>
+CREATE TRIGGER tr AFTER DELETE ON t REFERENCING OLD TABLE ot FOR EACH STATEMENT DELETE FROM u;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                              ^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.delete.sql
+--                                                                                           ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^^^^ keyword.other.ddl.sql
+--                      ^^^^^^ keyword.other.ddl.sql
+--                             ^^ keyword.other.sql
+--                                ^ meta.table-name.sql
+--                                  ^^^^^^^^^^^ keyword.other.ddl.sql
+--                                              ^^^ storage.modifier.sql
+--                                                  ^^^^^ storage.modifier.sql
+--                                                        ^^ variable.other.sql
+--                                                           ^^^ keyword.other.ddl.sql
+--                                                               ^^^^ storage.modifier.sql
+--                                                                    ^^^^^^^^^ storage.modifier.sql
+--                                                                              ^^^^^^ keyword.other.dml.sql
+--                                                                                     ^^^^ keyword.other.dml.sql
+--                                                                                          ^ meta.table-name.sql
+--                                                                                           ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TYPE statements
 -- ----------------------------------------------------------------------------
@@ -5855,6 +6020,19 @@ DROP TRIGGER tr;
 --   ^^^^^^^ keyword.other.ddl.sql
 --           ^^ meta.other-name.sql
 --             ^ punctuation.terminator.statement.sql
+
+-- DROP TRIGGER <schema name> . <trigger name>
+DROP TRIGGER s.tr;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--               ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^ meta.other-name.sql
+--            ^ meta.other-name.sql punctuation.accessor.dot.sql
+--             ^^ meta.other-name.sql
+--               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TYPE statements

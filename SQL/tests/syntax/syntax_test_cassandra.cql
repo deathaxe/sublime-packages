@@ -2233,6 +2233,44 @@ CREATE TRIGGER IF NOT EXISTS tr ON t USING 'org.apache.cassandra.Trigger';
 --                                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                       ^ punctuation.terminator.statement.sql
 
+-- CREATE TRIGGER <trigger name> ON <keyspace name> . <table name> USING <string>
+CREATE TRIGGER tr ON ks.t USING 'org.apache.cassandra.triggers.AuditTrigger';
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                          ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^ keyword.other.sql
+--                   ^^ meta.table-name.sql
+--                     ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                      ^ meta.table-name.sql
+--                        ^^^^^ keyword.other.cql
+--                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                          ^ punctuation.terminator.statement.sql
+
+-- CREATE TRIGGER <quoted name> ON <table name> USING <string>
+CREATE TRIGGER "Tr" ON t USING 'c';
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
+--              ^^ entity.name.struct.other.sql
+--                ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
+--                  ^^ keyword.other.sql
+--                     ^ meta.table-name.sql
+--                       ^^^^^ keyword.other.cql
+--                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                              ^ meta.string.sql string.quoted.single.sql
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TYPE statements
 -- ----------------------------------------------------------------------------
@@ -2755,6 +2793,38 @@ DROP TRIGGER IF EXISTS tr ON t;
 --                        ^^ keyword.other.sql
 --                           ^ meta.table-name.sql
 --                            ^ punctuation.terminator.statement.sql
+
+-- DROP TRIGGER <trigger name> ON <keyspace name> . <table name>
+DROP TRIGGER tr ON ks.t;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                     ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^ meta.other-name.sql
+--              ^^ keyword.other.sql
+--                 ^^ meta.table-name.sql
+--                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                    ^ meta.table-name.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- DROP TRIGGER IF EXISTS <trigger name> ON <table name> (split over lines)
+DROP TRIGGER IF EXISTS tr
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^ keyword.control.conditional.if.sql
+--              ^^^^^^ keyword.operator.logical.sql
+--                     ^^ meta.other-name.sql
+    ON t;
+--^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--      ^ - meta.statement
+--  ^^ keyword.other.sql
+--     ^ meta.table-name.sql
+--      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TYPE statements
