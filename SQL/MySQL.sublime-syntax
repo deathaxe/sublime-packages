@@ -3859,6 +3859,10 @@ variables:
     | type | user | view )
   # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY, UNDO TABLESPACE
   ddl_target_other_prefixes: (?i:json|relational|duality|masking|undo)
+  # [ UNDO ] TABLESPACE, LIBRARY, MASKING POLICY
+  create_other_object_types: (?i:tablespace)
+  alter_other_object_types: (?i:tablespace)
+  drop_other_object_types: (?i:library|policy)
   # (AGGREGATE FUNCTION: loadable functions)
   ddl_target_function_modifier: (?i:aggregate|specific)
 

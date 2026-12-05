@@ -2918,6 +2918,12 @@ variables:
     | user | view )
   # ASYMMETRIC KEY, SYMMETRIC KEY (FULLTEXT CATALOG: FULLTEXT is an index modifier)
   ddl_target_other_prefixes: (?i:asymmetric|symmetric)
+  # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
+  # SYNONYM
+  create_other_object_types: (?i:aggregate|credential|rule)
+  alter_other_object_types: (?i:assembly|catalog|certificate|credential)
+  drop_other_object_types: |-
+    (?xi: aggregate | catalog | certificate | credential | login | rule | statistics | synonym )
 
   ddl_target_index_modifier: |-
     (?xi: clustered | fulltext | spatial | unique )

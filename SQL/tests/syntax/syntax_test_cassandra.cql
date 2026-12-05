@@ -304,6 +304,15 @@ ALTER TABLE t DROP IF EXISTS c;
 --                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER TRIGGER statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRIGGER <trigger name> (no Cassandra statement)
+ALTER TRIGGER x;
+--    ^^^^^^^ - keyword.other.ddl
+--            ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- ALTER TYPE statements
 -- ----------------------------------------------------------------------------
 
@@ -2121,6 +2130,15 @@ CREATE TABLE t (a int, PRIMARY
 --       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TRANSLATION <transliteration name> (no Cassandra statement)
+CREATE TRANSLATION x;
+--     ^^^^^^^^^^^ - keyword.other.ddl
+--                 ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE TRIGGER statements
 -- ----------------------------------------------------------------------------
 
@@ -2603,6 +2621,15 @@ DROP TABLE IF EXISTS userpermissions_by_userid;
 --            ^^^^^^ keyword.operator.logical
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
 --                                            ^ punctuation.terminator.statement
+
+-- ----------------------------------------------------------------------------
+-- DROP TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TRANSLATION <transliteration name> (no Cassandra statement)
+DROP TRANSLATION x;
+--   ^^^^^^^^^^^ - keyword.other.ddl
+--               ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements

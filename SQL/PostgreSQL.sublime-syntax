@@ -2296,6 +2296,10 @@ contexts:
       set: maybe-if-exists-clause
     - include: else-pop
 
+###[ DDL ALTER TRANSFORM STATEMENTS ]########################################
+
+  alter-transform: []
+
 ###[ DDL ALTER TRIGGER STATEMENTS ]############################################
 
   pgsql-alter-trigger:
@@ -3755,14 +3759,20 @@ variables:
   # ACCESS METHOD, EVENT TRIGGER, FOREIGN DATA WRAPPER, PROCEDURAL LANGUAGE,
   # MATERIALIZED VIEW, TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
   ddl_target_other_prefixes: (?i:access|data|event|foreign|materialized|procedural|search|text)
-  # OPERATOR { CLASS | FAMILY }, USER MAPPING
-  ddl_target_other_suffixes: (?i:class|family|mapping)
 
   # characters of operator names (CREATE | DROP OPERATOR)
   operator_chars: '[-+*/<>=~!@#%^&|`?]+'
 
   # CREATE RECURSIVE VIEW, CREATE DEFAULT CONVERSION, CREATE TRUSTED LANGUAGE
   ddl_target_other_modifier: (?i:recursive|default|trusted)
+  # CONVERSION, [ PROCEDURAL ] LANGUAGE, STATISTICS, TABLESPACE, ACCESS METHOD,
+  # FOREIGN DATA WRAPPER, PUBLICATION, SERVER, SUBSCRIPTION,
+  # TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
+  create_other_object_types: (?!)
+  alter_other_object_types: (?i:conversion|language|statistics|tablespace)
+  drop_other_object_types: |-
+    (?xi: configuration | conversion | dictionary | language | method | parser | publication
+    | server | statistics | subscription | tablespace | template | wrapper )
 
   ddl_target_table_modifier: (?i:global|local|temp(?:orary)?|unlogged|foreign)
 

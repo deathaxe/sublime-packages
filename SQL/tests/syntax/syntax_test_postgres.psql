@@ -54,6 +54,15 @@ value := E'\u1234 \U9876A001'
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER ACCESS METHOD statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ACCESS METHOD <access method name> (no PostgreSQL statement)
+ALTER ACCESS METHOD x;
+--           ^^^^^^ - keyword.other.ddl
+--                  ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- ALTER AGGREGATE statements
 -- ----------------------------------------------------------------------------
 
@@ -161,6 +170,22 @@ ALTER COLLATION c REFRESH;
 --              ^ meta.other-name.sql
 --                ^^^^^^^ keyword.other.ddl.psql
 --                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER CONVERSION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER CONVERSION <conversion name> RENAME TO <new name>
+ALTER CONVERSION c RENAME TO d;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                            ^ - meta.statement
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^ meta.other-name.sql
+--                 ^^^^^^ keyword.other.ddl.sql
+--                        ^^ keyword.other.ddl.sql
+--                           ^ entity.name.struct.other.sql
+--                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE statements
@@ -748,6 +773,23 @@ ALTER INDEX i ALTER 2 SET STATISTICS 10;
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER LANGUAGE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER PROCEDURAL LANGUAGE <language name> OWNER TO <new owner>
+ALTER PROCEDURAL LANGUAGE l OWNER TO r;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                    ^ - meta.statement
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^ keyword.other.ddl.sql
+--                        ^ meta.other-name.sql
+--                          ^^^^^ keyword.other.ddl.psql
+--                                ^^ keyword.other.ddl.psql
+--                                   ^ meta.role-name.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER LARGE OBJECT statements
 -- ----------------------------------------------------------------------------
 
@@ -1304,6 +1346,22 @@ ALTER SERVER s OWNER TO joe;
 --                   ^^ keyword.other.ddl.psql
 --                      ^^^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER STATISTICS statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER STATISTICS <statistics name> SET STATISTICS <new target>
+ALTER STATISTICS s SET STATISTICS 100;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                   ^ - meta.statement
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^ meta.other-name.sql
+--                 ^^^ keyword.other.ddl.psql
+--                     ^^^^^^^^^^ keyword.other.ddl.psql
+--                                ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER SUBSCRIPTION statements
@@ -2441,6 +2499,15 @@ ALTER TEXT SEARCH CONFIGURATION c ADD;
 --                              ^ meta.other-name.sql
 --                                ^^^ keyword.other.ddl.sql
 --                                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRANSFORM FOR <type name> LANGUAGE <language name> (no PostgreSQL statement)
+ALTER TRANSFORM FOR x LANGUAGE l;
+--    ^^^^^^^^^ - keyword.other.ddl
+--                  ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRIGGER statements
@@ -8658,6 +8725,15 @@ CREATE TEXT SEARCH TEMPLATE t (LEXIZE = dsimple_lexize);
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TRANSLATION <transliteration name> (no PostgreSQL statement)
+CREATE TRANSLATION x;
+--     ^^^^^^^^^^^ - keyword.other.ddl
+--                 ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE TRIGGER statements
 -- ----------------------------------------------------------------------------
 
@@ -9664,6 +9740,20 @@ DO $$ DECLARE i int = 0; BEGIN NULL; END $$;
 --                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP ACCESS METHOD statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ACCESS METHOD <access method name>
+DROP ACCESS METHOD m;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                  ^ - meta.statement
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^ keyword.other.ddl.sql
+--                 ^ meta.other-name.sql
+--                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP AGGREGATE statements
 -- ----------------------------------------------------------------------------
 
@@ -9736,6 +9826,37 @@ DROP CAST IF EXISTS (bigint AS int) RESTRICT;
 --                                ^ punctuation.section.group.end.sql
 --                                  ^^^^^^^^ keyword.other.sql
 --                                          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP COLUMN statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLUMN <column name> (no statement: a clause of ALTER TABLE)
+DROP COLUMN x;
+--   ^^^^^^ - keyword.other.ddl
+--          ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- DROP CONSTRAINT statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CONSTRAINT <constraint name> (no statement: a clause of ALTER TABLE)
+DROP CONSTRAINT x;
+--   ^^^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- DROP CONVERSION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CONVERSION <conversion name>
+DROP CONVERSION c;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--               ^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.ddl.sql
+--              ^ meta.other-name.sql
+--               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP DATABASE statements
@@ -9838,6 +9959,22 @@ DROP EXTENSION e;
 --              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP FOREIGN DATA WRAPPER statements
+-- ----------------------------------------------------------------------------
+
+-- DROP FOREIGN DATA WRAPPER <foreign data wrapper name> RESTRICT
+DROP FOREIGN DATA WRAPPER w RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                                  ^ - meta.statement
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^^^ keyword.other.ddl.sql
+--                ^^^^^^^ keyword.other.ddl.sql
+--                        ^ meta.other-name.sql
+--                          ^^^^^^^^ keyword.other.sql
+--                                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP FUNCTION statements
 -- ----------------------------------------------------------------------------
 
@@ -9896,6 +10033,19 @@ DROP FUNCTION f (int[], text[3][], numeric(10,2)[]);
 --                                               ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP LANGUAGE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP LANGUAGE <language name>
+DROP LANGUAGE l;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^ meta.statement.drop.sql
+--             ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.other-name.sql
+--             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP OPERATOR statements
@@ -10010,6 +10160,21 @@ DROP POLICY IF EXISTS p ON t CASCADE;
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP PUBLICATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP PUBLICATION <publication name> , <publication name>
+DROP PUBLICATION p, q;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                   ^ - meta.statement
+--   ^^^^^^^^^^^ keyword.other.ddl.sql
+--               ^ meta.other-name.sql
+--                ^ punctuation.separator.sequence.sql
+--                  ^ meta.other-name.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP RULE statements
 -- ----------------------------------------------------------------------------
 
@@ -10026,6 +10191,109 @@ DROP RULE r ON s.t;
 --              ^ meta.table-name.sql punctuation.accessor.dot.sql
 --               ^ meta.table-name.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SERVER statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SERVER <server name>
+DROP SERVER s;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^ meta.statement.drop.sql
+--           ^ - meta.statement
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^ meta.other-name.sql
+--           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP STATISTICS statements
+-- ----------------------------------------------------------------------------
+
+-- DROP STATISTICS <statistics name>
+DROP STATISTICS s;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--               ^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.ddl.sql
+--              ^ meta.other-name.sql
+--               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SUBSCRIPTION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SUBSCRIPTION <subscription name>
+DROP SUBSCRIPTION s;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                 ^ - meta.statement
+--   ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                ^ meta.other-name.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TABLESPACE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TABLESPACE <tablespace name>
+DROP TABLESPACE t;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--               ^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.ddl.sql
+--              ^ meta.other-name.sql
+--               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TEXT SEARCH statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TEXT SEARCH CONFIGURATION IF EXISTS <configuration name> CASCADE
+DROP TEXT SEARCH CONFIGURATION IF EXISTS c CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                                                ^ - meta.statement
+--   ^^^^ keyword.other.ddl.sql
+--        ^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                             ^^ keyword.control.conditional.if.sql
+--                                ^^^^^^ keyword.operator.logical.sql
+--                                       ^ meta.other-name.sql
+--                                         ^^^^^^^ keyword.other.sql
+--                                                ^ punctuation.terminator.statement.sql
+
+-- DROP TEXT SEARCH DICTIONARY <dictionary name>
+DROP TEXT SEARCH DICTIONARY d;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                           ^ - meta.statement
+--   ^^^^ keyword.other.ddl.sql
+--        ^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^^^ keyword.other.ddl.sql
+--                          ^ meta.other-name.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- DROP TEXT SEARCH PARSER <parser name>
+DROP TEXT SEARCH PARSER p;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                       ^ - meta.statement
+--   ^^^^ keyword.other.ddl.sql
+--        ^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^ keyword.other.ddl.sql
+--                      ^ meta.other-name.sql
+--                       ^ punctuation.terminator.statement.sql
+
+-- DROP TEXT SEARCH TEMPLATE <template name>
+DROP TEXT SEARCH TEMPLATE t;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                         ^ - meta.statement
+--   ^^^^ keyword.other.ddl.sql
+--        ^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^ keyword.other.ddl.sql
+--                        ^ meta.other-name.sql
+--                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSFORM statements
@@ -10048,6 +10316,15 @@ DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE plpython3u CASCADE;
 --                                           ^^^^^^^^^^ constant.other.language.sql
 --                                                      ^^^^^^^ keyword.other.sql
 --                                                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TRANSLATION <transliteration name> (no PostgreSQL statement)
+DROP TRANSLATION x;
+--   ^^^^^^^^^^^ - keyword.other.ddl
+--               ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements

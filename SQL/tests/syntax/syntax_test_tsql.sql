@@ -314,6 +314,32 @@ EXEC sp_xml_preparedocument @idoc OUTPUT, @doc;
 --                                        ^^^^ support.function.user.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER AGGREGATE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER AGGREGATE <aggregate name> (no T-SQL statement)
+ALTER AGGREGATE x;
+--    ^^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- ALTER ASSEMBLY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ASSEMBLY <assembly name> WITH PERMISSION_SET = SAFE
+ALTER ASSEMBLY a WITH PERMISSION_SET = SAFE;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                         ^ - meta.statement
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.other-name.sql
+--               ^^^^ meta.clause.with.sql keyword.other.tsql
+--                    ^^^^^^^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
+--                                   ^ meta.clause.with.sql keyword.operator.assignment.tsql
+--                                     ^^^^ meta.clause.with.sql string.unquoted.sql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER AUTHORIZATION statements
 -- ----------------------------------------------------------------------------
 
@@ -331,6 +357,56 @@ ALTER AUTHORIZATION ON SCHEMA::s TO u;
 --                               ^^ keyword.context.sql
 --                                  ^ meta.role-name.sql
 --                                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER CERTIFICATE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER CERTIFICATE <certificate name> WITH ACTIVE FOR BEGIN_DIALOG = ON
+ALTER CERTIFICATE c WITH ACTIVE FOR BEGIN_DIALOG = ON;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                   ^ - meta.statement
+--    ^^^^^^^^^^^ keyword.other.ddl.sql
+--                ^ meta.other-name.sql
+--                  ^^^^ meta.clause.with.sql keyword.other.tsql
+--                       ^^^^^^ meta.clause.with.sql constant.language.with.tsql
+--                              ^^^ meta.clause.with.sql constant.language.with.tsql
+--                                  ^^^^^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
+--                                               ^ meta.clause.with.sql keyword.operator.assignment.tsql
+--                                                 ^^ meta.clause.with.sql constant.language.boolean.sql
+--                                                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER CREDENTIAL statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER CREDENTIAL <credential name> WITH IDENTITY = '<identity name>'
+ALTER CREDENTIAL c WITH IDENTITY = 'i';
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                    ^ - meta.statement
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^ meta.other-name.sql
+--                 ^^^^ meta.clause.with.sql keyword.other.tsql
+--                      ^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
+--                               ^ meta.clause.with.sql keyword.operator.assignment.tsql
+--                                 ^ meta.clause.with.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^ meta.clause.with.sql meta.string.sql string.quoted.single.sql
+--                                   ^ meta.clause.with.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER FULLTEXT CATALOG statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER FULLTEXT CATALOG <catalog name> REBUILD
+ALTER FULLTEXT CATALOG c REBUILD;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ keyword.other.ddl.sql
+--                     ^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER INDEX statements
@@ -693,6 +769,15 @@ ALTER ROLE r
 --   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER RULE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER RULE <rule name> (no T-SQL statement)
+ALTER RULE x;
+--    ^^^^ - keyword.other.ddl
+--         ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- ALTER SCHEMA statements
 -- ----------------------------------------------------------------------------
 
@@ -731,6 +816,15 @@ ALTER SCHEMA s TRANSFER TYPE::dbo.t;
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER STATISTICS statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER STATISTICS <statistics name> (no T-SQL statement)
+ALTER STATISTICS x;
+--    ^^^^^^^^^^ - keyword.other.ddl
+--               ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- ALTER SYMMETRIC KEY statements
 -- ----------------------------------------------------------------------------
 
@@ -752,6 +846,15 @@ ALTER SYMMETRIC KEY k ADD ENCRYPTION BY PASSWORD = 'p';
 --                                                  ^ meta.string.sql string.quoted.single.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER SYNONYM statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SYNONYM <synonym name> (no T-SQL statement)
+ALTER SYNONYM x;
+--    ^^^^^^^ - keyword.other.ddl
+--            ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLE statements
@@ -1644,6 +1747,28 @@ OPEN c;
 --    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE AGGREGATE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE AGGREGATE <aggregate name> ( @<param name> <input type> ) RETURNS <return type>
+--   EXTERNAL NAME <assembly name> . <class name>
+CREATE AGGREGATE dbo.a (@v int) RETURNS int EXTERNAL NAME asm.cls;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                               ^ - meta.statement
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^ entity.name.struct.other.sql
+--                  ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                   ^ entity.name.struct.other.sql
+--                     ^ meta.group.sql punctuation.section.group.begin.sql
+--                      ^ meta.group.sql variable.other.readwrite.sql punctuation.definition.variable.sql
+--                       ^ meta.group.sql variable.other.readwrite.sql
+--                         ^^^ meta.group.sql storage.type.sql
+--                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                      ^^^ storage.type.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE ASSEMBLY statements
 -- ----------------------------------------------------------------------------
 
@@ -1832,6 +1957,15 @@ CREATE CERTIFICATE c AUTHORIZATION dbo FROM FILE = 'c.cer';
 --                                                  ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                        ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE CONVERSION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CONVERSION <conversion name> (no T-SQL statement)
+CREATE CONVERSION x;
+--     ^^^^^^^^^^ - keyword.other.ddl
+--                ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- CREATE CREDENTIAL statements
@@ -2293,6 +2427,15 @@ GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- CREATE GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE GROUP <group name> (no T-SQL statement)
+CREATE GROUP x;
+--     ^^^^^ - keyword.other.ddl
+--           ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
 
@@ -2559,6 +2702,15 @@ CREATE PRIMARY XML INDEX ix ON t (x);
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE LANGUAGE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE LANGUAGE <language name> (no T-SQL statement)
+CREATE LANGUAGE x;
+--     ^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE LOGIN statements
 -- ----------------------------------------------------------------------------
 
@@ -2653,6 +2805,24 @@ CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'p';
 --                                          ^ meta.string.sql string.quoted.single.sql
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE MEMBER statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE MEMBER <member name> (no T-SQL statement)
+CREATE MEMBER x;
+--     ^^^^^^ - keyword.other.ddl
+--            ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- CREATE OPERATOR statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE OPERATOR <operator name> (no T-SQL statement)
+CREATE OPERATOR x;
+--     ^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- CREATE PARTITION FUNCTION statements
@@ -3449,6 +3619,22 @@ CREATE ROLE r AUTHORIZATION dbo;
 --            ^^^^^^^^^^^^^ storage.modifier.sql
 --                          ^^^ meta.role-name.sql
 --                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE RULE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE RULE <rule name> AS <condition expression>
+CREATE RULE r AS @v > 0;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                     ^ - meta.statement
+--     ^^^^ keyword.other.ddl.sql
+--          ^ entity.name.struct.other.sql
+--            ^^ keyword.operator.assignment.as.sql
+--                  ^ keyword.operator.comparison.sql
+--                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE SEQUENCE statements
@@ -4276,6 +4462,24 @@ CREATE TABLE t (b BIGINT GENERATED ALWAYS AS TRANSACTION_ID END, c BIGINT GENERA
 --                                                                                                                  ^^^^^^ keyword.other.tsql
 --                                                                                                                        ^ punctuation.section.group.end.sql
 --                                                                                                                         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE TABLESPACE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TABLESPACE <tablespace name> (no T-SQL statement)
+CREATE TABLESPACE x;
+--     ^^^^^^^^^^ - keyword.other.ddl
+--                ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- CREATE TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TRANSLATION <transliteration name> (no T-SQL statement)
+CREATE TRANSLATION x;
+--     ^^^^^^^^^^^ - keyword.other.ddl
+--                 ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRIGGER statements
@@ -5892,6 +6096,23 @@ DISABLE TRIGGER ALL ON DATABASE;
 --                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP AGGREGATE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP AGGREGATE IF EXISTS <schema name> . <aggregate name>
+DROP AGGREGATE IF EXISTS dbo.a;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                            ^ - meta.statement
+--   ^^^^^^^^^ keyword.other.ddl.sql
+--             ^^ keyword.control.conditional.if.sql
+--                ^^^^^^ keyword.operator.logical.sql
+--                       ^^^ meta.other-name.sql
+--                          ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                           ^ meta.other-name.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP ASSEMBLY statements
 -- ----------------------------------------------------------------------------
 
@@ -5932,6 +6153,77 @@ DROP ASYMMETRIC KEY k REMOVE PROVIDER KEY;
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP CERTIFICATE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CERTIFICATE <certificate name>
+DROP CERTIFICATE c;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                ^ - meta.statement
+--   ^^^^^^^^^^^ keyword.other.ddl.sql
+--               ^ meta.other-name.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP COLUMN statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLUMN <column name> (no statement: a clause of ALTER TABLE)
+DROP COLUMN x;
+--   ^^^^^^ - keyword.other.ddl
+--          ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- DROP CONSTRAINT statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CONSTRAINT <constraint name> (no statement: a clause of ALTER TABLE)
+DROP CONSTRAINT x;
+--   ^^^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- DROP CREDENTIAL statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CREDENTIAL <credential name>
+DROP CREDENTIAL c;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--               ^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.ddl.sql
+--              ^ meta.other-name.sql
+--               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP FULLTEXT CATALOG statements
+-- ----------------------------------------------------------------------------
+
+-- DROP FULLTEXT CATALOG <catalog name>
+DROP FULLTEXT CATALOG c;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                     ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^ keyword.other.ddl.sql
+--                    ^ meta.other-name.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP LOGIN statements
+-- ----------------------------------------------------------------------------
+
+-- DROP LOGIN <login name>
+DROP LOGIN l;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^ meta.statement.drop.sql
+--          ^ - meta.statement
+--   ^^^^^ keyword.other.ddl.sql
+--         ^ meta.other-name.sql
+--          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP MASTER KEY statements
 -- ----------------------------------------------------------------------------
 
@@ -5959,6 +6251,36 @@ DROP PARTITION SCHEME ps;
 --             ^^^^^^ keyword.other.ddl.sql
 --                    ^^ meta.other-name.sql
 --                      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP RULE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP RULE IF EXISTS <rule name>
+DROP RULE IF EXISTS r;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                   ^ - meta.statement
+--   ^^^^ keyword.other.ddl.sql
+--        ^^ keyword.control.conditional.if.sql
+--           ^^^^^^ keyword.operator.logical.sql
+--                  ^ meta.other-name.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP STATISTICS statements
+-- ----------------------------------------------------------------------------
+
+-- DROP STATISTICS <table name> . <statistics name>
+DROP STATISTICS t.s;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                 ^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.ddl.sql
+--              ^ meta.other-name.sql
+--               ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                ^ meta.other-name.sql
+--                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP SYMMETRIC KEY statements
@@ -6002,6 +6324,15 @@ drop table foobar
 --  ^ - keyword
 --   ^^^^^ keyword.other
 --         ^^^^^^ meta.table-name
+
+-- ----------------------------------------------------------------------------
+-- DROP TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TRANSLATION <transliteration name> (no T-SQL statement)
+DROP TRANSLATION x;
+--   ^^^^^^^^^^^ - keyword.other.ddl
+--               ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements

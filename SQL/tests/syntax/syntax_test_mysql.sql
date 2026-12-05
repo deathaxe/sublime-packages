@@ -1302,6 +1302,15 @@ ALTER LIBRARY jslib.lib1 COMMENT "x";
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER MASKING POLICY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER MASKING POLICY <policy name> (no MySQL statement)
+ALTER MASKING POLICY x;
+--            ^^^^^^ - keyword.other.ddl
+--                   ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- ALTER SCHEMA statements
 -- ----------------------------------------------------------------------------
 
@@ -2829,6 +2838,34 @@ ALTER TABLE t DISCARD TABLESPACE;
 --                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER TABLESPACE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TABLESPACE <tablespace name> RENAME TO <tablespace name>
+ALTER TABLESPACE ts RENAME TO ts2;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^ meta.other-name.sql
+
+-- ALTER UNDO TABLESPACE <tablespace name> SET INACTIVE
+ALTER UNDO TABLESPACE ts SET INACTIVE;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--    ^^^^ keyword.other.ddl.sql
+--         ^^^^^^^^^^ keyword.other.ddl.sql
+--                    ^^ meta.other-name.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER TRIGGER statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRIGGER <trigger name> (no MySQL statement)
+ALTER TRIGGER x;
+--    ^^^^^^^ - keyword.other.ddl
+--            ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- ALTER USER statements
 -- ----------------------------------------------------------------------------
 
@@ -3804,6 +3841,15 @@ CREATE ASSERTION a CHECK (1 = 1);
 --               ^ - entity.name
 
 -- ----------------------------------------------------------------------------
+-- CREATE CONVERSION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CONVERSION <conversion name> (no MySQL statement)
+CREATE CONVERSION x;
+--     ^^^^^^^^^^ - keyword.other.ddl
+--                ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE DATABASE statements
 -- ----------------------------------------------------------------------------
 
@@ -4754,6 +4800,15 @@ CREATE FUNCTION f(a INT) RETURNS INT LANGUAGE JAVASCRIPT AS 'return a + ''1'';';
 --                                                                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE GROUP <group name> (no MySQL statement)
+CREATE GROUP x;
+--     ^^^^^ - keyword.other.ddl
+--           ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
 
@@ -5209,6 +5264,15 @@ FROM customers AS c;
 --                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE LANGUAGE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE LANGUAGE <language name> (no MySQL statement)
+CREATE LANGUAGE x;
+--     ^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE LIBRARY statements
 -- ----------------------------------------------------------------------------
 
@@ -5405,6 +5469,24 @@ CREATE MASKING POLICY p (x) CASE WHEN CURRENT_USER_IN('u1'@'%', u2@localhost) TH
 --                                                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                            ^^^ keyword.control.conditional.end.sql
 --                                                                                               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE MEMBER statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE MEMBER <member name> (no MySQL statement)
+CREATE MEMBER x;
+--     ^^^^^^ - keyword.other.ddl
+--            ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- CREATE OPERATOR statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE OPERATOR <operator name> (no MySQL statement)
+CREATE OPERATOR x;
+--     ^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROCEDURE statements
@@ -6057,6 +6139,15 @@ CREATE ROLE r1, 'r2'@'%', r3@localhost;
 --                          ^ meta.role.sql entity.name.role.sql punctuation.accessor.at.sql
 --                           ^^^^^^^^^ meta.role.sql entity.name.role.sql
 --                                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE RULE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE RULE <rule name> (no MySQL statement)
+CREATE RULE x;
+--     ^^^^ - keyword.other.ddl
+--          ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- CREATE SCHEMA statements
@@ -8023,6 +8114,44 @@ SET = utf8mb4;
 --           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE TABLESPACE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TABLESPACE <tablespace name> ADD DATAFILE '<file name>' ENGINE = <engine name>
+CREATE TABLESPACE ts ADD DATAFILE 'ts.ibd' ENGINE = InnoDB;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                        ^ - meta.statement
+--     ^^^^^^^^^^ keyword.other.ddl.sql
+--                ^^ entity.name.struct.other.sql
+--                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                 ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                        ^ punctuation.terminator.statement.sql
+
+-- CREATE UNDO TABLESPACE <tablespace name> ADD DATAFILE '<file name>'
+CREATE UNDO TABLESPACE ts ADD DATAFILE 'ts.ibu';
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                             ^ - meta.statement
+--     ^^^^ keyword.other.ddl.sql
+--          ^^^^^^^^^^ keyword.other.ddl.sql
+--                     ^^ entity.name.struct.other.sql
+--                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                      ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TRANSLATION <transliteration name> (no MySQL statement)
+CREATE TRANSLATION x;
+--     ^^^^^^^^^^^ - keyword.other.ddl
+--                 ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE TRIGGER statements
 -- ----------------------------------------------------------------------------
 
@@ -9272,6 +9401,24 @@ DROP
 --  ^ - keyword
 
 -- ----------------------------------------------------------------------------
+-- DROP COLUMN statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLUMN <column name> (no statement: a clause of ALTER TABLE)
+DROP COLUMN x;
+--   ^^^^^^ - keyword.other.ddl
+--          ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- DROP CONSTRAINT statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CONSTRAINT <constraint name> (no statement: a clause of ALTER TABLE)
+DROP CONSTRAINT x;
+--   ^^^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- DROP DATABASE statements
 -- ----------------------------------------------------------------------------
 
@@ -9690,6 +9837,15 @@ DROP UNDO TABLESPACE ts ENGINE = InnoDB;
 --                      ^^^^^^ variable.parameter.sql
 --                             ^ keyword.operator.assignment.sql
 --                                     ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TRANSLATION <transliteration name> (no MySQL statement)
+DROP TRANSLATION x;
+--   ^^^^^^^^^^^ - keyword.other.ddl
+--               ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements

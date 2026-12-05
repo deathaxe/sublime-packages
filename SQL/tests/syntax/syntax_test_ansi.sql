@@ -105,6 +105,33 @@
 --      ^ invalid.illegal.stray.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER ASSERTION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ASSERTION <constraint name> (no ISO statement)
+ALTER ASSERTION x;
+--    ^^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- ALTER CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER CHARACTER SET <character set name> (no ISO statement)
+ALTER CHARACTER SET x;
+--              ^^^ - keyword.other.ddl
+--                  ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- ALTER COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER COLLATION <collation name> (no ISO statement)
+ALTER COLLATION x;
+--    ^^^^^^^^^ - keyword.other.ddl
+--              ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
 -- ----------------------------------------------------------------------------
 
@@ -1139,6 +1166,24 @@ ALTER TRANSFORMS FOR t1 g (DROP (TO SQL, FROM SQL RESTRICT));
 --                                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRANSLATION <transliteration name> (no ISO statement)
+ALTER TRANSLATION x;
+--    ^^^^^^^^^^^ - keyword.other.ddl
+--                ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- ALTER TRIGGER statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRIGGER <trigger name> (no ISO statement)
+ALTER TRIGGER x;
+--    ^^^^^^^ - keyword.other.ddl
+--            ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- ALTER TYPE statements
 -- ----------------------------------------------------------------------------
 
@@ -1174,6 +1219,15 @@ ALTER TYPE addr DROP ATTRIBUTE city RESTRICT;
 --                             ^^^^ meta.column-name.sql
 --                                  ^^^^^^^^ keyword.other.sql
 --                                          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER VIEW statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER VIEW <table name> (no ISO statement)
+ALTER VIEW x;
+--    ^^^^ - keyword.other.ddl
+--         ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- CALL statements
@@ -1468,6 +1522,21 @@ CREATE CAST (t1 AS t2) WITH SPECIFIC FUNCTION sf AS ASSIGNMENT;
 --                                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CHARACTER SET <character set name> AS GET <character set specification>
+CREATE CHARACTER SET cs AS GET latin1;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                   ^ - meta.statement
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^ keyword.other.ddl.sql
+--                   ^^ entity.name.struct.other.sql
+--                      ^^ keyword.operator.assignment.as.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements
 -- ----------------------------------------------------------------------------
 
@@ -1508,6 +1577,24 @@ CREATE COLLATION s.c FOR latin1 FROM c PAD SPACE;
 --                                     ^^^ storage.modifier.sql
 --                                         ^^^^^ storage.modifier.sql
 --                                              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE COLUMN statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE COLUMN <column name> (no statement: a clause of ALTER TABLE)
+CREATE COLUMN x;
+--     ^^^^^^ - keyword.other.ddl
+--            ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- CREATE CONSTRAINT statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CONSTRAINT <constraint name> (no statement: a clause of ALTER TABLE)
+CREATE CONSTRAINT x;
+--     ^^^^^^^^^^ - keyword.other.ddl
+--                ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements
@@ -4487,6 +4574,18 @@ CREATE TRANSFORMS FOR t1 g (TO SQL WITH FUNCTION f2);
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TRANSLATION <transliteration name> FOR <source character set specification>
+--   TO <target character set specification> FROM <transliteration source>
+CREATE TRANSLATION t FOR a TO b FROM f;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^ keyword.other.ddl.sql
+--                 ^ entity.name.struct.other.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE TRIGGER statements
 -- ----------------------------------------------------------------------------
 
@@ -5389,6 +5488,20 @@ DROP CAST (t1 AS INTEGER) CASCADE;
 --                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CHARACTER SET <character set name>
+DROP CHARACTER SET cs;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                   ^ - meta.statement
+--   ^^^^^^^^^ keyword.other.ddl.sql
+--             ^^^ keyword.other.ddl.sql
+--                 ^^ meta.other-name.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP COLLATION statements
 -- ----------------------------------------------------------------------------
 
@@ -5696,6 +5809,19 @@ DROP TRANSFORMS g FOR t1 RESTRICT;
 --                    ^^ support.type.sql
 --                       ^^^^^^^^ keyword.other.sql
 --                               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TRANSLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TRANSLATION <transliteration name>
+DROP TRANSLATION t;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                ^ - meta.statement
+--   ^^^^^^^^^^^ keyword.other.ddl.sql
+--               ^ meta.other-name.sql
+--                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements
