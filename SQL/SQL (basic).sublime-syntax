@@ -226,14 +226,14 @@ contexts:
         - expect-other-creation-name
         - maybe-if-exists-clause
 
-  inside-create-assertion-statement:
-    - include: column-modifiers
-    - include: inside-create-common-statement
-
   assertion-meta:
     - meta_include_prototype: false
     - meta_scope: meta.assertion.sql
     - include: immediately-pop
+
+  inside-create-assertion-statement:
+    - include: column-modifiers
+    - include: inside-create-common-statement
 
 ###[ DDL CREATE CAST STATEMENTS ]##############################################
 
@@ -248,6 +248,11 @@ contexts:
         - cast-meta
         - inside-create-cast-statement
         - maybe-cast-data-type-group
+
+  cast-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.cast.sql
+    - include: immediately-pop
 
   inside-create-cast-statement:
     - include: cast-as-clauses
@@ -331,11 +336,6 @@ contexts:
     - include: assignment-as-operators
     - include: expect-types
 
-  cast-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.cast.sql
-    - include: immediately-pop
-
 ###[ DDL CREATE COLLATION STATEMENTS ]#########################################
 
   create-collation:
@@ -352,6 +352,11 @@ contexts:
         - expect-other-creation-name
         - maybe-if-exists-clause
 
+  collation-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.collation.sql
+    - include: immediately-pop
+
   inside-create-collation-statement:
     - match: \b(?i:for|from)\b
       scope: keyword.other.ddl.sql
@@ -359,11 +364,6 @@ contexts:
     - match: \b(?i:no|pad|space)\b
       scope: storage.modifier.sql
     - include: inside-create-common-statement
-
-  collation-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.collation.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE DOMAIN STATEMENTS ]############################################
 
@@ -382,15 +382,15 @@ contexts:
         - expect-other-creation-name
         - maybe-if-exists-clause
 
-  inside-create-domain-statement:
-    - include: assignment-as-operators
-    - include: column-modifiers
-    - include: inside-create-common-statement
-
   domain-meta:
     - meta_include_prototype: false
     - meta_scope: meta.domain.sql
     - include: immediately-pop
+
+  inside-create-domain-statement:
+    - include: assignment-as-operators
+    - include: column-modifiers
+    - include: inside-create-common-statement
 
 ###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
 
@@ -437,6 +437,11 @@ contexts:
         - expect-index-creation-name
         - maybe-create-index-if-exists-clause
 
+  index-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.index.sql
+    - include: immediately-pop
+
   inside-create-index-statement:
     # <index predicate> ::= WHERE <search condition>
     # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL)
@@ -463,11 +468,6 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: else-pop
-
-  index-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.index.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
@@ -510,6 +510,11 @@ contexts:
         - inside-create-property-graph-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
+
+  graph-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.graph.sql
+    - include: immediately-pop
 
   inside-create-property-graph-statement:
     - include: graph-element-tables-clauses
@@ -652,11 +657,6 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-graph-element-table
-
-  graph-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.graph.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
@@ -2623,6 +2623,22 @@ contexts:
         - inside-set-statement
         - maybe-set-target
 
+  inside-set-statement:
+    - meta_scope: meta.statement.set.sql
+    - include: pop-before-statement-end
+    # <assignment statement> ::= <singleton variable assignment> | <multiple variable assignment>
+    # <singleton variable assignment> ::= SET <assignment target> = <assignment source>
+    # <multiple variable assignment> ::= SET <assignment target list> = <assigned row>
+    # (SQL/PSM; := is a vendor extension)
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-statement
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#singleton-variable-assignment
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
+    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}\s*:?=(?!=))
+      push: expect-variable-name
+    - match: ':?=(?!=)'
+      scope: keyword.operator.assignment.sql
+    - include: sql
+
   maybe-set-target:
     # see <multiple variable assignment>
     # <assignment target list> ::= ( <assignment target> [ { , <assignment target> }... ] )
@@ -2744,22 +2760,6 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: else-pop
-
-  inside-set-statement:
-    - meta_scope: meta.statement.set.sql
-    - include: pop-before-statement-end
-    # <assignment statement> ::= <singleton variable assignment> | <multiple variable assignment>
-    # <singleton variable assignment> ::= SET <assignment target> = <assignment source>
-    # <multiple variable assignment> ::= SET <assignment target list> = <assigned row>
-    # (SQL/PSM; := is a vendor extension)
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-statement
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#singleton-variable-assignment
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
-    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}\s*:?=(?!=))
-      push: expect-variable-name
-    - match: ':?=(?!=)'
-      scope: keyword.operator.assignment.sql
-    - include: sql
 
   transition-variables:
     # <transition table or variable> ::= OLD [ ROW ] [ AS ] <old transition variable name>
@@ -3442,51 +3442,6 @@ contexts:
     - include: with-clause-keywords
     - include: with-clause-else-fail
 
-  with-insert-statement:
-    - meta_content_scope: meta.statement.insert.sql
-    - include: insert-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-merge-statement:
-    - meta_content_scope: meta.statement.merge.sql
-    - include: merge-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-select-statement:
-    - meta_content_scope: meta.statement.select.sql
-    - include: select-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-update-statement:
-    - meta_content_scope: meta.statement.update.sql
-    - include: update-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-other-statement:
-    - match: \b(?i:with)\b
-      scope: keyword.other.dml.sql
-      set:
-        - with-clause-meta
-        - with-list-element
-        - expect-first-with-list-element
-        - maybe-recursive
-    - include: immediately-pop
-
-  with-other-clause:
-    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
-    - match: \b(?i:with)\b
-      scope: keyword.other.dml.sql
-      set:
-        - with-clause-meta
-        - inside-other-with-clause
-
-  inside-other-with-clause:
-    - include: else-pop
-
   with-clause-else-fail:
     - match: (?=\S)
       fail: with-clause
@@ -3559,6 +3514,51 @@ contexts:
     - match: \b(?i:depth|breadth|first)\b
       scope: keyword.other.dml.sql
     - include: maybe-dml-by-keyword
+
+  with-insert-statement:
+    - meta_content_scope: meta.statement.insert.sql
+    - include: insert-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-merge-statement:
+    - meta_content_scope: meta.statement.merge.sql
+    - include: merge-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-other-clause:
+    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.sql
+      set:
+        - with-clause-meta
+        - inside-other-with-clause
+
+  inside-other-with-clause:
+    - include: else-pop
+
+  with-other-statement:
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.sql
+      set:
+        - with-clause-meta
+        - with-list-element
+        - expect-first-with-list-element
+        - maybe-recursive
+    - include: immediately-pop
+
+  with-select-statement:
+    - meta_content_scope: meta.statement.select.sql
+    - include: select-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-update-statement:
+    - meta_content_scope: meta.statement.update.sql
+    - include: update-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
 
   without-clause-meta:
     # a WITHOUT clause including its arguments

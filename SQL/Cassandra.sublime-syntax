@@ -216,6 +216,91 @@ contexts:
       set: maybe-single-string
     - include: else-pop
 
+###[ DDL DROP DOMAIN STATEMENTS ]##############################################
+
+  drop-domain: []
+
+###[ DDL DROP SEQUENCE STATEMENTS ]############################################
+
+  drop-sequence: []
+
+###[ DML BATCH STATEMENTS ]####################################################
+
+  cql-batch-statements:
+    # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
+    #   [ USING <update parameter> [ AND <update parameter> ... ] ]
+    #   <modification statement> [ ; <modification statement> ... ] APPLY BATCH
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
+    - match: \b(?i:begin)\b
+      scope: keyword.other.dml.cql
+      push:
+        - cql-inside-batch-statement
+        - cql-maybe-batch-type
+
+  cql-inside-batch-statement:
+    # see <batch statement>; the modification statements are terminated inside
+    - meta_scope: meta.statement.batch.sql
+    - match: \b(?i:apply)\b
+      scope: keyword.other.dml.cql
+      push: cql-batch-end
+    - include: cql-update-parameter-clauses
+    - include: sql
+
+  cql-batch-end:
+    # see <batch statement>: APPLY BATCH (ends the batch statement)
+    - match: \b(?i:batch)\b
+      scope: keyword.other.dml.cql
+      pop: 2
+    - match: (?=\S)
+      pop: 2
+
+  cql-maybe-batch-type:
+    # see <batch statement>: [ UNLOGGED | COUNTER ] BATCH
+    - match: \b(?i:unlogged|counter)\b
+      scope: storage.modifier.cql
+    - match: \b(?i:batch)\b
+      scope: keyword.other.dml.cql
+      pop: 1
+    - include: else-pop
+
+###[ DML COPY STATEMENTS ]#####################################################
+
+  cql-copy-statements:
+    # <copy statement> ::= COPY <table name> [ ( <column name> [ , <column name> ... ] ) ]
+    #   { FROM | TO } <file name> [ WITH <copy option> = <value> [ AND ... ] ]
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
+    - match: \b(?i:copy)\b
+      scope: keyword.other.dml.cql
+      push:
+        - cql-inside-copy-statement
+        - cql-maybe-copy-direction
+        - maybe-group
+        - expect-table-name
+
+  cql-inside-copy-statement:
+    - meta_scope: meta.statement.copy.sql
+    - match: \b(?i:with)\b
+      scope: keyword.other.cql
+      push:
+        - with-clause-meta
+        - cql-inside-copy-with-clause
+    - include: pop-before-statement-end
+    - include: sql
+
+  cql-inside-copy-with-clause:
+    # see <copy statement>: WITH <copy option> = <value> [ AND ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
+    - include: cql-with-option-list
+    - include: else-pop
+
+  cql-maybe-copy-direction:
+    # see <copy statement>: { FROM | TO } <file name>
+    - match: \b(?i:from|to)\b
+      scope: keyword.other.cql
+      pop: 1
+    - include: else-pop
+
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   inside-alter-rename-clause:
@@ -346,91 +431,6 @@ contexts:
         - cql-inside-alter-with-options-statement
         - expect-other-name
         - maybe-if-exists-clause
-
-###[ DDL DROP DOMAIN STATEMENTS ]##############################################
-
-  drop-domain: []
-
-###[ DDL DROP SEQUENCE STATEMENTS ]############################################
-
-  drop-sequence: []
-
-###[ DML BATCH STATEMENTS ]####################################################
-
-  cql-batch-statements:
-    # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
-    #   [ USING <update parameter> [ AND <update parameter> ... ] ]
-    #   <modification statement> [ ; <modification statement> ... ] APPLY BATCH
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
-    - match: \b(?i:begin)\b
-      scope: keyword.other.dml.cql
-      push:
-        - cql-inside-batch-statement
-        - cql-maybe-batch-type
-
-  cql-inside-batch-statement:
-    # see <batch statement>; the modification statements are terminated inside
-    - meta_scope: meta.statement.batch.sql
-    - match: \b(?i:apply)\b
-      scope: keyword.other.dml.cql
-      push: cql-batch-end
-    - include: cql-update-parameter-clauses
-    - include: sql
-
-  cql-batch-end:
-    # see <batch statement>: APPLY BATCH (ends the batch statement)
-    - match: \b(?i:batch)\b
-      scope: keyword.other.dml.cql
-      pop: 2
-    - match: (?=\S)
-      pop: 2
-
-  cql-maybe-batch-type:
-    # see <batch statement>: [ UNLOGGED | COUNTER ] BATCH
-    - match: \b(?i:unlogged|counter)\b
-      scope: storage.modifier.cql
-    - match: \b(?i:batch)\b
-      scope: keyword.other.dml.cql
-      pop: 1
-    - include: else-pop
-
-###[ DML COPY STATEMENTS ]#####################################################
-
-  cql-copy-statements:
-    # <copy statement> ::= COPY <table name> [ ( <column name> [ , <column name> ... ] ) ]
-    #   { FROM | TO } <file name> [ WITH <copy option> = <value> [ AND ... ] ]
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
-    - match: \b(?i:copy)\b
-      scope: keyword.other.dml.cql
-      push:
-        - cql-inside-copy-statement
-        - cql-maybe-copy-direction
-        - maybe-group
-        - expect-table-name
-
-  cql-inside-copy-statement:
-    - meta_scope: meta.statement.copy.sql
-    - match: \b(?i:with)\b
-      scope: keyword.other.cql
-      push:
-        - with-clause-meta
-        - cql-inside-copy-with-clause
-    - include: pop-before-statement-end
-    - include: sql
-
-  cql-inside-copy-with-clause:
-    # see <copy statement>: WITH <copy option> = <value> [ AND ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
-    - include: cql-with-option-list
-    - include: else-pop
-
-  cql-maybe-copy-direction:
-    # see <copy statement>: { FROM | TO } <file name>
-    - match: \b(?i:from|to)\b
-      scope: keyword.other.cql
-      pop: 1
-    - include: else-pop
 
 ###[ DML DELETE STATEMENTS ]###################################################
 

@@ -124,6 +124,11 @@ contexts:
         - expect-event-creation-name
         - mysql-maybe-create-event-if-exists-clause
 
+  mysql-event-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.event.sql
+    - include: immediately-pop
+
   mysql-inside-create-event-statement:
     - include: mysql-event-option-list
     - include: pop-before-reserved-word
@@ -131,11 +136,6 @@ contexts:
   mysql-maybe-create-event-if-exists-clause:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
-
-  mysql-event-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.event.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
@@ -1149,6 +1149,15 @@ contexts:
 
 ###[ DML SET STATEMENTS ]######################################################
 
+  inside-set-statement:
+    # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
+    - meta_prepend: true
+    - include: mysql-variable-scope-modifiers
+
+  mysql-variable-scope-modifiers:
+    - match: \b{{variable_scope_modifiers}}\b
+      scope: storage.modifier.mysql
+
   maybe-set-target:
     - meta_prepend: true
     # <transition variable assignment> ::= SET NEW . <column name> = <expression>
@@ -1331,15 +1340,6 @@ contexts:
         - maybe-role-name-list
         - expect-role-name
     - include: else-pop
-
-  inside-set-statement:
-    # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
-    - meta_prepend: true
-    - include: mysql-variable-scope-modifiers
-
-  mysql-variable-scope-modifiers:
-    - match: \b{{variable_scope_modifiers}}\b
-      scope: storage.modifier.mysql
 
 ###[ DML TABLE STATEMENTS ]####################################################
 

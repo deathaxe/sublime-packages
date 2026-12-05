@@ -67,6 +67,11 @@ contexts:
         - pgsql-expect-extension-declaration-name
         - pgsql-maybe-create-extension-if-exists-clause
 
+  pgsql-extension-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.extension.sql
+    - include: immediately-pop
+
   pgsql-inside-create-extension-statement:
     # <create extension statement> ::= CREATE EXTENSION [ IF NOT EXISTS ] <extension name>
     #   [ WITH ] [ SCHEMA <schema name> ] [ VERSION <version> ] [ CASCADE ]
@@ -92,11 +97,6 @@ contexts:
   pgsql-maybe-create-extension-if-exists-clause:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
-
-  pgsql-extension-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.extension.sql
-    - include: immediately-pop
 
   inside-create-with-clause:
     # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )
