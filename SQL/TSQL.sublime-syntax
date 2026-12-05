@@ -40,129 +40,157 @@ contexts:
     # modifiers
     - match: \b{{index_modifiers}}\b
       scope: keyword.other.ddl.sql
-    - include: tsql-create-sequence
-    - include: tsql-create-synonym
-    - include: tsql-create-trigger
-    - include: tsql-create-partition-object
+    - include: tsql-create-assembly
+    - include: tsql-create-catalog
+    - include: tsql-create-certificate
     - include: tsql-master-key
+    - include: tsql-create-key
+    - include: tsql-create-login
+    - include: tsql-create-partition-object
+    - include: tsql-create-statistics
+    - include: tsql-create-synonym
+    - include: tsql-create-user
 
-  tsql-create-sequence:
-    # <create sequence statement> ::= CREATE SEQUENCE [ <schema name> . ] <sequence name>
-    #   [ AS <data type> ] [ START WITH <constant> ] [ INCREMENT BY <constant> ]
-    #   [ MINVALUE [ <constant> ] | NO MINVALUE ] [ MAXVALUE [ <constant> ] | NO MAXVALUE ]
-    #   [ CYCLE | NO CYCLE ] [ CACHE [ <constant> ] | NO CACHE ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql
-    - match: \b(?i:sequence)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - tsql-inside-create-sequence-statement
-        - expect-other-creation-name
-        - maybe-if-exists-clause
-
-  tsql-inside-create-sequence-statement:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push:
-        - expect-type
-    - include: sequence-options
-    - include: inside-create-common-statement
-
-###[ DDL CREATE OTHER STATEMENTS ]#############################################
-
-  inside-create-other-statement:
-    # <create user statement> ::= CREATE USER <user name>
-    #   [ { FOR | FROM } LOGIN <login name> | WITHOUT LOGIN | FROM EXTERNAL PROVIDER
-    #   | { FOR | FROM } CERTIFICATE <cert name> | { FOR | FROM } ASYMMETRIC KEY <asym key name> ]
-    #   [ WITH <limited options list> [ , ... ] ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
+  inside-create-with-clause:
     - meta_prepend: true
-    - include: create-other-with-clauses
-    - match: \b(?i:without)\b
-      scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - inside-create-other-with-clause
+    - include: pop-before-statement-end
+    # options end at AS of CREATE VIEW ... AS <query>, CREATE FULLTEXT CATALOG ... AS DEFAULT
+    - include: pop-before-as
+    - include: tsql-with-simple-option-list
+
+  tsql-create-from-keywords:
+    # FROM of CREATE ASSEMBLY | TYPE (without a clause scope)
     - match: \b(?i:from)\b
       scope: keyword.other.ddl.sql
-      push: inside-create-other-for-clause
-    # see <create certificate statement>, <create asymmetric key statement>
-    - include: tsql-encryption-clauses
 
-  inside-create-other-for-clause:
-    # see <create user statement>: { FOR | FROM } { LOGIN | CERTIFICATE | ASYMMETRIC KEY }
-    #   | FROM EXTERNAL PROVIDER
-    - meta_prepend: true
-    - match: \b(?i:login)\b
-      scope: storage.type.tsql
-      set: expect-user-name
-    - include: tsql-certificate-or-key
-    - match: \b(?i:external)\b
-      scope: storage.modifier.tsql
-      set: tsql-maybe-external-provider-keyword
-    # <create login statement> ::= CREATE LOGIN <login name>
-    #   { WITH <option list> | FROM { WINDOWS [ WITH <windows options> [ , ... ] ]
-    #   | EXTERNAL PROVIDER | CERTIFICATE <certificate name> | ASYMMETRIC KEY <asym key name> } }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-login-transact-sql
-    - match: \b(?i:windows)\b
-      scope: storage.type.tsql
+###[ DDL CREATE ASSEMBLY STATEMENTS ]##########################################
+
+  tsql-create-assembly:
+    # <create assembly statement> ::= CREATE ASSEMBLY <assembly name>
+    #   [ AUTHORIZATION <owner name> ]
+    #   FROM { <client assembly specifier> | <assembly bits> } [ , ... ]
+    #   [ WITH PERMISSION_SET = { SAFE | EXTERNAL_ACCESS | UNSAFE } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-assembly-transact-sql
+    - match: \b(?i:assembly)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-create-assembly-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-assembly-statement:
+    - include: authorization-clauses
+    - include: tsql-create-from-keywords
+    - include: create-with-clauses
+    - include: inside-create-common-statement
+
+###[ DDL CREATE CATALOG STATEMENTS ]###########################################
+
+  tsql-create-catalog:
+    # <create fulltext catalog statement> ::= CREATE FULLTEXT CATALOG <catalog name>
+    #   [ ON FILEGROUP <filegroup> ] [ IN PATH '<rootpath>' ] [ WITH <catalog option> ]
+    #   [ AS DEFAULT ] [ AUTHORIZATION <owner name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-catalog-transact-sql
+    - match: \b(?i:catalog)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-create-catalog-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-catalog-statement:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: tsql-maybe-default-catalog-keyword
+    - include: authorization-clauses
+    - include: create-with-clauses
+    - include: inside-create-common-statement
+
+  tsql-maybe-default-catalog-keyword:
+    - match: \b(?i:default)\b
+      scope: keyword.other.ddl.sql
       pop: 1
+    - include: else-pop
+
+###[ DDL CREATE CERTIFICATE STATEMENTS ]#######################################
+
+  tsql-create-certificate:
     # <create certificate statement> ::= CREATE CERTIFICATE <certificate name>
     #   [ AUTHORIZATION <user name> ] { FROM <existing keys> | <generate new keys> }
-    # <existing keys> ::= ASSEMBLY <assembly name> | { [ EXECUTABLE ] FILE = '<path>' | BINARY = <bits> }
+    # <existing keys> ::= ASSEMBLY <assembly name>
+    #   | { [ EXECUTABLE ] FILE = '<path>' | BINARY = <bits> }
+    # <generate new keys> ::= [ ENCRYPTION BY PASSWORD = '<password>' ]
+    #   WITH SUBJECT = '<certificate subject name>' [ , <date options> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
+    - match: \b(?i:certificate)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-create-certificate-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-certificate-statement:
+    - include: authorization-clauses
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-inside-create-certificate-from-clause
+    - include: tsql-encryption-clauses
+    - include: create-with-clauses
+    - include: inside-create-common-statement
+
+  tsql-inside-create-certificate-from-clause:
+    - include: tsql-assembly-or-file-sources
+    - include: else-pop
+
+  tsql-assembly-or-file-sources:
+    # ASSEMBLY <assembly name> | [ EXECUTABLE ] FILE = '<path>' | BINARY = <bits>
     - match: \b(?i:executable)\b
       scope: storage.modifier.tsql
     - match: \b(?i:file|binary)\b
       scope: storage.type.tsql
       set: tsql-maybe-string-assignment-value
-    - match: \b(?i:assembly|provider)\b
+    - match: \b(?i:assembly)\b
       scope: storage.type.tsql
       set: expect-other-name
 
-  tsql-certificate-or-key:
-    # CERTIFICATE <certificate name> | { ASYMMETRIC | SYMMETRIC } KEY <key name>
-    - match: \b(?i:certificate)\b
-      scope: storage.type.tsql
-      set: expect-other-name
-    - match: \b(?i:asymmetric|symmetric)\b
-      scope: storage.modifier.tsql
-      set: tsql-inside-asymmetric-key-clause
+###[ DDL CREATE KEY STATEMENTS ]###############################################
 
-  tsql-inside-asymmetric-key-clause:
-    - match: \b(?i:key)\b
-      scope: storage.type.tsql
-      set: expect-other-name
-    - include: else-pop
-
-  tsql-maybe-external-provider-keyword:
-    - match: \b(?i:provider)\b
-      scope: storage.type.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-maybe-string-assignment-value:
-    # = '<string>'
-    - match: =
-      scope: keyword.operator.assignment.tsql
-      set: maybe-single-string
-    - include: else-pop
-
-  inside-create-other-with-clause:
-    - meta_prepend: true
-    # see <create user statement>: WITHOUT LOGIN, WITH <limited options list> [ , ... ]
-    - match: \b(?i:login)\b
-      scope: storage.modifier.tsql
-      pop: 1
+  tsql-create-key:
+    # <create asymmetric key statement> ::= CREATE ASYMMETRIC KEY <asym key name>
+    #   [ AUTHORIZATION <database principal name> ] [ FROM <asym key source> ]
+    #   [ WITH <key option> ] [ ENCRYPTION BY PASSWORD = '<password>' ]
+    # <asym key source> ::= FILE = '<path>' | EXECUTABLE FILE = '<path>'
+    #   | ASSEMBLY <assembly name> | PROVIDER <provider name>
     # <create symmetric key statement> ::= CREATE SYMMETRIC KEY <key name>
     #   [ AUTHORIZATION <owner name> ] [ FROM PROVIDER <provider name> ]
     #   WITH { <key option> | ENCRYPTION BY <encrypting mechanism> } [ , ... ]
-    # (ENCRYPTION alone is a view option)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-asymmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
-    - match: \b(?i:encryption)\b
-      scope: constant.language.with.tsql
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-create-key-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-key-statement:
+    - include: authorization-clauses
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-inside-create-key-from-clause
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-inside-create-key-with-clause
+    - include: tsql-encryption-clauses
+    - include: inside-create-common-statement
+
+  tsql-encryption-clauses:
+    # <encryption clause> ::= { ENCRYPTION | DECRYPTION } BY <encrypting mechanism> [ , ... ]
+    # <encrypting mechanism> ::= CERTIFICATE <certificate name> | ASYMMETRIC KEY <asym key name>
+    #   | SYMMETRIC KEY <symmetric key name> | PASSWORD = '<password>' | SERVICE MASTER KEY
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
+    - match: \b(?i:encryption|decryption)\b
+      scope: keyword.other.tsql
       push: tsql-inside-encryption-clause
-    - include: pop-before-statement-end
-    - include: tsql-with-simple-option-list
 
   tsql-inside-encryption-clause:
     - match: \b(?i:by)\b
@@ -182,33 +210,130 @@ contexts:
       pop: 1
     - include: else-pop
 
-  create-query-expression:
-    # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
-    #   ( { <column definition> | <computed column definition> | <table constraint>
-    #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
-    #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
-    #   [ WITH ( <table option> [ , ... ] ) ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:filetable)\b
+  tsql-certificate-or-key:
+    # CERTIFICATE <certificate name> | { ASYMMETRIC | SYMMETRIC } KEY <key name>
+    - match: \b(?i:certificate)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - match: \b(?i:asymmetric|symmetric)\b
       scope: storage.modifier.tsql
-      set: inside-create-table-statement
+      set: tsql-inside-asymmetric-key-clause
 
-  sequence-options:
-    # see <create sequence statement>: [ CACHE [ <constant> ] | NO CACHE ]
-    - meta_prepend: true
-    - match: \b(?i:cache)\b
-      scope: storage.modifier.tsql
+  tsql-inside-asymmetric-key-clause:
+    - match: \b(?i:key)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - include: else-pop
 
-  tsql-encryption-clauses:
-    # <encryption clause> ::= { ENCRYPTION | DECRYPTION } BY <encrypting mechanism> [ , ... ]
-    # <encrypting mechanism> ::= CERTIFICATE <certificate name> | ASYMMETRIC KEY <asym key name>
-    #   | SYMMETRIC KEY <symmetric key name> | PASSWORD = '<password>' | SERVICE MASTER KEY
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
-    - match: \b(?i:encryption|decryption)\b
-      scope: keyword.other.tsql
+  tsql-maybe-string-assignment-value:
+    # = '<string>'
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      set: maybe-single-string
+    - include: else-pop
+
+  tsql-inside-create-key-from-clause:
+    - match: \b(?i:provider)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - include: tsql-assembly-or-file-sources
+    - include: else-pop
+
+  tsql-inside-create-key-with-clause:
+    # see <create symmetric key statement>: WITH ... ENCRYPTION BY <encrypting mechanism>
+    - match: \b(?i:encryption)\b
+      scope: constant.language.with.tsql
       push: tsql-inside-encryption-clause
+    - include: inside-create-with-clause
+
+  tsql-master-key:
+    # <create master key statement> ::= CREATE MASTER KEY
+    #   [ ENCRYPTION BY PASSWORD = '<password>' ]
+    # <alter master key statement> ::= ALTER MASTER KEY { [ FORCE ] REGENERATE WITH ENCRYPTION BY
+    #   PASSWORD = '<password>' | { ADD | DROP } ENCRYPTION BY { SERVICE MASTER KEY
+    #   | PASSWORD = '<password>' } }
+    # <drop master key statement> ::= DROP MASTER KEY
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-master-key-transact-sql
+    - match: \b(?i:master)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-master-key-type
+
+  tsql-maybe-master-key-type:
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-inside-master-key-statement
+    - include: else-pop
+
+  tsql-inside-master-key-statement:
+    - include: tsql-encryption-clauses
+    - match: \b(?i:force|regenerate|add|drop)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - tsql-inside-master-key-with-clause
+    - include: pop-before-statement-end
+    - include: else-pop
+
+  tsql-inside-master-key-with-clause:
+    # see <alter master key statement>: REGENERATE WITH ENCRYPTION BY PASSWORD = '<password>'
+    - include: tsql-encryption-clauses
+    - include: else-pop
+
+  tsql-maybe-external-provider-keyword:
+    - match: \b(?i:provider)\b
+      scope: storage.type.tsql
+      pop: 1
+    - include: else-pop
+
+###[ DDL CREATE LOGIN STATEMENTS ]#############################################
+
+  tsql-create-login:
+    # <create login statement> ::= CREATE LOGIN <login name>
+    #   { WITH <option list> | FROM { WINDOWS [ WITH <windows options> [ , ... ] ]
+    #   | EXTERNAL PROVIDER | CERTIFICATE <certificate name> | ASYMMETRIC KEY <asym key name> } }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-login-transact-sql
+    - match: \b(?i:login)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-create-login-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-login-statement:
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-inside-create-login-from-clause
+    - include: create-with-clauses
+    - include: inside-create-common-statement
+
+  tsql-inside-create-login-from-clause:
+    - match: \b(?i:windows)\b
+      scope: storage.type.tsql
+      pop: 1
+    - include: tsql-principal-sources
+    - include: else-pop
+
+  tsql-principal-sources:
+    # CERTIFICATE <cert name> | ASYMMETRIC KEY <asym key name> | EXTERNAL PROVIDER
+    - include: tsql-certificate-or-key
+    - match: \b(?i:external)\b
+      scope: storage.modifier.tsql
+      set: tsql-maybe-external-provider-keyword
+
+###[ DDL CREATE OTHER STATEMENTS ]#############################################
+
+  inside-create-other-statement:
+    # <create credential statement> ::= CREATE CREDENTIAL <credential name>
+    #   WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ] [ FOR CRYPTOGRAPHIC PROVIDER
+    #   <cryptographic provider name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-credential-transact-sql
+    - meta_prepend: true
+    - include: create-with-clauses
+
+###[ DDL CREATE PARTITION STATEMENTS ]#########################################
 
   tsql-create-partition-object:
     # <create partition function statement> ::= CREATE PARTITION FUNCTION <partition function name>
@@ -282,6 +407,47 @@ contexts:
     - match: (?=\S)
       push: tsql-expect-filegroup-name
 
+###[ DDL CREATE ROLE STATEMENTS ]##############################################
+
+  inside-create-role-statement:
+    # <create role statement> ::= CREATE ROLE <role name> [ AUTHORIZATION <owner name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-role-transact-sql
+    - meta_prepend: true
+    - include: authorization-clauses
+
+###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
+
+  sequence-options:
+    # <create sequence statement> ::= CREATE SEQUENCE [ <schema name> . ] <sequence name>
+    #   [ AS <data type> ] [ START WITH <constant> ] [ INCREMENT BY <constant> ]
+    #   [ MINVALUE [ <constant> ] | NO MINVALUE ] [ MAXVALUE [ <constant> ] | NO MAXVALUE ]
+    #   [ CYCLE | NO CYCLE ] [ CACHE [ <constant> ] | NO CACHE ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:cache)\b
+      scope: storage.modifier.tsql
+
+###[ DDL CREATE STATISTICS STATEMENTS ]########################################
+
+  tsql-create-statistics:
+    # <create statistics statement> ::= CREATE STATISTICS <statistics name>
+    #   ON <table or indexed view name> ( <column> [ , ... ] ) [ WHERE <filter predicate> ]
+    #   [ WITH <statistics option> [ , ... ] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-statistics-transact-sql
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-create-statistics-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-statistics-statement:
+    - include: on-table-names
+    - include: column-name-lists
+    - include: create-with-clauses
+    - include: inside-create-common-statement
+
+###[ DDL CREATE SYNONYM STATEMENTS ]###########################################
+
   tsql-create-synonym:
     # <create synonym statement> ::= CREATE SYNONYM [ <schema name> . ] <synonym name>
     #   FOR [ <server name> . ] [ <database name> . ] [ <schema name> . ] <object name>
@@ -297,6 +463,33 @@ contexts:
       scope: keyword.other.ddl.sql
       set: expect-table-name
     - include: else-pop
+
+###[ DDL CREATE TABLE STATEMENTS ]#############################################
+
+  create-query-expression:
+    # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
+    #   ( { <column definition> | <computed column definition> | <table constraint>
+    #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
+    #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
+    #   [ WITH ( <table option> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:filetable)\b
+      scope: storage.modifier.tsql
+      set: inside-create-table-statement
+
+  inside-create-table-with-clause:
+    # see <create table statement>: WITH ( <table option> [ , ... ] )
+    - meta_prepend: true
+    - include: tsql-with-group
+
+  inside-system-versioning-clause:
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      set: tsql-maybe-with-group-assignment
+    - include: else-pop
+
+###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
 
   tsql-create-trigger:
     # <create trigger statement> ::= CREATE [ OR ALTER ] TRIGGER [ <schema name> . ] <trigger name>
@@ -361,60 +554,70 @@ contexts:
       pop: 1
     - include: expect-table-name
 
-  tsql-master-key:
-    # <create master key statement> ::= CREATE MASTER KEY
-    #   [ ENCRYPTION BY PASSWORD = '<password>' ]
-    # <alter master key statement> ::= ALTER MASTER KEY { [ FORCE ] REGENERATE WITH ENCRYPTION BY
-    #   PASSWORD = '<password>' | { ADD | DROP } ENCRYPTION BY { SERVICE MASTER KEY
-    #   | PASSWORD = '<password>' } }
-    # <drop master key statement> ::= DROP MASTER KEY
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-master-key-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-master-key-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-master-key-transact-sql
-    - match: \b(?i:master)\b
-      scope: keyword.other.ddl.sql
-      set: tsql-maybe-master-key-type
-
-  tsql-maybe-master-key-type:
-    - match: \b(?i:key)\b
-      scope: keyword.other.ddl.sql
-      set: tsql-inside-master-key-statement
-    - include: else-pop
-
-  tsql-inside-master-key-statement:
-    - include: tsql-encryption-clauses
-    - match: \b(?i:force|regenerate|add|drop)\b
-      scope: keyword.other.ddl.tsql
-    - match: \b(?i:with)\b
-      scope: keyword.other.tsql
-      push:
-        - with-clause-meta
-        - tsql-inside-master-key-with-clause
-    - include: pop-before-statement-end
-    - include: else-pop
-
-  tsql-inside-master-key-with-clause:
-    # see <alter master key statement>: REGENERATE WITH ENCRYPTION BY PASSWORD = '<password>'
-    - include: tsql-encryption-clauses
-    - include: else-pop
-
   tsql-trigger-on-clause:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       set: tsql-trigger-target
 
-###[ DDL CREATE TABLE STATEMENTS ]#############################################
+###[ DDL CREATE TYPE STATEMENTS ]##############################################
 
-  inside-create-table-with-clause:
-    # see <create table statement>: WITH ( <table option> [ , ... ] )
+  inside-create-type-statement:
+    # <create type statement> ::= CREATE TYPE [ <schema name> . ] <type name>
+    #   { FROM <base type> [ ( <precision> [ , <scale> ] ) ] [ NULL | NOT NULL ]
+    #   | AS TABLE ( { <column definition> | <computed column definition> } [ , ... ] ) }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
     - meta_prepend: true
-    - include: tsql-with-group
+    - include: tsql-create-from-keywords
 
-  inside-system-versioning-clause:
-    - match: =
-      scope: keyword.operator.assignment.tsql
-      set: tsql-maybe-with-group-assignment
+###[ DDL CREATE USER STATEMENTS ]##############################################
+
+  tsql-create-user:
+    # <create user statement> ::= CREATE USER <user name>
+    #   [ { FOR | FROM } LOGIN <login name> | WITHOUT LOGIN | FROM EXTERNAL PROVIDER
+    #   | { FOR | FROM } CERTIFICATE <cert name> | { FOR | FROM } ASYMMETRIC KEY <asym key name> ]
+    #   [ WITH <limited options list> [ , ... ] ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
+    - match: \b(?i:user)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-create-user-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-user-statement:
+    - include: create-with-clauses
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push:
+        - without-clause-meta
+        - tsql-inside-create-user-without-clause
+    - match: \b(?i:for|from)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-inside-create-user-for-clause
+    - include: inside-create-common-statement
+
+  tsql-inside-create-user-for-clause:
+    - match: \b(?i:login)\b
+      scope: storage.type.tsql
+      set: expect-user-name
+    - include: tsql-principal-sources
     - include: else-pop
+
+  tsql-inside-create-user-without-clause:
+    - match: \b(?i:login)\b
+      scope: storage.modifier.tsql
+      pop: 1
+    - include: else-pop
+
+###[ DDL CREATE VIEW STATEMENTS ]##############################################
+
+  inside-create-view-statement:
+    # <create view statement> ::= CREATE [ OR ALTER ] VIEW [ <schema name> . ] <view name>
+    #   [ ( <column> [ , ... ] ) ] [ WITH <view attribute> [ , ... ] ] AS <select statement>
+    #   [ WITH CHECK OPTION ]
+    # <view attribute> ::= ENCRYPTION | SCHEMABINDING | VIEW_METADATA
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql
+    - meta_prepend: true
+    - include: create-with-clauses
 
 ###[ DDL ROUTINE BODIES ]######################################################
 
@@ -429,12 +632,60 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
+    - include: tsql-drop-assembly
+    - include: tsql-drop-key
     - include: tsql-partition-object
     - include: tsql-master-key
 
-###[ DDL DROP OTHER STATEMENTS ]###############################################
+###[ DDL DROP ASSEMBLY STATEMENTS ]############################################
 
-  inside-drop-other-statement:
+  tsql-drop-assembly:
+    # <drop assembly statement> ::= DROP ASSEMBLY [ IF EXISTS ] <assembly name> [ , ... ]
+    #   [ WITH NO DEPENDENTS ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-assembly-transact-sql
+    - match: \b(?i:assembly)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-drop-assembly-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+  tsql-inside-drop-assembly-statement:
+    - include: other-name-separators
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - tsql-with-simple-option-list
+    - include: else-pop
+
+###[ DDL DROP KEY STATEMENTS ]#################################################
+
+  tsql-drop-key:
+    # <drop asymmetric key statement> ::= DROP ASYMMETRIC KEY <key name>
+    #   [ REMOVE PROVIDER KEY ]
+    # <drop symmetric key statement> ::= DROP SYMMETRIC KEY <key name>
+    #   [ REMOVE PROVIDER KEY ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-asymmetric-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-symmetric-key-transact-sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-maybe-remove-provider-key-keyword
+        - expect-other-name
+        - maybe-if-exists-clause
+
+  tsql-maybe-remove-provider-key-keyword:
+    - match: \b(?i:remove|provider)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.tsql
+      pop: 1
+    - include: else-pop
+
+###[ DDL DROP TRIGGER STATEMENTS ]#############################################
+
+  inside-drop-trigger-statement:
     # <drop trigger statement> ::= DROP TRIGGER [ IF EXISTS ] <trigger name> [ , ... ]
     #   [ ON { DATABASE | ALL SERVER } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-trigger-transact-sql
@@ -443,12 +694,25 @@ contexts:
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
+  alter-common:
+    # <alter role statement> ::= ALTER ROLE <role name>
+    #   { ADD MEMBER <database principal> | DROP MEMBER <database principal>
+    #   | WITH NAME = <new name> }
+    # (WITH NAME = <new name> also applies to ALTER USER, ALTER LOGIN, ...)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
+    - meta_prepend: true
+    - include: tsql-with-options-clause
+
   maybe-alter-target:
     - meta_prepend: true
     - include: tsql-alter-authorization
     - include: tsql-alter-trigger
     - include: tsql-partition-object
     - include: tsql-master-key
+    - include: tsql-alter-key
+    - include: tsql-alter-login
+    - include: tsql-alter-role
+    - include: tsql-alter-schema
 
   tsql-alter-authorization:
     # <alter authorization statement> ::= ALTER AUTHORIZATION ON [ <class type> :: ] <entity name>
@@ -529,42 +793,88 @@ contexts:
       scope: constant.language.all.tsql
       pop: 2
 
-###[ DDL ALTER OTHER STATEMENTS ]##############################################
+###[ DDL ALTER KEY STATEMENTS ]################################################
 
-  inside-alter-other-statement:
-    # <alter role statement> ::= ALTER ROLE <role name>
-    #   { ADD MEMBER <database principal> | DROP MEMBER <database principal>
-    #   | WITH NAME = <new name> }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
-    - meta_prepend: true
+  tsql-alter-key:
+    # <alter symmetric key statement> ::= ALTER SYMMETRIC KEY <key name>
+    #   { ADD | DROP } ENCRYPTION BY <encrypting mechanism> [ , ... ]
+    # <alter asymmetric key statement> ::= ALTER ASYMMETRIC KEY <asym key name>
+    #   { <rebuild private key> | <regenerate private key> | REMOVE PRIVATE KEY }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-symmetric-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-asymmetric-key-transact-sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-alter-key-statement
+        - expect-other-name
+
+  tsql-inside-alter-key-statement:
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
-      push: tsql-inside-alter-other-member-clause
-    # <alter schema statement> ::= ALTER SCHEMA <schema name>
-    #   TRANSFER [ <entity type> :: ] <securable name>
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-schema-transact-sql
-    - match: \b(?i:transfer)\b
-      scope: keyword.other.ddl.tsql
-      push: tsql-qualified-identifier
+    - include: tsql-encryption-clauses
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER LOGIN STATEMENTS ]##############################################
+
+  tsql-alter-login:
     # <alter login statement> ::= ALTER LOGIN <login name> { <status option> | WITH <set option>
     #   [ , ... ] | <cryptographic credential option> }
     # <status option> ::= ENABLE | DISABLE
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-login-transact-sql
+    - match: \b(?i:login)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-alter-login-statement
+        - expect-other-name
+
+  tsql-inside-alter-login-statement:
     - match: \b(?i:enable|disable)\b
       scope: keyword.other.ddl.tsql
-    # see <alter symmetric key statement>: { ADD | DROP } ENCRYPTION BY <encrypting mechanism>
-    - include: tsql-encryption-clauses
+    - include: alter-common
+    - include: inside-alter-common-statement
 
-  alter-common:
-    # see <alter role statement>: WITH NAME = <new name>
-    - meta_prepend: true
-    - include: tsql-with-options-clause
+###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
-  tsql-inside-alter-other-member-clause:
+  tsql-alter-role:
+    # see <alter role statement>
+    - match: \b(?i:role)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-alter-role-statement
+        - expect-other-name
+
+  tsql-inside-alter-role-statement:
+    - match: \b(?i:add|drop)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-inside-alter-role-member-clause
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  tsql-inside-alter-role-member-clause:
     - match: \b(?i:member)\b
       scope: keyword.other.ddl.sql
       set: expect-user-name
     - include: else-pop
+
+###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
+
+  tsql-alter-schema:
+    # <alter schema statement> ::= ALTER SCHEMA <schema name>
+    #   TRANSFER [ <entity type> :: ] <securable name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-schema-transact-sql
+    - match: \b(?i:schema)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-alter-schema-statement
+        - expect-other-name
+
+  tsql-inside-alter-schema-statement:
+    - match: \b(?i:transfer)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-qualified-identifier
+    - include: alter-common
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -2244,6 +2554,7 @@ contexts:
 
   tsql-with-other-assignment:
     - include: pop-before-next-item
+    - include: pop-before-as
     - include: onoff-constants
     - include: pop-before-reserved-word
     # a string value ends the assignment (PASSWORD = '<password>' MUST_CHANGE)
@@ -2306,6 +2617,15 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
+  expect-type:
+    # <computed column definition> ::= <column name> AS <computed column expression>
+    #   [ PERSISTED [ NOT NULL ] ] ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: tsql-computed-column-definition
+
   built-in-type:
     # <data type> ::= [ <type schema name> . ] <type name>
     #   [ ( <precision> [ , <scale> ] | MAX ) ] (optionally enclosed in brackets)
@@ -2359,15 +2679,6 @@ contexts:
         6: punctuation.section.group.end.tsql
       pop: 1
     - include: else-pop
-
-  expect-type:
-    # <computed column definition> ::= <column name> AS <computed column expression>
-    #   [ PERSISTED [ NOT NULL ] ] ...
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: tsql-computed-column-definition
 
   inside-user-type:
     # see <data type>: [ <type schema name> . ] <type name>

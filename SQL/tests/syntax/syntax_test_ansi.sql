@@ -1335,6 +1335,46 @@ CREATE CAST (t1 AS t2) WITH SPECIFIC FUNCTION sf AS ASSIGNMENT;
 --                                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE COLLATION <collation name> FOR <character set name> FROM <existing collation name>
+--   NO PAD
+CREATE COLLATION c FOR utf8 FROM unicode NO PAD;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                             ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.struct.other.sql
+--                 ^^^ keyword.other.ddl.sql
+--                     ^^^^ meta.other-name.sql
+--                          ^^^^ keyword.other.ddl.sql
+--                               ^^^^^^^ meta.other-name.sql
+--                                       ^^ storage.modifier.sql
+--                                          ^^^ storage.modifier.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE COLLATION <collation name> FOR <character set name> FROM <existing collation name>
+--   PAD SPACE
+CREATE COLLATION s.c FOR latin1 FROM c PAD SPACE;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                              ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.struct.other.sql
+--                ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                 ^ entity.name.struct.other.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^^^^^^ meta.other-name.sql
+--                              ^^^^ keyword.other.ddl.sql
+--                                   ^ meta.other-name.sql
+--                                     ^^^ storage.modifier.sql
+--                                         ^^^^^ storage.modifier.sql
+--                                              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements
 -- ----------------------------------------------------------------------------
 
@@ -4466,6 +4506,23 @@ CREATE TRIGGER tr AFTER INSERT ON t FOR EACH
 --                  ^ meta.table-name.sql
 --                   ^ punctuation.terminator.statement.sql
 
+-- CREATE TRIGGER <trigger name> (without trigger action time)
+CREATE TRIGGER tr;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^ meta.statement.create.sql
+--               ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--               ^ punctuation.terminator.statement.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TYPE statements
 -- ----------------------------------------------------------------------------
@@ -4564,6 +4621,7 @@ CREATE TYPE money AS DECIMAL(10, 2) NOT FINAL;
 CREATE VIEW v (a, b) AS SELECT a, b FROM t WITH CASCADED CHECK OPTION;
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
+--            ^^^^^^ meta.statement.create.sql meta.group.table-columns.sql
 --                      ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql - meta.clause.with
 --                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql - meta.statement.select
 --                                                                   ^ - meta.statement - meta.clause.with
@@ -5122,6 +5180,25 @@ DROP ASSERTION a RESTRICT;
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP CAST statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CAST ( <source data type> AS <target data type> ) CASCADE
+DROP CAST (t1 AS INTEGER) CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                               ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^ keyword.other.ddl.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^ support.type.sql
+--            ^^ keyword.operator.assignment.as.sql
+--               ^^^^^^^ storage.type.sql
+--                      ^ punctuation.section.group.end.sql
+--                        ^^^^^^^ keyword.other.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements
 -- ----------------------------------------------------------------------------
 
@@ -5361,6 +5438,36 @@ DROP TABLE t RESTRICT;
 --         ^ meta.table-name.sql
 --           ^^^^^^^^ keyword.other.ddl.sql
 --                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TRANSFORM ALL FOR <type name> CASCADE
+DROP TRANSFORM ALL FOR t1 CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                               ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^^ keyword.other.ddl.sql
+--             ^^^ constant.language.sql
+--                 ^^^ keyword.other.ddl.sql
+--                     ^^ support.type.sql
+--                        ^^^^^^^ keyword.other.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- DROP TRANSFORMS <group name> FOR <type name> RESTRICT
+DROP TRANSFORMS g FOR t1 RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                               ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^^^ keyword.other.ddl.sql
+--              ^ meta.group-name.sql
+--                ^^^ keyword.other.ddl.sql
+--                    ^^ support.type.sql
+--                       ^^^^^^^^ keyword.other.sql
+--                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements

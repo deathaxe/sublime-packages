@@ -168,12 +168,21 @@ contexts:
     - include: else-pop
 
   maybe-create-target:
+    - include: create-assertion
     - include: create-cast
+    - include: create-collation
+    - include: create-domain
     - include: create-function
     - include: create-index
+    - include: create-property-graph
+    - include: create-role
     - include: create-schema
+    - include: create-sequence
     - include: create-table
     - include: create-transform
+    - include: create-trigger
+    - include: create-type
+    - include: create-view
     - include: create-other
     - include: ddl-target-modifiers
     # see <view definition>
@@ -189,6 +198,38 @@ contexts:
                 | {{ddl_target_function_modifier}} | {{ddl_target_other_prefixes}} )\b
       scope: keyword.other.ddl.sql
 
+  create-with-clauses:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - inside-create-with-clause
+
+  inside-create-with-clause:
+    # hook for the options of dialect WITH clauses of CREATE statements
+    - include: else-pop
+
+  inside-create-common-statement:
+    - include: expressions
+    - include: pop-before-reserved-word
+
+###[ DDL CREATE ASSERTION STATEMENTS ]#########################################
+
+  create-assertion:
+    # <assertion definition> ::= CREATE ASSERTION <constraint name>
+    #   CHECK ( <search condition> ) [ <constraint characteristics> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#assertion-definition
+    - match: \b{{ddl_object_begin}}(?i:assertion)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-assertion-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-assertion-statement:
+    - include: column-modifiers
+    - include: inside-create-common-statement
+
 ###[ DDL CREATE CAST STATEMENTS ]##############################################
 
   create-cast:
@@ -200,7 +241,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - inside-create-cast-statement
-        - maybe-create-cast-argument-list
+        - maybe-cast-data-type-group
 
   inside-create-cast-statement:
     - include: cast-as-clauses
@@ -271,22 +312,62 @@ contexts:
     - include: comma-separators
     - include: expect-types
 
-  inside-create-common-statement:
-    - include: expressions
-    - include: pop-before-reserved-word
-
-  maybe-create-cast-argument-list:
+  maybe-cast-data-type-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: inside-create-cast-argument-list
+      set: inside-cast-data-type-group
     - include: else-pop
 
-  inside-create-cast-argument-list:
+  inside-cast-data-type-group:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-statement-end
     - include: assignment-as-operators
     - include: expect-types
+
+###[ DDL CREATE COLLATION STATEMENTS ]#########################################
+
+  create-collation:
+    # <collation definition> ::= CREATE COLLATION <collation name>
+    #   FOR <character set specification> FROM <existing collation name> [ <pad characteristic> ]
+    # <pad characteristic> ::= NO PAD | PAD SPACE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collation-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pad-characteristic
+    - match: \b{{ddl_object_begin}}(?i:collation)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-collation-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-collation-statement:
+    - match: \b(?i:for|from)\b
+      scope: keyword.other.ddl.sql
+      push: expect-other-name
+    - match: \b(?i:no|pad|space)\b
+      scope: storage.modifier.sql
+    - include: inside-create-common-statement
+
+###[ DDL CREATE DOMAIN STATEMENTS ]############################################
+
+  create-domain:
+    # <domain definition> ::= CREATE DOMAIN <domain name> [ AS ] <predefined type>
+    #   [ <default clause> ] [ <domain constraint> ... ] [ <collate clause> ]
+    # <domain constraint> ::= [ <constraint name definition> ] <check constraint definition>
+    #   [ <constraint characteristics> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-constraint
+    - match: \b{{ddl_object_begin}}(?i:domain)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-domain-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-domain-statement:
+    - include: assignment-as-operators
+    - include: column-modifiers
+    - include: inside-create-common-statement
 
 ###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
 
@@ -360,53 +441,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ DDL CREATE TRANSFORM STATEMENTS ]#########################################
-
-  create-transform:
-    # <transform definition> ::= CREATE { TRANSFORM | TRANSFORMS } FOR
-    #   <schema-resolved user-defined type name> <transform group> ...
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-definition
-    - match: \b(?i:transforms?)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - maybe-transform-element-list
-        - expect-group-name
-        - expect-type
-        - maybe-transform-for-keyword
-
-  maybe-transform-element-list:
-    # <transform group> ::= <group name> ( <transform element list> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-transform-element-list
-    - include: else-pop
-
-  inside-transform-element-list:
-    # <transform element list> ::= <transform element> [ , <transform element> ]
-    # <transform element> ::= <to sql> | <from sql>
-    # <to sql> ::= TO SQL WITH <to sql function>
-    # <from sql> ::= FROM SQL WITH <from sql function>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-element-list
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-element
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#to-sql
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-sql
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: comma-separators
-    - include: cast-with-clauses
-    - match: \b(?i:from|to)\b
-      scope: keyword.other.ddl.sql
-    - match: \b(?i:sql)\b
-      scope: constant.other.language.sql
-
-  maybe-transform-for-keyword:
-    - match: \b(?i:for)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
   create-other:
@@ -416,10 +450,9 @@ contexts:
     #   | <user-defined cast definition> | <user-defined ordering definition>
     #   | <transform definition> | <schema routine> | <sequence generator definition>
     #   | <grant statement> | <role definition>
-    # <sequence generator definition> ::=
-    #   CREATE SEQUENCE <sequence generator name> [ <sequence generator options> ]
+    # (objects without a grammar of their own: CHARACTER SET, COLLATION, TRANSLATION and
+    # vendor objects)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-element
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-definition
     - match: \b{{ddl_target_other}}\b
       scope: keyword.other.ddl.sql
       set:
@@ -429,196 +462,245 @@ contexts:
         - maybe-ddl-target-other-suffix
 
   inside-create-other-statement:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: inside-create-other-as-clause
-    # <trigger definition> ::= CREATE TRIGGER <trigger name> <trigger action time> <trigger event>
-    #   ON <table name> [ REFERENCING <transition table or variable list> ] <triggered action>
-    # <trigger action time> ::= BEFORE | AFTER | INSTEAD OF
-    # <trigger event> ::= INSERT | DELETE | UPDATE [ OF <trigger column list> ]
-    # (events combined with OR and TRUNCATE are PostgreSQL extensions)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-action-time
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-event
-    - match: \b(?i:before|after|instead)\b
+    # hook for the options of dialect objects
+    - include: inside-create-common-statement
+
+  maybe-ddl-target-other-suffix:
+    # last words of multi-word object types starting with an object type (OPERATOR CLASS)
+    - match: \b{{ddl_target_other_suffixes}}\b
+      scope: keyword.other.ddl.sql
+    - include: else-pop
+
+###[ DDL CREATE PROPERTY GRAPH STATEMENTS ]####################################
+
+  create-property-graph:
+    # see <property graph definition>
+    - match: \b{{ddl_object_begin}}(?i:graph)\b
       scope: keyword.other.ddl.sql
       set:
-        - inside-create-trigger-statement
-        - maybe-trigger-event-list
-        - maybe-instead-of-keyword
-    - include: create-other-for-clauses
-    - include: sequence-options
-    # see <schema name clause>
-    - match: \b(?i:authorization)\b
-      scope: storage.modifier.sql
-      push: expect-user-name
-    # <user-defined type option list> ::= <user-defined type option> [ ... ]
-    # <instantiable clause> ::= INSTANTIABLE | NOT INSTANTIABLE
-    # <finality> ::= FINAL | NOT FINAL
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-option-list
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#instantiable-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#finality
-    # (NOT is a logical operator)
-    - match: \b(?i:final|instantiable)\b
-      scope: storage.modifier.sql
-    - include: on-table-names
-    # <domain definition> ::= CREATE DOMAIN <domain name> [ AS ] <predefined type>
-    #   [ <default clause> ] [ <domain constraint> ... ] [ <collate clause> ]
-    # <domain constraint> ::= [ <constraint name definition> ] <check constraint definition>
-    #   [ <constraint characteristics> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-constraint
-    - include: column-modifiers
-    - include: grant
+        - inside-create-property-graph-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-property-graph-statement:
     - include: graph-element-tables-clauses
     - include: inside-create-common-statement
 
-  create-other-for-clauses:
-    - match: \b(?i:for)\b
+  graph-element-tables-clauses:
+    # SQL/PGQ (ISO/IEC 9075-16:2023, no public grammar; Oracle implements it):
+    # <property graph definition> ::= CREATE PROPERTY GRAPH <property graph name>
+    #   <vertex tables clause> [ <edge tables clause> ]
+    # <vertex tables clause> ::= { VERTEX | NODE } TABLES ( <vertex table definition> [ , ... ] )
+    # <edge tables clause> ::= { EDGE | RELATIONSHIP } TABLES ( <edge table definition> [ , ... ] )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/create-property-graph.html
+    - match: \b{{graph_element_kinds}}\b
       scope: keyword.other.ddl.sql
-      push: inside-create-other-for-clause
+      push: inside-graph-element-tables-clause
 
-  inside-create-other-for-clause:
-    # <triggered action> ::= [ FOR EACH { ROW | STATEMENT } ] [ WHEN ( <search condition> ) ]
-    #   <triggered SQL statement>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-action
-    - match: \b(?i:each)\b
-      scope: storage.modifier.sql
-    - match: \b(?i:row|statement)\b
-      scope: storage.modifier.sql
-      set: triggered-action
+  inside-graph-element-tables-clause:
+    - match: \b(?i:tables)\b
+      scope: keyword.other.ddl.sql
+      set: maybe-graph-element-table-list
     - include: else-pop
 
-  triggered-action:
-    # <triggered when clause> ::= WHEN ( <search condition> )
-    # <triggered SQL statement> ::= <SQL procedure statement>
-    #   | BEGIN ATOMIC { <SQL procedure statement> ; }... END
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-when-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-SQL-statement
-    - match: \b(?i:when)\b
-      scope: keyword.other.ddl.sql
-      push: maybe-group
-    # <trigger order> ::= { FOLLOWS | PRECEDES } <trigger name>
-    # (MySQL, not ISO)
-    # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
-    - match: \b(?i:follows|precedes)\b
-      scope: keyword.other.ddl.sql
-      push: expect-other-name
-    - include: expect-routine-body
-
-  inside-create-other-as-clause:
-    # <user-defined type definition> ::= CREATE TYPE <user-defined type body>
-    # <user-defined type body> ::= <schema-resolved user-defined type name> [ <subtype clause> ]
-    #   [ AS <representation> ] [ <user-defined type option list> ]
-    #   [ <method specification list> ]
-    # <representation> ::= <predefined type> | <collection type> | <member list>
-    # <table type definition> ::= CREATE TYPE <type name> AS TABLE ( <column definition> [ , ... ] )
-    # (AS TABLE is T-SQL, not ISO; AS <query expression> belongs to <view definition>)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-body
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#representation
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
-    - match: \b(?i:table)\b
-      scope: support.type.sql
-      set: maybe-column-declaration-list
-    - include: create-query-expression
-
-  create-query-expression:
-    # <view definition> ::=
-    #   CREATE [ RECURSIVE ] VIEW <table name> <view specification> AS <query expression>
-    #   [ WITH [ <levels clause> ] CHECK OPTION ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
-    # <as subquery clause> ::= [ ( <column name list> ) ] AS <table subquery> <with or without data>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-subquery-clause
-    - include: with-clauses
-    - match: \b(?i:select)\b
-      scope: keyword.other.dml.sql
-      set:
-        - maybe-create-query-options
-        - inside-select-statement
-        - maybe-select-modifiers
+  maybe-graph-element-table-list:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
-        - maybe-create-query-options
-        - inside-group
-    - match: (?=\S)
-      set: inside-create-other-statement
+        - inside-graph-element-table-list
+        - expect-graph-element-table
+    - include: else-pop
 
-  maybe-create-query-options:
+  expect-graph-element-table:
+    # <vertex table definition> ::= <table name> [ AS <element table alias> ]
+    #   [ <element table key clause> ] [ <element table label and properties> ]
+    # <edge table definition> ::= <table name> [ AS <element table alias> ]
+    #   [ <element table key clause> ] <source vertex table> <destination vertex table>
+    #   [ <element table label and properties> ]
+    - include: comments
+    - include: pop-before-next-item
+    - match: (?=\S)
+      set:
+        - inside-graph-element-table-clause
+        - maybe-graph-element-table-alias
+        - expect-table-name
+
+  inside-graph-element-table-clause:
+    # <element table key clause> ::= KEY ( <column name list> )
+    - match: \b(?i:key)\b
+      scope: storage.modifier.sql
+      push: column-name-list
+    # <source vertex table> ::= SOURCE [ KEY ( <column name list> ) REFERENCES ]
+    #   <vertex table alias> [ ( <column name list> ) ]
+    # <destination vertex table> ::= DESTINATION ... (likewise)
+    - match: \b(?i:source|destination)\b
+      scope: keyword.other.ddl.sql
+      push: graph-vertex-table-reference
+    - include: graph-element-labels-and-properties
+    - include: else-pop
+
+  graph-element-labels-and-properties:
+    # <element table label and properties> ::= { LABEL <label name> | DEFAULT LABEL }
+    #   [ <element table properties> ] ... | <element table properties>
+    - match: \b(?i:default)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-default-label-keyword
+    - match: \b(?i:label)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-graph-label-definition
+    # <element table properties> ::= PROPERTIES ( <derived property> [ , ... ] )
+    #   | PROPERTIES [ ARE ] ALL COLUMNS [ EXCEPT ( <column name list> ) ] | NO PROPERTIES
+    - match: \b(?i:no)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:properties)\b
+      scope: keyword.other.ddl.sql
+      push: inside-graph-properties-clause
+
+  inside-graph-properties-clause:
+    - match: \b(?i:are)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:all)\b
+      scope: storage.modifier.sql
+      set: inside-graph-properties-all-clause
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-graph-properties-list
+    - include: else-pop
+
+  inside-graph-properties-all-clause:
+    - match: \b(?i:columns)\b
+      scope: storage.modifier.sql
+      set: maybe-graph-properties-except
+    - include: else-pop
+
+  maybe-graph-properties-except:
+    - match: \b(?i:except)\b
+      scope: keyword.other.ddl.sql
+      set: column-name-list
+    - include: else-pop
+
+  inside-graph-properties-list:
+    # <derived property> ::= <value expression> [ AS <property name> ]
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: expressions-or-column-names
+
+  maybe-default-label-keyword:
+    - match: \b(?i:label)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-graph-label-definition:
+    - match: '"[^"]*"|{{simple_identifier}}'
+      scope: entity.name.label.sql
+      pop: 1
+    - include: else-pop
+
+  graph-vertex-table-reference:
+    - match: \b(?i:key)\b
+      scope: storage.modifier.sql
+      set:
+        - maybe-graph-vertex-table-references-clause
+        - column-name-list
+    - match: (?=\S)
+      set:
+        - maybe-column-name-list
+        - expect-table-name
+
+  maybe-graph-vertex-table-references-clause:
+    - include: column-reference-definitions
+    - include: else-pop
+
+  maybe-graph-element-table-alias:
+    - include: table-alias-clause
+    - include: else-pop
+
+  inside-graph-element-table-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-graph-element-table
+
+###[ DDL CREATE ROLE STATEMENTS ]##############################################
+
+  create-role:
+    # <role definition> ::= CREATE ROLE <role name> [ WITH ADMIN <grantor> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
+    - match: \b{{ddl_object_begin}}(?i:role)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-role-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-role-statement:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - inside-create-query-with-clause
-    - include: else-pop
+        - inside-create-role-with-clause
+    - include: inside-create-common-statement
 
-  inside-create-query-with-clause:
-    # <levels clause> ::= CASCADED | LOCAL
-    # <with or without data> ::= WITH NO DATA | WITH DATA
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#levels-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-data
-    - match: \b{{create_query_option_modifiers}}\b
+  inside-create-role-with-clause:
+    - include: inside-grant-with-clause
+
+###[ DDL CREATE SCHEMA STATEMENTS ]############################################
+
+  create-schema:
+    # <schema definition> ::= CREATE SCHEMA <schema name clause>
+    #   [ <schema character set or path> ] [ <schema element> ... ]
+    # <schema name clause> ::= <schema name> | AUTHORIZATION <schema authorization identifier>
+    #   | <schema name> AUTHORIZATION <schema authorization identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-clause
+    - match: \b(?i:schema)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-schema-statement
+        - maybe-schema-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-schema-statement:
+    - include: authorization-clauses
+    - include: inside-create-common-statement
+
+  authorization-clauses:
+    # see <schema name clause>
+    # (AUTHORIZATION <owner name> of other objects is a vendor extension)
+    - match: \b(?i:authorization)\b
       scope: storage.modifier.sql
-    - match: \b(?i:option|data)\b
-      scope: storage.modifier.sql
+      push: expect-user-name
+
+  maybe-schema-creation-name:
+    - match: (?=\b(?i:authorization)\b)
       pop: 1
-    - include: else-pop
+    - include: expect-database-creation-name
 
-  inside-create-trigger-statement:
-    # see <trigger definition>
-    # <trigger event> ::= INSERT | DELETE | UPDATE [ OF <trigger column list> ]
-    # <trigger column list> ::= <column name list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-column-list
-    - include: pop-before-terminator
-    - match: \b(?i:of)\b
+###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
+
+  create-sequence:
+    # <sequence generator definition> ::=
+    #   CREATE SEQUENCE <sequence generator name> [ <sequence generator options> ]
+    # <sequence generator option> ::= <sequence generator data type option>
+    #   | <common sequence generator options>
+    # <sequence generator data type option> ::= AS <data type>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-option
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-data-type-option
+    - match: \b{{ddl_object_begin}}(?i:sequence)\b
       scope: keyword.other.ddl.sql
-      push:
-        - maybe-column-name-sequence
-        - expect-column-name
-    - include: on-table-names
-    # <transition table or variable list> ::= <transition table or variable> ...
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transition-table-or-variable-list
-    - match: \b(?i:referencing)\b
-      scope: keyword.other.ddl.sql
-      push: inside-create-trigger-referencing-clause
-    - include: create-other-for-clauses
-    - include: triggered-action
+      set:
+        - inside-create-sequence-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
 
-  inside-create-trigger-referencing-clause:
-    # see <transition table or variable>
-    - match: \b(?i:old|new)\b
-      scope: storage.modifier.sql
-      push:
-        - expect-variable-name
-        - maybe-assignment-as
-        - maybe-transition-table-or-variable-keyword
-    - include: else-pop
-
-  maybe-transition-table-or-variable-keyword:
-    - match: \b(?i:row|table)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-column-name-sequence:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-column-name
-    - include: else-pop
-
-  maybe-instead-of-keyword:
-    # OF of INSTEAD OF
-    - match: \b(?i:of)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-trigger-event-list:
-    # <trigger event> [ OR <trigger event> ... ]
-    - match: \b(?i:insert|update|delete|truncate|or)\b
-      scope: keyword.other.ddl.sql
-    - include: else-pop
+  inside-create-sequence-statement:
+    - include: as-data-type-clauses
+    - include: sequence-options
+    - include: inside-create-common-statement
 
   sequence-options:
     # <common sequence generator options> ::= <common sequence generator option> ...
@@ -674,44 +756,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-ddl-target-other-suffix:
-    # last words of multi-word object types starting with an object type (OPERATOR CLASS)
-    - match: \b{{ddl_target_other_suffixes}}\b
-      scope: keyword.other.ddl.sql
-    - include: else-pop
-
-  create-other-with-clauses:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-create-other-with-clause
-
-  inside-create-other-with-clause:
-    # hook for the options of dialect WITH | WITHOUT clauses of CREATE statements
-    - include: else-pop
-
-###[ DDL CREATE SCHEMA STATEMENTS ]############################################
-
-  create-schema:
-    # <schema definition> ::= CREATE SCHEMA <schema name clause>
-    #   [ <schema character set or path> ] [ <schema element> ... ]
-    # <schema name clause> ::= <schema name> | AUTHORIZATION <schema authorization identifier>
-    #   | <schema name> AUTHORIZATION <schema authorization identifier>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-clause
-    - match: \b(?i:schema)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - inside-create-other-statement
-        - maybe-schema-creation-name
-        - maybe-if-exists-clause
-
-  maybe-schema-creation-name:
-    - match: (?=\b(?i:authorization)\b)
-      pop: 1
-    - include: expect-database-creation-name
-
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   create-table:
@@ -754,6 +798,48 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       set: create-query-expression
 
+  create-query-expression:
+    # <view definition> ::=
+    #   CREATE [ RECURSIVE ] VIEW <table name> <view specification> AS <query expression>
+    #   [ WITH [ <levels clause> ] CHECK OPTION ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
+    # <as subquery clause> ::= [ ( <column name list> ) ] AS <table subquery> <with or without data>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-subquery-clause
+    - include: with-clauses
+    - match: \b(?i:select)\b
+      scope: keyword.other.dml.sql
+      set:
+        - maybe-create-query-options
+        - inside-select-statement
+        - maybe-select-modifiers
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-create-query-options
+        - inside-group
+    - match: (?=\S)
+      set: inside-create-common-statement
+
+  maybe-create-query-options:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - inside-create-query-with-clause
+    - include: else-pop
+
+  inside-create-query-with-clause:
+    # <levels clause> ::= CASCADED | LOCAL
+    # <with or without data> ::= WITH NO DATA | WITH DATA
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#levels-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-data
+    - match: \b{{create_query_option_modifiers}}\b
+      scope: storage.modifier.sql
+    - match: \b(?i:option|data)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
   inside-create-table-on-clause:
     - match: \b(?i:commit)\b
       scope: keyword.other.sql
@@ -782,6 +868,227 @@ contexts:
 
   maybe-create-table-if-exists-clause:
     - include: maybe-if-exists-clause
+
+###[ DDL CREATE TRANSFORM STATEMENTS ]#########################################
+
+  create-transform:
+    # <transform definition> ::= CREATE { TRANSFORM | TRANSFORMS } FOR
+    #   <schema-resolved user-defined type name> <transform group> ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-definition
+    - match: \b(?i:transforms?)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-transform-element-list
+        - expect-group-name
+        - expect-type
+        - maybe-transform-for-keyword
+
+  maybe-transform-element-list:
+    # <transform group> ::= <group name> ( <transform element list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-transform-element-list
+    - include: else-pop
+
+  inside-transform-element-list:
+    # <transform element list> ::= <transform element> [ , <transform element> ]
+    # <transform element> ::= <to sql> | <from sql>
+    # <to sql> ::= TO SQL WITH <to sql function>
+    # <from sql> ::= FROM SQL WITH <from sql function>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-element-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-element
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#to-sql
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-sql
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - include: cast-with-clauses
+    - match: \b(?i:from|to)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:sql)\b
+      scope: constant.other.language.sql
+
+  maybe-transform-for-keyword:
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
+
+  create-trigger:
+    # <trigger definition> ::= CREATE TRIGGER <trigger name> <trigger action time> <trigger event>
+    #   ON <table name> [ REFERENCING <transition table or variable list> ] <triggered action>
+    # <trigger action time> ::= BEFORE | AFTER | INSTEAD OF
+    # <trigger event> ::= INSERT | DELETE | UPDATE [ OF <trigger column list> ]
+    # <trigger column list> ::= <column name list>
+    # (events combined with OR and TRUNCATE are PostgreSQL extensions)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-action-time
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-event
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-column-list
+    - match: \b{{ddl_object_begin}}(?i:trigger)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-trigger-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-trigger-statement:
+    - match: \b(?i:before|after|instead)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - maybe-trigger-event-list
+        - maybe-instead-of-keyword
+    - match: \b(?i:of)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - maybe-column-name-sequence
+        - expect-column-name
+    - include: on-table-names
+    # <transition table or variable list> ::= <transition table or variable> ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transition-table-or-variable-list
+    - match: \b(?i:referencing)\b
+      scope: keyword.other.ddl.sql
+      push: inside-create-trigger-referencing-clause
+    - include: create-trigger-for-clauses
+    - include: triggered-action
+
+  create-trigger-for-clauses:
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.sql
+      push: inside-create-trigger-for-clause
+
+  inside-create-trigger-for-clause:
+    # <triggered action> ::= [ FOR EACH { ROW | STATEMENT } ] [ WHEN ( <search condition> ) ]
+    #   <triggered SQL statement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-action
+    - match: \b(?i:each)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:row|statement)\b
+      scope: storage.modifier.sql
+      set: triggered-action
+    - include: else-pop
+
+  triggered-action:
+    # <triggered when clause> ::= WHEN ( <search condition> )
+    # <triggered SQL statement> ::= <SQL procedure statement>
+    #   | BEGIN ATOMIC { <SQL procedure statement> ; }... END
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-when-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-SQL-statement
+    - match: \b(?i:when)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-group
+    # <trigger order> ::= { FOLLOWS | PRECEDES } <trigger name>
+    # (MySQL, not ISO)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
+    - match: \b(?i:follows|precedes)\b
+      scope: keyword.other.ddl.sql
+      push: expect-other-name
+    - include: expect-routine-body
+
+  inside-create-trigger-referencing-clause:
+    # see <transition table or variable>
+    - match: \b(?i:old|new)\b
+      scope: storage.modifier.sql
+      push:
+        - expect-variable-name
+        - maybe-assignment-as
+        - maybe-transition-table-or-variable-keyword
+    - include: else-pop
+
+  maybe-transition-table-or-variable-keyword:
+    - match: \b(?i:row|table)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-column-name-sequence:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-column-name
+    - include: else-pop
+
+  maybe-instead-of-keyword:
+    # OF of INSTEAD OF
+    - match: \b(?i:of)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-trigger-event-list:
+    # <trigger event> [ OR <trigger event> ... ]
+    - match: \b(?i:insert|update|delete|truncate|or)\b
+      scope: keyword.other.ddl.sql
+    - include: else-pop
+
+###[ DDL CREATE TYPE STATEMENTS ]##############################################
+
+  create-type:
+    # <user-defined type definition> ::= CREATE TYPE <user-defined type body>
+    # <user-defined type body> ::= <schema-resolved user-defined type name> [ <subtype clause> ]
+    #   [ AS <representation> ] [ <user-defined type option list> ]
+    #   [ <method specification list> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-body
+    - match: \b{{ddl_object_begin}}(?i:type)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-type-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-type-statement:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: inside-create-type-as-clause
+    # <user-defined type option list> ::= <user-defined type option> [ ... ]
+    # <instantiable clause> ::= INSTANTIABLE | NOT INSTANTIABLE
+    # <finality> ::= FINAL | NOT FINAL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-option-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#instantiable-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#finality
+    # (NOT is a logical operator)
+    - match: \b(?i:final|instantiable)\b
+      scope: storage.modifier.sql
+    - include: inside-create-common-statement
+
+  inside-create-type-as-clause:
+    # <representation> ::= <predefined type> | <collection type> | <member list>
+    # <table type definition> ::= CREATE TYPE <type name> AS TABLE ( <column definition> [ , ... ] )
+    # (AS TABLE is T-SQL, not ISO)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#representation
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
+    - match: \b(?i:table)\b
+      scope: support.type.sql
+      set: maybe-column-declaration-list
+    - match: (?=\S)
+      set: inside-create-type-statement
+
+###[ DDL CREATE VIEW STATEMENTS ]##############################################
+
+  create-view:
+    # <view definition> ::=
+    #   CREATE [ RECURSIVE ] VIEW <table name> <view specification> AS <query expression>
+    #   [ WITH [ <levels clause> ] CHECK OPTION ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
+    - match: \b{{ddl_object_begin}}(?i:view)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-view-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-view-statement:
+    # <view specification> ::= <regular view specification> | <referenceable view specification>
+    # <regular view specification> ::= [ ( <view column list> ) ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-specification
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-view-specification
+    - include: column-name-lists
+    - include: as-subquery-clause
+    - include: inside-create-common-statement
 
 ###[ DDL ROUTINE BODIES ]######################################################
 
@@ -1058,12 +1365,28 @@ contexts:
 
   maybe-drop-target:
     - include: ddl-target-modifiers
+    - include: drop-cast
     - include: drop-function
     - include: drop-index
     - include: drop-table
+    - include: drop-transform
+    - include: drop-trigger
     - include: drop-user
     - include: drop-other
     - include: else-pop
+
+###[ DDL DROP CAST STATEMENTS ]################################################
+
+  drop-cast:
+    # <drop user-defined cast statement> ::= DROP CAST
+    #   ( <source data type> AS <target data type> ) <drop behavior>
+    # (IF EXISTS is a PostgreSQL extension)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-user-defined-cast-statement
+    - match: \b(?i:cast)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-cast-data-type-group
+        - maybe-if-exists-clause
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
@@ -1132,15 +1455,13 @@ contexts:
     # <drop view statement> ::= DROP VIEW <table name> <drop behavior>
     # <drop schema statement> ::= DROP SCHEMA <schema name> <drop behavior>
     # <drop domain statement> ::= DROP DOMAIN <domain name> <drop behavior>
-    # <drop trigger statement> ::= DROP TRIGGER <trigger name>
     # <drop role statement> ::= DROP ROLE <role name>
     # <drop sequence generator statement> ::=
     #   DROP SEQUENCE <sequence generator name> <drop behavior>
-    # (likewise CHARACTER SET, COLLATION, TRANSLATION, ASSERTION, TYPE, TRANSFORM)
+    # (likewise CHARACTER SET, COLLATION, TRANSLATION, ASSERTION, TYPE)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-view-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-schema-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-trigger-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-role-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-sequence-generator-statement
     - match: \b{{ddl_target_other}}\b
@@ -1152,7 +1473,8 @@ contexts:
         - maybe-ddl-target-other-suffix
 
   inside-drop-other-statement:
-    - include: maybe-on-table-name
+    # hook for the rest of dialect DROP statements (lists of names)
+    - include: else-pop
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
@@ -1171,6 +1493,49 @@ contexts:
     - meta_scope: meta.table.sql
     - include: immediately-pop
 
+###[ DDL DROP TRANSFORM STATEMENTS ]###########################################
+
+  drop-transform:
+    # <drop transform statement> ::= DROP { TRANSFORM | TRANSFORMS } <transforms to be dropped>
+    #   FOR <schema-resolved user-defined type name> <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transform-statement
+    - match: \b(?i:transforms?)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-drop-transform-statement
+        - expect-type
+        - maybe-transform-for-keyword
+        - maybe-transforms-to-be-dropped
+        - maybe-if-exists-clause
+
+  inside-drop-transform-statement:
+    # hook for the rest of dialect DROP TRANSFORM statements
+    - include: else-pop
+
+  maybe-transforms-to-be-dropped:
+    # <transforms to be dropped> ::= ALL | <transform group element>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transforms-to-be-dropped
+    - include: all-constant
+    - include: pop-before-for
+    - match: (?=\S)
+      set: expect-group-name
+
+###[ DDL DROP TRIGGER STATEMENTS ]#############################################
+
+  drop-trigger:
+    # <drop trigger statement> ::= DROP TRIGGER <trigger name>
+    # (ON <table name> is PostgreSQL, CQL and T-SQL)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-trigger-statement
+    - match: \b{{ddl_object_begin}}(?i:trigger)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-drop-trigger-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+  inside-drop-trigger-statement:
+    - include: maybe-on-table-name
+
 ###[ DDL DROP USER STATEMENTS ]################################################
 
   drop-user:
@@ -1184,6 +1549,18 @@ contexts:
         - maybe-if-exists-clause
 
 ###[ DDL ALTER STATEMENTS ]####################################################
+
+  # clauses of all ALTER statements (dialects prepend theirs)
+  alter-common: []
+
+  alter-rename-clauses:
+    - match: \b(?i:rename)\b
+      scope: keyword.other.ddl.sql
+      push: inside-alter-rename-clause
+
+  inside-alter-rename-clause:
+    # hook for the arguments of dialect RENAME clauses
+    - include: else-pop
 
   alter-statements:
     - match: \b(?i:alter)\b
@@ -1199,11 +1576,57 @@ contexts:
 
   maybe-alter-target:
     - include: ddl-target-modifiers
+    - include: alter-domain
     - include: alter-function
     - include: alter-index
+    - include: alter-property-graph
+    - include: alter-sequence
     - include: alter-table
+    - include: alter-type
     - include: alter-other
     - include: else-pop
+
+  inside-alter-common-statement:
+    - include: literals-and-variables
+    - include: else-pop
+
+###[ DDL ALTER DOMAIN STATEMENTS ]#############################################
+
+  alter-domain:
+    # <alter domain statement> ::= ALTER DOMAIN <domain name> <alter domain action>
+    # <alter domain action> ::= <set domain default clause> | <drop domain default clause>
+    #   | <add domain constraint definition> | <drop domain constraint definition>
+    # <set domain default clause> ::= SET <default clause>
+    # <drop domain default clause> ::= DROP DEFAULT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-domain-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-domain-action
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-domain-default-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-default-clause
+    - match: \b{{ddl_object_begin}}(?i:domain)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-alter-domain-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+  inside-alter-domain-statement:
+    - include: alter-common
+    - match: \b(?i:add)\b
+      scope: keyword.other.ddl.sql
+      push: inside-alter-domain-add-action
+    # (DROP <object> starts a new statement)
+    - match: \b(?i:set|drop{{alter_clause_lookahead}})\b
+      scope: keyword.other.ddl.sql
+      push: inside-alter-domain-set-action
+    - include: inside-alter-common-statement
+
+  inside-alter-domain-add-action:
+    - include: add-constraint-clause
+    - include: else-pop
+
+  inside-alter-domain-set-action:
+    - include: drop-constraint-clause
+    - include: inside-alter-column-action
 
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
 
@@ -1247,11 +1670,7 @@ contexts:
 ###[ DDL ALTER OTHER STATEMENTS ]##############################################
 
   alter-other:
-    # <alter domain statement> ::= ALTER DOMAIN <domain name> <alter domain action>
-    # <alter type statement> ::=
-    #   ALTER TYPE <schema-resolved user-defined type name> <alter type action>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-domain-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-type-statement
+    # ALTER <object type> <object name> <alter action> (objects without a grammar of their own)
     - match: \b{{ddl_target_other}}\b
       scope: keyword.other.ddl.sql
       set:
@@ -1261,86 +1680,35 @@ contexts:
         - maybe-ddl-target-other-suffix
 
   inside-alter-other-statement:
-    # <alter sequence generator statement> ::=
-    #   ALTER SEQUENCE <sequence generator name> <alter sequence generator options>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-sequence-generator-statement
-    - include: sequence-options
+    # hook for the actions of dialect objects
     - include: alter-common
-    # <add attribute definition> ::= ADD ATTRIBUTE <attribute definition>
-    # <drop attribute definition> ::= DROP ATTRIBUTE <attribute name> RESTRICT
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-attribute-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-attribute-definition
-    - include: graph-element-labels-and-properties
-    - match: \b(?i:add)\b
-      scope: keyword.other.ddl.sql
-      push: inside-alter-other-add-action
-    # <set domain default clause> ::= SET <default clause>
-    # <drop domain default clause> ::= DROP DEFAULT
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-domain-default-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-default-clause
-    # (DROP <object> starts a new statement)
-    - match: \b(?i:set|drop{{alter_clause_lookahead}})\b
-      scope: keyword.other.ddl.sql
-      push: inside-alter-column-action
+    - include: inside-alter-common-statement
+
+  maybe-alter-other-if-exists-clause:
+    - include: maybe-if-exists-clause
+
+###[ DDL ALTER PROPERTY GRAPH STATEMENTS ]#####################################
+
+  alter-property-graph:
     # see <alter property graph statement>
-    - match: \b(?i:alter){{alter_clause_lookahead}}\b
-      scope: keyword.other.ddl.sql
-      push: inside-alter-other-alter-action
-    - include: literals-and-variables
-    - include: else-pop
-
-  # clauses of all ALTER statements (dialects prepend theirs)
-  alter-common: []
-
-  inside-alter-column-action:
-    # <set column default clause> ::= SET <default clause>
-    # <drop column default clause> ::= DROP DEFAULT
-    # <set column not null clause> ::= SET NOT NULL
-    # <drop column not null clause> ::= DROP NOT NULL
-    # <drop identity property clause> ::= DROP IDENTITY
-    # <drop column generation expression clause> ::= DROP EXPRESSION
-    # <drop column scope clause> ::= DROP SCOPE <drop behavior>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-column-default-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-default-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-column-not-null-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-not-null-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-identity-property-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-generation-expression-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-scope-clause
-    - match: \b{{alter_column_action_targets}}\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: drop-constraint-clause
-    - include: inside-alter-graph-element-action
-    # see <alter column data type clause>
-    - match: \b(?i:data)\b
-      scope: keyword.other.ddl.sql
-      set: inside-data-type-clause
-    # see <drop attribute definition>
-    - match: \b(?i:attribute)\b
+    - match: \b{{ddl_object_begin}}(?i:graph)\b
       scope: keyword.other.ddl.sql
       set:
-        - maybe-drop-behavior
-        - expect-column-name
-    # see <set identity column generation clause>, <alter identity column option>
-    - match: \b(?i:generated)\b
-      scope: storage.modifier.sql
-      set: maybe-identity-generation-keyword
-    - include: not-operators
-    - include: maybe-null-or-default-value
-
-  drop-constraint-clause:
-    # <drop table constraint definition> ::= DROP CONSTRAINT <constraint name> <drop behavior>
-    # <drop domain constraint definition> ::= DROP CONSTRAINT <constraint name>
-    # (IF EXISTS is a vendor extension)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-constraint-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-constraint-definition
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - maybe-drop-behavior
-        - expect-constraint-name
+        - inside-alter-property-graph-statement
+        - expect-other-name
         - maybe-if-exists-clause
+
+  inside-alter-property-graph-statement:
+    - include: graph-element-labels-and-properties
+    # (ALTER | DROP <object> start a new statement)
+    - match: \b(?i:add|alter{{alter_clause_lookahead}}|drop{{alter_clause_lookahead}})\b
+      scope: keyword.other.ddl.sql
+      push: inside-alter-property-graph-action
+    - include: inside-alter-common-statement
+
+  inside-alter-property-graph-action:
+    - include: inside-alter-graph-element-action
+    - include: else-pop
 
   inside-alter-graph-element-action:
     # SQL/PGQ: <alter property graph statement> ::= ALTER PROPERTY GRAPH <property graph name>
@@ -1376,61 +1744,23 @@ contexts:
         - maybe-drop-behavior
         - inside-graph-properties-clause
 
-  inside-data-type-clause:
-    - match: \b(?i:type)\b
-      scope: keyword.other.ddl.sql
-      set: expect-type
-    - include: else-pop
+###[ DDL ALTER SEQUENCE STATEMENTS ]###########################################
 
-  maybe-identity-generation-keyword:
-    # ALWAYS | BY DEFAULT
-    - match: \b(?i:always|default)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - match: \b(?i:by)\b
-      scope: storage.modifier.sql
-    - include: else-pop
-
-  inside-alter-other-add-action:
-    - include: add-constraint-clause
-    - include: inside-alter-graph-element-action
-    - match: \b(?i:attribute)\b
+  alter-sequence:
+    # <alter sequence generator statement> ::=
+    #   ALTER SEQUENCE <sequence generator name> <alter sequence generator options>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-sequence-generator-statement
+    - match: \b{{ddl_object_begin}}(?i:sequence)\b
       scope: keyword.other.ddl.sql
       set:
-        - maybe-column-modifier
-        - expect-type
-        - expect-column-name-declaration
-    - include: else-pop
+        - inside-alter-sequence-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
-  add-constraint-clause:
-    # <add table constraint definition> ::= ADD <table constraint definition>
-    # <add domain constraint definition> ::= ADD <domain constraint>
-    # <table constraint definition> ::= [ <constraint name definition> ] <table constraint>
-    #   [ <constraint characteristics> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-constraint-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-domain-constraint-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-constraint-definition
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - maybe-column-modifier
-        - expect-constraint-name
-
-  inside-alter-other-alter-action:
-    - include: inside-alter-graph-element-action
-    - include: else-pop
-
-  maybe-alter-other-if-exists-clause:
-    - include: maybe-if-exists-clause
-
-  alter-rename-clauses:
-    - match: \b(?i:rename)\b
-      scope: keyword.other.ddl.sql
-      push: inside-alter-rename-clause
-
-  inside-alter-rename-clause:
-    # hook for the arguments of dialect RENAME clauses
-    - include: else-pop
+  inside-alter-sequence-statement:
+    - include: sequence-options
+    - include: alter-common
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -1499,6 +1829,20 @@ contexts:
         - expect-type
         - expect-column-name-declaration
 
+  add-constraint-clause:
+    # <add table constraint definition> ::= ADD <table constraint definition>
+    # <add domain constraint definition> ::= ADD <domain constraint>
+    # <table constraint definition> ::= [ <constraint name definition> ] <table constraint>
+    #   [ <constraint characteristics> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-constraint-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-domain-constraint-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-constraint-definition
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-column-modifier
+        - expect-constraint-name
+
   add-system-versioning-clause:
     # see <add system versioning clause> (SYSTEM can be a column name)
     - match: (?=\b{{system_versioning_begin}}\b)
@@ -1542,6 +1886,50 @@ contexts:
     - include: pop-before-reserved-word
     - include: expressions
 
+  inside-alter-column-action:
+    # <set column default clause> ::= SET <default clause>
+    # <drop column default clause> ::= DROP DEFAULT
+    # <set column not null clause> ::= SET NOT NULL
+    # <drop column not null clause> ::= DROP NOT NULL
+    # <drop identity property clause> ::= DROP IDENTITY
+    # <drop column generation expression clause> ::= DROP EXPRESSION
+    # <drop column scope clause> ::= DROP SCOPE <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-column-default-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-default-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-column-not-null-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-not-null-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-identity-property-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-generation-expression-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-scope-clause
+    - match: \b{{alter_column_action_targets}}\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    # see <alter column data type clause>
+    - match: \b(?i:data)\b
+      scope: keyword.other.ddl.sql
+      set: inside-data-type-clause
+    # see <set identity column generation clause>, <alter identity column option>
+    - match: \b(?i:generated)\b
+      scope: storage.modifier.sql
+      set: maybe-identity-generation-keyword
+    - include: not-operators
+    - include: maybe-null-or-default-value
+
+  inside-data-type-clause:
+    - match: \b(?i:type)\b
+      scope: keyword.other.ddl.sql
+      set: expect-type
+    - include: else-pop
+
+  maybe-identity-generation-keyword:
+    # ALWAYS | BY DEFAULT
+    - match: \b(?i:always|default)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - match: \b(?i:by)\b
+      scope: storage.modifier.sql
+    - include: else-pop
+
   alter-constraint-clause:
     # ALTER CONSTRAINT <constraint name> <constraint enforcement>
     - match: \b(?i:constraint)\b
@@ -1571,148 +1959,66 @@ contexts:
         - maybe-drop-behavior
         - expect-column-name
 
+  drop-constraint-clause:
+    # <drop table constraint definition> ::= DROP CONSTRAINT <constraint name> <drop behavior>
+    # <drop domain constraint definition> ::= DROP CONSTRAINT <constraint name>
+    # (IF EXISTS is a vendor extension)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-constraint-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-constraint-definition
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-drop-behavior
+        - expect-constraint-name
+        - maybe-if-exists-clause
+
   maybe-alter-table-if-exists-clause:
     - include: maybe-if-exists-clause
 
-###[ PROPERTY GRAPH DEFINITIONS ]##############################################
+###[ DDL ALTER TYPE STATEMENTS ]###############################################
 
-  graph-element-tables-clauses:
-    # SQL/PGQ (ISO/IEC 9075-16:2023, no public grammar; Oracle implements it):
-    # <property graph definition> ::= CREATE PROPERTY GRAPH <property graph name>
-    #   <vertex tables clause> [ <edge tables clause> ]
-    # <vertex tables clause> ::= { VERTEX | NODE } TABLES ( <vertex table definition> [ , ... ] )
-    # <edge tables clause> ::= { EDGE | RELATIONSHIP } TABLES ( <edge table definition> [ , ... ] )
-    # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/create-property-graph.html
-    - match: \b{{graph_element_kinds}}\b
+  alter-type:
+    # <alter type statement> ::=
+    #   ALTER TYPE <schema-resolved user-defined type name> <alter type action>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-type-statement
+    - match: \b{{ddl_object_begin}}(?i:type)\b
       scope: keyword.other.ddl.sql
-      push: inside-graph-element-tables-clause
-
-  inside-graph-element-tables-clause:
-    - match: \b(?i:tables)\b
-      scope: keyword.other.ddl.sql
-      set: maybe-graph-element-table-list
-    - include: else-pop
-
-  maybe-graph-element-table-list:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
       set:
-        - inside-graph-element-table-list
-        - expect-graph-element-table
-    - include: else-pop
+        - inside-alter-type-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
-  expect-graph-element-table:
-    # <vertex table definition> ::= <table name> [ AS <element table alias> ]
-    #   [ <element table key clause> ] [ <element table label and properties> ]
-    # <edge table definition> ::= <table name> [ AS <element table alias> ]
-    #   [ <element table key clause> ] <source vertex table> <destination vertex table>
-    #   [ <element table label and properties> ]
-    - include: comments
-    - include: pop-before-next-item
-    - match: (?=\S)
+  inside-alter-type-statement:
+    # <add attribute definition> ::= ADD ATTRIBUTE <attribute definition>
+    # <drop attribute definition> ::= DROP ATTRIBUTE <attribute name> RESTRICT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-attribute-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-attribute-definition
+    - include: alter-common
+    - match: \b(?i:add)\b
+      scope: keyword.other.ddl.sql
+      push: inside-alter-type-add-action
+    # (DROP <object> starts a new statement)
+    - match: \b(?i:drop{{alter_clause_lookahead}})\b
+      scope: keyword.other.ddl.sql
+      push: inside-alter-type-drop-action
+    - include: inside-alter-common-statement
+
+  inside-alter-type-add-action:
+    - match: \b(?i:attribute)\b
+      scope: keyword.other.ddl.sql
       set:
-        - inside-graph-element-table-clause
-        - maybe-graph-element-table-alias
-        - expect-table-name
-
-  inside-graph-element-table-clause:
-    # <element table key clause> ::= KEY ( <column name list> )
-    - match: \b(?i:key)\b
-      scope: storage.modifier.sql
-      push: column-name-list
-    # <source vertex table> ::= SOURCE [ KEY ( <column name list> ) REFERENCES ]
-    #   <vertex table alias> [ ( <column name list> ) ]
-    # <destination vertex table> ::= DESTINATION ... (likewise)
-    - match: \b(?i:source|destination)\b
-      scope: keyword.other.ddl.sql
-      push: graph-vertex-table-reference
-    - include: graph-element-labels-and-properties
+        - maybe-column-modifier
+        - expect-type
+        - expect-column-name-declaration
     - include: else-pop
 
-  graph-element-labels-and-properties:
-    # <element table label and properties> ::= { LABEL <label name> | DEFAULT LABEL }
-    #   [ <element table properties> ] ... | <element table properties>
-    - match: \b(?i:default)\b
+  inside-alter-type-drop-action:
+    - match: \b(?i:attribute)\b
       scope: keyword.other.ddl.sql
-      push: maybe-default-label-keyword
-    - match: \b(?i:label)\b
-      scope: keyword.other.ddl.sql
-      push: maybe-graph-label-definition
-    # <element table properties> ::= PROPERTIES ( <derived property> [ , ... ] )
-    #   | PROPERTIES [ ARE ] ALL COLUMNS [ EXCEPT ( <column name list> ) ] | NO PROPERTIES
-    - match: \b(?i:no)\b
-      scope: keyword.other.ddl.sql
-    - match: \b(?i:properties)\b
-      scope: keyword.other.ddl.sql
-      push: inside-graph-properties-clause
-
-  inside-graph-properties-clause:
-    - match: \b(?i:are)\b
-      scope: storage.modifier.sql
-    - match: \b(?i:all)\b
-      scope: storage.modifier.sql
-      set: inside-graph-properties-all-clause
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-graph-properties-list
-    - include: else-pop
-
-  inside-graph-properties-all-clause:
-    - match: \b(?i:columns)\b
-      scope: storage.modifier.sql
-      set: maybe-graph-properties-except
-    - include: else-pop
-
-  maybe-graph-properties-except:
-    - match: \b(?i:except)\b
-      scope: keyword.other.ddl.sql
-      set: column-name-list
-    - include: else-pop
-
-  inside-graph-properties-list:
-    # <derived property> ::= <value expression> [ AS <property name> ]
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: expressions-or-column-names
-
-  maybe-default-label-keyword:
-    - match: \b(?i:label)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-graph-label-definition:
-    - match: '"[^"]*"|{{simple_identifier}}'
-      scope: entity.name.label.sql
-      pop: 1
-    - include: else-pop
-
-  graph-vertex-table-reference:
-    - match: \b(?i:key)\b
-      scope: storage.modifier.sql
       set:
-        - maybe-graph-vertex-table-references-clause
-        - column-name-list
-    - match: (?=\S)
-      set:
-        - maybe-column-name-list
-        - expect-table-name
-
-  maybe-graph-vertex-table-references-clause:
-    - include: column-reference-definitions
+        - maybe-drop-behavior
+        - expect-column-name
     - include: else-pop
-
-  maybe-graph-element-table-alias:
-    - include: table-alias-clause
-    - include: else-pop
-
-  inside-graph-element-table-list:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-statement-end
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-graph-element-table
 
 ###[ DML STATEMENTS ]##########################################################
 
@@ -2951,6 +3257,17 @@ contexts:
     - include: with-clause-keywords
     - include: with-clause-else-fail
 
+  with-other-clause:
+    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.sql
+      set:
+        - with-clause-meta
+        - inside-other-with-clause
+
+  inside-other-with-clause:
+    - include: else-pop
+
   with-select-statement:
     - meta_content_scope: meta.statement.select.sql
     - include: select-statement
@@ -2962,17 +3279,6 @@ contexts:
     - include: update-statement
     - include: with-clause-keywords
     - include: with-clause-else-fail
-
-  with-other-clause:
-    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
-    - match: \b(?i:with)\b
-      scope: keyword.other.dml.sql
-      set:
-        - with-clause-meta
-        - inside-other-with-clause
-
-  inside-other-with-clause:
-    - include: else-pop
 
   without-clause-meta:
     # a WITHOUT clause including its arguments
@@ -4176,9 +4482,7 @@ contexts:
   inside-cast-argument-list:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: expect-type
+    - include: as-data-type-clauses
     - include: expressions-or-column-names
 
   maybe-extract-argument-list:
@@ -5442,8 +5746,7 @@ contexts:
     - include: expressions
 
   expect-json-table-column-type:
-    - match: (?=\b(?i:for)\b)
-      pop: 1
+    - include: pop-before-for
     - include: expect-type
 
 ###[ KEYWORDS ]################################################################
@@ -5485,22 +5788,17 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
-  built-in-types:
-    # <predefined type> ::= <character string type> | <binary string type> | <numeric type> | ...
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
-    - match: |-
-        (?x)
-        \b(?: {{simple_types}} | {{types_with_optional_number}} )
-        (?: ((\()(\d+{{large_object_length_multiplier}})(?:\s*(,)\s*(\d+))?(\)) | \b(?!\s*\() ) )
-      scope: storage.type.sql
-      captures:
-        1: meta.parens.sql
-        2: punctuation.definition.parens.begin.sql
-        3: meta.number.integer.decimal.sql constant.numeric.value.sql
-        4: punctuation.separator.sequence.sql
-        5: meta.number.integer.decimal.sql constant.numeric.value.sql
-        6: punctuation.definition.parens.end.sql
-    - include: type-modifier-keywords
+  as-data-type-clauses:
+    # AS <data type> (CAST, sequence generator data type option)
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-type
+
+  expect-type:
+    - meta_include_prototype: false
+    - include: comments
+    - include: built-in-type
+    - include: expect-user-type
 
   built-in-type:
     # see <predefined type>
@@ -5544,6 +5842,29 @@ contexts:
       pop: 1
     - include: else-pop
 
+  expect-user-type:
+    - match: (?=\S)
+      set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-type]
+
+  inside-user-type:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - meta_scope: support.type.sql
+    - include: identifier-prototype
+    - include: pop-on-identifier-break
+
+  maybe-type-modifier:
+    - include: type-modifier-keywords
+    # <array type> ::= <data type> ARRAY
+    #   [ <left bracket or trigraph> <maximum cardinality> <right bracket or trigraph> ]
+    # <multiset type> ::= <data type> MULTISET
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-type
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-type
+    - match: \b(?i:array|multiset)\b
+      scope: storage.type.sql
+      push: maybe-collection-value-constructor
+    - include: else-pop
+
   type-modifier-keywords:
     # <with or without time zone> ::= WITH TIME ZONE | WITHOUT TIME ZONE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-time-zone
@@ -5572,38 +5893,26 @@ contexts:
       pop: 1
     - include: else-pop
 
+  built-in-types:
+    # <predefined type> ::= <character string type> | <binary string type> | <numeric type> | ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
+    - match: |-
+        (?x)
+        \b(?: {{simple_types}} | {{types_with_optional_number}} )
+        (?: ((\()(\d+{{large_object_length_multiplier}})(?:\s*(,)\s*(\d+))?(\)) | \b(?!\s*\() ) )
+      scope: storage.type.sql
+      captures:
+        1: meta.parens.sql
+        2: punctuation.definition.parens.begin.sql
+        3: meta.number.integer.decimal.sql constant.numeric.value.sql
+        4: punctuation.separator.sequence.sql
+        5: meta.number.integer.decimal.sql constant.numeric.value.sql
+        6: punctuation.definition.parens.end.sql
+    - include: type-modifier-keywords
+
   expect-types:
     - match: (?=\S)
       push: expect-type
-
-  expect-type:
-    - meta_include_prototype: false
-    - include: comments
-    - include: built-in-type
-    - include: expect-user-type
-
-  expect-user-type:
-    - match: (?=\S)
-      set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-type]
-
-  inside-user-type:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - meta_scope: support.type.sql
-    - include: identifier-prototype
-    - include: pop-on-identifier-break
-
-  maybe-type-modifier:
-    - include: type-modifier-keywords
-    # <array type> ::= <data type> ARRAY
-    #   [ <left bracket or trigraph> <maximum cardinality> <right bracket or trigraph> ]
-    # <multiset type> ::= <data type> MULTISET
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-type
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-type
-    - match: \b(?i:array|multiset)\b
-      scope: storage.type.sql
-      push: maybe-collection-value-constructor
-    - include: else-pop
 
   maybe-default-value:
     # see <default clause>
@@ -5900,6 +6209,22 @@ contexts:
     - meta_scope: entity.name.struct.other.sql
     - include: immediately-pop
 
+  expect-other-names:
+    - match: (?=\S)
+      push: [other-name, single-identifier]
+
+  expect-other-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [other-name, single-identifier]
+
+  other-name:
+    - meta_include_prototype: false
+    - meta_scope: meta.other-name.sql
+    - include: immediately-pop
+
   expect-partition-creation-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -6073,22 +6398,6 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-other-name
-
-  expect-other-names:
-    - match: (?=\S)
-      push: [other-name, single-identifier]
-
-  expect-other-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [other-name, single-identifier]
-
-  other-name:
-    - meta_include_prototype: false
-    - meta_scope: meta.other-name.sql
-    - include: immediately-pop
 
   maybe-table-name-sequence:
     - include: table-name-separators
@@ -6565,6 +6874,10 @@ contexts:
     - match: (?=,)
       pop: 1
 
+  pop-before-for:
+    - match: (?=\b(?i:for)\b)
+      pop: 1
+
   pop-before-next-item:
     # list items end before a comma or the closing parenthesis
     - match: (?=[,)])
@@ -6675,6 +6988,8 @@ variables:
   ddl_target_other_prefixes: (?i:character|property)
   # last words of multi-word object types starting with an object type
   ddl_target_other_suffixes: (?!)
+  # object types with a tree of their own match only if the dialect lists them
+  ddl_object_begin: (?={{ddl_target_other}}\b)
 
   ddl_target_other_modifier: (?i:recursive)
 

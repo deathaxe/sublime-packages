@@ -3718,6 +3718,15 @@ FLUSH TABLES;
 --          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE ASSERTION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ASSERTION <constraint name> CHECK ( <search condition> ) (no MySQL statement)
+CREATE ASSERTION a CHECK (1 = 1);
+--     ^^^^^^^^^ - keyword.other.ddl
+--               ^ - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE DATABASE statements
 -- ----------------------------------------------------------------------------
 
@@ -9496,6 +9505,19 @@ DROP TABLESPACE class;
 --   ^^^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^^ meta.other-name.sql - keyword
 --                   ^ punctuation.terminator.statement.sql
+
+-- DROP UNDO TABLESPACE <tablespace name> ENGINE = <engine name>
+DROP UNDO TABLESPACE ts ENGINE = InnoDB;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                                     ^ - meta.statement
+-- ^ keyword.other.ddl.sql
+--   ^^^^ keyword.other.ddl.sql
+--        ^^^^^^^^^^ keyword.other.ddl.sql
+--                   ^^ meta.other-name.sql
+--                      ^^^^^^ variable.parameter.sql
+--                             ^ keyword.operator.assignment.sql
+--                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRIGGER statements

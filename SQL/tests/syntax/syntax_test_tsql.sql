@@ -1576,6 +1576,58 @@ OPEN c;
 --    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE ASSEMBLY statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ASSEMBLY <assembly name> AUTHORIZATION <owner name> FROM '<path>'
+CREATE ASSEMBLY a AUTHORIZATION dbo FROM 'a.dll';
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                              ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.struct.other.sql
+--                ^^^^^^^^^^^^^ storage.modifier.sql
+--                              ^^^ meta.username.sql
+--                                  ^^^^ keyword.other.ddl.sql
+--                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                        ^^^^^ meta.string.sql string.quoted.single.sql
+--                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                              ^ punctuation.terminator.statement.sql
+
+-- CREATE ASSEMBLY <assembly name> FROM <assembly bits> , '<path>'
+--   WITH PERMISSION_SET = SAFE
+CREATE ASSEMBLY a FROM 0x4D5A, 'b.dll' WITH PERMISSION_SET = SAFE;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+--                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+--                                                               ^ - meta.statement - meta.clause.with
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.struct.other.sql
+--                ^^^^ keyword.other.ddl.sql
+--                     ^^ meta.number.integer.hexadecimal.tsql constant.numeric.base.tsql
+--                       ^^^^ meta.number.integer.hexadecimal.tsql constant.numeric.value.tsql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                              ^^^^^ meta.string.sql string.quoted.single.sql
+--                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                     ^^^^ keyword.other.sql
+--                                          ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                         ^ keyword.operator.assignment.tsql
+--                                                           ^^^^ string.unquoted.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE ASSERTION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ASSERTION <constraint name> CHECK ( <search condition> ) (no T-SQL statement)
+CREATE ASSERTION a CHECK (1 = 1);
+--     ^^^^^^^^^ - keyword.other.ddl
+--               ^ - entity.name
+
+-- ----------------------------------------------------------------------------
 -- CREATE ASYMMETRIC KEY statements
 -- ----------------------------------------------------------------------------
 
@@ -1595,6 +1647,46 @@ CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk';
 --                                   ^^^^^ meta.string.sql string.quoted.single.sql
 --                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                         ^ punctuation.terminator.statement.sql
+
+-- CREATE ASYMMETRIC KEY <asym key name> AUTHORIZATION <owner name> FROM PROVIDER <provider name>
+CREATE ASYMMETRIC KEY k AUTHORIZATION dbo FROM PROVIDER p;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                       ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ keyword.other.ddl.sql
+--                ^^^ keyword.other.ddl.sql
+--                    ^ entity.name.struct.other.sql
+--                      ^^^^^^^^^^^^^ storage.modifier.sql
+--                                    ^^^ meta.username.sql
+--                                        ^^^^ keyword.other.ddl.sql
+--                                             ^^^^^^^^ storage.type.tsql
+--                                                      ^ meta.other-name.sql
+--                                                       ^ punctuation.terminator.statement.sql
+
+-- CREATE ASYMMETRIC KEY <asym key name> FROM FILE = '<path>' ENCRYPTION BY PASSWORD = '<password>'
+CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk' ENCRYPTION BY PASSWORD = 'p';
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                      ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ keyword.other.ddl.sql
+--                ^^^ keyword.other.ddl.sql
+--                    ^ entity.name.struct.other.sql
+--                      ^^^^ keyword.other.ddl.sql
+--                           ^^^^ storage.type.tsql
+--                                ^ keyword.operator.assignment.tsql
+--                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^^^^^ meta.string.sql string.quoted.single.sql
+--                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                          ^^^^^^^^^^ keyword.other.tsql
+--                                                     ^^ keyword.other.tsql
+--                                                        ^^^^^^^^ storage.type.tsql
+--                                                                 ^ keyword.operator.assignment.tsql
+--                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                    ^ meta.string.sql string.quoted.single.sql
+--                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE CERTIFICATE statements
@@ -1655,6 +1747,24 @@ CREATE CERTIFICATE c FROM ASSEMBLY a;
 --                                 ^ meta.other-name.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- CREATE CERTIFICATE <certificate name> AUTHORIZATION <user name> FROM FILE = '<path>'
+CREATE CERTIFICATE c AUTHORIZATION dbo FROM FILE = 'c.cer';
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                        ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^^ keyword.other.ddl.sql
+--                 ^ entity.name.struct.other.sql
+--                   ^^^^^^^^^^^^^ storage.modifier.sql
+--                                 ^^^ meta.username.sql
+--                                     ^^^^ keyword.other.ddl.sql
+--                                          ^^^^ storage.type.tsql
+--                                               ^ keyword.operator.assignment.tsql
+--                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                  ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE CREDENTIAL statements
 -- ----------------------------------------------------------------------------
@@ -1698,6 +1808,46 @@ CREATE FULLTEXT CATALOG ftc AS DEFAULT;
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^^ keyword.other.ddl.sql
 --                                    ^ punctuation.terminator.statement.sql
+
+-- CREATE FULLTEXT CATALOG <catalog name> AS DEFAULT AUTHORIZATION <owner name>
+CREATE FULLTEXT CATALOG ftc AS DEFAULT AUTHORIZATION dbo;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                      ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^ keyword.other.ddl.sql
+--                      ^^^ entity.name.struct.other.sql
+--                          ^^ keyword.operator.assignment.as.sql
+--                             ^^^^^^^ keyword.other.ddl.sql
+--                                     ^^^^^^^^^^^^^ storage.modifier.sql
+--                                                   ^^^ meta.username.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
+-- CREATE FULLTEXT CATALOG <catalog name> WITH <catalog option>
+CREATE FULLTEXT CATALOG ftc WITH ACCENT_SENSITIVITY = ON;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+--                                                      ^ - meta.statement - meta.clause.with
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^ keyword.other.ddl.sql
+--                      ^^^ entity.name.struct.other.sql
+--                          ^^^^ keyword.other.sql
+--                               ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                  ^ keyword.operator.assignment.tsql
+--                                                    ^^ constant.language.boolean.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
+-- CREATE FULLTEXT CATALOG <catalog name> WITH <catalog option> AS DEFAULT
+CREATE FULLTEXT CATALOG ftc WITH ACCENT_SENSITIVITY = OFF AS DEFAULT;
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+--                                                        ^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+--                                                                  ^ - meta.statement
+--                                                        ^^ keyword.operator.assignment.as.sql
+--                                                           ^^^^^^^ keyword.other.ddl.sql
+--                                                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements
@@ -2380,6 +2530,28 @@ CREATE LOGIN l FROM CERTIFICATE c;
 --                  ^^^^^^^^^^^ storage.type.tsql
 --                              ^ meta.other-name.sql
 --                               ^ punctuation.terminator.statement.sql
+
+-- CREATE LOGIN <login name> WITH PASSWORD = '<password>' (without terminator)
+CREATE LOGIN l WITH PASSWORD = 'p'
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+--             ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.other.sql
+--             ^^^^ keyword.other.sql
+--                  ^^^^^^^^ constant.language.with.tsql
+--                           ^ keyword.operator.assignment.tsql
+--                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                              ^ meta.string.sql string.quoted.single.sql
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+--^^^^ keyword.other.dml.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE MASTER KEY statements
@@ -3180,6 +3352,22 @@ GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- CREATE ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ROLE <role name> AUTHORIZATION <owner name>
+CREATE ROLE r AUTHORIZATION dbo;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                             ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^ entity.name.struct.other.sql
+--            ^^^^^^^^^^^^^ storage.modifier.sql
+--                          ^^^ meta.username.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE SEQUENCE statements
 -- ----------------------------------------------------------------------------
 
@@ -3285,6 +3473,7 @@ CREATE SEQUENCE s
 CREATE STATISTICS st ON dbo.t (a, b) WITH FULLSCAN;
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+--                            ^^^^^^ meta.statement.create.sql meta.group.table-columns.sql
 --                                   ^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
 --                                                ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
@@ -4420,6 +4609,28 @@ CREATE OR ALTER VIEW v AS SELECT 1 AS a;
 --                                 ^^ keyword.operator.assignment.as.sql
 --                                    ^ meta.alias.column.sql
 --                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE VIEW <view name> WITH <view attribute> AS <select statement>
+CREATE VIEW v WITH SCHEMABINDING AS SELECT a FROM dbo.t;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+--            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql - meta.statement.select
+--                               ^^^ meta.statement.create.sql - meta.clause.with - meta.statement.select
+--                                  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql - meta.clause.with
+--                                                     ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^ entity.name.struct.other.sql
+--            ^^^^ keyword.other.sql
+--                 ^^^^^^^^^^^^^ constant.language.with.tsql
+--                               ^^ keyword.operator.assignment.as.sql
+--                                  ^^^^^^ keyword.other.dml.sql
+--                                         ^ meta.column-name.sql
+--                                           ^^^^ keyword.other.dml.sql
+--                                                ^^^ meta.table-name.sql
+--                                                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                                                    ^ meta.table-name.sql
+--                                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DBCC statements
@@ -5565,6 +5776,46 @@ DISABLE TRIGGER ALL ON DATABASE;
 --                  ^^ keyword.other.sql
 --                     ^^^^^^^^ storage.type.tsql
 --                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP ASSEMBLY statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ASSEMBLY IF EXISTS <assembly name> [ , ... ] WITH NO DEPENDENTS
+DROP ASSEMBLY IF EXISTS a, b WITH NO DEPENDENTS;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.clause.with
+--                           ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.clause.with.sql
+--                                             ^ - meta.statement - meta.clause.with
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^ keyword.control.conditional.if.sql
+--               ^^^^^^ keyword.operator.logical.sql
+--                      ^ meta.other-name.sql
+--                       ^ punctuation.separator.sequence.sql
+--                         ^ meta.other-name.sql
+--                           ^^^^ keyword.other.sql
+--                                ^^ constant.language.with.tsql
+--                                   ^^^^^^^^^^ constant.language.with.tsql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP ASYMMETRIC KEY statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ASYMMETRIC KEY <key name> REMOVE PROVIDER KEY
+DROP ASYMMETRIC KEY k REMOVE PROVIDER KEY;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+--                                       ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^^^ keyword.other.ddl.sql
+--              ^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^^ keyword.other.ddl.tsql
+--                           ^^^^^^^^ keyword.other.ddl.tsql
+--                                    ^^^ keyword.other.ddl.tsql
+--                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP MASTER KEY statements

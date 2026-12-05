@@ -1,6 +1,14 @@
 -- SYNTAX TEST "Packages/SQL/Cassandra.sublime-syntax"
 
 -- ----------------------------------------------------------------------------
+-- ALTER DOMAIN statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER DOMAIN <domain name> DROP DEFAULT (no Cassandra statement)
+ALTER DOMAIN d DROP DEFAULT;
+--    ^^^^^^ - keyword.other.ddl
+
+-- ----------------------------------------------------------------------------
 -- ALTER KEYSPACE statements
 -- ----------------------------------------------------------------------------
 
@@ -119,6 +127,14 @@ ALTER ROLE r WITH ACCESS FROM ALL CIDRS AND LOGIN = true;
 --                                                ^ keyword.operator.assignment.sql
 --                                                  ^^^^ constant.language.boolean.true.sql
 --                                                      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER SEQUENCE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SEQUENCE <sequence name> RESTART (no Cassandra statement)
+ALTER SEQUENCE s RESTART;
+--    ^^^^^^^^ - keyword.other.ddl
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLE statements
@@ -687,6 +703,15 @@ CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 --                                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                             ^ punctuation.section.group.end.sql
 --                                                                              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE DOMAIN statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE DOMAIN <domain name> AS <data type> (no Cassandra statement)
+CREATE DOMAIN d AS int;
+--     ^^^^^^ - keyword.other.ddl
+--            ^ - entity.name
 
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements
@@ -1401,6 +1426,15 @@ CREATE ROLE r WITH ACCESS
 --^ keyword.operator.assignment.sql
 --  ^^^^ constant.language.boolean.true.sql
 --      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE SEQUENCE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE SEQUENCE <sequence name> (no Cassandra statement)
+CREATE SEQUENCE s;
+--     ^^^^^^^^ - keyword.other.ddl
+--              ^ - entity.name
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLE statements

@@ -63,6 +63,54 @@ contexts:
     - include: mysql-create-role
     - include: mysql-create-user
 
+  mysql-create-view-option:
+    # <create view statement> ::= CREATE [ OR REPLACE ] [ ALGORITHM = <view algorithm> ]
+    #   [ <definer clause> ] [ <sql security clause> ] VIEW [ IF NOT EXISTS ] <view name>
+    #   [ <view column list> ] AS <query expression> [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
+    # <create json duality view statement> ::= CREATE [ OR REPLACE ]
+    #   [ ALGORITHM = { UNDEFINED | MERGE } ] [ <definer clause> ] [ <sql security clause> ]
+    #   JSON [ RELATIONAL ] DUALITY VIEW [ IF NOT EXISTS ] [ <schema name> . ] <view name>
+    #   AS <json duality select statement>
+    # <view algorithm> ::= UNDEFINED | MERGE | TEMPTABLE
+    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
+    # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
+    - match: \b(?i:algorithm)\b
+      scope: keyword.other.mysql
+      set:
+        - mysql-maybe-create-view-definer
+        - mysql-maybe-algorithm-assignment
+    # <definer clause> ::= DEFINER = <account name>
+    #   (precedes PROCEDURE | FUNCTION | TRIGGER | EVENT | [ JSON [ RELATIONAL ] DUALITY ] VIEW)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
+    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
+    - match: \b(?i:definer)\b
+      scope: variable.parameter.definer.sql
+      set:
+        - mysql-maybe-create-definer-target
+        - mysql-maybe-user-assignment
+    - match: (?=\b(?i:sql)\b)
+      set: mysql-maybe-create-view-security
+
+  mysql-maybe-create-definer-target:
+    - match: (?=\b{{definer_view_begin}}\b)
+      set: mysql-maybe-create-view-security
+    # AGGREGATE FUNCTION
+    - include: ddl-target-modifiers
+    - include: mysql-create-event
+    - include: create-function
+    # <create trigger statement> ::= CREATE [ <definer clause> ] TRIGGER [ IF NOT EXISTS ]
+    #   <trigger name> <trigger time> <trigger event> ON <table name> FOR EACH ROW
+    #   [ <trigger order> ] <trigger body>
+    # <trigger time> ::= BEFORE | AFTER
+    # <trigger event> ::= INSERT | UPDATE | DELETE
+    # <trigger order> ::= { FOLLOWS | PRECEDES } <trigger name>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
+    - include: create-trigger
+    - include: else-pop
+
+###[ DDL CREATE DATABASE STATEMENTS ]##########################################
+
   mysql-create-database:
     # <create database statement> ::= CREATE { DATABASE | SCHEMA } [ IF NOT EXISTS ]
     #   <database name> [ <create database option> ... ]
@@ -108,6 +156,8 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
+###[ DDL CREATE EVENT STATEMENTS ]#############################################
+
   mysql-create-event:
     # <create event statement> ::= CREATE [ DEFINER = <account name> ] EVENT [ IF NOT EXISTS ]
     #   <event name> ON SCHEDULE <schedule> [ ON COMPLETION [ NOT ] PRESERVE ]
@@ -130,6 +180,27 @@ contexts:
   mysql-maybe-create-event-if-exists-clause:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
+
+###[ DDL CREATE INDEX STATEMENTS ]#############################################
+
+  inside-create-index-statement:
+    # <create index statement> ::= CREATE [ UNIQUE | FULLTEXT | SPATIAL ] INDEX <index name>
+    #   [ <index type> ] ON <table name> ( <key part> [ , ... ] ) [ <index option> ... ]
+    #   [ <index algorithm option> | <index lock option> ] ...
+    # <key part> ::= { <column name> [ ( <length> ) ] | ( <expression> ) } [ ASC | DESC ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
+    # https://mariadb.com/kb/en/create-index
+    - meta_prepend: true
+    - include: mysql-comment-keywords
+    - include: mysql-index-algorithm-options
+    - include: mysql-index-clustering-options
+    - include: mysql-index-lock-options
+    - include: mysql-index-parser-options
+    - include: mysql-index-wait-options
+    - include: mysql-index-other-options
+    - include: index-methods
+
+###[ DDL CREATE LIBRARY STATEMENTS ]###########################################
 
   mysql-create-library:
     # <create library statement> ::= CREATE LIBRARY [ IF NOT EXISTS ]
@@ -182,6 +253,8 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       set: mysql-maybe-javascript-routine-body
 
+###[ DDL CREATE MASKING POLICY STATEMENTS ]####################################
+
   mysql-create-masking-policy:
     # <create masking policy statement> ::= CREATE MASKING POLICY [ IF NOT EXISTS ] <policy name>
     #   ( <policy argument> ) CASE WHEN <current role or user in> THEN <policy argument>
@@ -212,6 +285,8 @@ contexts:
         - expect-type
         - expect-parameter-name
 
+###[ DDL CREATE ROLE STATEMENTS ]##############################################
+
   mysql-create-role:
     # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/create-role.html
@@ -240,6 +315,29 @@ contexts:
         - expect-user-name-declaration
     - include: else-pop
 
+###[ DDL CREATE TABLE STATEMENTS ]#############################################
+
+  inside-create-table-statement:
+    # <create table statement> ::= CREATE [ TEMPORARY ] TABLE [ IF NOT EXISTS ] <table name>
+    #   { [ ( <create definition> [ , ... ] ) ] [ <table options> ] [ <partition options> ]
+    #     [ [ IGNORE | REPLACE ] [ AS ] <query expression> ]
+    #   | LIKE <table name> | ( LIKE <table name> ) }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    # https://mariadb.com/kb/en/create-table
+    - meta_prepend: true
+    # <create table select statement> ::= CREATE TABLE <table name>
+    #   [ ( <create definition> [ , ... ] ) ] [ IGNORE | REPLACE ] [ AS ] <query expression>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
+    - match: \b(?i:ignore|replace)\b(?=\s+(?:(?i:as)\s+)?(?i:select)\b)
+      scope: keyword.other.ddl.sql
+    - match: (?=\b(?i:select)\b)
+      set: create-query-expression
+    - include: mysql-partition-declaration-lists
+    - include: mysql-partition-options
+    - include: mysql-table-options
+
+###[ DDL CREATE USER STATEMENTS ]##############################################
+
   mysql-create-user:
     # <create user statement> ::= CREATE USER [ IF NOT EXISTS ]
     #   <account name> [ <authentication option> ]
@@ -266,56 +364,15 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
-  mysql-create-view-option:
-    # <create view statement> ::= CREATE [ OR REPLACE ] [ ALGORITHM = <view algorithm> ]
-    #   [ <definer clause> ] [ <sql security clause> ] VIEW [ IF NOT EXISTS ] <view name>
-    #   [ <view column list> ] AS <query expression> [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
-    # <create json duality view statement> ::= CREATE [ OR REPLACE ]
-    #   [ ALGORITHM = { UNDEFINED | MERGE } ] [ <definer clause> ] [ <sql security clause> ]
-    #   JSON [ RELATIONAL ] DUALITY VIEW [ IF NOT EXISTS ] [ <schema name> . ] <view name>
-    #   AS <json duality select statement>
-    # <view algorithm> ::= UNDEFINED | MERGE | TEMPTABLE
-    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
-    # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
-    - match: \b(?i:algorithm)\b
-      scope: keyword.other.mysql
-      set:
-        - mysql-maybe-create-view-definer
-        - mysql-maybe-algorithm-assignment
-    # <definer clause> ::= DEFINER = <account name>
-    #   (precedes PROCEDURE | FUNCTION | TRIGGER | EVENT | [ JSON [ RELATIONAL ] DUALITY ] VIEW)
-    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
-    # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
+###[ DDL CREATE VIEW STATEMENTS ]##############################################
+
+  mysql-maybe-create-view-definer:
     - match: \b(?i:definer)\b
       scope: variable.parameter.definer.sql
       set:
-        - mysql-maybe-create-definer-target
+        - mysql-maybe-create-view-security
         - mysql-maybe-user-assignment
-    - match: (?=\b(?i:sql)\b)
-      set: mysql-maybe-create-view-security
-
-  mysql-maybe-create-definer-target:
-    - match: (?=\b{{definer_view_begin}}\b)
-      set: mysql-maybe-create-view-security
-    # AGGREGATE FUNCTION
-    - include: ddl-target-modifiers
-    - include: mysql-create-event
-    - include: create-function
-    # <create trigger statement> ::= CREATE [ <definer clause> ] TRIGGER [ IF NOT EXISTS ]
-    #   <trigger name> <trigger time> <trigger event> ON <table name> FOR EACH ROW
-    #   [ <trigger order> ] <trigger body>
-    # <trigger time> ::= BEFORE | AFTER
-    # <trigger event> ::= INSERT | UPDATE | DELETE
-    # <trigger order> ::= { FOLLOWS | PRECEDES } <trigger name>
-    # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
-    - match: \b(?i:trigger)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - inside-create-other-statement
-        - expect-other-creation-name
-        - maybe-if-exists-clause
-    - include: else-pop
+    - include: mysql-maybe-create-view-security
 
   mysql-maybe-create-view-security:
     # <sql security clause> ::= SQL SECURITY { DEFINER | INVOKER }
@@ -329,44 +386,10 @@ contexts:
 
   mysql-maybe-create-view:
     - include: ddl-target-modifiers
-    - match: \b(?i:view)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - inside-create-other-statement
-        - expect-other-creation-name
-        - maybe-if-exists-clause
+    - include: create-view
     - include: else-pop
 
-  mysql-maybe-create-view-definer:
-    - match: \b(?i:definer)\b
-      scope: variable.parameter.definer.sql
-      set:
-        - mysql-maybe-create-view-security
-        - mysql-maybe-user-assignment
-    - include: mysql-maybe-create-view-security
-
-###[ DDL CREATE INDEX STATEMENTS ]#############################################
-
-  inside-create-index-statement:
-    # <create index statement> ::= CREATE [ UNIQUE | FULLTEXT | SPATIAL ] INDEX <index name>
-    #   [ <index type> ] ON <table name> ( <key part> [ , ... ] ) [ <index option> ... ]
-    #   [ <index algorithm option> | <index lock option> ] ...
-    # <key part> ::= { <column name> [ ( <length> ) ] | ( <expression> ) } [ ASC | DESC ]
-    # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
-    # https://mariadb.com/kb/en/create-index
-    - meta_prepend: true
-    - include: mysql-comment-keywords
-    - include: mysql-index-algorithm-options
-    - include: mysql-index-clustering-options
-    - include: mysql-index-lock-options
-    - include: mysql-index-parser-options
-    - include: mysql-index-wait-options
-    - include: mysql-index-other-options
-    - include: index-methods
-
-###[ DDL CREATE OTHER STATEMENTS ]#############################################
-
-  inside-create-other-statement:
+  inside-create-view-statement:
     - meta_prepend: true
     - include: mysql-view-column-lists
 
@@ -379,33 +402,13 @@ contexts:
         - maybe-after-column-declaration-list
         - inside-column-declaration-list
 
-###[ DDL CREATE TABLE STATEMENTS ]#############################################
-
-  inside-create-table-statement:
-    # <create table statement> ::= CREATE [ TEMPORARY ] TABLE [ IF NOT EXISTS ] <table name>
-    #   { [ ( <create definition> [ , ... ] ) ] [ <table options> ] [ <partition options> ]
-    #     [ [ IGNORE | REPLACE ] [ AS ] <query expression> ]
-    #   | LIKE <table name> | ( LIKE <table name> ) }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    # https://mariadb.com/kb/en/create-table
-    - meta_prepend: true
-    # <create table select statement> ::= CREATE TABLE <table name>
-    #   [ ( <create definition> [ , ... ] ) ] [ IGNORE | REPLACE ] [ AS ] <query expression>
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
-    - match: \b(?i:ignore|replace)\b(?=\s+(?:(?i:as)\s+)?(?i:select)\b)
-      scope: keyword.other.ddl.sql
-    - match: (?=\b(?i:select)\b)
-      set: create-query-expression
-    - include: mysql-partition-declaration-lists
-    - include: mysql-partition-options
-    - include: mysql-table-options
-
 ###[ DDL DROP STATEMENTS ]#####################################################
 
   maybe-drop-target:
     - meta_prepend: true
     - include: mysql-drop-database
     - include: mysql-drop-event
+    - include: mysql-drop-tablespace
     - include: drop-user
 
 ###[ DDL DROP DATABASE STATEMENTS ]############################################
@@ -477,6 +480,22 @@ contexts:
     - meta_prepend: true
     - include: table-name-separators
 
+###[ DDL DROP TABLESPACE STATEMENTS ]##########################################
+
+  mysql-drop-tablespace:
+    # <drop tablespace statement> ::= DROP [ UNDO ] TABLESPACE <tablespace name>
+    #   [ ENGINE [ = ] <engine name> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-tablespace.html
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - mysql-inside-drop-tablespace-statement
+        - expect-other-name
+
+  mysql-inside-drop-tablespace-statement:
+    - include: pop-before-statement-end
+    - include: mysql-table-options
+
 ###[ DDL DROP USER STATEMENTS ]################################################
 
   drop-user:
@@ -504,7 +523,9 @@ contexts:
     - include: mysql-alter-view-option
     - include: mysql-alter-database
     - include: mysql-alter-event
+    - include: mysql-alter-library
     - include: mysql-alter-user
+    - include: mysql-alter-view
 
   mysql-alter-view-option:
     # <alter view statement> ::= ALTER [ ALGORITHM = <view algorithm> ] [ <definer clause> ]
@@ -535,32 +556,6 @@ contexts:
       set: mysql-maybe-alter-view-security
     - include: mysql-alter-event
     - include: else-pop
-
-  mysql-maybe-alter-view-security:
-    - match: \b(?i:sql)\b
-      scope: storage.modifier.sql
-      set:
-        - mysql-maybe-alter-view
-        - maybe-routine-characteristic-keyword
-    - include: mysql-maybe-alter-view
-
-  mysql-maybe-alter-view:
-    - include: ddl-target-modifiers
-    - match: \b(?i:view)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - inside-alter-other-statement
-        - expect-other-name
-        - maybe-alter-other-if-exists-clause
-    - include: else-pop
-
-  mysql-maybe-alter-view-definer:
-    - match: \b(?i:definer)\b
-      scope: variable.parameter.definer.sql
-      set:
-        - mysql-maybe-alter-view-security
-        - mysql-maybe-user-assignment
-    - include: mysql-maybe-alter-view-security
 
 ###[ DDL ALTER DATABASE STATEMENTS ]###########################################
 
@@ -629,19 +624,22 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
-###[ DDL ALTER OTHER STATEMENTS ]##############################################
+###[ DDL ALTER LIBRARY STATEMENTS ]############################################
 
-  inside-alter-other-statement:
-    - meta_prepend: true
-    # see <alter view statement>
-    - include: mysql-view-column-lists
-    # query of <alter view statement> and <alter json duality view statement>
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-view.html
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-json-duality-view.html
-    - include: as-subquery-clause
+  mysql-alter-library:
     # <alter library statement> ::= ALTER LIBRARY <library name> COMMENT <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-library.html
+    - match: \b(?i:library)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - mysql-inside-alter-library-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+  mysql-inside-alter-library-statement:
     - include: mysql-comment-keywords
+    - include: alter-common
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -959,6 +957,44 @@ contexts:
   mysql-maybe-alter-user-if-exists-clause:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
+
+###[ DDL ALTER VIEW STATEMENTS ]###############################################
+
+  mysql-maybe-alter-view-definer:
+    - match: \b(?i:definer)\b
+      scope: variable.parameter.definer.sql
+      set:
+        - mysql-maybe-alter-view-security
+        - mysql-maybe-user-assignment
+    - include: mysql-maybe-alter-view-security
+
+  mysql-maybe-alter-view-security:
+    - match: \b(?i:sql)\b
+      scope: storage.modifier.sql
+      set:
+        - mysql-maybe-alter-view
+        - maybe-routine-characteristic-keyword
+    - include: mysql-maybe-alter-view
+
+  mysql-maybe-alter-view:
+    - include: ddl-target-modifiers
+    - include: mysql-alter-view
+    - include: else-pop
+
+  mysql-alter-view:
+    # see <alter view statement>, <alter json duality view statement>
+    - match: \b(?i:view)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - mysql-inside-alter-view-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+  mysql-inside-alter-view-statement:
+    - include: mysql-view-column-lists
+    - include: as-subquery-clause
+    - include: alter-common
+    - include: inside-alter-common-statement
 
 ###[ DML DELETE STATEMENTS ]###################################################
 
@@ -3576,19 +3612,6 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
-  built-in-types:
-    - meta_prepend: true
-    # <enum type> ::= ENUM ( <string literal> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/enum.html
-    - match: \b(?i:enum)\b
-      scope: storage.type.sql
-      push: maybe-group
-    # <set type> ::= SET ( <string literal> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/set.html
-    - match: \b(?i:set)(?=\s*\()
-      scope: storage.type.sql
-      push: maybe-group
-
   built-in-type:
     - meta_prepend: true
     # <json table column> ::= <column name> FOR ORDINALITY
@@ -3624,6 +3647,19 @@ contexts:
       scope: constant.language.mysql
       pop: 1
     - include: else-pop
+
+  built-in-types:
+    - meta_prepend: true
+    # <enum type> ::= ENUM ( <string literal> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/enum.html
+    - match: \b(?i:enum)\b
+      scope: storage.type.sql
+      push: maybe-group
+    # <set type> ::= SET ( <string literal> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/set.html
+    - match: \b(?i:set)(?=\s*\()
+      scope: storage.type.sql
+      push: maybe-group
 
   mysql-intervals:
     # <temporal interval> ::= INTERVAL <expression> <unit>
@@ -3877,8 +3913,8 @@ variables:
     (?xi: column | constraint | conversion | database | domain | group | language | library
     | member | operator | policy | role | rule | schema | sequence | tablespace | trigger
     | type | user | view )
-  # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY
-  ddl_target_other_prefixes: (?i:json|relational|duality|masking)
+  # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY, UNDO TABLESPACE
+  ddl_target_other_prefixes: (?i:json|relational|duality|masking|undo)
   # (AGGREGATE FUNCTION: loadable functions)
   ddl_target_function_modifier: (?i:aggregate|specific)
 

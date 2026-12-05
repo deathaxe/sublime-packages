@@ -27,8 +27,6 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
-    # <create keyspace statement> ::= CREATE KEYSPACE [ IF NOT EXISTS ] <keyspace name>
-    #   WITH <options>
     # <create table statement> ::= CREATE TABLE [ IF NOT EXISTS ] <table name>
     #   ( <column definition> [ , <column definition> ... ]
     #   [ , PRIMARY KEY ( <primary key> ) ] ) [ WITH <table options> ]
@@ -38,15 +36,12 @@ contexts:
     # <create function statement> ::= CREATE [ OR REPLACE ] FUNCTION [ IF NOT EXISTS ]
     #   <function name> ( <arguments declaration> ) { CALLED | RETURNS NULL } ON NULL INPUT
     #   RETURNS <cql type> LANGUAGE <identifier> AS <string>
-    # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name>
-    #   [ WITH <role options> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-keyspace-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-function-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
     - meta_prepend: true
     - include: cql-create-aggregate
+    - include: cql-create-keyspace
     - include: cql-create-type
     - include: cql-create-user
 
@@ -99,21 +94,41 @@ contexts:
       push: maybe-function-call-argument-list
     - include: expect-column-names
 
-###[ DDL CREATE OTHER STATEMENTS ]#############################################
+###[ DDL CREATE KEYSPACE STATEMENTS ]##########################################
 
-  inside-create-other-statement:
-    # <create trigger statement> ::= CREATE TRIGGER [ IF NOT EXISTS ] <trigger name>
-    #   ON <table name> USING <string>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/triggers.html#create-trigger-statement
-    # (ON is matched by the base `grant` rules)
+  cql-create-keyspace:
+    # <create keyspace statement> ::= CREATE KEYSPACE [ IF NOT EXISTS ] <keyspace name>
+    #   WITH <options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-keyspace-statement
+    - match: \b(?i:keyspace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - cql-inside-create-keyspace-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  cql-inside-create-keyspace-statement:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - cql-inside-keyspace-with-clause
+    - include: inside-create-common-statement
+
+  cql-inside-keyspace-with-clause:
+    - include: cql-with-option-list
+    - include: else-pop
+
+###[ DDL CREATE ROLE STATEMENTS ]##############################################
+
+  inside-create-role-with-clause:
+    # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name>
+    #   [ WITH <role options> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
     - meta_prepend: true
-    - include: cql-using-class-clauses
+    - include: cql-with-option-list
 
-  cql-using-class-clauses:
-    # USING <string> (index type, trigger class)
-    - match: \b(?i:using)\b
-      scope: keyword.other.cql
-      push: maybe-single-string
+###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   maybe-create-query-options:
     # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
@@ -124,18 +139,10 @@ contexts:
       scope: storage.modifier.cql
       push: cql-inside-primary-key-clause
 
-  cql-inside-primary-key-clause:
-    - match: \b(?i:key)\b
-      scope: storage.modifier.cql
-      set: cql-maybe-partition-key
-    - include: else-pop
-
   inside-create-query-with-clause:
     # see <create materialized view statement>: WITH <table options>
     - meta_prepend: true
     - include: cql-with-option-list
-
-###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   inside-create-table-with-clause:
     # <table options> ::= COMPACT STORAGE [ AND <table options> ]
@@ -145,6 +152,27 @@ contexts:
     # the base else-pop ends the clause at the first token no option rule matches
     - meta_prepend: true
     - include: cql-with-option-list
+
+###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
+
+  cql-inside-primary-key-clause:
+    - match: \b(?i:key)\b
+      scope: storage.modifier.cql
+      set: cql-maybe-partition-key
+    - include: else-pop
+
+  inside-create-trigger-statement:
+    # <create trigger statement> ::= CREATE TRIGGER [ IF NOT EXISTS ] <trigger name>
+    #   ON <table name> USING <string>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/triggers.html#create-trigger-statement
+    - meta_prepend: true
+    - include: cql-using-class-clauses
+
+  cql-using-class-clauses:
+    # USING <string> (index type, trigger class)
+    - match: \b(?i:using)\b
+      scope: keyword.other.cql
+      push: maybe-single-string
 
 ###[ DDL CREATE TYPE STATEMENTS ]##############################################
 
@@ -204,49 +232,6 @@ contexts:
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
-  maybe-alter-target:
-    - meta_prepend: true
-    - include: cql-alter-user
-
-  cql-alter-user:
-    # <alter user statement> ::= ALTER USER [ IF EXISTS ] <role name>
-    #   [ WITH [ HASHED ] PASSWORD <string> ] [ <user option> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-user-statement
-    - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - cql-maybe-user-options
-        - expect-other-name
-        - maybe-alter-other-if-exists-clause
-
-###[ DDL ALTER OTHER STATEMENTS ]##############################################
-
-  inside-alter-other-statement:
-    # <alter keyspace statement> ::= ALTER KEYSPACE [ IF EXISTS ] <keyspace name> WITH <options>
-    # <alter materialized view statement> ::= ALTER MATERIALIZED VIEW [ IF EXISTS ] <view name>
-    #   WITH <table options>
-    # <alter role statement> ::= ALTER ROLE [ IF EXISTS ] <role name> WITH <role options>
-    # <alter type statement> ::= ALTER TYPE [ IF EXISTS ] <udt name> <alter type modification>
-    # <alter type modification> ::= ADD [ IF NOT EXISTS ] <field definition>
-    #   | RENAME [ IF EXISTS ] <identifier> TO <identifier> [ AND <identifier> TO <identifier> ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#altering-a-udt
-    - meta_prepend: true
-    - match: \b(?i:with)\b
-      scope: keyword.other.cql
-      push:
-        - with-clause-meta
-        - cql-inside-alter-other-with-clause
-    - match: \b(?i:add)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - expect-type
-        - expect-column-name-declaration
-        - maybe-if-exists-clause
-    - include: alter-rename-clauses
-
   inside-alter-rename-clause:
     - meta_prepend: true
     # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
@@ -257,9 +242,61 @@ contexts:
     - match: (?=[\w"])
       push: [maybe-operator, column-name, single-identifier]
 
-  cql-inside-alter-other-with-clause:
+  maybe-alter-target:
+    - meta_prepend: true
+    - include: cql-alter-keyspace
+    - include: cql-alter-role
+    - include: cql-alter-user
+    - include: cql-alter-view
+
+  cql-alter-user:
+    # <alter user statement> ::= ALTER USER [ IF EXISTS ] <role name>
+    #   [ WITH [ HASHED ] PASSWORD <string> ] [ <user option> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-user-statement
+    - match: \b(?i:user)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - cql-maybe-user-options
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL ALTER KEYSPACE STATEMENTS ]###########################################
+
+  cql-alter-keyspace:
+    # <alter keyspace statement> ::= ALTER KEYSPACE [ IF EXISTS ] <keyspace name> WITH <options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
+    - match: \b(?i:keyspace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - cql-inside-alter-with-options-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+  cql-inside-alter-with-options-statement:
+    # WITH <options> | <role options> | <table options> (ALTER KEYSPACE | ROLE | MATERIALIZED VIEW)
+    - match: \b(?i:with)\b
+      scope: keyword.other.cql
+      push:
+        - with-clause-meta
+        - cql-inside-alter-with-clause
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  cql-inside-alter-with-clause:
     - include: cql-with-option-list
     - include: else-pop
+
+###[ DDL ALTER ROLE STATEMENTS ]###############################################
+
+  cql-alter-role:
+    # <alter role statement> ::= ALTER ROLE [ IF EXISTS ] <role name> WITH <role options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
+    - match: \b(?i:role)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - cql-inside-alter-with-options-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -291,6 +328,35 @@ contexts:
   cql-inside-alter-table-with-clause:
     - include: cql-with-option-list
     - include: else-pop
+
+###[ DDL ALTER TYPE STATEMENTS ]###############################################
+
+  inside-alter-type-statement:
+    # <alter type statement> ::= ALTER TYPE [ IF EXISTS ] <udt name> <alter type modification>
+    # <alter type modification> ::= ADD [ IF NOT EXISTS ] <field definition>
+    #   | RENAME [ IF EXISTS ] <identifier> TO <identifier> [ AND <identifier> TO <identifier> ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#altering-a-udt
+    - meta_prepend: true
+    - match: \b(?i:add)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - expect-type
+        - expect-column-name-declaration
+        - maybe-if-exists-clause
+    - include: alter-rename-clauses
+
+###[ DDL ALTER VIEW STATEMENTS ]###############################################
+
+  cql-alter-view:
+    # <alter materialized view statement> ::= ALTER MATERIALIZED VIEW [ IF EXISTS ] <view name>
+    #   WITH <table options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
+    - match: \b(?i:view)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - cql-inside-alter-with-options-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DML BATCH STATEMENTS ]####################################################
 
@@ -724,12 +790,6 @@ contexts:
     - match: \b(?i:keyspace)\b
       scope: keyword.other.cql
       set: expect-other-name
-
-  inside-grant-with-clause:
-    # see <options> (CREATE KEYSPACE ... WITH <options>), <role options>
-    # (CREATE KEYSPACE | ROLE reach WITH through the base `grant` rules)
-    - meta_prepend: true
-    - include: cql-with-option-list
 
   user-privileges:
     # <permissions> ::= ALL [ PERMISSIONS ] | <permission> [ PERMISSION ]

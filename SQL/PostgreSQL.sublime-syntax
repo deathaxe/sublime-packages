@@ -33,8 +33,30 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
+    # <create constraint trigger statement> ::= CREATE [ OR REPLACE ] [ CONSTRAINT ] TRIGGER ...
+    # https://www.postgresql.org/docs/current/sql-createtrigger.html
+    # (CONSTRAINT is an object type of ALTER | DROP ... CONSTRAINT, but a modifier here)
     - meta_prepend: true
+    - match: \b(?i:constraint)\b
+      scope: storage.modifier.sql
+    - include: pgsql-create-access-method
+    - include: pgsql-create-aggregate
+    - include: pgsql-create-conversion
+    - include: pgsql-create-database
+    - include: pgsql-create-event-trigger
     - include: pgsql-create-extension
+    - include: pgsql-create-foreign-data-wrapper
+    - include: pgsql-create-language
+    - include: pgsql-create-operator
+    - include: pgsql-create-policy
+    - include: pgsql-create-publication
+    - include: pgsql-create-rule
+    - include: pgsql-create-server
+    - include: pgsql-create-statistics
+    - include: pgsql-create-subscription
+    - include: pgsql-create-tablespace
+    - include: pgsql-create-text-search
+    - include: pgsql-create-user
 
   pgsql-create-extension:
     # see <create extension statement> (pgsql-inside-create-extension-statement)
@@ -72,6 +94,75 @@ contexts:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
+  inside-create-with-clause:
+    # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )
+    #   (CREATE TABLESPACE | VIEW | MATERIALIZED VIEW | PUBLICATION, ...)
+    # https://www.postgresql.org/docs/current/sql-createtablespace.html
+    - meta_prepend: true
+    - include: pgsql-parameter-group
+
+  pgsql-parameter-group:
+    # ( <parameter> [ = <value> ] [ , ... ] )
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-parameter-group
+
+  pgsql-inside-parameter-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    # OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] )
+    #   (ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
+    # https://www.postgresql.org/docs/current/sql-alterserver.html
+    - match: \b(?i:add|set|drop)\b
+      scope: keyword.other.ddl.psql
+    - include: expressions-or-column-names
+
+  pgsql-definition-lists:
+    # <definition> ::= ( <name> [ = <value> ] [ , ... ] )
+    #   (CREATE AGGREGATE | COLLATION | OPERATOR | STATISTICS | TEXT SEARCH ...)
+    # https://www.postgresql.org/docs/current/sql-createoperator.html
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: pgsql-inside-definition-list
+
+  pgsql-definition-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-definition-list
+
+  pgsql-inside-definition-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - match: '{{simple_identifier}}'
+      scope: storage.modifier.psql
+      push: pgsql-maybe-definition-value
+
+  pgsql-maybe-definition-value:
+    - match: '='
+      scope: keyword.operator.assignment.sql
+      set: pgsql-inside-definition-value
+    - include: else-pop
+
+  pgsql-inside-definition-value:
+    # <value> ::= <type> | <name> | <operator> | <numeric literal> | <string literal> | NONE
+    - include: pop-before-next-item
+    - include: pop-before-terminator
+    - include: constants
+    - include: numbers
+    - include: strings
+    - match: '{{operator_chars}}'
+      scope: keyword.operator.psql
+    - match: (?=\b(?:{{simple_types}}|{{types_with_optional_number}})\b)
+      push: expect-type
+    - match: (?=\S)
+      push: expect-other-name
+
+  pgsql-maybe-definition-list:
+    - include: pgsql-definition-list
+    - include: else-pop
+
   pgsql-with-parameter-group-clauses:
     # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )
     #   (CREATE INDEX, COPY, WAIT)
@@ -85,16 +176,226 @@ contexts:
     - include: pgsql-parameter-group
     - include: else-pop
 
-  pgsql-parameter-group:
-    # ( <parameter> [ = <value> ] [ , ... ] )
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: pgsql-inside-parameter-group
+###[ DDL CREATE ACCESS METHOD STATEMENTS ]#####################################
 
-  pgsql-inside-parameter-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: expressions-or-column-names
+  pgsql-create-access-method:
+    # <create access method statement> ::= CREATE ACCESS METHOD <name>
+    #   TYPE { TABLE | INDEX } HANDLER <handler function>
+    # https://www.postgresql.org/docs/current/sql-create-access-method.html
+    - match: \b(?i:method)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-access-method-statement
+        - expect-other-creation-name
+
+  pgsql-inside-create-access-method-statement:
+    - match: \b(?i:type)\b
+      scope: storage.modifier.psql
+      push: pgsql-maybe-access-method-type
+    - include: pgsql-fdw-function-clauses
+    - include: inside-create-common-statement
+
+  pgsql-maybe-access-method-type:
+    - match: \b(?i:table|index)\b
+      scope: constant.language.psql
+      pop: 1
+    - include: else-pop
+
+###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
+
+  pgsql-create-aggregate:
+    # <create aggregate statement> ::= CREATE [ OR REPLACE ] AGGREGATE <name>
+    #   ( <aggregate signature> ) ( SFUNC = <state function> , STYPE = <state data type>
+    #   [ , <option> = <value> ] ... )
+    # https://www.postgresql.org/docs/current/sql-createaggregate.html
+    - match: \b(?i:aggregate)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-aggregate-statement
+        - function-meta
+        - maybe-function-signature
+        - expect-function-creation-name
+
+  pgsql-inside-create-aggregate-statement:
+    - include: pgsql-definition-lists
+    - include: inside-create-common-statement
+
+###[ DDL CREATE CAST STATEMENTS ]##############################################
+
+  inside-type-group:
+    # ( { <left type> | NONE } , <right type> ) (operator signatures)
+    - meta_prepend: true
+    - match: \b(?i:none)\b
+      scope: constant.language.psql
+
+###[ DDL CREATE COLLATION STATEMENTS ]#########################################
+
+  inside-create-collation-statement:
+    # <create collation statement> ::= CREATE COLLATION [ IF NOT EXISTS ] <name>
+    #   { ( [ LOCALE = <locale> , ] ... [ VERSION = <version> ] ) | FROM <existing collation> }
+    # https://www.postgresql.org/docs/current/sql-createcollation.html
+    - meta_prepend: true
+    - include: pgsql-definition-lists
+
+###[ DDL CREATE CONVERSION STATEMENTS ]########################################
+
+  pgsql-create-conversion:
+    # <create conversion statement> ::= CREATE [ DEFAULT ] CONVERSION <name>
+    #   FOR '<source encoding>' TO '<dest encoding>' FROM <function name>
+    # https://www.postgresql.org/docs/current/sql-createconversion.html
+    - match: \b(?i:conversion)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-conversion-statement
+        - expect-other-creation-name
+
+  pgsql-inside-create-conversion-statement:
+    - match: \b(?i:for|to)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.psql
+      push: expect-function-name
+    - include: inside-create-common-statement
+
+###[ DDL CREATE DATABASE STATEMENTS ]##########################################
+
+  pgsql-create-database:
+    # <create database statement> ::= CREATE DATABASE <database name>
+    #   [ WITH ] [ OWNER [ = ] <user name> ] [ TEMPLATE [ = ] <template> ]
+    #   [ ENCODING [ = ] <encoding> ] [ STRATEGY [ = ] <strategy> ] ...
+    #   [ TABLESPACE [ = ] <tablespace name> ] [ ALLOW_CONNECTIONS [ = ] <allowconn> ]
+    #   [ CONNECTION LIMIT [ = ] <connlimit> ] [ IS_TEMPLATE [ = ] <istemplate> ]
+    #   [ OID [ = ] <oid> ]
+    # https://www.postgresql.org/docs/current/sql-createdatabase.html
+    - match: \b(?i:database)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-database-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  pgsql-inside-create-database-statement:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - pgsql-create-database-option-list
+    - include: pgsql-create-database-option-list
+
+  pgsql-create-database-option-list:
+    - match: \b(?i:owner)\b
+      scope: storage.modifier.psql
+      push: pgsql-option-user-name
+    - include: pgsql-tablespace-clauses
+    - include: pgsql-connection-limit-clauses
+    - match: \b{{database_options}}\b
+      scope: storage.modifier.psql
+    - include: inside-create-common-statement
+
+  pgsql-connection-limit-clauses:
+    # CONNECTION LIMIT <connlimit> (CREATE ROLE, CREATE DATABASE)
+    - match: \b(?i:connection)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-connection-limit-keyword
+
+  pgsql-maybe-connection-limit-keyword:
+    - match: \b(?i:limit)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-option-user-name:
+    - include: equals-assignment-operators
+    - include: expect-user-name
+
+  pgsql-tablespace-clauses:
+    # TABLESPACE [ = ] <tablespace name> (CREATE DATABASE, CREATE MATERIALIZED VIEW)
+    - match: \b(?i:tablespace)\b
+      scope: storage.modifier.psql
+      push: pgsql-option-other-name
+
+  pgsql-option-other-name:
+    - include: equals-assignment-operators
+    - include: expect-other-name
+
+###[ DDL CREATE EVENT TRIGGER STATEMENTS ]#####################################
+
+  pgsql-create-event-trigger:
+    # <create event trigger statement> ::= CREATE [ OR REPLACE ] EVENT TRIGGER <name>
+    #   ON <event> [ WHEN TAG IN ( <filter value> [ , ... ] ) [ AND ... ] ]
+    #   EXECUTE { FUNCTION | PROCEDURE } <function name> ( )
+    # https://www.postgresql.org/docs/current/sql-createeventtrigger.html
+    - match: \b(?i:event)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-event-trigger-keyword
+
+  pgsql-maybe-event-trigger-keyword:
+    - match: \b(?i:trigger)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-event-trigger-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  pgsql-inside-create-event-trigger-statement:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: pgsql-expect-event-name
+    - match: \b(?i:when)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:tag)\b
+      scope: variable.language.psql
+    - include: pgsql-triggered-execute-clauses
+    - include: inside-create-common-statement
+
+  pgsql-expect-event-name:
+    - match: '{{simple_identifier}}'
+      scope: constant.language.psql
+      pop: 1
+    - include: else-pop
+
+###[ DDL CREATE FOREIGN DATA WRAPPER STATEMENTS ]##############################
+
+  pgsql-create-foreign-data-wrapper:
+    # <create foreign data wrapper statement> ::= CREATE FOREIGN DATA WRAPPER
+    #   <foreign data wrapper name> [ HANDLER <handler function> | NO HANDLER ]
+    #   [ VALIDATOR <validator function> | NO VALIDATOR ]
+    #   [ CONNECTION <connection function> | NO CONNECTION ]
+    #   [ OPTIONS ( <option> '<value>' [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-createforeigndatawrapper.html
+    - match: \b(?i:wrapper)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-foreign-data-wrapper-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  pgsql-inside-create-foreign-data-wrapper-statement:
+    - include: pgsql-fdw-function-clauses
+    - include: pgsql-options-clauses
+    - include: inside-create-common-statement
+
+  pgsql-fdw-function-clauses:
+    # see <create foreign data wrapper statement>, <alter foreign data wrapper statement>
+    - match: \b{{fdw_function_kinds}}\b
+      scope: keyword.other.ddl.psql
+      push: expect-function-name
+    - match: \b(?i:no)\b
+      scope: storage.modifier.sql
+      push: pgsql-maybe-fdw-function-kind
+
+  pgsql-maybe-fdw-function-kind:
+    # NO { HANDLER | VALIDATOR | CONNECTION }
+    - match: \b{{fdw_function_kinds}}\b
+      scope: keyword.other.ddl.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-options-clauses:
+    # OPTIONS ( <option> '<value>' [ , ... ] ) (FOREIGN DATA WRAPPER, SERVER, USER MAPPING)
+    - match: \b(?i:options)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-parameter-group
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
@@ -124,81 +425,223 @@ contexts:
         - maybe-if-exists-clause
         - pgsql-maybe-concurrently
 
+###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
+
+  pgsql-create-language:
+    # <create language statement> ::= CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ]
+    #   LANGUAGE <name> [ HANDLER <call handler> [ INLINE <inline handler> ]
+    #   [ VALIDATOR <validator function> ] ]
+    # https://www.postgresql.org/docs/current/sql-createlanguage.html
+    - match: \b(?i:language)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-language-statement
+        - expect-other-creation-name
+
+  pgsql-inside-create-language-statement:
+    - match: \b(?i:handler|inline|validator)\b
+      scope: keyword.other.ddl.psql
+      push: expect-function-name
+    - include: inside-create-common-statement
+
+###[ DDL CREATE OPERATOR STATEMENTS ]##########################################
+
+  pgsql-create-operator:
+    # <create operator statement> ::= CREATE OPERATOR <name> ( { FUNCTION | PROCEDURE } =
+    #   <function name> [ , LEFTARG = <left type> ] [ , RIGHTARG = <right type> ]
+    #   [ , COMMUTATOR = <operator> ] [ , NEGATOR = <operator> ] [ , RESTRICT = <function> ]
+    #   [ , JOIN = <function> ] [ , HASHES ] [ , MERGES ] )
+    # <create operator class statement> ::= CREATE OPERATOR CLASS <name> [ DEFAULT ]
+    #   FOR TYPE <data type> USING <index method> [ FAMILY <family name> ] AS
+    #   { OPERATOR <strategy number> <operator name> [ ( <op type> , <op type> ) ]
+    #   [ FOR SEARCH | FOR ORDER BY <sort family name> ]
+    #   | FUNCTION <support number> [ ( <op type> [ , <op type> ] ) ] <function name>
+    #   ( <argument type> [ , ... ] ) | STORAGE <storage type> } [ , ... ]
+    # <create operator family statement> ::= CREATE OPERATOR FAMILY <name>
+    #   USING <index method>
+    # https://www.postgresql.org/docs/current/sql-createoperator.html
+    # https://www.postgresql.org/docs/current/sql-createopclass.html
+    # https://www.postgresql.org/docs/current/sql-createopfamily.html
+    - match: \b(?i:operator)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-create-operator-class-keyword
+
+  pgsql-maybe-create-operator-class-keyword:
+    - match: \b(?i:class)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-operator-class-statement
+        - expect-other-creation-name
+    - match: \b(?i:family)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-operator-family-statement
+        - expect-other-creation-name
+    - match: (?=\S)
+      set:
+        - pgsql-inside-create-operator-statement
+        - pgsql-expect-operator-creation-name
+
+  pgsql-expect-operator-creation-name:
+    - match: (?:({{simple_identifier}})(\.))?({{operator_chars}})
+      scope: entity.name.function.sql
+      captures:
+        2: punctuation.accessor.dot.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-inside-create-operator-class-statement:
+    - match: \b(?i:default)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-for-type-keyword
+    - include: pgsql-access-method-clauses
+    - match: \b(?i:family)\b
+      scope: keyword.other.ddl.psql
+      push: expect-other-name
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: pgsql-inside-operator-class-item-list
+    - include: inside-create-common-statement
+
+  pgsql-inside-operator-class-item-list:
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - match: \b(?i:operator)\b
+      scope: keyword.other.ddl.psql
+      push:
+        - maybe-type-group
+        - pgsql-expect-operator-name
+        - pgsql-maybe-support-number
+    - match: \b(?i:function)\b
+      scope: keyword.other.ddl.psql
+      push:
+        - maybe-type-group
+        - expect-function-name
+        - maybe-type-group
+        - pgsql-maybe-support-number
+    - match: \b(?i:storage)\b
+      scope: keyword.other.ddl.psql
+      push: expect-type
+    # FOR SEARCH | FOR ORDER BY <sort family name>
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:search)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:order)\b
+      scope: keyword.other.dml.sql
+    - match: \b(?i:by)\b
+      scope: keyword.other.dml.sql
+      push: expect-other-name
+
+  pgsql-maybe-support-number:
+    # <strategy number> | <support number>
+    - match: \d+
+      scope: meta.number.integer.decimal.sql constant.numeric.value.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-for-type-keyword:
+    - match: \b(?i:type)\b
+      scope: keyword.other.ddl.psql
+      set: expect-type
+    - include: else-pop
+
+  pgsql-inside-create-operator-family-statement:
+    - include: pgsql-access-method-clauses
+    - include: inside-create-common-statement
+
+  pgsql-inside-create-operator-statement:
+    - include: pgsql-definition-lists
+    - include: inside-create-common-statement
+
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
-  inside-create-other-statement:
-    # <create role statement> ::= CREATE ROLE <role name> [ [ WITH ] <role option> [ ... ] ]
-    # <role option> ::= SUPERUSER | NOSUPERUSER | CREATEDB | NOCREATEDB | ...
-    #   | CONNECTION LIMIT <connlimit> | [ ENCRYPTED ] PASSWORD '<password>' | PASSWORD NULL
-    #   | VALID UNTIL '<timestamp>' | IN ROLE <role name> [ , ... ] | ROLE <role name> [ , ... ]
-    #   | ADMIN <role name> [ , ... ] | SYSID <uid>
-    # <create database statement> ::= CREATE DATABASE <database name>
-    #   [ WITH ] [ OWNER [ = ] <user name> ] [ TEMPLATE [ = ] <template> ]
-    #   [ ENCODING [ = ] <encoding> ] [ STRATEGY [ = ] <strategy> ] ...
-    #   [ TABLESPACE [ = ] <tablespace name> ] ... [ OID [ = ] <oid> ]
-    # <create schema statement> ::= CREATE SCHEMA [ IF NOT EXISTS ] <schema name>
-    #   [ AUTHORIZATION <role specification> ] [ <schema element> [ ... ] ]
-    #   | CREATE SCHEMA [ IF NOT EXISTS ] AUTHORIZATION <role specification> ...
-    # <create sequence statement> ::= CREATE [ { TEMPORARY | TEMP } | UNLOGGED ] SEQUENCE
-    #   [ IF NOT EXISTS ] <sequence name> [ AS <data type> ] [ INCREMENT [ BY ] <increment> ]
-    #   [ MINVALUE <minvalue> | NO MINVALUE ] [ MAXVALUE <maxvalue> | NO MAXVALUE ]
-    #   [ [ NO ] CYCLE ] [ START [ WITH ] <start> ] [ CACHE <cache> ]
-    #   [ OWNED BY { <table name> . <column name> | NONE } ]
-    # <create type statement> ::= CREATE TYPE <type name> AS ENUM ( [ '<label>' [ , ... ] ] )
-    #   | CREATE TYPE <type name> AS RANGE ( SUBTYPE = <subtype> [ , ... ] ) | ...
-    # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
-    #   <table name> [ ( <column name> [ , ... ] ) ] [ USING <index method> ]
-    #   [ WITH ( <storage parameter> [ = <value> ] [ , ... ] ) ]
-    #   [ TABLESPACE <tablespace name> ] AS <query expression> [ WITH [ NO ] DATA ]
-    # https://www.postgresql.org/docs/current/sql-createrole.html
-    # https://www.postgresql.org/docs/current/sql-createdatabase.html
-    # https://www.postgresql.org/docs/current/sql-createschema.html
-    # https://www.postgresql.org/docs/current/sql-createsequence.html
-    # https://www.postgresql.org/docs/current/sql-createtype.html
-    # https://www.postgresql.org/docs/current/sql-creatematerializedview.html
-    - meta_prepend: true
-    - include: create-other-with-clauses
-    - match: \b(?i:owner|authorization)\b
-      scope: storage.modifier.psql
-      push: pgsql-option-user-name
-    - match: \b(?i:tablespace)\b
-      scope: storage.modifier.psql
-      push: pgsql-option-other-name
-    # USING <access method> (CREATE MATERIALIZED VIEW, CREATE TABLE AS)
+  pgsql-access-method-clauses:
+    # USING <access method> (CREATE MATERIALIZED VIEW, CREATE | DROP OPERATOR CLASS | FAMILY)
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.psql
       push: expect-other-name
-    # IN { ROLE | GROUP } <role name> [ , ... ] | { ROLE | ADMIN } <role name> [ , ... ]
-    - match: \b(?i:in)\b
-      scope: storage.modifier.psql
-      push: pgsql-inside-role-in-clause
-    - match: \b(?i:role|admin)\b
-      scope: storage.modifier.psql
-      push:
-        - maybe-grantee-list
-        - expect-grantee
-    # VALID UNTIL '<timestamp>'
-    - match: \b(?i:valid)\b
-      scope: storage.modifier.psql
-      push: pgsql-maybe-valid-until-keyword
-    # OWNED BY { <table name> . <column name> | NONE }
-    - match: \b(?i:owned)\b
-      scope: storage.modifier.psql
-      push: pgsql-inside-sequence-owned-clause
-    - match: \b{{role_database_sequence_options}}\b
-      scope: storage.modifier.psql
-    # OPTIONS ( <option> '<value>' [ , ... ] ) (FOREIGN DATA WRAPPER, SERVER, ...)
-    - match: \b(?i:options)\b
-      scope: keyword.other.ddl.psql
-      push: pgsql-maybe-parameter-group
-    - include: pgsql-replication-object-clauses
 
-  inside-create-other-for-clause:
+  pgsql-server-clauses:
+    # SERVER <server name> (CREATE | ALTER SUBSCRIPTION, CREATE USER MAPPING)
+    - match: \b(?i:server)\b
+      scope: keyword.other.ddl.psql
+      push: expect-other-name
+
+###[ DDL CREATE POLICY STATEMENTS ]############################################
+
+  pgsql-create-policy:
+    # <create policy statement> ::= CREATE POLICY <name> ON <table name>
+    #   [ AS { PERMISSIVE | RESTRICTIVE } ] [ FOR { ALL | SELECT | INSERT | UPDATE | DELETE } ]
+    #   [ TO { <role name> | PUBLIC | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [ , ... ] ]
+    #   [ USING ( <using expression> ) ] [ WITH CHECK ( <check expression> ) ]
+    # https://www.postgresql.org/docs/current/sql-createpolicy.html
+    - match: \b(?i:policy)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-policy-statement
+        - expect-other-creation-name
+
+  pgsql-inside-create-policy-statement:
+    - include: on-table-names
+    - include: assignment-as-operators
+    - match: \b(?i:permissive|restrictive)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-policy-command
+    - include: pgsql-policy-clauses
+    - include: inside-create-common-statement
+
+  pgsql-maybe-policy-command:
+    - match: \b(?i:all|select|insert|update|delete)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-policy-clauses:
+    # see <create policy statement>, <alter policy statement>
+    #   [ TO <role> [ , ... ] ] [ USING ( ... ) ] [ WITH CHECK ( ... ) ]
+    - include: to-user-names
+    - match: \b(?i:using)\b
+      scope: keyword.other.ddl.psql
+      push: maybe-group
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - pgsql-inside-policy-with-clause
+
+  pgsql-inside-policy-with-clause:
+    - match: \b(?i:check)\b
+      scope: keyword.other.sql
+      set: maybe-group
+    - include: else-pop
+
+###[ DDL CREATE PUBLICATION STATEMENTS ]#######################################
+
+  pgsql-create-publication:
     # <create publication statement> ::= CREATE PUBLICATION <publication name>
     #   [ FOR { <publication object> [ , ... ] | <publication all object> [ , ... ] } ]
     #   [ WITH ( <publication parameter> [ = <value> ] [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createpublication.html
-    - meta_prepend: true
+    - match: \b(?i:publication)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-publication-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  pgsql-inside-create-publication-statement:
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.sql
+      push: pgsql-inside-create-publication-for-clause
+    - include: create-with-clauses
+    - include: inside-create-common-statement
+
+  pgsql-inside-create-publication-for-clause:
     - match: \b(?i:all)\b
       scope: keyword.other.ddl.psql
       set: pgsql-inside-publication-all-clause
@@ -208,6 +651,7 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set: pgsql-maybe-publication-objects
+    - include: else-pop
 
   pgsql-inside-publication-all-clause:
     - match: \b(?i:tables|sequences)\b
@@ -226,22 +670,9 @@ contexts:
       push: pgsql-maybe-publication-except-group
     # next publication object, or the next table of a TABLE list
     - include: pgsql-publication-object-separators
-    - include: create-other-with-clauses
+    - include: create-with-clauses
     - include: pgsql-publication-tables
     - include: else-pop
-
-  inside-create-other-with-clause:
-    # <view with options> ::= WITH ( <view option name> [ = <value> ] [ , ... ] )
-    #   (CREATE VIEW | MATERIALIZED VIEW)
-    # CREATE ROLE | DATABASE ... [ WITH ] <option> [ ... ] (see inside-create-other-statement)
-    # https://www.postgresql.org/docs/current/sql-createview.html
-    - meta_prepend: true
-    - include: pgsql-parameter-group
-    - match: (?={{simple_identifier}})
-      set: pgsql-create-other-with-option-list
-
-  pgsql-create-other-with-option-list:
-    - include: inside-create-other-statement
 
   pgsql-maybe-publication-except-group:
     # <except table object> ::= TABLE <table object> [ , ... ]
@@ -275,7 +706,7 @@ contexts:
   pgsql-publication-object-separators:
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push: inside-create-other-for-clause
+      push: pgsql-inside-create-publication-for-clause
 
   pgsql-inside-publication-tables-in-clause:
     - match: \b(?i:in)\b
@@ -291,64 +722,46 @@ contexts:
       scope: constant.language.psql
     # next publication object, or the next schema
     - include: pgsql-publication-object-separators
-    - include: create-other-with-clauses
+    - include: create-with-clauses
     - match: (?=[\w"])
       push: expect-database-name
     - include: else-pop
 
-  triggered-action:
-    # see <create trigger statement>:
-    #   EXECUTE { FUNCTION | PROCEDURE } <function name> ( <arguments> )
-    # https://www.postgresql.org/docs/current/sql-createtrigger.html
+###[ DDL CREATE ROLE STATEMENTS ]##############################################
+
+  inside-create-role-statement:
+    # <create role statement> ::= CREATE ROLE <role name> [ [ WITH ] <role option> [ ... ] ]
+    # <role option> ::= SUPERUSER | NOSUPERUSER | CREATEDB | NOCREATEDB | ...
+    #   | CONNECTION LIMIT <connlimit> | [ ENCRYPTED ] PASSWORD '<password>' | PASSWORD NULL
+    #   | VALID UNTIL '<timestamp>' | IN ROLE <role name> [ , ... ] | ROLE <role name> [ , ... ]
+    #   | ADMIN <role name> [ , ... ] | SYSID <uid>
+    # https://www.postgresql.org/docs/current/sql-createrole.html
     - meta_prepend: true
-    - match: \b(?i:execute)\b
-      scope: keyword.other.psql
-      set: pgsql-inside-triggered-execute-clause
+    # IN { ROLE | GROUP } <role name> [ , ... ] | { ROLE | ADMIN } <role name> [ , ... ]
+    - match: \b(?i:in)\b
+      scope: storage.modifier.psql
+      push: pgsql-inside-role-in-clause
+    - match: \b(?i:role|admin)\b
+      scope: storage.modifier.psql
+      push:
+        - maybe-grantee-list
+        - expect-grantee
+    # VALID UNTIL '<timestamp>'
+    - match: \b(?i:valid)\b
+      scope: storage.modifier.psql
+      push: pgsql-maybe-valid-until-keyword
+    - include: pgsql-connection-limit-clauses
+    - match: \b{{role_options}}\b
+      scope: storage.modifier.psql
 
-  pgsql-inside-triggered-execute-clause:
-    - match: \b(?i:function|procedure)\b
-      scope: keyword.other.psql
-      set: inside-create-common-statement
-    - include: else-pop
-
-  inside-create-other-as-clause:
-    # see <create type statement>: AS { ENUM | RANGE } ( ... )
-    # https://www.postgresql.org/docs/current/sql-createtype.html
+  inside-create-role-with-clause:
+    # see <create role statement>: WITH <role option> [ ... ]
     - meta_prepend: true
-    - match: \b(?i:enum)\b
-      scope: storage.type.psql
-      set: inside-create-other-statement
-    - match: \b(?i:range)\b
-      scope: storage.type.psql
-      set: pgsql-maybe-create-type-range-group
+    - match: (?={{simple_identifier}})
+      set: pgsql-create-role-with-option-list
 
-  pgsql-maybe-create-type-range-group:
-    # <range type definition> ::= CREATE TYPE <name> AS RANGE ( SUBTYPE = <subtype>
-    #   [ , SUBTYPE_OPCLASS = <subtype operator class> ] [ , COLLATION = <collation> ]
-    #   [ , CANONICAL = <canonical function> ] [ , SUBTYPE_DIFF = <subtype diff function> ]
-    #   [ , MULTIRANGE_TYPE_NAME = <multirange type name> ] )
-    # https://www.postgresql.org/docs/current/sql-createtype.html
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: pgsql-inside-create-type-range-group
-    - include: else-pop
-
-  pgsql-inside-create-type-range-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - match: \b(?i:subtype)\b
-      scope: storage.modifier.psql
-      push: pgsql-maybe-type-option-value
-    - match: \b{{range_type_options}}\b
-      scope: storage.modifier.psql
-    - include: equals-assignment-operators
-    - include: expressions-or-column-names
-
-  pgsql-maybe-type-option-value:
-    - match: '='
-      scope: keyword.operator.assignment.psql
-      set: expect-type
-    - include: else-pop
+  pgsql-create-role-with-option-list:
+    - include: inside-create-role-statement
 
   pgsql-inside-role-in-clause:
     - match: \b(?i:role|group)\b
@@ -357,6 +770,115 @@ contexts:
         - maybe-grantee-list
         - expect-grantee
     - include: else-pop
+
+  pgsql-maybe-valid-until-keyword:
+    - match: \b(?i:until)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-create-user:
+    # <create user statement> ::= CREATE USER <name> [ [ WITH ] <option> [ ... ] ]
+    # <create group statement> ::= CREATE GROUP <name> [ [ WITH ] <option> [ ... ] ]
+    # (aliases of CREATE ROLE; see <create user mapping statement>)
+    # https://www.postgresql.org/docs/current/sql-createuser.html
+    # https://www.postgresql.org/docs/current/sql-creategroup.html
+    - match: \b(?i:group)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-role-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+    - match: \b(?i:user)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-create-user-mapping
+
+  pgsql-maybe-create-user-mapping:
+    - match: \b(?i:mapping)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-user-mapping-statement
+        - maybe-if-exists-clause
+    - match: (?=\S)
+      set:
+        - inside-create-role-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+###[ DDL CREATE RULE STATEMENTS ]##############################################
+
+  pgsql-create-rule:
+    # <create rule statement> ::= CREATE [ OR REPLACE ] RULE <name> AS ON <event>
+    #   TO <table name> [ WHERE <condition> ] DO [ ALSO | INSTEAD ]
+    #   { NOTHING | <command> | ( <command> ; <command> ... ) }
+    # https://www.postgresql.org/docs/current/sql-createrule.html
+    - match: \b(?i:rule)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-rule-statement
+        - expect-other-creation-name
+
+  pgsql-inside-create-rule-statement:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-rule-event
+    - match: \b(?i:to)\b
+      scope: keyword.other.ddl.psql
+      push: expect-table-name
+    - match: \b(?i:where)\b
+      scope: keyword.other.dml.sql
+      push: pgsql-inside-create-rule-where-clause
+    - match: \b(?i:do)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-inside-rule-action
+    - include: inside-create-common-statement
+
+  pgsql-inside-create-rule-where-clause:
+    # WHERE <condition> (up to DO, which is no reserved word)
+    - match: (?=\b(?i:do)\b)
+      pop: 1
+    - include: conditional-expression
+
+  pgsql-inside-rule-action:
+    - match: \b(?i:also|instead)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:nothing)\b
+      scope: constant.language.psql
+      pop: 1
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-rule-action-group
+    - include: dml-statements
+    - include: else-pop
+
+  pgsql-inside-rule-action-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: statement-terminators
+    - include: dml-statements
+
+  pgsql-maybe-rule-event:
+    - match: \b(?i:select|insert|update|delete)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
+
+###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
+
+  inside-create-sequence-statement:
+    # <create sequence statement> ::= CREATE [ { TEMPORARY | TEMP } | UNLOGGED ] SEQUENCE
+    #   [ IF NOT EXISTS ] <sequence name> [ AS <data type> ] [ INCREMENT [ BY ] <increment> ]
+    #   [ MINVALUE <minvalue> | NO MINVALUE ] [ MAXVALUE <maxvalue> | NO MAXVALUE ]
+    #   [ [ NO ] CYCLE ] [ START [ WITH ] <start> ] [ CACHE <cache> ]
+    #   [ OWNED BY { <table name> . <column name> | NONE } ]
+    # https://www.postgresql.org/docs/current/sql-createsequence.html
+    - meta_prepend: true
+    # OWNED BY { <table name> . <column name> | NONE }
+    - match: \b(?i:owned)\b
+      scope: storage.modifier.psql
+      push: pgsql-inside-sequence-owned-clause
+    - match: \b(?i:cache)\b
+      scope: storage.modifier.psql
 
   pgsql-inside-sequence-owned-clause:
     - match: \b(?i:by)\b
@@ -368,34 +890,91 @@ contexts:
     - include: none-constant
     - include: expect-column-name
 
-  pgsql-maybe-valid-until-keyword:
-    - match: \b(?i:until)\b
+###[ DDL CREATE SERVER STATEMENTS ]############################################
+
+  pgsql-create-server:
+    # <create server statement> ::= CREATE SERVER [ IF NOT EXISTS ] <server name>
+    #   [ TYPE '<server type>' ] [ VERSION '<server version>' ]
+    #   FOREIGN DATA WRAPPER <fdw name> [ OPTIONS ( <option> '<value>' [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-createserver.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-server-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  pgsql-inside-create-server-statement:
+    - match: \b(?i:type|version)\b
       scope: storage.modifier.psql
-      pop: 1
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-foreign-data-wrapper-keyword
+    - include: pgsql-options-clauses
+    - include: inside-create-common-statement
+
+  pgsql-maybe-foreign-data-wrapper-keyword:
+    - match: \b(?i:data)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:wrapper)\b
+      scope: keyword.other.ddl.psql
+      set: expect-other-name
     - include: else-pop
 
-  pgsql-option-other-name:
-    - include: equals-assignment-operators
-    - include: expect-other-name
+###[ DDL CREATE STATISTICS STATEMENTS ]########################################
 
-  pgsql-option-user-name:
-    - include: equals-assignment-operators
-    - include: expect-user-name
+  pgsql-create-statistics:
+    # <create statistics statement> ::= CREATE STATISTICS [ [ IF NOT EXISTS ] <name> ]
+    #   [ ( <statistics kind> [ , ... ] ) ] ON { <column name> | ( <expression> ) } , ...
+    #   FROM <table name>
+    # https://www.postgresql.org/docs/current/sql-createstatistics.html
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-statistics-statement
+        - pgsql-maybe-definition-list
+        - expect-other-creation-name
+        - maybe-if-exists-clause
 
-  pgsql-replication-object-clauses:
+  pgsql-inside-create-statistics-statement:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: pgsql-inside-create-statistics-on-clause
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: expect-table-name
+    - include: inside-create-common-statement
+
+  pgsql-inside-create-statistics-on-clause:
+    # { <column name> | ( <expression> ) } , ... (up to FROM)
+    - include: pop-before-reserved-word
+    - include: expressions-or-column-names
+
+###[ DDL CREATE SUBSCRIPTION STATEMENTS ]######################################
+
+  pgsql-create-subscription:
     # <create subscription statement> ::= CREATE SUBSCRIPTION <subscription name>
     #   { SERVER <server name> | CONNECTION '<conninfo>' }
     #   PUBLICATION <publication name> [ , ... ]
     #   [ WITH ( <subscription parameter> [ = <value> ] [ , ... ] ) ]
-    # <alter subscription statement> ::= ALTER SUBSCRIPTION <subscription name>
-    #   { SERVER <server name> | CONNECTION '<conninfo>'
-    #   | { SET | ADD | DROP } PUBLICATION <publication name> [ , ... ] [ WITH ( ... ) ]
-    #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
     # https://www.postgresql.org/docs/current/sql-createsubscription.html
-    # https://www.postgresql.org/docs/current/sql-altersubscription.html
-    - match: \b(?i:server)\b
+    - match: \b(?i:subscription)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-subscription-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  pgsql-inside-create-subscription-statement:
+    - include: pgsql-subscription-clauses
+    - include: inside-create-common-statement
+
+  pgsql-subscription-clauses:
+    # see <create subscription statement>, <alter subscription statement>
+    - include: pgsql-server-clauses
+    - match: \b(?i:connection)\b
       scope: keyword.other.ddl.psql
-      push: expect-other-name
+      push: maybe-single-string
     # (the lookahead keeps DROP PUBLICATION from starting a new statement)
     - match: \b{{publication_list_actions}}\b(?=\s+(?i:publication)\b)
       scope: keyword.other.ddl.psql
@@ -408,23 +987,6 @@ contexts:
       scope: keyword.other.ddl.psql
       push: pgsql-maybe-subscription-refresh-keyword
     - include: pgsql-with-parameter-group-clauses
-    # <create foreign data wrapper statement> ::= CREATE FOREIGN DATA WRAPPER
-    #   <foreign data wrapper name> [ HANDLER <handler function> | NO HANDLER ]
-    #   [ VALIDATOR <validator function> | NO VALIDATOR ]
-    #   [ CONNECTION <connection function> | NO CONNECTION ]
-    #   [ OPTIONS ( <option> '<value>' [ , ... ] ) ]
-    # https://www.postgresql.org/docs/current/sql-createforeigndatawrapper.html
-    - match: \b{{fdw_function_kinds}}\b
-      scope: keyword.other.ddl.psql
-      push: pgsql-maybe-fdw-function-name
-
-  pgsql-maybe-fdw-function-name:
-    # CONNECTION 'conninfo' of subscriptions is a string
-    # CONNECTION LIMIT <connlimit> (CREATE ROLE, CREATE DATABASE)
-    - match: \b(?i:limit)\b
-      scope: storage.modifier.psql
-      pop: 1
-    - include: expect-function-name
 
   pgsql-maybe-subscription-refresh-keyword:
     # <subscription refresh clause> ::= REFRESH PUBLICATION
@@ -434,13 +996,6 @@ contexts:
       scope: keyword.other.ddl.psql
       pop: 1
     - include: else-pop
-
-  maybe-no-sequence-option-keyword:
-    # NO { HANDLER | VALIDATOR | CONNECTION } (see <create foreign data wrapper statement>)
-    - meta_prepend: true
-    - match: \b{{fdw_function_kinds}}\b
-      scope: keyword.other.ddl.psql
-      pop: 1
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -560,11 +1115,213 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DDL CREATE TABLESPACE STATEMENTS ]########################################
+
+  pgsql-create-tablespace:
+    # <create tablespace statement> ::= CREATE TABLESPACE <tablespace name>
+    #   [ OWNER { <new owner> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } ]
+    #   LOCATION '<directory>' [ WITH ( <tablespace option> = <value> [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-createtablespace.html
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-tablespace-statement
+        - expect-other-creation-name
+
+  pgsql-inside-create-tablespace-statement:
+    - match: \b(?i:owner)\b
+      scope: storage.modifier.psql
+      push: expect-user-name
+    - match: \b(?i:location)\b
+      scope: storage.modifier.psql
+    - include: create-with-clauses
+    - include: inside-create-common-statement
+
+###[ DDL CREATE TEXT SEARCH STATEMENTS ]#######################################
+
+  pgsql-create-text-search:
+    # <create text search statement> ::= CREATE TEXT SEARCH
+    #   { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE } <name> ( <definition> )
+    # https://www.postgresql.org/docs/current/sql-createtsconfig.html
+    # https://www.postgresql.org/docs/current/sql-createtsdictionary.html
+    # https://www.postgresql.org/docs/current/sql-createtsparser.html
+    # https://www.postgresql.org/docs/current/sql-createtstemplate.html
+    - match: \b(?i:configuration|dictionary|parser|template)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-text-search-statement
+        - expect-other-creation-name
+
+  pgsql-inside-create-text-search-statement:
+    - include: pgsql-definition-lists
+    - include: inside-create-common-statement
+
+###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
+
+  triggered-action:
+    # see <create trigger statement>:
+    #   EXECUTE { FUNCTION | PROCEDURE } <function name> ( <arguments> )
+    # https://www.postgresql.org/docs/current/sql-createtrigger.html
+    - meta_prepend: true
+    - include: pgsql-triggered-execute-clauses
+
+  pgsql-triggered-execute-clauses:
+    # EXECUTE { FUNCTION | PROCEDURE } <function name> ( <arguments> ) (CREATE [ EVENT ] TRIGGER)
+    - match: \b(?i:execute)\b
+      scope: keyword.other.psql
+      set: pgsql-inside-triggered-execute-clause
+
+  pgsql-inside-triggered-execute-clause:
+    - match: \b(?i:function|procedure)\b
+      scope: keyword.other.psql
+      set: inside-create-common-statement
+    - include: else-pop
+
+###[ DDL CREATE TYPE STATEMENTS ]##############################################
+
+  inside-create-type-as-clause:
+    # <create type statement> ::= CREATE TYPE <type name> AS ENUM ( [ '<label>' [ , ... ] ] )
+    #   | CREATE TYPE <type name> AS RANGE ( SUBTYPE = <subtype> [ , ... ] ) | ...
+    # https://www.postgresql.org/docs/current/sql-createtype.html
+    - meta_prepend: true
+    - match: \b(?i:enum)\b
+      scope: storage.type.psql
+      set: inside-create-type-statement
+    - match: \b(?i:range)\b
+      scope: storage.type.psql
+      set: pgsql-maybe-create-type-range-group
+
+  pgsql-maybe-create-type-range-group:
+    # <range type definition> ::= CREATE TYPE <name> AS RANGE ( SUBTYPE = <subtype>
+    #   [ , SUBTYPE_OPCLASS = <subtype operator class> ] [ , COLLATION = <collation> ]
+    #   [ , CANONICAL = <canonical function> ] [ , SUBTYPE_DIFF = <subtype diff function> ]
+    #   [ , MULTIRANGE_TYPE_NAME = <multirange type name> ] )
+    # https://www.postgresql.org/docs/current/sql-createtype.html
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-create-type-range-group
+    - include: else-pop
+
+  pgsql-inside-create-type-range-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: \b(?i:subtype)\b
+      scope: storage.modifier.psql
+      push: pgsql-maybe-type-option-value
+    - match: \b{{range_type_options}}\b
+      scope: storage.modifier.psql
+    - include: equals-assignment-operators
+    - include: expressions-or-column-names
+
+  pgsql-maybe-type-option-value:
+    - match: '='
+      scope: keyword.operator.assignment.psql
+      set: expect-type
+    - include: else-pop
+
+###[ DDL CREATE USER MAPPING STATEMENTS ]######################################
+
+  pgsql-inside-create-user-mapping-statement:
+    # <create user mapping statement> ::= CREATE USER MAPPING [ IF NOT EXISTS ]
+    #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | PUBLIC }
+    #   SERVER <server name> [ OPTIONS ( <option> '<value>' [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-createusermapping.html
+    - include: pgsql-user-mapping-for-clauses
+    - include: pgsql-server-clauses
+    - include: pgsql-options-clauses
+    - include: inside-create-common-statement
+
+  pgsql-user-mapping-for-clauses:
+    # FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | PUBLIC } (USER MAPPING)
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.psql
+      push: expect-grantee
+
+###[ DDL CREATE VIEW STATEMENTS ]##############################################
+
+  inside-create-view-statement:
+    # <create view statement> ::= CREATE [ OR REPLACE ] [ TEMP | TEMPORARY ] [ RECURSIVE ] VIEW
+    #   <name> [ ( <column name> [ , ... ] ) ] [ WITH ( <view option name> [ = <value> ] [ , ... ] ) ]
+    #   AS <query> [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
+    # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
+    #   <table name> [ ( <column name> [ , ... ] ) ] [ USING <index method> ]
+    #   [ WITH ( <storage parameter> [ = <value> ] [ , ... ] ) ]
+    #   [ TABLESPACE <tablespace name> ] AS <query expression> [ WITH [ NO ] DATA ]
+    # https://www.postgresql.org/docs/current/sql-createview.html
+    # https://www.postgresql.org/docs/current/sql-creatematerializedview.html
+    - meta_prepend: true
+    - include: create-with-clauses
+    - include: pgsql-access-method-clauses
+    - include: pgsql-tablespace-clauses
+
 ###[ DDL DROP STATEMENTS ]#####################################################
 
   maybe-drop-target:
     - meta_prepend: true
+    - include: pgsql-drop-aggregate
+    - include: pgsql-drop-database
     - include: pgsql-drop-extension
+    - include: pgsql-drop-operator
+    - include: pgsql-drop-owned
+    - include: pgsql-drop-policy
+    - include: pgsql-drop-user
+
+###[ DDL DROP AGGREGATE STATEMENTS ]###########################################
+
+  pgsql-drop-aggregate:
+    # <drop aggregate statement> ::= DROP AGGREGATE [ IF EXISTS ]
+    #   <name> ( <aggregate signature> ) [ , ... ] [ CASCADE | RESTRICT ]
+    # <aggregate signature> ::= * | [ <argmode> ] [ <argname> ] <argtype> [ , ... ]
+    #   | [ [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ]
+    #   ORDER BY [ <argmode> ] [ <argname> ] <argtype> [ , ... ]
+    # https://www.postgresql.org/docs/current/sql-dropaggregate.html
+    - match: \b(?i:aggregate)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-maybe-aggregate-signature-list
+        - function-meta
+        - maybe-function-signature
+        - expect-function-name
+        - maybe-if-exists-clause
+
+  pgsql-maybe-aggregate-signature-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: pgsql-expect-aggregate-signature
+    - include: else-pop
+
+  pgsql-expect-aggregate-signature:
+    # (own context: the separator stays outside meta.function)
+    - match: (?=\S)
+      set:
+        - function-meta
+        - maybe-function-signature
+        - expect-function-name
+
+###[ DDL DROP DATABASE STATEMENTS ]############################################
+
+  pgsql-drop-database:
+    # <drop database statement> ::= DROP DATABASE [ IF EXISTS ] <name>
+    #   [ [ WITH ] ( <option> [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-dropdatabase.html
+    - match: \b(?i:database)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-drop-database-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+  pgsql-inside-drop-database-statement:
+    - match: \b(?i:with)\b
+      scope: keyword.other.psql
+      set:
+        - with-clause-meta
+        - pgsql-maybe-drop-database-option-list
+    - include: pgsql-maybe-drop-database-option-list
+
+  pgsql-maybe-drop-database-option-list:
+    - include: pgsql-maintenance-option-list
+    - include: else-pop
 
 ###[ DDL DROP EXTENSION STATEMENTS ]###########################################
 
@@ -594,12 +1351,74 @@ contexts:
     # [ <argmode> ] [ <argname> ] <argtype> (a single word is the argument type)
     # https://www.postgresql.org/docs/current/sql-dropfunction.html
     - meta_prepend: true
+    # see <aggregate signature>: * | ... ORDER BY ...
+    - match: (?={{simple_identifier}}\s+(?i:order)\b)
+      set:
+        - maybe-type-modifier
+        - expect-type
+    - match: \*
+      scope: constant.other.wildcard.asterisk.sql
+      pop: 1
+    - match: \b(?i:order|by)\b
+      scope: keyword.other.dml.sql
+      pop: 1
     - match: (?=\b{{function_parameter_modifier}}\b|{{simple_identifier}}\s+[^\s,)])
       set:
         - maybe-type-modifier
         - expect-type
         - expect-parameter-name
         - maybe-parameter-modifier
+
+###[ DDL DROP OPERATOR STATEMENTS ]############################################
+
+  pgsql-drop-operator:
+    # <drop operator statement> ::= DROP OPERATOR [ IF EXISTS ]
+    #   <name> ( { <left type> | NONE } , <right type> ) [ , ... ] [ CASCADE | RESTRICT ]
+    # <drop operator class statement> ::= DROP OPERATOR { CLASS | FAMILY } [ IF EXISTS ]
+    #   <name> USING <index method> [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropoperator.html
+    # https://www.postgresql.org/docs/current/sql-dropopclass.html
+    # https://www.postgresql.org/docs/current/sql-dropopfamily.html
+    - match: \b(?i:operator)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-drop-operator-class-keyword
+
+  pgsql-maybe-drop-operator-class-keyword:
+    - match: \b(?i:class|family)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-drop-operator-class-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+    - match: (?=\S)
+      set:
+        - pgsql-maybe-operator-signature-list
+        - maybe-type-group
+        - pgsql-expect-operator-name
+        - maybe-if-exists-clause
+
+  pgsql-expect-operator-name:
+    # <operator name> ::= [ <schema name> . ] <operator characters>
+    # https://www.postgresql.org/docs/current/sql-createoperator.html
+    - match: (?:({{simple_identifier}})(\.))?({{operator_chars}})
+      scope: meta.other-name.sql
+      captures:
+        2: punctuation.accessor.dot.sql
+        3: keyword.operator.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-inside-drop-operator-class-statement:
+    - include: pgsql-access-method-clauses
+    - include: else-pop
+
+  pgsql-maybe-operator-signature-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - maybe-type-group
+        - pgsql-expect-operator-name
+    - include: else-pop
 
 ###[ DDL DROP OTHER STATEMENTS ]###############################################
 
@@ -609,94 +1428,79 @@ contexts:
     - meta_prepend: true
     - include: other-name-separators
 
-###[ DDL ALTER STATEMENTS ]####################################################
+###[ DDL DROP OWNED STATEMENTS ]###############################################
 
-  maybe-alter-target:
-    - meta_prepend: true
-    - match: \b(?i:extension)\b
+  pgsql-drop-owned:
+    # <drop owned statement> ::= DROP OWNED BY
+    #   { <name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [ , ... ] [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-drop-owned.html
+    - match: \b(?i:owned)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-maybe-owned-by-keyword
+
+  pgsql-maybe-owned-by-keyword:
+    - match: \b(?i:by)\b
       scope: keyword.other.ddl.psql
       set:
-        - pgsql-inside-alter-extension-statement
-        - pgsql-expect-extension-name
+        - maybe-grantee-list
+        - expect-user-name
+    - include: else-pop
 
-  pgsql-inside-alter-extension-statement:
-    # <alter extension statement> ::= ALTER EXTENSION <extension name>
-    #   { UPDATE [ TO <new version> ] | SET SCHEMA <new schema>
-    #   | { ADD | DROP } <member object> }
-    # <member object> ::= ACCESS METHOD <object name>
-    #   | AGGREGATE <aggregate name> ( <aggregate signature> )
-    #   | CAST ( <source type> AS <target type> ) | ... | VIEW <object name>
-    # https://www.postgresql.org/docs/current/sql-alterextension.html
-    - match: \b(?i:add|drop)\b
+###[ DDL DROP POLICY STATEMENTS ]##############################################
+
+  pgsql-drop-policy:
+    # <drop policy statement> ::= DROP POLICY [ IF EXISTS ] <name> ON <table name>
+    #   [ CASCADE | RESTRICT ]
+    # <drop rule statement> ::= DROP RULE [ IF EXISTS ] <name> ON <table name>
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-droppolicy.html
+    # https://www.postgresql.org/docs/current/sql-droprule.html
+    - match: \b(?i:policy|rule)\b
       scope: keyword.other.ddl.sql
-      push: pgsql-expect-member-name
-    - match: \b(?i:set)\b
-      scope: keyword.other.ddl.psql
-      push: pgsql-inside-alter-set-action
-    - match: \b(?i:update)\b
-      scope: keyword.other.ddl.psql
-      push: pgsql-inside-alter-extension-update-clause
-    - include: else-pop
-
-  pgsql-inside-alter-extension-update-clause:
-    - match: \b(?i:to)\b
-      scope: keyword.other.ddl.psql
-      set: pgsql-maybe-alter-extension-version
-    - include: else-pop
-
-  pgsql-maybe-alter-extension-version:
-    - include: numbers
-    - include: strings
-    - include: else-pop
-
-  pgsql-inside-alter-set-action:
-    # <set schema clause> ::= SET SCHEMA <new schema>
-    # <alter table action> ::= SET TABLESPACE <new tablespace> | SET { LOGGED | UNLOGGED }
-    #   | SET ACCESS METHOD { <new access method> | DEFAULT }
-    #   | SET WITHOUT { OIDS | CLUSTER } | ...
-    # https://www.postgresql.org/docs/current/sql-altertable.html
-    - match: \b(?i:schema)\b
-      scope: storage.modifier.psql
-      set: expect-database-name
-    - match: \b(?i:tablespace)\b
-      scope: keyword.other.ddl.psql
-      set: expect-other-name
-    - match: \b(?i:logged|unlogged)\b
-      scope: storage.modifier.psql
-      pop: 1
-    - match: \b(?i:access)\b
-      scope: keyword.other.ddl.psql
-      set: pgsql-inside-alter-access-method-clause
-    - match: \b(?i:without)\b
-      scope: keyword.other.ddl.psql
       set:
-        - without-clause-meta
-        - pgsql-inside-alter-table-with-clause
-    # SET DEFAULT | SET NOT NULL (ALTER DOMAIN)
-    - include: inside-alter-column-action
+        - maybe-on-table-name
+        - expect-other-name
+        - maybe-if-exists-clause
 
-  pgsql-inside-alter-access-method-clause:
-    - match: \b(?i:method)\b
-      scope: keyword.other.ddl.psql
-      set: pgsql-alter-access-method-name
-    - include: else-pop
+###[ DDL DROP TRANSFORM STATEMENTS ]###########################################
 
-  pgsql-alter-access-method-name:
-    - include: pgsql-default-value-lookahead
-    - include: expect-other-name
-
-  pgsql-inside-alter-table-with-clause:
-    # see <set without clause>
-    - match: \b(?i:oids|cluster)\b
-      scope: storage.modifier.psql
-      pop: 1
-    - include: else-pop
-
-###[ DDL ALTER OTHER STATEMENTS ]##############################################
-
-  inside-alter-other-statement:
+  inside-drop-transform-statement:
+    # <drop transform statement> ::= DROP TRANSFORM [ IF EXISTS ] FOR <type name>
+    #   LANGUAGE <language name> [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-droptransform.html
     - meta_prepend: true
-    - include: pgsql-replication-object-clauses
+    - match: \b(?i:language)\b
+      scope: keyword.other.ddl.psql
+      set: maybe-function-language-name
+
+###[ DDL DROP USER MAPPING STATEMENTS ]#########################################
+
+  pgsql-drop-user:
+    # <drop user mapping statement> ::= DROP USER MAPPING [ IF EXISTS ]
+    #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | PUBLIC } SERVER <server name>
+    # https://www.postgresql.org/docs/current/sql-dropusermapping.html
+    # (DROP USER <name> see drop-user)
+    - match: \b(?i:user)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-drop-user-mapping
+
+  pgsql-maybe-drop-user-mapping:
+    - match: \b(?i:mapping)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-drop-user-mapping-statement
+        - maybe-if-exists-clause
+    - match: (?=\S)
+      set:
+        - expect-user-name
+        - maybe-if-exists-clause
+
+  pgsql-inside-drop-user-mapping-statement:
+    - include: pgsql-user-mapping-for-clauses
+    - include: pgsql-server-clauses
+    - include: else-pop
+
+###[ DDL ALTER STATEMENTS ]####################################################
 
   alter-common:
     # <alter domain statement> ::= ALTER DOMAIN <domain name>
@@ -731,6 +1535,13 @@ contexts:
     - match: \b{{enable_disable_actions}}\b
       scope: keyword.other.ddl.psql
       push: pgsql-inside-alter-enable-action
+    # <reset clause> ::= RESET { <configuration parameter> | ALL }
+    #   | RESET ( <parameter> [ , ... ] ) (ALTER DATABASE | ROLE | SYSTEM,
+    #   ALTER TABLE | INDEX | VIEW | TABLESPACE)
+    # https://www.postgresql.org/docs/current/sql-alterdatabase.html
+    - match: \b(?i:reset)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-inside-alter-reset-action
 
   inside-alter-rename-clause:
     - meta_prepend: true
@@ -775,22 +1586,514 @@ contexts:
       set: expect-user-name
     - include: else-pop
 
+  pgsql-inside-alter-reset-action:
+    # see <reset clause>
+    - include: pgsql-parameter-group
+    - include: pgsql-expect-setting-name
+
+  pgsql-inside-alter-set-action:
+    # <set schema clause> ::= SET SCHEMA <new schema>
+    # <alter table action> ::= SET TABLESPACE <new tablespace> | SET { LOGGED | UNLOGGED }
+    #   | SET ACCESS METHOD { <new access method> | DEFAULT }
+    #   | SET WITHOUT { OIDS | CLUSTER } | ...
+    # https://www.postgresql.org/docs/current/sql-altertable.html
+    - match: \b(?i:schema)\b
+      scope: storage.modifier.psql
+      set: expect-database-name
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.ddl.psql
+      set: expect-other-name
+    - match: \b(?i:logged|unlogged)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - match: \b(?i:access)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-inside-alter-access-method-clause
+    - match: \b(?i:without)\b
+      scope: keyword.other.ddl.psql
+      set:
+        - without-clause-meta
+        - pgsql-inside-alter-table-with-clause
+    # <set configuration clause> ::= SET <configuration parameter> { TO | = }
+    #   { <value> | DEFAULT } | SET <configuration parameter> FROM CURRENT
+    #   (ALTER DATABASE | ROLE | SYSTEM)
+    # https://www.postgresql.org/docs/current/sql-alterdatabase.html
+    - match: (?={{simple_identifier}}(?:\.{{simple_identifier}})?\s*(?:=|\b(?i:to|from)\b))
+      set: [pgsql-alter-set-value, variable-name, single-identifier]
+    # SET DEFAULT | SET NOT NULL (ALTER DOMAIN)
+    - include: inside-alter-column-action
+
+  pgsql-alter-set-value:
+    # see <set configuration clause>
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-maybe-current-keyword
+    - include: pgsql-set-value
+
+  pgsql-maybe-current-keyword:
+    - match: \b(?i:current)\b
+      scope: constant.language.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-inside-alter-access-method-clause:
+    - match: \b(?i:method)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-alter-access-method-name
+    - include: else-pop
+
+  pgsql-alter-access-method-name:
+    - include: pgsql-default-value-lookahead
+    - include: expect-other-name
+
+  pgsql-inside-alter-table-with-clause:
+    # see <set without clause>
+    - match: \b(?i:oids|cluster)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
+
   pgsql-inside-alter-validate-action:
     - include: alter-constraint-clause
     - include: else-pop
 
-  inside-alter-column-action:
-    # see <alter column action>: SET { STATISTICS | STORAGE | COMPRESSION } ...
+  maybe-alter-target:
     - meta_prepend: true
-    - match: \b(?i:statistics)\b
+    - include: pgsql-alter-aggregate
+    - include: pgsql-alter-collation
+    - include: pgsql-alter-database
+    - include: pgsql-alter-default-privileges
+    - include: pgsql-alter-extension
+    - include: pgsql-alter-foreign-data-wrapper
+    - include: pgsql-alter-large-object
+    - include: pgsql-alter-operator
+    - include: pgsql-alter-policy
+    - include: pgsql-alter-publication
+    - include: pgsql-alter-role
+    - include: pgsql-alter-rule
+    - include: pgsql-alter-server
+    - include: pgsql-alter-subscription
+    - include: pgsql-alter-system
+    - include: pgsql-alter-text-search
+    - include: pgsql-alter-trigger
+
+  pgsql-refresh-version-clauses:
+    # <refresh version clause> ::= REFRESH VERSION (ALTER COLLATION)
+    #   | REFRESH COLLATION VERSION (ALTER DATABASE)
+    # https://www.postgresql.org/docs/current/sql-altercollation.html
+    - match: \b(?i:refresh)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-refresh-version-keyword
+
+  pgsql-maybe-refresh-version-keyword:
+    - match: \b(?i:collation)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:version)\b
       scope: keyword.other.ddl.psql
       pop: 1
-    - match: \b(?i:storage)\b
+    - include: else-pop
+
+###[ DDL ALTER AGGREGATE STATEMENTS ]##########################################
+
+  pgsql-alter-aggregate:
+    # <alter aggregate statement> ::= ALTER AGGREGATE <name> ( <aggregate signature> )
+    #   { RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # https://www.postgresql.org/docs/current/sql-alteraggregate.html
+    - match: \b(?i:aggregate)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-alter-other-statement
+        - function-meta
+        - maybe-function-signature
+        - expect-function-name
+
+###[ DDL ALTER COLLATION STATEMENTS ]##########################################
+
+  pgsql-alter-collation:
+    # <alter collation statement> ::= ALTER COLLATION <name> { REFRESH VERSION
+    #   | RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # https://www.postgresql.org/docs/current/sql-altercollation.html
+    - match: \b(?i:collation)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-collation-statement
+        - expect-other-name
+
+  pgsql-inside-alter-collation-statement:
+    - include: pgsql-refresh-version-clauses
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER DATABASE STATEMENTS ]###########################################
+
+  pgsql-alter-database:
+    # <alter database statement> ::= ALTER DATABASE <name> [ [ WITH ] <option> [ ... ] ]
+    #   | RENAME TO <new name> | OWNER TO <new owner> | SET TABLESPACE <new tablespace>
+    #   | REFRESH COLLATION VERSION | SET <configuration parameter> { TO | = } { <value> | DEFAULT }
+    #   | SET <configuration parameter> FROM CURRENT | RESET { <configuration parameter> | ALL }
+    # <option> ::= ALLOW_CONNECTIONS <allowconn> | CONNECTION LIMIT <connlimit>
+    #   | IS_TEMPLATE <istemplate>
+    # https://www.postgresql.org/docs/current/sql-alterdatabase.html
+    - match: \b(?i:database)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-database-statement
+        - expect-other-name
+
+  pgsql-inside-alter-database-statement:
+    - include: pgsql-refresh-version-clauses
+    - include: alter-common
+    # [ WITH ] <option> [ ... ] (as CREATE DATABASE)
+    - include: pgsql-inside-create-database-statement
+
+###[ DDL ALTER DEFAULT PRIVILEGES STATEMENTS ]#################################
+
+  pgsql-alter-default-privileges:
+    # <alter default privileges statement> ::= ALTER DEFAULT PRIVILEGES
+    #   [ FOR { ROLE | USER } <target role> [ , ... ] ] [ IN SCHEMA <schema name> [ , ... ] ]
+    #   <abbreviated grant or revoke>
+    # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
+    - match: \b(?i:default)\b
+      scope: storage.modifier.sql
+      set: pgsql-maybe-default-privileges-keyword
+
+  pgsql-maybe-default-privileges-keyword:
+    - match: \b(?i:privileges)\b
       scope: keyword.other.ddl.psql
-      set: pgsql-maybe-column-storage-mode
-    - match: \b(?i:compression)\b
+      set: pgsql-inside-alter-default-privileges-statement
+    - include: else-pop
+
+  pgsql-inside-alter-default-privileges-statement:
+    - match: \b(?i:for)\b
       scope: keyword.other.ddl.psql
-      set: pgsql-maybe-column-compression-method
+      push: pgsql-maybe-for-role-keyword
+    - match: \b(?i:in)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-in-schema-keyword
+    - include: grant-statements
+    - include: revoke-statements
+    - include: else-pop
+
+  pgsql-maybe-for-role-keyword:
+    - match: \b(?i:role|user)\b
+      scope: keyword.other.ddl.psql
+      set:
+        - maybe-grantee-list
+        - expect-grantee
+    - include: else-pop
+
+  pgsql-maybe-in-schema-keyword:
+    - match: \b(?i:schema)\b
+      scope: keyword.other.ddl.psql
+      set:
+        - pgsql-maybe-schema-name-sequence
+        - expect-database-name
+    - include: else-pop
+
+###[ DDL ALTER EXTENSION STATEMENTS ]##########################################
+
+  pgsql-alter-extension:
+    # <alter extension statement> ::= ALTER EXTENSION <extension name>
+    #   { UPDATE [ TO <new version> ] | SET SCHEMA <new schema>
+    #   | { ADD | DROP } <member object> }
+    # <member object> ::= ACCESS METHOD <object name>
+    #   | AGGREGATE <aggregate name> ( <aggregate signature> )
+    #   | CAST ( <source type> AS <target type> ) | ... | VIEW <object name>
+    # https://www.postgresql.org/docs/current/sql-alterextension.html
+    - match: \b(?i:extension)\b
+      scope: keyword.other.ddl.psql
+      set:
+        - pgsql-inside-alter-extension-statement
+        - pgsql-expect-extension-name
+
+  pgsql-inside-alter-extension-statement:
+    - match: \b(?i:add|drop)\b
+      scope: keyword.other.ddl.sql
+      push: pgsql-expect-member-name
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-inside-alter-set-action
+    - match: \b(?i:update)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-inside-alter-extension-update-clause
+    - include: else-pop
+
+  pgsql-inside-alter-extension-update-clause:
+    - match: \b(?i:to)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-maybe-alter-extension-version
+    - include: else-pop
+
+  pgsql-maybe-alter-extension-version:
+    - include: numbers
+    - include: strings
+    - include: else-pop
+
+###[ DDL ALTER FOREIGN DATA WRAPPER STATEMENTS ]###############################
+
+  pgsql-alter-foreign-data-wrapper:
+    # <alter foreign data wrapper statement> ::= ALTER FOREIGN DATA WRAPPER <name>
+    #   [ HANDLER <handler function> | NO HANDLER ] [ VALIDATOR <validator function>
+    #   | NO VALIDATOR ] [ OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] ) ]
+    #   | OWNER TO <new owner> | RENAME TO <new name>
+    # https://www.postgresql.org/docs/current/sql-alterforeigndatawrapper.html
+    - match: \b(?i:wrapper)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-foreign-data-wrapper-statement
+        - expect-other-name
+
+  pgsql-inside-alter-foreign-data-wrapper-statement:
+    - include: pgsql-fdw-function-clauses
+    - include: pgsql-options-clauses
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER LARGE OBJECT STATEMENTS ]#######################################
+
+  pgsql-alter-large-object:
+    # <alter large object statement> ::= ALTER LARGE OBJECT <large object oid>
+    #   OWNER TO <new owner>
+    # https://www.postgresql.org/docs/current/sql-alterlargeobject.html
+    - match: \b(?i:large)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-maybe-alter-large-object-keyword
+
+  pgsql-maybe-alter-large-object-keyword:
+    - match: \b(?i:object)\b
+      scope: keyword.other.ddl.psql
+      set: inside-alter-other-statement
+    - include: else-pop
+
+###[ DDL ALTER OPERATOR STATEMENTS ]###########################################
+
+  pgsql-alter-operator:
+    # <alter operator statement> ::= ALTER OPERATOR <name> ( { <left type> | NONE } , <right type> )
+    #   { OWNER TO <new owner> | SET SCHEMA <new schema>
+    #   | SET ( { RESTRICT = <res proc> | JOIN = <join proc> | COMMUTATOR = <com op>
+    #   | NEGATOR = <neg op> | HASHES | MERGES } [ , ... ] ) }
+    # https://www.postgresql.org/docs/current/sql-alteroperator.html
+    - match: \b(?i:operator)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-alter-operator-class-keyword
+
+  pgsql-maybe-alter-operator-class-keyword:
+    # <alter operator class statement> ::= ALTER OPERATOR CLASS <name> USING <index method>
+    #   { RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # https://www.postgresql.org/docs/current/sql-alteropclass.html
+    # <alter operator family statement> ::= ALTER OPERATOR FAMILY <name> USING <index method>
+    #   { ADD { OPERATOR <strategy number> <operator name> ( <op type> , <op type> )
+    #   [ FOR SEARCH | FOR ORDER BY <sort family name> ] | FUNCTION <support number>
+    #   [ ( <op type> [ , <op type> ] ) ] <function name> ( <argument type> [ , ... ] ) } [ , ... ]
+    #   | DROP { OPERATOR | FUNCTION } <number> ( <op type> [ , <op type> ] ) [ , ... ]
+    #   | RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # https://www.postgresql.org/docs/current/sql-alteropfamily.html
+    - match: \b(?i:class|family)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-operator-class-statement
+        - expect-other-name
+    - match: (?=\S)
+      set:
+        - pgsql-inside-alter-operator-statement
+        - maybe-type-group
+        - pgsql-expect-operator-name
+
+  pgsql-inside-alter-operator-class-statement:
+    - include: pgsql-access-method-clauses
+    - match: \b(?i:add|drop)\b
+      scope: keyword.other.ddl.sql
+      push: pgsql-inside-operator-class-item-list
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  pgsql-inside-alter-operator-statement:
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-inside-alter-operator-set-action
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  pgsql-inside-alter-operator-set-action:
+    # SET ( <definition> [ , ... ] ) | SET SCHEMA <new schema>
+    - include: pgsql-definition-list
+    - include: pgsql-inside-alter-set-action
+
+###[ DDL ALTER POLICY STATEMENTS ]#############################################
+
+  pgsql-alter-policy:
+    # <alter policy statement> ::= ALTER POLICY <name> ON <table name> RENAME TO <new name>
+    #   | ALTER POLICY <name> ON <table name> [ TO <role specification> [ , ... ] ]
+    #   [ USING ( <using expression> ) ] [ WITH CHECK ( <check expression> ) ]
+    # https://www.postgresql.org/docs/current/sql-alterpolicy.html
+    - match: \b(?i:policy)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-policy-statement
+        - expect-other-name
+
+  pgsql-inside-alter-policy-statement:
+    - include: on-table-names
+    - include: pgsql-policy-clauses
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER PUBLICATION STATEMENTS ]########################################
+
+  pgsql-alter-publication:
+    # <alter publication statement> ::= ALTER PUBLICATION <name>
+    #   { ADD | SET | DROP } <publication object> [ , ... ]
+    #   | SET ( <publication parameter> [ = <value> ] [ , ... ] )
+    #   | OWNER TO <new owner> | RENAME TO <new name>
+    # https://www.postgresql.org/docs/current/sql-alterpublication.html
+    - match: \b(?i:publication)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-publication-statement
+        - expect-other-name
+
+  pgsql-inside-alter-publication-statement:
+    - match: \b(?i:add|drop)\b
+      scope: keyword.other.ddl.sql
+      push: pgsql-inside-create-publication-for-clause
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-inside-alter-publication-set-action
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  pgsql-inside-alter-publication-set-action:
+    # SET ( <publication parameter> ... ) | SET <publication object> [ , ... ]
+    - include: pgsql-parameter-group
+    - include: pgsql-inside-create-publication-for-clause
+
+###[ DDL ALTER ROLE STATEMENTS ]###############################################
+
+  pgsql-alter-role:
+    # <alter role statement> ::= ALTER ROLE <role specification> [ WITH ] <option> [ ... ]
+    #   | ALTER ROLE <name> RENAME TO <new name>
+    #   | ALTER ROLE { <role specification> | ALL } [ IN DATABASE <database name> ]
+    #   { SET <configuration parameter> { TO | = } { <value> | DEFAULT }
+    #   | SET <configuration parameter> FROM CURRENT | RESET { <configuration parameter> | ALL } }
+    # <alter group statement> ::= ALTER GROUP <role specification>
+    #   { ADD | DROP } USER <user name> [ , ... ]
+    # (ALTER USER is an alias of ALTER ROLE; see <alter user mapping statement>)
+    # https://www.postgresql.org/docs/current/sql-alterrole.html
+    # https://www.postgresql.org/docs/current/sql-altergroup.html
+    # https://www.postgresql.org/docs/current/sql-alteruser.html
+    - match: \b(?i:group|role)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-role-statement
+        - pgsql-expect-role-specification
+    - match: \b(?i:user)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-alter-user-mapping
+
+  pgsql-expect-role-specification:
+    # <role specification> ::= <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER
+    #   (or ALL)
+    - include: all-constant
+    - include: expect-user-name
+
+  pgsql-inside-alter-role-statement:
+    - match: \b(?i:in)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-in-database-keyword
+    - match: \b(?i:add|drop)\b
+      scope: keyword.other.ddl.sql
+      push: pgsql-maybe-group-user-keyword
+    - include: alter-common
+    # [ WITH ] <role option> [ ... ] (as CREATE ROLE)
+    - include: inside-create-role-statement
+
+  pgsql-maybe-group-user-keyword:
+    - match: \b(?i:user)\b
+      scope: keyword.other.ddl.psql
+      set:
+        - maybe-grantee-list
+        - expect-user-name
+    - include: else-pop
+
+  pgsql-maybe-in-database-keyword:
+    - match: \b(?i:database)\b
+      scope: keyword.other.ddl.psql
+      set: expect-database-name
+    - include: else-pop
+
+  pgsql-maybe-alter-user-mapping:
+    # <alter user mapping statement> ::= ALTER USER MAPPING
+    #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | SESSION_USER | PUBLIC }
+    #   SERVER <server name> OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] )
+    # https://www.postgresql.org/docs/current/sql-alterusermapping.html
+    - match: \b(?i:mapping)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-inside-create-user-mapping-statement
+    - match: (?=\S)
+      set:
+        - pgsql-inside-alter-role-statement
+        - pgsql-expect-role-specification
+
+###[ DDL ALTER RULE STATEMENTS ]###############################################
+
+  pgsql-alter-rule:
+    # <alter rule statement> ::= ALTER RULE <name> ON <table name> RENAME TO <new name>
+    # https://www.postgresql.org/docs/current/sql-alterrule.html
+    - match: \b(?i:rule)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-alter-other-statement
+        - maybe-on-table-name
+        - expect-other-name
+
+###[ DDL ALTER SERVER STATEMENTS ]#############################################
+
+  pgsql-alter-server:
+    # <alter server statement> ::= ALTER SERVER <name> [ VERSION '<new version>' ]
+    #   [ OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] ) ]
+    #   | OWNER TO <new owner> | RENAME TO <new name>
+    # https://www.postgresql.org/docs/current/sql-alterserver.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-server-statement
+        - expect-other-name
+
+  pgsql-inside-alter-server-statement:
+    - match: \b(?i:version)\b
+      scope: storage.modifier.psql
+    - include: pgsql-options-clauses
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER SUBSCRIPTION STATEMENTS ]#######################################
+
+  pgsql-alter-subscription:
+    # <alter subscription statement> ::= ALTER SUBSCRIPTION <subscription name>
+    #   { SERVER <server name> | CONNECTION '<conninfo>'
+    #   | { SET | ADD | DROP } PUBLICATION <publication name> [ , ... ] [ WITH ( ... ) ]
+    #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
+    # https://www.postgresql.org/docs/current/sql-altersubscription.html
+    - match: \b(?i:subscription)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-subscription-statement
+        - expect-other-name
+
+  pgsql-inside-alter-subscription-statement:
+    - include: pgsql-subscription-clauses
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER SYSTEM STATEMENTS ]#############################################
+
+  pgsql-alter-system:
+    # <alter system statement> ::= ALTER SYSTEM SET <configuration parameter> { TO | = }
+    #   { <value> [ , ... ] | DEFAULT } | ALTER SYSTEM RESET { <configuration parameter> | ALL }
+    # https://www.postgresql.org/docs/current/sql-altersystem.html
+    - match: \b(?i:system)\b
+      scope: keyword.other.ddl.psql
+      set: inside-alter-other-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -843,6 +2146,19 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.psql
       push: pgsql-inside-alter-column-add-action
+
+  inside-alter-column-action:
+    # see <alter column action>: SET { STATISTICS | STORAGE | COMPRESSION } ...
+    - meta_prepend: true
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.ddl.psql
+      pop: 1
+    - match: \b(?i:storage)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-maybe-column-storage-mode
+    - match: \b(?i:compression)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-maybe-column-compression-method
 
   pgsql-inside-alter-column-add-action:
     - match: \b(?i:generated)\b
@@ -950,6 +2266,87 @@ contexts:
     # [ ONLY ] <table name> (ALTER TABLE, VACUUM, CREATE PUBLICATION, ...)
     - match: \b(?i:only)\b
       scope: storage.modifier.psql
+
+###[ DDL ALTER TEXT SEARCH STATEMENTS ]########################################
+
+  pgsql-alter-text-search:
+    # <alter text search configuration statement> ::= ALTER TEXT SEARCH CONFIGURATION <name>
+    #   { { ADD | ALTER } MAPPING FOR <token type> [ , ... ] WITH <dictionary name> [ , ... ]
+    #   | ALTER MAPPING [ FOR <token type> [ , ... ] ] REPLACE <old dictionary>
+    #   WITH <new dictionary> | DROP MAPPING [ IF EXISTS ] FOR <token type> [ , ... ]
+    #   | RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # <alter text search dictionary statement> ::= ALTER TEXT SEARCH DICTIONARY <name>
+    #   ( <option> [ = <value> ] [ , ... ] ) | RENAME TO ... | OWNER TO ... | SET SCHEMA ...
+    # https://www.postgresql.org/docs/current/sql-altertsconfig.html
+    # https://www.postgresql.org/docs/current/sql-altertsdictionary.html
+    - match: \b(?i:configuration|dictionary|parser|template)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-text-search-statement
+        - expect-other-name
+
+  pgsql-inside-alter-text-search-statement:
+    - match: \b(?i:add|alter|drop)\b
+      scope: keyword.other.ddl.sql
+      push: pgsql-maybe-mapping-keyword
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.psql
+      push:
+        - maybe-other-name-sequence
+        - expect-other-name
+    - match: \b(?i:replace)\b
+      scope: keyword.other.ddl.psql
+      push: expect-other-name
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - maybe-other-name-sequence
+        - expect-other-name
+    - include: pgsql-definition-lists
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  pgsql-maybe-mapping-keyword:
+    - match: \b(?i:mapping)\b
+      scope: keyword.other.ddl.psql
+      set: maybe-if-exists-clause
+    - include: else-pop
+
+###[ DDL ALTER TRIGGER STATEMENTS ]############################################
+
+  pgsql-alter-trigger:
+    # <alter trigger statement> ::= ALTER TRIGGER <name> ON <table name> RENAME TO <new name>
+    #   | ALTER TRIGGER <name> ON <table name> [ NO ] DEPENDS ON EXTENSION <extension name>
+    # https://www.postgresql.org/docs/current/sql-altertrigger.html
+    # (also ALTER EVENT TRIGGER <name> { ENABLE | DISABLE | OWNER TO | RENAME TO })
+    - match: \b(?i:trigger)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-alter-trigger-statement
+        - maybe-on-table-name
+        - expect-other-name
+
+  pgsql-inside-alter-trigger-statement:
+    - include: pgsql-depends-on-extension-clauses
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  pgsql-depends-on-extension-clauses:
+    # [ NO ] DEPENDS ON EXTENSION <extension name>
+    - match: \b(?i:no)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:depends)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-depends-on-extension-keyword
+
+  pgsql-maybe-depends-on-extension-keyword:
+    - match: \b(?i:on)\b
+      scope: keyword.other.ddl.psql
+    - match: \b(?i:extension)\b
+      scope: keyword.other.ddl.psql
+      set: pgsql-expect-extension-name
+    - include: else-pop
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
 
@@ -1106,7 +2503,7 @@ contexts:
 
   pgsql-set-value:
     # see <set statement>: { TO | = } { <value> [ , ... ] | DEFAULT }
-    - match: \b(?i:to)\b
+    - match: \b(?i:to)\b|=
       scope: keyword.operator.assignment.sql
     - include: default-constants
     - include: pop-before-reserved-word
@@ -1550,12 +2947,15 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-explain.html
     # https://www.postgresql.org/docs/current/sql-vacuum.html
     # https://www.postgresql.org/docs/current/sql-analyze.html
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: pgsql-inside-maintenance-option-list
+    - include: pgsql-maintenance-option-list
     - match: \b{{maintenance_options}}\b
       scope: storage.modifier.psql
     - include: else-pop
+
+  pgsql-maintenance-option-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-maintenance-option-list
 
   pgsql-inside-maintenance-option-list:
     - meta_scope: meta.group.sql
@@ -2002,6 +3402,11 @@ contexts:
     - match: \b(?i:all)\b
       scope: keyword.other.psql
       set: pgsql-inside-grant-on-all-clause
+    # <abbreviated grant object> ::= TABLES | SEQUENCES | FUNCTIONS | ROUTINES | TYPES | SCHEMAS
+    # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
+    - match: \b(?:{{grant_object_kinds_psql}}|(?i:types|schemas))\b
+      scope: keyword.other.psql
+      pop: 1
     - match: \b(?i:foreign)\b
       scope: keyword.other.psql
       set: pgsql-inside-grant-on-foreign-clause
@@ -2324,6 +3729,12 @@ variables:
   # OPERATOR { CLASS | FAMILY }, USER MAPPING
   ddl_target_other_suffixes: (?i:class|family|mapping)
 
+  # characters of operator names (CREATE | DROP OPERATOR)
+  operator_chars: '[-+*/<>=~!@#%^&|`?]+'
+
+  # CREATE RECURSIVE VIEW, CREATE DEFAULT CONVERSION, CREATE TRUSTED LANGUAGE
+  ddl_target_other_modifier: (?i:recursive|default|trusted)
+
   ddl_target_table_modifier: (?i:global|local|temp(?:orary)?|unlogged|foreign)
 
   simple_types: |-
@@ -2374,21 +3785,14 @@ variables:
   lock_mode_words: (?i:access|row|share|update|exclusive)
   object_privileges: (?i:create|connect|temp(?:orary)?|maintain|set|alter|system)
   routine_kinds: (?i:function|procedure|routine)
-  role_database_sequence_options: |-
-    (?xi:
-      # roles
-      (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
-    | encrypted | password | sysid
-      # databases, schemas
-    | template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
-    | icu_locale | icu_rules | collation_version | allow_connections
-    | is_template | oid
-      # sequences
-    | cache
-    )
+  role_options: |-
+    (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
+    | encrypted | password | sysid )
+  database_options: |-
+    (?xi: template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
+    | icu_locale | icu_rules | collation_version | allow_connections | is_template | oid )
   range_type_options: |-
     (?xi: subtype_opclass | collation | canonical | subtype_diff | multirange_type_name )
-  ddl_target_other_modifier: (?i:recursive|constraint)
   partition_bound_keywords: (?i:in|from|to)
   partition_strategies: (?i:range|list|hash)
   for_loop_body_begin: (?i:select|execute|loop)
