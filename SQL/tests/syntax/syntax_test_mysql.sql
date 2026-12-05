@@ -13930,6 +13930,28 @@ SELECT a->'$.b', a->>'$.c[0]' FROM t;
 --                                 ^ meta.table-name.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- <json column path> ::= <column name> { -> | ->> } <json path> (whitespace around the operator,
+--   double-quoted key name)
+SELECT j -> '$.a', j ->> '$."b c"' FROM t;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                       ^ - meta.statement
+--       ^^ punctuation.accessor.arrow.mysql
+--         ^ - meta.string - punctuation
+--          ^ meta.string.mysql punctuation.definition.string.begin.mysql
+--           ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--            ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--             ^ meta.string.mysql meta.json-accessor.mysql variable.other.member.mysql
+--              ^ meta.string.mysql punctuation.definition.string.end.mysql - meta.json-accessor
+--                   ^^^ punctuation.accessor.arrow.mysql
+--                      ^ - meta.string - punctuation
+--                       ^ meta.string.mysql punctuation.definition.string.begin.mysql
+--                        ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--                         ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--                          ^^^^^ meta.string.mysql meta.json-accessor.mysql variable.other.member.mysql
+--                               ^ meta.string.mysql punctuation.definition.string.end.mysql - meta.json-accessor
+--                                 ^^^^ keyword.other.dml.sql
+
 -- <system variable> ::= @@ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . <variable name>
 SELECT @@SESSION.sql_mode, @@GLOBAL.max_connections, @@PERSIST.x, @@PERSIST_ONLY.y;
 -- <- meta.statement.select.sql keyword.other.dml.sql

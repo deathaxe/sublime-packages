@@ -3845,6 +3845,9 @@ contexts:
       scope: meta.string.mysql punctuation.definition.string.end.mysql
       pop: 1
     - include: string-prototype
+    # <key name> ::= <ECMAScript identifier> | " <character> ... "
+    - match: \"[^"']*\"
+      scope: variable.other.member.mysql
     - match: '[$.\[\]]'
       scope: punctuation.accessor.mysql
     - match: \w+
@@ -3861,11 +3864,9 @@ contexts:
     # <json column path> ::= <column name> { -> | ->> } <json path>
     # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-column-path
     # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-inline-path
-    - match: (->>?)(')
-      captures:
-        1: punctuation.accessor.arrow.mysql
-        2: meta.string.mysql punctuation.definition.string.begin.mysql
-      set: mysql-inside-json-accessor-string
+    - match: ->>?
+      scope: punctuation.accessor.arrow.mysql
+      set: mysql-maybe-json-path-string
 
   assignment-operators:
     # <assignment operator> ::= = | :=
