@@ -2832,18 +2832,41 @@ contexts:
 
   mysql-maybe-javascript-routine-body:
     # <javascript routine body> ::= $ [ <tag> ] $ <javascript code> $ [ <tag> ] $
+    #   | ' <javascript code> ' | " <javascript code> "
     # https://dev.mysql.com/doc/refman/26.10/en/stored-routines-js.html
     # note: JavaScript is not embedded, because it embeds SQL itself and the cycle
     #       exceeds the recursion limit in syntaxes embedding SQL via with_prototype
     - match: (\$(\w*)\$)
       scope: meta.block.mysql punctuation.section.block.begin.mysql
       set: mysql-inside-javascript-routine-body
+    - match: \'
+      scope: meta.block.mysql punctuation.section.block.begin.mysql
+      set: mysql-inside-single-quoted-javascript-routine-body
+    - match: \"
+      scope: meta.block.mysql punctuation.section.block.begin.mysql
+      set: mysql-inside-double-quoted-javascript-routine-body
     - include: else-pop
+
+  mysql-inside-double-quoted-javascript-routine-body:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.block.mysql source.js.embedded.sql
+    - include: mysql-double-quoted-string-escapes
+    - match: \"
+      scope: meta.block.mysql punctuation.section.block.end.mysql
+      pop: 1
 
   mysql-inside-javascript-routine-body:
     - meta_include_prototype: false
     - meta_content_scope: meta.block.mysql source.js.embedded.sql
     - match: \$\2\$
+      scope: meta.block.mysql punctuation.section.block.end.mysql
+      pop: 1
+
+  mysql-inside-single-quoted-javascript-routine-body:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.block.mysql source.js.embedded.sql
+    - include: single-quoted-string-escapes
+    - match: \'
       scope: meta.block.mysql punctuation.section.block.end.mysql
       pop: 1
 
@@ -3816,12 +3839,16 @@ contexts:
   mysql-inside-double-quoted-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.double.sql
-    - match: \"\"
-      scope: constant.character.escape.sql
+    - include: mysql-double-quoted-string-escapes
     - match: \"
       scope: punctuation.definition.string.end.sql
       pop: 1
     - include: string-prototype
+
+  mysql-double-quoted-string-escapes:
+    # " " inside a double-quoted string
+    - match: \"\"
+      scope: constant.character.escape.sql
 
   mysql-comment-keywords:
     # <comment option> ::= COMMENT [ = ] <string literal>

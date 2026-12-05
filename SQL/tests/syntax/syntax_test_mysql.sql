@@ -4662,6 +4662,23 @@ CREATE FUNCTION f(n INT) RETURNS INT LANGUAGE JAVASCRIPT DETERMINISTIC COMMENT '
 --                                                                                                ^^ punctuation.section.block.end.mysql
 --                                                                                                  ^ punctuation.terminator.statement.sql
 
+-- CREATE FUNCTION <function name> ( <parameter name> <data type> ) RETURNS <data type>
+--   LANGUAGE JAVASCRIPT AS <javascript routine body> (single-quoted, doubled quotes)
+CREATE FUNCTION f(a INT) RETURNS INT LANGUAGE JAVASCRIPT AS 'return a + ''1'';';
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function.body - meta.block
+--                                                          ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.mysql
+--                                                                             ^ - meta.statement - meta.block - meta.function
+--                                                       ^^ keyword.operator.assignment.as.sql
+--                                                          ^ punctuation.section.block.begin.mysql
+--                                                           ^^^^^^^^^^^ source.js.embedded.sql
+--                                                                      ^^ source.js.embedded.sql constant.character.escape.sql
+--                                                                         ^^ source.js.embedded.sql constant.character.escape.sql
+--                                                                           ^ source.js.embedded.sql
+--                                                                            ^ punctuation.section.block.end.mysql - source.js
+--                                                                             ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
@@ -5472,6 +5489,23 @@ CREATE PROCEDURE bar(IN n INT) LANGUAGE JAVASCRIPT AS $js$ console.log(n) $js$;
 --                                                         ^^^^^^^^^^^^^^ meta.block.mysql source.js.embedded.sql
 --                                                                        ^^^^ punctuation.section.block.end.mysql
 --                                                                            ^ punctuation.terminator.statement.sql
+
+-- CREATE PROCEDURE <procedure name> ( IN <parameter name> <data type> ) LANGUAGE JAVASCRIPT
+--   AS <javascript routine body> (double-quoted, doubled quotes)
+CREATE PROCEDURE p(IN a INT) LANGUAGE JAVASCRIPT AS "console.log(""a"")";
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function.body - meta.block
+--                                                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.mysql
+--                                                                      ^ - meta.statement - meta.block - meta.function
+--                                               ^^ keyword.operator.assignment.as.sql
+--                                                  ^ punctuation.section.block.begin.mysql
+--                                                   ^^^^^^^^^^^^ source.js.embedded.sql
+--                                                               ^^ source.js.embedded.sql constant.character.escape.sql
+--                                                                 ^ source.js.embedded.sql
+--                                                                  ^^ source.js.embedded.sql constant.character.escape.sql
+--                                                                    ^ source.js.embedded.sql
+--                                                                     ^ punctuation.section.block.end.mysql - source.js
+--                                                                      ^ punctuation.terminator.statement.sql
 
 -- CREATE <definer clause> PROCEDURE <procedure name> ( ) <sql security clause> <routine body>
 CREATE DEFINER = CURRENT_USER PROCEDURE p() SQL SECURITY INVOKER SELECT 1;
