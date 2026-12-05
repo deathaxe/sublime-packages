@@ -223,7 +223,7 @@ contexts:
     #   <modification statement> [ ; <modification statement> ... ] APPLY BATCH
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
     - match: \b(?i:begin)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.verb.dml.sql
       push:
         - cql-inside-batch-statement
         - cql-maybe-batch-type
@@ -262,7 +262,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
     - match: \b(?i:copy)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.verb.dml.sql
       push:
         - cql-inside-copy-statement
         - cql-maybe-copy-direction
@@ -572,7 +572,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#list-permissions-statement
     # (LIST is no reserved word: a column may be named list)
     - match: \b(?i:list)\b(?=\s+(?i:{{list_statement_targets}}|all|{{cql_permissions}}|{{object_privilege_actions}})\b)
-      scope: keyword.other.cql
+      scope: keyword.other.verb.session.sql
       push:
         - cql-list-meta
         - cql-inside-list-statement
@@ -600,7 +600,7 @@ contexts:
     # <source command> ::= SOURCE <string>
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#source
     - match: \b(?i:source)\b
-      scope: keyword.other.cql
+      scope: keyword.other.verb.admin.sql
       push: cql-inside-source-statement
 
   cql-inside-source-statement:

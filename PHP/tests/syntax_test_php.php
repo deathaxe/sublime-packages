@@ -5338,12 +5338,12 @@ $sql = "CREATE TABLE version";
 //     ^ meta.string.php string.quoted.double.php punctuation.definition.string.begin.php - meta.interpolation - string string
 //      ^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.double.php
 //                          ^ meta.string.php string.quoted.double.php punctuation.definition.string.end.php - meta.interpolation - string string
-//      ^^^^^^ keyword.other.ddl.sql
+//      ^^^^^^ keyword.other.verb.ddl.sql
 
 $sql = "
     CREATE TABLE `version`...
 // ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.double.php
-//  ^^^^^^ keyword.other.ddl.sql
+//  ^^^^^^ keyword.other.verb.ddl.sql
 ";
 
 // Do not highlight plain SQL indicator as SQL
@@ -5352,7 +5352,7 @@ $sql = "SELECT";
 
 $sql = "
     SELECT
-//  ^^^^^^ keyword.other.dml
+//  ^^^^^^ keyword.other.verb.dml.sql
     *
     FROM users
     WHERE first_name = 'Eric'
@@ -5361,7 +5361,7 @@ $sql = "
 $sql = "SELECT * FROM users WHERE first_name = 'Eric'";
 //     ^ meta.string.php string.quoted.double.php punctuation.definition.string.begin.php - meta.interpolation - string string
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.double.php
-//      ^ keyword.other.dml
+//      ^ keyword.other.verb.dml.sql
 //                                             ^^^^^^ string.quoted.single.sql
 //                                                   ^ meta.string.php string.quoted.double.php punctuation.definition.string.end.php - meta.interpolation - string string
 
@@ -5369,14 +5369,14 @@ $sql = "SELECT * FROM users WHERE first_name = 'Eric'";
 $sql = "SELECT * FROM users WHERE first_name = 'Eric";
 //     ^ meta.string.php string.quoted.double.php punctuation.definition.string.begin.php - meta.interpolation - string string
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.double.php
-//      ^ keyword.other.dml
+//      ^ keyword.other.verb.dml.sql
 //                                             ^^^^^ string.quoted.single.sql
 //                                                  ^ meta.string.php string.quoted.double.php punctuation.definition.string.end.php - meta.interpolation - string string
 
 $sql = "
     SELECT * FROM users WHERE first_name = 'Eric'
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.double.php
-//  ^ keyword.other.dml
+//  ^ keyword.other.verb.dml.sql
 //                      ^^^^^ keyword.other.dml.sql
 //                                         ^^^^^^ string.quoted.single.sql
 ";
@@ -5452,7 +5452,7 @@ $sql = "SELECT a WHERE id = $id -- id: $id";
 //     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php
 //     ^ string.quoted.double.php punctuation.definition.string.begin.php
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.sql.embedded.php
-//      ^^^^^^ keyword.other.dml.sql
+//      ^^^^^^ keyword.other.verb.dml.sql
 //             ^ meta.column-name.sql
 //               ^^^^^ keyword.other.dml.sql
 //                     ^^ meta.column-name.sql
@@ -5501,7 +5501,7 @@ $non_sql = 'NO SELECT HIGHLIGHTING!';
 $sql = 'SELECT * FROM users WHERE first_name = \'Eric\'';
 //     ^ meta.string.php string.quoted.single.php punctuation.definition.string.begin.php - meta.interpolation - string string
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.single.php
-//      ^ keyword.other.dml
+//      ^ keyword.other.verb.dml.sql
 //                                             ^^^^^^^^ meta.string.sql string.quoted.single.sql
 //                                             ^^ constant.character.escape.php
 //                                                   ^^ constant.character.escape.php
@@ -5510,7 +5510,7 @@ $sql = 'SELECT * FROM users WHERE first_name = \'Eric\'';
 $sql = '
     SELECT * FROM users WHERE first_name = \'Eric\'
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.single.php
-//  ^ keyword.other.dml
+//  ^ keyword.other.verb.dml.sql
 //                                         ^^ constant.character.escape.php
 ';
 // <- meta.string.php string.quoted.single.php punctuation.definition.string.end.php - meta.interpolation - string string
@@ -5530,7 +5530,7 @@ $sql = 'SELECT ' . $col . 'FROM table WHERE ( first_name =' . $name . ')' ; . 'G
 //                                                                       ^^^^^ - meta.string
 //                                                                            ^^^^^^^^^^ meta.string.php string.quoted.single.php - meta.interpolation
 //     ^ string.quoted.single.php punctuation.definition.string.begin.php
-//      ^^^^^^ keyword.other.dml.sql
+//      ^^^^^^ keyword.other.verb.dml.sql
 //             ^ string.quoted.single.php punctuation.definition.string.end.php
 //               ^ keyword.operator.concatenation.php
 //                 ^^^^ variable.other.php
@@ -5727,7 +5727,7 @@ echo <<<sql
 //      ^^^ entity.name.tag.heredoc
 SELECT * FROM users WHERE first_name = 'John' LIMIT $limit
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.embedded.sql source.sql.embedded.php
-// <- keyword.other.dml
+// <- keyword.other.verb.dml.sql
 //     ^ constant.other.wildcard.asterisk
 //                                     ^^^^^^ string.quoted.single
 //                                                  ^^^^^^ variable.other.php
@@ -5744,7 +5744,7 @@ echo <<<'SQL'
 //       ^^^ entity.name.tag.heredoc
 SELECT * FROM users WHERE first_name = 'John'\n
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.embedded.sql source.sql.embedded.php
-// <- keyword.other.dml
+// <- keyword.other.verb.dml.sql
 //     ^ constant.other.wildcard.asterisk
 //                                     ^^^^^^ string.quoted.single
 //                                           ^^ - constant.character.escape.php

@@ -504,7 +504,7 @@ var query = @"SELECT * from ""{table}"" WHERE foo LIKE ""{value}"" AND bar LIKE 
 ///         ^^ meta.string.cs string.quoted.double.verbatim.cs punctuation.definition.string.begin.cs
 ///           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.cs source.sql.embedded.cs - string.quoted.double.verbatim
 ///                                                                                                             ^ meta.string.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
-///           ^^^^^^ keyword.other.dml.sql
+///           ^^^^^^ keyword.other.verb.dml.sql
 ///                  ^ constant.other.wildcard.asterisk.sql
 ///                    ^^^^ keyword.other.dml.sql
 ///                         ^^^^^^^^^^^ meta.table-name.sql
@@ -577,7 +577,7 @@ var query = @$"SELECT * from '{table}' WHERE foo LIKE ""{value}"" AND bar LIKE "
 ///         ^^^ meta.string.interpolated.cs string.quoted.double.verbatim.cs punctuation.definition.string.begin.cs
 ///            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.interpolated.cs source.sql.embedded.cs - string.quoted.double.verbatim
 ///                                                                                                            ^ meta.string.interpolated.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
-///            ^^^^^^ keyword.other.dml.sql
+///            ^^^^^^ keyword.other.verb.dml.sql
 ///                   ^ constant.other.wildcard.asterisk.sql
 ///                     ^^^^ keyword.other.dml.sql
 ///                          ^ meta.table-name.sql punctuation.definition.identifier.begin.sql

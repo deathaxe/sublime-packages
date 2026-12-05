@@ -1061,14 +1061,14 @@ contexts:
     #     [ <schema spec> ] <query expression>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:explain|describe)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.verb.admin.sql
       push:
         - explain-meta
         - mysql-explain-target
         - mysql-maybe-explain-options
     # DESC is also a sort order: it starts a statement only if a statement or a table name follows
     - match: \b(?i:desc)\b{{desc_statement_lookahead}}
-      scope: keyword.other.dml.sql
+      scope: keyword.other.verb.admin.sql
       push:
         - explain-meta
         - mysql-explain-target
@@ -1145,7 +1145,7 @@ contexts:
   mysql-load-statements:
     # see <load data statement>
     - match: \b(?i:load)\b
-      scope: keyword.other.dml.mysql
+      scope: keyword.other.verb.dml.sql
       push:
         - mysql-inside-load-statement
         - mysql-maybe-load-target
@@ -1239,7 +1239,7 @@ contexts:
   mysql-replace-statements:
     # see <replace statement>; not the REPLACE() function
     - match: \b(?i:replace)\b(?!\s*\()
-      scope: keyword.other.dml.sql
+      scope: keyword.other.verb.dml.sql
       push:
         - mysql-inside-replace-statement
         - expect-table-name
@@ -1465,7 +1465,7 @@ contexts:
     #   [ LIMIT <unsigned integer> [ OFFSET <unsigned integer> ] ] [ <into option> ]
     # https://dev.mysql.com/doc/refman/26.10/en/table.html
     - match: \b(?i:table)\b
-      scope: keyword.context.mysql
+      scope: keyword.other.verb.dml.sql
       push:
         - mysql-inside-table-statement
         - expect-table-name
@@ -1624,7 +1624,7 @@ contexts:
     #     [ DATA DIRECTORY [ = ] <string literal> ] [ REQUIRE [ NO ] SSL ]
     # https://dev.mysql.com/doc/refman/26.10/en/clone.html
     - match: \b(?i:clone)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push: mysql-inside-clone-statement
     # <install component statement> ::= INSTALL COMPONENT <component name> [ , ... ]
     #   [ SET <variable> = <expression> [ , ... ] ]
@@ -1632,12 +1632,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/install-component.html
     # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
     - match: \b(?i:install)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push:
         - mysql-inside-install-statement
         - mysql-maybe-install-target
     - match: \b(?i:uninstall)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push:
         - mysql-inside-uninstall-statement
         - mysql-maybe-install-target
@@ -1648,7 +1648,7 @@ contexts:
     # <import table statement> ::= IMPORT TABLE FROM <sdi file> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
     - match: \b(?i:import)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push:
         - mysql-inside-import-statement
         - mysql-maybe-import-target
@@ -1657,10 +1657,10 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/restart.html
     # https://dev.mysql.com/doc/refman/26.10/en/shutdown.html
     - match: \b(?i:restart)\b(?=\s*(?:;|$))
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push: mysql-inside-restart-statement
     - match: \b(?i:shutdown)\b(?=\s*(?:;|$))
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push: shutdown-meta
 
   mysql-inside-clone-statement:
@@ -1893,7 +1893,7 @@ contexts:
     # <delimiter command> ::= DELIMITER <delimiter> (mysql client command)
     # https://dev.mysql.com/doc/refman/26.10/en/stored-programs-defining.html
     - match: \b(?i:delimiter)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.admin.sql
       push:
         - mysql-delimiter-meta
         - mysql-maybe-delimiter-value
@@ -1916,7 +1916,7 @@ contexts:
     #   { <flush option> [ , ... ] | <tables option> }
     # https://dev.mysql.com/doc/refman/26.10/en/flush.html
     - match: \b(?i:flush)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push: mysql-inside-flush-statement
 
   mysql-inside-flush-statement:
@@ -1979,7 +1979,7 @@ contexts:
     # https://mariadb.com/kb/en/grant
     - meta_prepend: true
     - match: \b(?i:grant)\b
-      scope: keyword.other.authorization.sql
+      scope: keyword.other.verb.dcl.sql
       push:
         - grant-meta
         - mysql-maybe-grant-options
@@ -2055,12 +2055,12 @@ contexts:
     # <unlock tables statement> ::= UNLOCK { TABLE | TABLES }
     # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
     - match: \b(?i:lock)\b
-      scope: keyword.context.resource.mysql
+      scope: keyword.other.verb.tcl.sql
       push:
         - mysql-inside-lock-statement
         - mysql-maybe-lock-target
     - match: \b(?i:unlock)\b
-      scope: keyword.context.resource.mysql
+      scope: keyword.other.verb.tcl.sql
       push:
         - mysql-inside-lock-statement
         - mysql-maybe-unlock-target
@@ -2130,7 +2130,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/rename-user.html
     # https://mariadb.com/kb/en/rename-user
     - match: \b(?i:rename)\b
-      scope: keyword.other.authorization.sql
+      scope: keyword.other.verb.ddl.sql
       push:
         - mysql-rename-meta
         - mysql-maybe-rename-target
@@ -2163,7 +2163,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
     - match: \b(?i:change)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push:
         - mysql-inside-change-statement
         - mysql-maybe-replication-target
@@ -2181,12 +2181,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/stop-group-replication.html
     # (START TRANSACTION is a transaction statement, hence the lookahead)
     - match: \b(?i:start)\b(?=\s+{{replication_targets}}\b)
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push:
         - mysql-inside-start-statement
         - mysql-maybe-replication-target
     - match: \b(?i:stop)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push:
         - mysql-inside-stop-statement
         - mysql-maybe-replication-target
@@ -2198,7 +2198,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/reset-replica.html
     # https://dev.mysql.com/doc/refman/26.10/en/reset-persist.html
     - match: \b(?i:reset)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push:
         - mysql-inside-reset-statement
         - mysql-maybe-reset-target
@@ -2206,7 +2206,7 @@ contexts:
     #   { TO <string literal> | BEFORE <datetime expression> }
     # https://dev.mysql.com/doc/refman/26.10/en/purge-binary-logs.html
     - match: \b(?i:purge)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.verb.admin.sql
       push:
         - mysql-inside-purge-statement
         - mysql-maybe-replication-target
@@ -2300,7 +2300,7 @@ contexts:
     # https://mariadb.com/kb/en/revoke
     - meta_prepend: true
     - match: \b(?i:revoke)\b
-      scope: keyword.other.authorization.sql
+      scope: keyword.other.verb.dcl.sql
       push:
         - revoke-meta
         - mysql-maybe-revoke-options
@@ -2344,7 +2344,7 @@ contexts:
     # <like or where> ::= LIKE <string literal> | WHERE <expression>
     # https://dev.mysql.com/doc/refman/26.10/en/show.html
     - match: \b(?i:show)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.verb.session.sql
       push:
         - mysql-show-meta
         - mysql-maybe-show-target
@@ -2487,7 +2487,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/commit.html
     - meta_prepend: true
     - match: \b(?i:begin)\b
-      scope: keyword.other.luw.sql
+      scope: keyword.other.verb.tcl.sql
       push:
         - transaction-meta
         - maybe-transaction-work

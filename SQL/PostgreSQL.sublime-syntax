@@ -2830,7 +2830,7 @@ contexts:
     # <comment statement> ::= COMMENT ON <comment target> IS { <string literal> | NULL }
     # https://www.postgresql.org/docs/current/sql-comment.html
     - match: \b(?i:comment)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.verb.ddl.sql
       push:
         - pgsql-comment-meta
         - pgsql-maybe-comment-target
@@ -2927,7 +2927,7 @@ contexts:
     #   | EXPLAIN [ ANALYZE ] [ VERBOSE ] <statement>
     # https://www.postgresql.org/docs/current/sql-explain.html
     - match: \b(?i:explain)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.admin.sql
       push:
         - explain-meta
         - maybe-dml-statement
@@ -3209,7 +3209,7 @@ contexts:
     #   [ [ WITH ] ( <copy option> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:copy)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.dml.sql
       push:
         - pgsql-inside-copy-statement
         - expect-table-name
@@ -3257,7 +3257,7 @@ contexts:
     # <do statement> ::= DO [ LANGUAGE <language name> ] <code>
     # https://www.postgresql.org/docs/current/sql-do.html
     - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
-      scope: keyword.other.psql
+      scope: keyword.other.verb.control.sql
       push:
         - pgsql-do-meta
         - pgsql-maybe-dollar-quoted-body
@@ -3274,7 +3274,7 @@ contexts:
     #   [ IN <lock mode> MODE ] [ NOWAIT ]
     # https://www.postgresql.org/docs/current/sql-lock.html
     - match: \b(?i:lock)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.tcl.sql
       push:
         - pgsql-lock-meta
         - pgsql-inside-lock-statement
@@ -3328,7 +3328,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-reindex.html
     # https://www.postgresql.org/docs/current/sql-repack.html
     - match: \b{{maintenance_commands}}\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.admin.sql
       push:
         - pgsql-inside-maintenance-statement
         - pgsql-maybe-maintenance-option-list
@@ -3336,14 +3336,14 @@ contexts:
     # <checkpoint option> ::= FLUSH_UNLOGGED [ <boolean> ] | MODE { FAST | SPREAD }
     # https://www.postgresql.org/docs/current/sql-checkpoint.html
     - match: \b(?i:checkpoint)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.admin.sql
       push:
         - pgsql-maintenance-meta
         - pgsql-maybe-maintenance-option-list
     # <discard statement> ::= DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
     # https://www.postgresql.org/docs/current/sql-discard.html
     - match: \b(?i:discard)\b(?=\s+{{discard_targets}}\b)
-      scope: keyword.other.psql
+      scope: keyword.other.verb.session.sql
       push:
         - pgsql-maintenance-meta
         - pgsql-maybe-discard-target-keyword
@@ -3453,7 +3453,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-listen.html
     # https://www.postgresql.org/docs/current/sql-unlisten.html
     - match: \b{{notification_commands}}\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.session.sql
       push:
         - pgsql-inside-notify-statement
         - expect-other-name
@@ -3469,7 +3469,7 @@ contexts:
     # <perform statement> ::= PERFORM <query expression>
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL
     - match: \b(?i:perform)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.control.sql
       push: pgsql-inside-perform-statement
 
   pgsql-inside-perform-statement:
@@ -3484,7 +3484,7 @@ contexts:
     #   <materialized view name> [ WITH [ NO ] DATA ]
     # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
     - match: \b(?i:refresh)\b(?=\s+(?i:materialized)\b)
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.verb.ddl.sql
       push:
         - pgsql-inside-refresh-statement
         - pgsql-maybe-refresh-target
@@ -3512,7 +3512,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-show.html
     # https://www.postgresql.org/docs/current/sql-reset.html
     - match: \b(?i:show|reset)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.session.sql
       push:
         - pgsql-show-meta
         - pgsql-expect-setting-name
@@ -3544,7 +3544,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-begin.html
     - meta_prepend: true
     - match: \b(?i:begin)\b
-      scope: keyword.other.luw.sql
+      scope: keyword.other.verb.tcl.sql
       push:
         - transaction-meta
         - pgsql-inside-begin-statement
@@ -3573,7 +3573,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-wait.html
     # (statements are reachable from expressions: the lookaheads keep column names)
     - match: \b(?i:wait)\b(?=\s+(?i:for)\b)
-      scope: keyword.other.psql
+      scope: keyword.other.verb.admin.sql
       push:
         - pgsql-inside-wait-statement
         - pgsql-maybe-wait-for-lsn-keyword

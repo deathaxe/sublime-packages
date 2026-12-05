@@ -1234,7 +1234,7 @@ contexts:
     #   [ WITH ( <bulk insert option> [ [ , ] ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
     - match: \b(?i:bulk)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.dml.sql
       push:
         - tsql-inside-bulk-insert-statement
         - expect-table-name
@@ -1259,7 +1259,7 @@ contexts:
 
   tsql-maybe-bulk-insert-keyword:
     - match: \b(?i:insert)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.dml.sql
       pop: 1
     - include: else-pop
 
@@ -1532,7 +1532,7 @@ contexts:
     # <checkpoint statement> ::= CHECKPOINT [ <checkpoint duration> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/checkpoint-transact-sql
     - match: \b(?i:checkpoint)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.admin.sql
       push:
         - tsql-checkpoint-meta
         - tsql-inside-admin-statement
@@ -1540,7 +1540,7 @@ contexts:
     #   [ WITH <dbcc option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/database-console-commands/dbcc-transact-sql
     - match: \b(?i:dbcc)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.admin.sql
       push:
         - tsql-dbcc-meta
         - tsql-inside-admin-statement
@@ -1549,35 +1549,35 @@ contexts:
     #   [ WITH STATUSONLY ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/kill-transact-sql
     - match: \b(?i:kill)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.admin.sql
       push:
         - tsql-kill-meta
         - tsql-inside-admin-statement
     # <reconfigure statement> ::= RECONFIGURE [ WITH OVERRIDE ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/reconfigure-transact-sql
     - match: \b(?i:reconfigure)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.admin.sql
       push:
         - tsql-reconfigure-meta
         - tsql-inside-admin-statement
     # <revert statement> ::= REVERT [ WITH COOKIE = @<varbinary variable> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/revert-transact-sql
     - match: \b(?i:revert)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.session.sql
       push:
         - tsql-revert-meta
         - tsql-inside-admin-statement
     # <setuser statement> ::= SETUSER [ '<user name>' [ WITH NORESET ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/setuser-transact-sql
     - match: \b(?i:setuser)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.session.sql
       push:
         - tsql-setuser-meta
         - tsql-inside-admin-statement
     # <shutdown statement> ::= SHUTDOWN [ WITH NOWAIT ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/shutdown-transact-sql
     - match: \b(?i:shutdown)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.admin.sql
       push:
         - shutdown-meta
         - tsql-inside-admin-statement
@@ -1636,7 +1636,7 @@ contexts:
     #   [ WITH { DIFFERENTIAL | <general with options> [ , ... ] } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     - match: \b(?i:backup)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.admin.sql
       push:
         - tsql-inside-backup-statement
         - tsql-maybe-backup-target
@@ -1648,7 +1648,7 @@ contexts:
     #   | VERIFYONLY } FROM <backup device> [ WITH <general with options> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
     - match: \b(?i:restore)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.admin.sql
       push:
         - tsql-inside-restore-statement
         - tsql-maybe-restore-target
@@ -1834,7 +1834,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/deallocate-transact-sql
     - meta_prepend: true
     - match: \b(?i:deallocate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.dml.sql
       push:
         - cursor-meta
         - expect-cursor-name
@@ -1849,12 +1849,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/close-master-key-transact-sql
     # (the lookahead tells them from cursor statements)
     - match: \b(?i:open)\b(?=\s+(?i:symmetric|master)\b)
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.session.sql
       push:
         - tsql-open-meta
         - tsql-inside-open-key-statement
     - match: \b(?i:close)\b(?=\s+(?i:symmetric|master|all)\b)
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.session.sql
       push:
         - tsql-close-meta
         - tsql-inside-open-key-statement
@@ -1955,7 +1955,7 @@ contexts:
   tsql-execute-statements:
     # see <execute statement>
     - match: \b(?i:exec(?:ute)?)\b
-      scope: keyword.control.flow.execute.tsql
+      scope: keyword.other.verb.dynamic.sql
       push:
         - tsql-inside-execute-statement
         - tsql-expect-execute-module
@@ -1963,7 +1963,7 @@ contexts:
   tsql-execute-statement:
     # see <execute statement>
     - match: \b(?i:exec(?:ute)?)\b
-      scope: keyword.control.flow.execute.tsql
+      scope: keyword.other.verb.dynamic.sql
       set:
         - tsql-inside-execute-statement
         - tsql-expect-execute-module
@@ -2060,7 +2060,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/deny-transact-sql
     - meta_prepend: true
     - match: \b(?i:deny)\b
-      scope: keyword.other.authorization.tsql
+      scope: keyword.other.verb.dcl.sql
       push:
         - tsql-deny-meta
         - inside-grant-statement
@@ -2127,14 +2127,14 @@ contexts:
     - meta_prepend: true
     # (the lookahead tells BEGIN TRAN from BEGIN ... END blocks)
     - match: \b(?i:begin)\b(?=\s+(?i:distributed|tran(?:saction)?)\b)
-      scope: keyword.other.luw.sql
+      scope: keyword.other.verb.tcl.sql
       push:
         - transaction-meta
         - tsql-maybe-transaction-with-clause
         - tsql-maybe-transaction-name
         - tsql-maybe-transaction-keyword
     - match: \b(?i:save)\b
-      scope: keyword.other.luw.sql
+      scope: keyword.other.verb.tcl.sql
       push:
         - transaction-meta
         - expect-savepoint-name
@@ -2220,12 +2220,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/disable-trigger-transact-sql
     # (the lookahead tells the statements from columns named enable or disable)
     - match: \b(?i:enable)\b(?=\s+(?i:trigger)\b)
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.verb.ddl.sql
       push:
         - tsql-enable-meta
         - tsql-inside-enable-trigger-clause
     - match: \b(?i:disable)\b(?=\s+(?i:trigger)\b)
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.verb.ddl.sql
       push:
         - tsql-disable-meta
         - tsql-inside-enable-trigger-clause
