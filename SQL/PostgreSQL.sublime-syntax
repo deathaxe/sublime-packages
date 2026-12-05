@@ -513,14 +513,14 @@ contexts:
       push:
         - maybe-type-group
         - pgsql-expect-operator-name
-        - pgsql-maybe-support-number
+        - pgsql-maybe-unsigned-integer
     - match: \b(?i:function)\b
       scope: keyword.other.ddl.psql
       push:
         - maybe-type-group
         - expect-function-name
         - maybe-type-group
-        - pgsql-maybe-support-number
+        - pgsql-maybe-unsigned-integer
     - match: \b(?i:storage)\b
       scope: keyword.other.ddl.psql
       push: expect-type
@@ -534,13 +534,6 @@ contexts:
     - match: \b(?i:by)\b
       scope: keyword.other.dml.sql
       push: expect-other-name
-
-  pgsql-maybe-support-number:
-    # <strategy number> | <support number>
-    - match: \d+
-      scope: meta.number.integer.decimal.sql constant.numeric.value.sql
-      pop: 1
-    - include: else-pop
 
   pgsql-maybe-for-type-keyword:
     - match: \b(?i:type)\b
@@ -1848,6 +1841,37 @@ contexts:
     - include: pgsql-options-clauses
     - include: alter-common
     - include: inside-alter-common-statement
+
+###[ DDL ALTER INDEX STATEMENTS ]##############################################
+
+  inside-alter-index-statement:
+    # <alter index statement> ::= ALTER INDEX [ IF EXISTS ] <index name>
+    #   { RENAME TO <new name> | SET TABLESPACE <tablespace name>
+    #   | ATTACH PARTITION <index name> | [ NO ] DEPENDS ON EXTENSION <extension name>
+    #   | SET ( <storage parameter> [ = <value> ] [ , ... ] ) | RESET ( <storage parameter> [ , ... ] )
+    #   | ALTER [ COLUMN ] <column number> SET STATISTICS <integer> }
+    # https://www.postgresql.org/docs/current/sql-alterindex.html
+    - meta_prepend: true
+    - match: \b(?i:attach)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-inside-alter-index-attach-action
+    - match: \b(?i:alter)\b
+      scope: keyword.other.ddl.sql
+      push: pgsql-inside-alter-index-alter-action
+
+  pgsql-inside-alter-index-alter-action:
+    # ALTER [ COLUMN ] <column number>
+    - match: \b(?i:column)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-unsigned-integer
+    - include: pgsql-maybe-unsigned-integer
+
+  pgsql-inside-alter-index-attach-action:
+    # ATTACH PARTITION <index name>
+    - match: \b(?i:partition)\b
+      scope: keyword.other.ddl.psql
+      set: expect-index-name
+    - include: else-pop
 
 ###[ DDL ALTER LARGE OBJECT STATEMENTS ]#######################################
 
@@ -3570,6 +3594,13 @@ contexts:
     - match: \'(?=[^']+'::bytea\b)
       scope: punctuation.definition.string.begin.sql
       push: pgsql-inside-single-quoted-bytea-string
+
+  pgsql-maybe-unsigned-integer:
+    # <unsigned integer> (strategy, support and column numbers)
+    - match: \d+
+      scope: meta.number.integer.decimal.sql constant.numeric.value.sql
+      pop: 1
+    - include: else-pop
 
 ###[ STRINGS ]#################################################################
 

@@ -677,6 +677,44 @@ ALTER INDEX i SET TABLESPACE ts;
 --                           ^^ meta.other-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
+-- ALTER INDEX <index name> ATTACH PARTITION <index name>
+ALTER INDEX i ATTACH PARTITION p;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.alter meta.statement.alter
+--                              ^ - meta.statement
+--          ^ meta.index-name.sql
+--            ^^^^^^ keyword.other.ddl.psql
+--                   ^^^^^^^^^ keyword.other.ddl.psql
+--                             ^ meta.index-name.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- ALTER INDEX <index name> ALTER COLUMN <column number> SET STATISTICS <integer>
+ALTER INDEX i ALTER COLUMN 1 SET STATISTICS 100;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.alter meta.statement.alter
+--                                             ^ - meta.statement
+--          ^ meta.index-name.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql - meta.other-name
+--                           ^^^ keyword.other.ddl.psql
+--                               ^^^^^^^^^^ keyword.other.ddl.psql
+--                                          ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- ALTER INDEX <index name> ALTER <column number> SET STATISTICS <integer>
+ALTER INDEX i ALTER 2 SET STATISTICS 10;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.alter meta.statement.alter - meta.statement.set
+--                                     ^ - meta.statement
+--          ^ meta.index-name.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                    ^^^ keyword.other.ddl.psql
+--                        ^^^^^^^^^^ keyword.other.ddl.psql
+--                                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER LARGE OBJECT statements
 -- ----------------------------------------------------------------------------
