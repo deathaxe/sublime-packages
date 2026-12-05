@@ -557,6 +557,124 @@ ALTER DOMAIN d SET SCHEMA s;
 --                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER EVENT TRIGGER statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER EVENT TRIGGER <name> DISABLE
+ALTER EVENT TRIGGER e DISABLE;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
+--          ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                           ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^^^ keyword.other.ddl.psql
+--                           ^ punctuation.terminator.statement.sql
+
+-- ALTER EVENT TRIGGER <name> ENABLE
+ALTER EVENT TRIGGER e ENABLE;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
+--          ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                          ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^^ keyword.other.ddl.psql
+--                          ^ punctuation.terminator.statement.sql
+
+-- ALTER EVENT TRIGGER <name> ENABLE REPLICA
+ALTER EVENT TRIGGER e ENABLE REPLICA;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
+--          ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                  ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^^ keyword.other.ddl.psql
+--                           ^^^^^^^ storage.modifier.psql
+--                                  ^ punctuation.terminator.statement.sql
+
+-- ALTER EVENT TRIGGER <name> ENABLE ALWAYS
+ALTER EVENT TRIGGER e ENABLE ALWAYS;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
+--          ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                 ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^^ keyword.other.ddl.psql
+--                           ^^^^^^ storage.modifier.psql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER EVENT TRIGGER <name> OWNER TO <new owner>
+ALTER EVENT TRIGGER e OWNER TO r;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
+--          ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                              ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^ keyword.other.ddl.psql
+--                          ^^ keyword.other.ddl.psql
+--                             ^ meta.role-name.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- ALTER EVENT TRIGGER <name> OWNER TO CURRENT_ROLE
+ALTER EVENT TRIGGER e OWNER TO CURRENT_ROLE;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                         ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^ keyword.other.ddl.psql
+--                          ^^ keyword.other.ddl.psql
+--                             ^^^^^^^^^^^^ meta.function-call.sql support.function.user.sql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER EVENT TRIGGER <name> OWNER TO SESSION_USER
+ALTER EVENT TRIGGER e OWNER TO SESSION_USER;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                         ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^ keyword.other.ddl.psql
+--                          ^^ keyword.other.ddl.psql
+--                             ^^^^^^^^^^^^ meta.function-call.sql support.function.user.sql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER EVENT TRIGGER <name> RENAME TO <new name>
+ALTER EVENT TRIGGER e RENAME TO f;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
+--          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                               ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^^ keyword.other.ddl.sql
+--                           ^^ keyword.other.ddl.sql
+--                              ^ entity.name.struct.other.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER EXTENSION statements
 -- ----------------------------------------------------------------------------
 
@@ -2581,6 +2699,67 @@ ALTER TRIGGER t ON tbl DEPENDS;
 --                 ^^^ meta.table-name.sql
 --                     ^^^^^^^ keyword.other.ddl.psql
 --                            ^ punctuation.terminator.statement.sql
+
+-- ALTER TRIGGER <name> ON <schema name> . <table name> RENAME TO <new name>
+ALTER TRIGGER tr ON s.t RENAME TO tr2;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                   ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^^ meta.other-name.sql
+--               ^^ keyword.other.sql
+--                  ^ meta.table-name.sql
+--                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                    ^ meta.table-name.sql
+--                      ^^^^^^ keyword.other.ddl.sql
+--                             ^^ keyword.other.ddl.sql
+--                                ^^^ entity.name.struct.other.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- ALTER TRIGGER <name> ON <table name> DEPENDS ON EXTENSION <extension name>
+ALTER TRIGGER tr ON t DEPENDS ON EXTENSION e;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                          ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^^ meta.other-name.sql
+--               ^^ keyword.other.sql
+--                  ^ meta.table-name.sql
+--                    ^^^^^^^ keyword.other.ddl.psql
+--                            ^^ keyword.other.ddl.psql
+--                               ^^^^^^^^^ keyword.other.ddl.psql
+--                                         ^ meta.extension-name.psql
+--                                          ^ punctuation.terminator.statement.sql
+
+-- ALTER TRIGGER <name> ON <table name> NO DEPENDS ON EXTENSION <extension name>
+ALTER TRIGGER tr
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^^ meta.other-name.sql
+    ON t
+--^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--  ^^ keyword.other.sql
+--     ^ meta.table-name.sql
+    NO DEPENDS
+--^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--  ^^ storage.modifier.sql
+--     ^^^^^^^ keyword.other.ddl.psql
+    ON EXTENSION
+--^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--  ^^ keyword.other.ddl.psql
+--     ^^^^^^^^^ keyword.other.ddl.psql
+    e;
+--^^^ meta.statement.alter.sql meta.trigger.sql
+--   ^ - meta.statement
+--  ^ meta.extension-name.psql
+--   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TYPE statements
@@ -10278,6 +10457,52 @@ DROP DOMAIN IF EXISTS d, e CASCADE;
 --                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP EVENT TRIGGER statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EVENT TRIGGER <name>
+DROP EVENT TRIGGER e;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^ meta.statement.drop.sql - meta.trigger
+--         ^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                  ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^ keyword.other.ddl.sql
+--                 ^ meta.other-name.sql
+--                  ^ punctuation.terminator.statement.sql
+
+-- DROP EVENT TRIGGER IF EXISTS <name> CASCADE
+DROP EVENT TRIGGER IF EXISTS e CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^ meta.statement.drop.sql - meta.trigger
+--         ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                             ^^^^^^^ meta.statement.drop.sql - meta.trigger
+--                                    ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^ keyword.other.ddl.sql
+--                 ^^ keyword.control.conditional.if.sql
+--                    ^^^^^^ keyword.operator.logical.sql
+--                           ^ meta.other-name.sql
+--                             ^^^^^^^ keyword.other.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- DROP EVENT TRIGGER <name> RESTRICT
+DROP EVENT TRIGGER e RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^ meta.statement.drop.sql - meta.trigger
+--         ^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                   ^^^^^^^^ meta.statement.drop.sql - meta.trigger
+--                           ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^ keyword.other.ddl.sql
+--                 ^ meta.other-name.sql
+--                   ^^^^^^^^ keyword.other.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP EXTENSION statements
 -- ----------------------------------------------------------------------------
 
@@ -10763,6 +10988,41 @@ DROP TRIGGER tr ON t RESTRICT;
 --                 ^ meta.table-name.sql
 --                   ^^^^^^^^ keyword.other.sql
 --                           ^ punctuation.terminator.statement.sql
+
+-- DROP TRIGGER <trigger name> ON <schema name> . <table name>
+DROP TRIGGER tr ON s.t;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                    ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^ meta.other-name.sql
+--              ^^ keyword.other.sql
+--                 ^ meta.table-name.sql
+--                  ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                   ^ meta.table-name.sql
+--                    ^ punctuation.terminator.statement.sql
+
+-- DROP TRIGGER IF EXISTS <trigger name> ON <table name> CASCADE
+DROP TRIGGER IF EXISTS tr
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^ keyword.control.conditional.if.sql
+--              ^^^^^^ keyword.operator.logical.sql
+--                     ^^ meta.other-name.sql
+    ON t
+--^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--  ^^ keyword.other.sql
+--     ^ meta.table-name.sql
+    CASCADE;
+--^^^^^^^^^ meta.statement.drop.sql - meta.trigger
+--         ^ - meta.statement
+--  ^^^^^^^ keyword.other.sql
+--         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TYPE statements
