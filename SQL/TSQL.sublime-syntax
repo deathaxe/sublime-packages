@@ -885,7 +885,7 @@ contexts:
     #   { ALTER COLUMN <column name> ... | [ WITH { CHECK | NOCHECK } ] ADD <table constraint> ...
     #   | ... }
     - match: \b(?i:with)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.tsql
       push:
         - tsql-maybe-filegroup
         - with-clause-meta
@@ -2583,7 +2583,7 @@ contexts:
 
   tsql-with-options-clause:
     - match: \b(?i:with)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.tsql
       set:
         - with-clause-meta
         - tsql-with-simple-option-list

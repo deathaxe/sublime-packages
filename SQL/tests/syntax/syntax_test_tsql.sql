@@ -450,7 +450,7 @@ ALTER LOGIN l WITH PASSWORD = 'p';
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^ meta.other-name.sql
---            ^^^^ keyword.other.dml.sql
+--            ^^^^ keyword.other.tsql
 --                 ^^^^^^^^ constant.language.with.tsql
 --                          ^ keyword.operator.assignment.tsql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -588,7 +588,7 @@ ALTER ROLE buyers WITH NAME = purchasing;
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^^ meta.other-name.sql
---                ^^^^ keyword.other.dml.sql
+--                ^^^^ keyword.other.tsql
 --                     ^^^^ constant.language.with.tsql
 --                          ^ keyword.operator.assignment.tsql
 --                            ^^^^^^^^^^ string.unquoted.sql
@@ -602,7 +602,7 @@ ALTER ROLE r WITH NAME = n
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^ meta.other-name.sql
---           ^^^^ keyword.other.dml.sql
+--           ^^^^ keyword.other.tsql
 --                ^^^^ constant.language.with.tsql
 --                     ^ keyword.operator.assignment.tsql
 --                       ^ string.unquoted.sql
@@ -834,7 +834,7 @@ ALTER TABLE a.b WITH CHECK
 --          ^ meta.table-name.sql
 --           ^ meta.table-name.sql punctuation.accessor.dot.sql
 --            ^ meta.table-name.sql
---              ^^^^ keyword.other.ddl.tsql
+--              ^^^^ keyword.other.tsql
 --                   ^^^^^ constant.language.with.tsql
     ADD CONSTRAINT fk_b_c
 -- <- meta.statement.alter.sql
@@ -874,7 +874,7 @@ ALTER TABLE t WITH NOCHECK ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES u (a);
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.ddl.tsql
+--            ^^^^ keyword.other.tsql
 --                 ^^^^^^^ constant.language.with.tsql
 --                         ^^^ keyword.other.ddl.sql
 --                             ^^^^^^^^^^ keyword.other.ddl.sql
@@ -899,7 +899,7 @@ ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80)
 --                                                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
 --                                                                              ^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
 --                                                                                           ^ - meta.statement
---                                                        ^^^^ keyword.other.ddl.tsql
+--                                                        ^^^^ keyword.other.tsql
 --                                                             ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                              ^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                                                             ^ meta.group.sql punctuation.section.group.end.sql
@@ -4421,7 +4421,7 @@ ALTER USER [yourUser] WITH DEFAULT_SCHEMA = myschema;
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^ meta.other-name.sql
---                    ^^^^ keyword.other.dml.sql
+--                    ^^^^ keyword.other.tsql
 --                         ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                        ^ keyword.operator.assignment.tsql
 --                                          ^^^^^^^^ string.unquoted.sql
