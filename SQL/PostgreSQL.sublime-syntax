@@ -200,8 +200,14 @@ contexts:
     - match: \b(?i:method)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-access-method-meta
         - pgsql-inside-create-access-method-statement
         - expect-other-creation-name
+
+  pgsql-access-method-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.access-method.sql
+    - include: immediately-pop
 
   pgsql-inside-create-access-method-statement:
     - match: \b(?i:type)\b
@@ -257,8 +263,14 @@ contexts:
     - match: \b(?i:conversion)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-conversion-meta
         - pgsql-inside-create-conversion-statement
         - expect-other-creation-name
+
+  pgsql-conversion-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.conversion.sql
+    - include: immediately-pop
 
   pgsql-inside-create-conversion-statement:
     - match: \b(?i:for|to)\b
@@ -317,9 +329,15 @@ contexts:
     - match: \b(?i:wrapper)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-foreign-data-wrapper-meta
         - pgsql-inside-create-foreign-data-wrapper-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
+
+  pgsql-foreign-data-wrapper-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.foreign-data-wrapper.sql
+    - include: immediately-pop
 
   pgsql-inside-create-foreign-data-wrapper-statement:
     - include: pgsql-fdw-function-clauses
@@ -387,6 +405,7 @@ contexts:
     - match: \b(?i:language)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-language-meta
         - pgsql-inside-create-language-statement
         - expect-other-creation-name
 
@@ -395,6 +414,11 @@ contexts:
       scope: keyword.other.ddl.psql
       push: expect-function-name
     - include: inside-create-common-statement
+
+  pgsql-language-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.language.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE OPERATOR STATEMENTS ]##########################################
 
@@ -422,15 +446,18 @@ contexts:
     - match: \b(?i:class)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-operator-class-meta
         - pgsql-inside-create-operator-class-statement
         - expect-other-creation-name
     - match: \b(?i:family)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-operator-family-meta
         - pgsql-inside-create-operator-family-statement
         - expect-other-creation-name
     - match: (?=\S)
       set:
+        - pgsql-operator-meta
         - pgsql-inside-create-definition-statement
         - pgsql-expect-operator-creation-name
 
@@ -497,6 +524,21 @@ contexts:
     - include: pgsql-access-method-clauses
     - include: inside-create-common-statement
 
+  pgsql-operator-class-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.operator-class.sql
+    - include: immediately-pop
+
+  pgsql-operator-family-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.operator-family.sql
+    - include: immediately-pop
+
+  pgsql-operator-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.operator.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
   pgsql-access-method-clauses:
@@ -522,6 +564,7 @@ contexts:
     - match: \b(?i:policy)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-policy-meta
         - pgsql-inside-create-policy-statement
         - expect-other-creation-name
 
@@ -561,6 +604,11 @@ contexts:
       set: maybe-group
     - include: else-pop
 
+  pgsql-policy-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.policy.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE PUBLICATION STATEMENTS ]#######################################
 
   pgsql-create-publication:
@@ -571,6 +619,7 @@ contexts:
     - match: \b(?i:publication)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-publication-meta
         - pgsql-inside-create-publication-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -668,6 +717,11 @@ contexts:
       push: expect-database-name
     - include: else-pop
 
+  pgsql-publication-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.publication.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
   inside-create-role-statement:
@@ -732,6 +786,7 @@ contexts:
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-rule-meta
         - pgsql-inside-create-rule-statement
         - expect-other-creation-name
 
@@ -779,6 +834,11 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: else-pop
+
+  pgsql-rule-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.rule.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
@@ -881,6 +941,7 @@ contexts:
     - match: \b(?i:server)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-server-meta
         - pgsql-inside-create-server-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -902,6 +963,11 @@ contexts:
       set: expect-other-name
     - include: else-pop
 
+  pgsql-server-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.server.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE STATISTICS STATEMENTS ]########################################
 
   pgsql-create-statistics:
@@ -912,6 +978,7 @@ contexts:
     - match: \b(?i:statistics)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-statistics-meta
         - pgsql-inside-create-statistics-statement
         - pgsql-maybe-definition-list
         - expect-other-creation-name
@@ -931,6 +998,11 @@ contexts:
     - include: pop-before-reserved-word
     - include: expressions-or-column-names
 
+  pgsql-statistics-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statistics.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE SUBSCRIPTION STATEMENTS ]######################################
 
   pgsql-create-subscription:
@@ -942,6 +1014,7 @@ contexts:
     - match: \b(?i:subscription)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-subscription-meta
         - pgsql-inside-create-subscription-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -977,6 +1050,11 @@ contexts:
       scope: keyword.other.ddl.psql
       pop: 1
     - include: else-pop
+
+  pgsql-subscription-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.subscription.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -1106,6 +1184,7 @@ contexts:
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-tablespace-meta
         - pgsql-inside-create-tablespace-statement
         - expect-other-creation-name
 
@@ -1117,6 +1196,11 @@ contexts:
       scope: storage.modifier.psql
     - include: create-with-clauses
     - include: inside-create-common-statement
+
+  pgsql-tablespace-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.tablespace.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE TEXT SEARCH STATEMENTS ]#######################################
 
@@ -1130,8 +1214,14 @@ contexts:
     - match: \b(?i:configuration|dictionary|parser|template)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-text-search-meta
         - pgsql-inside-create-definition-statement
         - expect-other-creation-name
+
+  pgsql-text-search-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.text-search.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE TRANSFORM STATEMENTS ]########################################
 
@@ -1237,6 +1327,7 @@ contexts:
     - match: \b(?i:mapping)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
         - maybe-if-exists-clause
     - include: else-pop
@@ -1256,6 +1347,11 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.ddl.psql
       push: expect-grantee
+
+  pgsql-user-mapping-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.user-mapping.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE VIEW STATEMENTS ]##############################################
 
@@ -1279,11 +1375,22 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
+    - include: pgsql-drop-access-method
     - include: pgsql-drop-aggregate
+    - include: pgsql-drop-conversion
     - include: pgsql-drop-extension
+    - include: pgsql-drop-foreign-data-wrapper
+    - include: pgsql-drop-language
     - include: pgsql-drop-operator
     - include: pgsql-drop-owned
     - include: pgsql-drop-policy
+    - include: pgsql-drop-publication
+    - include: pgsql-drop-rule
+    - include: pgsql-drop-server
+    - include: pgsql-drop-statistics
+    - include: pgsql-drop-subscription
+    - include: pgsql-drop-tablespace
+    - include: pgsql-drop-text-search
     - include: pgsql-drop-user-mapping
     - include: drop-cast
     - include: drop-collation
@@ -1297,6 +1404,20 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-dropdomain.html
     - meta_prepend: true
     - include: other-name-separators
+
+###[ DDL DROP ACCESS METHOD STATEMENTS ]#######################################
+
+  pgsql-drop-access-method:
+    # <drop access method statement> ::= DROP ACCESS METHOD [ IF EXISTS ] <name>
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-drop-access-method.html
+    - match: \b(?i:method)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-access-method-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP AGGREGATE STATEMENTS ]###########################################
 
@@ -1330,6 +1451,19 @@ contexts:
         - maybe-function-signature
         - expect-function-name
 
+###[ DDL DROP CONVERSION STATEMENTS ]##########################################
+
+  pgsql-drop-conversion:
+    # <drop conversion statement> ::= DROP CONVERSION [ IF EXISTS ] <name> [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropconversion.html
+    - match: \b(?i:conversion)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-conversion-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
 ###[ DDL DROP EXTENSION STATEMENTS ]###########################################
 
   pgsql-drop-extension:
@@ -1351,6 +1485,20 @@ contexts:
       push: pgsql-expect-extension-name
     - include: pgsql-extension-attributes
     - include: else-pop
+
+###[ DDL DROP FOREIGN DATA WRAPPER STATEMENTS ]################################
+
+  pgsql-drop-foreign-data-wrapper:
+    # <drop foreign data wrapper statement> ::= DROP FOREIGN DATA WRAPPER [ IF EXISTS ]
+    #   <name> [ , ... ] [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropforeigndatawrapper.html
+    - match: \b(?i:wrapper)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-foreign-data-wrapper-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
@@ -1384,6 +1532,29 @@ contexts:
         - expect-parameter-name
         - maybe-parameter-modifier
 
+###[ DDL DROP INDEX STATEMENTS ]###############################################
+
+  inside-drop-index-statement:
+    # <drop index statement> ::= DROP INDEX [ CONCURRENTLY ] [ IF EXISTS ] <name> [ , ... ]
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropindex.html
+    - meta_prepend: true
+    - include: index-name-separators
+
+###[ DDL DROP LANGUAGE STATEMENTS ]############################################
+
+  pgsql-drop-language:
+    # <drop language statement> ::= DROP [ PROCEDURAL ] LANGUAGE [ IF EXISTS ] <name>
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-droplanguage.html
+    - match: \b(?i:language)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-language-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
 ###[ DDL DROP OPERATOR STATEMENTS ]############################################
 
   pgsql-drop-operator:
@@ -1399,14 +1570,23 @@ contexts:
       set: pgsql-maybe-drop-operator-class-keyword
 
   pgsql-maybe-drop-operator-class-keyword:
-    - match: \b(?i:class|family)\b
+    - match: \b(?i:class)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-operator-class-meta
+        - pgsql-inside-drop-operator-class-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+    - match: \b(?i:family)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-operator-family-meta
         - pgsql-inside-drop-operator-class-statement
         - expect-other-name
         - maybe-if-exists-clause
     - match: (?=\S)
       set:
+        - pgsql-operator-meta
         - pgsql-maybe-operator-signature-list
         - maybe-type-group
         - pgsql-expect-operator-name
@@ -1458,25 +1638,42 @@ contexts:
   pgsql-drop-policy:
     # <drop policy statement> ::= DROP POLICY [ IF EXISTS ] <name> ON <table name>
     #   [ CASCADE | RESTRICT ]
-    # <drop rule statement> ::= DROP RULE [ IF EXISTS ] <name> ON <table name>
-    #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droppolicy.html
-    # https://www.postgresql.org/docs/current/sql-droprule.html
-    - match: \b(?i:policy|rule)\b
+    - match: \b(?i:policy)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-policy-meta
         - maybe-on-table-name
         - expect-other-name
         - maybe-if-exists-clause
 
-###[ DDL DROP INDEX STATEMENTS ]###############################################
+###[ DDL DROP PUBLICATION STATEMENTS ]#########################################
 
-  inside-drop-index-statement:
-    # <drop index statement> ::= DROP INDEX [ CONCURRENTLY ] [ IF EXISTS ] <name> [ , ... ]
+  pgsql-drop-publication:
+    # <drop publication statement> ::= DROP PUBLICATION [ IF EXISTS ] <name> [ , ... ]
     #   [ CASCADE | RESTRICT ]
-    # https://www.postgresql.org/docs/current/sql-dropindex.html
-    - meta_prepend: true
-    - include: index-name-separators
+    # https://www.postgresql.org/docs/current/sql-droppublication.html
+    - match: \b(?i:publication)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-publication-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP RULE STATEMENTS ]################################################
+
+  pgsql-drop-rule:
+    # <drop rule statement> ::= DROP RULE [ IF EXISTS ] <name> ON <table name>
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-droprule.html
+    - match: \b(?i:rule)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-rule-meta
+        - maybe-on-table-name
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP SCHEMA STATEMENTS ]##############################################
 
@@ -1496,6 +1693,47 @@ contexts:
     - include: pgsql-maintenance-option-list
     - include: else-pop
 
+###[ DDL DROP SERVER STATEMENTS ]##############################################
+
+  pgsql-drop-server:
+    # <drop server statement> ::= DROP SERVER [ IF EXISTS ] <name> [ , ... ] [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropserver.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-server-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP STATISTICS STATEMENTS ]##########################################
+
+  pgsql-drop-statistics:
+    # <drop statistics statement> ::= DROP STATISTICS [ IF EXISTS ] <name> [ , ... ]
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropstatistics.html
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-statistics-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP SUBSCRIPTION STATEMENTS ]########################################
+
+  pgsql-drop-subscription:
+    # <drop subscription statement> ::= DROP SUBSCRIPTION [ IF EXISTS ] <name>
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropsubscription.html
+    - match: \b(?i:subscription)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-subscription-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
   inside-drop-table-statement:
@@ -1503,6 +1741,37 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-droptable.html
     - meta_prepend: true
     - include: table-name-separators
+
+###[ DDL DROP TABLESPACE STATEMENTS ]##########################################
+
+  pgsql-drop-tablespace:
+    # <drop tablespace statement> ::= DROP TABLESPACE [ IF EXISTS ] <name>
+    # https://www.postgresql.org/docs/current/sql-droptablespace.html
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-tablespace-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP TEXT SEARCH STATEMENTS ]#########################################
+
+  pgsql-drop-text-search:
+    # <drop text search statement> ::= DROP TEXT SEARCH
+    #   { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE } [ IF EXISTS ] <name>
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-droptsconfig.html
+    # https://www.postgresql.org/docs/current/sql-droptsdictionary.html
+    # https://www.postgresql.org/docs/current/sql-droptsparser.html
+    # https://www.postgresql.org/docs/current/sql-droptstemplate.html
+    - match: \b(?i:configuration|dictionary|parser|template)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-text-search-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP TRANSFORM STATEMENTS ]###########################################
 
@@ -1528,6 +1797,7 @@ contexts:
     - match: \b(?i:mapping)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-user-mapping-meta
         - pgsql-inside-drop-user-mapping-statement
         - maybe-if-exists-clause
     - include: else-pop
@@ -1543,9 +1813,11 @@ contexts:
     - meta_prepend: true
     - include: pgsql-alter-aggregate
     - include: pgsql-alter-collation
+    - include: pgsql-alter-conversion
     - include: pgsql-alter-default-privileges
     - include: pgsql-alter-extension
     - include: pgsql-alter-foreign-data-wrapper
+    - include: pgsql-alter-language
     - include: pgsql-alter-large-object
     - include: pgsql-alter-operator
     - include: pgsql-alter-policy
@@ -1553,8 +1825,10 @@ contexts:
     - include: pgsql-alter-user-mapping
     - include: pgsql-alter-rule
     - include: pgsql-alter-server
+    - include: pgsql-alter-statistics
     - include: pgsql-alter-subscription
     - include: pgsql-alter-system
+    - include: pgsql-alter-tablespace
     - include: pgsql-alter-text-search
     - include: pgsql-alter-trigger
     - include: pgsql-alter-view
@@ -1772,6 +2046,20 @@ contexts:
     - include: pgsql-refresh-version-clauses
     - include: inside-alter-common-statement
 
+###[ DDL ALTER CONVERSION STATEMENTS ]#########################################
+
+  pgsql-alter-conversion:
+    # <alter conversion statement> ::= ALTER CONVERSION <name>
+    #   { RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # https://www.postgresql.org/docs/current/sql-alterconversion.html
+    - match: \b(?i:conversion)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-conversion-meta
+        - inside-alter-other-statement
+        - expect-other-name
+        - maybe-alter-other-if-exists-clause
+
 ###[ DDL ALTER DEFAULT PRIVILEGES STATEMENTS ]#################################
 
   pgsql-alter-default-privileges:
@@ -1867,6 +2155,7 @@ contexts:
     - match: \b(?i:wrapper)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-foreign-data-wrapper-meta
         - pgsql-inside-alter-foreign-data-wrapper-statement
         - expect-other-name
 
@@ -1924,6 +2213,20 @@ contexts:
       set: expect-index-name
     - include: else-pop
 
+###[ DDL ALTER LANGUAGE STATEMENTS ]###########################################
+
+  pgsql-alter-language:
+    # <alter language statement> ::= ALTER [ PROCEDURAL ] LANGUAGE <name>
+    #   { RENAME TO <new name> | OWNER TO <new owner> }
+    # https://www.postgresql.org/docs/current/sql-alterlanguage.html
+    - match: \b(?i:language)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-language-meta
+        - inside-alter-other-statement
+        - expect-other-name
+        - maybe-alter-other-if-exists-clause
+
 ###[ DDL ALTER LARGE OBJECT STATEMENTS ]#######################################
 
   pgsql-alter-large-object:
@@ -1937,8 +2240,15 @@ contexts:
   pgsql-maybe-alter-large-object-keyword:
     - match: \b(?i:object)\b
       scope: keyword.other.ddl.psql
-      set: inside-alter-other-statement
+      set:
+        - pgsql-large-object-meta
+        - inside-alter-other-statement
     - include: else-pop
+
+  pgsql-large-object-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.large-object.sql
+    - include: immediately-pop
 
 ###[ DDL ALTER OPERATOR STATEMENTS ]###########################################
 
@@ -1963,13 +2273,21 @@ contexts:
     #   | DROP { OPERATOR | FUNCTION } <number> ( <op type> [ , <op type> ] ) [ , ... ]
     #   | RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
     # https://www.postgresql.org/docs/current/sql-alteropfamily.html
-    - match: \b(?i:class|family)\b
+    - match: \b(?i:class)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-operator-class-meta
+        - pgsql-inside-alter-operator-class-statement
+        - expect-other-name
+    - match: \b(?i:family)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-operator-family-meta
         - pgsql-inside-alter-operator-class-statement
         - expect-other-name
     - match: (?=\S)
       set:
+        - pgsql-operator-meta
         - pgsql-inside-alter-operator-statement
         - maybe-type-group
         - pgsql-expect-operator-name
@@ -2002,6 +2320,7 @@ contexts:
     - match: \b(?i:policy)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-policy-meta
         - pgsql-inside-alter-policy-statement
         - expect-other-name
 
@@ -2021,6 +2340,7 @@ contexts:
     - match: \b(?i:publication)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-publication-meta
         - pgsql-inside-alter-publication-statement
         - expect-other-name
 
@@ -2092,56 +2412,10 @@ contexts:
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-rule-meta
         - inside-alter-other-statement
         - maybe-on-table-name
         - expect-other-name
-
-###[ DDL ALTER SERVER STATEMENTS ]#############################################
-
-  pgsql-alter-server:
-    # <alter server statement> ::= ALTER SERVER <name> [ VERSION '<new version>' ]
-    #   [ OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] ) ]
-    #   | OWNER TO <new owner> | RENAME TO <new name>
-    # https://www.postgresql.org/docs/current/sql-alterserver.html
-    - match: \b(?i:server)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - pgsql-inside-alter-server-statement
-        - expect-other-name
-
-  pgsql-inside-alter-server-statement:
-    - match: \b(?i:version)\b
-      scope: storage.modifier.psql
-    - include: pgsql-options-clauses
-    - include: inside-alter-common-statement
-
-###[ DDL ALTER SUBSCRIPTION STATEMENTS ]#######################################
-
-  pgsql-alter-subscription:
-    # <alter subscription statement> ::= ALTER SUBSCRIPTION <subscription name>
-    #   { SERVER <server name> | CONNECTION '<conninfo>'
-    #   | { SET | ADD | DROP } PUBLICATION <publication name> [ , ... ] [ WITH ( ... ) ]
-    #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
-    # https://www.postgresql.org/docs/current/sql-altersubscription.html
-    - match: \b(?i:subscription)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - pgsql-inside-alter-subscription-statement
-        - expect-other-name
-
-  pgsql-inside-alter-subscription-statement:
-    - include: pgsql-subscription-clauses
-    - include: inside-alter-common-statement
-
-###[ DDL ALTER SYSTEM STATEMENTS ]#############################################
-
-  pgsql-alter-system:
-    # <alter system statement> ::= ALTER SYSTEM SET <configuration parameter> { TO | = }
-    #   { <value> [ , ... ] | DEFAULT } | ALTER SYSTEM RESET { <configuration parameter> | ALL }
-    # https://www.postgresql.org/docs/current/sql-altersystem.html
-    - match: \b(?i:system)\b
-      scope: keyword.other.ddl.psql
-      set: inside-alter-other-statement
 
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
@@ -2158,6 +2432,69 @@ contexts:
     # [ WITH ] <option> [ ... ] (as CREATE DATABASE, OWNER and TABLESPACE are actions)
     - include: pgsql-database-with-clauses
     - include: pgsql-alter-database-options
+
+###[ DDL ALTER SERVER STATEMENTS ]#############################################
+
+  pgsql-alter-server:
+    # <alter server statement> ::= ALTER SERVER <name> [ VERSION '<new version>' ]
+    #   [ OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] ) ]
+    #   | OWNER TO <new owner> | RENAME TO <new name>
+    # https://www.postgresql.org/docs/current/sql-alterserver.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-server-meta
+        - pgsql-inside-alter-server-statement
+        - expect-other-name
+
+  pgsql-inside-alter-server-statement:
+    - match: \b(?i:version)\b
+      scope: storage.modifier.psql
+    - include: pgsql-options-clauses
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER STATISTICS STATEMENTS ]#########################################
+
+  pgsql-alter-statistics:
+    # <alter statistics statement> ::= ALTER STATISTICS <name> { OWNER TO <new owner>
+    #   | RENAME TO <new name> | SET SCHEMA <new schema> | SET STATISTICS <new target> }
+    # https://www.postgresql.org/docs/current/sql-alterstatistics.html
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-statistics-meta
+        - inside-alter-other-statement
+        - expect-other-name
+        - maybe-alter-other-if-exists-clause
+
+###[ DDL ALTER SUBSCRIPTION STATEMENTS ]#######################################
+
+  pgsql-alter-subscription:
+    # <alter subscription statement> ::= ALTER SUBSCRIPTION <subscription name>
+    #   { SERVER <server name> | CONNECTION '<conninfo>'
+    #   | { SET | ADD | DROP } PUBLICATION <publication name> [ , ... ] [ WITH ( ... ) ]
+    #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
+    # https://www.postgresql.org/docs/current/sql-altersubscription.html
+    - match: \b(?i:subscription)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-subscription-meta
+        - pgsql-inside-alter-subscription-statement
+        - expect-other-name
+
+  pgsql-inside-alter-subscription-statement:
+    - include: pgsql-subscription-clauses
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER SYSTEM STATEMENTS ]#############################################
+
+  pgsql-alter-system:
+    # <alter system statement> ::= ALTER SYSTEM SET <configuration parameter> { TO | = }
+    #   { <value> [ , ... ] | DEFAULT } | ALTER SYSTEM RESET { <configuration parameter> | ALL }
+    # https://www.postgresql.org/docs/current/sql-altersystem.html
+    - match: \b(?i:system)\b
+      scope: keyword.other.ddl.psql
+      set: inside-alter-other-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -2331,6 +2668,21 @@ contexts:
     - match: \b(?i:only)\b
       scope: storage.modifier.psql
 
+###[ DDL ALTER TABLESPACE STATEMENTS ]#########################################
+
+  pgsql-alter-tablespace:
+    # <alter tablespace statement> ::= ALTER TABLESPACE <name> { RENAME TO <new name>
+    #   | OWNER TO <new owner> | SET ( <option> = <value> [ , ... ] )
+    #   | RESET ( <option> [ , ... ] ) }
+    # https://www.postgresql.org/docs/current/sql-altertablespace.html
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-tablespace-meta
+        - inside-alter-other-statement
+        - expect-other-name
+        - maybe-alter-other-if-exists-clause
+
 ###[ DDL ALTER TEXT SEARCH STATEMENTS ]########################################
 
   pgsql-alter-text-search:
@@ -2346,6 +2698,7 @@ contexts:
     - match: \b(?i:configuration|dictionary|parser|template)\b
       scope: keyword.other.ddl.sql
       set:
+        - pgsql-text-search-meta
         - pgsql-inside-alter-text-search-statement
         - expect-other-name
 
@@ -2426,7 +2779,9 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alterusermapping.html
     - match: \b(?i:mapping)\b
       scope: keyword.other.ddl.sql
-      set: pgsql-inside-create-user-mapping-statement
+      set:
+        - pgsql-user-mapping-meta
+        - pgsql-inside-create-user-mapping-statement
     - include: else-pop
 
 ###[ DDL ALTER VIEW STATEMENTS ]##############################################
@@ -3845,13 +4200,6 @@ variables:
 
   # CREATE RECURSIVE VIEW, CREATE DEFAULT CONVERSION, CREATE TRUSTED LANGUAGE
   ddl_target_other_modifier: (?i:recursive|default|trusted)
-  # CONVERSION, [ PROCEDURAL ] LANGUAGE, STATISTICS, TABLESPACE, ACCESS METHOD,
-  # FOREIGN DATA WRAPPER, PUBLICATION, SERVER, SUBSCRIPTION,
-  # TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
-  alter_other_object_types: (?i:conversion|language|statistics|tablespace)
-  drop_other_object_types: |-
-    (?xi: configuration | conversion | dictionary | language | method | parser | publication
-    | server | statistics | subscription | tablespace | template | wrapper )
 
   ddl_target_table_modifier: (?i:global|local|temp(?:orary)?|unlogged|foreign)
 
