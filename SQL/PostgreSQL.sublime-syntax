@@ -1139,6 +1139,19 @@ contexts:
     - include: pgsql-definition-lists
     - include: inside-create-common-statement
 
+###[ DDL CREATE TRANSFORM STATEMENTS ]########################################
+
+  expect-transform-group-name:
+    # <create transform statement> ::= CREATE [ OR REPLACE ] TRANSFORM FOR <type name>
+    #   LANGUAGE <language name> ( FROM SQL WITH FUNCTION <from sql function name>
+    #   ( <argument type> [ , ... ] ) , TO SQL WITH FUNCTION <to sql function name>
+    #   ( <argument type> [ , ... ] ) )
+    # https://www.postgresql.org/docs/current/sql-createtransform.html
+    - meta_prepend: true
+    - match: \b(?i:language)\b
+      scope: keyword.other.ddl.psql
+      set: maybe-function-language-name
+
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
 
   triggered-action:

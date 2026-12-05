@@ -8784,6 +8784,48 @@ CREATE TEXT SEARCH TEMPLATE t (LEXIZE = dsimple_lexize);
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TRANSFORM FOR <type name> LANGUAGE <language name> (
+--   FROM SQL WITH FUNCTION <from sql function name> ( <argument type> ) ,
+--   TO SQL WITH FUNCTION <to sql function name> ( <argument type> ) )
+CREATE TRANSFORM FOR hstore LANGUAGE plpython3u (FROM SQL WITH FUNCTION f(internal), TO SQL WITH FUNCTION g(internal));
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.transform
+--^^^^ meta.statement.create.sql - meta.transform
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.transform.sql - meta.clause
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.transform.sql meta.clause.with.sql
+--                                                                                 ^^^^^^^^ meta.statement.create.sql meta.transform.sql - meta.clause
+--                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.transform.sql meta.clause.with.sql
+--                                                                                                                   ^ meta.statement.create.sql meta.transform.sql - meta.clause
+--                                                                                                                    ^ - meta.statement
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^ keyword.other.ddl.sql
+--                   ^^^^^^ support.type.sql
+--                          ^^^^^^^^ keyword.other.ddl.psql
+--                                   ^^^^^^^^^^ constant.other.language.sql
+--                                              ^ meta.group.sql punctuation.section.group.begin.sql
+--                                               ^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                    ^^^ meta.group.sql constant.other.language.sql
+--                                                        ^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                             ^^^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                      ^ meta.group.sql meta.procedure-name.sql
+--                                                                       ^ meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                                                                        ^^^^^^^^ meta.group.sql meta.group.sql support.type.sql
+--                                                                                ^ meta.group.sql meta.group.sql punctuation.section.group.end.sql
+--                                                                                 ^ meta.group.sql punctuation.separator.sequence.sql
+--                                                                                   ^^ meta.group.sql keyword.other.ddl.sql
+--                                                                                      ^^^ meta.group.sql constant.other.language.sql
+--                                                                                          ^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                                               ^^^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                                                        ^ meta.group.sql meta.procedure-name.sql
+--                                                                                                         ^ meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                                                                                                          ^^^^^^^^ meta.group.sql meta.group.sql support.type.sql
+--                                                                                                                  ^ meta.group.sql meta.group.sql punctuation.section.group.end.sql
+--                                                                                                                   ^ meta.group.sql punctuation.section.group.end.sql - meta.group meta.group
+--                                                                                                                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE TRANSLATION statements
 -- ----------------------------------------------------------------------------
 

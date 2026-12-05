@@ -933,9 +933,14 @@ contexts:
       set:
         - transform-meta
         - maybe-transform-element-list
-        - expect-group-name
+        - expect-transform-group-name
         - expect-type
         - maybe-transform-for-keyword
+
+  expect-transform-group-name:
+    # hook for dialect transform groups
+    - meta_include_prototype: false
+    - include: expect-group-name
 
   maybe-transform-element-list:
     # <transform group> ::= <group name> ( <transform element list> )
