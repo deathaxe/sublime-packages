@@ -3906,6 +3906,8 @@ variables:
   string_escape: (?:\\.)
   # -- comment (requires whitespace after --)
   double_dash_comment_begin: --(?=\s)
+  # start of any comment (also # comments)
+  comment_begin: (?:/\*|{{double_dash_comment_begin}}|\#)
   # ESCAPE '\\' (backslashes are escaped in MySQL strings)
   like_escape_backslash: \\\\
 

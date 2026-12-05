@@ -1115,13 +1115,24 @@ CALL p
 -- <- meta.statement.call.sql
 --^^^^^^^^ meta.statement.call.sql
 --        ^ - meta.statement
---  ^^^^^^ meta.group.sql
---  ^ punctuation.section.group.begin.sql
+--  ^^^^^^ meta.function-call.sql meta.group.sql
+--  ^ punctuation.section.arguments.begin.sql
 --   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---    ^ punctuation.separator.sequence.sql
+--    ^ punctuation.separator.arguments.sql
 --      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---       ^ punctuation.section.group.end.sql - invalid
+--       ^ punctuation.section.arguments.end.sql - invalid
 --        ^ punctuation.terminator.statement.sql
+
+-- CALL <routine name> <comment> ( <argument> )
+CALL p /* c */ (1);
+-- <- meta.statement.call.sql keyword.other.sql
+--^^^^^^^^^^^^^^^^ meta.statement.call.sql
+--                ^ - meta.statement
+--   ^ meta.function-call.sql support.function.sql
+--     ^^ comment.block.sql punctuation.definition.comment.begin.sql - meta.function-call
+--             ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--              ^ meta.function-call.sql meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--               ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
 
 -- ----------------------------------------------------------------------------
 -- CLOSE statements
@@ -10937,6 +10948,23 @@ SELECT * FROM t MATCH_RECOGNIZE (ORDER BY ts DESC ALL ROWS PER MATCH WITH UNMATC
 --                                                               ^^ keyword.operator.assignment.as.sql
 --                                                                  ^^ meta.alias.table.sql
 --                                                                    ^ punctuation.terminator.statement.sql
+
+-- SELECT CURRENT_USER <comment> FROM <table name>
+SELECT CURRENT_USER -- who
+--     ^^^^^^^^^^^^ meta.function-call.sql support.function.user.sql
+--                  ^^^^^^^ comment.line.double-dash.sql - meta.function-call
+FROM t;
+-- <- meta.statement.select.sql keyword.other.dml.sql - meta.function-call
+
+-- SELECT LOCALTIMESTAMP <comment> ( <precision> )
+SELECT LOCALTIMESTAMP -- c
+--     ^^^^^^^^^^^^^^ meta.function-call.sql support.function.scalar.sql
+--                    ^^^^^ comment.line.double-dash.sql - meta.function-call
+  (3);
+--^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+-- ^ meta.function-call.sql meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--  ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--   ^ punctuation.terminator.statement.sql - meta.function-call
 
 -- ----------------------------------------------------------------------------
 -- SET statements

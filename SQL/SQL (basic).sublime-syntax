@@ -4370,6 +4370,10 @@ contexts:
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set: inside-function-call-argument-list
+    # comments between the routine name and its arguments stay outside
+    # meta.function-call (a niladic function may be followed by any comment)
+    - match: (?={{comment_begin}})
+      set: maybe-commented-function-call-argument-list
     - include: else-pop
 
   inside-function-call-argument-list:
@@ -4393,6 +4397,13 @@ contexts:
   function-call-argument-separators:
     - match: ','
       scope: punctuation.separator.arguments.sql
+
+  maybe-commented-function-call-argument-list:
+    # (comments via prototype)
+    - match: \(
+      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-function-call-argument-list
+    - include: else-pop
 
   built-in-scalar-function-calls:
     # <datetime value function> ::= <current date value function>
@@ -7011,6 +7022,8 @@ variables:
 
   # start of a -- comment
   double_dash_comment_begin: --
+  # start of any comment
+  comment_begin: (?:/\*|{{double_dash_comment_begin}})
   # SET starting a statement (not the MySQL SET data type `SET ( ... )`)
   set_statement_lookahead: (?!\s*\()
   # CREATE [ OR REPLACE ] (the word after OR)

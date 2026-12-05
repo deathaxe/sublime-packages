@@ -3397,6 +3397,18 @@ CALL db.p(1);
 --         ^ punctuation.section.arguments.end.sql
 --          ^ punctuation.terminator.statement.sql
 
+-- CALL <routine name> <comment> ( <argument> )
+CALL p # c
+-- ^^^^^^^^ meta.statement.call.sql
+--   ^ meta.function-call.sql support.function.sql
+--     ^^^ comment.line.number-sign.sql - meta.function-call
+   (1);
+-- ^^^ meta.function-call.sql meta.group.sql
+-- ^ punctuation.section.arguments.begin.sql
+--  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--   ^ punctuation.section.arguments.end.sql
+--    ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CHANGE statements
 -- ----------------------------------------------------------------------------
