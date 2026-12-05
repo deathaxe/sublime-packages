@@ -6127,7 +6127,7 @@ BEGIN
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^ keyword.control.flow.return.sql
---         ^^^ variable.language.transition.psql
+--         ^^^ variable.language.transition.sql
 --            ^ punctuation.terminator.statement.sql
 END;
 --^ meta.block.sql
@@ -6416,7 +6416,7 @@ BEGIN
     NEW.a := 1;
 --  ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.assignment.sql
 --            ^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^ meta.block.psql variable.language.transition.psql
+--  ^^^ meta.block.psql variable.language.transition.sql
 --     ^ meta.block.psql punctuation.accessor.dot.sql
 --      ^ meta.block.psql meta.column-name.sql
 --        ^^ meta.block.psql keyword.operator.assignment.psql
@@ -6425,8 +6425,8 @@ BEGIN
     IF NEW.b IS NULL THEN
 --  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --  ^^ meta.block.psql keyword.control.conditional.if.sql
---     ^^^ meta.block.psql variable.language.transition.psql
---        ^ meta.block.psql meta.column-name.sql punctuation.accessor.dot.sql
+--     ^^^ meta.block.psql variable.language.transition.sql
+--        ^ meta.block.psql punctuation.accessor.dot.sql - meta.column-name
 --         ^ meta.block.psql meta.column-name.sql
 --           ^^ meta.block.psql keyword.operator.comparison.sql
 --              ^^^^ meta.block.psql constant.language.null.sql
@@ -6449,7 +6449,7 @@ BEGIN
     RETURN NEW;
 --  ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --  ^^^^^^ meta.block.psql keyword.control.flow.return.sql
---         ^^^ meta.block.psql variable.language.transition.psql
+--         ^^^ meta.block.psql variable.language.transition.sql
 --            ^ meta.block.psql punctuation.terminator.statement.sql
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
@@ -9518,14 +9518,14 @@ CREATE TRIGGER tr BEFORE UPDATE ON t FOR EACH ROW WHEN (OLD.a IS DISTINCT FROM N
 --                                            ^^^ storage.modifier.sql
 --                                                ^^^^ keyword.other.ddl.sql
 --                                                     ^ punctuation.section.group.begin.sql
---                                                      ^^^ meta.column-name.sql
---                                                         ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                      ^^^ variable.language.transition.sql - meta.column-name
+--                                                         ^ punctuation.accessor.dot.sql - meta.column-name
 --                                                          ^ meta.column-name.sql
 --                                                            ^^ keyword.operator.comparison.sql
 --                                                               ^^^^^^^^ keyword.operator.comparison.sql
 --                                                                        ^^^^ keyword.operator.comparison.sql
---                                                                             ^^^ meta.column-name.sql
---                                                                                ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                             ^^^ variable.language.transition.sql - meta.column-name
+--                                                                                ^ punctuation.accessor.dot.sql - meta.column-name
 --                                                                                 ^ meta.column-name.sql
 --                                                                                  ^ punctuation.section.group.end.sql
 --                                                                                    ^^^^^^^ keyword.other.psql
@@ -9809,8 +9809,8 @@ CREATE CONSTRAINT TRIGGER tr AFTER DELETE ON t FOR EACH ROW WHEN (OLD.a > 0) EXE
 --                                                      ^^^ storage.modifier.sql
 --                                                          ^^^^ keyword.other.ddl.sql
 --                                                               ^ meta.group.sql punctuation.section.group.begin.sql
---                                                                ^^^ meta.group.sql meta.column-name.sql
---                                                                   ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                ^^^ meta.group.sql variable.language.transition.sql - meta.column-name
+--                                                                   ^ meta.group.sql punctuation.accessor.dot.sql - meta.column-name
 --                                                                    ^ meta.group.sql meta.column-name.sql
 --                                                                      ^ meta.group.sql keyword.operator.comparison.sql
 --                                                                        ^ meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -9869,8 +9869,8 @@ CREATE CONSTRAINT TRIGGER tr
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^ meta.group.sql punctuation.section.group.begin.sql
---        ^^^ meta.group.sql meta.column-name.sql
---           ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--        ^^^ meta.group.sql variable.language.transition.sql - meta.column-name
+--           ^ meta.group.sql punctuation.accessor.dot.sql - meta.column-name
 --            ^ meta.group.sql meta.column-name.sql
 --              ^^ meta.group.sql keyword.operator.comparison.sql
 --                 ^^^ meta.group.sql keyword.operator.logical.sql

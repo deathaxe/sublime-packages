@@ -1108,7 +1108,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-SQL-statement
     - match: \b(?i:when)\b
       scope: keyword.other.ddl.sql
-      push: maybe-group
+      push: maybe-triggered-when-group
     # <trigger order> ::= { FOLLOWS | PRECEDES } <trigger name>
     # (MySQL, not ISO)
     # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
@@ -1116,6 +1116,19 @@ contexts:
       scope: keyword.other.ddl.sql
       push: expect-other-name
     - include: expect-routine-body
+
+  maybe-triggered-when-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-triggered-when-group
+    - include: else-pop
+
+  inside-triggered-when-group:
+    # the search condition, with NEW and OLD of the triggering row
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: transition-variables
+    - include: sql
 
   inside-create-trigger-referencing-clause:
     # see <transition table or variable>

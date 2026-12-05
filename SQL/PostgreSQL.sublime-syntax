@@ -3297,8 +3297,9 @@ contexts:
         - pgsql-assignment-target
     # <trigger record variable> ::= NEW | OLD
     # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
+    - include: transition-variables
     - match: \b(?i:new|old)\b
-      scope: variable.language.transition.psql
+      scope: variable.language.transition.sql
     - include: sql
 
   pgsql-assignment:
@@ -3308,7 +3309,7 @@ contexts:
 
   pgsql-assignment-target:
     - match: \b(?i:new|old)\b(?=\s*\.)
-      scope: variable.language.transition.psql
+      scope: variable.language.transition.sql
       set: pgsql-maybe-assignment-member
     - match: (?=\S)
       set: expect-variable-name
