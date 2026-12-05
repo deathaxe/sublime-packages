@@ -132,7 +132,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0);
 ALTER DOMAIN d SET DEFAULT 0;
 -- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.domain
 --^^^^ meta.statement.alter.sql - meta.domain
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.domain meta.domain
 --                          ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
