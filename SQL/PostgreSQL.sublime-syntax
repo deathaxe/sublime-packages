@@ -1261,7 +1261,8 @@ contexts:
 
   inside-create-view-statement:
     # <create view statement> ::= CREATE [ OR REPLACE ] [ TEMP | TEMPORARY ] [ RECURSIVE ] VIEW
-    #   <name> [ ( <column name> [ , ... ] ) ] [ WITH ( <view option name> [ = <value> ] [ , ... ] ) ]
+    #   <name> [ ( <column name> [ , ... ] ) ]
+    #   [ WITH ( <view option name> [ = <value> ] [ , ... ] ) ]
     #   AS <query> [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
     # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
     #   <table name> [ ( <column name> [ , ... ] ) ] [ USING <index method> ]
@@ -1897,7 +1898,8 @@ contexts:
     # <alter index statement> ::= ALTER INDEX [ IF EXISTS ] <index name>
     #   { RENAME TO <new name> | SET TABLESPACE <tablespace name>
     #   | ATTACH PARTITION <index name> | [ NO ] DEPENDS ON EXTENSION <extension name>
-    #   | SET ( <storage parameter> [ = <value> ] [ , ... ] ) | RESET ( <storage parameter> [ , ... ] )
+    #   | SET ( <storage parameter> [ = <value> ] [ , ... ] )
+    #   | RESET ( <storage parameter> [ , ... ] )
     #   | ALTER [ COLUMN ] <column number> SET STATISTICS <integer> }
     # https://www.postgresql.org/docs/current/sql-alterindex.html
     - meta_prepend: true
@@ -3515,7 +3517,8 @@ contexts:
       set: pgsql-maybe-large-object-keyword
 
   pgsql-inside-grant-on-all-clause:
-    # ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES } IN SCHEMA <schema name> [ , ... ]
+    # ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES }
+    #   IN SCHEMA <schema name> [ , ... ]
     - match: \b{{grant_object_kinds_psql}}\b
       scope: keyword.other.psql
     - match: \b(?i:in)\b

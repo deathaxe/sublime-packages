@@ -822,7 +822,8 @@ contexts:
 
   tsql-alter-trigger:
     # <alter trigger statement> ::= ALTER TRIGGER [ <schema name> . ] <trigger name>
-    #   ON { <table name> | <view name> | ALL SERVER | DATABASE } [ WITH <trigger option> [ , ... ] ]
+    #   ON { <table name> | <view name> | ALL SERVER | DATABASE }
+    #   [ WITH <trigger option> [ , ... ] ]
     #   { FOR | AFTER | INSTEAD OF } <event> [ , ... ] [ NOT FOR REPLICATION ]
     #   AS <sql statement> [ ; ] [ ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-trigger-transact-sql
@@ -834,7 +835,8 @@ contexts:
         - expect-other-name
 
   tsql-partition-object:
-    # <alter partition function statement> ::= ALTER PARTITION FUNCTION <partition function name> ( )
+    # <alter partition function statement> ::=
+    #   ALTER PARTITION FUNCTION <partition function name> ( )
     #   { SPLIT RANGE ( <boundary value> ) | MERGE RANGE ( <boundary value> ) }
     # <drop partition function statement> ::= DROP PARTITION FUNCTION <partition function name>
     # <drop partition scheme statement> ::= DROP PARTITION SCHEME <partition scheme name>
@@ -1804,7 +1806,8 @@ contexts:
     - include: sql
 
   tsql-inside-execute-with-clause:
-    # <execute option> ::= RECOMPILE | { RESULT SETS { UNDEFINED | NONE | ( <result sets definition> ) } }
+    # <execute option> ::= RECOMPILE
+    #   | { RESULT SETS { UNDEFINED | NONE | ( <result sets definition> ) } }
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - match: \b(?i:result)\b
       scope: constant.language.with.tsql

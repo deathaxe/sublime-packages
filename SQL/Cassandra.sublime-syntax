@@ -361,7 +361,8 @@ contexts:
     # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] <table name> <alter table instruction>
     # <alter table instruction> ::= ADD [ IF NOT EXISTS ] <column definition> [ , ... ]
     #   | DROP [ IF EXISTS ] <column name> [ , ... ]
-    #   | RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
+    #   | RENAME [ IF EXISTS ] <column name> TO <column name>
+    #     [ AND <column name> TO <column name> ... ]
     #   | WITH <options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
     - meta_prepend: true

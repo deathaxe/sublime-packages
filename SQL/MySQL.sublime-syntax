@@ -2313,7 +2313,8 @@ contexts:
     #   | OPEN TABLES [ { FROM | IN } <database name> ] | BINARY LOG STATUS | BINARY LOGS
     #   | BINLOG EVENTS ... | RELAYLOG EVENTS ... | REPLICA STATUS [ <channel option> ] | REPLICAS
     #   | LIBRARY STATUS | { FUNCTION | PROCEDURE } STATUS | [ GLOBAL | SESSION ] STATUS
-    #   | [ GLOBAL | SESSION ] VARIABLES | [ EXTENDED ] [ FULL ] TABLES [ { FROM | IN } <database name> ]
+    #   | [ GLOBAL | SESSION ] VARIABLES
+    #   | [ EXTENDED ] [ FULL ] TABLES [ { FROM | IN } <database name> ]
     #   | DATABASES | ...
     # https://dev.mysql.com/doc/refman/26.10/en/show.html
     # https://dev.mysql.com/doc/refman/26.10/en/show-binary-log-status.html
@@ -3545,7 +3546,8 @@ contexts:
     #   | PASSWORD HISTORY { DEFAULT | <unsigned integer> }
     #   | PASSWORD REUSE INTERVAL { DEFAULT | <unsigned integer> DAY }
     #   | PASSWORD REQUIRE CURRENT [ DEFAULT | OPTIONAL ]
-    #   | FAILED_LOGIN_ATTEMPTS <unsigned integer> | PASSWORD_LOCK_TIME { <unsigned integer> | UNBOUNDED }
+    #   | FAILED_LOGIN_ATTEMPTS <unsigned integer>
+    #   | PASSWORD_LOCK_TIME { <unsigned integer> | UNBOUNDED }
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:password)\b
       scope: keyword.other.ddl.sql

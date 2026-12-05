@@ -1441,7 +1441,8 @@ contexts:
     - include: else-pop
 
   maybe-signal-information-item-list:
-    # <signal information item list> ::= <signal information item> [ { , <signal information item> }... ]
+    # <signal information item list> ::=
+    #   <signal information item> [ { , <signal information item> }... ]
     # <signal information item> ::=
     #   <condition information item name> = <simple value specification>
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item-list
