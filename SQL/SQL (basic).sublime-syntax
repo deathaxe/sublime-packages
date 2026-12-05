@@ -7345,7 +7345,7 @@ variables:
   # ANSI/ISO SQL schema objects: ALTER | DROP <object> ends ALTER statements (but for COLUMN
   # and CONSTRAINT), <object type> of privileges
   ddl_target_other: |-
-    (?xi: assertion | collation | column | constraint | domain | graph | role | schema
+    (?xi: assertion | collation | domain | graph | role | schema
     | sequence | set | transform | translation | trigger | type | view )
   # first words of multi-word object types (CHARACTER SET, PROPERTY GRAPH)
   ddl_target_other_prefixes: (?i:character|property)
@@ -7362,10 +7362,9 @@ variables:
   graph_path_prefixes: (?i:walk|trail|simple|acyclic|any|all|shortest|paths?|groups?)
   graph_pattern_end: (?i:columns|one)
 
-  # ALTER and DROP clauses of ALTER statements (ALTER | DROP <object> start a new statement,
-  # but not DROP COLUMN or DROP CONSTRAINT)
+  # ALTER and DROP clauses of ALTER statements (ALTER | DROP <object> start a new statement)
   alter_clause_lookahead: |-
-    (?x)(?! \s+ (?! (?i: column | constraint ) \b ) {{ddl_target}} \b )
+    (?x)(?! \s+ {{ddl_target}} \b )
 
   # (SPECIFIC: see <specific routine designator>)
   ddl_target_function_modifier: (?i:specific)

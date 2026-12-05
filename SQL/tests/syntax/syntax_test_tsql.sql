@@ -7694,18 +7694,19 @@ GRANT CREATE ASYMMETRIC KEY TO u;
 --                             ^ meta.role-name.sql
 --                              ^ punctuation.terminator.statement.sql
 
--- GRANT <permission> , <permission> TO <principal>
-GRANT DROP TABLE, ALTER COLUMN TO me
--- <- meta.statement.grant.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
--- ^^ keyword.other.authorization.sql
---    ^^^^ constant.language.sql
---         ^^^^^ constant.language.sql
---              ^ punctuation.separator.sequence.sql
---                ^^^^^ constant.language.sql
---                      ^^^^^^ constant.language.sql
---                             ^^ keyword.context.sql
---                                ^^ meta.role-name.sql
+-- GRANT <permission> , ALTER ANY <securable class> TO <principal>
+GRANT CREATE TABLE, ALTER ANY SCHEMA TO me
+-- <- meta.statement.grant.sql keyword.other.authorization.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--^^^ keyword.other.authorization.sql
+--    ^^^^^^ constant.language.sql
+--           ^^^^^ constant.language.sql
+--                ^ punctuation.separator.sequence.sql
+--                  ^^^^^ constant.language.tsql
+--                        ^^^ constant.language.tsql
+--                            ^^^^^^ constant.language.sql
+--                                   ^^ keyword.context.sql
+--                                      ^^ meta.role-name.sql
 
 -- GRANT <permission> TO <principal> WITH GRANT OPTION ;
 GRANT CREATE VIEW TO CarmineEs WITH GRANT OPTION;

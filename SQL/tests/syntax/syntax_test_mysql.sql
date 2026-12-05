@@ -10775,129 +10775,136 @@ GRANT ALL PRIVILEGES
 --        ^^^^^^^^^^ constant.language.sql
 
 -- GRANT <privilege type> , <privilege type>
-GRANT DROP TABLE, ALTER COLUMN
--- <- meta.statement.grant.sql keyword.other.authorization.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
--- ^^ keyword.other.authorization.sql
---    ^^^^ constant.language.sql
---         ^^^^^ constant.language.sql
---              ^ punctuation.separator.sequence.sql
---                ^^^^^ constant.language.sql
---                      ^^^^^^ constant.language.sql
-
--- GRANT <privilege type> ON *
-GRANT ALTER COLUMN ON *
--- <- meta.statement.grant.sql keyword.other.authorization.sql
--- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
---    ^^^^^ constant.language.sql
---          ^^^^^^ constant.language.sql
---                 ^^ keyword.context.sql
---                    ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
-
--- GRANT <privilege type> ON *.*
-GRANT ALTER TABLE ON *.*
+GRANT DROP, ALTER ROUTINE
 -- <- meta.statement.grant.sql keyword.other.authorization.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
---    ^^^^^ constant.language.sql
+-- ^^ keyword.other.authorization.sql
+--    ^^^^ constant.language.sql
+--        ^ punctuation.separator.sequence.sql
 --          ^^^^^ constant.language.sql
---                ^^ keyword.context.sql
---                   ^^^ meta.other-name.sql
---                   ^ constant.other.wildcard.asterisk.sql
---                    ^ punctuation.accessor.dot.sql
---                     ^ constant.other.wildcard.asterisk.sql
+--                ^^^^^^^ constant.language.sql
 
--- GRANT <privilege type> ON <database name> .*
-GRANT ALTER INDEX ON db_name.*
+-- GRANT <privilege type> ON *
+GRANT ALTER ON *
 -- <- meta.statement.grant.sql keyword.other.authorization.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+-- ^^^^^^^^^^^^^ meta.statement.grant.sql
+-- ^^ keyword.other.authorization.sql
 --    ^^^^^ constant.language.sql
---          ^^^^^ constant.language.sql
---                ^^ keyword.context.sql
---                   ^^^^^^^^^ meta.other-name.sql
---                          ^ punctuation.accessor.dot.sql
---                           ^ constant.other.wildcard.asterisk.sql
+--          ^^ keyword.context.sql
+--             ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 
--- GRANT <privilege type> ON <database name> . <table name>
-GRANT ALTER COLUMN ON db_name.table_name
+-- GRANT <privilege type> ON *.*
+GRANT CREATE ROUTINE ON *.*
 -- <- meta.statement.grant.sql keyword.other.authorization.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
---    ^^^^^ constant.language.sql
---          ^^^^^^ constant.language.sql
---                 ^^ keyword.context.sql
---                    ^^^^^^^^^^^^^^^^^^ meta.other-name.sql
---                           ^ punctuation.accessor.dot.sql
-
--- GRANT <privilege type> ON <table name>
-GRANT ALTER COLUMN ON table_name
--- <- meta.statement.grant.sql keyword.other.authorization.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
---    ^^^^^ constant.language.sql
---          ^^^^^^ constant.language.sql
---                 ^^ keyword.context.sql
---                    ^^^^^^^^^^ meta.other-name.sql
-
--- GRANT <privilege type> ON TABLE * TO <account name> IDENTIFIED BY <string literal>
-GRANT CREATE INDEX ON TABLE * TO user1@% IDENTIFIED BY 'password' ;
--- <- meta.statement.grant.sql keyword.other.authorization.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
---                                                                ^ - meta.statement
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.authorization.sql
 --    ^^^^^^ constant.language.sql
---           ^^^^^ constant.language.sql
---                 ^^ keyword.context.sql
---                    ^^^^^ storage.type.sql
---                          ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
---                            ^^ keyword.context.sql
---                               ^^^^^^^ meta.role-name.sql
---                                    ^ punctuation.accessor.at.sql
---                                     ^ constant.other.wildcard.percent.sql
---                                       ^^^^^^^^^^ keyword.other.ddl.sql
---                                                  ^^ keyword.other.ddl.sql
---                                                     ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
---                                                                ^ punctuation.terminator.statement.sql
+--           ^^^^^^^ constant.language.sql
+--                   ^^ keyword.context.sql
+--                      ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                       ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                        ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+
+-- GRANT <privilege type> ON <database name> .*
+GRANT ALTER ON db_name.*
+-- <- meta.statement.grant.sql keyword.other.authorization.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+-- ^^ keyword.other.authorization.sql
+--    ^^^^^ constant.language.sql
+--          ^^ keyword.context.sql
+--             ^^^^^^^ meta.other-name.sql
+--                    ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                     ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+
+-- GRANT <privilege type> ON <database name> . <table name>
+GRANT CREATE VIEW ON db_name.table_name
+-- <- meta.statement.grant.sql keyword.other.authorization.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+-- ^^ keyword.other.authorization.sql
+--    ^^^^^^ constant.language.sql
+--           ^^^^ constant.language.sql
+--                ^^ keyword.context.sql
+--                   ^^^^^^^ meta.other-name.sql
+--                          ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                           ^^^^^^^^^^ meta.other-name.sql
+
+-- GRANT <privilege type> ON <table name>
+GRANT ALTER ON table_name
+-- <- meta.statement.grant.sql keyword.other.authorization.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+-- ^^ keyword.other.authorization.sql
+--    ^^^^^ constant.language.sql
+--          ^^ keyword.context.sql
+--             ^^^^^^^^^^ meta.other-name.sql
+
+-- GRANT <privilege type> ON TABLE * TO <account name> IDENTIFIED BY <string literal>
+GRANT INDEX ON TABLE * TO user1@% IDENTIFIED BY 'password' ;
+-- <- meta.statement.grant.sql keyword.other.authorization.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                         ^ - meta.statement
+-- ^^ keyword.other.authorization.sql
+--    ^^^^^ constant.language.sql
+--          ^^ keyword.context.sql
+--             ^^^^^ storage.type.sql
+--                   ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                     ^^ keyword.context.sql
+--                        ^^^^^ meta.role-name.sql
+--                             ^ meta.role-name.sql punctuation.accessor.at.sql
+--                              ^ meta.role-name.sql constant.other.wildcard.percent.sql
+--                                ^^^^^^^^^^ keyword.other.ddl.sql
+--                                           ^^ keyword.other.ddl.sql
+--                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                               ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                         ^ punctuation.terminator.statement.sql
 
 -- GRANT <privilege type> ON PROCEDURE *.* TO <account name>
 --   IDENTIFIED BY PASSWORD <string literal>
-GRANT CREATE INDEX ON PROCEDURE *.* TO user1 IDENTIFIED BY PASSWORD 'password_hash' ;
+GRANT ALTER ROUTINE ON PROCEDURE *.* TO user1 IDENTIFIED BY PASSWORD 'password_hash' ;
 -- <- meta.statement.grant.sql keyword.other.authorization.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
---                                                                                  ^ - meta.statement
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                                   ^ - meta.statement
 -- ^^ keyword.other.authorization.sql
---    ^^^^^^ constant.language.sql
---           ^^^^^ constant.language.sql
---                 ^^ keyword.context.sql
---                    ^^^^^^^^^ storage.type.sql
---                              ^^^ meta.other-name.sql
---                                  ^^ keyword.context.sql
---                                     ^^^^^ meta.role-name.sql
---                                           ^^^^^^^^^^ keyword.other.ddl.sql
---                                                      ^^ keyword.other.ddl.sql
---                                                         ^^^^^^^^ storage.modifier.sql
---                                                                  ^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
---                                                                                  ^ punctuation.terminator.statement.sql
+--    ^^^^^ constant.language.sql
+--          ^^^^^^^ constant.language.sql
+--                  ^^ keyword.context.sql
+--                     ^^^^^^^^^ storage.type.sql
+--                               ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                                ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                 ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                                   ^^ keyword.context.sql
+--                                      ^^^^^ meta.role-name.sql
+--                                            ^^^^^^^^^^ keyword.other.ddl.sql
+--                                                       ^^ keyword.other.ddl.sql
+--                                                          ^^^^^^^^ storage.modifier.sql
+--                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                    ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                   ^ punctuation.terminator.statement.sql
 
 -- GRANT <privilege type> ON PACKAGE *.* TO <account name>
 --   IDENTIFIED VIA <authentication rule> OR <authentication rule>
-GRANT CREATE INDEX ON PACKAGE *.* TO "user1" IDENTIFIED VIA auth1 or auth2 ;
+GRANT EXECUTE ON PACKAGE *.* TO "user1" IDENTIFIED VIA auth1 or auth2 ;
 -- <- meta.statement.grant.sql keyword.other.authorization.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
---                                                                         ^ - meta.statement
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                    ^ - meta.statement
 -- ^^ keyword.other.authorization.sql
---    ^^^^^^ constant.language.sql
---           ^^^^^ constant.language.sql
---                 ^^ keyword.context.sql
---                    ^^^^^^^ storage.type.sql
---                            ^^^ meta.other-name.sql
---                                ^^ keyword.context.sql
---                                   ^^^^^^^ meta.role-name.sql
---                                   ^ punctuation.definition.identifier.begin.sql
---                                         ^ punctuation.definition.identifier.end.sql
---                                           ^^^^^^^^^^ keyword.other.ddl.sql
---                                                      ^^^ keyword.other.ddl.sql
---                                                          ^^^^^ meta.other-name.sql
---                                                                ^^ keyword.operator.logical.sql
---                                                                   ^^^^^ meta.other-name.sql
---                                                                         ^ punctuation.terminator.statement.sql
+--    ^^^^^^^ constant.language.sql
+--            ^^ keyword.context.sql
+--               ^^^^^^^ storage.type.sql
+--                       ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                        ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                         ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                           ^^ keyword.context.sql
+--                              ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                               ^^^^^ meta.role-name.sql
+--                                    ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--                                      ^^^^^^^^^^ keyword.other.ddl.sql
+--                                                 ^^^ keyword.other.ddl.sql
+--                                                     ^^^^^ meta.other-name.sql
+--                                                           ^^ keyword.operator.logical.sql
+--                                                              ^^^^^ meta.other-name.sql
+--                                                                    ^ punctuation.terminator.statement.sql
 
 -- GRANT PROXY ON <account name> TO <account name> <authentication option> , ...
 --   WITH GRANT OPTION
@@ -12667,19 +12674,23 @@ REVOKE ;
 --     ^ punctuation.terminator.statement.sql
 
 -- REVOKE <privilege type> ( <column name> , ... ) (incomplete)
-REVOKE ALTER COLUMN (`col1`, `names`) ;
+REVOKE UPDATE (`col1`, `names`) ;
 -- <- meta.statement.revoke.sql keyword.other.authorization.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
---                                    ^ - meta.statement
---     ^^^^^ constant.language.sql
---           ^^^^^^ constant.language.sql
---                  ^^^^^^^^^^^^^^^^^ meta.group.table-columns.sql
---                  ^ punctuation.section.group.begin.sql
---                   ^^^^^^ meta.column-name.sql
---                         ^ punctuation.separator.sequence.sql
---                           ^^^^^^^ meta.column-name.sql
---                                  ^ punctuation.section.group.end.sql
---                                    ^ punctuation.terminator.statement.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                              ^ - meta.statement
+-- ^^^ keyword.other.authorization.sql
+--     ^^^^^^ constant.language.sql
+--            ^^^^^^^^^^^^^^^^^ meta.group.table-columns.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--              ^^^^ meta.column-name.sql
+--                  ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--                      ^^^^^ meta.column-name.sql
+--                           ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                            ^ punctuation.section.group.end.sql
+--                              ^ punctuation.terminator.statement.sql
 
 -- REVOKE ALL PRIVILEGES , GRANT OPTION FROM <account name> , <account name>
 REVOKE ALL PRIVILEGES, GRANT OPTION FROM user@'%', user2 ;

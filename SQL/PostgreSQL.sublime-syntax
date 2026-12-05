@@ -3828,7 +3828,7 @@ variables:
     (?xi: ilike | like | similar )
 
   ddl_target_other: |-
-    (?xi: aggregate | collation | column | configuration | constraint | conversion | database
+    (?xi: aggregate | collation | configuration | conversion | database
     | dictionary | domain | group | language | method | operator | parser | policy
     | publication | role | rule | schema | sequence | server | statistics | subscription
     | tablespace | template | transform | trigger | type | user | view | wrapper )

@@ -2484,6 +2484,9 @@ contexts:
     #   | VIEW DEFINITION | VIEW SERVER STATE | ALTER ANY <securable> | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
+    - match: \b(?i:any)\b
+      scope: constant.language.tsql
+      push: maybe-privilege-target-keyword
     - match: \b{{tsql_permission_words}}\b
       scope: constant.language.tsql
 
@@ -2993,7 +2996,7 @@ variables:
   simple_identifier_break: (?![\w#@])
 
   ddl_target_other: |-
-    (?xi: aggregate | assembly | catalog | certificate | column | constraint | credential
+    (?xi: aggregate | assembly | catalog | certificate | credential
     | database | key | login | role | rule | schema | sequence | statistics | synonym | trigger
     | type | user | view )
   # ASYMMETRIC KEY, SYMMETRIC KEY (FULLTEXT CATALOG: FULLTEXT is an index modifier)
@@ -3066,7 +3069,7 @@ variables:
   routine_options: |-
     (?xi: append | encryption | native_compilation | recompile | schemabinding | view_metadata )
   tsql_permission_words: |-
-    (?xi: alter | any | authenticate | connect | control | definition | impersonate
+    (?xi: alter | authenticate | connect | control | definition | impersonate
     | ownership | server | showplan | state | subscribe | take | view )
   legacy_table_hints: |-
     (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
