@@ -4186,8 +4186,9 @@ CREATE EVENT;
 
 -- CREATE EVENT TRIGGER <name> ON (incomplete)
 CREATE EVENT TRIGGER e ON;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--           ^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --                       ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql

@@ -604,7 +604,7 @@ ALTER ROLE buyers WITH NAME = purchasing;
 ALTER ROLE r WITH NAME = n
 -- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with - meta.role
 --^^^^ meta.statement.alter.sql - meta.clause.with - meta.role
---    ^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--    ^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
 --           ^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
@@ -622,7 +622,7 @@ BEGIN
 -- <- meta.block.sql - meta.statement
 --^^ meta.block.sql - meta.statement
 --  ^^^^^^ meta.block.sql meta.statement.alter.sql - meta.clause.with - meta.role
---        ^^^^^^ meta.block.sql meta.statement.alter.sql meta.role.sql - meta.clause.with
+--        ^^^^^^^ meta.block.sql meta.statement.alter.sql meta.role.sql - meta.clause.with
 --               ^^^^^^^^^^^^^ meta.block.sql meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 END;
 -- <- meta.block.sql keyword.control.flow.end.sql - meta.statement - meta.clause.with
@@ -1036,7 +1036,7 @@ GO
 ALTER VIEW v WITH SCHEMABINDING AS SELECT a FROM dbo.t;
 -- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with - meta.view
 --^^^ meta.statement.alter.sql - meta.clause.with - meta.view
---    ^^^^^^ meta.statement.alter.sql meta.view.sql - meta.clause.with
+--    ^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.clause.with
 --           ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.with.sql - meta.statement.select
 --                              ^^^ meta.statement.alter.sql meta.view.sql - meta.clause.with - meta.statement.select
 --                                 ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.clause.with
@@ -2338,17 +2338,20 @@ WHERE CountryCode = 'FR'
 
 -- <block comment> ::= /* ... */
   /**/
+-- <- meta.statement.create.sql meta.index.sql
 --^^^^ comment.block - comment.block.documentation
 --^^ punctuation.definition.comment.begin
 --  ^^ punctuation.definition.comment.end
 
 -- <documentation comment> ::= /** ... */
   /***/
+-- <- meta.statement.create.sql meta.index.sql
 --^^^ comment.block.documentation punctuation.definition.comment.begin
 --   ^^ comment.block.documentation punctuation.definition.comment.end
 
 -- <documentation comment> ::= /** ... */
   /****/
+-- <- meta.statement.create.sql meta.index.sql
 --^^^^ comment.block.documentation punctuation.definition.comment.begin
 --    ^^ comment.block.documentation punctuation.definition.comment.end
 

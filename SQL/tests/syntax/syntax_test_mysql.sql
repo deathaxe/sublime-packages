@@ -4071,6 +4071,8 @@ BEGIN
 -- ^^ meta.statement.create.sql meta.event.sql meta.block.sql
 -- ^^ keyword.control.flow.begin.sql
     DELETE FROM t;
+-- <- meta.statement.create.sql meta.event.sql meta.block.sql
+-- ^ meta.statement.create.sql meta.event.sql meta.block.sql
 --  ^^^^^^^^^^^^^ meta.statement.create.sql meta.event.sql meta.block.sql meta.statement.delete.sql
 --               ^ meta.statement.create.sql meta.event.sql meta.block.sql
 --  ^^^^^^ keyword.other.dml.sql
@@ -6113,6 +6115,7 @@ CREATE OR REPLACE SCHEMA schema_name
 --                          ^^^^^^^^ meta.string.sql string.quoted.single.sql
     DEFAULT CHARSET=utf8
 -- <- meta.statement.create.sql meta.schema.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --  ^^^^^^^ variable.parameter.database.sql
 --          ^^^^^^^ variable.parameter.database.sql
 --                 ^ keyword.operator.assignment.sql
@@ -8157,6 +8160,8 @@ BEGIN
 -- ^^ meta.statement.create.sql meta.trigger.sql meta.block.sql
 -- ^^ keyword.control.flow.begin.sql
     SET NEW.b = 1;
+-- <- meta.statement.create.sql meta.trigger.sql meta.block.sql
+-- ^ meta.statement.create.sql meta.trigger.sql meta.block.sql
 --  ^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.block.sql meta.statement.set.sql
 --               ^ meta.statement.create.sql meta.trigger.sql meta.block.sql
 --  ^^^ keyword.other.dml.sql
