@@ -781,7 +781,7 @@ ALTER FOREIGN DATA WRAPPER w NO VALIDATOR OPTIONS (debug 'true');
 --                              ^^^^^^^^^ keyword.other.ddl.psql
 --                                        ^^^^^^^ keyword.other.ddl.psql
 --                                                ^ punctuation.section.group.begin.sql
---                                                 ^^^^^ meta.column-name.sql
+--                                                 ^^^^^ variable.parameter.psql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                        ^^^^ meta.string.sql string.quoted.single.sql
 --                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -1525,7 +1525,7 @@ ALTER PUBLICATION p SET (publish = 'insert');
 --                ^ meta.other-name.sql
 --                  ^^^ keyword.other.ddl.psql
 --                      ^ punctuation.section.group.begin.sql
---                       ^^^^^^^ meta.column-name.sql
+--                       ^^^^^^^ variable.parameter.psql
 --                               ^ keyword.operator.comparison.sql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                  ^^^^^^ meta.string.sql string.quoted.single.sql
@@ -1787,7 +1787,7 @@ ALTER SERVER s VERSION '9.1' OPTIONS (SET host 'x');
 --                           ^^^^^^^ keyword.other.ddl.psql
 --                                   ^ punctuation.section.group.begin.sql
 --                                    ^^^ keyword.other.ddl.psql
---                                        ^^^^ meta.column-name.sql
+--                                        ^^^^ variable.parameter.psql
 --                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                              ^ meta.string.sql string.quoted.single.sql
 --                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -1945,7 +1945,7 @@ ALTER SUBSCRIPTION s SET PUBLICATION p, q WITH (refresh = false);
 --                                      ^ meta.other-name.sql
 --                                        ^^^^ keyword.other.psql
 --                                             ^ punctuation.section.group.begin.sql
---                                              ^^^^^^^ meta.column-name.sql
+--                                              ^^^^^^^ variable.parameter.psql
 --                                                      ^ keyword.operator.comparison.sql
 --                                                        ^^^^^ constant.language.boolean.false.sql
 --                                                             ^ punctuation.section.group.end.sql
@@ -1965,7 +1965,7 @@ ALTER SUBSCRIPTION s REFRESH PUBLICATION WITH (copy_data = false);
 --                           ^^^^^^^^^^^ keyword.other.ddl.psql
 --                                       ^^^^ keyword.other.psql
 --                                            ^ punctuation.section.group.begin.sql
---                                             ^^^^^^^^^ meta.column-name.sql
+--                                             ^^^^^^^^^ variable.parameter.psql
 --                                                       ^ keyword.operator.comparison.sql
 --                                                         ^^^^^ constant.language.boolean.false.sql
 --                                                              ^ punctuation.section.group.end.sql
@@ -2856,7 +2856,7 @@ ALTER TABLESPACE t RESET (seq_page_cost);
 --               ^ meta.other-name.sql
 --                 ^^^^^ keyword.other.ddl.psql
 --                       ^ punctuation.section.group.begin.sql
---                        ^^^^^^^^^^^^^ meta.column-name.sql
+--                        ^^^^^^^^^^^^^ variable.parameter.psql
 --                                     ^ punctuation.section.group.end.sql
 --                                      ^ punctuation.terminator.statement.sql
 
@@ -3143,7 +3143,7 @@ ALTER USER MAPPING FOR bob SERVER foo OPTIONS (SET password 'public');
 --                                    ^^^^^^^ keyword.other.ddl.psql
 --                                            ^ punctuation.section.group.begin.sql
 --                                             ^^^ keyword.other.ddl.psql
---                                                 ^^^^^^^^ meta.column-name.sql
+--                                                 ^^^^^^^^ variable.parameter.psql
 --                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                           ^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -4288,7 +4288,7 @@ COPY t FROM STDIN WITH (FORMAT csv);
 --          ^^^^^ support.constant.psql
 --                ^^^^ keyword.other.psql
 --                     ^ punctuation.section.group.begin.sql
---                      ^^^^^^ meta.column-name.sql
+--                      ^^^^^^ variable.parameter.psql
 --                             ^^^ meta.column-name.sql
 --                                ^ punctuation.section.group.end.sql
 --                                 ^ punctuation.terminator.statement.sql
@@ -4314,10 +4314,10 @@ COPY t (a, b) FROM 'data.csv' WITH (FORMAT csv, HEADER) WHERE a > 0;
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                            ^^^^ keyword.other.psql
 --                                 ^ punctuation.section.group.begin.sql
---                                  ^^^^^^ meta.column-name.sql
+--                                  ^^^^^^ variable.parameter.psql
 --                                         ^^^ meta.column-name.sql
 --                                            ^ punctuation.separator.sequence.sql
---                                              ^^^^^^ meta.column-name.sql
+--                                              ^^^^^^ variable.parameter.psql
 --                                                    ^ punctuation.section.group.end.sql
 --                                                      ^^^^^ keyword.other.dml.sql
 --                                                            ^ meta.column-name.sql
@@ -4994,7 +4994,7 @@ CREATE FOREIGN DATA WRAPPER w NO HANDLER VALIDATOR v OPTIONS (debug 'true');
 --                                                 ^ meta.procedure-name.sql
 --                                                   ^^^^^^^ keyword.other.ddl.psql
 --                                                           ^ punctuation.section.group.begin.sql
---                                                            ^^^^^ meta.column-name.sql
+--                                                            ^^^^^ variable.parameter.psql
 --                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                   ^^^^ meta.string.sql string.quoted.single.sql
 --                                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -6823,7 +6823,7 @@ CREATE INDEX i ON t USING hash ((lower(a))) WITH (fillfactor = 70) TABLESPACE fa
 --                                        ^ meta.index.sql punctuation.section.group.end.sql
 --                                          ^^^^ meta.index.sql keyword.other.psql
 --                                               ^ meta.index.sql punctuation.section.group.begin.sql
---                                                ^^^^^^^^^^ meta.index.sql meta.column-name.sql
+--                                                ^^^^^^^^^^ meta.index.sql variable.parameter.psql
 --                                                           ^ meta.index.sql keyword.operator.comparison.sql
 --                                                             ^^ meta.index.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                               ^ meta.index.sql punctuation.section.group.end.sql
@@ -6976,7 +6976,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS mv (a) WITH (fillfactor = 70) AS SELECT 1
 --                                          ^ punctuation.section.group.end.sql
 --                                            ^^^^ keyword.other.sql
 --                                                 ^ punctuation.section.group.begin.sql
---                                                  ^^^^^^^^^^ meta.column-name.sql
+--                                                  ^^^^^^^^^^ variable.parameter.psql
 --                                                             ^ keyword.operator.comparison.sql
 --                                                               ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                 ^ punctuation.section.group.end.sql
@@ -7445,7 +7445,7 @@ CREATE PUBLICATION p FOR TABLE ONLY t (a, b) WHERE (a > 0), u WITH (publish = 'i
 --                                                          ^ meta.table-name.sql
 --                                                            ^^^^ keyword.other.sql
 --                                                                 ^ punctuation.section.group.begin.sql
---                                                                  ^^^^^^^ meta.column-name.sql
+--                                                                  ^^^^^^^ variable.parameter.psql
 --                                                                          ^ keyword.operator.comparison.sql
 --                                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                             ^^^^^^ meta.string.sql string.quoted.single.sql
@@ -7510,7 +7510,7 @@ CREATE PUBLICATION p FOR TABLES IN SCHEMA s WITH (publish = 'insert');
 --                                        ^ meta.database-name.sql
 --                                          ^^^^ keyword.other.sql
 --                                               ^ punctuation.section.group.begin.sql
---                                                ^^^^^^^ meta.column-name.sql
+--                                                ^^^^^^^ variable.parameter.psql
 --                                                        ^ keyword.operator.comparison.sql
 --                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                           ^^^^^^ meta.string.sql string.quoted.single.sql
@@ -7533,7 +7533,7 @@ CREATE PUBLICATION p FOR ALL TABLES WITH (publish = 'insert');
 --                           ^^^^^^ keyword.other.ddl.psql
 --                                  ^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
---                                        ^^^^^^^ meta.column-name.sql
+--                                        ^^^^^^^ variable.parameter.psql
 --                                                ^ keyword.operator.comparison.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                   ^^^^^^ meta.string.sql string.quoted.single.sql
@@ -7575,7 +7575,7 @@ CREATE PUBLICATION p WITH (publish = 'insert');
 --                 ^ entity.name.struct.other.sql
 --                   ^^^^ keyword.other.sql
 --                        ^ punctuation.section.group.begin.sql
---                         ^^^^^^^ meta.column-name.sql
+--                         ^^^^^^^ variable.parameter.psql
 --                                 ^ keyword.operator.comparison.sql
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                    ^^^^^^ meta.string.sql string.quoted.single.sql
@@ -8130,7 +8130,7 @@ CREATE SERVER s FOREIGN DATA WRAPPER w OPTIONS (host 'h');
 --                                   ^ meta.other-name.sql
 --                                     ^^^^^^^ keyword.other.ddl.psql
 --                                             ^ meta.group.sql punctuation.section.group.begin.sql
---                                              ^^^^ meta.group.sql meta.column-name.sql
+--                                              ^^^^ meta.group.sql variable.parameter.psql
 --                                                   ^ meta.group.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                    ^ meta.group.sql meta.string.sql string.quoted.single.sql
 --                                                     ^ meta.group.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -8933,13 +8933,37 @@ CREATE TABLE t2 (a int) INHERITS (t) WITH (fillfactor = 70) TABLESPACE fast;
 --                                 ^ punctuation.section.group.end.sql
 --                                   ^^^^ keyword.other.sql
 --                                        ^ punctuation.section.group.begin.sql
---                                         ^^^^^^^^^^ meta.column-name.sql
+--                                         ^^^^^^^^^^ variable.parameter.psql
 --                                                    ^ keyword.operator.comparison.sql
 --                                                      ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                        ^ punctuation.section.group.end.sql
 --                                                          ^^^^^^^^^^ keyword.other.ddl.psql
 --                                                                     ^^^^ meta.other-name.sql
 --                                                                         ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column definition> ) WITH ( <parameter> = <value> )
+CREATE TABLE t (a int) WITH (toast.autovacuum_enabled = false);
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--                                                            ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.table.sql
+--             ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
+--              ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^ meta.group.table-columns.sql storage.type.sql
+--                   ^ meta.group.table-columns.sql punctuation.section.group.end.sql
+--                     ^^^^ keyword.other.sql
+--                          ^ meta.group.sql punctuation.section.group.begin.sql
+--                           ^^^^^ meta.group.sql variable.parameter.psql
+--                                ^ meta.group.sql variable.parameter.psql punctuation.accessor.dot.sql
+--                                 ^^^^^^^^^^^^^^^^^^ meta.group.sql variable.parameter.psql
+--                                                    ^ meta.group.sql keyword.operator.comparison.sql
+--                                                      ^^^^^ meta.group.sql constant.language.boolean.false.sql
+--                                                           ^ meta.group.sql punctuation.section.group.end.sql
+--                                                            ^ punctuation.terminator.statement.sql
 
 -- CREATE TABLE <table name> ( <column name> SERIAL PRIMARY KEY )
 --   PARTITION BY RANGE ( <column name> )
@@ -9325,7 +9349,7 @@ CREATE TABLESPACE ts OWNER bob LOCATION '/data' WITH (seq_page_cost = 1);
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                              ^^^^ keyword.other.sql
 --                                                   ^ meta.group.sql punctuation.section.group.begin.sql
---                                                    ^^^^^^^^^^^^^ meta.group.sql meta.column-name.sql
+--                                                    ^^^^^^^^^^^^^ meta.group.sql variable.parameter.psql
 --                                                                  ^ meta.group.sql keyword.operator.comparison.sql
 --                                                                    ^ meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                     ^ meta.group.sql punctuation.section.group.end.sql
@@ -10181,7 +10205,7 @@ CREATE USER MAPPING FOR bob SERVER s OPTIONS (user 'bob');
 --                                 ^ meta.other-name.sql
 --                                   ^^^^^^^ keyword.other.ddl.psql
 --                                           ^ meta.group.sql punctuation.section.group.begin.sql
---                                            ^^^^ meta.group.sql meta.column-name.sql
+--                                            ^^^^ meta.group.sql variable.parameter.psql
 --                                                 ^ meta.group.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                  ^^^ meta.group.sql meta.string.sql string.quoted.single.sql
 --                                                     ^ meta.group.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -10258,7 +10282,7 @@ CREATE VIEW v WITH (security_barrier = true) AS SELECT 1;
 --          ^ entity.name.struct.other.sql
 --            ^^^^ keyword.other.sql
 --                 ^ punctuation.section.group.begin.sql
---                  ^^^^^^^^^^^^^^^^ meta.column-name.sql
+--                  ^^^^^^^^^^^^^^^^ variable.parameter.psql
 --                                   ^ keyword.operator.comparison.sql
 --                                     ^^^^ constant.language.boolean.true.sql
 --                                         ^ punctuation.section.group.end.sql
@@ -15135,17 +15159,17 @@ WAIT FOR LSN '0/0306EE20' WITH (MODE 'standby_write', TIMEOUT '100ms', NO_THROW)
 --                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                        ^^^^ keyword.other.psql
 --                             ^ punctuation.section.group.begin.sql
---                              ^^^^ meta.column-name.sql
+--                              ^^^^ variable.parameter.psql
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                    ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                  ^ punctuation.separator.sequence.sql
---                                                    ^^^^^^^ meta.column-name.sql
+--                                                    ^^^^^^^ variable.parameter.psql
 --                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                             ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                   ^ punctuation.separator.sequence.sql
---                                                                     ^^^^^^^^ meta.column-name.sql
+--                                                                     ^^^^^^^^ variable.parameter.psql
 --                                                                             ^ punctuation.section.group.end.sql
 --                                                                              ^ punctuation.terminator.statement.sql
 

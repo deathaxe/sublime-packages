@@ -125,6 +125,17 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:add|set|drop)\b
       scope: keyword.other.ddl.psql
+    - match: (?:({{simple_identifier}})(\.))?{{simple_identifier}}
+      scope: variable.parameter.psql
+      captures:
+        2: punctuation.accessor.dot.sql
+      push: pgsql-inside-parameter-value
+    - include: expressions-or-column-names
+
+  pgsql-inside-parameter-value:
+    # [ = ] <value> of a parameter
+    - include: pop-before-next-item
+    - include: pop-before-terminator
     - include: expressions-or-column-names
 
   pgsql-inside-create-definition-statement:
