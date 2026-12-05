@@ -127,6 +127,11 @@ contexts:
       scope: keyword.other.ddl.psql
     - include: expressions-or-column-names
 
+  pgsql-inside-create-definition-statement:
+    # rest of CREATE AGGREGATE | OPERATOR | TEXT SEARCH ... statements: see <definition>
+    - include: pgsql-definition-lists
+    - include: inside-create-common-statement
+
   pgsql-definition-lists:
     # <definition> ::= ( <name> [ = <value> ] [ , ... ] )
     #   (CREATE AGGREGATE | COLLATION | OPERATOR | STATISTICS | TEXT SEARCH ...)
@@ -221,14 +226,10 @@ contexts:
     - match: \b(?i:aggregate)\b
       scope: keyword.other.ddl.sql
       set:
-        - pgsql-inside-create-aggregate-statement
+        - pgsql-inside-create-definition-statement
         - function-meta
         - maybe-function-signature
         - expect-function-creation-name
-
-  pgsql-inside-create-aggregate-statement:
-    - include: pgsql-definition-lists
-    - include: inside-create-common-statement
 
 ###[ DDL CREATE CAST STATEMENTS ]##############################################
 
@@ -429,7 +430,7 @@ contexts:
         - expect-other-creation-name
     - match: (?=\S)
       set:
-        - pgsql-inside-create-operator-statement
+        - pgsql-inside-create-definition-statement
         - pgsql-expect-operator-creation-name
 
   pgsql-expect-operator-creation-name:
@@ -493,10 +494,6 @@ contexts:
 
   pgsql-inside-create-operator-family-statement:
     - include: pgsql-access-method-clauses
-    - include: inside-create-common-statement
-
-  pgsql-inside-create-operator-statement:
-    - include: pgsql-definition-lists
     - include: inside-create-common-statement
 
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
@@ -1132,12 +1129,8 @@ contexts:
     - match: \b(?i:configuration|dictionary|parser|template)\b
       scope: keyword.other.ddl.sql
       set:
-        - pgsql-inside-create-text-search-statement
+        - pgsql-inside-create-definition-statement
         - expect-other-creation-name
-
-  pgsql-inside-create-text-search-statement:
-    - include: pgsql-definition-lists
-    - include: inside-create-common-statement
 
 ###[ DDL CREATE TRANSFORM STATEMENTS ]########################################
 
@@ -1148,6 +1141,9 @@ contexts:
     #   ( <argument type> [ , ... ] ) )
     # https://www.postgresql.org/docs/current/sql-createtransform.html
     - meta_prepend: true
+    - include: pgsql-transform-language-clause
+
+  pgsql-transform-language-clause:
     - match: \b(?i:language)\b
       scope: keyword.other.ddl.psql
       set: maybe-function-language-name
@@ -1475,9 +1471,7 @@ contexts:
     #   LANGUAGE <language name> [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droptransform.html
     - meta_prepend: true
-    - match: \b(?i:language)\b
-      scope: keyword.other.ddl.psql
-      set: maybe-function-language-name
+    - include: pgsql-transform-language-clause
 
 ###[ DDL DROP USER MAPPING STATEMENTS ]#########################################
 

@@ -314,14 +314,11 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - role-meta
-        - mysql-inside-create-user-statement
+        - mysql-user-option-list
         - mysql-maybe-create-user-name-list
         - mysql-maybe-user-identification
         - expect-role-name-declaration
         - mysql-maybe-create-user-if-exists-clause
-
-  mysql-inside-create-user-statement:
-    - include: mysql-user-option-list
 
   mysql-maybe-create-user-if-exists-clause:
     - meta_include_prototype: false
@@ -496,13 +493,9 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - mysql-event-meta
-        - mysql-inside-alter-event-statement
+        - mysql-inside-create-event-statement
         - expect-event-name
         - mysql-maybe-alter-event-if-exists-clause
-
-  mysql-inside-alter-event-statement:
-    - include: mysql-event-option-list
-    - include: pop-before-reserved-word
 
   mysql-maybe-alter-event-if-exists-clause:
     - meta_include_prototype: false
@@ -859,14 +852,11 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - role-meta
-        - mysql-inside-alter-user-statement
+        - mysql-user-option-list
         - mysql-maybe-user-identification-list
         - mysql-maybe-user-identification
         - expect-role-name
         - mysql-maybe-alter-user-if-exists-clause
-
-  mysql-inside-alter-user-statement:
-    - include: mysql-user-option-list
 
   mysql-maybe-alter-user-if-exists-clause:
     - meta_include_prototype: false
