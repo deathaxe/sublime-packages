@@ -98,8 +98,14 @@ contexts:
     - match: \b(?i:assembly)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-assembly-meta
         - tsql-inside-create-assembly-statement
         - expect-other-creation-name
+
+  tsql-assembly-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.assembly.sql
+    - include: immediately-pop
 
   tsql-inside-create-assembly-statement:
     - include: authorization-clauses
@@ -117,8 +123,14 @@ contexts:
     - match: \b(?i:catalog)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-catalog-meta
         - tsql-inside-create-catalog-statement
         - expect-other-creation-name
+
+  tsql-catalog-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.catalog.sql
+    - include: immediately-pop
 
   tsql-inside-create-catalog-statement:
     - match: \b(?i:on)\b
@@ -171,8 +183,14 @@ contexts:
     - match: \b(?i:certificate)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-certificate-meta
         - tsql-inside-create-certificate-statement
         - expect-other-creation-name
+
+  tsql-certificate-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.certificate.sql
+    - include: immediately-pop
 
   tsql-inside-create-certificate-statement:
     - include: authorization-clauses
@@ -214,6 +232,7 @@ contexts:
     - match: \b(?i:key)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-key-meta
         - tsql-inside-create-key-statement
         - expect-other-creation-name
 
@@ -294,6 +313,11 @@ contexts:
       push: tsql-inside-encryption-clause
     - include: inside-create-with-clause
 
+  tsql-key-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.key.sql
+    - include: immediately-pop
+
   tsql-master-key:
     # <create master key statement> ::= CREATE MASTER KEY
     #   [ ENCRYPTION BY PASSWORD = '<password>' ]
@@ -311,7 +335,9 @@ contexts:
   tsql-maybe-master-key-type:
     - match: \b(?i:key)\b
       scope: keyword.other.ddl.sql
-      set: tsql-inside-master-key-statement
+      set:
+        - tsql-key-meta
+        - tsql-inside-master-key-statement
     - include: else-pop
 
   tsql-inside-master-key-statement:
@@ -398,9 +424,16 @@ contexts:
       set: tsql-maybe-create-partition-object-type
 
   tsql-maybe-create-partition-object-type:
-    - match: \b(?i:function|scheme)\b
+    - match: \b(?i:function)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-partition-function-meta
+        - tsql-inside-partition-object-statement
+        - expect-other-creation-name
+    - match: \b(?i:scheme)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-partition-scheme-meta
         - tsql-inside-partition-object-statement
         - expect-other-creation-name
     - include: else-pop
@@ -456,6 +489,16 @@ contexts:
     - match: (?=\S)
       push: tsql-expect-filegroup-name
 
+  tsql-partition-function-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.partition-function.sql
+    - include: immediately-pop
+
+  tsql-partition-scheme-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.partition-scheme.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
   inside-create-role-statement:
@@ -472,9 +515,15 @@ contexts:
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-rule-meta
         - inside-create-common-statement
         - maybe-assignment-as
         - expect-other-creation-name
+
+  tsql-rule-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.rule.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
@@ -498,6 +547,7 @@ contexts:
     - match: \b(?i:statistics)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-statistics-meta
         - tsql-inside-create-statistics-statement
         - expect-other-creation-name
 
@@ -506,6 +556,11 @@ contexts:
     - include: column-name-lists
     - include: create-with-clauses
     - include: inside-create-common-statement
+
+  tsql-statistics-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statistics.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE SYNONYM STATEMENTS ]###########################################
 
@@ -516,6 +571,7 @@ contexts:
     - match: \b(?i:synonym)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-synonym-meta
         - tsql-inside-create-synonym-clause
         - expect-other-creation-name
 
@@ -524,6 +580,11 @@ contexts:
       scope: keyword.other.ddl.sql
       set: expect-table-name
     - include: else-pop
+
+  tsql-synonym-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.synonym.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -711,7 +772,12 @@ contexts:
     - meta_prepend: true
     - include: tsql-drop-aggregate
     - include: tsql-drop-assembly
+    - include: tsql-drop-catalog
+    - include: tsql-drop-certificate
     - include: tsql-drop-key
+    - include: tsql-drop-rule
+    - include: tsql-drop-statistics
+    - include: tsql-drop-synonym
     - include: tsql-partition-object
     - include: tsql-master-key
     - include: drop-sequence
@@ -722,28 +788,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-view-transact-sql
     - meta_prepend: true
     - include: other-name-separators
-
-###[ DDL DROP ASSEMBLY STATEMENTS ]############################################
-
-  tsql-drop-assembly:
-    # <drop assembly statement> ::= DROP ASSEMBLY [ IF EXISTS ] <assembly name> [ , ... ]
-    #   [ WITH NO DEPENDENTS ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-assembly-transact-sql
-    - match: \b(?i:assembly)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - tsql-inside-drop-assembly-statement
-        - expect-other-name
-        - maybe-if-exists-clause
-
-  tsql-inside-drop-assembly-statement:
-    - include: other-name-separators
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - tsql-with-simple-option-list
-    - include: else-pop
 
 ###[ DDL DROP AGGREGATE STATEMENTS ]###########################################
 
@@ -757,29 +801,54 @@ contexts:
         - expect-function-name
         - maybe-if-exists-clause
 
-###[ DDL DROP KEY STATEMENTS ]#################################################
+###[ DDL DROP ASSEMBLY STATEMENTS ]############################################
 
-  tsql-drop-key:
-    # <drop asymmetric key statement> ::= DROP ASYMMETRIC KEY <key name>
-    #   [ REMOVE PROVIDER KEY ]
-    # <drop symmetric key statement> ::= DROP SYMMETRIC KEY <key name>
-    #   [ REMOVE PROVIDER KEY ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-asymmetric-key-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-symmetric-key-transact-sql
-    - match: \b(?i:key)\b
+  tsql-drop-assembly:
+    # <drop assembly statement> ::= DROP ASSEMBLY [ IF EXISTS ] <assembly name> [ , ... ]
+    #   [ WITH NO DEPENDENTS ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-assembly-transact-sql
+    - match: \b(?i:assembly)\b
       scope: keyword.other.ddl.sql
       set:
-        - tsql-maybe-remove-provider-key-keyword
+        - tsql-assembly-meta
+        - tsql-inside-drop-assembly-statement
         - expect-other-name
         - maybe-if-exists-clause
 
-  tsql-maybe-remove-provider-key-keyword:
-    - match: \b(?i:remove|provider)\b
-      scope: keyword.other.ddl.tsql
-    - match: \b(?i:key)\b
-      scope: keyword.other.ddl.tsql
-      pop: 1
+  tsql-inside-drop-assembly-statement:
+    - include: other-name-separators
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - tsql-with-simple-option-list
     - include: else-pop
+
+###[ DDL DROP CATALOG STATEMENTS ]#############################################
+
+  tsql-drop-catalog:
+    # <drop fulltext catalog statement> ::= DROP FULLTEXT CATALOG <catalog name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-fulltext-catalog-transact-sql
+    - match: \b(?i:catalog)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-catalog-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP CERTIFICATE STATEMENTS ]#########################################
+
+  tsql-drop-certificate:
+    # <drop certificate statement> ::= DROP CERTIFICATE <certificate name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-certificate-transact-sql
+    - match: \b(?i:certificate)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-certificate-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
@@ -803,6 +872,70 @@ contexts:
     - include: on-table-names
     - include: index-name-separators
 
+###[ DDL DROP KEY STATEMENTS ]#################################################
+
+  tsql-drop-key:
+    # <drop asymmetric key statement> ::= DROP ASYMMETRIC KEY <key name>
+    #   [ REMOVE PROVIDER KEY ]
+    # <drop symmetric key statement> ::= DROP SYMMETRIC KEY <key name>
+    #   [ REMOVE PROVIDER KEY ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-asymmetric-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-symmetric-key-transact-sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-key-meta
+        - tsql-maybe-remove-provider-key-keyword
+        - expect-other-name
+        - maybe-if-exists-clause
+
+  tsql-maybe-remove-provider-key-keyword:
+    - match: \b(?i:remove|provider)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.tsql
+      pop: 1
+    - include: else-pop
+
+###[ DDL DROP RULE STATEMENTS ]################################################
+
+  tsql-drop-rule:
+    # <drop rule statement> ::= DROP RULE [ IF EXISTS ] <rule name> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-rule-transact-sql
+    - match: \b(?i:rule)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-rule-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP STATISTICS STATEMENTS ]##########################################
+
+  tsql-drop-statistics:
+    # <drop statistics statement> ::= DROP STATISTICS <table name> . <statistics name> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-statistics-transact-sql
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-statistics-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP SYNONYM STATEMENTS ]#############################################
+
+  tsql-drop-synonym:
+    # <drop synonym statement> ::= DROP SYNONYM [ IF EXISTS ] <synonym name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-synonym-transact-sql
+    - match: \b(?i:synonym)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-synonym-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
   inside-drop-table-statement:
@@ -825,8 +958,10 @@ contexts:
 
   maybe-alter-target:
     - meta_prepend: true
+    - include: tsql-alter-assembly
     - include: tsql-alter-authorization
     - include: tsql-alter-catalog
+    - include: tsql-alter-certificate
     - include: tsql-alter-trigger
     - include: tsql-alter-view
     - include: tsql-partition-object
@@ -874,9 +1009,16 @@ contexts:
       set: tsql-maybe-partition-object-type
 
   tsql-maybe-partition-object-type:
-    - match: \b(?i:function|scheme)\b
+    - match: \b(?i:function)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-partition-function-meta
+        - tsql-inside-partition-object-statement
+        - expect-other-name
+    - match: \b(?i:scheme)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-partition-scheme-meta
         - tsql-inside-partition-object-statement
         - expect-other-name
     - include: else-pop
@@ -890,6 +1032,21 @@ contexts:
     - meta_prepend: true
     - include: tsql-with-options-clause
 
+###[ DDL ALTER ASSEMBLY STATEMENTS ]###########################################
+
+  tsql-alter-assembly:
+    # <alter assembly statement> ::= ALTER ASSEMBLY <assembly name>
+    #   [ FROM { <client assembly specifier> | <assembly bits> } ]
+    #   [ WITH <assembly option> [ , ... ] ] [ DROP FILE ... ] [ ADD FILE ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-assembly-transact-sql
+    - match: \b(?i:assembly)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-assembly-meta
+        - inside-alter-other-statement
+        - expect-other-name
+        - maybe-alter-other-if-exists-clause
+
 ###[ DDL ALTER CATALOG STATEMENTS ]############################################
 
   tsql-alter-catalog:
@@ -899,6 +1056,7 @@ contexts:
     - match: \b(?i:catalog)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-catalog-meta
         - tsql-inside-alter-catalog-statement
         - expect-other-name
 
@@ -908,6 +1066,21 @@ contexts:
     - include: tsql-catalog-as-default-clauses
     - include: create-with-clauses
     - include: inside-alter-common-statement
+
+###[ DDL ALTER CERTIFICATE STATEMENTS ]########################################
+
+  tsql-alter-certificate:
+    # <alter certificate statement> ::= ALTER CERTIFICATE <certificate name>
+    #   { REMOVE PRIVATE KEY | WITH PRIVATE KEY ( <private key spec> )
+    #   | WITH ACTIVE FOR BEGIN_DIALOG = { ON | OFF } }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-certificate-transact-sql
+    - match: \b(?i:certificate)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-certificate-meta
+        - inside-alter-other-statement
+        - expect-other-name
+        - maybe-alter-other-if-exists-clause
 
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
 
@@ -974,6 +1147,7 @@ contexts:
     - match: \b(?i:key)\b
       scope: keyword.other.ddl.sql
       set:
+        - tsql-key-meta
         - tsql-inside-alter-key-statement
         - expect-other-name
 
@@ -3113,9 +3287,8 @@ variables:
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
   # SYNONYM
   create_other_object_types: (?i:credential)
-  alter_other_object_types: (?i:assembly|certificate|credential)
-  drop_other_object_types: |-
-    (?xi: catalog | certificate | credential | rule | statistics | synonym )
+  alter_other_object_types: (?i:credential)
+  drop_other_object_types: (?i:credential)
 
   ddl_target_index_modifier: |-
     (?xi: clustered | fulltext | spatial | unique )

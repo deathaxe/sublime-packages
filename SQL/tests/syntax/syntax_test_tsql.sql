@@ -328,8 +328,9 @@ ALTER AGGREGATE x;
 
 -- ALTER ASSEMBLY <assembly name> WITH PERMISSION_SET = SAFE
 ALTER ASSEMBLY a WITH PERMISSION_SET = SAFE;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.assembly
+--^^^^ meta.statement.alter.sql - meta.assembly
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.assembly.sql
 --                                         ^ - meta.statement
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^ meta.other-name.sql
@@ -364,8 +365,9 @@ ALTER AUTHORIZATION ON SCHEMA::s TO u;
 
 -- ALTER CERTIFICATE <certificate name> WITH ACTIVE FOR BEGIN_DIALOG = ON
 ALTER CERTIFICATE c WITH ACTIVE FOR BEGIN_DIALOG = ON;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.certificate
+--^^^^ meta.statement.alter.sql - meta.certificate
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.certificate.sql
 --                                                   ^ - meta.statement
 --    ^^^^^^^^^^^ keyword.other.ddl.sql
 --                ^ meta.other-name.sql
@@ -411,8 +413,9 @@ ALTER DOMAIN d DROP DEFAULT;
 
 -- ALTER FULLTEXT CATALOG <catalog name> REBUILD
 ALTER FULLTEXT CATALOG c REBUILD;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.catalog
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.catalog
+--             ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.catalog.sql
 --                              ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
@@ -423,9 +426,10 @@ ALTER FULLTEXT CATALOG c REBUILD;
 
 -- ALTER FULLTEXT CATALOG <catalog name> REBUILD WITH ACCENT_SENSITIVITY = ON
 ALTER FULLTEXT CATALOG c REBUILD WITH ACCENT_SENSITIVITY = ON;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
---                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.catalog
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.catalog
+--             ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.catalog.sql
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.catalog.sql meta.clause.with.sql
 --                                                           ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
@@ -440,8 +444,9 @@ ALTER FULLTEXT CATALOG c REBUILD WITH ACCENT_SENSITIVITY = ON;
 
 -- ALTER FULLTEXT CATALOG <catalog name> REORGANIZE
 ALTER FULLTEXT CATALOG c REORGANIZE;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.catalog
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.catalog
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.catalog.sql
 --                                 ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
@@ -452,8 +457,9 @@ ALTER FULLTEXT CATALOG c REORGANIZE;
 
 -- ALTER FULLTEXT CATALOG <catalog name> AS DEFAULT
 ALTER FULLTEXT CATALOG c AS DEFAULT;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.catalog
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.catalog
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.catalog.sql
 --                                 ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
@@ -602,8 +608,9 @@ ALTER LOGIN l WITH PASSWORD = 'p';
 
 -- ALTER MASTER KEY ADD ENCRYPTION BY SERVICE MASTER KEY ;
 ALTER MASTER KEY ADD ENCRYPTION BY SERVICE MASTER KEY;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.key
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.key
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
 --                                                   ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
@@ -618,9 +625,10 @@ ALTER MASTER KEY ADD ENCRYPTION BY SERVICE MASTER KEY;
 
 -- ALTER MASTER KEY FORCE REGENERATE WITH ENCRYPTION BY PASSWORD = '<password>' ;
 ALTER MASTER KEY FORCE REGENERATE WITH ENCRYPTION BY PASSWORD = 'p';
--- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
---                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with - meta.key
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with - meta.key
+--           ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql
 --                                                                 ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
@@ -643,8 +651,9 @@ ALTER MASTER KEY FORCE REGENERATE WITH ENCRYPTION BY PASSWORD = 'p';
 
 -- ALTER PARTITION FUNCTION <partition function name> ( ) SPLIT RANGE ( <boundary value> ) ;
 ALTER PARTITION FUNCTION pf () SPLIT RANGE (500);
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.partition-function
+--^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.partition-function
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.partition-function.sql
 --                                              ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^^ keyword.other.ddl.sql
@@ -665,8 +674,9 @@ ALTER PARTITION FUNCTION pf () SPLIT RANGE (500);
 
 -- ALTER PARTITION SCHEME <partition scheme name> NEXT USED <filegroup name> ;
 ALTER PARTITION SCHEME ps NEXT USED fg3;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.partition-scheme
+--^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.partition-scheme
+--              ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.partition-scheme.sql
 --                                     ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^^ keyword.other.ddl.sql
@@ -915,8 +925,9 @@ ALTER STATISTICS x;
 
 -- ALTER SYMMETRIC KEY <key name> ADD ENCRYPTION BY PASSWORD = '<password>' ;
 ALTER SYMMETRIC KEY k ADD ENCRYPTION BY PASSWORD = 'p';
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.key
+--^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
 --                                                    ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^^ keyword.other.ddl.sql
@@ -2004,8 +2015,9 @@ CREATE AGGREGATE a (@v nvarchar(4000), @d nvarchar(4)) RETURNS nvarchar(max) EXT
 
 -- CREATE ASSEMBLY <assembly name> AUTHORIZATION <owner name> FROM '<path>'
 CREATE ASSEMBLY a AUTHORIZATION dbo FROM 'a.dll';
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.assembly
+--^^^^^ meta.statement.create.sql - meta.assembly
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.assembly.sql
 --                                              ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -2021,9 +2033,10 @@ CREATE ASSEMBLY a AUTHORIZATION dbo FROM 'a.dll';
 -- CREATE ASSEMBLY <assembly name> FROM <assembly bits> , '<path>'
 --   WITH PERMISSION_SET = SAFE
 CREATE ASSEMBLY a FROM 0x4D5A, 'b.dll' WITH PERMISSION_SET = SAFE;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with - meta.assembly
+--^^^^^ meta.statement.create.sql - meta.clause.with - meta.assembly
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.assembly.sql - meta.clause.with
+--                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.assembly.sql meta.clause.with.sql
 --                                                               ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -2056,8 +2069,9 @@ CREATE ASSERTION a CHECK (1 = 1);
 
 -- CREATE ASYMMETRIC KEY <asym key name> FROM FILE = '<path>' ;
 CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk';
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
 --                                         ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^ keyword.other.ddl.sql
@@ -2073,8 +2087,9 @@ CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk';
 
 -- CREATE ASYMMETRIC KEY <asym key name> AUTHORIZATION <owner name> FROM PROVIDER <provider name>
 CREATE ASYMMETRIC KEY k AUTHORIZATION dbo FROM PROVIDER p;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
 --                                                       ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^ keyword.other.ddl.sql
@@ -2089,8 +2104,9 @@ CREATE ASYMMETRIC KEY k AUTHORIZATION dbo FROM PROVIDER p;
 
 -- CREATE ASYMMETRIC KEY <asym key name> FROM FILE = '<path>' ENCRYPTION BY PASSWORD = '<password>'
 CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk' ENCRYPTION BY PASSWORD = 'p';
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
 --                                                                      ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^ keyword.other.ddl.sql
@@ -2126,9 +2142,10 @@ CREATE CAST (int AS text) WITH FUNCTION f (int);
 -- CREATE CERTIFICATE <certificate name> ENCRYPTION BY PASSWORD = '<password>'
 --   WITH SUBJECT = '<subject>' ;
 CREATE CERTIFICATE c ENCRYPTION BY PASSWORD = 'p' WITH SUBJECT = 's';
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                                                ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with - meta.certificate
+--^^^^^ meta.statement.create.sql - meta.clause.with - meta.certificate
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql - meta.clause.with
+--                                                ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql
 --                                                                  ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^ keyword.other.ddl.sql
@@ -2150,8 +2167,9 @@ CREATE CERTIFICATE c ENCRYPTION BY PASSWORD = 'p' WITH SUBJECT = 's';
 
 -- CREATE CERTIFICATE <certificate name> FROM EXECUTABLE FILE = '<path>' ;
 CREATE CERTIFICATE c FROM EXECUTABLE FILE = 'c.dll';
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.certificate
+--^^^^^ meta.statement.create.sql - meta.certificate
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql
 --                                                 ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^ keyword.other.ddl.sql
@@ -2167,8 +2185,9 @@ CREATE CERTIFICATE c FROM EXECUTABLE FILE = 'c.dll';
 
 -- CREATE CERTIFICATE <certificate name> FROM ASSEMBLY <assembly name> ;
 CREATE CERTIFICATE c FROM ASSEMBLY a;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.certificate
+--^^^^^ meta.statement.create.sql - meta.certificate
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql
 --                                  ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^ keyword.other.ddl.sql
@@ -2180,8 +2199,9 @@ CREATE CERTIFICATE c FROM ASSEMBLY a;
 
 -- CREATE CERTIFICATE <certificate name> AUTHORIZATION <user name> FROM FILE = '<path>'
 CREATE CERTIFICATE c AUTHORIZATION dbo FROM FILE = 'c.cer';
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.certificate
+--^^^^^ meta.statement.create.sql - meta.certificate
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql
 --                                                        ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^ keyword.other.ddl.sql
@@ -2265,8 +2285,9 @@ CREATE DOMAIN d AS int;
 
 -- CREATE FULLTEXT CATALOG <catalog name> AS DEFAULT ;
 CREATE FULLTEXT CATALOG ftc AS DEFAULT;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.catalog
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.catalog
+--              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.catalog.sql
 --                                    ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -2278,8 +2299,9 @@ CREATE FULLTEXT CATALOG ftc AS DEFAULT;
 
 -- CREATE FULLTEXT CATALOG <catalog name> AS DEFAULT AUTHORIZATION <owner name>
 CREATE FULLTEXT CATALOG ftc AS DEFAULT AUTHORIZATION dbo;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.catalog
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.catalog
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.catalog.sql
 --                                                      ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -2293,9 +2315,10 @@ CREATE FULLTEXT CATALOG ftc AS DEFAULT AUTHORIZATION dbo;
 
 -- CREATE FULLTEXT CATALOG <catalog name> WITH <catalog option>
 CREATE FULLTEXT CATALOG ftc WITH ACCENT_SENSITIVITY = ON;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with - meta.catalog
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with - meta.catalog
+--              ^^^^^^^^^^^^ meta.statement.create.sql meta.catalog.sql - meta.clause.with
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.catalog.sql meta.clause.with.sql
 --                                                      ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -2309,8 +2332,9 @@ CREATE FULLTEXT CATALOG ftc WITH ACCENT_SENSITIVITY = ON;
 
 -- CREATE FULLTEXT CATALOG <catalog name> WITH <catalog option> AS DEFAULT
 CREATE FULLTEXT CATALOG ftc WITH ACCENT_SENSITIVITY = OFF AS DEFAULT;
---                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---                                                        ^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+--              ^^^^^^^^^^^^ meta.statement.create.sql meta.catalog.sql - meta.clause.with
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.catalog.sql meta.clause.with.sql
+--                                                        ^^^^^^^^^^ meta.statement.create.sql meta.catalog.sql - meta.clause.with
 --                                                                  ^ - meta.statement
 --                                                        ^^ keyword.operator.assignment.as.sql
 --                                                           ^^^^^^^ keyword.other.ddl.sql
@@ -2319,8 +2343,9 @@ CREATE FULLTEXT CATALOG ftc WITH ACCENT_SENSITIVITY = OFF AS DEFAULT;
 -- CREATE FULLTEXT CATALOG <catalog name> ON FILEGROUP <filegroup> IN PATH '<rootpath>'
 --   AUTHORIZATION <owner name>
 CREATE FULLTEXT CATALOG ftc ON FILEGROUP fg IN PATH 'c:\x' AUTHORIZATION dbo;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.catalog
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.catalog
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.catalog.sql
 --                                                                          ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -3115,8 +3140,9 @@ SELECT 1;
 
 -- CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>' ;
 CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'p';
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.key
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
 --                                            ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
@@ -3155,8 +3181,9 @@ CREATE OPERATOR x;
 -- CREATE PARTITION FUNCTION <partition function name> ( <input parameter type> )
 --   AS RANGE LEFT FOR VALUES ( <boundary value> , ... ) ;
 CREATE PARTITION FUNCTION pf (int) AS RANGE LEFT FOR VALUES (1, 100);
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.partition-function
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.partition-function
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.partition-function.sql
 --                                                                  ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
@@ -3184,8 +3211,9 @@ CREATE PARTITION FUNCTION pf (int) AS RANGE LEFT FOR VALUES (1, 100);
 -- CREATE PARTITION SCHEME <partition scheme name> AS PARTITION <partition function name>
 --   TO ( [ PRIMARY ] , <file group name> ) ;
 CREATE PARTITION SCHEME ps AS PARTITION pf TO ([PRIMARY], fg2);
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.partition-scheme
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.partition-scheme
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.partition-scheme.sql
 --                                                            ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
@@ -3207,20 +3235,21 @@ CREATE PARTITION SCHEME ps AS PARTITION pf TO ([PRIMARY], fg2);
 -- CREATE PARTITION SCHEME <partition scheme name> AS PARTITION <partition function name>
 --   ALL TO ( [ PRIMARY ] ) ;
 CREATE PARTITION SCHEME ps
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.partition-scheme
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.partition-scheme
+--               ^^^^^^^^^ meta.statement.create.sql meta.partition-scheme.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^^^^ keyword.other.ddl.sql
 --                      ^^ entity.name.struct.other.sql
 AS PARTITION pf
--- <- meta.statement.create.sql keyword.operator.assignment.as.sql
---^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.partition-scheme.sql keyword.operator.assignment.as.sql
+--^^^^^^^^^^^^^ meta.statement.create.sql meta.partition-scheme.sql
 -- ^^^^^^^^^ keyword.other.ddl.tsql
 --           ^^ meta.other-name.sql
 ALL TO ([PRIMARY]);
--- <- meta.statement.create.sql storage.modifier.tsql
---^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.partition-scheme.sql storage.modifier.tsql
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.partition-scheme.sql
 --                ^ - meta.statement
 --^ storage.modifier.tsql
 --  ^^ keyword.other.ddl.tsql
@@ -3983,8 +4012,9 @@ CREATE ROLE r AUTHORIZATION dbo;
 
 -- CREATE RULE <rule name> AS <condition expression>
 CREATE RULE r AS @v > 0;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.rule
+--^^^^^ meta.statement.create.sql - meta.rule
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.rule.sql
 --                     ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -3998,8 +4028,9 @@ CREATE RULE r AS @v > 0;
 
 -- CREATE RULE <schema name> . <rule name> AS <condition expression> AND <condition expression>
 CREATE RULE dbo.r AS @v > 0 AND @v < 10;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.rule
+--^^^^^ meta.statement.create.sql - meta.rule
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.rule.sql
 --                                     ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -4127,10 +4158,11 @@ CREATE SEQUENCE s
 
 -- CREATE STATISTICS <statistics name> ON <table name> ( <column name> , ... ) WITH FULLSCAN ;
 CREATE STATISTICS st ON dbo.t (a, b) WITH FULLSCAN;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                            ^^^^^^ meta.statement.create.sql meta.group.table-columns.sql
---                                   ^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with - meta.statistics
+--^^^^^ meta.statement.create.sql - meta.clause.with - meta.statistics
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statistics.sql - meta.clause.with
+--                            ^^^^^^ meta.statement.create.sql meta.statistics.sql meta.group.table-columns.sql
+--                                   ^^^^^^^^^^^^^ meta.statement.create.sql meta.statistics.sql meta.clause.with.sql
 --                                                ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^ keyword.other.ddl.sql
@@ -4155,9 +4187,10 @@ CREATE STATISTICS st ON dbo.t (a, b) WITH FULLSCAN;
 -- CREATE SYMMETRIC KEY <key name> WITH ALGORITHM = <algorithm>
 --   ENCRYPTION BY CERTIFICATE <certificate name> ;
 CREATE SYMMETRIC KEY k WITH ALGORITHM = AES_256 ENCRYPTION BY CERTIFICATE c;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with - meta.key
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with - meta.key
+--               ^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql
 --                                                                         ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
@@ -4180,8 +4213,9 @@ CREATE SYMMETRIC KEY k WITH ALGORITHM = AES_256 ENCRYPTION BY CERTIFICATE c;
 -- CREATE SYNONYM <schema name> . <synonym name> FOR <server name> . <database name>
 --   . <schema name> . <object name> ;
 CREATE SYNONYM dbo.s FOR srv.db.dbo.t;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.synonym
+--^^^^^ meta.statement.create.sql - meta.synonym
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.synonym.sql
 --                                   ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
@@ -6705,9 +6739,10 @@ DROP AGGREGATE IF EXISTS dbo.a;
 
 -- DROP ASSEMBLY IF EXISTS <assembly name> [ , ... ] WITH NO DEPENDENTS
 DROP ASSEMBLY IF EXISTS a, b WITH NO DEPENDENTS;
--- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.clause.with
---                           ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.clause.with.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.clause.with - meta.assembly
+--^^^ meta.statement.drop.sql - meta.clause.with - meta.assembly
+--   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.assembly.sql - meta.clause.with
+--                           ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.assembly.sql meta.clause.with.sql
 --                                             ^ - meta.statement - meta.clause.with
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
@@ -6727,8 +6762,9 @@ DROP ASSEMBLY IF EXISTS a, b WITH NO DEPENDENTS;
 
 -- DROP ASYMMETRIC KEY <key name> REMOVE PROVIDER KEY
 DROP ASYMMETRIC KEY k REMOVE PROVIDER KEY;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.key
+--^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
 --                                       ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^^^ keyword.other.ddl.sql
@@ -6753,8 +6789,9 @@ DROP CAST (int AS text);
 
 -- DROP CERTIFICATE <certificate name>
 DROP CERTIFICATE c;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.certificate
+--^^^ meta.statement.drop.sql - meta.certificate
+--   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.certificate.sql
 --                ^ - meta.statement
 --   ^^^^^^^^^^^ keyword.other.ddl.sql
 --               ^ meta.other-name.sql
@@ -6824,8 +6861,9 @@ DROP DOMAIN d;
 
 -- DROP FULLTEXT CATALOG <catalog name>
 DROP FULLTEXT CATALOG c;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.catalog
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.catalog
+--            ^^^^^^^^^ meta.statement.drop.sql meta.catalog.sql
 --                     ^ - meta.statement
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^^^^^^ keyword.other.ddl.sql
@@ -6912,8 +6950,9 @@ DROP LOGIN l;
 
 -- DROP MASTER KEY ;
 DROP MASTER KEY;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.key
+--^^^^^^^^^^ meta.statement.drop.sql - meta.key
+--          ^^^ meta.statement.drop.sql meta.key.sql
 --             ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
@@ -6921,13 +6960,30 @@ DROP MASTER KEY;
 --             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP PARTITION FUNCTION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP PARTITION FUNCTION <partition function name> ;
+DROP PARTITION FUNCTION pf;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.partition-function
+--^^^^^^^^^^^^^ meta.statement.drop.sql - meta.partition-function
+--             ^^^^^^^^^^^ meta.statement.drop.sql meta.partition-function.sql
+--                        ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^ meta.other-name.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP PARTITION SCHEME statements
 -- ----------------------------------------------------------------------------
 
 -- DROP PARTITION SCHEME <partition scheme name> ;
 DROP PARTITION SCHEME ps;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.partition-scheme
+--^^^^^^^^^^^^^ meta.statement.drop.sql - meta.partition-scheme
+--             ^^^^^^^^^ meta.statement.drop.sql meta.partition-scheme.sql
 --                      ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
@@ -6969,8 +7025,9 @@ DROP PROPERTY GRAPH g;
 
 -- DROP RULE IF EXISTS <rule name>
 DROP RULE IF EXISTS r;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.rule
+--^^^ meta.statement.drop.sql - meta.rule
+--   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.rule.sql
 --                   ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
@@ -7015,8 +7072,9 @@ DROP SEQUENCE s1, s2;
 
 -- DROP STATISTICS <table name> . <statistics name>
 DROP STATISTICS t.s;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.statistics
+--^^^ meta.statement.drop.sql - meta.statistics
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.statistics.sql
 --                 ^ - meta.statement
 --   ^^^^^^^^^^ keyword.other.ddl.sql
 --              ^ meta.other-name.sql
@@ -7030,8 +7088,9 @@ DROP STATISTICS t.s;
 
 -- DROP SYMMETRIC KEY <key name> ;
 DROP SYMMETRIC KEY k;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.key
+--^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
+--             ^^^^^ meta.statement.drop.sql meta.key.sql
 --                  ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
@@ -7045,8 +7104,9 @@ DROP SYMMETRIC KEY k;
 
 -- DROP SYNONYM <synonym name> ;
 DROP SYNONYM s;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.synonym
+--^^^ meta.statement.drop.sql - meta.synonym
+--   ^^^^^^^^^ meta.statement.drop.sql meta.synonym.sql
 --            ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
@@ -7163,6 +7223,7 @@ DROP TRIGGER IF EXISTS tr
 --              ^^^^^^ keyword.operator.logical.sql
 --                     ^^ meta.other-name.sql
     ON ALL SERVER;
+-- <- meta.statement.drop.sql meta.trigger.sql
 --^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
 --               ^ - meta.statement
 --  ^^ keyword.other.sql
