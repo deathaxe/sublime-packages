@@ -1782,6 +1782,7 @@ contexts:
     - include: else-pop
 
   inside-alter-common-statement:
+    - include: alter-common
     - include: literals-and-variables
     - include: else-pop
 
@@ -1806,6 +1807,7 @@ contexts:
         - maybe-if-exists-clause
 
   inside-alter-domain-statement:
+    # dialect actions before ADD | SET | DROP (PostgreSQL SET SCHEMA)
     - include: alter-common
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
@@ -1877,7 +1879,6 @@ contexts:
 
   inside-alter-other-statement:
     # hook for the actions of dialect objects
-    - include: alter-common
     - include: inside-alter-common-statement
 
   maybe-alter-other-if-exists-clause:
@@ -1959,7 +1960,6 @@ contexts:
     - include: expect-role-name
 
   inside-alter-role-statement:
-    - include: alter-common
     - include: inside-alter-common-statement
 
   maybe-alter-role-if-exists-clause:
@@ -1984,7 +1984,6 @@ contexts:
     - include: expect-database-name
 
   inside-alter-schema-statement:
-    - include: alter-common
     - include: inside-alter-common-statement
 
   maybe-alter-schema-if-exists-clause:
@@ -2006,7 +2005,6 @@ contexts:
 
   inside-alter-sequence-statement:
     - include: sequence-options
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
@@ -2298,7 +2296,6 @@ contexts:
     # <drop attribute definition> ::= DROP ATTRIBUTE <attribute name> RESTRICT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-attribute-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-attribute-definition
-    - include: alter-common
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
       push: inside-alter-type-add-action

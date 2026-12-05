@@ -1499,6 +1499,32 @@ contexts:
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
+  maybe-alter-target:
+    - meta_prepend: true
+    - include: pgsql-alter-aggregate
+    - include: pgsql-alter-collation
+    - include: pgsql-alter-default-privileges
+    - include: pgsql-alter-extension
+    - include: pgsql-alter-foreign-data-wrapper
+    - include: pgsql-alter-large-object
+    - include: pgsql-alter-operator
+    - include: pgsql-alter-policy
+    - include: pgsql-alter-publication
+    - include: pgsql-alter-user-mapping
+    - include: pgsql-alter-rule
+    - include: pgsql-alter-server
+    - include: pgsql-alter-subscription
+    - include: pgsql-alter-system
+    - include: pgsql-alter-text-search
+    - include: pgsql-alter-trigger
+    - include: pgsql-alter-view
+    - include: alter-domain
+    - include: alter-function
+    - include: alter-index
+    - include: alter-role
+    - include: alter-sequence
+    - include: alter-type
+
   alter-common:
     # <alter domain statement> ::= ALTER DOMAIN <domain name>
     #   { { SET DEFAULT <expression> | DROP DEFAULT } | { SET | DROP } NOT NULL
@@ -1654,32 +1680,6 @@ contexts:
     - include: alter-constraint-clause
     - include: else-pop
 
-  maybe-alter-target:
-    - meta_prepend: true
-    - include: pgsql-alter-aggregate
-    - include: pgsql-alter-collation
-    - include: pgsql-alter-default-privileges
-    - include: pgsql-alter-extension
-    - include: pgsql-alter-foreign-data-wrapper
-    - include: pgsql-alter-large-object
-    - include: pgsql-alter-operator
-    - include: pgsql-alter-policy
-    - include: pgsql-alter-publication
-    - include: pgsql-alter-user-mapping
-    - include: pgsql-alter-rule
-    - include: pgsql-alter-server
-    - include: pgsql-alter-subscription
-    - include: pgsql-alter-system
-    - include: pgsql-alter-text-search
-    - include: pgsql-alter-trigger
-    - include: pgsql-alter-view
-    - include: alter-domain
-    - include: alter-function
-    - include: alter-index
-    - include: alter-role
-    - include: alter-sequence
-    - include: alter-type
-
   pgsql-refresh-version-clauses:
     # <refresh version clause> ::= REFRESH VERSION (ALTER COLLATION)
     #   | REFRESH COLLATION VERSION (ALTER DATABASE)
@@ -1725,7 +1725,6 @@ contexts:
 
   pgsql-inside-alter-collation-statement:
     - include: pgsql-refresh-version-clauses
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER DEFAULT PRIVILEGES STATEMENTS ]#################################
@@ -1829,7 +1828,6 @@ contexts:
   pgsql-inside-alter-foreign-data-wrapper-statement:
     - include: pgsql-fdw-function-clauses
     - include: pgsql-options-clauses
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
@@ -1918,14 +1916,12 @@ contexts:
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
       push: pgsql-inside-operator-class-item-list
-    - include: alter-common
     - include: inside-alter-common-statement
 
   pgsql-inside-alter-operator-statement:
     - match: \b(?i:set)\b
       scope: keyword.other.ddl.psql
       push: pgsql-inside-alter-operator-set-action
-    - include: alter-common
     - include: inside-alter-common-statement
 
   pgsql-inside-alter-operator-set-action:
@@ -1949,7 +1945,6 @@ contexts:
   pgsql-inside-alter-policy-statement:
     - include: on-table-names
     - include: pgsql-policy-clauses
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER PUBLICATION STATEMENTS ]########################################
@@ -1973,7 +1968,6 @@ contexts:
     - match: \b(?i:set)\b
       scope: keyword.other.ddl.psql
       push: pgsql-inside-alter-publication-set-action
-    - include: alter-common
     - include: inside-alter-common-statement
 
   pgsql-inside-alter-publication-set-action:
@@ -2008,6 +2002,7 @@ contexts:
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
       push: pgsql-maybe-group-user-keyword
+    # SET | RESET actions before the role options (SET would start a statement)
     - include: alter-common
     # [ WITH ] <role option> [ ... ] (as CREATE ROLE)
     - include: inside-create-role-statement
@@ -2055,7 +2050,6 @@ contexts:
     - match: \b(?i:version)\b
       scope: storage.modifier.psql
     - include: pgsql-options-clauses
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER SUBSCRIPTION STATEMENTS ]#######################################
@@ -2074,7 +2068,6 @@ contexts:
 
   pgsql-inside-alter-subscription-statement:
     - include: pgsql-subscription-clauses
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER SYSTEM STATEMENTS ]#############################################
@@ -2312,7 +2305,6 @@ contexts:
         - maybe-other-name-sequence
         - expect-other-name
     - include: pgsql-definition-lists
-    - include: alter-common
     - include: inside-alter-common-statement
 
   pgsql-maybe-mapping-keyword:
@@ -2338,7 +2330,6 @@ contexts:
 
   pgsql-inside-alter-trigger-statement:
     - include: pgsql-depends-on-extension-clauses
-    - include: alter-common
     - include: inside-alter-common-statement
 
   pgsql-depends-on-extension-clauses:

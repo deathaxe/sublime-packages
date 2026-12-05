@@ -325,7 +325,6 @@ contexts:
 
   cql-inside-alter-with-options-statement:
     - include: cql-alter-with-clauses
-    - include: alter-common
     - include: inside-alter-common-statement
 
   cql-alter-with-clauses:

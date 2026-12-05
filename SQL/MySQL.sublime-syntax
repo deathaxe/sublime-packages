@@ -515,7 +515,6 @@ contexts:
 
   mysql-inside-alter-library-statement:
     - include: mysql-comment-keywords
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
@@ -898,7 +897,6 @@ contexts:
   mysql-inside-alter-view-statement:
     - include: mysql-view-column-lists
     - include: as-subquery-clause
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DML DELETE STATEMENTS ]###################################################

@@ -682,15 +682,6 @@ contexts:
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
-  alter-common:
-    # <alter role statement> ::= ALTER ROLE <role name>
-    #   { ADD MEMBER <database principal> | DROP MEMBER <database principal>
-    #   | WITH NAME = <new name> }
-    # (WITH NAME = <new name> also applies to ALTER USER, ALTER LOGIN, ...)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
-    - meta_prepend: true
-    - include: tsql-with-options-clause
-
   maybe-alter-target:
     - meta_prepend: true
     - include: tsql-alter-authorization
@@ -745,6 +736,15 @@ contexts:
         - tsql-inside-partition-object-statement
         - expect-other-name
     - include: else-pop
+
+  alter-common:
+    # <alter role statement> ::= ALTER ROLE <role name>
+    #   { ADD MEMBER <database principal> | DROP MEMBER <database principal>
+    #   | WITH NAME = <new name> }
+    # (WITH NAME = <new name> also applies to ALTER USER, ALTER LOGIN, ...)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
+    - meta_prepend: true
+    - include: tsql-with-options-clause
 
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 
@@ -804,7 +804,6 @@ contexts:
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
     - include: tsql-encryption-clauses
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER LOGIN STATEMENTS ]##############################################
@@ -823,7 +822,6 @@ contexts:
   tsql-inside-alter-login-statement:
     - match: \b(?i:enable|disable)\b
       scope: keyword.other.ddl.tsql
-    - include: alter-common
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
