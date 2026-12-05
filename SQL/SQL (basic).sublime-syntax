@@ -2431,7 +2431,7 @@ contexts:
     - match: \b(?i:set)\b{{set_statement_lookahead}}
       scope: keyword.other.dml.sql
       push:
-        - set-meta
+        - inside-set-statement
         - maybe-set-target
 
   maybe-set-target:
@@ -2556,7 +2556,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  set-meta:
+  inside-set-statement:
     - meta_scope: meta.statement.set.sql
     - include: pop-before-statement-end
     # <assignment statement> ::= <singleton variable assignment> | <multiple variable assignment>

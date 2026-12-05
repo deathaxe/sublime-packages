@@ -1354,7 +1354,7 @@ contexts:
         - expect-role-name
     - include: else-pop
 
-  set-meta:
+  inside-set-statement:
     # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
     - meta_prepend: true
     - include: mysql-variable-scope-modifiers
@@ -1603,7 +1603,7 @@ contexts:
 
   mysql-inside-install-set-clause:
     # the variable assignments of a SET statement
-    - include: set-meta
+    - include: inside-set-statement
 
   mysql-inside-restart-statement:
     - meta_include_prototype: false
