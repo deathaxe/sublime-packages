@@ -9767,8 +9767,10 @@ DROP USER IF EXISTS ify, clara@localhost ;
 
 -- DROP VIEW <view name> CASCADE
 DROP VIEW v CASCADE;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.view
+-- ^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^ meta.statement.drop.sql meta.view.sql
+--          ^^^^^^^ meta.statement.drop.sql - meta.view
 --                 ^ - meta.statement
 -- ^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
@@ -9778,8 +9780,10 @@ DROP VIEW v CASCADE;
 
 -- DROP VIEW IF EXISTS <view name> , <view name> RESTRICT
 DROP VIEW IF EXISTS v1, v2 RESTRICT;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.view
+-- ^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                         ^^^^^^^^ meta.statement.drop.sql - meta.view
 --                                 ^ - meta.statement
 -- ^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql

@@ -2430,6 +2430,14 @@ DROP AGGREGATE IF EXISTS ks.average (int);
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP DOMAIN statements
+-- ----------------------------------------------------------------------------
+
+-- DROP DOMAIN <domain name> (no Cassandra statement)
+DROP DOMAIN d;
+--   ^^^^^^ - keyword.other.ddl - meta.domain
+
+-- ----------------------------------------------------------------------------
 -- DROP FUNCTION statements
 -- ----------------------------------------------------------------------------
 
@@ -2520,8 +2528,9 @@ DROP KEYSPACE IF EXISTS k;
 
 -- DROP MATERIALIZED VIEW IF EXISTS <view name>
 DROP MATERIALIZED VIEW IF EXISTS mv;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.view
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.view
+--                ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
 --                                 ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^^^^^ keyword.other.ddl.sql
@@ -2558,6 +2567,14 @@ DROP ROLE IF EXISTS r;
 --           ^^^^^^ keyword.operator.logical.sql
 --                  ^ meta.role-name.sql
 --                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SEQUENCE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SEQUENCE <sequence name> (no Cassandra statement)
+DROP SEQUENCE s;
+--   ^^^^^^^^ - keyword.other.ddl - meta.sequence
 
 -- ----------------------------------------------------------------------------
 -- DROP TABLE statements
@@ -2612,8 +2629,9 @@ DROP TRIGGER IF EXISTS tr ON t;
 
 -- DROP TYPE <udt name>
 DROP TYPE ty;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.type
+--^^^ meta.statement.drop.sql - meta.type
+--   ^^^^^^^ meta.statement.drop.sql meta.type.sql
 --          ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
@@ -2622,8 +2640,9 @@ DROP TYPE ty;
 
 -- DROP TYPE IF EXISTS <udt name>
 DROP TYPE IF EXISTS ks.ty;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.type
+--^^^ meta.statement.drop.sql - meta.type
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.type.sql
 --                       ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql

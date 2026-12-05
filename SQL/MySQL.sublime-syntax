@@ -379,6 +379,12 @@ contexts:
     - include: mysql-drop-event
     - include: mysql-drop-tablespace
 
+  inside-drop-common-statement:
+    # <drop view statement> ::= DROP VIEW [ IF EXISTS ] <view name> [ , ... ] [ RESTRICT | CASCADE ]
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-view.html
+    - meta_prepend: true
+    - include: other-name-separators
+
 ###[ DDL DROP EVENT STATEMENTS ]###############################################
 
   mysql-drop-event:
@@ -407,14 +413,6 @@ contexts:
     - include: default-constants
     - include: constants
     - include: numbers
-
-###[ DDL DROP OTHER STATEMENTS ]###############################################
-
-  inside-drop-other-statement:
-    # <drop view statement> ::= DROP VIEW [ IF EXISTS ] <view name> [ , ... ] [ RESTRICT | CASCADE ]
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-view.html
-    - meta_prepend: true
-    - include: other-name-separators
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 

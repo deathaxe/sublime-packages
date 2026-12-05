@@ -5286,8 +5286,10 @@ DELETE FROM t FOR PORTION OF p FROM CAST(d AS DATE) TO LOCALTIMESTAMP;
 
 -- DROP ASSERTION <constraint name> RESTRICT
 DROP ASSERTION a RESTRICT;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.assertion
+--^^^ meta.statement.drop.sql - meta.assertion
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.assertion.sql
+--               ^^^^^^^^ meta.statement.drop.sql - meta.assertion
 --                       ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
@@ -5317,13 +5319,32 @@ DROP CAST (t1 AS INTEGER) CASCADE;
 --                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLLATION <collation name> RESTRICT
+DROP COLLATION c RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.collation
+--^^^ meta.statement.drop.sql - meta.collation
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.collation.sql
+--               ^^^^^^^^ meta.statement.drop.sql - meta.collation
+--                       ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.other-name.sql
+--               ^^^^^^^^ keyword.other.sql
+--                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements
 -- ----------------------------------------------------------------------------
 
 -- DROP DOMAIN <domain name> CASCADE
 DROP DOMAIN d CASCADE;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.domain
+--^^^ meta.statement.drop.sql - meta.domain
+--   ^^^^^^^^^ meta.statement.drop.sql meta.domain.sql
+--            ^^^^^^^ meta.statement.drop.sql - meta.domain
 --                   ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
@@ -5333,8 +5354,10 @@ DROP DOMAIN d CASCADE;
 
 -- DROP DOMAIN <domain name> RESTRICT
 DROP DOMAIN d RESTRICT;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.domain
+--^^^ meta.statement.drop.sql - meta.domain
+--   ^^^^^^^^^ meta.statement.drop.sql meta.domain.sql
+--            ^^^^^^^^ meta.statement.drop.sql - meta.domain
 --                    ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
@@ -5435,8 +5458,10 @@ DROP SPECIFIC FUNCTION f1 RESTRICT;
 
 -- DROP PROPERTY GRAPH <property graph name> RESTRICT
 DROP PROPERTY GRAPH g RESTRICT;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.graph
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.graph
+--            ^^^^^^^^ meta.statement.drop.sql meta.graph.sql
+--                    ^^^^^^^^ meta.statement.drop.sql - meta.graph
 --                            ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
@@ -5447,8 +5472,10 @@ DROP PROPERTY GRAPH g RESTRICT;
 
 -- DROP PROPERTY GRAPH <property graph name> CASCADE
 DROP PROPERTY GRAPH g CASCADE;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.graph
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.graph
+--            ^^^^^^^^ meta.statement.drop.sql meta.graph.sql
+--                    ^^^^^^^ meta.statement.drop.sql - meta.graph
 --                           ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
@@ -5525,8 +5552,10 @@ DROP SCHEMA s RESTRICT;
 
 -- DROP SEQUENCE <sequence generator name> RESTRICT
 DROP SEQUENCE seq RESTRICT;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.sequence
+--^^^ meta.statement.drop.sql - meta.sequence
+--   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.sequence.sql
+--                ^^^^^^^^ meta.statement.drop.sql - meta.sequence
 --                        ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
@@ -5619,8 +5648,10 @@ DROP TRIGGER tr;
 
 -- DROP TYPE <schema-resolved user-defined type name> CASCADE
 DROP TYPE ty CASCADE;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.type
+--^^^ meta.statement.drop.sql - meta.type
+--   ^^^^^^^^ meta.statement.drop.sql meta.type.sql
+--           ^^^^^^^ meta.statement.drop.sql - meta.type
 --                  ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
@@ -5634,8 +5665,10 @@ DROP TYPE ty CASCADE;
 
 -- DROP VIEW <table name> RESTRICT
 DROP VIEW v RESTRICT;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^ meta.statement.drop.sql meta.view.sql
+--          ^^^^^^^^ meta.statement.drop.sql - meta.view
 --                  ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
@@ -5645,8 +5678,10 @@ DROP VIEW v RESTRICT;
 
 -- DROP VIEW <table name> CASCADE
 DROP VIEW v CASCADE;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^ meta.statement.drop.sql meta.view.sql
+--          ^^^^^^^ meta.statement.drop.sql - meta.view
 --                 ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql

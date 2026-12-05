@@ -1462,15 +1462,38 @@ contexts:
   maybe-drop-target:
     - include: ddl-target-modifiers
     - include: drop-cast
+    - include: drop-collation
+    - include: drop-domain
     - include: drop-function
     - include: drop-index
+    - include: drop-property-graph
     - include: drop-role
     - include: drop-schema
+    - include: drop-sequence
     - include: drop-table
     - include: drop-transform
     - include: drop-trigger
+    - include: drop-type
+    - include: drop-view
     - include: drop-other
     - include: else-pop
+
+  inside-drop-common-statement:
+    # hook for the rest of DROP statements (dialects: lists of names)
+    - include: else-pop
+
+###[ DDL DROP ASSERTION STATEMENTS ]###########################################
+
+  drop-assertion:
+    # <drop assertion statement> ::= DROP ASSERTION <constraint name> [ <drop behavior> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-assertion-statement
+    - match: \b(?i:assertion)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - assertion-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP CAST STATEMENTS ]################################################
 
@@ -1484,6 +1507,32 @@ contexts:
       set:
         - cast-meta
         - maybe-cast-data-type-group
+        - maybe-if-exists-clause
+
+###[ DDL DROP COLLATION STATEMENTS ]###########################################
+
+  drop-collation:
+    # <drop collation statement> ::= DROP COLLATION <collation name> <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-collation-statement
+    - match: \b(?i:collation)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - collation-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP DOMAIN STATEMENTS ]##############################################
+
+  drop-domain:
+    # <drop domain statement> ::= DROP DOMAIN <domain name> <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-statement
+    - match: \b(?i:domain)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - domain-meta
+        - inside-drop-common-statement
+        - expect-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
@@ -1550,25 +1599,31 @@ contexts:
 ###[ DDL DROP OTHER STATEMENTS ]###############################################
 
   drop-other:
-    # <drop view statement> ::= DROP VIEW <table name> <drop behavior>
-    # <drop domain statement> ::= DROP DOMAIN <domain name> <drop behavior>
-    # <drop sequence generator statement> ::=
-    #   DROP SEQUENCE <sequence generator name> <drop behavior>
-    # (likewise CHARACTER SET, COLLATION, TRANSLATION, ASSERTION, TYPE)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-view-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-sequence-generator-statement
+    # <drop character set statement> ::= DROP CHARACTER SET <character set name>
+    # (likewise TRANSLATION and dialect objects without a tree of their own)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-character-set-statement
     - match: \b{{ddl_target_other}}\b
       scope: keyword.other.ddl.sql
       set:
-        - inside-drop-other-statement
+        - inside-drop-common-statement
         - expect-other-name
         - maybe-if-exists-clause
         - maybe-ddl-target-other-suffix
 
-  inside-drop-other-statement:
-    # hook for the rest of dialect DROP statements (lists of names)
-    - include: else-pop
+###[ DDL DROP PROPERTY GRAPH STATEMENTS ]######################################
+
+  drop-property-graph:
+    # SQL/PGQ: <drop property graph statement> ::=
+    #   DROP PROPERTY GRAPH <property graph name> <drop behavior>
+    # (IF EXISTS is an Oracle extension)
+    # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/drop-property-graph.html
+    - match: \b(?i:graph)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - graph-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP ROLE STATEMENTS ]################################################
 
@@ -1606,6 +1661,20 @@ contexts:
   inside-drop-schema-statement:
     # hook for the options of dialects
     - include: else-pop
+
+###[ DDL DROP SEQUENCE STATEMENTS ]############################################
+
+  drop-sequence:
+    # <drop sequence generator statement> ::=
+    #   DROP SEQUENCE <sequence generator name> <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-sequence-generator-statement
+    - match: \b(?i:sequence)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - sequence-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
@@ -1668,6 +1737,33 @@ contexts:
 
   inside-drop-trigger-statement:
     - include: maybe-on-table-name
+
+###[ DDL DROP TYPE STATEMENTS ]################################################
+
+  drop-type:
+    # <drop data type statement> ::=
+    #   DROP TYPE <schema-resolved user-defined type name> <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-data-type-statement
+    - match: \b(?i:type)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - type-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP VIEW STATEMENTS ]################################################
+
+  drop-view:
+    # <drop view statement> ::= DROP VIEW <table name> <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-view-statement
+    - match: \b(?i:view)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - view-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 

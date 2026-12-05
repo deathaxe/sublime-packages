@@ -1255,6 +1255,12 @@ contexts:
     - include: pgsql-drop-policy
     - include: pgsql-drop-user-mapping
 
+  inside-drop-common-statement:
+    # DROP <object type> [ IF EXISTS ] <name> [ , ... ] [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropdomain.html
+    - meta_prepend: true
+    - include: other-name-separators
+
 ###[ DDL DROP AGGREGATE STATEMENTS ]###########################################
 
   pgsql-drop-aggregate:
@@ -1383,14 +1389,6 @@ contexts:
         - maybe-type-group
         - pgsql-expect-operator-name
     - include: else-pop
-
-###[ DDL DROP OTHER STATEMENTS ]###############################################
-
-  inside-drop-other-statement:
-    # DROP <object type> [ IF EXISTS ] <name> [ , ... ] [ CASCADE | RESTRICT ]
-    # https://www.postgresql.org/docs/current/sql-dropdomain.html
-    - meta_prepend: true
-    - include: other-name-separators
 
 ###[ DDL DROP OWNED STATEMENTS ]###############################################
 

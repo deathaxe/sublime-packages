@@ -20,6 +20,12 @@ contexts:
     - meta_prepend: true
     - include: create-assertion
 
+###[ DDL DROP STATEMENTS ]#####################################################
+
+  maybe-drop-target:
+    - meta_prepend: true
+    - include: drop-assertion
+
 ###[ LITERALS ]################################################################
 
   strings:

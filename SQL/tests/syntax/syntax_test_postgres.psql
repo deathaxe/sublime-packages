@@ -9724,8 +9724,10 @@ DROP DATABASE d (FORCE);
 
 -- <drop domain statement> ::= DROP DOMAIN IF EXISTS <domain name> [ , ... ] CASCADE
 DROP DOMAIN IF EXISTS d, e CASCADE;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.domain
+--^^^ meta.statement.drop.sql - meta.domain
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.domain.sql
+--                         ^^^^^^^ meta.statement.drop.sql - meta.domain
 --                                ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
