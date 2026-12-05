@@ -6856,7 +6856,7 @@ CREATE RULE r AS ON DELETE TO t DO INSERT INTO log VALUES (1);
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.statement.insert
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.insert
 --                                 ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.insert.sql
---                                                       ^^^^ meta.statement.create.sql meta.statement.insert.sql meta.statement.insert.sql
+--                                                       ^^^^ meta.statement.create.sql meta.statement.insert.sql - meta.statement.insert meta.statement.insert
 --                                                           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -6881,7 +6881,7 @@ CREATE RULE r AS ON UPDATE TO t DO ALSO (INSERT INTO log VALUES (1); DELETE FROM
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.statement.insert
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.insert
 --                                       ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.insert.sql
---                                                             ^^^^ meta.statement.create.sql meta.statement.insert.sql meta.statement.insert.sql
+--                                                             ^^^^ meta.statement.create.sql meta.statement.insert.sql - meta.statement.insert meta.statement.insert
 --                                                                 ^^ meta.statement.create.sql - meta.statement.delete - meta.statement.insert
 --                                                                   ^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.delete.sql
 --                                                                                ^ meta.statement.create.sql - meta.statement.delete

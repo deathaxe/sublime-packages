@@ -5900,7 +5900,7 @@ INSERT INTO t SELECT * FROM u WHERE a IN (SELECT a FROM v);
 -- INSERT INTO <insertion target> VALUES ( <row value expression> ) , ( <row value expression> )
 INSERT INTO t VALUES (1, 'a'), (2, 'b');
 -- <- meta.statement.insert.sql keyword.other.dml.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.statement.insert meta.statement.insert
 --                                     ^ - meta.statement
 --^^^^ keyword.other.dml.sql
 --     ^^^^ keyword.other.dml.sql

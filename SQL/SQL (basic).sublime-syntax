@@ -2170,17 +2170,15 @@ contexts:
     - match: \b(?i:default)\b
       scope: keyword.other.dml.II.sql
       set:
-        - insert-columns-and-source
+        - inside-insert-columns-and-source
         - maybe-default-values-keyword
     - match: \b(?i:values?)\b
       scope: keyword.other.dml.II.sql
-      set: insert-columns-and-source
+      set: inside-insert-columns-and-source
     - include: sql
 
-  insert-columns-and-source:
-    # content scope only: the VALUES keyword already carries the scope of `inside-insert-statement`
-    - meta_content_scope: meta.statement.insert.sql
-    - include: inside-insert-columns-and-source
+  insert-statement-end:
+    - include: pop-before-dml-statement-end
 
   inside-insert-columns-and-source:
     # a query after VALUES starts a new statement
@@ -2188,9 +2186,6 @@ contexts:
     - include: insert-statement-end
     - include: values-row-groups
     - include: sql
-
-  insert-statement-end:
-    - include: pop-before-dml-statement-end
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
