@@ -3353,7 +3353,7 @@ variables:
   routine_options: |-
     (?xi: append | encryption | native_compilation | recompile | schemabinding | view_metadata )
   tsql_permission_words: |-
-    (?xi: alter | authenticate | connect | control | definition | impersonate
+    (?xi: authenticate | connect | control | definition | impersonate
     | ownership | server | showplan | state | subscribe | take | view )
   legacy_table_hints: |-
     (?xi: nolock | readuncommitted | updlock | repeatableread | serializable

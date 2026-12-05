@@ -922,8 +922,10 @@ contexts:
     - include: else-pop
 
   maybe-on-commit-action:
-    - match: \b(?i:preserve|delete)\b
+    - match: \b(?i:preserve)\b
       scope: storage.modifier.sql
+    - match: \b(?i:delete)\b
+      scope: keyword.other.verb.dml.sql
     - include: maybe-rows
 
   inside-create-table-with-clause:
@@ -5978,10 +5980,14 @@ contexts:
     - match: \b(?i:all)\b
       scope: constant.language.sql
       push: maybe-all-privileges-keyword
-    # (the lookahead leaves ALTER, CREATE, ... without object type to the dialects)
-    - match: \b(?i:alter|create|drop|grant|revoke)\b(?=\s+{{ddl_target}}\b)
-      scope: constant.language.sql
+    # privileges named after the statement they allow are its verb
+    - match: \b(?i:alter|create|drop)\b
+      scope: keyword.other.verb.ddl.sql
       push: maybe-privilege-target-keyword
+    - match: \b(?i:select|insert|update|delete|truncate)\b
+      scope: keyword.other.verb.dml.sql
+    - match: \b(?i:execute)\b
+      scope: keyword.other.verb.control.sql
     - match: \b{{object_privilege_actions}}\b
       scope: constant.language.sql
 

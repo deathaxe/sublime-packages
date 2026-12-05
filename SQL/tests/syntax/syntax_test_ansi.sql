@@ -4294,7 +4294,7 @@ CREATE GLOBAL TEMPORARY TABLE tmp (a INTEGER) ON COMMIT DELETE ROWS;
 --                                          ^ punctuation.section.group.end.sql
 --                                            ^^ keyword.other.sql
 --                                               ^^^^^^ keyword.other.sql
---                                                      ^^^^^^ storage.modifier.sql
+--                                                      ^^^^^^ keyword.other.verb.dml.sql
 --                                                             ^^^^ storage.modifier.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
@@ -6294,9 +6294,9 @@ GRANT SELECT, UPDATE (a) ON TABLE t TO PUBLIC;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                           ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --          ^ punctuation.separator.sequence.sql
---            ^^^^^^ constant.language.sql
+--            ^^^^^^ keyword.other.verb.dml.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^ meta.column-name.sql
 --                     ^ punctuation.section.group.end.sql
@@ -6313,7 +6313,7 @@ GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                        ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^^ constant.language.sql
+--    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.sql
 --                        ^^^^^^^^ keyword.other.sql
@@ -6346,14 +6346,14 @@ GRANT INSERT (a, b), DELETE ON TABLE t TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                         ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^ punctuation.section.group.begin.sql
 --            ^ meta.column-name.sql
 --             ^ punctuation.separator.sequence.sql
 --               ^ meta.column-name.sql
 --                ^ punctuation.section.group.end.sql
 --                 ^ punctuation.separator.sequence.sql
---                   ^^^^^^ constant.language.sql
+--                   ^^^^^^ keyword.other.verb.dml.sql
 --                          ^^ keyword.other.sql
 --                             ^^^^^ keyword.other.sql
 --                                   ^ meta.table-name.sql
@@ -7029,7 +7029,7 @@ REVOKE GRANT OPTION FOR SELECT ON t FROM u CASCADE;
 --     ^^^^^ keyword.other.sql
 --           ^^^^^^ keyword.other.sql
 --                  ^^^ keyword.other.sql
---                      ^^^^^^ constant.language.sql
+--                      ^^^^^^ keyword.other.verb.dml.sql
 --                             ^^ keyword.other.sql
 --                                ^ meta.table-name.sql
 --                                  ^^^^ keyword.context.sql
@@ -7043,7 +7043,7 @@ REVOKE SELECT ON t FROM u RESTRICT;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^^^^^^ constant.language.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
 --            ^^ keyword.other.sql
 --               ^ meta.table-name.sql
 --                 ^^^^ keyword.context.sql
@@ -7087,7 +7087,7 @@ REVOKE HIERARCHY OPTION FOR SELECT ON t FROM u CASCADE;
 --     ^^^^^^^^^ keyword.other.sql
 --               ^^^^^^ keyword.other.sql
 --                      ^^^ keyword.other.sql
---                          ^^^^^^ constant.language.sql
+--                          ^^^^^^ keyword.other.verb.dml.sql
 --                                 ^^ keyword.other.sql
 --                                    ^ meta.table-name.sql
 --                                      ^^^^ keyword.context.sql

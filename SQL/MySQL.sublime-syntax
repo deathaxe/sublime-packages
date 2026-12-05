@@ -1178,8 +1178,10 @@ contexts:
         - maybe-single-string
 
   mysql-dml-load-data-after-infile:
-    - match: \b(?i:ignore|replace)\b
+    - match: \b(?i:ignore)\b
       scope: storage.modifier.mysql
+    - match: \b(?i:replace)\b
+      scope: keyword.other.verb.dml.sql
     - match: \b(?i:rows)\b
       scope: storage.modifier.mysql
     - match: \b(?i:into)\b
@@ -2788,8 +2790,10 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: comma-separators
-    - match: \b(?i:no|insert|update|delete|check)\b
+    - match: \b(?i:no|check)\b
       scope: storage.modifier.mysql
+    - match: \b(?i:insert|update|delete)\b
+      scope: keyword.other.verb.dml.sql
 
   # MySQL implements JSON_TABLE itself
   json-table-function: []
@@ -3376,6 +3380,12 @@ contexts:
     #   | <dynamic privilege> | ...
     # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
     - meta_append: true
+    - match: \b(?i:lock)\b
+      scope: keyword.other.verb.tcl.sql
+    - match: \b(?i:show)\b
+      scope: keyword.other.verb.session.sql
+    - match: \b(?i:shutdown)\b
+      scope: keyword.other.verb.admin.sql
     - match: \b{{mysql_privileges}}\b
       scope: constant.language.sql
     - include: mysql-user-grant-privileges
@@ -4128,7 +4138,6 @@ variables:
   user_tls_options: (?i:ssl|x509|cipher|issuer|subject)
   privilege_object_types: (?i:table|function|procedure|package|library)
   mysql_privileges: |-
-    (?xi: alter | client | create | databases | drop | event | file | index | lock | process
-    | reload | replication | routine | show | shutdown | slave | super | tables | tablespace
-    | temporary | view | \w+_admin )
+    (?xi: client | databases | event | file | index | process | reload | replication | routine
+    | slave | super | tables | tablespace | temporary | view | \w+_admin )
   table_alias_end: (?i:force|ignore|into|on|straight_join|use|using)

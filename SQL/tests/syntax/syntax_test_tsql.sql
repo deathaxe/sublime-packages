@@ -6674,7 +6674,7 @@ DENY SELECT ON OBJECT::dbo.t TO u CASCADE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql
 --                                       ^ - meta.statement
 --^^ keyword.other.verb.dcl.sql
---   ^^^^^^ constant.language.sql
+--   ^^^^^^ keyword.other.verb.dml.sql
 --          ^^ keyword.context.resource.tsql
 --             ^^^^^^ storage.type.tsql
 --                   ^^ punctuation.accessor.double-colon.tsql
@@ -6692,7 +6692,7 @@ DENY CREATE TABLE TO u;
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql
 --                    ^ - meta.statement
 --^^ keyword.other.verb.dcl.sql
---   ^^^^^^ constant.language.sql
+--   ^^^^^^ keyword.other.verb.ddl.sql
 --          ^^^^^ constant.language.sql
 --                ^^ keyword.context.sql
 --                   ^ meta.role-name.sql
@@ -7909,7 +7909,7 @@ GRANT CREATE TABLE TO MelanieK;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                            ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^^ constant.language.sql
 --                 ^^ keyword.context.sql
 --                    ^^^^^^^^ meta.role-name.sql
@@ -7920,7 +7920,7 @@ GRANT CREATE ASYMMETRIC KEY TO u;
 -- <- meta.statement.grant.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                              ^ - meta.statement
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^^^^^^^ constant.language.sql
 --                      ^^^ constant.language.sql
 --                          ^^ keyword.context.sql
@@ -7932,10 +7932,10 @@ GRANT CREATE TABLE, ALTER ANY SCHEMA TO me
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^^ constant.language.sql
 --                ^ punctuation.separator.sequence.sql
---                  ^^^^^ constant.language.tsql
+--                  ^^^^^ keyword.other.verb.ddl.sql
 --                        ^^^ constant.language.tsql
 --                            ^^^^^^ constant.language.sql
 --                                   ^^ keyword.context.sql
@@ -7948,7 +7948,7 @@ GRANT CREATE VIEW TO CarmineEs WITH GRANT OPTION;
 --                             ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                                              ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^ constant.language.sql
 --                ^^ keyword.context.sql
 --                   ^^^^^^^^^ meta.role-name.sql
@@ -7993,7 +7993,7 @@ GRANT INSERT ON dbo.some_table TO Sarah;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                     ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.context.resource.tsql
 --              ^^^ meta.table-name.sql
 --                 ^ meta.table-name.sql punctuation.accessor.dot.sql
@@ -8008,7 +8008,7 @@ GRANT UPDATE ON dbo.some_table (some_id, [some_field]) TO Sarah;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                             ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.context.resource.tsql
 --              ^^^ meta.table-name.sql
 --                 ^ meta.table-name.sql punctuation.accessor.dot.sql
@@ -8030,7 +8030,7 @@ GRANT SELECT ON schema::some_schema TO Sarah;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                          ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.context.resource.tsql
 --              ^^^^^^ storage.type.tsql
 --                    ^^ punctuation.accessor.double-colon.tsql
@@ -8069,7 +8069,7 @@ grant execute on some_schema.some_procedure to somebody;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                     ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^^ constant.language.sql
+--    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.context.resource.tsql
 --               ^^^^^^^^^^^ meta.table-name.sql
 --                          ^ meta.table-name.sql punctuation.accessor.dot.sql
@@ -8084,7 +8084,7 @@ GRANT CREATE SEQUENCE ON SCHEMA::Test TO [AdventureWorks\Larry];
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                             ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^^^^^ constant.language.sql
 --                    ^^ keyword.context.resource.tsql
 --                       ^^^^^^ storage.type.tsql
@@ -8156,7 +8156,7 @@ GRANT ALTER ON LOGIN::l TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                          ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^ constant.language.tsql
+--    ^^^^^ keyword.other.verb.ddl.sql
 --          ^^ keyword.context.resource.tsql
 --             ^^^^^ storage.type.tsql
 --                  ^^ punctuation.accessor.double-colon.tsql

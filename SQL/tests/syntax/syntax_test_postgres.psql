@@ -353,7 +353,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA s, t GRANT SELECT ON TABLES TO
 --                                                 ^ punctuation.separator.sequence.sql
 --                                                   ^ meta.database-name.sql
 --                                                     ^^^^^ keyword.other.verb.dcl.sql
---                                                           ^^^^^^ constant.language.sql
+--                                                           ^^^^^^ keyword.other.verb.dml.sql
 --                                                                  ^^ keyword.other.sql
 --                                                                     ^^^^^^ keyword.other.psql
 --                                                                            ^^ keyword.context.sql
@@ -5552,7 +5552,7 @@ BEGIN
 --  ^ punctuation.section.group.end.sql
 --   ^^ keyword.other.sql
 --      ^^^^^^ keyword.other.sql
---             ^^^^ storage.modifier.psql
+--             ^^^^ keyword.other.verb.ddl.sql
 --                 ^ punctuation.terminator.statement.sql
 
     CREATE TEMPORARY TABLE "#Order" ON COMMIT DROP AS
@@ -5571,7 +5571,7 @@ BEGIN
 --                                ^ punctuation.definition.identifier.end.sql
 --                                  ^^ keyword.other.sql
 --                                     ^^^^^^ keyword.other.sql
---                                            ^^^^ storage.modifier.psql
+--                                            ^^^^ keyword.other.verb.ddl.sql
 --                                                 ^^ keyword.operator.assignment.as.sql
     SELECT convert_int( 0) AS "lSeqNum", "lBatchNum", "lRefNum", "sCliID", "sTSID", "sCustID", "sCliAcctNum", "sOrdEmpID", "dtCrdOrder", "cCrdOrdAmt", "bLnRqst", "dtShip", "sCliTrmCd", '   ' AS "sOffID", "sStsCd"
 -- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
@@ -9146,7 +9146,7 @@ CREATE TEMP TABLE t (a int) ON COMMIT DELETE ROWS;
 --                        ^ punctuation.section.group.end.sql
 --                          ^^ keyword.other.sql
 --                             ^^^^^^ keyword.other.sql
---                                    ^^^^^^ storage.modifier.sql
+--                                    ^^^^^^ keyword.other.verb.dml.sql
 --                                           ^^^^ storage.modifier.sql
 --                                               ^ punctuation.terminator.statement.sql
 
@@ -9167,7 +9167,7 @@ CREATE GLOBAL TEMPORARY TABLE t (a int) ON COMMIT DROP;
 --                                    ^ punctuation.section.group.end.sql
 --                                      ^^ keyword.other.sql
 --                                         ^^^^^^ keyword.other.sql
---                                                ^^^^ storage.modifier.psql
+--                                                ^^^^ keyword.other.verb.ddl.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- CREATE TABLE <table name> ( <table element> ) WITH OIDS
@@ -11951,7 +11951,7 @@ GRANT SELECT, USAGE ON ALL TABLES IN SCHEMA app TO bob WITH GRANT OPTION;
 --                                                     ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                                                                      ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --          ^ punctuation.separator.sequence.sql
 --            ^^^^^ constant.language.sql
 --                  ^^ keyword.other.sql
@@ -11989,15 +11989,15 @@ GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON t TO bob;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                                             ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --          ^ punctuation.separator.sequence.sql
---            ^^^^^^ constant.language.sql
+--            ^^^^^^ keyword.other.verb.dml.sql
 --                  ^ punctuation.separator.sequence.sql
---                    ^^^^^^ constant.language.sql
+--                    ^^^^^^ keyword.other.verb.dml.sql
 --                          ^ punctuation.separator.sequence.sql
---                            ^^^^^^ constant.language.sql
+--                            ^^^^^^ keyword.other.verb.dml.sql
 --                                  ^ punctuation.separator.sequence.sql
---                                    ^^^^^^^^ constant.language.sql
+--                                    ^^^^^^^^ keyword.other.verb.dml.sql
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^^^^^^^ constant.language.sql
 --                                                        ^ punctuation.separator.sequence.sql
@@ -12014,7 +12014,7 @@ GRANT EXECUTE ON FUNCTION f TO bob;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^^ constant.language.sql
+--    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.sql
 --                        ^ meta.other-name.sql
@@ -12077,7 +12077,7 @@ GRANT CREATE, CONNECT ON DATABASE d TO bob;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                        ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.ddl.sql
 --          ^ punctuation.separator.sequence.sql
 --            ^^^^^^^ constant.language.sql
 --                    ^^ keyword.other.sql
@@ -12126,9 +12126,9 @@ GRANT SET, ALTER SYSTEM ON PARAMETER work_mem TO bob;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                  ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^ constant.language.sql
+--    ^^^ keyword.other.verb.session.sql
 --       ^ punctuation.separator.sequence.sql
---         ^^^^^ constant.language.sql
+--         ^^^^^ keyword.other.verb.ddl.sql
 --               ^^^^^^ constant.language.sql
 --                      ^^ keyword.other.sql
 --                         ^^^^^^^^^ keyword.other.sql
@@ -12157,7 +12157,7 @@ GRANT SELECT ON ALL
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.other.sql
 --              ^^^ keyword.other.psql
     TABLES
@@ -12202,7 +12202,7 @@ GRANT SELECT ON TABLE t, u TO bob;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                               ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.other.sql
 --              ^^^^^ keyword.other.sql
 --                    ^ meta.table-name.sql
@@ -12218,7 +12218,7 @@ GRANT SELECT ON LARGE OBJECT 1234, 5678 TO bob;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                            ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.other.sql
 --              ^^^^^ keyword.other.psql
 --                    ^^^^^^ keyword.other.psql
@@ -13470,7 +13470,7 @@ REVOKE SELECT ON t FROM bob;
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                         ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^^^^^^ constant.language.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
 --            ^^ keyword.other.sql
 --               ^ meta.table-name.sql
 --                 ^^^^ keyword.context.sql

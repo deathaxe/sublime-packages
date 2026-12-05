@@ -2921,7 +2921,7 @@ GRANT SELECT ON ALL KEYSPACES TO r;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.other.sql
 --              ^^^ storage.modifier.cql
 --                  ^^^^^^^^^ keyword.other.cql
@@ -2966,7 +2966,7 @@ GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE k TO r;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                              ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.cql
+--    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^ keyword.other.sql
 --              ^^^ storage.modifier.cql
 --                  ^^^^^^^^^ keyword.other.cql
@@ -2983,7 +2983,7 @@ GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                      ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^^ constant.language.sql
+--    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.cql
 --                        ^^ meta.procedure-name.sql
@@ -3354,7 +3354,7 @@ LIST SELECT ON t OF r NORECURSIVE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.list.sql
 --                               ^ - meta.statement
 --^^ keyword.other.verb.session.sql
---   ^^^^^^ constant.language.sql
+--   ^^^^^^ keyword.other.verb.dml.sql
 --          ^^ keyword.other.sql
 --             ^ meta.table-name.sql
 --               ^^ keyword.other.cql
@@ -3396,7 +3396,7 @@ REVOKE DESCRIBE ON ALL ROLES FROM r;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                 ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^^^^^^^^ constant.language.cql
+--     ^^^^^^^^ keyword.other.verb.admin.sql
 --              ^^ keyword.other.sql
 --                 ^^^ storage.modifier.cql
 --                     ^^^^^ keyword.other.cql
@@ -3424,7 +3424,7 @@ REVOKE EXECUTE ON ALL MBEANS FROM r;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                 ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^^^^^^^ constant.language.sql
+--     ^^^^^^^ keyword.other.verb.control.sql
 --             ^^ keyword.other.sql
 --                ^^^ storage.modifier.cql
 --                    ^^^^^^ keyword.other.cql

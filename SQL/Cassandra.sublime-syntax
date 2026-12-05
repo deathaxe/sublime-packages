@@ -571,7 +571,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#list-users-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#list-permissions-statement
     # (LIST is no reserved word: a column may be named list)
-    - match: \b(?i:list)\b(?=\s+(?i:{{list_statement_targets}}|all|{{cql_permissions}}|{{object_privilege_actions}})\b)
+    - match: \b(?i:list)\b(?=\s+(?i:{{list_statement_targets}}|all|alter|create|drop|describe|{{cql_permissions}}|{{object_privilege_actions}})\b)
       scope: keyword.other.verb.session.sql
       push:
         - cql-list-meta
@@ -779,6 +779,8 @@ contexts:
     #   | UNMASK | SELECT_MASKED
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#cql-permissions
     - meta_prepend: true
+    - match: \b(?i:describe)\b
+      scope: keyword.other.verb.admin.sql
     - match: \b{{cql_permissions}}\b
       scope: constant.language.cql
 
@@ -997,7 +999,7 @@ variables:
   parameterized_types: (?i:frozen|list|map|set|tuple|vector)
   cql_scalar_functions: (?:token|uuid|now|toJson|TTL|WRITETIME)
   index_identifier_functions: (?i:keys|values|entries|full)
-  cql_permissions: (?i:create|alter|drop|modify|authorize|describe|unmask|select_masked|permissions?)
+  cql_permissions: (?i:modify|authorize|unmask|select_masked|permissions?)
   list_statement_targets: (?i:roles|users)
   role_option_keywords: (?i:password|login|superuser|options)
   user_option_keywords: (?i:superuser|nosuperuser)

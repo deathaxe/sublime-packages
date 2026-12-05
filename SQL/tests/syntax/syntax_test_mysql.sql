@@ -5435,10 +5435,10 @@ SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name
 --                        ^ punctuation.section.arguments.begin.sql
 --                          ^^^^ keyword.other.json.sql
 --                               ^ punctuation.section.group.begin.sql
---                                ^^^^^^ storage.modifier.mysql
+--                                ^^^^^^ keyword.other.verb.dml.sql
 --                                      ^ punctuation.separator.sequence.sql
 --                                        ^^ storage.modifier.mysql
---                                           ^^^^^^ storage.modifier.mysql
+--                                           ^^^^^^ keyword.other.verb.dml.sql
 --                                                 ^ punctuation.section.group.end.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                    ^^^ meta.string.sql string.quoted.single.sql
@@ -8866,7 +8866,7 @@ GRANT SELECT ON * . * TO 'read';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                             ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.context.sql
 --              ^^^^^ meta.other-name.sql
 --              ^ constant.other.wildcard.asterisk.sql
@@ -11016,9 +11016,9 @@ GRANT DROP, ALTER ROUTINE
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^ constant.language.sql
+--    ^^^^ keyword.other.verb.ddl.sql
 --        ^ punctuation.separator.sequence.sql
---          ^^^^^ constant.language.sql
+--          ^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^ constant.language.sql
 
 -- GRANT <privilege type> ON *
@@ -11026,7 +11026,7 @@ GRANT ALTER ON *
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 -- ^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^ constant.language.sql
+--    ^^^^^ keyword.other.verb.ddl.sql
 --          ^^ keyword.context.sql
 --             ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 
@@ -11035,7 +11035,7 @@ GRANT CREATE ROUTINE ON *.*
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^^^^ constant.language.sql
 --                   ^^ keyword.context.sql
 --                      ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
@@ -11047,7 +11047,7 @@ GRANT ALTER ON db_name.*
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^ constant.language.sql
+--    ^^^^^ keyword.other.verb.ddl.sql
 --          ^^ keyword.context.sql
 --             ^^^^^^^ meta.other-name.sql
 --                    ^ meta.other-name.sql punctuation.accessor.dot.sql
@@ -11058,7 +11058,7 @@ GRANT CREATE VIEW ON db_name.table_name
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^ constant.language.sql
 --                ^^ keyword.context.sql
 --                   ^^^^^^^ meta.other-name.sql
@@ -11070,7 +11070,7 @@ GRANT ALTER ON table_name
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^ constant.language.sql
+--    ^^^^^ keyword.other.verb.ddl.sql
 --          ^^ keyword.context.sql
 --             ^^^^^^^^^^ meta.other-name.sql
 
@@ -11102,7 +11102,7 @@ GRANT ALTER ROUTINE ON PROCEDURE *.* TO user1 IDENTIFIED BY PASSWORD 'password_h
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                                                   ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^ constant.language.sql
+--    ^^^^^ keyword.other.verb.ddl.sql
 --          ^^^^^^^ constant.language.sql
 --                  ^^ keyword.context.sql
 --                     ^^^^^^^^^ storage.type.sql
@@ -11119,6 +11119,30 @@ GRANT ALTER ROUTINE ON PROCEDURE *.* TO user1 IDENTIFIED BY PASSWORD 'password_h
 --                                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                   ^ punctuation.terminator.statement.sql
 
+-- GRANT LOCK TABLES , SHOW DATABASES , SHOW VIEW , SHUTDOWN ON <privilege level> TO <user>
+GRANT LOCK TABLES, SHOW DATABASES, SHOW VIEW, SHUTDOWN ON *.* TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                ^ - meta.statement
+-- ^^ keyword.other.verb.dcl.sql
+--    ^^^^ keyword.other.verb.tcl.sql
+--         ^^^^^^ constant.language.sql
+--               ^ punctuation.separator.sequence.sql
+--                 ^^^^ keyword.other.verb.session.sql
+--                      ^^^^^^^^^ constant.language.sql
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^^^^ keyword.other.verb.session.sql
+--                                      ^^^^ constant.language.sql
+--                                          ^ punctuation.separator.sequence.sql
+--                                            ^^^^^^^^ keyword.other.verb.admin.sql
+--                                                     ^^ keyword.context.sql
+--                                                        ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                                                         ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                          ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                                                            ^^ keyword.context.sql
+--                                                               ^ meta.role-name.sql
+--                                                                ^ punctuation.terminator.statement.sql
+
 -- GRANT <privilege type> ON PACKAGE *.* TO <account name>
 --   IDENTIFIED VIA <authentication rule> OR <authentication rule>
 GRANT EXECUTE ON PACKAGE *.* TO "user1" IDENTIFIED VIA auth1 or auth2 ;
@@ -11126,7 +11150,7 @@ GRANT EXECUTE ON PACKAGE *.* TO "user1" IDENTIFIED VIA auth1 or auth2 ;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                                    ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^^ constant.language.sql
+--    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.context.sql
 --               ^^^^^^^ storage.type.sql
 --                       ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
@@ -11217,7 +11241,7 @@ GRANT SELECT ON db.* TO u@localhost WITH MAX_QUERIES_PER_HOUR 10 GRANT OPTION;
 --                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                                                                           ^ - meta.statement - meta.clause.with
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.context.sql
 --              ^^ meta.other-name.sql
 --                ^ meta.other-name.sql punctuation.accessor.dot.sql
@@ -11241,14 +11265,14 @@ GRANT SELECT (a, b), INSERT (a) ON TABLE db.t TO u1, u2 WITH GRANT OPTION;
 --                                                      ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                                                                       ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^ punctuation.section.group.begin.sql
 --            ^ meta.column-name.sql
 --             ^ punctuation.separator.sequence.sql
 --               ^ meta.column-name.sql
 --                ^ punctuation.section.group.end.sql
 --                 ^ punctuation.separator.sequence.sql
---                   ^^^^^^ constant.language.sql
+--                   ^^^^^^ keyword.other.verb.dml.sql
 --                          ^ punctuation.section.group.begin.sql
 --                           ^ meta.column-name.sql
 --                            ^ punctuation.section.group.end.sql
@@ -11285,7 +11309,7 @@ GRANT EXECUTE ON FUNCTION db.f TO u;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                 ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^^ constant.language.sql
+--    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.context.sql
 --               ^^^^^^^^ storage.type.sql
 --                        ^^ meta.other-name.sql
@@ -11301,7 +11325,7 @@ GRANT EXECUTE ON PROCEDURE db.p TO u;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                  ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^^ constant.language.sql
+--    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.context.sql
 --               ^^^^^^^^^ storage.type.sql
 --                         ^^ meta.other-name.sql
@@ -11318,7 +11342,7 @@ GRANT SELECT ON *.* TO u AS admin WITH ROLE DEFAULT;
 --                                ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                                                 ^ - meta.statement - meta.clause.with
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.context.sql
 --              ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --               ^ meta.other-name.sql punctuation.accessor.dot.sql
@@ -11366,7 +11390,7 @@ GRANT EXECUTE ON LIBRARY db.lib TO u;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                  ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^^ constant.language.sql
+--    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.context.sql
 --               ^^^^^^^ storage.type.sql
 --                       ^^ meta.other-name.sql
@@ -11382,7 +11406,7 @@ GRANT SELECT ON db.* TO u
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 -- ^^ keyword.other.verb.dcl.sql
---    ^^^^^^ constant.language.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
 --           ^^ keyword.context.sql
 --              ^^ meta.other-name.sql
 --                ^ meta.other-name.sql punctuation.accessor.dot.sql
@@ -12221,7 +12245,7 @@ LOAD DATA LOW_PRIORITY LOCAL INFILE 'f.txt' REPLACE INTO TABLE t
 --                                  ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                   ^^^^^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                                        ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                          ^^^^^^^ storage.modifier.mysql
+--                                          ^^^^^^^ keyword.other.verb.dml.sql
 --                                                  ^^^^ keyword.other.dml.mysql
 --                                                       ^^^^^ keyword.other.dml.mysql
 --                                                             ^ meta.table-name.sql
@@ -12297,7 +12321,7 @@ LOAD DATA LOCAL INFILE 'f' REPLACE INTO TABLE t PARTITION (p1) FIELDS TERMINATED
 --                     ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                       ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                         ^^^^^^^ storage.modifier.mysql
+--                         ^^^^^^^ keyword.other.verb.dml.sql
 --                                 ^^^^ keyword.other.dml.mysql
 --                                      ^^^^^ keyword.other.dml.mysql
 --                                            ^ meta.table-name.sql
@@ -12916,7 +12940,7 @@ REVOKE UPDATE (`col1`, `names`) ;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                              ^ - meta.statement
 -- ^^^ keyword.other.verb.dcl.sql
---     ^^^^^^ constant.language.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
 --            ^^^^^^^^^^^^^^^^^ meta.group.table-columns.sql
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
@@ -13005,7 +13029,7 @@ REVOKE INSERT (a) ON TABLE t FROM u;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                 ^ - meta.statement
 -- ^^^ keyword.other.verb.dcl.sql
---     ^^^^^^ constant.language.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
@@ -13024,7 +13048,7 @@ REVOKE IF EXISTS SELECT ON db.* FROM u;
 -- ^^^ keyword.other.verb.dcl.sql
 --     ^^ keyword.control.conditional.if.sql
 --        ^^^^^^ keyword.operator.logical.sql
---               ^^^^^^ constant.language.sql
+--               ^^^^^^ keyword.other.verb.dml.sql
 --                      ^^ keyword.context.sql
 --                         ^^ meta.other-name.sql
 --                           ^ meta.other-name.sql punctuation.accessor.dot.sql
@@ -13039,7 +13063,7 @@ REVOKE SELECT ON db.* FROM u IGNORE UNKNOWN USER;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                              ^ - meta.statement
 -- ^^^ keyword.other.verb.dcl.sql
---     ^^^^^^ constant.language.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
 --            ^^ keyword.context.sql
 --               ^^ meta.other-name.sql
 --                 ^ meta.other-name.sql punctuation.accessor.dot.sql
@@ -13084,7 +13108,7 @@ REVOKE SELECT ON db.* FROM u
 -- <- meta.statement.revoke.sql keyword.other.verb.dcl.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 -- ^^^ keyword.other.verb.dcl.sql
---     ^^^^^^ constant.language.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
 --            ^^ keyword.context.sql
 --               ^^ meta.other-name.sql
 --                 ^ meta.other-name.sql punctuation.accessor.dot.sql

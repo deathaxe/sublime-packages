@@ -1122,7 +1122,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-ON-COMMIT
     - meta_prepend: true
     - match: \b(?i:drop)\b
-      scope: storage.modifier.psql
+      scope: keyword.other.verb.ddl.sql
       pop: 1
 
   inside-create-table-with-clause:
@@ -3868,6 +3868,8 @@ contexts:
     # CASCADE | RESTRICT (REVOKE)
     # https://www.postgresql.org/docs/current/sql-revoke.html
     - include: behaviors
+    - match: \b(?i:set)\b
+      scope: keyword.other.verb.session.sql
     - match: \b{{object_privileges}}\b
       scope: constant.language.sql
 
@@ -4271,7 +4273,7 @@ variables:
   maintenance_options: (?i:analy[sz]e|verbose|full|freeze)
   discard_targets: (?i:all|plans|sequences|temp(?:orary)?)
   lock_mode_words: (?i:access|row|share|update|exclusive)
-  object_privileges: (?i:create|connect|temp(?:orary)?|maintain|set|alter|system)
+  object_privileges: (?i:connect|temp(?:orary)?|maintain|system)
   routine_kinds: (?i:function|procedure|routine)
   role_options: |-
     (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
