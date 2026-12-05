@@ -338,9 +338,10 @@ ALTER AUTHORIZATION ON SCHEMA::s TO u;
 
 -- ALTER INDEX ALL ON <object> REBUILD WITH ( <rebuild index option> ) ;
 ALTER INDEX ALL ON dbo.t REBUILD WITH (ONLINE = ON);
--- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
---                               ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with - meta.index
+--^^^^ meta.statement.alter.sql - meta.clause.with - meta.index
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql - meta.clause.with
+--                               ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql
 --                                                 ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -360,8 +361,9 @@ ALTER INDEX ALL ON dbo.t REBUILD WITH (ONLINE = ON);
 
 -- ALTER INDEX <index name> ON <object> REORGANIZE PARTITION = <partition number> ;
 ALTER INDEX ix ON t REORGANIZE PARTITION = 2;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.index
+--^^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --                                          ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -376,8 +378,9 @@ ALTER INDEX ix ON t REORGANIZE PARTITION = 2;
 
 -- ALTER INDEX <index name> ON <object> REBUILD PARTITION = ALL ;
 ALTER INDEX ix ON t REBUILD PARTITION = ALL;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.index
+--^^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --                                         ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -392,8 +395,9 @@ ALTER INDEX ix ON t REBUILD PARTITION = ALL;
 
 -- ALTER INDEX <index name> ON <object> SET ( <set index option> ) ;
 ALTER INDEX ix ON t SET (ALLOW_PAGE_LOCKS = OFF);
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.index
+--^^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --                                              ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -410,18 +414,19 @@ ALTER INDEX ix ON t SET (ALLOW_PAGE_LOCKS = OFF);
 
 -- ALTER INDEX <index name> ON <object> DISABLE ;
 ALTER INDEX ix
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.index
+--^^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^ meta.index-name.sql
 ON t
--- <- meta.statement.alter.sql keyword.other.sql
---^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.index.sql keyword.other.sql
+--^^ meta.statement.alter.sql meta.index.sql
 -- ^ meta.table-name.sql
 DISABLE;
--- <- meta.statement.alter.sql keyword.other.ddl.tsql
---^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.index.sql keyword.other.ddl.tsql
+--^^^^^ meta.statement.alter.sql meta.index.sql
 --     ^ - meta.statement
 --^^^^^ keyword.other.ddl.tsql
 --     ^ punctuation.terminator.statement.sql
@@ -581,9 +586,10 @@ END
 
 -- ALTER ROLE <role name> WITH NAME = <new name> ;
 ALTER ROLE buyers WITH NAME = purchasing;
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
---                ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+-- <- meta.statement.alter.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.clause.with - meta.role
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--                ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 --                                      ^ - meta.statement - meta.clause.with
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
@@ -596,9 +602,10 @@ ALTER ROLE buyers WITH NAME = purchasing;
 
 -- ALTER ROLE <role name> WITH NAME = <new name> (ends before GO)
 ALTER ROLE r WITH NAME = n
--- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
---           ^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with - meta.role
+--^^^^ meta.statement.alter.sql - meta.clause.with - meta.role
+--    ^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--           ^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^ meta.role-name.sql
@@ -614,8 +621,9 @@ BEGIN
     ALTER ROLE r WITH NAME = n
 -- <- meta.block.sql - meta.statement
 --^^ meta.block.sql - meta.statement
---  ^^^^^^^^^^^^ meta.block.sql meta.statement.alter.sql - meta.clause.with
---               ^^^^^^^^^^^^^ meta.block.sql meta.statement.alter.sql meta.clause.with.sql
+--  ^^^^^^ meta.block.sql meta.statement.alter.sql - meta.clause.with - meta.role
+--        ^^^^^^ meta.block.sql meta.statement.alter.sql meta.role.sql - meta.clause.with
+--               ^^^^^^^^^^^^^ meta.block.sql meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 END;
 -- <- meta.block.sql keyword.control.flow.end.sql - meta.statement - meta.clause.with
 --^ meta.block.sql keyword.control.flow.end.sql - meta.statement - meta.clause.with
@@ -623,8 +631,9 @@ END;
 
 -- ALTER ROLE <role name> ADD MEMBER <database principal> ;
 ALTER ROLE Sales ADD MEMBER Barry;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --                               ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
@@ -635,8 +644,9 @@ ALTER ROLE Sales ADD MEMBER Barry;
 --                               ^ punctuation.terminator.statement.sql
 -- ALTER ROLE <role name> DROP MEMBER <database principal> ;
 ALTER ROLE Sales DROP MEMBER Barry;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --                                ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
@@ -648,8 +658,9 @@ ALTER ROLE Sales DROP MEMBER Barry;
 
 -- ALTER ROLE <role name> DROP MEMBER <database principal> ;
 ALTER ROLE r DROP MEMBER u;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --                        ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
@@ -660,22 +671,23 @@ ALTER ROLE r DROP MEMBER u;
 --                        ^ punctuation.terminator.statement.sql
 -- ALTER ROLE <role name> ADD MEMBER <database principal>
 ALTER ROLE r
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^ meta.statement.alter.sql meta.role.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^ meta.role-name.sql
     ADD
--- <- meta.statement.alter.sql
---^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.role.sql
+--^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^ keyword.other.ddl.sql
     MEMBER
--- <- meta.statement.alter.sql
---^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.role.sql
+--^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^ keyword.other.ddl.sql
     u;
--- <- meta.statement.alter.sql
---^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.role.sql
+--^^^ meta.statement.alter.sql meta.role.sql
 --   ^ - meta.statement
 --  ^ meta.role-name.sql
 --   ^ punctuation.terminator.statement.sql
@@ -686,8 +698,9 @@ ALTER ROLE r
 
 -- ALTER SCHEMA <schema name> TRANSFER <entity type> :: <securable name> ;
 ALTER SCHEMA s TRANSFER OBJECT::dbo.t;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                                   ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
@@ -702,8 +715,9 @@ ALTER SCHEMA s TRANSFER OBJECT::dbo.t;
 
 -- ALTER SCHEMA <schema name> TRANSFER TYPE :: <type name> ;
 ALTER SCHEMA s TRANSFER TYPE::dbo.t;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                                 ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
@@ -745,35 +759,39 @@ ALTER SYMMETRIC KEY k ADD ENCRYPTION BY PASSWORD = 'p';
 
 -- ALTER TABLE <table name> ADD <column name> <data type>
 alter table foo
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^ meta.statement.alter.sql
--- ^^^^^^^^^^^^^ meta.statement.alter.sql
---          ^^^ meta.statement.alter meta.table-name
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--          ^^^ meta.statement.alter meta.table.sql meta.table-name
 -- ^^ keyword.other.ddl.sql
 --   ^ - keyword
 --    ^^^^^ keyword.other.ddl.sql
 --         ^ - keyword
 add bar uniqueidentifier
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --^ keyword.other.ddl.sql
 --  ^^^ meta.column-name
 --      ^^^^^^^^^^^^^^^^ storage.type
 
 -- ALTER TABLE <table name> ALTER COLUMN <column name> <data type> NOT NULL
 alter table foo
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^ meta.statement.alter.sql
--- ^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 -- ^^ keyword.other.ddl.sql
 --   ^ - keyword
 --    ^^^^^ keyword.other.ddl.sql
 --         ^ - keyword
 --          ^^^ meta.table-name
 alter column bar uniqueidentifier not null
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 -- ^^ keyword.other.ddl.sql
 --   ^ - keyword
 --    ^^^^^^ keyword.other.ddl.sql
@@ -786,37 +804,38 @@ alter column bar uniqueidentifier not null
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> FOREIGN KEY ( <column name> )
 --   REFERENCES <table name> ( <column name> ) ON DELETE CASCADE ;
 ALTER TABLE inventory
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^^^^^^^^ meta.table-name.sql
 ADD CONSTRAINT fk_inv_product_id
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --^ keyword.other.ddl.sql
 -- ^ - keyword
 --  ^^^^^^^^^^ keyword.other.ddl.sql
 --            ^ - keyword
 --             ^^^^^^^^^^^^^^^^^ meta.constraint-name
     FOREIGN KEY (product_id)
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --  ^^^^^^^ storage.modifier
 --          ^^^ storage.modifier
 --              ^ punctuation.section.group.begin
 --               ^^^^^^^^^^ meta.column-name
 --                         ^ punctuation.section.group.end.sql
     REFERENCES products (product_id)
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --  ^^^^^^^^^^ storage.modifier
 --                      ^ punctuation.section.group.begin
 --                       ^^^^^^^^^^ meta.column-name
 --                                 ^ punctuation.section.group.end
     ON DELETE CASCADE;
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                   ^ - meta.statement
 --  ^^ keyword.other.sql
 --     ^^^^^^ keyword.other.sql
@@ -826,9 +845,10 @@ ADD CONSTRAINT fk_inv_product_id
 -- ALTER TABLE <table name> WITH CHECK ADD CONSTRAINT <constraint name>
 --   FOREIGN KEY ( <column name> ) REFERENCES <table name> ( <column name> ) ;
 ALTER TABLE a.b WITH CHECK
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
---              ^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.clause.with - meta.table
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--              ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^ meta.table-name.sql
@@ -837,15 +857,15 @@ ALTER TABLE a.b WITH CHECK
 --              ^^^^ keyword.other.tsql
 --                   ^^^^^ constant.language.with.tsql
     ADD CONSTRAINT fk_b_c
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
---  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^ meta.constraint-name.sql
     FOREIGN KEY (some_id) REFERENCES a.c (some_id);
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                ^ - meta.statement
 --  ^^^^^^^ storage.modifier.sql
 --          ^^^ storage.modifier.sql
@@ -866,10 +886,11 @@ ALTER TABLE a.b WITH CHECK
 -- ALTER TABLE <table name> WITH NOCHECK ADD CONSTRAINT <constraint name>
 --   FOREIGN KEY ( <column name> ) REFERENCES <table name> ( <column name> ) ;
 ALTER TABLE t WITH NOCHECK ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES u (a);
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^ meta.statement.alter.sql
---            ^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--            ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                                           ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -894,10 +915,11 @@ ALTER TABLE t WITH NOCHECK ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES u (a);
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> PRIMARY KEY CLUSTERED
 --   ( <column name> ) WITH ( <index option> ) ON <filegroup> ;
 ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80) ON [PRIMARY];
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
---                                                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
---                                                                              ^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.clause.with - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
+--                                                                              ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
 --                                                                                           ^ - meta.statement
 --                                                        ^^^^ keyword.other.tsql
 --                                                             ^ meta.group.sql punctuation.section.group.begin.sql
@@ -911,16 +933,17 @@ ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80)
 
 -- ALTER TABLE <table name> ADD <column name> <data type> NOT NULL ;
 ALTER TABLE schema.table
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^^^^^ meta.table-name.sql
 --                ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                 ^^^^^ meta.table-name.sql
     ADD sequence smallint NOT NULL;
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                ^ - meta.statement
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^ meta.column-name.sql
@@ -931,16 +954,17 @@ ALTER TABLE schema.table
 
 -- ALTER TABLE <table name> ADD <column name> <data type> ;
 ALTER TABLE schema.table
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^^^^^ meta.table-name.sql
 --                ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                 ^^^^^ meta.table-name.sql
     ADD constraint_not bit;
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                        ^ - meta.statement
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^^^^^ meta.column-name.sql
@@ -949,8 +973,9 @@ ALTER TABLE schema.table
 
 -- ALTER TABLE <table name> ALTER COLUMN <column name> <data type> NULL ;
 ALTER TABLE t ALTER COLUMN c INT NULL;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                   ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -964,8 +989,9 @@ ALTER TABLE t ALTER COLUMN c INT NULL;
 
 -- ALTER TABLE <table name> DROP CONSTRAINT <constraint name> ;
 ALTER TABLE t DROP CONSTRAINT c;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                             ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
@@ -981,10 +1007,11 @@ ALTER TABLE t DROP CONSTRAINT c;
 
 -- ALTER TRIGGER <trigger name> ON <table name> AFTER INSERT AS <sql statement> ;
 ALTER TRIGGER tr ON dbo.t AFTER INSERT AS SELECT 1;
--- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.statement.select
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.select
---                                        ^^^^^^^^ meta.statement.alter.sql meta.statement.select.sql
---                                                ^ meta.statement.alter.sql - meta.statement.select
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.statement.select - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.statement.select - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.statement.select
+--                                        ^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.statement.select.sql
+--                                                ^ meta.statement.alter.sql meta.trigger.sql - meta.statement.select
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^ keyword.other.ddl.sql
 --            ^^ meta.other-name.sql
@@ -2231,22 +2258,23 @@ GO
 -- CREATE NONCLUSTERED INDEX <index name> ON <object> ( <column name> )
 --   INCLUDE ( <column name> [ , ... ] ) WHERE <filter predicate>
 CREATE NONCLUSTERED INDEX IX_Address_PostalCode
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.index
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                  ^^^^^ keyword.other.ddl.sql
 --                        ^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.index.sql
 ON Person.Address (PostalCode)
--- <- meta.statement.create.sql keyword.other
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.index.sql keyword.other
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^^^^^^^^^^^^ meta.table-name
 --                ^ punctuation.section.group.begin
 --                 ^^^^^^^^^^ meta.column-name
 --                           ^ punctuation.section.group.end
 INCLUDE (AddressLine1, AddressLine2, City, StateProvinceID)
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.index.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^^ keyword.other - meta.function-call - support.function
 --      ^ punctuation.section.group.begin
 --       ^^^^^^^^^^^^ meta.column-name
@@ -2258,8 +2286,8 @@ INCLUDE (AddressLine1, AddressLine2, City, StateProvinceID)
 --                                         ^^^^^^^^^^^^^^^ meta.column-name.sql
 --                                                        ^ punctuation.section.group.end.sql
 WHERE CountryCode = 'FR'
--- <- meta.statement.create.sql keyword.other.dml.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.index.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --^^^ keyword.other.dml.sql
 --    ^^^^^^^^^^^ meta.column-name.sql
 --                ^ keyword.operator.comparison.sql
@@ -2293,8 +2321,9 @@ WHERE CountryCode = 'FR'
 
 -- CREATE CLUSTERED INDEX <index name> ON <object> ( <column name> , <column name> ) ;
 CREATE CLUSTERED INDEX ix_some_table_some_field_another_field ON dbo.some_table (some_field, another_field);
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql - meta.index
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                                                                                                         ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
@@ -2314,8 +2343,9 @@ CREATE CLUSTERED INDEX ix_some_table_some_field_another_field ON dbo.some_table 
 -- CREATE NONCLUSTERED INDEX <index name> ON <object> ( <column name> )
 --   INCLUDE ( <column name> ) WHERE <filter predicate>
 CREATE NONCLUSTERED INDEX i ON t (a) INCLUDE (b) WHERE a > 0
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.index
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                  ^^^^^ keyword.other.ddl.sql
@@ -2338,8 +2368,9 @@ GO
 
 -- CREATE INDEX <index name> ON <object> ( <column name> ) ;
 CREATE INDEX i ON t (a);
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                     ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ meta.index.sql keyword.other.ddl.sql
@@ -2354,10 +2385,11 @@ CREATE INDEX i ON t (a);
 -- CREATE UNIQUE CLUSTERED INDEX <index name> ON <object> ( <column name> DESC )
 --   WITH ( <relational index option> , <relational index option> ) ON <filegroup> ;
 CREATE UNIQUE CLUSTERED INDEX i ON t (a DESC) WITH (FILLFACTOR = 80, ONLINE = ON) ON [PRIMARY];
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---                                                                               ^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.index
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--                      ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
+--                                                                               ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                                                                                            ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
@@ -2389,14 +2421,15 @@ CREATE UNIQUE CLUSTERED INDEX i ON t (a DESC) WITH (FILLFACTOR = 80, ONLINE = ON
 -- CREATE INDEX <index name> ON <object> ( <column name> ) WITH ( <relational index option> )
 --   ON <filegroup> ;  (line breaks)
 CREATE INDEX i ON t (a) WITH
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                      ^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.clause.with - meta.index
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause.with
+--                      ^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
 --                      ^^^^ meta.index.sql keyword.other.dml.sql
     (ONLINE = ON) ON [PRIMARY];
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---               ^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+-- <- meta.statement.create.sql meta.index.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
+--               ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause.with
 --                            ^ - meta.statement
 --  ^ meta.index.sql punctuation.section.group.begin.sql
 --   ^^^^^^ meta.index.sql constant.language.with.tsql
@@ -2412,10 +2445,11 @@ CREATE INDEX i ON t (a) WITH
 -- CREATE INDEX <index name> ON <object> ( <column name> ) INCLUDE ( <column name> )
 --   WITH ( <relational index option> ) ON <partition scheme name> ( <column name> ) ;
 CREATE INDEX i ON t (a) INCLUDE (b) WITH (ONLINE = ON) ON ps (a);
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---                                  ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---                                                    ^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                  ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
+--                                                    ^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                                                              ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ meta.index.sql keyword.other.ddl.sql
@@ -2444,8 +2478,9 @@ CREATE INDEX i ON t (a) INCLUDE (b) WITH (ONLINE = ON) ON ps (a);
 
 -- CREATE NONCLUSTERED COLUMNSTORE INDEX <index name> ON <table name> ( <column name> ) ;
 CREATE NONCLUSTERED COLUMNSTORE INDEX ix ON dbo.t (a);
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.index
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--                              ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                                                   ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^^ keyword.other.ddl.sql
@@ -2463,8 +2498,9 @@ CREATE NONCLUSTERED COLUMNSTORE INDEX ix ON dbo.t (a);
 
 -- CREATE PRIMARY XML INDEX <index name> ON <table name> ( <xml column name> ) ;
 CREATE PRIMARY XML INDEX ix ON t (x);
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.index
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--                 ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                                  ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
@@ -2798,9 +2834,10 @@ IF OBJECT_ID('tempdb..import') IS NOT NULL
 --                                ^^^ keyword.operator.logical.sql
 --                                    ^^^^ constant.language.null.sql
     DROP TABLE tempdb..import
--- <- meta.statement.create.sql
---^^ meta.statement.create.sql - meta.statement.drop
---  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.drop.sql
+-- <- meta.statement.create.sql - meta.table
+--^^ meta.statement.create.sql - meta.statement.drop - meta.table
+--  ^^^^^ meta.statement.create.sql meta.statement.drop.sql - meta.table
+--       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.drop.sql meta.table.sql
 --  ^^^^ keyword.other.ddl.sql
 --       ^^^^^ keyword.other.ddl.sql
     --         ^^^^^^^^^^^^^^ meta.table-name
@@ -2809,8 +2846,9 @@ GO
 -- <- keyword.control.flow.go.tsql
 -- CREATE TABLE <multipart name> ( <column definition> , <column definition> NULL )
 CREATE TABLE tempdb..[import] (a varchar(10), b varchar(20) null)
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^^^^^ entity.name.struct.table.sql
@@ -3357,8 +3395,9 @@ GO
 
 -- CREATE ROLE <role name> AUTHORIZATION <owner name>
 CREATE ROLE r AUTHORIZATION dbo;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                             ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -3373,8 +3412,9 @@ CREATE ROLE r AUTHORIZATION dbo;
 
 -- CREATE SEQUENCE <sequence name> AS <data type> START WITH <constant> INCREMENT BY <constant> ;
 CREATE SEQUENCE s AS INT START WITH 1 INCREMENT BY 1;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.sequence
+--^^^^^ meta.statement.create.sql - meta.sequence
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --                                                  ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -3391,8 +3431,9 @@ CREATE SEQUENCE s AS INT START WITH 1 INCREMENT BY 1;
 
 -- CREATE SEQUENCE <sequence name> ;
 CREATE SEQUENCE s;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.sequence
+--^^^^^ meta.statement.create.sql - meta.sequence
+--     ^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --               ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -3401,8 +3442,9 @@ CREATE SEQUENCE s;
 
 -- CREATE SEQUENCE <schema name> . <sequence name> NO MINVALUE NO MAXVALUE NO CYCLE NO CACHE ;
 CREATE SEQUENCE dbo.s NO MINVALUE NO MAXVALUE NO CYCLE NO CACHE;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.sequence
+--^^^^^ meta.statement.create.sql - meta.sequence
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --                                                             ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -3421,8 +3463,9 @@ CREATE SEQUENCE dbo.s NO MINVALUE NO MAXVALUE NO CYCLE NO CACHE;
 
 -- CREATE SEQUENCE <sequence name> MINVALUE MAXVALUE CACHE ;
 CREATE SEQUENCE s MINVALUE MAXVALUE CACHE;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.sequence
+--^^^^^ meta.statement.create.sql - meta.sequence
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --                                       ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
@@ -3434,32 +3477,33 @@ CREATE SEQUENCE s MINVALUE MAXVALUE CACHE;
 
 -- CREATE SEQUENCE <sequence name> START WITH <constant> INCREMENT BY <constant> CACHE <constant>
 CREATE SEQUENCE s
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.sequence
+--^^^^^ meta.statement.create.sql - meta.sequence
+--     ^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.struct.other.sql
     START
--- <- meta.statement.create.sql
---^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^^^^ storage.modifier.sql
     WITH 1
--- <- meta.statement.create.sql
---^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^^^ keyword.other.sql
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     INCREMENT
--- <- meta.statement.create.sql
---^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^^^^^^^^ storage.modifier.sql
     BY 1
--- <- meta.statement.create.sql
---^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^ storage.modifier.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     CACHE 10;
--- <- meta.statement.create.sql
---^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --          ^ - meta.statement
 --  ^^^^^ storage.modifier.tsql
 --        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3548,8 +3592,9 @@ CREATE SYNONYM dbo.s FOR srv.db.dbo.t;
 
 -- CREATE TABLE <table name> ( <column name> <data type> IDENTITY , <column definition> ) ;
 CREATE TABLE dbo.T1 ( column_1 int IDENTITY, column_2 VARCHAR(30));
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                                ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
@@ -3667,18 +3712,19 @@ GO
 -- CREATE TABLE <table name> ( <computed column definition> ,
 --   <column definition> CONSTRAINT <constraint name> DEFAULT ( <expression> ) , ... ) ;
 CREATE TABLE dbo.T1
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^^ entity.name.struct.table.sql
 --              ^ entity.name.struct.table.sql punctuation.accessor.dot.sql
 --               ^^ entity.name.struct.table.sql
 (
--- <- meta.statement.create.sql meta.group.table-columns punctuation.section.group.begin
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns punctuation.section.group.begin
     column_1 AS 'Computed column ' + column_2,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^ meta.column-name
 --           ^^ keyword.operator.assignment.as.sql
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.computed-column-definition
@@ -3687,13 +3733,13 @@ CREATE TABLE dbo.T1
 --                                   ^^^^^^^^ meta.column-name
 --                                           ^ punctuation.separator.sequence - meta.computed-column-definition
     column_2 varchar(30)
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^ meta.column-name
 --           ^^^^^^^^^^^ storage.type
         CONSTRAINT default_name DEFAULT ('my column default'),
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^^^^^ storage.modifier
 --                ^ - meta.constraint-name
 --                 ^^^^^^^^^^^^ meta.constraint-name
@@ -3704,16 +3750,16 @@ CREATE TABLE dbo.T1
 --                                                          ^ punctuation.section.group.end
 --                                                           ^ punctuation.separator.sequence
     column_3 rowversion,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^ - meta.column-name
 --  ^^^^^^^^ meta.column-name
 --          ^ - meta.column-name
 --           ^^^^^^^^^^ storage.type
 --                     ^ punctuation.separator.sequence.sql
     column_4 varchar(40) NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^ - meta.column-name
 --  ^^^^^^^^ meta.column-name
 --          ^ - meta.column-name
@@ -3721,8 +3767,8 @@ CREATE TABLE dbo.T1
 --                       ^^^^ constant.language.null
 --                           ^ punctuation.separator.sequence
     column_5 as 'last computed' + column_2
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^ - meta.column-name
 --  ^^^^^^^^ meta.column-name
 --          ^^^ - meta.column-name - meta.computed-column-definition
@@ -3732,7 +3778,7 @@ CREATE TABLE dbo.T1
 --                              ^ keyword.operator.arithmetic
 --                                ^^^^^^^^ meta.column-name.sql
 );
--- <- meta.statement.create.sql meta.group.table-columns punctuation.section.group.end
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns punctuation.section.group.end
 -- INSERT INTO <object> DEFAULT VALUES ;
 INSERT INTO T1 DEFAULT VALUES;
 -- <- meta.statement.insert.sql
@@ -3748,109 +3794,111 @@ INSERT INTO T1 DEFAULT VALUES;
 -- CREATE TABLE <table name> ( <column definition> <encrypted with clause> ,
 --   <column definition> COLLATE <collation name> <encrypted with clause> , ... ) ;
 CREATE TABLE Customers (
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^^^^^^^^ entity.name.struct.table.sql
 --                     ^ punctuation.section.group.begin.sql
     CustName NVARCHAR(60)
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --           ^^^^^^^^ storage.type.sql
 --                   ^ storage.type.sql punctuation.section.group.begin.tsql
 --                    ^^ storage.type.sql constant.numeric.sql
 --                      ^ storage.type.sql punctuation.section.group.end.tsql
         ENCRYPTED WITH (
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                ^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
+--                ^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --      ^^^^^^^^^ storage.modifier.tsql
 --                ^^^^ keyword.other.tsql
 --                     ^ punctuation.section.group.begin.sql
             COLUMN_ENCRYPTION_KEY = MyCEK,
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --          ^^^^^^^^^^^^^^^^^^^^^ constant.language.with
 --                                ^ keyword.operator.assignment.tsql
 --                                  ^^^^^ string.unquoted.sql
 --                                       ^ punctuation.separator.sequence.sql
             ENCRYPTION_TYPE = RANDOMIZED,
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --          ^^^^^^^^^^^^^^^ constant.language.with
 --                          ^ keyword.operator.assignment.tsql
 --                            ^^^^^^^^^^ string.unquoted.sql
 --                                      ^ punctuation.separator.sequence.sql
             ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256'
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --          ^^^^^^^^^ constant.language.with
 --                    ^ keyword.operator.assignment
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single
         ),
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---       ^ meta.statement.create.sql - meta.clause.with
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--       ^ meta.statement.create.sql meta.table.sql - meta.clause.with
 --      ^ punctuation.section.group.end
 --       ^ punctuation.separator.sequence
     SSN VARCHAR(11) COLLATE Latin1_General_BIN2
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^ variable.other.member.declaration
 --      ^^^^^^^^^^^ storage.type
 --                  ^^^^^^^ keyword.other
 --                          ^^^^^^^^^^^^^^^^^^^ support.constant
         ENCRYPTED WITH (
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                ^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
+--                ^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --      ^^^^^^^^^ storage.modifier.tsql
 --                ^^^^ keyword.other.tsql
 --                     ^ punctuation.section.group.begin.sql
             COLUMN_ENCRYPTION_KEY = MyCEK,
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --          ^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                ^ keyword.operator.assignment.tsql
 --                                  ^^^^^ string.unquoted.sql
 --                                       ^ punctuation.separator.sequence.sql
             ENCRYPTION_TYPE = DETERMINISTIC ,
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --          ^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                          ^ keyword.operator.assignment.tsql
 --                            ^^^^^^^^^^^^^ string.unquoted.sql
 --                                          ^ punctuation.separator.sequence.sql
             ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256'
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --          ^^^^^^^^^ constant.language.with.tsql
 --                    ^ keyword.operator.assignment.tsql
 --                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
         ),
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---       ^ meta.statement.create.sql - meta.clause.with
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--       ^ meta.statement.create.sql meta.table.sql - meta.clause.with
 --      ^ punctuation.section.group.end.sql
 --       ^ punctuation.separator.sequence.sql
     Age INT NULL
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^ meta.column-name.sql variable.other.member.declaration.sql
 --      ^^^ storage.type.sql
 --          ^^^^ constant.language.null.sql
 );
--- <- meta.statement.create.sql punctuation.section.group.end.sql
+-- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end.sql
 
 -- CREATE TABLE <table name> ( <column name> <data type> CONSTRAINT <constraint name> PRIMARY KEY ,
 --   <column name> <data type> NOT NULL CONSTRAINT <constraint name> UNIQUE , ... ) ;
 CREATE TABLE a.b (
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^ entity.name.struct.table.sql
@@ -3858,21 +3906,21 @@ CREATE TABLE a.b (
 --             ^ entity.name.struct.table.sql
 --               ^ punctuation.section.group.begin.sql
     id          int
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^ meta.column-name.sql variable.other.member.declaration.sql
 --              ^^^ storage.type.sql
         CONSTRAINT pk_b PRIMARY KEY,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^^^^^ storage.modifier.sql
 --                 ^^^^ meta.constraint-name.sql
 --                      ^^^^^^^ storage.modifier.sql
 --                              ^^^ storage.modifier.sql
 --                                 ^ punctuation.separator.sequence.sql
     external_id varchar(256) NOT NULL
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --              ^^^^^^^ storage.type.sql
 --                     ^ storage.type.sql punctuation.section.group.begin.tsql
@@ -3881,15 +3929,15 @@ CREATE TABLE a.b (
 --                           ^^^ keyword.operator.logical.sql
 --                               ^^^^ constant.language.null.sql
         CONSTRAINT uq_b_external_id UNIQUE,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^^^^^ storage.modifier.sql
 --                 ^^^^^^^^^^^^^^^^ meta.constraint-name.sql
 --                                  ^^^^^^ storage.modifier.sql
 --                                        ^ punctuation.separator.sequence.sql
     name        varchar(512) NOT NULL
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --              ^^^^^^^ storage.type.sql
 --                     ^ storage.type.sql punctuation.section.group.begin.tsql
@@ -3903,8 +3951,9 @@ CREATE TABLE a.b (
 -- CREATE TABLE <table name> ( <column name> <data type> IDENTITY ( <seed> , <increment> )
 --   PRIMARY KEY , <column definition> ) ON <filegroup>
 CREATE TABLE dbo.t (id INT IDENTITY(1,1) PRIMARY KEY, n NVARCHAR(50)) ON [PRIMARY]
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^^ entity.name.struct.table.sql
@@ -4108,10 +4157,7 @@ CREATE TABLE t (a INT IDENTITY(1, 1) NOT NULL, b UNIQUEIDENTIFIER ROWGUIDCOL);
 CREATE TABLE dt AS FILETABLE WITH (FILETABLE_DIRECTORY = 'd');
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---                ^ meta.statement.create.sql - meta.table
---                 ^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
---                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                           ^ - meta.statement - meta.clause.with - meta.table
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
@@ -4194,10 +4240,11 @@ CREATE TABLE t (b BIGINT GENERATED ALWAYS AS TRANSACTION_ID END, c BIGINT GENERA
 -- CREATE TRIGGER <schema name> . <trigger name> ON <table name> AFTER INSERT , UPDATE
 --   AS <sql statement> ;
 CREATE TRIGGER dbo.tr ON dbo.t AFTER INSERT, UPDATE AS SELECT 1;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.statement.select
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
---                                                     ^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
---                                                             ^ meta.statement.create.sql - meta.statement.select
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.statement.select - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.statement.select - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.statement.select
+--                                                     ^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.select.sql
+--                                                             ^ meta.statement.create.sql meta.trigger.sql - meta.statement.select
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
 --             ^^^ entity.name.struct.other.sql
@@ -4221,13 +4268,14 @@ GO
 -- CREATE OR ALTER TRIGGER <trigger name> ON <table name> WITH ENCRYPTION , EXECUTE AS OWNER
 --   INSTEAD OF DELETE NOT FOR REPLICATION AS BEGIN <sql statement> END
 CREATE OR ALTER TRIGGER tr ON t WITH ENCRYPTION, EXECUTE AS OWNER INSTEAD OF DELETE NOT FOR REPLICATION AS BEGIN SELECT 1 END
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.block - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.block - meta.clause.with
---                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql - meta.block
---                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.block - meta.clause.with
---                                                                                                         ^^^^^^ meta.statement.create.sql meta.block.sql - meta.statement.select
---                                                                                                               ^^^^^^^^^ meta.statement.create.sql meta.block.sql meta.statement.select.sql
---                                                                                                                        ^^^ meta.statement.create.sql meta.block.sql - meta.statement.select
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.block - meta.clause.with - meta.trigger
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.block - meta.clause.with - meta.trigger
+--              ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.block - meta.clause.with
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.clause.with.sql - meta.block
+--                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.block - meta.clause.with
+--                                                                                                         ^^^^^^ meta.statement.create.sql meta.trigger.sql meta.block.sql - meta.statement.select
+--                                                                                                               ^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.block.sql meta.statement.select.sql
+--                                                                                                                        ^^^ meta.statement.create.sql meta.trigger.sql meta.block.sql - meta.statement.select
 --^^^^ keyword.other.ddl.sql
 --     ^^ keyword.other.ddl.sql
 --        ^^^^^ keyword.other.ddl.sql
@@ -4257,29 +4305,30 @@ GO
 
 -- CREATE TRIGGER <trigger name> ON <table name> FOR INSERT AS <sql statement> ;
 CREATE TRIGGER tr
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
 --             ^^ entity.name.struct.other.sql
 ON t
--- <- meta.statement.create.sql keyword.other.sql
---^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.trigger.sql keyword.other.sql
+--^^ meta.statement.create.sql meta.trigger.sql
 -- ^ meta.table-name.sql
 FOR
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.trigger.sql keyword.other.ddl.sql
+--^ meta.statement.create.sql meta.trigger.sql
 --^ keyword.other.ddl.sql
 INSERT
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.trigger.sql keyword.other.ddl.sql
+--^^^^ meta.statement.create.sql meta.trigger.sql
 --^^^^ keyword.other.ddl.sql
 AS
--- <- meta.statement.create.sql keyword.operator.assignment.as.sql
+-- <- meta.statement.create.sql meta.trigger.sql keyword.operator.assignment.as.sql
 SELECT 1;
--- <- meta.statement.create.sql meta.statement.select.sql keyword.other.dml.sql
---^^^^^^ meta.statement.create.sql meta.statement.select.sql
---      ^ meta.statement.create.sql - meta.statement.select
+-- <- meta.statement.create.sql meta.trigger.sql meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.select.sql
+--      ^ meta.statement.create.sql meta.trigger.sql - meta.statement.select
 --^^^^ keyword.other.dml.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.terminator.statement.sql
@@ -4288,10 +4337,11 @@ GO
 
 -- CREATE TRIGGER <trigger name> ON DATABASE FOR <event type> , <event type> AS <sql statement> ;
 CREATE TRIGGER tr ON DATABASE FOR DROP_TABLE, ALTER_TABLE AS PRINT 1;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.statement.print
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.print
---                                                           ^^^^^^^ meta.statement.create.sql meta.statement.print.sql
---                                                                  ^ meta.statement.create.sql - meta.statement.print
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.statement.print - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.statement.print - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.statement.print
+--                                                           ^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.print.sql
+--                                                                  ^ meta.statement.create.sql meta.trigger.sql - meta.statement.print
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
 --             ^^ entity.name.struct.other.sql
@@ -4310,10 +4360,11 @@ GO
 
 -- CREATE TRIGGER <trigger name> ON ALL SERVER FOR LOGON AS <sql statement> ;
 CREATE TRIGGER tr ON ALL SERVER FOR LOGON AS PRINT 1;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.statement.print
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.print
---                                           ^^^^^^^ meta.statement.create.sql meta.statement.print.sql
---                                                  ^ meta.statement.create.sql - meta.statement.print
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.statement.print - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.statement.print - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.statement.print
+--                                           ^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.print.sql
+--                                                  ^ meta.statement.create.sql meta.trigger.sql - meta.statement.print
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
 --             ^^ entity.name.struct.other.sql
@@ -4335,8 +4386,9 @@ GO
 
 -- CREATE TYPE <type name> AS <table type definition> ;
 CREATE TYPE some_type AS TABLE (
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^^^^^^ entity.name.type.sql
@@ -4344,27 +4396,28 @@ CREATE TYPE some_type AS TABLE (
 --                       ^^^^^ support.type.sql
 --                             ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
     some_id int,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^ meta.statement.create.sql
--- ^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.table-columns.sql
+-- <- meta.statement.create.sql meta.type.sql
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+-- ^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.group.table-columns.sql
 --  ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --          ^^^ storage.type.sql
 --             ^ punctuation.separator.sequence.sql
     some_text varchar(64)
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.type.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
 --  ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --            ^^^^^^^ storage.type.sql
 --                   ^ storage.type.sql punctuation.section.group.begin.tsql
 --                    ^^ storage.type.sql constant.numeric.sql
 --                      ^ storage.type.sql punctuation.section.group.end.tsql
 );
--- <- meta.statement.create.sql punctuation.section.group.end.sql
+-- <- meta.statement.create.sql meta.type.sql punctuation.section.group.end.sql
 
 -- CREATE TYPE <type name> FROM <base type>
 CREATE TYPE class FROM int;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
 --                        ^ - meta.statement
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^^ entity.name.type.sql - keyword
@@ -4377,9 +4430,10 @@ CREATE TYPE class FROM int;
 
 -- CREATE USER <user name> FROM EXTERNAL PROVIDER WITH OBJECT_ID = '<object id>' ;
 CREATE USER "some-name-here" FROM external provider with OBJECT_ID="ba5615a6-f2ca-4517-97d1-36fc8a595fc9";
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with - meta.role
+--^^^^^ meta.statement.create.sql - meta.clause.with - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --                                                                                                       ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -4399,8 +4453,9 @@ CREATE USER "some-name-here" FROM external provider with OBJECT_ID="ba5615a6-f2c
 
 -- ALTER ROLE <role name> ADD MEMBER <database principal> ;
 ALTER ROLE "db_datareader" ADD MEMBER "some-name-here";
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --                                                    ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
@@ -4414,9 +4469,10 @@ ALTER ROLE "db_datareader" ADD MEMBER "some-name-here";
 
 -- ALTER USER <user name> WITH DEFAULT_SCHEMA = <schema name> ;
 ALTER USER [yourUser] WITH DEFAULT_SCHEMA = myschema;
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
---                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+-- <- meta.statement.alter.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.clause.with - meta.role
+--    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 --                                                  ^ - meta.statement - meta.clause.with
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
@@ -4429,15 +4485,17 @@ ALTER USER [yourUser] WITH DEFAULT_SCHEMA = myschema;
 
 -- CREATE USER <user name> WITH SID = <binary constant> , TYPE = E ;
 create user user_name_in_sql
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+-- ^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^^^^^^^^^^^^^ entity.name
   with sid = 0x67453e129be8d312a456426614174000,
--- <- meta.statement.create.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.role.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^ keyword.other.sql
 --     ^^^ constant.language.with.tsql
 --         ^ keyword.operator.assignment.tsql
@@ -4445,8 +4503,8 @@ create user user_name_in_sql
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.number.integer.hexadecimal.tsql constant.numeric.value.tsql
 --                                             ^ punctuation.separator.sequence.sql
   type = E;
--- <- meta.statement.create.sql meta.clause.with.sql
---^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --        ^ - meta.statement - meta.clause.with
 -- ^^^ constant.language.with.tsql
 --     ^ keyword.operator.assignment.tsql
@@ -4455,9 +4513,10 @@ create user user_name_in_sql
 
 -- CREATE USER <user name> WITHOUT LOGIN ;
 CREATE USER u WITHOUT LOGIN;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.without
---            ^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.without.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.clause.without - meta.role
+--     ^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.without
+--            ^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.without.sql
 --                         ^ - meta.statement - meta.clause.without
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -4468,8 +4527,9 @@ CREATE USER u WITHOUT LOGIN;
 
 -- CREATE USER <user name> ;
 CREATE USER u;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^ meta.statement.create.sql meta.role.sql
 --           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -4478,8 +4538,9 @@ CREATE USER u;
 
 -- CREATE USER <user name> FROM LOGIN <login name> ;
 CREATE USER u FROM LOGIN l;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                        ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -4490,8 +4551,9 @@ CREATE USER u FROM LOGIN l;
 --                        ^ punctuation.terminator.statement.sql
 -- CREATE USER <user name> FROM ASYMMETRIC KEY <asym key name> ;
 CREATE USER u FROM ASYMMETRIC KEY k;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                                 ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -4503,8 +4565,9 @@ CREATE USER u FROM ASYMMETRIC KEY k;
 --                                 ^ punctuation.terminator.statement.sql
 -- CREATE USER <user name> FOR LOGIN <login name> ;
 CREATE USER u FOR LOGIN l;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                       ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -4515,8 +4578,9 @@ CREATE USER u FOR LOGIN l;
 --                       ^ punctuation.terminator.statement.sql
 -- CREATE USER <user name> FOR CERTIFICATE <cert name> ;
 CREATE USER u FOR CERTIFICATE c;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                             ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -4527,47 +4591,49 @@ CREATE USER u FOR CERTIFICATE c;
 --                             ^ punctuation.terminator.statement.sql
 -- CREATE USER <user name> FROM EXTERNAL PROVIDER
 CREATE USER u
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^ meta.statement.create.sql meta.role.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.role.sql
     FROM
--- <- meta.statement.create.sql
---^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.role.sql
+--^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^ keyword.other.ddl.sql
     EXTERNAL
--- <- meta.statement.create.sql
---^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.role.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^^ storage.modifier.tsql
     PROVIDER;
--- <- meta.statement.create.sql
---^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.role.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --          ^ - meta.statement
 --  ^^^^^^^^ storage.type.tsql
 --          ^ punctuation.terminator.statement.sql
 -- CREATE USER <user name> FOR ASYMMETRIC KEY <asym key name>
 CREATE USER u
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^ meta.statement.create.sql meta.role.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.role.sql
     FOR
--- <- meta.statement.create.sql
---^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.role.sql
+--^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^ keyword.other.ddl.sql
     ASYMMETRIC
--- <- meta.statement.create.sql
---^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.role.sql
+--^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^^^^ storage.modifier.tsql
     KEY
--- <- meta.statement.create.sql
---^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.role.sql
+--^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^ storage.type.tsql
     k;
--- <- meta.statement.create.sql
---^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.role.sql
+--^^^ meta.statement.create.sql meta.role.sql
 --   ^ - meta.statement
 --  ^ meta.other-name.sql
 --   ^ punctuation.terminator.statement.sql
@@ -4578,9 +4644,10 @@ CREATE USER u
 
 -- CREATE VIEW <view name> AS <select statement>
 CREATE VIEW v AS SELECT a FROM t
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
---               ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
+--     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--               ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.struct.other.sql
@@ -4594,9 +4661,10 @@ GO
 
 -- CREATE OR ALTER VIEW <view name> AS <select statement> ;
 CREATE OR ALTER VIEW v AS SELECT 1 AS a;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.view
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
+--              ^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+--                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                     ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^ keyword.other.ddl.sql
@@ -4612,11 +4680,12 @@ CREATE OR ALTER VIEW v AS SELECT 1 AS a;
 
 -- CREATE VIEW <view name> WITH <view attribute> AS <select statement>
 CREATE VIEW v WITH SCHEMABINDING AS SELECT a FROM dbo.t;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql - meta.statement.select
---                               ^^^ meta.statement.create.sql - meta.clause.with - meta.statement.select
---                                  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with - meta.view
+--^^^^^ meta.statement.create.sql - meta.clause.with - meta.view
+--     ^^^^^^^ meta.statement.create.sql meta.view.sql - meta.clause.with
+--            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.select
+--                               ^^^ meta.statement.create.sql meta.view.sql - meta.clause.with - meta.statement.select
+--                                  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql - meta.clause.with
 --                                                     ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -5034,8 +5103,9 @@ SELECT @Data = (
 -------------------
 -- CREATE UNIQUE NONCLUSTERED INDEX <index name> ON <object> ( <column name> ASC ) ;
 CREATE UNIQUE NONCLUSTERED INDEX IX_some_index ON dbo.some_table(
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql - meta.index
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^ keyword.other.ddl
 --     ^^^^^^ keyword.other
 --            ^^^^^^^^^^^^ keyword.other
@@ -5045,12 +5115,12 @@ CREATE UNIQUE NONCLUSTERED INDEX IX_some_index ON dbo.some_table(
 --                                                ^^^^^^^^^^^^^^ meta.table-name
 --                                                              ^ meta.group punctuation.section.group.begin
     some_column ASC
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.index.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --  ^^^^^^^^^^^ meta.group meta.column-name
 --              ^^^ meta.group keyword.other.order
 )
--- <- meta.statement.create.sql meta.group punctuation.section.group.end
+-- <- meta.statement.create.sql meta.index.sql meta.group punctuation.section.group.end
 --^ - meta.group
 ;
 -- <- punctuation.terminator.statement.sql
@@ -5881,8 +5951,9 @@ DROP SYNONYM s;
 
 -- DROP TABLE <table name>
 drop table foobar
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
 -- ^ keyword.other.ddl
 --  ^ - keyword
 --   ^^^^^ keyword.other
@@ -5894,8 +5965,9 @@ drop table foobar
 
 -- DROP TRIGGER <trigger name> ON ALL SERVER ;
 DROP TRIGGER tr ON ALL SERVER;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
 --                           ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
@@ -5911,8 +5983,9 @@ DROP TRIGGER tr ON ALL SERVER;
 
 -- DROP USER <user name> ;
 DROP USER iffy ;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
 --             ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql - meta.role-name
 --        ^^^^ meta.role-name.sql
@@ -5920,8 +5993,9 @@ DROP USER iffy ;
 
 -- DROP USER IF EXISTS <user name> ;
 DROP USER IF EXISTS iffy ;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
 --                       ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql - meta.role-name
 --        ^^ keyword.control.conditional.if.sql - meta.role-name
@@ -5931,8 +6005,9 @@ DROP USER IF EXISTS iffy ;
 
 -- DROP USER IF EXISTS <delimited identifier> ;
 DROP USER IF EXISTS "some-name-here";
--- <- meta.statement.drop.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
 --                                  ^ - meta.statement
 -- ^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
@@ -5945,8 +6020,9 @@ DROP USER IF EXISTS "some-name-here";
 
 -- DROP USER IF EXISTS <delimited identifier>
 DROP USER IF EXISTS [foo]
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
@@ -5956,11 +6032,12 @@ DROP USER IF EXISTS [foo]
 --                      ^ punctuation.definition.identifier.end.sql
 -- CREATE USER <user name> WITHOUT LOGIN WITH DEFAULT_SCHEMA = <schema name>
 CREATE USER [foo] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[bar]
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.without
---^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.without
---                ^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.without.sql
---                             ^ meta.statement.create.sql - meta.clause.with - meta.clause.without
---                              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.without - meta.role
+--^^^^^ meta.statement.create.sql - meta.clause.without - meta.role
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.without
+--                ^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.without.sql
+--                             ^ meta.statement.create.sql meta.role.sql - meta.clause.with - meta.clause.without
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.role.sql punctuation.definition.identifier.begin.sql
@@ -6718,16 +6795,17 @@ GRANT CREATE SEQUENCE ON SCHEMA::Test TO [AdventureWorks\Larry];
 -- CREATE SEQUENCE <schema name> . <sequence name> AS <data type> START WITH <constant>
 --   INCREMENT BY <constant> MINVALUE <constant> MAXVALUE <constant> CYCLE CACHE <constant> ;
 CREATE SEQUENCE Test.DecSeq
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.sequence
+--^^^^^ meta.statement.create.sql - meta.sequence
+--     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^ entity.name.struct.other.sql
 --                  ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
 --                   ^^^^^^ entity.name.struct.other.sql
     AS decimal(3,0)
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^ keyword.operator.assignment.as.sql
 --     ^^^^^^^ storage.type.sql
 --            ^ storage.type.sql punctuation.section.group.begin.tsql
@@ -6736,34 +6814,34 @@ CREATE SEQUENCE Test.DecSeq
 --               ^ storage.type.sql constant.numeric.sql
 --                ^ storage.type.sql punctuation.section.group.end.tsql
     START WITH 125
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^^^^ storage.modifier.sql
 --        ^^^^ keyword.other.sql
 --             ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     INCREMENT BY 25
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^^^^^^^^ storage.modifier.sql
 --            ^^ storage.modifier.sql
 --               ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     MINVALUE 100
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^^^^^^^ storage.modifier.sql
 --           ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     MAXVALUE 200
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^^^^^^^ storage.modifier.sql
 --           ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     CYCLE
--- <- meta.statement.create.sql
---^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --  ^^^^^ storage.modifier.sql
     CACHE 3;
--- <- meta.statement.create.sql
---^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.sequence.sql
+--^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --         ^ - meta.statement
 --  ^^^^^ storage.modifier.tsql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -7169,8 +7247,9 @@ CROSS JOIN some_func(@param) AS other
 
 -- DROP TABLE IF EXISTS <temporary table name> ;
 DROP TABLE IF EXISTS #SampleTempTable;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
 --                                   ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
@@ -7183,8 +7262,9 @@ GO
 -- <- keyword.control.flow.go.tsql
 -- CREATE TABLE <temporary table name> ( <column definition> , <column definition> ) ;
 CREATE TABLE #SampleTempTable (id INT, message nvarchar(50));
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                          ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
@@ -7637,8 +7717,9 @@ GO
 --   ... , CONSTRAINT <constraint name> PRIMARY KEY CLUSTERED ( <column name> ASC )
 --   <index option clause> ) ON <filegroup>
 CREATE TABLE [dbo].[be_Categories](
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^ entity.name.struct.table.sql punctuation.definition.identifier.begin.sql
@@ -7650,8 +7731,8 @@ CREATE TABLE [dbo].[be_Categories](
 --                               ^ entity.name.struct.table.sql punctuation.definition.identifier.end.sql
 --                                ^ punctuation.section.group.begin.sql
     [CategoryID] [uniqueidentifier] ROWGUIDCOL NOT NULL CONSTRAINT [DF_be_Categories_CategoryID] DEFAULT (newid()),
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --             ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
@@ -7670,8 +7751,8 @@ CREATE TABLE [dbo].[be_Categories](
 --                                                                                                               ^ punctuation.section.group.end
 --                                                                                                                ^ punctuation.separator.sequence
     [CategoryName] [nvarchar](50) NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --               ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
@@ -7683,8 +7764,8 @@ CREATE TABLE [dbo].[be_Categories](
 --                                ^^^^ constant.language.null.sql
 --                                    ^ punctuation.separator.sequence.sql
     [Description] [nvarchar](200) NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
@@ -7696,8 +7777,8 @@ CREATE TABLE [dbo].[be_Categories](
 --                                ^^^^ constant.language.null.sql
 --                                    ^ punctuation.separator.sequence.sql
     [ParentID] [uniqueidentifier] NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --           ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
@@ -7706,27 +7787,27 @@ CREATE TABLE [dbo].[be_Categories](
 --                                ^^^^ constant.language.null.sql
 --                                    ^ punctuation.separator.sequence.sql
     CONSTRAINT [PK_be_Categories] PRIMARY KEY CLUSTERED
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^ storage.modifier
 --             ^^^^^^^^^^^^^^^^^^ meta.constraint-name
 --                                ^^^^^^^ storage.modifier
 --                                        ^^^ storage.modifier
 --                                            ^^^^^^^^^ storage.modifier
     (
--- <- meta.statement.create.sql
---^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^ meta.statement.create.sql meta.table.sql
 --  ^ punctuation.section.group.begin.sql
         [CategoryID] ASC
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^^^^^^^ meta.column-name
 --                   ^^^ keyword.other.order
     ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
--- <- meta.statement.create.sql
---^^^^ meta.statement.create.sql - meta.clause.with
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---                                                                                                                           ^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--                                                                                                                           ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
 --  ^ punctuation.section.group.end.sql
 --    ^^^^ keyword.other.dml
 --         ^ punctuation.section.group.begin.sql
@@ -7753,8 +7834,8 @@ CREATE TABLE [dbo].[be_Categories](
 --                                                                                                                            ^^ keyword.other
 --                                                                                                                               ^^^^^^^^^ meta.filegroup-name
 ) ON [PRIMARY]
--- <- meta.statement.create.sql punctuation.section.group.end
---^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end
+--^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^ keyword.other
 --   ^^^^^^^^^ meta.filegroup-name
 --   ^ punctuation.definition.identifier.begin
@@ -7766,8 +7847,9 @@ GO
 --   CONSTRAINT <constraint name> PRIMARY KEY CLUSTERED ( ... ) <index option clause> )
 --   ON <filegroup>
 CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^ entity.name.struct.table.sql punctuation.definition.identifier.begin.sql
@@ -7779,8 +7861,8 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 --                                                                ^ entity.name.struct.table.sql punctuation.definition.identifier.end.sql
 --                                                                 ^ punctuation.section.group.begin.sql
     [SomeID] [uniqueidentifier] ROWGUIDCOL NOT NULL CONSTRAINT [DF_be_Categories_CategoryID] DEFAULT (newid()),
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --         ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
@@ -7801,8 +7883,8 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 --                                                                                                           ^ punctuation.section.group.end.sql
 --                                                                                                            ^ punctuation.separator.sequence.sql
     [Data] [nvarchar](MAX) NOT NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --   ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --       ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
@@ -7815,8 +7897,8 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 --                             ^^^^ constant.language.null.sql
 --                                 ^ punctuation.separator.sequence.sql
     [DerivedColumn1] AS CAST(JSON_VALUE([Data], '$.info.address.PostCode') AS NVARCHAR(1000))
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^^^^^^ meta.column-name variable.other.member.declaration
 --                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.computed-column-definition meta.function-call
@@ -7832,27 +7914,27 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 --                                                                            ^^^^^^^^^^^^^^ storage.type
 --                                                                                          ^ punctuation.section.arguments.end
     CONSTRAINT [PK_be_Categories] PRIMARY KEY CLUSTERED
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^ storage.modifier
 --             ^^^^^^^^^^^^^^^^^^ meta.constraint-name
 --                                ^^^^^^^ storage.modifier
 --                                        ^^^ storage.modifier
 --                                            ^^^^^^^^^ storage.modifier
     (
--- <- meta.statement.create.sql
---^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^ meta.statement.create.sql meta.table.sql
 --  ^ punctuation.section.group.begin.sql
         [CategoryID] ASC
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^^^^^^^ meta.column-name
 --                   ^^^ keyword.other.order
     ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
--- <- meta.statement.create.sql
---^^^^ meta.statement.create.sql - meta.clause.with
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---                                                                                                                           ^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--                                                                                                                           ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
 --  ^ punctuation.section.group.end.sql
 --    ^^^^ keyword.other.dml
 --         ^ punctuation.section.group.begin.sql
@@ -7879,8 +7961,8 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 --                                                                                                                            ^^ keyword.other
 --                                                                                                                               ^^^^^^^^^ meta.filegroup-name
 ) ON [PRIMARY]
--- <- meta.statement.create.sql punctuation.section.group.end
---^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end
+--^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^ keyword.other
 --   ^^^^^^^^^ meta.filegroup-name
 --   ^ punctuation.definition.identifier.begin
@@ -7891,8 +7973,9 @@ GO
 -- CREATE TABLE <table name> ( <column name> <data type> NOT NULL PRIMARY KEY , ... ,
 --   <column name> <data type> NOT NULL REFERENCES <table name> ( <column name> ) , ) ON <filegroup>
 CREATE TABLE [Employee](
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^ entity.name.struct.table.sql punctuation.definition.identifier.begin.sql
@@ -7900,8 +7983,8 @@ CREATE TABLE [Employee](
 --                    ^ entity.name.struct.table.sql punctuation.definition.identifier.end.sql
 --                     ^ punctuation.section.group.begin.sql
    [EmployeeID] [int] NOT NULL PRIMARY KEY,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^ meta.column-name
 --              ^^^^^ storage.type
 --                    ^^^ keyword.operator.logical
@@ -7910,8 +7993,8 @@ CREATE TABLE [Employee](
 --                                     ^^^ storage.modifier
 --                                        ^ punctuation.separator.sequence
    [FirstName] VARCHAR(250) NOT NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --  ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --           ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
@@ -7923,8 +8006,8 @@ CREATE TABLE [Employee](
 --                              ^^^^ constant.language.null.sql
 --                                  ^ punctuation.separator.sequence.sql
    [LastName] VARCHAR(250) NOT NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --  ^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --          ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
@@ -7936,8 +8019,8 @@ CREATE TABLE [Employee](
 --                             ^^^^ constant.language.null.sql
 --                                 ^ punctuation.separator.sequence.sql
    [DepartmentID] [int] NOT NULL REFERENCES [Department](DepartmentID),
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --  ^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
@@ -7952,8 +8035,8 @@ CREATE TABLE [Employee](
 --                                                                   ^ punctuation.section.group.end
 --                                                                    ^ punctuation.separator.sequence
 ) ON [PRIMARY]
--- <- meta.statement.create.sql punctuation.section.group.end
---^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end
+--^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^ keyword.other
 GO
 -- <- keyword.control.flow.go.tsql
@@ -10523,8 +10606,9 @@ GROUP BY item.ID
 -- CREATE TABLE <table name> ( <column definition> , ... ) ;
 -- Create the table and insert values as portrayed in the previous example.
 CREATE TABLE pvt (VendorID INT, Emp1 INT, Emp2 INT,
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^^ entity.name.struct.table.sql
@@ -10539,8 +10623,8 @@ CREATE TABLE pvt (VendorID INT, Emp1 INT, Emp2 INT,
 --                                             ^^^ storage.type.sql
 --                                                ^ punctuation.separator.sequence.sql
     Emp3 INT, Emp4 INT, Emp5 INT);
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                               ^ - meta.statement
 --  ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --       ^^^ storage.type.sql
@@ -11212,16 +11296,17 @@ FROM timings
 --   WITH ( <system versioning option> ) ;
 -- Temporal table
 CREATE TABLE Department
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^^^^^^^^^ entity.name.struct.table.sql
 (
--- <- meta.statement.create.sql punctuation.section.group.begin.sql
+-- <- meta.statement.create.sql meta.table.sql punctuation.section.group.begin.sql
     DepartmentNumber CHAR(10) NOT NULL PRIMARY KEY CLUSTERED,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                   ^^^^ storage.type.sql
 --                       ^ storage.type.sql punctuation.section.group.begin.tsql
@@ -11234,8 +11319,8 @@ CREATE TABLE Department
 --                                                 ^^^^^^^^^ storage.modifier.tsql
 --                                                          ^ punctuation.separator.sequence.sql
     DepartmentName VARCHAR(50) NOT NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                 ^^^^^^^ storage.type.sql
 --                        ^ storage.type.sql punctuation.section.group.begin.tsql
@@ -11245,15 +11330,15 @@ CREATE TABLE Department
 --                                 ^^^^ constant.language.null.sql
 --                                     ^ punctuation.separator.sequence.sql
     ManagerID INT NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --            ^^^ storage.type.sql
 --                ^^^^ constant.language.null.sql
 --                    ^ punctuation.separator.sequence.sql
     ParentDepartmentNumber CHAR(10) NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                         ^^^^ storage.type.sql
 --                             ^ storage.type.sql punctuation.section.group.begin.tsql
@@ -11262,8 +11347,8 @@ CREATE TABLE Department
 --                                  ^^^^ constant.language.null.sql
 --                                      ^ punctuation.separator.sequence.sql
     SysStartTime DATETIME2 GENERATED ALWAYS AS ROW START HIDDEN NOT NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^^ meta.column-name variable.other.member.declaration
 --               ^^^^^^^^^ storage.type
 --                         ^^^^^^^^^ storage.modifier.sql
@@ -11276,8 +11361,8 @@ CREATE TABLE Department
 --                                                                  ^^^^ constant.language.null
 --                                                                      ^ punctuation.separator.sequence
     SysEndTime DATETIME2 GENERATED ALWAYS AS ROW END HIDDEN NOT NULL,
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^ meta.column-name variable.other.member.declaration
 --             ^^^^^^^^^ storage.type
 --                       ^^^^^^^^^ storage.modifier.sql
@@ -11301,7 +11386,7 @@ CREATE TABLE Department
 --                                        ^^^^^^^^^^ meta.column-name.sql
 --                                                  ^ punctuation.section.group.end.sql
 )
--- <- meta.statement.create.sql punctuation.section.group.end.sql
+-- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end.sql
 WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.Department_History, DATA_CONSISTENCY_CHECK = ON));
 -- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
@@ -11636,8 +11721,9 @@ SELECT * FROM #SampleTempTable WHERE id IS DISTINCT FROM 17;
 --                                                         ^ punctuation.terminator.statement.sql
 -- DROP TABLE IF EXISTS <temporary table name> ;
 DROP TABLE IF EXISTS #SampleTempTable;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
 --                                   ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
@@ -15016,8 +15102,9 @@ SELECT cte_table.* FROM cte_table
 -- CREATE TABLE <table name> ( <column name> <data type> PRIMARY KEY ,
 --   <delimited identifier> <data type> ( <length> ) )
 CREATE TABLE foo (id [int] PRIMARY KEY, [test me] [varchar] (5))
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^^^ keyword.other.ddl
 --     ^^^^^ keyword.other
 --           ^^^ entity.name.struct
@@ -15036,8 +15123,9 @@ GO
 -- CREATE TABLE <table name> ( <delimited identifier> <data type> PRIMARY KEY ,
 --   <delimited identifier> ... ) ;
 CREATE TABLE foo ([int] [int] PRIMARY KEY, [test'hello¬world'@"me"] [varchar] (5));
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                                                ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql

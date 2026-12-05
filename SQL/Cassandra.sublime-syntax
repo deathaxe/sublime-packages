@@ -191,6 +191,7 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - cql-maybe-user-options
         - expect-role-name-declaration
         - maybe-if-exists-clause
@@ -239,6 +240,7 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - cql-maybe-user-options
         - expect-role-name
         - maybe-if-exists-clause
@@ -340,6 +342,7 @@ contexts:
     - match: \b(?i:view)\b
       scope: keyword.other.ddl.sql
       set:
+        - view-meta
         - cql-inside-alter-with-options-statement
         - expect-other-name
         - maybe-if-exists-clause

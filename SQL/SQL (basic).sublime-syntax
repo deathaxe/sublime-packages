@@ -61,7 +61,6 @@ contexts:
     - include: merge-statement
     - include: else-pop
 
-
 ###[ COMMENTS ]################################################################
 
   comments:
@@ -222,6 +221,7 @@ contexts:
     - match: \b(?i:assertion)\b
       scope: keyword.other.ddl.sql
       set:
+        - assertion-meta
         - inside-create-assertion-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -229,6 +229,11 @@ contexts:
   inside-create-assertion-statement:
     - include: column-modifiers
     - include: inside-create-common-statement
+
+  assertion-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.assertion.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE CAST STATEMENTS ]##############################################
 
@@ -240,6 +245,7 @@ contexts:
     - match: \b(?i:cast)\b
       scope: keyword.other.ddl.sql
       set:
+        - cast-meta
         - inside-create-cast-statement
         - maybe-cast-data-type-group
 
@@ -325,6 +331,11 @@ contexts:
     - include: assignment-as-operators
     - include: expect-types
 
+  cast-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.cast.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE COLLATION STATEMENTS ]#########################################
 
   create-collation:
@@ -336,6 +347,7 @@ contexts:
     - match: \b(?i:collation)\b
       scope: keyword.other.ddl.sql
       set:
+        - collation-meta
         - inside-create-collation-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -347,6 +359,11 @@ contexts:
     - match: \b(?i:no|pad|space)\b
       scope: storage.modifier.sql
     - include: inside-create-common-statement
+
+  collation-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.collation.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE DOMAIN STATEMENTS ]############################################
 
@@ -360,6 +377,7 @@ contexts:
     - match: \b(?i:domain)\b
       scope: keyword.other.ddl.sql
       set:
+        - domain-meta
         - inside-create-domain-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -368,6 +386,11 @@ contexts:
     - include: assignment-as-operators
     - include: column-modifiers
     - include: inside-create-common-statement
+
+  domain-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.domain.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
 
@@ -409,12 +432,12 @@ contexts:
     - match: \b(?i:index)\b
       scope: keyword.other.ddl.sql
       set:
+        - index-meta
         - inside-create-index-statement
         - expect-index-creation-name
         - maybe-create-index-if-exists-clause
 
   inside-create-index-statement:
-    - meta_scope: meta.index.sql
     # <index predicate> ::= WHERE <search condition>
     # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL)
     - match: \b(?i:where)\b
@@ -440,6 +463,11 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: else-pop
+
+  index-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.index.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
@@ -478,6 +506,7 @@ contexts:
     - match: \b(?i:graph)\b
       scope: keyword.other.ddl.sql
       set:
+        - graph-meta
         - inside-create-property-graph-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -624,6 +653,11 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: expect-graph-element-table
 
+  graph-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.graph.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
   create-role:
@@ -633,6 +667,7 @@ contexts:
     - match: \b{{role_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - inside-create-role-statement
         - maybe-role-name-declaration-list
         - expect-role-name-declaration
@@ -655,6 +690,11 @@ contexts:
       push: expect-role-name-declaration
     - include: else-pop
 
+  role-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.role.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
   create-schema:
@@ -669,6 +709,7 @@ contexts:
     - match: \b{{schema_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
+        - schema-meta
         - inside-create-schema-statement
         - maybe-schema-creation-name
         - maybe-if-exists-clause
@@ -689,6 +730,11 @@ contexts:
       pop: 1
     - include: expect-database-creation-name
 
+  schema-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.schema.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
   create-sequence:
@@ -703,6 +749,7 @@ contexts:
     - match: \b(?i:sequence)\b
       scope: keyword.other.ddl.sql
       set:
+        - sequence-meta
         - inside-create-sequence-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -766,6 +813,11 @@ contexts:
       pop: 1
     - include: else-pop
 
+  sequence-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.sequence.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   create-table:
@@ -781,13 +833,13 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set:
+        - table-meta
         - inside-create-table-statement
         - maybe-column-declaration-list
         - expect-table-creation-name
         - maybe-create-table-if-exists-clause
 
   inside-create-table-statement:
-    - meta_scope: meta.table.sql
     # <system versioning clause> ::= WITH SYSTEM VERSIONING
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#system-versioning-clause
     - match: \b(?i:with)\b
@@ -879,6 +931,11 @@ contexts:
   maybe-create-table-if-exists-clause:
     - include: maybe-if-exists-clause
 
+  table-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.table.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE TRANSFORM STATEMENTS ]#########################################
 
   create-transform:
@@ -888,6 +945,7 @@ contexts:
     - match: \b(?i:transforms?)\b
       scope: keyword.other.ddl.sql
       set:
+        - transform-meta
         - maybe-transform-element-list
         - expect-group-name
         - expect-type
@@ -926,6 +984,11 @@ contexts:
       pop: 1
     - include: else-pop
 
+  transform-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.transform.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
 
   create-trigger:
@@ -942,6 +1005,7 @@ contexts:
     - match: \b(?i:trigger)\b
       scope: keyword.other.ddl.sql
       set:
+        - trigger-meta
         - inside-create-trigger-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -1034,6 +1098,11 @@ contexts:
       scope: keyword.other.ddl.sql
     - include: else-pop
 
+  trigger-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.trigger.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE TYPE STATEMENTS ]##############################################
 
   create-type:
@@ -1046,6 +1115,7 @@ contexts:
     - match: \b(?i:type)\b
       scope: keyword.other.ddl.sql
       set:
+        - type-meta
         - inside-create-type-statement
         - maybe-after-type-name
         - expect-type-creation-name
@@ -1082,6 +1152,11 @@ contexts:
     # hook for the type body of dialects (CQL field definitions)
     - include: else-pop
 
+  type-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.type.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE VIEW STATEMENTS ]##############################################
 
   create-view:
@@ -1092,6 +1167,7 @@ contexts:
     - match: \b(?i:view)\b
       scope: keyword.other.ddl.sql
       set:
+        - view-meta
         - inside-create-view-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -1104,6 +1180,11 @@ contexts:
     - include: column-name-lists
     - include: as-subquery-clause
     - include: inside-create-common-statement
+
+  view-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.view.sql
+    - include: immediately-pop
 
 ###[ DDL ROUTINE BODIES ]######################################################
 
@@ -1401,6 +1482,7 @@ contexts:
     - match: \b(?i:cast)\b
       scope: keyword.other.ddl.sql
       set:
+        - cast-meta
         - maybe-cast-data-type-group
         - maybe-if-exists-clause
 
@@ -1457,12 +1539,12 @@ contexts:
     - match: \b(?i:index)\b
       scope: keyword.other.ddl.sql
       set:
+        - index-meta
         - inside-drop-index-statement
         - expect-index-name
         - maybe-if-exists-clause
 
   inside-drop-index-statement:
-    - meta_scope: meta.index.sql
     - include: maybe-on-table-name
 
 ###[ DDL DROP OTHER STATEMENTS ]###############################################
@@ -1499,6 +1581,7 @@ contexts:
     - match: \b{{role_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - inside-drop-role-statement
         - expect-role-name
         - maybe-if-exists-clause
@@ -1515,6 +1598,7 @@ contexts:
     - match: \b{{schema_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
+        - schema-meta
         - inside-drop-schema-statement
         - expect-database-name
         - maybe-if-exists-clause
@@ -1531,14 +1615,14 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set:
+        - table-meta
         - inside-drop-table-statement
         - expect-table-name
         - maybe-if-exists-clause
 
   inside-drop-table-statement:
-    - meta_include_prototype: false
-    - meta_scope: meta.table.sql
-    - include: immediately-pop
+    # hook for the rest of dialect DROP TABLE statements
+    - include: else-pop
 
 ###[ DDL DROP TRANSFORM STATEMENTS ]###########################################
 
@@ -1549,6 +1633,7 @@ contexts:
     - match: \b(?i:transforms?)\b
       scope: keyword.other.ddl.sql
       set:
+        - transform-meta
         - inside-drop-transform-statement
         - expect-type
         - maybe-transform-for-keyword
@@ -1576,6 +1661,7 @@ contexts:
     - match: \b(?i:trigger)\b
       scope: keyword.other.ddl.sql
       set:
+        - trigger-meta
         - inside-drop-trigger-statement
         - expect-other-name
         - maybe-if-exists-clause
@@ -1642,6 +1728,7 @@ contexts:
     - match: \b(?i:domain)\b
       scope: keyword.other.ddl.sql
       set:
+        - domain-meta
         - inside-alter-domain-statement
         - expect-other-name
         - maybe-if-exists-clause
@@ -1692,6 +1779,7 @@ contexts:
     - match: \b(?i:index)\b
       scope: keyword.other.ddl.sql
       set:
+        - index-meta
         - inside-alter-index-statement
         - expect-index-name
         - maybe-alter-index-if-exists-clause
@@ -1731,6 +1819,7 @@ contexts:
     - match: \b(?i:graph)\b
       scope: keyword.other.ddl.sql
       set:
+        - graph-meta
         - inside-alter-property-graph-statement
         - expect-other-name
         - maybe-if-exists-clause
@@ -1790,6 +1879,7 @@ contexts:
     - match: \b{{role_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - inside-alter-role-statement
         - expect-alter-role-name
         - maybe-alter-role-if-exists-clause
@@ -1814,6 +1904,7 @@ contexts:
     - match: \b{{schema_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
+        - schema-meta
         - inside-alter-schema-statement
         - expect-alter-schema-name
         - maybe-alter-schema-if-exists-clause
@@ -1837,6 +1928,7 @@ contexts:
     - match: \b(?i:sequence)\b
       scope: keyword.other.ddl.sql
       set:
+        - sequence-meta
         - inside-alter-sequence-statement
         - expect-other-name
         - maybe-if-exists-clause
@@ -1854,6 +1946,7 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set:
+        - table-meta
         - inside-alter-table-statement
         - expect-table-name
         - maybe-alter-table-if-exists-clause
@@ -2068,6 +2161,7 @@ contexts:
     - match: \b(?i:type)\b
       scope: keyword.other.ddl.sql
       set:
+        - type-meta
         - inside-alter-type-statement
         - expect-other-name
         - maybe-if-exists-clause

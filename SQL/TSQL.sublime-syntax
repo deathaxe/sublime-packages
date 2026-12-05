@@ -563,6 +563,7 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - tsql-inside-create-user-statement
         - expect-role-name-declaration
 
@@ -712,6 +713,7 @@ contexts:
     - match: \b(?i:trigger)\b
       scope: keyword.other.ddl.sql
       set:
+        - trigger-meta
         - inside-create-trigger-statement
         - expect-other-name
 

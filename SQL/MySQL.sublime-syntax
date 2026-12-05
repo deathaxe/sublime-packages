@@ -119,18 +119,23 @@ contexts:
     - match: \b(?i:event)\b
       scope: keyword.other.ddl.sql
       set:
+        - mysql-event-meta
         - mysql-inside-create-event-statement
         - expect-event-creation-name
         - mysql-maybe-create-event-if-exists-clause
 
   mysql-inside-create-event-statement:
-    - meta_scope: meta.event.sql
     - include: mysql-event-option-list
     - include: pop-before-reserved-word
 
   mysql-maybe-create-event-if-exists-clause:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
+
+  mysql-event-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.event.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
@@ -234,15 +239,6 @@ contexts:
     - match: (?=\S)
       push: expect-parameter-name
 
-###[ DDL CREATE ROLE STATEMENTS ]##############################################
-
-  inside-create-role-statement:
-    # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/create-role.html
-    # https://mariadb.com/kb/en/create-role
-    - meta_prepend: true
-    - meta_scope: meta.user.sql
-
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
   inside-create-schema-statement:
@@ -316,6 +312,7 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - mysql-inside-create-user-statement
         - mysql-maybe-create-user-name-list
         - mysql-maybe-user-identification
@@ -323,7 +320,6 @@ contexts:
         - mysql-maybe-create-user-if-exists-clause
 
   mysql-inside-create-user-statement:
-    - meta_scope: meta.user.sql
     - include: mysql-user-option-list
 
   mysql-maybe-create-user-if-exists-clause:
@@ -392,14 +388,9 @@ contexts:
     - match: \b(?i:event)\b
       scope: keyword.other.ddl.sql
       set:
-        - mysql-inside-drop-event-statement
+        - mysql-event-meta
         - expect-event-name
         - maybe-if-exists-clause
-
-  mysql-inside-drop-event-statement:
-    - meta_include_prototype: false
-    - meta_scope: meta.event.sql
-    - include: immediately-pop
 
 ###[ DDL DROP INDEX STATEMENTS ]###############################################
 
@@ -424,18 +415,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/drop-view.html
     - meta_prepend: true
     - include: other-name-separators
-
-###[ DDL DROP ROLE STATEMENTS ]################################################
-
-  inside-drop-role-statement:
-    # <drop role statement> ::= DROP ROLE [ IF EXISTS ] <role name> [ , ... ]
-    # <drop user statement> ::= DROP USER [ IF EXISTS ] <account name> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-role.html
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
-    # https://mariadb.com/kb/en/drop-role
-    # https://mariadb.com/kb/en/drop-user
-    - meta_prepend: true
-    - meta_scope: meta.user.sql
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
@@ -514,12 +493,12 @@ contexts:
     - match: \b(?i:event)\b
       scope: keyword.other.ddl.sql
       set:
+        - mysql-event-meta
         - mysql-inside-alter-event-statement
         - expect-event-name
         - mysql-maybe-alter-event-if-exists-clause
 
   mysql-inside-alter-event-statement:
-    - meta_scope: meta.event.sql
     - include: mysql-event-option-list
     - include: pop-before-reserved-word
 
@@ -877,6 +856,7 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - mysql-inside-alter-user-statement
         - mysql-maybe-user-identification-list
         - mysql-maybe-user-identification
@@ -884,7 +864,6 @@ contexts:
         - mysql-maybe-alter-user-if-exists-clause
 
   mysql-inside-alter-user-statement:
-    - meta_scope: meta.user.sql
     - include: mysql-user-option-list
 
   mysql-maybe-alter-user-if-exists-clause:
@@ -919,6 +898,7 @@ contexts:
     - match: \b(?i:view)\b
       scope: keyword.other.ddl.sql
       set:
+        - view-meta
         - mysql-inside-alter-view-statement
         - expect-other-name
         - maybe-if-exists-clause

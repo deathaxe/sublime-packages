@@ -62,6 +62,7 @@ contexts:
     - match: \b(?i:extension)\b
       scope: keyword.other.ddl.psql
       set:
+        - pgsql-extension-meta
         - pgsql-inside-create-extension-statement
         - pgsql-expect-extension-declaration-name
         - pgsql-maybe-create-extension-if-exists-clause
@@ -70,7 +71,6 @@ contexts:
     # <create extension statement> ::= CREATE EXTENSION [ IF NOT EXISTS ] <extension name>
     #   [ WITH ] [ SCHEMA <schema name> ] [ VERSION <version> ] [ CASCADE ]
     # https://www.postgresql.org/docs/current/sql-createextension.html
-    - meta_scope: meta.extension.sql
     - match: \b(?i:with)\b
       scope: keyword.other.psql
       push:
@@ -92,6 +92,11 @@ contexts:
   pgsql-maybe-create-extension-if-exists-clause:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
+
+  pgsql-extension-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.extension.sql
+    - include: immediately-pop
 
   inside-create-with-clause:
     # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )
@@ -1289,6 +1294,7 @@ contexts:
     - match: \b(?i:extension)\b
       scope: keyword.other.ddl.psql
       set:
+        - pgsql-extension-meta
         - pgsql-inside-drop-extension-statement
         - pgsql-expect-extension-name
         - maybe-if-exists-clause
@@ -1297,7 +1303,6 @@ contexts:
     # <drop extension statement> ::= DROP EXTENSION [ IF EXISTS ] <extension name> [ , ... ]
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropextension.html
-    - meta_scope: meta.extension.psql
     - match: ','
       scope: punctuation.separator.sequence.psql
       push: pgsql-expect-extension-name
@@ -1689,6 +1694,7 @@ contexts:
     - match: \b(?i:collation)\b
       scope: keyword.other.ddl.sql
       set:
+        - collation-meta
         - pgsql-inside-alter-collation-statement
         - expect-other-name
 
@@ -1754,6 +1760,7 @@ contexts:
     - match: \b(?i:extension)\b
       scope: keyword.other.ddl.psql
       set:
+        - pgsql-extension-meta
         - pgsql-inside-alter-extension-statement
         - pgsql-expect-extension-name
 
@@ -2299,6 +2306,7 @@ contexts:
     - match: \b(?i:trigger)\b
       scope: keyword.other.ddl.sql
       set:
+        - trigger-meta
         - pgsql-inside-alter-trigger-statement
         - maybe-on-table-name
         - expect-other-name
