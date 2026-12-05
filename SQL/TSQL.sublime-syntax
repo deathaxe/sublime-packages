@@ -697,6 +697,7 @@ contexts:
     #   [ ON { DATABASE | ALL SERVER } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-trigger-transact-sql
     - meta_prepend: true
+    - include: other-name-separators
     - include: tsql-trigger-on-clause
 
 ###[ DDL ALTER STATEMENTS ]####################################################

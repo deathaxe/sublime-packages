@@ -6643,6 +6643,38 @@ DROP TRIGGER tr ON ALL SERVER;
 --                     ^^^^^^ storage.type.tsql
 --                           ^ punctuation.terminator.statement.sql
 
+-- DROP TRIGGER IF EXISTS <schema name> . <trigger name> , <trigger name> ;
+DROP TRIGGER IF EXISTS s.tr, tr2;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                              ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^ keyword.control.conditional.if.sql
+--              ^^^^^^ keyword.operator.logical.sql
+--                     ^ meta.other-name.sql
+--                      ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                       ^^ meta.other-name.sql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^^ meta.other-name.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- DROP TRIGGER <trigger name> , <trigger name> ON DATABASE ;
+DROP TRIGGER tr, tr2 ON DATABASE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                              ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^ meta.other-name.sql
+--             ^ punctuation.separator.sequence.sql
+--               ^^^ meta.other-name.sql
+--                   ^^ keyword.other.sql
+--                      ^^^^^^^^ storage.type.tsql
+--                              ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP TYPE statements
 -- ----------------------------------------------------------------------------
