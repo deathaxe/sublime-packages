@@ -1887,6 +1887,7 @@ CREATE AGGREGATE dbo.a (@v int) RETURNS int EXTERNAL NAME asm.cls;
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                               ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^ entity.name.struct.other.sql
 --                  ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
@@ -1896,8 +1897,48 @@ CREATE AGGREGATE dbo.a (@v int) RETURNS int EXTERNAL NAME asm.cls;
 --                       ^ meta.group.sql variable.other.readwrite.sql
 --                         ^^^ meta.group.sql storage.type.sql
 --                            ^ meta.group.sql punctuation.section.group.end.sql
+--                              ^^^^^^^ keyword.other.ddl.sql
 --                                      ^^^ storage.type.sql
+--                                          ^^^^^^^^ keyword.other.tsql
+--                                                   ^^^^ keyword.other.tsql
+--                                                        ^^^ meta.other-name.sql
+--                                                           ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                            ^^^ meta.other-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
+
+-- CREATE AGGREGATE <aggregate name> ( @<param name> <input type> , @<param name> <input type> )
+--   RETURNS <return type> EXTERNAL NAME <assembly name>
+CREATE AGGREGATE a (@v nvarchar(4000), @d nvarchar(4)) RETURNS nvarchar(max) EXTERNAL NAME asm;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                                            ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.struct.other.sql
+--                 ^ meta.group.sql punctuation.section.group.begin.sql
+--                  ^ meta.group.sql variable.other.readwrite.sql punctuation.definition.variable.sql
+--                   ^ meta.group.sql variable.other.readwrite.sql
+--                     ^^^^^^^^ meta.group.sql storage.type.sql
+--                             ^ meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                              ^^^^ meta.group.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                  ^ meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                   ^ meta.group.sql punctuation.separator.sequence.sql
+--                                     ^ meta.group.sql variable.other.readwrite.sql punctuation.definition.variable.sql
+--                                      ^ meta.group.sql variable.other.readwrite.sql
+--                                        ^^^^^^^^ meta.group.sql storage.type.sql
+--                                                ^ meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                                                 ^ meta.group.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                  ^ meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                                   ^ meta.group.sql punctuation.section.group.end.sql
+--                                                     ^^^^^^^ keyword.other.ddl.sql
+--                                                             ^^^^^^^^ storage.type.sql
+--                                                                     ^ storage.type.sql punctuation.section.group.begin.tsql
+--                                                                      ^^^ storage.type.sql constant.language.max.sql
+--                                                                         ^ storage.type.sql punctuation.section.group.end.tsql
+--                                                                           ^^^^^^^^ keyword.other.tsql
+--                                                                                    ^^^^ keyword.other.tsql
+--                                                                                         ^^^ meta.other-name.sql
+--                                                                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE ASSEMBLY statements

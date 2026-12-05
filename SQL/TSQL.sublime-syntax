@@ -40,6 +40,7 @@ contexts:
     # modifiers
     - match: \b{{index_modifiers}}\b
       scope: keyword.other.ddl.sql
+    - include: tsql-create-aggregate
     - include: tsql-create-assembly
     - include: tsql-create-catalog
     - include: tsql-create-certificate
@@ -65,6 +66,24 @@ contexts:
     # FROM of CREATE ASSEMBLY | TYPE (without a clause scope)
     - match: \b(?i:from)\b
       scope: keyword.other.ddl.sql
+
+###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
+
+  tsql-create-aggregate:
+    # <create aggregate statement> ::= CREATE AGGREGATE <aggregate name>
+    #   ( @<param name> <input type> [ , ... ] ) RETURNS <return type>
+    #   EXTERNAL NAME <assembly name> [ . <class name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-aggregate-transact-sql
+    - match: \b(?i:aggregate)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-create-aggregate-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-aggregate-statement:
+    - include: returns-clauses
+    - include: tsql-external-name-clauses
+    - include: inside-create-common-statement
 
 ###[ DDL CREATE ASSEMBLY STATEMENTS ]##########################################
 
@@ -632,10 +651,13 @@ contexts:
   psm-statements: []
 
   routine-statement:
-    # <method specifier> ::= EXTERNAL NAME <assembly name> . <class name> . <method name>
     # (AS <method specifier> of CLR procedures, functions and triggers)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     - meta_prepend: true
+    - include: tsql-external-name-clauses
+
+  tsql-external-name-clauses:
+    # <method specifier> ::= EXTERNAL NAME <assembly name> . <class name> . <method name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     - match: \b(?i:external)\b
       scope: keyword.other.tsql
       push: tsql-maybe-external-name-keyword
@@ -3016,7 +3038,7 @@ variables:
   ddl_target_other_prefixes: (?i:asymmetric|symmetric)
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
   # SYNONYM
-  create_other_object_types: (?i:aggregate|credential)
+  create_other_object_types: (?i:credential)
   alter_other_object_types: (?i:assembly|catalog|certificate|credential)
   drop_other_object_types: |-
     (?xi: aggregate | catalog | certificate | credential | login | rule | statistics | synonym )

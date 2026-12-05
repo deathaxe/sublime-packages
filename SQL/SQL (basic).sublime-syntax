@@ -5025,13 +5025,7 @@ contexts:
         )
       set: expect-function-body
     - include: language-clauses
-    # <returns clause> ::= RETURNS <returns type>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-clause
-    - match: \b(?i:returns)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - maybe-type-modifier
-        - expect-returns-type
+    - include: returns-clauses
     # <deterministic characteristic> ::= DETERMINISTIC | NOT DETERMINISTIC
     # <SQL-data access indication> ::= NO SQL | CONTAINS SQL | READS SQL DATA
     #   | MODIFIES SQL DATA
@@ -5076,16 +5070,6 @@ contexts:
     - meta_scope: meta.function.body.sql
     - include: immediately-pop
 
-  expect-returns-type:
-    # see <null-call clause>
-    - include: null-value
-    - include: expect-type
-
-  null-value:
-    - match: \b(?i:null)\b
-      scope: constant.language.null.sql
-      pop: 1
-
   language-clauses:
     # <language clause> ::= LANGUAGE <language name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#language-clause
@@ -5112,6 +5096,25 @@ contexts:
     - match: \b{{routine_characteristic_arguments}}\b
       scope: storage.modifier.sql
     - include: else-pop
+
+  returns-clauses:
+    # <returns clause> ::= RETURNS <returns type>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-clause
+    - match: \b(?i:returns)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - maybe-type-modifier
+        - expect-returns-type
+
+  expect-returns-type:
+    # see <null-call clause>
+    - include: null-value
+    - include: expect-type
+
+  null-value:
+    - match: \b(?i:null)\b
+      scope: constant.language.null.sql
+      pop: 1
 
   function-identifier-meta:
     - meta_include_prototype: false
