@@ -42,7 +42,7 @@ contexts:
   mysql-number-sign-comments:
     # <number sign comment> ::= # [ <comment character> ... ] <newline>
     # https://dev.mysql.com/doc/refman/26.10/en/comments.html
-    - match: '#'
+    - match: \#
       scope: punctuation.definition.comment.sql
       push: mysql-inside-number-sign-comment
 

@@ -65,10 +65,10 @@ contexts:
 
   comments:
     # <comment> ::= <simple comment> | <bracketed comment>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-comment
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#bracketed-comment
-    - include: double-dash-comments
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-comment
     - include: block-comments
+    - include: double-dash-comments
     - include: merge-conflict-markers
 
   block-comments:
