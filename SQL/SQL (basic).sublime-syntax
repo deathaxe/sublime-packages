@@ -141,35 +141,44 @@ contexts:
     #   | <user-defined type definition> | <user-defined cast definition>
     #   | <user-defined ordering definition> | <transform definition>
     #   | <sequence generator definition>
-    # (OR REPLACE is a vendor extension)
+    # ([ OR REPLACE | OR ALTER ] ar vendor extensions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-definition-statement
     - match: \b(?i:create)\b
       scope: keyword.other.ddl.sql
       push:
         - create-meta
         - maybe-create-target
+        - maybe-create-or-keyword
 
   create-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.create.sql
     - include: immediately-pop
 
-  maybe-create-target:
-    # OR REPLACE (a vendor extension)
+  maybe-create-or-keyword:
     - match: \b(?i:or)\b
       scope: keyword.other.ddl.sql
-      push: maybe-create-or-replace-keyword
-    - include: ddl-target-modifiers
+      set: maybe-create-or-command
+    - include: else-pop
+
+  maybe-create-or-command:
+    - match: \b{{create_or_command}}\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-create-target:
     - include: create-cast
     - include: create-function
     - include: create-index
     - include: create-schema
     - include: create-table
     - include: create-transform
+    - include: create-other
+    - include: ddl-target-modifiers
     # see <view definition>
     - match: \b{{ddl_target_other_modifier}}\b
       scope: storage.modifier.sql
-    - include: create-other
     - include: else-pop
 
   ddl-target-modifiers:
@@ -179,12 +188,6 @@ contexts:
         (?x)\b(?: {{ddl_target_table_modifier}} | {{ddl_target_index_modifier}}
                 | {{ddl_target_function_modifier}} | {{ddl_target_other_prefixes}} )\b
       scope: keyword.other.ddl.sql
-
-  maybe-create-or-replace-keyword:
-    - match: \b{{create_or_replace}}\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
 
 ###[ DDL CREATE CAST STATEMENTS ]##############################################
 
@@ -6704,7 +6707,7 @@ variables:
   # SET starting a statement (not the MySQL SET data type `SET ( ... )`)
   set_statement_lookahead: (?!\s*\()
   # CREATE [ OR REPLACE ] (the word after OR)
-  create_or_replace: (?i:replace)
+  create_or_command: (?i:replace)
 
   # BEGIN of a compound statement (not of a transaction)
   routine_begin_exclusions: (?i:work|tran(?:saction)?)

@@ -2602,7 +2602,7 @@ variables:
   octal_integer_prefix: (?!)
   binary_integer_prefix: (?!)
 
-  create_or_replace: (?i:alter)
+  create_or_command: (?i:alter)
   routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
   compound_statement_end_exclusions: (?i:try|catch|conversation)
   routine_statement_end: |-
