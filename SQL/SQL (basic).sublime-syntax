@@ -316,7 +316,6 @@ contexts:
         - maybe-create-function-if-exists-clause
 
   maybe-create-function-if-exists-clause:
-    - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
@@ -344,7 +343,6 @@ contexts:
     - include: inside-create-common-statement
 
   maybe-create-index-if-exists-clause:
-    - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
   index-methods:
@@ -783,7 +781,6 @@ contexts:
     - include: else-pop
 
   maybe-create-table-if-exists-clause:
-    - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
 ###[ DDL ROUTINE BODIES ]######################################################
@@ -1224,7 +1221,6 @@ contexts:
         - maybe-alter-function-if-exists-clause
 
   maybe-alter-function-if-exists-clause:
-    - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
@@ -1246,7 +1242,6 @@ contexts:
     - include: expressions-or-column-names
 
   maybe-alter-index-if-exists-clause:
-    - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
 ###[ DDL ALTER OTHER STATEMENTS ]##############################################
@@ -1426,7 +1421,6 @@ contexts:
     - include: else-pop
 
   maybe-alter-other-if-exists-clause:
-    - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
   alter-rename-clauses:
@@ -1578,7 +1572,6 @@ contexts:
         - expect-column-name
 
   maybe-alter-table-if-exists-clause:
-    - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
 ###[ PROPERTY GRAPH DEFINITIONS ]##############################################
@@ -6335,7 +6328,6 @@ contexts:
     - include: else-pop
 
   maybe-if-exists-clause:
-    - meta_include_prototype: false
     - include: if-exists-clauses
     - include: else-pop
 
