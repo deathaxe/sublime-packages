@@ -168,19 +168,12 @@ contexts:
     - include: else-pop
 
   maybe-create-target:
-    - include: create-cast
-    - include: create-collation
-    - include: create-domain
     - include: create-function
     - include: create-index
-    - include: create-property-graph
     - include: create-role
     - include: create-schema
-    - include: create-sequence
     - include: create-table
-    - include: create-transform
     - include: create-trigger
-    - include: create-type
     - include: create-view
     - include: create-other
     - include: ddl-target-modifiers
@@ -1454,19 +1447,12 @@ contexts:
 
   maybe-drop-target:
     - include: ddl-target-modifiers
-    - include: drop-cast
-    - include: drop-collation
-    - include: drop-domain
     - include: drop-function
     - include: drop-index
-    - include: drop-property-graph
     - include: drop-role
     - include: drop-schema
-    - include: drop-sequence
     - include: drop-table
-    - include: drop-transform
     - include: drop-trigger
-    - include: drop-type
     - include: drop-view
     - include: drop-other
     - include: else-pop
@@ -1785,16 +1771,8 @@ contexts:
 
   maybe-alter-target:
     - include: ddl-target-modifiers
-    - include: alter-domain
-    - include: alter-function
-    - include: alter-index
-    - include: alter-property-graph
-    - include: alter-role
     - include: alter-schema
-    - include: alter-sequence
     - include: alter-table
-    - include: alter-transform
-    - include: alter-type
     - include: alter-other
     - include: else-pop
 

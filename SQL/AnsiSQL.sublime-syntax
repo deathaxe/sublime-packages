@@ -19,12 +19,39 @@ contexts:
   maybe-create-target:
     - meta_prepend: true
     - include: create-assertion
+    - include: create-cast
+    - include: create-collation
+    - include: create-domain
+    - include: create-property-graph
+    - include: create-sequence
+    - include: create-transform
+    - include: create-type
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
   maybe-drop-target:
     - meta_prepend: true
     - include: drop-assertion
+    - include: drop-cast
+    - include: drop-collation
+    - include: drop-domain
+    - include: drop-property-graph
+    - include: drop-sequence
+    - include: drop-transform
+    - include: drop-type
+
+###[ DDL ALTER STATEMENTS ]####################################################
+
+  maybe-alter-target:
+    - meta_prepend: true
+    - include: alter-domain
+    - include: alter-function
+    - include: alter-index
+    - include: alter-property-graph
+    - include: alter-role
+    - include: alter-sequence
+    - include: alter-transform
+    - include: alter-type
 
 ###[ LITERALS ]################################################################
 

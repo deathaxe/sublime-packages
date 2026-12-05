@@ -42,6 +42,11 @@ contexts:
     - meta_prepend: true
     - include: cql-create-aggregate
     - include: cql-create-user
+    - include: create-cast
+    - include: create-collation
+    - include: create-property-graph
+    - include: create-transform
+    - include: create-type
 
 ###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
 
@@ -58,10 +63,6 @@ contexts:
         - maybe-function-signature
         - expect-function-creation-name
         - maybe-create-function-if-exists-clause
-
-###[ DDL CREATE DOMAIN STATEMENTS ]############################################
-
-  create-domain: []
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
@@ -121,10 +122,6 @@ contexts:
   cql-inside-keyspace-with-clause:
     - include: cql-with-option-list
     - include: else-pop
-
-###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
-
-  create-sequence: []
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -216,13 +213,15 @@ contexts:
       set: maybe-single-string
     - include: else-pop
 
-###[ DDL DROP DOMAIN STATEMENTS ]##############################################
+###[ DDL DROP STATEMENTS ]#####################################################
 
-  drop-domain: []
-
-###[ DDL DROP SEQUENCE STATEMENTS ]############################################
-
-  drop-sequence: []
+  maybe-drop-target:
+    - meta_prepend: true
+    - include: drop-cast
+    - include: drop-collation
+    - include: drop-property-graph
+    - include: drop-transform
+    - include: drop-type
 
 ###[ DML BATCH STATEMENTS ]####################################################
 
@@ -317,6 +316,12 @@ contexts:
     - meta_prepend: true
     - include: cql-alter-user
     - include: cql-alter-view
+    - include: alter-function
+    - include: alter-index
+    - include: alter-property-graph
+    - include: alter-role
+    - include: alter-transform
+    - include: alter-type
 
   cql-alter-user:
     # <alter user statement> ::= ALTER USER [ IF EXISTS ] <role name>
@@ -347,10 +352,6 @@ contexts:
     - include: cql-with-option-list
     - include: else-pop
 
-###[ DDL ALTER DOMAIN STATEMENTS ]#############################################
-
-  alter-domain: []
-
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
   inside-alter-role-statement:
@@ -366,10 +367,6 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
     - meta_prepend: true
     - include: cql-alter-with-clauses
-
-###[ DDL ALTER SEQUENCE STATEMENTS ]###########################################
-
-  alter-sequence: []
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 

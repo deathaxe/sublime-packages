@@ -50,6 +50,12 @@ contexts:
     - include: tsql-create-statistics
     - include: tsql-create-synonym
     - include: tsql-create-user
+    - include: create-cast
+    - include: create-collation
+    - include: create-property-graph
+    - include: create-sequence
+    - include: create-transform
+    - include: create-type
 
   inside-create-with-clause:
     - meta_prepend: true
@@ -149,10 +155,6 @@ contexts:
     - match: \b(?i:assembly)\b
       scope: storage.type.tsql
       set: expect-other-name
-
-###[ DDL CREATE DOMAIN STATEMENTS ]############################################
-
-  create-domain: []
 
 ###[ DDL CREATE KEY STATEMENTS ]###############################################
 
@@ -624,6 +626,12 @@ contexts:
     - include: tsql-drop-key
     - include: tsql-partition-object
     - include: tsql-master-key
+    - include: drop-cast
+    - include: drop-collation
+    - include: drop-property-graph
+    - include: drop-sequence
+    - include: drop-transform
+    - include: drop-type
 
 ###[ DDL DROP ASSEMBLY STATEMENTS ]############################################
 
@@ -646,10 +654,6 @@ contexts:
         - with-clause-meta
         - tsql-with-simple-option-list
     - include: else-pop
-
-###[ DDL DROP DOMAIN STATEMENTS ]##############################################
-
-  drop-domain: []
 
 ###[ DDL DROP KEY STATEMENTS ]#################################################
 
@@ -704,6 +708,13 @@ contexts:
     - include: tsql-master-key
     - include: tsql-alter-key
     - include: tsql-alter-login
+    - include: alter-function
+    - include: alter-index
+    - include: alter-property-graph
+    - include: alter-role
+    - include: alter-sequence
+    - include: alter-transform
+    - include: alter-type
 
   tsql-alter-authorization:
     # <alter authorization statement> ::= ALTER AUTHORIZATION ON [ <class type> :: ] <entity name>
@@ -745,10 +756,6 @@ contexts:
         - tsql-inside-partition-object-statement
         - expect-other-name
     - include: else-pop
-
-###[ DDL ALTER DOMAIN STATEMENTS ]#############################################
-
-  alter-domain: []
 
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 

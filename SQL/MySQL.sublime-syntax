@@ -60,6 +60,12 @@ contexts:
     - include: mysql-create-library
     - include: mysql-create-masking-policy
     - include: mysql-create-user
+    - include: create-cast
+    - include: create-collation
+    - include: create-property-graph
+    - include: create-sequence
+    - include: create-transform
+    - include: create-type
 
   mysql-create-view-option:
     # <create view statement> ::= CREATE [ OR REPLACE ] [ ALGORITHM = <view algorithm> ]
@@ -106,10 +112,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
     - include: create-trigger
     - include: else-pop
-
-###[ DDL CREATE DOMAIN STATEMENTS ]############################################
-
-  create-domain: []
 
 ###[ DDL CREATE EVENT STATEMENTS ]#############################################
 
@@ -382,16 +384,18 @@ contexts:
     - meta_prepend: true
     - include: mysql-drop-event
     - include: mysql-drop-tablespace
+    - include: drop-cast
+    - include: drop-collation
+    - include: drop-property-graph
+    - include: drop-sequence
+    - include: drop-transform
+    - include: drop-type
 
   inside-drop-common-statement:
     # <drop view statement> ::= DROP VIEW [ IF EXISTS ] <view name> [ , ... ] [ RESTRICT | CASCADE ]
     # https://dev.mysql.com/doc/refman/26.10/en/drop-view.html
     - meta_prepend: true
     - include: other-name-separators
-
-###[ DDL DROP DOMAIN STATEMENTS ]##############################################
-
-  drop-domain: []
 
 ###[ DDL DROP EVENT STATEMENTS ]###############################################
 
@@ -456,6 +460,13 @@ contexts:
     - include: mysql-alter-library
     - include: mysql-alter-user
     - include: mysql-alter-view
+    - include: alter-function
+    - include: alter-index
+    - include: alter-property-graph
+    - include: alter-role
+    - include: alter-sequence
+    - include: alter-transform
+    - include: alter-type
 
   mysql-alter-view-option:
     # <alter view statement> ::= ALTER [ ALGORITHM = <view algorithm> ] [ <definer clause> ]
@@ -486,10 +497,6 @@ contexts:
       set: mysql-maybe-alter-view-security
     - include: mysql-alter-event
     - include: else-pop
-
-###[ DDL ALTER DOMAIN STATEMENTS ]#############################################
-
-  alter-domain: []
 
 ###[ DDL ALTER EVENT STATEMENTS ]##############################################
 

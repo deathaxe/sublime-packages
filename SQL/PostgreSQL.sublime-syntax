@@ -56,6 +56,13 @@ contexts:
     - include: pgsql-create-tablespace
     - include: pgsql-create-text-search
     - include: pgsql-create-user-mapping
+    - include: create-cast
+    - include: create-collation
+    - include: create-domain
+    - include: create-property-graph
+    - include: create-sequence
+    - include: create-transform
+    - include: create-type
 
   pgsql-create-extension:
     # see <create extension statement> (pgsql-inside-create-extension-statement)
@@ -1255,6 +1262,13 @@ contexts:
     - include: pgsql-drop-owned
     - include: pgsql-drop-policy
     - include: pgsql-drop-user-mapping
+    - include: drop-cast
+    - include: drop-collation
+    - include: drop-domain
+    - include: drop-property-graph
+    - include: drop-sequence
+    - include: drop-transform
+    - include: drop-type
 
   inside-drop-common-statement:
     # DROP <object type> [ IF EXISTS ] <name> [ , ... ] [ CASCADE | RESTRICT ]
@@ -1654,6 +1668,13 @@ contexts:
     - include: pgsql-alter-text-search
     - include: pgsql-alter-trigger
     - include: pgsql-alter-view
+    - include: alter-domain
+    - include: alter-function
+    - include: alter-index
+    - include: alter-property-graph
+    - include: alter-role
+    - include: alter-sequence
+    - include: alter-type
 
   pgsql-refresh-version-clauses:
     # <refresh version clause> ::= REFRESH VERSION (ALTER COLLATION)
@@ -2295,10 +2316,6 @@ contexts:
       scope: keyword.other.ddl.psql
       set: maybe-if-exists-clause
     - include: else-pop
-
-###[ DDL ALTER TRANSFORM STATEMENTS ]########################################
-
-  alter-transform: []
 
 ###[ DDL ALTER TRIGGER STATEMENTS ]############################################
 
