@@ -180,7 +180,7 @@ ALTER FUNCTION f LANGUAGE SQL RESTRICT;
 --             ^ meta.procedure-name.sql
 --               ^^^^^^^^ storage.modifier.sql
 --                        ^^^ constant.other.language.sql
---                            ^^^^^^^^ keyword.other.ddl.sql
+--                            ^^^^^^^^ keyword.other.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -197,7 +197,7 @@ ALTER SPECIFIC PROCEDURE p RESTRICT;
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^^^ keyword.other.ddl.sql
 --                       ^ meta.procedure-name.sql
---                         ^^^^^^^^ keyword.other.ddl.sql
+--                         ^^^^^^^^ keyword.other.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -237,7 +237,7 @@ ALTER PROPERTY GRAPH g DROP RELATIONSHIP TABLES (ownerof) CASCADE;
 --                                              ^ punctuation.section.group.begin.sql
 --                                               ^^^^^^^ meta.table-name.sql
 --                                                      ^ punctuation.section.group.end.sql
---                                                        ^^^^^^^ keyword.other.ddl.sql
+--                                                        ^^^^^^^ keyword.other.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
 -- ALTER PROPERTY GRAPH <property graph name> ALTER VERTEX TABLE <element table alias>
@@ -321,7 +321,7 @@ ALTER PROPERTY GRAPH g DROP VERTEX TABLES (person) RESTRICT;
 --                                        ^ punctuation.section.group.begin.sql
 --                                         ^^^^^^ meta.table-name.sql
 --                                               ^ punctuation.section.group.end.sql
---                                                 ^^^^^^^^ keyword.other.ddl.sql
+--                                                 ^^^^^^^^ keyword.other.sql
 --                                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER PROPERTY GRAPH <property graph name> ALTER EDGE TABLE <element table alias>
@@ -364,7 +364,7 @@ ALTER PROPERTY GRAPH g ALTER NODE TABLE person DROP LABEL p CASCADE;
 --                                             ^^^^ keyword.other.ddl.sql
 --                                                  ^^^^^ keyword.other.ddl.sql
 --                                                        ^ entity.name.label.sql
---                                                          ^^^^^^^ keyword.other.ddl.sql
+--                                                          ^^^^^^^ keyword.other.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER PROPERTY GRAPH <property graph name> ALTER RELATIONSHIP TABLE <element table alias>
@@ -389,7 +389,7 @@ ALTER PROPERTY GRAPH g ALTER RELATIONSHIP TABLE knows ALTER LABEL k DROP PROPERT
 --                                                                                  ^ punctuation.section.group.begin.sql
 --                                                                                   ^^^^^ meta.column-name.sql
 --                                                                                        ^ punctuation.section.group.end.sql
---                                                                                          ^^^^^^^^ keyword.other.ddl.sql
+--                                                                                          ^^^^^^^^ keyword.other.sql
 --                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -519,7 +519,7 @@ ALTER TABLE t DROP CONSTRAINT c CASCADE;
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^^^^^^^^^ keyword.other.ddl.sql
 --                            ^ meta.constraint-name.sql
---                              ^^^^^^^ keyword.other.ddl.sql
+--                              ^^^^^^^ keyword.other.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ALTER CONSTRAINT <constraint name> <constraint enforcement>
@@ -661,7 +661,7 @@ ALTER TABLE t DROP CONSTRAINT c RESTRICT;
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^^^^^^^^^ keyword.other.ddl.sql
 --                            ^ meta.constraint-name.sql
---                              ^^^^^^^^ keyword.other.ddl.sql
+--                              ^^^^^^^^ keyword.other.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ALTER CONSTRAINT <constraint name> ENFORCED
@@ -750,7 +750,7 @@ ALTER TABLE t DROP COLUMN c RESTRICT;
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^^^^^ keyword.other.ddl.sql
 --                        ^ meta.column-name.sql
---                          ^^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^^^^ keyword.other.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> DROP <column name> CASCADE
@@ -763,7 +763,7 @@ ALTER TABLE t DROP c CASCADE;
 --          ^ meta.table-name.sql
 --            ^^^^ keyword.other.ddl.sql
 --                 ^ meta.column-name.sql
---                   ^^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^ keyword.other.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ALTER COLUMN <column name> DROP SCOPE CASCADE
@@ -779,7 +779,7 @@ ALTER TABLE t ALTER COLUMN a DROP SCOPE CASCADE;
 --                         ^ meta.column-name.sql
 --                           ^^^^ keyword.other.ddl.sql
 --                                ^^^^^ keyword.other.ddl.sql
---                                      ^^^^^^^ keyword.other.ddl.sql
+--                                      ^^^^^^^ keyword.other.sql
 --                                             ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ALTER COLUMN <column name> SET GENERATED ALWAYS
@@ -917,7 +917,7 @@ ALTER TABLE t DROP PERIOD FOR p CASCADE;
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^ storage.modifier.sql
 --                            ^ meta.other-name.sql
---                              ^^^^^^^ keyword.other.ddl.sql
+--                              ^^^^^^^ keyword.other.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ADD SYSTEM VERSIONING
@@ -944,7 +944,7 @@ ALTER TABLE t DROP SYSTEM VERSIONING RESTRICT;
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^ storage.modifier.sql
---                                   ^^^^^^^^ keyword.other.ddl.sql
+--                                   ^^^^^^^^ keyword.other.sql
 --                                           ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ALTER COLUMN <column name> SET DATA TYPE <data type> (split over lines)
@@ -1005,7 +1005,7 @@ ALTER TABLE t DROP PERIOD FOR
 --^^^^^^^^^^^ meta.statement.alter.sql
 --           ^ - meta.statement
 --  ^ meta.other-name.sql
---    ^^^^^^^ keyword.other.ddl.sql
+--    ^^^^^^^ keyword.other.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ALTER COLUMN <column name>
@@ -1057,7 +1057,7 @@ ALTER TYPE addr DROP ATTRIBUTE city RESTRICT;
 --              ^^^^ keyword.other.ddl.sql
 --                   ^^^^^^^^^ keyword.other.ddl.sql
 --                             ^^^^ meta.column-name.sql
---                                  ^^^^^^^^ keyword.other.ddl.sql
+--                                  ^^^^^^^^ keyword.other.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5187,7 +5187,7 @@ DROP ASSERTION a RESTRICT;
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^ meta.other-name.sql
---               ^^^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5221,7 +5221,7 @@ DROP DOMAIN d CASCADE;
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
 --          ^ meta.other-name.sql
---            ^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^ keyword.other.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- DROP DOMAIN <domain name> RESTRICT
@@ -5232,7 +5232,7 @@ DROP DOMAIN d RESTRICT;
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
 --          ^ meta.other-name.sql
---            ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^ keyword.other.sql
 --                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5249,7 +5249,7 @@ DROP FUNCTION f CASCADE;
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^ meta.procedure-name.sql
---              ^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^ keyword.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- DROP FUNCTION <member name> ( <data type> [ , ... ] ) CASCADE
@@ -5272,7 +5272,7 @@ DROP FUNCTION f (INT, VARCHAR(10) ARRAY) CASCADE;
 --                              ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
 --                                ^^^^^ storage.type.sql
 --                                     ^ punctuation.section.group.end.sql
---                                       ^^^^^^^ keyword.other.ddl.sql
+--                                       ^^^^^^^ keyword.other.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- DROP FUNCTION <member name> ( ) RESTRICT
@@ -5292,7 +5292,7 @@ DROP FUNCTION f
 -- <- meta.statement.drop.sql
 --^^^^^^^^ meta.statement.drop.sql
 --        ^ - meta.statement
---^^^^^^^^ keyword.other.ddl.sql
+--^^^^^^^^ keyword.other.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- DROP PROCEDURE <member name> RESTRICT
@@ -5305,7 +5305,7 @@ DROP PROCEDURE p RESTRICT;
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^ meta.procedure-name.sql
---               ^^^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- DROP SPECIFIC FUNCTION <specific name> RESTRICT
@@ -5319,7 +5319,7 @@ DROP SPECIFIC FUNCTION f1 RESTRICT;
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^^^^^^^ keyword.other.ddl.sql
 --                     ^^ meta.procedure-name.sql
---                        ^^^^^^^^ keyword.other.ddl.sql
+--                        ^^^^^^^^ keyword.other.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5335,7 +5335,7 @@ DROP PROPERTY GRAPH g RESTRICT;
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^ meta.other-name.sql
---                    ^^^^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^^ keyword.other.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- DROP PROPERTY GRAPH <property graph name> CASCADE
@@ -5347,7 +5347,7 @@ DROP PROPERTY GRAPH g CASCADE;
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^ meta.other-name.sql
---                    ^^^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^ keyword.other.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5378,7 +5378,7 @@ DROP ROUTINE r RESTRICT;
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
 --           ^ meta.procedure-name.sql
---             ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5393,7 +5393,7 @@ DROP SCHEMA s CASCADE;
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
 --          ^ meta.database-name.sql
---            ^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^ keyword.other.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- DROP SCHEMA <schema name> RESTRICT
@@ -5404,7 +5404,7 @@ DROP SCHEMA s RESTRICT;
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
 --          ^ meta.database-name.sql
---            ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^ keyword.other.sql
 --                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5419,7 +5419,7 @@ DROP SEQUENCE seq RESTRICT;
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^^ meta.other-name.sql
---                ^^^^^^^^ keyword.other.ddl.sql
+--                ^^^^^^^^ keyword.other.sql
 --                        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5434,7 +5434,7 @@ DROP TABLE t CASCADE;
 --^^ keyword.other.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
 --         ^ meta.table-name.sql
---           ^^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^ keyword.other.sql
 --                  ^ punctuation.terminator.statement.sql
 
 -- DROP TABLE <table name> RESTRICT
@@ -5447,7 +5447,7 @@ DROP TABLE t RESTRICT;
 --^^ keyword.other.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
 --         ^ meta.table-name.sql
---           ^^^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^ keyword.other.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5506,7 +5506,7 @@ DROP TYPE ty CASCADE;
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ meta.other-name.sql
---           ^^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^ keyword.other.sql
 --                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5521,7 +5521,7 @@ DROP VIEW v RESTRICT;
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^ meta.other-name.sql
---          ^^^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^^ keyword.other.sql
 --                  ^ punctuation.terminator.statement.sql
 
 -- DROP VIEW <table name> CASCADE
@@ -5532,7 +5532,7 @@ DROP VIEW v CASCADE;
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^ meta.other-name.sql
---          ^^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
