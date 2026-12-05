@@ -168,6 +168,7 @@ contexts:
     - match: \b(?i:library)\b
       scope: keyword.other.ddl.sql
       set:
+        - mysql-library-meta
         - mysql-inside-create-library-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -211,6 +212,11 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       set: mysql-maybe-javascript-routine-body
 
+  mysql-library-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.library.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE MASKING POLICY STATEMENTS ]####################################
 
   mysql-create-masking-policy:
@@ -223,6 +229,7 @@ contexts:
     - match: \b(?i:policy)\b
       scope: keyword.other.ddl.sql
       set:
+        - mysql-policy-meta
         - inside-create-common-statement
         - mysql-maybe-masking-policy-parameter-list
         - expect-other-creation-name
@@ -240,6 +247,11 @@ contexts:
     - include: group-end
     - match: (?=\S)
       push: expect-parameter-name
+
+  mysql-policy-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.policy.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
@@ -446,6 +458,8 @@ contexts:
   maybe-drop-target:
     - meta_prepend: true
     - include: mysql-drop-event
+    - include: mysql-drop-library
+    - include: mysql-drop-masking-policy
     - include: mysql-drop-tablespace
     - include: drop-sequence
 
@@ -483,6 +497,32 @@ contexts:
     - include: default-constants
     - include: constants
     - include: numbers
+
+###[ DDL DROP LIBRARY STATEMENTS ]#############################################
+
+  mysql-drop-library:
+    # <drop library statement> ::= DROP LIBRARY [ IF EXISTS ] <library name>
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-library.html
+    - match: \b(?i:library)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - mysql-library-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP MASKING POLICY STATEMENTS ]######################################
+
+  mysql-drop-masking-policy:
+    # <drop masking policy statement> ::= DROP MASKING POLICY [ IF EXISTS ] <policy name>
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-masking-policy.html
+    - match: \b(?i:policy)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - mysql-policy-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
@@ -578,6 +618,7 @@ contexts:
     - match: \b(?i:library)\b
       scope: keyword.other.ddl.sql
       set:
+        - mysql-library-meta
         - mysql-inside-alter-library-statement
         - expect-other-name
         - maybe-if-exists-clause
@@ -3937,7 +3978,6 @@ variables:
   # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY, UNDO TABLESPACE
   ddl_target_other_prefixes: (?i:json|relational|duality|masking|undo)
   # [ UNDO ] TABLESPACE, LIBRARY, MASKING POLICY
-  drop_other_object_types: (?i:library|policy)
   # (AGGREGATE FUNCTION: loadable functions)
   ddl_target_function_modifier: (?i:aggregate|specific)
 

@@ -1322,8 +1322,9 @@ SELECT JSON_DUALITY_OBJECT('_id': id) FROM t WITH CASCADED CHECK OPTION;
 
 -- ALTER LIBRARY <database name> . <library name> COMMENT <string literal>
 ALTER LIBRARY jslib.lib1 COMMENT "x";
--- <- meta.statement.alter.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.library
+-- ^^^ meta.statement.alter.sql - meta.library
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.library.sql
 --                                  ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^^^^ keyword.other.ddl.sql
@@ -5525,8 +5526,9 @@ CREATE LANGUAGE x;
 -- CREATE LIBRARY IF NOT EXISTS <database name> . <library name> LANGUAGE <language name>
 --   COMMENT <string literal> AS <library code>
 CREATE LIBRARY IF NOT EXISTS jslib.lib1 LANGUAGE JAVASCRIPT COMMENT "lib" AS $$ export function f(n) { return n } $$;
--- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.library
+-- ^^^^ meta.statement.create.sql - meta.library
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql
 --                                                                                                                  ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
@@ -5550,8 +5552,9 @@ CREATE LIBRARY IF NOT EXISTS jslib.lib1 LANGUAGE JAVASCRIPT COMMENT "lib" AS $$ 
 
 -- CREATE LIBRARY <database name> . <library name> LANGUAGE <language name> AS <library code>
 CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS $$AGFzbQEAAAAB$$;
--- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.library
+-- ^^^^ meta.statement.create.sql - meta.library
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql
 --                                                           ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
@@ -5568,8 +5571,9 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS $$AGFzbQEAAAAB$$;
 
 -- CREATE LIBRARY <library name> LANGUAGE <language name> AS <library code>
 CREATE LIBRARY lib1 LANGUAGE JAVASCRIPT AS $$ export const a = 1 $$;
--- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.library
+-- ^^^^ meta.statement.create.sql - meta.library
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql
 --                                                                 ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
@@ -5588,8 +5592,9 @@ CREATE LIBRARY lib1 LANGUAGE JAVASCRIPT AS $$ export const a = 1 $$;
 
 -- CREATE LIBRARY <library name> (incomplete)
 CREATE LIBRARY lib1;
--- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.library
+-- ^^^^ meta.statement.create.sql - meta.library
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql
 --                 ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
@@ -5598,8 +5603,9 @@ CREATE LIBRARY lib1;
 
 -- CREATE LIBRARY <database name> . <library name> LANGUAGE <language name> AS <string literal>
 CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS 'AGFzbQ==';
--- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.library
+-- ^^^^ meta.statement.create.sql - meta.library
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql
 --                                                     ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
@@ -5616,8 +5622,9 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS 'AGFzbQ==';
 
 -- CREATE LIBRARY <database name> . <library name> LANGUAGE <language name> AS <hexadecimal literal>
 CREATE LIBRARY wasmlib.lib2 LANGUAGE WASM AS X'0061';
--- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.library
+-- ^^^^ meta.statement.create.sql - meta.library
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql
 --                                                  ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
@@ -5639,8 +5646,9 @@ CREATE LIBRARY wasmlib.lib2 LANGUAGE WASM AS X'0061';
 -- CREATE MASKING POLICY IF NOT EXISTS <policy name> ( <policy argument> )
 --   CASE WHEN CURRENT_ROLE_IN ( <role name> ) THEN <policy argument> ELSE <masking expression> END
 CREATE MASKING POLICY IF NOT EXISTS mask_pw(pass_column)
--- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.policy
+-- ^^^^^^^^^^^^ meta.statement.create.sql - meta.policy
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^ keyword.other.ddl.sql
@@ -5652,8 +5660,8 @@ CREATE MASKING POLICY IF NOT EXISTS mask_pw(pass_column)
 --                                          ^^^^^^^^^^^ variable.parameter.sql
 --                                                     ^ punctuation.section.group.end.sql
 CASE WHEN CURRENT_ROLE_IN('admin') THEN pass_column ELSE sha2(pass_column, 256) END;
--- <- meta.statement.create.sql meta.statement.conditional.case.sql keyword.control.conditional.case.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql
+-- <- meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql keyword.control.conditional.case.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql
 --                                                                                 ^ - meta.statement
 -- ^ keyword.control.conditional.case.sql
 --   ^^^^ keyword.control.conditional.when.sql
@@ -5678,11 +5686,12 @@ CASE WHEN CURRENT_ROLE_IN('admin') THEN pass_column ELSE sha2(pass_column, 256) 
 -- CREATE MASKING POLICY <policy name> ( <policy argument> ) CASE WHEN CURRENT_USER_IN ( <account name> , <account name> )
 --   THEN <policy argument> ELSE <masking expression> END
 CREATE MASKING POLICY p (x) CASE WHEN CURRENT_USER_IN('u1'@'%', u2@localhost) THEN x ELSE 'x' END;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function - meta.function.parameters
--- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.function.parameters
---                      ^^^ meta.statement.create.sql meta.function.parameters.sql
---                         ^ meta.statement.create.sql - meta.function - meta.statement.conditional.case - meta.function.parameters
---                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql - meta.function
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function - meta.function.parameters - meta.policy
+-- ^^^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.function.parameters - meta.policy
+--             ^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.function - meta.function.parameters
+--                      ^^^ meta.statement.create.sql meta.policy.sql meta.function.parameters.sql
+--                         ^ meta.statement.create.sql meta.policy.sql - meta.function - meta.statement.conditional.case - meta.function.parameters
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql - meta.function
 --                                                                                               ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
@@ -8769,25 +8778,31 @@ CREATE DEFINER = CURRENT_USER TRIGGER s.tr
 --                                     ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
 --                                      ^^ entity.name.struct.other.sql
     AFTER INSERT
+-- <- meta.statement.create.sql meta.trigger.sql
 -- ^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --  ^^^^^ keyword.other.ddl.sql
 --        ^^^^^^ keyword.other.ddl.sql
     ON t
+-- <- meta.statement.create.sql meta.trigger.sql
 -- ^^^^^ meta.statement.create.sql meta.trigger.sql
 --  ^^ keyword.other.sql
 --     ^ meta.table-name.sql
     FOR EACH
+-- <- meta.statement.create.sql meta.trigger.sql
 -- ^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^ storage.modifier.sql
     ROW
+-- <- meta.statement.create.sql meta.trigger.sql
 -- ^^^^ meta.statement.create.sql meta.trigger.sql
 --  ^^^ storage.modifier.sql
     FOLLOWS tr2
+-- <- meta.statement.create.sql meta.trigger.sql
 -- ^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --  ^^^^^^^ keyword.other.ddl.sql
 --          ^^^ meta.other-name.sql
     INSERT INTO u VALUES (NEW.a);
+-- <- meta.statement.create.sql meta.trigger.sql
 -- ^ meta.statement.create.sql meta.trigger.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.insert.sql
 --                              ^ - meta.statement
@@ -10190,8 +10205,9 @@ DROP INDEX i ON t ALGORITHM INPLACE LOCK EXCLUSIVE WAIT 10;
 
 -- DROP LIBRARY IF EXISTS <database name> . <library name>
 DROP LIBRARY IF EXISTS jslib.lib1;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.library
+-- ^^ meta.statement.drop.sql - meta.library
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.library.sql
 --                               ^ - meta.statement
 -- ^ keyword.other.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
@@ -10204,8 +10220,9 @@ DROP LIBRARY IF EXISTS jslib.lib1;
 
 -- DROP LIBRARY <library name>
 DROP LIBRARY lib1;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.library
+-- ^^ meta.statement.drop.sql - meta.library
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.library.sql
 --               ^ - meta.statement
 -- ^ keyword.other.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
@@ -10218,8 +10235,9 @@ DROP LIBRARY lib1;
 
 -- DROP MASKING POLICY IF EXISTS <policy name>
 DROP MASKING POLICY IF EXISTS mask_pw;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.policy
+-- ^^^^^^^^^^ meta.statement.drop.sql - meta.policy
+--           ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.policy.sql
 --                                   ^ - meta.statement
 -- ^ keyword.other.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
@@ -10231,8 +10249,9 @@ DROP MASKING POLICY IF EXISTS mask_pw;
 
 -- DROP MASKING POLICY <policy name>
 DROP MASKING POLICY mask_pw;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.policy
+-- ^^^^^^^^^^ meta.statement.drop.sql - meta.policy
+--           ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.policy.sql
 --                         ^ - meta.statement
 -- ^ keyword.other.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
