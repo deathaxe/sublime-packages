@@ -5967,7 +5967,7 @@ contexts:
 
   collation-name:
     - meta_include_prototype: false
-    - meta_scope: support.constant.sql
+    - meta_content_scope: support.constant.sql
     - include: immediately-pop
 
   single-identifier:
@@ -6129,7 +6129,7 @@ contexts:
 
   event-creation-name:
     - meta_include_prototype: false
-    - meta_scope: entity.name.event.sql
+    - meta_content_scope: entity.name.event.sql
     - include: immediately-pop
 
   expect-event-name:
@@ -6141,7 +6141,7 @@ contexts:
 
   event-name:
     - meta_include_prototype: false
-    - meta_scope: meta.event-name.sql
+    - meta_content_scope: meta.event-name.sql
     - include: immediately-pop
 
   expect-function-creation-name:
@@ -6177,7 +6177,7 @@ contexts:
 
   group-name:
     - meta_include_prototype: false
-    - meta_scope: meta.group-name.sql
+    - meta_content_scope: meta.group-name.sql
     - include: immediately-pop
 
   expect-index-creation-name:
@@ -6189,7 +6189,7 @@ contexts:
 
   index-creation-name:
     - meta_include_prototype: false
-    - meta_scope: entity.name.struct.index.sql
+    - meta_content_scope: entity.name.struct.index.sql
     - include: immediately-pop
 
   expect-index-names:
@@ -6205,7 +6205,7 @@ contexts:
 
   index-name:
     - meta_include_prototype: false
-    - meta_scope: meta.index-name.sql
+    - meta_content_scope: meta.index-name.sql
     - include: immediately-pop
 
   expect-other-creation-name:
@@ -6217,7 +6217,7 @@ contexts:
 
   other-creation-name:
     - meta_include_prototype: false
-    - meta_scope: entity.name.struct.other.sql
+    - meta_content_scope: entity.name.struct.other.sql
     - include: immediately-pop
 
   expect-other-names:
@@ -6233,7 +6233,7 @@ contexts:
 
   other-name:
     - meta_include_prototype: false
-    - meta_scope: meta.other-name.sql
+    - meta_content_scope: meta.other-name.sql
     - include: immediately-pop
 
   expect-partition-creation-name:
@@ -6245,7 +6245,7 @@ contexts:
 
   partition-creation-name:
     - meta_include_prototype: false
-    - meta_scope: entity.name.struct.partition.sql
+    - meta_content_scope: entity.name.struct.partition.sql
     - include: immediately-pop
 
   expect-partition-names:
@@ -6261,7 +6261,7 @@ contexts:
 
   partition-name:
     - meta_include_prototype: false
-    - meta_scope: meta.partition-name.sql
+    - meta_content_scope: meta.partition-name.sql
     - include: immediately-pop
 
   expect-query-name:
@@ -6304,7 +6304,7 @@ contexts:
 
   table-creation-name:
     - meta_include_prototype: false
-    - meta_scope: entity.name.struct.table.sql
+    - meta_content_scope: entity.name.struct.table.sql
     - include: immediately-pop
 
   expect-table-names:
@@ -6332,7 +6332,7 @@ contexts:
 
   type-creation-name:
     - meta_include_prototype: false
-    - meta_scope: entity.name.type.sql
+    - meta_content_scope: entity.name.type.sql
     - include: immediately-pop
 
   expect-user-name:

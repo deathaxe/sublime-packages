@@ -709,8 +709,8 @@ ALTER SCHEMA s TRANSFER TYPE::dbo.t;
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^ meta.other-name.sql
 --             ^^^^^^^^ keyword.other.ddl.tsql
---                      ^^^^ storage.type.tsql
---                          ^^ punctuation.accessor.double-colon.tsql
+--                      ^^^^ storage.type.tsql - meta.other-name
+--                          ^^ punctuation.accessor.double-colon.tsql - meta.other-name
 --                            ^^^ meta.other-name.sql
 --                               ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                                ^ meta.other-name.sql
@@ -6858,8 +6858,8 @@ GRANT CONTROL ON ASSEMBLY::a TO u;
 --^^^ keyword.other.authorization.sql
 --    ^^^^^^^ constant.language.tsql
 --            ^^ keyword.context.resource.tsql
---               ^^^^^^^^ storage.type.tsql
---                       ^^ punctuation.accessor.double-colon.tsql
+--               ^^^^^^^^ storage.type.tsql - meta.other-name
+--                       ^^ punctuation.accessor.double-colon.tsql - meta.other-name
 --                         ^ meta.other-name.sql
 --                           ^^ keyword.context.sql
 --                              ^ meta.username.sql
