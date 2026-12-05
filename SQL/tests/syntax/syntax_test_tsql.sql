@@ -412,10 +412,56 @@ ALTER DOMAIN d DROP DEFAULT;
 -- ALTER FULLTEXT CATALOG <catalog name> REBUILD
 ALTER FULLTEXT CATALOG c REBUILD;
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                              ^ - meta.statement
+--^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^ keyword.other.ddl.sql
 --                     ^ meta.other-name.sql
+--                       ^^^^^^^ keyword.other.ddl.tsql
+--                              ^ punctuation.terminator.statement.sql
+
+-- ALTER FULLTEXT CATALOG <catalog name> REBUILD WITH ACCENT_SENSITIVITY = ON
+ALTER FULLTEXT CATALOG c REBUILD WITH ACCENT_SENSITIVITY = ON;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
+--                                                           ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ keyword.other.ddl.sql
+--                     ^ meta.other-name.sql
+--                       ^^^^^^^ keyword.other.ddl.tsql
+--                               ^^^^ keyword.other.sql
+--                                    ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                       ^ keyword.operator.assignment.tsql
+--                                                         ^^ constant.language.boolean.sql
+--                                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER FULLTEXT CATALOG <catalog name> REORGANIZE
+ALTER FULLTEXT CATALOG c REORGANIZE;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                 ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ keyword.other.ddl.sql
+--                     ^ meta.other-name.sql
+--                       ^^^^^^^^^^ keyword.other.ddl.tsql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER FULLTEXT CATALOG <catalog name> AS DEFAULT
+ALTER FULLTEXT CATALOG c AS DEFAULT;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                 ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ keyword.other.ddl.sql
+--                     ^ meta.other-name.sql
+--                       ^^ keyword.operator.assignment.as.sql
+--                          ^^^^^^^ keyword.other.ddl.sql
+--                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER INDEX statements
@@ -2257,6 +2303,28 @@ CREATE FULLTEXT CATALOG ftc WITH ACCENT_SENSITIVITY = OFF AS DEFAULT;
 --                                                        ^^ keyword.operator.assignment.as.sql
 --                                                           ^^^^^^^ keyword.other.ddl.sql
 --                                                                  ^ punctuation.terminator.statement.sql
+
+-- CREATE FULLTEXT CATALOG <catalog name> ON FILEGROUP <filegroup> IN PATH '<rootpath>'
+--   AUTHORIZATION <owner name>
+CREATE FULLTEXT CATALOG ftc ON FILEGROUP fg IN PATH 'c:\x' AUTHORIZATION dbo;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                          ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^ keyword.other.ddl.sql
+--                      ^^^ entity.name.struct.other.sql
+--                          ^^ keyword.other.tsql
+--                             ^^^^^^^^^ keyword.other.tsql
+--                                       ^^ meta.filegroup-name.tsql
+--                                          ^^ keyword.other.tsql
+--                                             ^^^^ keyword.other.tsql
+--                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                   ^^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                         ^^^^^^^^^^^^^ storage.modifier.sql
+--                                                                       ^^^ meta.role-name.sql
+--                                                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements

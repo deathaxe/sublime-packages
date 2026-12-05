@@ -119,16 +119,40 @@ contexts:
         - expect-other-creation-name
 
   tsql-inside-create-catalog-statement:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: tsql-maybe-default-catalog-keyword
+    - match: \b(?i:on)\b
+      scope: keyword.other.tsql
+      push: tsql-inside-catalog-on-clause
+    - match: \b(?i:in)\b
+      scope: keyword.other.tsql
+      push: tsql-maybe-path-keyword
+    - include: tsql-catalog-as-default-clauses
     - include: authorization-clauses
     - include: create-with-clauses
     - include: inside-create-common-statement
 
+  tsql-catalog-as-default-clauses:
+    # AS DEFAULT of CREATE | ALTER FULLTEXT CATALOG
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: tsql-maybe-default-catalog-keyword
+
   tsql-maybe-default-catalog-keyword:
     - match: \b(?i:default)\b
       scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  tsql-inside-catalog-on-clause:
+    # ON FILEGROUP <filegroup>
+    - match: \b(?i:filegroup)\b
+      scope: keyword.other.tsql
+      set: tsql-expect-filegroup-name
+    - include: else-pop
+
+  tsql-maybe-path-keyword:
+    # IN PATH '<rootpath>'
+    - match: \b(?i:path)\b
+      scope: keyword.other.tsql
       pop: 1
     - include: else-pop
 
@@ -776,6 +800,7 @@ contexts:
   maybe-alter-target:
     - meta_prepend: true
     - include: tsql-alter-authorization
+    - include: tsql-alter-catalog
     - include: tsql-alter-trigger
     - include: tsql-alter-view
     - include: tsql-partition-object
@@ -836,6 +861,25 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
     - meta_prepend: true
     - include: tsql-with-options-clause
+
+###[ DDL ALTER CATALOG STATEMENTS ]############################################
+
+  tsql-alter-catalog:
+    # <alter fulltext catalog statement> ::= ALTER FULLTEXT CATALOG <catalog name>
+    #   { REBUILD [ WITH ACCENT_SENSITIVITY = { ON | OFF } ] | REORGANIZE | AS DEFAULT }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-catalog-transact-sql
+    - match: \b(?i:catalog)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-inside-alter-catalog-statement
+        - expect-other-name
+
+  tsql-inside-alter-catalog-statement:
+    - match: \b(?i:rebuild|reorganize)\b
+      scope: keyword.other.ddl.tsql
+    - include: tsql-catalog-as-default-clauses
+    - include: create-with-clauses
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
 
@@ -3039,7 +3083,7 @@ variables:
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
   # SYNONYM
   create_other_object_types: (?i:credential)
-  alter_other_object_types: (?i:assembly|catalog|certificate|credential)
+  alter_other_object_types: (?i:assembly|certificate|credential)
   drop_other_object_types: |-
     (?xi: aggregate | catalog | certificate | credential | login | rule | statistics | synonym )
 
