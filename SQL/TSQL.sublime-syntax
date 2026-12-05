@@ -77,8 +77,10 @@ contexts:
     - match: \b(?i:aggregate)\b
       scope: keyword.other.ddl.sql
       set:
+        - function-meta
         - tsql-inside-create-aggregate-statement
-        - expect-other-creation-name
+        - maybe-function-parameter-list
+        - expect-function-creation-name
 
   tsql-inside-create-aggregate-statement:
     - include: returns-clauses
@@ -345,8 +347,9 @@ contexts:
     - match: \b(?i:login)\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - tsql-inside-create-login-statement
-        - expect-other-creation-name
+        - expect-role-name-declaration
 
   tsql-inside-create-login-statement:
     - match: \b(?i:from)\b
@@ -706,6 +709,7 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
+    - include: tsql-drop-aggregate
     - include: tsql-drop-assembly
     - include: tsql-drop-key
     - include: tsql-partition-object
@@ -740,6 +744,18 @@ contexts:
         - with-clause-meta
         - tsql-with-simple-option-list
     - include: else-pop
+
+###[ DDL DROP AGGREGATE STATEMENTS ]###########################################
+
+  tsql-drop-aggregate:
+    # <drop aggregate statement> ::= DROP AGGREGATE [ IF EXISTS ] <aggregate name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-aggregate-transact-sql
+    - match: \b(?i:aggregate)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - function-meta
+        - expect-function-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP KEY STATEMENTS ]#################################################
 
@@ -977,8 +993,9 @@ contexts:
     - match: \b(?i:login)\b
       scope: keyword.other.ddl.sql
       set:
+        - role-meta
         - tsql-inside-alter-login-statement
-        - expect-other-name
+        - expect-role-name
 
   tsql-inside-alter-login-statement:
     - match: \b(?i:enable|disable)\b
@@ -3098,7 +3115,7 @@ variables:
   create_other_object_types: (?i:credential)
   alter_other_object_types: (?i:assembly|certificate|credential)
   drop_other_object_types: |-
-    (?xi: aggregate | catalog | certificate | credential | login | rule | statistics | synonym )
+    (?xi: catalog | certificate | credential | rule | statistics | synonym )
 
   ddl_target_index_modifier: |-
     (?xi: clustered | fulltext | spatial | unique )
@@ -3156,6 +3173,8 @@ variables:
     | freetexttable )
   table_function_keywords: (?i:changes|data|forceseek|language|model|version)
   principal_types: (?:login|role|user)
+  # logins and users are roles (base create-role, drop-role, alter-role)
+  role_object_types: (?i:login|role|user)
   parameter_modifiers: (?i:out(?:put)?|readonly|varying)
   # (APPEND: <create trigger statement> WITH APPEND)
   routine_options: |-

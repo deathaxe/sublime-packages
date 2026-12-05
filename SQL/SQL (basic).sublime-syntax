@@ -7455,8 +7455,8 @@ variables:
     | (?: {{ddl_target_table_modifier}} \s+ )* table )
   ddl_target_function: |-
     (?xi: procedure | function | routine )
-  # ANSI/ISO SQL schema objects: ALTER | DROP <object> ends ALTER statements (but for COLUMN
-  # and CONSTRAINT), <object type> of privileges
+  # ANSI/ISO SQL schema objects: ALTER | DROP <object> ends ALTER statements,
+  # <object type> of privileges
   ddl_target_other: |-
     (?xi: assertion | collation | domain | graph | role | schema
     | sequence | set | transform | translation | trigger | type | view )
@@ -7465,7 +7465,7 @@ variables:
 
   ddl_target_other_modifier: (?i:recursive)
   # object types of the generic CREATE | ALTER | DROP statements, i.e. without a tree of
-  # their own, per verb (CHARACTER SET: CHARACTER is a prefix)
+  # their own, per verb (ISO SQL: none)
   create_other_object_types: (?!)
   alter_other_object_types: (?!)
   drop_other_object_types: (?!)

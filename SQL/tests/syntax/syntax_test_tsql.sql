@@ -568,24 +568,26 @@ DISABLE;
 
 -- ALTER LOGIN <login name> ENABLE ;
 ALTER LOGIN l ENABLE;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --                  ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
---          ^ meta.other-name.sql
+--          ^ meta.role-name.sql
 --            ^^^^^^ keyword.other.ddl.tsql
 --                  ^ punctuation.terminator.statement.sql
 
 -- ALTER LOGIN <login name> WITH PASSWORD = '<password>' ;
 ALTER LOGIN l WITH PASSWORD = 'p';
--- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with
---            ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
---                               ^ - meta.statement - meta.clause.with
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--            ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--                               ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
---          ^ meta.other-name.sql
+--          ^ meta.role-name.sql
 --            ^^^^ keyword.other.tsql
 --                 ^^^^^^^^ constant.language.with.tsql
 --                          ^ keyword.operator.assignment.tsql
@@ -1930,17 +1932,22 @@ OPEN c;
 -- CREATE AGGREGATE <aggregate name> ( @<param name> <input type> ) RETURNS <return type>
 --   EXTERNAL NAME <assembly name> . <class name>
 CREATE AGGREGATE dbo.a (@v int) RETURNS int EXTERNAL NAME asm.cls;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^^^^^ meta.statement.create.sql meta.function.identifier.sql
+--                    ^ meta.statement.create.sql meta.function.sql
+--                     ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --                                                               ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
---               ^^^ entity.name.struct.other.sql
---                  ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
---                   ^ entity.name.struct.other.sql
+--               ^^^ entity.name.function.sql
+--                  ^ entity.name.function.sql punctuation.accessor.dot.sql
+--                   ^ entity.name.function.sql
 --                     ^ meta.group.sql punctuation.section.group.begin.sql
---                      ^ meta.group.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                       ^ meta.group.sql variable.other.readwrite.sql
+--                      ^ meta.group.sql variable.parameter.sql punctuation.definition.variable.tsql
+--                       ^ meta.group.sql variable.parameter.sql
 --                         ^^^ meta.group.sql storage.type.sql
 --                            ^ meta.group.sql punctuation.section.group.end.sql
 --                              ^^^^^^^ keyword.other.ddl.sql
@@ -1955,26 +1962,31 @@ CREATE AGGREGATE dbo.a (@v int) RETURNS int EXTERNAL NAME asm.cls;
 -- CREATE AGGREGATE <aggregate name> ( @<param name> <input type> , @<param name> <input type> )
 --   RETURNS <return type> EXTERNAL NAME <assembly name>
 CREATE AGGREGATE a (@v nvarchar(4000), @d nvarchar(4)) RETURNS nvarchar(max) EXTERNAL NAME asm;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^ meta.statement.create.sql meta.function.sql
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --                                                                                            ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
---               ^ entity.name.struct.other.sql
+--               ^ entity.name.function.sql
 --                 ^ meta.group.sql punctuation.section.group.begin.sql
---                  ^ meta.group.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                   ^ meta.group.sql variable.other.readwrite.sql
+--                  ^ meta.group.sql variable.parameter.sql punctuation.definition.variable.tsql
+--                   ^ meta.group.sql variable.parameter.sql
 --                     ^^^^^^^^ meta.group.sql storage.type.sql
---                             ^ meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
---                              ^^^^ meta.group.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
---                                  ^ meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                             ^ meta.group.sql storage.type.sql punctuation.section.group.begin.tsql
+--                              ^^^^ meta.group.sql storage.type.sql constant.numeric.sql
+--                                  ^ meta.group.sql storage.type.sql punctuation.section.group.end.tsql
 --                                   ^ meta.group.sql punctuation.separator.sequence.sql
---                                     ^ meta.group.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                                      ^ meta.group.sql variable.other.readwrite.sql
+--                                     ^ meta.group.sql variable.parameter.sql punctuation.definition.variable.tsql
+--                                      ^ meta.group.sql variable.parameter.sql
 --                                        ^^^^^^^^ meta.group.sql storage.type.sql
---                                                ^ meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
---                                                 ^ meta.group.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                  ^ meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                                ^ meta.group.sql storage.type.sql punctuation.section.group.begin.tsql
+--                                                 ^ meta.group.sql storage.type.sql constant.numeric.sql
+--                                                  ^ meta.group.sql storage.type.sql punctuation.section.group.end.tsql
 --                                                   ^ meta.group.sql punctuation.section.group.end.sql
 --                                                     ^^^^^^^ keyword.other.ddl.sql
 --                                                             ^^^^^^^^ storage.type.sql
@@ -3024,13 +3036,14 @@ CREATE LANGUAGE x;
 
 -- CREATE LOGIN <login name> WITH PASSWORD = '<password>' MUST_CHANGE , <option> = <value> ;
 CREATE LOGIN l WITH PASSWORD = 'p' MUST_CHANGE, CHECK_EXPIRATION = ON;
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---                                                                   ^ - meta.statement - meta.clause.with
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^ meta.statement.create.sql meta.role.sql
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                                                                   ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
---           ^ entity.name.struct.other.sql
+--           ^ entity.name.role.sql
 --             ^^^^ keyword.other.sql
 --                  ^^^^^^^^ constant.language.with.tsql
 --                           ^ keyword.operator.assignment.tsql
@@ -3046,26 +3059,28 @@ CREATE LOGIN l WITH PASSWORD = 'p' MUST_CHANGE, CHECK_EXPIRATION = ON;
 
 -- CREATE LOGIN <login name> FROM WINDOWS ;
 CREATE LOGIN [dom\u] FROM WINDOWS;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                               ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
---           ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
---            ^^^^^ entity.name.struct.other.sql
---                 ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
+--           ^ entity.name.role.sql punctuation.definition.identifier.begin.sql
+--            ^^^^^ entity.name.role.sql
+--                 ^ entity.name.role.sql punctuation.definition.identifier.end.sql
 --                   ^^^^ keyword.other.ddl.sql
 --                        ^^^^^^^ storage.type.tsql
 --                               ^ punctuation.terminator.statement.sql
 
 -- CREATE LOGIN <login name> FROM CERTIFICATE <certificate name> ;
 CREATE LOGIN l FROM CERTIFICATE c;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                               ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
---           ^ entity.name.struct.other.sql
+--           ^ entity.name.role.sql
 --             ^^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^^^^ storage.type.tsql
 --                              ^ meta.other-name.sql
@@ -3073,12 +3088,13 @@ CREATE LOGIN l FROM CERTIFICATE c;
 
 -- CREATE LOGIN <login name> WITH PASSWORD = '<password>' (without terminator)
 CREATE LOGIN l WITH PASSWORD = 'p'
--- <- meta.statement.create.sql keyword.other.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---             ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^ meta.statement.create.sql meta.role.sql
+--             ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
---           ^ entity.name.struct.other.sql
+--           ^ entity.name.role.sql
 --             ^^^^ keyword.other.sql
 --                  ^^^^^^^^ constant.language.with.tsql
 --                           ^ keyword.operator.assignment.tsql
@@ -3086,8 +3102,8 @@ CREATE LOGIN l WITH PASSWORD = 'p'
 --                              ^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 SELECT 1;
--- <- meta.statement.select.sql keyword.other.dml.sql
---^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.dml.sql - meta.role
+--^^^^^^ meta.statement.select.sql - meta.role
 --      ^ - meta.statement
 --^^^^ keyword.other.dml.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -6670,15 +6686,17 @@ DISABLE TRIGGER ALL ON DATABASE;
 
 -- DROP AGGREGATE IF EXISTS <schema name> . <aggregate name>
 DROP AGGREGATE IF EXISTS dbo.a;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
 --                            ^ - meta.statement
+--^^ keyword.other.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^^^^ keyword.operator.logical.sql
---                       ^^^ meta.other-name.sql
---                          ^ meta.other-name.sql punctuation.accessor.dot.sql
---                           ^ meta.other-name.sql
+--                       ^^^ meta.procedure-name.sql
+--                          ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                           ^ meta.procedure-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -6879,11 +6897,13 @@ DROP INDEX t.i, u.j;
 
 -- DROP LOGIN <login name>
 DROP LOGIN l;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^ meta.statement.drop.sql meta.role.sql
 --          ^ - meta.statement
+--^^ keyword.other.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
---         ^ meta.other-name.sql
+--         ^ meta.role-name.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
