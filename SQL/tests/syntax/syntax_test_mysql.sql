@@ -14371,6 +14371,22 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (rn FOR ORDINALITY, NESTED PATH '$.b[
 --                                                                                                                ^^ meta.alias.column.sql
 --                                                                                                                  ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM JSON_TABLE ( <expression> , <json path> COLUMNS (
+--   NESTED <json path> COLUMNS ( <json table column> ) ) ) AS <alias>
+SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED '$.b[*]' COLUMNS (b INT PATH '$'))) AS jt;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                          ^ - meta.statement
+--                                          ^^^^^^ keyword.context.resource.mysql
+--                                                 ^ meta.string.mysql punctuation.definition.string.begin.mysql
+--                                                  ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--                                                   ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--                                                    ^ meta.string.mysql meta.json-accessor.mysql variable.other.member.mysql
+--                                                     ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--                                                       ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
+--                                                        ^ meta.string.mysql punctuation.definition.string.end.mysql
+--                                                          ^^^^^^^ keyword.context.block.mysql
+
 -- SELECT * FROM <table name> WHERE MATCH ( <column name> ) AGAINST ( <string literal>
 --   IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION ) (split over lines)
 SELECT * FROM t WHERE MATCH (a) AGAINST ('x' IN NATURAL

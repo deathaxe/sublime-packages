@@ -2544,7 +2544,9 @@ contexts:
     - include: mysql-json-table-paths
     - match: \b(?i:nested)\b
       scope: keyword.context.resource.mysql
-      push: mysql-inside-json-table-nested-clause
+      push:
+        - mysql-inside-json-table-nested-clause
+        - mysql-maybe-json-path-string
 
   column-modifiers:
     # <column definition> ::=
