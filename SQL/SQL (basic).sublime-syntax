@@ -428,7 +428,7 @@ contexts:
         - index-meta
         - inside-create-index-statement
         - expect-index-creation-name
-        - maybe-create-index-if-exists-clause
+        - maybe-index-if-exists-clause
 
   index-meta:
     - meta_include_prototype: false
@@ -444,7 +444,7 @@ contexts:
     - include: on-table-names
     - include: inside-create-common-statement
 
-  maybe-create-index-if-exists-clause:
+  maybe-index-if-exists-clause:
     - include: maybe-if-exists-clause
 
   index-methods:
@@ -1592,7 +1592,7 @@ contexts:
         - index-meta
         - inside-drop-index-statement
         - expect-index-name
-        - maybe-if-exists-clause
+        - maybe-index-if-exists-clause
 
   inside-drop-index-statement:
     - include: maybe-on-table-name

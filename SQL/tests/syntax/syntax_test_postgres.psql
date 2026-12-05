@@ -10674,6 +10674,38 @@ DROP INDEX IF EXISTS i, s.j CASCADE;
 --                          ^^^^^^^ keyword.other.sql
 --                                 ^ punctuation.terminator.statement.sql
 
+-- DROP INDEX CONCURRENTLY IF EXISTS <name> , <schema name> . <name> RESTRICT
+DROP INDEX CONCURRENTLY IF EXISTS i, s.j RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--                                       ^^^^^^^^ meta.statement.drop.sql - meta.index
+--                                               ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^^^^^^ keyword.other.ddl.psql
+--                      ^^ keyword.control.conditional.if.sql
+--                         ^^^^^^ keyword.operator.logical.sql
+--                                ^ meta.index-name.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^ meta.index-name.sql
+--                                    ^ meta.index-name.sql punctuation.accessor.dot.sql
+--                                     ^ meta.index-name.sql
+--                                       ^^^^^^^^ keyword.other.sql
+--                                               ^ punctuation.terminator.statement.sql
+
+-- DROP INDEX CONCURRENTLY <name>
+DROP INDEX CONCURRENTLY i;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--                       ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^^^^^^ keyword.other.ddl.psql
+--                      ^ meta.index-name.sql
+--                       ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP LANGUAGE statements
 -- ----------------------------------------------------------------------------

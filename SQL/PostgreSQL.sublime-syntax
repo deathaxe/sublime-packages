@@ -368,8 +368,9 @@ contexts:
       scope: keyword.other.ddl.psql
       push: expect-other-name
 
-  maybe-create-index-if-exists-clause:
+  maybe-index-if-exists-clause:
     # see <create index statement>: INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] <index name> ]
+    # see <drop index statement>: INDEX [ CONCURRENTLY ] [ IF EXISTS ] <name>
     - meta_prepend: true
     - match: (?=\b(?i:concurrently)\b)
       set:
