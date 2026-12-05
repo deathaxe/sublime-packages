@@ -3338,11 +3338,7 @@ contexts:
     #   TO <grantee> [ { , <grantee> }... ] [ WITH ADMIN OPTION ] [ GRANTED BY <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
     - include: grant
-    - include: other-names
-
-  other-names:
-    - match: (?=[\w"])
-      push: expect-other-name
+    - include: expect-other-names
 
 ###[ REVOKE STATEMENTS ]#######################################################
 
@@ -3380,7 +3376,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-role-statement
     - include: from-user-names
     - include: grant
-    - include: other-names
+    - include: expect-other-names
 
   from-user-names:
     - match: \b(?i:from)\b
@@ -6081,6 +6077,10 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-other-name
+
+  expect-other-names:
+    - match: (?=\S)
+      push: [other-name, single-identifier]
 
   expect-other-name:
     # prevent prototypes from inheriting syntaxes
