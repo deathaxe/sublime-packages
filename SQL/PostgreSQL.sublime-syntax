@@ -587,8 +587,11 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-maybe-policy-command:
-    - match: \b(?i:all|select|insert|update|delete)\b
+    - match: \b(?i:all)\b
       scope: constant.language.sql
+      pop: 1
+    - match: \b(?i:select|insert|update|delete)\b
+      scope: keyword.other.dml.sql
       pop: 1
     - include: else-pop
 
@@ -838,7 +841,7 @@ contexts:
 
   pgsql-maybe-rule-event:
     - match: \b(?i:select|insert|update|delete)\b
-      scope: constant.language.sql
+      scope: keyword.other.verb.dml.sql
       pop: 1
     - include: else-pop
 
