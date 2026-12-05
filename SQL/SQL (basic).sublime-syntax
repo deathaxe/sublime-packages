@@ -1007,11 +1007,6 @@ contexts:
       push:
         - maybe-trigger-event-list
         - maybe-instead-of-keyword
-    - match: \b(?i:of)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - maybe-column-name-sequence
-        - expect-column-name
     - include: on-table-names
     # <transition table or variable list> ::= <transition table or variable> ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transition-table-or-variable-list
@@ -1087,6 +1082,12 @@ contexts:
     # <trigger event> [ OR <trigger event> ... ]
     - match: \b(?i:insert|update|delete|truncate|or)\b
       scope: keyword.other.ddl.sql
+    # see <trigger event>: UPDATE [ OF <trigger column list> ]
+    - match: \b(?i:of)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - maybe-column-name-sequence
+        - expect-column-name
     - include: else-pop
 
   trigger-meta:
