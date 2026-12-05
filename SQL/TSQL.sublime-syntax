@@ -671,6 +671,16 @@ contexts:
     - meta_prepend: true
     - include: tsql-pop-before-go
 
+  maybe-after-atomic-keyword:
+    # <atomic block> ::= BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] )
+    # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
+    - meta_prepend: true
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      set:
+        - with-clause-meta
+        - tsql-maybe-with-group
+
   # T-SQL has no SQL/PSM control statements
   psm-statements: []
 

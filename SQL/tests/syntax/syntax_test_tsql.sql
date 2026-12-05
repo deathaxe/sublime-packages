@@ -5175,7 +5175,7 @@ CREATE TRIGGER tr ON t WITH NATIVE_COMPILATION, SCHEMABINDING AFTER INSERT AS BE
 --                                                                         ^^ keyword.operator.assignment.as.sql
 --                                                                            ^^^^^ meta.block.sql keyword.control.flow.begin.sql
 --                                                                                  ^^^^^^ meta.block.sql keyword.control.flow.begin.sql
---                                                                                         ^^^^ meta.block.sql keyword.other.dml.sql
+--                                                                                         ^^^^ meta.block.sql keyword.other.tsql
 --                                                                                              ^ meta.block.sql meta.group.sql punctuation.section.group.begin.sql
 --                                                                                               ^^^^^^^^^^^ meta.block.sql meta.group.sql constant.language.with.tsql
 --                                                                                                           ^^^^^^^^^ meta.block.sql meta.group.sql constant.language.with.tsql

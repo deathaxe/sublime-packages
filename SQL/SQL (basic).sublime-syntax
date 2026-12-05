@@ -1315,7 +1315,11 @@ contexts:
       scope: keyword.control.flow.begin.sql
     - match: \b(?i:atomic)\b
       scope: keyword.control.flow.begin.sql
-      pop: 1
+      set: maybe-after-atomic-keyword
+    - include: else-pop
+
+  maybe-after-atomic-keyword:
+    # hook for the options of dialect atomic blocks
     - include: else-pop
 
   psm-statements:
