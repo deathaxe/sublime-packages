@@ -1077,6 +1077,68 @@ ALTER TABLE t ALTER COLUMN c RESTART WITH 10;
 --                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRANSFORM FOR <schema-resolved user-defined type name> <group name>
+--   ( ADD ( <to sql> ) , DROP ( <transform kind> <drop behavior> ) )
+ALTER TRANSFORM FOR t1 g (ADD (TO SQL WITH FUNCTION f2), DROP (FROM SQL CASCADE));
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.transform
+--^^^ meta.statement.alter.sql - meta.transform
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.transform.sql - meta.clause
+--                                    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.transform.sql meta.clause.with.sql
+--                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.transform.sql - meta.clause
+--                                                                               ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^^^ keyword.other.ddl.sql
+--              ^^^ keyword.other.ddl.sql
+--                  ^^ support.type.sql
+--                     ^ meta.group-name.sql
+--                       ^ meta.group.sql punctuation.section.group.begin.sql
+--                        ^^^ meta.group.sql keyword.other.ddl.sql
+--                            ^ meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                             ^^ meta.group.sql meta.group.sql keyword.other.ddl.sql
+--                                ^^^ meta.group.sql meta.group.sql constant.other.language.sql
+--                                    ^^^^ meta.group.sql meta.group.sql keyword.other.ddl.sql
+--                                         ^^^^^^^^ meta.group.sql meta.group.sql keyword.other.ddl.sql
+--                                                  ^^ meta.group.sql meta.group.sql meta.procedure-name.sql
+--                                                    ^ meta.group.sql meta.group.sql punctuation.section.group.end.sql
+--                                                     ^ meta.group.sql punctuation.separator.sequence.sql - meta.group meta.group
+--                                                       ^^^^ meta.group.sql keyword.other.ddl.sql - meta.group meta.group
+--                                                            ^ meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                                                             ^^^^ meta.group.sql meta.group.sql keyword.other.ddl.sql
+--                                                                  ^^^ meta.group.sql meta.group.sql constant.other.language.sql
+--                                                                      ^^^^^^^ meta.group.sql meta.group.sql keyword.other.sql
+--                                                                             ^ meta.group.sql meta.group.sql punctuation.section.group.end.sql
+--                                                                              ^ meta.group.sql punctuation.section.group.end.sql - meta.group meta.group
+--                                                                               ^ punctuation.terminator.statement.sql
+
+-- ALTER TRANSFORMS FOR <schema-resolved user-defined type name> <group name>
+--   ( DROP ( <transform kind> , <transform kind> <drop behavior> ) )
+ALTER TRANSFORMS FOR t1 g (DROP (TO SQL, FROM SQL RESTRICT));
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.transform
+--^^^ meta.statement.alter.sql - meta.transform
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.transform.sql
+--                                                          ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^ keyword.other.ddl.sql
+--                   ^^ support.type.sql
+--                      ^ meta.group-name.sql
+--                        ^ meta.group.sql punctuation.section.group.begin.sql
+--                         ^^^^ meta.group.sql keyword.other.ddl.sql
+--                              ^ meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                               ^^ meta.group.sql meta.group.sql keyword.other.ddl.sql
+--                                  ^^^ meta.group.sql meta.group.sql constant.other.language.sql
+--                                     ^ meta.group.sql meta.group.sql punctuation.separator.sequence.sql
+--                                       ^^^^ meta.group.sql meta.group.sql keyword.other.ddl.sql
+--                                            ^^^ meta.group.sql meta.group.sql constant.other.language.sql
+--                                                ^^^^^^^^ meta.group.sql meta.group.sql keyword.other.sql
+--                                                        ^ meta.group.sql meta.group.sql punctuation.section.group.end.sql
+--                                                         ^ meta.group.sql punctuation.section.group.end.sql - meta.group meta.group
+--                                                          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER TYPE statements
 -- ----------------------------------------------------------------------------
 

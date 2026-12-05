@@ -1801,6 +1801,7 @@ contexts:
     - include: alter-schema
     - include: alter-sequence
     - include: alter-table
+    - include: alter-transform
     - include: alter-type
     - include: alter-other
     - include: else-pop
@@ -2247,6 +2248,62 @@ contexts:
 
   maybe-alter-table-if-exists-clause:
     - include: maybe-if-exists-clause
+
+###[ DDL ALTER TRANSFORM STATEMENTS ]########################################
+
+  alter-transform:
+    # <alter transform statement> ::= ALTER { TRANSFORM | TRANSFORMS } FOR
+    #   <schema-resolved user-defined type name> <alter group> ...
+    # <alter group> ::= <group name> ( <alter transform action list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-transform-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-group
+    - match: \b(?i:transforms?)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - transform-meta
+        - maybe-alter-transform-action-list
+        - expect-group-name
+        - expect-type
+        - maybe-transform-for-keyword
+
+  maybe-alter-transform-action-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-alter-transform-action-list
+    - include: else-pop
+
+  inside-alter-transform-action-list:
+    # <alter transform action list> ::= <alter transform action> [ , <alter transform action> ... ]
+    # <alter transform action> ::= <add transform element list> | <drop transform element list>
+    # <add transform element list> ::= ADD ( <transform element list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-transform-action-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-transform-element-list
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: \b(?i:add)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-transform-element-list
+    - match: \b(?i:drop)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-drop-transform-element-list
+    - include: pop-before-statement-end
+    - include: comma-separators
+
+  maybe-drop-transform-element-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-drop-transform-element-list
+    - include: else-pop
+
+  inside-drop-transform-element-list:
+    # <drop transform element list> ::= DROP ( <transform kind> [ , <transform kind> ]
+    #   <drop behavior> )
+    # <transform kind> ::= TO SQL | FROM SQL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transform-element-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-kind
+    - meta_scope: meta.group.sql
+    - include: inside-transform-element-list
+    - include: behaviors
 
 ###[ DDL ALTER TYPE STATEMENTS ]###############################################
 
