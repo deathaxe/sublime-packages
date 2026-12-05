@@ -150,6 +150,10 @@ contexts:
       scope: storage.type.tsql
       set: expect-other-name
 
+###[ DDL CREATE DOMAIN STATEMENTS ]############################################
+
+  create-domain: []
+
 ###[ DDL CREATE KEY STATEMENTS ]###############################################
 
   tsql-create-key:
@@ -643,6 +647,10 @@ contexts:
         - tsql-with-simple-option-list
     - include: else-pop
 
+###[ DDL DROP DOMAIN STATEMENTS ]##############################################
+
+  drop-domain: []
+
 ###[ DDL DROP KEY STATEMENTS ]#################################################
 
   tsql-drop-key:
@@ -737,6 +745,10 @@ contexts:
         - tsql-inside-partition-object-statement
         - expect-other-name
     - include: else-pop
+
+###[ DDL ALTER DOMAIN STATEMENTS ]#############################################
+
+  alter-domain: []
 
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 

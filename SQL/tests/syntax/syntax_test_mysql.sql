@@ -945,6 +945,15 @@ ALTER DATABASE d
 --           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER DOMAIN statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER DOMAIN <domain name> DROP DEFAULT (no MySQL statement)
+ALTER DOMAIN d DROP DEFAULT;
+--    ^^^^^^ - keyword.other.ddl - meta.domain
+--           ^ - meta.domain - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- ALTER EVENT statements
 -- ----------------------------------------------------------------------------
 
@@ -3919,6 +3928,15 @@ CREATE DATABASE d COLLATE utf8mb4_bin DEFAULT ENCRYPTION 'Y';
 --                                                        ^ meta.string.sql string.quoted.single.sql
 --                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE DOMAIN statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE DOMAIN <domain name> AS <data type> (no MySQL statement)
+CREATE DOMAIN d AS int;
+--     ^^^^^^ - keyword.other.ddl - meta.domain
+--            ^ - meta.domain - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE EVENT statements
@@ -9388,6 +9406,15 @@ DESC SELECT * FROM t;
 --            ^^^^ keyword.other.dml.sql
 --                 ^ meta.table-name.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP DOMAIN statements
+-- ----------------------------------------------------------------------------
+
+-- DROP DOMAIN <domain name> (no MySQL statement)
+DROP DOMAIN d;
+--   ^^^^^^ - keyword.other.ddl - meta.domain
+--          ^ - meta.domain - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- DROP statements

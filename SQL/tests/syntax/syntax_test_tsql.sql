@@ -397,6 +397,15 @@ ALTER CREDENTIAL c WITH IDENTITY = 'i';
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER DOMAIN statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER DOMAIN <domain name> DROP DEFAULT (no T-SQL statement)
+ALTER DOMAIN d DROP DEFAULT;
+--    ^^^^^^ - keyword.other.ddl - meta.domain
+--           ^ - meta.domain - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- ALTER FULLTEXT CATALOG statements
 -- ----------------------------------------------------------------------------
 
@@ -1993,6 +2002,15 @@ CREATE CREDENTIAL c WITH IDENTITY = 'i', SECRET = 's';
 --                                                 ^ meta.string.sql string.quoted.single.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE DOMAIN statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE DOMAIN <domain name> AS <data type> (no T-SQL statement)
+CREATE DOMAIN d AS int;
+--     ^^^^^^ - keyword.other.ddl - meta.domain
+--            ^ - meta.domain - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE FULLTEXT CATALOG statements
@@ -6195,6 +6213,15 @@ DROP CREDENTIAL c;
 --   ^^^^^^^^^^ keyword.other.ddl.sql
 --              ^ meta.other-name.sql
 --               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP DOMAIN statements
+-- ----------------------------------------------------------------------------
+
+-- DROP DOMAIN <domain name> (no T-SQL statement)
+DROP DOMAIN d;
+--   ^^^^^^ - keyword.other.ddl - meta.domain
+--          ^ - meta.domain - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- DROP FULLTEXT CATALOG statements

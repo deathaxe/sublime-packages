@@ -107,6 +107,10 @@ contexts:
     - include: create-trigger
     - include: else-pop
 
+###[ DDL CREATE DOMAIN STATEMENTS ]############################################
+
+  create-domain: []
+
 ###[ DDL CREATE EVENT STATEMENTS ]#############################################
 
   mysql-create-event:
@@ -385,6 +389,10 @@ contexts:
     - meta_prepend: true
     - include: other-name-separators
 
+###[ DDL DROP DOMAIN STATEMENTS ]##############################################
+
+  drop-domain: []
+
 ###[ DDL DROP EVENT STATEMENTS ]###############################################
 
   mysql-drop-event:
@@ -478,6 +486,10 @@ contexts:
       set: mysql-maybe-alter-view-security
     - include: mysql-alter-event
     - include: else-pop
+
+###[ DDL ALTER DOMAIN STATEMENTS ]#############################################
+
+  alter-domain: []
 
 ###[ DDL ALTER EVENT STATEMENTS ]##############################################
 
