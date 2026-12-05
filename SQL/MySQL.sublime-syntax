@@ -26,7 +26,7 @@ contexts:
     - include: mysql-replication-statements
     - include: mysql-show-statements
 
-  maybe-prefixed-statement:
+  maybe-dml-statement:
     # the explainable statements REPLACE and TABLE of <explain statement>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - meta_prepend: true
@@ -1014,7 +1014,7 @@ contexts:
     # <explainable statement> ::= <select statement> | TABLE ... | DELETE ... | INSERT ...
     #   | REPLACE ... | UPDATE ...
     - match: (?=\b{{explainable_statements}}\b|\()
-      set: maybe-prefixed-statement
+      set: maybe-dml-statement
     - include: pop-before-statement-end
     - match: (?=\S)
       set:

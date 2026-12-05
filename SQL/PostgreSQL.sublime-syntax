@@ -1057,7 +1057,7 @@ contexts:
       scope: keyword.other.psql
       push:
         - explain-meta
-        - maybe-prefixed-statement
+        - maybe-dml-statement
         - pgsql-maybe-maintenance-option-list
 
 ###[ DML INSERT STATEMENTS ]###################################################

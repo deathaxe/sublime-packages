@@ -50,7 +50,7 @@ contexts:
     - include: revoke-statements
     - include: transaction-statements
 
-  maybe-prefixed-statement:
+  maybe-dml-statement:
     # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
     # (a WITH query after EXPLAIN or CURSOR FOR)
     - include: with-clauses
@@ -2976,7 +2976,7 @@ contexts:
     - match: ''
       set:
         - with-meta
-        - maybe-prefixed-statement
+        - maybe-dml-statement
 
   with-meta:
     # a WITH clause and the statement it prefixes
@@ -3310,7 +3310,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-specification
     - match: (?i:for)\b
       scope: keyword.other.sql
-      set: maybe-prefixed-statement
+      set: maybe-dml-statement
     - include: else-pop
 
   inside-cursor-with-clause:
