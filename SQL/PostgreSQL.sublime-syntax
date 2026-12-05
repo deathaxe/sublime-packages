@@ -1352,6 +1352,14 @@ contexts:
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
+  inside-drop-function-statement:
+    # <drop function statement> ::= DROP { FUNCTION | PROCEDURE | ROUTINE } [ IF EXISTS ]
+    #   <name> [ ( [ [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ] ) ] [ , ... ]
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropfunction.html
+    - meta_prepend: true
+    - include: function-name-separators
+
   function-signature-item:
     # [ <argmode> ] [ <argname> ] <argtype> (a single word is the argument type)
     # https://www.postgresql.org/docs/current/sql-dropfunction.html
@@ -1459,6 +1467,15 @@ contexts:
         - expect-other-name
         - maybe-if-exists-clause
 
+###[ DDL DROP INDEX STATEMENTS ]###############################################
+
+  inside-drop-index-statement:
+    # <drop index statement> ::= DROP INDEX [ CONCURRENTLY ] [ IF EXISTS ] <name> [ , ... ]
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropindex.html
+    - meta_prepend: true
+    - include: index-name-separators
+
 ###[ DDL DROP SCHEMA STATEMENTS ]##############################################
 
   inside-drop-schema-statement:
@@ -1476,6 +1493,14 @@ contexts:
   pgsql-maybe-drop-database-option-list:
     - include: pgsql-maintenance-option-list
     - include: else-pop
+
+###[ DDL DROP TABLE STATEMENTS ]###############################################
+
+  inside-drop-table-statement:
+    # <drop table statement> ::= DROP TABLE [ IF EXISTS ] <name> [ , ... ] [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-droptable.html
+    - meta_prepend: true
+    - include: table-name-separators
 
 ###[ DDL DROP TRANSFORM STATEMENTS ]###########################################
 

@@ -10621,6 +10621,59 @@ DROP FUNCTION f (int[], text[3][], numeric(10,2)[]);
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
+-- DROP FUNCTION <name> ( <argtype> ) , <name> ( <argmode> <argname> <argtype> ) , <name>
+--   CASCADE
+DROP FUNCTION f (int), g (IN a text), h CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--              ^^^^^ meta.statement.drop.sql meta.function.parameters.sql
+--                   ^^^^ meta.statement.drop.sql meta.function.sql
+--                       ^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql
+--                                  ^^^ meta.statement.drop.sql meta.function.sql
+--                                     ^^^^^^^^ meta.statement.drop.sql - meta.function
+--                                             ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.procedure-name.sql
+--              ^ meta.group.sql punctuation.section.group.begin.sql
+--               ^^^ meta.group.sql storage.type.sql
+--                  ^ meta.group.sql punctuation.section.group.end.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^ meta.procedure-name.sql
+--                       ^ meta.group.sql punctuation.section.group.begin.sql
+--                        ^^ meta.group.sql storage.modifier.sql
+--                           ^ meta.group.sql variable.parameter.sql
+--                             ^^^^ meta.group.sql storage.type.sql
+--                                 ^ meta.group.sql punctuation.section.group.end.sql
+--                                  ^ punctuation.separator.sequence.sql
+--                                    ^ meta.procedure-name.sql
+--                                      ^^^^^^^ keyword.other.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP INDEX statements
+-- ----------------------------------------------------------------------------
+
+-- DROP INDEX IF EXISTS <name> , <schema name> . <name> CASCADE
+DROP INDEX IF EXISTS i, s.j CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--                          ^^^^^^^ meta.statement.drop.sql - meta.index
+--                                 ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^ keyword.control.conditional.if.sql
+--            ^^^^^^ keyword.operator.logical.sql
+--                   ^ meta.index-name.sql
+--                    ^ punctuation.separator.sequence.sql
+--                      ^ meta.index-name.sql
+--                       ^ meta.index-name.sql punctuation.accessor.dot.sql
+--                        ^ meta.index-name.sql
+--                          ^^^^^^^ keyword.other.sql
+--                                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP LANGUAGE statements
 -- ----------------------------------------------------------------------------
@@ -10747,6 +10800,27 @@ DROP POLICY IF EXISTS p ON t CASCADE;
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP PROCEDURE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP PROCEDURE <name> , <name> ( <argtype> )
+DROP PROCEDURE p1, p2 (int);
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                    ^^^^^ meta.statement.drop.sql meta.function.parameters.sql
+--                         ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^^ keyword.other.ddl.sql
+--             ^^ meta.procedure-name.sql
+--               ^ punctuation.separator.sequence.sql
+--                 ^^ meta.procedure-name.sql
+--                    ^ meta.group.sql punctuation.section.group.begin.sql
+--                     ^^^ meta.group.sql storage.type.sql
+--                        ^ meta.group.sql punctuation.section.group.end.sql
+--                         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
 
@@ -10844,6 +10918,29 @@ DROP SUBSCRIPTION s;
 --   ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                ^ meta.other-name.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TABLE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TABLE IF EXISTS <name> , <schema name> . <name> CASCADE
+DROP TABLE IF EXISTS t1, s.t2 CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
+--                            ^^^^^^^ meta.statement.drop.sql - meta.table
+--                                   ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^ keyword.control.conditional.if.sql
+--            ^^^^^^ keyword.operator.logical.sql
+--                   ^^ meta.table-name.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^ meta.table-name.sql
+--                        ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                         ^^ meta.table-name.sql
+--                            ^^^^^^^ keyword.other.sql
+--                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TABLESPACE statements

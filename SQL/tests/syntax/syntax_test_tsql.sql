@@ -6663,6 +6663,65 @@ DROP FULLTEXT CATALOG c;
 --                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP FUNCTION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP FUNCTION IF EXISTS <function name> , <function name> ;
+DROP FUNCTION IF EXISTS f1, f2;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                            ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^ keyword.control.conditional.if.sql
+--               ^^^^^^ keyword.operator.logical.sql
+--                      ^^ meta.procedure-name.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^ meta.procedure-name.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP INDEX statements
+-- ----------------------------------------------------------------------------
+
+-- DROP INDEX <index name> ON <table name> , <index name> ON <schema name> . <table name> ;
+DROP INDEX i ON t, j ON s.u;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--                         ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^ meta.index-name.sql
+--           ^^ keyword.other.sql
+--              ^ meta.table-name.sql
+--               ^ punctuation.separator.sequence.sql
+--                 ^ meta.index-name.sql
+--                   ^^ keyword.other.sql
+--                      ^ meta.table-name.sql
+--                       ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                        ^ meta.table-name.sql
+--                         ^ punctuation.terminator.statement.sql
+
+-- DROP INDEX <table name> . <index name> , <table name> . <index name> ;
+DROP INDEX t.i, u.j;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--                 ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^ meta.index-name.sql
+--          ^ meta.index-name.sql punctuation.accessor.dot.sql
+--           ^ meta.index-name.sql
+--            ^ punctuation.separator.sequence.sql
+--              ^ meta.index-name.sql
+--               ^ meta.index-name.sql punctuation.accessor.dot.sql
+--                ^ meta.index-name.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP LOGIN statements
 -- ----------------------------------------------------------------------------
 
@@ -6705,6 +6764,25 @@ DROP PARTITION SCHEME ps;
 --                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP PROCEDURE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP PROCEDURE <procedure name> , <schema name> . <procedure name> ;
+DROP PROCEDURE p1, s.p2;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                     ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^^ keyword.other.ddl.sql
+--             ^^ meta.procedure-name.sql
+--               ^ punctuation.separator.sequence.sql
+--                 ^ meta.procedure-name.sql
+--                  ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                   ^^ meta.procedure-name.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
 
@@ -6745,6 +6823,19 @@ DROP SEQUENCE IF EXISTS dbo.s;
 --                         ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                          ^ meta.other-name.sql
 --                           ^ punctuation.terminator.statement.sql
+
+-- DROP SEQUENCE <sequence name> , <sequence name> ;
+DROP SEQUENCE s1, s2;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.sequence
+--^^^ meta.statement.drop.sql - meta.sequence
+--   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.sequence.sql
+--                  ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^ meta.other-name.sql
+--              ^ punctuation.separator.sequence.sql
+--                ^^ meta.other-name.sql
+--                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP STATISTICS statements
@@ -6803,6 +6894,23 @@ drop table foobar
 --  ^ - keyword
 --   ^^^^^ keyword.other
 --         ^^^^^^ meta.table-name
+
+-- DROP TABLE IF EXISTS <table name> , <schema name> . <table name> ;
+DROP TABLE IF EXISTS t1, s.t2;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
+--                           ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^ keyword.control.conditional.if.sql
+--            ^^^^^^ keyword.operator.logical.sql
+--                   ^^ meta.table-name.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^ meta.table-name.sql
+--                        ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                         ^^ meta.table-name.sql
+--                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSFORM statements
@@ -6908,6 +7016,19 @@ DROP TYPE IF EXISTS dbo.t;
 --                      ^ meta.other-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
+-- DROP TYPE <type name> , <type name> ;
+DROP TYPE a, b;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.type
+--^^^ meta.statement.drop.sql - meta.type
+--   ^^^^^^^^^ meta.statement.drop.sql meta.type.sql
+--            ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^ keyword.other.ddl.sql
+--        ^ meta.other-name.sql
+--         ^ punctuation.separator.sequence.sql
+--           ^ meta.other-name.sql
+--            ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP USER statements
 -- ----------------------------------------------------------------------------
@@ -6984,6 +7105,23 @@ CREATE USER [foo] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[bar]
 --                                                      ^ string.quoted.tsql punctuation.definition.identifier.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement.create
+
+-- ----------------------------------------------------------------------------
+-- DROP VIEW statements
+-- ----------------------------------------------------------------------------
+
+-- DROP VIEW <view name> , <view name> ;
+DROP VIEW v1, v2;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--              ^ - meta.statement
+--^^ keyword.other.ddl.sql
+--   ^^^^ keyword.other.ddl.sql
+--        ^^ meta.other-name.sql
+--          ^ punctuation.separator.sequence.sql
+--            ^^ meta.other-name.sql
+--              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ENABLE TRIGGER statements

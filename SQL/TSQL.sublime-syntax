@@ -644,6 +644,12 @@ contexts:
     - include: drop-sequence
     - include: drop-type
 
+  inside-drop-common-statement:
+    # DROP { SEQUENCE | TYPE | VIEW | ... } [ IF EXISTS ] <name> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-view-transact-sql
+    - meta_prepend: true
+    - include: other-name-separators
+
 ###[ DDL DROP ASSEMBLY STATEMENTS ]############################################
 
   tsql-drop-assembly:
@@ -689,6 +695,36 @@ contexts:
       scope: keyword.other.ddl.tsql
       pop: 1
     - include: else-pop
+
+###[ DDL DROP FUNCTION STATEMENTS ]############################################
+
+  inside-drop-function-statement:
+    # <drop procedure statement> ::= DROP { PROC | PROCEDURE } [ IF EXISTS ]
+    #   [ <schema name> . ] <procedure name> [ , ... ]
+    # <drop function statement> ::= DROP FUNCTION [ IF EXISTS ]
+    #   [ <schema name> . ] <function name> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-procedure-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-function-transact-sql
+    - meta_prepend: true
+    - include: function-name-separators
+
+###[ DDL DROP INDEX STATEMENTS ]###############################################
+
+  inside-drop-index-statement:
+    # <drop index statement> ::= DROP INDEX [ IF EXISTS ]
+    #   { <index name> ON <table name> | <table name> . <index name> } [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-index-transact-sql
+    - meta_prepend: true
+    - include: on-table-names
+    - include: index-name-separators
+
+###[ DDL DROP TABLE STATEMENTS ]###############################################
+
+  inside-drop-table-statement:
+    # <drop table statement> ::= DROP TABLE [ IF EXISTS ] <table name> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-table-transact-sql
+    - meta_prepend: true
+    - include: table-name-separators
 
 ###[ DDL DROP TRIGGER STATEMENTS ]#############################################
 

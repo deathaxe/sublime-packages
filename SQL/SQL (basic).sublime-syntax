@@ -1065,12 +1065,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-column-name-sequence:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-column-name
-    - include: else-pop
-
   maybe-instead-of-keyword:
     # OF of INSTEAD OF
     - match: \b(?i:of)\b
@@ -1088,6 +1082,12 @@ contexts:
       push:
         - maybe-column-name-sequence
         - expect-column-name
+    - include: else-pop
+
+  maybe-column-name-sequence:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-column-name
     - include: else-pop
 
   trigger-meta:
@@ -1532,9 +1532,16 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - function-meta
+        - inside-drop-function-statement
         - maybe-function-signature
         - expect-function-name
         - maybe-if-exists-clause
+
+  inside-drop-function-statement:
+    # hook for lists of routines in dialect DROP FUNCTION | PROCEDURE statements
+    # (inline: the function scope ends with the last name, not with the whitespace after it)
+    - match: (?=\s*[^\s,])
+      pop: 1
 
   maybe-function-signature:
     # <member name> ::= <member name alternatives> [ <data type list> ]
@@ -1563,6 +1570,15 @@ contexts:
       set:
         - maybe-type-modifier
         - expect-type
+
+  function-name-separators:
+    # <function name> [ <data type list> ] [ , ... ] (lists of routines,
+    # e.g. DROP FUNCTION f ( int ), g in PostgreSQL, T-SQL)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - maybe-function-signature
+        - expect-function-name
 
 ###[ DDL DROP INDEX STATEMENTS ]###############################################
 
@@ -1751,9 +1767,6 @@ contexts:
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
-  # clauses of all ALTER statements (dialects prepend theirs)
-  alter-common: []
-
   alter-rename-clauses:
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
@@ -1786,6 +1799,9 @@ contexts:
     - include: alter-common
     - include: literals-and-variables
     - include: else-pop
+
+  # clauses of all ALTER statements (dialects prepend theirs)
+  alter-common: []
 
 ###[ DDL ALTER DOMAIN STATEMENTS ]#############################################
 
@@ -6695,6 +6711,12 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.window-name.sql
     - include: immediately-pop
+
+  index-name-separators:
+    # <index name> [ , ... ] (lists of indexes, e.g. DROP INDEX a, b in PostgreSQL, T-SQL)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-index-name
 
   maybe-other-name-sequence:
     - include: other-name-separators
