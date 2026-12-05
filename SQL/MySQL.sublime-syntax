@@ -60,12 +60,7 @@ contexts:
     - include: mysql-create-library
     - include: mysql-create-masking-policy
     - include: mysql-create-user
-    - include: create-cast
-    - include: create-collation
-    - include: create-property-graph
     - include: create-sequence
-    - include: create-transform
-    - include: create-type
 
   mysql-create-view-option:
     # <create view statement> ::= CREATE [ OR REPLACE ] [ ALGORITHM = <view algorithm> ]
@@ -384,12 +379,7 @@ contexts:
     - meta_prepend: true
     - include: mysql-drop-event
     - include: mysql-drop-tablespace
-    - include: drop-cast
-    - include: drop-collation
-    - include: drop-property-graph
     - include: drop-sequence
-    - include: drop-transform
-    - include: drop-type
 
   inside-drop-common-statement:
     # <drop view statement> ::= DROP VIEW [ IF EXISTS ] <view name> [ , ... ] [ RESTRICT | CASCADE ]
@@ -461,12 +451,7 @@ contexts:
     - include: mysql-alter-user
     - include: mysql-alter-view
     - include: alter-function
-    - include: alter-index
-    - include: alter-property-graph
-    - include: alter-role
     - include: alter-sequence
-    - include: alter-transform
-    - include: alter-type
 
   mysql-alter-view-option:
     # <alter view statement> ::= ALTER [ ALGORITHM = <view algorithm> ] [ <definer clause> ]

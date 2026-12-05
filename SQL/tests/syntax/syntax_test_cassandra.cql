@@ -9,6 +9,24 @@ ALTER DOMAIN d DROP DEFAULT;
 --    ^^^^^^ - keyword.other.ddl
 
 -- ----------------------------------------------------------------------------
+-- ALTER FUNCTION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER FUNCTION <function name> RETURNS NULL ON NULL INPUT (no Cassandra statement)
+ALTER FUNCTION f RETURNS NULL ON NULL INPUT;
+--    ^^^^^^^^ - keyword.other.ddl - meta.function
+--             ^ - meta.function - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- ALTER INDEX statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER INDEX <index name> RENAME TO <new name> (no Cassandra statement)
+ALTER INDEX i RENAME TO j;
+--    ^^^^^ - keyword.other.ddl - meta.index
+--          ^ - meta.index - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- ALTER KEYSPACE statements
 -- ----------------------------------------------------------------------------
 
@@ -85,6 +103,15 @@ ALTER MATERIALIZED VIEW mv WITH comment = 'x';
 --                                         ^ meta.string.sql string.quoted.single.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER PROPERTY GRAPH <property graph name> ADD VERTEX TABLES ( <table name> ) (no Cassandra statement)
+ALTER PROPERTY GRAPH g ADD VERTEX TABLES (t);
+--             ^^^^^ - keyword.other.ddl - meta.graph
+--                   ^ - meta.graph - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- ALTER ROLE statements
@@ -302,6 +329,15 @@ ALTER TABLE t DROP IF EXISTS c;
 --                    ^^^^^^ keyword.operator.logical.sql
 --                           ^ meta.column-name.sql
 --                            ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRANSFORM FOR <type name> <group name> ( DROP ( <transform kind> ) ) (no Cassandra statement)
+ALTER TRANSFORM FOR t g (DROP (TO SQL));
+--    ^^^^^^^^^ - keyword.other.ddl - meta.transform
+--                  ^ - meta.transform - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRIGGER statements
@@ -731,6 +767,23 @@ CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 --                                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                             ^ punctuation.section.group.end.sql
 --                                                                              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE CAST statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CAST ( <source data type> AS <target data type> ) WITH FUNCTION <function name> ( <data type> ) (no Cassandra statement)
+CREATE CAST (int AS text) WITH FUNCTION f (int);
+--     ^^^^ - keyword.other.ddl - meta.cast
+
+-- ----------------------------------------------------------------------------
+-- CREATE COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE COLLATION <collation name> FROM <existing collation name> (no Cassandra statement)
+CREATE COLLATION c FROM "C";
+--     ^^^^^^^^^ - keyword.other.ddl - meta.collation
+--               ^ - meta.collation - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements
@@ -1347,6 +1400,15 @@ CREATE MATERIALIZED VIEW mv AS SELECT a FROM t WHERE a IS NOT NULL PRIMARY
 --     ^ meta.column-name.sql
 --      ^ punctuation.section.group.end.cql
 --       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE PROPERTY GRAPH <property graph name> VERTEX TABLES ( <table name> ) (no Cassandra statement)
+CREATE PROPERTY GRAPH g VERTEX TABLES (t);
+--              ^^^^^ - keyword.other.ddl - meta.graph
+--                    ^ - meta.graph - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
@@ -2130,6 +2192,15 @@ CREATE TABLE t (a int, PRIMARY
 --       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TRANSFORM FOR <type name> <group name> ( <to sql> ) (no Cassandra statement)
+CREATE TRANSFORM FOR t g (TO SQL WITH FUNCTION f);
+--     ^^^^^^^^^ - keyword.other.ddl - meta.transform
+--                   ^ - meta.transform - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- CREATE TRANSLATION statements
 -- ----------------------------------------------------------------------------
 
@@ -2448,6 +2519,23 @@ DROP AGGREGATE IF EXISTS ks.average (int);
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP CAST statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CAST ( <source data type> AS <target data type> ) (no Cassandra statement)
+DROP CAST (int AS text);
+--   ^^^^ - keyword.other.ddl - meta.cast
+
+-- ----------------------------------------------------------------------------
+-- DROP COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLLATION <collation name> (no Cassandra statement)
+DROP COLLATION c;
+--   ^^^^^^^^^ - keyword.other.ddl - meta.collation
+--             ^ - meta.collation - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements
 -- ----------------------------------------------------------------------------
 
@@ -2559,6 +2647,15 @@ DROP MATERIALIZED VIEW IF EXISTS mv;
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- DROP PROPERTY GRAPH <property graph name> (no Cassandra statement)
+DROP PROPERTY GRAPH g;
+--            ^^^^^ - keyword.other.ddl - meta.graph
+--                  ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- DROP ROLE statements
 -- ----------------------------------------------------------------------------
 
@@ -2621,6 +2718,15 @@ DROP TABLE IF EXISTS userpermissions_by_userid;
 --            ^^^^^^ keyword.operator.logical
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
 --                                            ^ punctuation.terminator.statement
+
+-- ----------------------------------------------------------------------------
+-- DROP TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TRANSFORM ALL FOR <type name> (no Cassandra statement)
+DROP TRANSFORM ALL FOR t;
+--   ^^^^^^^^^ - keyword.other.ddl - meta.transform
+--                     ^ - meta.transform - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSLATION statements

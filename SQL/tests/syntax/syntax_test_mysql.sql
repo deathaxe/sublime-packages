@@ -1192,6 +1192,32 @@ ALTER EVENT e
 --       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER FUNCTION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER FUNCTION <function name> COMMENT '<string>'
+ALTER FUNCTION f COMMENT 'x';
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql
+--                          ^ - meta.statement
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.procedure-name.sql
+--                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                        ^ meta.string.sql string.quoted.single.sql
+--                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER INDEX statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER INDEX <index name> RENAME TO <new name> (no MySQL statement)
+ALTER INDEX i RENAME TO j;
+--    ^^^^^ - keyword.other.ddl - meta.index
+--          ^ - meta.index - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- ALTER JSON DUALITY VIEW statements
 -- ----------------------------------------------------------------------------
 
@@ -1320,6 +1346,24 @@ ALTER MASKING POLICY x;
 --                   ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
+-- ALTER PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER PROPERTY GRAPH <property graph name> ADD VERTEX TABLES ( <table name> ) (no MySQL statement)
+ALTER PROPERTY GRAPH g ADD VERTEX TABLES (t);
+--             ^^^^^ - keyword.other.ddl - meta.graph
+--                   ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- ALTER ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ROLE <role name> WITH LOGIN (no MySQL statement)
+ALTER ROLE r WITH LOGIN;
+--    ^^^^ - keyword.other.ddl - meta.role
+--         ^ - meta.role - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- ALTER SCHEMA statements
 -- ----------------------------------------------------------------------------
 
@@ -1366,6 +1410,23 @@ ALTER SCHEMA schema_name
 --  ^^^^^^^ variable.parameter.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER SEQUENCE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SEQUENCE <sequence name> RESTART WITH <integer>
+ALTER SEQUENCE s RESTART WITH 10;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.sequence
+-- ^^^ meta.statement.alter.sql - meta.sequence
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                              ^ - meta.statement
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.other-name.sql
+--               ^^^^^^^ storage.modifier.sql
+--                       ^^^^ keyword.other.sql
+--                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLE statements
@@ -2866,6 +2927,15 @@ ALTER UNDO TABLESPACE ts SET INACTIVE;
 --                    ^^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRANSFORM FOR <type name> <group name> ( DROP ( <transform kind> ) ) (no MySQL statement)
+ALTER TRANSFORM FOR t g (DROP (TO SQL));
+--    ^^^^^^^^^ - keyword.other.ddl - meta.transform
+--                  ^ - meta.transform - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- ALTER TRIGGER statements
 -- ----------------------------------------------------------------------------
 
@@ -2873,6 +2943,15 @@ ALTER UNDO TABLESPACE ts SET INACTIVE;
 ALTER TRIGGER x;
 --    ^^^^^^^ - keyword.other.ddl
 --            ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- ALTER TYPE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TYPE <type name> ADD ATTRIBUTE <attribute definition> (no MySQL statement)
+ALTER TYPE t ADD ATTRIBUTE a int;
+--    ^^^^ - keyword.other.ddl - meta.type
+--         ^ - meta.type - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- ALTER USER statements
@@ -3848,6 +3927,23 @@ FLUSH TABLES;
 CREATE ASSERTION a CHECK (1 = 1);
 --     ^^^^^^^^^ - keyword.other.ddl
 --               ^ - entity.name
+
+-- ----------------------------------------------------------------------------
+-- CREATE CAST statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CAST ( <source data type> AS <target data type> ) WITH FUNCTION <function name> ( <data type> ) (no MySQL statement)
+CREATE CAST (int AS text) WITH FUNCTION f (int);
+--     ^^^^ - keyword.other.ddl - meta.cast
+
+-- ----------------------------------------------------------------------------
+-- CREATE COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE COLLATION <collation name> FROM <existing collation name> (no MySQL statement)
+CREATE COLLATION c FROM "C";
+--     ^^^^^^^^^ - keyword.other.ddl - meta.collation
+--               ^ - meta.collation - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE CONVERSION statements
@@ -6061,6 +6157,15 @@ CREATE PROCEDURE p() REPLACE INTO t VALUES (1);
 --                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE PROPERTY GRAPH <property graph name> VERTEX TABLES ( <table name> ) (no MySQL statement)
+CREATE PROPERTY GRAPH g VERTEX TABLES (t);
+--              ^^^^^ - keyword.other.ddl - meta.graph
+--                    ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
 -- ----------------------------------------------------------------------------
 
@@ -6249,6 +6354,26 @@ CREATE OR REPLACE SCHEMA schema_name
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --  ^^^^^^^ variable.parameter.sql
 --          ^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE SEQUENCE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE SEQUENCE <sequence name> START WITH <integer> INCREMENT BY <integer>
+CREATE SEQUENCE s START WITH 1 INCREMENT BY 1;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.sequence
+-- ^^^^ meta.statement.create.sql - meta.sequence
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
+--                                           ^ - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.struct.other.sql
+--                ^^^^^ storage.modifier.sql
+--                      ^^^^ keyword.other.sql
+--                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^^^^^^^^^ storage.modifier.sql
+--                                       ^^ storage.modifier.sql
+--                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLE statements
@@ -8161,6 +8286,15 @@ CREATE UNDO TABLESPACE ts ADD DATAFILE 'ts.ibu';
 --                                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TRANSFORM FOR <type name> <group name> ( <to sql> ) (no MySQL statement)
+CREATE TRANSFORM FOR t g (TO SQL WITH FUNCTION f);
+--     ^^^^^^^^^ - keyword.other.ddl - meta.transform
+--                   ^ - meta.transform - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- CREATE TRANSLATION statements
 -- ----------------------------------------------------------------------------
 
@@ -8322,6 +8456,15 @@ END;
 -- <- meta.statement.create.sql meta.trigger.sql meta.block.sql keyword.control.flow.end.sql
 -- ^ - meta.statement
 -- ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE TYPE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TYPE <type name> AS ( <attribute definition> ) (no MySQL statement)
+CREATE TYPE t AS (a int);
+--     ^^^^ - keyword.other.ddl - meta.type
+--          ^ - meta.type - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE USER statements
@@ -9408,6 +9551,23 @@ DESC SELECT * FROM t;
 --                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP CAST statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CAST ( <source data type> AS <target data type> ) (no MySQL statement)
+DROP CAST (int AS text);
+--   ^^^^ - keyword.other.ddl - meta.cast
+
+-- ----------------------------------------------------------------------------
+-- DROP COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLLATION <collation name> (no MySQL statement)
+DROP COLLATION c;
+--   ^^^^^^^^^ - keyword.other.ddl - meta.collation
+--             ^ - meta.collation - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements
 -- ----------------------------------------------------------------------------
 
@@ -9415,6 +9575,49 @@ DESC SELECT * FROM t;
 DROP DOMAIN d;
 --   ^^^^^^ - keyword.other.ddl - meta.domain
 --          ^ - meta.domain - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- DROP PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- DROP PROPERTY GRAPH <property graph name> (no MySQL statement)
+DROP PROPERTY GRAPH g;
+--            ^^^^^ - keyword.other.ddl - meta.graph
+--                  ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- DROP SEQUENCE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SEQUENCE IF EXISTS <sequence name>
+DROP SEQUENCE IF EXISTS s;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.sequence
+-- ^^ meta.statement.drop.sql - meta.sequence
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.sequence.sql
+--                       ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^ keyword.control.conditional.if.sql
+--               ^^^^^^ keyword.operator.logical.sql
+--                      ^ meta.other-name.sql
+--                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TRANSFORM ALL FOR <type name> (no MySQL statement)
+DROP TRANSFORM ALL FOR t;
+--   ^^^^^^^^^ - keyword.other.ddl - meta.transform
+--                     ^ - meta.transform - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- DROP TYPE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TYPE <type name> (no MySQL statement)
+DROP TYPE t;
+--   ^^^^ - keyword.other.ddl - meta.type
+--        ^ - meta.type - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- DROP statements

@@ -698,6 +698,18 @@ ALTER FOREIGN DATA WRAPPER w OWNER TO bob;
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER FUNCTION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER FUNCTION <function name> ( <argument type> ) RENAME TO <new name>
+ALTER FUNCTION f(int) RENAME TO g;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.procedure-name.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER INDEX statements
 -- ----------------------------------------------------------------------------
 
@@ -1031,6 +1043,15 @@ ALTER POLICY p ON t TO bob USING (a > 0) WITH CHECK (b = 1);
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                        ^ punctuation.section.group.end.sql
 --                                                         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER PROPERTY GRAPH <property graph name> ADD VERTEX TABLES ( <table name> ) (no PostgreSQL statement)
+ALTER PROPERTY GRAPH g ADD VERTEX TABLES (t);
+--             ^^^^^ - keyword.other.ddl - meta.graph
+--                   ^ - meta.graph - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- ALTER PUBLICATION statements
@@ -3986,6 +4007,35 @@ CREATE ASSERTION a CHECK (1 = 1);
 --               ^ - entity.name
 
 -- ----------------------------------------------------------------------------
+-- CREATE CAST statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CAST ( <source type> AS <target type> ) WITH FUNCTION <function name> ( <argument type> )
+--   AS ASSIGNMENT
+CREATE CAST (bigint AS int4) WITH FUNCTION int4(bigint) AS ASSIGNMENT;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.cast
+--^^^^^ meta.statement.create.sql - meta.cast
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql
+--                                                     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql
+--                                                                   ^ - meta.statement
+--     ^^^^ keyword.other.ddl.sql
+--          ^ meta.group.sql punctuation.section.group.begin.sql
+--           ^^^^^^ meta.group.sql storage.type.sql
+--                  ^^ meta.group.sql keyword.operator.assignment.as.sql
+--                     ^^^^ meta.group.sql support.type.sql
+--                         ^ meta.group.sql punctuation.section.group.end.sql
+--                           ^^^^ keyword.other.ddl.sql
+--                                ^^^^^^^^ keyword.other.ddl.sql
+--                                         ^^^^ meta.procedure-name.sql
+--                                             ^ meta.group.sql punctuation.section.group.begin.sql
+--                                              ^^^^^^ meta.group.sql storage.type.sql
+--                                                    ^ meta.group.sql punctuation.section.group.end.sql
+--                                                      ^^ keyword.operator.assignment.as.sql
+--                                                         ^^^^^^^^^^ storage.modifier.sql
+--                                                                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements
 -- ----------------------------------------------------------------------------
 
@@ -6643,6 +6693,15 @@ CREATE POLICY p ON t WITH;
 --                 ^ meta.table-name.sql
 --                   ^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE PROPERTY GRAPH <property graph name> VERTEX TABLES ( <table name> ) (no PostgreSQL statement)
+CREATE PROPERTY GRAPH g VERTEX TABLES (t);
+--              ^^^^^ - keyword.other.ddl - meta.graph
+--                    ^ - meta.graph - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE PUBLICATION statements
@@ -9828,6 +9887,22 @@ DROP CAST IF EXISTS (bigint AS int) RESTRICT;
 --                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLLATION IF EXISTS <collation name>
+DROP COLLATION IF EXISTS german;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.collation
+--^^^ meta.statement.drop.sql - meta.collation
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.collation.sql
+--                             ^ - meta.statement
+--   ^^^^^^^^^ keyword.other.ddl.sql
+--             ^^ keyword.control.conditional.if.sql
+--                ^^^^^^ keyword.operator.logical.sql
+--                       ^^^^^^ meta.other-name.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP COLUMN statements
 -- ----------------------------------------------------------------------------
 
@@ -10160,6 +10235,15 @@ DROP POLICY IF EXISTS p ON t CASCADE;
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- DROP PROPERTY GRAPH <property graph name> (no PostgreSQL statement)
+DROP PROPERTY GRAPH g;
+--            ^^^^^ - keyword.other.ddl - meta.graph
+--                  ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- DROP PUBLICATION statements
 -- ----------------------------------------------------------------------------
 
@@ -10191,6 +10275,24 @@ DROP RULE r ON s.t;
 --              ^ meta.table-name.sql punctuation.accessor.dot.sql
 --               ^ meta.table-name.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SEQUENCE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SEQUENCE IF EXISTS <sequence name> CASCADE
+DROP SEQUENCE IF EXISTS s CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.sequence
+--^^^ meta.statement.drop.sql - meta.sequence
+--   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.sequence.sql
+--                        ^^^^^^^ meta.statement.drop.sql - meta.sequence
+--                               ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^ keyword.control.conditional.if.sql
+--               ^^^^^^ keyword.operator.logical.sql
+--                      ^ meta.other-name.sql
+--                        ^^^^^^^ keyword.other.sql
+--                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP SERVER statements
@@ -10373,6 +10475,24 @@ DROP TRIGGER tr ON t RESTRICT;
 --              ^^ keyword.other.sql
 --                 ^ meta.table-name.sql
 --                   ^^^^^^^^ keyword.other.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TYPE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TYPE IF EXISTS <type name> CASCADE
+DROP TYPE IF EXISTS t CASCADE;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.type
+--^^^ meta.statement.drop.sql - meta.type
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.type.sql
+--                    ^^^^^^^ meta.statement.drop.sql - meta.type
+--                           ^ - meta.statement
+--   ^^^^ keyword.other.ddl.sql
+--        ^^ keyword.control.conditional.if.sql
+--           ^^^^^^ keyword.operator.logical.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^^^ keyword.other.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------

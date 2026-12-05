@@ -59,7 +59,6 @@ contexts:
     - include: create-cast
     - include: create-collation
     - include: create-domain
-    - include: create-property-graph
     - include: create-sequence
     - include: create-transform
     - include: create-type
@@ -1265,7 +1264,6 @@ contexts:
     - include: drop-cast
     - include: drop-collation
     - include: drop-domain
-    - include: drop-property-graph
     - include: drop-sequence
     - include: drop-transform
     - include: drop-type
@@ -1671,7 +1669,6 @@ contexts:
     - include: alter-domain
     - include: alter-function
     - include: alter-index
-    - include: alter-property-graph
     - include: alter-role
     - include: alter-sequence
     - include: alter-type

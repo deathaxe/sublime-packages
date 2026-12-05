@@ -46,9 +46,7 @@ contexts:
     - meta_prepend: true
     - include: alter-domain
     - include: alter-function
-    - include: alter-index
     - include: alter-property-graph
-    - include: alter-role
     - include: alter-sequence
     - include: alter-transform
     - include: alter-type

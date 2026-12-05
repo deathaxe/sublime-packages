@@ -666,6 +666,15 @@ END
 ---
 
 -- ----------------------------------------------------------------------------
+-- ALTER PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER PROPERTY GRAPH <property graph name> ADD VERTEX TABLES ( <table name> ) (no T-SQL statement)
+ALTER PROPERTY GRAPH g ADD VERTEX TABLES (t);
+--             ^^^^^ - keyword.other.ddl - meta.graph
+--                   ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- ALTER ROLE statements
 -- ----------------------------------------------------------------------------
 
@@ -822,6 +831,25 @@ ALTER SCHEMA s TRANSFER TYPE::dbo.t;
 --                            ^^^ meta.other-name.sql
 --                               ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                                ^ meta.other-name.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER SEQUENCE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SEQUENCE <schema name> . <sequence name> RESTART WITH <integer>
+ALTER SEQUENCE dbo.s RESTART WITH 1;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.sequence
+--^^^^ meta.statement.alter.sql - meta.sequence
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                                 ^ - meta.statement
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^ meta.other-name.sql
+--                ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                 ^ meta.other-name.sql
+--                   ^^^^^^^ storage.modifier.sql
+--                           ^^^^ keyword.other.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1114,6 +1142,15 @@ ALTER TABLE t DROP CONSTRAINT c;
 --                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TRANSFORM FOR <type name> <group name> ( DROP ( <transform kind> ) ) (no T-SQL statement)
+ALTER TRANSFORM FOR t g (DROP (TO SQL));
+--    ^^^^^^^^^ - keyword.other.ddl - meta.transform
+--                  ^ - meta.transform - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- ALTER TRIGGER statements
 -- ----------------------------------------------------------------------------
 
@@ -1139,6 +1176,15 @@ ALTER TRIGGER tr ON dbo.t AFTER INSERT AS SELECT 1;
 --                                                ^ punctuation.terminator.statement.sql
 GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
+
+-- ----------------------------------------------------------------------------
+-- ALTER TYPE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER TYPE <type name> ADD ATTRIBUTE <attribute definition> (no T-SQL statement)
+ALTER TYPE t ADD ATTRIBUTE a int;
+--    ^^^^ - keyword.other.ddl - meta.type
+--         ^ - meta.type - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
@@ -1891,6 +1937,14 @@ CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk' ENCRYPTION BY PASSWORD = 'p';
 --                                                                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE CAST statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CAST ( <source data type> AS <target data type> ) WITH FUNCTION <function name> ( <data type> ) (no T-SQL statement)
+CREATE CAST (int AS text) WITH FUNCTION f (int);
+--     ^^^^ - keyword.other.ddl - meta.cast
+
+-- ----------------------------------------------------------------------------
 -- CREATE CERTIFICATE statements
 -- ----------------------------------------------------------------------------
 
@@ -1966,6 +2020,15 @@ CREATE CERTIFICATE c AUTHORIZATION dbo FROM FILE = 'c.cer';
 --                                                  ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                        ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE COLLATION <collation name> FROM <existing collation name> (no T-SQL statement)
+CREATE COLLATION c FROM "C";
+--     ^^^^^^^^^ - keyword.other.ddl - meta.collation
+--               ^ - meta.collation - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE CONVERSION statements
@@ -3622,6 +3685,15 @@ GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- CREATE PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE PROPERTY GRAPH <property graph name> VERTEX TABLES ( <table name> ) (no T-SQL statement)
+CREATE PROPERTY GRAPH g VERTEX TABLES (t);
+--              ^^^^^ - keyword.other.ddl - meta.graph
+--                    ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
 -- ----------------------------------------------------------------------------
 
@@ -4489,6 +4561,15 @@ CREATE TABLE t (b BIGINT GENERATED ALWAYS AS TRANSACTION_ID END, c BIGINT GENERA
 CREATE TABLESPACE x;
 --     ^^^^^^^^^^ - keyword.other.ddl
 --                ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- CREATE TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE TRANSFORM FOR <type name> <group name> ( <to sql> ) (no T-SQL statement)
+CREATE TRANSFORM FOR t g (TO SQL WITH FUNCTION f);
+--     ^^^^^^^^^ - keyword.other.ddl - meta.transform
+--                   ^ - meta.transform - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSLATION statements
@@ -6171,6 +6252,14 @@ DROP ASYMMETRIC KEY k REMOVE PROVIDER KEY;
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP CAST statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CAST ( <source data type> AS <target data type> ) (no T-SQL statement)
+DROP CAST (int AS text);
+--   ^^^^ - keyword.other.ddl - meta.cast
+
+-- ----------------------------------------------------------------------------
 -- DROP CERTIFICATE statements
 -- ----------------------------------------------------------------------------
 
@@ -6182,6 +6271,15 @@ DROP CERTIFICATE c;
 --   ^^^^^^^^^^^ keyword.other.ddl.sql
 --               ^ meta.other-name.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP COLLATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLLATION <collation name> (no T-SQL statement)
+DROP COLLATION c;
+--   ^^^^^^^^^ - keyword.other.ddl - meta.collation
+--             ^ - meta.collation - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- DROP COLUMN statements
@@ -6280,6 +6378,15 @@ DROP PARTITION SCHEME ps;
 --                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP PROPERTY GRAPH statements
+-- ----------------------------------------------------------------------------
+
+-- DROP PROPERTY GRAPH <property graph name> (no T-SQL statement)
+DROP PROPERTY GRAPH g;
+--            ^^^^^ - keyword.other.ddl - meta.graph
+--                  ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- DROP RULE statements
 -- ----------------------------------------------------------------------------
 
@@ -6293,6 +6400,24 @@ DROP RULE IF EXISTS r;
 --           ^^^^^^ keyword.operator.logical.sql
 --                  ^ meta.other-name.sql
 --                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SEQUENCE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SEQUENCE IF EXISTS <schema name> . <sequence name>
+DROP SEQUENCE IF EXISTS dbo.s;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.sequence
+--^^^ meta.statement.drop.sql - meta.sequence
+--   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.sequence.sql
+--                           ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^ keyword.control.conditional.if.sql
+--               ^^^^^^ keyword.operator.logical.sql
+--                      ^^^ meta.other-name.sql
+--                         ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                          ^ meta.other-name.sql
+--                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP STATISTICS statements
@@ -6353,6 +6478,15 @@ drop table foobar
 --         ^^^^^^ meta.table-name
 
 -- ----------------------------------------------------------------------------
+-- DROP TRANSFORM statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TRANSFORM ALL FOR <type name> (no T-SQL statement)
+DROP TRANSFORM ALL FOR t;
+--   ^^^^^^^^^ - keyword.other.ddl - meta.transform
+--                     ^ - meta.transform - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- DROP TRANSLATION statements
 -- ----------------------------------------------------------------------------
 
@@ -6378,6 +6512,24 @@ DROP TRIGGER tr ON ALL SERVER;
 --                 ^^^ storage.modifier.tsql
 --                     ^^^^^^ storage.type.tsql
 --                           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP TYPE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP TYPE IF EXISTS <schema name> . <type name>
+DROP TYPE IF EXISTS dbo.t;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.type
+--^^^ meta.statement.drop.sql - meta.type
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.type.sql
+--                       ^ - meta.statement
+--   ^^^^ keyword.other.ddl.sql
+--        ^^ keyword.control.conditional.if.sql
+--           ^^^^^^ keyword.operator.logical.sql
+--                  ^^^ meta.other-name.sql
+--                     ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                      ^ meta.other-name.sql
+--                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP USER statements

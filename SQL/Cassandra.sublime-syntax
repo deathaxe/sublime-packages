@@ -42,10 +42,6 @@ contexts:
     - meta_prepend: true
     - include: cql-create-aggregate
     - include: cql-create-user
-    - include: create-cast
-    - include: create-collation
-    - include: create-property-graph
-    - include: create-transform
     - include: create-type
 
 ###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
@@ -217,10 +213,6 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
-    - include: drop-cast
-    - include: drop-collation
-    - include: drop-property-graph
-    - include: drop-transform
     - include: drop-type
 
 ###[ DML BATCH STATEMENTS ]####################################################
@@ -316,11 +308,7 @@ contexts:
     - meta_prepend: true
     - include: cql-alter-user
     - include: cql-alter-view
-    - include: alter-function
-    - include: alter-index
-    - include: alter-property-graph
     - include: alter-role
-    - include: alter-transform
     - include: alter-type
 
   cql-alter-user:

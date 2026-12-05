@@ -215,6 +215,15 @@ ALTER FUNCTION f LANGUAGE SQL RESTRICT;
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER INDEX statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER INDEX <index name> RENAME TO <new name> (no ISO statement)
+ALTER INDEX i RENAME TO j;
+--    ^^^^^ - keyword.other.ddl - meta.index
+--          ^ - meta.index - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
 -- ALTER PROCEDURE statements
 -- ----------------------------------------------------------------------------
 
@@ -431,6 +440,15 @@ ALTER PROPERTY GRAPH g ALTER RELATIONSHIP TABLE knows ALTER LABEL k DROP PROPERT
 --                                                                                        ^ punctuation.section.group.end.sql
 --                                                                                          ^^^^^^^^ keyword.other.sql
 --                                                                                                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ROLE <role name> WITH LOGIN (no ISO statement)
+ALTER ROLE r WITH LOGIN;
+--    ^^^^ - keyword.other.ddl - meta.role
+--         ^ - meta.role - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- ALTER SEQUENCE statements
@@ -1112,7 +1130,7 @@ ALTER TABLE t ALTER COLUMN c RESTART WITH 10;
 ALTER TRANSFORM FOR t1 g (ADD (TO SQL WITH FUNCTION f2), DROP (FROM SQL CASCADE));
 -- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.transform
 --^^^ meta.statement.alter.sql - meta.transform
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.transform.sql - meta.clause
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.transform.sql - meta.clause
 --                                    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.transform.sql meta.clause.with.sql
 --                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.transform.sql - meta.clause
 --                                                                               ^ - meta.statement
