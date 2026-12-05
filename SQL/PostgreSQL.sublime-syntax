@@ -3699,6 +3699,8 @@ contexts:
 
 variables:
 
+  schema_object_types: (?i:database|schema)
+
   elseif_keywords: (?i:elseif|elsif)
 
   additional_select_statement_end: |-

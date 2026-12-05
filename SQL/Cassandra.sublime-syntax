@@ -59,6 +59,10 @@ contexts:
         - expect-function-creation-name
         - maybe-create-function-if-exists-clause
 
+###[ DDL CREATE DOMAIN STATEMENTS ]############################################
+
+  create-domain: []
+
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
   inside-create-index-statement:
@@ -117,6 +121,10 @@ contexts:
   cql-inside-keyspace-with-clause:
     - include: cql-with-option-list
     - include: else-pop
+
+###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
+
+  create-sequence: []
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -252,6 +260,10 @@ contexts:
     - include: cql-with-option-list
     - include: else-pop
 
+###[ DDL ALTER DOMAIN STATEMENTS ]#############################################
+
+  alter-domain: []
+
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
   inside-alter-role-statement:
@@ -267,6 +279,10 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
     - meta_prepend: true
     - include: cql-alter-with-clauses
+
+###[ DDL ALTER SEQUENCE STATEMENTS ]###########################################
+
+  alter-sequence: []
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -327,6 +343,14 @@ contexts:
         - cql-inside-alter-with-options-statement
         - expect-other-name
         - maybe-if-exists-clause
+
+###[ DDL DROP DOMAIN STATEMENTS ]##############################################
+
+  drop-domain: []
+
+###[ DDL DROP SEQUENCE STATEMENTS ]############################################
+
+  drop-sequence: []
 
 ###[ DML BATCH STATEMENTS ]####################################################
 
@@ -946,6 +970,8 @@ variables:
   hex_digits: \h+
   octal_integer_prefix: (?!)
   binary_integer_prefix: (?!)
+
+  schema_object_types: (?i:keyspace)
 
   # reserved words starting statements, which end unterminated statements
   # (APPLY BATCH ends the last statement of a batch)

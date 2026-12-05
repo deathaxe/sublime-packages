@@ -169,7 +169,6 @@ contexts:
     - include: else-pop
 
   maybe-create-target:
-    - include: create-assertion
     - include: create-cast
     - include: create-collation
     - include: create-domain
@@ -220,7 +219,7 @@ contexts:
     # <assertion definition> ::= CREATE ASSERTION <constraint name>
     #   CHECK ( <search condition> ) [ <constraint characteristics> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#assertion-definition
-    - match: \b{{ddl_object_begin}}(?i:assertion)\b
+    - match: \b(?i:assertion)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-assertion-statement
@@ -334,7 +333,7 @@ contexts:
     # <pad characteristic> ::= NO PAD | PAD SPACE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collation-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pad-characteristic
-    - match: \b{{ddl_object_begin}}(?i:collation)\b
+    - match: \b(?i:collation)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-collation-statement
@@ -358,7 +357,7 @@ contexts:
     #   [ <constraint characteristics> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-constraint
-    - match: \b{{ddl_object_begin}}(?i:domain)\b
+    - match: \b(?i:domain)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-domain-statement
@@ -476,7 +475,7 @@ contexts:
 
   create-property-graph:
     # see <property graph definition>
-    - match: \b{{ddl_object_begin}}(?i:graph)\b
+    - match: \b(?i:graph)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-property-graph-statement
@@ -631,7 +630,7 @@ contexts:
     # <role definition> ::= CREATE ROLE <role name> [ WITH ADMIN <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
     # (CREATE ROLE <role name> [ , ... ] is MySQL; users are roles: see role_object_types)
-    - match: \b{{ddl_object_begin}}{{role_object_types}}\b
+    - match: \b{{role_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-role-statement
@@ -667,7 +666,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-clause
     # (DATABASE is a schema in MySQL, PostgreSQL and T-SQL, KEYSPACE in CQL; dialects
     # listing the word in ddl_target_other prepend their options)
-    - match: \b(?i:schema)\b|\b{{ddl_object_begin}}(?i:database|keyspace)\b
+    - match: \b{{schema_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-schema-statement
@@ -701,7 +700,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-option
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-data-type-option
-    - match: \b{{ddl_object_begin}}(?i:sequence)\b
+    - match: \b(?i:sequence)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-sequence-statement
@@ -940,7 +939,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-action-time
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-event
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-column-list
-    - match: \b{{ddl_object_begin}}(?i:trigger)\b
+    - match: \b(?i:trigger)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-trigger-statement
@@ -1044,7 +1043,7 @@ contexts:
     #   [ <method specification list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-body
-    - match: \b{{ddl_object_begin}}(?i:type)\b
+    - match: \b(?i:type)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-type-statement
@@ -1090,7 +1089,7 @@ contexts:
     #   CREATE [ RECURSIVE ] VIEW <table name> <view specification> AS <query expression>
     #   [ WITH [ <levels clause> ] CHECK OPTION ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
-    - match: \b{{ddl_object_begin}}(?i:view)\b
+    - match: \b(?i:view)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-view-statement
@@ -1513,7 +1512,7 @@ contexts:
     # <drop schema statement> ::= DROP SCHEMA <schema name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-schema-statement
     # (DROP DATABASE | KEYSPACE see create-schema)
-    - match: \b(?i:schema)\b|\b{{ddl_object_begin}}(?i:database|keyspace)\b
+    - match: \b{{schema_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
         - inside-drop-schema-statement
@@ -1574,7 +1573,7 @@ contexts:
     # <drop trigger statement> ::= DROP TRIGGER <trigger name>
     # (ON <table name> is PostgreSQL, CQL and T-SQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-trigger-statement
-    - match: \b{{ddl_object_begin}}(?i:trigger)\b
+    - match: \b(?i:trigger)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-drop-trigger-statement
@@ -1640,7 +1639,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-domain-action
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-domain-default-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-default-clause
-    - match: \b{{ddl_object_begin}}(?i:domain)\b
+    - match: \b(?i:domain)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-alter-domain-statement
@@ -1729,7 +1728,7 @@ contexts:
 
   alter-property-graph:
     # see <alter property graph statement>
-    - match: \b{{ddl_object_begin}}(?i:graph)\b
+    - match: \b(?i:graph)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-alter-property-graph-statement
@@ -1788,7 +1787,7 @@ contexts:
     # <alter role statement> ::= ALTER { ROLE | USER } [ IF EXISTS ] <role name> <alter role action>
     # (not ISO: PostgreSQL, T-SQL, CQL; see role_object_types)
     # https://www.postgresql.org/docs/current/sql-alterrole.html
-    - match: \b{{ddl_object_begin}}{{role_object_types}}\b
+    - match: \b{{role_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
         - inside-alter-role-statement
@@ -1812,7 +1811,7 @@ contexts:
     #   <schema name> <alter schema action>
     # (not ISO: MySQL, PostgreSQL, T-SQL, CQL; see create-schema)
     # https://www.postgresql.org/docs/current/sql-alterschema.html
-    - match: \b(?i:schema)\b|\b{{ddl_object_begin}}(?i:database|keyspace)\b
+    - match: \b{{schema_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
         - inside-alter-schema-statement
@@ -1835,7 +1834,7 @@ contexts:
     # <alter sequence generator statement> ::=
     #   ALTER SEQUENCE <sequence generator name> <alter sequence generator options>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-sequence-generator-statement
-    - match: \b{{ddl_object_begin}}(?i:sequence)\b
+    - match: \b(?i:sequence)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-alter-sequence-statement
@@ -2066,7 +2065,7 @@ contexts:
     # <alter type statement> ::=
     #   ALTER TYPE <schema-resolved user-defined type name> <alter type action>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-type-statement
-    - match: \b{{ddl_object_begin}}(?i:type)\b
+    - match: \b(?i:type)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-alter-type-statement
@@ -7051,6 +7050,7 @@ variables:
 
   # object types of roles: users are roles (PostgreSQL adds GROUP)
   role_object_types: (?i:role|user)
+  schema_object_types: (?i:schema)
   toplevel_reserved: |-
     (?xi: alter | create | cross | delete | drop | except | fetch | from | full | grant | group
     | inner | insert | intersect | join | left | limit | merge | natural | offset | on | order | outer

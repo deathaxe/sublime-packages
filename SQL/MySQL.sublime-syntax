@@ -3861,6 +3861,8 @@ variables:
   binary_integer_prefix: 0b
   binary_digits: '[01]+'
 
+  schema_object_types: (?i:database|schema)
+
   fulltext_search_modes: (?i:natural|language|boolean)
   # SQL SECURITY and [ JSON [ RELATIONAL ] DUALITY ] VIEW after a definer clause
   definer_view_begin: (?i:sql|json|relational|duality|view)
