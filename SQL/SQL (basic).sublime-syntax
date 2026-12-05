@@ -2865,7 +2865,6 @@ contexts:
         - with-update-statement
         - with-delete-statement
         - with-merge-statement
-        - with-other-statement
         - with-other-clause
 
   with-delete-statement:
@@ -2959,31 +2958,6 @@ contexts:
     - include: with-clause-keywords
     - include: with-clause-else-fail
 
-  with-other-clause:
-    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
-    - match: \b(?i:with)\b
-      scope: keyword.other.dml.sql
-      set:
-        - with-clause-meta
-        - inside-other-with-clause
-
-  inside-other-with-clause:
-    - include: else-pop
-
-  with-other-statement:
-    - meta_scope: meta.statement.with.sql
-    - include: with-clause-keywords
-    - match: ''
-      set:
-        - with-meta
-        - maybe-dml-statement
-
-  with-meta:
-    # a WITH clause and the statement it prefixes
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.with.sql
-    - include: immediately-pop
-
   with-select-statement:
     - meta_content_scope: meta.statement.select.sql
     - include: select-statement
@@ -2995,6 +2969,17 @@ contexts:
     - include: update-statement
     - include: with-clause-keywords
     - include: with-clause-else-fail
+
+  with-other-clause:
+    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.sql
+      set:
+        - with-clause-meta
+        - inside-other-with-clause
+
+  inside-other-with-clause:
+    - include: else-pop
 
   without-clause-meta:
     # a WITHOUT clause including its arguments
