@@ -1256,11 +1256,11 @@ ALTER OPERATOR && (int[], int[]) SET (RESTRICT = _int_contsel, JOIN = _int_contj
 --                             ^ punctuation.section.group.end.sql
 --                               ^^^ keyword.other.ddl.psql
 --                                   ^ punctuation.section.group.begin.sql
---                                    ^^^^^^^^ storage.modifier.psql
+--                                    ^^^^^^^^ variable.parameter.psql
 --                                             ^ keyword.operator.assignment.sql
 --                                               ^^^^^^^^^^^^ meta.other-name.sql
 --                                                           ^ punctuation.separator.sequence.sql
---                                                             ^^^^ storage.modifier.psql
+--                                                             ^^^^ variable.parameter.psql
 --                                                                  ^ keyword.operator.assignment.sql
 --                                                                    ^^^^^^^^^^^^^^^^ meta.other-name.sql
 --                                                                                    ^ punctuation.section.group.end.sql
@@ -2943,7 +2943,7 @@ ALTER TEXT SEARCH DICTIONARY d (StopWords = newrussian);
 --                ^^^^^^^^^^ keyword.other.ddl.sql
 --                           ^ meta.other-name.sql
 --                             ^ punctuation.section.group.begin.sql
---                              ^^^^^^^^^ storage.modifier.psql
+--                              ^^^^^^^^^ variable.parameter.psql
 --                                        ^ keyword.operator.assignment.sql
 --                                          ^^^^^^^^^^ meta.other-name.sql
 --                                                    ^ punctuation.section.group.end.sql
@@ -4446,17 +4446,17 @@ CREATE OR REPLACE AGGREGATE myavg (numeric) (SFUNC = numeric_accum, STYPE = nume
 --                                 ^^^^^^^ storage.type.sql
 --                                        ^ punctuation.section.group.end.sql
 --                                          ^ punctuation.section.group.begin.sql
---                                           ^^^^^ storage.modifier.psql
+--                                           ^^^^^ variable.parameter.psql
 --                                                 ^ keyword.operator.assignment.sql
 --                                                   ^^^^^^^^^^^^^ meta.other-name.sql
 --                                                                ^ punctuation.separator.sequence.sql
---                                                                  ^^^^^ storage.modifier.psql
+--                                                                  ^^^^^ variable.parameter.psql
 --                                                                        ^ keyword.operator.assignment.sql
 --                                                                          ^^^^^^^ storage.type.sql
 --                                                                                 ^ meta.brackets.psql punctuation.section.brackets.begin.sql
 --                                                                                  ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                                                                                   ^ punctuation.separator.sequence.sql
---                                                                                     ^^^^^^^^ storage.modifier.psql
+--                                                                                     ^^^^^^^^ variable.parameter.psql
 --                                                                                              ^ keyword.operator.assignment.sql
 --                                                                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                 ^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -4481,11 +4481,11 @@ CREATE AGGREGATE cnt (*) (SFUNC = int8inc, STYPE = bigint);
 --                    ^ constant.other.wildcard.asterisk.sql
 --                     ^ punctuation.section.group.end.sql
 --                       ^ punctuation.section.group.begin.sql
---                        ^^^^^ storage.modifier.psql
+--                        ^^^^^ variable.parameter.psql
 --                              ^ keyword.operator.assignment.sql
 --                                ^^^^^^^ meta.other-name.sql
 --                                       ^ punctuation.separator.sequence.sql
---                                         ^^^^^ storage.modifier.psql
+--                                         ^^^^^ variable.parameter.psql
 --                                               ^ keyword.operator.assignment.sql
 --                                                 ^^^^^^ storage.type.sql
 --                                                       ^ punctuation.section.group.end.sql
@@ -4509,15 +4509,15 @@ CREATE AGGREGATE a (int) (SFUNC = f, STYPE = int, SSPACE = 64);
 --                  ^^^ storage.type.sql
 --                     ^ punctuation.section.group.end.sql
 --                       ^ punctuation.section.group.begin.sql
---                        ^^^^^ storage.modifier.psql
+--                        ^^^^^ variable.parameter.psql
 --                              ^ keyword.operator.assignment.sql
 --                                ^ meta.other-name.sql
 --                                 ^ punctuation.separator.sequence.sql
---                                   ^^^^^ storage.modifier.psql
+--                                   ^^^^^ variable.parameter.psql
 --                                         ^ keyword.operator.assignment.sql
 --                                           ^^^ storage.type.sql
 --                                              ^ punctuation.separator.sequence.sql
---                                                ^^^^^^ storage.modifier.psql
+--                                                ^^^^^^ variable.parameter.psql
 --                                                       ^ keyword.operator.assignment.sql
 --                                                         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                           ^ punctuation.section.group.end.sql
@@ -4588,17 +4588,17 @@ CREATE COLLATION IF NOT EXISTS german (provider = libc, locale = 'de_DE', determ
 --                      ^^^^^^ keyword.operator.logical.sql
 --                             ^^^^^^ entity.name.struct.other.sql
 --                                    ^ punctuation.section.group.begin.sql
---                                     ^^^^^^^^ storage.modifier.psql
+--                                     ^^^^^^^^ variable.parameter.psql
 --                                              ^ keyword.operator.assignment.sql
 --                                                ^^^^ meta.other-name.sql
 --                                                    ^ punctuation.separator.sequence.sql
---                                                      ^^^^^^ storage.modifier.psql
+--                                                      ^^^^^^ variable.parameter.psql
 --                                                             ^ keyword.operator.assignment.sql
 --                                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                      ^ punctuation.separator.sequence.sql
---                                                                        ^^^^^^^^^^^^^ storage.modifier.psql
+--                                                                        ^^^^^^^^^^^^^ variable.parameter.psql
 --                                                                                      ^ keyword.operator.assignment.sql
 --                                                                                        ^^^^^ constant.language.boolean.false.sql
 --                                                                                             ^ punctuation.section.group.end.sql
@@ -4629,7 +4629,7 @@ CREATE COLLATION c (locale = 'x';
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.struct.other.sql
 --                 ^ punctuation.section.group.begin.sql
---                  ^^^^^^ storage.modifier.psql
+--                  ^^^^^^ variable.parameter.psql
 --                         ^ keyword.operator.assignment.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^ meta.string.sql string.quoted.single.sql
@@ -7042,25 +7042,25 @@ CREATE OPERATOR === (FUNCTION = area_equal_function, LEFTARG = box, RIGHTARG = b
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^ entity.name.function.sql
 --                  ^ punctuation.section.group.begin.sql
---                   ^^^^^^^^ storage.modifier.psql
+--                   ^^^^^^^^ variable.parameter.psql
 --                            ^ keyword.operator.assignment.sql
 --                              ^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
 --                                                 ^ punctuation.separator.sequence.sql
---                                                   ^^^^^^^ storage.modifier.psql
+--                                                   ^^^^^^^ variable.parameter.psql
 --                                                           ^ keyword.operator.assignment.sql
 --                                                             ^^^ storage.type.sql
 --                                                                ^ punctuation.separator.sequence.sql
---                                                                  ^^^^^^^^ storage.modifier.psql
+--                                                                  ^^^^^^^^ variable.parameter.psql
 --                                                                           ^ keyword.operator.assignment.sql
 --                                                                             ^^^ storage.type.sql
 --                                                                                ^ punctuation.separator.sequence.sql
---                                                                                  ^^^^^^^^^^ storage.modifier.psql
+--                                                                                  ^^^^^^^^^^ variable.parameter.psql
 --                                                                                             ^ keyword.operator.assignment.sql
 --                                                                                               ^^^ keyword.operator.psql
 --                                                                                                  ^ punctuation.separator.sequence.sql
---                                                                                                    ^^^^^^ storage.modifier.psql
+--                                                                                                    ^^^^^^ variable.parameter.psql
 --                                                                                                          ^ punctuation.separator.sequence.sql
---                                                                                                            ^^^^^^ storage.modifier.psql
+--                                                                                                            ^^^^^^ variable.parameter.psql
 --                                                                                                                  ^ punctuation.section.group.end.sql
 --                                                                                                                   ^ punctuation.terminator.statement.sql
 
@@ -7076,11 +7076,11 @@ CREATE OPERATOR myschema.@@ (PROCEDURE = f, RIGHTARG = int);
 --                      ^ entity.name.function.sql punctuation.accessor.dot.sql
 --                       ^^ entity.name.function.sql
 --                          ^ punctuation.section.group.begin.sql
---                           ^^^^^^^^^ storage.modifier.psql
+--                           ^^^^^^^^^ variable.parameter.psql
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^ meta.other-name.sql
 --                                        ^ punctuation.separator.sequence.sql
---                                          ^^^^^^^^ storage.modifier.psql
+--                                          ^^^^^^^^ variable.parameter.psql
 --                                                   ^ keyword.operator.assignment.sql
 --                                                     ^^^ storage.type.sql
 --                                                        ^ punctuation.section.group.end.sql
@@ -9347,7 +9347,7 @@ CREATE TEXT SEARCH CONFIGURATION my_cfg (PARSER = default);
 --                 ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                               ^^^^^^ entity.name.struct.other.sql
 --                                      ^ punctuation.section.group.begin.sql
---                                       ^^^^^^ storage.modifier.psql
+--                                       ^^^^^^ variable.parameter.psql
 --                                              ^ keyword.operator.assignment.sql
 --                                                ^^^^^^^ meta.other-name.sql
 --                                                       ^ punctuation.section.group.end.sql
@@ -9365,7 +9365,7 @@ CREATE TEXT SEARCH CONFIGURATION my_cfg (COPY = pg_catalog.english);
 --                 ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                               ^^^^^^ entity.name.struct.other.sql
 --                                      ^ punctuation.section.group.begin.sql
---                                       ^^^^ storage.modifier.psql
+--                                       ^^^^ variable.parameter.psql
 --                                            ^ keyword.operator.assignment.sql
 --                                              ^^^^^^^^^^ meta.other-name.sql
 --                                                        ^ meta.other-name.sql punctuation.accessor.dot.sql
@@ -9385,11 +9385,11 @@ CREATE TEXT SEARCH DICTIONARY d (TEMPLATE = snowball, Language = russian);
 --                 ^^^^^^^^^^ keyword.other.ddl.sql
 --                            ^ entity.name.struct.other.sql
 --                              ^ punctuation.section.group.begin.sql
---                               ^^^^^^^^ storage.modifier.psql
+--                               ^^^^^^^^ variable.parameter.psql
 --                                        ^ keyword.operator.assignment.sql
 --                                          ^^^^^^^^ meta.other-name.sql
 --                                                  ^ punctuation.separator.sequence.sql
---                                                    ^^^^^^^^ storage.modifier.psql
+--                                                    ^^^^^^^^ variable.parameter.psql
 --                                                             ^ keyword.operator.assignment.sql
 --                                                               ^^^^^^^ meta.other-name.sql
 --                                                                      ^ punctuation.section.group.end.sql
@@ -9407,11 +9407,11 @@ CREATE TEXT SEARCH PARSER p (START = prsd_start, GETTOKEN = prsd_nexttoken);
 --                 ^^^^^^ keyword.other.ddl.sql
 --                        ^ entity.name.struct.other.sql
 --                          ^ punctuation.section.group.begin.sql
---                           ^^^^^ storage.modifier.psql
+--                           ^^^^^ variable.parameter.psql
 --                                 ^ keyword.operator.assignment.sql
 --                                   ^^^^^^^^^^ meta.other-name.sql
 --                                             ^ punctuation.separator.sequence.sql
---                                               ^^^^^^^^ storage.modifier.psql
+--                                               ^^^^^^^^ variable.parameter.psql
 --                                                        ^ keyword.operator.assignment.sql
 --                                                          ^^^^^^^^^^^^^^ meta.other-name.sql
 --                                                                        ^ punctuation.section.group.end.sql
@@ -9429,7 +9429,7 @@ CREATE TEXT SEARCH TEMPLATE t (LEXIZE = dsimple_lexize);
 --                 ^^^^^^^^ keyword.other.ddl.sql
 --                          ^ entity.name.struct.other.sql
 --                            ^ punctuation.section.group.begin.sql
---                             ^^^^^^ storage.modifier.psql
+--                             ^^^^^^ variable.parameter.psql
 --                                    ^ keyword.operator.assignment.sql
 --                                      ^^^^^^^^^^^^^^ meta.other-name.sql
 --                                                    ^ punctuation.section.group.end.sql

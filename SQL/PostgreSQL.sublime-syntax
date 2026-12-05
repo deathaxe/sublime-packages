@@ -134,8 +134,8 @@ contexts:
 
   pgsql-definition-lists:
     # <definition> ::= ( <name> [ = <value> ] [ , ... ] )
-    #   (CREATE AGGREGATE | COLLATION | OPERATOR | STATISTICS | TEXT SEARCH ...)
-    # https://www.postgresql.org/docs/current/sql-createoperator.html
+    #   (CREATE AGGREGATE | COLLATION | OPERATOR | TEXT SEARCH ...)
+    # https://www.postgresql.org/docs/current/sql-createaggregate.html
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: pgsql-inside-definition-list
@@ -151,7 +151,7 @@ contexts:
     - include: pop-before-statement-end
     - include: comma-separators
     - match: '{{simple_identifier}}'
-      scope: storage.modifier.psql
+      scope: variable.parameter.psql
       push: pgsql-maybe-definition-value
 
   pgsql-maybe-definition-value:
@@ -173,10 +173,6 @@ contexts:
       push: expect-type
     - match: (?=\S)
       push: expect-other-name
-
-  pgsql-maybe-definition-list:
-    - include: pgsql-definition-list
-    - include: else-pop
 
   pgsql-with-parameter-group-clauses:
     # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )
@@ -980,7 +976,7 @@ contexts:
       set:
         - pgsql-statistics-meta
         - pgsql-inside-create-statistics-statement
-        - pgsql-maybe-definition-list
+        - pgsql-maybe-statistics-kind-list
         - expect-other-creation-name
         - maybe-if-exists-clause
 
@@ -997,6 +993,21 @@ contexts:
     # { <column name> | ( <expression> ) } , ... (up to FROM)
     - include: pop-before-reserved-word
     - include: expressions-or-column-names
+
+  pgsql-maybe-statistics-kind-list:
+    # ( <statistics kind> [ , ... ] ), kinds NDISTINCT | DEPENDENCIES | MCV
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-statistics-kind-list
+    - include: else-pop
+
+  pgsql-inside-statistics-kind-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - match: '{{simple_identifier}}'
+      scope: storage.modifier.psql
 
   pgsql-statistics-meta:
     - meta_include_prototype: false
