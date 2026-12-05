@@ -516,6 +516,10 @@ contexts:
       push: maybe-trigger-event-list
     # see <create trigger statement>: NOT FOR REPLICATION
     - include: not-operators
+    # see <create trigger statement>: AS { <sql statement> [ ; ] [ ... ] | <method specifier> }
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: routine-statement
 
   maybe-trigger-event-list:
     # see <create trigger statement>: { FOR | AFTER | INSTEAD OF } <event> [ , ... ],
@@ -613,6 +617,21 @@ contexts:
 
   # T-SQL has no SQL/PSM control statements
   psm-statements: []
+
+  routine-statement:
+    # <method specifier> ::= EXTERNAL NAME <assembly name> . <class name> . <method name>
+    # (AS <method specifier> of CLR procedures, functions and triggers)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:external)\b
+      scope: keyword.other.tsql
+      push: tsql-maybe-external-name-keyword
+
+  tsql-maybe-external-name-keyword:
+    - match: \b(?i:name)\b
+      scope: keyword.other.tsql
+      set: expect-other-name
+    - include: else-pop
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 

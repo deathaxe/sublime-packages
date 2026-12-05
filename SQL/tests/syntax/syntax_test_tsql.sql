@@ -2507,6 +2507,39 @@ CREATE FUNCTION f () RETURNS @t TABLE (a INT) WITH SCHEMABINDING AS BEGIN RETURN
 GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
 
+-- CREATE FUNCTION <function name> ( <parameter> ) RETURNS <data type>
+--   AS EXTERNAL NAME <assembly name> . <class name> . <method name> ;
+CREATE FUNCTION f (@a int) RETURNS int AS EXTERNAL NAME a.c.m;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql
+--                ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                        ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                        ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.function.sql
+--                ^ meta.group.sql punctuation.section.group.begin.sql
+--                 ^ meta.group.sql variable.parameter.sql punctuation.definition.variable.tsql
+--                  ^ meta.group.sql variable.parameter.sql
+--                    ^^^ meta.group.sql storage.type.sql
+--                       ^ meta.group.sql punctuation.section.group.end.sql
+--                         ^^^^^^^ keyword.other.ddl.sql
+--                                 ^^^ storage.type.sql
+--                                     ^^ keyword.operator.assignment.as.sql
+--                                        ^^^^^^^^ keyword.other.tsql
+--                                                 ^^^^ keyword.other.tsql
+--                                                      ^ meta.other-name.sql
+--                                                       ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                        ^ meta.other-name.sql
+--                                                         ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                          ^ meta.other-name.sql
+--                                                           ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
 -- ----------------------------------------------------------------------------
@@ -3684,6 +3717,30 @@ CREATE PROCEDURE p WITH RECOMPILE, EXECUTE AS 'u' AS SELECT 1;
 GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
 
+-- CREATE PROCEDURE <procedure name>
+--   AS EXTERNAL NAME <assembly name> . <class name> . <method name> ;
+CREATE PROCEDURE p AS EXTERNAL NAME a.c.m;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^^^^ meta.statement.create.sql meta.function.sql
+--                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                 ^^ keyword.operator.assignment.as.sql
+--                    ^^^^^^^^ keyword.other.tsql
+--                             ^^^^ keyword.other.tsql
+--                                  ^ meta.other-name.sql
+--                                   ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                    ^ meta.other-name.sql
+--                                     ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                      ^ meta.other-name.sql
+--                                       ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -4726,6 +4783,31 @@ CREATE TRIGGER tr ON ALL SERVER FOR LOGON AS PRINT 1;
 --                                                  ^ punctuation.terminator.statement.sql
 GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
+
+-- CREATE TRIGGER <trigger name> ON <table name> AFTER INSERT
+--   AS EXTERNAL NAME <assembly name> . <class name> . <method name> ;
+CREATE TRIGGER tr ON t AFTER INSERT AS EXTERNAL NAME a.c.m;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^^^^^ keyword.other.ddl.sql
+--                           ^^^^^^ keyword.other.ddl.sql
+--                                  ^^ keyword.operator.assignment.as.sql
+--                                     ^^^^^^^^ keyword.other.tsql
+--                                              ^^^^ keyword.other.tsql
+--                                                   ^ meta.other-name.sql
+--                                                    ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                     ^ meta.other-name.sql
+--                                                      ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                       ^ meta.other-name.sql
+--                                                        ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE TRIGGER <trigger name> ON <table name> WITH NATIVE_COMPILATION , SCHEMABINDING
 --   AFTER INSERT AS BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] ) <sql statement> ; END ;
