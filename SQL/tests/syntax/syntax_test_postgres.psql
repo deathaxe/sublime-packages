@@ -117,7 +117,7 @@ ALTER DOMAIN d DROP CONSTRAINT IF EXISTS c CASCADE;
 --                             ^^ keyword.control.conditional.if.sql
 --                                ^^^^^^ keyword.operator.logical.sql
 --                                       ^ meta.constraint-name.sql
---                                         ^^^^^^^ keyword.other.ddl.sql
+--                                         ^^^^^^^ keyword.other.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- ALTER DOMAIN <domain name> RENAME CONSTRAINT <constraint name> TO <new constraint name>
@@ -902,7 +902,7 @@ ALTER TABLE t DROP CONSTRAINT IF EXISTS c CASCADE;
 --                            ^^ keyword.control.conditional.if.sql
 --                               ^^^^^^ keyword.operator.logical.sql
 --                                      ^ meta.constraint-name.sql
---                                        ^^^^^^^ keyword.other.ddl.sql
+--                                        ^^^^^^^ keyword.other.sql
 --                                               ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> DROP CONSTRAINT <constraint name> RESTRICT
@@ -916,7 +916,7 @@ ALTER TABLE t DROP CONSTRAINT c RESTRICT;
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^^^^^^^^^ keyword.other.ddl.sql
 --                            ^ meta.constraint-name.sql
---                              ^^^^^^^^ keyword.other.ddl.sql
+--                              ^^^^^^^^ keyword.other.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> SET TABLESPACE <new tablespace>
@@ -7171,7 +7171,7 @@ DROP DOMAIN IF EXISTS d, e CASCADE;
 --                    ^ meta.other-name.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^ meta.other-name.sql
---                         ^^^^^^^ keyword.other.ddl.sql
+--                         ^^^^^^^ keyword.other.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -7238,7 +7238,7 @@ DROP FUNCTION IF EXISTS f (IN a int, text) CASCADE;
 --                                 ^ punctuation.separator.sequence.sql
 --                                   ^^^^ storage.type.sql
 --                                       ^ punctuation.section.group.end.sql
---                                         ^^^^^^^ keyword.other.ddl.sql
+--                                         ^^^^^^^ keyword.other.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- DROP FUNCTION <routine name> ( <argtype> [ ] , <argtype> [ <size> ] [ ] , <argtype> ( <precision> , <scale> ) [ ] )
@@ -7302,7 +7302,7 @@ DROP TRIGGER IF EXISTS tr ON t CASCADE;
 --                     ^^ meta.other-name.sql
 --                        ^^ keyword.other.sql
 --                           ^ meta.table-name.sql
---                             ^^^^^^^ keyword.other.ddl.sql
+--                             ^^^^^^^ keyword.other.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- DROP TRIGGER <trigger name> ON <table name> RESTRICT
@@ -7315,7 +7315,7 @@ DROP TRIGGER tr ON t RESTRICT;
 --           ^^ meta.other-name.sql
 --              ^^ keyword.other.sql
 --                 ^ meta.table-name.sql
---                   ^^^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^^ keyword.other.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -9013,7 +9013,7 @@ REVOKE CONNECT ON DATABASE db FROM bob CASCADE;
 --                         ^^ meta.other-name.sql
 --                            ^^^^ keyword.context.sql
 --                                 ^^^ meta.username.sql
---                                     ^^^^^^^ keyword.other.ddl.sql
+--                                     ^^^^^^^ keyword.other.sql
 --                                            ^ punctuation.terminator.statement.sql
 
 -- REVOKE SELECT ON <table name> FROM <role specification>
@@ -9044,7 +9044,7 @@ REVOKE ALL ON ALL TABLES IN SCHEMA s FROM PUBLIC RESTRICT;
 --                                 ^ meta.database-name.sql
 --                                   ^^^^ keyword.context.sql
 --                                        ^^^^^^ constant.language.public.sql
---                                               ^^^^^^^^ keyword.other.ddl.sql
+--                                               ^^^^^^^^ keyword.other.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
 -- REVOKE <role name> FROM <role specification> GRANTED BY <role specification>
@@ -10562,7 +10562,7 @@ TRUNCATE t RESTART IDENTITY CASCADE;
 --       ^ meta.table-name.sql
 --         ^^^^^^^ storage.modifier.sql
 --                 ^^^^^^^^ storage.modifier.sql
---                          ^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^^^ keyword.other.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- <truncate statement> ::= TRUNCATE <table name>
@@ -10584,7 +10584,7 @@ TRUNCATE TABLE t RESTART IDENTITY RESTRICT;
 --             ^ meta.table-name.sql
 --               ^^^^^^^ storage.modifier.sql
 --                       ^^^^^^^^ storage.modifier.sql
---                                ^^^^^^^^ keyword.other.ddl.sql
+--                                ^^^^^^^^ keyword.other.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- TRUNCATE TABLE ONLY <table name> , <table name> * CONTINUE IDENTITY RESTRICT
@@ -10601,7 +10601,7 @@ TRUNCATE TABLE ONLY t, u * CONTINUE IDENTITY RESTRICT;
 --                       ^ constant.other.wildcard.asterisk.sql
 --                         ^^^^^^^^ storage.modifier.sql
 --                                  ^^^^^^^^ storage.modifier.sql
---                                           ^^^^^^^^ keyword.other.ddl.sql
+--                                           ^^^^^^^^ keyword.other.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------

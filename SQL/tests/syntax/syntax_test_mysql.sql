@@ -9465,7 +9465,7 @@ DROP TABLE t RESTRICT;
 -- ^ keyword.other.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
 --         ^ meta.table-name.sql
---           ^^^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^ keyword.other.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- DROP TABLE <table name> , <table name> CASCADE
@@ -9480,7 +9480,7 @@ DROP TABLE t1, t2 CASCADE;
 --         ^^ meta.table-name.sql
 --           ^ punctuation.separator.sequence.sql
 --             ^^ meta.table-name.sql
---                ^^^^^^^ keyword.other.ddl.sql
+--                ^^^^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -9582,7 +9582,7 @@ DROP VIEW v CASCADE;
 -- ^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^ meta.other-name.sql
---          ^^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- DROP VIEW IF EXISTS <view name> , <view name> RESTRICT
@@ -9597,7 +9597,7 @@ DROP VIEW IF EXISTS v1, v2 RESTRICT;
 --                  ^^ meta.other-name.sql
 --                    ^ punctuation.separator.sequence.sql
 --                      ^^ meta.other-name.sql
---                         ^^^^^^^^ keyword.other.ddl.sql
+--                         ^^^^^^^^ keyword.other.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------

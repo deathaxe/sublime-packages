@@ -1125,7 +1125,7 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: target-table
-    - include: drop-behaviors
+    - include: behaviors
 
 ###[ DML CLAUSES ]#############################################################
 
@@ -1987,7 +1987,7 @@ contexts:
     - meta_prepend: true
     # CASCADE | RESTRICT (REVOKE)
     # https://www.postgresql.org/docs/current/sql-revoke.html
-    - include: drop-behaviors
+    - include: behaviors
     - match: \b{{object_privileges}}\b
       scope: constant.language.sql
 

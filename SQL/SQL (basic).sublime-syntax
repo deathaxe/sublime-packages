@@ -1051,13 +1051,10 @@ contexts:
   maybe-drop-behavior:
     # <drop behavior> ::= CASCADE | RESTRICT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
-    - include: drop-behaviors
+    - match: \b{{behaviors}}\b
+      scope: keyword.other.sql
+      pop: 1
     - include: else-pop
-
-  drop-behaviors:
-    # a <drop behavior> | <alter routine behavior> in a list of options
-    - match: \b{{drop_behaviors}}\b
-      scope: keyword.other.ddl.sql
 
   maybe-drop-target:
     - include: ddl-target-modifiers
@@ -1543,7 +1540,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-identity-column-generation-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-identity-column-option
     - include: sequence-options
-    - include: drop-behaviors
+    - include: behaviors
     - include: pop-before-comma
     - include: pop-before-reserved-word
     - include: expressions
@@ -4329,7 +4326,7 @@ contexts:
       push: expect-function-name
     # <alter routine behavior> ::= RESTRICT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-behavior
-    - include: drop-behaviors
+    - include: behaviors
     - include: column-modifiers
     - include: inside-create-common-statement
 
@@ -5124,6 +5121,8 @@ contexts:
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
   grant:
+    - include: comma-separators
+    - include: behaviors
     - include: to-user-names
     # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <name> | ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
@@ -5131,8 +5130,8 @@ contexts:
     # <grantor> ::= CURRENT_USER | CURRENT_ROLE
     # (GRANTED BY <grantor> belongs to GRANT and REVOKE, CASCADE | RESTRICT to <drop behavior>)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantor
-    - match: \b{{drop_behaviors}}\b
-      scope: keyword.other.sql
+    # - match: \b{{behaviors}}\b
+    #   scope: keyword.other.sql
     - match: \b(?i:granted)\b
       scope: keyword.other.sql
       push: inside-granted-by-clause
@@ -5142,7 +5141,6 @@ contexts:
       push:
         - with-clause-meta
         - inside-grant-with-clause
-    - include: comma-separators
     - include: user-privileges
     - include: pop-before-reserved-word
 
@@ -5457,6 +5455,11 @@ contexts:
     - include: expect-type
 
 ###[ KEYWORDS ]################################################################
+
+  behaviors:
+    # a <drop behavior> | <alter routine behavior> in a list of options
+    - match: \b{{behaviors}}\b
+      scope: keyword.other.sql
 
   maybe-column:
     - match: \b(?i:column)\b
@@ -6777,7 +6780,7 @@ variables:
   flow_keywords: |-
     (?xi: continue | exit | return )
   fetch_orientations: (?i:next|prior|first|last|absolute|relative)
-  drop_behaviors: (?i:cascade|restrict)
+  behaviors: (?i:cascade|restrict)
   column_constraint_begin: (?i:check|constraint|references|unique|primary|collate|generated)
   table_constraint_begin: (?i:check|primary|foreign|unique)
   # (the lookaheads decide whether PERIOD and SYSTEM are column names)
