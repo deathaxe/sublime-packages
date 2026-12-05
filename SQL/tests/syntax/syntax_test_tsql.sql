@@ -4727,6 +4727,54 @@ CREATE TRIGGER tr ON ALL SERVER FOR LOGON AS PRINT 1;
 GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
 
+-- CREATE TRIGGER <trigger name> ON <table name> WITH NATIVE_COMPILATION , SCHEMABINDING
+--   AFTER INSERT AS BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] ) <sql statement> ; END ;
+CREATE TRIGGER tr ON t WITH NATIVE_COMPILATION, SCHEMABINDING AFTER INSERT AS BEGIN ATOMIC WITH (TRANSACTION ISOLATION LEVEL = SNAPSHOT, LANGUAGE = N'us_english') SELECT 1; END;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.clause.with.sql
+--                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.clause.with.sql
+--                                                                                                                                                                ^ meta.statement.create.sql meta.trigger.sql
+--                                                                                                                                                                 ^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.select.sql
+--                                                                                                                                                                         ^^^^^^ meta.statement.create.sql meta.trigger.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^^^^ keyword.other.tsql
+--                          ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                            ^ punctuation.separator.sequence.sql
+--                                              ^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                            ^^^^^ keyword.other.ddl.sql
+--                                                                  ^^^^^^ keyword.other.ddl.sql
+--                                                                         ^^ keyword.operator.assignment.as.sql
+--                                                                            ^^^^^ meta.block.sql keyword.control.flow.begin.sql
+--                                                                                  ^^^^^^ meta.block.sql keyword.control.flow.begin.sql
+--                                                                                         ^^^^ meta.block.sql keyword.other.dml.sql
+--                                                                                              ^ meta.block.sql meta.group.sql punctuation.section.group.begin.sql
+--                                                                                               ^^^^^^^^^^^ meta.block.sql meta.group.sql constant.language.with.tsql
+--                                                                                                           ^^^^^^^^^ meta.block.sql meta.group.sql constant.language.with.tsql
+--                                                                                                                     ^^^^^ meta.block.sql meta.group.sql constant.language.with.tsql
+--                                                                                                                           ^ meta.block.sql meta.group.sql keyword.operator.assignment.tsql
+--                                                                                                                             ^^^^^^^^ meta.block.sql meta.group.sql string.unquoted.sql
+--                                                                                                                                     ^ meta.block.sql meta.group.sql punctuation.separator.sequence.sql
+--                                                                                                                                       ^^^^^^^^ meta.block.sql meta.group.sql constant.language.with.tsql
+--                                                                                                                                                ^ meta.block.sql meta.group.sql keyword.operator.assignment.tsql
+--                                                                                                                                                  ^^ meta.block.sql meta.group.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                                                                    ^^^^^^^^^^ meta.block.sql meta.group.sql meta.string.sql string.quoted.single.sql
+--                                                                                                                                                              ^ meta.block.sql meta.group.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                                                                               ^ meta.block.sql meta.group.sql punctuation.section.group.end.sql
+--                                                                                                                                                                 ^^^^^^ meta.block.sql keyword.other.dml.sql
+--                                                                                                                                                                        ^ meta.block.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                                                         ^ meta.block.sql punctuation.terminator.statement.sql
+--                                                                                                                                                                           ^^^ meta.block.sql keyword.control.flow.end.sql
+--                                                                                                                                                                              ^ punctuation.terminator.statement.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CREATE TYPE statements
 -- ----------------------------------------------------------------------------

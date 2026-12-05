@@ -1372,9 +1372,14 @@ contexts:
     - include: tsql-end-try-catch-keywords
     # <begin end block> ::= BEGIN { <sql statement> | <statement block> } END
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-end-transact-sql
+    # <atomic block> ::= BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] )
+    #   <sql statement> ... END
+    # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
     - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
       scope: keyword.control.flow.begin.sql
-      push: inside-compound-statement
+      push:
+        - inside-compound-statement
+        - maybe-begin-atomic-keyword
     # <break statement> ::= BREAK
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/break-transact-sql
     - match: \b(?i:break)\b
