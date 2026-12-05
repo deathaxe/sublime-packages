@@ -47,6 +47,7 @@ contexts:
     - include: tsql-create-key
     - include: tsql-create-login
     - include: tsql-create-partition-object
+    - include: tsql-create-rule
     - include: tsql-create-statistics
     - include: tsql-create-synonym
     - include: tsql-create-user
@@ -416,6 +417,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-role-transact-sql
     - meta_prepend: true
     - include: authorization-clauses
+
+###[ DDL CREATE RULE STATEMENTS ]##############################################
+
+  tsql-create-rule:
+    # <create rule statement> ::= CREATE RULE <rule name> AS <condition expression>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-rule-transact-sql
+    - match: \b(?i:rule)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-create-common-statement
+        - maybe-assignment-as
+        - expect-other-creation-name
 
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
@@ -3003,7 +3016,7 @@ variables:
   ddl_target_other_prefixes: (?i:asymmetric|symmetric)
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
   # SYNONYM
-  create_other_object_types: (?i:aggregate|credential|rule)
+  create_other_object_types: (?i:aggregate|credential)
   alter_other_object_types: (?i:assembly|catalog|certificate|credential)
   drop_other_object_types: |-
     (?xi: aggregate | catalog | certificate | credential | login | rule | statistics | synonym )

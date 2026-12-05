@@ -3861,12 +3861,37 @@ CREATE RULE r AS @v > 0;
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                     ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^ entity.name.struct.other.sql
 --            ^^ keyword.operator.assignment.as.sql
+--               ^ variable.other.readwrite.sql punctuation.definition.variable.sql - meta.alias
+--                ^ variable.other.readwrite.sql - meta.alias
 --                  ^ keyword.operator.comparison.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.terminator.statement.sql
+
+-- CREATE RULE <schema name> . <rule name> AS <condition expression> AND <condition expression>
+CREATE RULE dbo.r AS @v > 0 AND @v < 10;
+-- <- meta.statement.create.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                     ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^^^ entity.name.struct.other.sql
+--             ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--              ^ entity.name.struct.other.sql
+--                ^^ keyword.operator.assignment.as.sql
+--                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql - meta.alias
+--                    ^ variable.other.readwrite.sql - meta.alias
+--                      ^ keyword.operator.comparison.sql
+--                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^^^ keyword.operator.logical.sql
+--                              ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--                               ^ variable.other.readwrite.sql
+--                                 ^ keyword.operator.comparison.sql
+--                                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE SEQUENCE statements
