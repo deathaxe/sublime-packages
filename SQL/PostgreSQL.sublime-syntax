@@ -3844,7 +3844,6 @@ variables:
   # CONVERSION, [ PROCEDURAL ] LANGUAGE, STATISTICS, TABLESPACE, ACCESS METHOD,
   # FOREIGN DATA WRAPPER, PUBLICATION, SERVER, SUBSCRIPTION,
   # TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
-  create_other_object_types: (?!)
   alter_other_object_types: (?i:conversion|language|statistics|tablespace)
   drop_other_object_types: |-
     (?xi: configuration | conversion | dictionary | language | method | parser | publication

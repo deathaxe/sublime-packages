@@ -975,8 +975,6 @@ variables:
     (?xi: keyspace | role | trigger | type | user | view )
   # MATERIALIZED VIEW
   ddl_target_other_prefixes: (?i:materialized)
-  create_other_object_types: (?!)
-  drop_other_object_types: (?!)
 
   # <native type> ::= ASCII | BIGINT | BLOB | BOOLEAN | COUNTER | DATE | DECIMAL | DOUBLE
   #   | DURATION | FLOAT | INET | INT | SMALLINT | TEXT | TIME | TIMESTAMP

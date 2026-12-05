@@ -2098,6 +2098,15 @@ CREATE CERTIFICATE c AUTHORIZATION dbo FROM FILE = 'c.cer';
 --                                                        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CHARACTER SET <character set name> (no T-SQL statement)
+CREATE CHARACTER SET x;
+--     ^^^^^^^^^^^^^ - keyword.other.ddl - meta.character-set
+--                   ^ - meta.other-name - entity.name - meta.character-set
+
+-- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements
 -- ----------------------------------------------------------------------------
 
@@ -6598,6 +6607,15 @@ DROP CERTIFICATE c;
 --   ^^^^^^^^^^^ keyword.other.ddl.sql
 --               ^ meta.other-name.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CHARACTER SET <character set name> (no T-SQL statement)
+DROP CHARACTER SET x;
+--   ^^^^^^^^^^^^^ - keyword.other.ddl - meta.character-set
+--                 ^ - meta.other-name - entity.name - meta.character-set
 
 -- ----------------------------------------------------------------------------
 -- DROP COLLATION statements

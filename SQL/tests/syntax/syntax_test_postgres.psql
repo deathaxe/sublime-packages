@@ -4515,6 +4515,15 @@ CREATE CAST (bigint AS int4) WITH FUNCTION int4(bigint) AS ASSIGNMENT;
 --                                                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CHARACTER SET <character set name> (no PostgreSQL statement)
+CREATE CHARACTER SET x;
+--     ^^^^^^^^^^^^^ - keyword.other.ddl - meta.character-set
+--                   ^ - meta.other-name - entity.name - meta.character-set
+
+-- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements
 -- ----------------------------------------------------------------------------
 
@@ -10720,6 +10729,15 @@ DROP CAST IF EXISTS (bigint AS int) RESTRICT;
 --                                ^ punctuation.section.group.end.sql
 --                                  ^^^^^^^^ keyword.other.sql
 --                                          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CHARACTER SET <character set name> (no PostgreSQL statement)
+DROP CHARACTER SET x;
+--   ^^^^^^^^^^^^^ - keyword.other.ddl - meta.character-set
+--                 ^ - meta.other-name - entity.name - meta.character-set
 
 -- ----------------------------------------------------------------------------
 -- DROP COLLATION statements

@@ -1545,14 +1545,35 @@ CREATE CAST (t1 AS t2) WITH SPECIFIC FUNCTION sf AS ASSIGNMENT;
 
 -- CREATE CHARACTER SET <character set name> AS GET <character set specification>
 CREATE CHARACTER SET cs AS GET latin1;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.character-set
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.character-set
+--               ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.character-set.sql
 --                                   ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^ keyword.other.ddl.sql
 --                   ^^ entity.name.struct.other.sql
 --                      ^^ keyword.operator.assignment.as.sql
+--                         ^^^ keyword.other.ddl.sql
+--                             ^^^^^^ meta.other-name.sql
 --                                   ^ punctuation.terminator.statement.sql
+
+-- CREATE CHARACTER SET <character set name> GET <character set specification>
+--   COLLATE <collation name>
+CREATE CHARACTER SET cs GET latin1 COLLATE c;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.character-set
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.character-set
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.character-set.sql
+--                                          ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^ keyword.other.ddl.sql
+--                   ^^ entity.name.struct.other.sql
+--                      ^^^ keyword.other.ddl.sql
+--                          ^^^^^^ meta.other-name.sql
+--                                 ^^^^^^^ keyword.other.sql
+--                                         ^ support.constant.sql
+--                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements
@@ -4596,12 +4617,65 @@ CREATE TRANSFORMS FOR t1 g (TO SQL WITH FUNCTION f2);
 -- ----------------------------------------------------------------------------
 
 -- CREATE TRANSLATION <transliteration name> FOR <source character set specification>
---   TO <target character set specification> FROM <transliteration source>
+--   TO <target character set specification> FROM <existing transliteration name>
 CREATE TRANSLATION t FOR a TO b FROM f;
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.translation
+--^^^^^ meta.statement.create.sql - meta.translation
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.translation.sql
+--                                    ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^ entity.name.struct.other.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^ meta.other-name.sql
+--                         ^^ keyword.other.ddl.sql
+--                            ^ meta.other-name.sql
+--                              ^^^^ keyword.other.ddl.sql
+--                                   ^ meta.other-name.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- CREATE TRANSLATION <transliteration name> FOR <source character set specification>
+--   TO <target character set specification> FROM SPECIFIC FUNCTION <specific name>
+CREATE TRANSLATION t FOR a TO b FROM SPECIFIC FUNCTION f;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.translation
+--^^^^^ meta.statement.create.sql - meta.translation
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.translation.sql
+--                                                      ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^^ keyword.other.ddl.sql
+--                 ^ entity.name.struct.other.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^ meta.other-name.sql
+--                         ^^ keyword.other.ddl.sql
+--                            ^ meta.other-name.sql
+--                              ^^^^ keyword.other.ddl.sql
+--                                   ^^^^^^^^ keyword.other.ddl.sql
+--                                            ^^^^^^^^ keyword.other.ddl.sql
+--                                                     ^ meta.procedure-name.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
+-- CREATE TRANSLATION <transliteration name> FOR <source character set specification>
+--   TO <target character set specification>
+--   FROM STATIC METHOD <member name> FOR <user-defined type name>
+CREATE TRANSLATION t FOR a TO b FROM STATIC METHOD m FOR u;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.translation
+--^^^^^ meta.statement.create.sql - meta.translation
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.translation.sql
+--                                                        ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^^ keyword.other.ddl.sql
+--                 ^ entity.name.struct.other.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^ meta.other-name.sql
+--                         ^^ keyword.other.ddl.sql
+--                            ^ meta.other-name.sql
+--                              ^^^^ keyword.other.ddl.sql
+--                                   ^^^^^^ keyword.other.ddl.sql
+--                                          ^^^^^^ keyword.other.ddl.sql
+--                                                 ^ meta.procedure-name.sql
+--                                                   ^^^ keyword.other.ddl.sql
+--                                                       ^ meta.other-name.sql
+--                                                        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRIGGER statements
@@ -5676,9 +5750,11 @@ DROP CAST (t1 AS INTEGER) CASCADE;
 
 -- DROP CHARACTER SET <character set name>
 DROP CHARACTER SET cs;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.character-set
+--^^^^^^^^^^^^^ meta.statement.drop.sql - meta.character-set
+--             ^^^^^^ meta.statement.drop.sql meta.character-set.sql
 --                   ^ - meta.statement
+--^^ keyword.other.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^^ keyword.other.ddl.sql
 --                 ^^ meta.other-name.sql
@@ -5999,9 +6075,11 @@ DROP TRANSFORMS g FOR t1 RESTRICT;
 
 -- DROP TRANSLATION <transliteration name>
 DROP TRANSLATION t;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.translation
+--^^^ meta.statement.drop.sql - meta.translation
+--   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.translation.sql
 --                ^ - meta.statement
+--^^ keyword.other.ddl.sql
 --   ^^^^^^^^^^^ keyword.other.ddl.sql
 --               ^ meta.other-name.sql
 --                ^ punctuation.terminator.statement.sql

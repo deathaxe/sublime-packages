@@ -20,11 +20,13 @@ contexts:
     - meta_prepend: true
     - include: create-assertion
     - include: create-cast
+    - include: create-character-set
     - include: create-collation
     - include: create-domain
     - include: create-property-graph
     - include: create-sequence
     - include: create-transform
+    - include: create-translation
     - include: create-type
 
 ###[ DDL DROP STATEMENTS ]#####################################################
@@ -33,11 +35,13 @@ contexts:
     - meta_prepend: true
     - include: drop-assertion
     - include: drop-cast
+    - include: drop-character-set
     - include: drop-collation
     - include: drop-domain
     - include: drop-property-graph
     - include: drop-sequence
     - include: drop-transform
+    - include: drop-translation
     - include: drop-type
 
 ###[ DDL ALTER STATEMENTS ]####################################################

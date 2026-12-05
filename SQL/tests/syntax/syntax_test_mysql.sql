@@ -3937,6 +3937,15 @@ CREATE CAST (int AS text) WITH FUNCTION f (int);
 --     ^^^^ - keyword.other.ddl - meta.cast
 
 -- ----------------------------------------------------------------------------
+-- CREATE CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CHARACTER SET <character set name> (no MySQL statement)
+CREATE CHARACTER SET x;
+--     ^^^^^^^^^^^^^ - keyword.other.ddl - meta.character-set
+--                   ^ - meta.other-name - entity.name - meta.character-set
+
+-- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements
 -- ----------------------------------------------------------------------------
 
@@ -9695,6 +9704,15 @@ DESC SELECT * FROM t;
 -- DROP CAST ( <source data type> AS <target data type> ) (no MySQL statement)
 DROP CAST (int AS text);
 --   ^^^^ - keyword.other.ddl - meta.cast
+
+-- ----------------------------------------------------------------------------
+-- DROP CHARACTER SET statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CHARACTER SET <character set name> (no MySQL statement)
+DROP CHARACTER SET x;
+--   ^^^^^^^^^^^^^ - keyword.other.ddl - meta.character-set
+--                 ^ - meta.other-name - entity.name - meta.character-set
 
 -- ----------------------------------------------------------------------------
 -- DROP COLLATION statements

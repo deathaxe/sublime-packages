@@ -329,6 +329,34 @@ contexts:
     - include: assignment-as-operators
     - include: expect-types
 
+###[ DDL CREATE CHARACTER SET STATEMENTS ]#####################################
+
+  create-character-set:
+    # <character set definition> ::= CREATE CHARACTER SET <character set name> [ AS ]
+    #   <character set source> [ <collate clause> ]
+    # <character set source> ::= GET <character set specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-source
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - character-set-meta
+        - inside-create-character-set-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  character-set-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.character-set.sql
+    - include: immediately-pop
+
+  inside-create-character-set-statement:
+    - include: assignment-as-operators
+    - match: \b(?i:get)\b
+      scope: keyword.other.ddl.sql
+      push: expect-other-name
+    - include: inside-create-common-statement
+
 ###[ DDL CREATE COLLATION STATEMENTS ]#########################################
 
   create-collation:
@@ -471,8 +499,7 @@ contexts:
     #   | <user-defined cast definition> | <user-defined ordering definition>
     #   | <transform definition> | <schema routine> | <sequence generator definition>
     #   | <grant statement> | <role definition>
-    # (objects without a tree of their own, per verb in create_other_object_types:
-    # CHARACTER SET, TRANSLATION and vendor objects)
+    # (dialect objects without a tree of their own, per verb in create_other_object_types)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-element
     - match: \b{{create_other_object_types}}\b
       scope: keyword.other.ddl.sql
@@ -978,6 +1005,47 @@ contexts:
   transform-meta:
     - meta_include_prototype: false
     - meta_scope: meta.transform.sql
+    - include: immediately-pop
+
+###[ DDL CREATE TRANSLATION STATEMENTS ]#######################################
+
+  create-translation:
+    # <transliteration definition> ::= CREATE TRANSLATION <transliteration name>
+    #   FOR <source character set specification> TO <target character set specification>
+    #   FROM <transliteration source>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transliteration-definition
+    - match: \b(?i:translation)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - translation-meta
+        - inside-create-translation-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-translation-statement:
+    - match: \b(?i:for|to)\b
+      scope: keyword.other.ddl.sql
+      push: expect-other-name
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: expect-transliteration-source
+    - include: inside-create-common-statement
+
+  expect-transliteration-source:
+    # <transliteration source> ::= <existing transliteration name> | <transliteration routine>
+    # <transliteration routine> ::= <specific routine designator>
+    # see <specific routine designator>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transliteration-source
+    - match: \b{{routine_type_modifiers}}\b
+      scope: keyword.other.ddl.sql
+    - match: \b{{routine_types}}\b
+      scope: keyword.other.ddl.sql
+      set: expect-function-name
+    - include: expect-other-name
+
+  translation-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.translation.sql
     - include: immediately-pop
 
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
@@ -1494,6 +1562,19 @@ contexts:
         - maybe-cast-data-type-group
         - maybe-if-exists-clause
 
+###[ DDL DROP CHARACTER SET STATEMENTS ]#######################################
+
+  drop-character-set:
+    # <drop character set statement> ::= DROP CHARACTER SET <character set name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-character-set-statement
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - character-set-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+
 ###[ DDL DROP COLLATION STATEMENTS ]###########################################
 
   drop-collation:
@@ -1600,9 +1681,7 @@ contexts:
 ###[ DDL DROP OTHER STATEMENTS ]###############################################
 
   drop-other:
-    # <drop character set statement> ::= DROP CHARACTER SET <character set name>
-    # (likewise TRANSLATION and dialect objects without a tree of their own)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-character-set-statement
+    # DROP <object type> <object name> (dialect objects without a grammar of their own)
     - match: \b{{drop_other_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
@@ -1720,6 +1799,19 @@ contexts:
     - include: pop-before-for
     - match: (?=\S)
       set: expect-group-name
+
+###[ DDL DROP TRANSLATION STATEMENTS ]#########################################
+
+  drop-translation:
+    # <drop transliteration statement> ::= DROP TRANSLATION <transliteration name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transliteration-statement
+    - match: \b(?i:translation)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - translation-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP TRIGGER STATEMENTS ]#############################################
 
@@ -7353,9 +7445,9 @@ variables:
   ddl_target_other_modifier: (?i:recursive)
   # object types of the generic CREATE | ALTER | DROP statements, i.e. without a tree of
   # their own, per verb (CHARACTER SET: CHARACTER is a prefix)
-  create_other_object_types: (?i:set|translation)
+  create_other_object_types: (?!)
   alter_other_object_types: (?!)
-  drop_other_object_types: (?i:set|translation)
+  drop_other_object_types: (?!)
 
   # SQL/PGQ
   graph_element_kinds: (?i:vertex|node|edge|relationship)
@@ -7478,6 +7570,9 @@ variables:
   # CHARACTER SET, SPECIFIC { FUNCTION | PROCEDURE | ROUTINE | METHOD }
   grant_object_type_prefixes: (?i:character|specific)
   cast_function_kinds: (?i:routine|function|method)
+  # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
+  routine_types: (?i:routine|function|procedure|method)
+  routine_type_modifiers: (?i:specific|instance|static|constructor)
   create_query_option_modifiers: (?i:cascaded|local|no|check)
   psm_labeled_statements: (?i:begin|loop|while|repeat|for)
   psm_loop_keywords: (?i:loop|while|repeat|until)
