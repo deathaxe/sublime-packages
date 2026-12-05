@@ -802,6 +802,20 @@ contexts:
     - meta_prepend: true
     - include: tsql-with-options-clause
 
+###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
+
+  maybe-alter-function-signature:
+    # <alter procedure statement> ::= ALTER { PROC | PROCEDURE } [ <schema name> . ]
+    #   <procedure name> [ ; <number> ] [ <procedure parameter> [ , ... ] ] ...
+    # <alter function statement> ::= ALTER FUNCTION [ <schema name> . ] <function name>
+    #   ( [ <function parameter> [ , ... ] ] ) RETURNS ...
+    # (ALTER redefines the routine: parameter declarations, no data type list)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-procedure-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-function-transact-sql
+    - meta_prepend: true
+    - match: (?=\s*(?:[(@]|;\s*\d))
+      set: maybe-function-parameter-list
+
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 
   inside-alter-index-statement:

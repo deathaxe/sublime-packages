@@ -1687,6 +1687,11 @@ contexts:
 
   pgsql-alter-set-value:
     # see <set configuration clause>
+    # (ALTER FUNCTION | PROCEDURE | ROUTINE take further actions after the value)
+    - match: |-
+        (?x)(?=\b(?: (?i:set|reset|restrict|security|parallel|support|called|returns|not)
+                   | {{function_attributes}} )\b)
+      pop: 1
     - match: \b(?i:from)\b
       scope: keyword.other.ddl.psql
       set: pgsql-maybe-current-keyword
@@ -1868,6 +1873,23 @@ contexts:
     - include: pgsql-fdw-function-clauses
     - include: pgsql-options-clauses
     - include: inside-alter-common-statement
+
+###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
+
+  inside-alter-function-statement:
+    # <alter function statement> ::= ALTER { FUNCTION | PROCEDURE | ROUTINE } <name>
+    #   [ ( [ [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ] ) ]
+    #   { <action> [ ... ] [ RESTRICT ] | RENAME TO <new name> | OWNER TO <new owner>
+    #   | SET SCHEMA <new schema> | [ NO ] DEPENDS ON EXTENSION <extension name> }
+    # <action> ::= CALLED ON NULL INPUT | RETURNS NULL ON NULL INPUT | STRICT | IMMUTABLE
+    #   | STABLE | VOLATILE | [ NOT ] LEAKPROOF | [ EXTERNAL ] SECURITY { INVOKER | DEFINER }
+    #   | PARALLEL { UNSAFE | RESTRICTED | SAFE } | COST <execution cost> | ROWS <result rows>
+    #   | SUPPORT <support function> | SET <configuration parameter> { TO | = }
+    #   { <value> | DEFAULT } | SET <configuration parameter> FROM CURRENT
+    #   | RESET <configuration parameter> | RESET ALL
+    # https://www.postgresql.org/docs/current/sql-alterfunction.html
+    - meta_prepend: true
+    - include: pgsql-depends-on-extension-clauses
 
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 
@@ -3368,6 +3390,9 @@ contexts:
     - match: \b(?i:security|parallel)\b
       scope: storage.modifier.psql
       push: pgsql-maybe-function-attribute-keyword
+    - match: \b(?i:support)\b
+      scope: storage.modifier.psql
+      push: expect-function-name
 
   pgsql-maybe-function-attribute-keyword:
     - match: \b{{function_attribute_values}}\b
@@ -3893,8 +3918,10 @@ variables:
   column_storage_modes: (?i:plain|external|extended|main)
   extension_options: (?i:cascade|restrict|version)
   function_attributes: |-
-    (?xi: immutable | stable | volatile | leakproof | strict | window | external | cost | rows
-    | support )
+    (?xi: immutable | stable | volatile | leakproof | strict | window | external | cost | rows )
+  # <argmode> ::= IN | OUT | INOUT | VARIADIC
+  # https://www.postgresql.org/docs/current/sql-createfunction.html
+  function_parameter_modifier: (?i:inout|in|out|variadic)
   function_attribute_values: (?i:invoker|definer|unsafe|restricted|safe)
   begin_transaction_keywords: (?i:work|transaction|isolation)
   index_methods: (?i:btree|hash|gist|spgist|gin|brin)

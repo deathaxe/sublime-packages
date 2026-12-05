@@ -1853,13 +1853,24 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - function-meta
-        - expect-function-characteristic-list
-        - maybe-function-parameter-list
+        - inside-alter-function-statement
+        - maybe-alter-function-signature
         - expect-function-name
         - maybe-alter-function-if-exists-clause
 
+  inside-alter-function-statement:
+    # <alter routine characteristics> ::= <alter routine characteristic> ...
+    # (dialect ALTER actions such as RENAME TO precede the characteristics)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-characteristics
+    - include: alter-common
+    - include: expect-function-characteristic-list
+
   maybe-alter-function-if-exists-clause:
     - include: maybe-if-exists-clause
+
+  maybe-alter-function-signature:
+    # see <specific routine designator>: <member name> [ <data type list> ]
+    - include: maybe-function-signature
 
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 
