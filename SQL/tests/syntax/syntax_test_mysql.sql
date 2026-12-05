@@ -5282,48 +5282,44 @@ CASE WHEN CURRENT_ROLE_IN('admin') THEN pass_column ELSE sha2(pass_column, 256) 
 
 -- CREATE MASKING POLICY <policy name> ( <policy argument> ) CASE WHEN CURRENT_USER_IN ( <account name> , <account name> )
 --   THEN <policy argument> ELSE <masking expression> END
-CREATE MASKING POLICY p (x VARCHAR(10)) CASE WHEN CURRENT_USER_IN('u1'@'%', u2@localhost) THEN x ELSE 'x' END;
+CREATE MASKING POLICY p (x) CASE WHEN CURRENT_USER_IN('u1'@'%', u2@localhost) THEN x ELSE 'x' END;
 -- <- meta.statement.create.sql keyword.other.ddl.sql - meta.function - meta.function.parameters
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.function.parameters
---                      ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                                     ^ meta.statement.create.sql - meta.function - meta.statement.conditional.case - meta.function.parameters
---                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql - meta.function
---                                                                                                           ^ - meta.statement
+--                      ^^^ meta.statement.create.sql meta.function.parameters.sql
+--                         ^ meta.statement.create.sql - meta.function - meta.statement.conditional.case - meta.function.parameters
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql - meta.function
+--                                                                                               ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^ keyword.other.ddl.sql
 --                    ^ entity.name.struct.other.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^ variable.parameter.sql
---                         ^^^^^^^ storage.type.sql
---                                ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
---                                 ^^ storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
---                                   ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
---                                    ^ punctuation.section.group.end.sql
---                                      ^^^^ keyword.control.conditional.case.sql
---                                           ^^^^ keyword.control.conditional.when.sql
---                                                ^^^^^^^^^^^^^^^ support.function.sql
---                                                               ^ punctuation.section.arguments.begin.sql
---                                                                ^ meta.username.sql punctuation.definition.identifier.begin.sql
---                                                                 ^^ meta.username.sql
---                                                                   ^ meta.username.sql punctuation.definition.identifier.end.sql
---                                                                    ^ meta.username.sql punctuation.accessor.at.sql
---                                                                     ^ meta.username.sql punctuation.definition.identifier.begin.sql
---                                                                      ^ meta.username.sql constant.other.wildcard.percent.sql
---                                                                       ^ meta.username.sql punctuation.definition.identifier.end.sql
---                                                                        ^ punctuation.separator.arguments.sql
---                                                                          ^^ meta.username.sql
---                                                                            ^ meta.username.sql punctuation.accessor.at.sql
---                                                                             ^^^^^^^^^ meta.username.sql
---                                                                                      ^ punctuation.section.arguments.end.sql
---                                                                                        ^^^^ keyword.control.conditional.then.sql
---                                                                                             ^ meta.column-name.sql
---                                                                                               ^^^^ keyword.control.conditional.else.sql
---                                                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                                                                     ^ meta.string.sql string.quoted.single.sql
---                                                                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                                        ^^^ keyword.control.conditional.end.sql
---                                                                                                           ^ punctuation.terminator.statement.sql
+--                        ^ punctuation.section.group.end.sql
+--                          ^^^^ keyword.control.conditional.case.sql
+--                               ^^^^ keyword.control.conditional.when.sql
+--                                    ^^^^^^^^^^^^^^^ support.function.sql
+--                                                   ^ punctuation.section.arguments.begin.sql
+--                                                    ^ meta.username.sql punctuation.definition.identifier.begin.sql
+--                                                     ^^ meta.username.sql
+--                                                       ^ meta.username.sql punctuation.definition.identifier.end.sql
+--                                                        ^ meta.username.sql punctuation.accessor.at.sql
+--                                                         ^ meta.username.sql punctuation.definition.identifier.begin.sql
+--                                                          ^ meta.username.sql constant.other.wildcard.percent.sql
+--                                                           ^ meta.username.sql punctuation.definition.identifier.end.sql
+--                                                            ^ punctuation.separator.arguments.sql
+--                                                              ^^ meta.username.sql
+--                                                                ^ meta.username.sql punctuation.accessor.at.sql
+--                                                                 ^^^^^^^^^ meta.username.sql
+--                                                                          ^ punctuation.section.arguments.end.sql
+--                                                                            ^^^^ keyword.control.conditional.then.sql
+--                                                                                 ^ meta.column-name.sql
+--                                                                                   ^^^^ keyword.control.conditional.else.sql
+--                                                                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                         ^ meta.string.sql string.quoted.single.sql
+--                                                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                            ^^^ keyword.control.conditional.end.sql
+--                                                                                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROCEDURE statements

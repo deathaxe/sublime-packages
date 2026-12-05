@@ -277,13 +277,11 @@ contexts:
     - include: else-pop
 
   mysql-inside-masking-policy-parameter-list:
+    # <policy argument> ::= <parameter name> (no data type)
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
     - match: (?=\S)
-      push:
-        - maybe-type-modifier
-        - expect-type
-        - expect-parameter-name
+      push: expect-parameter-name
 
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
