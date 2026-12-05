@@ -7328,14 +7328,13 @@ variables:
     | (?: {{ddl_target_table_modifier}} \s+ )* table )
   ddl_target_function: |-
     (?xi: procedure | function | routine )
-  # ANSI/ISO SQL schema objects
+  # ANSI/ISO SQL schema objects: ALTER | DROP <object> ends ALTER statements (but for COLUMN
+  # and CONSTRAINT), <object type> of privileges
   ddl_target_other: |-
     (?xi: assertion | collation | column | constraint | domain | graph | role | schema
     | sequence | set | transform | translation | trigger | type | view )
   # first words of multi-word object types (CHARACTER SET, PROPERTY GRAPH)
   ddl_target_other_prefixes: (?i:character|property)
-  # object types with a tree of their own match only if the dialect lists them
-  ddl_object_begin: (?={{ddl_target_other}}\b)
 
   ddl_target_other_modifier: (?i:recursive)
   # object types of the generic CREATE | ALTER | DROP statements, i.e. without a tree of

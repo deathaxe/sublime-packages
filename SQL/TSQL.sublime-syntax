@@ -2912,10 +2912,9 @@ variables:
   simple_identifier_break: (?![\w#@])
 
   ddl_target_other: |-
-    (?xi: aggregate | assembly | catalog | certificate | column | constraint | conversion
-    | credential | database | domain | group | key | language | login | member | operator
-    | role | rule | schema | sequence | statistics | synonym | tablespace | trigger | type
-    | user | view )
+    (?xi: aggregate | assembly | catalog | certificate | column | constraint | credential
+    | database | key | login | role | rule | schema | sequence | statistics | synonym | trigger
+    | type | user | view )
   # ASYMMETRIC KEY, SYMMETRIC KEY (FULLTEXT CATALOG: FULLTEXT is an index modifier)
   ddl_target_other_prefixes: (?i:asymmetric|symmetric)
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,

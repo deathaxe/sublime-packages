@@ -3854,9 +3854,8 @@ variables:
   like_escape_backslash: \\\\
 
   ddl_target_other: |-
-    (?xi: column | constraint | conversion | database | domain | group | language | library
-    | member | operator | policy | role | rule | schema | sequence | tablespace | trigger
-    | type | user | view )
+    (?xi: column | constraint | database | library | policy | role | schema | sequence
+    | tablespace | trigger | user | view )
   # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY, UNDO TABLESPACE
   ddl_target_other_prefixes: (?i:json|relational|duality|masking|undo)
   # [ UNDO ] TABLESPACE, LIBRARY, MASKING POLICY
