@@ -3031,7 +3031,7 @@ CREATE ROLE r;
 --           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- CREATE ROLE <role name> WITH ADMIN <grantor>
@@ -3042,7 +3042,7 @@ CREATE ROLE r WITH ADMIN CURRENT_USER;
 --                                   ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^ storage.modifier.sql
 --                       ^^^^^^^^^^^^ support.function.user.sql
@@ -3071,7 +3071,7 @@ CREATE SCHEMA s AUTHORIZATION u;
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^ entity.name.struct.database.sql
 --              ^^^^^^^^^^^^^ storage.modifier.sql
---                            ^ meta.username.sql
+--                            ^ meta.role-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
 -- CREATE SCHEMA AUTHORIZATION <schema authorization identifier>
@@ -3082,7 +3082,7 @@ CREATE SCHEMA AUTHORIZATION u;
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^^^^^^^^^ storage.modifier.sql
---                          ^ meta.username.sql
+--                          ^ meta.role-name.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -4545,7 +4545,7 @@ CREATE TYPE ty;
 --            ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^ entity.name.struct.other.sql
+--          ^^ entity.name.type.sql
 --            ^ punctuation.terminator.statement.sql
 
 -- CREATE TYPE <schema-resolved user-defined type name> AS <predefined type>
@@ -4555,7 +4555,7 @@ CREATE TYPE money AS DECIMAL(10, 2);
 --                                 ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^^ entity.name.struct.other.sql
+--          ^^^^^ entity.name.type.sql
 --                ^^ keyword.operator.assignment.as.sql
 --                   ^^^^^^^ storage.type.sql
 --                          ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
@@ -4572,7 +4572,7 @@ CREATE TYPE addr AS (street VARCHAR(20), zip INTEGER);
 --                                                   ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^ entity.name.struct.other.sql
+--          ^^^^ entity.name.type.sql
 --               ^^ keyword.operator.assignment.as.sql
 --                  ^ punctuation.section.group.begin.sql
 --                   ^^^^^^ meta.column-name.sql
@@ -4593,7 +4593,7 @@ CREATE TYPE money AS DECIMAL(10, 2) FINAL;
 --                                       ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^^ entity.name.struct.other.sql
+--          ^^^^^ entity.name.type.sql
 --                ^^ keyword.operator.assignment.as.sql
 --                   ^^^^^^^ storage.type.sql
 --                          ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
@@ -4611,7 +4611,7 @@ CREATE TYPE money AS DECIMAL(10, 2) NOT FINAL;
 --                                           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^^ entity.name.struct.other.sql
+--          ^^^^^ entity.name.type.sql
 --                ^^ keyword.operator.assignment.as.sql
 --                   ^^^^^^^ storage.type.sql
 --                          ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
@@ -5361,7 +5361,7 @@ DROP ROLE r;
 --         ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
---        ^ meta.other-name.sql
+--        ^ meta.role-name.sql
 --         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5392,7 +5392,7 @@ DROP SCHEMA s CASCADE;
 --                   ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
---          ^ meta.other-name.sql
+--          ^ meta.database-name.sql
 --            ^^^^^^^ keyword.other.ddl.sql
 --                   ^ punctuation.terminator.statement.sql
 
@@ -5403,7 +5403,7 @@ DROP SCHEMA s RESTRICT;
 --                    ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
---          ^ meta.other-name.sql
+--          ^ meta.database-name.sql
 --            ^^^^^^^^ keyword.other.ddl.sql
 --                    ^ punctuation.terminator.statement.sql
 
@@ -5658,7 +5658,7 @@ GRANT r TO u WITH ADMIN OPTION;
 --^^^ keyword.other.authorization.sql
 --    ^ meta.other-name.sql
 --      ^^ keyword.context.sql
---         ^ meta.username.sql
+--         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^ storage.modifier.sql
 --                      ^^^^^^ storage.modifier.sql
@@ -5695,7 +5695,7 @@ GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 --                        ^^^^^^^^ keyword.other.sql
 --                                 ^^ meta.other-name.sql
 --                                    ^^ keyword.context.sql
---                                       ^ meta.username.sql
+--                                       ^ meta.role-name.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- GRANT ALL PRIVILEGES ON <table name> TO <grantee> WITH GRANT OPTION
@@ -5710,7 +5710,7 @@ GRANT ALL PRIVILEGES ON t TO u WITH GRANT OPTION;
 --                   ^^ keyword.other.sql
 --                      ^ meta.table-name.sql
 --                        ^^ keyword.context.sql
---                           ^ meta.username.sql
+--                           ^ meta.role-name.sql
 --                             ^^^^ keyword.other.sql
 --                                  ^^^^^ storage.modifier.sql
 --                                        ^^^^^^ storage.modifier.sql
@@ -5734,7 +5734,7 @@ GRANT INSERT (a, b), DELETE ON TABLE t TO u;
 --                             ^^^^^ keyword.other.sql
 --                                   ^ meta.table-name.sql
 --                                     ^^ keyword.context.sql
---                                        ^ meta.username.sql
+--                                        ^ meta.role-name.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- GRANT <role granted> , <role granted> TO <grantee>
@@ -5747,7 +5747,7 @@ GRANT r1, r2 TO u;
 --      ^ punctuation.separator.sequence.sql
 --        ^^ meta.other-name.sql
 --           ^^ keyword.context.sql
---              ^ meta.username.sql
+--              ^ meta.role-name.sql
 --               ^ punctuation.terminator.statement.sql
 
 -- GRANT ALL PRIVILEGES ON <object name> TO <grantee> , <grantee>
@@ -5761,9 +5761,9 @@ GRANT ALL PRIVILEGES ON t TO u1, u2;
 --                   ^^ keyword.other.sql
 --                      ^ meta.table-name.sql
 --                        ^^ keyword.context.sql
---                           ^^ meta.username.sql
+--                           ^^ meta.role-name.sql
 --                             ^ punctuation.separator.sequence.sql
---                               ^^ meta.username.sql
+--                               ^^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- GRANT USAGE ON DOMAIN <domain name> TO <grantee>
@@ -5777,7 +5777,7 @@ GRANT USAGE ON DOMAIN d TO u;
 --             ^^^^^^ keyword.other.sql
 --                    ^ meta.other-name.sql
 --                      ^^ keyword.context.sql
---                         ^ meta.username.sql
+--                         ^ meta.role-name.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- GRANT REFERENCES ON <object name> TO PUBLIC
@@ -5790,7 +5790,7 @@ GRANT REFERENCES ON t TO u, PUBLIC;
 --               ^^ keyword.other.sql
 --                  ^ meta.table-name.sql
 --                    ^^ keyword.context.sql
---                       ^ meta.username.sql
+--                       ^ meta.role-name.sql
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^^^^^ constant.language.public.sql
 --                                ^ punctuation.terminator.statement.sql
@@ -5805,7 +5805,7 @@ GRANT r1, r2 TO u GRANTED BY CURRENT_USER;
 --      ^ punctuation.separator.sequence.sql
 --        ^^ meta.other-name.sql
 --           ^^ keyword.context.sql
---              ^ meta.username.sql
+--              ^ meta.role-name.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ keyword.other.sql
 --                           ^^^^^^^^^^^^ support.function.user.sql
@@ -5818,7 +5818,7 @@ GRANT r TO u GRANTED
 --^^^ keyword.other.authorization.sql
 --    ^ meta.other-name.sql
 --      ^^ keyword.context.sql
---         ^ meta.username.sql
+--         ^ meta.role-name.sql
 --           ^^^^^^^ keyword.other.sql
     BY CURRENT_USER;
 -- <- meta.statement.grant.sql
@@ -5842,7 +5842,7 @@ PRIVILEGES ON t TO u WITH GRANT
 --         ^^ keyword.other.sql
 --            ^ meta.table-name.sql
 --              ^^ keyword.context.sql
---                 ^ meta.username.sql
+--                 ^ meta.role-name.sql
 --                   ^^^^ keyword.other.sql
 --                        ^^^^^ storage.modifier.sql
 OPTION;
@@ -6409,7 +6409,7 @@ REVOKE GRANT OPTION FOR SELECT ON t FROM u CASCADE;
 --                             ^^ keyword.other.sql
 --                                ^ meta.table-name.sql
 --                                  ^^^^ keyword.context.sql
---                                       ^ meta.username.sql
+--                                       ^ meta.role-name.sql
 --                                         ^^^^^^^ keyword.other.sql
 --                                                ^ punctuation.terminator.statement.sql
 
@@ -6423,7 +6423,7 @@ REVOKE SELECT ON t FROM u RESTRICT;
 --            ^^ keyword.other.sql
 --               ^ meta.table-name.sql
 --                 ^^^^ keyword.context.sql
---                      ^ meta.username.sql
+--                      ^ meta.role-name.sql
 --                        ^^^^^^^^ keyword.other.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -6435,7 +6435,7 @@ REVOKE r FROM u CASCADE;
 --^^^^ keyword.other.ddl.sql
 --     ^ meta.other-name.sql
 --       ^^^^ keyword.context.sql
---            ^ meta.username.sql
+--            ^ meta.role-name.sql
 --              ^^^^^^^ keyword.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
@@ -6450,7 +6450,7 @@ REVOKE ADMIN OPTION FOR r FROM u RESTRICT;
 --                  ^^^ keyword.other.sql
 --                      ^ meta.other-name.sql
 --                        ^^^^ keyword.context.sql
---                             ^ meta.username.sql
+--                             ^ meta.role-name.sql
 --                               ^^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.terminator.statement.sql
 
@@ -6467,7 +6467,7 @@ REVOKE HIERARCHY OPTION FOR SELECT ON t FROM u CASCADE;
 --                                 ^^ keyword.other.sql
 --                                    ^ meta.table-name.sql
 --                                      ^^^^ keyword.context.sql
---                                           ^ meta.username.sql
+--                                           ^ meta.role-name.sql
 --                                             ^^^^^^^ keyword.other.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
@@ -6479,9 +6479,9 @@ REVOKE r FROM u1, u2 GRANTED BY CURRENT_ROLE CASCADE;
 --^^^^ keyword.other.ddl.sql
 --     ^ meta.other-name.sql
 --       ^^^^ keyword.context.sql
---            ^^ meta.username.sql
+--            ^^ meta.role-name.sql
 --              ^ punctuation.separator.sequence.sql
---                ^^ meta.username.sql
+--                ^^ meta.role-name.sql
 --                   ^^^^^^^ keyword.other.sql
 --                           ^^ keyword.other.sql
 --                              ^^^^^^^^^^^^ support.function.user.sql
@@ -11004,7 +11004,7 @@ SET ROLE r;
 --        ^ - meta.statement
 --^ keyword.other.dml.sql
 --  ^^^^ keyword.other.sql
---       ^ meta.username.sql
+--       ^ meta.role-name.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- SET SESSION AUTHORIZATION <value specification>

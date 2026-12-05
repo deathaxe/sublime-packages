@@ -329,7 +329,7 @@ ALTER AUTHORIZATION ON SCHEMA::s TO u;
 --                           ^^ punctuation.accessor.double-colon.tsql
 --                             ^ meta.database-name.sql
 --                               ^^ keyword.context.sql
---                                  ^ meta.username.sql
+--                                  ^ meta.role-name.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -587,7 +587,7 @@ ALTER ROLE buyers WITH NAME = purchasing;
 --                                      ^ - meta.statement - meta.clause.with
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^^^^^^ meta.other-name.sql
+--         ^^^^^^ meta.role-name.sql
 --                ^^^^ keyword.other.tsql
 --                     ^^^^ constant.language.with.tsql
 --                          ^ keyword.operator.assignment.tsql
@@ -601,7 +601,7 @@ ALTER ROLE r WITH NAME = n
 --           ^^^^^^^^^^^^^ meta.statement.alter.sql meta.clause.with.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.other-name.sql
+--         ^ meta.role-name.sql
 --           ^^^^ keyword.other.tsql
 --                ^^^^ constant.language.with.tsql
 --                     ^ keyword.operator.assignment.tsql
@@ -628,10 +628,10 @@ ALTER ROLE Sales ADD MEMBER Barry;
 --                               ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^^^^^ meta.other-name.sql
+--         ^^^^^ meta.role-name.sql
 --               ^^^ keyword.other.ddl.sql
 --                   ^^^^^^ keyword.other.ddl.sql
---                          ^^^^^ meta.username.sql
+--                          ^^^^^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 -- ALTER ROLE <role name> DROP MEMBER <database principal> ;
 ALTER ROLE Sales DROP MEMBER Barry;
@@ -640,10 +640,10 @@ ALTER ROLE Sales DROP MEMBER Barry;
 --                                ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^^^^^ meta.other-name.sql
+--         ^^^^^ meta.role-name.sql
 --               ^^^^ keyword.other.ddl.sql
 --                    ^^^^^^ keyword.other.ddl.sql
---                           ^^^^^ meta.username.sql
+--                           ^^^^^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER ROLE <role name> DROP MEMBER <database principal> ;
@@ -653,10 +653,10 @@ ALTER ROLE r DROP MEMBER u;
 --                        ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.other-name.sql
+--         ^ meta.role-name.sql
 --           ^^^^ keyword.other.ddl.sql
 --                ^^^^^^ keyword.other.ddl.sql
---                       ^ meta.username.sql
+--                       ^ meta.role-name.sql
 --                        ^ punctuation.terminator.statement.sql
 -- ALTER ROLE <role name> ADD MEMBER <database principal>
 ALTER ROLE r
@@ -664,7 +664,7 @@ ALTER ROLE r
 --^^^^^^^^^^ meta.statement.alter.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.other-name.sql
+--         ^ meta.role-name.sql
     ADD
 -- <- meta.statement.alter.sql
 --^^^^^ meta.statement.alter.sql
@@ -677,7 +677,7 @@ ALTER ROLE r
 -- <- meta.statement.alter.sql
 --^^^ meta.statement.alter.sql
 --   ^ - meta.statement
---  ^ meta.username.sql
+--  ^ meta.role-name.sql
 --   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -691,7 +691,7 @@ ALTER SCHEMA s TRANSFER OBJECT::dbo.t;
 --                                   ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
---           ^ meta.other-name.sql
+--           ^ meta.database-name.sql
 --             ^^^^^^^^ keyword.other.ddl.tsql
 --                      ^^^^^^ storage.type.tsql
 --                            ^^ punctuation.accessor.double-colon.tsql
@@ -707,7 +707,7 @@ ALTER SCHEMA s TRANSFER TYPE::dbo.t;
 --                                 ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
---           ^ meta.other-name.sql
+--           ^ meta.database-name.sql
 --             ^^^^^^^^ keyword.other.ddl.tsql
 --                      ^^^^ storage.type.tsql - meta.other-name
 --                          ^^ punctuation.accessor.double-colon.tsql - meta.other-name
@@ -1588,7 +1588,7 @@ CREATE ASSEMBLY a AUTHORIZATION dbo FROM 'a.dll';
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.struct.other.sql
 --                ^^^^^^^^^^^^^ storage.modifier.sql
---                              ^^^ meta.username.sql
+--                              ^^^ meta.role-name.sql
 --                                  ^^^^ keyword.other.ddl.sql
 --                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                        ^^^^^ meta.string.sql string.quoted.single.sql
@@ -1658,7 +1658,7 @@ CREATE ASYMMETRIC KEY k AUTHORIZATION dbo FROM PROVIDER p;
 --                ^^^ keyword.other.ddl.sql
 --                    ^ entity.name.struct.other.sql
 --                      ^^^^^^^^^^^^^ storage.modifier.sql
---                                    ^^^ meta.username.sql
+--                                    ^^^ meta.role-name.sql
 --                                        ^^^^ keyword.other.ddl.sql
 --                                             ^^^^^^^^ storage.type.tsql
 --                                                      ^ meta.other-name.sql
@@ -1756,7 +1756,7 @@ CREATE CERTIFICATE c AUTHORIZATION dbo FROM FILE = 'c.cer';
 --     ^^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^ entity.name.struct.other.sql
 --                   ^^^^^^^^^^^^^ storage.modifier.sql
---                                 ^^^ meta.username.sql
+--                                 ^^^ meta.role-name.sql
 --                                     ^^^^ keyword.other.ddl.sql
 --                                          ^^^^ storage.type.tsql
 --                                               ^ keyword.operator.assignment.tsql
@@ -1821,7 +1821,7 @@ CREATE FULLTEXT CATALOG ftc AS DEFAULT AUTHORIZATION dbo;
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^^ keyword.other.ddl.sql
 --                                     ^^^^^^^^^^^^^ storage.modifier.sql
---                                                   ^^^ meta.username.sql
+--                                                   ^^^ meta.role-name.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- CREATE FULLTEXT CATALOG <catalog name> WITH <catalog option>
@@ -3362,9 +3362,9 @@ CREATE ROLE r AUTHORIZATION dbo;
 --                             ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^^^^^^^^^^ storage.modifier.sql
---                          ^^^ meta.username.sql
+--                          ^^^ meta.role-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -4339,7 +4339,7 @@ CREATE TYPE some_type AS TABLE (
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^^^^^^ entity.name.struct.other.sql
+--          ^^^^^^^^^ entity.name.type.sql
 --                    ^^ keyword.operator.assignment.as.sql
 --                       ^^^^^ support.type.sql
 --                             ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
@@ -4367,7 +4367,7 @@ CREATE TYPE class FROM int;
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                        ^ - meta.statement
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^^ entity.name.struct.other.sql - keyword
+--          ^^^^^ entity.name.type.sql - keyword
 --                     ^^^ storage.type.sql
 --                        ^ punctuation.terminator.statement.sql
 
@@ -4383,9 +4383,9 @@ CREATE USER "some-name-here" FROM external provider with OBJECT_ID="ba5615a6-f2c
 --                                                                                                       ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
---           ^^^^^^^^^^^^^^ entity.name.struct.other.sql
---                         ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
+--          ^ entity.name.role.sql punctuation.definition.identifier.begin.sql
+--           ^^^^^^^^^^^^^^ entity.name.role.sql
+--                         ^ entity.name.role.sql punctuation.definition.identifier.end.sql
 --                           ^^^^ keyword.other.ddl.sql
 --                                ^^^^^^^^ storage.modifier.tsql
 --                                         ^^^^^^^^ storage.type.tsql
@@ -4404,10 +4404,10 @@ ALTER ROLE "db_datareader" ADD MEMBER "some-name-here";
 --                                                    ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^^^^^^^^^^^^^^^ meta.other-name.sql
+--         ^^^^^^^^^^^^^^^ meta.role-name.sql
 --                         ^^^ keyword.other.ddl.sql
 --                             ^^^^^^ keyword.other.ddl.sql
---                                    ^^^^^^^^^^^^^^^^ meta.username.sql
+--                                    ^^^^^^^^^^^^^^^^ meta.role-name.sql
 --                                    ^ punctuation.definition.identifier.begin.sql
 --                                                   ^ punctuation.definition.identifier.end.sql
 --                                                    ^ punctuation.terminator.statement.sql
@@ -4420,7 +4420,7 @@ ALTER USER [yourUser] WITH DEFAULT_SCHEMA = myschema;
 --                                                  ^ - meta.statement - meta.clause.with
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^^^^^^^^^^ meta.other-name.sql
+--         ^^^^^^^^^^ meta.role-name.sql
 --                    ^^^^ keyword.other.tsql
 --                         ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                        ^ keyword.operator.assignment.tsql
@@ -4461,7 +4461,7 @@ CREATE USER u WITHOUT LOGIN;
 --                         ^ - meta.statement - meta.clause.without
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^^^^ keyword.other.sql
 --                    ^^^^^ storage.modifier.tsql
 --                         ^ punctuation.terminator.statement.sql
@@ -4473,7 +4473,7 @@ CREATE USER u;
 --           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <user name> FROM LOGIN <login name> ;
@@ -4483,10 +4483,10 @@ CREATE USER u FROM LOGIN l;
 --                        ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^^^^ storage.type.tsql
---                       ^ meta.username.sql
+--                       ^ meta.role-name.sql
 --                        ^ punctuation.terminator.statement.sql
 -- CREATE USER <user name> FROM ASYMMETRIC KEY <asym key name> ;
 CREATE USER u FROM ASYMMETRIC KEY k;
@@ -4495,7 +4495,7 @@ CREATE USER u FROM ASYMMETRIC KEY k;
 --                                 ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^^^^^^^^^ storage.modifier.tsql
 --                            ^^^ storage.type.tsql
@@ -4508,10 +4508,10 @@ CREATE USER u FOR LOGIN l;
 --                       ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^ keyword.other.ddl.sql
 --                ^^^^^ storage.type.tsql
---                      ^ meta.username.sql
+--                      ^ meta.role-name.sql
 --                       ^ punctuation.terminator.statement.sql
 -- CREATE USER <user name> FOR CERTIFICATE <cert name> ;
 CREATE USER u FOR CERTIFICATE c;
@@ -4520,7 +4520,7 @@ CREATE USER u FOR CERTIFICATE c;
 --                             ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^ keyword.other.ddl.sql
 --                ^^^^^^^^^^^ storage.type.tsql
 --                            ^ meta.other-name.sql
@@ -4531,7 +4531,7 @@ CREATE USER u
 --^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
     FROM
 -- <- meta.statement.create.sql
 --^^^^^^ meta.statement.create.sql
@@ -4552,7 +4552,7 @@ CREATE USER u
 --^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
     FOR
 -- <- meta.statement.create.sql
 --^^^^^ meta.statement.create.sql
@@ -5745,7 +5745,7 @@ DENY SELECT ON OBJECT::dbo.t TO u CASCADE;
 --                        ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.table-name.sql
 --                           ^^ keyword.context.sql
---                              ^ meta.username.sql
+--                              ^ meta.role-name.sql
 --                                ^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.terminator.statement.sql
 
@@ -5758,7 +5758,7 @@ DENY CREATE TABLE TO u;
 --   ^^^^^^ constant.language.sql
 --          ^^^^^ constant.language.sql
 --                ^^ keyword.context.sql
---                   ^ meta.username.sql
+--                   ^ meta.role-name.sql
 --                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5914,8 +5914,8 @@ DROP USER iffy ;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^ meta.statement.drop.sql
 --             ^ - meta.statement
---   ^^^^ keyword.other.ddl.sql - meta.username
---        ^^^^ meta.username.sql
+--   ^^^^ keyword.other.ddl.sql - meta.role-name
+--        ^^^^ meta.role-name.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- DROP USER IF EXISTS <user name> ;
@@ -5923,10 +5923,10 @@ DROP USER IF EXISTS iffy ;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                       ^ - meta.statement
---   ^^^^ keyword.other.ddl.sql - meta.username
---        ^^ keyword.control.conditional.if.sql - meta.username
---           ^^^^^^ keyword.operator.logical.sql - meta.username
---                  ^^^^ meta.username.sql
+--   ^^^^ keyword.other.ddl.sql - meta.role-name
+--        ^^ keyword.control.conditional.if.sql - meta.role-name
+--           ^^^^^^ keyword.operator.logical.sql - meta.role-name
+--                  ^^^^ meta.role-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- DROP USER IF EXISTS <delimited identifier> ;
@@ -5937,9 +5937,9 @@ DROP USER IF EXISTS "some-name-here";
 -- ^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql - meta.username
+--           ^^^^^^ keyword.operator.logical.sql - meta.role-name
 --                  ^ punctuation.definition.identifier.begin.sql
---                   ^^^^^^^^^^^^^^ meta.username.sql
+--                   ^^^^^^^^^^^^^^ meta.role-name.sql
 --                                 ^ punctuation.definition.identifier.end.sql
 --                                  ^ punctuation.terminator.statement.sql
 
@@ -5952,7 +5952,7 @@ DROP USER IF EXISTS [foo]
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ keyword.operator.logical.sql
 --                  ^ punctuation.definition.identifier.begin.sql
---                   ^^^ meta.username.sql
+--                   ^^^ meta.role-name.sql
 --                      ^ punctuation.definition.identifier.end.sql
 -- CREATE USER <user name> WITHOUT LOGIN WITH DEFAULT_SCHEMA = <schema name>
 CREATE USER [foo] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[bar]
@@ -5963,9 +5963,9 @@ CREATE USER [foo] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[bar]
 --                              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
---           ^^^ entity.name.struct.other.sql
---              ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
+--          ^ entity.name.role.sql punctuation.definition.identifier.begin.sql
+--           ^^^ entity.name.role.sql
+--              ^ entity.name.role.sql punctuation.definition.identifier.end.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^^^^ storage.modifier.tsql
 --                              ^^^^ keyword.other.sql
@@ -6533,7 +6533,7 @@ GRANT CREATE TABLE TO MelanieK;
 --    ^^^^^^ constant.language.sql
 --           ^^^^^ constant.language.sql
 --                 ^^ keyword.context.sql
---                    ^^^^^^^^ meta.username.sql
+--                    ^^^^^^^^ meta.role-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- GRANT CREATE ASYMMETRIC KEY TO <principal> ;
@@ -6545,7 +6545,7 @@ GRANT CREATE ASYMMETRIC KEY TO u;
 --           ^^^^^^^^^^ constant.language.sql
 --                      ^^^ constant.language.sql
 --                          ^^ keyword.context.sql
---                             ^ meta.username.sql
+--                             ^ meta.role-name.sql
 --                              ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> , <permission> TO <principal>
@@ -6559,7 +6559,7 @@ GRANT DROP TABLE, ALTER COLUMN TO me
 --                ^^^^^ constant.language.sql
 --                      ^^^^^^ constant.language.sql
 --                             ^^ keyword.context.sql
---                                ^^ meta.username.sql
+--                                ^^ meta.role-name.sql
 
 -- GRANT <permission> TO <principal> WITH GRANT OPTION ;
 GRANT CREATE VIEW TO CarmineEs WITH GRANT OPTION;
@@ -6571,7 +6571,7 @@ GRANT CREATE VIEW TO CarmineEs WITH GRANT OPTION;
 --    ^^^^^^ constant.language.sql
 --           ^^^^ constant.language.sql
 --                ^^ keyword.context.sql
---                   ^^^^^^^^^ meta.username.sql
+--                   ^^^^^^^^^ meta.role-name.sql
 --                             ^^^^ keyword.other.sql
 --                                  ^^^^^ storage.modifier.sql
 --                                        ^^^^^^ storage.modifier.sql
@@ -6589,7 +6589,7 @@ GRANT CONTROL ON DATABASE::AdventureWorks2012 TO Sarah;
 --                       ^^ punctuation.accessor.double-colon.tsql
 --                         ^^^^^^^^^^^^^^^^^^ meta.database-name.sql
 --                                            ^^ keyword.context.sql
---                                               ^^^^^ meta.username.sql
+--                                               ^^^^^ meta.role-name.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> ON <class type> :: <securable> TO <principal> ;
@@ -6602,9 +6602,9 @@ GRANT CONTROL ON ROLE::Admin TO Sarah;
 --            ^^ keyword.context.resource.tsql
 --               ^^^^ storage.type.tsql
 --                   ^^ punctuation.accessor.double-colon.tsql
---                     ^^^^^ meta.username.sql
+--                     ^^^^^ meta.role-name.sql
 --                           ^^ keyword.context.sql
---                              ^^^^^ meta.username.sql
+--                              ^^^^^ meta.role-name.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> ON <securable> TO <principal> ;
@@ -6619,7 +6619,7 @@ GRANT INSERT ON dbo.some_table TO Sarah;
 --                 ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                  ^^^^^^^^^^ meta.table-name.sql
 --                             ^^ keyword.context.sql
---                                ^^^^^ meta.username.sql
+--                                ^^^^^ meta.role-name.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> ON <securable> ( <column name> , <column name> ) TO <principal> ;
@@ -6641,7 +6641,7 @@ GRANT UPDATE ON dbo.some_table (some_id, [some_field]) TO Sarah;
 --                                                  ^ meta.column-name.sql punctuation.definition.identifier.end.sql
 --                                                   ^ punctuation.section.group.end.sql
 --                                                     ^^ keyword.context.sql
---                                                        ^^^^^ meta.username.sql
+--                                                        ^^^^^ meta.role-name.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> ON <class type> :: <securable> TO <principal> ;
@@ -6656,7 +6656,7 @@ GRANT SELECT ON schema::some_schema TO Sarah;
 --                    ^^ punctuation.accessor.double-colon.tsql
 --                      ^^^^^^^^^^^ meta.database-name.sql
 --                                  ^^ keyword.context.sql
---                                     ^^^^^ meta.username.sql
+--                                     ^^^^^ meta.role-name.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> TO <principal> ;
@@ -6667,7 +6667,7 @@ GRANT SHOWPLAN TO AuditMonitor;
 --^^^ keyword.other.authorization.sql
 --    ^^^^^^^^ constant.language.tsql
 --             ^^ keyword.context.sql
---                ^^^^^^^^^^^^ meta.username.sql
+--                ^^^^^^^^^^^^ meta.role-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- GRANT VIEW SERVER STATE TO <principal> ;
@@ -6680,7 +6680,7 @@ grant view server state to somebody;
 --         ^^^^^^ constant.language.tsql
 --                ^^^^^ constant.language.tsql
 --                      ^^ keyword.context.sql
---                         ^^^^^^^^ meta.username.sql
+--                         ^^^^^^^^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- GRANT EXECUTE ON <securable> TO <principal> ;
@@ -6695,7 +6695,7 @@ grant execute on some_schema.some_procedure to somebody;
 --                          ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                           ^^^^^^^^^^^^^^ meta.table-name.sql
 --                                          ^^ keyword.context.sql
---                                             ^^^^^^^^ meta.username.sql
+--                                             ^^^^^^^^ meta.role-name.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> ON <class type> :: <securable> TO <principal> ;
@@ -6712,7 +6712,7 @@ GRANT CREATE SEQUENCE ON SCHEMA::Test TO [AdventureWorks\Larry];
 --                               ^^^^ meta.database-name.sql
 --                                    ^^ keyword.context.sql
 --                                       ^ punctuation.definition.identifier.begin.sql
---                                        ^^^^^^^^^^^^^^^^^^^^ meta.username.sql
+--                                        ^^^^^^^^^^^^^^^^^^^^ meta.role-name.sql
 --                                                            ^ punctuation.definition.identifier.end.sql
 --                                                             ^ punctuation.terminator.statement.sql
 -- CREATE SEQUENCE <schema name> . <sequence name> AS <data type> START WITH <constant>
@@ -6779,9 +6779,9 @@ GRANT ALTER ON LOGIN::l TO u;
 --          ^^ keyword.context.resource.tsql
 --             ^^^^^ storage.type.tsql
 --                  ^^ punctuation.accessor.double-colon.tsql
---                    ^ meta.username.sql
+--                    ^ meta.role-name.sql
 --                      ^^ keyword.context.sql
---                         ^ meta.username.sql
+--                         ^ meta.role-name.sql
 --                          ^ punctuation.terminator.statement.sql
 -- GRANT IMPERSONATE ON USER :: <user name> TO <principal> ;
 GRANT IMPERSONATE ON USER::u TO v;
@@ -6793,9 +6793,9 @@ GRANT IMPERSONATE ON USER::u TO v;
 --                ^^ keyword.context.resource.tsql
 --                   ^^^^ storage.type.tsql
 --                       ^^ punctuation.accessor.double-colon.tsql
---                         ^ meta.username.sql
+--                         ^ meta.role-name.sql
 --                           ^^ keyword.context.sql
---                              ^ meta.username.sql
+--                              ^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 -- GRANT VIEW DEFINITION ON OBJECT :: <object name> TO <principal> , <principal>
 --   AS <principal> ;
@@ -6813,11 +6813,11 @@ GRANT VIEW DEFINITION ON OBJECT::dbo.t TO u1, u2 AS dbo;
 --                                  ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                                   ^ meta.table-name.sql
 --                                     ^^ keyword.context.sql
---                                        ^^ meta.username.sql
+--                                        ^^ meta.role-name.sql
 --                                          ^ punctuation.separator.sequence.sql
---                                            ^^ meta.username.sql
+--                                            ^^ meta.role-name.sql
 --                                               ^^ keyword.operator.assignment.as.sql
---                                                  ^^^ meta.username.sql
+--                                                  ^^^ meta.role-name.sql
 --                                                     ^ punctuation.terminator.statement.sql
 -- GRANT TAKE OWNERSHIP ON <object name> TO <principal>
 GRANT TAKE
@@ -6838,7 +6838,7 @@ GRANT TAKE
 -- <- meta.statement.grant.sql
 --^^^^^^ meta.statement.grant.sql
 --  ^^ keyword.context.sql
---     ^ meta.username.sql
+--     ^ meta.role-name.sql
     AS
 -- <- meta.statement.grant.sql
 --^^^^ meta.statement.grant.sql
@@ -6847,7 +6847,7 @@ GRANT TAKE
 -- <- meta.statement.grant.sql
 --^^^^^ meta.statement.grant.sql
 --     ^ - meta.statement
---  ^^^ meta.username.sql
+--  ^^^ meta.role-name.sql
 --     ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> ON ASSEMBLY :: <assembly name> TO <principal> ;
@@ -6862,7 +6862,7 @@ GRANT CONTROL ON ASSEMBLY::a TO u;
 --                       ^^ punctuation.accessor.double-colon.tsql - meta.other-name
 --                         ^ meta.other-name.sql
 --                           ^^ keyword.context.sql
---                              ^ meta.username.sql
+--                              ^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------

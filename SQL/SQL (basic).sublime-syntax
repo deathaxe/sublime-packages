@@ -61,6 +61,7 @@ contexts:
     - include: merge-statement
     - include: else-pop
 
+
 ###[ COMMENTS ]################################################################
 
   comments:
@@ -629,11 +630,13 @@ contexts:
   create-role:
     # <role definition> ::= CREATE ROLE <role name> [ WITH ADMIN <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
-    - match: \b{{ddl_object_begin}}(?i:role)\b
+    # (CREATE ROLE <role name> [ , ... ] is MySQL; users are roles: see role_object_types)
+    - match: \b{{ddl_object_begin}}{{role_object_types}}\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-role-statement
-        - expect-other-creation-name
+        - maybe-role-name-declaration-list
+        - expect-role-name-declaration
         - maybe-if-exists-clause
 
   inside-create-role-statement:
@@ -647,6 +650,12 @@ contexts:
   inside-create-role-with-clause:
     - include: inside-grant-with-clause
 
+  maybe-role-name-declaration-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-role-name-declaration
+    - include: else-pop
+
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
   create-schema:
@@ -656,7 +665,9 @@ contexts:
     #   | <schema name> AUTHORIZATION <schema authorization identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-clause
-    - match: \b(?i:schema)\b
+    # (DATABASE is a schema in MySQL, PostgreSQL and T-SQL, KEYSPACE in CQL; dialects
+    # listing the word in ddl_target_other prepend their options)
+    - match: \b(?i:schema)\b|\b{{ddl_object_begin}}(?i:database|keyspace)\b
       scope: keyword.other.ddl.sql
       set:
         - inside-create-schema-statement
@@ -672,7 +683,7 @@ contexts:
     # (AUTHORIZATION <owner name> of other objects is a vendor extension)
     - match: \b(?i:authorization)\b
       scope: storage.modifier.sql
-      push: expect-user-name
+      push: expect-role-name
 
   maybe-schema-creation-name:
     - match: (?=\b(?i:authorization)\b)
@@ -1037,7 +1048,8 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - inside-create-type-statement
-        - expect-other-creation-name
+        - maybe-after-type-name
+        - expect-type-creation-name
         - maybe-if-exists-clause
 
   inside-create-type-statement:
@@ -1066,6 +1078,10 @@ contexts:
       set: maybe-column-declaration-list
     - match: (?=\S)
       set: inside-create-type-statement
+
+  maybe-after-type-name:
+    # hook for the type body of dialects (CQL field definitions)
+    - include: else-pop
 
 ###[ DDL CREATE VIEW STATEMENTS ]##############################################
 
@@ -1368,10 +1384,11 @@ contexts:
     - include: drop-cast
     - include: drop-function
     - include: drop-index
+    - include: drop-role
+    - include: drop-schema
     - include: drop-table
     - include: drop-transform
     - include: drop-trigger
-    - include: drop-user
     - include: drop-other
     - include: else-pop
 
@@ -1453,16 +1470,12 @@ contexts:
 
   drop-other:
     # <drop view statement> ::= DROP VIEW <table name> <drop behavior>
-    # <drop schema statement> ::= DROP SCHEMA <schema name> <drop behavior>
     # <drop domain statement> ::= DROP DOMAIN <domain name> <drop behavior>
-    # <drop role statement> ::= DROP ROLE <role name>
     # <drop sequence generator statement> ::=
     #   DROP SEQUENCE <sequence generator name> <drop behavior>
     # (likewise CHARACTER SET, COLLATION, TRANSLATION, ASSERTION, TYPE)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-view-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-schema-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-role-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-sequence-generator-statement
     - match: \b{{ddl_target_other}}\b
       scope: keyword.other.ddl.sql
@@ -1474,6 +1487,41 @@ contexts:
 
   inside-drop-other-statement:
     # hook for the rest of dialect DROP statements (lists of names)
+    - include: else-pop
+
+###[ DDL DROP ROLE STATEMENTS ]################################################
+
+  drop-role:
+    # <drop role statement> ::= DROP ROLE <role name>
+    # <drop user statement> ::= DROP USER [ IF EXISTS ] <user name> [ , ... ]
+    # (DROP USER, IF EXISTS and lists are MySQL, PostgreSQL, T-SQL, CQL; see role_object_types)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-role-statement
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
+    - match: \b{{role_object_types}}\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-drop-role-statement
+        - expect-role-name
+        - maybe-if-exists-clause
+
+  inside-drop-role-statement:
+    - include: maybe-role-name-list
+
+###[ DDL DROP SCHEMA STATEMENTS ]##############################################
+
+  drop-schema:
+    # <drop schema statement> ::= DROP SCHEMA <schema name> <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-schema-statement
+    # (DROP DATABASE | KEYSPACE see create-schema)
+    - match: \b(?i:schema)\b|\b{{ddl_object_begin}}(?i:database|keyspace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-drop-schema-statement
+        - expect-database-name
+        - maybe-if-exists-clause
+
+  inside-drop-schema-statement:
+    # hook for the options of dialects
     - include: else-pop
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
@@ -1536,18 +1584,6 @@ contexts:
   inside-drop-trigger-statement:
     - include: maybe-on-table-name
 
-###[ DDL DROP USER STATEMENTS ]################################################
-
-  drop-user:
-    # <drop user statement> ::= DROP USER [ IF EXISTS ] <user name> [ , ... ]
-    # (not ISO: MySQL, PostgreSQL, T-SQL, CQL)
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
-    - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - expect-user-name
-        - maybe-if-exists-clause
-
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   # clauses of all ALTER statements (dialects prepend theirs)
@@ -1580,6 +1616,8 @@ contexts:
     - include: alter-function
     - include: alter-index
     - include: alter-property-graph
+    - include: alter-role
+    - include: alter-schema
     - include: alter-sequence
     - include: alter-table
     - include: alter-type
@@ -1743,6 +1781,53 @@ contexts:
       set:
         - maybe-drop-behavior
         - inside-graph-properties-clause
+
+###[ DDL ALTER ROLE STATEMENTS ]###############################################
+
+  alter-role:
+    # <alter role statement> ::= ALTER { ROLE | USER } [ IF EXISTS ] <role name> <alter role action>
+    # (not ISO: PostgreSQL, T-SQL, CQL; see role_object_types)
+    # https://www.postgresql.org/docs/current/sql-alterrole.html
+    - match: \b{{ddl_object_begin}}{{role_object_types}}\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-alter-role-statement
+        - expect-alter-role-name
+        - maybe-alter-role-if-exists-clause
+
+  expect-alter-role-name:
+    - include: expect-role-name
+
+  inside-alter-role-statement:
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  maybe-alter-role-if-exists-clause:
+    - include: maybe-if-exists-clause
+
+###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
+
+  alter-schema:
+    # <alter schema statement> ::= ALTER { SCHEMA | DATABASE | KEYSPACE } [ IF EXISTS ]
+    #   <schema name> <alter schema action>
+    # (not ISO: MySQL, PostgreSQL, T-SQL, CQL; see create-schema)
+    # https://www.postgresql.org/docs/current/sql-alterschema.html
+    - match: \b(?i:schema)\b|\b{{ddl_object_begin}}(?i:database|keyspace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-alter-schema-statement
+        - expect-alter-schema-name
+        - maybe-alter-schema-if-exists-clause
+
+  expect-alter-schema-name:
+    - include: expect-database-name
+
+  inside-alter-schema-statement:
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  maybe-alter-schema-if-exists-clause:
+    - include: maybe-if-exists-clause
 
 ###[ DDL ALTER SEQUENCE STATEMENTS ]###########################################
 
@@ -2412,7 +2497,7 @@ contexts:
 
   expect-set-role-value:
     - include: none-constant
-    - include: expect-user-name
+    - include: expect-role-name
 
   inside-assignment-target-list:
     - meta_scope: meta.group.sql
@@ -5482,12 +5567,12 @@ contexts:
     - match: \b(?i:option)\b
       scope: storage.modifier.sql
       pop: 1
-    - include: expect-user-name
+    - include: expect-role-name
 
   inside-granted-by-clause:
     - match: \b(?i:by)\b
       scope: keyword.other.sql
-      set: expect-user-name
+      set: expect-role-name
     - include: else-pop
 
   to-user-names:
@@ -5503,7 +5588,7 @@ contexts:
     - match: \b(?i:public)\b
       scope: constant.language.public.sql
       pop: 1
-    - include: expect-user-name
+    - include: expect-role-name
 
   maybe-grantee-list:
     - match: ','
@@ -5552,7 +5637,7 @@ contexts:
     # AS <grantor> of GRANT (not ISO: MySQL, T-SQL)
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      push: expect-user-name
+      push: expect-role-name
 
 ###[ OTHER EXPRESSIONS ]#######################################################
 
@@ -6271,6 +6356,30 @@ contexts:
     - meta_content_scope: meta.cte-table-name.sql
     - include: immediately-pop
 
+  expect-role-name-declaration:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [role-name-declaration, user-identifier]
+
+  role-name-declaration:
+    - meta_include_prototype: false
+    - meta_content_scope: entity.name.role.sql
+    - include: immediately-pop
+
+  user-identifier:
+    - meta_include_prototype: false
+    - include: pop-before-reserved-word
+    - match: ''
+      set:
+        - user-identifier-accessor
+        - identifier-part
+
+  user-identifier-accessor:
+    # hook for parts of account names (e.g. MySQL user@host)
+    - include: maybe-identifier-accessor
+
   expect-table-alias-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -6330,43 +6439,6 @@ contexts:
     - meta_content_scope: entity.name.type.sql
     - include: immediately-pop
 
-  expect-user-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - include: built-in-user-function-call
-    - match: (?=\S)
-      set: [user-name, user-identifier]
-
-  user-identifier:
-    - meta_include_prototype: false
-    - include: pop-before-reserved-word
-    - match: ''
-      set:
-        - user-identifier-accessor
-        - identifier-part
-
-  user-identifier-accessor:
-    # hook for parts of account names (e.g. MySQL user@host)
-    - include: maybe-identifier-accessor
-
-  user-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.username.sql
-    - include: immediately-pop
-
-  expect-user-name-declaration:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [user-name-declaration, user-identifier]
-
-  user-name-declaration:
-    - meta_include_prototype: false
-    - meta_content_scope: entity.name.user.sql
-    - include: immediately-pop
-
   expect-variable-names:
     - match: (?=\S)
       push: [variable-name, single-identifier]
@@ -6404,6 +6476,25 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-other-name
+
+  maybe-role-name-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-role-name
+    - include: else-pop
+
+  expect-role-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - include: built-in-user-function-call
+    - match: (?=\S)
+      set: [role-name, user-identifier]
+
+  role-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.role-name.sql
+    - include: immediately-pop
 
   maybe-table-name-sequence:
     - include: table-name-separators
@@ -6947,6 +7038,8 @@ variables:
   # USING <index method> (index-methods)
   index_methods: (?!)
 
+  # object types of roles: users are roles (PostgreSQL adds GROUP)
+  role_object_types: (?i:role|user)
   toplevel_reserved: |-
     (?xi: alter | create | cross | delete | drop | except | fetch | from | full | grant | group
     | inner | insert | intersect | join | left | limit | merge | natural | offset | on | order | outer

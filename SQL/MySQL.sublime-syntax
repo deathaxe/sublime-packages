@@ -56,11 +56,9 @@ contexts:
   maybe-create-target:
     - meta_prepend: true
     - include: mysql-create-view-option
-    - include: mysql-create-database
     - include: mysql-create-event
     - include: mysql-create-library
     - include: mysql-create-masking-policy
-    - include: mysql-create-role
     - include: mysql-create-user
 
   mysql-create-view-option:
@@ -108,53 +106,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
     - include: create-trigger
     - include: else-pop
-
-###[ DDL CREATE DATABASE STATEMENTS ]##########################################
-
-  mysql-create-database:
-    # <create database statement> ::= CREATE { DATABASE | SCHEMA } [ IF NOT EXISTS ]
-    #   <database name> [ <create database option> ... ]
-    # <create database option> ::= [ DEFAULT ] { CHARACTER SET [ = ] <character set name>
-    #   | COLLATE [ = ] <collation name> | ENCRYPTION [ = ] { 'Y' | 'N' } }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-database.html
-    # https://mariadb.com/kb/en/create-database
-    - match: \b(?i:database|schema)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - mysql-inside-create-database-statement
-        - expect-database-creation-name
-        - mysql-maybe-create-database-if-exists-clause
-
-  mysql-inside-create-database-statement:
-    - meta_scope: meta.database.sql
-    - match: \b{{database_option_words}}\b
-      scope: variable.parameter.database.sql
-    - match: \b(?i:charset|collate|set)\b
-      scope: variable.parameter.database.sql
-      push: mysql-maybe-database-charset-value
-    - match: \b(?i:only)\b
-      scope: variable.parameter.database.sql
-      push: mysql-maybe-database-read-only-value
-    - include: mysql-assignment-operators-constants
-    - include: mysql-comment-keywords
-    - include: strings
-    - include: else-pop
-
-  mysql-maybe-database-charset-value:
-    # [ = ] <character set name> | [ = ] <collation name>
-    - include: assignment-operators
-    - include: unquoted-string
-    - include: else-pop
-
-  mysql-maybe-database-read-only-value:
-    # READ ONLY [ = ] { DEFAULT | 0 | 1 }
-    - include: assignment-operators
-    - include: numbers
-    - include: maybe-default-constant
-
-  mysql-maybe-create-database-if-exists-clause:
-    - meta_include_prototype: false
-    - include: maybe-if-exists-clause
 
 ###[ DDL CREATE EVENT STATEMENTS ]#############################################
 
@@ -285,33 +236,50 @@ contexts:
 
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
-  mysql-create-role:
+  inside-create-role-statement:
     # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/create-role.html
     # https://mariadb.com/kb/en/create-role
-    - match: \b(?i:role)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - mysql-inside-create-role-statement
-        - mysql-maybe-create-user-name-list
-        - expect-user-name-declaration
-        - mysql-maybe-create-role-if-exists-clause
-
-  mysql-inside-create-role-statement:
+    - meta_prepend: true
     - meta_scope: meta.user.sql
-    - include: mysql-maybe-with-admin-user
 
-  mysql-maybe-create-role-if-exists-clause:
-    - meta_include_prototype: false
-    - include: maybe-if-exists-clause
+###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
-  mysql-maybe-create-user-name-list:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - mysql-maybe-user-identification
-        - expect-user-name-declaration
+  inside-create-schema-statement:
+    # <create database statement> ::= CREATE { DATABASE | SCHEMA } [ IF NOT EXISTS ]
+    #   <database name> [ <create database option> ... ]
+    # <create database option> ::= [ DEFAULT ] { CHARACTER SET [ = ] <character set name>
+    #   | COLLATE [ = ] <collation name> | ENCRYPTION [ = ] { 'Y' | 'N' } }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-database.html
+    # https://mariadb.com/kb/en/create-database
+    - meta_prepend: true
+    - include: mysql-schema-options
+
+  mysql-schema-options:
+    # see <create database statement>
+    - match: \b{{database_option_words}}\b
+      scope: variable.parameter.database.sql
+    - match: \b(?i:charset|collate|set)\b
+      scope: variable.parameter.database.sql
+      push: mysql-maybe-database-charset-value
+    - match: \b(?i:only)\b
+      scope: variable.parameter.database.sql
+      push: mysql-maybe-database-read-only-value
+    - include: mysql-assignment-operators-constants
+    - include: mysql-comment-keywords
+    - include: strings
+
+  mysql-maybe-database-charset-value:
+    # [ = ] <character set name> | [ = ] <collation name>
+    - include: assignment-operators
+    - include: unquoted-string
     - include: else-pop
+
+  mysql-maybe-database-read-only-value:
+    # READ ONLY [ = ] { DEFAULT | 0 | 1 }
+    - include: assignment-operators
+    - include: numbers
+    - include: maybe-default-constant
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -351,7 +319,7 @@ contexts:
         - mysql-inside-create-user-statement
         - mysql-maybe-create-user-name-list
         - mysql-maybe-user-identification
-        - expect-user-name-declaration
+        - expect-role-name-declaration
         - mysql-maybe-create-user-if-exists-clause
 
   mysql-inside-create-user-statement:
@@ -361,6 +329,14 @@ contexts:
   mysql-maybe-create-user-if-exists-clause:
     - meta_include_prototype: false
     - include: maybe-if-exists-clause
+
+  mysql-maybe-create-user-name-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - mysql-maybe-user-identification
+        - expect-role-name-declaration
+    - include: else-pop
 
 ###[ DDL CREATE VIEW STATEMENTS ]##############################################
 
@@ -404,28 +380,8 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
-    - include: mysql-drop-database
     - include: mysql-drop-event
     - include: mysql-drop-tablespace
-    - include: drop-user
-
-###[ DDL DROP DATABASE STATEMENTS ]############################################
-
-  mysql-drop-database:
-    # <drop database statement> ::= DROP { DATABASE | SCHEMA } [ IF EXISTS ] <database name>
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-database.html
-    # https://mariadb.com/kb/en/drop-database
-    - match: \b(?i:database|schema)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - mysql-inside-drop-database-statement
-        - expect-database-name
-        - maybe-if-exists-clause
-
-  mysql-inside-drop-database-statement:
-    - meta_include_prototype: false
-    - meta_scope: meta.database.sql
-    - include: immediately-pop
 
 ###[ DDL DROP EVENT STATEMENTS ]###############################################
 
@@ -469,6 +425,18 @@ contexts:
     - meta_prepend: true
     - include: other-name-separators
 
+###[ DDL DROP ROLE STATEMENTS ]################################################
+
+  inside-drop-role-statement:
+    # <drop role statement> ::= DROP ROLE [ IF EXISTS ] <role name> [ , ... ]
+    # <drop user statement> ::= DROP USER [ IF EXISTS ] <account name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-role.html
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
+    # https://mariadb.com/kb/en/drop-role
+    # https://mariadb.com/kb/en/drop-user
+    - meta_prepend: true
+    - meta_scope: meta.user.sql
+
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
   inside-drop-table-statement:
@@ -494,32 +462,11 @@ contexts:
     - include: pop-before-statement-end
     - include: mysql-table-options
 
-###[ DDL DROP USER STATEMENTS ]################################################
-
-  drop-user:
-    # <drop role statement> ::= DROP ROLE [ IF EXISTS ] <role name> [ , ... ]
-    # <drop user statement> ::= DROP USER [ IF EXISTS ] <account name> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-role.html
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
-    # https://mariadb.com/kb/en/drop-role
-    # https://mariadb.com/kb/en/drop-user
-    - match: \b(?i:role|user)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - mysql-inside-drop-user-statement
-        - expect-user-name
-        - maybe-if-exists-clause
-
-  mysql-inside-drop-user-statement:
-    - meta_scope: meta.user.sql
-    - include: mysql-maybe-user-name-list
-
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   maybe-alter-target:
     - meta_prepend: true
     - include: mysql-alter-view-option
-    - include: mysql-alter-database
     - include: mysql-alter-event
     - include: mysql-alter-library
     - include: mysql-alter-user
@@ -554,48 +501,6 @@ contexts:
       set: mysql-maybe-alter-view-security
     - include: mysql-alter-event
     - include: else-pop
-
-###[ DDL ALTER DATABASE STATEMENTS ]###########################################
-
-  mysql-alter-database:
-    # <alter database statement> ::= ALTER { DATABASE | SCHEMA } [ <database name> ]
-    #   { <alter database option> ... | UPGRADE DATA DIRECTORY NAME }
-    # <alter database option> ::= [ DEFAULT ] CHARACTER SET [ = ] <character set name>
-    #   | [ DEFAULT ] COLLATE [ = ] <collation name> | [ DEFAULT ] ENCRYPTION [ = ] { 'Y' | 'N' }
-    #   | READ ONLY [ = ] { DEFAULT | 0 | 1 }
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-database.html
-    # https://mariadb.com/kb/en/alter-database
-    - match: \b(?i:database|schema)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - mysql-inside-alter-database-statement
-        - mysql-maybe-alter-database-name
-        - mysql-maybe-alter-database-if-exists-clause
-
-  mysql-inside-alter-database-statement:
-    - meta_scope: meta.database.sql
-    - match: \b(?i:upgrade)\b
-      scope: keyword.other.ddl.sql
-      push: mysql-maybe-upgrade-data-directory-name-keyword
-    - include: mysql-inside-create-database-statement
-
-  mysql-maybe-upgrade-data-directory-name-keyword:
-    - match: \b(?i:data|directory)\b
-      scope: keyword.other.ddl.sql
-    - match: \b(?i:name)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-alter-database-if-exists-clause:
-    - meta_include_prototype: false
-    - include: maybe-if-exists-clause
-
-  mysql-maybe-alter-database-name:
-    # the database name is optional
-    - match: (?=\b(?:{{database_option_words}}|(?i:charset|collate|upgrade))\b)
-      pop: 1
-    - include: expect-database-name
 
 ###[ DDL ALTER EVENT STATEMENTS ]##############################################
 
@@ -638,6 +543,36 @@ contexts:
     - include: mysql-comment-keywords
     - include: alter-common
     - include: inside-alter-common-statement
+
+###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
+
+  expect-alter-schema-name:
+    # the database name is optional
+    - meta_prepend: true
+    - match: (?=\b(?:{{database_option_words}}|(?i:charset|collate|upgrade))\b)
+      pop: 1
+
+  inside-alter-schema-statement:
+    # <alter database statement> ::= ALTER { DATABASE | SCHEMA } [ <database name> ]
+    #   { <alter database option> ... | UPGRADE DATA DIRECTORY NAME }
+    # <alter database option> ::= [ DEFAULT ] CHARACTER SET [ = ] <character set name>
+    #   | [ DEFAULT ] COLLATE [ = ] <collation name> | [ DEFAULT ] ENCRYPTION [ = ] { 'Y' | 'N' }
+    #   | READ ONLY [ = ] { DEFAULT | 0 | 1 }
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-database.html
+    # https://mariadb.com/kb/en/alter-database
+    - meta_prepend: true
+    - match: \b(?i:upgrade)\b
+      scope: keyword.other.ddl.sql
+      push: mysql-maybe-upgrade-data-directory-name-keyword
+    - include: mysql-schema-options
+
+  mysql-maybe-upgrade-data-directory-name-keyword:
+    - match: \b(?i:data|directory)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:name)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -945,7 +880,7 @@ contexts:
         - mysql-inside-alter-user-statement
         - mysql-maybe-user-identification-list
         - mysql-maybe-user-identification
-        - expect-user-name
+        - expect-role-name
         - mysql-maybe-alter-user-if-exists-clause
 
   mysql-inside-alter-user-statement:
@@ -1386,7 +1321,7 @@ contexts:
       scope: keyword.other.dml.sql
       set:
         - mysql-maybe-set-default-role-to
-        - mysql-maybe-user-name-list
+        - maybe-role-name-list
         - mysql-expect-role-name-or-all
     - include: else-pop
 
@@ -1394,8 +1329,8 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.other.dml.sql
       set:
-        - mysql-maybe-user-name-list
-        - expect-user-name
+        - maybe-role-name-list
+        - expect-role-name
     - include: mysql-maybe-for-user
 
   mysql-set-role-list:
@@ -1408,15 +1343,15 @@ contexts:
     - include: pop-before-statement-end
     - match: (?=\S)
       set:
-        - mysql-maybe-user-name-list
-        - expect-user-name
+        - maybe-role-name-list
+        - expect-role-name
 
   mysql-maybe-set-role-except:
     - match: \b(?i:except)\b
       scope: keyword.other.dml.sql
       set:
-        - mysql-maybe-user-name-list
-        - expect-user-name
+        - maybe-role-name-list
+        - expect-role-name
     - include: else-pop
 
   set-meta:
@@ -1637,7 +1572,7 @@ contexts:
     - meta_scope: meta.statement.clone.sql
     - match: \b(?i:from)\b
       scope: keyword.other.mysql
-      push: expect-user-name
+      push: expect-role-name
     - match: \b{{clone_options}}\b
       scope: keyword.other.mysql
     # <account name> : <port number>
@@ -1968,7 +1903,7 @@ contexts:
   mysql-grant-on-user:
     - match: \b(?i:on)\b
       scope: keyword.context.sql
-    - include: expect-user-name
+    - include: expect-role-name
 
   mysql-grant-operation-list:
     # (inline: privileges and roles end before TO, WITH or the next GRANT, not at
@@ -1984,7 +1919,7 @@ contexts:
     - include: comma-separators
     - include: user-privileges
     - match: (?=[\w`'"])
-      push: expect-user-name
+      push: expect-role-name
 
   mysql-grant-to-user:
     - match: \b(?i:to)\b
@@ -2110,12 +2045,12 @@ contexts:
       scope: keyword.other.authorization.sql
       set:
         - mysql-maybe-rename-user
-        - expect-user-name
+        - expect-role-name
     - include: else-pop
 
   mysql-maybe-rename-user:
     - include: to-user-names
-    - include: mysql-maybe-user-name-list
+    - include: maybe-role-name-list
 
   mysql-rename-meta:
     - meta_include_prototype: false
@@ -2281,8 +2216,8 @@ contexts:
     - match: \b(?i:for|from)\b
       scope: keyword.context.sql
       push:
-        - mysql-maybe-user-name-list
-        - expect-user-name
+        - maybe-role-name-list
+        - expect-role-name
     # IGNORE UNKNOWN USER
     - match: \b(?i:ignore)\b
       scope: keyword.other.ddl.sql
@@ -2421,7 +2356,7 @@ contexts:
     # https://mariadb.com/kb/en/show-create-user
     - match: \b(?i:user)\b
       scope: keyword.other.ddl.sql
-      set: expect-user-name
+      set: expect-role-name
 
   mysql-show-grants-target:
     # <show grants statement> ::= SHOW GRANTS
@@ -2438,8 +2373,8 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.dml.sql
       set:
-        - mysql-maybe-user-name-list
-        - expect-user-name
+        - maybe-role-name-list
+        - expect-role-name
     - include: else-pop
 
   mysql-show-meta:
@@ -2721,7 +2656,7 @@ contexts:
     - include: function-call-argument-separators
     - include: pop-before-statement-end
     - match: (?=\S)
-      push: expect-user-name
+      push: expect-role-name
 
   mysql-maybe-json-duality-object-argument-list:
     - meta_scope: meta.function-call.sql
@@ -3369,7 +3304,7 @@ contexts:
       set:
         - mysql-maybe-user-identification-list
         - mysql-maybe-user-identification
-        - expect-user-name
+        - expect-role-name
 
   mysql-maybe-user-identification:
     # <authentication option> ::= IDENTIFIED BY <string literal> | IDENTIFIED BY RANDOM PASSWORD
@@ -3462,36 +3397,25 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push:
         - mysql-maybe-user-identification
-        - expect-user-name
-    - include: else-pop
-
-  mysql-maybe-for-user:
-    - match: \b(?i:for)\b
-      scope: keyword.other.dml.sql
-      set: expect-user-name
-    - include: else-pop
-
-  mysql-maybe-user-assignment:
-    - match: =
-      scope: keyword.operator.assignment.sql
-      set: expect-user-name
-    - include: else-pop
-
-  mysql-maybe-with-admin-user:
-    # <with admin clause> ::= WITH ADMIN { CURRENT_USER | CURRENT_ROLE | <account name> }
-    - meta_scope: meta.user.sql
-    - match: \b(?i:with)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - with-clause-meta
-        - expect-user-name
-        - mysql-maybe-admin
+        - expect-role-name
     - include: else-pop
 
   mysql-maybe-admin:
     - match: \b(?i:admin)\b
       scope: keyword.other.ddl.sql
       pop: 1
+    - include: else-pop
+
+  mysql-maybe-for-user:
+    - match: \b(?i:for)\b
+      scope: keyword.other.dml.sql
+      set: expect-role-name
+    - include: else-pop
+
+  mysql-maybe-user-assignment:
+    - match: =
+      scope: keyword.operator.assignment.sql
+      set: expect-role-name
     - include: else-pop
 
   mysql-on-privilege-level:
@@ -3553,20 +3477,14 @@ contexts:
     - match: \b(?i:role)\b
       scope: keyword.other.ddl.sql
       set:
-        - mysql-maybe-user-name-list
+        - maybe-role-name-list
         - mysql-expect-role-name-or-all
     - include: else-pop
 
   mysql-expect-role-name-or-all:
     - include: all-constant
     - include: mysql-none-constant
-    - include: expect-user-name
-
-  mysql-maybe-user-name-list:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-user-name
-    - include: else-pop
+    - include: expect-role-name
 
   mysql-user-password-options:
     # <password option> ::= PASSWORD EXPIRE [ DEFAULT | NEVER | INTERVAL <unsigned integer> DAY ]

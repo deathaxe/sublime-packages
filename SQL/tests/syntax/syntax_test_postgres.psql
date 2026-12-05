@@ -114,7 +114,7 @@ ALTER AGGREGATE cnt (*) OWNER TO joe;
 --                    ^ punctuation.section.group.end.sql
 --                      ^^^^^ keyword.other.ddl.psql
 --                            ^^ keyword.other.ddl.psql
---                               ^^^ meta.username.sql
+--                               ^^^ meta.role-name.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -172,7 +172,7 @@ ALTER DATABASE d WITH CONNECTION LIMIT 10 ALLOW_CONNECTIONS false IS_TEMPLATE tr
 --                                                                                ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 --               ^^^^ keyword.other.sql
 --                    ^^^^^^^^^^ keyword.other.ddl.psql
 --                               ^^^^^ storage.modifier.psql
@@ -190,7 +190,7 @@ ALTER DATABASE d CONNECTION LIMIT 10;
 --                                  ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 --               ^^^^^^^^^^ keyword.other.ddl.psql
 --                          ^^^^^ storage.modifier.psql
 --                                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -203,7 +203,7 @@ ALTER DATABASE d SET search_path TO a, b;
 --                                      ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 --               ^^^ keyword.other.ddl.psql
 --                   ^^^^^^^^^^^ variable.other.sql
 --                               ^^ keyword.operator.assignment.sql
@@ -219,7 +219,7 @@ ALTER DATABASE d SET work_mem = '1MB';
 --                                   ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 --               ^^^ keyword.other.ddl.psql
 --                   ^^^^^^^^ variable.other.sql
 --                            ^ keyword.operator.assignment.sql
@@ -235,7 +235,7 @@ ALTER DATABASE d SET work_mem FROM CURRENT;
 --                                        ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 --               ^^^ keyword.other.ddl.psql
 --                   ^^^^^^^^ variable.other.sql
 --                            ^^^^ keyword.other.ddl.psql
@@ -249,7 +249,7 @@ ALTER DATABASE d RESET ALL;
 --                        ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 --               ^^^^^ keyword.other.ddl.psql
 --                     ^^^ constant.language.sql
 --                        ^ punctuation.terminator.statement.sql
@@ -261,7 +261,7 @@ ALTER DATABASE d RESET work_mem;
 --                             ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 --               ^^^^^ keyword.other.ddl.psql
 --                     ^^^^^^^^ variable.other.sql
 --                             ^ punctuation.terminator.statement.sql
@@ -273,7 +273,7 @@ ALTER DATABASE d REFRESH COLLATION VERSION;
 --                                        ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 --               ^^^^^^^ keyword.other.ddl.psql
 --                       ^^^^^^^^^ keyword.other.ddl.psql
 --                                 ^^^^^^^ keyword.other.ddl.psql
@@ -286,7 +286,7 @@ ALTER DATABASE d SET work_mem FROM;
 --                                ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 --               ^^^ keyword.other.ddl.psql
 --                   ^^^^^^^^ variable.other.sql
 --                            ^^^^ keyword.other.ddl.psql
@@ -308,7 +308,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA s, t GRANT SELECT ON TABLES TO
 --            ^^^^^^^^^^ keyword.other.ddl.psql
 --                       ^^^ keyword.other.ddl.psql
 --                           ^^^^ keyword.other.ddl.psql
---                                ^^^^^ meta.username.sql
+--                                ^^^^^ meta.role-name.sql
 --                                      ^^ keyword.other.ddl.psql
 --                                         ^^^^^^ keyword.other.ddl.psql
 --                                                ^ meta.database-name.sql
@@ -494,7 +494,7 @@ ALTER DOMAIN d
 --^^^^^^^^ meta.statement.alter.sql
 --        ^ - meta.statement
 --  ^^ keyword.other.ddl.psql
---     ^^^ meta.username.sql
+--     ^^^ meta.role-name.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- ALTER DOMAIN <domain name> SET SCHEMA <new schema>
@@ -642,7 +642,7 @@ ALTER FOREIGN DATA WRAPPER w OWNER TO bob;
 --                         ^ meta.other-name.sql
 --                           ^^^^^ keyword.other.ddl.psql
 --                                 ^^ keyword.other.ddl.psql
---                                    ^^^ meta.username.sql
+--                                    ^^^ meta.role-name.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -730,7 +730,7 @@ ALTER LARGE OBJECT 1234 OWNER TO joe;
 --                 ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                      ^^^^^ keyword.other.ddl.psql
 --                            ^^ keyword.other.ddl.psql
---                               ^^^ meta.username.sql
+--                               ^^^ meta.role-name.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER LARGE (incomplete)
@@ -761,7 +761,7 @@ ALTER OPERATOR @@ (text, text) OWNER TO joe;
 --                           ^ punctuation.section.group.end.sql
 --                             ^^^^^ keyword.other.ddl.psql
 --                                   ^^ keyword.other.ddl.psql
---                                      ^^^ meta.username.sql
+--                                      ^^^ meta.role-name.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER OPERATOR <name> ( <left type> , <right type> )
@@ -923,7 +923,7 @@ ALTER POLICY p ON t TO bob USING (a > 0) WITH CHECK (b = 1);
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
 --                  ^^ keyword.context.sql
---                     ^^^ meta.username.sql
+--                     ^^^ meta.role-name.sql
 --                         ^^^^^ keyword.other.ddl.psql
 --                               ^ punctuation.section.group.begin.sql
 --                                ^ meta.column-name.sql
@@ -1016,7 +1016,7 @@ ALTER PUBLICATION p OWNER TO joe;
 --                ^ meta.other-name.sql
 --                  ^^^^^ keyword.other.ddl.psql
 --                        ^^ keyword.other.ddl.psql
---                           ^^^ meta.username.sql
+--                           ^^^ meta.role-name.sql
 --                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1031,7 +1031,7 @@ ALTER ROLE r WITH SUPERUSER LOGIN PASSWORD 'x' VALID UNTIL 'infinity';
 --                                                                   ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.username.sql
+--         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^^ storage.modifier.psql
 --                          ^^^^^ storage.modifier.psql
@@ -1053,7 +1053,7 @@ ALTER USER u NOLOGIN CONNECTION LIMIT 5;
 --                                     ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.username.sql
+--         ^ meta.role-name.sql
 --           ^^^^^^^ storage.modifier.psql
 --                   ^^^^^^^^^^ keyword.other.ddl.psql
 --                              ^^^^^ storage.modifier.psql
@@ -1067,7 +1067,7 @@ ALTER ROLE r IN DATABASE d SET work_mem = '1MB';
 --                                             ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.username.sql
+--         ^ meta.role-name.sql
 --           ^^ keyword.other.ddl.psql
 --              ^^^^^^^^ keyword.other.ddl.psql
 --                       ^ meta.database-name.sql
@@ -1112,12 +1112,12 @@ ALTER GROUP g ADD USER a, b;
 --                         ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
---          ^ meta.username.sql
+--          ^ meta.role-name.sql
 --            ^^^ keyword.other.ddl.sql
 --                ^^^^ keyword.other.ddl.psql
---                     ^ meta.username.sql
+--                     ^ meta.role-name.sql
 --                      ^ punctuation.separator.sequence.sql
---                        ^ meta.username.sql
+--                        ^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- ALTER GROUP <name> DROP USER <user name>
@@ -1127,10 +1127,10 @@ ALTER GROUP g DROP USER a;
 --                       ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
---          ^ meta.username.sql
+--          ^ meta.role-name.sql
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^^^ keyword.other.ddl.psql
---                      ^ meta.username.sql
+--                      ^ meta.role-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- ALTER USER <name> RENAME TO <new name>
@@ -1140,7 +1140,7 @@ ALTER USER u RENAME TO v;
 --                      ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.username.sql
+--         ^ meta.role-name.sql
 --           ^^^^^^ keyword.other.ddl.sql
 --                  ^^ keyword.other.ddl.sql
 --                     ^ entity.name.struct.other.sql
@@ -1153,7 +1153,7 @@ ALTER GROUP g ADD;
 --               ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
---          ^ meta.username.sql
+--          ^ meta.role-name.sql
 --            ^^^ keyword.other.ddl.sql
 --               ^ punctuation.terminator.statement.sql
 
@@ -1164,7 +1164,7 @@ ALTER ROLE r IN;
 --             ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.username.sql
+--         ^ meta.role-name.sql
 --           ^^ keyword.other.ddl.psql
 --             ^ punctuation.terminator.statement.sql
 
@@ -1201,7 +1201,7 @@ ALTER SEQUENCE s OWNER TO bob;
 --             ^ meta.other-name.sql
 --               ^^^^^ keyword.other.ddl.psql
 --                     ^^ keyword.other.ddl.psql
---                        ^^^ meta.username.sql
+--                        ^^^ meta.role-name.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1240,7 +1240,7 @@ ALTER SERVER s OWNER TO joe;
 --           ^ meta.other-name.sql
 --             ^^^^^ keyword.other.ddl.psql
 --                   ^^ keyword.other.ddl.psql
---                      ^^^ meta.username.sql
+--                      ^^^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1588,7 +1588,7 @@ ALTER TABLE t OWNER TO bob, SET SCHEMA app;
 --          ^ meta.table-name.sql
 --            ^^^^^ keyword.other.ddl.psql
 --                  ^^ keyword.other.ddl.psql
---                     ^^^ meta.username.sql
+--                     ^^^ meta.role-name.sql
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^^ keyword.other.ddl.psql
 --                              ^^^^^^ storage.modifier.psql
@@ -2414,7 +2414,7 @@ ALTER USER MAPPING FOR bob SERVER foo OPTIONS (SET password 'public');
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^^^ keyword.other.ddl.sql
 --                 ^^^ keyword.other.ddl.psql
---                     ^^^ meta.username.sql
+--                     ^^^ meta.role-name.sql
 --                         ^^^^^^ keyword.other.ddl.psql
 --                                ^^^ meta.other-name.sql
 --                                    ^^^^^^^ keyword.other.ddl.psql
@@ -3873,9 +3873,9 @@ CREATE DATABASE mydb OWNER bob TEMPLATE template0;
 --                                               ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
---              ^^^^ entity.name.struct.other.sql
+--              ^^^^ entity.name.struct.database.sql
 --                   ^^^^^ storage.modifier.psql
---                         ^^^ meta.username.sql
+--                         ^^^ meta.role-name.sql
 --                             ^^^^^^^^ storage.modifier.psql
 --                                               ^ punctuation.terminator.statement.sql
 
@@ -3886,7 +3886,7 @@ CREATE DATABASE d;
 --               ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
---              ^ entity.name.struct.other.sql
+--              ^ entity.name.struct.database.sql
 --               ^ punctuation.terminator.statement.sql
 
 -- CREATE DATABASE <database name> WITH OWNER <user name> ENCODING <encoding> IS_TEMPLATE <boolean>
@@ -3897,10 +3897,10 @@ CREATE DATABASE d WITH OWNER bob ENCODING 'UTF8' IS_TEMPLATE true;
 --                                                               ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
---              ^ entity.name.struct.other.sql
+--              ^ entity.name.struct.database.sql
 --                ^^^^ keyword.other.sql
 --                     ^^^^^ storage.modifier.psql
---                           ^^^ meta.username.sql
+--                           ^^^ meta.role-name.sql
 --                               ^^^^^^^^ storage.modifier.psql
 --                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                         ^^^^ meta.string.sql string.quoted.single.sql
@@ -3918,11 +3918,11 @@ CREATE DATABASE d WITH OWNER = bob ENCODING 'UTF8' TABLESPACE = fast;
 --                                                                  ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
---              ^ entity.name.struct.other.sql
+--              ^ entity.name.struct.database.sql
 --                ^^^^ keyword.other.sql
 --                     ^^^^^ storage.modifier.psql
 --                           ^ keyword.operator.assignment.sql
---                             ^^^ meta.username.sql
+--                             ^^^ meta.role-name.sql
 --                                 ^^^^^^^^ storage.modifier.psql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                           ^^^^ meta.string.sql string.quoted.single.sql
@@ -3939,7 +3939,7 @@ CREATE DATABASE d CONNECTION LIMIT 5;
 --                                  ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
---              ^ entity.name.struct.other.sql
+--              ^ entity.name.struct.database.sql
 --                ^^^^^^^^^^ keyword.other.ddl.psql
 --                           ^^^^^ storage.modifier.psql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -6348,7 +6348,7 @@ CREATE POLICY p ON t AS PERMISSIVE FOR SELECT TO bob, PUBLIC USING (a > 0) WITH 
 --                                 ^^^ keyword.other.ddl.psql
 --                                     ^^^^^^ constant.language.sql
 --                                            ^^ keyword.context.sql
---                                               ^^^ meta.username.sql
+--                                               ^^^ meta.role-name.sql
 --                                                  ^ punctuation.separator.sequence.sql
 --                                                    ^^^^^^ constant.language.public.sql
 --                                                           ^^^^^ keyword.other.ddl.psql
@@ -6652,7 +6652,7 @@ CREATE ROLE bob WITH LOGIN NOSUPERUSER PASSWORD 'x' VALID UNTIL '2030-01-01';
 --                                                                          ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^ entity.name.struct.other.sql
+--          ^^^ entity.name.role.sql
 --              ^^^^ keyword.other.sql
 --                   ^^^^^ storage.modifier.psql
 --                         ^^^^^^^^^^^ storage.modifier.psql
@@ -6675,7 +6675,7 @@ CREATE ROLE r WITH LOGIN PASSWORD 'x';
 --                                   ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^ storage.modifier.psql
 --                       ^^^^^^^^ storage.modifier.psql
@@ -6691,7 +6691,7 @@ CREATE ROLE r;
 --           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- CREATE ROLE <role name> WITHOUT ... (no WITHOUT clause in PostgreSQL)
@@ -6701,7 +6701,7 @@ CREATE ROLE r WITHOUT LOGIN;
 --                         ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^^^^^^^^^^ - meta.clause.without
 --            ^^^^^^^ - keyword
 --                    ^^^^^ storage.modifier.psql
@@ -6715,7 +6715,7 @@ CREATE ROLE r SUPERUSER CREATEDB NOCREATEROLE INHERIT BYPASSRLS CONNECTION LIMIT
 --                                                                                ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^^^^^^ storage.modifier.psql
 --                      ^^^^^^^^ storage.modifier.psql
 --                               ^^^^^^^^^^^^ storage.modifier.psql
@@ -6733,7 +6733,7 @@ CREATE ROLE r ENCRYPTED PASSWORD 'x' SYSID 1;
 --                                          ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^^^^^^ storage.modifier.psql
 --                      ^^^^^^^^ storage.modifier.psql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -6750,7 +6750,7 @@ CREATE ROLE r PASSWORD NULL;
 --                         ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^^^^^ storage.modifier.psql
 --                     ^^^^ constant.language.null.sql
 --                         ^ punctuation.terminator.statement.sql
@@ -6763,7 +6763,7 @@ CREATE ROLE r ENCRYPTED PASSWORD 'x' IN ROLE a, b ROLE c ADMIN d VALID UNTIL 'in
 --                                                                                     ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^^^^^^ storage.modifier.psql
 --                      ^^^^^^^^ storage.modifier.psql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -6771,13 +6771,13 @@ CREATE ROLE r ENCRYPTED PASSWORD 'x' IN ROLE a, b ROLE c ADMIN d VALID UNTIL 'in
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                   ^^ storage.modifier.psql
 --                                      ^^^^ storage.modifier.psql
---                                           ^ meta.username.sql
+--                                           ^ meta.role-name.sql
 --                                            ^ punctuation.separator.sequence.sql
---                                              ^ meta.username.sql
+--                                              ^ meta.role-name.sql
 --                                                ^^^^ storage.modifier.psql
---                                                     ^ meta.username.sql
+--                                                     ^ meta.role-name.sql
 --                                                       ^^^^^ storage.modifier.psql
---                                                             ^ meta.username.sql
+--                                                             ^ meta.role-name.sql
 --                                                               ^^^^^ storage.modifier.psql
 --                                                                     ^^^^^ storage.modifier.psql
 --                                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -6792,12 +6792,12 @@ CREATE ROLE r IN GROUP a, b;
 --                         ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^ storage.modifier.psql
 --               ^^^^^ storage.modifier.psql
---                     ^ meta.username.sql
+--                     ^ meta.role-name.sql
 --                      ^ punctuation.separator.sequence.sql
---                        ^ meta.username.sql
+--                        ^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- CREATE ROLE <role name> CONNECTION LIMIT <connlimit> VALID UNTIL '<timestamp>'
@@ -6806,7 +6806,7 @@ CREATE ROLE r CONNECTION
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^^^^^^^ keyword.other.ddl.psql
     LIMIT 5 VALID
 -- <- meta.statement.create.sql
@@ -6832,7 +6832,7 @@ CREATE USER u WITH LOGIN;
 --                      ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^ storage.modifier.psql
 --                      ^ punctuation.terminator.statement.sql
@@ -6844,7 +6844,7 @@ CREATE GROUP g;
 --            ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
---           ^ entity.name.struct.other.sql
+--           ^ entity.name.role.sql
 --            ^ punctuation.terminator.statement.sql
 
 -- CREATE GROUP <name> WITH <option>
@@ -6855,7 +6855,7 @@ CREATE GROUP g WITH SUPERUSER;
 --                           ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
---           ^ entity.name.struct.other.sql
+--           ^ entity.name.role.sql
 --             ^^^^ keyword.other.sql
 --                  ^^^^^^^^^ storage.modifier.psql
 --                           ^ punctuation.terminator.statement.sql
@@ -6989,7 +6989,7 @@ CREATE SCHEMA s AUTHORIZATION bob;
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^ entity.name.struct.database.sql
 --              ^^^^^^^^^^^^^ storage.modifier.sql
---                            ^^^ meta.username.sql
+--                            ^^^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- <create schema statement> ::= CREATE SCHEMA <schema name>
@@ -8320,7 +8320,7 @@ CREATE TABLESPACE ts OWNER bob LOCATION '/data' WITH (seq_page_cost = 1);
 --     ^^^^^^^^^^ keyword.other.ddl.sql
 --                ^^ entity.name.struct.other.sql
 --                   ^^^^^ storage.modifier.psql
---                         ^^^ meta.username.sql
+--                         ^^^ meta.role-name.sql
 --                             ^^^^^^^^ storage.modifier.psql
 --                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                       ^^^^^ meta.string.sql string.quoted.single.sql
@@ -8768,7 +8768,7 @@ CREATE TYPE mood AS ENUM ('sad', 'ok');
 --                                    ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^ entity.name.struct.other.sql
+--          ^^^^ entity.name.type.sql
 --               ^^ keyword.operator.assignment.as.sql
 --                  ^^^^ storage.type.psql
 --                       ^ punctuation.section.group.begin.sql
@@ -8789,7 +8789,7 @@ CREATE TYPE mood AS ENUM ('a', 'b');
 --                                 ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^ entity.name.struct.other.sql
+--          ^^^^ entity.name.type.sql
 --               ^^ keyword.operator.assignment.as.sql
 --                  ^^^^ storage.type.psql
 --                       ^ punctuation.section.group.begin.sql
@@ -8810,7 +8810,7 @@ CREATE TYPE mood AS ENUM ();
 --                         ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^ entity.name.struct.other.sql
+--          ^^^^ entity.name.type.sql
 --               ^^ keyword.operator.assignment.as.sql
 --                  ^^^^ storage.type.psql
 --                       ^ punctuation.section.group.begin.sql
@@ -8824,7 +8824,7 @@ CREATE TYPE r AS RANGE (SUBTYPE = float8, SUBTYPE_DIFF = float8mi);
 --                                                                ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.type.sql
 --            ^^ keyword.operator.assignment.as.sql
 --               ^^^^^ storage.type.psql
 --                     ^ punctuation.section.group.begin.sql
@@ -8851,7 +8851,7 @@ CREATE USER MAPPING FOR bob SERVER s OPTIONS (user 'bob');
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^^^^ keyword.other.ddl.sql
 --                  ^^^ keyword.other.ddl.psql
---                      ^^^ meta.username.sql
+--                      ^^^ meta.role-name.sql
 --                          ^^^^^^ keyword.other.ddl.psql
 --                                 ^ meta.other-name.sql
 --                                   ^^^^^^^ keyword.other.ddl.psql
@@ -9505,7 +9505,7 @@ DROP DATABASE IF EXISTS d WITH (FORCE);
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
 --               ^^^^^^ keyword.operator.logical.sql
---                      ^ meta.other-name.sql
+--                      ^ meta.database-name.sql
 --                        ^^^^ keyword.other.psql
 --                             ^ punctuation.section.group.begin.sql
 --                              ^^^^^ storage.modifier.psql
@@ -9519,7 +9519,7 @@ DROP DATABASE d (FORCE);
 --                     ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
---            ^ meta.other-name.sql
+--            ^ meta.database-name.sql
 --              ^ punctuation.section.group.begin.sql
 --               ^^^^^ storage.modifier.psql
 --                    ^ punctuation.section.group.end.sql
@@ -9731,7 +9731,7 @@ DROP OWNED BY bob, CURRENT_USER CASCADE;
 --^^ keyword.other.ddl.sql
 --   ^^^^^ keyword.other.ddl.psql
 --         ^^ keyword.other.ddl.psql
---            ^^^ meta.username.sql
+--            ^^^ meta.role-name.sql
 --               ^ punctuation.separator.sequence.sql
 --                 ^^^^^^^^^^^^ support.function.user.sql
 --                              ^^^^^^^ keyword.other.sql
@@ -9853,7 +9853,7 @@ DROP USER MAPPING IF EXISTS FOR bob SERVER s;
 --                ^^ keyword.control.conditional.if.sql
 --                   ^^^^^^ keyword.operator.logical.sql
 --                          ^^^ keyword.other.ddl.psql
---                              ^^^ meta.username.sql
+--                              ^^^ meta.role-name.sql
 --                                  ^^^^^^ keyword.other.ddl.psql
 --                                         ^ meta.other-name.sql
 --                                          ^ punctuation.terminator.statement.sql
@@ -9883,7 +9883,7 @@ DROP USER mapper;
 --              ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
---        ^^^^^^ meta.username.sql
+--        ^^^^^^ meta.role-name.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -10081,7 +10081,7 @@ GRANT SELECT, USAGE ON ALL TABLES IN SCHEMA app TO bob WITH GRANT OPTION;
 --                                   ^^^^^^ keyword.other.psql
 --                                          ^^^ meta.database-name.sql
 --                                              ^^ keyword.context.sql
---                                                 ^^^ meta.username.sql
+--                                                 ^^^ meta.role-name.sql
 --                                                     ^^^^ keyword.other.sql
 --                                                          ^^^^^ storage.modifier.sql
 --                                                                ^^^^^^ storage.modifier.sql
@@ -10099,7 +10099,7 @@ GRANT ALL PRIVILEGES ON TABLE t TO bob;
 --                      ^^^^^ keyword.other.sql
 --                            ^ meta.table-name.sql
 --                              ^^ keyword.context.sql
---                                 ^^^ meta.username.sql
+--                                 ^^^ meta.role-name.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- GRANT SELECT , INSERT , UPDATE , DELETE , TRUNCATE , REFERENCES , TRIGGER
@@ -10125,7 +10125,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON t TO bob;
 --                                                                  ^^ keyword.other.sql
 --                                                                     ^ meta.table-name.sql
 --                                                                       ^^ keyword.context.sql
---                                                                          ^^^ meta.username.sql
+--                                                                          ^^^ meta.role-name.sql
 --                                                                             ^ punctuation.terminator.statement.sql
 
 -- GRANT EXECUTE ON FUNCTION <object name> TO <role specification>
@@ -10139,7 +10139,7 @@ GRANT EXECUTE ON FUNCTION f TO bob;
 --               ^^^^^^^^ keyword.other.sql
 --                        ^ meta.other-name.sql
 --                          ^^ keyword.context.sql
---                             ^^^ meta.username.sql
+--                             ^^^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- GRANT USAGE ON SCHEMA <object name> TO <role specification>
@@ -10153,7 +10153,7 @@ GRANT USAGE ON SCHEMA s TO bob;
 --             ^^^^^^ keyword.other.sql
 --                    ^ meta.other-name.sql
 --                      ^^ keyword.context.sql
---                         ^^^ meta.username.sql
+--                         ^^^ meta.role-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- GRANT CONNECT , TEMPORARY ON DATABASE <object name> TO <role specification>
@@ -10170,10 +10170,10 @@ GRANT CONNECT, TEMPORARY ON DATABASE d TO bob GRANTED BY admin;
 --                          ^^^^^^^^ keyword.other.sql
 --                                   ^ meta.other-name.sql
 --                                     ^^ keyword.context.sql
---                                        ^^^ meta.username.sql
+--                                        ^^^ meta.role-name.sql
 --                                            ^^^^^^^ keyword.other.sql
 --                                                    ^^ keyword.other.sql
---                                                       ^^^^^ meta.username.sql
+--                                                       ^^^^^ meta.role-name.sql
 --                                                            ^ punctuation.terminator.statement.sql
 
 -- GRANT <role name> TO <role specification> WITH ADMIN OPTION
@@ -10185,7 +10185,7 @@ GRANT r TO bob WITH ADMIN OPTION;
 --^^^ keyword.other.authorization.sql
 --    ^ meta.other-name.sql
 --      ^^ keyword.context.sql
---         ^^^ meta.username.sql
+--         ^^^ meta.role-name.sql
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ storage.modifier.sql
 --                        ^^^^^^ storage.modifier.sql
@@ -10204,7 +10204,7 @@ GRANT CREATE, CONNECT ON DATABASE d TO bob;
 --                       ^^^^^^^^ keyword.other.sql
 --                                ^ meta.other-name.sql
 --                                  ^^ keyword.context.sql
---                                     ^^^ meta.username.sql
+--                                     ^^^ meta.role-name.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- GRANT ALL ON <table name> , <table name> TO PUBLIC
@@ -10237,7 +10237,7 @@ GRANT USAGE ON FOREIGN DATA WRAPPER w, x TO bob;
 --                                   ^ punctuation.separator.sequence.sql
 --                                     ^ meta.other-name.sql
 --                                       ^^ keyword.context.sql
---                                          ^^^ meta.username.sql
+--                                          ^^^ meta.role-name.sql
 --                                             ^ punctuation.terminator.statement.sql
 
 -- GRANT SET , ALTER SYSTEM ON PARAMETER <parameter name> TO <role specification>
@@ -10254,7 +10254,7 @@ GRANT SET, ALTER SYSTEM ON PARAMETER work_mem TO bob;
 --                         ^^^^^^^^^ keyword.other.sql
 --                                   ^^^^^^^^ meta.other-name.sql
 --                                            ^^ keyword.context.sql
---                                               ^^^ meta.username.sql
+--                                               ^^^ meta.role-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- GRANT <role name> TO <role specification> WITH INHERIT TRUE
@@ -10266,7 +10266,7 @@ GRANT r TO bob WITH INHERIT TRUE;
 --^^^ keyword.other.authorization.sql
 --    ^ meta.other-name.sql
 --      ^^ keyword.context.sql
---         ^^^ meta.username.sql
+--         ^^^ meta.role-name.sql
 --             ^^^^ keyword.other.sql
 --                  ^^^^^^^ storage.modifier.sql
 --                          ^^^^ constant.language.boolean.psql
@@ -10297,7 +10297,7 @@ GRANT SELECT ON ALL
 --          ^ punctuation.separator.sequence.sql
 --            ^ meta.database-name.sql
 --              ^^ keyword.context.sql
---                 ^^^ meta.username.sql
+--                 ^^^ meta.role-name.sql
 --                    ^ punctuation.terminator.statement.sql
 
 -- GRANT USAGE ON SCHEMA <schema name> , <schema name> TO <role specification>
@@ -10313,7 +10313,7 @@ GRANT USAGE ON SCHEMA s, t TO bob;
 --                     ^ punctuation.separator.sequence.sql
 --                       ^ meta.other-name.sql
 --                         ^^ keyword.context.sql
---                            ^^^ meta.username.sql
+--                            ^^^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- GRANT SELECT ON TABLE <table name> , <table name> TO <role specification>
@@ -10329,7 +10329,7 @@ GRANT SELECT ON TABLE t, u TO bob;
 --                     ^ punctuation.separator.sequence.sql
 --                       ^ meta.table-name.sql
 --                         ^^ keyword.context.sql
---                            ^^^ meta.username.sql
+--                            ^^^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- GRANT SELECT ON LARGE OBJECT <large object oid> , <large object oid> TO <role specification>
@@ -10346,7 +10346,7 @@ GRANT SELECT ON LARGE OBJECT 1234, 5678 TO bob;
 --                               ^ punctuation.separator.sequence.sql
 --                                 ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                      ^^ keyword.context.sql
---                                         ^^^ meta.username.sql
+--                                         ^^^ meta.role-name.sql
 --                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -11580,7 +11580,7 @@ REVOKE CONNECT ON DATABASE db FROM bob CASCADE;
 --                ^^^^^^^^ keyword.other.sql
 --                         ^^ meta.other-name.sql
 --                            ^^^^ keyword.context.sql
---                                 ^^^ meta.username.sql
+--                                 ^^^ meta.role-name.sql
 --                                     ^^^^^^^ keyword.other.sql
 --                                            ^ punctuation.terminator.statement.sql
 
@@ -11594,7 +11594,7 @@ REVOKE SELECT ON t FROM bob;
 --            ^^ keyword.other.sql
 --               ^ meta.table-name.sql
 --                 ^^^^ keyword.context.sql
---                      ^^^ meta.username.sql
+--                      ^^^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- REVOKE ALL ON ALL TABLES IN SCHEMA <schema name> FROM PUBLIC RESTRICT
@@ -11623,10 +11623,10 @@ REVOKE r FROM bob GRANTED BY admin;
 --^^^^ keyword.other.ddl.sql
 --     ^ meta.other-name.sql
 --       ^^^^ keyword.context.sql
---            ^^^ meta.username.sql
+--            ^^^ meta.role-name.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ keyword.other.sql
---                           ^^^^^ meta.username.sql
+--                           ^^^^^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -12906,7 +12906,7 @@ SET ROLE bob;
 --          ^ - meta.statement
 --^ keyword.other.dml.sql
 --  ^^^^ keyword.other.sql
---       ^^^ meta.username.sql
+--       ^^^ meta.role-name.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- <set statement> ::= SET <configuration parameter> = <value>
@@ -12980,7 +12980,7 @@ SET SESSION
 --^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                   ^ - meta.statement
 --  ^^^^^^^^^^^^^ keyword.other.psql
---                ^^^ meta.username.sql
+--                ^^^ meta.role-name.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- SET SESSION AUTHORIZATION DEFAULT

@@ -41,8 +41,6 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-function-statement
     - meta_prepend: true
     - include: cql-create-aggregate
-    - include: cql-create-keyspace
-    - include: cql-create-type
     - include: cql-create-user
 
 ###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
@@ -94,31 +92,6 @@ contexts:
       push: maybe-function-call-argument-list
     - include: expect-column-names
 
-###[ DDL CREATE KEYSPACE STATEMENTS ]##########################################
-
-  cql-create-keyspace:
-    # <create keyspace statement> ::= CREATE KEYSPACE [ IF NOT EXISTS ] <keyspace name>
-    #   WITH <options>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-keyspace-statement
-    - match: \b(?i:keyspace)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - cql-inside-create-keyspace-statement
-        - expect-other-creation-name
-        - maybe-if-exists-clause
-
-  cql-inside-create-keyspace-statement:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - cql-inside-keyspace-with-clause
-    - include: inside-create-common-statement
-
-  cql-inside-keyspace-with-clause:
-    - include: cql-with-option-list
-    - include: else-pop
-
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
   inside-create-role-with-clause:
@@ -127,6 +100,23 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
     - meta_prepend: true
     - include: cql-with-option-list
+
+###[ DDL CREATE SCHEMA STATEMENTS ]############################################
+
+  inside-create-schema-statement:
+    # <create keyspace statement> ::= CREATE KEYSPACE [ IF NOT EXISTS ] <keyspace name>
+    #   WITH <options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-keyspace-statement
+    - meta_prepend: true
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - cql-inside-keyspace-with-clause
+
+  cql-inside-keyspace-with-clause:
+    - include: cql-with-option-list
+    - include: else-pop
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -176,26 +166,13 @@ contexts:
 
 ###[ DDL CREATE TYPE STATEMENTS ]##############################################
 
-  cql-create-type:
+  maybe-after-type-name:
     # <create type statement> ::= CREATE TYPE [ IF NOT EXISTS ] <udt name>
     #   ( <field definition> [ , <field definition> ... ] )
     # <field definition> ::= <identifier> <cql type>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#creating-a-udt
-    - match: \b(?i:type)\b
-      scope: keyword.other.ddl.cql
-      set:
-        - cql-inside-create-type-statement
-        - maybe-column-declaration-list
-        - expect-type-creation-name
-        - cql-maybe-create-type-if-exists-clause
-
-  cql-inside-create-type-statement:
-    - meta_scope: meta.type.sql
-    - include: inside-create-common-statement
-
-  cql-maybe-create-type-if-exists-clause:
-    - meta_include_prototype: false
-    - include: maybe-if-exists-clause
+    - meta_prepend: true
+    - include: column-declaration-list
 
 ###[ DDL CREATE USER STATEMENTS ]##############################################
 
@@ -207,7 +184,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - cql-maybe-user-options
-        - expect-other-creation-name
+        - expect-role-name-declaration
         - maybe-if-exists-clause
 
   cql-maybe-user-options:
@@ -244,8 +221,6 @@ contexts:
 
   maybe-alter-target:
     - meta_prepend: true
-    - include: cql-alter-keyspace
-    - include: cql-alter-role
     - include: cql-alter-user
     - include: cql-alter-view
 
@@ -257,30 +232,21 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - cql-maybe-user-options
-        - expect-other-name
-        - maybe-if-exists-clause
-
-###[ DDL ALTER KEYSPACE STATEMENTS ]###########################################
-
-  cql-alter-keyspace:
-    # <alter keyspace statement> ::= ALTER KEYSPACE [ IF EXISTS ] <keyspace name> WITH <options>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
-    - match: \b(?i:keyspace)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - cql-inside-alter-with-options-statement
-        - expect-other-name
+        - expect-role-name
         - maybe-if-exists-clause
 
   cql-inside-alter-with-options-statement:
+    - include: cql-alter-with-clauses
+    - include: alter-common
+    - include: inside-alter-common-statement
+
+  cql-alter-with-clauses:
     # WITH <options> | <role options> | <table options> (ALTER KEYSPACE | ROLE | MATERIALIZED VIEW)
     - match: \b(?i:with)\b
       scope: keyword.other.cql
       push:
         - with-clause-meta
         - cql-inside-alter-with-clause
-    - include: alter-common
-    - include: inside-alter-common-statement
 
   cql-inside-alter-with-clause:
     - include: cql-with-option-list
@@ -288,15 +254,19 @@ contexts:
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
-  cql-alter-role:
+  inside-alter-role-statement:
     # <alter role statement> ::= ALTER ROLE [ IF EXISTS ] <role name> WITH <role options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
-    - match: \b(?i:role)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - cql-inside-alter-with-options-statement
-        - expect-other-name
-        - maybe-if-exists-clause
+    - meta_prepend: true
+    - include: cql-alter-with-clauses
+
+###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
+
+  inside-alter-schema-statement:
+    # <alter keyspace statement> ::= ALTER KEYSPACE [ IF EXISTS ] <keyspace name> WITH <options>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
+    - meta_prepend: true
+    - include: cql-alter-with-clauses
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -600,7 +570,7 @@ contexts:
       scope: keyword.other.cql
     - match: \b(?i:of)\b
       scope: keyword.other.cql
-      push: expect-user-name
+      push: expect-role-name
     - match: \b(?i:norecursive)\b
       scope: storage.modifier.cql
     - include: grant-on-clauses
@@ -760,7 +730,7 @@ contexts:
     - include: cql-keyspace-resource
     - match: \b(?i:role)\b
       scope: keyword.other.cql
-      set: expect-user-name
+      set: expect-role-name
     - match: \b(?i:function)\b
       scope: keyword.other.cql
       set:

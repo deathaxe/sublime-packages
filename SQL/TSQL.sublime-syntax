@@ -491,7 +491,7 @@ contexts:
 
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
 
-  tsql-create-trigger:
+  inside-create-trigger-statement:
     # <create trigger statement> ::= CREATE [ OR ALTER ] TRIGGER [ <schema name> . ] <trigger name>
     #   ON { <table name> | <view name> } [ WITH <trigger option> [ , ... ] ]
     #   { FOR | AFTER | INSTEAD OF } { [ INSERT ] [ , ] [ UPDATE ] [ , ] [ DELETE ] }
@@ -504,46 +504,29 @@ contexts:
     #   AS <sql statement> [ ; ] [ ... ]
     # <trigger option> ::= ENCRYPTION | NATIVE_COMPILATION | SCHEMABINDING | <execute as clause>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-trigger-transact-sql
-    - match: \b(?i:trigger)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - tsql-inside-trigger-statement
-        - expect-other-creation-name
-
-  tsql-inside-trigger-statement:
+    - meta_prepend: true
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: tsql-trigger-target
     - include: tsql-routine-with-clauses
     - match: \b(?i:for|after)\b
       scope: keyword.other.ddl.sql
-      push: tsql-maybe-trigger-event-list
-    - match: \b(?i:instead)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - tsql-maybe-trigger-event-list
-        - maybe-instead-of-keyword
+      push: maybe-trigger-event-list
     # see <create trigger statement>: NOT FOR REPLICATION
     - include: not-operators
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: expect-routine-body
-    - include: pop-before-terminator
-    - include: else-pop
 
-  tsql-maybe-trigger-event-list:
+  maybe-trigger-event-list:
     # see <create trigger statement>: { FOR | AFTER | INSTEAD OF } <event> [ , ... ],
     #   FOR REPLICATION (of NOT FOR REPLICATION)
     # <event type> ::= CREATE_TABLE | ALTER_TABLE | DROP_TABLE | ... | LOGON
     # <event group> ::= DDL_DATABASE_LEVEL_EVENTS | DDL_TABLE_EVENTS | ...
     # https://learn.microsoft.com/en-us/sql/relational-databases/triggers/ddl-events
     # https://learn.microsoft.com/en-us/sql/relational-databases/triggers/ddl-event-groups
-    - match: \b(?i:insert|update|delete)\b
-      scope: keyword.other.ddl.sql
+    - meta_prepend: true
     - match: \b(?i:logon|[a-z]+(?:_[a-z]+)+)\b
       scope: constant.language.event.tsql
     - include: comma-separators
-    - include: tsql-inside-function-for-clause
+    - include: tsql-replication-modifiers
 
   tsql-trigger-target:
     # see <create ddl trigger statement>: ON { ALL SERVER | DATABASE }
@@ -581,7 +564,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - tsql-inside-create-user-statement
-        - expect-other-creation-name
+        - expect-role-name-declaration
 
   tsql-inside-create-user-statement:
     - include: create-with-clauses
@@ -598,7 +581,7 @@ contexts:
   tsql-inside-create-user-for-clause:
     - match: \b(?i:login)\b
       scope: storage.type.tsql
-      set: expect-user-name
+      set: expect-role-name
     - include: tsql-principal-sources
     - include: else-pop
 
@@ -711,8 +694,6 @@ contexts:
     - include: tsql-master-key
     - include: tsql-alter-key
     - include: tsql-alter-login
-    - include: tsql-alter-role
-    - include: tsql-alter-schema
 
   tsql-alter-authorization:
     # <alter authorization statement> ::= ALTER AUTHORIZATION ON [ <class type> :: ] <entity name>
@@ -731,7 +712,7 @@ contexts:
     - match: \b(?i:trigger)\b
       scope: keyword.other.ddl.sql
       set:
-        - tsql-inside-trigger-statement
+        - inside-create-trigger-statement
         - expect-other-name
 
   tsql-partition-object:
@@ -836,45 +817,29 @@ contexts:
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
-  tsql-alter-role:
+  inside-alter-role-statement:
     # see <alter role statement>
-    - match: \b(?i:role)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - tsql-inside-alter-role-statement
-        - expect-other-name
-
-  tsql-inside-alter-role-statement:
+    - meta_prepend: true
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
       push: tsql-inside-alter-role-member-clause
-    - include: alter-common
-    - include: inside-alter-common-statement
 
   tsql-inside-alter-role-member-clause:
     - match: \b(?i:member)\b
       scope: keyword.other.ddl.sql
-      set: expect-user-name
+      set: expect-role-name
     - include: else-pop
 
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
-  tsql-alter-schema:
+  inside-alter-schema-statement:
     # <alter schema statement> ::= ALTER SCHEMA <schema name>
     #   TRANSFER [ <entity type> :: ] <securable name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-schema-transact-sql
-    - match: \b(?i:schema)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - tsql-inside-alter-schema-statement
-        - expect-other-name
-
-  tsql-inside-alter-schema-statement:
+    - meta_prepend: true
     - match: \b(?i:transfer)\b
       scope: keyword.other.ddl.tsql
       push: tsql-qualified-identifier
-    - include: alter-common
-    - include: inside-alter-common-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -2088,10 +2053,14 @@ contexts:
       set: tsql-maybe-built-in-type
 
   tsql-inside-function-for-clause:
+    - include: tsql-replication-modifiers
+    - include: else-pop
+
+  tsql-replication-modifiers:
+    # FOR REPLICATION (of NOT FOR REPLICATION)
     - match: \b(?i:replication)\b
       scope: storage.modifier.tsql
       pop: 1
-    - include: else-pop
 
   tsql-routine-with-clauses:
     - match: \b(?i:with)\b
@@ -2393,7 +2362,7 @@ contexts:
         1: storage.type.tsql
         2: punctuation.accessor.double-colon.tsql
       set:
-        - user-name
+        - role-name
         - single-identifier
     - match: \b(?i:(object))(::)
       captures:

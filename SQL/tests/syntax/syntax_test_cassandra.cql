@@ -22,7 +22,7 @@ ALTER KEYSPACE IF EXISTS k WITH replication = {'class': 'SimpleStrategy'} AND du
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^^^^ keyword.operator.logical.sql
---                       ^ meta.other-name.sql
+--                       ^ meta.database-name.sql
 --                         ^^^^ keyword.other.cql
 --                              ^^^^^^^^^^^ string.unquoted.cql
 --                                          ^ keyword.operator.assignment.sql
@@ -47,7 +47,7 @@ ALTER KEYSPACE k
 --^^^^^^^^^^^^^^ meta.statement.alter.sql
 --^^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
---             ^ meta.other-name.sql
+--             ^ meta.database-name.sql
 WITH
 -- <- meta.statement.alter.sql meta.clause.with.sql keyword.other.cql
 --^^ meta.statement.alter.sql meta.clause.with.sql
@@ -95,7 +95,7 @@ ALTER ROLE r WITH PASSWORD = 'y' AND SUPERUSER = false;
 --                                                    ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.other-name.sql
+--         ^ meta.role-name.sql
 --           ^^^^ keyword.other.cql
 --                ^^^^^^^^ storage.modifier.cql
 --                         ^ keyword.operator.assignment.sql
@@ -116,7 +116,7 @@ ALTER ROLE r WITH ACCESS FROM ALL CIDRS AND LOGIN = true;
 --                                                      ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.other-name.sql
+--         ^ meta.role-name.sql
 --           ^^^^ keyword.other.cql
 --                ^^^^^^ storage.modifier.cql
 --                       ^^^^ keyword.other.cql
@@ -363,7 +363,7 @@ ALTER USER u WITH PASSWORD 'x' SUPERUSER;
 --                                      ^ - meta.statement
 --^^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
---         ^ meta.other-name.sql
+--         ^ meta.role-name.sql
 --           ^^^^ keyword.other.cql
 --                ^^^^^^^^ storage.modifier.cql
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -381,7 +381,7 @@ ALTER USER IF EXISTS u NOSUPERUSER;
 --    ^^^^ keyword.other.ddl.sql
 --         ^^ keyword.control.conditional.if.sql
 --            ^^^^^^ keyword.operator.logical.sql
---                   ^ meta.other-name.sql
+--                   ^ meta.role-name.sql
 --                     ^^^^^^^^^^^ storage.modifier.cql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -1039,7 +1039,7 @@ CREATE KEYSPACE killrvideo WITH replication = {'class':'SimpleStrategy', 'replic
 --                                                                                                ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl
 --     ^^^^^^^^ keyword.other
---              ^^^^^^^^^^ entity.name.struct.other
+--              ^^^^^^^^^^ entity.name.struct.database
 --                         ^^^^ keyword.other
 --                              ^^^^^^^^^^^ string.unquoted.cql
 --                                          ^ keyword.operator
@@ -1062,7 +1062,7 @@ CREATE KEYSPACE k WITH replication = {'class': 'SimpleStrategy', 'replication_fa
 --                                                                                       ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
---              ^ entity.name.struct.other.sql
+--              ^ entity.name.struct.database.sql
 --                ^^^^ keyword.other.sql
 --                     ^^^^^^^^^^^ string.unquoted.cql
 --                                 ^ keyword.operator.assignment.sql
@@ -1092,7 +1092,7 @@ CREATE KEYSPACE IF NOT EXISTS k
 --              ^^ keyword.control.conditional.if.sql
 --                 ^^^ keyword.operator.logical.sql
 --                     ^^^^^^ keyword.operator.logical.sql
---                            ^ entity.name.struct.other.sql
+--                            ^ entity.name.struct.database.sql
     WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 3} AND durable_writes = false;
 -- <- meta.statement.create.sql - meta.clause.with
 --^^ meta.statement.create.sql - meta.clause.with
@@ -1313,7 +1313,7 @@ CREATE ROLE r;
 --           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- CREATE ROLE <role name> WITH PASSWORD = <string> AND LOGIN = <boolean>
@@ -1324,7 +1324,7 @@ CREATE ROLE r WITH PASSWORD = 'x' AND LOGIN = true;
 --                                                ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^^^ storage.modifier.cql
 --                          ^ keyword.operator.assignment.sql
@@ -1348,7 +1348,7 @@ CREATE ROLE IF NOT EXISTS r WITH SUPERUSER = true AND OPTIONS = {'k': 'v'};
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^ keyword.operator.logical.sql
 --                 ^^^^^^ keyword.operator.logical.sql
---                        ^ entity.name.struct.other.sql
+--                        ^ entity.name.role.sql
 --                          ^^^^ keyword.other.sql
 --                               ^^^^^^^^^ storage.modifier.cql
 --                                         ^ keyword.operator.assignment.sql
@@ -1375,7 +1375,7 @@ CREATE ROLE r WITH HASHED PASSWORD = 'h' AND ACCESS TO DATACENTERS {'dc1', 'dc2'
 --                                                                               ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^ storage.modifier.cql
 --                        ^^^^^^^^ storage.modifier.cql
@@ -1405,7 +1405,7 @@ CREATE ROLE r WITH ACCESS
 --            ^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^ storage.modifier.cql
   TO ALL
@@ -2150,7 +2150,7 @@ CREATE TYPE ty (a int, b text);
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                            ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
---     ^^^^ keyword.other.ddl.cql
+--     ^^^^ keyword.other.ddl.sql
 --          ^^ entity.name.type.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -2168,26 +2168,26 @@ CREATE TYPE IF NOT EXISTS ks.ty (a int, b frozen<list<text>>);
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
---     ^^^^ meta.type.sql keyword.other.ddl.cql
---          ^^ meta.type.sql keyword.control.conditional.if.sql
---             ^^^ meta.type.sql keyword.operator.logical.sql
---                 ^^^^^^ meta.type.sql keyword.operator.logical.sql
---                        ^^ meta.type.sql entity.name.type.sql
---                          ^ meta.type.sql entity.name.type.sql punctuation.accessor.dot.sql
---                           ^^ meta.type.sql entity.name.type.sql
---                              ^ meta.type.sql punctuation.section.group.begin.sql
---                               ^ meta.type.sql meta.column-name.sql variable.other.member.declaration.sql
---                                 ^^^ meta.type.sql storage.type.sql
---                                    ^ meta.type.sql punctuation.separator.sequence.sql
---                                      ^ meta.type.sql meta.column-name.sql variable.other.member.declaration.sql
---                                        ^^^^^^ meta.type.sql storage.type.cql
---                                              ^ meta.type.sql meta.generic.cql punctuation.definition.generic.begin.cql
---                                               ^^^^ meta.type.sql meta.generic.cql storage.type.cql
---                                                   ^ meta.type.sql meta.generic.cql meta.generic.cql punctuation.definition.generic.begin.cql
---                                                    ^^^^ meta.type.sql meta.generic.cql meta.generic.cql storage.type.sql
---                                                        ^ meta.type.sql meta.generic.cql meta.generic.cql punctuation.definition.generic.end.cql
---                                                         ^ meta.type.sql meta.generic.cql punctuation.definition.generic.end.cql
---                                                          ^ meta.type.sql punctuation.section.group.end.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^^ keyword.control.conditional.if.sql
+--             ^^^ keyword.operator.logical.sql
+--                 ^^^^^^ keyword.operator.logical.sql
+--                        ^^ entity.name.type.sql
+--                          ^ entity.name.type.sql punctuation.accessor.dot.sql
+--                           ^^ entity.name.type.sql
+--                              ^ punctuation.section.group.begin.sql
+--                               ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                 ^^^ storage.type.sql
+--                                    ^ punctuation.separator.sequence.sql
+--                                      ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                        ^^^^^^ storage.type.cql
+--                                              ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                                               ^^^^ meta.generic.cql storage.type.cql
+--                                                   ^ meta.generic.cql meta.generic.cql punctuation.definition.generic.begin.cql
+--                                                    ^^^^ meta.generic.cql meta.generic.cql storage.type.sql
+--                                                        ^ meta.generic.cql meta.generic.cql punctuation.definition.generic.end.cql
+--                                                         ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                                          ^ punctuation.section.group.end.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -2201,7 +2201,7 @@ CREATE USER u;
 --           ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- CREATE USER IF NOT EXISTS <role name> WITH PASSWORD <string> SUPERUSER
@@ -2216,7 +2216,7 @@ CREATE USER IF NOT EXISTS u WITH PASSWORD 'x' SUPERUSER;
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^ keyword.operator.logical.sql
 --                 ^^^^^^ keyword.operator.logical.sql
---                        ^ entity.name.struct.other.sql
+--                        ^ entity.name.role.sql
 --                          ^^^^ keyword.other.cql
 --                               ^^^^^^^^ storage.modifier.cql
 --                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2232,7 +2232,7 @@ CREATE USER u WITH HASHED
 --            ^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
 --^^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.struct.other.sql
+--          ^ entity.name.role.sql
 --            ^^^^ keyword.other.cql
 --                 ^^^^^^ storage.modifier.cql
   PASSWORD 'p'
@@ -2439,7 +2439,7 @@ DROP KEYSPACE k;
 --             ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
---            ^ meta.other-name.sql
+--            ^ meta.database-name.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- DROP KEYSPACE IF EXISTS <keyspace name>
@@ -2451,7 +2451,7 @@ DROP KEYSPACE IF EXISTS k;
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
 --               ^^^^^^ keyword.operator.logical.sql
---                      ^ meta.other-name.sql
+--                      ^ meta.database-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -2482,7 +2482,7 @@ DROP ROLE r;
 --         ^ - meta.statement
 --^^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
---        ^ meta.other-name.sql
+--        ^ meta.role-name.sql
 --         ^ punctuation.terminator.statement.sql
 
 -- DROP ROLE IF EXISTS <role name>
@@ -2494,7 +2494,7 @@ DROP ROLE IF EXISTS r;
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ keyword.operator.logical.sql
---                  ^ meta.other-name.sql
+--                  ^ meta.role-name.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -2580,7 +2580,7 @@ DROP USER iffy ;
 --^^^^^^^^^^^^^ meta.statement.drop.sql
 --             ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql
---        ^^^^ meta.username.sql
+--        ^^^^ meta.role-name.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- DROP USER IF EXISTS <role name>
@@ -2591,7 +2591,7 @@ DROP USER IF EXISTS iffy ;
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ keyword.operator.logical.sql
---                  ^^^^ meta.username.sql
+--                  ^^^^ meta.role-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -2606,7 +2606,7 @@ GRANT r1 TO r2;
 --^^^ keyword.other.authorization.sql
 --    ^^ meta.other-name.sql
 --       ^^ keyword.context.sql
---          ^^ meta.username.sql
+--          ^^ meta.role-name.sql
 --            ^ punctuation.terminator.statement.sql
 
 -- GRANT SELECT ON ALL KEYSPACES TO <role name>
@@ -2620,7 +2620,7 @@ GRANT SELECT ON ALL KEYSPACES TO r;
 --              ^^^ storage.modifier.cql
 --                  ^^^^^^^^^ keyword.other.cql
 --                            ^^ keyword.context.sql
---                               ^ meta.username.sql
+--                               ^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- GRANT ALL PERMISSIONS ON KEYSPACE <keyspace name> TO <role name>
@@ -2635,7 +2635,7 @@ GRANT ALL PERMISSIONS ON KEYSPACE k TO r;
 --                       ^^^^^^^^ keyword.other.cql
 --                                ^ meta.other-name.sql
 --                                  ^^ keyword.context.sql
---                                     ^ meta.username.sql
+--                                     ^ meta.role-name.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- GRANT MODIFY ON TABLE <table name> TO <role name>
@@ -2651,7 +2651,7 @@ GRANT MODIFY ON TABLE ks.t TO r;
 --                      ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                       ^ meta.table-name.sql
 --                         ^^ keyword.context.sql
---                            ^ meta.username.sql
+--                            ^ meta.role-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
 -- GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE <keyspace name> TO <role name>
@@ -2668,7 +2668,7 @@ GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE k TO r;
 --                               ^^^^^^^^ keyword.other.cql
 --                                        ^ meta.other-name.sql
 --                                          ^^ keyword.context.sql
---                                             ^ meta.username.sql
+--                                             ^ meta.role-name.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- GRANT EXECUTE ON FUNCTION <function name> ( <cql type> ) TO <role name>
@@ -2687,7 +2687,7 @@ GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 --                             ^^^ storage.type.sql
 --                                ^ punctuation.section.group.end.sql
 --                                  ^^ keyword.context.sql
---                                     ^ meta.username.sql
+--                                     ^ meta.role-name.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- GRANT ALL PERMISSIONS ON ALL KEYSPACES TO <role name>
@@ -2708,7 +2708,7 @@ GRANT ALL
 --              ^ - meta.statement
 --^^^^^^^^^ keyword.other.cql
 --          ^^ keyword.context.sql
---             ^ meta.username.sql
+--             ^ meta.role-name.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3017,7 +3017,7 @@ LIST ROLES OF r NORECURSIVE;
 --^^ keyword.other.cql
 --   ^^^^^ keyword.other.cql
 --         ^^ keyword.other.cql
---            ^ meta.username.sql
+--            ^ meta.role-name.sql
 --              ^^^^^^^^^^^ storage.modifier.cql
 --                         ^ punctuation.terminator.statement.sql
 
@@ -3039,7 +3039,7 @@ LIST ALL PERMISSIONS OF r;
 --   ^^^ constant.language.sql
 --       ^^^^^^^^^^^ constant.language.cql
 --                   ^^ keyword.other.cql
---                      ^ meta.username.sql
+--                      ^ meta.role-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- LIST SELECT ON <resource> OF <role name> NORECURSIVE
@@ -3052,7 +3052,7 @@ LIST SELECT ON t OF r NORECURSIVE;
 --          ^^ keyword.other.sql
 --             ^ meta.table-name.sql
 --               ^^ keyword.other.cql
---                  ^ meta.username.sql
+--                  ^ meta.role-name.sql
 --                    ^^^^^^^^^^^ storage.modifier.cql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -3081,7 +3081,7 @@ REVOKE r1 FROM r2;
 --^^^^ keyword.other.ddl.sql
 --     ^^ meta.other-name.sql
 --        ^^^^ keyword.context.sql
---             ^^ meta.username.sql
+--             ^^ meta.role-name.sql
 --               ^ punctuation.terminator.statement.sql
 
 -- REVOKE DESCRIBE ON ALL ROLES FROM <role name>
@@ -3095,7 +3095,7 @@ REVOKE DESCRIBE ON ALL ROLES FROM r;
 --                 ^^^ storage.modifier.cql
 --                     ^^^^^ keyword.other.cql
 --                           ^^^^ keyword.context.sql
---                                ^ meta.username.sql
+--                                ^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- REVOKE AUTHORIZE ON ROLE <role name> FROM <role name>
@@ -3107,9 +3107,9 @@ REVOKE AUTHORIZE ON ROLE r1 FROM r2;
 --     ^^^^^^^^^ constant.language.cql
 --               ^^ keyword.other.sql
 --                  ^^^^ keyword.other.cql
---                       ^^ meta.username.sql
+--                       ^^ meta.role-name.sql
 --                          ^^^^ keyword.context.sql
---                               ^^ meta.username.sql
+--                               ^^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- REVOKE EXECUTE ON ALL MBEANS FROM <role name>
@@ -3123,7 +3123,7 @@ REVOKE EXECUTE ON ALL MBEANS FROM r;
 --                ^^^ storage.modifier.cql
 --                    ^^^^^^ keyword.other.cql
 --                           ^^^^ keyword.context.sql
---                                ^ meta.username.sql
+--                                ^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- REVOKE MODIFY ON MBEAN <string> FROM <role name>
@@ -3139,7 +3139,7 @@ REVOKE MODIFY ON MBEAN 'org.apache.cassandra.db:type=Tables' FROM r;
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                           ^^^^ keyword.context.sql
---                                                                ^ meta.username.sql
+--                                                                ^ meta.role-name.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------

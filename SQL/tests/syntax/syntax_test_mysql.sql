@@ -805,7 +805,7 @@ SELECT b'0102';
 ALTER DATABASE db_name
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
 -- ^^^ meta.statement.alter.sql
---    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.database.sql
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- ^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^ meta.database-name.sql
@@ -816,18 +816,18 @@ ALTER DATABASE db_name UPGRADE DATA DIRECTORY NA
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                            ^^ - meta.statement
 -- ^^ keyword.other.ddl.sql
---    ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
---             ^^^^^^^ meta.database.sql meta.database-name.sql
---                     ^^^^^^^ meta.database.sql keyword.other.ddl.sql
---                             ^^^^ meta.database.sql keyword.other.ddl.sql
---                                  ^^^^^^^^^ meta.database.sql keyword.other.ddl.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ meta.database-name.sql
+--                     ^^^^^^^ keyword.other.ddl.sql
+--                             ^^^^ keyword.other.ddl.sql
+--                                  ^^^^^^^^^ keyword.other.ddl.sql
 --                                            ^^ meta.column-name.sql
 
 -- ALTER DATABASE <database name> UPGRADE DATA DIRECTORY NAME
 ALTER DATABASE db_name UPGRADE DATA DIRECTORY NAME
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
 -- ^^^ meta.statement.alter.sql - meta.database
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.database.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- ^^ keyword.other.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^ meta.database-name.sql
@@ -843,13 +843,13 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                              ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
---    ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
---             ^ meta.database.sql meta.database-name.sql
---               ^^^^^^^ meta.database.sql variable.parameter.database.sql
---                       ^^^^^^^^^ meta.database.sql variable.parameter.database.sql
---                                 ^^^ meta.database.sql variable.parameter.database.sql
---                                     ^ meta.database.sql keyword.operator.assignment.sql
---                                       ^^^^^^^ meta.database.sql string.unquoted.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.database-name.sql
+--               ^^^^^^^ variable.parameter.database.sql
+--                       ^^^^^^^^^ variable.parameter.database.sql
+--                                 ^^^ variable.parameter.database.sql
+--                                     ^ keyword.operator.assignment.sql
+--                                       ^^^^^^^ string.unquoted.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> DEFAULT CHARACTER SET = <character set name> DEFAULT COLLATE = <collation name>
@@ -858,17 +858,17 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4 DEFAULT COLLATE = utf8mb4_bin;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                                                            ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
---    ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
---             ^ meta.database.sql meta.database-name.sql
---               ^^^^^^^ meta.database.sql variable.parameter.database.sql
---                       ^^^^^^^^^ meta.database.sql variable.parameter.database.sql
---                                 ^^^ meta.database.sql variable.parameter.database.sql
---                                     ^ meta.database.sql keyword.operator.assignment.sql
---                                       ^^^^^^^ meta.database.sql string.unquoted.sql
---                                               ^^^^^^^ meta.database.sql variable.parameter.database.sql
---                                                       ^^^^^^^ meta.database.sql variable.parameter.database.sql
---                                                               ^ meta.database.sql keyword.operator.assignment.sql
---                                                                 ^^^^^^^^^^^ meta.database.sql string.unquoted.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.database-name.sql
+--               ^^^^^^^ variable.parameter.database.sql
+--                       ^^^^^^^^^ variable.parameter.database.sql
+--                                 ^^^ variable.parameter.database.sql
+--                                     ^ keyword.operator.assignment.sql
+--                                       ^^^^^^^ string.unquoted.sql
+--                                               ^^^^^^^ variable.parameter.database.sql
+--                                                       ^^^^^^^ variable.parameter.database.sql
+--                                                               ^ keyword.operator.assignment.sql
+--                                                                 ^^^^^^^^^^^ string.unquoted.sql
 --                                                                            ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> ENCRYPTION = 'Y' READ ONLY = 1
@@ -877,17 +877,17 @@ ALTER DATABASE d ENCRYPTION = 'Y' READ ONLY = 1;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                             ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
---    ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
---             ^ meta.database.sql meta.database-name.sql
---               ^^^^^^^^^^ meta.database.sql variable.parameter.database.sql
---                          ^ meta.database.sql keyword.operator.assignment.sql
---                            ^ meta.database.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                             ^ meta.database.sql meta.string.sql string.quoted.single.sql
---                              ^ meta.database.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                ^^^^ meta.database.sql variable.parameter.database.sql
---                                     ^^^^ meta.database.sql variable.parameter.database.sql
---                                          ^ meta.database.sql keyword.operator.assignment.sql
---                                            ^ meta.database.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.database-name.sql
+--               ^^^^^^^^^^ variable.parameter.database.sql
+--                          ^ keyword.operator.assignment.sql
+--                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^ meta.string.sql string.quoted.single.sql
+--                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                ^^^^ variable.parameter.database.sql
+--                                     ^^^^ variable.parameter.database.sql
+--                                          ^ keyword.operator.assignment.sql
+--                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> READ ONLY DEFAULT
@@ -896,11 +896,11 @@ ALTER DATABASE d READ ONLY DEFAULT;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
---    ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
---             ^ meta.database.sql meta.database-name.sql
---               ^^^^ meta.database.sql variable.parameter.database.sql
---                    ^^^^ meta.database.sql variable.parameter.database.sql
---                         ^^^^^^^ meta.database.sql constant.language.default.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.database-name.sql
+--               ^^^^ variable.parameter.database.sql
+--                    ^^^^ variable.parameter.database.sql
+--                         ^^^^^^^ constant.language.default.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE CHARACTER SET <character set name>
@@ -909,10 +909,10 @@ ALTER DATABASE CHARACTER SET utf8mb4;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                  ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
---    ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
---             ^^^^^^^^^ meta.database.sql variable.parameter.database.sql
---                       ^^^ meta.database.sql variable.parameter.database.sql
---                           ^^^^^^^ meta.database.sql string.unquoted.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^^ variable.parameter.database.sql
+--                       ^^^ variable.parameter.database.sql
+--                           ^^^^^^^ string.unquoted.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> DEFAULT COLLATE <collation name> (split over lines)
@@ -920,21 +920,21 @@ ALTER DATABASE d
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^ meta.statement.alter.sql
 -- ^^ keyword.other.ddl.sql
---    ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
---             ^ meta.database.sql meta.database-name.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.database-name.sql
   DEFAULT
 -- <- meta.statement.alter.sql
 -- ^^^^^^ meta.statement.alter.sql
--- ^^^^^^ meta.database.sql variable.parameter.database.sql
+-- ^^^^^^ variable.parameter.database.sql
   COLLATE
 -- <- meta.statement.alter.sql
 -- ^^^^^^ meta.statement.alter.sql
--- ^^^^^^ meta.database.sql variable.parameter.database.sql
+-- ^^^^^^ variable.parameter.database.sql
   utf8mb4_bin;
 -- <- meta.statement.alter.sql
 -- ^^^^^^^^^^ meta.statement.alter.sql
 --           ^ - meta.statement
--- ^^^^^^^^^^ meta.database.sql string.unquoted.sql
+-- ^^^^^^^^^^ string.unquoted.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1293,15 +1293,15 @@ ALTER LIBRARY jslib.lib1 COMMENT "x";
 ALTER SCHEMA schema_name
 -- <- meta.statement.alter.sql keyword.other.ddl.sql
 -- ^^^ meta.statement.alter.sql
---    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.database.sql
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 -- ^^ keyword.other.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^^^^^^^^^ meta.database-name.sql
 
 -- <alter database option> ::= CHARACTER SET = <character set name>
     CHARACTER SET = 'utf-8'
--- <- meta.statement.alter.sql meta.database.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.database.sql
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --  ^^^^^^^^^ variable.parameter.database.sql
 --            ^^^ variable.parameter.database.sql
 --                ^ keyword.operator.assignment.sql
@@ -1309,8 +1309,8 @@ ALTER SCHEMA schema_name
 
 -- <alter database option> ::= DEFAULT CHARACTER SET = <character set name>
     DEFAULT CHARACTER SET = 'utf-16'
--- <- meta.statement.alter.sql meta.database.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.database.sql
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --  ^^^^^^^ variable.parameter.database.sql
 --          ^^^^^^^^^ variable.parameter.database.sql
 --                    ^^^ variable.parameter.database.sql
@@ -1319,16 +1319,16 @@ ALTER SCHEMA schema_name
 
 -- <alter database option> ::= COLLATE = <collation name>
     COLLATE = 'collation'
--- <- meta.statement.alter.sql meta.database.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.database.sql
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --  ^^^^^^^ variable.parameter.database.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 
 -- <comment option> ::= COMMENT = <string literal>
     COMMENT = 'My new database'
--- <- meta.statement.alter.sql meta.database.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.database.sql
+-- <- meta.statement.alter.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --  ^^^^^^^ variable.parameter.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -2793,7 +2793,7 @@ ALTER DEFINER = user@host EVENT event_name
 -- ^^ keyword.other.ddl.sql
 --    ^^^^^^^ variable.parameter.definer.sql
 --            ^ keyword.operator.assignment.sql
---              ^^^^^^^^^ meta.username.sql
+--              ^^^^^^^^^ meta.role-name.sql
 --                  ^ punctuation.accessor.at.sql
 --                        ^^^^^ keyword.other.ddl.sql
 --                              ^^^^^^^^^^ meta.event-name.sql
@@ -2811,14 +2811,14 @@ ALTER USER IF EXISTS
     user1,
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^ meta.statement.alter.sql meta.user.sql
---  ^^^^^ meta.username.sql
+--  ^^^^^ meta.role-name.sql
 --       ^ punctuation.separator.sequence.sql
 
 -- <account name> IDENTIFIED BY <string literal>
     user2 IDENTIFIED BY 'password',
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
---  ^^^^^ meta.username.sql
+--  ^^^^^ meta.role-name.sql
 --        ^^^^^^^^^^ keyword.other.ddl.sql
 --                   ^^ keyword.other.ddl.sql
 --                      ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -2828,7 +2828,7 @@ ALTER USER IF EXISTS
     user3 IDENTIFIED BY PASSWORD 'password_hash',
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
---  ^^^^^ meta.username.sql
+--  ^^^^^ meta.role-name.sql
 --        ^^^^^^^^^^ keyword.other.ddl.sql
 --                   ^^ keyword.other.ddl.sql
 --                      ^^^^^^^^ storage.modifier.sql
@@ -2839,7 +2839,7 @@ ALTER USER IF EXISTS
     user4 IDENTIFIED VIA
 -- <- meta.statement.alter.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user.sql
---  ^^^^^ meta.username.sql
+--  ^^^^^ meta.role-name.sql
 --        ^^^^^^^^^^ keyword.other.ddl.sql
 --                   ^^^ keyword.other.ddl.sql
 
@@ -2994,12 +2994,12 @@ ALTER USER u DEFAULT ROLE r1, r2;
 --                              ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                   ^^^^ meta.user.sql keyword.other.ddl.sql
---                        ^^ meta.user.sql meta.username.sql
+--                        ^^ meta.user.sql meta.role-name.sql
 --                          ^ meta.user.sql punctuation.separator.sequence.sql
---                            ^^ meta.user.sql meta.username.sql
+--                            ^^ meta.user.sql meta.role-name.sql
 --                              ^ punctuation.terminator.statement.sql
 
 -- ALTER USER <account name> DEFAULT ROLE ALL
@@ -3009,7 +3009,7 @@ ALTER USER u DEFAULT ROLE ALL;
 --                           ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                   ^^^^ meta.user.sql keyword.other.ddl.sql
 --                        ^^^ meta.user.sql constant.language.sql
@@ -3024,7 +3024,7 @@ ALTER USER u IDENTIFIED WITH caching_sha2_password BY RANDOM PASSWORD;
 --                                                                   ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                      ^^^^ meta.user.sql keyword.other.ddl.sql
 --                           ^^^^^^^^^^^^^^^^^^^^^ meta.user.sql meta.other-name.sql
@@ -3040,7 +3040,7 @@ ALTER USER u IDENTIFIED BY RANDOM PASSWORD;
 --                                        ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                      ^^ meta.user.sql keyword.other.ddl.sql
 --                         ^^^^^^ meta.user.sql storage.modifier.mysql
@@ -3055,7 +3055,7 @@ ALTER USER u PASSWORD HISTORY 5 PASSWORD REUSE INTERVAL 30 DAY COMMENT 'x';
 --                                                                        ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                    ^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                            ^ meta.user.sql meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3077,7 +3077,7 @@ ALTER USER u ATTRIBUTE '{}';
 --                         ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^^^ meta.user.sql variable.parameter.sql
 --                     ^ meta.user.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^^ meta.user.sql meta.string.sql string.quoted.single.sql
@@ -3091,7 +3091,7 @@ ALTER USER u REQUIRE ISSUER 'i';
 --                             ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                   ^^^^^^ meta.user.sql constant.language.sql
 --                          ^ meta.user.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -3106,7 +3106,7 @@ ALTER USER u IDENTIFIED BY 'x' REQUIRE ISSUER 'i' AND SUBJECT 's';
 --                                                               ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                      ^^ meta.user.sql keyword.other.ddl.sql
 --                         ^ meta.user.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -3131,7 +3131,7 @@ ALTER USER u IDENTIFIED BY 'x' PASSWORD EXPIRE;
 --                                            ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                      ^^ meta.user.sql keyword.other.ddl.sql
 --                         ^ meta.user.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -3148,7 +3148,7 @@ ALTER USER u IDENTIFIED BY 'x' REPLACE 'y' RETAIN CURRENT PASSWORD;
 --                                                                ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                      ^^ meta.user.sql keyword.other.ddl.sql
 --                         ^ meta.user.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -3170,7 +3170,7 @@ ALTER USER u PASSWORD REQUIRE CURRENT OPTIONAL;
 --                                            ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                    ^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                            ^^^^^^^ meta.user.sql keyword.other.ddl.sql
@@ -3184,7 +3184,7 @@ ALTER USER u PASSWORD REQUIRE CURRENT DEFAULT;
 --                                           ^ - meta.statement
 -- ^^ keyword.other.ddl.sql
 --    ^^^^ meta.user.sql keyword.other.ddl.sql
---         ^ meta.user.sql meta.username.sql
+--         ^ meta.user.sql meta.role-name.sql
 --           ^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                    ^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                            ^^^^^^^ meta.user.sql keyword.other.ddl.sql
@@ -3310,9 +3310,9 @@ ALTER DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v AS SELECT 1;
 -- ^^ keyword.other.ddl.sql
 --    ^^^^^^^ variable.parameter.definer.sql
 --            ^ keyword.operator.assignment.sql
---              ^^^^^ meta.username.sql
---                   ^ meta.username.sql punctuation.accessor.at.sql
---                    ^^^^^^^^^ meta.username.sql
+--              ^^^^^ meta.role-name.sql
+--                   ^ meta.role-name.sql punctuation.accessor.at.sql
+--                    ^^^^^^^^^ meta.role-name.sql
 --                              ^^^ storage.modifier.sql
 --                                  ^^^^^^^^ storage.modifier.sql
 --                                           ^^^^^^^ constant.language.user.sql
@@ -3507,13 +3507,13 @@ CLONE INSTANCE FROM 'user'@'host':3306 IDENTIFIED BY 'pw' DATA DIRECTORY = '/clo
 -- ^^ keyword.other.mysql
 --    ^^^^^^^^ keyword.other.mysql
 --             ^^^^ keyword.other.mysql
---                  ^ meta.username.sql punctuation.definition.identifier.begin.sql
---                   ^^^^ meta.username.sql
---                       ^ meta.username.sql punctuation.definition.identifier.end.sql
---                        ^ meta.username.sql punctuation.accessor.at.sql
---                         ^ meta.username.sql punctuation.definition.identifier.begin.sql
---                          ^^^^ meta.username.sql
---                              ^ meta.username.sql punctuation.definition.identifier.end.sql
+--                  ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                   ^^^^ meta.role-name.sql
+--                       ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--                        ^ meta.role-name.sql punctuation.accessor.at.sql
+--                         ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                          ^^^^ meta.role-name.sql
+--                              ^ meta.role-name.sql punctuation.definition.identifier.end.sql
 --                               ^ punctuation.separator.port.mysql
 --                                ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^^^^^^^^^^ keyword.other.mysql
@@ -3578,9 +3578,9 @@ CLONE INSTANCE FROM u@h:3306 IDENTIFIED BY 'pw' DATA DIRECTORY '/clone' REQUIRE 
 -- ^^ keyword.other.mysql
 --    ^^^^^^^^ keyword.other.mysql
 --             ^^^^ keyword.other.mysql
---                  ^ meta.username.sql
---                   ^ meta.username.sql punctuation.accessor.at.sql
---                    ^ meta.username.sql
+--                  ^ meta.role-name.sql
+--                   ^ meta.role-name.sql punctuation.accessor.at.sql
+--                    ^ meta.role-name.sql
 --                     ^ punctuation.separator.port.mysql
 --                      ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^^^^^^^^^^ keyword.other.mysql
@@ -3607,13 +3607,13 @@ CLONE INSTANCE FROM 'u'@'h':3306 IDENTIFIED BY 'pw' REQUIRE SSL;
 -- ^^ keyword.other.mysql
 --    ^^^^^^^^ keyword.other.mysql
 --             ^^^^ keyword.other.mysql
---                  ^ meta.username.sql punctuation.definition.identifier.begin.sql
---                   ^ meta.username.sql
---                    ^ meta.username.sql punctuation.definition.identifier.end.sql
---                     ^ meta.username.sql punctuation.accessor.at.sql
---                      ^ meta.username.sql punctuation.definition.identifier.begin.sql
---                       ^ meta.username.sql
---                        ^ meta.username.sql punctuation.definition.identifier.end.sql
+--                  ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                   ^ meta.role-name.sql
+--                    ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--                     ^ meta.role-name.sql punctuation.accessor.at.sql
+--                      ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                       ^ meta.role-name.sql
+--                        ^ meta.role-name.sql punctuation.definition.identifier.end.sql
 --                         ^ punctuation.separator.port.mysql
 --                          ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^^^^^^^^^^ keyword.other.mysql
@@ -3746,7 +3746,7 @@ CREATE ASSERTION a CHECK (1 = 1);
 CREATE DATABASE db_name
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^ meta.statement.create.sql - meta.database
---     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^^ entity.name.struct.database.sql
@@ -3755,7 +3755,7 @@ CREATE DATABASE db_name
 CREATE DATABASE IF NOT EXISTS db_name
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^ meta.statement.create.sql - meta.database
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^ keyword.control.conditional.if.sql
@@ -3767,7 +3767,7 @@ CREATE DATABASE IF NOT EXISTS db_name
 CREATE OR REPLACE DATABASE db_name
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.database
---                ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+--                ^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^ keyword.other.ddl.sql
 --        ^^^^^^^ keyword.other.ddl.sql
@@ -3796,15 +3796,15 @@ CREATE DATABASE d COLLATE utf8mb4_bin DEFAULT ENCRYPTION 'Y';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                          ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
---     ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
---              ^ meta.database.sql entity.name.struct.database.sql
---                ^^^^^^^ meta.database.sql variable.parameter.database.sql
---                        ^^^^^^^^^^^ meta.database.sql string.unquoted.sql
---                                    ^^^^^^^ meta.database.sql variable.parameter.database.sql
---                                            ^^^^^^^^^^ meta.database.sql variable.parameter.database.sql
---                                                       ^ meta.database.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                        ^ meta.database.sql meta.string.sql string.quoted.single.sql
---                                                         ^ meta.database.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.struct.database.sql
+--                ^^^^^^^ variable.parameter.database.sql
+--                        ^^^^^^^^^^^ string.unquoted.sql
+--                                    ^^^^^^^ variable.parameter.database.sql
+--                                            ^^^^^^^^^^ variable.parameter.database.sql
+--                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                        ^ meta.string.sql string.quoted.single.sql
+--                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -4235,7 +4235,7 @@ CREATE DEFINER=`root`@`%` FUNCTION `RandString`(length SMALLINT(3), initial_seed
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ variable.parameter.definer.sql
 --            ^ keyword.operator.assignment.sql
---             ^^^^^^^^^^ meta.username.sql
+--             ^^^^^^^^^^ meta.role-name.sql
 --             ^ punctuation.definition.identifier.begin.sql
 --                  ^ punctuation.definition.identifier.end.sql
 --                   ^ punctuation.accessor.at.sql
@@ -5264,9 +5264,9 @@ CASE WHEN CURRENT_ROLE_IN('admin') THEN pass_column ELSE sha2(pass_column, 256) 
 --   ^^^^ keyword.control.conditional.when.sql
 --        ^^^^^^^^^^^^^^^ support.function.sql
 --                       ^ punctuation.section.arguments.begin.sql
---                        ^ meta.username.sql punctuation.definition.identifier.begin.sql
---                         ^^^^^ meta.username.sql
---                              ^ meta.username.sql punctuation.definition.identifier.end.sql
+--                        ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                         ^^^^^ meta.role-name.sql
+--                              ^ meta.role-name.sql punctuation.definition.identifier.end.sql
 --                               ^ punctuation.section.arguments.end.sql
 --                                 ^^^^ keyword.control.conditional.then.sql
 --                                      ^^^^^^^^^^^ meta.column-name.sql
@@ -5300,17 +5300,17 @@ CREATE MASKING POLICY p (x) CASE WHEN CURRENT_USER_IN('u1'@'%', u2@localhost) TH
 --                               ^^^^ keyword.control.conditional.when.sql
 --                                    ^^^^^^^^^^^^^^^ support.function.sql
 --                                                   ^ punctuation.section.arguments.begin.sql
---                                                    ^ meta.username.sql punctuation.definition.identifier.begin.sql
---                                                     ^^ meta.username.sql
---                                                       ^ meta.username.sql punctuation.definition.identifier.end.sql
---                                                        ^ meta.username.sql punctuation.accessor.at.sql
---                                                         ^ meta.username.sql punctuation.definition.identifier.begin.sql
---                                                          ^ meta.username.sql constant.other.wildcard.percent.sql
---                                                           ^ meta.username.sql punctuation.definition.identifier.end.sql
+--                                                    ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                                                     ^^ meta.role-name.sql
+--                                                       ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--                                                        ^ meta.role-name.sql punctuation.accessor.at.sql
+--                                                         ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                                                          ^ meta.role-name.sql constant.other.wildcard.percent.sql
+--                                                           ^ meta.role-name.sql punctuation.definition.identifier.end.sql
 --                                                            ^ punctuation.separator.arguments.sql
---                                                              ^^ meta.username.sql
---                                                                ^ meta.username.sql punctuation.accessor.at.sql
---                                                                 ^^^^^^^^^ meta.username.sql
+--                                                              ^^ meta.role-name.sql
+--                                                                ^ meta.role-name.sql punctuation.accessor.at.sql
+--                                                                 ^^^^^^^^^ meta.role-name.sql
 --                                                                          ^ punctuation.section.arguments.end.sql
 --                                                                            ^^^^ keyword.control.conditional.then.sql
 --                                                                                 ^ meta.column-name.sql
@@ -5888,7 +5888,7 @@ CREATE ROLE role
 --    ^ - keyword
 --     ^^^^ keyword.other.ddl.sql
 --         ^ - keyword - entity
---          ^^^^ entity.name.user.sql
+--          ^^^^ entity.name.role.sql
 --              ^ - entity
 
 -- CREATE ROLE IF NOT EXISTS <role name>
@@ -5906,7 +5906,7 @@ CREATE ROLE IF NOT EXISTS role
 --                ^ - keyword
 --                 ^^^^^^ keyword.operator.logical.sql
 --                       ^ - keyword - entity
---                        ^^^^ entity.name.user.sql
+--                        ^^^^ entity.name.role.sql
 --                            ^ - entity
 
 -- CREATE OR REPLACE ROLE IF NOT EXISTS <role name>
@@ -5921,7 +5921,7 @@ CREATE OR REPLACE ROLE IF NOT EXISTS role
 --                     ^^ keyword.control.conditional.if.sql
 --                        ^^^ keyword.operator.logical.sql
 --                            ^^^^^^ keyword.operator.logical.sql
---                                   ^^^^ entity.name.user.sql
+--                                   ^^^^ entity.name.role.sql
 
 -- CREATE OR REPLACE ROLE <role name> <with admin clause>
 CREATE OR REPLACE ROLE with WITH ADMIN lorinda@localhost
@@ -5931,10 +5931,10 @@ CREATE OR REPLACE ROLE with WITH ADMIN lorinda@localhost
 --     ^^ keyword.other.ddl.sql
 --        ^^^^^^^ keyword.other.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
---                     ^^^^ entity.name.user.sql
---                          ^^^^ keyword.other.ddl.sql
---                               ^^^^^ keyword.other.ddl.sql
---                                     ^^^^^^^^^^^^^^^^^ meta.username.sql
+--                     ^^^^ entity.name.role.sql
+--                          ^^^^ keyword.other.sql
+--                               ^^^^^ storage.modifier.sql
+--                                     ^^^^^^^^^^^^^^^^^ meta.role-name.sql
 --                                            ^ punctuation.accessor.at.sql
 
 -- CREATE ROLE <role name> WITH ADMIN CURRENT_ROLE
@@ -5944,9 +5944,9 @@ CREATE ROLE role WITH ADMIN CURRENT_ROLE
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --               ^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^^^^ entity.name.user.sql
---               ^^^^ keyword.other.ddl.sql
---                    ^^^^^ keyword.other.ddl.sql
+--          ^^^^ entity.name.role.sql
+--               ^^^^ keyword.other.sql
+--                    ^^^^^ storage.modifier.sql
 --                          ^^^^^^^^^^^^ support.function.user.sql
 
 -- CREATE ROLE <role name> , <role name> , <role name>
@@ -5956,19 +5956,19 @@ CREATE ROLE r1, 'r2'@'%', r3@localhost;
 --                                    ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ meta.user.sql keyword.other.ddl.sql
---          ^^ meta.user.sql entity.name.user.sql
+--          ^^ meta.user.sql entity.name.role.sql
 --            ^ meta.user.sql punctuation.separator.sequence.sql
---              ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.begin.sql
---               ^^ meta.user.sql entity.name.user.sql
---                 ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.end.sql
---                  ^ meta.user.sql entity.name.user.sql punctuation.accessor.at.sql
---                   ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.begin.sql
---                    ^ meta.user.sql entity.name.user.sql constant.other.wildcard.percent.sql
---                     ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.end.sql
+--              ^ meta.user.sql entity.name.role.sql punctuation.definition.identifier.begin.sql
+--               ^^ meta.user.sql entity.name.role.sql
+--                 ^ meta.user.sql entity.name.role.sql punctuation.definition.identifier.end.sql
+--                  ^ meta.user.sql entity.name.role.sql punctuation.accessor.at.sql
+--                   ^ meta.user.sql entity.name.role.sql punctuation.definition.identifier.begin.sql
+--                    ^ meta.user.sql entity.name.role.sql constant.other.wildcard.percent.sql
+--                     ^ meta.user.sql entity.name.role.sql punctuation.definition.identifier.end.sql
 --                      ^ meta.user.sql punctuation.separator.sequence.sql
---                        ^^ meta.user.sql entity.name.user.sql
---                          ^ meta.user.sql entity.name.user.sql punctuation.accessor.at.sql
---                           ^^^^^^^^^ meta.user.sql entity.name.user.sql
+--                        ^^ meta.user.sql entity.name.role.sql
+--                          ^ meta.user.sql entity.name.role.sql punctuation.accessor.at.sql
+--                           ^^^^^^^^^ meta.user.sql entity.name.role.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5979,7 +5979,7 @@ CREATE ROLE r1, 'r2'@'%', r3@localhost;
 CREATE SCHEMA schema_name
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^ meta.statement.create.sql - meta.database
---     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+--     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^^^^^^^ entity.name.struct.database.sql
@@ -5988,7 +5988,7 @@ CREATE SCHEMA schema_name
 CREATE SCHEMA IF NOT EXISTS schema_name
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^ meta.statement.create.sql - meta.database
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
@@ -6000,7 +6000,7 @@ CREATE SCHEMA IF NOT EXISTS schema_name
 CREATE OR REPLACE SCHEMA schema_name
 -- <- meta.statement.create.sql keyword.other.ddl.sql
 -- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.database
---                ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+--                ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^ keyword.other.ddl.sql
 --        ^^^^^^^ keyword.other.ddl.sql
@@ -6009,8 +6009,8 @@ CREATE OR REPLACE SCHEMA schema_name
 
 -- <create database option> ::= CHARACTER SET = <character set name>
     CHARACTER SET = 'utf-8'
--- <- meta.statement.create.sql meta.database.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^^^ variable.parameter.database.sql
 --            ^^^ variable.parameter.database.sql
 --                ^ keyword.operator.assignment.sql
@@ -6019,37 +6019,37 @@ CREATE OR REPLACE SCHEMA schema_name
 -- <create database option> ::= DEFAULT CHARACTER SET = <character set name>
 --   | DEFAULT CHARSET = ... | COLLATE = <collation name>
     DEFAULT CHARACTER SET = 'utf-16'
--- <- meta.statement.create.sql meta.database.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^ variable.parameter.database.sql
 --          ^^^^^^^^^ variable.parameter.database.sql
 --                    ^^^ variable.parameter.database.sql
 --                        ^ keyword.operator.assignment.sql
 --                          ^^^^^^^^ meta.string.sql string.quoted.single.sql
     DEFAULT CHARSET=utf8
--- <- meta.statement.create.sql meta.database.sql
+-- <- meta.statement.create.sql
 --  ^^^^^^^ variable.parameter.database.sql
 --          ^^^^^^^ variable.parameter.database.sql
 --                 ^ keyword.operator.assignment.sql
     COLLATE = 'collation'
--- <- meta.statement.create.sql meta.database.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^ variable.parameter.database.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 
 -- <comment option> ::= COMMENT = <string literal>
     COMMENT = 'My new database'
--- <- meta.statement.create.sql meta.database.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^ variable.parameter.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 
 -- <comment option> ::= COMMENT <string literal>
     COMMENT 'My new database'
--- <- meta.statement.create.sql meta.database.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.database.sql
+-- <- meta.statement.create.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^ variable.parameter.sql
 --          ^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 
@@ -7176,14 +7176,14 @@ CREATE USER IF NOT EXISTS
     user1,
 -- <- meta.statement.create.sql
 -- ^^^^^^^^ meta.statement.create.sql meta.user.sql
---  ^^^^^ entity.name.user.sql
+--  ^^^^^ entity.name.role.sql
 --       ^ punctuation.separator.sequence.sql
 
 -- <account name> IDENTIFIED BY <string literal>
     user2@localhost IDENTIFIED BY 'password',
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
---  ^^^^^^^^^^^^^^^ entity.name.user.sql
+--  ^^^^^^^^^^^^^^^ entity.name.role.sql
 --       ^ punctuation.accessor.at.sql
 --                  ^^^^^^^^^^ keyword.other.ddl.sql
 --                             ^^ keyword.other.ddl.sql
@@ -7194,7 +7194,7 @@ CREATE USER IF NOT EXISTS
     'user3@'@'%' IDENTIFIED BY PASSWORD 'password_hash',
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
---  ^^^^^^^^^^^^ entity.name.user.sql
+--  ^^^^^^^^^^^^ entity.name.role.sql
 --  ^ punctuation.definition.identifier.begin.sql
 --        ^ - punctuation
 --         ^ punctuation.definition.identifier.end.sql
@@ -7212,7 +7212,7 @@ CREATE USER IF NOT EXISTS
     user4 IDENTIFIED VIA
 -- <- meta.statement.create.sql meta.user.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user.sql
---  ^^^^^ entity.name.user.sql
+--  ^^^^^ entity.name.role.sql
 --        ^^^^^^^^^^ keyword.other.ddl.sql
 --                   ^^^ keyword.other.ddl.sql
 
@@ -8086,7 +8086,7 @@ CREATE DEFINER = user@host EVENT event_name
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ variable.parameter.definer.sql
 --             ^ keyword.operator.assignment.sql
---               ^^^^^^^^^ meta.username.sql
+--               ^^^^^^^^^ meta.role-name.sql
 --                   ^ punctuation.accessor.at.sql
 --                         ^^^^^ keyword.other.ddl.sql
 --                               ^^^^^^^^^^ entity.name.event.sql
@@ -8098,9 +8098,9 @@ CREATE USER 'read' IDENTIFIED BY 'toor';
 --                                     ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.user.sql punctuation.definition.identifier.begin.sql
---           ^^^^ entity.name.user.sql
---               ^ entity.name.user.sql punctuation.definition.identifier.end.sql
+--          ^ entity.name.role.sql punctuation.definition.identifier.begin.sql
+--           ^^^^ entity.name.role.sql
+--               ^ entity.name.role.sql punctuation.definition.identifier.end.sql
 --                 ^^^^^^^^^^ keyword.other.ddl.sql
 --                            ^^ keyword.other.ddl.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -8120,7 +8120,7 @@ GRANT SELECT ON * . * TO 'read';
 --                ^ punctuation.accessor.dot.sql
 --                  ^ constant.other.wildcard.asterisk.sql
 --                    ^^ keyword.context.sql
---                       ^^^^^^ meta.username.sql
+--                       ^^^^^^ meta.role-name.sql
 --                       ^ punctuation.definition.identifier.begin.sql
 --                            ^ punctuation.definition.identifier.end.sql
 --                             ^ punctuation.terminator.statement.sql
@@ -8140,13 +8140,13 @@ CREATE USER 'u'@'%' IDENTIFIED BY 'p';
 --                                   ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
---          ^ entity.name.user.sql punctuation.definition.identifier.begin.sql
---           ^ entity.name.user.sql
---            ^ entity.name.user.sql punctuation.definition.identifier.end.sql
---             ^ entity.name.user.sql punctuation.accessor.at.sql
---              ^ entity.name.user.sql punctuation.definition.identifier.begin.sql
---               ^ entity.name.user.sql constant.other.wildcard.percent.sql
---                ^ entity.name.user.sql punctuation.definition.identifier.end.sql
+--          ^ entity.name.role.sql punctuation.definition.identifier.begin.sql
+--           ^ entity.name.role.sql
+--            ^ entity.name.role.sql punctuation.definition.identifier.end.sql
+--             ^ entity.name.role.sql punctuation.accessor.at.sql
+--              ^ entity.name.role.sql punctuation.definition.identifier.begin.sql
+--               ^ entity.name.role.sql constant.other.wildcard.percent.sql
+--                ^ entity.name.role.sql punctuation.definition.identifier.end.sql
 --                  ^^^^^^^^^^ keyword.other.ddl.sql
 --                             ^^ keyword.other.ddl.sql
 --                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -8161,7 +8161,7 @@ CREATE USER u;
 --           ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ meta.user.sql keyword.other.ddl.sql
---          ^ meta.user.sql entity.name.user.sql
+--          ^ meta.user.sql entity.name.role.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <account name> IDENTIFIED WITH <authentication plugin> AS <string literal>
@@ -8174,7 +8174,7 @@ CREATE USER u IDENTIFIED WITH plugin AS 'hash' DEFAULT ROLE r1, r2;
 --                                                                ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ meta.user.sql keyword.other.ddl.sql
---          ^ meta.user.sql entity.name.user.sql
+--          ^ meta.user.sql entity.name.role.sql
 --            ^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                       ^^^^ meta.user.sql keyword.other.ddl.sql
 --                            ^^^^^^ meta.user.sql meta.other-name.sql
@@ -8184,9 +8184,9 @@ CREATE USER u IDENTIFIED WITH plugin AS 'hash' DEFAULT ROLE r1, r2;
 --                                           ^ meta.user.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                             ^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                                                     ^^^^ meta.user.sql keyword.other.ddl.sql
---                                                          ^^ meta.user.sql meta.username.sql
+--                                                          ^^ meta.user.sql meta.role-name.sql
 --                                                            ^ meta.user.sql punctuation.separator.sequence.sql
---                                                              ^^ meta.user.sql meta.username.sql
+--                                                              ^^ meta.user.sql meta.role-name.sql
 --                                                                ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <account name> IDENTIFIED BY RANDOM PASSWORD COMMENT <string literal>
@@ -8196,7 +8196,7 @@ CREATE USER u IDENTIFIED BY RANDOM PASSWORD COMMENT 'x';
 --                                                     ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ meta.user.sql keyword.other.ddl.sql
---          ^ meta.user.sql entity.name.user.sql
+--          ^ meta.user.sql entity.name.role.sql
 --            ^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                       ^^ meta.user.sql keyword.other.ddl.sql
 --                          ^^^^^^ meta.user.sql storage.modifier.mysql
@@ -8214,7 +8214,7 @@ CREATE USER u ATTRIBUTE '{}';
 --                          ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ meta.user.sql keyword.other.ddl.sql
---          ^ meta.user.sql entity.name.user.sql
+--          ^ meta.user.sql entity.name.role.sql
 --            ^^^^^^^^^ meta.user.sql variable.parameter.sql
 --                      ^ meta.user.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                       ^^ meta.user.sql meta.string.sql string.quoted.single.sql
@@ -8228,7 +8228,7 @@ CREATE USER u PASSWORD HISTORY DEFAULT PASSWORD REUSE INTERVAL 30 DAY;
 --                                                                   ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ meta.user.sql keyword.other.ddl.sql
---          ^ meta.user.sql entity.name.user.sql
+--          ^ meta.user.sql entity.name.role.sql
 --            ^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                     ^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                             ^^^^^^^ meta.user.sql constant.language.default.sql
@@ -8245,7 +8245,7 @@ CREATE USER u
 -- ^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ meta.user.sql keyword.other.ddl.sql
---          ^ meta.user.sql entity.name.user.sql
+--          ^ meta.user.sql entity.name.role.sql
   IDENTIFIED
 -- <- meta.statement.create.sql
 -- ^^^^^^^^^ meta.statement.create.sql
@@ -8276,7 +8276,7 @@ CREATE USER u
 -- ^^^^^^ meta.statement.create.sql
 --       ^ - meta.statement
 -- ^^^ meta.user.sql keyword.other.ddl.sql
---     ^^ meta.user.sql meta.username.sql
+--     ^^ meta.user.sql meta.role-name.sql
 --       ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <account name> FAILED_LOGIN_ATTEMPTS <unsigned integer> PASSWORD_LOCK_TIME UNBOUNDED
@@ -8286,7 +8286,7 @@ CREATE USER u FAILED_LOGIN_ATTEMPTS 3 PASSWORD_LOCK_TIME UNBOUNDED;
 --                                                                ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ meta.user.sql keyword.other.ddl.sql
---          ^ meta.user.sql entity.name.user.sql
+--          ^ meta.user.sql entity.name.role.sql
 --            ^^^^^^^^^^^^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
 --                                  ^ meta.user.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                    ^^^^^^^^^^^^^^^^^^ meta.user.sql keyword.other.ddl.sql
@@ -8300,13 +8300,13 @@ CREATE USER 'u'@"%";
 --                 ^ - meta.statement
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^ meta.user.sql keyword.other.ddl.sql
---          ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.begin.sql
---           ^ meta.user.sql entity.name.user.sql
---            ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.end.sql
---             ^ meta.user.sql entity.name.user.sql punctuation.accessor.at.sql
---              ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.begin.sql
---               ^ meta.user.sql entity.name.user.sql constant.other.wildcard.percent.sql
---                ^ meta.user.sql entity.name.user.sql punctuation.definition.identifier.end.sql
+--          ^ meta.user.sql entity.name.role.sql punctuation.definition.identifier.begin.sql
+--           ^ meta.user.sql entity.name.role.sql
+--            ^ meta.user.sql entity.name.role.sql punctuation.definition.identifier.end.sql
+--             ^ meta.user.sql entity.name.role.sql punctuation.accessor.at.sql
+--              ^ meta.user.sql entity.name.role.sql punctuation.definition.identifier.begin.sql
+--               ^ meta.user.sql entity.name.role.sql constant.other.wildcard.percent.sql
+--                ^ meta.user.sql entity.name.role.sql punctuation.definition.identifier.end.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -8410,9 +8410,9 @@ CREATE DEFINER = admin@localhost SQL SECURITY DEFINER VIEW v AS SELECT 1;
 -- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^ variable.parameter.definer.sql
 --             ^ keyword.operator.assignment.sql
---               ^^^^^ meta.username.sql
---                    ^ meta.username.sql punctuation.accessor.at.sql
---                     ^^^^^^^^^ meta.username.sql
+--               ^^^^^ meta.role-name.sql
+--                    ^ meta.role-name.sql punctuation.accessor.at.sql
+--                     ^^^^^^^^^ meta.role-name.sql
 --                               ^^^ storage.modifier.sql
 --                                   ^^^^^^^^ storage.modifier.sql
 --                                            ^^^^^^^ constant.language.user.sql
@@ -8551,9 +8551,9 @@ CREATE ALGORITHM = MERGE DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v A
 --                 ^^^^^ constant.language.sql
 --                       ^^^^^^^ variable.parameter.definer.sql
 --                               ^ keyword.operator.assignment.sql
---                                 ^^^^^ meta.username.sql
---                                      ^ meta.username.sql punctuation.accessor.at.sql
---                                       ^^^^^^^^^ meta.username.sql
+--                                 ^^^^^ meta.role-name.sql
+--                                      ^ meta.role-name.sql punctuation.accessor.at.sql
+--                                       ^^^^^^^^^ meta.role-name.sql
 --                                                 ^^^ storage.modifier.sql
 --                                                     ^^^^^^^^ storage.modifier.sql
 --                                                              ^^^^^^^ constant.language.user.sql
@@ -9157,7 +9157,7 @@ DROP
 DROP DATABASE db_name ;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
 -- ^^ meta.statement.drop.sql - meta.database
---   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.database.sql
+--   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                   ^ meta.statement.drop.sql - meta.database
 --                    ^ - meta.statement
 -- ^ keyword.other.ddl.sql
@@ -9171,7 +9171,7 @@ DROP DATABASE db_name ;
 DROP DATABASE IF EXISTS db_name ;
 -- <- meta.statement.drop.sql keyword.other.ddl.sql
 -- ^^ meta.statement.drop.sql - meta.database
---   ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.database.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                             ^ meta.statement.drop.sql - meta.database
 --                              ^ - meta.statement
 -- ^ keyword.other.ddl.sql
@@ -9189,8 +9189,8 @@ DROP DATABASE d;
 -- ^^^^^^^^^^^^ meta.statement.drop.sql
 --             ^ - meta.statement
 -- ^ keyword.other.ddl.sql
---   ^^^^^^^^ meta.database.sql keyword.other.ddl.sql
---            ^ meta.database.sql meta.database-name.sql
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.database-name.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -9427,7 +9427,7 @@ DROP ROLE role ;
 --  ^ - keyword
 --   ^^^^ keyword.other.ddl.sql
 --       ^ - keyword
---        ^^^^ meta.username.sql
+--        ^^^^ meta.role-name.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- DROP ROLE IF EXISTS <role name> , <role name> , <role name>
@@ -9444,11 +9444,11 @@ DROP ROLE IF EXISTS role1, role2, role3;
 --          ^ - keyword
 --           ^^^^^^ keyword.operator.logical.sql
 --                 ^ - keyword
---                  ^^^^^ meta.username.sql
+--                  ^^^^^ meta.role-name.sql
 --                       ^ punctuation.separator.sequence.sql
---                         ^^^^^ meta.username.sql
+--                         ^^^^^ meta.role-name.sql
 --                              ^ punctuation.separator.sequence.sql
---                                ^^^^^ meta.username.sql
+--                                ^^^^^ meta.role-name.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -9464,7 +9464,7 @@ DROP SCHEMA schema_name ;
 --  ^ - keyword
 --   ^^^^^^ keyword.other.ddl.sql
 --         ^ - keyword
---          ^^^^^^^^^^^ meta.database.sql meta.database-name.sql
+--          ^^^^^^^^^^^ meta.database-name.sql
 --                      ^ punctuation.terminator.statement.sql
 
 -- DROP SCHEMA IF EXISTS <database name>
@@ -9473,10 +9473,10 @@ DROP SCHEMA IF EXISTS s;
 -- ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
 --                     ^ - meta.statement
 -- ^ keyword.other.ddl.sql
---   ^^^^^^ meta.database.sql keyword.other.ddl.sql
---          ^^ meta.database.sql keyword.control.conditional.if.sql
---             ^^^^^^ meta.database.sql keyword.operator.logical.sql
---                    ^ meta.database.sql meta.database-name.sql
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^ keyword.control.conditional.if.sql
+--             ^^^^^^ keyword.operator.logical.sql
+--                    ^ meta.database-name.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -9601,7 +9601,7 @@ DROP USER bob@'%' ;
 --                ^ - meta.statement
 -- ^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
---        ^^^^^^^ meta.username.sql
+--        ^^^^^^^ meta.role-name.sql
 --           ^ punctuation.accessor.at.sql
 --            ^ punctuation.definition.identifier.begin.sql
 --             ^ constant.other.wildcard.percent.sql
@@ -9615,7 +9615,7 @@ DROP USER iffy ;
 --   ^^^^^^^^^^ meta.statement.drop.sql meta.user.sql
 --             ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql
---        ^^^^ meta.username.sql
+--        ^^^^ meta.role-name.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- DROP USER IF EXISTS <account name> , <account name>
@@ -9628,9 +9628,9 @@ DROP USER IF EXISTS ify, clara@localhost ;
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ keyword.operator.logical.sql
---                  ^^^ meta.username.sql
+--                  ^^^ meta.role-name.sql
 --                     ^ punctuation.separator.sequence.sql
---                       ^^^^^^^^^^^^^^^ meta.username.sql
+--                       ^^^^^^^^^^^^^^^ meta.role-name.sql
 --                            ^ punctuation.accessor.at.sql
 --                                       ^ punctuation.terminator.statement.sql
 
@@ -10175,7 +10175,7 @@ GRANT CREATE INDEX ON TABLE * TO user1@% IDENTIFIED BY 'password' ;
 --                    ^^^^^ storage.type.sql
 --                          ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --                            ^^ keyword.context.sql
---                               ^^^^^^^ meta.username.sql
+--                               ^^^^^^^ meta.role-name.sql
 --                                    ^ punctuation.accessor.at.sql
 --                                     ^ constant.other.wildcard.percent.sql
 --                                       ^^^^^^^^^^ keyword.other.ddl.sql
@@ -10196,7 +10196,7 @@ GRANT CREATE INDEX ON PROCEDURE *.* TO user1 IDENTIFIED BY PASSWORD 'password_ha
 --                    ^^^^^^^^^ storage.type.sql
 --                              ^^^ meta.other-name.sql
 --                                  ^^ keyword.context.sql
---                                     ^^^^^ meta.username.sql
+--                                     ^^^^^ meta.role-name.sql
 --                                           ^^^^^^^^^^ keyword.other.ddl.sql
 --                                                      ^^ keyword.other.ddl.sql
 --                                                         ^^^^^^^^ storage.modifier.sql
@@ -10216,7 +10216,7 @@ GRANT CREATE INDEX ON PACKAGE *.* TO "user1" IDENTIFIED VIA auth1 or auth2 ;
 --                    ^^^^^^^ storage.type.sql
 --                            ^^^ meta.other-name.sql
 --                                ^^ keyword.context.sql
---                                   ^^^^^^^ meta.username.sql
+--                                   ^^^^^^^ meta.role-name.sql
 --                                   ^ punctuation.definition.identifier.begin.sql
 --                                         ^ punctuation.definition.identifier.end.sql
 --                                           ^^^^^^^^^^ keyword.other.ddl.sql
@@ -10237,12 +10237,12 @@ GRANT PROXY
 -- <- meta.statement.grant.sql
 -- ^^^^^^^^^^^^^ meta.statement.grant.sql
 --  ^^ keyword.context.sql
---     ^^^^^^^^ meta.username.sql
+--     ^^^^^^^^ meta.role-name.sql
     TO user1 IDENTIFIED BY 'password',
 -- <- meta.statement.grant.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --  ^^ keyword.context.sql
---     ^^^^^ meta.username.sql
+--     ^^^^^ meta.role-name.sql
 --           ^^^^^^^^^^ keyword.other.ddl.sql
 --                      ^^ keyword.other.ddl.sql
 --                         ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -10250,7 +10250,7 @@ GRANT PROXY
        user2 IDENTIFIED VIA auth USING PASSWORD('password')
 -- <- meta.statement.grant.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
---     ^^^^^ meta.username.sql
+--     ^^^^^ meta.role-name.sql
 --           ^^^^^^^^^^ keyword.other.ddl.sql
 --                      ^^^ keyword.other.ddl.sql
 --                          ^^^^ meta.other-name.sql
@@ -10279,11 +10279,11 @@ GRANT rolename TO role, user IDENTIFIED BY 'password' WITH ADMIN OPTION ;
 --                                                    ^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                                                                      ^ - meta.statement - meta.clause.with
 -- ^^ keyword.other.authorization.sql
---    ^^^^^^^^ meta.username.sql
+--    ^^^^^^^^ meta.role-name.sql
 --             ^^ keyword.context.sql
---                ^^^^ meta.username.sql
+--                ^^^^ meta.role-name.sql
 --                    ^ punctuation.separator.sequence.sql
---                      ^^^^ meta.username.sql
+--                      ^^^^ meta.role-name.sql
 --                           ^^^^^^^^^^ keyword.other.ddl.sql
 --                                      ^^ keyword.other.ddl.sql
 --                                         ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -10306,9 +10306,9 @@ GRANT SELECT ON db.* TO u@localhost WITH MAX_QUERIES_PER_HOUR 10 GRANT OPTION;
 --                ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                 ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --                   ^^ keyword.context.sql
---                      ^ meta.username.sql
---                       ^ meta.username.sql punctuation.accessor.at.sql
---                        ^^^^^^^^^ meta.username.sql
+--                      ^ meta.role-name.sql
+--                       ^ meta.role-name.sql punctuation.accessor.at.sql
+--                        ^^^^^^^^^ meta.role-name.sql
 --                                  ^^^^ keyword.other.ddl.sql
 --                                       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
 --                                                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -10341,9 +10341,9 @@ GRANT SELECT (a, b), INSERT (a) ON TABLE db.t TO u1, u2 WITH GRANT OPTION;
 --                                         ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                                          ^ meta.other-name.sql
 --                                            ^^ keyword.context.sql
---                                               ^^ meta.username.sql
+--                                               ^^ meta.role-name.sql
 --                                                 ^ punctuation.separator.sequence.sql
---                                                   ^^ meta.username.sql
+--                                                   ^^ meta.role-name.sql
 --                                                      ^^^^ keyword.other.ddl.sql
 --                                                           ^^^^^ constant.language.sql
 --                                                                 ^^^^^^ constant.language.sql
@@ -10357,9 +10357,9 @@ GRANT PROXY ON a TO b;
 -- ^^ keyword.other.authorization.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^ keyword.context.sql
---             ^ meta.username.sql
+--             ^ meta.role-name.sql
 --               ^^ keyword.context.sql
---                  ^ meta.username.sql
+--                  ^ meta.role-name.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- GRANT <privilege type> ON FUNCTION <database name> . <routine name> TO <account name>
@@ -10375,7 +10375,7 @@ GRANT EXECUTE ON FUNCTION db.f TO u;
 --                          ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                           ^ meta.other-name.sql
 --                             ^^ keyword.context.sql
---                                ^ meta.username.sql
+--                                ^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- GRANT <privilege type> ON PROCEDURE <database name> . <routine name> TO <account name>
@@ -10391,7 +10391,7 @@ GRANT EXECUTE ON PROCEDURE db.p TO u;
 --                           ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                            ^ meta.other-name.sql
 --                              ^^ keyword.context.sql
---                                 ^ meta.username.sql
+--                                 ^ meta.role-name.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- GRANT <privilege type> ON <privilege level> TO <account name> AS <account name> WITH ROLE DEFAULT
@@ -10407,9 +10407,9 @@ GRANT SELECT ON *.* TO u AS admin WITH ROLE DEFAULT;
 --               ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --                  ^^ keyword.context.sql
---                     ^ meta.username.sql
+--                     ^ meta.role-name.sql
 --                       ^^ keyword.operator.assignment.as.sql
---                          ^^^^^ meta.username.sql
+--                          ^^^^^ meta.role-name.sql
 --                                ^^^^ keyword.other.ddl.sql
 --                                     ^^^^ keyword.other.ddl.sql
 --                                          ^^^^^^^ constant.language.default.sql
@@ -10421,11 +10421,11 @@ GRANT r1, r2 TO u1;
 -- ^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                ^ - meta.statement
 -- ^^ keyword.other.authorization.sql
---    ^^ meta.username.sql
+--    ^^ meta.role-name.sql
 --      ^ punctuation.separator.sequence.sql
---        ^^ meta.username.sql
+--        ^^ meta.role-name.sql
 --           ^^ keyword.context.sql
---              ^^ meta.username.sql
+--              ^^ meta.role-name.sql
 --                ^ punctuation.terminator.statement.sql
 
 -- GRANT EVENT ON <privilege level> TO <account name>
@@ -10440,7 +10440,7 @@ GRANT EVENT ON db.* TO u;
 --               ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --                  ^^ keyword.context.sql
---                     ^ meta.username.sql
+--                     ^ meta.role-name.sql
 --                      ^ punctuation.terminator.statement.sql
 
 -- GRANT EXECUTE ON LIBRARY <privilege level> TO <account name>
@@ -10456,7 +10456,7 @@ GRANT EXECUTE ON LIBRARY db.lib TO u;
 --                         ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                          ^^^ meta.other-name.sql
 --                              ^^ keyword.context.sql
---                                 ^ meta.username.sql
+--                                 ^ meta.role-name.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- GRANT <privilege type> ON <privilege level> TO <account name> AS <account name>
@@ -10471,12 +10471,12 @@ GRANT SELECT ON db.* TO u
 --                ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                 ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --                   ^^ keyword.context.sql
---                      ^ meta.username.sql
+--                      ^ meta.role-name.sql
   AS admin
 -- <- meta.statement.grant.sql
 -- ^^^^^^^ meta.statement.grant.sql
 -- ^ keyword.operator.assignment.as.sql
---   ^^^^^ meta.username.sql
+--   ^^^^^ meta.role-name.sql
   WITH
 -- <- meta.statement.grant.sql - meta.clause.with
 -- ^^^ meta.statement.grant.sql meta.clause.with.sql
@@ -10494,7 +10494,7 @@ GRANT SELECT ON db.* TO u
 -- ^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --         ^ - meta.statement - meta.clause.with
 -- ^^^^^ keyword.other.dml.sql
---       ^^ meta.username.sql
+--       ^^ meta.role-name.sql
 --         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -11735,22 +11735,22 @@ RENAME USER 'donald' TO 'duck'@'localhost', 'mickey' TO 'mouse'@'localhost';
 --    ^ - keyword
 --     ^^^^ keyword.other.authorization.sql
 --         ^ - keyword
---          ^^^^^^^^ meta.username.sql
+--          ^^^^^^^^ meta.role-name.sql
 --          ^ punctuation.definition.identifier.begin.sql
 --                 ^ punctuation.definition.identifier.end.sql
 --                   ^^ keyword.context.sql
---                      ^^^^^^^^^^^^^^^^^^ meta.username.sql
+--                      ^^^^^^^^^^^^^^^^^^ meta.role-name.sql
 --                      ^ punctuation.definition.identifier.begin.sql
 --                           ^ punctuation.definition.identifier.end.sql
 --                            ^ punctuation.accessor.at.sql
 --                             ^ punctuation.definition.identifier.begin.sql
 --                                       ^ punctuation.definition.identifier.end.sql
 --                                        ^ punctuation.separator.sequence.sql
---                                          ^^^^^^^^ meta.username.sql
+--                                          ^^^^^^^^ meta.role-name.sql
 --                                          ^ punctuation.definition.identifier.begin.sql
 --                                                 ^ punctuation.definition.identifier.end.sql
 --                                                   ^^ keyword.context.sql
---                                                      ^^^^^^^^^^^^^^^^^^^ meta.username.sql
+--                                                      ^^^^^^^^^^^^^^^^^^^ meta.role-name.sql
 --                                                      ^ punctuation.definition.identifier.begin.sql
 --                                                            ^ punctuation.definition.identifier.end.sql
 --                                                             ^ punctuation.accessor.at.sql
@@ -12020,13 +12020,13 @@ REVOKE ALL PRIVILEGES, GRANT OPTION FROM user@'%', user2 ;
 --                     ^^^^^ constant.language.sql
 --                           ^^^^^^ constant.language.sql
 --                                  ^^^^ keyword.context.sql
---                                       ^^^^^^^^ meta.username.sql
+--                                       ^^^^^^^^ meta.role-name.sql
 --                                           ^ punctuation.accessor.at.sql
 --                                            ^ punctuation.definition.identifier.begin.sql
 --                                             ^ constant.other.wildcard.percent.sql
 --                                              ^ punctuation.definition.identifier.end.sql
 --                                               ^ punctuation.separator.sequence.sql
---                                                 ^^^^^ meta.username.sql
+--                                                 ^^^^^ meta.role-name.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
 -- REVOKE <privilege type> ON *.* FROM <account name>
@@ -12042,7 +12042,7 @@ REVOKE SUPER ON *.* FROM 'alexander'@'localhost';
 --               ^ punctuation.accessor.dot.sql
 --                ^ constant.other.wildcard.asterisk.sql
 --                  ^^^^ keyword.context.sql
---                       ^^^^^^^^^^^^^^^^^^^^^^^ meta.username.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^^ meta.role-name.sql
 --                       ^ punctuation.definition.identifier.begin.sql
 --                                 ^ punctuation.definition.identifier.end.sql
 --                                  ^ punctuation.accessor.at.sql
@@ -12059,11 +12059,11 @@ REVOKE ADMIN OPTION FOR role FROM grantee, grantee2 ;
 --     ^^^^^ constant.language.sql
 --           ^^^^^^ constant.language.sql
 --                  ^^^ keyword.context.sql
---                      ^^^^ meta.username.sql
+--                      ^^^^ meta.role-name.sql
 --                           ^^^^ keyword.context.sql
---                                ^^^^^^^ meta.username.sql
+--                                ^^^^^^^ meta.role-name.sql
 --                                       ^ punctuation.separator.sequence.sql
---                                         ^^^^^^^^ meta.username.sql
+--                                         ^^^^^^^^ meta.role-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- REVOKE <role name> , <role name> FROM <account name> , <account name>
@@ -12073,9 +12073,9 @@ REVOKE role1, role2 FROM grantee, grantee2 ;
 --                                         ^ - meta.statement
 --          ^ punctuation.separator.sequence.sql
 --                  ^^^^ keyword.context.sql
---                       ^^^^^^^ meta.username.sql
+--                       ^^^^^^^ meta.role-name.sql
 --                              ^ punctuation.separator.sequence.sql
---                                ^^^^^^^^ meta.username.sql
+--                                ^^^^^^^^ meta.role-name.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- REVOKE <privilege type> ( <column name> ) ON TABLE <table name> FROM <account name>
@@ -12092,7 +12092,7 @@ REVOKE INSERT (a) ON TABLE t FROM u;
 --                   ^^^^^ storage.type.sql
 --                         ^ meta.other-name.sql
 --                           ^^^^ keyword.context.sql
---                                ^ meta.username.sql
+--                                ^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- REVOKE IF EXISTS <privilege type> ON <privilege level> FROM <account name>
@@ -12109,7 +12109,7 @@ REVOKE IF EXISTS SELECT ON db.* FROM u;
 --                           ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                            ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --                              ^^^^ keyword.context.sql
---                                   ^ meta.username.sql
+--                                   ^ meta.role-name.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- REVOKE <privilege type> ON <privilege level> FROM <account name> IGNORE UNKNOWN USER
@@ -12124,7 +12124,7 @@ REVOKE SELECT ON db.* FROM u IGNORE UNKNOWN USER;
 --                 ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                  ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --                    ^^^^ keyword.context.sql
---                         ^ meta.username.sql
+--                         ^ meta.role-name.sql
 --                           ^^^^^^ keyword.other.ddl.sql
 --                                  ^^^^^^^ keyword.other.ddl.sql
 --                                          ^^^^ keyword.other.ddl.sql
@@ -12138,11 +12138,11 @@ REVOKE PROXY ON a FROM b, c;
 -- ^^^ keyword.other.authorization.sql
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.context.sql
---              ^ meta.username.sql
+--              ^ meta.role-name.sql
 --                ^^^^ keyword.context.sql
---                     ^ meta.username.sql
+--                     ^ meta.role-name.sql
 --                      ^ punctuation.separator.sequence.sql
---                        ^ meta.username.sql
+--                        ^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- REVOKE <role name> , <role name> FROM <account name>
@@ -12151,11 +12151,11 @@ REVOKE r1, r2 FROM u;
 -- ^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                  ^ - meta.statement
 -- ^^^ keyword.other.authorization.sql
---     ^^ meta.username.sql
+--     ^^ meta.role-name.sql
 --       ^ punctuation.separator.sequence.sql
---         ^^ meta.username.sql
+--         ^^ meta.role-name.sql
 --            ^^^^ keyword.context.sql
---                 ^ meta.username.sql
+--                 ^ meta.role-name.sql
 --                  ^ punctuation.terminator.statement.sql
 
 -- REVOKE <privilege type> ON <privilege level> FROM <account name> IGNORE UNKNOWN USER (split over lines)
@@ -12169,7 +12169,7 @@ REVOKE SELECT ON db.* FROM u
 --                 ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                  ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --                    ^^^^ keyword.context.sql
---                         ^ meta.username.sql
+--                         ^ meta.role-name.sql
   IGNORE
 -- <- meta.statement.revoke.sql
 -- ^^^^^ meta.statement.revoke.sql
@@ -14568,7 +14568,7 @@ SET PASSWORD FOR user1@localhost =
 --  ^^^^^^^^ keyword.other.dml.sql
 --          ^ - keyword
 --           ^^^ keyword.other.dml.sql
---               ^^^^^^^^^^^^^^^ meta.username.sql
+--               ^^^^^^^^^^^^^^^ meta.role-name.sql
 --                    ^ punctuation.accessor.at.sql
 --                               ^ keyword.operator.assignment.sql
 
@@ -14607,7 +14607,7 @@ SET PASSWORD for `user@`@'%' = 'encrypted password';
 --                                                 ^ - meta.statement
 --  ^^^^^^^^ keyword.other.dml.sql
 --           ^^^ keyword.other.dml.sql
---               ^^^^^^^^^^^ meta.username.sql
+--               ^^^^^^^^^^^ meta.role-name.sql
 --               ^ punctuation.definition.identifier.begin.sql
 --                     ^ punctuation.definition.identifier.end.sql
 --                      ^ punctuation.accessor.at.sql
@@ -14630,7 +14630,7 @@ SET ROLE role
 -- <- meta.statement.set.sql keyword.other.dml.sql
 -- ^^^^^^^^^^ meta.statement.set.sql
 --  ^^^^ keyword.other.dml.sql
---       ^^^^ meta.username.sql
+--       ^^^^ meta.role-name.sql
 
 -- <set default role statement> ::= SET DEFAULT ROLE NONE
 SET DEFAULT ROLE NONE
@@ -14646,7 +14646,7 @@ SET DEFAULT ROLE role
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --  ^^^^^^^ keyword.other.dml.sql
 --          ^^^^ keyword.other.dml.sql
---               ^^^^ meta.username.sql
+--               ^^^^ meta.role-name.sql
 
 -- <set default role statement> ::= SET DEFAULT ROLE NONE FOR <account name>
 SET DEFAULT ROLE NONE FOR user@host
@@ -14656,7 +14656,7 @@ SET DEFAULT ROLE NONE FOR user@host
 --          ^^^^ keyword.other.dml.sql
 --               ^^^^ constant.language.null.sql
 --                    ^^^ keyword.other.dml.sql
---                        ^^^^^^^^^ meta.username.sql
+--                        ^^^^^^^^^ meta.role-name.sql
 --                            ^ punctuation.accessor.at.sql
 
 -- <set default role statement> ::= SET DEFAULT ROLE <role name> FOR <account name>
@@ -14665,9 +14665,9 @@ SET DEFAULT ROLE role FOR user@host
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --  ^^^^^^^ keyword.other.dml.sql
 --          ^^^^ keyword.other.dml.sql
---               ^^^^ meta.username.sql
+--               ^^^^ meta.role-name.sql
 --                    ^^^ keyword.other.dml.sql
---                        ^^^^^^^^^ meta.username.sql
+--                        ^^^^^^^^^ meta.role-name.sql
 --                            ^ punctuation.accessor.at.sql
 
 -- SET SESSION <system variable name> = <expression>
@@ -14950,7 +14950,7 @@ SET PASSWORD FOR u TO RANDOM REPLACE 'old' RETAIN CURRENT PASSWORD;
 --                                                                ^ - meta.statement
 --  ^^^^^^^^ keyword.other.dml.sql
 --           ^^^ keyword.other.dml.sql
---               ^ meta.username.sql
+--               ^ meta.role-name.sql
 --                 ^^ keyword.other.dml.sql
 --                    ^^^^^^ storage.modifier.mysql
 --                           ^^^^^^^ keyword.other.dml.sql
@@ -14970,9 +14970,9 @@ SET ROLE ALL EXCEPT r1, r2;
 --  ^^^^ keyword.other.dml.sql
 --       ^^^ constant.language.sql
 --           ^^^^^^ keyword.other.dml.sql
---                  ^^ meta.username.sql
+--                  ^^ meta.role-name.sql
 --                    ^ punctuation.separator.sequence.sql
---                      ^^ meta.username.sql
+--                      ^^ meta.role-name.sql
 --                        ^ punctuation.terminator.statement.sql
 
 -- SET ROLE DEFAULT
@@ -14990,9 +14990,9 @@ SET ROLE r1, r2;
 -- ^^^^^^^^^^^^ meta.statement.set.sql
 --             ^ - meta.statement
 --  ^^^^ keyword.other.dml.sql
---       ^^ meta.username.sql
+--       ^^ meta.role-name.sql
 --         ^ punctuation.separator.sequence.sql
---           ^^ meta.username.sql
+--           ^^ meta.role-name.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- SET DEFAULT ROLE ALL TO <account name> , <account name>
@@ -15004,9 +15004,9 @@ SET DEFAULT ROLE ALL TO u1, u2;
 --          ^^^^ keyword.other.dml.sql
 --               ^^^ constant.language.sql
 --                   ^^ keyword.other.dml.sql
---                      ^^ meta.username.sql
+--                      ^^ meta.role-name.sql
 --                        ^ punctuation.separator.sequence.sql
---                          ^^ meta.username.sql
+--                          ^^ meta.role-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- SET DEFAULT ROLE <role name> , <role name> TO <account name>
@@ -15016,11 +15016,11 @@ SET DEFAULT ROLE r1, r2 TO u;
 --                          ^ - meta.statement
 --  ^^^^^^^ keyword.other.dml.sql
 --          ^^^^ keyword.other.dml.sql
---               ^^ meta.username.sql
+--               ^^ meta.role-name.sql
 --                 ^ punctuation.separator.sequence.sql
---                   ^^ meta.username.sql
+--                   ^^ meta.role-name.sql
 --                      ^^ keyword.other.dml.sql
---                         ^ meta.username.sql
+--                         ^ meta.role-name.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- SET GLOBAL TRANSACTION READ ONLY
@@ -15045,13 +15045,13 @@ SET
 -- <- meta.statement.set.sql
 -- ^^^^^^ meta.statement.set.sql
 -- ^^^ keyword.other.dml.sql
---     ^^ meta.username.sql
+--     ^^ meta.role-name.sql
   TO u;
 -- <- meta.statement.set.sql
 -- ^^^ meta.statement.set.sql
 --    ^ - meta.statement
 -- ^ keyword.other.dml.sql
---   ^ meta.username.sql
+--   ^ meta.role-name.sql
 --    ^ punctuation.terminator.statement.sql
 
 -- SET NAMES <character set name> COLLATE <collation name>
@@ -15140,7 +15140,7 @@ SHOW CREATE USER user_name
 -- ^ keyword.other.dml.sql
 --   ^^^^^^ keyword.other.ddl.sql
 --          ^^^^ keyword.other.ddl.sql
---               ^^^^^^^^^ meta.username.sql
+--               ^^^^^^^^^ meta.role-name.sql
 
 -- <show grants statement> ::= SHOW GRANTS
 SHOW GRANTS
@@ -15160,7 +15160,7 @@ SHOW GRANTS FOR user@host
 --   ^^^^^^ keyword.other.dml.sql
 --         ^ - keyword
 --          ^^^ keyword.other.dml.sql
---              ^^^^^^^^^ meta.username.sql
+--              ^^^^^^^^^ meta.role-name.sql
 --                  ^ punctuation.accessor.at.sql
 
 -- <show grants statement> ::= SHOW GRANTS FOR <role name>
@@ -15172,7 +15172,7 @@ SHOW GRANTS FOR role
 --   ^^^^^^ keyword.other.dml.sql
 --         ^ - keyword
 --          ^^^ keyword.other.dml.sql
---              ^^^^ meta.username.sql
+--              ^^^^ meta.role-name.sql
 
 -- <show grants statement> ::= SHOW GRANTS FOR CURRENT_USER
 SHOW GRANTS FOR CURRENT_USER;
@@ -15775,11 +15775,11 @@ SHOW GRANTS FOR u USING r1, r2;
 -- ^ keyword.other.dml.sql
 --   ^^^^^^ keyword.other.dml.sql
 --          ^^^ keyword.other.dml.sql
---              ^ meta.username.sql
+--              ^ meta.role-name.sql
 --                ^^^^^ keyword.other.dml.sql
---                      ^^ meta.username.sql
+--                      ^^ meta.role-name.sql
 --                        ^ punctuation.separator.sequence.sql
---                          ^^ meta.username.sql
+--                          ^^ meta.role-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- SHOW REPLICA STATUS FOR CHANNEL <channel name>

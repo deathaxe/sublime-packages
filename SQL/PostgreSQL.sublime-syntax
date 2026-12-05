@@ -42,7 +42,6 @@ contexts:
     - include: pgsql-create-access-method
     - include: pgsql-create-aggregate
     - include: pgsql-create-conversion
-    - include: pgsql-create-database
     - include: pgsql-create-event-trigger
     - include: pgsql-create-extension
     - include: pgsql-create-foreign-data-wrapper
@@ -56,7 +55,7 @@ contexts:
     - include: pgsql-create-subscription
     - include: pgsql-create-tablespace
     - include: pgsql-create-text-search
-    - include: pgsql-create-user
+    - include: pgsql-create-user-mapping
 
   pgsql-create-extension:
     # see <create extension statement> (pgsql-inside-create-extension-statement)
@@ -256,67 +255,6 @@ contexts:
       scope: keyword.other.ddl.psql
       push: expect-function-name
     - include: inside-create-common-statement
-
-###[ DDL CREATE DATABASE STATEMENTS ]##########################################
-
-  pgsql-create-database:
-    # <create database statement> ::= CREATE DATABASE <database name>
-    #   [ WITH ] [ OWNER [ = ] <user name> ] [ TEMPLATE [ = ] <template> ]
-    #   [ ENCODING [ = ] <encoding> ] [ STRATEGY [ = ] <strategy> ] ...
-    #   [ TABLESPACE [ = ] <tablespace name> ] [ ALLOW_CONNECTIONS [ = ] <allowconn> ]
-    #   [ CONNECTION LIMIT [ = ] <connlimit> ] [ IS_TEMPLATE [ = ] <istemplate> ]
-    #   [ OID [ = ] <oid> ]
-    # https://www.postgresql.org/docs/current/sql-createdatabase.html
-    - match: \b(?i:database)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - pgsql-inside-create-database-statement
-        - expect-other-creation-name
-        - maybe-if-exists-clause
-
-  pgsql-inside-create-database-statement:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - pgsql-create-database-option-list
-    - include: pgsql-create-database-option-list
-
-  pgsql-create-database-option-list:
-    - match: \b(?i:owner)\b
-      scope: storage.modifier.psql
-      push: pgsql-option-user-name
-    - include: pgsql-tablespace-clauses
-    - include: pgsql-connection-limit-clauses
-    - match: \b{{database_options}}\b
-      scope: storage.modifier.psql
-    - include: inside-create-common-statement
-
-  pgsql-connection-limit-clauses:
-    # CONNECTION LIMIT <connlimit> (CREATE ROLE, CREATE DATABASE)
-    - match: \b(?i:connection)\b
-      scope: keyword.other.ddl.psql
-      push: pgsql-maybe-connection-limit-keyword
-
-  pgsql-maybe-connection-limit-keyword:
-    - match: \b(?i:limit)\b
-      scope: storage.modifier.psql
-      pop: 1
-    - include: else-pop
-
-  pgsql-option-user-name:
-    - include: equals-assignment-operators
-    - include: expect-user-name
-
-  pgsql-tablespace-clauses:
-    # TABLESPACE [ = ] <tablespace name> (CREATE DATABASE, CREATE MATERIALIZED VIEW)
-    - match: \b(?i:tablespace)\b
-      scope: storage.modifier.psql
-      push: pgsql-option-other-name
-
-  pgsql-option-other-name:
-    - include: equals-assignment-operators
-    - include: expect-other-name
 
 ###[ DDL CREATE EVENT TRIGGER STATEMENTS ]#####################################
 
@@ -729,6 +667,10 @@ contexts:
     #   | VALID UNTIL '<timestamp>' | IN ROLE <role name> [ , ... ] | ROLE <role name> [ , ... ]
     #   | ADMIN <role name> [ , ... ] | SYSID <uid>
     # https://www.postgresql.org/docs/current/sql-createrole.html
+    # <create user statement> ::= CREATE USER <name> [ [ WITH ] <option> [ ... ] ]
+    # <create group statement> ::= CREATE GROUP <name> [ [ WITH ] <option> [ ... ] ]
+    # https://www.postgresql.org/docs/current/sql-createuser.html
+    # https://www.postgresql.org/docs/current/sql-creategroup.html
     - meta_prepend: true
     # IN { ROLE | GROUP } <role name> [ , ... ] | { ROLE | ADMIN } <role name> [ , ... ]
     - match: \b(?i:in)\b
@@ -769,34 +711,6 @@ contexts:
       scope: storage.modifier.psql
       pop: 1
     - include: else-pop
-
-  pgsql-create-user:
-    # <create user statement> ::= CREATE USER <name> [ [ WITH ] <option> [ ... ] ]
-    # <create group statement> ::= CREATE GROUP <name> [ [ WITH ] <option> [ ... ] ]
-    # (aliases of CREATE ROLE; see <create user mapping statement>)
-    # https://www.postgresql.org/docs/current/sql-createuser.html
-    # https://www.postgresql.org/docs/current/sql-creategroup.html
-    - match: \b(?i:group)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - inside-create-role-statement
-        - expect-other-creation-name
-        - maybe-if-exists-clause
-    - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
-      set: pgsql-maybe-create-user-mapping
-
-  pgsql-maybe-create-user-mapping:
-    - match: \b(?i:mapping)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - pgsql-inside-create-user-mapping-statement
-        - maybe-if-exists-clause
-    - match: (?=\S)
-      set:
-        - inside-create-role-statement
-        - expect-other-creation-name
-        - maybe-if-exists-clause
 
 ###[ DDL CREATE RULE STATEMENTS ]##############################################
 
@@ -855,6 +769,70 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: else-pop
+
+###[ DDL CREATE SCHEMA STATEMENTS ]############################################
+
+  inside-create-schema-statement:
+    # <create database statement> ::= CREATE DATABASE <database name>
+    #   [ WITH ] [ OWNER [ = ] <user name> ] [ TEMPLATE [ = ] <template> ]
+    #   [ ENCODING [ = ] <encoding> ] [ STRATEGY [ = ] <strategy> ] ...
+    #   [ TABLESPACE [ = ] <tablespace name> ] [ ALLOW_CONNECTIONS [ = ] <allowconn> ]
+    #   [ CONNECTION LIMIT [ = ] <connlimit> ] [ IS_TEMPLATE [ = ] <istemplate> ]
+    #   [ OID [ = ] <oid> ]
+    # https://www.postgresql.org/docs/current/sql-createdatabase.html
+    - meta_prepend: true
+    - include: pgsql-database-with-clauses
+    - include: pgsql-create-database-options
+
+  pgsql-create-database-options:
+    - match: \b(?i:owner)\b
+      scope: storage.modifier.psql
+      push: pgsql-option-user-name
+    - include: pgsql-tablespace-clauses
+    - include: pgsql-alter-database-options
+
+  pgsql-alter-database-options:
+    - include: pgsql-connection-limit-clauses
+    - match: \b{{database_options}}\b
+      scope: storage.modifier.psql
+
+  pgsql-connection-limit-clauses:
+    # CONNECTION LIMIT <connlimit> (CREATE ROLE, CREATE DATABASE)
+    - match: \b(?i:connection)\b
+      scope: keyword.other.ddl.psql
+      push: pgsql-maybe-connection-limit-keyword
+
+  pgsql-maybe-connection-limit-keyword:
+    - match: \b(?i:limit)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-option-user-name:
+    - include: equals-assignment-operators
+    - include: expect-role-name
+
+  pgsql-tablespace-clauses:
+    # TABLESPACE [ = ] <tablespace name> (CREATE DATABASE, CREATE MATERIALIZED VIEW)
+    - match: \b(?i:tablespace)\b
+      scope: storage.modifier.psql
+      push: pgsql-option-other-name
+
+  pgsql-option-other-name:
+    - include: equals-assignment-operators
+    - include: expect-other-name
+
+  pgsql-database-with-clauses:
+    # [ WITH ] <option> [ ... ] (CREATE | ALTER DATABASE)
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - pgsql-create-database-option-list
+
+  pgsql-create-database-option-list:
+    - include: pgsql-create-database-options
+    - include: inside-create-common-statement
 
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
@@ -1124,7 +1102,7 @@ contexts:
   pgsql-inside-create-tablespace-statement:
     - match: \b(?i:owner)\b
       scope: storage.modifier.psql
-      push: expect-user-name
+      push: expect-role-name
     - match: \b(?i:location)\b
       scope: storage.modifier.psql
     - include: create-with-clauses
@@ -1214,6 +1192,20 @@ contexts:
 
 ###[ DDL CREATE USER MAPPING STATEMENTS ]######################################
 
+  pgsql-create-user-mapping:
+    # (CREATE USER without MAPPING is a role: see create-role)
+    - match: \b(?i:user)\b(?=\s+(?i:mapping)\b)
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-create-user-mapping
+
+  pgsql-maybe-create-user-mapping:
+    - match: \b(?i:mapping)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - pgsql-inside-create-user-mapping-statement
+        - maybe-if-exists-clause
+    - include: else-pop
+
   pgsql-inside-create-user-mapping-statement:
     # <create user mapping statement> ::= CREATE USER MAPPING [ IF NOT EXISTS ]
     #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | PUBLIC }
@@ -1252,12 +1244,11 @@ contexts:
   maybe-drop-target:
     - meta_prepend: true
     - include: pgsql-drop-aggregate
-    - include: pgsql-drop-database
     - include: pgsql-drop-extension
     - include: pgsql-drop-operator
     - include: pgsql-drop-owned
     - include: pgsql-drop-policy
-    - include: pgsql-drop-user
+    - include: pgsql-drop-user-mapping
 
 ###[ DDL DROP AGGREGATE STATEMENTS ]###########################################
 
@@ -1290,31 +1281,6 @@ contexts:
         - function-meta
         - maybe-function-signature
         - expect-function-name
-
-###[ DDL DROP DATABASE STATEMENTS ]############################################
-
-  pgsql-drop-database:
-    # <drop database statement> ::= DROP DATABASE [ IF EXISTS ] <name>
-    #   [ [ WITH ] ( <option> [ , ... ] ) ]
-    # https://www.postgresql.org/docs/current/sql-dropdatabase.html
-    - match: \b(?i:database)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - pgsql-inside-drop-database-statement
-        - expect-other-name
-        - maybe-if-exists-clause
-
-  pgsql-inside-drop-database-statement:
-    - match: \b(?i:with)\b
-      scope: keyword.other.psql
-      set:
-        - with-clause-meta
-        - pgsql-maybe-drop-database-option-list
-    - include: pgsql-maybe-drop-database-option-list
-
-  pgsql-maybe-drop-database-option-list:
-    - include: pgsql-maintenance-option-list
-    - include: else-pop
 
 ###[ DDL DROP EXTENSION STATEMENTS ]###########################################
 
@@ -1436,7 +1402,7 @@ contexts:
       scope: keyword.other.ddl.psql
       set:
         - maybe-grantee-list
-        - expect-user-name
+        - expect-role-name
     - include: else-pop
 
 ###[ DDL DROP POLICY STATEMENTS ]##############################################
@@ -1455,6 +1421,24 @@ contexts:
         - expect-other-name
         - maybe-if-exists-clause
 
+###[ DDL DROP SCHEMA STATEMENTS ]##############################################
+
+  inside-drop-schema-statement:
+    # <drop database statement> ::= DROP DATABASE [ IF EXISTS ] <name>
+    #   [ [ WITH ] ( <option> [ , ... ] ) ]
+    # https://www.postgresql.org/docs/current/sql-dropdatabase.html
+    - meta_prepend: true
+    - match: \b(?i:with)\b
+      scope: keyword.other.psql
+      set:
+        - with-clause-meta
+        - pgsql-maybe-drop-database-option-list
+    - include: pgsql-maintenance-option-list
+
+  pgsql-maybe-drop-database-option-list:
+    - include: pgsql-maintenance-option-list
+    - include: else-pop
+
 ###[ DDL DROP TRANSFORM STATEMENTS ]###########################################
 
   inside-drop-transform-statement:
@@ -1468,12 +1452,12 @@ contexts:
 
 ###[ DDL DROP USER MAPPING STATEMENTS ]#########################################
 
-  pgsql-drop-user:
+  pgsql-drop-user-mapping:
     # <drop user mapping statement> ::= DROP USER MAPPING [ IF EXISTS ]
     #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | PUBLIC } SERVER <server name>
     # https://www.postgresql.org/docs/current/sql-dropusermapping.html
-    # (DROP USER <name> see drop-user)
-    - match: \b(?i:user)\b
+    # (DROP USER without MAPPING is a role: see drop-role)
+    - match: \b(?i:user)\b(?=\s+(?i:mapping)\b)
       scope: keyword.other.ddl.sql
       set: pgsql-maybe-drop-user-mapping
 
@@ -1483,10 +1467,7 @@ contexts:
       set:
         - pgsql-inside-drop-user-mapping-statement
         - maybe-if-exists-clause
-    - match: (?=\S)
-      set:
-        - expect-user-name
-        - maybe-if-exists-clause
+    - include: else-pop
 
   pgsql-inside-drop-user-mapping-statement:
     - include: pgsql-user-mapping-for-clauses
@@ -1576,7 +1557,7 @@ contexts:
   pgsql-inside-alter-owner-clause:
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.psql
-      set: expect-user-name
+      set: expect-role-name
     - include: else-pop
 
   pgsql-inside-alter-reset-action:
@@ -1654,7 +1635,6 @@ contexts:
     - meta_prepend: true
     - include: pgsql-alter-aggregate
     - include: pgsql-alter-collation
-    - include: pgsql-alter-database
     - include: pgsql-alter-default-privileges
     - include: pgsql-alter-extension
     - include: pgsql-alter-foreign-data-wrapper
@@ -1662,7 +1642,7 @@ contexts:
     - include: pgsql-alter-operator
     - include: pgsql-alter-policy
     - include: pgsql-alter-publication
-    - include: pgsql-alter-role
+    - include: pgsql-alter-user-mapping
     - include: pgsql-alter-rule
     - include: pgsql-alter-server
     - include: pgsql-alter-subscription
@@ -1716,28 +1696,6 @@ contexts:
     - include: pgsql-refresh-version-clauses
     - include: alter-common
     - include: inside-alter-common-statement
-
-###[ DDL ALTER DATABASE STATEMENTS ]###########################################
-
-  pgsql-alter-database:
-    # <alter database statement> ::= ALTER DATABASE <name> [ [ WITH ] <option> [ ... ] ]
-    #   | RENAME TO <new name> | OWNER TO <new owner> | SET TABLESPACE <new tablespace>
-    #   | REFRESH COLLATION VERSION | SET <configuration parameter> { TO | = } { <value> | DEFAULT }
-    #   | SET <configuration parameter> FROM CURRENT | RESET { <configuration parameter> | ALL }
-    # <option> ::= ALLOW_CONNECTIONS <allowconn> | CONNECTION LIMIT <connlimit>
-    #   | IS_TEMPLATE <istemplate>
-    # https://www.postgresql.org/docs/current/sql-alterdatabase.html
-    - match: \b(?i:database)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - pgsql-inside-alter-database-statement
-        - expect-other-name
-
-  pgsql-inside-alter-database-statement:
-    - include: pgsql-refresh-version-clauses
-    - include: alter-common
-    # [ WITH ] <option> [ ... ] (as CREATE DATABASE)
-    - include: pgsql-inside-create-database-statement
 
 ###[ DDL ALTER DEFAULT PRIVILEGES STATEMENTS ]#################################
 
@@ -1993,7 +1951,13 @@ contexts:
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
-  pgsql-alter-role:
+  expect-alter-role-name:
+    # <role specification> ::= <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER
+    #   (or ALL)
+    - meta_prepend: true
+    - include: all-constant
+
+  inside-alter-role-statement:
     # <alter role statement> ::= ALTER ROLE <role specification> [ WITH ] <option> [ ... ]
     #   | ALTER ROLE <name> RENAME TO <new name>
     #   | ALTER ROLE { <role specification> | ALL } [ IN DATABASE <database name> ]
@@ -2005,22 +1969,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alterrole.html
     # https://www.postgresql.org/docs/current/sql-altergroup.html
     # https://www.postgresql.org/docs/current/sql-alteruser.html
-    - match: \b(?i:group|role)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - pgsql-inside-alter-role-statement
-        - pgsql-expect-role-specification
-    - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
-      set: pgsql-maybe-alter-user-mapping
-
-  pgsql-expect-role-specification:
-    # <role specification> ::= <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER
-    #   (or ALL)
-    - include: all-constant
-    - include: expect-user-name
-
-  pgsql-inside-alter-role-statement:
+    - meta_prepend: true
     - match: \b(?i:in)\b
       scope: keyword.other.ddl.psql
       push: pgsql-maybe-in-database-keyword
@@ -2036,7 +1985,7 @@ contexts:
       scope: keyword.other.ddl.psql
       set:
         - maybe-grantee-list
-        - expect-user-name
+        - expect-role-name
     - include: else-pop
 
   pgsql-maybe-in-database-keyword:
@@ -2044,19 +1993,6 @@ contexts:
       scope: keyword.other.ddl.psql
       set: expect-database-name
     - include: else-pop
-
-  pgsql-maybe-alter-user-mapping:
-    # <alter user mapping statement> ::= ALTER USER MAPPING
-    #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | SESSION_USER | PUBLIC }
-    #   SERVER <server name> OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] )
-    # https://www.postgresql.org/docs/current/sql-alterusermapping.html
-    - match: \b(?i:mapping)\b
-      scope: keyword.other.ddl.sql
-      set: pgsql-inside-create-user-mapping-statement
-    - match: (?=\S)
-      set:
-        - pgsql-inside-alter-role-statement
-        - pgsql-expect-role-specification
 
 ###[ DDL ALTER RULE STATEMENTS ]###############################################
 
@@ -2118,6 +2054,22 @@ contexts:
     - match: \b(?i:system)\b
       scope: keyword.other.ddl.psql
       set: inside-alter-other-statement
+
+###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
+
+  inside-alter-schema-statement:
+    # <alter database statement> ::= ALTER DATABASE <name> [ [ WITH ] <option> [ ... ] ]
+    #   | RENAME TO <new name> | OWNER TO <new owner> | SET TABLESPACE <new tablespace>
+    #   | REFRESH COLLATION VERSION | SET <configuration parameter> { TO | = } { <value> | DEFAULT }
+    #   | SET <configuration parameter> FROM CURRENT | RESET { <configuration parameter> | ALL }
+    # <option> ::= ALLOW_CONNECTIONS <allowconn> | CONNECTION LIMIT <connlimit>
+    #   | IS_TEMPLATE <istemplate>
+    # https://www.postgresql.org/docs/current/sql-alterdatabase.html
+    - meta_prepend: true
+    - include: pgsql-refresh-version-clauses
+    # [ WITH ] <option> [ ... ] (as CREATE DATABASE, OWNER and TABLESPACE are actions)
+    - include: pgsql-database-with-clauses
+    - include: pgsql-alter-database-options
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -2372,6 +2324,24 @@ contexts:
       set: pgsql-expect-extension-name
     - include: else-pop
 
+###[ DDL ALTER USER MAPPING STATEMENTS ]#######################################
+
+  pgsql-alter-user-mapping:
+    # (ALTER USER without MAPPING is a role: see alter-role)
+    - match: \b(?i:user)\b(?=\s+(?i:mapping)\b)
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-alter-user-mapping
+
+  pgsql-maybe-alter-user-mapping:
+    # <alter user mapping statement> ::= ALTER USER MAPPING
+    #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | SESSION_USER | PUBLIC }
+    #   SERVER <server name> OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] )
+    # https://www.postgresql.org/docs/current/sql-alterusermapping.html
+    - match: \b(?i:mapping)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-inside-create-user-mapping-statement
+    - include: else-pop
+
 ###[ DDL COMMENT STATEMENTS ]##################################################
 
   pgsql-comment-statements:
@@ -2523,7 +2493,7 @@ contexts:
 
   pgsql-expect-session-authorization-value:
     - include: pgsql-default-value-lookahead
-    - include: expect-user-name
+    - include: expect-role-name
 
   pgsql-set-value:
     # see <set statement>: { TO | = } { <value> [ , ... ] | DEFAULT }
@@ -3829,6 +3799,7 @@ variables:
   for_loop_body_begin: (?i:select|execute|loop)
   enable_disable_actions: (?i:enable|disable|force)
   grant_option_kinds: (?i:grant|admin|inherit|set)
+  role_object_types: (?i:group|role|user)
   publication_list_actions: (?i:add|drop|set)
   column_storage_modes: (?i:plain|external|extended|main)
   extension_options: (?i:cascade|restrict|version)
