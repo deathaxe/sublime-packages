@@ -1913,7 +1913,7 @@ contexts:
       scope: storage.modifier.sql
       set: maybe-identity-generation-keyword
     - include: not-operators
-    - include: maybe-null-or-default-value
+    - include: maybe-default-constant
 
   inside-data-type-clause:
     - match: \b(?i:type)\b
@@ -4229,20 +4229,20 @@ contexts:
       set: maybe-no-action-keyword
     - match: \b(?i:set)\b
       scope: keyword.other.sql
-      set: maybe-null-or-default-value
+      set: maybe-default-constant
+    - include: else-pop
+
+  maybe-default-constant:
+    # DEFAULT as a value (SET DEFAULT); the NULL of SET NULL, ON NULL and
+    # SET | DROP NOT NULL is left to the enclosing context (a constant everywhere)
+    - match: \b(?i:default)\b
+      scope: constant.language.default.sql
+      pop: 1
     - include: else-pop
 
   maybe-no-action-keyword:
     - match: \b(?i:action)\b
       scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-null-or-default-value:
-    # SET NULL | SET DEFAULT, ON NULL, SET | DROP NOT NULL
-    # (NULL is left to the enclosing context, a constant everywhere)
-    - match: \b(?i:default)\b
-      scope: constant.language.default.sql
       pop: 1
     - include: else-pop
 
@@ -5705,7 +5705,7 @@ contexts:
     - match: \b(?i:empty|error)\b
       scope: keyword.other.json.sql
       pop: 1
-    - include: maybe-null-or-default-value
+    - include: maybe-default-constant
 
   maybe-json-quotes-keyword:
     # see <JSON query quotes behavior>: { KEEP | OMIT } QUOTES [ ON SCALAR STRING ]

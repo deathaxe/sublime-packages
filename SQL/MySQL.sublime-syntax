@@ -150,7 +150,7 @@ contexts:
     # READ ONLY [ = ] { DEFAULT | 0 | 1 }
     - include: assignment-operators
     - include: numbers
-    - include: maybe-null-or-default-value
+    - include: maybe-default-constant
 
   mysql-maybe-create-database-if-exists-clause:
     - meta_include_prototype: false
@@ -1373,7 +1373,7 @@ contexts:
       scope: keyword.other.dml.sql
       set:
         - mysql-set-role-list
-        - maybe-null-or-default-value
+        - maybe-default-constant
     # <set default role statement> ::=
     #     SET DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] } TO <account name> [ , ... ]
     #   | SET DEFAULT ROLE { NONE | <role name> } [ FOR <account name> ]
@@ -1996,7 +1996,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - mysql-set-role-list
-        - maybe-null-or-default-value
+        - maybe-default-constant
     - include: mysql-user-grant-privileges
     - include: mysql-user-resource-option-names
     - include: numbers

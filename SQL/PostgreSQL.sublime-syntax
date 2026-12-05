@@ -1075,7 +1075,7 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.ddl.psql
       set: pgsql-inside-partition-bound-for-clause
-    - include: maybe-null-or-default-value
+    - include: maybe-default-constant
 
   pgsql-inside-partition-bound-for-clause:
     - match: \b(?i:values)\b
@@ -2249,7 +2249,7 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.psql
       set: pgsql-inside-replica-identity-using-clause
-    - include: maybe-null-or-default-value
+    - include: maybe-default-constant
 
   pgsql-inside-replica-identity-using-clause:
     - match: \b(?i:index)\b
@@ -3161,12 +3161,12 @@ contexts:
     - match: \b{{column_storage_modes}}\b
       scope: constant.language.psql
       pop: 1
-    - include: maybe-null-or-default-value
+    - include: maybe-default-constant
 
   pgsql-default-value-lookahead:
     # DEFAULT instead of a name
     - match: (?=\b(?i:default)\b)
-      set: maybe-null-or-default-value
+      set: maybe-default-constant
 
 ###[ EXTENSION EXPRESSIONS ]###################################################
 
