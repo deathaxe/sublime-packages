@@ -1561,6 +1561,22 @@ contexts:
         - maybe-join-condition
         - table-name-or-subquery
 
+###[ DML ROW LIMITING CLAUSES ]################################################
+
+  locking-clauses:
+    - meta_prepend: true
+    # <locking read clause> ::= LOCK IN SHARE MODE
+    # https://dev.mysql.com/doc/refman/26.10/en/innodb-locking-reads.html
+    # (the lookahead tells the clause from a LOCK TABLES statement)
+    - match: \b(?i:lock)\b(?=\s+(?i:in)\b)
+      scope: keyword.other.dml.sql
+      push: mysql-maybe-in-share-mode-keyword
+
+  mysql-maybe-in-share-mode-keyword:
+    - match: \b(?i:in|share|mode)\b
+      scope: keyword.other.dml.sql
+    - include: else-pop
+
 ###[ DML WITH CLAUSES ]########################################################
 
   inside-other-with-clause:
@@ -3928,7 +3944,10 @@ variables:
 
   additional_toplevel_reserved: |-
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
-    | begin | declare | describe | end | rename | show )
+    | begin | declare | describe | end | lock | rename | show )
+  # LOCK IN SHARE MODE is a locking clause of SELECT, not a LOCK statement
+  additional_select_statement_end: |-
+    (?:(?!(?i:lock\s+in)\b){{additional_toplevel_reserved}})(?!\s*\()
 
   conditional_keywords: |-
     (?xi: if | else(?:if)? | then )

@@ -11543,6 +11543,17 @@ LOCK TABLES `some_table` WRITE;
 --                       ^^^^^ constant.language.lock-type.mysql
 --                            ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM <table name> (unterminated) LOCK TABLES <table name> READ
+SELECT * FROM t
+-- <- meta.statement.select.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.lock
+--            ^ meta.table-name.sql - meta.alias
+LOCK TABLES t READ;
+-- <- meta.statement.lock.sql keyword.context.resource.mysql - meta.statement.select
+-- ^^^^^^^^^^^^^^^ meta.statement.lock.sql - meta.statement.select
+--   ^^^^^^ keyword.context.resource.mysql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+
 -- LOCK TABLE <table name> READ LOCAL , <table name> WRITE
 LOCK TABLE t1 READ LOCAL, t2 WRITE;
 -- <- meta.statement.lock.sql keyword.context.resource.mysql
@@ -13707,6 +13718,19 @@ SELECT * FROM t FOR SHARE NOWAIT;
 --                  ^^^^^ keyword.other.dml.sql
 --                        ^^^^^^ keyword.other.dml.sql
 --                              ^ punctuation.terminator.statement.sql
+
+-- SELECT ... FROM <table name> LOCK IN SHARE MODE
+SELECT * FROM t LOCK IN SHARE MODE;
+-- <- meta.statement.select.sql keyword.other.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.lock
+--                                ^ - meta.statement
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^ keyword.other.dml.sql
+--                   ^^ keyword.other.dml.sql
+--                      ^^^^^ keyword.other.dml.sql
+--                            ^^^^ keyword.other.dml.sql
+--                                ^ punctuation.terminator.statement.sql
 
 -- SELECT ... FROM <table name> LIMIT <unsigned integer> OFFSET <unsigned integer>
 SELECT * FROM t LIMIT 10 OFFSET 5;
