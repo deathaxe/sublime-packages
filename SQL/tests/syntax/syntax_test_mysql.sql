@@ -2913,18 +2913,141 @@ ALTER TABLE t DISCARD TABLESPACE;
 
 -- ALTER TABLESPACE <tablespace name> RENAME TO <tablespace name>
 ALTER TABLESPACE ts RENAME TO ts2;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                               ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
 --    ^^^^^^^^^^ keyword.other.ddl.sql
 --               ^^ meta.other-name.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^^ keyword.other.ddl.sql
+--                            ^^^ meta.other-name.sql
+--                               ^ punctuation.terminator.statement.sql
 
 -- ALTER UNDO TABLESPACE <tablespace name> SET INACTIVE
 ALTER UNDO TABLESPACE ts SET INACTIVE;
--- <- meta.statement.alter.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^^^^^^ meta.statement.alter.sql - meta.tablespace
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                                   ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^ keyword.other.ddl.sql
 --                    ^^ meta.other-name.sql
+--                       ^^^ keyword.other.ddl.sql
+--                           ^^^^^^^^ constant.language.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- ALTER UNDO TABLESPACE <tablespace name> SET ACTIVE
+ALTER UNDO TABLESPACE ts SET ACTIVE;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^^^^^^ meta.statement.alter.sql - meta.tablespace
+--         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                                 ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
+--    ^^^^ keyword.other.ddl.sql
+--         ^^^^^^^^^^ keyword.other.ddl.sql
+--                    ^^ meta.other-name.sql
+--                       ^^^ keyword.other.ddl.sql
+--                           ^^^^^^ constant.language.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLESPACE <tablespace name> ADD DATAFILE <file name> INITIAL_SIZE = <value> WAIT
+--   ENGINE = <engine name>
+ALTER TABLESPACE ts ADD DATAFILE 'ts2.dat' INITIAL_SIZE = 4M WAIT ENGINE = NDB;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                                                                            ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^ meta.other-name.sql
+--                  ^^^ keyword.other.ddl.sql
+--                      ^^^^^^^^ keyword.other.ddl.sql
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^^^^^^^^^^^ variable.parameter.sql
+--                                                      ^ keyword.operator.assignment.sql
+--                                                           ^^^^ storage.modifier.sql
+--                                                                ^^^^^^ variable.parameter.sql
+--                                                                       ^ keyword.operator.assignment.sql
+--                                                                            ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLESPACE <tablespace name> DROP DATAFILE <file name> ENGINE <engine name>
+ALTER TABLESPACE ts DROP DATAFILE 'ts2.dat' ENGINE NDB;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                                                    ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^ meta.other-name.sql
+--                  ^^^^ keyword.other.ddl.sql
+--                       ^^^^^^^^ keyword.other.ddl.sql
+--                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                 ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                          ^^^^^^ variable.parameter.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLESPACE <tablespace name> AUTOEXTEND_SIZE = <value> ENCRYPTION 'N'
+ALTER TABLESPACE ts AUTOEXTEND_SIZE = 4M ENCRYPTION 'N';
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                                                     ^ - meta.statement
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^ meta.other-name.sql
+--                  ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                  ^ keyword.operator.assignment.sql
+--                                       ^^^^^^^^^^ variable.parameter.sql
+--                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                   ^ meta.string.sql string.quoted.single.sql
+--                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLESPACE <tablespace name> RENAME TO <tablespace name> (unterminated)
+-- SELECT <value> ;
+ALTER TABLESPACE ts RENAME TO ts2
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^ meta.other-name.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^^ keyword.other.ddl.sql
+--                            ^^^ meta.other-name.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.dml.sql - meta.tablespace
+-- ^^^^^ meta.statement.select.sql - meta.tablespace
+--      ^ - meta.statement
+-- ^^^ keyword.other.dml.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLESPACE <tablespace name> ENGINE <engine name> (unterminated)
+-- DROP TABLE <table name> ;
+ALTER TABLESPACE ts ENGINE NDB
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.table - meta.tablespace
+-- ^^^ meta.statement.alter.sql - meta.table - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql - meta.table
+-- ^^ keyword.other.ddl.sql
+--    ^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^ meta.other-name.sql
+--                  ^^^^^^ variable.parameter.sql
+DROP TABLE t;
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.table - meta.tablespace
+-- ^^ meta.statement.drop.sql - meta.table - meta.tablespace
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql - meta.tablespace
+--          ^ - meta.statement
+-- ^ keyword.other.ddl.sql
+--   ^^^^^ keyword.other.ddl.sql
+--         ^ meta.table-name.sql
+--          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -8269,30 +8392,105 @@ SET = utf8mb4;
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
 
--- CREATE TABLESPACE <tablespace name> ADD DATAFILE '<file name>' ENGINE = <engine name>
+-- CREATE TABLESPACE <tablespace name> ADD DATAFILE <file name> ENGINE = <engine name>
 CREATE TABLESPACE ts ADD DATAFILE 'ts.ibd' ENGINE = InnoDB;
--- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^^ meta.statement.create.sql - meta.tablespace
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
 --                                                        ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
 --     ^^^^^^^^^^ keyword.other.ddl.sql
 --                ^^ entity.name.struct.other.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^^^^^^^^ keyword.other.ddl.sql
 --                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                 ^^^^^^ meta.string.sql string.quoted.single.sql
 --                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^^^^^ variable.parameter.sql
+--                                                ^ keyword.operator.assignment.sql
 --                                                        ^ punctuation.terminator.statement.sql
 
--- CREATE UNDO TABLESPACE <tablespace name> ADD DATAFILE '<file name>'
+-- CREATE UNDO TABLESPACE <tablespace name> ADD DATAFILE <file name>
 CREATE UNDO TABLESPACE ts ADD DATAFILE 'ts.ibu';
--- <- meta.statement.create.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^^^^^^^ meta.statement.create.sql - meta.tablespace
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
 --                                             ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
 --          ^^^^^^^^^^ keyword.other.ddl.sql
 --                     ^^ entity.name.struct.other.sql
+--                        ^^^ keyword.other.ddl.sql
+--                            ^^^^^^^^ keyword.other.ddl.sql
 --                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                      ^^^^^^ meta.string.sql string.quoted.single.sql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLESPACE <tablespace name> ADD DATAFILE <file name> AUTOEXTEND_SIZE = <value>
+--   FILE_BLOCK_SIZE = <value> ENCRYPTION = 'Y' ENGINE_ATTRIBUTE = <string literal>
+CREATE TABLESPACE ts ADD DATAFILE 'ts.ibd' AUTOEXTEND_SIZE = 4M FILE_BLOCK_SIZE = 8192 ENCRYPTION = 'Y' ENGINE_ATTRIBUTE = '{}';
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^^ meta.statement.create.sql - meta.tablespace
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
+--                                                                                                                             ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ keyword.other.ddl.sql
+--                ^^ entity.name.struct.other.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^^^^^^^^ keyword.other.ddl.sql
+--                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                 ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                         ^ keyword.operator.assignment.sql
+--                                                              ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                              ^ keyword.operator.assignment.sql
+--                                                                                ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                     ^^^^^^^^^^ variable.parameter.sql
+--                                                                                                ^ keyword.operator.assignment.sql
+--                                                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                   ^ meta.string.sql string.quoted.single.sql
+--                                                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                      ^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                       ^ keyword.operator.assignment.sql
+--                                                                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                                          ^^ meta.string.sql string.quoted.single.sql
+--                                                                                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLESPACE <tablespace name> ADD DATAFILE <file name> USE LOGFILE GROUP <logfile group>
+--   INITIAL_SIZE <value> EXTENT_SIZE <value> MAX_SIZE <value> NODEGROUP <value> WAIT
+--   COMMENT <string literal> ENGINE <engine name>
+CREATE TABLESPACE ts ADD DATAFILE 'ts.dat' USE LOGFILE GROUP lg INITIAL_SIZE 512M EXTENT_SIZE 1M MAX_SIZE 1G NODEGROUP 1 WAIT COMMENT 'x' ENGINE NDB;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^^ meta.statement.create.sql - meta.tablespace
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
+--                                                                                                                                                  ^ - meta.statement
+-- ^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ keyword.other.ddl.sql
+--                ^^ entity.name.struct.other.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^^^^^^^^ keyword.other.ddl.sql
+--                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                 ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^^ keyword.other.ddl.sql
+--                                             ^^^^^^^ keyword.other.ddl.sql
+--                                                     ^^^^^ keyword.other.ddl.sql
+--                                                           ^^ meta.other-name.sql
+--                                                              ^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                ^^^^^^^^^^^ variable.parameter.sql
+--                                                                                               ^^^^^^^^ variable.parameter.sql
+--                                                                                                           ^^^^^^^^^ variable.parameter.sql
+--                                                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                       ^^^^ storage.modifier.sql
+--                                                                                                                            ^^^^^^^ variable.parameter.sql
+--                                                                                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                                                     ^ meta.string.sql string.quoted.single.sql
+--                                                                                                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                                                        ^^^^^^ variable.parameter.sql
+--                                                                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
@@ -10203,18 +10401,20 @@ DROP TABLE t1, t2 CASCADE;
 
 -- DROP TABLESPACE <tablespace name>
 DROP TABLESPACE class;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^ meta.statement.drop.sql - meta.tablespace
+--   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.tablespace.sql
 --                   ^ - meta.statement
---^^ keyword.other.ddl.sql
+-- ^ keyword.other.ddl.sql
 --   ^^^^^^^^^^ keyword.other.ddl.sql
---              ^^^^^ meta.other-name.sql - keyword
+--              ^^^^^ meta.other-name.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- DROP UNDO TABLESPACE <tablespace name> ENGINE = <engine name>
 DROP UNDO TABLESPACE ts ENGINE = InnoDB;
--- <- meta.statement.drop.sql keyword.other.ddl.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- <- meta.statement.drop.sql keyword.other.ddl.sql - meta.tablespace
+-- ^^^^^^^ meta.statement.drop.sql - meta.tablespace
+--        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.tablespace.sql
 --                                     ^ - meta.statement
 -- ^ keyword.other.ddl.sql
 --   ^^^^ keyword.other.ddl.sql

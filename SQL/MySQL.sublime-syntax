@@ -59,6 +59,7 @@ contexts:
     - include: mysql-create-event
     - include: mysql-create-library
     - include: mysql-create-masking-policy
+    - include: mysql-create-tablespace
     - include: mysql-create-user
     - include: create-sequence
 
@@ -299,6 +300,76 @@ contexts:
     - include: mysql-partition-options
     - include: mysql-table-options
 
+###[ DDL CREATE TABLESPACE STATEMENTS ]########################################
+
+  mysql-create-tablespace:
+    # <create tablespace statement> ::= CREATE [ UNDO ] TABLESPACE <tablespace name>
+    #   [ ADD DATAFILE <file name> ] [ USE LOGFILE GROUP <logfile group> ]
+    #   [ <tablespace option> ... ] [ WAIT ]
+    # <tablespace option> ::= AUTOEXTEND_SIZE [ = ] <value> | FILE_BLOCK_SIZE = <value>
+    #   | ENCRYPTION [ = ] { 'Y' | 'N' } | EXTENT_SIZE [ = ] <value>
+    #   | INITIAL_SIZE [ = ] <value> | MAX_SIZE [ = ] <value> | NODEGROUP [ = ] <value>
+    #   | COMMENT [ = ] <string literal> | ENGINE [ = ] <engine name>
+    #   | ENGINE_ATTRIBUTE [ = ] <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-tablespace.html
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - mysql-tablespace-meta
+        - mysql-inside-tablespace-statement
+        - expect-other-creation-name
+
+  mysql-inside-tablespace-statement:
+    # options and actions of CREATE | ALTER | DROP TABLESPACE
+    # (before the bailout: ADD, DROP, RENAME, SET start statements elsewhere)
+    - match: \b(?i:add|drop{{alter_clause_lookahead}})\b
+      scope: keyword.other.ddl.sql
+      push: mysql-maybe-datafile-keyword
+    - match: \b(?i:rename)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - expect-other-name
+        - maybe-to
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.sql
+      push: mysql-maybe-tablespace-state
+    - match: \b(?i:use)\b
+      scope: keyword.other.ddl.sql
+      push: mysql-inside-tablespace-use-clause
+    - match: \b(?i:wait)\b
+      scope: storage.modifier.sql
+    - match: \b{{tablespace_options}}\b
+      scope: variable.parameter.sql
+    - include: mysql-comment-keywords
+    - include: pop-before-statement-end
+    - include: equals-assignment-operators
+    - include: literals-and-variables
+
+  mysql-inside-tablespace-use-clause:
+    # USE LOGFILE GROUP <logfile group>
+    - match: \b(?i:logfile|group)\b
+      scope: keyword.other.ddl.sql
+    - include: expect-other-name
+
+  mysql-maybe-datafile-keyword:
+    # { ADD | DROP } DATAFILE <file name>
+    - match: \b(?i:datafile)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-tablespace-state:
+    # SET { ACTIVE | INACTIVE } of <alter tablespace statement>
+    - match: \b(?i:active|inactive)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-tablespace-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.tablespace.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE USER STATEMENTS ]##############################################
 
   mysql-create-user:
@@ -431,12 +502,9 @@ contexts:
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
       set:
-        - mysql-inside-drop-tablespace-statement
+        - mysql-tablespace-meta
+        - mysql-inside-tablespace-statement
         - expect-other-name
-
-  mysql-inside-drop-tablespace-statement:
-    - include: pop-before-statement-end
-    - include: mysql-table-options
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
@@ -445,6 +513,7 @@ contexts:
     - include: mysql-alter-view-option
     - include: mysql-alter-event
     - include: mysql-alter-library
+    - include: mysql-alter-tablespace
     - include: mysql-alter-user
     - include: mysql-alter-view
     - include: alter-function
@@ -833,6 +902,21 @@ contexts:
       scope: keyword.other.ddl.sql
       pop: 1
     - include: else-pop
+
+###[ DDL ALTER TABLESPACE STATEMENTS ]#########################################
+
+  mysql-alter-tablespace:
+    # <alter tablespace statement> ::= ALTER [ UNDO ] TABLESPACE <tablespace name>
+    #   [ { ADD | DROP } DATAFILE <file name> ] [ INITIAL_SIZE [ = ] <value> ] [ WAIT ]
+    #   [ RENAME TO <tablespace name> ] [ SET { ACTIVE | INACTIVE } ]
+    #   [ <tablespace option> ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-tablespace.html
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - mysql-tablespace-meta
+        - mysql-inside-tablespace-statement
+        - expect-other-name
 
 ###[ DDL ALTER USER STATEMENTS ]###############################################
 
@@ -3851,8 +3935,6 @@ variables:
   # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY, UNDO TABLESPACE
   ddl_target_other_prefixes: (?i:json|relational|duality|masking|undo)
   # [ UNDO ] TABLESPACE, LIBRARY, MASKING POLICY
-  create_other_object_types: (?i:tablespace)
-  alter_other_object_types: (?i:tablespace)
   drop_other_object_types: (?i:library|policy)
   # (AGGREGATE FUNCTION: loadable functions)
   ddl_target_function_modifier: (?i:aggregate|specific)
@@ -3893,6 +3975,9 @@ variables:
     | key_block_size | max_rows | min_rows | pack_keys | page_checksum
     | page_compressed | page_compression_level | password | row_format | sequence
     | stats_auto_recalc | stats_persistent | stats_sample_pages | transactional )
+  tablespace_options: |-
+    (?xi: autoextend_size | encryption | engine_attribute | engine | extent_size
+    | file_block_size | initial_size | max_size | nodegroup )
   table_row_formats: |-
     (?xi: dynamic | fixed | compressed | redundant | compact | page )
 
