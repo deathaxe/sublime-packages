@@ -9121,6 +9121,216 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT OR UPDATE OF a, b OR DELETE ON s.t FOR
 --                                                                                                            ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
 --                                                                                                             ^ punctuation.terminator.statement.sql
 
+-- CREATE CONSTRAINT TRIGGER <trigger name> AFTER UPDATE ON <table name>
+--   FROM <referenced table name> FOR EACH ROW EXECUTE FUNCTION <function name> ( )
+CREATE CONSTRAINT TRIGGER tr AFTER UPDATE ON t FROM s.r FOR EACH ROW EXECUTE FUNCTION f();
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                       ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ storage.modifier.sql
+--                ^^^^^^^ keyword.other.ddl.sql
+--                        ^^ entity.name.struct.other.sql
+--                           ^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^ keyword.other.ddl.sql
+--                                        ^^ keyword.other.sql
+--                                           ^ meta.table-name.sql
+--                                             ^^^^ keyword.other.ddl.sql
+--                                                  ^ meta.table-name.sql
+--                                                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                                                    ^ meta.table-name.sql
+--                                                      ^^^ keyword.other.ddl.sql
+--                                                          ^^^^ storage.modifier.sql
+--                                                               ^^^ storage.modifier.sql
+--                                                                   ^^^^^^^ keyword.other.psql
+--                                                                           ^^^^^^^^ keyword.other.psql
+--                                                                                    ^ support.function.sql
+--                                                                                     ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                                                                      ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                                                       ^ punctuation.terminator.statement.sql
+
+-- CREATE CONSTRAINT TRIGGER <trigger name> AFTER INSERT ON <table name> NOT DEFERRABLE
+--   FOR EACH ROW EXECUTE FUNCTION <function name> ( )
+CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t NOT DEFERRABLE FOR EACH ROW EXECUTE FUNCTION f();
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                             ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ storage.modifier.sql
+--                ^^^^^^^ keyword.other.ddl.sql
+--                        ^^ entity.name.struct.other.sql
+--                           ^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^ keyword.other.ddl.sql
+--                                        ^^ keyword.other.sql
+--                                           ^ meta.table-name.sql
+--                                             ^^^ keyword.operator.logical.sql
+--                                                 ^^^^^^^^^^ storage.modifier.sql
+--                                                            ^^^ keyword.other.ddl.sql
+--                                                                ^^^^ storage.modifier.sql
+--                                                                     ^^^ storage.modifier.sql
+--                                                                         ^^^^^^^ keyword.other.psql
+--                                                                                 ^^^^^^^^ keyword.other.psql
+--                                                                                          ^ support.function.sql
+--                                                                                           ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                                                                            ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE CONSTRAINT TRIGGER <trigger name> AFTER INSERT ON <table name> DEFERRABLE
+--   INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION <function name> ( )
+CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION f();
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                                            ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ storage.modifier.sql
+--                ^^^^^^^ keyword.other.ddl.sql
+--                        ^^ entity.name.struct.other.sql
+--                           ^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^ keyword.other.ddl.sql
+--                                        ^^ keyword.other.sql
+--                                           ^ meta.table-name.sql
+--                                             ^^^^^^^^^^ storage.modifier.sql
+--                                                        ^^^^^^^^^ storage.modifier.sql
+--                                                                  ^^^^^^^^ storage.modifier.sql
+--                                                                           ^^^ keyword.other.ddl.sql
+--                                                                               ^^^^ storage.modifier.sql
+--                                                                                    ^^^ storage.modifier.sql
+--                                                                                        ^^^^^^^ keyword.other.psql
+--                                                                                                ^^^^^^^^ keyword.other.psql
+--                                                                                                         ^ support.function.sql
+--                                                                                                          ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                                                                                           ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                                                                            ^ punctuation.terminator.statement.sql
+
+-- CREATE CONSTRAINT TRIGGER <trigger name> AFTER INSERT ON <table name> INITIALLY IMMEDIATE
+--   ENFORCED FOR ROW EXECUTE FUNCTION <function name> ( )
+CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t INITIALLY IMMEDIATE ENFORCED FOR ROW EXECUTE FUNCTION f();
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                                      ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ storage.modifier.sql
+--                ^^^^^^^ keyword.other.ddl.sql
+--                        ^^ entity.name.struct.other.sql
+--                           ^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^ keyword.other.ddl.sql
+--                                        ^^ keyword.other.sql
+--                                           ^ meta.table-name.sql
+--                                             ^^^^^^^^^ storage.modifier.sql
+--                                                       ^^^^^^^^^ storage.modifier.sql
+--                                                                 ^^^^^^^^ storage.modifier.sql
+--                                                                          ^^^ keyword.other.ddl.sql
+--                                                                              ^^^ storage.modifier.sql
+--                                                                                  ^^^^^^^ keyword.other.psql
+--                                                                                          ^^^^^^^^ keyword.other.psql
+--                                                                                                   ^ support.function.sql
+--                                                                                                    ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                                                                                     ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                                                                      ^ punctuation.terminator.statement.sql
+
+-- CREATE CONSTRAINT TRIGGER <trigger name> AFTER DELETE ON <table name> FOR EACH ROW
+--   WHEN ( <condition> ) EXECUTE FUNCTION <function name> ( <arguments> )
+CREATE CONSTRAINT TRIGGER tr AFTER DELETE ON t FOR EACH ROW WHEN (OLD.a > 0) EXECUTE FUNCTION f(1, 'x');
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                                                                                                     ^ - meta.statement
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ storage.modifier.sql
+--                ^^^^^^^ keyword.other.ddl.sql
+--                        ^^ entity.name.struct.other.sql
+--                           ^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^ keyword.other.ddl.sql
+--                                        ^^ keyword.other.sql
+--                                           ^ meta.table-name.sql
+--                                             ^^^ keyword.other.ddl.sql
+--                                                 ^^^^ storage.modifier.sql
+--                                                      ^^^ storage.modifier.sql
+--                                                          ^^^^ keyword.other.ddl.sql
+--                                                               ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                ^^^ meta.group.sql meta.column-name.sql
+--                                                                   ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                    ^ meta.group.sql meta.column-name.sql
+--                                                                      ^ meta.group.sql keyword.operator.comparison.sql
+--                                                                        ^ meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                         ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                           ^^^^^^^ keyword.other.psql
+--                                                                                   ^^^^^^^^ keyword.other.psql
+--                                                                                            ^ support.function.sql
+--                                                                                             ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                                                                              ^ meta.function-call.sql meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                               ^ meta.function-call.sql meta.group.sql punctuation.separator.arguments.sql
+--                                                                                                 ^^^ meta.function-call.sql meta.group.sql meta.string.sql string.quoted.single.sql
+--                                                                                                    ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                                                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE CONSTRAINT TRIGGER <trigger name> AFTER INSERT OR UPDATE ON <table name>
+--   FROM <referenced table name> DEFERRABLE INITIALLY IMMEDIATE ENFORCED FOR EACH ROW
+--   WHEN ( <condition> ) EXECUTE PROCEDURE <function name> ( )
+CREATE CONSTRAINT TRIGGER tr
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--                ^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--^^^^ keyword.other.ddl.sql
+--     ^^^^^^^^^^ storage.modifier.sql
+--                ^^^^^^^ keyword.other.ddl.sql
+--                        ^^ entity.name.struct.other.sql
+    AFTER INSERT OR UPDATE
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^^^ keyword.other.ddl.sql
+--        ^^^^^^ keyword.other.ddl.sql
+--               ^^ keyword.other.ddl.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+    ON t
+--^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^ keyword.other.sql
+--     ^ meta.table-name.sql
+    FROM r
+--^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^^ keyword.other.ddl.sql
+--       ^ meta.table-name.sql
+    DEFERRABLE INITIALLY
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^^^^^^^^ storage.modifier.sql
+--             ^^^^^^^^^ storage.modifier.sql
+    IMMEDIATE ENFORCED
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^^^^^^^ storage.modifier.sql
+--            ^^^^^^^^ storage.modifier.sql
+    FOR EACH
+--^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^ keyword.other.ddl.sql
+--      ^^^^ storage.modifier.sql
+    ROW
+--^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^ storage.modifier.sql
+    WHEN (NEW.a IS NOT NULL)
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^^ keyword.other.ddl.sql
+--       ^ meta.group.sql punctuation.section.group.begin.sql
+--        ^^^ meta.group.sql meta.column-name.sql
+--           ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--            ^ meta.group.sql meta.column-name.sql
+--              ^^ meta.group.sql keyword.operator.comparison.sql
+--                 ^^^ meta.group.sql keyword.operator.logical.sql
+--                     ^^^^ meta.group.sql constant.language.null.sql
+--                         ^ meta.group.sql punctuation.section.group.end.sql
+    EXECUTE PROCEDURE
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--  ^^^^^^^ keyword.other.psql
+--          ^^^^^^^^^ keyword.other.psql
+    f();
+--^^^^^ meta.statement.create.sql meta.trigger.sql
+--     ^ - meta.statement
+--  ^ meta.function-call.sql support.function.sql
+--   ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--    ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TYPE statements
 -- ----------------------------------------------------------------------------

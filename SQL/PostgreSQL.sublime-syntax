@@ -1150,6 +1150,19 @@ contexts:
 
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
 
+  inside-create-trigger-statement:
+    # <create constraint trigger statement> ::= CREATE CONSTRAINT TRIGGER <name> AFTER <event> ...
+    #   ON <table name> [ FROM <referenced table name> ]
+    #   [ NOT DEFERRABLE | [ DEFERRABLE ] [ INITIALLY IMMEDIATE | INITIALLY DEFERRED ] ]
+    #   [ ENFORCED ] ...
+    # https://www.postgresql.org/docs/current/sql-createtrigger.html
+    - meta_prepend: true
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: expect-table-name
+    - include: not-operators
+    - include: constraint-characteristics
+
   triggered-action:
     # see <create trigger statement>:
     #   EXECUTE { FUNCTION | PROCEDURE } <function name> ( <arguments> )
