@@ -691,6 +691,7 @@ contexts:
     - meta_prepend: true
     - include: tsql-alter-authorization
     - include: tsql-alter-trigger
+    - include: tsql-alter-view
     - include: tsql-partition-object
     - include: tsql-master-key
     - include: tsql-alter-key
@@ -903,6 +904,20 @@ contexts:
       scope: keyword.other.tsql
       pop: 1
     - include: else-pop
+
+###[ DDL ALTER VIEW STATEMENTS ]##############################################
+
+  tsql-alter-view:
+    # <alter view statement> ::= ALTER VIEW [ <schema name> . ] <view name>
+    #   [ ( <column name> [ , ... ] ) ] [ WITH <view attribute> [ , ... ] ]
+    #   AS <select statement> [ WITH CHECK OPTION ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-view-transact-sql
+    - match: \b(?i:view)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - view-meta
+        - inside-create-view-statement
+        - expect-other-name
 
 ###[ DML STATEMENTS ]##########################################################
 

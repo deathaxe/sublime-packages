@@ -775,6 +775,25 @@ ALTER LARGE;
 --         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER MATERIALIZED VIEW statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER MATERIALIZED VIEW <name> SET SCHEMA <new schema>
+ALTER MATERIALIZED VIEW mv SET SCHEMA s;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.view
+--^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
+--                 ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                                     ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                 ^^^^ keyword.other.ddl.sql
+--                      ^^ meta.other-name.sql
+--                         ^^^ keyword.other.ddl.psql
+--                             ^^^^^^ storage.modifier.psql
+--                                    ^ meta.database-name.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER OPERATOR statements
 -- ----------------------------------------------------------------------------
 
@@ -2520,6 +2539,40 @@ ALTER USER MAPPING FOR bob SERVER foo OPTIONS (SET password 'public');
 --                                                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER VIEW statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER VIEW IF EXISTS <name> OWNER TO <new owner>
+ALTER VIEW IF EXISTS v OWNER TO bob;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.view
+--^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                                 ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^ keyword.other.ddl.sql
+--         ^^ keyword.control.conditional.if.sql
+--            ^^^^^^ keyword.operator.logical.sql
+--                   ^ meta.other-name.sql
+--                     ^^^^^ keyword.other.ddl.psql
+--                           ^^ keyword.other.ddl.psql
+--                              ^^^ meta.role-name.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER VIEW <name> RENAME TO <new name>
+ALTER VIEW v RENAME TO w;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.view
+--^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                      ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^ keyword.other.ddl.sql
+--         ^ meta.other-name.sql
+--           ^^^^^^ keyword.other.ddl.sql
+--                  ^^ keyword.other.ddl.sql
+--                     ^ entity.name.struct.other.sql
+--                      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ANALYZE statements
 -- ----------------------------------------------------------------------------
 
@@ -4091,8 +4144,9 @@ CREATE DOMAIN d AS int DEFAULT 0 NOT NULL CHECK (VALUE > 0);
 -- CREATE EVENT TRIGGER <name> ON <event> WHEN TAG IN ( '<filter value>' [ , ... ] )
 --   EXECUTE FUNCTION <function name> ( )
 CREATE EVENT TRIGGER abort_ddl ON ddl_command_start WHEN TAG IN ('CREATE TABLE', 'DROP TABLE') EXECUTE FUNCTION abort_any_command();
--- <- meta.statement.create.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.trigger
+--^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --                                                                                                                                 ^ - meta.statement
 --^^^^ keyword.other.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql

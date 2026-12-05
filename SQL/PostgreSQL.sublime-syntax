@@ -276,6 +276,7 @@ contexts:
     - match: \b(?i:trigger)\b
       scope: keyword.other.ddl.sql
       set:
+        - trigger-meta
         - pgsql-inside-create-event-trigger-statement
         - expect-other-creation-name
     - include: else-pop
@@ -1652,6 +1653,7 @@ contexts:
     - include: pgsql-alter-system
     - include: pgsql-alter-text-search
     - include: pgsql-alter-trigger
+    - include: pgsql-alter-view
 
   pgsql-refresh-version-clauses:
     # <refresh version clause> ::= REFRESH VERSION (ALTER COLLATION)
@@ -2347,6 +2349,24 @@ contexts:
       scope: keyword.other.ddl.sql
       set: pgsql-inside-create-user-mapping-statement
     - include: else-pop
+
+###[ DDL ALTER VIEW STATEMENTS ]##############################################
+
+  pgsql-alter-view:
+    # <alter view statement> ::= ALTER [ MATERIALIZED ] VIEW [ IF EXISTS ] <name>
+    #   { ALTER [ COLUMN ] <column name> { SET DEFAULT <expression> | DROP DEFAULT }
+    #   | OWNER TO <new owner> | RENAME [ [ COLUMN ] <column name> ] TO <new name>
+    #   | SET SCHEMA <new schema> | SET ( <view option name> [ = <value> ] [ , ... ] )
+    #   | RESET ( <view option name> [ , ... ] ) | ... }
+    # https://www.postgresql.org/docs/current/sql-alterview.html
+    # https://www.postgresql.org/docs/current/sql-altermaterializedview.html
+    - match: \b(?i:view)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - view-meta
+        - inside-alter-other-statement
+        - expect-other-name
+        - maybe-alter-other-if-exists-clause
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
 

@@ -1029,6 +1029,47 @@ GO
 -- <-  keyword.control.flow.go.tsql - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- ALTER VIEW statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER VIEW <view name> WITH <view attribute> AS <select statement>
+ALTER VIEW v WITH SCHEMABINDING AS SELECT a FROM dbo.t;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.clause.with - meta.view
+--^^^ meta.statement.alter.sql - meta.clause.with - meta.view
+--    ^^^^^^ meta.statement.alter.sql meta.view.sql - meta.clause.with
+--           ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.with.sql - meta.statement.select
+--                              ^^^ meta.statement.alter.sql meta.view.sql - meta.clause.with - meta.statement.select
+--                                 ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.clause.with
+--                                                    ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^ keyword.other.ddl.sql
+--         ^ meta.other-name.sql
+--           ^^^^ keyword.other.sql
+--                ^^^^^^^^^^^^^ constant.language.with.tsql
+--                              ^^ keyword.operator.assignment.as.sql
+--                                 ^^^^^^ keyword.other.dml.sql
+--                                        ^ meta.column-name.sql
+--                                          ^^^^ keyword.other.dml.sql
+--                                               ^^^ meta.table-name.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- ALTER VIEW <view name> ( <column name> [ , ... ] ) AS <select statement>
+ALTER VIEW dbo.v (a, b) AS SELECT 1, 2;
+-- <- meta.statement.alter.sql keyword.other.ddl.sql - meta.view
+--^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
+--                         ^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
+--                                    ^ - meta.statement
+--^^^ keyword.other.ddl.sql
+--    ^^^^ keyword.other.ddl.sql
+--         ^^^^^ meta.other-name.sql
+--               ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
+--                ^ meta.group.table-columns.sql meta.column-name.sql
+--                      ^^ keyword.operator.assignment.as.sql
+--                         ^^^^^^ keyword.other.dml.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- BACKUP statements
 -- ----------------------------------------------------------------------------
 
