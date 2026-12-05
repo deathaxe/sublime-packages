@@ -3244,6 +3244,7 @@ contexts:
         - with-update-statement
         - with-delete-statement
         - with-merge-statement
+        - with-other-statement
         - with-other-clause
 
   with-delete-statement:
@@ -3251,6 +3252,51 @@ contexts:
     - include: delete-statement
     - include: with-clause-keywords
     - include: with-clause-else-fail
+
+  with-insert-statement:
+    - meta_content_scope: meta.statement.insert.sql
+    - include: insert-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-merge-statement:
+    - meta_content_scope: meta.statement.merge.sql
+    - include: merge-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-select-statement:
+    - meta_content_scope: meta.statement.select.sql
+    - include: select-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-update-statement:
+    - meta_content_scope: meta.statement.update.sql
+    - include: update-statement
+    - include: with-clause-keywords
+    - include: with-clause-else-fail
+
+  with-other-statement:
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.sql
+      set:
+        - with-clause-meta
+        - with-list-element
+        - expect-first-with-list-element
+        - maybe-recursive
+    - include: immediately-pop
+
+  with-other-clause:
+    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
+    - match: \b(?i:with)\b
+      scope: keyword.other.dml.sql
+      set:
+        - with-clause-meta
+        - inside-other-with-clause
+
+  inside-other-with-clause:
+    - include: else-pop
 
   with-clause-else-fail:
     - match: (?=\S)
@@ -3324,41 +3370,6 @@ contexts:
     - match: \b(?i:depth|breadth|first)\b
       scope: keyword.other.dml.sql
     - include: maybe-dml-by-keyword
-
-  with-insert-statement:
-    - meta_content_scope: meta.statement.insert.sql
-    - include: insert-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-merge-statement:
-    - meta_content_scope: meta.statement.merge.sql
-    - include: merge-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-other-clause:
-    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
-    - match: \b(?i:with)\b
-      scope: keyword.other.dml.sql
-      set:
-        - with-clause-meta
-        - inside-other-with-clause
-
-  inside-other-with-clause:
-    - include: else-pop
-
-  with-select-statement:
-    - meta_content_scope: meta.statement.select.sql
-    - include: select-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-update-statement:
-    - meta_content_scope: meta.statement.update.sql
-    - include: update-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
 
   without-clause-meta:
     # a WITHOUT clause including its arguments

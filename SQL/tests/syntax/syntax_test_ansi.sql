@@ -11919,11 +11919,13 @@ WITH c;
 
 -- WITH <query name> AS <table subquery>  (incomplete)
 WITH c AS (SELECT 1);
--- <- meta.statement.with.sql meta.clause.with.sql - meta.statement.select
---^^^^^^^^^ meta.statement.with.sql meta.clause.with.sql - meta.statement.select
---         ^^^^^^^^ meta.statement.with.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                 ^ meta.statement.with.sql meta.clause.with.sql - meta.statement.select
+-- <- meta.clause.with.sql - meta.statement.select
+--^^^^^^^^^ meta.clause.with.sql - meta.statement.select
+--         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.clause.with.sql - meta.statement.select
 --                  ^ - meta.statement
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
 
 -- WITH <query name> AS <table subquery> <query expression body>  (line breaks)
 WITH c
