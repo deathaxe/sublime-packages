@@ -2643,7 +2643,7 @@ CREATE OR ALTER FUNCTION f () RETURNS INT AS BEGIN RETURN 1 END
 --                                           ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^ keyword.other.ddl.sql
+--        ^^^^^ keyword.other.verb.ddl.sql
 --              ^^^^^^^^ keyword.other.ddl.sql
 --                       ^ entity.name.function.sql
 --                         ^ punctuation.section.group.begin.sql
@@ -3271,7 +3271,7 @@ CREATE OR ALTER PROC CreateOrAlterDemo
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl
---        ^^^^^ keyword.other.ddl
+--        ^^^^^ keyword.other.verb.ddl.sql
 --              ^^^^ keyword.other
 --                   ^^^^^^^^^^^^^^^^^ entity.name.function.sql
  @Count SMALLINT
@@ -4951,7 +4951,7 @@ CREATE OR ALTER TRIGGER tr ON t WITH ENCRYPTION, EXECUTE AS OWNER INSTEAD OF DEL
 --                                                                                                                        ^^^ meta.statement.create.sql meta.trigger.sql meta.block.sql - meta.statement.select
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^ keyword.other.ddl.sql
+--        ^^^^^ keyword.other.verb.ddl.sql
 --              ^^^^^^^ keyword.other.ddl.sql
 --                      ^^ entity.name.struct.other.sql
 --                         ^^ keyword.other.sql
@@ -5535,7 +5535,7 @@ CREATE OR ALTER VIEW v AS SELECT 1 AS a;
 --                                     ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^ keyword.other.ddl.sql
+--        ^^^^^ keyword.other.verb.ddl.sql
 --              ^^^^ keyword.other.ddl.sql
 --                   ^ entity.name.struct.other.sql
 --                     ^^ keyword.operator.assignment.as.sql

@@ -4119,7 +4119,7 @@ CREATE OR REPLACE DATABASE db_name
 --                ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^ keyword.other.ddl.sql
 --                         ^^^^^^^ entity.name.struct.database.sql
 
@@ -5405,7 +5405,7 @@ CREATE OR REPLACE ALGORITHM = MERGE SQL SECURITY INVOKER JSON RELATIONAL DUALITY
 --                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^^ keyword.other.mysql
 --                          ^ keyword.operator.assignment.sql
 --                            ^^^^^ constant.language.sql
@@ -5768,7 +5768,7 @@ CREATE OR REPLACE PROCEDURE sp_name (param int, out args varchar(200)) SELECT fo
 --                                                                                        ^ - meta.statement
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^^ meta.function.sql keyword.other.ddl.sql
 --                          ^^^^^^^ entity.name.function.sql
 --                                  ^ punctuation.section.group.begin.sql
@@ -6347,7 +6347,7 @@ CREATE OR REPLACE ROLE IF NOT EXISTS role
 --                ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^^ keyword.control.conditional.if.sql
 --                        ^^^ keyword.operator.logical.sql
@@ -6361,7 +6361,7 @@ CREATE OR REPLACE ROLE with WITH ADMIN lorinda@localhost
 --                ^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
 --                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^^^^ entity.name.role.sql
 --                          ^^^^ keyword.other.sql
@@ -6445,7 +6445,7 @@ CREATE OR REPLACE SCHEMA schema_name
 --                ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^ keyword.other.ddl.sql
 --                       ^^^^^^^^^^^ entity.name.struct.database.sql
 
@@ -6541,7 +6541,7 @@ CREATE TABLE foo
 -- <- punctuation.terminator.statement.sql - meta.statement
 -- ^^^^ keyword.other.verb.ddl.sql
 --      ^^ keyword.other.ddl.sql
---         ^^^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^ keyword.other.verb.ddl.sql
 --                 ^^^^^ keyword.other.ddl.sql
 --                       ^^^ entity.name.struct
 --                          ^ - entity.name
@@ -8744,7 +8744,7 @@ CREATE OR REPLACE TRIGGER tr BEFORE DELETE ON t FOR EACH ROW SET @a = OLD.a;
 --                                                                         ^ - meta.statement
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^ keyword.other.ddl.sql
 --                        ^^ entity.name.struct.other.sql
 --                           ^^^^^^ keyword.other.ddl.sql
@@ -9151,7 +9151,7 @@ CREATE OR REPLACE VIEW v AS SELECT a FROM t WITH LOCAL CHECK OPTION;
 --                                                                 ^ - meta.statement - meta.clause.with
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^ entity.name.struct.other.sql
 --                       ^^ keyword.operator.assignment.as.sql

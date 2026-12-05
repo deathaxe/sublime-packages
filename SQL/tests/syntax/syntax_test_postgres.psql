@@ -4439,7 +4439,7 @@ CREATE OR REPLACE AGGREGATE myavg (numeric) (SFUNC = numeric_accum, STYPE = nume
 --                                                                                                          ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^^ keyword.other.ddl.sql
 --                          ^^^^^ entity.name.function.sql
 --                                ^ punctuation.section.group.begin.sql
@@ -5141,7 +5141,7 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^ keyword.other.ddl.sql
 --                         ^^^^^^ entity.name.function.sql
 --                               ^ entity.name.function.sql punctuation.accessor.dot.sql
@@ -6161,7 +6161,7 @@ CREATE OR REPLACE FUNCTION g() RETURNS trigger AS $body$
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^ keyword.other.ddl.sql
 --                         ^ entity.name.function.sql
 --                          ^ punctuation.section.group.begin.sql
@@ -6265,7 +6265,7 @@ CREATE OR REPLACE FUNCTION f(a int) RETURNS int AS $$ SELECT a $$ LANGUAGE sql I
 --                                                                                      ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^ keyword.other.ddl.sql
 --                         ^ entity.name.function.sql
 --                          ^ punctuation.section.group.begin.sql
@@ -6452,7 +6452,7 @@ CREATE OR REPLACE FUNCTION f() RETURNS trigger AS $$
 --                                                ^^ meta.statement.create.sql meta.function.body.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^ keyword.other.ddl.sql
 --                         ^ entity.name.function.sql
 --                          ^ punctuation.section.group.begin.sql
@@ -7830,7 +7830,7 @@ CREATE OR REPLACE RULE r AS ON INSERT TO t WHERE a > 0 DO INSTEAD NOTHING;
 --                                                                       ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^ entity.name.struct.other.sql
 --                       ^^ keyword.operator.assignment.as.sql
@@ -9576,7 +9576,7 @@ CREATE OR REPLACE TRIGGER tr BEFORE DELETE ON t FOR EACH STATEMENT EXECUTE FUNCT
 --                                                                                     ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^ keyword.other.ddl.sql
 --                        ^^ entity.name.struct.other.sql
 --                           ^^^^^^ keyword.other.ddl.sql
@@ -10258,7 +10258,7 @@ CREATE OR REPLACE VIEW v AS SELECT a FROM t;
 --                                         ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^ entity.name.struct.other.sql
 --                       ^^ keyword.operator.assignment.as.sql

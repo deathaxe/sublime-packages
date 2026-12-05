@@ -734,7 +734,7 @@ CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 --                                                   ^^^^^ meta.statement.create.sql meta.function.parameters.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^^ keyword.other.ddl.sql
 --                          ^^ keyword.control.conditional.if.sql
 --                             ^^^ keyword.operator.logical.sql
@@ -852,7 +852,7 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --                                            ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
---        ^^^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^ keyword.other.verb.ddl.sql
 --                ^^^^^^^^ keyword.other.ddl.sql
 --                         ^^ keyword.control.conditional.if.sql
 --                            ^^^ keyword.operator.logical.sql

@@ -163,7 +163,7 @@ contexts:
 
   maybe-create-or-command:
     - match: \b{{create_or_command}}\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.verb.ddl.sql
       pop: 1
     - include: else-pop
 
