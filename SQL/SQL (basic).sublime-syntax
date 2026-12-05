@@ -1832,6 +1832,7 @@ contexts:
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       push:
+        - insert-statement-meta
         - inside-insert-statement
         - expect-table-name
         - inside-insert-clause
@@ -1840,9 +1841,15 @@ contexts:
     - match: \b(?i:insert)\b
       scope: keyword.other.dml.sql
       set:
+        - insert-statement-meta
         - inside-insert-statement
         - expect-table-name
         - inside-insert-clause
+
+  insert-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.insert.sql
+    - include: immediately-pop
 
   inside-insert-clause:
     # see <insert statement>: INTO (dialects prepend their modifiers)
@@ -1850,7 +1857,6 @@ contexts:
 
   inside-insert-statement:
     # see <insert statement>
-    - meta_scope: meta.statement.insert.sql
     - include: insert-statement-end
     - include: override-clauses
     # <insert columns and source> ::= <from subquery> | <from constructor> | <from default>

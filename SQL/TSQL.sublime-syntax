@@ -657,20 +657,7 @@ contexts:
     #   | <execute statement> | <dml table source> | DEFAULT VALUES }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql
     - meta_prepend: true
-    # (the INSERT statement ends with the nested EXECUTE statement)
-    - match: (?=\b(?i:exec(?:ute)?)\b)
-      set:
-        - tsql-insert-meta
-        - tsql-inside-insert-execute-statement
-
-  tsql-insert-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.insert.sql
-    - include: immediately-pop
-
-  tsql-inside-insert-execute-statement:
-    - include: tsql-execute-statements
-    - include: immediately-pop
+    - include: tsql-execute-statement
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
@@ -1315,6 +1302,14 @@ contexts:
     - match: \b(?i:exec(?:ute)?)\b
       scope: keyword.control.flow.execute.tsql
       push:
+        - tsql-inside-execute-statement
+        - tsql-expect-execute-module
+
+  tsql-execute-statement:
+    # see <execute statement>
+    - match: \b(?i:exec(?:ute)?)\b
+      scope: keyword.control.flow.execute.tsql
+      set:
         - tsql-inside-execute-statement
         - tsql-expect-execute-module
 
