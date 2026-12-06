@@ -3242,6 +3242,80 @@ CREATE PROCEDURE p() BEGIN IF (SELECT a FROM t) > 0 THEN RETURN; END IF; END;
 --                                                                       ^^^ keyword.control.flow.end.sql
 --                                                                          ^ punctuation.terminator.statement.sql
 
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN WHILE ( <query expression> ) > <value> DO
+--   <statement> ; END WHILE ; REPEAT <statement> ; UNTIL ( <query expression> ) > <value>
+--   END REPEAT ; END
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function - meta.block
+--^^^^^ meta.statement.create.sql - meta.function - meta.block
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.block - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql - meta.block - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body - meta.function.parameters
+--                   ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^ keyword.control.flow.begin.sql
+    WHILE (SELECT a FROM t) > 0 DO SET x = 1; END WHILE;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--         ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--                        ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.set
+--                                 ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.set.sql
+--                                          ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
+--  ^^^^^ keyword.control.loop.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.dml.sql
+--                ^ meta.column-name.sql
+--                  ^^^^ keyword.other.dml.sql
+--                       ^ meta.table-name.sql
+--                        ^ punctuation.section.group.end.sql
+--                          ^ keyword.operator.comparison.sql
+--                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^^ keyword.control.loop.sql
+--                                 ^^^ keyword.other.verb.session.sql
+--                                     ^ variable.other.sql
+--                                       ^ keyword.operator.assignment.sql
+--                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                          ^ punctuation.terminator.statement.sql
+--                                            ^^^ keyword.control.loop.end.sql
+--                                                ^^^^^ keyword.control.loop.end.sql
+--                                                     ^ punctuation.terminator.statement.sql
+    REPEAT SET x = 1; UNTIL (SELECT a FROM t) > 0 END REPEAT;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
+--^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
+--         ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.set.sql
+--                  ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.set
+--                           ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--                                          ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--  ^^^^^^ keyword.control.loop.sql
+--         ^^^ keyword.other.verb.session.sql
+--             ^ variable.other.sql
+--               ^ keyword.operator.assignment.sql
+--                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                  ^ punctuation.terminator.statement.sql
+--                    ^^^^^ keyword.control.loop.sql
+--                          ^ punctuation.section.group.begin.sql
+--                           ^^^^^^ keyword.other.verb.dml.sql
+--                                  ^ meta.column-name.sql
+--                                    ^^^^ keyword.other.dml.sql
+--                                         ^ meta.table-name.sql
+--                                          ^ punctuation.section.group.end.sql
+--                                            ^ keyword.operator.comparison.sql
+--                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                ^^^ keyword.control.loop.end.sql
+--                                                    ^^^^^^ keyword.control.loop.end.sql
+--                                                          ^ punctuation.terminator.statement.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+--^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- ^ - meta.statement - meta.block - meta.function.body
+--^ keyword.control.flow.end.sql
+-- ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------

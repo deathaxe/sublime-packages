@@ -1381,7 +1381,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#while-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#repeat-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-statement
-    - match: \b{{psm_loop_keywords}}\b(?!\s*\()
+    # (REPEAT before a bracket is the REPEAT() function of MySQL and PostgreSQL)
+    - match: \b(?i:repeat)\b(?!\s*\()
+      scope: keyword.control.loop.sql
+    - match: \b{{psm_loop_keywords}}\b
       scope: keyword.control.loop.sql
     - match: \b(?i:for)\b(?=\s+{{simple_identifier}}\s+(?i:as)\b)
       scope: keyword.control.loop.sql
@@ -7708,7 +7711,7 @@ variables:
   routine_type_modifiers: (?i:specific|instance|static|constructor)
   create_query_option_modifiers: (?i:cascaded|local|no|check)
   psm_labeled_statements: (?i:begin|loop|while|repeat|for)
-  psm_loop_keywords: (?i:loop|while|repeat|until)
+  psm_loop_keywords: (?i:loop|while|until)
   # END <loop keyword> of the loops a dialect has
   psm_end_loop_keywords: (?i:loop|while|repeat|for)
   psm_condition_values: (?i:sqlexception|sqlwarning)

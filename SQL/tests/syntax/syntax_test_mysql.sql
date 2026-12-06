@@ -6511,6 +6511,51 @@ END;
 -- ^ - meta.statement - meta.block - meta.function.body
 -- ^ punctuation.terminator.statement.sql
 
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN IF <repeat function> = <value> THEN
+--   <statement> ; END IF ; END
+-- <repeat function> ::= REPEAT ( <string expression> , <count> )
+CREATE PROCEDURE p() BEGIN IF REPEAT('x', 2) = 'xx' THEN SET x = 1; END IF; END;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function - meta.block
+-- ^^^^ meta.statement.create.sql - meta.function - meta.block
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.block - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql - meta.block - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body - meta.function.parameters
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
+--                                                       ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.set.sql
+--                                                                ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
+--                                                                             ^ - meta.statement - meta.block - meta.function.body
+-- ^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^ keyword.control.flow.begin.sql
+--                         ^^ keyword.control.conditional.if.sql
+--                            ^^^^^^ support.function.sql
+--                                  ^ punctuation.section.arguments.begin.sql
+--                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                    ^ meta.string.sql string.quoted.single.sql
+--                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                      ^ punctuation.separator.arguments.sql
+--                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                         ^ punctuation.section.arguments.end.sql
+--                                           ^ keyword.operator.comparison.sql
+--                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                              ^^ meta.string.sql string.quoted.single.sql
+--                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                  ^^^^ keyword.control.conditional.then.sql
+--                                                       ^^^ keyword.other.verb.session.sql
+--                                                           ^ variable.other.sql
+--                                                             ^ keyword.operator.assignment.sql
+--                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                ^ punctuation.terminator.statement.sql
+--                                                                  ^^^ keyword.control.conditional.endif.sql
+--                                                                      ^^ keyword.control.conditional.endif.sql
+--                                                                        ^ punctuation.terminator.statement.sql
+--                                                                          ^^^ keyword.control.flow.end.sql
+--                                                                             ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
