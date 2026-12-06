@@ -3197,9 +3197,12 @@ contexts:
   maybe-return-keyword:
     # see <return statement>: RETURN NEXT | RETURN QUERY
     - meta_prepend: true
-    - match: \b(?i:next|query)\b
+    - match: \b(?i:next)\b
       scope: keyword.control.flow.return.sql
       pop: 1
+    - match: \b(?i:query)\b
+      scope: keyword.control.flow.return.sql
+      set: maybe-query-expression-group
 
 ###[ COPY STATEMENTS ]#########################################################
 
@@ -3675,6 +3678,7 @@ contexts:
       push: pgsql-inside-plpgsql-block
     # <assignment> ::= <variable> { := | = } <expression> ;
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
+    # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
     - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
       push:
         - pgsql-assignment
@@ -3690,6 +3694,7 @@ contexts:
   pgsql-assignment:
     - meta_scope: meta.statement.assignment.sql
     - include: pop-before-statement-end
+    - include: dml-clauses
     - include: sql
 
   pgsql-assignment-target:

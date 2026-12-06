@@ -12903,6 +12903,33 @@ REPLACE DELAYED t PARTITION (p1) VALUES (DEFAULT);
 --                                              ^ punctuation.section.group.end.sql
 --                                               ^ punctuation.terminator.statement.sql
 
+-- REPLACE INTO <table name> ( <query expression> ) UNION ( <query expression> )
+REPLACE INTO n (SELECT a FROM t) UNION (SELECT b FROM u);
+-- <- meta.statement.replace.sql keyword.other.verb.dml.sql - meta.statement.select
+-- ^^^^^^^^^^^^^ meta.statement.replace.sql - meta.statement.select
+--              ^^^^^^^^^^^^^^^ meta.statement.replace.sql meta.statement.select.sql
+--                             ^^^^^^^^^ meta.statement.replace.sql - meta.statement.select
+--                                      ^^^^^^^^^^^^^^^ meta.statement.replace.sql meta.statement.select.sql
+--                                                     ^ meta.statement.replace.sql - meta.statement.select
+--                                                      ^ - meta.statement
+-- ^^^^ keyword.other.verb.dml.sql
+--      ^^^^ keyword.other.dml.sql
+--           ^ meta.table-name.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^^^^^^ keyword.other.verb.dml.sql
+--                     ^ meta.column-name.sql
+--                       ^^^^ keyword.other.dml.sql
+--                            ^ meta.table-name.sql
+--                             ^ punctuation.section.group.end.sql
+--                               ^^^^^ keyword.other.dml.sql
+--                                     ^ punctuation.section.group.begin.sql
+--                                      ^^^^^^ keyword.other.verb.dml.sql
+--                                             ^ meta.column-name.sql
+--                                               ^^^^ keyword.other.dml.sql
+--                                                    ^ meta.table-name.sql
+--                                                     ^ punctuation.section.group.end.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- RESET statements
 -- ----------------------------------------------------------------------------
