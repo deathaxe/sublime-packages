@@ -1815,7 +1815,6 @@ contexts:
         - tsql-maybe-condition-operator
         - inside-group
         - maybe-statement
-        - maybe-query-expression-group
     - match: \b(?i:not|exists)\b
       scope: keyword.operator.logical.sql
     - match: '[-+]'

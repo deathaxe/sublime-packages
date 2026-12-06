@@ -32,7 +32,7 @@ contexts:
   maybe-statement:
     # a statement nested at a position of another construct
     - include: statement
-    - include: else-pop
+    - include: maybe-query-expression-group
 
   maybe-dml-statement:
     # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
@@ -908,7 +908,6 @@ contexts:
         - maybe-create-query-options
         - inside-group
         - maybe-statement
-        - maybe-query-expression-group
     - match: (?=\S)
       set: inside-create-common-statement
 
@@ -5697,7 +5696,6 @@ contexts:
       push:
         - inside-group
         - maybe-statement
-        - maybe-query-expression-group
 
   group:
     - match: \(
@@ -6006,7 +6004,6 @@ contexts:
         - maybe-table-alias
         - inside-group
         - maybe-statement
-        - maybe-query-expression-group
 
   table-valued-function-call:
     - meta_include_prototype: false
