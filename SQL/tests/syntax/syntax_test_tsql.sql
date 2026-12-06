@@ -8655,6 +8655,68 @@ IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
+-- IF <variable> > <value> ( <query expression> ) UNION ( <query expression> )
+IF @a > 0 (SELECT 1) UNION (SELECT 2);
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^ - meta.statement
+--        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                   ^ - meta.statement
+--        ^ meta.group.sql punctuation.section.group.begin.sql
+--                   ^^^^^ keyword.other.dml.sql
+
+-- IF EXISTS ( <query expression> ) ( <query expression> ) ORDER BY <column>
+IF EXISTS (SELECT 1 FROM t) (SELECT 1) ORDER BY 1;
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^ - meta.statement
+--        ^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group
+--                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- ^^^^^^ keyword.operator.logical.sql
+--                                     ^^^^^ meta.statement.select.sql keyword.other.dml.sql
+
+-- IF <variable> IN ( <query expression> ) ( <query expression> )
+IF @a IN (SELECT a FROM t) (SELECT 1);
+-- <- keyword.control.conditional.if.sql - meta.statement
+--       ^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group
+--                         ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--    ^^ keyword.operator.comparison.sql
+
+-- IF <variable> IS NOT NULL ( <query expression> )
+IF @a IS NOT NULL (SELECT 1);
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^^^^^^^^^ - meta.statement
+--                ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--           ^^^^ constant.language.null.sql
+
+-- IF <function> ( <argument> ) = <value> AND <variable> BETWEEN <value> AND <value>
+--   AND <variable> LIKE <pattern> ( <query expression> )
+IF OBJECT_ID('t') = 1 AND @b BETWEEN 1 AND 2 AND @c LIKE 'x%' (SELECT 1);
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--                                                            ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+-- ^^^^^^^^^ meta.function-call.sql support.function.sql
+
+-- IF ( ( <query expression> ) EXCEPT ( <query expression> ) ) IS NULL ( <query expression> )
+IF ((SELECT a FROM t) EXCEPT (SELECT b FROM u)) IS NULL (SELECT 1);
+-- <- keyword.control.conditional.if.sql - meta.statement
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group meta.statement.select meta.group
+--  ^^^^^^^^^^^^^^^^^ meta.group.sql meta.statement.select.sql meta.group.sql
+--                                                      ^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.statement.select meta.group
+--                    ^^^^^^ meta.group.sql meta.statement.select.sql keyword.other.dml.sql
+
+-- IF - <value> > <value> ( <query expression> )
+IF - 1 > 0 (SELECT 1);
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^^ - meta.statement
+--         ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+-- ^ keyword.operator.arithmetic.sql
+
+-- IF <variable> = <qualified name> <select statement>
+IF @a = t.c SELECT 1;
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^^^ - meta.statement
+--          ^^^^^^^^ meta.statement.select.sql
+--          ^^^^^^ keyword.other.verb.dml.sql
+
 -- ----------------------------------------------------------------------------
 -- INSERT statements
 -- ----------------------------------------------------------------------------
@@ -16049,6 +16111,14 @@ WHILE (SELECT a FROM t) > 0 BREAK;
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^^^^^ keyword.control.flow.break.tsql
 --                               ^ punctuation.terminator.statement.sql
+
+-- WHILE <variable> < <value> ( <query expression> ) UNION ( <query expression> )
+WHILE @i < 10 (SELECT 1) UNION (SELECT 2);
+-- <- keyword.control.loop.sql - meta.statement
+--^^^^^^^^^^^ - meta.statement
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--            ^ meta.group.sql punctuation.section.group.begin.sql
+--                       ^^^^^ keyword.other.dml.sql
 
 -- ----------------------------------------------------------------------------
 -- WITH statements

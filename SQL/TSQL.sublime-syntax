@@ -1767,14 +1767,8 @@ contexts:
       scope: keyword.control.flow.break.tsql
     # <continue statement> ::= CONTINUE
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/continue-transact-sql
-    # <if statement> ::= IF <boolean expression> { <sql statement> | <statement block> }
-    #   [ ELSE { <sql statement> | <statement block> } ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
-    # <while statement> ::= WHILE <boolean expression>
-    #   { <sql statement> | <statement block> | BREAK | CONTINUE }
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
-    # (IF, ELSE, WHILE and END of the base context follow tsql-end-try-catch-keywords,
-    # which takes END TRY | CATCH)
+    # (IF and WHILE of control-flow-keywords, ELSE and END of the base context follow
+    # tsql-end-try-catch-keywords, which takes END TRY | CATCH)
     # <go command> ::= GO [ <count> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go
     - match: \b(?i:go)\b
@@ -1795,6 +1789,64 @@ contexts:
     - match: \b(?i:waitfor)\b
       scope: keyword.control.flow.waitfor.tsql
       push: tsql-maybe-waitfor-keyword
+
+  control-flow-keywords:
+    - meta_prepend: true
+    # <if statement> ::= IF <boolean expression> { <sql statement> | <statement block> }
+    #   [ ELSE { <sql statement> | <statement block> } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
+    # <while statement> ::= WHILE <boolean expression>
+    #   { <sql statement> | <statement block> | BREAK | CONTINUE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
+    # (the statement follows the condition without a keyword: a bracket after a complete
+    # condition starts it)
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
+      push: tsql-expect-condition-operand
+    - match: \b{{loop_condition_keywords}}\b
+      scope: keyword.control.loop.sql
+      push: tsql-expect-condition-operand
+
+  tsql-expect-condition-operand:
+    # an operand of the <boolean expression> of IF | WHILE
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - tsql-maybe-condition-operator
+        - inside-group
+        - maybe-statement
+        - maybe-query-expression-group
+    - match: \b(?i:not|exists)\b
+      scope: keyword.operator.logical.sql
+    - match: '[-+]'
+      scope: keyword.operator.arithmetic.sql
+    - match: (?=\S)
+      set:
+        - tsql-maybe-condition-operator
+        - tsql-condition-operand
+
+  tsql-condition-operand:
+    # one operand (nested contexts pop before the next token: a reserved word or a bracket
+    # there follows the operand)
+    - include: pop-before-reserved-word-except-call
+    - match: (?=\(|\b(?:(?i:if)|{{loop_condition_keywords}})\b)
+      pop: 1
+    - include: expressions-or-column-names
+    - include: immediately-pop
+
+  tsql-maybe-condition-operator:
+    # after an operand: an operator continues the condition, a bracket starts the statement,
+    # anything else ends the condition (the lookahead lists only what operators consumes)
+    - include: like-expressions
+    - match: (?=[<>=%*/+-]|!=|\b(?i:and|or|not|in|is|between)\b)
+      set:
+        - tsql-expect-condition-operand
+        - tsql-condition-operator
+    - include: maybe-query-expression-group
+
+  tsql-condition-operator:
+    - include: operators
+    - include: immediately-pop
 
   # T-SQL has no END IF | WHILE, THEN, ELSEIF or EXIT outside CASE expressions
   exit-statements: []
