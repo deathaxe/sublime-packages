@@ -36,14 +36,15 @@ contexts:
 
   maybe-dml-statement:
     # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
-    # (a WITH query after EXPLAIN or CURSOR FOR)
+    # (a WITH query after EXPLAIN or CURSOR FOR; a bracket holding a query is a query
+    # expression, its set operators and trailing clauses stay in the prefixing statement)
     - include: with-clauses
     - include: delete-statement
     - include: insert-statement
     - include: merge-statement
     - include: select-statement
     - include: update-statement
-    - include: else-pop
+    - include: maybe-query-expression-group
 
   statement:
     - include: with-clauses

@@ -5900,12 +5900,20 @@ DECLARE c CURSOR FOR SELECT a FROM t FOR UPDATE OF a;
 --                                                 ^ meta.column-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
+-- DECLARE <cursor name> CURSOR FOR ( <query expression> ) UNION ( <query expression> ) ORDER BY <column name>
+DECLARE c CURSOR FOR (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a;
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                                     ^^^^^ keyword.other.dml.sql
+--                                                             ^^^^^ keyword.other.dml.sql
+--                                                                        ^ - meta.statement
+
 -- DECLARE <cursor name> CURSOR FOR ( <query expression> )
 DECLARE c CURSOR FOR (SELECT a FROM t);
 -- <- meta.statement.declare.sql keyword.declaration.sql - meta.statement.select
---^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
---                    ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
---                                   ^ meta.statement.declare.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
+--                   ^ meta.statement.declare.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--                    ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                                   ^ meta.statement.declare.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
 --                                    ^ - meta.statement
 --^^^^^ keyword.declaration.sql
 --      ^ variable.other.sql

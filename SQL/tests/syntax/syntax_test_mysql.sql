@@ -11323,6 +11323,16 @@ EXPLAIN
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --        ^ punctuation.terminator.statement.sql
 
+-- EXPLAIN ( <query expression> ) UNION ( <query expression> ) LIMIT <count>
+EXPLAIN (SELECT a FROM t) UNION (SELECT b FROM u) LIMIT 1;
+-- <- meta.statement.explain.sql keyword.other.verb.admin.sql - meta.statement.select
+-- ^^^^ meta.statement.explain.sql - meta.statement.select
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
+--      ^ meta.group.sql punctuation.section.group.begin.sql
+--                        ^^^^^ keyword.other.dml.sql
+--                                                ^^^^^ keyword.other.dml.sql
+--                                                       ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- FLUSH statements
 -- ----------------------------------------------------------------------------
