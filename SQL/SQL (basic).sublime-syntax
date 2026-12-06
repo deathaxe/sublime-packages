@@ -48,8 +48,8 @@ contexts:
 
   statement:
     - include: with-clauses
+    - include: values-clause
     - include: declare-statement
-    - include: values-statement
     - include: ddl-statement
     - include: dml-statement
     - include: other-statement
@@ -2657,8 +2657,10 @@ contexts:
       set: inside-insert-columns-and-source
     # <from subquery> ::= [ ( <insert column list> ) ] [ <override clause> ] <query expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-subquery
-    - match: (?=\b{{subquery_start}}\b)
-      push: maybe-statement
+    - include: select-statement
+    - include: table-name-clause
+    - include: values-clause
+    - include: with-clause
     - include: dml-clauses
     - include: sql-fragments
 
@@ -3095,23 +3097,6 @@ contexts:
     - include: dml-clauses
     - include: sql-fragments
 
-###[ DML VALUES STATEMENTS ]###################################################
-
-  values-statement:
-    # <table value constructor> ::= VALUES <row value expression list>
-    # <row value expression list> ::= <table row value expression>
-    #   [ { , <table row value expression> }... ]
-    # (a <query expression body> like a SELECT statement)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-expression-list
-    - match: \b(?i:values)\b
-      scope: keyword.other.verb.dml.sql
-      set: inside-values-statement
-
-  inside-values-statement:
-    - meta_scope: meta.statement.values.sql
-    - include: inside-select-statement
-
 ###[ DML CLAUSES ]#############################################################
 
   current-of-clauses:
@@ -3532,6 +3517,23 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+###[ DML VALUES CLAUSES ]######################################################
+
+  values-clause:
+    # <table value constructor> ::= VALUES <row value expression list>
+    # <row value expression list> ::= <table row value expression>
+    #   [ { , <table row value expression> }... ]
+    # (a <query expression body> like a SELECT statement)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-expression-list
+    - match: \b(?i:values)\b
+      scope: keyword.other.verb.dml.sql
+      set: inside-values-clause
+
+  inside-values-clause:
+    - meta_scope: meta.statement.values.sql
+    - include: inside-select-statement
 
 ###[ DML WINDOW CLAUSES ]######################################################
 

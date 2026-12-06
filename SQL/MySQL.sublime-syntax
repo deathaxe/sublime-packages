@@ -1083,7 +1083,7 @@ contexts:
     - include: update-statement
     - include: delete-statement
     - include: merge-statement
-    - include: values-statement
+    - include: values-clause
     - include: with-clauses
     - include: query-or-expression-group
     - match: (?=\S)
