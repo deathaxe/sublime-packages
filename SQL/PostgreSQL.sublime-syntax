@@ -3667,6 +3667,9 @@ contexts:
     # <block> ::= [ << <label> >> ] [ DECLARE <declarations> ]
     #   BEGIN <statements> END [ <label> ] ;
     # https://www.postgresql.org/docs/current/plpgsql-structure.html
+    # (a query expression may open the body of an SQL function)
+    - match: (?<=\$)(?=\s*\()
+      push: maybe-query-expression-group
     - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
       scope: keyword.control.flow.begin.sql
       push: pgsql-inside-plpgsql-block
@@ -3682,7 +3685,6 @@ contexts:
     - include: transition-variables
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.sql
-    - include: query-expression-groups
     - include: sql
 
   pgsql-assignment:

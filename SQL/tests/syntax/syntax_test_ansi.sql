@@ -10852,10 +10852,14 @@ FETCH NEXT
 
 -- ( <query expression> ) FETCH FIRST <fetch first row count> ROW ONLY
 (SELECT a FROM t) FETCH FIRST 1 ROW ONLY;
--- <- punctuation.section.group.begin.sql - meta.statement
---^^^^^^^^^^^^^^ meta.statement.select.sql
---              ^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+-- <- meta.statement.select.sql punctuation.section.group.begin.sql
+--^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--              ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                      ^ - meta.statement
 --^^^^^ keyword.other.verb.dml.sql
+--      ^ meta.column-name.sql
+--        ^^^^ keyword.other.dml.sql
+--             ^ meta.table-name.sql
 --              ^ punctuation.section.group.end.sql
 --                ^^^^^ keyword.other.dml.sql
 --                      ^^^^^ keyword.other.dml.sql
@@ -10867,11 +10871,12 @@ FETCH NEXT
 -- ( <query expression> ) UNION ( <query expression> ) ORDER BY <sort key> DESC
 --   OFFSET <offset row count> ROWS FETCH NEXT <fetch first row count> ROWS ONLY
 (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a DESC OFFSET 1 ROWS FETCH NEXT 2 ROWS ONLY;
--- <- punctuation.section.group.begin.sql - meta.statement
---^^^^^^^^^^^^^^ meta.statement.select.sql
---              ^^^^^^^^^ - meta.statement
---                       ^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+-- <- meta.statement.select.sql punctuation.section.group.begin.sql
+--^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--              ^^^^^^^^^ meta.statement.select.sql
+--                       ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                            ^ - meta.statement
 --^^^^^ keyword.other.verb.dml.sql
 --      ^ meta.column-name.sql
 --        ^^^^ keyword.other.dml.sql
@@ -10897,6 +10902,148 @@ FETCH NEXT
 --                                                                                   ^^^^ keyword.other.dml.sql
 --                                                                                        ^^^^ keyword.other.dml.sql
 --                                                                                            ^ punctuation.terminator.statement.sql
+
+-- ( ( <query expression> ) UNION ( <query expression> ) ) ORDER BY <sort key>
+((SELECT a FROM t) UNION (SELECT b FROM u)) ORDER BY a;
+-- <- meta.statement.select.sql punctuation.section.group.begin.sql
+--^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql meta.statement.select.sql
+--               ^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql meta.statement.select.sql
+--                                       ^ meta.statement.select.sql meta.statement.select.sql
+--                                        ^^^^^^^^^^^^ meta.statement.select.sql
+--                                                    ^ - meta.statement
+--^^^^^^ keyword.other.verb.dml.sql
+--       ^ meta.column-name.sql
+--         ^^^^ keyword.other.dml.sql
+--              ^ meta.table-name.sql
+--               ^ punctuation.section.group.end.sql
+--                 ^^^^^ keyword.other.dml.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^^^^^^ keyword.other.verb.dml.sql
+--                               ^ meta.column-name.sql
+--                                 ^^^^ keyword.other.dml.sql
+--                                      ^ meta.table-name.sql
+--                                       ^ punctuation.section.group.end.sql
+--                                        ^ punctuation.section.group.end.sql
+--                                          ^^^^^ keyword.other.dml.sql
+--                                                ^^ keyword.other.dml.sql
+--                                                   ^ meta.column-name.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( ( <query expression> ) UNION ( <query expression> ) ) <correlation name>
+SELECT * FROM ((SELECT a FROM t) UNION (SELECT b FROM u)) x;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+--             ^ meta.statement.select.sql meta.statement.select.sql
+--              ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql meta.statement.select.sql
+--                             ^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--                                      ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql meta.statement.select.sql
+--                                                     ^ meta.statement.select.sql meta.statement.select.sql
+--                                                      ^^^ meta.statement.select.sql
+--                                                         ^ - meta.statement
+--^^^^ keyword.other.verb.dml.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^^^^^^ keyword.other.verb.dml.sql
+--                     ^ meta.column-name.sql
+--                       ^^^^ keyword.other.dml.sql
+--                            ^ meta.table-name.sql
+--                             ^ punctuation.section.group.end.sql
+--                               ^^^^^ keyword.other.dml.sql
+--                                     ^ punctuation.section.group.begin.sql
+--                                      ^^^^^^ keyword.other.verb.dml.sql
+--                                             ^ meta.column-name.sql
+--                                               ^^^^ keyword.other.dml.sql
+--                                                    ^ meta.table-name.sql
+--                                                     ^ punctuation.section.group.end.sql
+--                                                      ^ punctuation.section.group.end.sql
+--                                                        ^ meta.alias.table.sql
+--                                                         ^ punctuation.terminator.statement.sql
+
+-- SELECT <column name> FROM <table name> WHERE <column name> IN
+--   ( ( <query expression> ) UNION ( <query expression> ) )
+SELECT a FROM t WHERE a IN ((SELECT a FROM t) UNION (SELECT b FROM u));
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                          ^ meta.statement.select.sql meta.statement.select.sql
+--                           ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql meta.statement.select.sql
+--                                          ^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--                                                   ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql meta.statement.select.sql
+--                                                                  ^ meta.statement.select.sql meta.statement.select.sql
+--                                                                   ^ meta.statement.select.sql
+--                                                                    ^ - meta.statement
+--^^^^ keyword.other.verb.dml.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^ meta.column-name.sql
+--                      ^^ keyword.operator.comparison.sql
+--                         ^ punctuation.section.group.begin.sql
+--                          ^ punctuation.section.group.begin.sql
+--                           ^^^^^^ keyword.other.verb.dml.sql
+--                                  ^ meta.column-name.sql
+--                                    ^^^^ keyword.other.dml.sql
+--                                         ^ meta.table-name.sql
+--                                          ^ punctuation.section.group.end.sql
+--                                            ^^^^^ keyword.other.dml.sql
+--                                                  ^ punctuation.section.group.begin.sql
+--                                                   ^^^^^^ keyword.other.verb.dml.sql
+--                                                          ^ meta.column-name.sql
+--                                                            ^^^^ keyword.other.dml.sql
+--                                                                 ^ meta.table-name.sql
+--                                                                  ^ punctuation.section.group.end.sql
+--                                                                   ^ punctuation.section.group.end.sql
+--                                                                    ^ punctuation.terminator.statement.sql
+
+-- SELECT ( ( <value expression> ) * <value expression> ) FROM <table name>  (no query)
+SELECT ((a + 1) * 2) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                         ^ - meta.statement
+--^^^^ keyword.other.verb.dml.sql
+--     ^ punctuation.section.group.begin.sql
+--      ^ punctuation.section.group.begin.sql
+--       ^ meta.column-name.sql
+--         ^ keyword.operator.arithmetic.sql
+--           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--            ^ punctuation.section.group.end.sql
+--              ^ constant.other.wildcard.asterisk.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^ keyword.other.dml.sql
+--                        ^ meta.table-name.sql
+--                         ^ punctuation.terminator.statement.sql
+
+-- ( <query expression> ) UNION ( <query expression> )  (across lines)
+(
+-- <- meta.statement.select.sql punctuation.section.group.begin.sql
+  SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--^^^^^^ keyword.other.verb.dml.sql
+--       ^ meta.column-name.sql
+--         ^^^^ keyword.other.dml.sql
+--              ^ meta.table-name.sql
+)
+-- <- meta.statement.select.sql punctuation.section.group.end.sql
+UNION
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^ meta.statement.select.sql
+--^^^ keyword.other.dml.sql
+(SELECT b FROM u);
+-- <- meta.statement.select.sql punctuation.section.group.begin.sql
+--^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--              ^ meta.statement.select.sql
+--               ^ - meta.statement
+--^^^^^ keyword.other.verb.dml.sql
+--      ^ meta.column-name.sql
+--        ^^^^ keyword.other.dml.sql
+--             ^ meta.table-name.sql
+--              ^ punctuation.section.group.end.sql
+--               ^ punctuation.terminator.statement.sql
 
 -- <window clause> ::= WINDOW <window definition> , <window definition>
 SELECT SUM(x) OVER w2 FROM t WINDOW w1 AS (PARTITION BY a), w2 AS (w1 ORDER BY b);

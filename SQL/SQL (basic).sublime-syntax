@@ -11,7 +11,6 @@ contexts:
     - include: comments
 
   main:
-    - include: query-expression-groups
     - include: statements
     # (clauses of SQL fragments follow the statements: FETCH is a cursor statement here)
     - include: dml-clauses
@@ -1285,9 +1284,12 @@ contexts:
       scope: keyword.control.flow.begin.sql
       set:
         - inside-compound-statement
+        - maybe-query-expression-group
         - maybe-begin-atomic-keyword
     - match: (?=\S)
-      set: routine-statement
+      set:
+        - routine-statement
+        - maybe-query-expression-group
 
   inside-compound-statement:
     - meta_scope: meta.block.sql
@@ -1296,10 +1298,10 @@ contexts:
       scope: keyword.control.flow.begin.sql
       push:
         - inside-compound-statement
+        - maybe-query-expression-group
         - maybe-begin-atomic-keyword
     - include: psm-statements
     - include: return-keywords
-    - include: query-expression-groups
     - include: sql
 
   compound-statement-end:
@@ -1514,7 +1516,6 @@ contexts:
       pop: 1
     - include: psm-statements
     - include: return-keywords
-    - include: query-expression-groups
     - include: sql
 
 ###[ DDL DROP STATEMENTS ]#####################################################
@@ -2793,22 +2794,49 @@ contexts:
     - include: dml-clauses
     - include: sql
 
-  query-expression-groups:
+  maybe-query-expression-group:
     # <query primary> ::= <simple table> | ( <query expression body> [ <order by clause> ]
     #   [ <result offset clause> ] [ <fetch first clause> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-primary
-    # (a bracket starting a statement opens a query expression: set operators, ORDER BY,
-    # OFFSET, FETCH FIRST and LIMIT may follow it)
+    # (pushed where a statement or a group begins: a bracket there opens a query expression
+    # if it holds a query, set operators, ORDER BY, OFFSET, FETCH FIRST and LIMIT may follow
+    # it; any other bracket is a group)
+    - match: (?=\()
+      pop: 1
+      branch_point: query-expression-group
+      branch:
+        - query-expression-group
+        - group
+    - include: else-pop
+
+  query-expression-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      push:
+      set:
         - maybe-query-expression-tail
+        - inside-query-expression-group-start
+
+  inside-query-expression-group-start:
+    # a query or a bracket holding one
+    - meta_scope: meta.group.sql
+    - match: (?=\b{{subquery_start}}\b)
+      set: inside-group
+    - match: (?=\()
+      set:
         - inside-group
+        - query-expression-group
+    - match: (?=\S)
+      fail: query-expression-group
 
   maybe-query-expression-tail:
+    - meta_scope: meta.statement.select.sql
     - match: (?=\b(?i:union|except|intersect|order|offset|fetch|limit)\b)
-      set: inside-query-expression
+      set: inside-query-expression-tail
     - include: else-pop
+
+  inside-query-expression-tail:
+    - meta_scope: meta.statement.select.sql
+    - include: inside-query-expression
 
   maybe-select-modifiers:
     # the modifiers right after SELECT (dialects prepend theirs)
@@ -5627,7 +5655,9 @@ contexts:
   groups:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      push: inside-group
+      push:
+        - inside-group
+        - maybe-query-expression-group
 
   group:
     - match: \(
@@ -5935,6 +5965,7 @@ contexts:
       set:
         - maybe-table-alias
         - inside-group
+        - maybe-query-expression-group
 
   table-valued-function-call:
     - meta_include_prototype: false
@@ -7393,6 +7424,7 @@ contexts:
   statement-terminators:
     - match: ';'
       scope: punctuation.terminator.statement.sql
+      push: maybe-query-expression-group
 
 ###[ ILLEGALS ]################################################################
 

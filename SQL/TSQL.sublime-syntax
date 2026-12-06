@@ -1720,6 +1720,7 @@ contexts:
       scope: keyword.control.exception.tsql
       push:
         - tsql-inside-try-catch-block
+        - maybe-query-expression-group
         - tsql-maybe-try-catch-keyword
     - include: tsql-end-try-catch-keywords
     # <begin end block> ::= BEGIN { <sql statement> | <statement block> } END
@@ -1731,6 +1732,7 @@ contexts:
       scope: keyword.control.flow.begin.sql
       push:
         - inside-compound-statement
+        - maybe-query-expression-group
         - maybe-begin-atomic-keyword
     # <break statement> ::= BREAK
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/break-transact-sql
@@ -1792,7 +1794,6 @@ contexts:
       scope: keyword.control.exception.tsql
       push: tsql-maybe-try-catch-block-end-keyword
     - include: tsql-pop-before-go
-    - include: query-expression-groups
     - include: sql
 
   tsql-maybe-try-catch-block-end-keyword:

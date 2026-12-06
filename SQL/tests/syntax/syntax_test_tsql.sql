@@ -1527,15 +1527,50 @@ END CATCH;
 --  ^^^^^ keyword.control.exception.tsql
 --       ^ punctuation.terminator.statement.sql
 
+-- <begin end block> ::= BEGIN ( <query expression> ) UNION ( <query expression> )
+--   ORDER BY <column name> ; END
+BEGIN (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END;
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^ meta.block.sql meta.statement.select.sql
+--     ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                    ^^^^^^^^^ meta.block.sql meta.statement.select.sql
+--                             ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                                            ^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql
+--                                                        ^^^^^ meta.block.sql - meta.statement
+--                                                             ^ - meta.statement - meta.block
+--^^^ keyword.control.flow.begin.sql
+--    ^ punctuation.section.group.begin.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
+--            ^ meta.column-name.sql
+--              ^^^^ keyword.other.dml.sql
+--                   ^ meta.table-name.sql
+--                    ^ punctuation.section.group.end.sql
+--                      ^^^^^ keyword.other.dml.sql
+--                            ^ punctuation.section.group.begin.sql
+--                             ^^^^^^ keyword.other.verb.dml.sql
+--                                    ^ meta.column-name.sql
+--                                      ^^^^ keyword.other.dml.sql
+--                                           ^ meta.table-name.sql
+--                                            ^ punctuation.section.group.end.sql
+--                                              ^^^^^ keyword.other.dml.sql
+--                                                    ^^ keyword.other.dml.sql
+--                                                       ^ meta.column-name.sql
+--                                                        ^ punctuation.terminator.statement.sql
+--                                                          ^^^ keyword.control.flow.end.sql
+--                                                             ^ punctuation.terminator.statement.sql
+
 -- <try catch statement> ::= BEGIN TRY ( <query expression> ) UNION ( <query expression> )
 --   ORDER BY <column name> ; END TRY BEGIN CATCH END CATCH
 BEGIN TRY (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END TRY BEGIN CATCH END CATCH;
 -- <- meta.block.sql keyword.control.exception.tsql - meta.statement
---^^^^^^^^^ meta.block.sql - meta.statement
---         ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql
---                        ^^^^^^^^^ meta.block.sql - meta.statement
---                                 ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql
---                                                ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--^^^^^^^^ meta.block.sql - meta.statement
+--        ^ meta.block.sql meta.statement.select.sql
+--         ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                        ^^^^^^^^^ meta.block.sql meta.statement.select.sql
+--                                 ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                                                ^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql
+--                                                            ^^^^^^^^^ meta.block.sql - meta.statement
 --                                                                     ^ - meta.statement - meta.block
 --                                                                      ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                                                                                           ^ - meta.statement - meta.block
@@ -3310,12 +3345,12 @@ CREATE PROCEDURE p AS (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a
 --^^^^^ meta.statement.create.sql - meta.function
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^^^^ meta.statement.create.sql meta.function.sql - meta.function.body - meta.function.identifier
---                    ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
---                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
---                                    ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
---                                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
---                                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--                ^^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.function.identifier
+--                    ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.statement.select.sql
+--                                    ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.statement.select.sql
+--                                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.function.sql

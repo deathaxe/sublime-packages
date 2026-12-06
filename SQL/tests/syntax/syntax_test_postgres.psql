@@ -6356,11 +6356,13 @@ CREATE FUNCTION f() RETURNS SETOF int LANGUAGE sql AS $$ (SELECT 1) UNION (SELEC
 --              ^ meta.statement.create.sql meta.function.identifier.sql - meta.block - meta.function.parameters
 --               ^^ meta.statement.create.sql meta.function.parameters.sql - meta.block - meta.function.identifier
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body - meta.function.parameters
---                                                    ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql - meta.statement.select
---                                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql
---                                                                ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql - meta.statement.select
---                                                                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql
---                                                                                 ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql - meta.statement.select
+--                                                    ^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql - meta.statement.select
+--                                                       ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql
+--                                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql meta.statement.select.sql
+--                                                                ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql
+--                                                                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql meta.statement.select.sql
+--                                                                                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql
+--                                                                                              ^^ meta.statement.create.sql meta.function.body.sql meta.block.psql - meta.statement.select
 --                                                                                                ^ - meta.statement - meta.block - meta.function.body
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
