@@ -12,17 +12,17 @@ file_extensions:
 
 contexts:
 
-  dml-statements:
+  dml-statement:
     - meta_prepend: true
-    - include: cql-batch-statements
-    - include: cql-copy-statements
+    - include: cql-batch-statement
+    - include: cql-copy-statement
 
-  other-statements:
+  other-statement:
     - meta_prepend: true
     # see <use statement>
-    - include: use-statements
-    - include: cql-list-statements
-    - include: cql-source-statements
+    - include: use-statement
+    - include: cql-list-statement
+    - include: cql-source-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
@@ -217,14 +217,14 @@ contexts:
 
 ###[ DML BATCH STATEMENTS ]####################################################
 
-  cql-batch-statements:
+  cql-batch-statement:
     # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
     #   [ USING <update parameter> [ AND <update parameter> ... ] ]
     #   <modification statement> [ ; <modification statement> ... ] APPLY BATCH
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
     - match: \b(?i:begin)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - cql-inside-batch-statement
         - cql-maybe-batch-type
 
@@ -235,7 +235,15 @@ contexts:
       scope: keyword.other.dml.cql
       push: cql-batch-end
     - include: cql-update-parameter-clauses
-    - include: sql
+    - include: statement-terminators
+    - match: (?=\S)
+      push: cql-batch-statement-list-item
+
+  cql-batch-statement-list-item:
+    # a modification statement of a batch
+    - match: (?=\b(?i:apply)\b)
+      pop: 1
+    - include: statement-list-item
 
   cql-batch-end:
     # see <batch statement>: APPLY BATCH (ends the batch statement)
@@ -256,14 +264,14 @@ contexts:
 
 ###[ DML COPY STATEMENTS ]#####################################################
 
-  cql-copy-statements:
+  cql-copy-statement:
     # <copy statement> ::= COPY <table name> [ ( <column name> [ , <column name> ... ] ) ]
     #   { FROM | TO } <file name> [ WITH <copy option> = <value> [ AND ... ] ]
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
     - match: \b(?i:copy)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - cql-inside-copy-statement
         - cql-maybe-copy-direction
         - maybe-group
@@ -277,7 +285,7 @@ contexts:
         - with-clause-meta
         - cql-inside-copy-with-clause
     - include: pop-before-statement-end
-    - include: sql
+    - include: sql-fragments
 
   cql-inside-copy-with-clause:
     # see <copy statement>: WITH <copy option> = <value> [ AND ... ]
@@ -562,7 +570,7 @@ contexts:
 
 ###[ LIST STATEMENTS ]#########################################################
 
-  cql-list-statements:
+  cql-list-statement:
     # <list roles statement> ::= LIST ROLES [ OF <role name> ] [ NORECURSIVE ]
     # <list users statement> ::= LIST USERS
     # <list permissions statement> ::= LIST <permissions> [ ON <resource> ]
@@ -573,7 +581,7 @@ contexts:
     # (LIST is no reserved word: a column may be named list)
     - match: \b(?i:list)\b(?=\s+(?i:{{list_statement_targets}}|all|alter|create|drop|describe|{{cql_permissions}}|{{object_privilege_actions}})\b)
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - cql-list-meta
         - cql-inside-list-statement
 
@@ -596,18 +604,18 @@ contexts:
 
 ###[ SOURCE STATEMENTS ]#######################################################
 
-  cql-source-statements:
+  cql-source-statement:
     # <source command> ::= SOURCE <string>
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#source
     - match: \b(?i:source)\b
       scope: keyword.other.verb.admin.sql
-      push: cql-inside-source-statement
+      set: cql-inside-source-statement
 
   cql-inside-source-statement:
     # see <source command>
     - meta_scope: meta.statement.source.sql
     - include: pop-before-statement-end
-    - include: sql
+    - include: sql-fragments
 
 ###[ EXPRESSIONS ]#############################################################
 

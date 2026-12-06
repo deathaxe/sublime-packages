@@ -1825,6 +1825,49 @@ END TRY
 --^ keyword.control.exception.tsql
 --  ^^^ keyword.control.exception.tsql
 
+-- BEGIN TRY <sql statement> END TRY BEGIN CATCH <sql statement> END CATCH
+-- (statements without terminator before END TRY | CATCH)
+BEGIN TRY RETURN END TRY BEGIN CATCH RETURN END CATCH; SELECT 1;
+-- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--                      ^ - meta.statement - meta.block
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--                                                   ^^ - meta.statement - meta.block
+--                                                     ^^^^^^^^ meta.statement.select.sql - meta.block
+--                                                             ^ - meta.statement
+--^^^ keyword.control.exception.tsql
+--    ^^^ keyword.control.exception.tsql
+--        ^^^^^^ keyword.control.flow.return.sql
+--               ^^^ keyword.control.exception.tsql
+--                   ^^^ keyword.control.exception.tsql
+--                       ^^^^^ keyword.control.exception.tsql
+--                             ^^^^^ keyword.control.exception.tsql
+--                                   ^^^^^^ keyword.control.flow.return.sql
+--                                          ^^^ keyword.control.exception.tsql
+--                                              ^^^^^ keyword.control.exception.tsql
+--                                                   ^ punctuation.terminator.statement.sql
+--                                                     ^^^^^^ keyword.other.verb.dml.sql
+--                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                             ^ punctuation.terminator.statement.sql
+
+-- BEGIN TRY <sql statement> GO
+-- (GO ends a TRY block missing its END TRY)
+BEGIN TRY RETURN
+-- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+--^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--^^^ keyword.control.exception.tsql
+--    ^^^ keyword.control.exception.tsql
+--        ^^^^^^ keyword.control.flow.return.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement - meta.block
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.block
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+--^^^^ keyword.other.verb.dml.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CHECKPOINT statements
 -- ----------------------------------------------------------------------------
@@ -8071,6 +8114,16 @@ lbl:
 --^ entity.name.label.tsql
 -- ^ punctuation.definition.label.tsql
 
+-- BEGIN <label definition> GOTO <label> ; END
+BEGIN
+  lbl:
+--^^^ entity.name.label.tsql - meta.statement
+--   ^ punctuation.definition.label.tsql
+  GOTO lbl;
+--^^^^ keyword.control.flow.goto.tsql
+END
+-- <- meta.block.sql keyword.control.flow.end.sql
+
 -- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------
@@ -8571,6 +8624,36 @@ IF (SELECT a FROM t) > 0 PRINT 'x';
 --                              ^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^ punctuation.terminator.statement.sql
+
+-- IF <boolean expression> <sql statement> ELSE ( <query expression> ) UNION ( <query expression> )
+IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^^ - meta.statement
+--        ^^^^^^^^^ meta.statement.select.sql
+--                 ^^^^^ - meta.statement
+--                      ^ meta.statement.select.sql
+--                       ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--                               ^^^^^^^^^ meta.statement.select.sql
+--                                        ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--                                                ^ meta.statement.select.sql
+--                                                 ^ - meta.statement
+-- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--  ^ variable.other.readwrite.sql
+--    ^ keyword.operator.comparison.sql
+--      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--        ^^^^^^ keyword.other.verb.dml.sql
+--               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^^^^ keyword.control.conditional.else.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^^^ keyword.other.verb.dml.sql
+--                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                               ^ punctuation.section.group.end.sql
+--                                 ^^^^^ keyword.other.dml.sql
+--                                       ^ punctuation.section.group.begin.sql
+--                                        ^^^^^^ keyword.other.verb.dml.sql
+--                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                ^ punctuation.section.group.end.sql
+--                                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- INSERT statements

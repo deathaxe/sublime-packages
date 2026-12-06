@@ -8,21 +8,24 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
-  dml-statements:
+  dml-statement:
     - meta_append: true
-    - include: tsql-bulk-insert-statements
+    - include: tsql-bulk-insert-statement
 
-  other-statements:
+  other-statement:
     - meta_prepend: true
-    - include: use-statements
+    - include: use-statement
     - include: control-flow-statements
-    - include: tsql-administration-statements
-    - include: tsql-backup-statements
-    - include: tsql-execute-statements
-    - include: tsql-print-statements
-    - include: tsql-raiserror-statements
-    - include: tsql-trigger-statements
-    # (after the statements: FOR of other statements, words followed by :: or :)
+    - include: tsql-administration-statement
+    - include: tsql-backup-statement
+    - include: tsql-execute-statement
+    - include: tsql-print-statement
+    - include: tsql-raiserror-statement
+    - include: tsql-trigger-statement
+
+  sql-fragments:
+    # (the statements come first: FOR of other statements, words followed by :: or :)
+    - meta_prepend: true
     - include: tsql-pivot-clauses
     - include: tsql-for-clauses
     - include: tsql-scope-resolution-operators
@@ -1229,13 +1232,13 @@ contexts:
 
 ###[ DML BULK INSERT STATEMENTS ]##############################################
 
-  tsql-bulk-insert-statements:
+  tsql-bulk-insert-statement:
     # <bulk insert statement> ::= BULK INSERT <table or view name> FROM '<data file>'
     #   [ WITH ( <bulk insert option> [ [ , ] ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
     - match: \b(?i:bulk)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - tsql-inside-bulk-insert-statement
         - expect-table-name
         - tsql-maybe-bulk-insert-keyword
@@ -1528,12 +1531,12 @@ contexts:
 
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
-  tsql-administration-statements:
+  tsql-administration-statement:
     # <checkpoint statement> ::= CHECKPOINT [ <checkpoint duration> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/checkpoint-transact-sql
     - match: \b(?i:checkpoint)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - tsql-checkpoint-meta
         - tsql-inside-admin-statement
     # <dbcc statement> ::= DBCC <dbcc command> [ ( <argument> [ , ... ] ) ]
@@ -1541,7 +1544,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/database-console-commands/dbcc-transact-sql
     - match: \b(?i:dbcc)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - tsql-dbcc-meta
         - tsql-inside-admin-statement
         - tsql-maybe-dbcc-command
@@ -1550,35 +1553,35 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/kill-transact-sql
     - match: \b(?i:kill)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - tsql-kill-meta
         - tsql-inside-admin-statement
     # <reconfigure statement> ::= RECONFIGURE [ WITH OVERRIDE ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/reconfigure-transact-sql
     - match: \b(?i:reconfigure)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - tsql-reconfigure-meta
         - tsql-inside-admin-statement
     # <revert statement> ::= REVERT [ WITH COOKIE = @<varbinary variable> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/revert-transact-sql
     - match: \b(?i:revert)\b
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - tsql-revert-meta
         - tsql-inside-admin-statement
     # <setuser statement> ::= SETUSER [ '<user name>' [ WITH NORESET ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/setuser-transact-sql
     - match: \b(?i:setuser)\b
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - tsql-setuser-meta
         - tsql-inside-admin-statement
     # <shutdown statement> ::= SHUTDOWN [ WITH NOWAIT ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/shutdown-transact-sql
     - match: \b(?i:shutdown)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - shutdown-meta
         - tsql-inside-admin-statement
 
@@ -1630,14 +1633,14 @@ contexts:
 
 ###[ BACKUP STATEMENTS ]#######################################################
 
-  tsql-backup-statements:
+  tsql-backup-statement:
     # <backup statement> ::= BACKUP DATABASE { <database name> | <database name var> }
     #   [ <file or filegroup> [ , ... ] ] TO <backup device> [ , ... ] [ <mirror to clause> ]
     #   [ WITH { DIFFERENTIAL | <general with options> [ , ... ] } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     - match: \b(?i:backup)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - tsql-inside-backup-statement
         - tsql-maybe-backup-target
     # <restore statement> ::= RESTORE { DATABASE | LOG } { <database name> | <database name var> }
@@ -1649,7 +1652,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
     - match: \b(?i:restore)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - tsql-inside-restore-statement
         - tsql-maybe-restore-target
 
@@ -1671,7 +1674,7 @@ contexts:
         - with-clause-meta
         - tsql-inside-backup-with-clause
     - include: pop-before-statement-end
-    - include: sql
+    - include: sql-fragments
 
   tsql-inside-backup-with-clause:
     # see <backup statement>: WITH { DIFFERENTIAL | <general with options> [ , ... ] }
@@ -1718,9 +1721,8 @@ contexts:
     # (the lookahead tells BEGIN TRY from BEGIN ... END blocks)
     - match: \b(?i:begin)\b(?=\s+(?i:try|catch)\b)
       scope: keyword.control.exception.tsql
-      push:
+      set:
         - tsql-inside-try-catch-block
-        - maybe-query-expression-group
         - tsql-maybe-try-catch-keyword
     - include: tsql-end-try-catch-keywords
     # <begin end block> ::= BEGIN { <sql statement> | <statement block> } END
@@ -1730,9 +1732,8 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
     - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
       scope: keyword.control.flow.begin.sql
-      push:
+      set:
         - inside-compound-statement
-        - maybe-query-expression-group
         - maybe-begin-atomic-keyword
     # <break statement> ::= BREAK
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/break-transact-sql
@@ -1794,7 +1795,16 @@ contexts:
       scope: keyword.control.exception.tsql
       push: tsql-maybe-try-catch-block-end-keyword
     - include: tsql-pop-before-go
-    - include: sql
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [tsql-try-catch-statement-list-item, maybe-query-expression-group]
+
+  tsql-try-catch-statement-list-item:
+    # a statement of a TRY or CATCH block
+    - match: (?=\b(?i:end)\b\s+(?i:try|catch)\b)
+      pop: 1
+    - include: tsql-pop-before-go
+    - include: statement-list-item
 
   tsql-maybe-try-catch-block-end-keyword:
     # pops the block as well
@@ -1823,7 +1833,7 @@ contexts:
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
-  cursor-statements:
+  cursor-statement:
     # <open statement> ::= OPEN { [ GLOBAL ] <cursor name> | <cursor variable name> }
     # <fetch statement> ::= FETCH [ [ NEXT | PRIOR | FIRST | LAST | ABSOLUTE { <n> | <nvar> }
     #   | RELATIVE { <n> | <nvar> } ] FROM ] { [ GLOBAL ] <cursor name> | <cursor variable name> }
@@ -1837,7 +1847,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:deallocate)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - cursor-meta
         - expect-cursor-name
     # <open symmetric key statement> ::= OPEN SYMMETRIC KEY <key name>
@@ -1852,12 +1862,12 @@ contexts:
     # (the lookahead tells them from cursor statements)
     - match: \b(?i:open)\b(?=\s+(?i:symmetric|master)\b)
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - tsql-open-meta
         - tsql-inside-open-key-statement
     - match: \b(?i:close)\b(?=\s+(?i:symmetric|master|all)\b)
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - tsql-close-meta
         - tsql-inside-open-key-statement
 
@@ -1890,7 +1900,7 @@ contexts:
 
 ###[ DECLARE STATEMENTS ]######################################################
 
-  declare-statements:
+  declare-statement:
     # <declare local variable statement> ::= DECLARE
     #   { <local variable> [ AS ] <data type> [ = <value> ] | <cursor variable name> CURSOR
     #   | <table variable name> [ AS ] <table type definition> }
@@ -1899,7 +1909,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:declare)\b
       scope: keyword.declaration.variable.sql
-      push:
+      set:
         - declare-meta
         - inside-declaration
 
@@ -1954,14 +1964,6 @@ contexts:
 
 ###[ EXECUTE STATEMENTS ]######################################################
 
-  tsql-execute-statements:
-    # see <execute statement>
-    - match: \b(?i:exec(?:ute)?)\b
-      scope: keyword.other.verb.dynamic.sql
-      push:
-        - tsql-inside-execute-statement
-        - tsql-expect-execute-module
-
   tsql-execute-statement:
     # see <execute statement>
     - match: \b(?i:exec(?:ute)?)\b
@@ -2006,7 +2008,7 @@ contexts:
     - include: pop-before-statement-end
     # see <execute statement>: <parameter> = <value>
     - include: assignment-operators
-    - include: sql
+    - include: sql-fragments
 
   tsql-inside-execute-with-clause:
     # <execute option> ::= RECOMPILE
@@ -2056,14 +2058,14 @@ contexts:
 
 ###[ GRANT STATEMENTS ]########################################################
 
-  grant-statements:
+  grant-statement:
     # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <securable> ]
     #   TO <principal> [ , ... ] [ CASCADE ] [ AS <principal> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/deny-transact-sql
     - meta_prepend: true
     - match: \b(?i:deny)\b
       scope: keyword.other.verb.dcl.sql
-      push:
+      set:
         - tsql-deny-meta
         - inside-grant-statement
 
@@ -2074,27 +2076,27 @@ contexts:
 
 ###[ PRINT STATEMENTS ]########################################################
 
-  tsql-print-statements:
+  tsql-print-statement:
     # <print statement> ::= PRINT <msg str> | <local variable> | <string expr>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/print-transact-sql
     - match: \b(?i:print)\b
       scope: support.function.tsql
-      push: tsql-inside-print-statement
+      set: tsql-inside-print-statement
 
   tsql-inside-print-statement:
     - meta_scope: meta.statement.print.sql
     - include: pop-before-statement-end
-    - include: sql
+    - include: sql-fragments
 
 ###[ RAISERROR STATEMENTS ]####################################################
 
-  tsql-raiserror-statements:
+  tsql-raiserror-statement:
     # <raiserror statement> ::= RAISERROR ( { <msg id> | <msg str> | <local variable> }
     #   , <severity> , <state> [ , <argument> [ , ... ] ] ) [ WITH <raiserror option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
     - match: \b(?i:raiserror)\b
       scope: support.function.sql
-      push:
+      set:
         - tsql-inside-raiserror-statement
         - maybe-function-call-argument-list
 
@@ -2116,7 +2118,7 @@ contexts:
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
-  transaction-statements:
+  transaction-statement:
     # <begin transaction statement> ::= BEGIN { TRAN | TRANSACTION }
     #   [ { <transaction name> | <tran name variable> } [ WITH MARK [ '<description>' ] ] ]
     # <begin distributed transaction statement> ::= BEGIN DISTRIBUTED { TRAN | TRANSACTION }
@@ -2130,14 +2132,14 @@ contexts:
     # (the lookahead tells BEGIN TRAN from BEGIN ... END blocks)
     - match: \b(?i:begin)\b(?=\s+(?i:distributed|tran(?:saction)?)\b)
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - transaction-meta
         - tsql-maybe-transaction-with-clause
         - tsql-maybe-transaction-name
         - tsql-maybe-transaction-keyword
     - match: \b(?i:save)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - transaction-meta
         - expect-savepoint-name
         - tsql-maybe-transaction-keyword
@@ -2213,7 +2215,7 @@ contexts:
 
 ###[ TRIGGER STATEMENTS ]######################################################
 
-  tsql-trigger-statements:
+  tsql-trigger-statement:
     # <enable trigger statement> ::= ENABLE TRIGGER { [ <schema name> . ] <trigger name> [ , ... ]
     #   | ALL } ON { <object name> | DATABASE | ALL SERVER }
     # <disable trigger statement> ::= DISABLE TRIGGER { [ <schema name> . ] <trigger name>
@@ -2223,12 +2225,12 @@ contexts:
     # (the lookahead tells the statements from columns named enable or disable)
     - match: \b(?i:enable)\b(?=\s+(?i:trigger)\b)
       scope: keyword.other.verb.ddl.sql
-      push:
+      set:
         - tsql-enable-meta
         - tsql-inside-enable-trigger-clause
     - match: \b(?i:disable)\b(?=\s+(?i:trigger)\b)
       scope: keyword.other.verb.ddl.sql
-      push:
+      set:
         - tsql-disable-meta
         - tsql-inside-enable-trigger-clause
 
@@ -3372,7 +3374,7 @@ variables:
     (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | GLOBAL | KEYSET | LOCAL | OPTIMISTIC
     | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
   # <updatability clause> words of cursor declarations
-  loop_keywords: (?i:while)
+  loop_condition_keywords: (?i:while)
   locking_clause_words: (?i:update|read_only|browse|xml|json)
   for_xml_json_directives: |-
     (?xi: absent | auto | base64 | binary | elements | explicit | include_null_values | path

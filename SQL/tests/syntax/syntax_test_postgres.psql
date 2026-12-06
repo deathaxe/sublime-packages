@@ -7982,6 +7982,27 @@ CREATE RULE r AS ON SELECT TO t;
 --                            ^ meta.table-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
+-- CREATE RULE <name> AS ON UPDATE TO <table name> DO ALSO ( <notify command> )
+CREATE RULE r AS ON UPDATE TO t DO ALSO (NOTIFY t);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                ^ - meta.statement
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^ meta.rule.sql keyword.other.ddl.sql
+--          ^ meta.rule.sql entity.name.struct.other.sql
+--            ^^ meta.rule.sql keyword.operator.assignment.as.sql
+--               ^^ meta.rule.sql keyword.other.sql
+--                  ^^^^^^ meta.rule.sql keyword.other.verb.dml.sql
+--                         ^^ meta.rule.sql keyword.other.ddl.psql
+--                            ^ meta.rule.sql meta.table-name.sql
+--                              ^^ meta.rule.sql keyword.other.ddl.psql
+--                                 ^^^^ meta.rule.sql storage.modifier.psql
+--                                      ^ meta.rule.sql punctuation.section.group.begin.sql
+--                                       ^^^^^^ meta.rule.sql meta.column-name.sql
+--                                              ^ meta.rule.sql meta.column-name.sql
+--                                               ^ meta.rule.sql punctuation.section.group.end.sql
+--                                                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE SCHEMA statements
 -- ----------------------------------------------------------------------------
@@ -10953,6 +10974,120 @@ END $cond$;
 --^ keyword.control.flow.end.sql
 --  ^^^^^^ punctuation.section.block.end.psql
 --        ^ punctuation.terminator.statement.sql
+
+-- DO <dollar-quoted string constant>
+-- <block> ::= BEGIN IF <condition> THEN <query expression> ... ; ELSE <query expression> ... ;
+--   END IF ; LOOP <query expression> ... ; END LOOP ; END
+DO $list$
+-- <- meta.statement.do.sql keyword.other.verb.control.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^ meta.statement.do.sql meta.block.psql
+-- ^^^^^^ punctuation.section.block.begin.psql
+BEGIN
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+--^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--^^^ keyword.control.flow.begin.sql
+    IF a THEN (SELECT 1) UNION (SELECT 2); ELSE (SELECT 3) UNION (SELECT 4); END IF;
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+--^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+--            ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--             ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                     ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--                              ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                                      ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--                                       ^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+--                                              ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--                                               ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                                                       ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--                                                                ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                                                                        ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--                                                                         ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+--  ^^ keyword.control.conditional.if.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.control.conditional.then.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^^^^^^ keyword.other.verb.dml.sql
+--                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^ punctuation.section.group.end.sql
+--                       ^^^^^ keyword.other.dml.sql
+--                             ^ punctuation.section.group.begin.sql
+--                              ^^^^^^ keyword.other.verb.dml.sql
+--                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^ punctuation.section.group.end.sql
+--                                       ^ punctuation.terminator.statement.sql
+--                                         ^^^^ keyword.control.conditional.else.sql
+--                                              ^ punctuation.section.group.begin.sql
+--                                               ^^^^^^ keyword.other.verb.dml.sql
+--                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                       ^ punctuation.section.group.end.sql
+--                                                         ^^^^^ keyword.other.dml.sql
+--                                                               ^ punctuation.section.group.begin.sql
+--                                                                ^^^^^^ keyword.other.verb.dml.sql
+--                                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                        ^ punctuation.section.group.end.sql
+--                                                                         ^ punctuation.terminator.statement.sql
+--                                                                           ^^^ keyword.control.conditional.endif.sql
+--                                                                               ^^ keyword.control.conditional.endif.sql
+--                                                                                 ^ punctuation.terminator.statement.sql
+    LOOP (SELECT 5) UNION (SELECT 6); END LOOP;
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+--^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+--       ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--        ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--                         ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                                 ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--                                  ^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+--  ^^^^ keyword.control.loop.sql
+--       ^ punctuation.section.group.begin.sql
+--        ^^^^^^ keyword.other.verb.dml.sql
+--               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                ^ punctuation.section.group.end.sql
+--                  ^^^^^ keyword.other.dml.sql
+--                        ^ punctuation.section.group.begin.sql
+--                         ^^^^^^ keyword.other.verb.dml.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^ punctuation.section.group.end.sql
+--                                  ^ punctuation.terminator.statement.sql
+--                                    ^^^ keyword.control.loop.end.sql
+--                                        ^^^^ keyword.control.loop.end.sql
+--                                            ^ punctuation.terminator.statement.sql
+END $list$;
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
+--^ meta.statement.do.sql meta.block.psql meta.block.sql
+-- ^^^^^^^ meta.statement.do.sql meta.block.psql
+--        ^ - meta.statement - meta.block
+--^ keyword.control.flow.end.sql
+--  ^^^^^^ punctuation.section.block.end.psql
+--        ^ punctuation.terminator.statement.sql
+
+-- DO <dollar-quoted string constant>
+-- <block> ::= BEGIN <block> <label> ; <statement> ; END
+-- (the statement of the inner block lacks its terminator)
+DO $$ BEGIN BEGIN NULL END blk; SELECT 1; END $$;
+-- <- meta.statement.do.sql keyword.other.verb.control.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--          ^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql
+--                        ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+--                              ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
+--                                      ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+--                                           ^^^ meta.statement.do.sql meta.block.psql
+--                                              ^ - meta.statement - meta.block
+-- ^^ punctuation.section.block.begin.psql
+--    ^^^^^ keyword.control.flow.begin.sql
+--          ^^^^^ keyword.control.flow.begin.sql
+--                ^^^^ constant.language.null.sql
+--                     ^^^ keyword.control.flow.end.sql
+--                         ^^^ meta.label-name.sql
+--                            ^ punctuation.terminator.statement.sql
+--                              ^^^^^^ keyword.other.verb.dml.sql
+--                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^ punctuation.terminator.statement.sql
+--                                        ^^^ keyword.control.flow.end.sql
+--                                            ^^ punctuation.section.block.end.psql
+--                                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements

@@ -11,57 +11,69 @@ contexts:
     - include: comments
 
   main:
-    - include: statements
+    # <SQL statement list> of a file or an embedded fragment
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [statement-list-item, maybe-query-expression-group]
+
+  statement-list-item:
+    # a statement of a statement list, or a fragment of SQL
     # (clauses of SQL fragments follow the statements: FETCH is a cursor statement here)
+    - include: pop-before-terminator
+    - include: statement
     - include: dml-clauses
-    - include: statement-terminators
+    - include: sql-fragments
+
+  sql-fragments:
+    # the remaining words of statements and SQL fragments
+    # (statement list items take it after their statements, which own the WITH clauses)
     - include: expressions-or-column-names
 
-  sql:
-    - include: statements
-    - include: statement-terminators
-    - include: expressions-or-column-names
-
-  statements:
-    - include: with-clauses
-    - include: declare-statements
-    - include: values-statements
-    - include: ddl-statements
-    - include: dml-statements
-    - include: other-statements
-
-  ddl-statements:
-    - include: create-statements
-    - include: drop-statements
-    - include: alter-statements
-
-  dml-statements:
-    # see <query specification>
-    - include: select-statements
-    - include: merge-statements
-    - include: delete-statements
-    - include: update-statements
-    - include: insert-statements
-    - include: truncate-statements
-    - include: set-statements
-
-  other-statements:
-    - include: call-statements
-    - include: cursor-statements
-    - include: grant-statements
-    - include: revoke-statements
-    - include: transaction-statements
+  maybe-statement:
+    # a statement nested at a position of another construct
+    - include: statement
+    - include: else-pop
 
   maybe-dml-statement:
     # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
     # (a WITH query after EXPLAIN or CURSOR FOR)
     - include: with-clauses
-    - include: select-statement
-    - include: insert-statement
-    - include: update-statement
     - include: delete-statement
+    - include: insert-statement
     - include: merge-statement
+    - include: select-statement
+    - include: update-statement
     - include: else-pop
+
+  statement:
+    - include: with-clauses
+    - include: declare-statement
+    - include: values-statement
+    - include: ddl-statement
+    - include: dml-statement
+    - include: other-statement
+
+  ddl-statement:
+    - include: alter-statement
+    - include: create-statement
+    - include: drop-statement
+
+  dml-statement:
+    # see <query specification>
+    - include: delete-statement
+    - include: insert-statement
+    - include: merge-statement
+    - include: select-statement
+    - include: set-statement
+    - include: truncate-statement
+    - include: update-statement
+
+  other-statement:
+    - include: call-statement
+    - include: cursor-statement
+    - include: grant-statement
+    - include: revoke-statement
+    - include: transaction-statement
 
 ###[ COMMENTS ]################################################################
 
@@ -135,7 +147,7 @@ contexts:
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
-  create-statements:
+  create-statement:
     # <SQL schema definition statement> ::= <schema definition> | <table definition>
     #   | <view definition> | <SQL-invoked routine> | <grant statement> | <role definition>
     #   | <domain definition> | <character set definition> | <collation definition>
@@ -147,7 +159,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-definition-statement
     - match: \b(?i:create)\b
       scope: keyword.other.verb.ddl.sql
-      push:
+      set:
         - create-meta
         - maybe-create-target
         - maybe-create-or-keyword
@@ -894,6 +906,8 @@ contexts:
       set:
         - maybe-create-query-options
         - inside-group
+        - maybe-statement
+        - maybe-query-expression-group
     - match: (?=\S)
       set: inside-create-common-statement
 
@@ -1132,7 +1146,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: transition-variables
-    - include: sql
+    - include: sql-fragments
 
   inside-create-trigger-referencing-clause:
     # see <transition table or variable>
@@ -1284,25 +1298,35 @@ contexts:
       scope: keyword.control.flow.begin.sql
       set:
         - inside-compound-statement
-        - maybe-query-expression-group
         - maybe-begin-atomic-keyword
     - match: (?=\S)
-      set:
-        - routine-statement
-        - maybe-query-expression-group
+      set: routine-statement
 
   inside-compound-statement:
     - meta_scope: meta.block.sql
     - include: compound-statement-end
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [compound-statement-list-item, maybe-query-expression-group]
+
+  compound-statement-list-item:
+    # a statement of a compound statement (END alone ends the compound statement)
+    - match: (?=\b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b))
+      pop: 1
+    - include: psm-statement-list-item
+
+  psm-statement-list-item:
+    # a statement of an <SQL statement list>, nested compound statements included
+    - include: pop-before-terminator
     - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
       scope: keyword.control.flow.begin.sql
-      push:
+      set:
         - inside-compound-statement
-        - maybe-query-expression-group
         - maybe-begin-atomic-keyword
     - include: psm-statements
     - include: return-keywords
-    - include: sql
+    - include: statement
+    - include: sql-fragments
 
   compound-statement-end:
     # END [ <ending label> ]
@@ -1367,7 +1391,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#searched-case-statement
     - match: \b(?i:case)\b
       scope: keyword.control.conditional.case.sql
-      push: psm-inside-case-statement
+      push: [psm-inside-case-statement, psm-case-statement-list-item]
     # <loop statement> ::= [ <beginning label> : ] LOOP <SQL statement list>
     #   END LOOP [ <ending label> ]
     # <while statement> ::= [ <beginning label> : ] WHILE <search condition> DO
@@ -1381,16 +1405,19 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#while-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#repeat-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-statement
-    # (REPEAT before a bracket is the REPEAT() function of MySQL and PostgreSQL)
-    - match: \b(?i:repeat)\b(?!\s*\()
+    # (LOOP, REPEAT and DO start a statement list; REPEAT before a bracket is the REPEAT()
+    # function of MySQL and PostgreSQL)
+    - match: \b(?i:loop)\b|\b(?i:repeat)\b(?!\s*\()
       scope: keyword.control.loop.sql
-    - match: \b{{psm_loop_keywords}}\b
+      push: maybe-query-expression-group
+    - match: \b(?i:while|until)\b
       scope: keyword.control.loop.sql
     - match: \b(?i:for)\b(?=\s+{{simple_identifier}}\s+(?i:as)\b)
       scope: keyword.control.loop.sql
       push: maybe-psm-for-name
     - match: \b(?i:do)\b
       scope: keyword.control.loop.sql
+      push: maybe-query-expression-group
     # <leave statement> ::= LEAVE <statement label>
     # <iterate statement> ::= ITERATE <statement label>
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#leave-statement
@@ -1496,10 +1523,21 @@ contexts:
     - match: \b(?i:end\s+case)\b
       scope: keyword.control.conditional.end.sql
       pop: 1
-    - include: case-clause-keywords
-    - include: psm-statements
-    - include: return-keywords
-    - include: sql
+    # (the case operand and WHEN conditions are no statements; THEN and ELSE start a
+    # statement list)
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.when.sql
+      push: psm-case-statement-list-item
+    - include: else-keywords
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [psm-case-statement-list-item, maybe-query-expression-group]
+
+  psm-case-statement-list-item:
+    # a statement of a branch of a CASE statement
+    - match: (?=\b(?i:when|else|end\s+case)\b)
+      pop: 1
+    - include: psm-statement-list-item
 
   statement-labels:
     # <beginning label> ::= <statement label>
@@ -1517,20 +1555,26 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-routine-body
     - match: (?={{routine_statement_end}})
       pop: 1
-    - include: psm-statements
-    - include: return-keywords
-    - include: sql
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [routine-statement-list-item, maybe-query-expression-group]
+
+  routine-statement-list-item:
+    # a statement of a routine body
+    - match: (?={{routine_statement_end}})
+      pop: 1
+    - include: psm-statement-list-item
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
-  drop-statements:
+  drop-statement:
     # <SQL schema manipulation statement> ::= <drop schema statement> | <alter table statement>
     #   | <drop table statement> | <drop view statement> | <alter routine statement>
     #   | <drop routine statement> | ... | <drop sequence generator statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-manipulation-statement
     - match: \b(?i:drop)\b
       scope: keyword.other.verb.ddl.sql
-      push:
+      set:
         - drop-meta
         - maybe-drop-behavior
         - maybe-drop-target
@@ -1897,10 +1941,10 @@ contexts:
     # hook for the arguments of dialect RENAME clauses
     - include: else-pop
 
-  alter-statements:
+  alter-statement:
     - match: \b(?i:alter)\b
       scope: keyword.other.verb.ddl.sql
-      push:
+      set:
         - alter-meta
         - maybe-alter-target
 
@@ -2533,7 +2577,7 @@ contexts:
 
 ###[ DML DELETE STATEMENTS ]###################################################
 
-  delete-statements:
+  delete-statement:
     # <delete statement: searched> ::= DELETE FROM <target table>
     #   [ FOR PORTION OF <application time period name> FROM <point in time 1>
     #     TO <point in time 2> ] [ [ AS ] <correlation name> ] [ WHERE <search condition> ]
@@ -2541,14 +2585,6 @@ contexts:
     # (DELETE without FROM is a vendor extension)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delete-statement:-searched
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-table
-    - match: \b(?i:delete)\b
-      scope: keyword.other.verb.dml.sql
-      push:
-        - inside-delete-statement
-        - dml-delete
-        - maybe-delete-from-keyword
-
-  delete-statement:
     - match: \b(?i:delete)\b
       scope: keyword.other.verb.dml.sql
       set:
@@ -2566,7 +2602,7 @@ contexts:
     - include: pop-before-dml-statement-end
     - include: current-of-clauses
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
   maybe-delete-from-keyword:
     # see <delete statement: searched>: FROM (dialects prepend their modifiers)
@@ -2577,18 +2613,9 @@ contexts:
 
 ###[ DML INSERT STATEMENTS ]###################################################
 
-  insert-statements:
+  insert-statement:
     # <insert statement> ::= INSERT INTO <insertion target> <insert columns and source>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#insert-statement
-    - match: \b(?i:insert)\b
-      scope: keyword.other.verb.dml.sql
-      push:
-        - insert-statement-meta
-        - inside-insert-statement
-        - expect-table-name
-        - inside-insert-clause
-
-  insert-statement:
     - match: \b(?i:insert)\b
       scope: keyword.other.verb.dml.sql
       set:
@@ -2627,8 +2654,12 @@ contexts:
     - match: \b(?i:values?)\b
       scope: keyword.other.dml.II.sql
       set: inside-insert-columns-and-source
+    # <from subquery> ::= [ ( <insert column list> ) ] [ <override clause> ] <query expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-subquery
+    - match: (?=\b{{subquery_start}}\b)
+      push: maybe-statement
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
   insert-statement-end:
     - include: pop-before-dml-statement-end
@@ -2639,23 +2670,14 @@ contexts:
     - include: insert-statement-end
     - include: values-row-groups
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
-  merge-statements:
+  merge-statement:
     # <merge statement> ::= MERGE INTO <target table> [ [ AS ] <merge correlation name> ]
     #   USING <table reference> ON <search condition> <merge operation specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-statement
-    - match: \b(?i:merge)\b
-      scope: keyword.other.verb.dml.sql
-      push:
-        - inside-merge-statement
-        - maybe-table-alias
-        - expect-table-name
-        - maybe-into
-
-  merge-statement:
     - match: \b(?i:merge)\b
       scope: keyword.other.verb.dml.sql
       set:
@@ -2691,7 +2713,7 @@ contexts:
     - include: merge-operations
     - include: values-row-groups
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
   maybe-merge-when-matched-keyword:
     # see <merge when clause>: [ NOT ] MATCHED [ BY { SOURCE | TARGET } ]
@@ -2759,13 +2781,6 @@ contexts:
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
-  select-statements:
-    - match: \b(?i:select)\b
-      scope: keyword.other.verb.dml.sql
-      push:
-        - inside-select-statement
-        - maybe-select-modifiers
-
   select-statement:
     - match: \b(?i:select)\b
       scope: keyword.other.verb.dml.sql
@@ -2792,10 +2807,12 @@ contexts:
     # trailing clauses of views)
     - match: |-
         (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
-               | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b )
+               | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b
+               | \b{{with_query_start}} )
       pop: 1
     - include: dml-clauses
-    - include: sql
+    - include: other-with-clauses
+    - include: sql-fragments
 
   maybe-query-expression-group:
     # <query primary> ::= <simple table> | ( <query expression body> [ <order by clause> ]
@@ -2823,7 +2840,7 @@ contexts:
     # a query or a bracket holding one
     - meta_scope: meta.group.sql
     - match: (?=\b{{subquery_start}}\b)
-      set: inside-group
+      set: [inside-group, maybe-statement]
     - match: (?=\()
       set:
         - inside-group
@@ -2847,11 +2864,11 @@ contexts:
 
 ###[ DML SET STATEMENTS ]######################################################
 
-  set-statements:
+  set-statement:
     # SET statements are dialect specific.
     - match: \b(?i:set)\b{{set_statement_lookahead}}
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - inside-set-statement
         - maybe-set-target
 
@@ -2869,7 +2886,7 @@ contexts:
       push: expect-variable-name
     - match: ':?=(?!=)'
       scope: keyword.operator.assignment.sql
-    - include: sql
+    - include: sql-fragments
 
   maybe-set-target:
     # see <multiple variable assignment>
@@ -3009,7 +3026,7 @@ contexts:
 
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
-  truncate-statements:
+  truncate-statement:
     # <truncate table statement> ::=
     #   TRUNCATE TABLE <target table> [ <identity column restart option> ]
     # <identity column restart option> ::= CONTINUE IDENTITY | RESTART IDENTITY
@@ -3018,7 +3035,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identity-column-restart-option
     - match: \b(?i:truncate)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - inside-truncate-statement
         - target-table
         - maybe-truncate-table-keyword
@@ -3030,7 +3047,7 @@ contexts:
       scope: storage.modifier.sql
       push: maybe-identity-restart-keyword
     - include: pop-before-statement-end
-    - include: sql
+    - include: sql-fragments
 
   maybe-identity-restart-keyword:
     - match: \b(?i:identity)\b
@@ -3047,19 +3064,12 @@ contexts:
 
 ###[ DML UPDATE STATEMENTS ]###################################################
 
-  update-statements:
+  update-statement:
     # <update statement: searched> ::= UPDATE <target table>
     #   [ FOR PORTION OF <application time period name> FROM <point in time 1>
     #     TO <point in time 2> ] [ [ AS ] <correlation name> ] SET <set clause list>
     #   [ WHERE <search condition> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
-    - match: \b(?i:update)\b
-      scope: keyword.other.verb.dml.sql
-      push:
-        - inside-update-statement
-        - dml-update
-
-  update-statement:
     - match: \b(?i:update)\b
       scope: keyword.other.verb.dml.sql
       set:
@@ -3079,11 +3089,11 @@ contexts:
     - include: pop-before-dml-statement-end
     - include: current-of-clauses
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
 ###[ DML VALUES STATEMENTS ]###################################################
 
-  values-statements:
+  values-statement:
     # <table value constructor> ::= VALUES <row value expression list>
     # <row value expression list> ::= <table row value expression>
     #   [ { , <table row value expression> }... ]
@@ -3092,7 +3102,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-expression-list
     - match: \b(?i:values)\b
       scope: keyword.other.verb.dml.sql
-      push: inside-values-statement
+      set: inside-values-statement
 
   inside-values-statement:
     - meta_scope: meta.statement.values.sql
@@ -3266,7 +3276,8 @@ contexts:
 
   set-clause-list-end:
     - include: pop-before-reserved-word
-    - match: (?=\b{{set_clause_list_end}}\b)
+    # (a WITH query starts the next statement, like a SELECT)
+    - match: (?=\b(?:{{set_clause_list_end}}\b|{{with_query_start}}))
       pop: 1
 
   set-clause-target:
@@ -3782,10 +3793,22 @@ contexts:
     - include: with-clause-else-fail
 
   with-other-clause:
-    # a WITH clause of another construct reaching the statements (MySQL WITH ROLLUP)
-    - match: \b(?i:with)\b
+    # a WITH clause of another construct reaching the statements
+    # a WITH clause of another construct (MySQL WITH ROLLUP, T-SQL table hints on the next line;
+    # WITH options start with a bracket)
+    - match: \b(?i:with)\b(?!\s*\()
       scope: keyword.other.dml.sql
       set:
+        - with-clause-meta
+        - inside-other-with-clause
+    - include: immediately-pop
+
+  other-with-clauses:
+    # a WITH clause of another construct (MySQL WITH ROLLUP, T-SQL table hints on the next line;
+    # WITH options start with a bracket)
+    - match: \b(?i:with)\b(?!\s*\()
+      scope: keyword.other.dml.sql
+      push:
         - with-clause-meta
         - inside-other-with-clause
 
@@ -3829,12 +3852,12 @@ contexts:
 
 ###[ CALL STATEMENTS ]#########################################################
 
-  call-statements:
+  call-statement:
     # <call statement> ::= CALL <routine invocation>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#call-statement
     - match: \b(?i:call)\b
       scope: keyword.other.verb.control.sql
-      push:
+      set:
         - inside-call-statement
         - maybe-call-routine-name
 
@@ -3842,7 +3865,7 @@ contexts:
     # see <routine invocation>
     - meta_scope: meta.statement.call.sql
     - include: pop-before-statement-end
-    - include: sql
+    - include: sql-fragments
 
   maybe-call-routine-name:
     # see <routine invocation>: <routine name> (MySQL also without <SQL argument list>)
@@ -3857,7 +3880,7 @@ contexts:
 
   control-flow-statements:
     # control flow of procedural code outside SQL/PSM routine bodies (dialects include
-    # it in other-statements and extend it)
+    # it in other-statement and extend it)
     # (END IF etc. before END)
     - include: psm-end-keywords
     - include: control-flow-keywords
@@ -3878,11 +3901,17 @@ contexts:
 
   control-flow-keywords:
     # control keywords of procedural code outside SQL/PSM structures: IF, ELSE,
-    # loops and END (dialects define loop_keywords; control-flow-statements adds
-    # THEN and ELSEIF)
+    # loops and END (dialects define loop_keywords and loop_condition_keywords;
+    # control-flow-statements adds THEN and ELSEIF)
+    # (ELSE and the keywords opening a loop body start a statement list)
     - include: if-keywords
-    - include: else-keywords
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+      push: maybe-query-expression-group
     - match: \b{{loop_keywords}}\b
+      scope: keyword.control.loop.sql
+      push: maybe-query-expression-group
+    - match: \b{{loop_condition_keywords}}\b
       scope: keyword.control.loop.sql
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.sql
@@ -3908,8 +3937,13 @@ contexts:
       scope: keyword.control.conditional.if.sql
     - match: \b{{elseif_keywords}}\b
       scope: keyword.control.conditional.elseif.sql
-    - include: then-keywords
-    - include: else-keywords
+    # (THEN and ELSE start a statement list)
+    - match: \b(?i:then)\b
+      scope: keyword.control.conditional.then.sql
+      push: maybe-query-expression-group
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+      push: maybe-query-expression-group
 
   then-keywords:
     # THEN of CASE expressions and IF statements
@@ -3938,7 +3972,7 @@ contexts:
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
-  cursor-statements:
+  cursor-statement:
     # <open statement> ::= OPEN <cursor name>
     # <close statement> ::= CLOSE <cursor name>
     # <fetch statement> ::=
@@ -3948,12 +3982,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#close-statement
     - match: \b(?i:open|close)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - cursor-meta
         - expect-cursor-name
     - match: \b(?i:fetch)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - cursor-meta
         - maybe-fetch-into
         - expect-cursor-name
@@ -4017,7 +4051,7 @@ contexts:
 
 ###[ DECLARE STATEMENTS ]######################################################
 
-  declare-statements:
+  declare-statement:
     # <declare cursor> ::= DECLARE <cursor name> <cursor properties> FOR <cursor specification>
     # <cursor properties> ::= [ <cursor sensitivity> ] [ <cursor scrollability> ] CURSOR
     #   [ <cursor holdability> ] [ <cursor returnability> ]
@@ -4028,7 +4062,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#SQL-variable-declaration
     - match: \b(?i:declare)\b
       scope: keyword.declaration.sql
-      push:
+      set:
         - declare-meta
         - inside-declaration
 
@@ -4152,7 +4186,7 @@ contexts:
 
 ###[ GRANT STATEMENTS ]########################################################
 
-  grant-statements:
+  grant-statement:
     # <grant privilege statement> ::= GRANT <privileges> TO <grantee> [ { , <grantee> }... ]
     #   [ WITH HIERARCHY OPTION ] [ WITH GRANT OPTION ] [ GRANTED BY <grantor> ]
     # <privileges> ::= <object privileges> ON <object name>
@@ -4160,7 +4194,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#privileges
     - match: \b(?i:grant)\b
       scope: keyword.other.verb.dcl.sql
-      push:
+      set:
         - grant-meta
         - inside-grant-statement
 
@@ -4178,12 +4212,12 @@ contexts:
 
 ###[ REVOKE STATEMENTS ]#######################################################
 
-  revoke-statements:
+  revoke-statement:
     # <revoke statement> ::= <revoke privilege statement> | <revoke role statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-statement
     - match: \b(?i:revoke)\b
       scope: keyword.other.verb.dcl.sql
-      push:
+      set:
         - revoke-meta
         - revoke
         - maybe-revoke-option-extension
@@ -4228,20 +4262,20 @@ contexts:
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
-  transaction-statements:
+  transaction-statement:
     # <start transaction statement> ::= START TRANSACTION [ <transaction characteristics> ]
     # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#start-transaction-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#commit-statement
     - match: \b(?i:start)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - transaction-meta
         - maybe-transaction-characteristics
         - maybe-start-transaction-keyword
     - match: \b(?i:commit)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - transaction-meta
         - maybe-transaction-chain
         - maybe-transaction-work
@@ -4249,7 +4283,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rollback-statement
     - match: \b(?i:rollback)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - transaction-meta
         - maybe-to-savepoint
         - maybe-transaction-chain
@@ -4260,12 +4294,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#release-savepoint-statement
     - match: \b(?i:savepoint)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - transaction-meta
         - expect-savepoint-name
     - match: \b(?i:release)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - transaction-meta
         - expect-savepoint-name
         - maybe-savepoint-keyword
@@ -4368,13 +4402,13 @@ contexts:
 
 ###[ USE STATEMENTS ]##########################################################
 
-  use-statements:
+  use-statement:
     # <use statement> ::= USE <database name>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/use-transact-sql
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#use-statement
     - match: \b(?i:use)\b
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - use-meta
         - expect-database-name
 
@@ -5076,7 +5110,8 @@ contexts:
     # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
     #   [ <JSON input clause> ] [ <JSON output clause> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
-    - include: select-statements
+    - match: (?=\b(?i:select)\b)
+      push: select-statement
     - include: json-clauses
     - include: expressions-or-column-names
 
@@ -5660,12 +5695,13 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
+        - maybe-statement
         - maybe-query-expression-group
 
   group:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: inside-group
+      set: [inside-group, maybe-statement]
 
   inside-group:
     - meta_scope: meta.group.sql
@@ -5675,7 +5711,7 @@ contexts:
     # (index and key column lists of the dialects, not ISO)
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - include: sort-order-keywords
-    - include: sql
+    - include: sql-fragments
 
   group-end:
     - match: \)
@@ -5968,6 +6004,7 @@ contexts:
       set:
         - maybe-table-alias
         - inside-group
+        - maybe-statement
         - maybe-query-expression-group
 
   table-valued-function-call:
@@ -7427,7 +7464,6 @@ contexts:
   statement-terminators:
     - match: ';'
       scope: punctuation.terminator.statement.sql
-      push: maybe-query-expression-group
 
 ###[ ILLEGALS ]################################################################
 
@@ -7495,8 +7531,9 @@ contexts:
       pop: 1
 
   pop-before-query:
-    # subqueries are parenthesized, so a SELECT at this level starts a new statement
-    - match: (?=\b(?i:select)\b)
+    # subqueries are parenthesized, so a query (SELECT, WITH <query name> AS) at this level
+    # starts a new statement
+    - match: (?=\b(?:(?i:select)\b|{{with_query_start}}))
       pop: 1
 
   pop-before-terminator:
@@ -7523,8 +7560,10 @@ variables:
   binary_integer_prefix: 0[bB]
   binary_digits: (?:_?[01])+
 
-  # control keywords of procedural dialects (control-flow-keywords)
+  # control keywords of procedural dialects (control-flow-keywords): keywords opening a
+  # loop body, keywords followed by a loop condition
   loop_keywords: (?!)
+  loop_condition_keywords: (?!)
   # USING <index method> (index-methods)
   index_methods: (?!)
 
@@ -7711,7 +7750,6 @@ variables:
   routine_type_modifiers: (?i:specific|instance|static|constructor)
   create_query_option_modifiers: (?i:cascaded|local|no|check)
   psm_labeled_statements: (?i:begin|loop|while|repeat|for)
-  psm_loop_keywords: (?i:loop|while|until)
   # END <loop keyword> of the loops a dialect has
   psm_end_loop_keywords: (?i:loop|while|repeat|for)
   psm_condition_values: (?i:sqlexception|sqlwarning)
@@ -7747,3 +7785,8 @@ variables:
   json_predicate_types: (?i:value|array|object|scalar)
   quantifiers: (?i:any|some|all)
   subquery_start: (?i:select|with|values)
+  # <with clause> ::= WITH [ RECURSIVE ] <query name> [ ( <with column list> ) ] AS [ [ NOT ]
+  #   MATERIALIZED ] ( <query expression> ) ... (a query starting a statement)
+  with_query_start: |-
+    (?xi: with \s+ (?: recursive \s+ )? {{simple_identifier}} \s* (?: \( [^()]* \) \s* )?
+          as \s* (?: (?: not \s+ )? materialized \s* )? (?: \( | $ ) )

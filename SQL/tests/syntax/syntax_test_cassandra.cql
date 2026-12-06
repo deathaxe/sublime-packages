@@ -611,6 +611,23 @@ BEGIN BATCH INSERT INTO t (a) VALUES (1); APPLY;
 --                                        ^^^^^ keyword.other.dml.cql
 --                                             ^ punctuation.terminator.statement.sql
 
+-- BEGIN BATCH <incomplete statement> APPLY BATCH
+BEGIN BATCH a APPLY BATCH; SELECT 1;
+-- <- meta.statement.batch.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql
+--                       ^^ - meta.statement
+--                         ^^^^^^^^ meta.statement.select.sql
+--                                 ^ - meta.statement
+--^^^ keyword.other.verb.dml.sql
+--    ^^^^^ keyword.other.dml.cql
+--          ^ meta.column-name.sql
+--            ^^^^^ keyword.other.dml.cql
+--                  ^^^^^ keyword.other.dml.cql
+--                       ^ punctuation.terminator.statement.sql
+--                         ^^^^^^ keyword.other.verb.dml.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- COPY statements
 -- ----------------------------------------------------------------------------

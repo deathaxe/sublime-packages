@@ -8,30 +8,30 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
-  dml-statements:
+  dml-statement:
     - meta_append: true
-    - include: mysql-explain-statements
-    - include: mysql-load-statements
-    - include: mysql-replace-statements
-    - include: mysql-table-statements
+    - include: mysql-explain-statement
+    - include: mysql-load-statement
+    - include: mysql-replace-statement
+    - include: mysql-table-statement
 
-  other-statements:
+  other-statement:
     - meta_prepend: true
     - include: control-flow-statements
-    - include: mysql-administration-statements
-    - include: mysql-delimiter-statements
-    - include: mysql-flush-statements
-    - include: mysql-lock-statements
-    - include: mysql-rename-statements
-    - include: mysql-replication-statements
-    - include: mysql-show-statements
+    - include: mysql-administration-statement
+    - include: mysql-delimiter-statement
+    - include: mysql-flush-statement
+    - include: mysql-lock-statement
+    - include: mysql-rename-statement
+    - include: mysql-replication-statement
+    - include: mysql-show-statement
 
   maybe-dml-statement:
     # the explainable statements REPLACE and TABLE of <explain statement>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - meta_prepend: true
-    - include: mysql-replace-statements
-    - include: mysql-table-statements
+    - include: mysql-replace-statement
+    - include: mysql-table-statement
 
 ###[ COMMENTS ]################################################################
 
@@ -1052,7 +1052,7 @@ contexts:
 
 ###[ DML EXPLAIN STATEMENTS ]##################################################
 
-  mysql-explain-statements:
+  mysql-explain-statement:
     # <describe statement> ::= { EXPLAIN | DESCRIBE | DESC } <table name> [ <column name> | <wild> ]
     # <explain statement> ::=
     #     { EXPLAIN | DESCRIBE | DESC } [ <explain type> ] [ INTO <variable> ]
@@ -1062,14 +1062,14 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:explain|describe)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - explain-meta
         - mysql-explain-target
         - mysql-maybe-explain-options
     # DESC is also a sort order: it starts a statement only if a statement or a table name follows
     - match: \b(?i:desc)\b{{desc_statement_lookahead}}
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - explain-meta
         - mysql-explain-target
         - mysql-maybe-explain-options
@@ -1142,11 +1142,11 @@ contexts:
 
 ###[ DML LOAD STATEMENTS ]#####################################################
 
-  mysql-load-statements:
+  mysql-load-statement:
     # see <load data statement>
     - match: \b(?i:load)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - mysql-inside-load-statement
         - mysql-maybe-load-target
 
@@ -1154,7 +1154,7 @@ contexts:
     - meta_scope: meta.statement.load.sql
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
   mysql-maybe-load-target:
     - match: \b(?i:data)\b
@@ -1239,11 +1239,11 @@ contexts:
 
 ###[ DML REPLACE STATEMENTS ]##################################################
 
-  mysql-replace-statements:
+  mysql-replace-statement:
     # see <replace statement>; not the REPLACE() function
     - match: \b(?i:replace)\b(?!\s*\()
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - mysql-inside-replace-statement
         - expect-table-name
         - inside-insert-clause
@@ -1261,8 +1261,10 @@ contexts:
     - match: \b(?i:values?)\b
       scope: keyword.other.dml.II.sql
       set: mysql-replace-columns-and-source
+    - match: (?=\b{{subquery_start}}\b)
+      push: maybe-statement
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
   mysql-replace-columns-and-source:
     - meta_content_scope: meta.statement.replace.sql
@@ -1464,13 +1466,13 @@ contexts:
 
 ###[ DML TABLE STATEMENTS ]####################################################
 
-  mysql-table-statements:
+  mysql-table-statement:
     # <table statement> ::= TABLE <table name> [ ORDER BY <column name> ]
     #   [ LIMIT <unsigned integer> [ OFFSET <unsigned integer> ] ] [ <into option> ]
     # https://dev.mysql.com/doc/refman/26.10/en/table.html
     - match: \b(?i:table)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - mysql-inside-table-statement
         - expect-table-name
 
@@ -1478,7 +1480,7 @@ contexts:
     - meta_scope: meta.statement.table.sql
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
 ###[ DML UPDATE STATEMENTS ]###################################################
 
@@ -1622,7 +1624,7 @@ contexts:
 
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
-  mysql-administration-statements:
+  mysql-administration-statement:
     # <clone statement> ::= CLONE <clone action>
     # <clone action> ::= LOCAL DATA DIRECTORY [ = ] <string literal>
     #   | INSTANCE FROM <account name> : <port number> IDENTIFIED BY <string literal>
@@ -1630,7 +1632,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/clone.html
     - match: \b(?i:clone)\b
       scope: keyword.other.verb.admin.sql
-      push: mysql-inside-clone-statement
+      set: mysql-inside-clone-statement
     # <install component statement> ::= INSTALL COMPONENT <component name> [ , ... ]
     #   [ SET <variable> = <expression> [ , ... ] ]
     # <uninstall component statement> ::= UNINSTALL COMPONENT <component name> [ , ... ]
@@ -1638,12 +1640,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
     - match: \b(?i:install)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - mysql-inside-install-statement
         - mysql-maybe-install-target
     - match: \b(?i:uninstall)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - mysql-inside-uninstall-statement
         - mysql-maybe-install-target
     # <install plugin statement> ::= INSTALL PLUGIN <plugin name> SONAME <string literal>
@@ -1654,7 +1656,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
     - match: \b(?i:import)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - mysql-inside-import-statement
         - mysql-maybe-import-target
     # <restart statement> ::= RESTART
@@ -1663,10 +1665,10 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/shutdown.html
     - match: \b(?i:restart)\b(?=\s*(?:;|$))
       scope: keyword.other.verb.admin.sql
-      push: mysql-inside-restart-statement
+      set: mysql-inside-restart-statement
     - match: \b(?i:shutdown)\b(?=\s*(?:;|$))
       scope: keyword.other.verb.admin.sql
-      push: shutdown-meta
+      set: shutdown-meta
 
   mysql-inside-clone-statement:
     - meta_scope: meta.statement.clone.sql
@@ -1894,12 +1896,12 @@ contexts:
 
 ###[ DELIMITER STATEMENTS ]####################################################
 
-  mysql-delimiter-statements:
+  mysql-delimiter-statement:
     # <delimiter command> ::= DELIMITER <delimiter> (mysql client command)
     # https://dev.mysql.com/doc/refman/26.10/en/stored-programs-defining.html
     - match: \b(?i:delimiter)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - mysql-delimiter-meta
         - mysql-maybe-delimiter-value
 
@@ -1916,13 +1918,13 @@ contexts:
 
 ###[ FLUSH STATEMENTS ]########################################################
 
-  mysql-flush-statements:
+  mysql-flush-statement:
     # <flush statement> ::= FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ]
     #   { <flush option> [ , ... ] | <tables option> }
     # https://dev.mysql.com/doc/refman/26.10/en/flush.html
     - match: \b(?i:flush)\b
       scope: keyword.other.verb.admin.sql
-      push: mysql-inside-flush-statement
+      set: mysql-inside-flush-statement
 
   mysql-inside-flush-statement:
     # <flush option> ::= BINARY LOGS | ENGINE LOGS | ERROR LOGS | GENERAL LOGS | LOGS | PRIVILEGES
@@ -1973,7 +1975,7 @@ contexts:
 
 ###[ GRANT STATEMENTS ]########################################################
 
-  grant-statements:
+  grant-statement:
     # <grant statement> ::=
     #     GRANT <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ]
     #     ON [ <object type> ] <privilege level> TO <account name> [ , ... ]
@@ -1985,7 +1987,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:grant)\b
       scope: keyword.other.verb.dcl.sql
-      push:
+      set:
         - grant-meta
         - mysql-maybe-grant-options
         - mysql-grant-to-user
@@ -2053,7 +2055,7 @@ contexts:
 
 ###[ LOCK STATEMENTS ]#########################################################
 
-  mysql-lock-statements:
+  mysql-lock-statement:
     # <lock tables statement> ::= LOCK { TABLE | TABLES }
     #   <table name> [ [ AS ] <alias> ] <lock type>
     #   [ , <table name> [ [ AS ] <alias> ] <lock type> ] ...
@@ -2061,12 +2063,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/lock-tables.html
     - match: \b(?i:lock)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - mysql-inside-lock-statement
         - mysql-maybe-lock-target
     - match: \b(?i:unlock)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - mysql-inside-lock-statement
         - mysql-maybe-unlock-target
 
@@ -2129,14 +2131,14 @@ contexts:
 
 ###[ RENAME STATEMENTS ]#######################################################
 
-  mysql-rename-statements:
+  mysql-rename-statement:
     # <rename user statement> ::= RENAME USER <account name> TO <account name>
     #   [ , <account name> TO <account name> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/rename-user.html
     # https://mariadb.com/kb/en/rename-user
     - match: \b(?i:rename)\b
       scope: keyword.other.verb.ddl.sql
-      push:
+      set:
         - mysql-rename-meta
         - mysql-maybe-rename-target
 
@@ -2159,7 +2161,7 @@ contexts:
 
 ###[ REPLICATION STATEMENTS ]##################################################
 
-  mysql-replication-statements:
+  mysql-replication-statement:
     # <change replication source statement> ::= CHANGE REPLICATION SOURCE TO
     #   <replication source option> [ , ... ] [ <channel option> ]
     # <change replication filter statement> ::= CHANGE REPLICATION FILTER
@@ -2169,7 +2171,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
     - match: \b(?i:change)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - mysql-inside-change-statement
         - mysql-maybe-replication-target
     # <start replica statement> ::= START REPLICA [ <thread type> [ , ... ] ] [ <until option> ]
@@ -2187,12 +2189,12 @@ contexts:
     # (START TRANSACTION is a transaction statement, hence the lookahead)
     - match: \b(?i:start)\b(?=\s+{{replication_targets}}\b)
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - mysql-inside-start-statement
         - mysql-maybe-replication-target
     - match: \b(?i:stop)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - mysql-inside-stop-statement
         - mysql-maybe-replication-target
     # <reset binary logs and gtids statement> ::= RESET BINARY LOGS AND GTIDS
@@ -2204,7 +2206,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/reset-persist.html
     - match: \b(?i:reset)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - mysql-inside-reset-statement
         - mysql-maybe-reset-target
     # <purge binary logs statement> ::= PURGE BINARY LOGS
@@ -2212,7 +2214,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/purge-binary-logs.html
     - match: \b(?i:purge)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - mysql-inside-purge-statement
         - mysql-maybe-replication-target
 
@@ -2293,7 +2295,7 @@ contexts:
 
 ###[ REVOKE STATEMENTS ]#######################################################
 
-  revoke-statements:
+  revoke-statement:
     # <revoke statement> ::=
     #     REVOKE [ IF EXISTS ] <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ]
     #     ON [ <object type> ] <privilege level> FROM <account name> [ , ... ]
@@ -2306,7 +2308,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:revoke)\b
       scope: keyword.other.verb.dcl.sql
-      push:
+      set:
         - revoke-meta
         - mysql-maybe-revoke-options
         - mysql-revoke-privilege-list
@@ -2344,13 +2346,13 @@ contexts:
 
 ###[ SHOW STATEMENTS ]#########################################################
 
-  mysql-show-statements:
+  mysql-show-statement:
     # <show statement> ::= SHOW <show target> [ <like or where> ]
     # <like or where> ::= LIKE <string literal> | WHERE <expression>
     # https://dev.mysql.com/doc/refman/26.10/en/show.html
     - match: \b(?i:show)\b
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - mysql-show-meta
         - mysql-maybe-show-target
 
@@ -2483,18 +2485,18 @@ contexts:
     - include: mysql-channel-options
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
-  transaction-statements:
+  transaction-statement:
     # <begin statement> ::= BEGIN [ WORK ]
-    #   (START TRANSACTION, COMMIT and ROLLBACK: see the base transaction-statements)
+    #   (START TRANSACTION, COMMIT and ROLLBACK: see the base transaction-statement)
     # https://dev.mysql.com/doc/refman/26.10/en/commit.html
     - meta_prepend: true
     - match: \b(?i:begin)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - transaction-meta
         - maybe-transaction-work
 
@@ -3301,6 +3303,7 @@ contexts:
       set:
         - maybe-table-alias
         - inside-group
+        - maybe-statement
     # table reference list
     - match: (?=\S)
       set: mysql-inside-table-reference-list
@@ -4004,8 +4007,10 @@ variables:
     (?xi: signed | unsigned | zerofill )
 
   additional_toplevel_reserved: |-
-    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
+    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
     | begin | declare | describe | end | lock | rename | show )
+  # TABLE <table name> is a query expression (TABLE statement)
+  subquery_start: (?i:select|with|values|table)
   # LOCK IN SHARE MODE is a locking clause of SELECT, not a LOCK statement
   additional_select_statement_end: |-
     (?:(?!(?i:lock\s+in)\b){{additional_toplevel_reserved}})(?!\s*\()
@@ -4013,8 +4018,8 @@ variables:
   conditional_keywords: |-
     (?xi: if | else(?:if)? | then )
 
-  loop_keywords: |-
-    (?xi: loop | repeat | while | do )
+  loop_keywords: (?i:loop|repeat|do)
+  loop_condition_keywords: (?i:while)
   # no FOR loop
   psm_end_loop_keywords: (?i:loop|repeat|while)
 

@@ -12,23 +12,23 @@ file_extensions:
 
 contexts:
 
-  dml-statements:
+  dml-statement:
     - meta_append: true
-    - include: pgsql-explain-statements
+    - include: pgsql-explain-statement
 
-  other-statements:
+  other-statement:
     - meta_prepend: true
     - include: control-flow-statements
-    - include: pgsql-comment-statements
-    - include: pgsql-copy-statements
-    - include: pgsql-do-statements
-    - include: pgsql-lock-statements
-    - include: pgsql-maintenance-statements
-    - include: pgsql-notify-statements
-    - include: pgsql-perform-statements
-    - include: pgsql-refresh-statements
-    - include: pgsql-show-statements
-    - include: pgsql-wait-statements
+    - include: pgsql-comment-statement
+    - include: pgsql-copy-statement
+    - include: pgsql-do-statement
+    - include: pgsql-lock-statement
+    - include: pgsql-maintenance-statement
+    - include: pgsql-notify-statement
+    - include: pgsql-perform-statement
+    - include: pgsql-refresh-statement
+    - include: pgsql-show-statement
+    - include: pgsql-wait-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
@@ -830,14 +830,22 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: pgsql-inside-rule-action-group
-    - include: dml-statements
+    - include: dml-statement
     - include: else-pop
 
   pgsql-inside-rule-action-group:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: statement-terminators
-    - include: dml-statements
+    - match: (?=\S)
+      push: pgsql-rule-action-group-statement
+
+  pgsql-rule-action-group-statement:
+    # a statement of a list of rule actions
+    - match: (?=[;)])
+      pop: 1
+    - include: dml-statement
+    - include: sql-fragments
 
   pgsql-maybe-rule-event:
     - match: \b(?i:select|insert|update|delete)\b
@@ -1191,7 +1199,7 @@ contexts:
       scope: storage.modifier.psql
     - match: \b(?i:minvalue|maxvalue)\b
       scope: constant.language.psql
-    - include: sql
+    - include: sql-fragments
 
   pgsql-maybe-partition-strategy:
     - match: \b{{partition_strategies}}\b
@@ -2109,8 +2117,8 @@ contexts:
     - match: \b(?i:in)\b
       scope: keyword.other.ddl.psql
       push: pgsql-maybe-in-schema-keyword
-    - include: grant-statements
-    - include: revoke-statements
+    - include: grant-statement
+    - include: revoke-statement
     - include: else-pop
 
   pgsql-maybe-for-role-keyword:
@@ -2829,12 +2837,12 @@ contexts:
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
 
-  pgsql-comment-statements:
+  pgsql-comment-statement:
     # <comment statement> ::= COMMENT ON <comment target> IS { <string literal> | NULL }
     # https://www.postgresql.org/docs/current/sql-comment.html
     - match: \b(?i:comment)\b
       scope: keyword.other.verb.ddl.sql
-      push:
+      set:
         - pgsql-comment-meta
         - pgsql-maybe-comment-target
         - pgsql-maybe-comment-on-keyword
@@ -2842,7 +2850,7 @@ contexts:
   pgsql-comment-meta:
     - meta_scope: meta.statement.comment.sql
     - include: pop-before-statement-end
-    - include: sql
+    - include: sql-fragments
 
   pgsql-maybe-comment-on-keyword:
     - match: \b(?i:on)\b
@@ -2925,13 +2933,13 @@ contexts:
 
 ###[ DML EXPLAIN STATEMENTS ]##################################################
 
-  pgsql-explain-statements:
+  pgsql-explain-statement:
     # <explain statement> ::= EXPLAIN [ ( <explain option> [ , ... ] ) ] <statement>
     #   | EXPLAIN [ ANALYZE ] [ VERBOSE ] <statement>
     # https://www.postgresql.org/docs/current/sql-explain.html
     - match: \b(?i:explain)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - explain-meta
         - maybe-dml-statement
         - pgsql-maybe-maintenance-option-list
@@ -3125,7 +3133,7 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
     - match: \b(?i:raise)\b
       scope: keyword.control.flow.raise.psql
-      push:
+      set:
         - pgsql-inside-raise-statement
         - pgsql-maybe-raise-level
 
@@ -3162,7 +3170,7 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.psql
       push: pgsql-raise-using-option-list
-    - include: sql
+    - include: sql-fragments
 
   pgsql-raise-using-option-list:
     # <option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
@@ -3206,7 +3214,7 @@ contexts:
 
 ###[ COPY STATEMENTS ]#########################################################
 
-  pgsql-copy-statements:
+  pgsql-copy-statement:
     # <copy statement> ::= COPY <table name> [ ( <column name> [ , ... ] ) ]
     #   FROM { '<filename>' | PROGRAM '<command>' | STDIN }
     #   [ [ WITH ] ( <copy option> [ , ... ] ) ] [ WHERE <condition> ]
@@ -3216,16 +3224,16 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:copy)\b
       scope: keyword.other.verb.dml.sql
-      push:
+      set:
         - pgsql-inside-copy-statement
         - expect-table-name
+
+  pgsql-inside-copy-statement:
+    - meta_scope: meta.statement.copy.sql
     # <copy source> ::= '<filename>' | PROGRAM '<command>' | STDIN | STDOUT
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b{{copy_sources}}\b
       scope: support.constant.psql
-
-  pgsql-inside-copy-statement:
-    - meta_scope: meta.statement.copy.sql
     # see <copy statement>: [ [ WITH ] ( <copy option> [ , ... ] ) ]
     - include: pgsql-with-parameter-group-clauses
     # see <copy statement>: TO { '<filename>' | PROGRAM '<command>' | STDOUT }
@@ -3233,7 +3241,7 @@ contexts:
       scope: keyword.other.dml.psql
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
 ###[ DECLARE STATEMENTS ]######################################################
 
@@ -3260,12 +3268,12 @@ contexts:
 
 ###[ DO STATEMENTS ]###########################################################
 
-  pgsql-do-statements:
+  pgsql-do-statement:
     # <do statement> ::= DO [ LANGUAGE <language name> ] <code>
     # https://www.postgresql.org/docs/current/sql-do.html
     - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
       scope: keyword.other.verb.control.sql
-      push:
+      set:
         - pgsql-do-meta
         - pgsql-maybe-dollar-quoted-body
 
@@ -3276,13 +3284,13 @@ contexts:
 
 ###[ LOCK STATEMENTS ]#########################################################
 
-  pgsql-lock-statements:
+  pgsql-lock-statement:
     # <lock statement> ::= LOCK [ TABLE ] [ ONLY ] <table name> [ * ] [ , ... ]
     #   [ IN <lock mode> MODE ] [ NOWAIT ]
     # https://www.postgresql.org/docs/current/sql-lock.html
     - match: \b(?i:lock)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - pgsql-lock-meta
         - pgsql-inside-lock-statement
 
@@ -3318,7 +3326,7 @@ contexts:
 
 ###[ MAINTENANCE STATEMENTS ]##################################################
 
-  pgsql-maintenance-statements:
+  pgsql-maintenance-statement:
     # <vacuum statement> ::= VACUUM [ ( <vacuum option> [ , ... ] ) ]
     #   [ <table and columns> [ , ... ] ]
     # <analyze statement> ::= ANALYZE [ ( <analyze option> [ , ... ] ) ]
@@ -3336,7 +3344,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-repack.html
     - match: \b{{maintenance_commands}}\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - pgsql-inside-maintenance-statement
         - pgsql-maybe-maintenance-option-list
     # <checkpoint statement> ::= CHECKPOINT [ ( <checkpoint option> [ , ... ] ) ]
@@ -3344,14 +3352,14 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-checkpoint.html
     - match: \b(?i:checkpoint)\b
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - pgsql-maintenance-meta
         - pgsql-maybe-maintenance-option-list
     # <discard statement> ::= DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
     # https://www.postgresql.org/docs/current/sql-discard.html
     - match: \b(?i:discard)\b(?=\s+{{discard_targets}}\b)
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - pgsql-maintenance-meta
         - pgsql-maybe-discard-target-keyword
 
@@ -3393,7 +3401,7 @@ contexts:
       push:
         - maybe-column-name-list
         - expect-table-name
-    - include: sql
+    - include: sql-fragments
 
   pgsql-inside-maintenance-using-clause:
     - match: \b(?i:index)\b
@@ -3452,7 +3460,7 @@ contexts:
 
 ###[ NOTIFY STATEMENTS ]#######################################################
 
-  pgsql-notify-statements:
+  pgsql-notify-statement:
     # <notify statement> ::= NOTIFY <channel> [ , <payload> ]
     # <listen statement> ::= LISTEN <channel>
     # <unlisten statement> ::= UNLISTEN { <channel> | * }
@@ -3461,39 +3469,39 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-unlisten.html
     - match: \b{{notification_commands}}\b
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - pgsql-inside-notify-statement
         - expect-other-name
 
   pgsql-inside-notify-statement:
     - meta_scope: meta.statement.notify.sql
     - include: pop-before-statement-end
-    - include: sql
+    - include: sql-fragments
 
 ###[ PERFORM STATEMENTS ]######################################################
 
-  pgsql-perform-statements:
+  pgsql-perform-statement:
     # <perform statement> ::= PERFORM <query expression>
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL
     - match: \b(?i:perform)\b
       scope: keyword.other.verb.control.sql
-      push: pgsql-inside-perform-statement
+      set: pgsql-inside-perform-statement
 
   pgsql-inside-perform-statement:
     - meta_scope: meta.statement.perform.sql
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
 ###[ REFRESH STATEMENTS ]######################################################
 
-  pgsql-refresh-statements:
+  pgsql-refresh-statement:
     # <refresh materialized view statement> ::= REFRESH MATERIALIZED VIEW [ CONCURRENTLY ]
     #   <materialized view name> [ WITH [ NO ] DATA ]
     # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
     - match: \b(?i:refresh)\b(?=\s+(?i:materialized)\b)
       scope: keyword.other.verb.ddl.sql
-      push:
+      set:
         - pgsql-inside-refresh-statement
         - pgsql-maybe-refresh-target
 
@@ -3514,14 +3522,14 @@ contexts:
 
 ###[ SHOW STATEMENTS ]#########################################################
 
-  pgsql-show-statements:
+  pgsql-show-statement:
     # <show statement> ::= SHOW <configuration parameter> | SHOW ALL
     # <reset statement> ::= RESET <configuration parameter> | RESET ALL
     # https://www.postgresql.org/docs/current/sql-show.html
     # https://www.postgresql.org/docs/current/sql-reset.html
     - match: \b(?i:show|reset)\b
       scope: keyword.other.verb.session.sql
-      push:
+      set:
         - pgsql-show-meta
         - pgsql-expect-setting-name
 
@@ -3547,13 +3555,13 @@ contexts:
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
-  transaction-statements:
+  transaction-statement:
     # <begin statement> ::= BEGIN [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
     # https://www.postgresql.org/docs/current/sql-begin.html
     - meta_prepend: true
     - match: \b(?i:begin)\b
       scope: keyword.other.verb.tcl.sql
-      push:
+      set:
         - transaction-meta
         - pgsql-inside-begin-statement
 
@@ -3575,14 +3583,14 @@ contexts:
 
 ###[ WAIT STATEMENTS ]#########################################################
 
-  pgsql-wait-statements:
+  pgsql-wait-statement:
     # <wait statement> ::= WAIT FOR LSN '<lsn>' [ WITH ( <wait option> [ , ... ] ) ]
     # <wait option> ::= MODE '<mode>' | TIMEOUT '<timeout>' | NO_THROW
     # https://www.postgresql.org/docs/current/sql-wait.html
     # (statements are reachable from expressions: the lookaheads keep column names)
     - match: \b(?i:wait)\b(?=\s+(?i:for)\b)
       scope: keyword.other.verb.admin.sql
-      push:
+      set:
         - pgsql-inside-wait-statement
         - pgsql-maybe-wait-for-lsn-keyword
 
@@ -3590,7 +3598,7 @@ contexts:
     - meta_scope: meta.statement.wait.sql
     - include: pgsql-with-parameter-group-clauses
     - include: pop-before-statement-end
-    - include: sql
+    - include: sql-fragments
 
   pgsql-maybe-wait-for-lsn-keyword:
     - match: \b(?i:for)\b
@@ -3662,28 +3670,30 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
-  pgsql-dollar-quoted-body-start:
-    # see <dollar-quoted string constant>
-    # (a query expression may open the body of an SQL function)
-    - match: (?=\S)
-      push: [pgsql-dollar-quoted-body, maybe-query-expression-group]
-
   pgsql-dollar-quoted-body:
     # CREATE FUNCTION ... AS $tag$ <definition> $tag$
     # DO [ LANGUAGE <language name> ] $tag$ <code> $tag$
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     # https://www.postgresql.org/docs/current/sql-do.html
+    # (the statements of SQL functions, a PL/pgSQL block)
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [pgsql-statement-list-item, maybe-query-expression-group]
+
+  pgsql-statement-list-item:
+    # a statement of a function body or of a PL/pgSQL block
     # <block> ::= [ << <label> >> ] [ DECLARE <declarations> ]
     #   BEGIN <statements> END [ <label> ] ;
     # https://www.postgresql.org/docs/current/plpgsql-structure.html
+    - include: pop-before-terminator
     - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
       scope: keyword.control.flow.begin.sql
-      push: pgsql-inside-plpgsql-block
+      set: pgsql-inside-plpgsql-block
     # <assignment> ::= <variable> { := | = } <expression> ;
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
     # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
     - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
-      push:
+      set:
         - pgsql-assignment
         - pgsql-maybe-assignment-operator
         - pgsql-assignment-target
@@ -3692,13 +3702,13 @@ contexts:
     - include: transition-variables
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.sql
-    - include: sql
+    - include: statement-list-item
 
   pgsql-assignment:
     - meta_scope: meta.statement.assignment.sql
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: sql
+    - include: sql-fragments
 
   pgsql-assignment-target:
     - match: \b(?i:new|old)\b(?=\s*\.)
@@ -3717,7 +3727,15 @@ contexts:
     # see <block>: BEGIN <statements> END [ <label> ]
     - meta_scope: meta.block.sql
     - include: compound-statement-end
-    - include: pgsql-dollar-quoted-body
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [pgsql-plpgsql-block-statement-list-item, maybe-query-expression-group]
+
+  pgsql-plpgsql-block-statement-list-item:
+    # a statement of a PL/pgSQL block (END alone ends the block)
+    - match: (?=\b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b))
+      pop: 1
+    - include: pgsql-statement-list-item
 
   pgsql-maybe-assignment-operator:
     - match: \[
@@ -3773,7 +3791,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - match: \$(\w*)\$
       scope: meta.block.psql punctuation.section.block.begin.psql
-      embed: pgsql-dollar-quoted-body-start
+      embed: pgsql-dollar-quoted-body
       embed_scope: meta.block.psql
       escape: \$\1\$
       escape_captures:
@@ -4212,14 +4230,14 @@ variables:
     (?xi: (?: {{additional_toplevel_reserved}} ) (?!\s*\() | comment \s+ on | on \s+ conflict )
 
   additional_toplevel_reserved: |-
-    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
+    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
     | begin | declare | end )
 
   conditional_keywords: |-
     (?xi: if | els(?:e|if|eif) | then )
 
-  loop_keywords: |-
-    (?xi: loop | while )
+  loop_keywords: (?i:loop)
+  loop_condition_keywords: (?i:while)
   # all PL/pgSQL loops end with END LOOP
   psm_end_loop_keywords: (?i:loop)
 
