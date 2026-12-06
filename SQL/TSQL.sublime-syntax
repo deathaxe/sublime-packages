@@ -1521,8 +1521,34 @@ contexts:
     # <with xmlnamespaces> ::= WITH XMLNAMESPACES ( <xmlnamespace declaration item> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/xml/with-xmlnamespaces
     - match: \b(?i:xmlnamespaces)\b
-      scope: meta.cte-table-name.sql
-      set: maybe-column-name-list
+      scope: keyword.other.tsql
+      set: tsql-maybe-xmlnamespace-declaration-list
+
+  tsql-maybe-xmlnamespace-declaration-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-xmlnamespace-declaration-list
+    - include: else-pop
+
+  tsql-inside-xmlnamespace-declaration-list:
+    # <xmlnamespace declaration item> ::= <xml namespace uri> AS <xml namespace prefix>
+    #   | DEFAULT <xml namespace uri>
+    # https://learn.microsoft.com/en-us/sql/t-sql/xml/with-xmlnamespaces
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: comma-separators
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: tsql-expect-xml-namespace-prefix
+    - match: \b(?i:default)\b
+      scope: keyword.other.ddl.sql
+    - include: strings
+
+  tsql-expect-xml-namespace-prefix:
+    - match: '{{simple_identifier}}'
+      scope: entity.name.namespace.tsql
+      pop: 1
+    - include: else-pop
 
   inside-other-with-clause:
     - meta_prepend: true

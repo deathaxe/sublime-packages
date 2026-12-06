@@ -16790,19 +16790,37 @@ CREATE TABLE foo ([int] [int] PRIMARY KEY, [test'hello¬world'@"me"] [varchar] (
 --                                                                               ^ punctuation.section.group.end.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
+-- WITH XMLNAMESPACES ( DEFAULT '<uri>' , '<uri>' AS <prefix> ) , <query name> AS ( <query expression> )
+--   <select statement>
+WITH XMLNAMESPACES (DEFAULT 'urn:a', 'urn:b' AS b), c AS (SELECT 1 AS a) SELECT a FROM c;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql
+--   ^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql keyword.other.tsql
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
+--                  ^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                           ^^ keyword.operator.assignment.as.sql
+--                                              ^ entity.name.namespace.tsql
+--                                                ^ punctuation.separator.sequence.cte.sql - meta.group
+--                                                  ^ meta.cte-table-name.sql
+--                                                                        ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause
+
 -- WITH XMLNAMESPACES ( '<uri>' AS <prefix> ) <select statement> FOR XML RAW ( '<element name>' ) ,
 --   ELEMENTS ;
 WITH XMLNAMESPACES ('uri' as ns1)
 -- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
 --^^ keyword.other.dml.sql
---   ^^^^^^^^^^^^^ meta.cte-table-name.sql
+--   ^^^^^^^^^^^^^ keyword.other.tsql - meta.cte-table-name
+--                ^ - meta.group
+--                 ^^^^^^^^^^^^^^ meta.group.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^ meta.string.sql string.quoted.single.sql
 --                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                        ^^ keyword.operator.assignment.as.sql
---                           ^^^ meta.alias.column.sql
+--                           ^^^ entity.name.namespace.tsql - meta.alias
 --                              ^ punctuation.section.group.end.sql
 SELECT ProductID as 'ns1:ProductID',
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -16871,13 +16889,13 @@ WITH XMLNAMESPACES ('uri1' as ns1,
 -- <- meta.statement.select.sql meta.clause.with.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
 -- ^ keyword.other.dml
---   ^^^^^^^^^^^^^ meta.cte-table-name.sql
+--   ^^^^^^^^^^^^^ keyword.other.tsql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                         ^^ keyword.operator.assignment.as.sql
---                            ^^^ meta.alias.column.sql
+--                            ^^^ entity.name.namespace.tsql
 --                               ^ punctuation.separator.sequence.sql
                     'uri2' as ns2,
 -- <- meta.statement.select.sql meta.clause.with.sql
@@ -16886,13 +16904,13 @@ WITH XMLNAMESPACES ('uri1' as ns1,
 --                   ^^^^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                         ^^ keyword.operator.assignment.as.sql
---                            ^^^ meta.alias.column.sql
+--                            ^^^ entity.name.namespace.tsql
 --                               ^ punctuation.separator.sequence.sql
                     DEFAULT 'uri2')
 -- <- meta.statement.select.sql meta.clause.with.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.table-columns
---                  ^^^^^^^ constant.language.default.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
+--                  ^^^^^^^ keyword.other.ddl.sql
 --                          ^^^^^^ meta.string string.quoted.single
 --                                ^ punctuation.section.group.end
 --                                 ^ - meta.group.table-columns
