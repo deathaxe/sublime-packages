@@ -10,7 +10,6 @@ contexts:
 
   dml-statement:
     - meta_append: true
-    - include: mysql-explain-statement
     - include: mysql-load-statement
     - include: mysql-replace-statement
     - include: mysql-table-statement
@@ -20,18 +19,12 @@ contexts:
     - include: control-flow-statements
     - include: mysql-administration-statement
     - include: mysql-delimiter-statement
+    - include: mysql-explain-statement
     - include: mysql-flush-statement
     - include: mysql-lock-statement
     - include: mysql-rename-statement
     - include: mysql-replication-statement
     - include: mysql-show-statement
-
-  maybe-dml-statement:
-    # the explainable statements REPLACE and TABLE of <explain statement>
-    # https://dev.mysql.com/doc/refman/26.10/en/explain.html
-    - meta_prepend: true
-    - include: mysql-replace-statement
-    - include: mysql-table-statement
 
 ###[ COMMENTS ]################################################################
 
@@ -1077,9 +1070,22 @@ contexts:
   mysql-explain-target:
     # <explainable statement> ::= <select statement> | TABLE ... | DELETE ... | INSERT ...
     #   | REPLACE ... | UPDATE ...
-    - match: (?=\b{{explainable_statements}}\b|\()
-      set: maybe-dml-statement
-    - include: pop-before-statement-end
+    # https://dev.mysql.com/doc/refman/26.10/en/explain.html
+    - include: mysql-replace-statement
+    - include: mysql-table-statement
+    - include: declare-statement
+    - include: execute-statement
+    # DDL
+    - include: create-statement
+    # DML
+    - include: select-statement
+    - include: insert-statement
+    - include: update-statement
+    - include: delete-statement
+    - include: merge-statement
+    - include: values-statement
+    - include: with-clauses
+    - include: query-or-expression-group
     - match: (?=\S)
       set:
         - mysql-describe-column

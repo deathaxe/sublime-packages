@@ -12,16 +12,13 @@ file_extensions:
 
 contexts:
 
-  dml-statement:
-    - meta_append: true
-    - include: pgsql-explain-statement
-
   other-statement:
     - meta_prepend: true
     - include: control-flow-statements
     - include: pgsql-comment-statement
     - include: pgsql-copy-statement
     - include: pgsql-do-statement
+    - include: pgsql-explain-statement
     - include: pgsql-lock-statement
     - include: pgsql-maintenance-statement
     - include: pgsql-notify-statement
@@ -2941,8 +2938,26 @@ contexts:
       scope: keyword.other.verb.admin.sql
       set:
         - explain-meta
-        - maybe-dml-statement
+        - pgsql-explain-target
         - pgsql-maybe-maintenance-option-list
+
+  pgsql-explain-target:
+    # Any SELECT, INSERT, UPDATE, DELETE, MERGE, VALUES, EXECUTE, DECLARE,
+    # CREATE TABLE AS, or CREATE MATERIALIZED VIEW AS statement, whose
+    # execution plan you wish to see.
+    - include: declare-statement
+    # TODO: add missing execute statement
+    # DDL
+    - include: create-statement
+    # DML
+    - include: select-statement
+    - include: insert-statement
+    - include: update-statement
+    - include: delete-statement
+    - include: merge-statement
+    - include: values-statement
+    - include: with-clauses
+    - include: maybe-query-expression-group
 
 ###[ DML INSERT STATEMENTS ]###################################################
 

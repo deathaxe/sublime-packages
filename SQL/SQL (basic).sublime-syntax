@@ -2815,6 +2815,10 @@ contexts:
     - include: sql-fragments
 
   maybe-query-expression-group:
+    - include: query-or-expression-group
+    - include: else-pop
+
+  query-or-expression-group:
     # <query primary> ::= <simple table> | ( <query expression body> [ <order by clause> ]
     #   [ <result offset clause> ] [ <fetch first clause> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-primary
@@ -2827,7 +2831,6 @@ contexts:
       branch:
         - query-expression-group
         - group
-    - include: else-pop
 
   query-expression-group:
     - match: \(

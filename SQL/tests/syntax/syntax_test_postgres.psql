@@ -12176,6 +12176,17 @@ EXPLAIN (COSTS false, BUFFERS on, FORMAT yaml) INSERT INTO t VALUES (1);
 --                                                                    ^ punctuation.section.group.end.sql
 --                                                                     ^ punctuation.terminator.statement.sql
 
+-- EXPLAIN <delete statement>
+EXPLAIN DELETE FROM t;
+--^^^^^^ meta.statement.explain.sql - meta.statement.delete
+--      ^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.delete.sql
+--                   ^ - meta.statement
+--^^^^^ keyword.other.verb.admin.sql
+--      ^^^^^^ keyword.other.verb.dml.sql
+--             ^^^^ keyword.other.dml.sql
+--                  ^ meta.table-name.sql
+--                   ^ punctuation.terminator.statement.sql
+
 -- EXPLAIN <merge statement>
 EXPLAIN MERGE INTO t USING s ON t.a = s.a WHEN MATCHED THEN DELETE;
 -- <- meta.statement.explain.sql keyword.other.verb.admin.sql - meta.statement.merge
@@ -12191,6 +12202,71 @@ EXPLAIN MERGE INTO t USING s ON t.a = s.a WHEN MATCHED THEN DELETE;
 --                                                     ^^^^ keyword.control.conditional.sql
 --                                                          ^^^^^^ keyword.other.dml.sql
 --                                                                ^ punctuation.terminator.statement.sql
+
+-- EXPLAIN <update statement>
+EXPLAIN UPDATE t;
+--^^^^^^ meta.statement.explain.sql - meta.statement.update
+--      ^^^^^^^^ meta.statement.explain.sql meta.statement.update.sql
+--              ^ - meta.statement
+--^^^^^ keyword.other.verb.admin.sql
+--      ^^^^^^ keyword.other.verb.dml.sql
+--             ^ meta.table-name.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- EXPLAIN <create table statement>
+EXPLAIN CREATE TABLE a AS SELECT * FROM t;
+--^^^^^^ meta.statement.explain.sql - meta.statement.create
+--      ^^^^^^^ meta.statement.explain.sql meta.statement.create.sql - meta.table
+--             ^^^^^^^^^^^ meta.statement.explain.sql meta.statement.create.sql meta.table.sql - meta.statement.select
+--                        ^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql
+--                                       ^ - meta.statement
+--^^^^^ keyword.other.verb.admin.sql
+--      ^^^^^^ keyword.other.verb.ddl.sql
+--             ^^^^^ keyword.other.ddl.sql
+--                   ^ entity.name.struct.table.sql
+--                     ^^ keyword.operator.assignment.as.sql
+--                        ^^^^^^ keyword.other.verb.dml.sql
+--                               ^ constant.other.wildcard.asterisk.sql
+--                                 ^^^^ keyword.other.dml.sql
+--                                      ^ meta.table-name.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- EXPLAIN <create view statement>
+EXPLAIN CREATE VIEW v AS SELECT * FROM t;
+--^^^^^^ meta.statement.explain.sql - meta.statement.create
+--      ^^^^^^^ meta.statement.explain.sql meta.statement.create.sql - meta.view
+--             ^^^^^^^^^^ meta.statement.explain.sql meta.statement.create.sql meta.view.sql - meta.statement.select
+--                       ^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                      ^ - meta.statement
+--^^^^^ keyword.other.verb.admin.sql
+--      ^^^^^^ keyword.other.verb.ddl.sql
+--             ^^^^ keyword.other.ddl.sql
+--                  ^ entity.name.struct.other.sql
+--                    ^^ keyword.operator.assignment.as.sql
+--                       ^^^^^^ keyword.other.verb.dml.sql
+--                              ^ constant.other.wildcard.asterisk.sql
+--                                ^^^^ keyword.other.dml.sql
+--                                     ^ meta.table-name.sql
+--                                      ^ punctuation.terminator.statement.sql
+
+-- EXPLAIN <create materialized view statement>
+EXPLAIN CREATE MATERIALIZED VIEW v AS SELECT * FROM t;
+--^^^^^^ meta.statement.explain.sql - meta.statement.create
+--      ^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.create.sql - meta.view
+--                          ^^^^^^^^^^ meta.statement.explain.sql meta.statement.create.sql meta.view.sql - meta.statement.select
+--                                    ^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                                   ^ - meta.statement
+--^^^^^ keyword.other.verb.admin.sql
+--      ^^^^^^ keyword.other.verb.ddl.sql
+--             ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^ keyword.other.ddl.sql
+--                               ^ entity.name.struct.other.sql
+--                                 ^^ keyword.operator.assignment.as.sql
+--                                    ^^^^^^ keyword.other.verb.dml.sql
+--                                           ^ constant.other.wildcard.asterisk.sql
+--                                             ^^^^ keyword.other.dml.sql
+--                                                  ^ meta.table-name.sql
+--                                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- FOR statements
