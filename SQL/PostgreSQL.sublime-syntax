@@ -2956,7 +2956,7 @@ contexts:
     - include: delete-statement
     - include: merge-statement
     - include: values-clause
-    - include: with-clauses
+    - include: with-clause
     - include: maybe-query-expression-group
 
 ###[ DML INSERT STATEMENTS ]###################################################

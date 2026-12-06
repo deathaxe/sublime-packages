@@ -38,7 +38,7 @@ contexts:
     # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
     # (a WITH query after EXPLAIN or CURSOR FOR; a bracket holding a query is a query
     # expression, its set operators and trailing clauses stay in the prefixing statement)
-    - include: with-clauses
+    - include: with-clause
     - include: delete-statement
     - include: insert-statement
     - include: merge-statement
@@ -47,8 +47,8 @@ contexts:
     - include: maybe-query-expression-group
 
   statement:
-    - include: with-clauses
     - include: values-clause
+    - include: with-clause
     - include: declare-statement
     - include: ddl-statement
     - include: dml-statement
@@ -896,7 +896,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
     # <as subquery clause> ::= [ ( <column name list> ) ] AS <table subquery> <with or without data>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-subquery-clause
-    - include: with-clauses
+    - include: with-clause
     - match: \b(?i:select)\b
       scope: keyword.other.verb.dml.sql
       set:
@@ -3685,7 +3685,7 @@ contexts:
 
 ###[ DML WITH CLAUSES ]########################################################
 
-  with-clauses:
+  with-clause:
     # <with clause> ::= WITH [ RECURSIVE ] <with list>
     # <with list> ::= <with list element> [ { , <with list element> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list
@@ -3706,6 +3706,7 @@ contexts:
         - with-merge-statement
         - with-other-statement
         - with-other-clause
+      pop: 1
 
   with-delete-statement:
     - meta_content_scope: meta.statement.delete.sql

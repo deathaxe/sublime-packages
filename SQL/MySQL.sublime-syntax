@@ -1084,7 +1084,7 @@ contexts:
     - include: delete-statement
     - include: merge-statement
     - include: values-clause
-    - include: with-clauses
+    - include: with-clause
     - include: query-or-expression-group
     - match: (?=\S)
       set:
