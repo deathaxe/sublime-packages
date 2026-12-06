@@ -5789,6 +5789,40 @@ CREATE OR REPLACE PROCEDURE sp_name (param int, out args varchar(200)) SELECT fo
 --                                                                                     ^^^ meta.table-name.sql
 --                                                                                        ^ punctuation.terminator.statement.sql
 
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN ( <query expression> ) ORDER BY <sort key>
+--   LIMIT <row count> ; END
+CREATE PROCEDURE p() BEGIN (SELECT a FROM t) ORDER BY a LIMIT 1; END;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function - meta.block
+-- ^^^^ meta.statement.create.sql - meta.function - meta.block
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.block - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql - meta.block - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body - meta.function.parameters
+--                   ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                          ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                                                                  ^ - meta.statement - meta.block - meta.function.body
+-- ^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^ keyword.control.flow.begin.sql
+--                         ^ punctuation.section.group.begin.sql
+--                          ^^^^^^ keyword.other.verb.dml.sql
+--                                 ^ meta.column-name.sql
+--                                   ^^^^ keyword.other.dml.sql
+--                                        ^ meta.table-name.sql
+--                                         ^ punctuation.section.group.end.sql
+--                                           ^^^^^ keyword.other.dml.sql
+--                                                 ^^ keyword.other.dml.sql
+--                                                    ^ meta.column-name.sql
+--                                                      ^^^^^ keyword.other.dml.sql
+--                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                             ^ punctuation.terminator.statement.sql
+--                                                               ^^^ keyword.control.flow.end.sql
+--                                                                  ^ punctuation.terminator.statement.sql
+
 -- CREATE PROCEDURE <procedure name> <characteristic> ... BEGIN END
 CREATE PROCEDURE
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
@@ -12428,12 +12462,13 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARSET utf8mb4 FIELDS TERMINATED BY ',';
 -- LOAD XML INFILE <file name> INTO TABLE <table name> (generic statement)
 LOAD XML INFILE 'f.xml' INTO TABLE t;
 -- <- meta.statement.load.sql keyword.other.verb.dml.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.statement.table
 --                                  ^ - meta.statement
 -- ^ keyword.other.verb.dml.sql
 --              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --               ^^^^^ meta.string.sql string.quoted.single.sql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                      ^^^^ keyword.other.dml.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------

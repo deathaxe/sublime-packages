@@ -10825,6 +10825,79 @@ SELECT a FROM t FETCH FIRST 10 PERCENT ROWS ONLY;
 --                                          ^^^^ keyword.other.dml.sql
 --                                              ^ punctuation.terminator.statement.sql
 
+-- <fetch first clause> ::= FETCH FIRST ROW ONLY
+SELECT a FROM t FETCH FIRST ROW ONLY;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.cursor
+--                                  ^ - meta.statement
+--              ^^^^^ keyword.other.dml.sql
+--                    ^^^^^ keyword.other.dml.sql
+--                          ^^^ keyword.other.dml.sql
+--                              ^^^^ keyword.other.dml.sql
+--                                  ^ punctuation.terminator.statement.sql
+
+-- <fetch first clause> ::= FETCH NEXT <fetch first row count> ROWS ONLY  (across lines)
+SELECT a FROM t
+FETCH NEXT
+-- <- meta.statement.select.sql keyword.other.dml.sql - meta.statement.cursor
+--^^^^^^^^ meta.statement.select.sql - meta.statement.cursor
+--    ^^^^ keyword.other.dml.sql
+  (10) ROWS ONLY;
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.cursor
+--              ^ - meta.statement
+--^^^^ meta.group.sql
+-- ^^ constant.numeric.value.sql
+--     ^^^^ keyword.other.dml.sql
+--          ^^^^ keyword.other.dml.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- ( <query expression> ) FETCH FIRST <fetch first row count> ROW ONLY
+(SELECT a FROM t) FETCH FIRST 1 ROW ONLY;
+-- <- punctuation.section.group.begin.sql - meta.statement
+--^^^^^^^^^^^^^^ meta.statement.select.sql
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--^^^^^ keyword.other.verb.dml.sql
+--              ^ punctuation.section.group.end.sql
+--                ^^^^^ keyword.other.dml.sql
+--                      ^^^^^ keyword.other.dml.sql
+--                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^^^ keyword.other.dml.sql
+--                                  ^^^^ keyword.other.dml.sql
+--                                      ^ punctuation.terminator.statement.sql
+
+-- ( <query expression> ) UNION ( <query expression> ) ORDER BY <sort key> DESC
+--   OFFSET <offset row count> ROWS FETCH NEXT <fetch first row count> ROWS ONLY
+(SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a DESC OFFSET 1 ROWS FETCH NEXT 2 ROWS ONLY;
+-- <- punctuation.section.group.begin.sql - meta.statement
+--^^^^^^^^^^^^^^ meta.statement.select.sql
+--              ^^^^^^^^^ - meta.statement
+--                       ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--^^^^^ keyword.other.verb.dml.sql
+--      ^ meta.column-name.sql
+--        ^^^^ keyword.other.dml.sql
+--             ^ meta.table-name.sql
+--              ^ punctuation.section.group.end.sql
+--                ^^^^^ keyword.other.dml.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^^^ keyword.other.verb.dml.sql
+--                              ^ meta.column-name.sql
+--                                ^^^^ keyword.other.dml.sql
+--                                     ^ meta.table-name.sql
+--                                      ^ punctuation.section.group.end.sql
+--                                        ^^^^^ keyword.other.dml.sql
+--                                              ^^ keyword.other.dml.sql
+--                                                 ^ meta.column-name.sql
+--                                                   ^^^^ keyword.other.order.sql
+--                                                        ^^^^^^ keyword.other.dml.sql
+--                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                 ^^^^ keyword.other.dml.sql
+--                                                                      ^^^^^ keyword.other.dml.sql
+--                                                                            ^^^^ keyword.other.dml.sql
+--                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                   ^^^^ keyword.other.dml.sql
+--                                                                                        ^^^^ keyword.other.dml.sql
+--                                                                                            ^ punctuation.terminator.statement.sql
+
 -- <window clause> ::= WINDOW <window definition> , <window definition>
 SELECT SUM(x) OVER w2 FROM t WINDOW w1 AS (PARTITION BY a), w2 AS (w1 ORDER BY b);
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql

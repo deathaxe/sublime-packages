@@ -11,7 +11,12 @@ contexts:
     - include: comments
 
   main:
-    - include: sql
+    - include: query-expression-groups
+    - include: statements
+    # (clauses of SQL fragments follow the statements: FETCH is a cursor statement here)
+    - include: dml-clauses
+    - include: statement-terminators
+    - include: expressions-or-column-names
 
   sql:
     - include: statements
@@ -24,8 +29,6 @@ contexts:
     - include: values-statements
     - include: ddl-statements
     - include: dml-statements
-    # (DML clauses before other statements: FETCH FIRST vs FETCH, T-SQL FOR XML vs FOR)
-    - include: dml-clauses
     - include: other-statements
 
   ddl-statements:
@@ -1296,6 +1299,7 @@ contexts:
         - maybe-begin-atomic-keyword
     - include: psm-statements
     - include: return-keywords
+    - include: query-expression-groups
     - include: sql
 
   compound-statement-end:
@@ -1510,6 +1514,7 @@ contexts:
       pop: 1
     - include: psm-statements
     - include: return-keywords
+    - include: query-expression-groups
     - include: sql
 
 ###[ DDL DROP STATEMENTS ]#####################################################
@@ -2556,6 +2561,7 @@ contexts:
     - include: pop-before-query
     - include: pop-before-dml-statement-end
     - include: current-of-clauses
+    - include: dml-clauses
     - include: sql
 
   maybe-delete-from-keyword:
@@ -2617,6 +2623,7 @@ contexts:
     - match: \b(?i:values?)\b
       scope: keyword.other.dml.II.sql
       set: inside-insert-columns-and-source
+    - include: dml-clauses
     - include: sql
 
   insert-statement-end:
@@ -2627,6 +2634,7 @@ contexts:
     - include: pop-before-query
     - include: insert-statement-end
     - include: values-row-groups
+    - include: dml-clauses
     - include: sql
 
 ###[ DML MERGE STATEMENTS ]####################################################
@@ -2678,6 +2686,7 @@ contexts:
       scope: keyword.control.conditional.sql
     - include: merge-operations
     - include: values-row-groups
+    - include: dml-clauses
     - include: sql
 
   maybe-merge-when-matched-keyword:
@@ -2769,13 +2778,37 @@ contexts:
     - match: \b(?i:select)\b
       scope: keyword.other.verb.dml.sql
     - include: all-quantifiers
-    # (inline: a SELECT continues after set operations and ends before the
+    - include: inside-query-expression
+
+  inside-query-expression:
+    # <query expression> ::= [ <with clause> ] <query expression body> [ <order by clause> ]
+    #   [ <result offset clause> ] [ <fetch first clause> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
+    # (inline: a query continues after set operations and ends before the
     # trailing clauses of views)
     - match: |-
         (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
                | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b )
       pop: 1
+    - include: dml-clauses
     - include: sql
+
+  query-expression-groups:
+    # <query primary> ::= <simple table> | ( <query expression body> [ <order by clause> ]
+    #   [ <result offset clause> ] [ <fetch first clause> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-primary
+    # (a bracket starting a statement opens a query expression: set operators, ORDER BY,
+    # OFFSET, FETCH FIRST and LIMIT may follow it)
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - maybe-query-expression-tail
+        - inside-group
+
+  maybe-query-expression-tail:
+    - match: (?=\b(?i:union|except|intersect|order|offset|fetch|limit)\b)
+      set: inside-query-expression
+    - include: else-pop
 
   maybe-select-modifiers:
     # the modifiers right after SELECT (dialects prepend theirs)
@@ -3014,6 +3047,7 @@ contexts:
     - include: pop-before-query
     - include: pop-before-dml-statement-end
     - include: current-of-clauses
+    - include: dml-clauses
     - include: sql
 
 ###[ DML VALUES STATEMENTS ]###################################################
@@ -3365,37 +3399,51 @@ contexts:
     - match: \b(?i:offset)\b
       scope: keyword.other.dml.sql
       push: maybe-offset-row-count
+    - include: fetch-first-clauses
+
+  fetch-first-clauses:
     # <fetch first clause> ::= FETCH { FIRST | NEXT } [ <fetch first quantity> ] { ROW | ROWS }
     #   { ONLY | WITH TIES }
-    # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
-    # <fetch first percentage> ::= <simple value specification> PERCENT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-quantity
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-percentage
-    # (the lookahead distinguishes it from the FETCH statement)
-    - match: |-
-        (?x)\b(?i:fetch)\b
-        (?= \s+ (?i: first | next ) \s+ (?: \S+ \s+ )? (?: (?i: percent ) \s+ )? (?i: rows? ) \b )
+    # (dml-clauses: a FETCH at the top level or in a routine body is a FETCH statement)
+    - match: (?=\b(?i:fetch)\b)
+      push: fetch-first-clause
+
+  fetch-first-clause:
+    - match: \b(?i:fetch)\b
       scope: keyword.other.dml.sql
-      push:
+      set:
+        - expect-fetch-first-row-keyword
         - maybe-fetch-first-quantity
-        - maybe-fetch-orientation-keyword
-    # (ROW is a row value constructor otherwise)
-    - match: \b(?i:rows?)\b(?=\s+(?i:only|with)\b)
-      scope: keyword.other.dml.sql
-      push: maybe-rows-only-keyword
+        - maybe-fetch-first-orientation-keyword
 
-  maybe-fetch-first-quantity:
-    - match: \b(?i:percent)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: numbers
-    - include: else-pop
-
-  maybe-fetch-orientation-keyword:
+  maybe-fetch-first-orientation-keyword:
+    # FIRST | NEXT
     - match: \b(?i:first|next)\b
       scope: keyword.other.dml.sql
       pop: 1
+    - include: else-pop
+
+  maybe-fetch-first-quantity:
+    # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
+    # <fetch first row count> ::= <simple value specification>
+    # <fetch first percentage> ::= <simple value specification> PERCENT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-quantity
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-row-count
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-percentage
+    - match: \b(?i:percent)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - match: (?=\b(?i:rows?)\b)
+      pop: 1
+    - include: pop-before-reserved-word
+    - include: expressions-or-column-names
+
+  expect-fetch-first-row-keyword:
+    # ROW | ROWS
+    - match: \b(?i:rows?)\b
+      scope: keyword.other.dml.sql
+      set: maybe-rows-only-keyword
     - include: else-pop
 
   maybe-limit-value:
@@ -3403,11 +3451,18 @@ contexts:
     - include: else-pop
 
   maybe-offset-row-count:
+    # (T-SQL: FETCH follows OFFSET, a FETCH elsewhere ends the SELECT)
     - match: \b(?i:rows?)\b
       scope: keyword.other.dml.sql
-      pop: 1
+      set: maybe-fetch-first-clause
     - include: pop-before-reserved-word
     - include: expressions
+    - include: else-pop
+
+  maybe-fetch-first-clause:
+    # (one clause: a FETCH after it is a FETCH statement in T-SQL)
+    - match: (?=\b(?i:fetch)\b)
+      set: fetch-first-clause
     - include: else-pop
 
   maybe-rows-only-keyword:
@@ -4431,8 +4486,22 @@ contexts:
   maybe-within-group-keyword:
     - match: \b(?i:group)\b
       scope: keyword.other.sql
-      pop: 1
+      set: maybe-within-group-specification-group
     - include: else-pop
+
+  maybe-within-group-specification-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-within-group-specification-group
+    - include: else-pop
+
+  inside-within-group-specification-group:
+    # ( ORDER BY <sort specification list> )
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: order-by-keywords
+    - include: sort-order-keywords
+    - include: expressions-or-column-names
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -5568,6 +5637,11 @@ contexts:
   inside-group:
     - meta_scope: meta.group.sql
     - include: group-end
+    # <index element> ::= { <column name> | ( <expression> ) } [ ASC | DESC ]
+    #   [ NULLS { FIRST | LAST } ]
+    # (index and key column lists of the dialects, not ISO)
+    # https://www.postgresql.org/docs/current/sql-createindex.html
+    - include: sort-order-keywords
     - include: sql
 
   group-end:

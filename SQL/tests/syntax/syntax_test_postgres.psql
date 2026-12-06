@@ -6347,6 +6347,48 @@ CREATE FUNCTION f(a int = 1, b int) RETURNS int AS 'SELECT a' LANGUAGE sql;
 -- CREATE FUNCTION <function name> ( ) RETURNS <rettype> LANGUAGE <language name>
 --   SECURITY DEFINER PARALLEL SAFE LEAKPROOF COST <execution cost>
 --   AS <dollar-quoted string constant>
+-- CREATE FUNCTION <function name> ( ) RETURNS SETOF <data type> LANGUAGE sql
+--   AS <dollar-quoted body>
+CREATE FUNCTION f() RETURNS SETOF int LANGUAGE sql AS $$ (SELECT 1) UNION (SELECT 2) ORDER BY 1 $$;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function - meta.block
+--^^^^^ meta.statement.create.sql - meta.function - meta.block
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.block - meta.function.parameters
+--               ^^ meta.statement.create.sql meta.function.parameters.sql - meta.block - meta.function.identifier
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body - meta.function.parameters
+--                                                    ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql - meta.statement.select
+--                                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql
+--                                                                ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql - meta.statement.select
+--                                                                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql
+--                                                                                 ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql - meta.statement.select
+--                                                                                                ^ - meta.statement - meta.block - meta.function.body
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.function.sql
+--               ^ punctuation.section.group.begin.sql
+--                ^ punctuation.section.group.end.sql
+--                  ^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^ support.type.sql
+--                                ^^^ storage.type.sql
+--                                    ^^^^^^^^ storage.modifier.sql
+--                                             ^^^ constant.other.language.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
+--                                                    ^^ punctuation.section.block.begin.psql
+--                                                       ^ punctuation.section.group.begin.sql
+--                                                        ^^^^^^ keyword.other.verb.dml.sql
+--                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                ^ punctuation.section.group.end.sql
+--                                                                  ^^^^^ keyword.other.dml.sql
+--                                                                        ^ punctuation.section.group.begin.sql
+--                                                                         ^^^^^^ keyword.other.verb.dml.sql
+--                                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                 ^ punctuation.section.group.end.sql
+--                                                                                   ^^^^^ keyword.other.dml.sql
+--                                                                                         ^^ keyword.other.dml.sql
+--                                                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                              ^^ punctuation.section.block.end.psql
+--                                                                                                ^ punctuation.terminator.statement.sql
+
 CREATE FUNCTION f() RETURNS int LANGUAGE sql SECURITY DEFINER PARALLEL SAFE LEAKPROOF COST 10 AS $$ SELECT 1 $$;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
@@ -12230,6 +12272,19 @@ GRANT SELECT ON LARGE OBJECT 1234, 5678 TO bob;
 --                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- FETCH statements
+-- ----------------------------------------------------------------------------
+
+-- FETCH NEXT <cursor name>  (no FETCH FIRST clause: ROW | ROWS missing)
+FETCH NEXT c;
+-- <- meta.statement.cursor.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.select
+--          ^ - meta.statement
+--    ^^^^ keyword.other.sql
+--         ^ meta.cursor-name.sql
+--          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- IF statements
 -- ----------------------------------------------------------------------------
 
@@ -13060,6 +13115,19 @@ PERFORM f(1);
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --         ^ punctuation.section.arguments.end.sql
 --          ^ punctuation.terminator.statement.sql
+
+-- <perform statement> ::= PERFORM <select list> FROM <table name> WHERE <search condition>
+PERFORM a FROM t WHERE b;
+-- <- meta.statement.perform.sql keyword.other.verb.control.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.perform.sql
+--                      ^ - meta.statement
+--^^^^^ keyword.other.verb.control.sql
+--      ^ meta.column-name.sql
+--        ^^^^ keyword.other.dml.sql
+--             ^ meta.table-name.sql
+--               ^^^^^ keyword.other.dml.sql
+--                     ^ meta.column-name.sql
+--                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- RAISE statements

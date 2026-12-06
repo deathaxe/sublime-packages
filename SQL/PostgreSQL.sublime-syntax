@@ -3229,6 +3229,7 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.other.dml.psql
     - include: pop-before-statement-end
+    - include: dml-clauses
     - include: sql
 
 ###[ DECLARE STATEMENTS ]######################################################
@@ -3478,6 +3479,7 @@ contexts:
   pgsql-inside-perform-statement:
     - meta_scope: meta.statement.perform.sql
     - include: pop-before-statement-end
+    - include: dml-clauses
     - include: sql
 
 ###[ REFRESH STATEMENTS ]######################################################
@@ -3680,6 +3682,7 @@ contexts:
     - include: transition-variables
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.sql
+    - include: query-expression-groups
     - include: sql
 
   pgsql-assignment:

@@ -1527,6 +1527,45 @@ END CATCH;
 --  ^^^^^ keyword.control.exception.tsql
 --       ^ punctuation.terminator.statement.sql
 
+-- <try catch statement> ::= BEGIN TRY ( <query expression> ) UNION ( <query expression> )
+--   ORDER BY <column name> ; END TRY BEGIN CATCH END CATCH
+BEGIN TRY (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END TRY BEGIN CATCH END CATCH;
+-- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+--^^^^^^^^^ meta.block.sql - meta.statement
+--         ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql
+--                        ^^^^^^^^^ meta.block.sql - meta.statement
+--                                 ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql
+--                                                ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--                                                                     ^ - meta.statement - meta.block
+--                                                                      ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--                                                                                           ^ - meta.statement - meta.block
+--^^^ keyword.control.exception.tsql
+--    ^^^ keyword.control.exception.tsql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.dml.sql
+--                ^ meta.column-name.sql
+--                  ^^^^ keyword.other.dml.sql
+--                       ^ meta.table-name.sql
+--                        ^ punctuation.section.group.end.sql
+--                          ^^^^^ keyword.other.dml.sql
+--                                ^ punctuation.section.group.begin.sql
+--                                 ^^^^^^ keyword.other.verb.dml.sql
+--                                        ^ meta.column-name.sql
+--                                          ^^^^ keyword.other.dml.sql
+--                                               ^ meta.table-name.sql
+--                                                ^ punctuation.section.group.end.sql
+--                                                  ^^^^^ keyword.other.dml.sql
+--                                                        ^^ keyword.other.dml.sql
+--                                                           ^ meta.column-name.sql
+--                                                            ^ punctuation.terminator.statement.sql
+--                                                              ^^^ keyword.control.exception.tsql
+--                                                                  ^^^ keyword.control.exception.tsql
+--                                                                      ^^^^^ keyword.control.exception.tsql
+--                                                                            ^^^^^ keyword.control.exception.tsql
+--                                                                                  ^^^ keyword.control.exception.tsql
+--                                                                                      ^^^^^ keyword.control.exception.tsql
+--                                                                                           ^ punctuation.terminator.statement.sql
+
 -- <try catch statement> ::= BEGIN TRY <sql statement> END TRY BEGIN CATCH END CATCH (empty CATCH)
 BEGIN TRY SELECT 1; END TRY BEGIN CATCH END CATCH;
 -- <- meta.block.sql keyword.control.exception.tsql - meta.statement
@@ -3263,6 +3302,42 @@ ALL TO ([PRIMARY]);
 -- ----------------------------------------------------------------------------
 -- CREATE PROCEDURE statements
 -- ----------------------------------------------------------------------------
+
+-- CREATE PROCEDURE <procedure name> AS ( <query expression> ) UNION ( <query expression> )
+--   ORDER BY <column name> GO
+CREATE PROCEDURE p AS (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^^^^ meta.statement.create.sql meta.function.sql - meta.function.body - meta.function.identifier
+--                    ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                                    ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--                                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                 ^^ keyword.operator.assignment.as.sql
+--                    ^ punctuation.section.group.begin.sql
+--                     ^^^^^^ keyword.other.verb.dml.sql
+--                            ^ meta.column-name.sql
+--                              ^^^^ keyword.other.dml.sql
+--                                   ^ meta.table-name.sql
+--                                    ^ punctuation.section.group.end.sql
+--                                      ^^^^^ keyword.other.dml.sql
+--                                            ^ punctuation.section.group.begin.sql
+--                                             ^^^^^^ keyword.other.verb.dml.sql
+--                                                    ^ meta.column-name.sql
+--                                                      ^^^^ keyword.other.dml.sql
+--                                                           ^ meta.table-name.sql
+--                                                            ^ punctuation.section.group.end.sql
+--                                                              ^^^^^ keyword.other.dml.sql
+--                                                                    ^^ keyword.other.dml.sql
+--                                                                       ^ meta.column-name.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE OR ALTER PROC <procedure name> <procedure parameter> , <procedure parameter> OUTPUT
 --   AS BEGIN <sql statement> END
@@ -7856,6 +7931,83 @@ FETCH RELATIVE @n FROM c INTO @a, @b;
 --                                 ^ variable.other.sql variable.other.readwrite.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- SELECT <select list> FROM <table name> ORDER BY <column name> OFFSET <n> ROWS
+--   FETCH NEXT <n> ROWS ONLY FETCH NEXT FROM <cursor name> INTO <variable name>  (no terminators)
+SELECT a FROM t ORDER BY a OFFSET 0 ROWS
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^ keyword.other.verb.dml.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^^ keyword.other.dml.sql
+--                       ^ meta.column-name.sql
+--                         ^^^^^^ keyword.other.dml.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                  ^^^^ keyword.other.dml.sql
+FETCH NEXT 10 ROWS ONLY
+-- <- meta.statement.select.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^ keyword.other.dml.sql
+--    ^^^^ keyword.other.dml.sql
+--         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--            ^^^^ keyword.other.dml.sql
+--                 ^^^^ keyword.other.dml.sql
+FETCH NEXT FROM c INTO @a;
+-- <- meta.statement.cursor.sql keyword.other.verb.dml.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.select
+--                       ^ - meta.statement
+--^^^ keyword.other.verb.dml.sql
+--    ^^^^ keyword.other.sql
+--         ^^^^ keyword.other.sql
+--              ^ meta.cursor-name.sql
+--                ^^^^ keyword.other.sql
+--                     ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
+--                      ^ variable.other.sql variable.other.readwrite.sql
+--                       ^ punctuation.terminator.statement.sql
+
+-- SELECT <variable name> = <value> FETCH <cursor name> INTO <variable name>  (no terminator)
+SELECT @a = 1
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^ meta.statement.select.sql
+--^^^^ keyword.other.verb.dml.sql
+--     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--      ^ variable.other.readwrite.sql
+--        ^ keyword.operator.comparison.sql
+--          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+FETCH c INTO @a;
+-- <- meta.statement.cursor.sql keyword.other.verb.dml.sql - meta.statement.select
+--^^^^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.select
+--             ^ - meta.statement
+--^^^ keyword.other.verb.dml.sql
+--    ^ meta.cursor-name.sql
+--      ^^^^ keyword.other.sql
+--           ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
+--            ^ variable.other.sql variable.other.readwrite.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- IF ( <search condition> ) FETCH NEXT FROM <cursor name> INTO <variable name>
+IF (@a > 0) FETCH NEXT FROM c INTO @a;
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^^^^ - meta.statement
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                                   ^ - meta.statement
+-- ^ punctuation.section.group.begin.sql
+--  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--   ^ variable.other.readwrite.sql
+--     ^ keyword.operator.comparison.sql
+--       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--        ^ punctuation.section.group.end.sql
+--          ^^^^^ keyword.other.verb.dml.sql
+--                ^^^^ keyword.other.sql
+--                     ^^^^ keyword.other.sql
+--                          ^ meta.cursor-name.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
+--                                  ^ variable.other.sql variable.other.readwrite.sql
+--                                   ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- GO statements
 -- ----------------------------------------------------------------------------
@@ -10651,6 +10803,21 @@ SAVE
 -- ----------------------------------------------------------------------------
 -- SELECT statements
 -- ----------------------------------------------------------------------------
+
+-- SELECT <select list> FROM <table name> ORDER BY <column name>
+--   OFFSET <variable name> ROWS FETCH NEXT <variable name> ROWS ONLY
+SELECT a FROM t ORDER BY a OFFSET @o ROWS FETCH NEXT @n ROWS ONLY;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.cursor
+--                                                               ^ - meta.statement
+--                         ^^^^^^ keyword.other.dml.sql
+--                                ^^ variable.other.readwrite.sql
+--                                   ^^^^ keyword.other.dml.sql
+--                                        ^^^^^ keyword.other.dml.sql
+--                                              ^^^^ keyword.other.dml.sql
+--                                                   ^^ variable.other.readwrite.sql
+--                                                      ^^^^ keyword.other.dml.sql
+--                                                           ^^^^ keyword.other.dml.sql
+--                                                               ^ punctuation.terminator.statement.sql
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<like wildcard> ...'
 SELECT columns FROM table WHERE

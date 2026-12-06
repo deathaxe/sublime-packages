@@ -1153,6 +1153,7 @@ contexts:
   mysql-inside-load-statement:
     - meta_scope: meta.statement.load.sql
     - include: pop-before-statement-end
+    - include: dml-clauses
     - include: sql
 
   mysql-maybe-load-target:
@@ -1475,6 +1476,7 @@ contexts:
   mysql-inside-table-statement:
     - meta_scope: meta.statement.table.sql
     - include: pop-before-statement-end
+    - include: dml-clauses
     - include: sql
 
 ###[ DML UPDATE STATEMENTS ]###################################################
@@ -2479,6 +2481,7 @@ contexts:
     - meta_scope: meta.statement.show.sql
     - include: mysql-channel-options
     - include: pop-before-statement-end
+    - include: dml-clauses
     - include: sql
 
 ###[ TRANSACTION STATEMENTS ]##################################################

@@ -1792,6 +1792,7 @@ contexts:
       scope: keyword.control.exception.tsql
       push: tsql-maybe-try-catch-block-end-keyword
     - include: tsql-pop-before-go
+    - include: query-expression-groups
     - include: sql
 
   tsql-maybe-try-catch-block-end-keyword:
@@ -3311,8 +3312,9 @@ variables:
     | (?: enable | disable ) \s+ trigger \b
     # common table expressions (not table hints `WITH ( ... )`)
     | with (?= \s+ (?: \[ [^\]]+ \] | \w+ ) \s* (?: \( | as \b ) )
-    # cursor statements (not `FETCH NEXT n ROWS ONLY` or columns named open/close)
-    | fetch (?: \s+ \w+ )? \s+ from
+    # cursor statements (`FETCH NEXT n ROWS ONLY` follows OFFSET, see `maybe-offset-row-count`;
+    # not columns named open/close)
+    | fetch
     | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
 
   identifier_for_lookahead: |-
