@@ -3662,6 +3662,12 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
+  pgsql-dollar-quoted-body-start:
+    # see <dollar-quoted string constant>
+    # (a query expression may open the body of an SQL function)
+    - match: (?=\S)
+      push: [pgsql-dollar-quoted-body, maybe-query-expression-group]
+
   pgsql-dollar-quoted-body:
     # CREATE FUNCTION ... AS $tag$ <definition> $tag$
     # DO [ LANGUAGE <language name> ] $tag$ <code> $tag$
@@ -3670,9 +3676,6 @@ contexts:
     # <block> ::= [ << <label> >> ] [ DECLARE <declarations> ]
     #   BEGIN <statements> END [ <label> ] ;
     # https://www.postgresql.org/docs/current/plpgsql-structure.html
-    # (a query expression may open the body of an SQL function)
-    - match: (?<=\$)(?=\s*\()
-      push: maybe-query-expression-group
     - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
       scope: keyword.control.flow.begin.sql
       push: pgsql-inside-plpgsql-block
@@ -3770,7 +3773,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - match: \$(\w*)\$
       scope: meta.block.psql punctuation.section.block.begin.psql
-      embed: pgsql-dollar-quoted-body
+      embed: pgsql-dollar-quoted-body-start
       embed_scope: meta.block.psql
       escape: \$\1\$
       escape_captures:

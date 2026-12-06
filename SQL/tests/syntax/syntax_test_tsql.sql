@@ -8550,6 +8550,28 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 --                                 ^ meta.string.sql string.quoted.single.sql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
+-- IF ( <query expression> ) > <value> <sql statement>
+IF (SELECT a FROM t) > 0 PRINT 'x';
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^ - meta.statement
+--  ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                 ^^^^^^ - meta.statement
+--                       ^^^^^^^^^ meta.statement.print.sql
+--                                ^ - meta.statement
+-- ^ punctuation.section.group.begin.sql
+--  ^^^^^^ keyword.other.verb.dml.sql
+--         ^ meta.column-name.sql
+--           ^^^^ keyword.other.dml.sql
+--                ^ meta.table-name.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^ keyword.operator.comparison.sql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^^^^^ support.function.tsql
+--                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                              ^ meta.string.sql string.quoted.single.sql
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- INSERT statements
 -- ----------------------------------------------------------------------------
@@ -10729,6 +10751,21 @@ RETURN 1;
 --^^^^ keyword.control.flow.return.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.terminator.statement.sql
+
+-- RETURN ( <query expression> )
+RETURN (SELECT a FROM t);
+-- <- keyword.control.flow.return.sql - meta.statement
+--^^^^^^ - meta.statement
+--      ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                     ^^ - meta.statement
+--^^^^ keyword.control.flow.return.sql
+--     ^ punctuation.section.group.begin.sql
+--      ^^^^^^ keyword.other.verb.dml.sql
+--             ^ meta.column-name.sql
+--               ^^^^ keyword.other.dml.sql
+--                    ^ meta.table-name.sql
+--                     ^ punctuation.section.group.end.sql
+--                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- REVERT statements
@@ -15911,6 +15948,24 @@ END WHILE
 EXIT
 -- <- meta.column-name.sql - keyword.control
 --^^ meta.column-name.sql - keyword.control
+
+-- WHILE ( <query expression> ) > <value> <sql statement>
+WHILE (SELECT a FROM t) > 0 BREAK;
+-- <- keyword.control.loop.sql - meta.statement
+--^^^^^ - meta.statement
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                    ^^^^^^^^^^^^ - meta.statement
+--^^^ keyword.control.loop.sql
+--    ^ punctuation.section.group.begin.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
+--            ^ meta.column-name.sql
+--              ^^^^ keyword.other.dml.sql
+--                   ^ meta.table-name.sql
+--                    ^ punctuation.section.group.end.sql
+--                      ^ keyword.operator.comparison.sql
+--                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^^^^^ keyword.control.flow.break.tsql
+--                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- WITH statements

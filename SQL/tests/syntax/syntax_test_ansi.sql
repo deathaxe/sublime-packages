@@ -2042,6 +2042,34 @@ END;
 --^ keyword.control.flow.end.sql
 -- ^ punctuation.terminator.statement.sql
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <data type> RETURN ( <query expression> )
+CREATE FUNCTION f() RETURNS INT RETURN (SELECT a FROM t);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters
+--               ^^ meta.statement.create.sql meta.function.parameters.sql - meta.function.identifier
+--                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body - meta.function.parameters
+--                              ^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--                                      ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                                                     ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--                                                      ^ - meta.statement - meta.function.body
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.function.sql
+--               ^ punctuation.section.group.begin.sql
+--                ^ punctuation.section.group.end.sql
+--                  ^^^^^^^ keyword.other.ddl.sql
+--                          ^^^ storage.type.sql
+--                              ^^^^^^ keyword.control.flow.return.sql
+--                                     ^ punctuation.section.group.begin.sql
+--                                      ^^^^^^ keyword.other.verb.dml.sql
+--                                             ^ meta.column-name.sql
+--                                               ^^^^ keyword.other.dml.sql
+--                                                    ^ meta.table-name.sql
+--                                                     ^ punctuation.section.group.end.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
@@ -3176,6 +3204,43 @@ END;
 -- ^ - meta.statement - meta.block - meta.function.body
 --^ keyword.control.flow.end.sql
 -- ^ punctuation.terminator.statement.sql
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN IF ( <query expression> ) > <value> THEN
+--   RETURN ; END IF ; END
+CREATE PROCEDURE p() BEGIN IF (SELECT a FROM t) > 0 THEN RETURN; END IF; END;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function - meta.block
+--^^^^^ meta.statement.create.sql - meta.function - meta.block
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.block - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql - meta.block - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body - meta.function.parameters
+--                   ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                                                                          ^ - meta.statement - meta.block - meta.function.body
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^ keyword.control.flow.begin.sql
+--                         ^^ keyword.control.conditional.if.sql
+--                            ^ punctuation.section.group.begin.sql
+--                             ^^^^^^ keyword.other.verb.dml.sql
+--                                    ^ meta.column-name.sql
+--                                      ^^^^ keyword.other.dml.sql
+--                                           ^ meta.table-name.sql
+--                                            ^ punctuation.section.group.end.sql
+--                                              ^ keyword.operator.comparison.sql
+--                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                  ^^^^ keyword.control.conditional.then.sql
+--                                                       ^^^^^^ keyword.control.flow.return.sql
+--                                                             ^ punctuation.terminator.statement.sql
+--                                                               ^^^ keyword.control.conditional.endif.sql
+--                                                                   ^^ keyword.control.conditional.endif.sql
+--                                                                     ^ punctuation.terminator.statement.sql
+--                                                                       ^^^ keyword.control.flow.end.sql
+--                                                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
