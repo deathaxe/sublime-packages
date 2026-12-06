@@ -2946,7 +2946,7 @@ contexts:
     # CREATE TABLE AS, or CREATE MATERIALIZED VIEW AS statement, whose
     # execution plan you wish to see.
     - include: declare-statement
-    # TODO: add missing execute statement
+    - include: execute-statement
     # DDL
     - include: create-statement
     # DML

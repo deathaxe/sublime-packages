@@ -72,6 +72,7 @@ contexts:
   other-statement:
     - include: call-statement
     - include: cursor-statement
+    - include: execute-statement
     - include: grant-statement
     - include: revoke-statement
     - include: transaction-statement
@@ -4187,6 +4188,26 @@ contexts:
       set: condition-value
     - include: else-pop
 
+###[ EXECUTE STATEMENTS ]######################################################
+
+  execute-statement:
+    # <execute statement> ::=
+    #   EXECUTE <SQL statement name> [ <result using clause> ] [ <parameter using clause> ]
+    # <result using clause> ::= <output using clause>
+    # <parameter using clause> ::= <input using clause>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#_20_13_execute_statement
+    - match: \b(?i:execute)\b
+      scope: keyword.other.verb.control.sql
+      set:
+        - inside-execute-statement
+        - expect-other-name
+
+  inside-execute-statement:
+    - meta_scope: meta.statement.execute.sql
+    - include: pop-before-statement-end
+    - include: input-using-clauses
+    - include: output-using-clauses
+
 ###[ GRANT STATEMENTS ]########################################################
 
   grant-statement:
@@ -6361,6 +6382,113 @@ contexts:
     - include: pop-before-for
     - include: expect-type
 
+###[ USING CLAUSES ]###########################################################
+
+  input-using-clauses:
+    # <input using clause> ::= <using arguments> | <using input descriptor>
+    #   <using arguments> ::= USING <using argument>  [ { <comma>  <using argument>  }... ]
+    #   <using argument> ::= <general value specification>
+    #   <using input descriptor> ::= <using descriptor>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#input-using-clause
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: inside-input-using-clause
+
+  inside-input-using-clause:
+    - include: using-descriptor-clause
+    - include: general-value-specification
+    - include: else-pop
+
+  output-using-clauses:
+    # <output using clause> ::= <into arguments> | <into descriptor>
+    #   <into arguments> ::= INTO <into argument>  [ { <comma>  <into argument>  }... ]
+    #   <into argument> ::= <target specification>
+    #   <into descriptor> ::= INTO [ SQL ] DESCRIPTOR <descriptor name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#output-using-clause
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      push: inside-output-using-clause
+
+  inside-output-using-clause:
+    - include: using-descriptor-clause
+    - include: else-pop
+
+  using-descriptor-clause:
+    # <using descriptor> ::= USING [ SQL ] DESCRIPTOR <descriptor name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#using-descriptor
+    - match: (?i)\b(?:(sql)\s+)?(descriptor)\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      set: expect-other-name
+
+  general-value-specification:
+    # <general value specification> ::=
+    #     <host parameter specification>
+    #   | <SQL parameter reference>
+    #   | <dynamic parameter specification>
+    #   | <embedded variable specification>
+    #   | <current collation specification>
+    #   | CURRENT_CATALOG
+    #   | CURRENT_DEFAULT_TRANSFORM_GROUP
+    #   | CURRENT_PATH
+    #   | CURRENT_ROLE
+    #   | CURRENT_SCHEMA
+    #   | CURRENT_TRANSFORM_GROUP_FOR_TYPE <path-resolved user-defined type name>
+    #   | CURRENT_USER
+    #   | SESSION_USER
+    #   | SYSTEM_USER
+    #   | USER
+    #   | VALUE
+    - include: collation-for-clauses
+    - include: dynamic-parameters
+    - include: indicator-parameter-clauses
+    - include: variable-parameters
+    - match: \b{{general_value_specification_constants}}\b
+      scope: constant.language.sql
+    - match: (?=["\w])
+      push: expect-other-name
+
+  collation-for-clauses:
+    # <current collation specification> ::=
+    #   COLLATION FOR <left paren> <string value expression> <right paren>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#current-collation-specification
+    - match: \b(?i:(collation)\s+(for))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.sql
+      push: maybe-group
+
+  dynamic-parameters:
+    # <dynamic parameter specification> ::= <question mark>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dynamic-parameter-specification
+    - match: \?
+      scope: constant.other.wildcard.questionmark.sql
+
+  indicator-parameter-clauses:
+    # <indicator parameter> ::= [ INDICATOR ] <host parameter name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-parameter
+    # <indicator variable> ::= [ INDICATOR ] <embedded variable name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-variable
+    - match: \b(?i:indicator)\b
+      scope: keyword.other.sql
+      push: maybe-parameter
+
+  maybe-parameter:
+    - match: ':'
+      scope: punctuation.definition.variable.sql
+      set: expect-variable-name
+    - include: expect-other-name
+
+  variable-parameters:
+    # <embedded variable name> ::= <colon> <host identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#embedded-variable-name
+    # <host parameter name> ::= <colon> <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#host-parameter-name
+    - match: ':'
+      scope: punctuation.definition.variable.sql
+      push: expect-variable-name
+
 ###[ KEYWORDS ]################################################################
 
   behaviors:
@@ -7655,6 +7783,11 @@ variables:
   compound_statement_end_exclusions: (?i:if|loop|while|repeat|case|for)
   # a single statement routine body ends with the statement or before the next DDL statement
   routine_statement_end: ;|\b(?i:create|alter|drop|grant|revoke|rename)\b
+
+  general_value_specification_constants: |-
+    (?x: CURRENT_CATALOG | CURRENT_DEFAULT_TRANSFORM_GROUP | CURRENT_PATH
+    | CURRENT_ROLE | CURRENT_SCHEMA | CURRENT_USER | SESSION_USER | SYSTEM_USER
+    | USER | VALUE )
 
   # ESCAPE '\' (a backslash in a string literal)
   like_escape_backslash: \\
