@@ -11970,7 +11970,7 @@ INSERT INTO some_table (id, `from`, `to`, a, b)
 -- ^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.dml.sql
 --          ^^^^^^^^^^ meta.table-name.sql
---                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.table-columns.sql
 --                     ^ punctuation.section.group.begin.sql
 --                      ^^ meta.column-name.sql
 --                        ^ punctuation.separator.sequence.sql
@@ -12137,13 +12137,12 @@ INSERT INTO t VALUES ROW(1, 2), ROW(3, 4);
 -- INSERT INTO <table name> TABLE <table name>
 INSERT INTO t TABLE u;
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
--- ^^^^^^^^^^^ meta.statement.insert.sql
---            ^^^^^^^ meta.statement.insert.sql meta.statement.table.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --                   ^ - meta.statement
 -- ^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.dml.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.verb.dml.sql
+--            ^^^^^ keyword.other.dml.sql
 --                  ^ meta.table-name.sql
 --                   ^ punctuation.terminator.statement.sql
 

@@ -295,7 +295,7 @@ ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person ALTER LABEL p ADD PROPERTIES (e
 --                   ^ meta.other-name.sql
 --                     ^^^^^ keyword.other.ddl.sql
 --                           ^^^^^^ keyword.other.ddl.sql
---                                  ^^^^^ keyword.other.ddl.sql
+--                                  ^^^^^ keyword.other.dml.sql
 --                                        ^^^^^^ meta.table-name.sql
 --                                               ^^^^^ keyword.other.ddl.sql
 --                                                     ^^^^^ keyword.other.ddl.sql
@@ -383,7 +383,7 @@ ALTER PROPERTY GRAPH g ALTER EDGE TABLE knows ADD LABEL k PROPERTIES (since);
 --                   ^ meta.other-name.sql
 --                     ^^^^^ keyword.other.ddl.sql
 --                           ^^^^ keyword.other.ddl.sql
---                                ^^^^^ keyword.other.ddl.sql
+--                                ^^^^^ keyword.other.dml.sql
 --                                      ^^^^^ meta.table-name.sql
 --                                            ^^^ keyword.other.ddl.sql
 --                                                ^^^^^ keyword.other.ddl.sql
@@ -407,7 +407,7 @@ ALTER PROPERTY GRAPH g ALTER NODE TABLE person DROP LABEL p CASCADE;
 --                   ^ meta.other-name.sql
 --                     ^^^^^ keyword.other.ddl.sql
 --                           ^^^^ keyword.other.ddl.sql
---                                ^^^^^ keyword.other.ddl.sql
+--                                ^^^^^ keyword.other.dml.sql
 --                                      ^^^^^^ meta.table-name.sql
 --                                             ^^^^ keyword.other.ddl.sql
 --                                                  ^^^^^ keyword.other.ddl.sql
@@ -428,7 +428,7 @@ ALTER PROPERTY GRAPH g ALTER RELATIONSHIP TABLE knows ALTER LABEL k DROP PROPERT
 --                   ^ meta.other-name.sql
 --                     ^^^^^ keyword.other.ddl.sql
 --                           ^^^^^^^^^^^^ keyword.other.ddl.sql
---                                        ^^^^^ keyword.other.ddl.sql
+--                                        ^^^^^ keyword.other.dml.sql
 --                                              ^^^^^ meta.table-name.sql
 --                                                    ^^^^^ keyword.other.ddl.sql
 --                                                          ^^^^^ keyword.other.ddl.sql

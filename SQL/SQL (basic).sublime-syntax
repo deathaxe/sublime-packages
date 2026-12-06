@@ -29,26 +29,19 @@ contexts:
     # (statement list items take it after their statements, which own the WITH clauses)
     - include: expressions-or-column-names
 
+  maybe-query-statement:
+    - include: table-name-clause
+    - include: values-clause
+    - include: with-clause
+    - include: select-statement
+    - include: maybe-query-expression-group
+
   maybe-statement:
     # a statement nested at a position of another construct
     - include: statement
     - include: maybe-query-expression-group
 
-  maybe-dml-statement:
-    # the statement following a prefix like a WITH clause, EXPLAIN or DECLARE ... CURSOR FOR
-    # (a WITH query after EXPLAIN or CURSOR FOR; a bracket holding a query is a query
-    # expression, its set operators and trailing clauses stay in the prefixing statement)
-    - include: with-clause
-    - include: delete-statement
-    - include: insert-statement
-    - include: merge-statement
-    - include: select-statement
-    - include: update-statement
-    - include: maybe-query-expression-group
-
   statement:
-    - include: values-clause
-    - include: with-clause
     - include: declare-statement
     - include: ddl-statement
     - include: dml-statement
@@ -61,6 +54,9 @@ contexts:
 
   dml-statement:
     # see <query specification>
+    # - include: table-name-clause
+    - include: values-clause
+    - include: with-clause
     - include: delete-statement
     - include: insert-statement
     - include: merge-statement
@@ -2117,14 +2113,6 @@ contexts:
     # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/alter-property-graph.html
     - match: \b{{graph_element_kinds}}\b
       scope: keyword.other.ddl.sql
-    - match: \b(?i:tables)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - maybe-drop-behavior
-        - maybe-graph-element-table-list
-    - match: \b(?i:table)\b
-      scope: keyword.other.ddl.sql
-      set: expect-table-name
     - match: \b(?i:label)\b
       scope: keyword.other.ddl.sql
       set:
@@ -2135,6 +2123,12 @@ contexts:
       set:
         - maybe-drop-behavior
         - inside-graph-properties-clause
+    - match: \b(?i:tables)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-drop-behavior
+        - maybe-graph-element-table-list
+    - include: table-name-clause
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
@@ -2622,6 +2616,7 @@ contexts:
       set:
         - insert-statement-meta
         - inside-insert-statement
+        - maybe-column-name-list
         - expect-table-name
         - inside-insert-clause
 
@@ -4169,7 +4164,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-specification
     - match: (?i:for)\b
       scope: keyword.other.sql
-      set: maybe-dml-statement
+      set: maybe-query-statement
     - include: else-pop
 
   inside-cursor-with-clause:
@@ -5760,6 +5755,13 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: expect-table-name
+
+  table-name-clause:
+    # <explicit table> ::= TABLE <table or query name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
+    - match: \b(?i:table)\b
+      scope: keyword.other.dml.sql
+      set: expect-table-name
 
   table-name-not-function-call:
     - meta_include_prototype: false
