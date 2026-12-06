@@ -5789,6 +5789,43 @@ CREATE OR REPLACE PROCEDURE sp_name (param int, out args varchar(200)) SELECT fo
 --                                                                                     ^^^ meta.table-name.sql
 --                                                                                        ^ punctuation.terminator.statement.sql
 
+-- CREATE PROCEDURE <procedure name> ( ) ( <query expression> ) UNION ( <query expression> )
+--   LIMIT <row count>
+CREATE PROCEDURE p() (SELECT a FROM t) UNION (SELECT b FROM u) LIMIT 1;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.function.parameters
+--                   ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                    ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.statement.select.sql
+--                                   ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                                            ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.statement.select.sql
+--                                                           ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                                                                    ^ - meta.statement - meta.function.body
+-- ^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^ entity.name.function.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^ punctuation.section.group.begin.sql
+--                    ^^^^^^ keyword.other.verb.dml.sql
+--                           ^ meta.column-name.sql
+--                             ^^^^ keyword.other.dml.sql
+--                                  ^ meta.table-name.sql
+--                                   ^ punctuation.section.group.end.sql
+--                                     ^^^^^ keyword.other.dml.sql
+--                                           ^ punctuation.section.group.begin.sql
+--                                            ^^^^^^ keyword.other.verb.dml.sql
+--                                                   ^ meta.column-name.sql
+--                                                     ^^^^ keyword.other.dml.sql
+--                                                          ^ meta.table-name.sql
+--                                                           ^ punctuation.section.group.end.sql
+--                                                             ^^^^^ keyword.other.dml.sql
+--                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                    ^ punctuation.terminator.statement.sql
+
 -- CREATE PROCEDURE <procedure name> ( ) BEGIN ( <query expression> ) ORDER BY <sort key>
 --   LIMIT <row count> ; END
 CREATE PROCEDURE p() BEGIN (SELECT a FROM t) ORDER BY a LIMIT 1; END;

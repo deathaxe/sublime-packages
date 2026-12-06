@@ -2826,11 +2826,13 @@ contexts:
     # https://mariadb.com/kb/en/create-function
     - meta_prepend: true
     # <routine body> ::= <sql routine statement> | AS <javascript routine body>
-    #   (a single statement or a BEGIN ... END compound statement)
+    #   (a single statement, a parenthesized query expression or a BEGIN ... END
+    #   compound statement)
     - match: |-
         (?x)(?=
           \b{{routine_body_start_keywords}}\b
         | {{simple_identifier}} \s* : \s* {{labeled_routine_statements}}\b
+        | \(
         )
       set: expect-function-body
     - include: mysql-soname-keywords
