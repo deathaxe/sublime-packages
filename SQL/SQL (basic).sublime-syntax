@@ -2414,7 +2414,7 @@ contexts:
   maybe-alter-table-if-exists-clause:
     - include: maybe-if-exists-clause
 
-###[ DDL ALTER TRANSFORM STATEMENTS ]########################################
+###[ DDL ALTER TRANSFORM STATEMENTS ]##########################################
 
   alter-transform:
     # <alter transform statement> ::= ALTER { TRANSFORM | TRANSFORMS } FOR
