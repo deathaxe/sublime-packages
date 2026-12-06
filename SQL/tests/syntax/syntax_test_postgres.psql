@@ -7985,22 +7985,23 @@ CREATE RULE r AS ON SELECT TO t;
 -- CREATE RULE <name> AS ON UPDATE TO <table name> DO ALSO ( <notify command> )
 CREATE RULE r AS ON UPDATE TO t DO ALSO (NOTIFY t);
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.rule.sql
 --                                                ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
---     ^^^^ meta.rule.sql keyword.other.ddl.sql
---          ^ meta.rule.sql entity.name.struct.other.sql
---            ^^ meta.rule.sql keyword.operator.assignment.as.sql
---               ^^ meta.rule.sql keyword.other.sql
---                  ^^^^^^ meta.rule.sql keyword.other.verb.dml.sql
---                         ^^ meta.rule.sql keyword.other.ddl.psql
---                            ^ meta.rule.sql meta.table-name.sql
---                              ^^ meta.rule.sql keyword.other.ddl.psql
---                                 ^^^^ meta.rule.sql storage.modifier.psql
---                                      ^ meta.rule.sql punctuation.section.group.begin.sql
---                                       ^^^^^^ meta.rule.sql meta.column-name.sql
---                                              ^ meta.rule.sql meta.column-name.sql
---                                               ^ meta.rule.sql punctuation.section.group.end.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^ entity.name.struct.other.sql
+--            ^^ keyword.operator.assignment.as.sql
+--               ^^ keyword.other.sql
+--                  ^^^^^^ keyword.other.verb.dml.sql
+--                         ^^ keyword.other.ddl.psql
+--                            ^ meta.table-name.sql
+--                              ^^ keyword.other.ddl.psql
+--                                 ^^^^ storage.modifier.psql
+--                                      ^ punctuation.section.group.begin.sql
+--                                       ^^^^^^ keyword.other.verb.session.sql
+--                                              ^ meta.other-name.sql
+--                                               ^ punctuation.section.group.end.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
