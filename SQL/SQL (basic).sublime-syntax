@@ -4481,6 +4481,20 @@ contexts:
     - include: pop-before-reserved-word
     - include: variable-declarations
 
+  temporary-table-declaration:
+    # <temporary table declaration> ::= DECLARE LOCAL TEMPORARY TABLE <table name>
+    #   <table element list> [ ON COMMIT <table commit action> ROWS ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#temporary-table-declaration
+    - match: \b(?i:local)\b
+      scope: keyword.other.ddl.sql
+      set: maybe-temporary-table-keyword
+
+  maybe-temporary-table-keyword:
+    - match: \b(?i:temporary)\b
+      scope: keyword.other.ddl.sql
+    - include: create-table
+    - include: else-pop
+
   maybe-condition-value-list:
     # <condition value list> ::= <condition value> [ { , <condition value> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value-list

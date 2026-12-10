@@ -10536,6 +10536,11 @@ DECLARE x CONSTANT int NOT NULL := 1;
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- DECLARE LOCAL TEMPORARY TABLE <table name> ( ... ) (ISO SQL only)
+DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ;
+--      ^^^^^^^^^^^^^^^^^^^^^ - meta.table
+--                            ^^^ - entity.name.struct.table
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------

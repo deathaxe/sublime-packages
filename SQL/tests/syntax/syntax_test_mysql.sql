@@ -10197,6 +10197,11 @@ DEALLOCATE PREPARE stmt ;
 --          ^ punctuation.section.group.end.sql
 --           ^ punctuation.terminator.statement.sql
 
+-- DECLARE LOCAL TEMPORARY TABLE <table name> ( ... ) (ISO SQL only)
+DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ;
+--      ^^^^^^^^^^^^^^^^^^^^^ - meta.table
+--                            ^^^ - entity.name.struct.table
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------

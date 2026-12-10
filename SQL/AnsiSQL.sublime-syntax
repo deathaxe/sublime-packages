@@ -66,6 +66,12 @@ contexts:
     - include: alter-transform
     - include: alter-type
 
+###[ DECLARE STATEMENTS ]######################################################
+
+  inside-declaration:
+    - meta_prepend: true
+    - include: temporary-table-declaration
+
 ###[ EXPRESSIONS ]#############################################################
 
   expressions:

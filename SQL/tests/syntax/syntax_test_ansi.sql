@@ -7000,6 +7000,26 @@ DECLARE c CURSOR FOR (SELECT a FROM t);
 --                                   ^ punctuation.section.group.end.sql
 --                                    ^ punctuation.terminator.statement.sql
 
+-- DECLARE LOCAL TEMPORARY TABLE <table name> <table element list>
+--     ON COMMIT PRESERVE ROWS
+DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ON COMMIT PRESERVE ROWS ;
+-- <- meta.statement.declare.sql keyword.declaration.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.table
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.table.sql
+--                                                                      ^ - meta.statement - meta.table
+--      ^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^^ keyword.other.ddl.sql
+--                            ^^^ entity.name.struct.table.sql
+--                                ^ punctuation.section.group.begin.sql
+--                                  ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                    ^^^^^^^ storage.type.sql
+--                                            ^ punctuation.section.group.end.sql
+--                                              ^^ keyword.other.sql
+--                                                 ^^^^^^ keyword.other.sql
+--                                                        ^^^^^^^^ storage.modifier.sql
+--                                                                 ^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------
