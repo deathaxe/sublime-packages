@@ -1334,16 +1334,16 @@ WITH x AS (SELECT 1) SELECT * FROM x;
 -- ----------------------------------------------------------------------------
 
 EXECUTE statement ;
--- <- meta.statement.execute.sql keyword.other.verb.control.sql
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
 --^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.control.sql
+--^^^^^ keyword.other.verb.dynamic.sql
 --      ^^^^^^^^^ meta.other-name.sql
 --                ^ punctuation.terminator.statement.sql
 
 EXECUTE any.statement INTO USING ;
--- <- meta.statement.execute.sql keyword.other.verb.control.sql
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.control.sql
+--^^^^^ keyword.other.verb.dynamic.sql
 --      ^^^^^^^^^^^^^ meta.other-name.sql
 --         ^ punctuation.accessor.dot.sql
 --                    ^^^^ keyword.other.sql
@@ -1351,9 +1351,9 @@ EXECUTE any.statement INTO USING ;
 --                               ^ punctuation.terminator.statement.sql
 
 EXECUTE INTO INTO DESCRIPTOR USING USING DESCRIPTOR USING;
--- <- meta.statement.execute.sql keyword.other.verb.control.sql
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.control.sql
+--^^^^^ keyword.other.verb.dynamic.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^^^ keyword.other.ddl.sql
@@ -1364,9 +1364,9 @@ EXECUTE INTO INTO DESCRIPTOR USING USING DESCRIPTOR USING;
 --                                                       ^ punctuation.terminator.statement.sql
 
 EXECUTE INTO INTO SQL DESCRIPTOR USING USING SQL DESCRIPTOR USING;
--- <- meta.statement.execute.sql keyword.other.verb.control.sql
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.control.sql
+--^^^^^ keyword.other.verb.dynamic.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^ keyword.other.ddl.sql
@@ -1380,7 +1380,7 @@ EXECUTE INTO INTO SQL DESCRIPTOR USING USING SQL DESCRIPTOR USING;
 
 EXECUTE INTO INTO DESCRIPTOR what USING CURRENT_CATALOG;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.control.sql
+--^^^^^ keyword.other.verb.dynamic.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^^^ keyword.other.ddl.sql
@@ -1391,7 +1391,7 @@ EXECUTE INTO INTO DESCRIPTOR what USING CURRENT_CATALOG;
 
 EXECUTE INTO INTO DESCRIPTOR what USING COLLATION FOR ('values');
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.control.sql
+--^^^^^ keyword.other.verb.dynamic.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^^^ keyword.other.ddl.sql
@@ -1409,7 +1409,7 @@ EXECUTE INTO INTO DESCRIPTOR what USING COLLATION FOR ('values');
 
 EXECUTE INTO INTO DESCRIPTOR what USING ?;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.control.sql
+--^^^^^ keyword.other.verb.dynamic.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^^^ keyword.other.ddl.sql
@@ -1420,7 +1420,7 @@ EXECUTE INTO INTO DESCRIPTOR what USING ?;
 
 EXECUTE INTO INTO DESCRIPTOR what USING :host INDICATOR :param;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.control.sql
+--^^^^^ keyword.other.verb.dynamic.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^^^ keyword.other.ddl.sql
@@ -1435,7 +1435,7 @@ EXECUTE INTO INTO DESCRIPTOR what USING :host INDICATOR :param;
 
 EXECUTE INTO INTO DESCRIPTOR what USING sql INDICATOR sql;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.control.sql
+--^^^^^ keyword.other.verb.dynamic.sql
 --      ^^^^ meta.other-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^^^ keyword.other.ddl.sql

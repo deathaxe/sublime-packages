@@ -4194,7 +4194,7 @@ contexts:
     # <parameter using clause> ::= <input using clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#_20_13_execute_statement
     - match: \b(?i:execute)\b
-      scope: keyword.other.verb.control.sql
+      scope: keyword.other.verb.dynamic.sql
       set:
         - inside-execute-statement
         - expect-other-name
