@@ -1791,16 +1791,14 @@ contexts:
   routine-statement:
     # <SQL routine body> ::= <SQL procedure statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-routine-body
-    - match: (?={{routine_statement_end}})
-      pop: 1
+    - include: pop-before-routine-statement-end
     - include: statement-terminators
     - match: (?=\S)
       push: [routine-statement-list-item, maybe-query-expression-group]
 
   routine-statement-list-item:
     # a statement of a routine body
-    - match: (?={{routine_statement_end}})
-      pop: 1
+    - include: pop-before-routine-statement-end
     - include: psm-statement-list-item
 
 ###[ DDL DROP STATEMENTS ]#####################################################
@@ -9325,6 +9323,10 @@ contexts:
   pop-before-reserved-word-except-call:
     # (contexts with a meta scope or a closing word must not end at functions like LEFT ( ... ))
     - match: (?=[;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b(?!\s*\())
+      pop: 1
+
+  pop-before-routine-statement-end:
+    - match: (?={{routine_statement_end}})
       pop: 1
 
   pop-before-statement-end:
