@@ -5421,10 +5421,26 @@ contexts:
 
   user-defined-function-calls:
     # <routine invocation> ::= <routine name> <SQL argument list>
+    # <routine name> ::= [ <schema name> <period> ] <qualified identifier>
+    # <direct invocation> ::=
+    #   <value expression primary> <period> <method name> [ <SQL argument list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#direct-invocation
     - match: \b{{simple_identifier}}(?=\s*\()
       scope: support.function.sql
       push: maybe-function-call-argument-list
+    # (qualified routine names and methods look alike)
+    - match: (?={{identifier_for_lookahead}}\s*\()
+      push:
+        - maybe-function-call-argument-list
+        - function-call-name
+        - single-identifier
+
+  function-call-name:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.function.sql
+    - include: immediately-pop
 
   json-table-function:
     # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
@@ -7952,6 +7968,9 @@ variables:
   string_escape: (?!)
   simple_identifier: (?:\w+)
   simple_identifier_break: (?!\w)
+  # a possibly qualified name, ahead of a function call
+  identifier_for_lookahead: |-
+    (?x: (?: (?: \b\w+ | "[^"]*" ) \s* \. \s* )* (?: \b\w+ | "[^"]*" ) )
   # numeric literals (SQL:2023 non-decimal integers, underscores between digits)
   decimal_digits: \d+(?:_\d+)*
   hex_integer_prefix: 0[xX]

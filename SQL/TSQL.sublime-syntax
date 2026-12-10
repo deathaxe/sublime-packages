@@ -2459,19 +2459,6 @@ contexts:
     - include: function-call-argument-separators
     - include: expressions-or-column-names
 
-  user-defined-function-calls:
-    - meta_append: true
-    - match: (?={{identifier_for_lookahead}}\s*\()
-      push:
-        - maybe-function-call-argument-list
-        - tsql-function-name
-        - single-identifier
-
-  tsql-function-name:
-    - meta_include_prototype: false
-    - meta_content_scope: variable.function.tsql
-    - include: immediately-pop
-
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
   expect-function-characteristic-list:

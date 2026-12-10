@@ -493,6 +493,26 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                                 ^^^^ keyword.other.dml.sql
 --                                                                      ^ meta.table-name.sql
 
+-- <routine invocation> ::= <schema name> . <qualified identifier> <SQL argument list> ,
+--   <direct invocation> ::= <value expression primary> . <method name> <SQL argument list>
+    s.f ( 1 ) , a.method ( 1 ) , "s"."f" ( 1 ) , s.t.f ( )
+--  ^^^^^^^^^ meta.function-call.sql
+--              ^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^ variable.function.sql
+--   ^ variable.function.sql punctuation.accessor.dot.sql
+--    ^ variable.function.sql
+--      ^ punctuation.section.arguments.begin.sql
+--        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--          ^ punctuation.section.arguments.end.sql
+--              ^ variable.function.sql
+--                ^^^^^^ variable.function.sql
+--                               ^^^ variable.function.sql
+--                                   ^^^ variable.function.sql
+--                                               ^ variable.function.sql
+--                                                 ^ variable.function.sql
+--                                                   ^ variable.function.sql
+--                                                     ^ punctuation.section.arguments.begin.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

@@ -13505,11 +13505,11 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
     X.Y.value('(AnnualRevenue)[1]', 'VARCHAR(20)') as AnnualRevenue,
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---  ^ variable.function.tsql
---   ^ variable.function.tsql punctuation.accessor.dot.sql
---    ^ variable.function.tsql
---     ^ variable.function.tsql punctuation.accessor.dot.sql
---      ^^^^^ variable.function.tsql
+--  ^ variable.function.sql
+--   ^ variable.function.sql punctuation.accessor.dot.sql
+--    ^ variable.function.sql
+--     ^ variable.function.sql punctuation.accessor.dot.sql
+--      ^^^^^ variable.function.sql
 --           ^ punctuation.section.arguments.begin.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^ meta.string.sql string.quoted.single.sql
@@ -13528,11 +13528,11 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
     X.Y.value('(BusinessType)[1]', 'VARCHAR(256)') as BusinessType,
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---  ^ variable.function.tsql
---   ^ variable.function.tsql punctuation.accessor.dot.sql
---    ^ variable.function.tsql
---     ^ variable.function.tsql punctuation.accessor.dot.sql
---      ^^^^^ variable.function.tsql
+--  ^ variable.function.sql
+--   ^ variable.function.sql punctuation.accessor.dot.sql
+--    ^ variable.function.sql
+--     ^ variable.function.sql punctuation.accessor.dot.sql
+--      ^^^^^ variable.function.sql
 --           ^ punctuation.section.arguments.begin.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^ meta.string.sql string.quoted.single.sql
@@ -13551,11 +13551,11 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
     X.Y.value('(Specialty)[1]', 'VARCHAR(128)') as Specialty
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---  ^ variable.function.tsql
---   ^ variable.function.tsql punctuation.accessor.dot.sql
---    ^ variable.function.tsql
---     ^ variable.function.tsql punctuation.accessor.dot.sql
---      ^^^^^ variable.function.tsql
+--  ^ variable.function.sql
+--   ^ variable.function.sql punctuation.accessor.dot.sql
+--    ^ variable.function.sql
+--     ^ variable.function.sql punctuation.accessor.dot.sql
+--      ^^^^^ variable.function.sql
 --           ^ punctuation.section.arguments.begin.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^ meta.string.sql string.quoted.single.sql
