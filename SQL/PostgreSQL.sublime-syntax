@@ -3790,8 +3790,7 @@ contexts:
 
   pgsql-plpgsql-block-statement-list-item:
     # a statement of a PL/pgSQL block (END alone ends the block)
-    - match: (?=\b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b))
-      pop: 1
+    - include: pop-before-compound-statement-end
     - include: pgsql-statement-list-item
 
   pgsql-maybe-assignment-operator:

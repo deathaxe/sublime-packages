@@ -1580,8 +1580,7 @@ contexts:
 
   compound-statement-list-item:
     # a statement of a compound statement (END alone ends the compound statement)
-    - match: (?=\b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b))
-      pop: 1
+    - include: pop-before-compound-statement-end
     - include: psm-statement-list-item
 
   psm-statement-list-item:
@@ -9293,6 +9292,11 @@ contexts:
 
   pop-before-comma:
     - match: (?=,)
+      pop: 1
+
+  pop-before-compound-statement-end:
+    # END alone ends a compound statement (END IF | LOOP | ... ends other statements)
+    - match: (?=\b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b))
       pop: 1
 
   pop-before-for:
