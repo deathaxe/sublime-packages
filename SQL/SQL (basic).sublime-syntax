@@ -5735,12 +5735,13 @@ contexts:
     #   | SPECIFIC <specific name> | <deterministic characteristic>
     #   | <SQL-data access indication> | <null-call clause>
     #   | <returned result sets characteristic> | <savepoint level indication>
-    # (AS before the body is a vendor extension)
+    # (AS before the body is a vendor extension; AS LOCATOR is the <locator indication> of the
+    # returns type)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-characteristics
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-characteristic
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: expect-function-body
+      set: expect-locator-or-function-body
     # <SQL routine body> ::= <SQL procedure statement> (a single statement or a labeled
     # compound statement)
     - match: |-
@@ -5799,6 +5800,13 @@ contexts:
     - include: behaviors
     - include: column-modifiers
     - include: inside-create-common-statement
+
+  expect-locator-or-function-body:
+    # see <locator indication>
+    - match: \b(?i:locator)\b
+      scope: storage.modifier.sql
+      set: expect-function-characteristic-list
+    - include: expect-function-body
 
   expect-function-body:
     # separate step, so the scope clearing of the body does not apply to `AS`
@@ -5892,7 +5900,6 @@ contexts:
       scope: keyword.other.ddl.sql
       push:
         - maybe-result-cast
-        - maybe-locator-indication
         - maybe-type-modifier
         - expect-returns-type
 
@@ -5908,7 +5915,6 @@ contexts:
     - match: \b(?i:from)\b
       scope: keyword.other.ddl.sql
       set:
-        - maybe-locator-indication
         - maybe-type-modifier
         - expect-type
     - include: else-pop
@@ -5916,8 +5922,7 @@ contexts:
   maybe-locator-indication:
     # <locator indication> ::= AS LOCATOR
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#locator-indication
-    # (the lookahead tells it from AS before a routine body)
-    - match: \b(?i:as)\b(?=\s+(?i:locator)\b)
+    - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: maybe-locator-keyword
     - include: else-pop
