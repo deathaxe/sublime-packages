@@ -5074,6 +5074,11 @@ CREATE FUNCTION f() RETURNS INT RETURN (SELECT a FROM t);
 --                                                     ^ punctuation.section.group.end.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
+-- CREATE METHOD <method name> ( ) FOR <type name> (ISO SQL only)
+CREATE METHOD m ( ) FOR p ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--     ^^^^^^ - keyword.other.ddl - meta.function
+
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
 -- ----------------------------------------------------------------------------

@@ -766,6 +766,26 @@ ALTER INDEX i RENAME TO j;
 --          ^ - meta.index - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- ALTER METHOD statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER STATIC METHOD <method name> <data type list> FOR <type name> <alter routine characteristics> RESTRICT
+ALTER STATIC METHOD s ( ) FOR p NO SQL RESTRICT ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.function
+--           ^^^^^^^ meta.statement.alter.sql meta.function.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql
+--                                              ^ - meta.statement
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.procedure-name.sql
+--                        ^^^ keyword.other.ddl.sql
+--                            ^ support.type.sql
+--                              ^^ storage.modifier.sql
+--                                 ^^^ storage.modifier.sql
+--                                     ^^^^^^^^ keyword.other.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER PROCEDURE statements
 -- ----------------------------------------------------------------------------
 
@@ -1800,7 +1820,7 @@ ALTER TYPE p ADD OVERRIDING METHOD m2 ( ) RETURNS INT ;
 --                                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql
 --                                                    ^ - meta.statement - meta.type
 --           ^^^ keyword.other.ddl.sql
---               ^^^^^^^^^^ storage.modifier.sql
+--               ^^^^^^^^^^ keyword.other.ddl.sql
 --                          ^^^^^^ keyword.other.ddl.sql
 --                                 ^^ meta.function.identifier.sql entity.name.function.sql
 --                                    ^ meta.function.parameters.sql meta.group.sql punctuation.section.group.begin.sql
@@ -1816,7 +1836,7 @@ ALTER TYPE p DROP STATIC METHOD s ( INT ) RESTRICT ;
 --                                       ^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
 --                                                 ^ - meta.statement - meta.type
 --           ^^^^ keyword.other.ddl.sql
---                ^^^^^^ storage.modifier.sql
+--                ^^^^^^ keyword.other.ddl.sql
 --                       ^^^^^^ keyword.other.ddl.sql
 --                              ^ meta.procedure-name.sql
 --                                  ^^^ storage.type.sql
@@ -2824,6 +2844,39 @@ CREATE INDEX i ON t (a);
 --                   ^ meta.index.sql meta.column-name.sql
 --                    ^ meta.index.sql punctuation.section.group.end.sql
 --                     ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE METHOD statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE INSTANCE METHOD <method name> <SQL parameter declaration list> RETURNS <data type>
+--     FOR <schema-resolved user-defined type name> <routine body>
+CREATE INSTANCE METHOD m ( x INT ) RETURNS INT FOR s.p RETURN x ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
+--              ^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                                     ^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                                                              ^ - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^ keyword.other.ddl.sql
+--                     ^ meta.function.identifier.sql entity.name.function.sql
+--                         ^ variable.parameter.sql
+--                                 ^^^^^^^ keyword.other.ddl.sql
+--                                             ^^^ keyword.other.ddl.sql
+--                                                 ^ support.type.sql
+--                                                  ^ support.type.sql punctuation.accessor.dot.sql
+--                                                   ^ support.type.sql
+--                                                     ^^^^^^ keyword.control.flow.return.sql
+-- CREATE METHOD <method name> <SQL parameter declaration list> FOR <type name> <routine body>
+CREATE METHOD m ( ) FOR p BEGIN END ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--                                  ^ - meta.statement
+--     ^^^^^^ meta.function.sql keyword.other.ddl.sql
+--            ^ entity.name.function.sql
+--                  ^^^ meta.function.sql keyword.other.ddl.sql
+--                      ^ meta.function.sql support.type.sql
+--                        ^^^^^ meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROCEDURE statements
@@ -6424,7 +6477,7 @@ CREATE TYPE p AS ( a INT ) NOT FINAL INSTANCE METHOD m ( x INT ) RETURNS INT SEL
 --                                                                                                                                                                              ^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
 --                                                                                                                                                                                           ^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
 --                                                                                                                                                                                                        ^ - meta.statement - meta.type
---                                   ^^^^^^^^ storage.modifier.sql
+--                                   ^^^^^^^^ keyword.other.ddl.sql
 --                                            ^^^^^^ keyword.other.ddl.sql
 --                                                   ^ entity.name.function.sql
 --                                                     ^ meta.group.sql punctuation.section.group.begin.sql
@@ -6437,13 +6490,13 @@ CREATE TYPE p AS ( a INT ) NOT FINAL INSTANCE METHOD m ( x INT ) RETURNS INT SEL
 --                                                                                                   ^^^ constant.other.language.sql
 --                                                                                                       ^^^^^^^^^^^^^ storage.modifier.sql
 --                                                                                                                     ^ punctuation.separator.sequence.sql
---                                                                                                                       ^^^^^^ storage.modifier.sql
+--                                                                                                                       ^^^^^^ keyword.other.ddl.sql
 --                                                                                                                              ^^^^^^ keyword.other.ddl.sql
 --                                                                                                                                     ^ entity.name.function.sql
 --                                                                                                                                                     ^^^^^^^^ keyword.other.ddl.sql
 --                                                                                                                                                              ^^ meta.procedure-name.sql
 --                                                                                                                                                                 ^ punctuation.separator.sequence.sql
---                                                                                                                                                                   ^^^^^^^^^^ storage.modifier.sql
+--                                                                                                                                                                   ^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                                                                                                                              ^^^^^^ keyword.other.ddl.sql
 --                                                                                                                                                                                     ^^ entity.name.function.sql
 
@@ -7254,6 +7307,37 @@ DROP SPECIFIC FUNCTION f1 RESTRICT;
 --                     ^^ meta.procedure-name.sql
 --                        ^^^^^^^^ keyword.other.sql
 --                                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP METHOD statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CONSTRUCTOR METHOD <method name> <data type list> FOR <type name> CASCADE
+DROP CONSTRUCTOR METHOD p ( INT ) FOR p CASCADE ;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
+--               ^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                        ^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
+--                               ^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
+--                                              ^ - meta.statement
+--   ^^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^ keyword.other.ddl.sql
+--                      ^ meta.procedure-name.sql
+--                          ^^^ storage.type.sql
+--                                ^^^ keyword.other.ddl.sql
+--                                    ^ support.type.sql
+--                                      ^^^^^^^ keyword.other.sql
+-- DROP SPECIFIC METHOD <specific name> RESTRICT
+DROP SPECIFIC METHOD sm RESTRICT ;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
+--            ^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                     ^^^^^^^^^ meta.statement.drop.sql - meta.function
+--                               ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^^ meta.procedure-name.sql
+--                      ^^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP PROPERTY GRAPH statements

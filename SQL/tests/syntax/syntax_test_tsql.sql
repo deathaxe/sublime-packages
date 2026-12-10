@@ -2888,6 +2888,11 @@ CREATE FUNCTION f (@a int) RETURNS int AS EXTERNAL NAME a.c.m;
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
+-- CREATE METHOD <method name> ( ) FOR <type name> (ISO SQL only)
+CREATE METHOD m ( ) FOR p ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--     ^^^^^^ - keyword.other.ddl - meta.function
+
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
 -- ----------------------------------------------------------------------------

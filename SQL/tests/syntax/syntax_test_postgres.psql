@@ -6687,6 +6687,11 @@ CREATE FUNCTION f ( ) RETURNS TABLE ( a int , b VARCHAR(10) ) RETURN NULL ;
 --                                                          ^ meta.group.sql punctuation.section.group.end.sql
 --                                                            ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
 
+-- CREATE METHOD <method name> ( ) FOR <type name> (ISO SQL only)
+CREATE METHOD m ( ) FOR p ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--     ^^^^^^ - meta.function
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------

@@ -442,7 +442,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-invoked-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#function-specification
     # https://dev.mysql.com/doc/refman/26.10/en/create-function-loadable.html
-    - match: \b{{ddl_target_function}}\b
+    - match: \b{{ddl_target_routine}}\b
       scope: keyword.other.ddl.sql
       set:
         - function-meta
@@ -1366,7 +1366,7 @@ contexts:
 
   method-modifiers:
     - match: \b(?i:instance|static|constructor|overriding)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.ddl.sql
 
   inside-method-specification:
     # <original method specification> ::= <partial method specification> [ SELF AS RESULT ]
@@ -1885,14 +1885,19 @@ contexts:
     #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-routine-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
-    - match: \b{{ddl_target_function}}\b
+    - match: \b{{ddl_target_routine}}\b
       scope: keyword.other.ddl.sql
       set:
+        - maybe-for-type-clause
         - function-meta
         - inside-drop-function-statement
         - maybe-function-signature
         - expect-function-name
         - maybe-if-exists-clause
+
+  maybe-for-type-clause:
+    - include: for-type-clauses
+    - include: else-pop
 
   inside-drop-function-statement:
     # hook for lists of routines in dialect DROP FUNCTION | PROCEDURE statements
@@ -2217,7 +2222,7 @@ contexts:
     # <alter routine statement> ::= ALTER <specific routine designator>
     #   <alter routine characteristics> <alter routine behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-statement
-    - match: \b{{ddl_target_function}}\b
+    - match: \b{{ddl_target_routine}}\b
       scope: keyword.other.ddl.sql
       set:
         - function-meta
@@ -5883,11 +5888,22 @@ contexts:
         )
       set: expect-function-body
     - include: routine-characteristics
+    - include: for-type-clauses
     # <alter routine behavior> ::= RESTRICT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-behavior
     - include: behaviors
     - include: column-modifiers
     - include: inside-create-common-statement
+
+  for-type-clauses:
+    # <method specification designator> ::= SPECIFIC METHOD <specific method name>
+    #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name>
+    #   <SQL parameter declaration list> [ <returns clause> ]
+    #   FOR <schema-resolved user-defined type name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#method-specification-designator
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.sql
+      push: expect-user-defined-type-name
 
   routine-characteristics:
     # see <routine characteristic>, <method characteristic>
@@ -8796,6 +8812,8 @@ variables:
     | (?: {{ddl_target_table_modifier}} \s+ )* table )
   ddl_target_function: |-
     (?xi: procedure | function | routine )
+  # routine types of CREATE | ALTER | DROP (ISO SQL adds METHOD)
+  ddl_target_routine: '{{ddl_target_function}}'
   # ANSI/ISO SQL schema objects: ALTER | DROP <object> ends ALTER statements,
   # <object type> of privileges
   ddl_target_other: |-
