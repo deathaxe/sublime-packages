@@ -37,6 +37,7 @@ contexts:
     - include: create-character-set
     - include: create-collation
     - include: create-domain
+    - include: create-ordering
     - include: create-property-graph
     - include: create-sequence
     - include: create-transform
@@ -52,6 +53,7 @@ contexts:
     - include: drop-character-set
     - include: drop-collation
     - include: drop-domain
+    - include: drop-ordering
     - include: drop-property-graph
     - include: drop-sequence
     - include: drop-transform

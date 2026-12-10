@@ -3321,6 +3321,15 @@ CREATE OPERATOR x;
 --              ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
+-- CREATE ORDERING statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ORDERING FOR <user-defined type name> EQUALS ONLY BY STATE (ISO SQL only)
+CREATE ORDERING FOR t EQUALS ONLY BY STATE ;
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.ordering
+--     ^^^^^^^^ - keyword.other.ddl
+
+-- ----------------------------------------------------------------------------
 -- CREATE PARTITION FUNCTION statements
 -- ----------------------------------------------------------------------------
 
@@ -7145,6 +7154,14 @@ DROP MASTER KEY;
 --   ^^^^^^ keyword.other.ddl.sql
 --          ^^^ keyword.other.ddl.sql
 --             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP ORDERING statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ORDERING FOR <user-defined type name> RESTRICT (ISO SQL only)
+DROP ORDERING FOR t RESTRICT ;
+--   ^^^^^^^^^^^^^^^^^^^^^^^ - meta.ordering
 
 -- ----------------------------------------------------------------------------
 -- DROP PARTITION FUNCTION statements

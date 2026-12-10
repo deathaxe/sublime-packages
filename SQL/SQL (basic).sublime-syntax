@@ -501,6 +501,48 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DDL CREATE ORDERING STATEMENTS ]##########################################
+
+  create-ordering:
+    # <user-defined ordering definition> ::= CREATE ORDERING FOR
+    #   <schema-resolved user-defined type name> <ordering form>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-ordering-definition
+    - match: \b(?i:ordering)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - ordering-meta
+        - inside-create-ordering-statement
+        - expect-user-defined-type-name
+        - maybe-ddl-for-keyword
+
+  inside-create-ordering-statement:
+    # <ordering form> ::= <equals ordering form> | <full ordering form>
+    # <equals ordering form> ::= EQUALS ONLY BY <ordering category>
+    # <full ordering form> ::= ORDER FULL BY <ordering category>
+    # <ordering category> ::= <relative category> | <map category> | <state category>
+    # <relative category> ::= RELATIVE WITH <relative function specification>
+    # <map category> ::= MAP WITH <map function specification>
+    # <state category> ::= STATE [ <specific name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#ordering-form
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#equals-ordering-form
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#full-ordering-form
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#ordering-category
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#relative-category
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#map-category
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#state-category
+    - match: \b(?i:by|equals|full|map|only|order|relative)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:state)\b
+      scope: keyword.other.ddl.sql
+      push: expect-other-name
+    - include: cast-with-clauses
+    - include: inside-create-common-statement
+
+  ordering-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.ordering.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
   create-other:
@@ -1075,7 +1117,7 @@ contexts:
         - maybe-transform-element-list
         - expect-transform-group-name
         - expect-type
-        - maybe-transform-for-keyword
+        - maybe-ddl-for-keyword
 
   expect-transform-group-name:
     # hook for dialect transform groups
@@ -1108,12 +1150,6 @@ contexts:
       scope: keyword.other.ddl.sql
     - match: \b(?i:sql)\b
       scope: constant.other.language.sql
-
-  maybe-transform-for-keyword:
-    - match: \b(?i:for)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
 
   transform-meta:
     - meta_include_prototype: false
@@ -1959,6 +1995,20 @@ contexts:
   inside-drop-index-statement:
     - include: maybe-on-table-name
 
+###[ DDL DROP ORDERING STATEMENTS ]############################################
+
+  drop-ordering:
+    # <drop user-defined ordering statement> ::= DROP ORDERING FOR
+    #   <schema-resolved user-defined type name> <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-user-defined-ordering-statement
+    - match: \b(?i:ordering)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - ordering-meta
+        - inside-drop-common-statement
+        - expect-user-defined-type-name
+        - maybe-ddl-for-keyword
+
 ###[ DDL DROP OTHER STATEMENTS ]###############################################
 
   drop-other:
@@ -2065,7 +2115,7 @@ contexts:
         - transform-meta
         - inside-drop-transform-statement
         - expect-type
-        - maybe-transform-for-keyword
+        - maybe-ddl-for-keyword
         - maybe-transforms-to-be-dropped
         - maybe-if-exists-clause
 
@@ -2651,7 +2701,7 @@ contexts:
         - maybe-alter-transform-action-list
         - expect-group-name
         - expect-type
-        - maybe-transform-for-keyword
+        - maybe-ddl-for-keyword
 
   maybe-alter-transform-action-list:
     - match: \(
@@ -7949,6 +7999,12 @@ contexts:
 
   maybe-column:
     - match: \b(?i:column)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-ddl-for-keyword:
+    - match: \b(?i:for)\b
       scope: keyword.other.ddl.sql
       pop: 1
     - include: else-pop

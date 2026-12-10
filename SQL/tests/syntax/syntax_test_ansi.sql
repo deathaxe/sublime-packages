@@ -2947,6 +2947,94 @@ CREATE METHOD m ( ) FOR p BEGIN END ;
 --                        ^^^^^ meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE ORDERING statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ORDERING FOR <user-defined type name> EQUALS ONLY BY STATE
+CREATE ORDERING FOR t EQUALS ONLY BY STATE ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.ordering
+--^^^^^ meta.statement.create.sql - meta.ordering
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql
+--                                         ^ - meta.statement - meta.ordering
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^ keyword.other.ddl.sql
+--                  ^ support.type.sql
+--                    ^^^^^^ keyword.other.ddl.sql
+--                           ^^^^ keyword.other.ddl.sql
+--                                ^^ keyword.other.ddl.sql
+--                                   ^^^^^ keyword.other.ddl.sql
+-- CREATE ORDERING FOR <user-defined type name> EQUALS ONLY BY STATE <specific name>
+CREATE ORDERING FOR t EQUALS ONLY BY STATE sn ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.ordering
+--^^^^^ meta.statement.create.sql - meta.ordering
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql
+--                                            ^ - meta.statement - meta.ordering
+--                                   ^^^^^ keyword.other.ddl.sql
+--                                         ^^ meta.other-name.sql
+-- CREATE ORDERING FOR <user-defined type name> ORDER FULL BY RELATIVE
+--   WITH FUNCTION <function name> ( <data type> [ , ... ] )
+CREATE ORDERING FOR s.t ORDER FULL BY RELATIVE WITH FUNCTION f ( s.t , s.t ) ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.ordering
+--^^^^^ meta.statement.create.sql - meta.ordering
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql - meta.clause.with
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql meta.clause.with.sql
+--                                                                          ^ meta.statement.create.sql meta.ordering.sql - meta.clause.with
+--                                                                           ^ - meta.statement - meta.ordering
+--                  ^ support.type.sql
+--                   ^ support.type.sql punctuation.accessor.dot.sql
+--                      ^^^^^ keyword.other.ddl.sql
+--                            ^^^^ keyword.other.ddl.sql
+--                                 ^^ keyword.other.ddl.sql
+--                                    ^^^^^^^^ keyword.other.ddl.sql
+--                                             ^^^^ keyword.other.ddl.sql
+--                                                  ^^^^^^^^ keyword.other.ddl.sql
+--                                                           ^ meta.procedure-name.sql
+--                                                             ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                   ^ meta.group.sql punctuation.separator.sequence.sql
+--                                                                         ^ meta.group.sql punctuation.section.group.end.sql
+-- CREATE ORDERING FOR <user-defined type name> ORDER FULL BY MAP
+--   WITH SPECIFIC FUNCTION <specific name>
+CREATE ORDERING FOR t ORDER FULL BY MAP WITH SPECIFIC FUNCTION sf ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.ordering
+--^^^^^ meta.statement.create.sql - meta.ordering
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql - meta.clause.with
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql meta.clause.with.sql
+--                                                                ^ - meta.statement - meta.ordering
+--                                  ^^^ keyword.other.ddl.sql
+--                                      ^^^^ keyword.other.ddl.sql
+--                                           ^^^^^^^^ keyword.other.ddl.sql
+--                                                    ^^^^^^^^ keyword.other.ddl.sql
+--                                                             ^^ meta.procedure-name.sql
+
+-- CREATE ORDERING FOR <user-defined type name> ORDER FULL BY MAP WITH FUNCTION <function name>
+CREATE ORDERING
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.ordering
+--^^^^^ meta.statement.create.sql - meta.ordering
+--     ^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+  FOR t
+-- <- meta.statement.create.sql meta.ordering.sql
+--^^^^^^ meta.statement.create.sql meta.ordering.sql
+--^^^ keyword.other.ddl.sql
+--    ^ support.type.sql
+  ORDER FULL BY
+-- <- meta.statement.create.sql meta.ordering.sql
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql
+--^^^^^ keyword.other.ddl.sql
+--      ^^^^ keyword.other.ddl.sql
+--           ^^ keyword.other.ddl.sql
+  MAP WITH FUNCTION f ;
+-- <- meta.statement.create.sql meta.ordering.sql
+--^^^^ meta.statement.create.sql meta.ordering.sql - meta.clause.with
+--    ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql meta.clause.with.sql
+--                    ^ - meta.statement - meta.ordering
+--^^^ keyword.other.ddl.sql
+--    ^^^^ keyword.other.ddl.sql
+--         ^^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.procedure-name.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE PROCEDURE statements
 -- ----------------------------------------------------------------------------
 
@@ -7517,6 +7605,22 @@ DROP SPECIFIC METHOD sm RESTRICT ;
 --            ^^^^^^ keyword.other.ddl.sql
 --                   ^^ meta.procedure-name.sql
 --                      ^^^^^^^^ keyword.other.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP ORDERING statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ORDERING FOR <user-defined type name> RESTRICT
+DROP ORDERING FOR t RESTRICT ;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.ordering
+--^^^ meta.statement.drop.sql - meta.ordering
+--   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.ordering.sql
+--                  ^^^^^^^^ meta.statement.drop.sql - meta.ordering
+--                            ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^ keyword.other.ddl.sql
+--                ^ support.type.sql
+--                  ^^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP PROPERTY GRAPH statements

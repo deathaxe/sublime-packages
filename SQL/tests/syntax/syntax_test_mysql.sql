@@ -5785,6 +5785,15 @@ CREATE OPERATOR x;
 --              ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
+-- CREATE ORDERING statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ORDERING FOR <user-defined type name> EQUALS ONLY BY STATE (ISO SQL only)
+CREATE ORDERING FOR t EQUALS ONLY BY STATE ;
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.ordering
+--     ^^^^^^^^ - keyword.other.ddl
+
+-- ----------------------------------------------------------------------------
 -- CREATE PROCEDURE statements
 -- ----------------------------------------------------------------------------
 
@@ -10441,6 +10450,14 @@ DROP COLLATION c;
 DROP DOMAIN d;
 --   ^^^^^^ - keyword.other.ddl - meta.domain
 --          ^ - meta.domain - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- DROP ORDERING statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ORDERING FOR <user-defined type name> RESTRICT (ISO SQL only)
+DROP ORDERING FOR t RESTRICT ;
+--   ^^^^^^^^^^^^^^^^^^^^^^^ - meta.ordering
 
 -- ----------------------------------------------------------------------------
 -- DROP PROPERTY GRAPH statements

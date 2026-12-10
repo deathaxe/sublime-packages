@@ -1457,6 +1457,15 @@ CREATE MATERIALIZED VIEW mv AS SELECT a FROM t WHERE a IS NOT NULL PRIMARY
 --       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE ORDERING statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ORDERING FOR <user-defined type name> EQUALS ONLY BY STATE (ISO SQL only)
+CREATE ORDERING FOR t EQUALS ONLY BY STATE ;
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.ordering
+--     ^^^^^^^^ - keyword.other.ddl
+
+-- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
 
@@ -2747,6 +2756,14 @@ DROP MATERIALIZED VIEW IF EXISTS mv;
 --                        ^^^^^^ keyword.operator.logical.sql
 --                               ^^ meta.other-name.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP ORDERING statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ORDERING FOR <user-defined type name> RESTRICT (ISO SQL only)
+DROP ORDERING FOR t RESTRICT ;
+--   ^^^^^^^^^^^^^^^^^^^^^^^ - meta.ordering
 
 -- ----------------------------------------------------------------------------
 -- DROP PROPERTY GRAPH statements
