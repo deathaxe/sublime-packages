@@ -5069,6 +5069,9 @@ contexts:
     # <character overlay function> ::= OVERLAY ( <character value expression>
     #   PLACING <character value expression> FROM <start position> [ FOR <string length> ]
     #   [ USING <char length units> ] )
+    # <char length expression> ::= { CHAR_LENGTH | CHARACTER_LENGTH }
+    #   ( <character value expression> [ USING <char length units> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#char-length-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#position-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-position-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-substring-function
@@ -5149,7 +5152,18 @@ contexts:
     - include: function-call-argument-separators
     - match: \b{{special_function_argument_keywords}}\b
       scope: keyword.other.sql
+    # <char length units> ::= CHARACTERS | OCTETS
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#char-length-units
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: maybe-char-length-units
     - include: expressions-or-column-names
+
+  maybe-char-length-units:
+    - match: \b{{char_length_units}}\b
+      scope: keyword.other.unit.sql
+      pop: 1
+    - include: else-pop
 
   built-in-user-function-calls:
     - match: \b{{builtin_user_functions}}\b
@@ -7900,8 +7914,9 @@ variables:
   transaction_mode_constants: (?i:read|repeatable|serializable|diagnostics)
   transaction_mode_arguments: (?i:uncommitted|committed|only|write|read|size)
   aggregate_functions: (?i:AVG|COUNT|MIN|MAX|SUM|ANY_VALUE)
-  special_argument_functions: (?i:position|substring|trim|overlay)
-  special_function_argument_keywords: (?i:from|for|in|placing|leading|trailing|both|using|similar|escape)
+  special_argument_functions: (?i:position|substring|trim|overlay|char(?:acter)?_length)
+  special_function_argument_keywords: (?i:from|for|in|placing|leading|trailing|both|similar|escape)
+  char_length_units: (?i:characters|octets)
   json_clause_keywords: |-
     (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
   # <JSON query empty behavior>, ORDINALITY, NESTED PATH and PLAN DEFAULT

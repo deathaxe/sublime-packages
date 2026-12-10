@@ -105,6 +105,68 @@
 --    ^ invalid.illegal.stray.sql
 --      ^ invalid.illegal.stray.sql
 
+-- <char length expression> ::= { CHAR_LENGTH | CHARACTER_LENGTH }
+--   ( <character value expression> [ USING <char length units> ] )
+    CHAR_LENGTH ( s USING OCTETS ) , CHARACTER_LENGTH ( s USING CHARACTERS )
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--                                 ^ - meta.function-call
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^^^^^^^^^ support.function.sql
+--              ^ punctuation.section.arguments.begin.sql
+--                ^ meta.column-name.sql
+--                  ^^^^^ keyword.other.sql
+--                        ^^^^^^ keyword.other.unit.sql
+--                               ^ punctuation.section.arguments.end.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^^^^^^^^^^^^^^ support.function.sql
+--                                                    ^ punctuation.section.arguments.begin.sql
+--                                                      ^ meta.column-name.sql
+--                                                        ^^^^^ keyword.other.sql
+--                                                              ^^^^^^^^^^ keyword.other.unit.sql
+--                                                                         ^ punctuation.section.arguments.end.sql
+
+-- <character substring function> ::= SUBSTRING ( <character value expression>
+--   FROM <start position> FOR <string length> USING <char length units> )
+    SUBSTRING ( s FROM 2 FOR 3 USING OCTETS )
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^^^^^^^ support.function.sql
+--            ^ punctuation.section.arguments.begin.sql
+--              ^ meta.column-name.sql
+--                ^^^^ keyword.other.sql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^^^ keyword.other.sql
+--                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^^^^^ keyword.other.sql
+--                                   ^^^^^^ keyword.other.unit.sql
+--                                          ^ punctuation.section.arguments.end.sql
+
+-- <character position expression> ::= POSITION ( <character value expression 1> IN
+--   <character value expression 2> USING <char length units> ) , <character overlay function>
+    POSITION ( a IN b USING CHARACTERS ) , OVERLAY ( a PLACING b FROM 1 USING OCTETS )
+--  ^^^^^^^^ support.function.sql
+--             ^ meta.column-name.sql
+--               ^^ keyword.other.sql
+--                  ^ meta.column-name.sql
+--                    ^^^^^ keyword.other.sql
+--                          ^^^^^^^^^^ keyword.other.unit.sql
+--                                         ^^^^^^^ support.function.sql
+--                                                   ^ meta.column-name.sql
+--                                                     ^^^^^^^ keyword.other.sql
+--                                                             ^ meta.column-name.sql
+--                                                               ^^^^ keyword.other.sql
+--                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                      ^^^^^ keyword.other.sql
+--                                                                            ^^^^^^ keyword.other.unit.sql
+
+-- <character substring function> ::= SUBSTRING ( <character value expression>
+--   FROM <start position> USING <char length units> )  (unit words as column names)
+    SUBSTRING ( characters FROM octets USING characters )
+--              ^^^^^^^^^^ meta.column-name.sql
+--                         ^^^^ keyword.other.sql
+--                              ^^^^^^ meta.column-name.sql
+--                                     ^^^^^ keyword.other.sql
+--                                           ^^^^^^^^^^ keyword.other.unit.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
