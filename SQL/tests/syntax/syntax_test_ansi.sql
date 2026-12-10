@@ -12999,6 +12999,42 @@ SELECT U&"d\0061t" UESCAPE '!' , U&'x' UESCAPE '#' FROM U&"t" ;
 --                                                      ^^^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --                                                         ^ meta.table-name.sql
 
+-- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( <JSON table exists column definition> ,
+--     <JSON table regular column definition> , <JSON table nested columns> ) ) AS <correlation name>
+--   <JSON table exists column definition> ::= <column name> <data type> EXISTS [ PATH <path> ]
+--     [ { TRUE | FALSE | UNKNOWN | ERROR } ON ERROR ]
+--   <JSON table nested columns> ::= NESTED [ PATH ] <path> [ AS <JSON table nested path name> ]
+--     <JSON table columns clause>
+SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON ERROR , c INT PATH '$.c' DEFAULT 0 ON EMPTY ERROR ON ERROR , NESTED PATH '$.n[*]' AS pn COLUMNS ( d INT ) ) ) AS jt ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                                                                                                   ^ - meta.statement
+--                                           ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                             ^^^^^^^ storage.type.sql
+--                                                     ^^^^^^ keyword.other.json.sql
+--                                                            ^^^^ keyword.other.json.sql
+--                                                                       ^^^^ constant.language.boolean.true.sql
+--                                                                            ^^ keyword.other.json.sql
+--                                                                               ^^^^^ keyword.other.json.sql
+--                                                                                     ^ punctuation.separator.sequence.sql
+--                                                                                       ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                         ^^^ storage.type.sql
+--                                                                                                        ^^^^^^^ constant.language.default.sql
+--                                                                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                  ^^ keyword.other.json.sql
+--                                                                                                                     ^^^^^ keyword.other.json.sql
+--                                                                                                                           ^^^^^ keyword.other.json.sql
+--                                                                                                                                 ^^ keyword.other.json.sql
+--                                                                                                                                    ^^^^^ keyword.other.json.sql
+--                                                                                                                                            ^^^^^^ keyword.other.json.sql
+--                                                                                                                                                   ^^^^ keyword.other.json.sql
+--                                                                                                                                                                 ^^ keyword.operator.assignment.as.sql
+--                                                                                                                                                                    ^^ meta.other-name.sql
+--                                                                                                                                                                       ^^^^^^^ keyword.other.json.sql
+--                                                                                                                                                                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                                                                                                   ^^^ storage.type.sql
+--                                                                                                                                                                                                ^^ meta.alias.table.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

@@ -6706,19 +6706,54 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-regular-column-definition
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: json-clauses
-    # <JSON table column empty behavior> ::= ERROR | NULL | DEFAULT <value expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-column-empty-behavior
-    - match: (?=\b{{simple_identifier}}\b)(?!\b(?i:exists|null)\b)
+    - include: comma-separators
+    # <JSON table nested columns> ::= NESTED [ PATH ] <JSON table nested path specification>
+    #   [ AS <JSON table nested path name> ] <JSON table columns clause>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-nested-columns
+    - match: \b(?i:nested)\b
+      scope: keyword.other.json.sql
+      push: inside-json-table-nested-clause
+    - match: (?=\S)
       push:
+        - inside-json-table-column-definition
         - maybe-type-modifier
         - expect-json-table-column-type
         - expect-column-name-declaration
-    - include: expressions
+
+  inside-json-table-nested-clause:
+    - match: \b(?i:path)\b
+      scope: keyword.other.json.sql
+    - include: strings
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-other-name
+    - match: \b(?i:columns)\b
+      scope: keyword.other.json.sql
+      set: maybe-json-table-columns-clause
+    - include: else-pop
 
   expect-json-table-column-type:
     - include: pop-before-for
     - include: expect-type
+
+  inside-json-table-column-definition:
+    # <JSON table formatted column definition> ::= <column name> <data type> FORMAT <JSON representation>
+    #   [ PATH <JSON table column path specification> ] [ <JSON table formatted column wrapper behavior>
+    #   WRAPPER ] [ <JSON table formatted column quotes behavior> QUOTES [ ON SCALAR STRING ] ]
+    #   [ <JSON table formatted column empty behavior> ON EMPTY ]
+    #   [ <JSON table formatted column error behavior> ON ERROR ]
+    # <JSON table column empty behavior> ::= ERROR | NULL | DEFAULT <value expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-formatted-column-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-column-empty-behavior
+    # <JSON table exists column definition> ::= <column name> <data type> EXISTS
+    #   [ PATH <JSON table column path specification> ] [ { TRUE | FALSE | UNKNOWN | ERROR } ON ERROR ]
+    # (a vendor extension of PostgreSQL, MySQL and Oracle)
+    # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-SQLJSON-TABLE
+    - include: pop-before-next-item
+    - match: \b(?i:exists)\b
+      scope: keyword.other.json.sql
+    - include: json-clauses
+    - include: expressions
 
 ###[ USING CLAUSES ]###########################################################
 
@@ -8376,8 +8411,8 @@ variables:
   regex_function_keywords: (?i:flag|in|with|from|occurrence|group|all)
   json_clause_keywords: |-
     (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
-  # <JSON query empty behavior>, ORDINALITY, NESTED PATH and PLAN DEFAULT
-  json_clause_prefixes: (?i:empty|for|nested|plan)
+  # <JSON query empty behavior>, ORDINALITY and PLAN DEFAULT
+  json_clause_prefixes: (?i:empty|for|plan)
   json_clause_arguments: (?i:array|object|ordinality|path|default)
   json_behavior_events: (?i:null|empty|error)
   json_wrapper_modifiers: (?i:conditional|unconditional|array)
