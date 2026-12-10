@@ -7936,6 +7936,15 @@ contexts:
       pop: 1
     - include: else-pop
 
+  period-predicates:
+    # <period predicate> ::= <period predicand 1> { OVERLAPS | EQUALS | CONTAINS | PRECEDES
+    #   | SUCCEEDS | IMMEDIATELY PRECEDES | IMMEDIATELY SUCCEEDS } <period predicand 2>
+    # <period predicand> ::= <period reference> | PERIOD ( <period start value> , <period end value> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicand
+    - match: \b(?i:overlaps|equals|contains|immediately|precedes|succeeds)\b
+      scope: keyword.operator.comparison.sql
+
   not-operators:
     - match: \b(?i:not)\b
       scope: keyword.operator.logical.sql

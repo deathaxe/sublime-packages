@@ -12942,6 +12942,43 @@ SELECT * FROM t WHERE p IS OF ( ONLY s.person , emp ) AND p IS NOT OF ( person )
 --                                                                      ^^^^^^ support.type.sql
 --                                                                             ^ punctuation.section.group.end.sql
 
+-- SELECT * FROM <table name> WHERE <period predicate> AND <period predicate> AND <period predicate>
+--   <period predicate> ::= <period predicand 1> { OVERLAPS | EQUALS | CONTAINS } <period predicand 2>
+--   <period predicand> ::= <period reference> | PERIOD ( <period start value> , <period end value> )
+SELECT * FROM t WHERE PERIOD ( a , b ) OVERLAPS PERIOD ( c , d ) AND p CONTAINS q AND p EQUALS q ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                               ^ - meta.statement
+--                    ^^^^^^ meta.function-call.sql support.function.sql
+--                             ^ meta.column-name.sql
+--                                     ^^^^^^^^ keyword.operator.comparison.sql
+--                                              ^^^^^^ meta.function-call.sql support.function.sql
+--                                                                   ^ meta.column-name.sql
+--                                                                     ^^^^^^^^ keyword.operator.comparison.sql
+--                                                                              ^ meta.column-name.sql
+--                                                                                      ^^^^^^ keyword.operator.comparison.sql
+--                                                                                             ^ meta.column-name.sql
+
+-- SELECT * FROM <table name> WHERE <period predicate> AND ...
+--   <period predicate> ::= <period predicand 1> { PRECEDES | SUCCEEDS | IMMEDIATELY PRECEDES
+--     | IMMEDIATELY SUCCEEDS } <period predicand 2>
+SELECT * FROM t WHERE p PRECEDES q AND p SUCCEEDS q AND p IMMEDIATELY PRECEDES q AND p IMMEDIATELY
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                    ^ meta.column-name.sql
+--                      ^^^^^^^^ keyword.operator.comparison.sql
+--                               ^ meta.column-name.sql
+--                                       ^^^^^^^^ keyword.operator.comparison.sql
+--                                                        ^^^^^^^^^^^ keyword.operator.comparison.sql
+--                                                                    ^^^^^^^^ keyword.operator.comparison.sql
+--                                                                                     ^^^^^^^^^^^ keyword.operator.comparison.sql
+    SUCCEEDS q ;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^ meta.statement.select.sql
+--             ^ - meta.statement
+--  ^^^^^^^^ keyword.operator.comparison.sql
+--           ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

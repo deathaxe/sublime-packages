@@ -98,6 +98,7 @@ contexts:
   operators:
     - meta_prepend: true
     - include: multiset-operators
+    - include: period-predicates
 
 ###############################################################################
 
