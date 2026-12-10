@@ -274,6 +274,36 @@
 --                                                          ^^ keyword.other.sql
 --                                                             ^^^^^ meta.column-name.sql
 
+-- <nth value function> ::= NTH_VALUE ( <value expression> , <nth row> ) <from first or last>
+--   <null treatment> , <from first or last> ::= FROM FIRST | FROM LAST
+    NTH_VALUE ( a , 2 ) FROM FIRST IGNORE NULLS OVER w , NTH_VALUE ( a , 2 ) FROM LAST RESPECT NULLS
+--  ^^^^^^^^^ support.function.sql
+--                      ^^^^ keyword.other.sql
+--                           ^^^^^ keyword.other.sql
+--                                 ^^^^^^ keyword.other.sql
+--                                        ^^^^^ keyword.other.sql
+--                                              ^^^^ keyword.other.sql
+--                                                   ^ meta.window-name.sql
+--                                                       ^^^^^^^^^ support.function.sql
+--                                                                           ^^^^ keyword.other.sql
+--                                                                                ^^^^ keyword.other.sql
+--                                                                                     ^^^^^^^ keyword.other.sql
+--                                                                                             ^^^^^ keyword.other.sql
+
+-- SELECT <nth value function> OVER <window name> FROM <table name>
+SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                  ^ - meta.statement
+--^^^^ keyword.other.verb.dml.sql
+--     ^^^^^^^^^ support.function.sql
+--                         ^^^^ keyword.other.sql
+--                              ^^^^^ keyword.other.sql
+--                                    ^^^^ keyword.other.sql
+--                                         ^ meta.window-name.sql
+--                                           ^^^^ keyword.other.dml.sql
+--                                                ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

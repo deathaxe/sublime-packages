@@ -5094,6 +5094,16 @@ contexts:
     # <normalize function> ::= NORMALIZE ( <character value expression>
     #   [ , <normal form> [ , <normalize function result length> ] ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normalize-function
+    # <nth value function> ::= NTH_VALUE ( <value expression> , <nth row> )
+    #   [ <from first or last> ] [ <null treatment> ]
+    # <from first or last> ::= FROM FIRST | FROM LAST
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nth-value-function
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-first-or-last
+    - match: \b(?i:nth_value)(?=\s*\()
+      scope: support.function.sql
+      push:
+        - maybe-from-first-or-last
+        - maybe-function-call-argument-list
     - match: \b(?i:normalize)(?=\s*\()
       scope: support.function.sql
       push: maybe-normalize-argument-list
@@ -5200,6 +5210,19 @@ contexts:
   maybe-char-length-units:
     - match: \b{{char_length_units}}\b
       scope: keyword.other.unit.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-from-first-or-last:
+    # (FROM FIRST | LAST is no FROM clause: FIRST and LAST are reserved)
+    - match: \b(?i:from)\b(?=\s+(?i:first|last)\b)
+      scope: keyword.other.sql
+      set: maybe-first-or-last-keyword
+    - include: else-pop
+
+  maybe-first-or-last-keyword:
+    - match: \b(?i:first|last)\b
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
