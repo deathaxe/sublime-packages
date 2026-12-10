@@ -9484,9 +9484,9 @@ SELECT * FROM t WHERE UNIQUE (SELECT a FROM u) AND s LIKE_REGEX '^a';
 --                                             ^^^ keyword.operator.logical.sql
 --                                                 ^ meta.column-name.sql
 --                                                   ^^^^^^^^^^ keyword.operator.comparison.sql
---                                                              ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                               ^^ meta.string.like.sql string.quoted.single.sql
---                                                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                               ^^ meta.string.sql string.quoted.single.sql
+--                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                  ^ punctuation.terminator.statement.sql
 
 -- <array value constructor by enumeration> , <row value constructor> ,
@@ -13068,6 +13068,21 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( NESTED '$.a' COLUMNS ( a INT ) ) PL
 --                                                                                                 ^ meta.group.sql punctuation.separator.sequence.sql
 --                                                                                                   ^^^^^ meta.group.sql keyword.other.json.sql
 --                                                                                                         ^ meta.group.sql punctuation.section.group.end.sql
+
+-- SELECT * FROM <table name> WHERE <regex like predicate> AND <regex like predicate>
+--   <regex like predicate> ::= <row value predicand> [ NOT ] LIKE_REGEX <XQuery pattern>
+--     [ FLAG <XQuery option flag> ]
+SELECT * FROM t WHERE a LIKE_REGEX 'x_%' FLAG 'i' AND a NOT LIKE_REGEX 'y' ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                         ^ - meta.statement
+--                      ^^^^^^^^^^ keyword.operator.comparison.sql
+--                                 ^^^^^ meta.string.sql string.quoted.single.sql - meta.string.like - constant.other.wildcard
+--                                       ^^^^ keyword.operator.word.sql
+--                                            ^^^ meta.string.sql string.quoted.single.sql
+--                                                      ^^^ keyword.operator.logical.sql
+--                                                          ^^^^^^^^^^ keyword.operator.comparison.sql
+--                                                                     ^^^ meta.string.sql string.quoted.single.sql - meta.string.like
 
 -- ----------------------------------------------------------------------------
 -- SET statements

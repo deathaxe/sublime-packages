@@ -5852,15 +5852,20 @@ contexts:
 ###[ LIKE EXPRESSIONS ]########################################################
 
   like-expressions:
+    # <regex like predicate part 2> ::=
+    #   [ NOT ] LIKE_REGEX <XQuery pattern> [ FLAG <XQuery option flag> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-like-predicate-part-2
+    - match: \b(?i:like_regex)\b
+      scope: keyword.operator.comparison.sql
+      push:
+        - maybe-xquery-option-flag-clause
+        - maybe-single-string
     # <like predicate> ::= <row value predicand> [ NOT ] LIKE <pattern>
     #   [ ESCAPE <escape character> ]
     # <similar predicate> ::= <row value predicand> [ NOT ] SIMILAR TO <pattern>
     #   [ ESCAPE <escape character> ]
-    # <regex like predicate part 2> ::=
-    #   [ NOT ] LIKE_REGEX <XQuery pattern> [ FLAG <XQuery option flag> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#similar-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-like-predicate-part-2
     - match: \b{{like_keyword}}\b
       scope: keyword.operator.comparison.sql
       branch_point: like-expressions
@@ -5870,6 +5875,12 @@ contexts:
         - maybe-like-string-followed-by-escape-caret
         - maybe-like-string-followed-by-escape-hash
         - maybe-like-string-followed-by-unknown-escape
+
+  maybe-xquery-option-flag-clause:
+    - match: \b(?i:flag)\b
+      scope: keyword.operator.word.sql
+      pop: 1
+    - include: else-pop
 
   maybe-like-string-followed-by-escape-caret:
     - meta_include_prototype: false
@@ -8363,8 +8374,7 @@ variables:
   builtin_user_functions: |-
     (?xi: (?: current | session | system )_user | current_role )
 
-  like_keyword: |-
-    (?xi: like_regex | like | similar )
+  like_keyword: (?i:like|similar)
 
   # <interval qualifier> ::= <start field> TO <end field> | <single datetime field>
   # (the fields end with `\b`, the precisions with a parenthesis)
