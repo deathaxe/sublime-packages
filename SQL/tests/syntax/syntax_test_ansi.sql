@@ -476,6 +476,23 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                                         ^ support.type.sql punctuation.accessor.dot.sql
 --                                          ^^^^^^^^ support.type.sql
 
+-- SELECT <multiset set function> , <multiset element reference> , <cardinality expression> ,
+--   <reference resolution> FROM <table name>  (SET is no statement here)
+--   <multiset set function> ::= SET ( <multiset value expression> )
+SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.set
+--                                                                        ^ - meta.statement
+--^^^^ keyword.other.verb.dml.sql
+--     ^^^ support.function.sql
+--         ^ punctuation.section.arguments.begin.sql
+--           ^ meta.column-name.sql
+--                 ^^^^^^^ support.function.sql
+--                                 ^^^^^^^^^^^ support.function.sql
+--                                                     ^^^^^ support.function.sql
+--                                                                 ^^^^ keyword.other.dml.sql
+--                                                                      ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

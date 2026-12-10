@@ -7989,9 +7989,11 @@ variables:
   additional_condition_information_items: (?!)
 
   # keywords starting a new statement, which terminate a SELECT statement
+  # (SET ( ... ) is the multiset <set function> there: SQL/PSM multiple variable assignments
+  # are terminated statements of their bodies)
   select_statement_end: |-
     (?xi: alter | create | delete | drop | grant | insert | merge | revoke | truncate
-    | set {{set_statement_lookahead}} | update (?!\s+{{simple_identifier}}\s*=)
+    | set (?!\s*\() | update (?!\s+{{simple_identifier}}\s*=)
     # FOR <name> AS <query> DO ... (SQL/PSM), ON CONFLICT ... DO
     | do (?!\s*\() | explain )
   additional_select_statement_end: (?:{{additional_toplevel_reserved}})(?!\s*\()
