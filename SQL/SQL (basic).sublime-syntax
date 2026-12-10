@@ -5274,6 +5274,13 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
     - match: (?=\b(?i:select)\b)
       push: select-statement
+    # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <JSON value expression>
+    #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
+    #   [ <JSON output clause> ] )
+    # <JSON array aggregate order by clause> ::= ORDER BY <sort specification list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
+    - include: order-by-keywords
+    - include: sort-order-keywords
     - include: json-clauses
     - include: expressions-or-column-names
 

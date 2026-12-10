@@ -424,6 +424,20 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                                                                                     ^^^^^^^^ keyword.other.sql
 --                                                                                              ^^^^^ keyword.other.sql
 
+-- <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <JSON value expression>
+--   <JSON array aggregate order by clause> <JSON constructor null clause> )
+    JSON_ARRAYAGG ( a ORDER BY a DESC ABSENT ON NULL )
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^^^^^^^^^^^ support.function.sql
+--                  ^ meta.column-name.sql
+--                    ^^^^^ keyword.other.dml.sql
+--                          ^^ keyword.other.dml.sql
+--                             ^ meta.column-name.sql
+--                               ^^^^ keyword.other.order.sql
+--                                    ^^^^^^ keyword.other.json.sql
+--                                           ^^ keyword.other.json.sql
+--                                              ^^^^ constant.language.null.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
