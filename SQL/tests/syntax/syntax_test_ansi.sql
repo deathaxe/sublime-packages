@@ -1663,6 +1663,17 @@ ALTER TABLE t ALTER COLUMN c RESTART WITH 10;
 --                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ALTER COLUMN <column name> <add column scope clause>
+--   <add column scope clause> ::= ADD SCOPE <table name>
+ALTER TABLE t ALTER COLUMN c ADD SCOPE s.u ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                         ^ - meta.statement
+--                           ^^^ keyword.other.ddl.sql
+--                               ^^^^^ keyword.other.ddl.sql
+--                                     ^ meta.table-name.sql
+--                                       ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------

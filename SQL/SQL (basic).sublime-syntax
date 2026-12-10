@@ -2304,6 +2304,11 @@ contexts:
     - match: \b(?i:set|drop)\b
       scope: keyword.other.ddl.sql
       push: inside-alter-column-action
+    # <add column scope clause> ::= ADD <scope clause>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-column-scope-clause
+    - match: \b(?i:add)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-scope-clause
     # <alter identity column specification> ::=
     #   <set identity column generation clause> [ <alter identity column option> ... ]
     #   | <alter identity column option> ...
@@ -2347,6 +2352,14 @@ contexts:
       set: maybe-identity-generation-keyword
     - include: not-operators
     - include: maybe-default-constant
+
+  maybe-scope-clause:
+    # <scope clause> ::= SCOPE <table name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-clause
+    - match: \b(?i:scope)\b
+      scope: keyword.other.ddl.sql
+      set: expect-table-name
+    - include: else-pop
 
   inside-data-type-clause:
     - match: \b(?i:type)\b
