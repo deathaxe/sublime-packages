@@ -390,6 +390,40 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --  ^^^ keyword.operator.comparison.sql
 --      ^ punctuation.section.group.begin.sql
 
+-- <listagg set function> ::= LISTAGG ( <character value expression> , <listagg separator>
+--   ON OVERFLOW TRUNCATE <listagg truncation filler> WITH COUNT ) <within group specification>
+    LISTAGG ( a , ',' ON OVERFLOW TRUNCATE '...' WITH COUNT ) WITHIN GROUP ( ORDER BY a )
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--                                               ^^^^^^^^^^ meta.clause.with.sql
+--                                                          ^ - meta.clause.with
+--  ^^^^^^^ support.function.aggregate.sql
+--          ^ punctuation.section.arguments.begin.sql
+--            ^ meta.column-name.sql
+--                    ^^ keyword.other.sql
+--                       ^^^^^^^^ keyword.other.sql
+--                                ^^^^^^^^ keyword.other.sql
+--                                               ^^^^ keyword.other.sql
+--                                                    ^^^^^ storage.modifier.sql
+--                                                          ^ punctuation.section.arguments.end.sql
+--                                                            ^^^^^^ keyword.other.sql
+
+-- <listagg set function> ::= LISTAGG ( DISTINCT <character value expression> , <listagg separator>
+--   ON OVERFLOW TRUNCATE WITHOUT COUNT ) , <overflow behavior> ::= ERROR
+    LISTAGG ( DISTINCT a , x ON OVERFLOW TRUNCATE WITHOUT COUNT ) , LISTAGG ( a , x ON OVERFLOW ERROR )
+--                                                ^^^^^^^^^^^^^ meta.clause.without.sql
+--  ^^^^^^^ support.function.aggregate.sql
+--            ^^^^^^^^ keyword.other.dml.sql
+--                         ^ meta.column-name.sql
+--                           ^^ keyword.other.sql
+--                              ^^^^^^^^ keyword.other.sql
+--                                       ^^^^^^^^ keyword.other.sql
+--                                                ^^^^^^^ keyword.other.sql
+--                                                        ^^^^^ storage.modifier.sql
+--                                                                  ^^^^^^^ support.function.aggregate.sql
+--                                                                                  ^^ keyword.other.sql
+--                                                                                     ^^^^^^^^ keyword.other.sql
+--                                                                                              ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
@@ -9183,7 +9217,7 @@ SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x), LISTAGG(n, ',') WITHIN GR
 --                                                 ^ meta.column-name.sql
 --                                                  ^ punctuation.section.group.end.sql
 --                                                   ^ punctuation.separator.sequence.sql
---                                                     ^^^^^^^ support.function.sql
+--                                                     ^^^^^^^ support.function.aggregate.sql
 --                                                            ^ punctuation.section.arguments.begin.sql
 --                                                             ^ meta.column-name.sql
 --                                                              ^ punctuation.separator.arguments.sql
@@ -12070,7 +12104,7 @@ SELECT lead(a) RESPECT
 --     ^ meta.column-name.sql
 --      ^ punctuation.section.group.end.sql
 --       ^ punctuation.separator.sequence.sql
---         ^^^^^^^ support.function.sql
+--         ^^^^^^^ support.function.aggregate.sql
 --                ^ punctuation.section.arguments.begin.sql
 --                 ^ meta.column-name.sql
 --                  ^ punctuation.section.arguments.end.sql

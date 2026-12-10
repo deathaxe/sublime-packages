@@ -4977,6 +4977,12 @@ contexts:
     - match: \b{{aggregate_functions}}(?=\s*\()
       scope: support.function.aggregate.sql
       push: maybe-function-call-argument-list
+    # <listagg set function> ::= LISTAGG ( [ <set quantifier> ] <character value expression> ,
+    #   <listagg separator> [ <listagg overflow clause> ] ) <within group specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#listagg-set-function
+    - match: \b(?i:listagg)(?=\s*\()
+      scope: support.function.aggregate.sql
+      push: maybe-listagg-argument-list
     # <hypothetical set function> ::= <rank function type>
     #   ( <hypothetical set function value expression list> ) <within group specification>
     # <rank function type> ::= RANK | DENSE_RANK | PERCENT_RANK | CUME_DIST
@@ -4986,6 +4992,74 @@ contexts:
     - match: \b{{rank_function_types}}(?=\s*\(\s*[^\s)])
       scope: support.function.aggregate.sql
       push: maybe-function-call-argument-list
+
+  maybe-listagg-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-listagg-argument-list
+    - include: else-pop
+
+  inside-listagg-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    # <listagg overflow clause> ::= ON OVERFLOW <overflow behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#listagg-overflow-clause
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: maybe-listagg-overflow-keyword
+    - include: distinct-quantifiers
+    - include: all-quantifiers
+    - include: expressions-or-column-names
+
+  maybe-listagg-overflow-keyword:
+    - match: \b(?i:overflow)\b
+      scope: keyword.other.sql
+      set: maybe-overflow-behavior
+    - include: else-pop
+
+  maybe-overflow-behavior:
+    # <overflow behavior> ::= ERROR
+    #   | TRUNCATE [ <listagg truncation filler> ] <listagg count indication>
+    # <listagg truncation filler> ::= <character string literal>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overflow-behavior
+    - match: \b(?i:error)\b
+      scope: keyword.other.sql
+      pop: 1
+    - match: \b(?i:truncate)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-listagg-count-indication
+        - maybe-listagg-truncation-filler
+    - include: else-pop
+
+  maybe-listagg-truncation-filler:
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-string
+    - include: else-pop
+
+  maybe-listagg-count-indication:
+    # <listagg count indication> ::= WITH COUNT | WITHOUT COUNT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#listagg-count-indication
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - inside-listagg-with-clause
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      set:
+        - without-clause-meta
+        - inside-listagg-with-clause
+    - include: else-pop
+
+  inside-listagg-with-clause:
+    - match: \b(?i:count)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   maybe-function-call-argument-list:
     - meta_include_prototype: false
