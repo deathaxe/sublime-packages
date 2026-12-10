@@ -13136,6 +13136,26 @@ SELECT ordering , flag , overflow , descriptor , plan , nested , uescape , octet
 --                                                                                  ^^^^^^^^^^ meta.column-name.sql
 --                                                                                               ^^^^ meta.column-name.sql
 
+-- <query expression body> UNION ALL <corresponding spec> <query term>
+--     EXCEPT <corresponding spec> <query term>
+--   <corresponding spec> ::= CORRESPONDING [ BY ( <corresponding column list> ) ]
+SELECT a , b FROM t UNION ALL CORRESPONDING BY ( a , b ) SELECT a , b FROM u EXCEPT CORRESPONDING SELECT a FROM v ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                ^ - meta.statement
+--                  ^^^^^ keyword.other.dml.sql
+--                        ^^^ keyword.other.dml.sql
+--                            ^^^^^^^^^^^^^ keyword.other.dml.sql
+--                                          ^^ keyword.other.dml.sql
+--                                             ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
+--                                               ^ meta.group.table-columns.sql meta.column-name.sql
+--                                                   ^ meta.group.table-columns.sql meta.column-name.sql
+--                                                     ^ meta.group.table-columns.sql punctuation.section.group.end.sql
+--                                                       ^^^^^^ keyword.other.verb.dml.sql
+--                                                                           ^^^^^^ keyword.other.dml.sql
+--                                                                                  ^^^^^^^^^^^^^ keyword.other.dml.sql
+--                                                                                                ^^^^^^ keyword.other.verb.dml.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

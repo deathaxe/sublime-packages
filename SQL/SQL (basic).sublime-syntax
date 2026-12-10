@@ -3119,7 +3119,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-term
     - match: \b(?i:union|intersect|except)\b
       scope: keyword.other.dml.sql
-      push: maybe-set-quantifier-keyword
+      push:
+        - maybe-corresponding-spec
+        - maybe-set-quantifier-keyword
     - include: distinct-quantifiers
     - include: join-clauses
     # <where clause> ::= WHERE <search condition>
@@ -3174,6 +3176,20 @@ contexts:
     - match: \b(?i:sets)\b
       scope: keyword.other.dml.sql
       pop: 1
+    - include: else-pop
+
+  maybe-corresponding-spec:
+    # <corresponding spec> ::= CORRESPONDING [ BY ( <corresponding column list> ) ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#corresponding-spec
+    - match: \b(?i:corresponding)\b
+      scope: keyword.other.dml.sql
+      set: maybe-corresponding-by-keyword
+    - include: else-pop
+
+  maybe-corresponding-by-keyword:
+    - match: \b(?i:by)\b
+      scope: keyword.other.dml.sql
+      set: maybe-column-name-list
     - include: else-pop
 
   maybe-set-quantifier-keyword:
