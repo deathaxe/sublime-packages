@@ -2947,7 +2947,7 @@ contexts:
       set: inside-insert-columns-and-source
     # <from subquery> ::= [ ( <insert column list> ) ] [ <override clause> ] <query expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-subquery
-    - include: select-statement
+    - include: nested-select-statements
     - include: table-name-clause
     - include: values-clause
     - include: with-clause
@@ -3091,6 +3091,15 @@ contexts:
       branch:
         - query-expression-group
         - group
+
+  nested-select-statements:
+    # a SELECT nested in a construct continuing after it (INSERT ... SELECT ... ON CONFLICT,
+    # JSON_ARRAY ( SELECT ... RETURNING ... ))
+    - match: \b(?i:select)\b
+      scope: keyword.other.verb.dml.sql
+      push:
+        - inside-select-statement
+        - maybe-select-modifiers
 
   select-statement:
     - match: \b(?i:select)\b
@@ -6189,8 +6198,7 @@ contexts:
     # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
     #   [ <JSON input clause> ] [ <JSON output clause> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
-    - match: (?=\b(?i:select)\b)
-      push: select-statement
+    - include: nested-select-statements
     # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <JSON value expression>
     #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
     #   [ <JSON output clause> ] )
