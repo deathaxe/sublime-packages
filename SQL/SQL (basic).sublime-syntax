@@ -54,7 +54,6 @@ contexts:
 
   dml-statement:
     # see <query specification>
-    # - include: table-name-clause
     - include: values-clause
     - include: with-clause
     - include: delete-statement

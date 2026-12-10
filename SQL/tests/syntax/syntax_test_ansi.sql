@@ -3554,12 +3554,12 @@ CREATE PROCEDURE q() BEGIN
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --  ^^^^^^ support.function.sql
 --         ^ punctuation.section.arguments.begin.sql
---           ^^^^^ meta.column-name.sql
+--          ^^^^^^ keyword.other.verb.dml.sql
 --                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                  ^ punctuation.section.arguments.end.sql
 --                    ^^^^^ support.function.sql
 --                          ^ punctuation.section.arguments.begin.sql
---                            ^^^^^ meta.column-name.sql
+--                           ^^^^^^ keyword.other.verb.dml.sql
 --                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                    ^ punctuation.section.arguments.end.sql
 --                                     ^ punctuation.terminator.statement.sql
