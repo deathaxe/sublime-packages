@@ -63,6 +63,15 @@ contexts:
     - include: static-method-invocations
     - include: time-zone-expressions
 
+###[ GROUPS EXPRESSIONS ]######################################################
+
+  maybe-after-group:
+    # <interval value expression> ::= ( <datetime value expression> - <datetime term> )
+    #   <interval qualifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-value-expression
+    - meta_prepend: true
+    - include: interval-qualifiers
+
 ###[ LITERALS ]################################################################
 
   strings:

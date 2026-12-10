@@ -565,6 +565,16 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                                              ^^^^ storage.modifier.sql
 --                                                                                   ^^ meta.column-name.sql
 
+-- <interval value expression> ::= ( <datetime value expression> - <datetime term> )
+--     <interval qualifier>
+    ( a - b ) DAY TO SECOND , ( a - b ) YEAR , ( a ) day_count
+--  ^ meta.group.sql punctuation.section.group.begin.sql
+--    ^ meta.column-name.sql
+--          ^ meta.group.sql punctuation.section.group.end.sql
+--            ^^^^^^^^^^^^^ keyword.other.unit.sql
+--                                      ^^^^ keyword.other.unit.sql
+--                                                   ^^^^^^^^^ - keyword.other.unit
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

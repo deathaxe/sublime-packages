@@ -6041,8 +6041,13 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       push:
+        - maybe-after-group
         - inside-group
         - maybe-statement
+
+  maybe-after-group:
+    # hook: dialects prepend group suffixes (ANSI interval qualifiers)
+    - include: else-pop
 
   group:
     - match: \(
@@ -6524,10 +6529,13 @@ contexts:
         - maybe-sign
 
   maybe-interval-literal-qualifier:
+    - include: interval-qualifiers
+    - include: else-pop
+
+  interval-qualifiers:
     - match: \b{{interval_qualifier}}
       scope: keyword.other.unit.sql
       pop: 1
-    - include: else-pop
 
   maybe-sign:
     # <sign> ::= <plus sign> | <minus sign>
