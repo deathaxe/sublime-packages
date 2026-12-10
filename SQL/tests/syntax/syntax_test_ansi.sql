@@ -167,6 +167,35 @@
 --                                     ^^^^^ keyword.other.sql
 --                                           ^^^^^^^^^^ keyword.other.unit.sql
 
+-- <character transliteration> ::= TRANSLATE ( <character value expression> USING
+--   <transliteration name> ) , <transcoding> ::= CONVERT ( <character value expression>
+--   USING <transcoding name> )
+    TRANSLATE ( s USING latin_to_ascii ) , CONVERT ( s USING utf8_to_latin1 )
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^^^^^^^ support.function.sql
+--            ^ punctuation.section.arguments.begin.sql
+--              ^ meta.column-name.sql
+--                ^^^^^ keyword.other.sql
+--                      ^^^^^^^^^^^^^^ meta.other-name.sql
+--                                     ^ punctuation.section.arguments.end.sql
+--                                         ^^^^^^^ support.function.sql
+--                                                 ^ punctuation.section.arguments.begin.sql
+--                                                   ^ meta.column-name.sql
+--                                                     ^^^^^ keyword.other.sql
+--                                                           ^^^^^^^^^^^^^^ meta.other-name.sql
+--                                                                          ^ punctuation.section.arguments.end.sql
+
+-- TRANSLATE ( <character value expression> , <character value expression> , ... )  (not ISO)
+    TRANSLATE ( s , a , b )
+--  ^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^^^^^^^ support.function.sql
+--              ^ meta.column-name.sql
+--                ^ punctuation.separator.arguments.sql
+--                  ^ meta.column-name.sql
+--                    ^ punctuation.separator.arguments.sql
+--                      ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

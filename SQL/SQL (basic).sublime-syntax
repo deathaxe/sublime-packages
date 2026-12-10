@@ -5083,6 +5083,14 @@ contexts:
     - match: \b{{special_argument_functions}}(?=\s*\()
       scope: support.function.sql
       push: maybe-special-function-argument-list
+    # <character transliteration> ::=
+    #   TRANSLATE ( <character value expression> USING <transliteration name> )
+    # <transcoding> ::= CONVERT ( <character value expression> USING <transcoding name> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-transliteration
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transcoding
+    - match: \b(?i:translate|convert)(?=\s*\()
+      scope: support.function.sql
+      push: maybe-transcoding-argument-list
 
   maybe-cast-argument-list:
     # <cast specification> ::=
@@ -5164,6 +5172,22 @@ contexts:
       scope: keyword.other.unit.sql
       pop: 1
     - include: else-pop
+
+  maybe-transcoding-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-transcoding-argument-list
+    - include: else-pop
+
+  inside-transcoding-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: expect-other-name
+    - include: expressions-or-column-names
 
   built-in-user-function-calls:
     - match: \b{{builtin_user_functions}}\b
