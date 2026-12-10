@@ -6676,6 +6676,18 @@ CREATE VIEW v OF person UNDER w ( REF IS oid USER GENERATED , a WITH OPTIONS SCO
 --                                                                                        ^^^^^^ keyword.other.verb.dml.sql
 
 -- ----------------------------------------------------------------------------
+-- DEALLOCATE statements
+-- ----------------------------------------------------------------------------
+
+-- DEALLOCATE PREPARE <SQL statement name>
+DEALLOCATE PREPARE s ;
+-- <- meta.statement.deallocate.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
+--                   ^ - meta.statement
+--         ^^^^^^^ keyword.other.sql
+--                 ^ meta.other-name.sql
+
+-- ----------------------------------------------------------------------------
 -- DECLARE statements
 -- ----------------------------------------------------------------------------
 
@@ -8619,6 +8631,31 @@ OPEN c;
 --^^ keyword.other.verb.dml.sql
 --   ^ meta.cursor-name.sql
 --    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- PREPARE statements
+-- ----------------------------------------------------------------------------
+
+-- PREPARE <SQL statement name> FROM <SQL statement variable>
+PREPARE s FROM 'SELECT 1' ;
+-- <- meta.statement.prepare.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
+--                        ^ - meta.statement
+--      ^ meta.other-name.sql
+--        ^^^^ keyword.other.sql
+--             ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+-- PREPARE <SQL statement name> ATTRIBUTES <attributes variable> FROM <SQL statement variable>
+PREPARE s ATTRIBUTES :attr FROM :src ;
+-- <- meta.statement.prepare.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
+--                                   ^ - meta.statement
+--      ^ meta.other-name.sql
+--        ^^^^^^^^^^ keyword.other.sql
+--                   ^ punctuation.definition.variable.sql
+--                    ^^^^ variable.other.sql
+--                         ^^^^ keyword.other.sql
+--                              ^ punctuation.definition.variable.sql
+--                               ^^^ variable.other.sql
 
 -- ----------------------------------------------------------------------------
 -- RELEASE statements

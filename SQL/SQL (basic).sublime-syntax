@@ -4447,7 +4447,7 @@ contexts:
       set: condition-value
     - include: else-pop
 
-###[ EXECUTE STATEMENTS ]######################################################
+###[ DYNAMIC STATEMENTS ]######################################################
 
   execute-statement:
     # <execute statement> ::=
@@ -4466,6 +4466,53 @@ contexts:
     - include: pop-before-statement-end
     - include: input-using-clauses
     - include: output-using-clauses
+
+  deallocate-statement:
+    # <deallocate prepared statement> ::= DEALLOCATE PREPARE <SQL statement name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deallocate-prepared-statement
+    - match: \b(?i:deallocate)\b
+      scope: keyword.other.verb.dynamic.sql
+      set:
+        - deallocate-meta
+        - inside-deallocate-statement
+
+  deallocate-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.deallocate.sql
+    - include: immediately-pop
+
+  inside-deallocate-statement:
+    - match: \b(?i:prepare)\b
+      scope: keyword.other.sql
+    - include: expect-other-name
+
+  prepare-statement:
+    # <prepare statement> ::= PREPARE <SQL statement name> [ <attributes specification> ]
+    #   FROM <SQL statement variable>
+    # <attributes specification> ::= ATTRIBUTES <attributes variable>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#prepare-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#attributes-specification
+    # <SQL statement variable> ::= <simple value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-statement-variable
+    - match: \b(?i:prepare)\b
+      scope: keyword.other.verb.dynamic.sql
+      set:
+        - prepare-meta
+        - inside-prepare-statement
+        - expect-other-name
+
+  prepare-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.prepare.sql
+    - include: immediately-pop
+
+  inside-prepare-statement:
+    - match: \b(?i:attributes|from)\b
+      scope: keyword.other.sql
+    - include: pop-before-statement-end
+    - include: variable-parameters
+    - include: expressions
+    - include: else-pop
 
 ###[ GRANT STATEMENTS ]########################################################
 
@@ -8498,6 +8545,18 @@ contexts:
       scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
+
+  inside-data-type-list:
+    # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-type-list
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: comma-separators
+    - include: pop-before-terminator
+    - match: (?=\S)
+      push:
+        - maybe-type-modifier
+        - expect-type
 
   maybe-type-list:
     - match: \(

@@ -10654,6 +10654,14 @@ OPEN MASTER KEY DECRYPTION BY PASSWORD = 'p';
 --                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- PREPARE statements
+-- ----------------------------------------------------------------------------
+
+-- PREPARE <name> FROM <statement> (ISO SQL, not T-SQL)
+PREPARE s FROM 'x' ;
+-- <- - keyword.other.verb - meta.statement.prepare
+
+-- ----------------------------------------------------------------------------
 -- PRINT statements
 -- ----------------------------------------------------------------------------
 

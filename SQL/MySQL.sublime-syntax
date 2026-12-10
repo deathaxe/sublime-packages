@@ -25,6 +25,8 @@ contexts:
     - include: mysql-rename-statement
     - include: mysql-replication-statement
     - include: mysql-show-statement
+    - include: deallocate-statement
+    - include: prepare-statement
 
 ###[ COMMENTS ]################################################################
 

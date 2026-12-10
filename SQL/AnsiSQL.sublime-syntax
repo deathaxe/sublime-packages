@@ -14,6 +14,11 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
+  other-statement:
+    - meta_prepend: true
+    - include: deallocate-statement
+    - include: prepare-statement
+
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:

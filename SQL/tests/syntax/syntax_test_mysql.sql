@@ -9809,6 +9809,18 @@ CREATE ALGORITHM = MERGE DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v A
 --                                                                                        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DEALLOCATE statements
+-- ----------------------------------------------------------------------------
+
+-- DEALLOCATE PREPARE <statement name>
+DEALLOCATE PREPARE stmt ;
+-- <- meta.statement.deallocate.sql keyword.other.verb.dynamic.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
+--                      ^ - meta.statement
+--         ^^^^^^^ keyword.other.sql
+--                 ^^^^ meta.other-name.sql
+
+-- ----------------------------------------------------------------------------
 -- DECLARE statements
 -- ----------------------------------------------------------------------------
 
@@ -13081,6 +13093,18 @@ LOCK
 --    ^ - meta.statement
 -- ^^^ constant.language.lock-type.mysql
 --    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- PREPARE statements
+-- ----------------------------------------------------------------------------
+
+-- PREPARE <statement name> FROM { <string literal> | <user variable> }
+PREPARE stmt FROM @sql ;
+-- <- meta.statement.prepare.sql keyword.other.verb.dynamic.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
+--                     ^ - meta.statement
+--      ^^^^ meta.other-name.sql
+--           ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- PURGE statements

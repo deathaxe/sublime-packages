@@ -26,6 +26,8 @@ contexts:
     - include: pgsql-refresh-statement
     - include: pgsql-show-statement
     - include: pgsql-wait-statement
+    - include: deallocate-statement
+    - include: prepare-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
@@ -3296,6 +3298,27 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.do.sql
     - include: immediately-pop
+
+###[ DYNAMIC STATEMENTS ]######################################################
+
+  inside-deallocate-statement:
+    - meta_prepend: true
+    # <deallocate statement> ::= DEALLOCATE [ PREPARE ] { <name> | ALL }
+    # https://www.postgresql.org/docs/current/sql-deallocate.html
+    - match: \b(?i:all)\b
+      scope: keyword.other.sql
+      pop: 1
+
+  inside-prepare-statement:
+    - meta_prepend: true
+    # <prepare statement> ::= PREPARE <name> [ ( <data type> [ , ... ] ) ] AS <statement>
+    # https://www.postgresql.org/docs/current/sql-prepare.html
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-data-type-list
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: maybe-statement
 
 ###[ LOCK STATEMENTS ]#########################################################
 

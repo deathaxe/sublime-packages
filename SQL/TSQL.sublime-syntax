@@ -2039,7 +2039,7 @@ contexts:
     - match: \b{{cursor_options}}\b
       scope: storage.modifier.tsql
 
-###[ EXECUTE STATEMENTS ]######################################################
+###[ DYNAMIC STATEMENTS ]######################################################
 
   tsql-execute-statement:
     # see <execute statement>
