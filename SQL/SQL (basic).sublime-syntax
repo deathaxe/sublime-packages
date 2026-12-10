@@ -4458,12 +4458,29 @@ contexts:
     - include: interval-literals
     - include: like-expressions
     - include: literals-and-variables
+    - include: next-value-expressions
     - include: window-function-clauses
     - include: within-group-clauses
     - include: function-calls
     - include: illegal-stray-brackets
     - include: illegal-stray-parens
     - include: pop-before-terminator
+
+  next-value-expressions:
+    # <next value expression> ::= NEXT VALUE FOR <sequence generator name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#next-value-expression
+    # (the lookahead tells the expression from columns named next)
+    - match: \b(?i:next)\b(?=\s+(?i:value)\b)
+      scope: keyword.other.sql
+      push: inside-next-value-expression
+
+  inside-next-value-expression:
+    - match: \b(?i:value)\b
+      scope: keyword.other.sql
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: expect-other-name
+    - include: else-pop
 
   case-expressions:
     # <case expression> ::= <case abbreviation> | <case specification>

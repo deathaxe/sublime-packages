@@ -438,6 +438,21 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                                           ^^ keyword.other.json.sql
 --                                              ^^^^ constant.language.null.sql
 
+-- <next value expression> ::= NEXT VALUE FOR <sequence generator name>
+    NEXT VALUE FOR seq , NEXT VALUE FOR s.seq , next , value
+--  ^^^^ keyword.other.sql
+--       ^^^^^ keyword.other.sql
+--             ^^^ keyword.other.sql
+--                 ^^^ meta.other-name.sql
+--                       ^^^^ keyword.other.sql
+--                            ^^^^^ keyword.other.sql
+--                                  ^^^ keyword.other.sql
+--                                      ^ meta.other-name.sql
+--                                       ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                        ^^^ meta.other-name.sql
+--                                              ^^^^ meta.column-name.sql
+--                                                     ^^^^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

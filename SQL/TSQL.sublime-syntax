@@ -2346,14 +2346,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
     - match: \b(?i:output)\b
       scope: storage.modifier.output.tsql
-    # <next value for function> ::= NEXT VALUE FOR [ <database name> . ] [ <schema name> . ]
-    #   <sequence name>
-    #   [ OVER ( <over order by clause> ) ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/functions/next-value-for-transact-sql
-    # (the lookahead tells the function from columns named next)
-    - match: \b(?i:next)\b(?=\s+(?i:value)\b)
-      scope: keyword.other.sql
-      push: tsql-inside-next-value-clause
     # <set cursor variable> ::= SET <cursor variable> = CURSOR [ <cursor option> ... ]
     #   FOR <select statement> [ FOR { READ_ONLY | UPDATE [ OF <column name> [ , ... ] ] } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-local-variable-transact-sql
@@ -2479,14 +2471,6 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: variable.function.tsql
     - include: immediately-pop
-
-  tsql-inside-next-value-clause:
-    - match: \b(?i:value)\b
-      scope: keyword.other.sql
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      set: expect-other-name
-    - include: else-pop
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
