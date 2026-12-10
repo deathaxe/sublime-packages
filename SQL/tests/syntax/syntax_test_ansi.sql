@@ -527,7 +527,7 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                             ^^^^^^ support.type.sql
 
 -- <static method invocation> ::= <path-resolved user-defined type name> :: <method name>
---     [ <SQL argument list> ]
+--   [ <SQL argument list> ]
     person::create ( 1 ) , person :: m
 --          ^^^^^^^^^^^^ meta.function-call.sql
 --  ^^^^^^ support.type.sql - meta.function-call
@@ -576,7 +576,7 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                   ^^^^^^^^^ - keyword.other.unit
 
 -- <multiset value expression> ::= <multiset value expression> MULTISET { UNION | EXCEPT }
---     [ ALL | DISTINCT ] <multiset term>
+--   [ ALL | DISTINCT ] <multiset term>
 --   <multiset term> ::= <multiset term> MULTISET INTERSECT [ ALL | DISTINCT ] <multiset primary>
     a MULTISET UNION ALL b , a MULTISET EXCEPT DISTINCT b , a MULTISET INTERSECT b , MULTISET [ 1 ]
 --  ^ meta.column-name.sql
@@ -611,8 +611,8 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                                          ^ meta.column-name.sql
 
 -- <datetime value function> , <general value specification> ::= CURRENT_PATH
---     | CURRENT_DEFAULT_TRANSFORM_GROUP
---     | CURRENT_TRANSFORM_GROUP_FOR_TYPE <path-resolved user-defined type name> | SYSTEM_USER | ...
+--   | CURRENT_DEFAULT_TRANSFORM_GROUP
+--   | CURRENT_TRANSFORM_GROUP_FOR_TYPE <path-resolved user-defined type name> | SYSTEM_USER | ...
     CURRENT_DATE , CURRENT_TIME , LOCALTIME , LOCALTIMESTAMP , CURRENT_PATH , CURRENT_DEFAULT_TRANSFORM_GROUP
 --  ^^^^^^^^^^^^ support.function.scalar.sql
 --                 ^^^^^^^^^^^^ support.function.scalar.sql
@@ -630,7 +630,7 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --   <width bucket function> ::= WIDTH_BUCKET ( <operand> , <bound 1> , <bound 2> , <count> ) ,
 --   <trim array function> ::= TRIM_ARRAY ( <array value expression> , <numeric value expression> ) ,
 --   <window function> ::= ROW_NUMBER ( ) OVER <window specification>
---     | { LEAD | LAG } ( <value expression> ) OVER <window name>
+--   | { LEAD | LAG } ( <value expression> ) OVER <window name>
     UPPER ( a ) , WIDTH_BUCKET ( a , 0 , 10 , 5 ) , TRIM_ARRAY ( arr , 1 ) , ROW_NUMBER ( ) OVER ( ) , LAG ( a ) OVER w
 --  ^^^^^^^^^^^ meta.function-call.sql
 --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
@@ -2790,7 +2790,7 @@ CREATE FUNCTION f ( ) RETURNS BLOB AS LOCATOR RETURN NULL ;
 --                                            ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
 
 -- CREATE FUNCTION <routine name> ( ) RETURNS <data type> LANGUAGE JAVA PARAMETER STYLE JAVA EXTERNAL
---     TRANSFORM GROUP <group name>
+--   TRANSFORM GROUP <group name>
 CREATE FUNCTION f ( ) RETURNS INT LANGUAGE JAVA PARAMETER STYLE JAVA EXTERNAL TRANSFORM GROUP g ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --                                                                                              ^ - meta.statement
@@ -2918,7 +2918,7 @@ CREATE INDEX i ON t (a);
 -- ----------------------------------------------------------------------------
 
 -- CREATE INSTANCE METHOD <method name> <SQL parameter declaration list> RETURNS <data type>
---     FOR <schema-resolved user-defined type name> <routine body>
+--   FOR <schema-resolved user-defined type name> <routine body>
 CREATE INSTANCE METHOD m ( x INT ) RETURNS INT FOR s.p RETURN x ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
@@ -4334,7 +4334,7 @@ END;
 
 -- CREATE PROCEDURE <routine name> ( ... ) <language clause> <external body reference>
 --   <external body reference> ::= EXTERNAL [ NAME <external routine name> ] [ <parameter style clause> ]
---     [ TRANSFORM GROUP <group name> FOR TYPE <type name> [ , ... ] ] [ <external security clause> ]
+--   [ TRANSFORM GROUP <group name> FOR TYPE <type name> [ , ... ] ] [ <external security clause> ]
 --   <external security clause> ::= EXTERNAL SECURITY { DEFINER | INVOKER | IMPLEMENTATION DEFINED }
 CREATE PROCEDURE p ( a INT ) LANGUAGE C EXTERNAL NAME 'lib!p' PARAMETER STYLE GENERAL TRANSFORM GROUP g1 FOR TYPE t1 , g2 FOR TYPE s.t2 EXTERNAL SECURITY IMPLEMENTATION DEFINED ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
@@ -4370,7 +4370,7 @@ CREATE PROCEDURE p ( ) LANGUAGE C EXTERNAL NAME p_impl ;
 --                                              ^^^^^^ meta.other-name.sql
 
 -- CREATE PROCEDURE <routine name> ( ) MODIFIES SQL DATA DYNAMIC RESULT SETS <maximum returned result sets>
---     NEW SAVEPOINT LEVEL <SQL routine body>
+--   NEW SAVEPOINT LEVEL <SQL routine body>
 CREATE PROCEDURE p ( ) MODIFIES SQL DATA DYNAMIC RESULT SETS 2 NEW SAVEPOINT LEVEL BEGIN END ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --                                                                                           ^ - meta.statement
@@ -5815,10 +5815,10 @@ CREATE TABLE t ( LIKE s.u INCLUDING IDENTITY EXCLUDING DEFAULTS INCLUDING GENERA
 
 -- CREATE TABLE <table name> <typed table clause>
 --   <typed table clause> ::= OF <path-resolved user-defined type name> [ UNDER <supertable name> ]
---     [ ( <typed table element> [ , ... ] ) ]
+--   [ ( <typed table element> [ , ... ] ) ]
 --   <typed table element> ::= REF IS <self-referencing column name> [ SYSTEM GENERATED | USER GENERATED | DERIVED ]
---     | <column name> WITH OPTIONS [ SCOPE <table name> ] [ <default clause> ] [ <column constraint> ... ]
---     | <table constraint definition>
+--   | <column name> WITH OPTIONS [ SCOPE <table name> ] [ <default clause> ] [ <column constraint> ... ]
+--   | <table constraint definition>
 CREATE TABLE t OF s.person UNDER super ( REF IS oid SYSTEM GENERATED , a WITH OPTIONS SCOPE u DEFAULT 0 NOT NULL , CONSTRAINT c CHECK ( a > 0 ) ) ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
@@ -5849,7 +5849,7 @@ CREATE TABLE t OF s.person UNDER super ( REF IS oid SYSTEM GENERATED , a WITH OP
 --                                                                                                                                              ^ meta.group.table-columns.sql punctuation.section.group.end.sql
 
 -- CREATE TABLE <table name> OF <path-resolved user-defined type name>
---     ( <table constraint definition> , <table constraint definition> )
+--   ( <table constraint definition> , <table constraint definition> )
 CREATE TABLE t OF person ( CHECK ( a > 0 ) , FOREIGN KEY ( a ) REFERENCES u ( b ) ) ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
@@ -6462,8 +6462,8 @@ CREATE TYPE money AS DECIMAL(10, 2) NOT FINAL;
 --                                           ^ punctuation.terminator.statement.sql
 
 -- CREATE TYPE <type name> UNDER <supertype name> AS <member list> NOT INSTANTIABLE NOT FINAL
---     REF USING <predefined type> CAST ( SOURCE AS REF ) WITH <cast to ref identifier>
---     CAST ( REF AS SOURCE ) WITH <cast to type identifier>
+--   REF USING <predefined type> CAST ( SOURCE AS REF ) WITH <cast to ref identifier>
+--   CAST ( REF AS SOURCE ) WITH <cast to type identifier>
 CREATE TYPE emp UNDER person AS ( salary INT ) NOT INSTANTIABLE NOT FINAL REF USING INT CAST ( SOURCE AS REF ) WITH f1 CAST ( REF AS SOURCE ) WITH f2 ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
 --^^^^^ meta.statement.create.sql - meta.type
@@ -6491,7 +6491,7 @@ CREATE TYPE emp UNDER person AS ( salary INT ) NOT INSTANTIABLE NOT FINAL REF US
 --                                                                                                                                            ^^^^ meta.clause.with.sql keyword.other.sql
 --                                                                                                                                                 ^^ meta.procedure-name.sql
 -- CREATE TYPE <type name> AS <predefined type> FINAL CAST ( SOURCE AS DISTINCT ) WITH <cast to distinct identifier>
---     CAST ( DISTINCT AS SOURCE ) WITH <cast to source identifier>
+--   CAST ( DISTINCT AS SOURCE ) WITH <cast to source identifier>
 CREATE TYPE money AS DECIMAL(9,2) FINAL CAST ( SOURCE AS DISTINCT ) WITH to_money CAST ( DISTINCT AS SOURCE ) WITH from_money ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
 --^^^^^ meta.statement.create.sql - meta.type
@@ -6528,8 +6528,8 @@ CREATE TYPE q AS ( a INT ) NOT FINAL REF IS SYSTEM GENERATED ;
 --                                                 ^^^^^^^^^ storage.modifier.sql
 
 -- CREATE TYPE <type name> AS <member list> NOT FINAL
---     [ INSTANCE | STATIC | OVERRIDING ] METHOD <method name> <SQL parameter declaration list>
---     RETURNS <data type> [ SELF AS RESULT ] [ <method characteristics> ] [ SPECIFIC <specific method name> ] [ , ... ]
+--   [ INSTANCE | STATIC | OVERRIDING ] METHOD <method name> <SQL parameter declaration list>
+--   RETURNS <data type> [ SELF AS RESULT ] [ <method characteristics> ] [ SPECIFIC <specific method name> ] [ , ... ]
 CREATE TYPE p AS ( a INT ) NOT FINAL INSTANCE METHOD m ( x INT ) RETURNS INT SELF AS RESULT LANGUAGE SQL DETERMINISTIC , STATIC METHOD s ( ) RETURNS p SPECIFIC s1 , OVERRIDING METHOD m2 ( ) RETURNS INT ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
 --^^^^^ meta.statement.create.sql - meta.type
@@ -6718,9 +6718,9 @@ CREATE RECURSIVE VIEW v (a) AS SELECT a FROM t;
 
 -- CREATE VIEW <table name> <referenceable view specification> AS <query expression>
 --   <referenceable view specification> ::= OF <path-resolved user-defined type name> [ UNDER <table name> ]
---     [ ( <view element> [ , ... ] ) ]
+--   [ ( <view element> [ , ... ] ) ]
 --   <view element> ::= REF IS <self-referencing column name> [ <reference generation> ]
---     | <column name> WITH OPTIONS <scope clause>
+--   | <column name> WITH OPTIONS <scope clause>
 CREATE VIEW v OF person UNDER w ( REF IS oid USER GENERATED , a WITH OPTIONS SCOPE u ) AS SELECT 1 ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.view
 --^^^^^ meta.statement.create.sql - meta.view
@@ -7001,7 +7001,7 @@ DECLARE c CURSOR FOR (SELECT a FROM t);
 --                                    ^ punctuation.terminator.statement.sql
 
 -- DECLARE LOCAL TEMPORARY TABLE <table name> <table element list>
---     ON COMMIT PRESERVE ROWS
+--   ON COMMIT PRESERVE ROWS
 DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ON COMMIT PRESERVE ROWS ;
 -- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.table
@@ -8363,7 +8363,7 @@ GRANT SELECT ON PROPERTY GRAPH g TO u ;
 --                             ^ meta.other-name.sql
 --                               ^^ keyword.context.sql
 -- GRANT EXECUTE ON [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name> <data type list>
---     FOR <type name> TO <grantee>
+--   FOR <type name> TO <grantee>
 GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
@@ -13859,7 +13859,7 @@ SELECT * FROM t WHERE PERIOD ( a , b ) OVERLAPS PERIOD ( c , d ) AND p CONTAINS 
 
 -- SELECT * FROM <table name> WHERE <period predicate> AND ...
 --   <period predicate> ::= <period predicand 1> { PRECEDES | SUCCEEDS | IMMEDIATELY PRECEDES
---     | IMMEDIATELY SUCCEEDS } <period predicand 2>
+--   | IMMEDIATELY SUCCEEDS } <period predicand 2>
 SELECT * FROM t WHERE p PRECEDES q AND p SUCCEEDS q AND p IMMEDIATELY PRECEDES q AND p IMMEDIATELY
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -13900,7 +13900,7 @@ SELECT U&"d\0061t" UESCAPE '!' , U&'x' UESCAPE '#' FROM U&"t" ;
 -- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( <JSON table exists column definition> ,
 --     <JSON table regular column definition> , <JSON table nested columns> ) ) AS <correlation name>
 --   <JSON table exists column definition> ::= <column name> <data type> EXISTS [ PATH <path> ]
---     [ { TRUE | FALSE | UNKNOWN | ERROR } ON ERROR ]
+--   [ { TRUE | FALSE | UNKNOWN | ERROR } ON ERROR ]
 --   <JSON table nested columns> ::= NESTED [ PATH ] <path> [ AS <JSON table nested path name> ]
 --     <JSON table columns clause>
 SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON ERROR , c INT PATH '$.c' DEFAULT 0 ON EMPTY ERROR ON ERROR , NESTED PATH '$.n[*]' AS pn COLUMNS ( d INT ) ) ) AS jt ;
@@ -13936,7 +13936,7 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON
 -- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( ... ) <JSON table specific plan> ) AS jt
 --   <JSON table specific plan> ::= PLAN ( <JSON table plan> )
 --   <JSON table plan> ::= <JSON table path name> { OUTER | INNER } <JSON table plan primary>
---     | <JSON table plan primary> { UNION | CROSS } <JSON table plan primary>
+--   | <JSON table plan primary> { UNION | CROSS } <JSON table plan primary>
 SELECT * FROM JSON_TABLE ( j , '$' AS p COLUMNS ( NESTED '$.a' AS pa COLUMNS ( a INT ) , NESTED '$.b' AS pb COLUMNS ( b INT ) ) PLAN ( p OUTER ( pa UNION pb ) ) ) AS jt ;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -13969,7 +13969,7 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( NESTED '$.a' COLUMNS ( a INT ) ) PL
 
 -- SELECT * FROM <table name> WHERE <regex like predicate> AND <regex like predicate>
 --   <regex like predicate> ::= <row value predicand> [ NOT ] LIKE_REGEX <XQuery pattern>
---     [ FLAG <XQuery option flag> ]
+--   [ FLAG <XQuery option flag> ]
 SELECT * FROM t WHERE a LIKE_REGEX 'x_%' FLAG 'i' AND a NOT LIKE_REGEX 'y' ;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -13999,7 +13999,7 @@ SELECT ordering , flag , overflow , descriptor , plan , nested , uescape , octet
 --                                                                                               ^^^^ meta.column-name.sql
 
 -- <query expression body> UNION ALL <corresponding spec> <query term>
---     EXCEPT <corresponding spec> <query term>
+--   EXCEPT <corresponding spec> <query term>
 --   <corresponding spec> ::= CORRESPONDING [ BY ( <corresponding column list> ) ]
 SELECT a , b FROM t UNION ALL CORRESPONDING BY ( a , b ) SELECT a , b FROM u EXCEPT CORRESPONDING SELECT a FROM v ;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -14022,7 +14022,7 @@ SELECT a , b FROM t UNION ALL CORRESPONDING BY ( a , b ) SELECT a , b FROM u EXC
 --   <PTF derived table> ::= TABLE ( <routine name> ( <table argument> , <table argument> ,
 --     <named argument specification> <copartition clause> ) )
 --   <table argument> ::= TABLE ( <table or query name> | <query expression> ) [ AS <correlation name> ]
---     [ PARTITION BY <column reference> ] [ PRUNE | KEEP WHEN EMPTY ] [ ORDER BY <column> ]
+--   [ PARTITION BY <column reference> ] [ PRUNE | KEEP WHEN EMPTY ] [ ORDER BY <column> ]
 --   <named argument specification> ::= <SQL parameter name> => DESCRIPTOR ( <column name> [ , ... ] )
 --   <copartition clause> ::= COPARTITION ( <range variable> , <range variable> )
 SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER BY y , TABLE ( SELECT 1 ) KEEP WHEN EMPTY , cols => DESCRIPTOR ( c1 , c2 ) COPARTITION ( a , b ) ) ) AS r ;
