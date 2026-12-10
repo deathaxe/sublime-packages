@@ -4364,9 +4364,7 @@ contexts:
   expect-connection-object:
     # <connection object> ::= DEFAULT | <connection name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connection-object
-    - match: \b(?i:default)\b
-      scope: constant.language.default.sql
-      pop: 1
+    - include: default-constant
     - include: expect-simple-value-specification
 
   maybe-connect-to-keyword:
@@ -5298,10 +5296,7 @@ contexts:
     - match: \b(?i:local)\b
       scope: storage.modifier.sql
       pop: 1
-    - match: \b(?i:time)\b
-      scope: storage.modifier.sql
-      set: maybe-time-zone-keyword
-    - include: else-pop
+    - include: maybe-time-zone
 
   expressions-or-column-names:
     - include: wildcard-identifiers
@@ -5719,10 +5714,13 @@ contexts:
   maybe-default-constant:
     # DEFAULT as a value (SET DEFAULT); the NULL of SET NULL, ON NULL and
     # SET | DROP NOT NULL is left to the enclosing context (a constant everywhere)
+    - include: default-constant
+    - include: else-pop
+
+  default-constant:
     - match: \b(?i:default)\b
       scope: constant.language.default.sql
       pop: 1
-    - include: else-pop
 
   maybe-no-action-keyword:
     - match: \b(?i:action)\b
@@ -5998,9 +5996,7 @@ contexts:
     - include: else-pop
 
   maybe-listagg-truncation-filler:
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-single-quoted-string
+    - include: single-quoted-string
     - include: else-pop
 
   built-in-scalar-function-calls:
@@ -7880,9 +7876,7 @@ contexts:
     #   | <SQL parameter reference> | <embedded variable name>
     # (a string literal, a host parameter or a name)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-single-quoted-string
+    - include: single-quoted-string
     - include: maybe-parameter
 
   maybe-parameter:
@@ -8123,16 +8117,16 @@ contexts:
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - inside-type-modifier-with-clause
+        - maybe-time-zone
     - match: \b(?i:without)\b(?=\s+(?i:time)\b)
       scope: keyword.other.sql
       push:
         - without-clause-meta
-        - inside-type-modifier-with-clause
+        - maybe-time-zone
     - match: \b{{type_modifiers}}\b
       scope: storage.modifier.sql
 
-  inside-type-modifier-with-clause:
+  maybe-time-zone:
     - match: \b(?i:time)\b
       scope: storage.modifier.sql
       set: maybe-time-zone-keyword
@@ -8878,6 +8872,11 @@ contexts:
     # LIKE patterns, SQL/PGQ label expressions
     - match: '%'
       scope: constant.other.wildcard.percent.sql
+
+  single-quoted-string:
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-string
 
   unicode-strings:
     # <Unicode character string literal> ::= [ <introducer> <character set specification> ]
