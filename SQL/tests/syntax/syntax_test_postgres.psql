@@ -9405,6 +9405,20 @@ CREATE TABLE t ( LIKE u INCLUDING ALL EXCLUDING INDEXES ) ;
 --                                    ^^^^^^^^^ keyword.other.ddl.sql
 --                                              ^^^^^^^ keyword.other.ddl.sql
 
+-- CREATE TABLE <table name> OF <type name> ( <column name> WITH OPTIONS <column constraint> )
+CREATE TABLE t OF person ( a WITH OPTIONS NOT NULL ) ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                                   ^ - meta.statement - meta.table
+--             ^^ keyword.other.ddl.sql
+--                ^^^^^^ support.type.sql
+--                         ^ meta.column-name.sql
+--                           ^^^^ keyword.other.sql
+--                                ^^^^^^^ keyword.other.ddl.sql
+--                                        ^^^ keyword.operator.logical.sql
+--                                            ^^^^ constant.language.null.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

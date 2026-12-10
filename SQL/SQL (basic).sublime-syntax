@@ -860,8 +860,107 @@ contexts:
         - table-meta
         - inside-create-table-statement
         - maybe-column-declaration-list
+        - maybe-typed-table-clause
         - expect-table-creation-name
         - maybe-create-table-if-exists-clause
+
+  maybe-typed-table-clause:
+    # <typed table clause> ::= OF <path-resolved user-defined type name> [ <subtable clause> ]
+    #   [ <typed table element list> ]
+    # <referenceable view specification> ::= OF <path-resolved user-defined type name>
+    #   [ <subview clause> ] [ <view element list> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#typed-table-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referenceable-view-specification
+    - match: \b(?i:of)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-typed-table-element-list
+        - maybe-subtable-clause
+        - expect-user-defined-type-name
+    - include: else-pop
+
+  maybe-subtable-clause:
+    # <subtable clause> ::= UNDER <supertable name>
+    # <subview clause> ::= UNDER <table name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subtable-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subview-clause
+    - match: \b(?i:under)\b
+      scope: keyword.other.ddl.sql
+      set: expect-table-name
+    - include: else-pop
+
+  maybe-typed-table-element-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-typed-table-element-list
+    - include: else-pop
+
+  inside-typed-table-element-list:
+    # <typed table element list> ::= ( <typed table element> [ { , <typed table element> }... ] )
+    # <typed table element> ::= <column options> | <table constraint definition>
+    #   | <self-referencing column specification>
+    # <view element> ::= <self-referencing column specification> | <view column option>
+    # <self-referencing column specification> ::= REF IS <self-referencing column name>
+    #   [ <reference generation> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#typed-table-element-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#typed-table-element
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-element
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#self-referencing-column-specification
+    - meta_scope: meta.group.table-columns.sql
+    - include: group-end
+    - include: comma-separators
+    - match: \b(?i:ref)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - maybe-reference-generation
+        - expect-column-name-declaration
+        - maybe-ref-is-keyword
+    - include: column-modifiers
+    - include: pop-before-terminator
+    - match: (?=\S)
+      push:
+        - inside-column-options
+        - expect-column-name
+
+  maybe-ref-is-keyword:
+    - match: \b(?i:is)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-reference-generation:
+    # <reference generation> ::= SYSTEM GENERATED | USER GENERATED | DERIVED
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#reference-generation
+    - match: \b(?i:system|user)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:generated|derived)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  inside-column-options:
+    # <column options> ::= <column name> WITH OPTIONS <column option list>
+    # <column option list> ::= [ <scope clause> ] [ <default clause> ]
+    #   [ <column constraint definition>... ]
+    # <view column option> ::= <column name> WITH OPTIONS <scope clause>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-options
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-option-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-column-option
+    - include: pop-before-next-item
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - inside-column-options-with-clause
+    - include: scope-clauses
+    - include: column-modifiers
+    - include: expressions
+
+  inside-column-options-with-clause:
+    - match: \b(?i:options)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
 
   inside-create-table-statement:
     # <system versioning clause> ::= WITH SYSTEM VERSIONING
@@ -1256,6 +1355,7 @@ contexts:
       set:
         - view-meta
         - inside-create-view-statement
+        - maybe-typed-table-clause
         - expect-other-creation-name
         - maybe-if-exists-clause
 
@@ -2354,12 +2454,15 @@ contexts:
     - include: maybe-default-constant
 
   maybe-scope-clause:
+    - include: scope-clauses
+    - include: else-pop
+
+  scope-clauses:
     # <scope clause> ::= SCOPE <table name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-clause
     - match: \b(?i:scope)\b
       scope: keyword.other.ddl.sql
-      set: expect-table-name
-    - include: else-pop
+      push: expect-table-name
 
   inside-data-type-clause:
     - match: \b(?i:type)\b

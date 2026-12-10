@@ -5516,6 +5516,55 @@ CREATE TABLE t ( LIKE s.u INCLUDING IDENTITY EXCLUDING DEFAULTS INCLUDING GENERA
 --                                                                                     ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                       ^^^ storage.type.sql
 
+-- CREATE TABLE <table name> <typed table clause>
+--   <typed table clause> ::= OF <path-resolved user-defined type name> [ UNDER <supertable name> ]
+--     [ ( <typed table element> [ , ... ] ) ]
+--   <typed table element> ::= REF IS <self-referencing column name> [ SYSTEM GENERATED | USER GENERATED | DERIVED ]
+--     | <column name> WITH OPTIONS [ SCOPE <table name> ] [ <default clause> ] [ <column constraint> ... ]
+--     | <table constraint definition>
+CREATE TABLE t OF s.person UNDER super ( REF IS oid SYSTEM GENERATED , a WITH OPTIONS SCOPE u DEFAULT 0 NOT NULL , CONSTRAINT c CHECK ( a > 0 ) ) ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                                                                                                                                ^ - meta.statement - meta.table
+--             ^^ keyword.other.ddl.sql
+--                ^ support.type.sql
+--                  ^^^^^^ support.type.sql
+--                         ^^^^^ keyword.other.ddl.sql
+--                               ^^^^^ meta.table-name.sql
+--                                     ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
+--                                       ^^^ meta.group.table-columns.sql keyword.other.ddl.sql
+--                                           ^^ keyword.other.ddl.sql
+--                                              ^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                  ^^^^^^ storage.modifier.sql
+--                                                         ^^^^^^^^^ storage.modifier.sql
+--                                                                     ^ meta.group.table-columns.sql meta.column-name.sql - variable.other.member
+--                                                                       ^^^^ meta.clause.with.sql keyword.other.sql
+--                                                                            ^^^^^^^ meta.clause.with.sql keyword.other.ddl.sql
+--                                                                                    ^^^^^ keyword.other.ddl.sql - meta.clause.with
+--                                                                                          ^ meta.table-name.sql
+--                                                                                            ^^^^^^^ keyword.other.ddl.sql
+--                                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                      ^^^ keyword.operator.logical.sql
+--                                                                                                          ^^^^ constant.language.null.sql
+--                                                                                                                 ^^^^^^^^^^ storage.modifier.sql
+--                                                                                                                              ^^^^^ keyword.other.sql
+--                                                                                                                                              ^ meta.group.table-columns.sql punctuation.section.group.end.sql
+
+-- CREATE TABLE <table name> OF <path-resolved user-defined type name>
+--     ( <table constraint definition> , <table constraint definition> )
+CREATE TABLE t OF person ( CHECK ( a > 0 ) , FOREIGN KEY ( a ) REFERENCES u ( b ) ) ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                                                                  ^ - meta.statement - meta.table
+--             ^^ keyword.other.ddl.sql
+--                         ^^^^^ keyword.other.sql
+--                                           ^^^^^^^ storage.modifier.sql
+--                                                   ^^^ storage.modifier.sql
+--                                                             ^^^^^^^^^^ storage.modifier.sql
+--                                                                        ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -6262,6 +6311,33 @@ CREATE RECURSIVE VIEW v (a) AS SELECT a FROM t;
 --                                      ^^^^ keyword.other.dml.sql
 --                                           ^ meta.table-name.sql
 --                                            ^ punctuation.terminator.statement.sql
+
+-- CREATE VIEW <table name> <referenceable view specification> AS <query expression>
+--   <referenceable view specification> ::= OF <path-resolved user-defined type name> [ UNDER <table name> ]
+--     [ ( <view element> [ , ... ] ) ]
+--   <view element> ::= REF IS <self-referencing column name> [ <reference generation> ]
+--     | <column name> WITH OPTIONS <scope clause>
+CREATE VIEW v OF person UNDER w ( REF IS oid USER GENERATED , a WITH OPTIONS SCOPE u ) AS SELECT 1 ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+--                                                                                                 ^ - meta.statement - meta.view
+--            ^^ keyword.other.ddl.sql
+--               ^^^^^^ support.type.sql
+--                      ^^^^^ keyword.other.ddl.sql
+--                            ^ meta.table-name.sql
+--                                ^^^ keyword.other.ddl.sql
+--                                    ^^ keyword.other.ddl.sql
+--                                       ^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                           ^^^^ storage.modifier.sql
+--                                                ^^^^^^^^^ storage.modifier.sql
+--                                                            ^ meta.column-name.sql
+--                                                              ^^^^ keyword.other.sql
+--                                                                   ^^^^^^^ keyword.other.ddl.sql
+--                                                                           ^^^^^ keyword.other.ddl.sql
+--                                                                                 ^ meta.table-name.sql
+--                                                                                     ^^ keyword.operator.assignment.as.sql
+--                                                                                        ^^^^^^ keyword.other.verb.dml.sql
 
 -- ----------------------------------------------------------------------------
 -- DECLARE statements
