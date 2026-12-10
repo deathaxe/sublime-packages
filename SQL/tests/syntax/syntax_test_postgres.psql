@@ -15171,11 +15171,11 @@ SELECT ts AT TIME ZONE 'UTC' , ts AT LOCAL FROM t ;
 --                                                ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
 --     ^^ meta.column-name.sql
---        ^^ storage.modifier.sql
+--        ^^ keyword.other.sql
 --           ^^^^ storage.modifier.sql
 --                ^^^^ storage.modifier.sql
 --                             ^^ meta.column-name.sql
---                                ^^ storage.modifier.sql
+--                                ^^ keyword.other.sql
 --                                   ^^^^^ storage.modifier.sql
 --                                         ^^^^ keyword.other.dml.sql
 --                                              ^ meta.table-name.sql

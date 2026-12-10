@@ -4502,7 +4502,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone-specifier
     # (the lookahead tells the operator from columns named at)
     - match: \b(?i:at)\b(?=\s+(?i:local|time)\b)
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       push: maybe-time-zone-specifier
 
   maybe-time-zone-specifier:
