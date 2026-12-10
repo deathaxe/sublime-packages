@@ -7026,6 +7026,38 @@ CREATE TABLE foo
 --          ^ - keyword
 --           ^^^ entity.name.struct.table.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> ( <length> [ , <scale> ] ) , ... )
+--   (spaces around the length)
+CREATE TABLE t (a VARCHAR ( 10 ), b DECIMAL ( 10 , 2 ), c CHAR (5));
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                                                 ^ - meta.statement
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.table.sql
+--             ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
+--              ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^^^^^ meta.group.table-columns.sql storage.type.sql
+--                       ^ meta.group.table-columns.sql - storage
+--                        ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                          ^^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                              ^ meta.group.table-columns.sql punctuation.separator.sequence.sql
+--                                ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                  ^^^^^^^ meta.group.table-columns.sql storage.type.sql
+--                                          ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                                            ^^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                               ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.separator.sequence.sql
+--                                                 ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                   ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                                      ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                                        ^^^^ meta.group.table-columns.sql storage.type.sql
+--                                                             ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                                                              ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                               ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                                                ^ meta.group.table-columns.sql punctuation.section.group.end.sql
+--                                                                 ^ punctuation.terminator.statement.sql
+
 -- CREATE OR REPLACE TABLE <table name> ( <column name> <column definition> )
 ;CREATE OR REPLACE TABLE foo (id INTEGER PRIMARY KEY);
  -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
@@ -13840,6 +13872,26 @@ SELECT * FROM table FORCE INDEX FOR GROUP BY (Name)
 --                                           ^ punctuation.section.sequence.begin.sql
 --                                            ^^^^ meta.index-name.sql
 --                                                ^ punctuation.section.group.end.sql
+
+-- SELECT CAST ( <column name> AS <data type> ( <length> ) ) , DATE ( <column name> ) FROM <table name> ;
+--   (spaces around the length)
+SELECT CAST(a AS CHAR ( 10 )), DATE (d) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                            ^ - meta.statement
+--     ^^^^ meta.function-call.sql support.function.sql
+--          ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--            ^^ meta.function-call.sql meta.group.sql keyword.operator.assignment.as.sql
+--               ^^^^ meta.function-call.sql meta.group.sql storage.type.sql
+--                    ^ meta.function-call.sql meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                      ^^ meta.function-call.sql meta.group.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^ meta.function-call.sql meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                          ^ meta.function-call.sql punctuation.section.arguments.end.sql
+--                             ^^^^ meta.function-call.sql support.function.sql - storage
+--                                   ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                      ^^^^ keyword.other.dml.sql
+--                                           ^ meta.table-name.sql
+--                                            ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM <table name> USE INDEX FOR GROUP BY ( <index name> )
 SELECT * FROM table USE INDEX FOR GROUP BY (Name)

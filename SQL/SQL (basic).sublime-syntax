@@ -8071,19 +8071,11 @@ contexts:
       set:
         - maybe-after-type
         - maybe-interval-type-qualifier
-    - match: |-
-        (?x)
-        \b(?: {{simple_types}} | {{types_with_optional_number}} )
-        (?: ((\()(\d+{{large_object_length_multiplier}})(?:\s*(,)\s*(\d+))?(\)) | \b(?!\s*\() ) )
+    - match: \b{{built_in_type_names}}\b(?={{type_length_args}}|(?!\s*\())
       scope: storage.type.sql
-      captures:
-        1: meta.parens.sql
-        2: punctuation.definition.parens.begin.sql
-        3: meta.number.integer.decimal.sql constant.numeric.value.sql
-        4: punctuation.separator.sequence.sql
-        5: meta.number.integer.decimal.sql constant.numeric.value.sql
-        6: punctuation.definition.parens.end.sql
-      set: maybe-after-type
+      set:
+        - maybe-after-type
+        - maybe-type-length-group
 
   maybe-after-type:
     # hook: dialects prepend type suffixes (PostgreSQL array bounds)
@@ -8094,6 +8086,23 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  maybe-type-length-group:
+    # see <predefined type>: ( <length> [ , <scale> ] )
+    - match: \(
+      scope: punctuation.definition.parens.begin.sql
+      set: inside-type-length-group
+    - include: else-pop
+
+  inside-type-length-group:
+    - meta_scope: storage.type.sql meta.parens.sql
+    - match: \)
+      scope: punctuation.definition.parens.end.sql
+      pop: 1
+    - match: \d+{{large_object_length_multiplier}}
+      scope: meta.number.integer.decimal.sql constant.numeric.value.sql
+    - include: comma-separators
+    - include: pop-before-terminator
 
   expect-user-type:
     - match: (?=\S)
@@ -8153,18 +8162,9 @@ contexts:
   built-in-types:
     # <predefined type> ::= <character string type> | <binary string type> | <numeric type> | ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
-    - match: |-
-        (?x)
-        \b(?: {{simple_types}} | {{types_with_optional_number}} )
-        (?: ((\()(\d+{{large_object_length_multiplier}})(?:\s*(,)\s*(\d+))?(\)) | \b(?!\s*\() ) )
+    - match: \b{{built_in_type_names}}\b(?={{type_length_args}}|(?!\s*\())
       scope: storage.type.sql
-      captures:
-        1: meta.parens.sql
-        2: punctuation.definition.parens.begin.sql
-        3: meta.number.integer.decimal.sql constant.numeric.value.sql
-        4: punctuation.separator.sequence.sql
-        5: meta.number.integer.decimal.sql constant.numeric.value.sql
-        6: punctuation.definition.parens.end.sql
+      push: maybe-type-length-group
     - include: type-modifier-keywords
 
   expect-types:
@@ -9497,6 +9497,10 @@ variables:
   # <multiplier> ::= K | M | G | T | P
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#large-object-length
   large_object_length_multiplier: (?i:[kmgtp]\b)?
+  built_in_type_names: (?:{{simple_types}}|{{types_with_optional_number}})
+  # ( <length> [ , <scale> ] ) after a built-in type name (any other bracket makes the name a
+  # function call, e.g. MySQL DATE ( <expression> ))
+  type_length_args: \s*\(\s*\d+{{large_object_length_multiplier}}\s*(?:,\s*\d+\s*)?\)
 
   # modifiers following a type name, e.g. UNSIGNED (WITH TIME ZONE has its own rule)
   type_modifiers: (?!)

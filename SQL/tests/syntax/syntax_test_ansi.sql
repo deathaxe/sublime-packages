@@ -4839,6 +4839,78 @@ CREATE GLOBAL TEMPORARY TABLE tmp (
 );
 -- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> ( <length> [ , <scale> ] ) , ... )
+--   (spaces around the length)
+CREATE TABLE t (a VARCHAR ( 10 ), b DECIMAL ( 10 , 2 ), c CHAR (5));
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                                                 ^ - meta.statement
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.table.sql
+--             ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
+--              ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^^^^^ meta.group.table-columns.sql storage.type.sql
+--                       ^ meta.group.table-columns.sql - storage
+--                        ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                          ^^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                              ^ meta.group.table-columns.sql punctuation.separator.sequence.sql
+--                                ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                  ^^^^^^^ meta.group.table-columns.sql storage.type.sql
+--                                          ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                                            ^^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                               ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.separator.sequence.sql
+--                                                 ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                   ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                                      ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                                        ^^^^ meta.group.table-columns.sql storage.type.sql
+--                                                             ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                                                              ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                               ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                                                ^ meta.group.table-columns.sql punctuation.section.group.end.sql
+--                                                                 ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type>
+--   ( <length> ) )  (the length on the next line)
+CREATE TABLE t (a VARCHAR
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.table.sql
+--             ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
+--              ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^^^^^ meta.group.table-columns.sql storage.type.sql
+    (10));
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--^^^^^^^ meta.statement.create.sql meta.table.sql
+--       ^ - meta.statement
+--  ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--   ^^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--     ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--      ^ meta.group.table-columns.sql punctuation.section.group.end.sql
+--       ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> ( <length>
+--   (an unclosed length on the next line ends at the terminator)
+CREATE TABLE t (a VARCHAR
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.table.sql
+--             ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
+--              ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^^^^^ meta.group.table-columns.sql storage.type.sql
+    (10;
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--^^^^^ meta.statement.create.sql meta.table.sql
+--     ^ - meta.statement
+--  ^ meta.group.table-columns.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--   ^^ meta.group.table-columns.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--     ^ punctuation.terminator.statement.sql - storage
+
 -- CREATE TABLE <table name> ( <column definition> [ , ... ] , <table constraint definition> )
 CREATE TABLE t (
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
@@ -9339,6 +9411,24 @@ SELECT "Quoted Column", plain FROM "My Table";
 --                            ^^^^ keyword.other.dml.sql
 --                                 ^^^^^^^^^^ meta.table-name.sql
 --                                           ^ punctuation.terminator.statement.sql
+
+-- SELECT CAST ( <column name> AS <data type> ( <length> ) ) FROM <table name> ;
+--   (spaces around the length)
+SELECT CAST(a AS CHAR ( 10 )) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                  ^ - meta.statement
+--     ^^^^ meta.function-call.sql support.function.sql
+--          ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--            ^^ meta.function-call.sql meta.group.sql keyword.operator.assignment.as.sql
+--               ^^^^ meta.function-call.sql meta.group.sql storage.type.sql
+--                    ^ meta.function-call.sql meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
+--                      ^^ meta.function-call.sql meta.group.sql storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^ meta.function-call.sql meta.group.sql storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                          ^ meta.function-call.sql punctuation.section.arguments.end.sql
+--                            ^^^^ keyword.other.dml.sql
+--                                 ^ meta.table-name.sql
+--                                  ^ punctuation.terminator.statement.sql
 
 -- SELECT <backquoted identifier> FROM <table name>  (not ISO)
 SELECT `col` FROM t;
