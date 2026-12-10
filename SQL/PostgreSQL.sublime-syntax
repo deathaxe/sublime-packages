@@ -4051,6 +4051,12 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
+  identifier-part:
+    # <unicode escape identifier> ::= U& " <character> ... " [ UESCAPE '<escape character>' ]
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS
+    - meta_prepend: true
+    - include: unicode-delimited-identifier-part
+
   pgsql-expect-extension-declaration-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -4081,12 +4087,6 @@ contexts:
     - include: comments
     - match: (?=\S)
       set: [pgsql-member-name, single-identifier]
-
-  identifier-part:
-    # <unicode escape identifier> ::= U& " <character> ... " [ UESCAPE '<escape character>' ]
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS
-    - meta_prepend: true
-    - include: unicode-delimited-identifier-part
 
   pgsql-member-name:
     - meta_include_prototype: false

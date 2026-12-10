@@ -239,12 +239,6 @@ contexts:
     - match: (?=\S)
       push: cql-batch-statement-list-item
 
-  cql-batch-statement-list-item:
-    # a modification statement of a batch
-    - match: (?=\b(?i:apply)\b)
-      pop: 1
-    - include: statement-list-item
-
   cql-batch-end:
     # see <batch statement>: APPLY BATCH (ends the batch statement)
     - match: \b(?i:batch)\b
@@ -252,6 +246,12 @@ contexts:
       pop: 2
     - match: (?=\S)
       pop: 2
+
+  cql-batch-statement-list-item:
+    # a modification statement of a batch
+    - match: (?=\b(?i:apply)\b)
+      pop: 1
+    - include: statement-list-item
 
   cql-maybe-batch-type:
     # see <batch statement>: [ UNLOGGED | COUNTER ] BATCH

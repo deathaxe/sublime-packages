@@ -8,6 +8,14 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
+  sql-fragments:
+    # (the statements come first: FOR of other statements, words followed by :: or :)
+    - meta_prepend: true
+    - include: tsql-pivot-clauses
+    - include: tsql-for-clauses
+    - include: static-method-invocations
+    - include: tsql-label-definitions
+
   dml-statement:
     - meta_append: true
     - include: tsql-bulk-insert-statement
@@ -22,14 +30,6 @@ contexts:
     - include: tsql-print-statement
     - include: tsql-raiserror-statement
     - include: tsql-trigger-statement
-
-  sql-fragments:
-    # (the statements come first: FOR of other statements, words followed by :: or :)
-    - meta_prepend: true
-    - include: tsql-pivot-clauses
-    - include: tsql-for-clauses
-    - include: static-method-invocations
-    - include: tsql-label-definitions
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
@@ -1516,6 +1516,11 @@ contexts:
 
 ###[ DML WITH CLAUSES ]########################################################
 
+  inside-other-with-clause:
+    - meta_prepend: true
+    # see <table hint clause> (WITH at the end of a line, options on the next one)
+    - include: tsql-with-group
+
   expect-first-with-list-element:
     - meta_prepend: true
     # <with xmlnamespaces> ::= WITH XMLNAMESPACES ( <xmlnamespace declaration item> [ , ... ] )
@@ -1549,11 +1554,6 @@ contexts:
       scope: entity.name.namespace.tsql
       pop: 1
     - include: else-pop
-
-  inside-other-with-clause:
-    - meta_prepend: true
-    # see <table hint clause> (WITH at the end of a line, options on the next one)
-    - include: tsql-with-group
 
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
@@ -1876,19 +1876,19 @@ contexts:
     - match: (?=\S)
       push: [tsql-try-catch-statement-list-item, maybe-query-expression-group]
 
-  tsql-try-catch-statement-list-item:
-    # a statement of a TRY or CATCH block
-    - match: (?=\b(?i:end)\b\s+(?i:try|catch)\b)
-      pop: 1
-    - include: tsql-pop-before-go
-    - include: statement-list-item
-
   tsql-maybe-try-catch-block-end-keyword:
     # pops the block as well
     - match: \b(?i:try|catch)\b
       scope: keyword.control.exception.tsql
       pop: 2
     - include: else-pop
+
+  tsql-try-catch-statement-list-item:
+    # a statement of a TRY or CATCH block
+    - match: (?=\b(?i:end)\b\s+(?i:try|catch)\b)
+      pop: 1
+    - include: tsql-pop-before-go
+    - include: statement-list-item
 
   tsql-maybe-waitfor-keyword:
     # <waitfor statement> ::= WAITFOR { DELAY '<time to pass>' | TIME '<time to execute>'
@@ -2453,6 +2453,47 @@ contexts:
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
+  maybe-function-parameter-list:
+    # <create procedure statement> ::= CREATE [ OR ALTER ] { PROC | PROCEDURE }
+    #   [ <schema name> . ] <procedure name> [ ; <number> ] [ <procedure parameter> [ , ... ] ]
+    #   [ WITH <procedure option> [ , ... ] ] [ FOR REPLICATION ]
+    #   AS { [ BEGIN ] <sql statement> [ ; ] [ ... ] [ END ] }
+    # (parameters without parentheses)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
+    - meta_prepend: true
+    - match: (;)\s*(\d+)
+      captures:
+        1: punctuation.separator.sequence.tsql
+        2: meta.number.integer.decimal.sql constant.numeric.value.sql
+    - match: (?=@)
+      set: tsql-maybe-unparenthesized-function-parameter-list
+
+  expect-parameter-name:
+    # <procedure parameter> ::= <parameter name> [ <type schema name> . ] <data type>
+    #   [ VARYING ] [ NULL ] [ = <default> ] [ OUT | OUTPUT | READONLY ]
+    # <function parameter> ::= <parameter name> [ AS ] [ <type schema name> . ] <data type>
+    #   [ NULL ] [ = <default> ] [ READONLY ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
+    - meta_prepend: true
+    - match: (@){{simple_identifier}}
+      captures:
+        0: variable.parameter.sql
+        1: punctuation.definition.variable.tsql
+      set: maybe-assignment-as
+
+  tsql-maybe-unparenthesized-function-parameter-list:
+    - clear_scopes: 1
+    - meta_scope: meta.function.parameters.sql
+    - include: comma-separators
+    - match: (?=@)
+      push:
+        - maybe-default-value
+        - maybe-type-modifier
+        - expect-type
+        - expect-parameter-name
+    - include: else-pop
+
   expect-function-characteristic-list:
     - meta_prepend: true
     # see <create procedure statement>: WITH <procedure option> [ , ... ]
@@ -2516,47 +2557,6 @@ contexts:
       scope: constant.language.tsql
       pop: 1
     - include: maybe-single-string
-
-  maybe-function-parameter-list:
-    # <create procedure statement> ::= CREATE [ OR ALTER ] { PROC | PROCEDURE }
-    #   [ <schema name> . ] <procedure name> [ ; <number> ] [ <procedure parameter> [ , ... ] ]
-    #   [ WITH <procedure option> [ , ... ] ] [ FOR REPLICATION ]
-    #   AS { [ BEGIN ] <sql statement> [ ; ] [ ... ] [ END ] }
-    # (parameters without parentheses)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
-    - meta_prepend: true
-    - match: (;)\s*(\d+)
-      captures:
-        1: punctuation.separator.sequence.tsql
-        2: meta.number.integer.decimal.sql constant.numeric.value.sql
-    - match: (?=@)
-      set: tsql-maybe-unparenthesized-function-parameter-list
-
-  expect-parameter-name:
-    # <procedure parameter> ::= <parameter name> [ <type schema name> . ] <data type>
-    #   [ VARYING ] [ NULL ] [ = <default> ] [ OUT | OUTPUT | READONLY ]
-    # <function parameter> ::= <parameter name> [ AS ] [ <type schema name> . ] <data type>
-    #   [ NULL ] [ = <default> ] [ READONLY ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
-    - meta_prepend: true
-    - match: (@){{simple_identifier}}
-      captures:
-        0: variable.parameter.sql
-        1: punctuation.definition.variable.tsql
-      set: maybe-assignment-as
-
-  tsql-maybe-unparenthesized-function-parameter-list:
-    - clear_scopes: 1
-    - meta_scope: meta.function.parameters.sql
-    - include: comma-separators
-    - match: (?=@)
-      push:
-        - maybe-default-value
-        - maybe-type-modifier
-        - expect-type
-        - expect-parameter-name
-    - include: else-pop
 
 ###[ LIKE EXPRESSIONS ]########################################################
 

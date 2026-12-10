@@ -2849,12 +2849,6 @@ contexts:
       scope: storage.modifier.sql
       set: mysql-inside-function-language-clause
 
-  maybe-routine-characteristic-keyword:
-    # see <sql security clause>
-    - meta_prepend: true
-    - match: \b(?i:definer|invoker)\b
-      scope: constant.language.user.sql
-
   mysql-inside-function-language-clause:
     - match: \b(?i:javascript)\b
       scope: constant.other.language.sql
@@ -2956,6 +2950,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-function-loadable.html
     - match: \b(?i:soname)\b
       scope: keyword.other.ddl.sql
+
+  maybe-routine-characteristic-keyword:
+    # see <sql security clause>
+    - meta_prepend: true
+    - match: \b(?i:definer|invoker)\b
+      scope: constant.language.user.sql
 
 ###[ INDEX EXPRESSIONS ]#######################################################
 
