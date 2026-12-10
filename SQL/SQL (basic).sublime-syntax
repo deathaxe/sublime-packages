@@ -5091,6 +5091,12 @@ contexts:
     - match: \b(?i:translate|convert)(?=\s*\()
       scope: support.function.sql
       push: maybe-transcoding-argument-list
+    # <normalize function> ::= NORMALIZE ( <character value expression>
+    #   [ , <normal form> [ , <normalize function result length> ] ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normalize-function
+    - match: \b(?i:normalize)(?=\s*\()
+      scope: support.function.sql
+      push: maybe-normalize-argument-list
 
   maybe-cast-argument-list:
     # <cast specification> ::=
@@ -5170,6 +5176,27 @@ contexts:
   maybe-char-length-units:
     - match: \b{{char_length_units}}\b
       scope: keyword.other.unit.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-normalize-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-normalize-argument-list
+    - include: else-pop
+
+  inside-normalize-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - match: ','
+      scope: punctuation.separator.arguments.sql
+      push: maybe-normal-form
+    - include: expressions-or-column-names
+
+  maybe-normal-form:
+    - match: \b{{normal_forms}}\b
+      scope: constant.language.normal-form.sql
       pop: 1
     - include: else-pop
 

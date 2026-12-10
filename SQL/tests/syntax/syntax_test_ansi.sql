@@ -196,6 +196,25 @@
 --                    ^ punctuation.separator.arguments.sql
 --                      ^ meta.column-name.sql
 
+-- <normalize function> ::= NORMALIZE ( <character value expression>
+--   [ , <normal form> [ , <normalize function result length> ] ] )
+    NORMALIZE ( s ) , NORMALIZE ( s , NFKC ) , NORMALIZE ( nfc , NFD , 10 )
+--  ^^^^^^^^^^^^^^^ meta.function-call.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^^^^^^^ support.function.sql
+--              ^ meta.column-name.sql
+--                    ^^^^^^^^^ support.function.sql
+--                                ^ meta.column-name.sql
+--                                  ^ punctuation.separator.arguments.sql
+--                                    ^^^^ constant.language.normal-form.sql
+--                                             ^^^^^^^^^ support.function.sql
+--                                                         ^^^ meta.column-name.sql
+--                                                             ^ punctuation.separator.arguments.sql
+--                                                               ^^^ constant.language.normal-form.sql
+--                                                                   ^ punctuation.separator.arguments.sql
+--                                                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
