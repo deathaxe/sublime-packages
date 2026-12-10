@@ -626,6 +626,26 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                       ^^^^^^ support.type.sql
 --                                                ^^^^^^^^^^^ support.function.user.sql
 
+-- <fold> ::= UPPER ( <character value expression> ) ,
+--   <width bucket function> ::= WIDTH_BUCKET ( <operand> , <bound 1> , <bound 2> , <count> ) ,
+--   <trim array function> ::= TRIM_ARRAY ( <array value expression> , <numeric value expression> ) ,
+--   <window function> ::= ROW_NUMBER ( ) OVER <window specification>
+--     | { LEAD | LAG } ( <value expression> ) OVER <window name>
+    UPPER ( a ) , WIDTH_BUCKET ( a , 0 , 10 , 5 ) , TRIM_ARRAY ( arr , 1 ) , ROW_NUMBER ( ) OVER ( ) , LAG ( a ) OVER w
+--  ^^^^^^^^^^^ meta.function-call.sql
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--                                                                           ^^^^^^^^^^^^^^ meta.function-call.sql
+--                                                                                                     ^^^^^^^^^ meta.function-call.sql
+--  ^^^^^ support.function.sql
+--                ^^^^^^^^^^^^ support.function.sql
+--                                                  ^^^^^^^^^^ support.function.sql
+--                                                                           ^^^^^^^^^^ support.function.sql
+--                                                                                          ^^^^ keyword.other.sql
+--                                                                                                     ^^^ support.function.sql
+--                                                                                                               ^^^^ keyword.other.sql
+--                                                                                                                    ^ meta.window-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
@@ -13099,6 +13119,22 @@ SELECT * FROM t WHERE a LIKE_REGEX 'x_%' FLAG 'i' AND a NOT LIKE_REGEX 'y' ;
 --                                                      ^^^ keyword.operator.logical.sql
 --                                                          ^^^^^^^^^^ keyword.operator.comparison.sql
 --                                                                     ^^^ meta.string.sql string.quoted.single.sql - meta.string.like
+
+-- SELECT <column name> [ , ... ] FROM <table name>  (non-reserved words are names)
+SELECT ordering , flag , overflow , descriptor , plan , nested , uescape , octets , ordinality , path FROM t ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                           ^ - meta.statement
+--     ^^^^^^^^ meta.column-name.sql
+--                ^^^^ meta.column-name.sql
+--                       ^^^^^^^^ meta.column-name.sql
+--                                  ^^^^^^^^^^ meta.column-name.sql
+--                                               ^^^^ meta.column-name.sql
+--                                                      ^^^^^^ meta.column-name.sql
+--                                                               ^^^^^^^ meta.column-name.sql
+--                                                                         ^^^^^^ meta.column-name.sql
+--                                                                                  ^^^^^^^^^^ meta.column-name.sql
+--                                                                                               ^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements
