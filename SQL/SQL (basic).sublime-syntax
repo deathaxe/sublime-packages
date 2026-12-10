@@ -3092,52 +3092,6 @@ contexts:
         - query-expression-group
         - group
 
-  select-statements:
-    # a SELECT nested in a construct continuing after it (INSERT ... SELECT ... ON CONFLICT,
-    # JSON_ARRAY ( SELECT ... RETURNING ... ))
-    - match: \b(?i:select)\b
-      scope: keyword.other.verb.dml.sql
-      push:
-        - inside-select-statement
-        - maybe-select-modifiers
-
-  select-statement:
-    - match: \b(?i:select)\b
-      scope: keyword.other.verb.dml.sql
-      set:
-        - inside-select-statement
-        - maybe-select-modifiers
-
-  inside-select-statement:
-    # <query specification> ::=
-    #   SELECT [ <set quantifier> ] <select list> <table expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-specification
-    - meta_scope: meta.statement.select.sql
-    # UNION/INTERSECT/EXCEPT SELECT ... is part of the same statement
-    - match: \b(?i:select)\b
-      scope: keyword.other.verb.dml.sql
-    - include: all-quantifiers
-    - include: inside-query-expression
-
-  inside-query-expression:
-    # <query expression> ::= [ <with clause> ] <query expression body> [ <order by clause> ]
-    #   [ <result offset clause> ] [ <fetch first clause> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
-    # (inline: a query continues after set operations and ends before the
-    # trailing clauses of views)
-    - match: |-
-        (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
-               | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b
-               | \b{{with_query_start}} )
-      pop: 1
-    - include: dml-clauses
-    - include: other-with-clauses
-    - include: sql-fragments
-
-  maybe-select-modifiers:
-    # the modifiers right after SELECT (dialects prepend theirs)
-    - include: else-pop
-
   query-expression-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -3166,6 +3120,52 @@ contexts:
   inside-query-expression-tail:
     - meta_scope: meta.statement.select.sql
     - include: inside-query-expression
+
+  inside-query-expression:
+    # <query expression> ::= [ <with clause> ] <query expression body> [ <order by clause> ]
+    #   [ <result offset clause> ] [ <fetch first clause> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
+    # (inline: a query continues after set operations and ends before the
+    # trailing clauses of views)
+    - match: |-
+        (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
+               | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b
+               | \b{{with_query_start}} )
+      pop: 1
+    - include: dml-clauses
+    - include: other-with-clauses
+    - include: sql-fragments
+
+  select-statements:
+    # a SELECT nested in a construct continuing after it (INSERT ... SELECT ... ON CONFLICT,
+    # JSON_ARRAY ( SELECT ... RETURNING ... ))
+    - match: \b(?i:select)\b
+      scope: keyword.other.verb.dml.sql
+      push:
+        - inside-select-statement
+        - maybe-select-modifiers
+
+  select-statement:
+    - match: \b(?i:select)\b
+      scope: keyword.other.verb.dml.sql
+      set:
+        - inside-select-statement
+        - maybe-select-modifiers
+
+  inside-select-statement:
+    # <query specification> ::=
+    #   SELECT [ <set quantifier> ] <select list> <table expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-specification
+    - meta_scope: meta.statement.select.sql
+    # UNION/INTERSECT/EXCEPT SELECT ... is part of the same statement
+    - match: \b(?i:select)\b
+      scope: keyword.other.verb.dml.sql
+    - include: all-quantifiers
+    - include: inside-query-expression
+
+  maybe-select-modifiers:
+    # the modifiers right after SELECT (dialects prepend theirs)
+    - include: else-pop
 
 ###[ DML SET STATEMENTS ]######################################################
 
@@ -6954,12 +6954,6 @@ contexts:
         - maybe-like-string-followed-by-escape-hash
         - maybe-like-string-followed-by-unknown-escape
 
-  maybe-xquery-option-flag-clause:
-    - match: \b(?i:flag)\b
-      scope: keyword.operator.word.sql
-      pop: 1
-    - include: else-pop
-
   maybe-like-string-followed-by-escape-caret:
     - meta_include_prototype: false
     - include: similar-predicate-keywords
@@ -7114,6 +7108,12 @@ contexts:
       fail: like-expressions
     - include: else-pop
 
+  maybe-xquery-option-flag-clause:
+    - match: \b(?i:flag)\b
+      scope: keyword.operator.word.sql
+      pop: 1
+    - include: else-pop
+
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   braces-end:
@@ -7182,15 +7182,25 @@ contexts:
       scope: keyword.other.dml.sql
       set: expect-table-name
 
-  table-name-not-function-call:
+  table-name-or-subquery:
     - meta_include_prototype: false
-    - match: ''
+    - include: comments
+    # <lateral derived table> ::= LATERAL <table subquery>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#lateral-derived-table
+    - match: \b(?i:lateral)\b
+      scope: keyword.other.dml.sql
+    # <only spec> ::= ONLY ( <table or query name> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#only-spec
+    - match: (?=\b(?i:only)\b)
       set:
         - maybe-after-table-name
         - maybe-table-alias
-        - maybe-table-name-fail-if-function-call
-        - table-name
-        - single-identifier
+        - target-table
+    - include: json-table-function
+    - include: graph-table-function
+    - include: table-function
+    - include: table-subquery
+    - include: table-name-or-function-call
 
   maybe-after-table-name:
     # hook for clauses following a table name and its alias (e.g. index hints)
@@ -7405,32 +7415,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-table-name-fail-if-function-call:
-    - meta_include_prototype: false
-    - match: (?=\()
-      fail: table-name-or-function-call
-    - include: else-pop
-
-  table-name-or-subquery:
-    - meta_include_prototype: false
-    - include: comments
-    # <lateral derived table> ::= LATERAL <table subquery>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#lateral-derived-table
-    - match: \b(?i:lateral)\b
-      scope: keyword.other.dml.sql
-    # <only spec> ::= ONLY ( <table or query name> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#only-spec
-    - match: (?=\b(?i:only)\b)
-      set:
-        - maybe-after-table-name
-        - maybe-table-alias
-        - target-table
-    - include: json-table-function
-    - include: graph-table-function
-    - include: table-function
-    - include: table-subquery
-    - include: table-name-or-function-call
-
   # built-in table-valued functions in FROM (dialects prepend their own; UNNEST ( ... ) and
   # TABLE ( ... ) are calls of `table-name-or-function-call`)
   table-function: []
@@ -7443,15 +7427,21 @@ contexts:
         - table-name-not-function-call
         - table-valued-function-call
 
-  table-subquery:
-    # <derived table> ::= <table subquery>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-table
-    - match: \(
-      scope: punctuation.section.group.begin.sql
+  table-name-not-function-call:
+    - meta_include_prototype: false
+    - match: ''
       set:
+        - maybe-after-table-name
         - maybe-table-alias
-        - inside-group
-        - maybe-statement
+        - maybe-table-name-fail-if-function-call
+        - table-name
+        - single-identifier
+
+  maybe-table-name-fail-if-function-call:
+    - meta_include_prototype: false
+    - match: (?=\()
+      fail: table-name-or-function-call
+    - include: else-pop
 
   table-valued-function-call:
     - meta_include_prototype: false
@@ -7466,6 +7456,16 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: support.function.sql
     - include: immediately-pop
+
+  table-subquery:
+    # <derived table> ::= <table subquery>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-table
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-table-alias
+        - inside-group
+        - maybe-statement
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 

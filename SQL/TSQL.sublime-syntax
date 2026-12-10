@@ -2702,10 +2702,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-table-name-fail-if-function-call:
-    - meta_prepend: true
-    - include: tsql-legacy-table-hints
-
   table-function:
     - meta_prepend: true
     # <openxml function> ::= OPENXML ( <idoc> , <rowpattern> [ , <flags> ] )
@@ -2772,6 +2768,10 @@ contexts:
         - with-clause-meta
         - maybe-column-declaration-list
     - include: else-pop
+
+  maybe-table-name-fail-if-function-call:
+    - meta_prepend: true
+    - include: tsql-legacy-table-hints
 
   table-subquery:
     - meta_append: true
