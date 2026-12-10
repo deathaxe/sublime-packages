@@ -4869,6 +4869,26 @@ contexts:
       scope: storage.modifier.sql
     - include: expect-simple-value-specification
 
+  pipe-statement:
+    # <pipe row statement> ::= PIPE ROW <PTF descriptor name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pipe-row-statement
+    - match: \b(?i:pipe)\b
+      scope: keyword.other.verb.dynamic.sql
+      set:
+        - pipe-meta
+        - maybe-pipe-row-keyword
+
+  pipe-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.pipe.sql
+    - include: immediately-pop
+
+  maybe-pipe-row-keyword:
+    - match: \b(?i:row)\b
+      scope: keyword.other.sql
+      set: expect-other-name
+    - include: else-pop
+
   prepare-statement:
     # <prepare statement> ::= PREPARE <SQL statement name> [ <attributes specification> ]
     #   FROM <SQL statement variable>
@@ -4922,6 +4942,48 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
     - include: grant
     - include: expect-other-names
+
+###[ LOCATOR STATEMENTS ]######################################################
+
+  free-statement:
+    # <free locator statement> ::= FREE LOCATOR <locator reference>
+    #   [ { , <locator reference> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#free-locator-statement
+    - match: \b(?i:free)\b
+      scope: keyword.other.verb.dml.sql
+      set:
+        - free-meta
+        - inside-locator-statement
+
+  free-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.free.sql
+    - include: immediately-pop
+
+  hold-statement:
+    # <hold locator statement> ::= HOLD LOCATOR <locator reference>
+    #   [ { , <locator reference> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#hold-locator-statement
+    - match: \b(?i:hold)\b
+      scope: keyword.other.verb.dml.sql
+      set:
+        - hold-meta
+        - inside-locator-statement
+
+  hold-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.hold.sql
+    - include: immediately-pop
+
+  inside-locator-statement:
+    # <locator reference> ::= <host parameter name> | <embedded variable name>
+    #   | <dynamic parameter specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#locator-reference
+    - match: \b(?i:locator)\b
+      scope: keyword.other.sql
+    - include: comma-separators
+    - include: variable-parameters
+    - include: else-pop
 
 ###[ REVOKE STATEMENTS ]#######################################################
 

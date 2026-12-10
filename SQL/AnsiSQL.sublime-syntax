@@ -21,8 +21,11 @@ contexts:
     - include: deallocate-statement
     - include: describe-statement
     - include: disconnect-statement
+    - include: free-statement
     - include: get-descriptor-statement
     - include: get-statement
+    - include: hold-statement
+    - include: pipe-statement
     - include: prepare-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################

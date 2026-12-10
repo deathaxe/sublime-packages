@@ -2947,6 +2947,14 @@ DROP USER IF EXISTS iffy ;
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- FREE statements
+-- ----------------------------------------------------------------------------
+
+-- FREE LOCATOR <locator reference> (ISO SQL only)
+FREE LOCATOR a ;
+-- <- - keyword.other.verb - meta.statement.free
+
+-- ----------------------------------------------------------------------------
 -- GET statements
 -- ----------------------------------------------------------------------------
 
@@ -3428,6 +3436,14 @@ LIST ALL
 --           ^ - meta.statement
 --^^^^^^^^^^^ constant.language.cql
 --           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- PIPE statements
+-- ----------------------------------------------------------------------------
+
+-- PIPE ROW <PTF descriptor name> (ISO SQL only)
+PIPE ROW d ;
+-- <- - keyword.other.verb - meta.statement.pipe
 
 -- ----------------------------------------------------------------------------
 -- PREPARE statements

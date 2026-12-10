@@ -8121,6 +8121,14 @@ IF (@a > 0) FETCH NEXT FROM c INTO @a;
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- FREE statements
+-- ----------------------------------------------------------------------------
+
+-- FREE LOCATOR <locator reference> (ISO SQL only)
+FREE LOCATOR a ;
+-- <- - keyword.other.verb - meta.statement.free
+
+-- ----------------------------------------------------------------------------
 -- GET statements
 -- ----------------------------------------------------------------------------
 
@@ -10689,6 +10697,14 @@ OPEN MASTER KEY DECRYPTION BY PASSWORD = 'p';
 --                                        ^ meta.string.sql string.quoted.single.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- PIPE statements
+-- ----------------------------------------------------------------------------
+
+-- PIPE ROW <PTF descriptor name> (ISO SQL only)
+PIPE ROW d ;
+-- <- - keyword.other.verb - meta.statement.pipe
 
 -- ----------------------------------------------------------------------------
 -- PREPARE statements

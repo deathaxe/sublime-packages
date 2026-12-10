@@ -8043,6 +8043,22 @@ FETCH RELATIVE -1 FROM c INTO v;
 --                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- FREE statements
+-- ----------------------------------------------------------------------------
+
+-- FREE LOCATOR <locator reference> [ , ... ]
+FREE LOCATOR :a , :b ;
+-- <- meta.statement.free.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.free.sql
+--                   ^ - meta.statement
+--   ^^^^^^^ keyword.other.sql
+--           ^ punctuation.definition.variable.sql
+--            ^ variable.other.sql
+--              ^ punctuation.separator.sequence.sql
+--                ^ punctuation.definition.variable.sql
+--                 ^ variable.other.sql
+
+-- ----------------------------------------------------------------------------
 -- GET statements
 -- ----------------------------------------------------------------------------
 
@@ -8376,6 +8392,19 @@ GRANT EXECUTE ON FUNCTION s.f ( INT , VARCHAR(10) ) TO u ;
 --                          ^ meta.procedure-name.sql
 --                              ^^^ storage.type.sql
 --                                    ^^^^^^^ storage.type.sql
+
+-- ----------------------------------------------------------------------------
+-- HOLD statements
+-- ----------------------------------------------------------------------------
+
+-- HOLD LOCATOR <locator reference>
+HOLD LOCATOR :a ;
+-- <- meta.statement.hold.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^ meta.statement.hold.sql
+--              ^ - meta.statement
+--   ^^^^^^^ keyword.other.sql
+--           ^ punctuation.definition.variable.sql
+--            ^ variable.other.sql
 
 -- ----------------------------------------------------------------------------
 -- INSERT statements
@@ -8903,6 +8932,18 @@ OPEN c;
 --^^ keyword.other.verb.dml.sql
 --   ^ meta.cursor-name.sql
 --    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- PIPE statements
+-- ----------------------------------------------------------------------------
+
+-- PIPE ROW <PTF descriptor name>
+PIPE ROW d ;
+-- <- meta.statement.pipe.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^ meta.statement.pipe.sql
+--         ^ - meta.statement
+--   ^^^ keyword.other.sql
+--       ^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- PREPARE statements

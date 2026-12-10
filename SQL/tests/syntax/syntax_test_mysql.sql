@@ -11510,6 +11510,14 @@ FLUSH
 --    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- FREE statements
+-- ----------------------------------------------------------------------------
+
+-- FREE LOCATOR <locator reference> (ISO SQL only)
+FREE LOCATOR a ;
+-- <- - keyword.other.verb - meta.statement.free
+
+-- ----------------------------------------------------------------------------
 -- GET statements
 -- ----------------------------------------------------------------------------
 
@@ -13152,6 +13160,14 @@ LOCK
 --    ^ - meta.statement
 -- ^^^ constant.language.lock-type.mysql
 --    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- PIPE statements
+-- ----------------------------------------------------------------------------
+
+-- PIPE ROW <PTF descriptor name> (ISO SQL only)
+PIPE ROW d ;
+-- <- - keyword.other.verb - meta.statement.pipe
 
 -- ----------------------------------------------------------------------------
 -- PREPARE statements
