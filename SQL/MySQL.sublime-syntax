@@ -3967,6 +3967,12 @@ contexts:
     - match: \b(?i:div|mod)\b
       scope: keyword.operator.arithmetic.sql
     - include: modulo-operators
+    # <member of operator> ::= <value> MEMBER OF ( <json array> )
+    # (MEMBER is no reserved word: a column name unless OF follows)
+    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_member-of
+    - match: \b(?i:member)\b(?=\s+(?i:of)\b)
+      scope: keyword.operator.comparison.sql
+      push: maybe-predicate-of-keyword
 
   statement-terminators:
     # $$ as custom statement delimiter, see <delimiter command>

@@ -14719,6 +14719,23 @@ WHERE browser->>'$.name' = 'Chrome';
 --                                ^ punctuation.definition.string.end.sql
 --                                 ^ punctuation.terminator.statement.sql
 
+-- SELECT <value> MEMBER OF ( <json array> ) , <column name> FROM <table name> ;
+SELECT 1 MEMBER OF ('[1, 2]'), member FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                          ^ - meta.statement
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--       ^^^^^^ keyword.operator.comparison.sql
+--              ^^ keyword.operator.comparison.sql
+--                 ^ meta.group.sql punctuation.section.group.begin.sql
+--                  ^^^^^^^^ meta.group.sql meta.string.sql string.quoted.single.sql
+--                          ^ meta.group.sql punctuation.section.group.end.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^^^^^^ meta.column-name.sql - keyword
+--                                    ^^^^ keyword.other.dml.sql
+--                                         ^ meta.table-name.sql
+--                                          ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM JSON_TABLE ( <expression> , <json path> <json table columns clause> ) <alias>
 --   LEFT JOIN ...
 select *
