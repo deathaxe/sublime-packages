@@ -204,12 +204,18 @@ contexts:
     # <create access method statement> ::= CREATE ACCESS METHOD <name>
     #   TYPE { TABLE | INDEX } HANDLER <handler function>
     # https://www.postgresql.org/docs/current/sql-create-access-method.html
+    - match: \b(?i:access)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-create-access-method-keyword
+
+  pgsql-maybe-create-access-method-keyword:
     - match: \b(?i:method)\b
       scope: keyword.other.ddl.sql
       set:
         - pgsql-access-method-meta
         - pgsql-inside-create-access-method-statement
         - expect-other-creation-name
+    - include: else-pop
 
   pgsql-access-method-meta:
     - meta_include_prototype: false
@@ -1447,6 +1453,11 @@ contexts:
     # <drop access method statement> ::= DROP ACCESS METHOD [ IF EXISTS ] <name>
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-drop-access-method.html
+    - match: \b(?i:access)\b
+      scope: keyword.other.ddl.sql
+      set: pgsql-maybe-drop-access-method-keyword
+
+  pgsql-maybe-drop-access-method-keyword:
     - match: \b(?i:method)\b
       scope: keyword.other.ddl.sql
       set:
@@ -1454,6 +1465,7 @@ contexts:
         - inside-drop-common-statement
         - expect-other-name
         - maybe-if-exists-clause
+    - include: else-pop
 
 ###[ DDL DROP AGGREGATE STATEMENTS ]###########################################
 

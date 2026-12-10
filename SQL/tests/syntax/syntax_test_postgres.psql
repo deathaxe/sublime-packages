@@ -4448,6 +4448,32 @@ CREATE ACCESS METHOD m TYPE;
 --                     ^^^^ storage.modifier.psql
 --                         ^ punctuation.terminator.statement.sql
 
+-- CREATE ACCESS METHOD <name> TYPE TABLE HANDLER <handler function>
+--   (METHOD on the next line)
+CREATE ACCESS
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.access-method
+--^^^^^^^^^^^ meta.statement.create.sql - meta.access-method
+--     ^^^^^^ keyword.other.ddl.sql
+  METHOD m TYPE TABLE HANDLER h;
+-- <- meta.statement.create.sql - meta.access-method
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.access-method.sql
+--                             ^ - meta.statement
+--^^^^^^ keyword.other.ddl.sql
+--       ^ entity.name.struct.other.sql
+--         ^^^^ storage.modifier.psql
+--              ^^^^^ constant.language.psql
+--                    ^^^^^^^ keyword.other.ddl.psql
+--                            ^ meta.procedure-name.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- CREATE ACCESS (incomplete)
+CREATE ACCESS;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.access-method
+--^^^^^^^^^^^ meta.statement.create.sql - meta.access-method
+--           ^ - meta.statement
+--     ^^^^^^ keyword.other.ddl.sql
+--           ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE AGGREGATE statements
 -- ----------------------------------------------------------------------------
@@ -6719,7 +6745,7 @@ CREATE FUNCTION f ( ) RETURNS TABLE ( a int , b VARCHAR(10) ) RETURN NULL ;
 -- CREATE METHOD <method name> ( ) FOR <type name> (ISO SQL only)
 CREATE METHOD m ( ) FOR p ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
---     ^^^^^^ - meta.function
+--     ^^^^^^ - meta.function - meta.access-method
 
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
@@ -11223,6 +11249,20 @@ DROP ACCESS METHOD m;
 --          ^^^^^^ keyword.other.ddl.sql
 --                 ^ meta.other-name.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- DROP ACCESS (incomplete)
+DROP ACCESS;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.access-method
+--^^^^^^^^^ meta.statement.drop.sql - meta.access-method
+--         ^ - meta.statement
+--   ^^^^^^ keyword.other.ddl.sql
+--         ^ punctuation.terminator.statement.sql
+
+-- DROP METHOD <method name> (no PostgreSQL statement)
+DROP METHOD m;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.access-method
+--^^^^^^^^^^^^ - meta.access-method
+--           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP AGGREGATE statements
