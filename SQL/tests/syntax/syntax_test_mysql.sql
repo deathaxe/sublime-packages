@@ -6687,18 +6687,24 @@ CREATE PROCEDURE q() BEGIN
 --                                              ^^^^^ keyword.control.loop.end.sql
 --                                                   ^ punctuation.terminator.statement.sql
     REPEAT (SELECT 9) UNION (SELECT 10); UNTIL a END REPEAT;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^^^^ support.function.sql
---         ^ punctuation.section.arguments.begin.sql
---           ^^^^^ meta.column-name.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+-- ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--          ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                  ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--                           ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.statement.select.sql
+--                                    ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--                                     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--  ^^^^^^ keyword.control.loop.sql
+--         ^ punctuation.section.group.begin.sql
+--          ^^^^^^ keyword.other.verb.dml.sql
 --                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                  ^ punctuation.section.arguments.end.sql
---                    ^^^^^ support.function.sql
---                          ^ punctuation.section.arguments.begin.sql
---                            ^^^^^ meta.column-name.sql
+--                  ^ punctuation.section.group.end.sql
+--                    ^^^^^ keyword.other.dml.sql
+--                          ^ punctuation.section.group.begin.sql
+--                           ^^^^^^ keyword.other.verb.dml.sql
 --                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                    ^ punctuation.section.arguments.end.sql
+--                                    ^ punctuation.section.group.end.sql
 --                                     ^ punctuation.terminator.statement.sql
 --                                       ^^^^^ keyword.control.loop.sql
 --                                             ^ meta.column-name.sql

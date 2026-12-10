@@ -1644,9 +1644,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#while-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#repeat-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-statement
-    # (LOOP, REPEAT and DO start a statement list; REPEAT before a bracket is the REPEAT()
-    # function of MySQL and PostgreSQL)
-    - match: \b(?i:loop)\b|\b(?i:repeat)\b(?!\s*\()
+    # (LOOP, REPEAT and DO start a statement list; REPEAT before a bracket not holding a
+    # query is the REPEAT() function of MySQL and PostgreSQL)
+    - match: \b(?i:loop)\b|\b(?i:repeat)\b(?!{{repeat_function_args}})
       scope: keyword.control.loop.sql
       push: maybe-query-expression-group
     - match: \b(?i:while|until)\b
@@ -9527,6 +9527,8 @@ variables:
   elseif_keywords: (?i:elseif)
   # IF ( ... ) without THEN: the IF() function of MySQL, no IF statement
   if_function_args: \s*\((?![^;]*\b(?i:then)\b)
+  # REPEAT ( <string expression> , <count> ): a bracket not starting a query
+  repeat_function_args: \s*\((?!\s*{{subquery_start}}\b)
   dollar_quote_tag: \w*
   flow_keywords: |-
     (?xi: continue | exit | return )
