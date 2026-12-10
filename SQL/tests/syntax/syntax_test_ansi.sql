@@ -59,6 +59,7 @@
 -- Expressions
 -- ----------------------------------------------------------------------------
 
+-- <empty specification> ::= ARRAY <left bracket or trigraph> <right bracket or trigraph>
     ARRAY[]
 --  ^^^^^ keyword.declaration.sql
 --       ^^ meta.brackets.sql
@@ -1328,123 +1329,6 @@ WITH x AS (SELECT 1) SELECT * FROM x;
 --^^ meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.call
 --  ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.call
 --                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.call
-
--- ----------------------------------------------------------------------------
--- EXECUTE statements
--- ----------------------------------------------------------------------------
-
-EXECUTE statement ;
--- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.dynamic.sql
---      ^^^^^^^^^ meta.other-name.sql
---                ^ punctuation.terminator.statement.sql
-
-EXECUTE any.statement INTO USING ;
--- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.dynamic.sql
---      ^^^^^^^^^^^^^ meta.other-name.sql
---         ^ punctuation.accessor.dot.sql
---                    ^^^^ keyword.other.sql
---                         ^^^^^ keyword.other.sql
---                               ^ punctuation.terminator.statement.sql
-
-EXECUTE INTO INTO DESCRIPTOR USING USING DESCRIPTOR USING;
--- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.dynamic.sql
---      ^^^^ meta.other-name.sql
---           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.ddl.sql
---                           ^^^^^ meta.other-name.sql
---                                 ^^^^^ keyword.other.sql
---                                       ^^^^^^^^^^ keyword.other.ddl.sql
---                                                  ^^^^^ meta.other-name.sql
---                                                       ^ punctuation.terminator.statement.sql
-
-EXECUTE INTO INTO SQL DESCRIPTOR USING USING SQL DESCRIPTOR USING;
--- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.dynamic.sql
---      ^^^^ meta.other-name.sql
---           ^^^^ keyword.other.sql
---                ^^^ keyword.other.ddl.sql
---                    ^^^^^^^^^^ keyword.other.ddl.sql
---                               ^^^^^ meta.other-name.sql
---                                     ^^^^^ keyword.other.sql
---                                           ^^^ keyword.other.ddl.sql
---                                               ^^^^^^^^^^ keyword.other.ddl.sql
---                                                          ^^^^^ meta.other-name.sql
---                                                               ^ punctuation.terminator.statement.sql
-
-EXECUTE INTO INTO DESCRIPTOR what USING CURRENT_CATALOG;
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.dynamic.sql
---      ^^^^ meta.other-name.sql
---           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.ddl.sql
---                           ^^^^ meta.other-name.sql
---                                ^^^^^ keyword.other.sql
---                                      ^^^^^^^^^^^^^^^ constant.language.sql
---                                                     ^ punctuation.terminator.statement.sql
-
-EXECUTE INTO INTO DESCRIPTOR what USING COLLATION FOR ('values');
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.dynamic.sql
---      ^^^^ meta.other-name.sql
---           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.ddl.sql
---                           ^^^^ meta.other-name.sql
---                                ^^^^^ keyword.other.sql
---                                      ^^^^^^^^^ keyword.other.ddl.sql
---                                                ^^^ keyword.other.sql
---                                                    ^^^^^^^^^^ meta.group.sql
---                                                    ^ punctuation.section.group.begin.sql
---                                                     ^^^^^^^^ meta.string.sql string.quoted.single.sql
---                                                     ^ punctuation.definition.string.begin.sql
---                                                            ^ punctuation.definition.string.end.sql
---                                                             ^ punctuation.section.group.end.sql
---                                                              ^ punctuation.terminator.statement.sql
-
-EXECUTE INTO INTO DESCRIPTOR what USING ?;
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.dynamic.sql
---      ^^^^ meta.other-name.sql
---           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.ddl.sql
---                           ^^^^ meta.other-name.sql
---                                ^^^^^ keyword.other.sql
---                                      ^ constant.other.wildcard.questionmark.sql
---                                       ^ punctuation.terminator.statement.sql
-
-EXECUTE INTO INTO DESCRIPTOR what USING :host INDICATOR :param;
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.dynamic.sql
---      ^^^^ meta.other-name.sql
---           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.ddl.sql
---                           ^^^^ meta.other-name.sql
---                                ^^^^^ keyword.other.sql
---                                      ^ punctuation.definition.variable.sql
---                                       ^^^^ variable.other.sql
---                                            ^^^^^^^^^ keyword.other.sql
---                                                      ^ punctuation.definition.variable.sql
---                                                       ^^^^^ variable.other.sql
---                                                            ^ punctuation.terminator.statement.sql
-
-EXECUTE INTO INTO DESCRIPTOR what USING sql INDICATOR sql;
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---^^^^^ keyword.other.verb.dynamic.sql
---      ^^^^ meta.other-name.sql
---           ^^^^ keyword.other.sql
---                ^^^^^^^^^^ keyword.other.ddl.sql
---                           ^^^^ meta.other-name.sql
---                                ^^^^^ keyword.other.sql
---                                      ^^^ meta.other-name.sql
---                                          ^^^^^^^^^ keyword.other.sql
---                                                    ^^^ meta.other-name.sql
---                                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CLOSE statements
@@ -6705,6 +6589,139 @@ DROP VIEW v CASCADE;
 --        ^ meta.other-name.sql
 --          ^^^^^^^ keyword.other.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- EXECUTE statements
+-- ----------------------------------------------------------------------------
+
+-- EXECUTE <SQL statement name>
+EXECUTE statement ;
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^^^^^^ meta.other-name.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> INTO USING  (clauses without arguments)
+EXECUTE any.statement INTO USING ;
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^^^^^^^^^^ meta.other-name.sql
+--         ^ punctuation.accessor.dot.sql
+--                    ^^^^ keyword.other.sql
+--                         ^^^^^ keyword.other.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
+--   USING DESCRIPTOR <descriptor name>  (non-reserved words as names)
+EXECUTE INTO INTO DESCRIPTOR USING USING DESCRIPTOR USING;
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^ meta.other-name.sql
+--           ^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.ddl.sql
+--                           ^^^^^ meta.other-name.sql
+--                                 ^^^^^ keyword.other.sql
+--                                       ^^^^^^^^^^ keyword.other.ddl.sql
+--                                                  ^^^^^ meta.other-name.sql
+--                                                       ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> INTO SQL DESCRIPTOR <descriptor name>
+--   USING SQL DESCRIPTOR <descriptor name>
+EXECUTE INTO INTO SQL DESCRIPTOR USING USING SQL DESCRIPTOR USING;
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^ meta.other-name.sql
+--           ^^^^ keyword.other.sql
+--                ^^^ keyword.other.ddl.sql
+--                    ^^^^^^^^^^ keyword.other.ddl.sql
+--                               ^^^^^ meta.other-name.sql
+--                                     ^^^^^ keyword.other.sql
+--                                           ^^^ keyword.other.ddl.sql
+--                                               ^^^^^^^^^^ keyword.other.ddl.sql
+--                                                          ^^^^^ meta.other-name.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
+--   USING <general value specification>
+EXECUTE INTO INTO DESCRIPTOR what USING CURRENT_CATALOG;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^ meta.other-name.sql
+--           ^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.ddl.sql
+--                           ^^^^ meta.other-name.sql
+--                                ^^^^^ keyword.other.sql
+--                                      ^^^^^^^^^^^^^^^ constant.language.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
+--   USING <current collation specification>
+EXECUTE INTO INTO DESCRIPTOR what USING COLLATION FOR ('values');
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^ meta.other-name.sql
+--           ^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.ddl.sql
+--                           ^^^^ meta.other-name.sql
+--                                ^^^^^ keyword.other.sql
+--                                      ^^^^^^^^^ keyword.other.ddl.sql
+--                                                ^^^ keyword.other.sql
+--                                                    ^^^^^^^^^^ meta.group.sql
+--                                                    ^ punctuation.section.group.begin.sql
+--                                                     ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                     ^ punctuation.definition.string.begin.sql
+--                                                            ^ punctuation.definition.string.end.sql
+--                                                             ^ punctuation.section.group.end.sql
+--                                                              ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
+--   USING <dynamic parameter specification>
+EXECUTE INTO INTO DESCRIPTOR what USING ?;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^ meta.other-name.sql
+--           ^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.ddl.sql
+--                           ^^^^ meta.other-name.sql
+--                                ^^^^^ keyword.other.sql
+--                                      ^ constant.other.wildcard.questionmark.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
+--   USING <host parameter name> INDICATOR <host parameter name>
+EXECUTE INTO INTO DESCRIPTOR what USING :host INDICATOR :param;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^ meta.other-name.sql
+--           ^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.ddl.sql
+--                           ^^^^ meta.other-name.sql
+--                                ^^^^^ keyword.other.sql
+--                                      ^ punctuation.definition.variable.sql
+--                                       ^^^^ variable.other.sql
+--                                            ^^^^^^^^^ keyword.other.sql
+--                                                      ^ punctuation.definition.variable.sql
+--                                                       ^^^^^ variable.other.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
+--   USING <identifier> INDICATOR <identifier>  (non-reserved words as names)
+EXECUTE INTO INTO DESCRIPTOR what USING sql INDICATOR sql;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^ meta.other-name.sql
+--           ^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.ddl.sql
+--                           ^^^^ meta.other-name.sql
+--                                ^^^^^ keyword.other.sql
+--                                      ^^^ meta.other-name.sql
+--                                          ^^^^^^^^^ keyword.other.sql
+--                                                    ^^^ meta.other-name.sql
+--                                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- FETCH statements
