@@ -12188,7 +12188,8 @@ INSERT IGNORE users_partners (uid,pid) VALUES (1,1);
 INSERT INTO t SELECT * FROM u ON DUPLICATE KEY UPDATE a = 1;
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql - meta.statement.select
 -- ^^^^^^^^^^^ meta.statement.insert.sql - meta.statement.select
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql - meta.statement.select meta.statement.select
+--            ^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql - meta.statement.select meta.statement.select
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.statement.select
 --                                                         ^ - meta.statement
 -- ^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.dml.sql
@@ -16873,8 +16874,8 @@ SELECT * FROM temporary_table
 --       ^^^^ keyword.other.dml.sql
 --            ^^^^^^^^^^^^^^^ meta.table-name.sql
 ON DUPLICATE KEY UPDATE field1 = VALUES(field1), field2 = VALUES(field2);
--- <- meta.statement.insert.sql meta.statement.select.sql keyword.other.dml.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
+-- <- meta.statement.insert.sql keyword.other.dml.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.statement.select
 --                                                                      ^ - meta.statement
 -- ^^^^^^^^^ keyword.other.dml.sql
 --           ^^^ keyword.other.dml.sql

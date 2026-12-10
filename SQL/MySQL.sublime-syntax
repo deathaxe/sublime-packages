@@ -1279,6 +1279,15 @@ contexts:
     - meta_content_scope: meta.statement.replace.sql
     - include: inside-insert-columns-and-source
 
+###[ DML SELECT STATEMENTS ]###################################################
+
+  inside-query-expression:
+    # see <insert statement>: [ ON DUPLICATE KEY UPDATE <assignment list> ] follows the query
+    # of INSERT ... SELECT, which it ends
+    - meta_prepend: true
+    - match: (?=\b(?i:on\s+duplicate)\b)
+      pop: 1
+
 ###[ DML SET STATEMENTS ]######################################################
 
   inside-set-statement:
