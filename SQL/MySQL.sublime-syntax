@@ -4152,7 +4152,7 @@ variables:
   replication_targets: |-
     (?xi: binary | filter | group_replication | logs | replica | replication | slave | source
     | to )
-  string_functions: (?i:concatenate|convert|lower|substring|translate|trim|upper)
+  string_functions: (?i:concatenate|convert|lower|translate|upper)
   unquoted_option_values: (?i:utf8|utf8mb\d|tree|traditional|json)
   explainable_statements: (?i:delete|insert|replace|select|table|update|with)
   desc_statement_lookahead: |-

@@ -4737,11 +4737,11 @@ BEGIN
 --                              ^ variable.other.sql punctuation.definition.variable.sql
 --                               ^^^^^^^^^ variable.other.sql
 --                                        ^ punctuation.separator.arguments.sql
---                                          ^^^^^^^^^ support.function.string.sql
---                                                   ^ punctuation.section.group.begin.sql
+--                                          ^^^^^^^^^ support.function.sql
+--                                                   ^ punctuation.section.arguments.begin.sql
 --                                                    ^ variable.other.sql punctuation.definition.variable.sql
 --                                                     ^^^^^^^^^^^^ variable.other.sql
---                                                                 ^ punctuation.separator.sequence.sql
+--                                                                 ^ punctuation.separator.arguments.sql
 --                                                                   ^^^^^ support.function.sql
 --                                                                        ^ punctuation.section.arguments.begin.sql
 --                                                                         ^^^^ support.function.sql
@@ -4758,9 +4758,9 @@ BEGIN
 --                                                                                                             ^ keyword.operator.arithmetic.sql
 --                                                                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                ^ punctuation.section.arguments.end.sql
---                                                                                                                 ^ punctuation.separator.sequence.sql
+--                                                                                                                 ^ punctuation.separator.arguments.sql
 --                                                                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                                    ^ punctuation.section.group.end.sql
+--                                                                                                                    ^ punctuation.section.arguments.end.sql
 --                                                                                                                     ^ punctuation.section.arguments.end.sql
 --                                                                                                                      ^ punctuation.terminator.statement.sql
         SET @i = @i + 1;
@@ -15778,6 +15778,30 @@ SELECT CAST(a AS CHAR), CONVERT(a, SIGNED), CONVERT(a USING utf8mb4) FROM t;
 --                                                                   ^^^^ keyword.other.dml.sql
 --                                                                        ^ meta.table-name.sql
 --                                                                         ^ punctuation.terminator.statement.sql
+
+-- SUBSTRING ( <expression> FROM <start position> FOR <string length> ),
+--   TRIM ( BOTH <trim character> FROM <trim source> )
+SELECT SUBSTRING(a FROM 1 FOR 2), TRIM(BOTH 'x' FROM a);
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                     ^ - meta.statement
+--     ^^^^^^^^^ meta.function-call.sql support.function.sql
+--              ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--               ^ meta.column-name.sql
+--                 ^^^^ keyword.other.sql
+--                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                        ^^^ keyword.other.sql
+--                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^^^^ meta.function-call.sql support.function.sql
+--                                    ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                     ^^^^ keyword.other.sql
+--                                          ^^^ meta.string.sql string.quoted.single.sql
+--                                              ^^^^ keyword.other.sql
+--                                                   ^ meta.column-name.sql
+--                                                    ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                     ^ punctuation.terminator.statement.sql
 
 -- <window function> ::= <function> ( ) OVER ( PARTITION BY ... ORDER BY ... )
 SELECT ROW_NUMBER() OVER (PARTITION BY a ORDER BY b) FROM t;
