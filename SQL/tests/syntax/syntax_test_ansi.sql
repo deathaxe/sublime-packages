@@ -13229,6 +13229,18 @@ SELECT ((a + 1) * 2) FROM t;
 --                        ^ meta.table-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- ( <delete statement> )  (a bracket holding no query is a group, a statement nests in it)
+( DELETE FROM t );
+-- <- meta.group.sql punctuation.section.group.begin.sql - meta.statement
+--^^^^^^^^^^^^^^ meta.group.sql meta.statement.delete.sql
+--              ^ meta.group.sql - meta.statement
+--               ^ - meta.group - meta.statement
+--^^^^^^ keyword.other.verb.dml.sql
+--       ^^^^ keyword.other.dml.sql
+--            ^ meta.table-name.sql
+--              ^ punctuation.section.group.end.sql
+--               ^ punctuation.terminator.statement.sql
+
 -- ( <query expression> ) UNION ( <query expression> )  (across lines)
 (
 -- <- meta.statement.select.sql punctuation.section.group.begin.sql
