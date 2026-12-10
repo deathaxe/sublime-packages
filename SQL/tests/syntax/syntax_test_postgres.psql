@@ -12149,6 +12149,22 @@ DROP USER mapper;
 --              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- EXECUTE statements
+-- ----------------------------------------------------------------------------
+
+-- EXECUTE <name> [ ( <parameter> [ , ... ] ) ]
+EXECUTE q ( 1 , 'a' ) ;
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                    ^ - meta.statement
+--      ^ meta.other-name.sql
+--        ^ meta.group.sql punctuation.section.group.begin.sql
+--          ^ meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--            ^ meta.group.sql punctuation.separator.sequence.sql
+--              ^^^ meta.group.sql meta.string.sql string.quoted.single.sql
+--                  ^ meta.group.sql punctuation.section.group.end.sql
+
+-- ----------------------------------------------------------------------------
 -- EXPLAIN statements
 -- ----------------------------------------------------------------------------
 

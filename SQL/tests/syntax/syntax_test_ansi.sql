@@ -7749,6 +7749,22 @@ EXECUTE INTO INTO DESCRIPTOR what USING sql INDICATOR sql;
 --                                                    ^^^ meta.other-name.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
+-- EXECUTE IMMEDIATE <SQL statement variable>
+EXECUTE IMMEDIATE :src ;
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                     ^ - meta.statement
+--      ^^^^^^^^^ keyword.other.sql
+--                ^ punctuation.definition.variable.sql
+--                 ^^^ variable.other.sql
+-- EXECUTE IMMEDIATE <character string literal>
+EXECUTE IMMEDIATE 'DELETE FROM t' ;
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                                ^ - meta.statement
+--      ^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
 -- ----------------------------------------------------------------------------
 -- FETCH statements
 -- ----------------------------------------------------------------------------

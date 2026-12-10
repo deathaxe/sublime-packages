@@ -11059,6 +11059,23 @@ DROP VIEW IF EXISTS v1, v2 RESTRICT;
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- EXECUTE statements
+-- ----------------------------------------------------------------------------
+
+-- EXECUTE <statement name> USING @<variable> [ , ... ]
+EXECUTE stmt USING @a , @b ;
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                         ^ - meta.statement
+--      ^^^^ meta.other-name.sql
+--           ^^^^^ keyword.other.sql
+--                 ^ variable.other.sql punctuation.definition.variable.sql
+--                  ^ variable.other.sql
+--                    ^ punctuation.separator.sequence.sql
+--                      ^ variable.other.sql punctuation.definition.variable.sql
+--                       ^ variable.other.sql
+
+-- ----------------------------------------------------------------------------
 -- EXPLAIN statements
 -- ----------------------------------------------------------------------------
 

@@ -4459,13 +4459,24 @@ contexts:
       scope: keyword.other.verb.dynamic.sql
       set:
         - inside-execute-statement
-        - expect-other-name
+        - expect-sql-statement-name
+
+  expect-sql-statement-name:
+    # <execute immediate statement> ::= EXECUTE IMMEDIATE <SQL statement variable>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#execute-immediate-statement
+    - match: \b(?i:immediate)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: expect-other-name
 
   inside-execute-statement:
+    # (the arguments: the <SQL statement variable> of EXECUTE IMMEDIATE, vendor parameter lists)
     - meta_scope: meta.statement.execute.sql
     - include: pop-before-statement-end
     - include: input-using-clauses
     - include: output-using-clauses
+    - include: variable-parameters
+    - include: expressions
 
   deallocate-statement:
     # <deallocate prepared statement> ::= DEALLOCATE PREPARE <SQL statement name>
