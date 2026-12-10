@@ -7568,14 +7568,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
     - match: \b(?i:in)\b
       scope: keyword.operator.comparison.sql
-    # <quantified comparison predicate part 2> ::= <comp op> <quantifier> <table subquery>
-    # <quantifier> ::= <all> | <some>
-    # <all> ::= ALL
-    # <some> ::= SOME | ANY
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantified-comparison-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantifier
-    - match: \b{{quantifiers}}\b(?=\s*\()
-      scope: keyword.operator.comparison.sql
     # <overlaps predicate part 2> ::= OVERLAPS <row value predicand 2>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
     - match: \b(?i:overlaps)\b(?=\s*\()
@@ -7711,7 +7703,7 @@ contexts:
     # the assignment operators)
     - match: '[!<>]?=|<>|<|>'
       scope: keyword.operator.comparison.sql
-      pop: 1
+      set: maybe-quantifier
     - match: '[-+/*]'
       scope: keyword.operator.arithmetic.sql
       pop: 1
@@ -7748,9 +7740,23 @@ contexts:
       scope: keyword.operator.concatenation.sql
     - match: '[!<>]?=|<>|<|>'
       scope: keyword.operator.comparison.sql
+      push: maybe-quantifier
     - match: '[-+/*]'
       scope: keyword.operator.arithmetic.sql
     - include: logical-operators
+
+  maybe-quantifier:
+    # <quantified comparison predicate part 2> ::= <comp op> <quantifier> <table subquery>
+    # <quantifier> ::= <all> | <some>
+    # <all> ::= ALL
+    # <some> ::= SOME | ANY
+    # (elsewhere ANY and SOME are aggregate functions)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantified-comparison-predicate-part-2
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quantifier
+    - match: \b{{quantifiers}}\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
 
   statement-terminators:
     - match: ';'
@@ -8058,7 +8064,7 @@ variables:
   transaction_mode_constants: (?i:read|repeatable|serializable|diagnostics)
   transaction_mode_arguments: (?i:uncommitted|committed|only|write|read|size)
   aggregate_functions: |-
-    (?xi: avg | count | min | max | sum | any_value | every | stddev_(?:pop|samp)
+    (?xi: avg | count | min | max | sum | any_value | any | some | every | stddev_(?:pop|samp)
     | var_(?:pop|samp) | collect | fusion | intersection | covar_(?:pop|samp) | corr
     | regr_(?:slope|intercept|count|r2|avgx|avgy|sxx|syy|sxy) | percentile_(?:cont|disc)
     | grouping )

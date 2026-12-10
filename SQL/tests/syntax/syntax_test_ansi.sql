@@ -368,6 +368,28 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                                            ^^^^^^^^^^^^ support.function.sql
 --                                                                      ^^^^^^^^^ support.function.sql
 
+-- <quantified comparison predicate> ::= <row value predicand> <comp op> <quantifier>
+--   <table subquery>
+    a = ANY ( SELECT b FROM u ) , a < SOME ( SELECT b FROM u ) , a > ALL ( SELECT b FROM u )
+--      ^^^ keyword.operator.comparison.sql
+--                                    ^^^^ keyword.operator.comparison.sql
+--                                                                   ^^^ keyword.operator.comparison.sql
+
+-- <computational operation> ::= ANY | SOME  (aggregate functions, not quantifiers)
+    ANY ( b ) , SOME ( b )
+--  ^^^ support.function.aggregate.sql
+--      ^ punctuation.section.arguments.begin.sql
+--              ^^^^ support.function.aggregate.sql
+
+-- <quantified comparison predicate> ::= <row value predicand> <comp op> <quantifier>
+--   <table subquery>  (split over lines)
+    a =
+--  ^ meta.column-name.sql
+--    ^ keyword.operator.comparison.sql
+    ANY ( SELECT b FROM u )
+--  ^^^ keyword.operator.comparison.sql
+--      ^ punctuation.section.group.begin.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
