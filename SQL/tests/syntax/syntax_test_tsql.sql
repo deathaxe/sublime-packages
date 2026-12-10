@@ -314,6 +314,22 @@ EXEC sp_xml_preparedocument @idoc OUTPUT, @doc;
 --                                        ^^^^ support.function.user.sql
 
 -- ----------------------------------------------------------------------------
+-- ALLOCATE statements
+-- ----------------------------------------------------------------------------
+
+-- ALLOCATE <descriptor name> (ISO SQL only)
+ALLOCATE DESCRIPTOR d ;
+-- <- - keyword.other.verb - meta.statement.allocate
+
+-- GET <descriptor name> (ISO SQL only)
+GET DESCRIPTOR d ;
+-- <- - keyword.other.verb - meta.statement.get
+
+-- DESCRIBE <SQL statement name> USING DESCRIPTOR <descriptor name> (ISO SQL only)
+DESCRIBE s USING DESCRIPTOR d ;
+-- <- - keyword.other.verb - meta.statement.describe
+
+-- ----------------------------------------------------------------------------
 -- ALTER AGGREGATE statements
 -- ----------------------------------------------------------------------------
 

@@ -3193,6 +3193,10 @@ contexts:
     - match: \b{{set_statement_targets}}\b
       scope: keyword.other.sql
       pop: 1
+    # <set descriptor statement> ::= SET [ SQL ] DESCRIPTOR <descriptor name>
+    #   <set descriptor information>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-statement
+    - include: descriptor-information-targets
     - include: else-pop
 
   expect-set-role-value:
@@ -4449,6 +4453,40 @@ contexts:
 
 ###[ DYNAMIC STATEMENTS ]######################################################
 
+  allocate-statement:
+    # <allocate descriptor statement> ::= ALLOCATE [ SQL ] DESCRIPTOR <conventional descriptor name>
+    #   [ WITH MAX <occurrences> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#allocate-descriptor-statement
+    - match: \b(?i:allocate)\b
+      scope: keyword.other.verb.dynamic.sql
+      set:
+        - allocate-meta
+        - maybe-allocate-with-clause
+        - expect-descriptor-name
+        - maybe-descriptor-keyword
+
+  allocate-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.allocate.sql
+    - include: immediately-pop
+
+  maybe-allocate-with-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - maybe-occurrences
+    - include: else-pop
+
+  maybe-occurrences:
+    # <occurrences> ::= <simple value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#occurrences
+    - match: \b(?i:max)\b
+      scope: keyword.other.sql
+    - include: variable-parameters
+    - include: numbers
+    - include: else-pop
+
   execute-statement:
     # <execute statement> ::=
     #   EXECUTE <SQL statement name> [ <result using clause> ] [ <parameter using clause> ]
@@ -4493,9 +4531,156 @@ contexts:
     - include: immediately-pop
 
   inside-deallocate-statement:
+    # <deallocate descriptor statement> ::= DEALLOCATE [ SQL ] DESCRIPTOR
+    #   <conventional descriptor name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deallocate-descriptor-statement
+    - match: \b(?i:sql|descriptor)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - expect-descriptor-name
+        - maybe-descriptor-keyword
     - match: \b(?i:prepare)\b
       scope: keyword.other.sql
     - include: expect-other-name
+
+  describe-statement:
+    # <describe input statement> ::= DESCRIBE INPUT <SQL statement name> <using descriptor>
+    #   [ <nesting option> ]
+    # <describe output statement> ::= DESCRIBE [ OUTPUT ] <described object> <using descriptor>
+    #   [ <nesting option> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#describe-input-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#describe-output-statement
+    - match: \b(?i:describe)\b
+      scope: keyword.other.verb.dynamic.sql
+      set:
+        - describe-meta
+        - inside-describe-statement
+        - expect-described-object
+        - maybe-describe-direction-keyword
+
+  describe-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.describe.sql
+    - include: immediately-pop
+
+  maybe-describe-direction-keyword:
+    - match: \b(?i:input|output)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  expect-described-object:
+    # <described object> ::= <SQL statement name> | CURSOR <cursor name> STRUCTURE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#described-object
+    - match: \b(?i:cursor)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-structure-keyword
+        - expect-cursor-name
+    - include: expect-other-name
+
+  maybe-structure-keyword:
+    - match: \b(?i:structure)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  inside-describe-statement:
+    # <nesting option> ::= WITH NESTING | WITHOUT NESTING
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nesting-option
+    - include: pop-before-statement-end
+    - include: input-using-clauses
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - maybe-nesting-keyword
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push:
+        - without-clause-meta
+        - maybe-nesting-keyword
+    - include: else-pop
+
+  maybe-nesting-keyword:
+    - match: \b(?i:nesting)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  get-statement:
+    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
+    #   <get descriptor information>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
+    - match: \b(?i:get)\b
+      scope: keyword.other.verb.dynamic.sql
+      set:
+        - get-meta
+        - expect-get-statement-target
+
+  get-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.get.sql
+    - include: immediately-pop
+
+  expect-get-statement-target:
+    - include: descriptor-information-targets
+    - include: else-pop
+
+  descriptor-information-targets:
+    # [ SQL ] DESCRIPTOR <descriptor name> <get | set descriptor information>
+    - match: \b(?i:sql|descriptor)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - inside-descriptor-information
+        - expect-descriptor-name
+        - maybe-descriptor-keyword
+
+  inside-descriptor-information:
+    # <get descriptor information> ::= <get header information> [ { , <get header information> }... ]
+    #   | VALUE <item number> <get item information> [ { , <get item information> }... ]
+    # <get header information> ::= <simple target specification 1> = <header item name>
+    # <get item information> ::= <simple target specification 2> = <descriptor item name>
+    # <set descriptor information> ::= <set header information> [ { , <set header information> }... ]
+    #   | VALUE <item number> <set item information> [ { , <set item information> }... ]
+    # <set header information> ::= <header item name> = <simple value specification 1>
+    # <set item information> ::= <descriptor item name> = <simple value specification 2>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-information
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-information
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#header-item-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#descriptor-item-name
+    - include: pop-before-statement-end
+    - match: \b(?i:value)\b
+      scope: keyword.other.sql
+    - match: \b(?:{{descriptor_header_items}}|{{descriptor_items}})\b
+      scope: variable.language.descriptor.sql
+    - match: =
+      scope: keyword.operator.assignment.sql
+    - include: variable-parameters
+    - include: expressions
+
+  maybe-descriptor-keyword:
+    # see [ SQL ] DESCRIPTOR
+    - match: \b(?i:sql)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:descriptor)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  expect-descriptor-name:
+    # <conventional descriptor name> ::= <non-extended descriptor name> | <extended descriptor name>
+    # <extended descriptor name> ::= [ <scope option> ] <simple value specification>
+    # <scope option> ::= GLOBAL | LOCAL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#conventional-descriptor-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extended-descriptor-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-option
+    - match: \b(?i:global|local)\b
+      scope: storage.modifier.sql
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-string
+    - include: maybe-parameter
 
   prepare-statement:
     # <prepare statement> ::= PREPARE <SQL statement name> [ <attributes specification> ]
@@ -8858,6 +9043,19 @@ variables:
     | window )
   additional_toplevel_reserved: (?!)
   # <condition information item name> (SIGNAL ... SET, GET DIAGNOSTICS)
+  # <header item name>, <descriptor item name> (GET | SET DESCRIPTOR)
+  descriptor_header_items: |-
+    (?xi: count | key_type | dynamic_function | dynamic_function_code | top_level_count )
+  descriptor_items: |-
+    (?xi: cardinality | character_set_catalog | character_set_name | character_set_schema
+    | collation_catalog | collation_name | collation_schema | data | datetime_interval_code
+    | datetime_interval_precision | degree | indicator | key_member | length | level | name
+    | nullable | null_ordering | octet_length | parameter_mode | parameter_ordinal_position
+    | parameter_specific_catalog | parameter_specific_name | parameter_specific_schema
+    | precision | returned_cardinality | returned_length | returned_octet_length | scale
+    | scope_catalog | scope_name | scope_schema | sort_direction | type | unnamed
+    | user_defined_type_catalog | user_defined_type_name | user_defined_type_schema
+    | user_defined_type_code )
   condition_information_items: |-
     (?xi: catalog_name | class_origin | column_name | condition_number | connection_name
     | constraint_catalog

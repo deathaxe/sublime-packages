@@ -647,6 +647,43 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                                                                                    ^ meta.window-name.sql
 
 -- ----------------------------------------------------------------------------
+-- ALLOCATE statements
+-- ----------------------------------------------------------------------------
+
+-- ALLOCATE DESCRIPTOR <conventional descriptor name>
+ALLOCATE DESCRIPTOR d ;
+-- <- meta.statement.allocate.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.allocate.sql
+--                    ^ - meta.statement
+--       ^^^^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+-- ALLOCATE SQL DESCRIPTOR <scope option> <simple value specification> WITH MAX <occurrences>
+ALLOCATE SQL DESCRIPTOR GLOBAL :d WITH MAX 10 ;
+-- <- meta.statement.allocate.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.allocate.sql - meta.clause
+--                                ^^^^^^^^^^^ meta.statement.allocate.sql meta.clause.with.sql
+--                                            ^ - meta.statement
+--       ^^^ keyword.other.ddl.sql
+--           ^^^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^^^ storage.modifier.sql
+--                             ^ punctuation.definition.variable.sql
+--                              ^ variable.other.sql
+--                                ^^^^ keyword.other.sql
+--                                     ^^^ keyword.other.sql
+--                                         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- ALLOCATE DESCRIPTOR <conventional descriptor name> WITH MAX <host parameter name>
+ALLOCATE DESCRIPTOR d WITH MAX :n ;
+-- <- meta.statement.allocate.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.allocate.sql - meta.clause
+--                    ^^^^^^^^^^^ meta.statement.allocate.sql meta.clause.with.sql
+--                                ^ - meta.statement
+--                    ^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql
+--                             ^ punctuation.definition.variable.sql
+--                              ^ variable.other.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
 
@@ -6687,6 +6724,15 @@ DEALLOCATE PREPARE s ;
 --         ^^^^^^^ keyword.other.sql
 --                 ^ meta.other-name.sql
 
+-- DEALLOCATE SQL DESCRIPTOR <conventional descriptor name>
+DEALLOCATE SQL DESCRIPTOR 'd' ;
+-- <- meta.statement.deallocate.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
+--                            ^ - meta.statement
+--         ^^^ keyword.other.ddl.sql
+--             ^^^^^^^^^^ keyword.other.ddl.sql
+--                        ^^^ meta.string.sql string.quoted.single.sql
+
 -- ----------------------------------------------------------------------------
 -- DECLARE statements
 -- ----------------------------------------------------------------------------
@@ -7131,6 +7177,47 @@ WITH x AS (SELECT 1) SELECT * FROM x;
 --^^ meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.delete
 --  ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.delete
 --                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.delete
+
+-- ----------------------------------------------------------------------------
+-- DESCRIBE statements
+-- ----------------------------------------------------------------------------
+
+-- DESCRIBE <SQL statement name> USING DESCRIPTOR <descriptor name>
+DESCRIBE s USING DESCRIPTOR d ;
+-- <- meta.statement.describe.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                            ^ - meta.statement
+--       ^ meta.other-name.sql
+--         ^^^^^ keyword.other.sql
+--               ^^^^^^^^^^ keyword.other.ddl.sql
+--                          ^ meta.other-name.sql
+-- DESCRIBE INPUT <SQL statement name> USING SQL DESCRIPTOR <descriptor name> WITH NESTING
+DESCRIBE INPUT s USING SQL DESCRIPTOR d WITH NESTING ;
+-- <- meta.statement.describe.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql - meta.clause
+--                                      ^^^^^^^^^^^^ meta.statement.describe.sql meta.clause.with.sql
+--                                                   ^ - meta.statement
+--       ^^^^^ keyword.other.sql
+--             ^ meta.other-name.sql
+--               ^^^^^ keyword.other.sql
+--                     ^^^ keyword.other.ddl.sql
+--                         ^^^^^^^^^^ keyword.other.ddl.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^^^^^^^ keyword.other.sql
+-- DESCRIBE OUTPUT CURSOR <cursor name> STRUCTURE USING DESCRIPTOR <descriptor name> WITHOUT NESTING
+DESCRIBE OUTPUT CURSOR c STRUCTURE USING DESCRIPTOR d WITHOUT NESTING ;
+-- <- meta.statement.describe.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql - meta.clause
+--                                                    ^^^^^^^^^^^^^^^ meta.statement.describe.sql meta.clause.without.sql
+--                                                                    ^ - meta.statement
+--       ^^^^^^ keyword.other.sql
+--              ^^^^^^ keyword.other.sql
+--                     ^ meta.cursor-name.sql
+--                       ^^^^^^^^^ keyword.other.sql
+--                                 ^^^^^ keyword.other.sql
+--                                       ^^^^^^^^^^ keyword.other.ddl.sql
+--                                                    ^^^^^^^ keyword.other.sql
+--                                                            ^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ASSERTION statements
@@ -7874,6 +7961,42 @@ FETCH RELATIVE -1 FROM c INTO v;
 --                       ^^^^ keyword.other.sql
 --                            ^ variable.other.sql
 --                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- GET statements
+-- ----------------------------------------------------------------------------
+
+-- GET DESCRIPTOR <descriptor name> <simple target specification> = <header item name>
+GET DESCRIPTOR d :n = COUNT ;
+-- <- meta.statement.get.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                          ^ - meta.statement
+--  ^^^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.other-name.sql
+--               ^ punctuation.definition.variable.sql
+--                ^ variable.other.sql
+--                  ^ keyword.operator.assignment.sql
+--                    ^^^^^ variable.language.descriptor.sql
+-- GET SQL DESCRIPTOR <descriptor name> VALUE <item number>
+--     <simple target specification> = <descriptor item name> [ , ... ]
+GET SQL DESCRIPTOR d VALUE 1 :t = TYPE , :v = DATA ;
+-- <- meta.statement.get.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                                 ^ - meta.statement
+--  ^^^ keyword.other.ddl.sql
+--      ^^^^^^^^^^ keyword.other.ddl.sql
+--                 ^ meta.other-name.sql
+--                   ^^^^^ keyword.other.sql
+--                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^ punctuation.definition.variable.sql
+--                            ^ variable.other.sql
+--                              ^ keyword.operator.assignment.sql
+--                                ^^^^ variable.language.descriptor.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^ punctuation.definition.variable.sql
+--                                        ^ variable.other.sql
+--                                          ^ keyword.operator.assignment.sql
+--                                            ^^^^ variable.language.descriptor.sql
 
 -- ----------------------------------------------------------------------------
 -- GRANT statements
@@ -14001,6 +14124,35 @@ COMMITTED;
 --       ^ - meta.statement
 --^^^^^^^ constant.language.transaction.sql
 --       ^ punctuation.terminator.statement.sql
+
+-- SET DESCRIPTOR <descriptor name> <header item name> = <simple value specification>
+SET DESCRIPTOR d COUNT = 2 ;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                         ^ - meta.statement
+--  ^^^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.other-name.sql
+--               ^^^^^ variable.language.descriptor.sql
+--                     ^ keyword.operator.assignment.sql
+--                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+-- SET SQL DESCRIPTOR <descriptor name> VALUE <item number>
+--     <descriptor item name> = <simple value specification> [ , ... ]
+SET SQL DESCRIPTOR d VALUE :i TYPE = 4 , DATA = :v ;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                                 ^ - meta.statement
+--  ^^^ keyword.other.ddl.sql
+--      ^^^^^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^ keyword.other.sql
+--                         ^ punctuation.definition.variable.sql
+--                          ^ variable.other.sql
+--                            ^^^^ variable.language.descriptor.sql
+--                                 ^ keyword.operator.assignment.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^^^^ variable.language.descriptor.sql
+--                                            ^ keyword.operator.assignment.sql
+--                                              ^ punctuation.definition.variable.sql
+--                                               ^ variable.other.sql
 
 -- ----------------------------------------------------------------------------
 -- START statements

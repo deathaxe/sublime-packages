@@ -16,7 +16,10 @@ contexts:
 
   other-statement:
     - meta_prepend: true
+    - include: allocate-statement
     - include: deallocate-statement
+    - include: describe-statement
+    - include: get-statement
     - include: prepare-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################

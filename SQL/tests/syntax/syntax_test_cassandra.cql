@@ -1,6 +1,22 @@
 -- SYNTAX TEST "Packages/SQL/Cassandra.sublime-syntax"
 
 -- ----------------------------------------------------------------------------
+-- ALLOCATE statements
+-- ----------------------------------------------------------------------------
+
+-- ALLOCATE <descriptor name> (ISO SQL only)
+ALLOCATE DESCRIPTOR d ;
+-- <- - keyword.other.verb - meta.statement.allocate
+
+-- GET <descriptor name> (ISO SQL only)
+GET DESCRIPTOR d ;
+-- <- - keyword.other.verb - meta.statement.get
+
+-- DESCRIBE <SQL statement name> USING DESCRIPTOR <descriptor name> (ISO SQL only)
+DESCRIBE s USING DESCRIPTOR d ;
+-- <- - keyword.other.verb - meta.statement.describe
+
+-- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
 -- ----------------------------------------------------------------------------
 
