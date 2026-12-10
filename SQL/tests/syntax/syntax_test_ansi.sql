@@ -2711,6 +2711,17 @@ CREATE FUNCTION f ( ) RETURNS TABLE ( a INT , b VARCHAR(10) ) RETURN NULL ;
 --                                                          ^ meta.group.sql punctuation.section.group.end.sql
 --                                                            ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
 
+-- CREATE FUNCTION <routine name> ( ) RETURNS <data type> NO SQL OLD SAVEPOINT LEVEL <SQL routine body>
+CREATE FUNCTION f ( ) RETURNS INT NO SQL OLD SAVEPOINT LEVEL RETURN 1 ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                                                                    ^ - meta.statement
+--                                ^^ storage.modifier.sql
+--                                   ^^^ storage.modifier.sql
+--                                       ^^^ storage.modifier.sql
+--                                           ^^^^^^^^^ storage.modifier.sql
+--                                                     ^^^^^ storage.modifier.sql
+--                                                           ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
@@ -4205,6 +4216,23 @@ CREATE PROCEDURE p ( ) LANGUAGE C EXTERNAL NAME p_impl ;
 --                                ^^^^^^^^ storage.modifier.sql
 --                                         ^^^^ storage.modifier.sql
 --                                              ^^^^^^ meta.other-name.sql
+
+-- CREATE PROCEDURE <routine name> ( ) MODIFIES SQL DATA DYNAMIC RESULT SETS <maximum returned result sets>
+--     NEW SAVEPOINT LEVEL <SQL routine body>
+CREATE PROCEDURE p ( ) MODIFIES SQL DATA DYNAMIC RESULT SETS 2 NEW SAVEPOINT LEVEL BEGIN END ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                                                                                           ^ - meta.statement
+--                     ^^^^^^^^ storage.modifier.sql
+--                              ^^^ storage.modifier.sql
+--                                  ^^^^ storage.modifier.sql
+--                                       ^^^^^^^ storage.modifier.sql
+--                                               ^^^^^^ storage.modifier.sql
+--                                                      ^^^^ storage.modifier.sql
+--                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                             ^^^ storage.modifier.sql
+--                                                                 ^^^^^^^^^ storage.modifier.sql
+--                                                                           ^^^^^ storage.modifier.sql
+--                                                                                 ^^^^^ meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
