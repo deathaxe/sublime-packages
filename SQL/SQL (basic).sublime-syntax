@@ -4495,6 +4495,25 @@ contexts:
       set: expect-other-name
     - include: else-pop
 
+  time-zone-expressions:
+    # <time zone> ::= AT <time zone specifier>
+    # <time zone specifier> ::= LOCAL | TIME ZONE <interval primary>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone-specifier
+    # (the lookahead tells the operator from columns named at)
+    - match: \b(?i:at)\b(?=\s+(?i:local|time)\b)
+      scope: storage.modifier.sql
+      push: maybe-time-zone-specifier
+
+  maybe-time-zone-specifier:
+    - match: \b(?i:local)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - match: \b(?i:time)\b
+      scope: storage.modifier.sql
+      set: maybe-time-zone-keyword
+    - include: else-pop
+
   static-method-invocations:
     # <static method invocation> ::= <path-resolved user-defined type name> :: <method name>
     #   [ <SQL argument list> ]

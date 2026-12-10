@@ -547,6 +547,24 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --               ^^ punctuation.accessor.arrow.sql
 --                 ^^^^ meta.column-name.sql
 
+-- <datetime factor> ::= <datetime primary> <time zone>
+--   <time zone> ::= AT <time zone specifier>
+--   <time zone specifier> ::= LOCAL | TIME ZONE <interval primary>
+    ts AT LOCAL , ts AT TIME ZONE INTERVAL '+02:00' HOUR TO MINUTE , ts AT TIME ZONE tz
+--  ^^ meta.column-name.sql
+--     ^^ storage.modifier.sql
+--        ^^^^^ storage.modifier.sql
+--                ^^ meta.column-name.sql
+--                   ^^ storage.modifier.sql
+--                      ^^^^ storage.modifier.sql
+--                           ^^^^ storage.modifier.sql
+--                                ^^^^^^^^ storage.type.sql
+--                                                                   ^^ meta.column-name.sql
+--                                                                      ^^ storage.modifier.sql
+--                                                                         ^^^^ storage.modifier.sql
+--                                                                              ^^^^ storage.modifier.sql
+--                                                                                   ^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

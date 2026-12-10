@@ -3627,6 +3627,7 @@ contexts:
 
   expressions:
     - meta_prepend: true
+    - include: time-zone-expressions
     # EXCLUDED . <column name> (ON CONFLICT DO UPDATE)
     # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
     - match: \b(?i:excluded)(?=\s*\.)

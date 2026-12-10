@@ -2359,15 +2359,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/string-agg-transact-sql
     # <at time zone expression> ::= <input date> AT TIME ZONE <time zone value>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/at-time-zone-transact-sql
-    # (the lookahead tells the operator from columns named at)
-    - match: \b(?i:at)\b(?=\s+(?i:time)\b)
-      scope: storage.modifier.tsql
-      push: tsql-maybe-at-time-zone-keyword
-
-  tsql-maybe-at-time-zone-keyword:
-    - match: \b(?i:time|zone)\b
-      scope: storage.modifier.tsql
-    - include: else-pop
+    - include: time-zone-expressions
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 

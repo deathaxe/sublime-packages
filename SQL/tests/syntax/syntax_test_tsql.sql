@@ -14726,13 +14726,13 @@ SELECT d AT TIME
 --^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.dml.sql
 --     ^ meta.column-name.sql
---       ^^ storage.modifier.tsql
---          ^^^^ storage.modifier.tsql
+--       ^^ storage.modifier.sql
+--          ^^^^ storage.modifier.sql
     ZONE 'UTC' FROM t;
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                   ^ - meta.statement
---  ^^^^ storage.modifier.tsql
+--  ^^^^ storage.modifier.sql
 --       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --        ^^^ meta.string.sql string.quoted.single.sql
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -14990,15 +14990,15 @@ SET @local_datetime = cast(t.created_date AT TIME ZONE 'UTC' AT TIME ZONE 'Centr
 --                         ^ meta.column-name.sql
 --                          ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                           ^^^^^^^^^^^^ meta.column-name.sql
---                                        ^^ storage.modifier.tsql
---                                           ^^^^ storage.modifier.tsql
---                                                ^^^^ storage.modifier.tsql
+--                                        ^^ storage.modifier.sql
+--                                           ^^^^ storage.modifier.sql
+--                                                ^^^^ storage.modifier.sql
 --                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                      ^^^ meta.string.sql string.quoted.single.sql
 --                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                           ^^ storage.modifier.tsql
---                                                              ^^^^ storage.modifier.tsql
---                                                                   ^^^^ storage.modifier.tsql
+--                                                           ^^ storage.modifier.sql
+--                                                              ^^^^ storage.modifier.sql
+--                                                                   ^^^^ storage.modifier.sql
 --                                                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                         ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                 ^^^^^^^^ meta.string.sql string.quoted.single.sql

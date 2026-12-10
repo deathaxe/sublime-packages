@@ -15164,6 +15164,22 @@ WITH c AS MATERIALIZED (SELECT 1), d AS NOT MATERIALIZED (SELECT 2) SELECT * FRO
 --                                                                  ^^^^^^ keyword.other.verb.dml.sql
 --                                                                                    ^ punctuation.terminator.statement.sql
 
+-- SELECT <datetime value> AT TIME ZONE <zone> , <datetime value> AT LOCAL FROM <table name>
+SELECT ts AT TIME ZONE 'UTC' , ts AT LOCAL FROM t ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                ^ - meta.statement
+--^^^^ keyword.other.verb.dml.sql
+--     ^^ meta.column-name.sql
+--        ^^ storage.modifier.sql
+--           ^^^^ storage.modifier.sql
+--                ^^^^ storage.modifier.sql
+--                             ^^ meta.column-name.sql
+--                                ^^ storage.modifier.sql
+--                                   ^^^^^ storage.modifier.sql
+--                                         ^^^^ keyword.other.dml.sql
+--                                              ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
