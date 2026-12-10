@@ -3193,6 +3193,11 @@ contexts:
     - match: \b{{set_statement_targets}}\b
       scope: keyword.other.sql
       pop: 1
+    # <set connection statement> ::= SET CONNECTION <connection object>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-connection-statement
+    - match: \b(?i:connection)\b
+      scope: keyword.other.sql
+      set: expect-connection-object
     # <set descriptor statement> ::= SET [ SQL ] DESCRIPTOR <descriptor name>
     #   <set descriptor information>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-statement
@@ -4237,6 +4242,76 @@ contexts:
     # hook for dialect return variants (PostgreSQL RETURN NEXT | QUERY)
     - include: else-pop
 
+###[ CONNECTION STATEMENTS ]###################################################
+
+  connect-statement:
+    # <connect statement> ::= CONNECT TO <connection target>
+    # <connection target> ::= <SQL-server name> [ AS <connection name> ]
+    #   [ USER <connection user name> ] | DEFAULT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connect-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connection-target
+    - match: \b(?i:connect)\b
+      scope: keyword.other.verb.session.sql
+      set:
+        - connect-meta
+        - maybe-connection-user-clause
+        - maybe-connection-name-clause
+        - expect-connection-object
+        - maybe-connect-to-keyword
+
+  connect-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.connect.sql
+    - include: immediately-pop
+
+  maybe-connect-to-keyword:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-connection-name-clause:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: expect-simple-value-specification
+    - include: else-pop
+
+  maybe-connection-user-clause:
+    - match: \b(?i:user)\b
+      scope: keyword.other.sql
+      set: expect-simple-value-specification
+    - include: else-pop
+
+  disconnect-statement:
+    # <disconnect statement> ::= DISCONNECT <disconnect object>
+    # <disconnect object> ::= <connection object> | ALL | CURRENT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#disconnect-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#disconnect-object
+    - match: \b(?i:disconnect)\b
+      scope: keyword.other.verb.session.sql
+      set:
+        - disconnect-meta
+        - expect-disconnect-object
+
+  disconnect-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.disconnect.sql
+    - include: immediately-pop
+
+  expect-disconnect-object:
+    - match: \b(?i:all|current)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: expect-connection-object
+
+  expect-connection-object:
+    # <connection object> ::= DEFAULT | <connection name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connection-object
+    - match: \b(?i:default)\b
+      scope: constant.language.default.sql
+      pop: 1
+    - include: expect-simple-value-specification
+
 ###[ CURSOR STATEMENTS ]#######################################################
 
   cursor-statement:
@@ -4731,10 +4806,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-option
     - match: \b(?i:global|local)\b
       scope: storage.modifier.sql
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-single-quoted-string
-    - include: maybe-parameter
+    - include: expect-simple-value-specification
 
   prepare-statement:
     # <prepare statement> ::= PREPARE <SQL statement name> [ <attributes specification> ]
@@ -7667,6 +7739,16 @@ contexts:
         1: keyword.other.ddl.sql
         2: keyword.other.ddl.sql
       set: expect-other-name
+
+  expect-simple-value-specification:
+    # <simple value specification> ::= <literal> | <host parameter name>
+    #   | <SQL parameter reference> | <embedded variable name>
+    # (a string literal, a host parameter or a name)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-string
+    - include: maybe-parameter
 
   general-value-specification:
     # <general value specification> ::=

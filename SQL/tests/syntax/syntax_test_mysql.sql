@@ -4044,6 +4044,14 @@ FLUSH TABLES;
 --          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CONNECT statements
+-- ----------------------------------------------------------------------------
+
+-- CONNECT TO <SQL-server name> (ISO SQL only)
+CONNECT TO 'srv' ;
+-- <- - keyword.other.verb - meta.statement.connect
+
+-- ----------------------------------------------------------------------------
 -- CREATE ASSERTION statements
 -- ----------------------------------------------------------------------------
 

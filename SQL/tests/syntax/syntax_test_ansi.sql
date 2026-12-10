@@ -2030,6 +2030,37 @@ WORK;
 --  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CONNECT statements
+-- ----------------------------------------------------------------------------
+
+-- CONNECT TO <SQL-server name> AS <connection name> USER <connection user name>
+CONNECT TO 'srv' AS 'c1' USER 'u' ;
+-- <- meta.statement.connect.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.connect.sql
+--                                ^ - meta.statement
+--      ^^ keyword.other.sql
+--         ^^^^^ meta.string.sql string.quoted.single.sql
+--               ^^ keyword.operator.assignment.as.sql
+--                  ^^^^ meta.string.sql string.quoted.single.sql
+--                       ^^^^ keyword.other.sql
+--                            ^^^ meta.string.sql string.quoted.single.sql
+-- CONNECT TO <host parameter name>
+CONNECT TO :srv ;
+-- <- meta.statement.connect.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^ meta.statement.connect.sql
+--              ^ - meta.statement
+--      ^^ keyword.other.sql
+--         ^ punctuation.definition.variable.sql
+--          ^^^ variable.other.sql
+-- CONNECT TO DEFAULT
+CONNECT TO DEFAULT ;
+-- <- meta.statement.connect.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^ meta.statement.connect.sql
+--                 ^ - meta.statement
+--      ^^ keyword.other.sql
+--         ^^^^^^^ constant.language.default.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE ASSERTION statements
 -- ----------------------------------------------------------------------------
 
@@ -7218,6 +7249,35 @@ DESCRIBE OUTPUT CURSOR c STRUCTURE USING DESCRIPTOR d WITHOUT NESTING ;
 --                                       ^^^^^^^^^^ keyword.other.ddl.sql
 --                                                    ^^^^^^^ keyword.other.sql
 --                                                            ^^^^^^^ keyword.other.sql
+
+-- ----------------------------------------------------------------------------
+-- DISCONNECT statements
+-- ----------------------------------------------------------------------------
+
+-- DISCONNECT ALL
+DISCONNECT ALL ;
+-- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^ meta.statement.disconnect.sql
+--             ^ - meta.statement
+--         ^^^ keyword.other.sql
+-- DISCONNECT CURRENT
+DISCONNECT CURRENT ;
+-- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql
+--                 ^ - meta.statement
+--         ^^^^^^^ keyword.other.sql
+-- DISCONNECT DEFAULT
+DISCONNECT DEFAULT ;
+-- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql
+--                 ^ - meta.statement
+--         ^^^^^^^ constant.language.default.sql
+-- DISCONNECT <connection name>
+DISCONNECT c1 ;
+-- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^ meta.statement.disconnect.sql
+--            ^ - meta.statement
+--         ^^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ASSERTION statements
@@ -14206,6 +14266,21 @@ SET SQL DESCRIPTOR d VALUE :i TYPE = 4 , DATA = :v ;
 --                                            ^ keyword.operator.assignment.sql
 --                                              ^ punctuation.definition.variable.sql
 --                                               ^ variable.other.sql
+
+-- SET CONNECTION DEFAULT
+SET CONNECTION DEFAULT ;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                     ^ - meta.statement
+--  ^^^^^^^^^^ keyword.other.sql
+--             ^^^^^^^ constant.language.default.sql
+-- SET CONNECTION <connection name>
+SET CONNECTION 'c1' ;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                  ^ - meta.statement
+--  ^^^^^^^^^^ keyword.other.sql
+--             ^^^^ meta.string.sql string.quoted.single.sql
 
 -- ----------------------------------------------------------------------------
 -- START statements

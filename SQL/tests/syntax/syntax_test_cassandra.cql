@@ -645,6 +645,14 @@ BEGIN BATCH a APPLY BATCH; SELECT 1;
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CONNECT statements
+-- ----------------------------------------------------------------------------
+
+-- CONNECT TO <SQL-server name> (ISO SQL only)
+CONNECT TO 'srv' ;
+-- <- - keyword.other.verb - meta.statement.connect
+
+-- ----------------------------------------------------------------------------
 -- COPY statements
 -- ----------------------------------------------------------------------------
 
