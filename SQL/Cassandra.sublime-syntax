@@ -225,12 +225,18 @@ contexts:
     - match: \b(?i:begin)\b
       scope: keyword.other.verb.dml.sql
       set:
+        - cql-batch-meta
+        - pop-before-next-token
         - cql-inside-batch-statement
         - cql-maybe-batch-type
 
+  cql-batch-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.batch.sql
+    - include: immediately-pop
+
   cql-inside-batch-statement:
     # see <batch statement>; the modification statements are terminated inside
-    - meta_scope: meta.statement.batch.sql
     - match: \b(?i:apply)\b
       scope: keyword.other.dml.cql
       push: cql-batch-end

@@ -1967,6 +1967,7 @@ contexts:
       scope: keyword.other.verb.dml.sql
       set:
         - cursor-meta
+        - pop-before-next-token
         - expect-cursor-name
     # <open symmetric key statement> ::= OPEN SYMMETRIC KEY <key name>
     #   DECRYPTION BY <decryption mechanism>
@@ -2259,6 +2260,7 @@ contexts:
       scope: keyword.other.verb.tcl.sql
       set:
         - transaction-meta
+        - pop-before-next-token
         - expect-savepoint-name
         - tsql-maybe-transaction-keyword
 
@@ -2345,11 +2347,13 @@ contexts:
       scope: keyword.other.verb.ddl.sql
       set:
         - tsql-enable-meta
+        - pop-before-next-token
         - tsql-inside-enable-trigger-clause
     - match: \b(?i:disable)\b(?=\s+(?i:trigger)\b)
       scope: keyword.other.verb.ddl.sql
       set:
         - tsql-disable-meta
+        - pop-before-next-token
         - tsql-inside-enable-trigger-clause
 
   tsql-disable-meta:

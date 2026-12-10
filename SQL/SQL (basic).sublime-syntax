@@ -158,6 +158,7 @@ contexts:
       scope: keyword.other.verb.ddl.sql
       set:
         - create-meta
+        - pop-before-next-token
         - maybe-create-target
         - maybe-create-or-keyword
 
@@ -1815,6 +1816,7 @@ contexts:
       scope: keyword.other.verb.ddl.sql
       set:
         - drop-meta
+        - pop-before-next-token
         - maybe-drop-behavior
         - maybe-drop-target
 
@@ -2204,6 +2206,7 @@ contexts:
       scope: keyword.other.verb.ddl.sql
       set:
         - alter-meta
+        - pop-before-next-token
         - maybe-alter-target
 
   alter-meta:
@@ -2910,6 +2913,7 @@ contexts:
       scope: keyword.other.verb.dml.sql
       set:
         - insert-statement-meta
+        - pop-before-next-token
         - inside-insert-statement
         - maybe-column-name-list
         - expect-table-name
@@ -4360,6 +4364,7 @@ contexts:
       scope: keyword.other.verb.session.sql
       set:
         - connect-meta
+        - pop-before-next-token
         - maybe-connection-user-clause
         - maybe-connection-name-clause
         - expect-connection-object
@@ -4403,6 +4408,7 @@ contexts:
       scope: keyword.other.verb.session.sql
       set:
         - disconnect-meta
+        - pop-before-next-token
         - expect-disconnect-object
 
   disconnect-meta:
@@ -4430,6 +4436,7 @@ contexts:
       scope: keyword.other.verb.dml.sql
       set:
         - cursor-meta
+        - pop-before-next-token
         - expect-cursor-name
     - match: \b(?i:fetch)\b
       scope: keyword.other.verb.dml.sql
@@ -4770,6 +4777,7 @@ contexts:
       scope: keyword.other.verb.dynamic.sql
       set:
         - deallocate-meta
+        - pop-before-next-token
         - inside-deallocate-statement
 
   deallocate-meta:
@@ -4933,6 +4941,7 @@ contexts:
       scope: keyword.other.verb.dynamic.sql
       set:
         - pipe-meta
+        - pop-before-next-token
         - maybe-pipe-row-keyword
 
   maybe-pipe-row-keyword:
@@ -5109,6 +5118,7 @@ contexts:
       scope: keyword.other.verb.tcl.sql
       set:
         - transaction-meta
+        - pop-before-next-token
         - maybe-transaction-chain
         - maybe-transaction-work
     # <rollback statement> ::= ROLLBACK [ WORK ] [ AND [ NO ] CHAIN ] [ <savepoint clause> ]
@@ -5117,6 +5127,7 @@ contexts:
       scope: keyword.other.verb.tcl.sql
       set:
         - transaction-meta
+        - pop-before-next-token
         - maybe-to-savepoint
         - maybe-transaction-chain
         - maybe-transaction-work
@@ -5128,11 +5139,13 @@ contexts:
       scope: keyword.other.verb.tcl.sql
       set:
         - transaction-meta
+        - pop-before-next-token
         - expect-savepoint-name
     - match: \b(?i:release)\b
       scope: keyword.other.verb.tcl.sql
       set:
         - transaction-meta
+        - pop-before-next-token
         - expect-savepoint-name
         - maybe-savepoint-keyword
 
@@ -5242,6 +5255,7 @@ contexts:
       scope: keyword.other.verb.session.sql
       set:
         - use-meta
+        - pop-before-next-token
         - expect-database-name
 
   use-meta:
@@ -9266,10 +9280,6 @@ contexts:
 
 ###[ PROTOTYPES ]##############################################################
 
-  else-pop:
-    - match: (?=\S)
-      pop: 1
-
   immediately-pop:
     - match: ''
       pop: 1
@@ -9293,6 +9303,16 @@ contexts:
   pop-before-next-item:
     # list items end before a comma or the closing parenthesis
     - match: (?=[,)])
+      pop: 1
+
+  pop-before-next-token:
+    # keeps a statement's meta over whitespace up to its terminator: in set chains right above the
+    # statement's meta context (comments and any other token end it)
+    - meta_include_prototype: false
+    - include: else-pop
+
+  else-pop:
+    - match: (?=\S)
       pop: 1
 
   pop-before-reserved-word:

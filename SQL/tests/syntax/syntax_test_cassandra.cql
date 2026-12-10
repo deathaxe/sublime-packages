@@ -571,6 +571,18 @@ BEGIN COUNTER BATCH UPDATE t SET c = c + 1 WHERE a = 1 APPLY BATCH;
 --                                                           ^^^^^ keyword.other.dml.cql
 --                                                                ^ punctuation.terminator.statement.sql
 
+-- BEGIN BATCH <modification statement> APPLY BATCH ;
+BEGIN BATCH DELETE FROM t WHERE a = 1 APPLY BATCH ;
+-- <- meta.statement.batch.sql keyword.other.verb.dml.sql - meta.statement.delete.sql
+--^^^^^^^^^ meta.statement.batch.sql - meta.statement.delete.sql
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.delete.sql
+--                                    ^^^^^^^^^^^^ meta.statement.batch.sql - meta.statement.delete.sql
+--                                                ^ - meta.statement
+--          ^^^^^^ keyword.other.verb.dml.sql
+--                                    ^^^^^ keyword.other.dml.cql
+--                                          ^^^^^ keyword.other.dml.cql
+--                                                ^ punctuation.terminator.statement.sql
+
 -- BEGIN UNLOGGED BATCH <modification statement> ; APPLY BATCH
 BEGIN UNLOGGED
 -- <- meta.statement.batch.sql keyword.other.verb.dml.sql

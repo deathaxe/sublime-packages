@@ -3408,6 +3408,7 @@ contexts:
       scope: keyword.other.verb.admin.sql
       set:
         - pgsql-maintenance-meta
+        - pop-before-next-token
         - pgsql-maybe-maintenance-option-list
     # <discard statement> ::= DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
     # https://www.postgresql.org/docs/current/sql-discard.html
@@ -3415,6 +3416,7 @@ contexts:
       scope: keyword.other.verb.session.sql
       set:
         - pgsql-maintenance-meta
+        - pop-before-next-token
         - pgsql-maybe-discard-target-keyword
 
   pgsql-inside-maintenance-statement:

@@ -3642,13 +3642,13 @@ ALTER DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v AS SELECT 1;
 -- ----------------------------------------------------------------------------
 
 -- BEGIN WORK
-BEGIN WORK;
+BEGIN WORK ;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
--- ^^^^^^^ meta.statement.transaction.sql
---        ^ - meta.statement
+-- ^^^^^^^^ meta.statement.transaction.sql
+--         ^ - meta.statement
 -- ^^ keyword.other.verb.tcl.sql
 --    ^^^^ keyword.other.luw.sql
---        ^ punctuation.terminator.statement.sql
+--         ^ punctuation.terminator.statement.sql
 
 -- BEGIN
 BEGIN;
@@ -9860,7 +9860,7 @@ CREATE ALGORITHM = MERGE DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v A
 -- DEALLOCATE PREPARE <statement name>
 DEALLOCATE PREPARE stmt ;
 -- <- meta.statement.deallocate.sql keyword.other.verb.dynamic.sql
--- ^^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
 --                      ^ - meta.statement
 --         ^^^^^^^ keyword.other.sql
 --                 ^^^^ meta.other-name.sql
@@ -10407,14 +10407,14 @@ DESCRIBE City 'N%';
 --                ^ punctuation.terminator.statement.sql
 
 -- DESC <table name> <column name>
-DESC City Name;
+DESC City Name ;
 -- <- meta.statement.explain.sql keyword.other.verb.admin.sql
--- ^^^^^^^^^^^ meta.statement.explain.sql
---            ^ - meta.statement
+-- ^^^^^^^^^^^^ meta.statement.explain.sql
+--             ^ - meta.statement
 -- ^ keyword.other.verb.admin.sql
 --   ^^^^ meta.table-name.sql
 --        ^^^^ meta.column-name.sql
---            ^ punctuation.terminator.statement.sql
+--             ^ punctuation.terminator.statement.sql
 
 -- DESCRIBE FORMAT = TRADITIONAL <select statement>
 DESCRIBE FORMAT = TRADITIONAL SELECT 1;
@@ -12264,16 +12264,16 @@ INSERT INTO t VALUES ROW(1, 2), ROW(3, 4);
 --                                       ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> TABLE <table name>
-INSERT INTO t TABLE u;
+INSERT INTO t TABLE u ;
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
--- ^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
---                   ^ - meta.statement
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                    ^ - meta.statement
 -- ^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.dml.sql
 --          ^ meta.table-name.sql
 --            ^^^^^ keyword.other.dml.sql
 --                  ^ meta.table-name.sql
---                   ^ punctuation.terminator.statement.sql
+--                    ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> ( <column name> , ... ) VALUES ( <value list> )
 --   AS <row alias> ( <column alias> , ... ) ON DUPLICATE KEY UPDATE <assignment list>
@@ -13568,12 +13568,12 @@ RESET REPLICA;
 -- ----------------------------------------------------------------------------
 
 -- RESTART
-RESTART;
+RESTART ;
 -- <- meta.statement.restart.sql keyword.other.verb.admin.sql
--- ^^^^ meta.statement.restart.sql
---     ^ - meta.statement
+-- ^^^^^ meta.statement.restart.sql
+--      ^ - meta.statement
 -- ^^^^ keyword.other.verb.admin.sql
---     ^ punctuation.terminator.statement.sql
+--      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- REVOKE statements
@@ -17481,12 +17481,12 @@ SHOW
 -- ----------------------------------------------------------------------------
 
 -- SHUTDOWN
-SHUTDOWN;
+SHUTDOWN ;
 -- <- meta.statement.shutdown.sql keyword.other.verb.admin.sql
--- ^^^^^ meta.statement.shutdown.sql
---      ^ - meta.statement
+-- ^^^^^^ meta.statement.shutdown.sql
+--       ^ - meta.statement
 -- ^^^^^ keyword.other.verb.admin.sql
---      ^ punctuation.terminator.statement.sql
+--       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- START statements

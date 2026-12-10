@@ -3371,10 +3371,10 @@ CALL p(1, 'a');
 -- ----------------------------------------------------------------------------
 
 -- CHECKPOINT ( MODE SPREAD , FLUSH_UNLOGGED )
-CHECKPOINT (MODE SPREAD, FLUSH_UNLOGGED);
+CHECKPOINT (MODE SPREAD, FLUSH_UNLOGGED) ;
 -- <- meta.statement.maintenance.sql keyword.other.verb.admin.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql
---                                      ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql
+--                                       ^ - meta.statement
 --^^^^^^^^ keyword.other.verb.admin.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^^^^ storage.modifier.psql
@@ -3382,7 +3382,7 @@ CHECKPOINT (MODE SPREAD, FLUSH_UNLOGGED);
 --                     ^ punctuation.separator.sequence.sql
 --                       ^^^^^^^^^^^^^^ storage.modifier.psql
 --                                     ^ punctuation.section.group.end.sql
---                                      ^ punctuation.terminator.statement.sql
+--                                       ^ punctuation.terminator.statement.sql
 
 -- <checkpoint statement> ::= CHECKPOINT
 CHECKPOINT;
@@ -10531,13 +10531,13 @@ CREATE TEMPORARY VIEW v (a, b) AS SELECT 1, 2;
 -- DEALLOCATE <name>
 DEALLOCATE q ;
 -- <- meta.statement.deallocate.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^ meta.statement.deallocate.sql
+--^^^^^^^^^^^ meta.statement.deallocate.sql
 --           ^ - meta.statement
 --         ^ meta.other-name.sql
 -- DEALLOCATE PREPARE ALL
 DEALLOCATE PREPARE ALL ;
 -- <- meta.statement.deallocate.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
 --                     ^ - meta.statement
 --         ^^^^^^^ keyword.other.sql
 --                 ^^^ keyword.other.sql
@@ -10676,13 +10676,13 @@ DELETE FROM t USING u, v WHERE t.id = u.id;
 -- ----------------------------------------------------------------------------
 
 -- <discard statement> ::= DISCARD ALL
-DISCARD ALL;
+DISCARD ALL ;
 -- <- meta.statement.maintenance.sql keyword.other.verb.session.sql
---^^^^^^^^^ meta.statement.maintenance.sql
---         ^ - meta.statement
+--^^^^^^^^^^ meta.statement.maintenance.sql
+--          ^ - meta.statement
 --^^^^^ keyword.other.verb.session.sql
 --      ^^^ keyword.other.psql
---         ^ punctuation.terminator.statement.sql
+--          ^ punctuation.terminator.statement.sql
 
 -- DISCARD PLANS
 DISCARD PLANS;

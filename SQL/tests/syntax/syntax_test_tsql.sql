@@ -16,13 +16,13 @@ JOIN table AS WHERE
 --------
 
 -- USE <database name> ;
-USE AdventureWorks2012;
+USE AdventureWorks2012 ;
 -- <- meta.statement.use.sql keyword.other.verb.session.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.use.sql
---                    ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.use.sql
+--                     ^ - meta.statement
 --^ keyword.other.verb.session.sql
 --  ^^^^^^^^^^^^^^^^^^ meta.database-name.sql
---                    ^ punctuation.terminator.statement.sql
+--                     ^ punctuation.terminator.statement.sql
 GO
 -- <- keyword.control.flow.go.tsql
 -- DECLARE <table variable name> TABLE ( <column definition> [ , ... ] , <table constraint> ) ;
@@ -5786,14 +5786,14 @@ DBCC FREEPROCCACHE;
 -- ----------------------------------------------------------------------------
 
 -- DEALLOCATE <cursor variable name> ;
-DEALLOCATE @c;
+DEALLOCATE @c ;
 -- <- meta.statement.cursor.sql keyword.other.verb.dml.sql
---^^^^^^^^^^^ meta.statement.cursor.sql
---           ^ - meta.statement
+--^^^^^^^^^^^^ meta.statement.cursor.sql
+--            ^ - meta.statement
 --^^^^^^^^ keyword.other.verb.dml.sql
 --         ^ meta.cursor-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --          ^ meta.cursor-name.sql variable.other.readwrite.sql
---           ^ punctuation.terminator.statement.sql
+--            ^ punctuation.terminator.statement.sql
 
 -- DEALLOCATE GLOBAL <cursor name>
 DEALLOCATE GLOBAL c;
@@ -6891,16 +6891,16 @@ DENY CREATE TABLE TO u;
 -- ----------------------------------------------------------------------------
 
 -- DISABLE TRIGGER ALL ON DATABASE ;
-DISABLE TRIGGER ALL ON DATABASE;
+DISABLE TRIGGER ALL ON DATABASE ;
 -- <- meta.statement.disable.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.disable.sql
---                             ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.disable.sql
+--                              ^ - meta.statement
 --^^^^^ keyword.other.verb.ddl.sql
 --      ^^^^^^^ keyword.other.ddl.sql
 --              ^^^ constant.language.all.tsql
 --                  ^^ keyword.other.sql
 --                     ^^^^^^^^ storage.type.tsql
---                             ^ punctuation.terminator.statement.sql
+--                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP AGGREGATE statements
@@ -7576,17 +7576,17 @@ ENABLE TRIGGER dbo.tr1, tr2 ON dbo.t;
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ENABLE TRIGGER <trigger name> ON ALL SERVER ;
-ENABLE TRIGGER tr ON ALL SERVER;
+ENABLE TRIGGER tr ON ALL SERVER ;
 -- <- meta.statement.enable.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.enable.sql
---                             ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.enable.sql
+--                              ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^ keyword.other.ddl.sql
 --             ^^ meta.other-name.sql
 --                ^^ keyword.other.sql
 --                   ^^^ storage.modifier.tsql
 --                       ^^^^^^ storage.type.tsql
---                             ^ punctuation.terminator.statement.sql
+--                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- EXEC statements
@@ -11067,15 +11067,15 @@ ROLLBACK
 -- ----------------------------------------------------------------------------
 
 -- SAVE TRANSACTION <savepoint variable> ;
-SAVE TRANSACTION @sp;
+SAVE TRANSACTION @sp ;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
---                  ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                   ^ - meta.statement
 --^^ keyword.other.verb.tcl.sql
 --   ^^^^^^^^^^^ keyword.other.luw.sql
 --               ^ meta.savepoint-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --                ^^ meta.savepoint-name.sql variable.other.readwrite.sql
---                  ^ punctuation.terminator.statement.sql
+--                   ^ punctuation.terminator.statement.sql
 
 -- SAVE TRANSACTION <savepoint name>
 SAVE
@@ -15924,6 +15924,14 @@ ORDER BY i.LocationID;
 --        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --         ^^^^^^^^^^ meta.column-name.sql
 --                   ^ punctuation.terminator.statement.sql
+
+-- USE <database name> (a comment follows, no terminator)
+USE db -- note
+-- <- meta.statement.use.sql keyword.other.verb.session.sql
+--^^^^^ meta.statement.use.sql
+--     ^^^^^^^ - meta.statement
+--  ^^ meta.database-name.sql
+--     ^^ comment.line.double-dash.sql punctuation.definition.comment.sql
 
 -- USE <delimited identifier>
 USE [AdventureWorks]

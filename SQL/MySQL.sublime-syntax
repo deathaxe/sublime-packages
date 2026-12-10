@@ -1067,6 +1067,7 @@ contexts:
       scope: keyword.other.verb.admin.sql
       set:
         - explain-meta
+        - pop-before-next-token
         - mysql-explain-target
         - mysql-maybe-explain-options
 
@@ -1683,10 +1684,14 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/shutdown.html
     - match: \b(?i:restart)\b(?=\s*(?:;|$))
       scope: keyword.other.verb.admin.sql
-      set: mysql-inside-restart-statement
+      set:
+        - mysql-inside-restart-statement
+        - pop-before-next-token
     - match: \b(?i:shutdown)\b(?=\s*(?:;|$))
       scope: keyword.other.verb.admin.sql
-      set: shutdown-meta
+      set:
+        - shutdown-meta
+        - pop-before-next-token
 
   mysql-inside-clone-statement:
     - meta_scope: meta.statement.clone.sql
@@ -2516,6 +2521,7 @@ contexts:
       scope: keyword.other.verb.tcl.sql
       set:
         - transaction-meta
+        - pop-before-next-token
         - maybe-transaction-work
 
   maybe-transaction-chain:

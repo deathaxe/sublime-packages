@@ -1795,11 +1795,12 @@ ALTER TRANSFORM FOR t1 g (ADD (TO SQL WITH FUNCTION f2), DROP (FROM SQL CASCADE)
 
 -- ALTER TRANSFORMS FOR <schema-resolved user-defined type name> <group name>
 --   ( DROP ( <transform kind> , <transform kind> <drop behavior> ) )
-ALTER TRANSFORMS FOR t1 g (DROP (TO SQL, FROM SQL RESTRICT));
+ALTER TRANSFORMS FOR t1 g (DROP (TO SQL, FROM SQL RESTRICT)) ;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.transform
 --^^^ meta.statement.alter.sql - meta.transform
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.transform.sql
---                                                          ^ - meta.statement
+--                                                          ^ meta.statement.alter.sql - meta.transform
+--                                                           ^ - meta.statement
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^ keyword.other.ddl.sql
@@ -1816,7 +1817,7 @@ ALTER TRANSFORMS FOR t1 g (DROP (TO SQL, FROM SQL RESTRICT));
 --                                                ^^^^^^^^ meta.group.sql meta.group.sql keyword.other.sql
 --                                                        ^ meta.group.sql meta.group.sql punctuation.section.group.end.sql
 --                                                         ^ meta.group.sql punctuation.section.group.end.sql - meta.group meta.group
---                                                          ^ punctuation.terminator.statement.sql
+--                                                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSLATION statements
@@ -2013,15 +2014,15 @@ CLOSE c;
 -- ----------------------------------------------------------------------------
 
 -- COMMIT AND NO CHAIN
-COMMIT AND NO CHAIN;
+COMMIT AND NO CHAIN ;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
---^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
---                 ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                  ^ - meta.statement
 --^^^^ keyword.other.verb.tcl.sql
 --     ^^^ keyword.other.luw.sql
 --         ^^ keyword.other.luw.sql
 --            ^^^^^ keyword.other.luw.sql
---                 ^ punctuation.terminator.statement.sql
+--                  ^ punctuation.terminator.statement.sql
 
 -- COMMIT
 COMMIT;
@@ -2061,7 +2062,7 @@ WORK;
 -- CONNECT TO <SQL-server name> AS <connection name> USER <connection user name>
 CONNECT TO 'srv' AS 'c1' USER 'u' ;
 -- <- meta.statement.connect.sql keyword.other.verb.session.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.connect.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.connect.sql
 --                                ^ - meta.statement
 --      ^^ keyword.other.sql
 --         ^^^^^ meta.string.sql string.quoted.single.sql
@@ -6098,13 +6099,14 @@ CREATE TRANSFORM FOR t1 g (FROM SQL WITH FUNCTION f1 (t1), TO SQL WITH FUNCTION 
 --                                                                                           ^ punctuation.terminator.statement.sql
 
 -- CREATE TRANSFORMS FOR <schema-resolved user-defined type name> <group name> ( <to sql> )
-CREATE TRANSFORMS FOR t1 g (TO SQL WITH FUNCTION f2);
+CREATE TRANSFORMS FOR t1 g (TO SQL WITH FUNCTION f2) ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.transform
 --^^^^^ meta.statement.create.sql - meta.transform
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.transform.sql
 --                                 ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.transform.sql meta.clause.with.sql
 --                                                 ^ meta.statement.create.sql meta.transform.sql
---                                                  ^ - meta.statement
+--                                                  ^ meta.statement.create.sql - meta.transform
+--                                                   ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^^ keyword.other.ddl.sql
 --                ^^^ keyword.other.ddl.sql
@@ -6117,7 +6119,7 @@ CREATE TRANSFORMS FOR t1 g (TO SQL WITH FUNCTION f2);
 --                                      ^^^^^^^^ keyword.other.ddl.sql
 --                                               ^^ meta.procedure-name.sql
 --                                                 ^ punctuation.section.group.end.sql
---                                                  ^ punctuation.terminator.statement.sql
+--                                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSLATION statements
@@ -6945,7 +6947,7 @@ CREATE VIEW v OF person UNDER w ( REF IS oid USER GENERATED , a WITH OPTIONS SCO
 -- DEALLOCATE PREPARE <SQL statement name>
 DEALLOCATE PREPARE s ;
 -- <- meta.statement.deallocate.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
 --                   ^ - meta.statement
 --         ^^^^^^^ keyword.other.sql
 --                 ^ meta.other-name.sql
@@ -6953,7 +6955,7 @@ DEALLOCATE PREPARE s ;
 -- DEALLOCATE SQL DESCRIPTOR <conventional descriptor name>
 DEALLOCATE SQL DESCRIPTOR 'd' ;
 -- <- meta.statement.deallocate.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql
 --                            ^ - meta.statement
 --         ^^^ keyword.other.ddl.sql
 --             ^^^^^^^^^^ keyword.other.ddl.sql
@@ -7472,25 +7474,25 @@ DESCRIBE OUTPUT CURSOR c STRUCTURE USING DESCRIPTOR d WITHOUT NESTING ;
 -- DISCONNECT ALL
 DISCONNECT ALL ;
 -- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
---^^^^^^^^^^^^ meta.statement.disconnect.sql
+--^^^^^^^^^^^^^ meta.statement.disconnect.sql
 --             ^ - meta.statement
 --         ^^^ keyword.other.sql
 -- DISCONNECT CURRENT
 DISCONNECT CURRENT ;
 -- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
---^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql
 --                 ^ - meta.statement
 --         ^^^^^^^ keyword.other.sql
 -- DISCONNECT DEFAULT
 DISCONNECT DEFAULT ;
 -- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
---^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql
 --                 ^ - meta.statement
 --         ^^^^^^^ constant.language.default.sql
 -- DISCONNECT <connection name>
 DISCONNECT c1 ;
 -- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
---^^^^^^^^^^^ meta.statement.disconnect.sql
+--^^^^^^^^^^^^ meta.statement.disconnect.sql
 --            ^ - meta.statement
 --         ^^ meta.other-name.sql
 
@@ -7692,7 +7694,7 @@ DROP CONSTRUCTOR METHOD p ( INT ) FOR p CASCADE ;
 --^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
 --               ^^^^^^^^^ meta.statement.drop.sql meta.function.sql
 --                        ^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
---                               ^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
+--                               ^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
 --                                              ^ - meta.statement
 --   ^^^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^^^^ keyword.other.ddl.sql
@@ -7706,7 +7708,7 @@ DROP SPECIFIC METHOD sm RESTRICT ;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
 --            ^^^^^^^^^ meta.statement.drop.sql meta.function.sql
---                     ^^^^^^^^^ meta.statement.drop.sql - meta.function
+--                     ^^^^^^^^^^ meta.statement.drop.sql - meta.function
 --                               ^ - meta.statement
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^^^^^ keyword.other.ddl.sql
@@ -9136,13 +9138,13 @@ WHEN NOT MATCHED THEN INSERT (a, b) OVERRIDING SYSTEM VALUE VALUES (s.a, DEFAULT
 -- ----------------------------------------------------------------------------
 
 -- OPEN <cursor name>
-OPEN c;
+OPEN c ;
 -- <- meta.statement.cursor.sql keyword.other.verb.dml.sql
---^^^^ meta.statement.cursor.sql
---    ^ - meta.statement
+--^^^^^ meta.statement.cursor.sql
+--     ^ - meta.statement
 --^^ keyword.other.verb.dml.sql
 --   ^ meta.cursor-name.sql
---    ^ punctuation.terminator.statement.sql
+--     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- PIPE statements
@@ -9151,7 +9153,7 @@ OPEN c;
 -- PIPE ROW <PTF descriptor name>
 PIPE ROW d ;
 -- <- meta.statement.pipe.sql keyword.other.verb.dynamic.sql
---^^^^^^^^ meta.statement.pipe.sql
+--^^^^^^^^^ meta.statement.pipe.sql
 --         ^ - meta.statement
 --   ^^^ keyword.other.sql
 --       ^ meta.other-name.sql
@@ -9186,27 +9188,27 @@ PREPARE s ATTRIBUTES :attr FROM :src ;
 -- ----------------------------------------------------------------------------
 
 -- RELEASE SAVEPOINT <savepoint specifier>
-RELEASE SAVEPOINT sp;
+RELEASE SAVEPOINT sp ;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
---                  ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                   ^ - meta.statement
 --^^^^^ keyword.other.verb.tcl.sql
 --      ^^^^^^^^^ keyword.other.luw.sql
 --                ^^ meta.savepoint-name.sql
---                  ^ punctuation.terminator.statement.sql
+--                   ^ punctuation.terminator.statement.sql
 
 -- RELEASE SAVEPOINT <savepoint name> (split over lines)
 RELEASE
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
 --^^^^^ meta.statement.transaction.sql
 --^^^^^ keyword.other.verb.tcl.sql
-SAVEPOINT sp;
+SAVEPOINT sp ;
 -- <- meta.statement.transaction.sql keyword.other.luw.sql
---^^^^^^^^^^ meta.statement.transaction.sql
---          ^ - meta.statement
+--^^^^^^^^^^^ meta.statement.transaction.sql
+--           ^ - meta.statement
 --^^^^^^^ keyword.other.luw.sql
 --        ^^ meta.savepoint-name.sql
---          ^ punctuation.terminator.statement.sql
+--           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- REVOKE statements
@@ -9317,15 +9319,15 @@ ROLLBACK;
 --      ^ punctuation.terminator.statement.sql
 
 -- ROLLBACK TO SAVEPOINT <savepoint specifier>
-ROLLBACK TO SAVEPOINT sp;
+ROLLBACK TO SAVEPOINT sp ;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
---                      ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                       ^ - meta.statement
 --^^^^^^ keyword.other.verb.tcl.sql
 --       ^^ keyword.other.luw.sql
 --          ^^^^^^^^^ keyword.other.luw.sql
 --                    ^^ meta.savepoint-name.sql
---                      ^ punctuation.terminator.statement.sql
+--                       ^ punctuation.terminator.statement.sql
 
 -- ROLLBACK AND NO CHAIN
 ROLLBACK AND NO CHAIN;
@@ -9385,13 +9387,13 @@ SAVEPOINT sp;
 -- ----------------------------------------------------------------------------
 
 -- SAVEPOINT <savepoint specifier>
-SAVEPOINT sp;
+SAVEPOINT sp ;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
---^^^^^^^^^^ meta.statement.transaction.sql
---          ^ - meta.statement
+--^^^^^^^^^^^ meta.statement.transaction.sql
+--           ^ - meta.statement
 --^^^^^^^ keyword.other.verb.tcl.sql
 --        ^^ meta.savepoint-name.sql
---          ^ punctuation.terminator.statement.sql
+--           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- SELECT statements
