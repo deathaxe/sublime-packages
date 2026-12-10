@@ -7806,6 +7806,16 @@ contexts:
     - match: \b(?i:distinct)\b
       scope: keyword.operator.comparison.sql
       set: maybe-distinct-from-keyword
+    # <set predicate part 2> ::= IS [ NOT ] A SET
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-predicate-part-2
+    - match: \b(?i:a)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-set-predicate-keyword
+    # <type predicate part 2> ::= IS [ NOT ] OF ( <type list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#type-predicate-part-2
+    - match: \b(?i:of)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-type-list
     # SQL/PGQ: <source/destination predicate> ::= <node reference> IS [ NOT ]
     #   { SOURCE | DESTINATION } OF <edge reference>
     - match: \b(?i:source|destination)\b
@@ -7841,6 +7851,33 @@ contexts:
       scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
+
+  maybe-set-predicate-keyword:
+    - match: \b(?i:set)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-type-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-type-list
+    - include: else-pop
+
+  inside-type-list:
+    # <type list> ::= <user-defined type specification> [ { , <user-defined type specification> }... ]
+    # <user-defined type specification> ::= <path-resolved user-defined type name>
+    #   | ONLY <path-resolved user-defined type name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#type-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exclusive-user-defined-type-specification
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: comma-separators
+    - match: \b(?i:only)\b
+      scope: storage.modifier.sql
+    - include: pop-before-terminator
+    - match: (?=\S)
+      push: expect-user-defined-type-name
 
   maybe-json-key-uniqueness-constraint:
     - match: \b(?i:with)\b

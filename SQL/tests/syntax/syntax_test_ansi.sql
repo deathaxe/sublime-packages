@@ -12902,6 +12902,46 @@ WITH x AS (SELECT 1) SELECT * FROM x;
 --  ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select meta.clause.with
 --                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.select meta.statement.select
 
+-- SELECT * FROM <table name> WHERE <set predicate> AND <set predicate>
+--   <set predicate> ::= <row value predicand> IS [ NOT ] A SET
+SELECT * FROM t WHERE m IS A SET AND m IS NOT A SET ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.set
+--                                                  ^ - meta.statement
+--^^^^ keyword.other.verb.dml.sql
+--              ^^^^^ keyword.other.dml.sql
+--                    ^ meta.column-name.sql
+--                      ^^ keyword.operator.comparison.sql
+--                         ^ keyword.operator.comparison.sql
+--                           ^^^ keyword.operator.comparison.sql
+--                               ^^^ keyword.operator.logical.sql
+--                                     ^^ keyword.operator.comparison.sql
+--                                        ^^^ keyword.operator.logical.sql
+--                                            ^ keyword.operator.comparison.sql
+--                                              ^^^ keyword.operator.comparison.sql
+
+-- SELECT * FROM <table name> WHERE <type predicate> AND <type predicate>
+--   <type predicate> ::= <row value predicand> IS [ NOT ] OF ( [ ONLY ] <user-defined type name> [ , ... ] )
+SELECT * FROM t WHERE p IS OF ( ONLY s.person , emp ) AND p IS NOT OF ( person ) ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                               ^ - meta.statement
+--                    ^ meta.column-name.sql
+--                      ^^ keyword.operator.comparison.sql
+--                         ^^ keyword.operator.comparison.sql
+--                            ^ meta.group.sql punctuation.section.group.begin.sql
+--                              ^^^^ meta.group.sql storage.modifier.sql
+--                                   ^ meta.group.sql support.type.sql
+--                                    ^ support.type.sql punctuation.accessor.dot.sql
+--                                     ^^^^^^ support.type.sql
+--                                            ^ meta.group.sql punctuation.separator.sequence.sql
+--                                              ^^^ meta.group.sql support.type.sql
+--                                                  ^ meta.group.sql punctuation.section.group.end.sql
+--                                                             ^^^ keyword.operator.logical.sql
+--                                                                 ^^ keyword.operator.comparison.sql
+--                                                                      ^^^^^^ support.type.sql
+--                                                                             ^ punctuation.section.group.end.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
