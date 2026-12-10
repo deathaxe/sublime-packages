@@ -593,9 +593,7 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-maybe-policy-command:
-    - match: \b(?i:all)\b
-      scope: constant.language.sql
-      pop: 1
+    - include: all-constant
     - match: \b(?i:select|insert|update|delete)\b
       scope: keyword.other.dml.sql
       pop: 1

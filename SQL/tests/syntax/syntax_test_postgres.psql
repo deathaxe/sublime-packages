@@ -7406,6 +7406,22 @@ CREATE POLICY p ON t AS PERMISSIVE FOR SELECT TO bob, PUBLIC USING (a > 0) WITH 
 --                                                                                          ^ punctuation.section.group.end.sql
 --                                                                                           ^ punctuation.terminator.statement.sql
 
+-- CREATE POLICY <name> ON <table name> FOR ALL TO <role name> USING ( <using expression> )
+CREATE POLICY p ON t FOR ALL TO r USING (true);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.policy.sql
+--^^^^^ meta.statement.create.sql - meta.policy.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql
+--                                            ^ - meta.statement - meta.policy.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^ entity.name.struct.other.sql
+--              ^^ keyword.other.sql
+--                 ^ meta.table-name.sql
+--                   ^^^ keyword.other.ddl.psql
+--                       ^^^ constant.language.sql
+--                           ^^ keyword.context.sql
+--                              ^ meta.role-name.sql
+--                                            ^ punctuation.terminator.statement.sql
+
 -- CREATE POLICY <name> ON <table name> FOR (incomplete)
 CREATE POLICY p ON t FOR;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.policy
