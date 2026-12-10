@@ -15200,6 +15200,17 @@ SELECT U&"d\0061t" UESCAPE '!' , U&'x' UESCAPE '#' FROM U&"t" ;
 --                                                      ^^^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --                                                         ^ meta.table-name.sql
 
+-- SELECT <function name> ( <argument name> => <value> , <argument name> := <value> )
+SELECT f ( a => 1 , b := 2 ) ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                           ^ - meta.statement
+--     ^ support.function.sql
+--         ^ meta.column-name.sql
+--           ^^ keyword.operator.assignment.sql
+--                  ^ meta.column-name.sql
+--                    ^^ keyword.operator.assignment.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

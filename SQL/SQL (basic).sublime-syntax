@@ -5492,6 +5492,71 @@ contexts:
       scope: support.function.user.sql
       set: maybe-function-call-argument-list
 
+  table-arguments:
+    # <table argument> ::= <table argument proper>
+    #   [ [ AS ] <table argument correlation name> [ <parenthesized derived column list> ] ]
+    #   [ <table argument partitioning> ] [ <table argument pruning> ] [ <table argument ordering> ]
+    # <table argument proper> ::= TABLE ( <table or query name> ) | TABLE <table subquery>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-proper
+    - match: \b(?i:table)\b
+      scope: keyword.other.dml.sql
+      push:
+        - inside-table-argument
+        - maybe-table-argument-alias
+        - maybe-table-argument-proper
+    # <copartition clause> ::= COPARTITION <copartition specification> [ , ... ]
+    # <copartition specification> ::= ( <range variable> , <range variable> [ , ... ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#copartition-clause
+    - match: \b(?i:copartition)\b
+      scope: keyword.other.dml.sql
+
+  maybe-table-argument-proper:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - inside-table-argument-group
+        - maybe-statement
+    - include: else-pop
+
+  inside-table-argument-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: expect-table-names
+
+  maybe-table-argument-alias:
+    - include: table-alias-clause
+    - include: else-pop
+
+  inside-table-argument:
+    # <table argument partitioning> ::= PARTITION BY <column reference>
+    #   | PARTITION BY ( [ <column reference> [ , ... ] ] )
+    # <table argument pruning> ::= PRUNE WHEN EMPTY | KEEP WHEN EMPTY
+    # <table argument ordering> ::= ORDER BY <table argument ordering column>
+    #   | ORDER BY ( <table argument ordering column> [ , ... ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-partitioning
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-pruning
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-ordering
+    - include: pop-before-next-item
+    - match: \b(?i:partition)\b
+      scope: keyword.other.dml.sql
+      push: maybe-dml-by-keyword
+    - match: \b(?i:prune|keep)\b
+      scope: keyword.other.dml.sql
+      push: maybe-when-empty-keyword
+    - include: order-by-keywords
+    - include: sort-order-keywords
+    - include: expressions-or-column-names
+
+  maybe-when-empty-keyword:
+    - match: \b(?i:when)\b
+      scope: keyword.other.dml.sql
+    - match: \b(?i:empty)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
   user-defined-function-calls:
     # <routine invocation> ::= <routine name> <SQL argument list>
     # <routine name> ::= [ <schema name> <period> ] <qualified identifier>
@@ -8094,6 +8159,11 @@ contexts:
     - include: comments
     # (other operators and predicates are left to the enclosing expression; these precede
     # the assignment operators)
+    # <named argument specification> ::= <SQL parameter name> => <named argument SQL argument>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#named-argument-specification
+    - match: '=>'
+      scope: keyword.operator.assignment.sql
+      pop: 1
     - match: '[!<>]?=|<>|<|>'
       scope: keyword.operator.comparison.sql
       set: maybe-quantifier

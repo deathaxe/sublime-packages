@@ -63,6 +63,12 @@ contexts:
     - include: static-method-invocations
     - include: time-zone-expressions
 
+###[ FUNCTION CALL EXPRESSIONS ]###############################################
+
+  inside-function-call-argument-list:
+    - meta_prepend: true
+    - include: table-arguments
+
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   maybe-after-group:

@@ -13156,6 +13156,44 @@ SELECT a , b FROM t UNION ALL CORRESPONDING BY ( a , b ) SELECT a , b FROM u EXC
 --                                                                                  ^^^^^^^^^^^^^ keyword.other.dml.sql
 --                                                                                                ^^^^^^ keyword.other.verb.dml.sql
 
+-- SELECT * FROM <PTF derived table> AS <correlation name>
+--   <PTF derived table> ::= TABLE ( <routine name> ( <table argument> , <table argument> ,
+--     <named argument specification> <copartition clause> ) )
+--   <table argument> ::= TABLE ( <table or query name> | <query expression> ) [ AS <correlation name> ]
+--     [ PARTITION BY <column reference> ] [ PRUNE | KEEP WHEN EMPTY ] [ ORDER BY <column> ]
+--   <named argument specification> ::= <SQL parameter name> => DESCRIPTOR ( <column name> [ , ... ] )
+--   <copartition clause> ::= COPARTITION ( <range variable> , <range variable> )
+SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER BY y , TABLE ( SELECT 1 ) KEEP WHEN EMPTY , cols => DESCRIPTOR ( c1 , c2 ) COPARTITION ( a , b ) ) ) AS r ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                              ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
+--                                                                                                                                                                                         ^ - meta.statement
+--                        ^^^^^ keyword.other.dml.sql
+--                              ^ meta.group.sql punctuation.section.group.begin.sql
+--                                ^ meta.table-name.sql
+--                                  ^ meta.group.sql punctuation.section.group.end.sql
+--                                    ^^ keyword.operator.assignment.as.sql
+--                                       ^ meta.alias.table.sql
+--                                         ^^^^^^^^^ keyword.other.dml.sql
+--                                                   ^^ keyword.other.dml.sql
+--                                                      ^ meta.column-name.sql
+--                                                        ^^^^^ keyword.other.dml.sql
+--                                                              ^^^^ keyword.other.dml.sql
+--                                                                   ^^^^^ keyword.other.dml.sql
+--                                                                         ^^^^^ keyword.other.dml.sql
+--                                                                               ^^ keyword.other.dml.sql
+--                                                                                  ^ meta.column-name.sql
+--                                                                                      ^^^^^ keyword.other.dml.sql
+--                                                                                              ^^^^^^ keyword.other.verb.dml.sql
+--                                                                                                         ^^^^ keyword.other.dml.sql
+--                                                                                                              ^^^^ keyword.other.dml.sql
+--                                                                                                                   ^^^^^ keyword.other.dml.sql
+--                                                                                                                           ^^^^ meta.column-name.sql
+--                                                                                                                                ^^ keyword.operator.assignment.sql
+--                                                                                                                                   ^^^^^^^^^^ support.function.sql
+--                                                                                                                                                ^^ meta.column-name.sql
+--                                                                                                                                                          ^^^^^^^^^^^ keyword.other.dml.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
