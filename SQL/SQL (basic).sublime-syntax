@@ -6941,6 +6941,16 @@ contexts:
     # (lists of objects: PostgreSQL)
     - match: \b{{grant_object_type_prefixes}}\b
       scope: keyword.other.sql
+    # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
+    #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
+    - match: \b{{routine_types}}\b
+      scope: keyword.other.sql
+      set:
+        - maybe-for-type-clause
+        - function-meta
+        - maybe-function-signature
+        - expect-function-name
     - match: \b{{grant_object_types}}\b
       scope: keyword.other.sql
       set: expect-other-name
@@ -8952,11 +8962,12 @@ variables:
     | invoker | definer | implementation | defined )
   sequence_option_keywords: (?i:minvalue|maxvalue|cycle)
   handler_types: (?i:continue|exit|undo)
+  # (routines: routine_types)
   grant_object_types: |-
-    (?xi: domain | collation | set | translation | type | sequence | function | procedure
-    | routine | method )
-  # CHARACTER SET, SPECIFIC { FUNCTION | PROCEDURE | ROUTINE | METHOD }
-  grant_object_type_prefixes: (?i:character|specific)
+    (?xi: domain | collation | set | translation | type | sequence | graph )
+  # CHARACTER SET, PROPERTY GRAPH, SPECIFIC { FUNCTION | PROCEDURE | ROUTINE | METHOD },
+  # [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
+  grant_object_type_prefixes: (?i:character|property|specific|instance|static|constructor)
   cast_function_kinds: (?i:routine|function|method)
   # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
   routine_types: (?i:routine|function|procedure|method)

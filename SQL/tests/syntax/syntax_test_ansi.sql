@@ -7895,7 +7895,7 @@ GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.sql
 --                        ^^^^^^^^ keyword.other.sql
---                                 ^^ meta.other-name.sql
+--                                 ^^ meta.procedure-name.sql
 --                                    ^^ keyword.context.sql
 --                                       ^ meta.role-name.sql
 --                                        ^ punctuation.terminator.statement.sql
@@ -8053,6 +8053,45 @@ OPTION;
 --    ^ - meta.statement - meta.clause.with
 --^^^^ storage.modifier.sql
 --    ^ punctuation.terminator.statement.sql
+
+-- GRANT <privileges> ON PROPERTY GRAPH <property graph name> TO <grantee>
+GRANT SELECT ON PROPERTY GRAPH g TO u ;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--                                    ^ - meta.statement
+--              ^^^^^^^^ keyword.other.sql
+--                       ^^^^^ keyword.other.sql
+--                             ^ meta.other-name.sql
+--                               ^^ keyword.context.sql
+-- GRANT EXECUTE ON [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name> <data type list>
+--     FOR <type name> TO <grantee>
+GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
+--                        ^^^^^^^^ meta.statement.grant.sql meta.function.sql
+--                                 ^^^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql
+--                                        ^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
+--                                                    ^ - meta.statement
+--               ^^^^^^^^ keyword.other.sql
+--                        ^^^^^^ keyword.other.sql
+--                               ^ meta.procedure-name.sql
+--                                   ^^^ storage.type.sql
+--                                         ^^^ keyword.other.ddl.sql
+--                                             ^ support.type.sql
+--                                               ^^ keyword.context.sql
+--                                                  ^ meta.role-name.sql
+-- GRANT EXECUTE ON FUNCTION <member name> <data type list> TO <grantee>
+GRANT EXECUTE ON FUNCTION s.f ( INT , VARCHAR(10) ) TO u ;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
+--               ^^^^^^^^^^^^ meta.statement.grant.sql meta.function.sql
+--                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql
+--                                                 ^^^^^^ meta.statement.grant.sql - meta.function
+--                                                       ^ - meta.statement
+--               ^^^^^^^^ keyword.other.sql
+--                        ^ meta.procedure-name.sql
+--                          ^ meta.procedure-name.sql
+--                              ^^^ storage.type.sql
+--                                    ^^^^^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- INSERT statements

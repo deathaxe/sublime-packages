@@ -12457,7 +12457,7 @@ GRANT EXECUTE ON FUNCTION f TO bob;
 --    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.sql
---                        ^ meta.other-name.sql
+--                        ^ meta.procedure-name.sql
 --                          ^^ keyword.context.sql
 --                             ^^^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
