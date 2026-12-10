@@ -5175,12 +5175,17 @@ contexts:
     # <datetime value function> ::= <current date value function>
     #   | <current time value function> | <current timestamp value function>
     #   | <current local time value function> | <current local timestamp value function>
-    # (CURRENT_CATALOG, CURRENT_SCHEMA, CURRENT_PATH are <general value specification>s)
+    # (CURRENT_CATALOG, CURRENT_SCHEMA, CURRENT_PATH, CURRENT_DEFAULT_TRANSFORM_GROUP and
+    # CURRENT_TRANSFORM_GROUP_FOR_TYPE <path-resolved user-defined type name> are
+    # <general value specification>s)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#datetime-value-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
     - match: \b{{builtin_scalar_functions}}\b
       scope: support.function.scalar.sql
       push: maybe-function-call-argument-list
+    - match: \b(?i:current_transform_group_for_type)\b
+      scope: support.function.scalar.sql
+      push: expect-user-defined-type-name
     # see <cast specification>
     # <subtype treatment> ::= TREAT ( <subtype operand> AS <target subtype> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subtype-treatment
@@ -8369,7 +8374,8 @@ variables:
   type_modifiers: (?!)
 
   builtin_scalar_functions: |-
-    (?xi: current_(?: date | time(?:stamp)? | catalog | schema | path ) | localtime(?:stamp)? )
+    (?xi: current_(?: date | time(?:stamp)? | catalog | schema | path | default_transform_group )
+    | localtime(?:stamp)? )
 
   builtin_user_functions: |-
     (?xi: (?: current | session | system )_user | current_role )

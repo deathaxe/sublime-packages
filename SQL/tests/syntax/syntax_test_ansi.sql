@@ -610,6 +610,22 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                              ^^^^^^^^^^^ keyword.operator.comparison.sql
 --                                                                          ^ meta.column-name.sql
 
+-- <datetime value function> , <general value specification> ::= CURRENT_PATH
+--     | CURRENT_DEFAULT_TRANSFORM_GROUP
+--     | CURRENT_TRANSFORM_GROUP_FOR_TYPE <path-resolved user-defined type name> | SYSTEM_USER | ...
+    CURRENT_DATE , CURRENT_TIME , LOCALTIME , LOCALTIMESTAMP , CURRENT_PATH , CURRENT_DEFAULT_TRANSFORM_GROUP
+--  ^^^^^^^^^^^^ support.function.scalar.sql
+--                 ^^^^^^^^^^^^ support.function.scalar.sql
+--                                ^^^^^^^^^ support.function.scalar.sql
+--                                            ^^^^^^^^^^^^^^ support.function.scalar.sql
+--                                                             ^^^^^^^^^^^^ support.function.scalar.sql
+--                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+    , CURRENT_TRANSFORM_GROUP_FOR_TYPE s.person , SYSTEM_USER
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+--                                     ^ support.type.sql
+--                                       ^^^^^^ support.type.sql
+--                                                ^^^^^^^^^^^ support.function.user.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
