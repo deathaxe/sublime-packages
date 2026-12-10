@@ -401,9 +401,10 @@ ALTER CERTIFICATE c WITH ACTIVE FOR BEGIN_DIALOG = ON;
 
 -- ALTER CREDENTIAL <credential name> WITH IDENTITY = '<identity name>'
 ALTER CREDENTIAL c WITH IDENTITY = 'i';
--- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
---                                    ^ - meta.statement
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.credential
+--^^^^ meta.statement.alter.sql - meta.credential
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.credential.sql
+--                                    ^ - meta.statement - meta.credential
 --    ^^^^^^^^^^ keyword.other.ddl.sql
 --               ^ meta.other-name.sql
 --                 ^^^^ meta.clause.with.sql keyword.other.tsql
@@ -2384,10 +2385,11 @@ CREATE CONVERSION x;
 
 -- CREATE CREDENTIAL <credential name> WITH IDENTITY = '<identity name>' , SECRET = '<secret>' ;
 CREATE CREDENTIAL c WITH IDENTITY = 'i', SECRET = 's';
--- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql
---                                                   ^ - meta.statement - meta.clause.with
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.clause.with - meta.credential
+--^^^^^ meta.statement.create.sql - meta.clause.with - meta.credential
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql - meta.clause.with
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql meta.clause.with.sql
+--                                                   ^ - meta.statement - meta.clause.with - meta.credential
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^^ keyword.other.ddl.sql
 --                ^ entity.name.struct.other.sql
@@ -7025,9 +7027,10 @@ DROP CONSTRAINT x;
 
 -- DROP CREDENTIAL <credential name>
 DROP CREDENTIAL c;
--- <- meta.statement.drop.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^ meta.statement.drop.sql
---               ^ - meta.statement
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.credential
+--^^^ meta.statement.drop.sql - meta.credential
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.credential.sql
+--               ^ - meta.statement - meta.credential
 --   ^^^^^^^^^^ keyword.other.ddl.sql
 --              ^ meta.other-name.sql
 --               ^ punctuation.terminator.statement.sql

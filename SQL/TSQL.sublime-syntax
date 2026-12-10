@@ -47,6 +47,7 @@ contexts:
     - include: tsql-create-assembly
     - include: tsql-create-catalog
     - include: tsql-create-certificate
+    - include: tsql-create-credential
     - include: tsql-master-key
     - include: tsql-create-key
     - include: tsql-create-login
@@ -218,6 +219,29 @@ contexts:
     - match: \b(?i:assembly)\b
       scope: storage.type.tsql
       set: expect-other-name
+
+###[ DDL CREATE CREDENTIAL STATEMENTS ]########################################
+
+  tsql-create-credential:
+    # <create credential statement> ::= CREATE CREDENTIAL <credential name>
+    #   WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ] [ FOR CRYPTOGRAPHIC PROVIDER
+    #   <cryptographic provider name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-credential-transact-sql
+    - match: \b(?i:credential)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-credential-meta
+        - tsql-inside-create-credential-statement
+        - expect-other-creation-name
+
+  tsql-credential-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.credential.sql
+    - include: immediately-pop
+
+  tsql-inside-create-credential-statement:
+    - include: create-with-clauses
+    - include: inside-create-common-statement
 
 ###[ DDL CREATE KEY STATEMENTS ]###############################################
 
@@ -400,16 +424,6 @@ contexts:
     - match: \b(?i:external)\b
       scope: storage.modifier.tsql
       set: tsql-maybe-external-provider-keyword
-
-###[ DDL CREATE OTHER STATEMENTS ]#############################################
-
-  inside-create-other-statement:
-    # <create credential statement> ::= CREATE CREDENTIAL <credential name>
-    #   WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ] [ FOR CRYPTOGRAPHIC PROVIDER
-    #   <cryptographic provider name> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-credential-transact-sql
-    - meta_prepend: true
-    - include: create-with-clauses
 
 ###[ DDL CREATE PARTITION STATEMENTS ]#########################################
 
@@ -777,6 +791,7 @@ contexts:
     - include: tsql-drop-assembly
     - include: tsql-drop-catalog
     - include: tsql-drop-certificate
+    - include: tsql-drop-credential
     - include: tsql-drop-key
     - include: tsql-drop-rule
     - include: tsql-drop-statistics
@@ -852,6 +867,18 @@ contexts:
         - inside-drop-common-statement
         - expect-other-name
         - maybe-if-exists-clause
+
+###[ DDL DROP CREDENTIAL STATEMENTS ]##########################################
+
+  tsql-drop-credential:
+    # <drop credential statement> ::= DROP CREDENTIAL <credential name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-credential-transact-sql
+    - match: \b(?i:credential)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-credential-meta
+        - inside-drop-common-statement
+        - expect-other-name
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
@@ -965,6 +992,7 @@ contexts:
     - include: tsql-alter-authorization
     - include: tsql-alter-catalog
     - include: tsql-alter-certificate
+    - include: tsql-alter-credential
     - include: tsql-alter-trigger
     - include: tsql-alter-view
     - include: tsql-partition-object
@@ -1084,6 +1112,19 @@ contexts:
         - inside-alter-other-statement
         - expect-other-name
         - maybe-alter-other-if-exists-clause
+
+###[ DDL ALTER CREDENTIAL STATEMENTS ]#########################################
+
+  tsql-alter-credential:
+    # <alter credential statement> ::= ALTER CREDENTIAL <credential name>
+    #   WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-credential-transact-sql
+    - match: \b(?i:credential)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-credential-meta
+        - inside-alter-other-statement
+        - expect-other-name
 
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
 
@@ -3319,9 +3360,6 @@ variables:
   ddl_target_other_prefixes: (?i:asymmetric|symmetric)
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
   # SYNONYM
-  create_other_object_types: (?i:credential)
-  alter_other_object_types: (?i:credential)
-  drop_other_object_types: (?i:credential)
 
   ddl_target_index_modifier: |-
     (?xi: clustered | fulltext | spatial | unique )
