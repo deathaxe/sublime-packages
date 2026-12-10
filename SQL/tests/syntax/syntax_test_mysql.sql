@@ -9245,8 +9245,8 @@ CREATE TRIGGER tr AFTER UPDATE ON t FOR EACH ROW PRECEDES s.tr2 INSERT INTO log 
 --                                                                          ^^^ meta.table-name.sql
 --                                                                              ^^^^^^ keyword.other.dml.II.sql
 --                                                                                     ^ meta.group.sql punctuation.section.group.begin.sql
---                                                                                      ^^^ meta.group.sql meta.column-name.sql
---                                                                                         ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                      ^^^ meta.group.sql variable.language.transition.sql
+--                                                                                         ^ meta.group.sql punctuation.accessor.dot.sql
 --                                                                                          ^ meta.group.sql meta.column-name.sql
 --                                                                                           ^ meta.group.sql punctuation.section.group.end.sql
 --                                                                                            ^ punctuation.terminator.statement.sql
@@ -9275,10 +9275,45 @@ CREATE OR REPLACE TRIGGER tr BEFORE DELETE ON t FOR EACH ROW SET @a = OLD.a;
 --                                                               ^ variable.other.sql punctuation.definition.variable.sql
 --                                                                ^ variable.other.sql
 --                                                                  ^ keyword.operator.assignment.sql
---                                                                    ^^^ meta.column-name.sql
---                                                                       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                    ^^^ variable.language.transition.sql
+--                                                                       ^ punctuation.accessor.dot.sql
 --                                                                        ^ meta.column-name.sql
 --                                                                         ^ punctuation.terminator.statement.sql
+
+-- CREATE TRIGGER <trigger name> BEFORE UPDATE ON <table name> FOR EACH ROW
+--   SET NEW . <column name> = IF ( NEW . <column name> > OLD . <column name> , ... )
+CREATE TRIGGER tr BEFORE UPDATE ON t FOR EACH ROW SET NEW.b = IF(NEW.a > OLD.a, OLD.b + 1, NEW.b);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.trigger.sql
+-- ^^^^ meta.statement.create.sql - meta.trigger.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.statement.set.sql
+--                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.set.sql
+--                                                                                               ^ - meta.statement - meta.trigger.sql
+--                                                ^^^ keyword.other.verb.session.sql
+--                                                    ^^^ variable.language.transition.sql
+--                                                       ^ punctuation.accessor.dot.sql
+--                                                        ^ meta.column-name.sql
+--                                                          ^ keyword.operator.assignment.sql
+--                                                            ^^ meta.function-call.sql support.function.sql
+--                                                              ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                                               ^^^ meta.function-call.sql meta.group.sql variable.language.transition.sql
+--                                                                  ^ meta.function-call.sql meta.group.sql punctuation.accessor.dot.sql
+--                                                                   ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                                                     ^ meta.function-call.sql meta.group.sql keyword.operator.comparison.sql
+--                                                                       ^^^ meta.function-call.sql meta.group.sql variable.language.transition.sql
+--                                                                          ^ meta.function-call.sql meta.group.sql punctuation.accessor.dot.sql
+--                                                                           ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                                                            ^ meta.function-call.sql meta.group.sql punctuation.separator.arguments.sql
+--                                                                              ^^^ meta.function-call.sql meta.group.sql variable.language.transition.sql
+--                                                                                 ^ meta.function-call.sql meta.group.sql punctuation.accessor.dot.sql
+--                                                                                  ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                                                                    ^ meta.function-call.sql meta.group.sql keyword.operator.arithmetic.sql
+--                                                                                      ^ meta.function-call.sql meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                       ^ meta.function-call.sql meta.group.sql punctuation.separator.arguments.sql
+--                                                                                         ^^^ meta.function-call.sql meta.group.sql variable.language.transition.sql
+--                                                                                            ^ meta.function-call.sql meta.group.sql punctuation.accessor.dot.sql
+--                                                                                             ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                                                                              ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                                                               ^ punctuation.terminator.statement.sql
 
 -- CREATE <definer clause> TRIGGER <schema name> . <trigger name> AFTER INSERT ON <table name>
 --   FOR EACH ROW FOLLOWS <trigger name> <trigger body> (split over lines)
@@ -9328,8 +9363,8 @@ CREATE DEFINER = CURRENT_USER TRIGGER s.tr
 --              ^ meta.table-name.sql
 --                ^^^^^^ keyword.other.dml.II.sql
 --                       ^ meta.group.sql punctuation.section.group.begin.sql
---                        ^^^ meta.group.sql meta.column-name.sql
---                           ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
+--                        ^^^ meta.group.sql variable.language.transition.sql
+--                           ^ meta.group.sql punctuation.accessor.dot.sql
 --                            ^ meta.group.sql meta.column-name.sql
 --                             ^ meta.group.sql punctuation.section.group.end.sql
 --                              ^ punctuation.terminator.statement.sql
@@ -12334,8 +12369,8 @@ INSERT INTO t VALUES (1, 2) AS new ON DUPLICATE KEY UPDATE a = new.a;
 --                                                  ^^^^^^ keyword.other.dml.sql
 --                                                         ^ meta.column-name.sql
 --                                                           ^ keyword.operator.assignment.sql
---                                                             ^^^ meta.column-name.sql
---                                                                ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                             ^^^ variable.language.transition.sql
+--                                                                ^ punctuation.accessor.dot.sql
 --                                                                 ^ meta.column-name.sql
 --                                                                  ^ punctuation.terminator.statement.sql
 

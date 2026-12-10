@@ -1303,7 +1303,6 @@ contexts:
   maybe-set-target:
     - meta_prepend: true
     # <transition variable assignment> ::= SET NEW . <column name> = <expression>
-    #   (trigger bodies; in other expressions NEW and OLD may be aliases: INSERT … AS new)
     # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
     - include: transition-variables
     - include: mysql-set-password
@@ -2564,6 +2563,10 @@ contexts:
 
   expressions:
     - meta_prepend: true
+    # trigger bodies: NEW.<column name> / OLD.<column name> (also outside of triggers, where NEW
+    # and OLD may be row aliases: INSERT ... AS new ON DUPLICATE KEY UPDATE a = new.a)
+    # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
+    - include: transition-variables
     # see <temporal interval>
     - include: mysql-intervals
     - match: \b{{other_keywords}}\b
