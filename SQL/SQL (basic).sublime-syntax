@@ -1526,21 +1526,24 @@ contexts:
   routine-body:
     # <routine body> ::= <SQL routine spec> | <external body reference>
     # <SQL routine spec> ::= [ <rights clause> ] <SQL routine body>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-body
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-routine-spec
+    - include: statement-labels
+    - include: compound-statement
+    - match: (?=\S)
+      set: routine-statement
+
+  compound-statement:
     # <compound statement> ::= [ <beginning label> : ] BEGIN [ [ NOT ] ATOMIC ]
     #   [ <local declaration list> ] [ <local cursor declaration list> ]
     #   [ <local handler declaration list> ] [ <SQL statement list> ] END [ <ending label> ]
     # (<compound statement> is SQL/PSM, ISO/IEC 9075-4)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-body
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-routine-spec
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#compound-statement
-    - include: statement-labels
     - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
       scope: keyword.control.flow.begin.sql
       set:
         - inside-compound-statement
         - maybe-begin-atomic-keyword
-    - match: (?=\S)
-      set: routine-statement
 
   inside-compound-statement:
     - meta_scope: meta.block.sql
@@ -1584,28 +1587,11 @@ contexts:
   psm-statement-list-item:
     # a statement of an <SQL statement list>, nested compound statements included
     - include: pop-before-terminator
-    - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
-      scope: keyword.control.flow.begin.sql
-      set:
-        - inside-compound-statement
-        - maybe-begin-atomic-keyword
+    - include: compound-statement
     - include: psm-statements
     - include: return-keywords
     - include: statement
     - include: sql-fragments
-
-  maybe-begin-atomic-keyword:
-    # see <compound statement>: [ [ NOT ] ATOMIC ]
-    - match: \b(?i:not)\b
-      scope: keyword.control.flow.begin.sql
-    - match: \b(?i:atomic)\b
-      scope: keyword.control.flow.begin.sql
-      set: maybe-after-atomic-keyword
-    - include: else-pop
-
-  maybe-after-atomic-keyword:
-    # hook for the options of dialect atomic blocks
-    - include: else-pop
 
   psm-statements:
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
@@ -1789,6 +1775,19 @@ contexts:
       captures:
         1: entity.name.label.sql
         2: punctuation.separator.label.sql
+
+  maybe-begin-atomic-keyword:
+    # see <compound statement>: [ [ NOT ] ATOMIC ]
+    - match: \b(?i:not)\b
+      scope: keyword.control.flow.begin.sql
+    - match: \b(?i:atomic)\b
+      scope: keyword.control.flow.begin.sql
+      set: maybe-after-atomic-keyword
+    - include: else-pop
+
+  maybe-after-atomic-keyword:
+    # hook for the options of dialect atomic blocks
+    - include: else-pop
 
   routine-statement:
     # <SQL routine body> ::= <SQL procedure statement>

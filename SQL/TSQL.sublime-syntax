@@ -752,6 +752,9 @@ contexts:
     - meta_prepend: true
     - include: tsql-pop-before-go
 
+  # T-SQL has no SQL/PSM control statements
+  psm-statements: []
+
   maybe-after-atomic-keyword:
     # <atomic block> ::= BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
@@ -761,9 +764,6 @@ contexts:
       set:
         - with-clause-meta
         - tsql-maybe-with-group
-
-  # T-SQL has no SQL/PSM control statements
-  psm-statements: []
 
   routine-statement:
     # (AS <method specifier> of CLR procedures, functions and triggers)
@@ -1797,11 +1797,7 @@ contexts:
     # <atomic block> ::= BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] )
     #   <sql statement> ... END
     # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
-    - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
-      scope: keyword.control.flow.begin.sql
-      set:
-        - inside-compound-statement
-        - maybe-begin-atomic-keyword
+    - include: compound-statement
     # <break statement> ::= BREAK
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/break-transact-sql
     - match: \b(?i:break)\b
