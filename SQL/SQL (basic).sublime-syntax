@@ -3074,76 +3074,6 @@ contexts:
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
-  maybe-query-expression-group:
-    - include: query-or-expression-group
-    - include: else-pop
-
-  query-or-expression-group:
-    # <query primary> ::= <simple table> | ( <query expression body> [ <order by clause> ]
-    #   [ <result offset clause> ] [ <fetch first clause> ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-primary
-    # (pushed where a statement or a group begins: a bracket there opens a query expression
-    # if it holds a query, set operators, ORDER BY, OFFSET, FETCH FIRST and LIMIT may follow
-    # it; any other bracket is a group)
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      pop: 1
-      branch_point: query-expression-group
-      branch:
-        - inside-query-expression-group-start
-        - inside-group-start
-
-  inside-group-start:
-    # any other bracket is a group, its first word may start a statement
-    - meta_include_prototype: false
-    - meta_scope: meta.group.sql
-    - match: ''
-      set:
-        - inside-group
-        - maybe-statement
-
-  inside-query-expression-group-start:
-    # a query or a bracket holding one (the query continues after the bracket)
-    - meta_scope: meta.statement.select.sql meta.group.sql
-    - match: (?=\b{{subquery_start}}\b)
-      set:
-        - maybe-query-expression-tail
-        - inside-group
-        - maybe-statement
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - maybe-query-expression-tail
-        - inside-group
-        - inside-query-expression-group-start
-    - match: (?=\S)
-      fail: query-expression-group
-
-  maybe-query-expression-tail:
-    - meta_scope: meta.statement.select.sql
-    - match: (?=\b(?i:union|except|intersect|order|offset|fetch|limit)\b)
-      set: inside-query-expression-tail
-    - include: else-pop
-
-  inside-query-expression-tail:
-    - meta_scope: meta.statement.select.sql
-    - include: inside-query-expression
-
-  inside-query-expression:
-    # <query expression> ::= [ <with clause> ] <query expression body> [ <order by clause> ]
-    #   [ <result offset clause> ] [ <fetch first clause> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
-    # (inline: a query continues after set operations and ends before the
-    # trailing clauses of views)
-    - match: |-
-        (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
-               | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b
-               | \b{{with_query_start}} )
-      pop: 1
-    - include: dml-clauses
-    - include: other-with-clauses
-    - include: sql-fragments
-
   select-statements:
     # a SELECT nested in a construct continuing after it (INSERT ... SELECT ... ON CONFLICT,
     # JSON_ARRAY ( SELECT ... RETURNING ... ))
@@ -3170,6 +3100,21 @@ contexts:
       scope: keyword.other.verb.dml.sql
     - include: all-quantifiers
     - include: inside-query-expression
+
+  inside-query-expression:
+    # <query expression> ::= [ <with clause> ] <query expression body> [ <order by clause> ]
+    #   [ <result offset clause> ] [ <fetch first clause> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
+    # (inline: a query continues after set operations and ends before the
+    # trailing clauses of views)
+    - match: |-
+        (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
+               | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b
+               | \b{{with_query_start}} )
+      pop: 1
+    - include: dml-clauses
+    - include: other-with-clauses
+    - include: sql-fragments
 
   maybe-select-modifiers:
     # the modifiers right after SELECT (dialects prepend theirs)
@@ -7169,6 +7114,63 @@ contexts:
   maybe-group:
     - include: group
     - include: else-pop
+
+###[ QUERY EXPRESSION GROUPS ]#################################################
+
+  maybe-query-expression-group:
+    - include: query-or-expression-group
+    - include: else-pop
+
+  query-or-expression-group:
+    # <query primary> ::= <simple table> | ( <query expression body> [ <order by clause> ]
+    #   [ <result offset clause> ] [ <fetch first clause> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-primary
+    # (pushed where a statement or a group begins: a bracket there opens a query expression
+    # if it holds a query, set operators, ORDER BY, OFFSET, FETCH FIRST and LIMIT may follow
+    # it; any other bracket is a group)
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      pop: 1
+      branch_point: query-expression-group
+      branch:
+        - inside-query-expression-group-start
+        - inside-group-start
+
+  inside-group-start:
+    # any other bracket is a group, its first word may start a statement
+    - meta_include_prototype: false
+    - meta_scope: meta.group.sql
+    - match: ''
+      set:
+        - inside-group
+        - maybe-statement
+
+  inside-query-expression-group-start:
+    # a query or a bracket holding one (the query continues after the bracket)
+    - meta_scope: meta.statement.select.sql meta.group.sql
+    - match: (?=\b{{subquery_start}}\b)
+      set:
+        - maybe-query-expression-tail
+        - inside-group
+        - maybe-statement
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-query-expression-tail
+        - inside-group
+        - inside-query-expression-group-start
+    - match: (?=\S)
+      fail: query-expression-group
+
+  maybe-query-expression-tail:
+    - meta_scope: meta.statement.select.sql
+    - match: (?=\b(?i:union|except|intersect|order|offset|fetch|limit)\b)
+      set: inside-query-expression-tail
+    - include: else-pop
+
+  inside-query-expression-tail:
+    - meta_scope: meta.statement.select.sql
+    - include: inside-query-expression
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
