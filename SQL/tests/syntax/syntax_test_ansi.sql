@@ -463,6 +463,19 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --               ^^^^^^ support.type.sql
 --                      ^ punctuation.section.arguments.end.sql
 
+-- <cast specification> ::= CAST ( <cast operand> AS <user-defined type name> ) ,
+--   <user-defined type name> ::= <schema name> . <qualified identifier>
+    CAST ( a AS s.person ) , TREAT ( a AS s.employee )
+--  ^^^^ support.function.sql
+--           ^^ keyword.operator.assignment.as.sql
+--              ^ support.type.sql
+--               ^ support.type.sql punctuation.accessor.dot.sql
+--                ^^^^^^ support.type.sql
+--                           ^^^^^ support.function.sql
+--                                        ^ support.type.sql
+--                                         ^ support.type.sql punctuation.accessor.dot.sql
+--                                          ^^^^^^^^ support.type.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

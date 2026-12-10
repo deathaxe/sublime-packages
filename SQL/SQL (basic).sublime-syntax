@@ -6849,10 +6849,14 @@ contexts:
       set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-type]
 
   inside-user-type:
+    # <user-defined type name> ::= [ <schema name> <period> ] <qualified identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-name
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
     - meta_scope: support.type.sql
     - include: identifier-prototype
+    - match: \.
+      scope: punctuation.accessor.dot.sql
     - include: pop-on-identifier-break
 
   maybe-type-modifier:

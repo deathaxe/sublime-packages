@@ -3102,8 +3102,6 @@ contexts:
     # see <data type>: [ <type schema name> . ] <type name>
     - meta_prepend: true
     - include: tsql-variables
-    - match: \.
-      scope: punctuation.accessor.dot.sql
 
   maybe-type-modifier:
     - meta_prepend: true
