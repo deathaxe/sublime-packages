@@ -9438,6 +9438,15 @@ FLUSH PRIVILEGES;
 --    ^^^^^^^^^^ keyword.other.mysql
 --              ^ punctuation.terminator.statement.sql
 
+-- GRANT <privilege> , <reserved word> ON <table name> TO <user>  (a reserved word is no name)
+GRANT SELECT, JOIN ON t TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^ keyword.other.verb.dml.sql
+--            ^^^^ keyword.other.sql - meta.role-name
+--                 ^^ keyword.context.sql
+--                         ^ meta.role-name.sql
+
 -- CREATE USER <account name> IDENTIFIED BY <string literal>
 CREATE USER 'u'@'%' IDENTIFIED BY 'p';
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.role
@@ -15394,6 +15403,20 @@ SELECT * FROM t PARTITION (p1) AS a USE INDEX (i1) FORCE KEY FOR JOIN (i2);
 --                                                                       ^ punctuation.section.group.end.sql
 --                                                                        ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM <table name> USE INDEX ( <index name> , <reserved word> )  (a reserved word is no name)
+SELECT * FROM t USE INDEX (i, JOIN);
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                         ^ meta.index-name.sql
+--                            ^^^^ keyword.other.sql - meta.index-name
+
+-- SELECT * FROM <table name> PARTITION ( <partition name> , <reserved word> )  (a reserved word is no name)
+SELECT * FROM t PARTITION (p0, JOIN);
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                         ^^ meta.partition-name.sql
+--                             ^^^^ keyword.other.sql - meta.partition-name
+
 -- SELECT * FROM <table name> AS <alias> ,
 --   LATERAL <table subquery> AS <alias> ( <column name> , ... )
 SELECT * FROM t1 AS a, LATERAL (SELECT * FROM t2 WHERE t2.id = a.id) AS b (x, y);
@@ -15447,6 +15470,13 @@ SELECT * FROM (t1, t2);
 --                 ^^ meta.table-name.sql
 --                   ^ punctuation.section.group.end.sql
 --                    ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( <table name> , <reserved word> )  (a reserved word is no name)
+SELECT * FROM (t1, ORDER);
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--             ^^ meta.table-name.sql
+--                 ^^^^^ keyword.other.sql - meta.table-name
 
 -- SELECT ... FROM <table name> FOR UPDATE
 SELECT * FROM t FOR UPDATE;

@@ -3659,11 +3659,11 @@ from test_by_example
 --^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^ keyword.other.dml.sql
 --   ^^^^^^^^^^^^^^^ meta.table-name.sql
-join fred -- there are no joins in CQL
+join fred -- there are no joins in CQL, but a reserved word is no name
 -- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
--- <- - keyword
---^^ meta.column-name.sql - keyword
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- keyword.other.sql - keyword.other.dml - meta.column-name
+--^^ keyword.other.sql - keyword.other.dml - meta.column-name
 --   ^^^^ meta.column-name.sql
 
 -- USE <keyspace name>

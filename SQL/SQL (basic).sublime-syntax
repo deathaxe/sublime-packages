@@ -8066,6 +8066,12 @@ contexts:
       pop: 1
     - include: else-pop
 
+  reserved-words:
+    # reserved words are never names: one that no rule of its context takes stays a keyword
+    # (name lists push a name at any token, which pops before a reserved word)
+    - match: \b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b
+      scope: keyword.other.sql
+
 ###[ TYPES ]###################################################################
 
   as-data-type-clauses:
@@ -8324,6 +8330,7 @@ contexts:
     - include: immediately-pop
 
   expect-column-names:
+    - include: reserved-words
     - match: (?=\S)
       push: [maybe-operator, column-name, single-identifier]
 
@@ -8340,6 +8347,7 @@ contexts:
     - include: immediately-pop
 
   expect-constraint-names:
+    - include: reserved-words
     - match: (?=\S)
       push: [constraint-name, single-identifier]
 
@@ -8466,6 +8474,7 @@ contexts:
     - include: immediately-pop
 
   expect-index-names:
+    - include: reserved-words
     - match: (?=\S)
       push: [index-name, single-identifier]
 
@@ -8494,6 +8503,7 @@ contexts:
     - include: immediately-pop
 
   expect-other-names:
+    - include: reserved-words
     - match: (?=\S)
       push: [other-name, single-identifier]
 
@@ -8522,6 +8532,7 @@ contexts:
     - include: immediately-pop
 
   expect-partition-names:
+    - include: reserved-words
     - match: (?=\S)
       push: [partition-name, single-identifier]
 
@@ -8605,6 +8616,7 @@ contexts:
     - include: immediately-pop
 
   expect-table-names:
+    - include: reserved-words
     - match: (?=\S)
       push: [table-name, single-identifier]
 
@@ -8633,6 +8645,7 @@ contexts:
     - include: immediately-pop
 
   expect-variable-names:
+    - include: reserved-words
     - match: (?=\S)
       push: [variable-name, single-identifier]
 

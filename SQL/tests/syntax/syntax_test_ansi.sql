@@ -2899,7 +2899,7 @@ CREATE FULLTEXT INDEX idx ON tmp (id);
 --     ^^^^^^^^ meta.column-name.sql - keyword.other.ddl
 --              ^^^^^ meta.column-name.sql
 --                    ^^^ meta.column-name.sql
---                         ^ meta.column-name.sql
+--                        ^^ keyword.other.sql - meta.column-name
 --                           ^^^ support.function.sql
 --                               ^ punctuation.section.arguments.begin.sql
 --                                ^^ meta.column-name.sql
@@ -14196,6 +14196,14 @@ SELECT * FROM JSON_TABLE ( j , '$' AS p COLUMNS ( NESTED '$.a' AS pa COLUMNS ( a
 --                                                                                                                                                             ^ meta.group.sql punctuation.section.group.end.sql
 --                                                                                                                                                               ^ punctuation.section.arguments.end.sql
 
+-- SELECT * FROM JSON_TABLE ( <context item> , <path> AS <path name> COLUMNS ( ... )
+--   PLAN ( <path name> , <reserved word> ) )  (a reserved word is no name)
+SELECT * FROM JSON_TABLE(j, '$' AS p COLUMNS (a INT) PLAN (p, JOIN)) AS jt;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                         ^ meta.other-name.sql
+--                                                            ^^^^ keyword.other.sql - meta.other-name
+
 -- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( ... ) <JSON table default plan> ) AS jt
 --   <JSON table default plan> ::= PLAN DEFAULT ( { INNER | OUTER } [ , { UNION | CROSS } ] )
 SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( NESTED '$.a' COLUMNS ( a INT ) ) PLAN DEFAULT ( INNER , CROSS ) ) AS jt ;
@@ -14314,6 +14322,14 @@ SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER
 --                                                                                                                                   ^^^^^^^^^^ support.function.sql
 --                                                                                                                                                ^^ meta.column-name.sql
 --                                                                                                                                                          ^^^^^^^^^^^ keyword.other.dml.sql
+
+-- SELECT * FROM TABLE ( <routine name> ( TABLE ( <table name> , <reserved word> ) ) )
+--   (a reserved word is no name)
+SELECT * FROM TABLE(f(TABLE (t, JOIN)));
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                           ^ meta.table-name.sql
+--                              ^^^^ keyword.other.sql - meta.table-name
 
 -- ----------------------------------------------------------------------------
 -- SET statements
@@ -14498,6 +14514,21 @@ SET CONSTRAINTS c1, c2 IMMEDIATE;
 --                  ^^ meta.constraint-name.sql
 --                     ^^^^^^^^^ storage.modifier.sql
 --                              ^ punctuation.terminator.statement.sql
+
+-- SET CONSTRAINTS <constraint name> , <reserved word> IMMEDIATE  (a reserved word is no name)
+SET CONSTRAINTS c, JOIN DEFERRED;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--              ^ meta.constraint-name.sql
+--                 ^^^^ keyword.other.sql - meta.constraint-name
+
+-- SET ( <target specification> , <reserved word> ) = <row value expression>
+--   (a reserved word is no name)
+SET (a, JOIN) = (1, 2);
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--   ^ meta.group.sql variable.other.sql
+--      ^^^^ meta.group.sql keyword.other.sql - variable
 
 -- SET ROLE NONE
 SET ROLE NONE;
