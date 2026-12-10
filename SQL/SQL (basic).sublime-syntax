@@ -5097,6 +5097,26 @@ contexts:
     - match: \b(?i:normalize)(?=\s*\()
       scope: support.function.sql
       push: maybe-normalize-argument-list
+    # <regex substring function> ::= SUBSTRING_REGEX ( <XQuery pattern>
+    #   [ FLAG <XQuery option flag> ] IN <regex subject string> [ FROM <start position> ]
+    #   [ USING <char length units> ] [ OCCURRENCE <regex occurrence> ]
+    #   [ GROUP <regex capture group> ] )
+    # <regex occurrences function> ::= OCCURRENCES_REGEX ( <XQuery pattern>
+    #   [ FLAG <XQuery option flag> ] IN <regex subject string> [ FROM <start position> ]
+    #   [ USING <char length units> ] )
+    # <regex position expression> ::= POSITION_REGEX ( [ <regex position start or after> ]
+    #   <XQuery pattern> [ FLAG <XQuery option flag> ] IN <regex subject string> ... )
+    # <regex transliteration> ::= TRANSLATE_REGEX ( <XQuery pattern>
+    #   [ FLAG <XQuery option flag> ] IN <regex subject string>
+    #   [ WITH <XQuery replacement string> ] [ FROM <start position> ]
+    #   [ USING <char length units> ] [ OCCURRENCE <regex transliteration occurrence> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-substring-function
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-occurrences-function
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-position-expression
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-transliteration
+    - match: \b{{regex_functions}}(?=\s*\()
+      scope: support.function.sql
+      push: maybe-regex-function-argument-list
 
   maybe-cast-argument-list:
     # <cast specification> ::=
@@ -5166,12 +5186,16 @@ contexts:
     - include: function-call-argument-separators
     - match: \b{{special_function_argument_keywords}}\b
       scope: keyword.other.sql
+    - include: char-length-units-clauses
+    - include: expressions-or-column-names
+
+  char-length-units-clauses:
+    # USING <char length units>
     # <char length units> ::= CHARACTERS | OCTETS
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#char-length-units
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: maybe-char-length-units
-    - include: expressions-or-column-names
 
   maybe-char-length-units:
     - match: \b{{char_length_units}}\b
@@ -5197,6 +5221,32 @@ contexts:
   maybe-normal-form:
     - match: \b{{normal_forms}}\b
       scope: constant.language.normal-form.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-regex-function-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-regex-function-argument-list
+        - maybe-regex-position-start-or-after
+    - include: else-pop
+
+  inside-regex-function-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - match: \b{{regex_function_keywords}}\b
+      scope: keyword.other.sql
+    - include: char-length-units-clauses
+    - include: expressions-or-column-names
+
+  maybe-regex-position-start-or-after:
+    # <regex position start or after> ::= START | AFTER
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-position-start-or-after
+    - match: \b(?i:start|after)\b
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -7968,6 +8018,8 @@ variables:
   special_argument_functions: (?i:position|substring|trim|overlay|char(?:acter)?_length)
   special_function_argument_keywords: (?i:from|for|in|placing|leading|trailing|both|similar|escape)
   char_length_units: (?i:characters|octets)
+  regex_functions: (?i:substring_regex|occurrences_regex|position_regex|translate_regex)
+  regex_function_keywords: (?i:flag|in|with|from|occurrence|group|all)
   json_clause_keywords: |-
     (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
   # <JSON query empty behavior>, ORDINALITY, NESTED PATH and PLAN DEFAULT

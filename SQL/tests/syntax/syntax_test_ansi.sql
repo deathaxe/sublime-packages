@@ -215,6 +215,65 @@
 --                                                                   ^ punctuation.separator.arguments.sql
 --                                                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
+-- <regex substring function> ::= SUBSTRING_REGEX ( <XQuery pattern> FLAG <XQuery option flag>
+--   IN <regex subject string> FROM <start position> USING <char length units>
+--   OCCURRENCE <regex occurrence> GROUP <regex capture group> )
+    SUBSTRING_REGEX ( 'a+' FLAG 'i' IN s FROM 1 USING CHARACTERS OCCURRENCE 2 GROUP 1 )
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^^^^^^^^^^^^^ support.function.sql
+--                  ^ punctuation.section.arguments.begin.sql
+--                         ^^^^ keyword.other.sql
+--                                  ^^ keyword.other.sql
+--                                     ^ meta.column-name.sql
+--                                       ^^^^ keyword.other.sql
+--                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                              ^^^^^ keyword.other.sql
+--                                                    ^^^^^^^^^^ keyword.other.unit.sql
+--                                                               ^^^^^^^^^^ keyword.other.sql
+--                                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                            ^^^^^ keyword.other.sql
+--                                                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                    ^ punctuation.section.arguments.end.sql
+
+-- <regex occurrences function> ::= OCCURRENCES_REGEX ( <XQuery pattern> IN <regex subject string> ) ,
+--   <regex position expression> ::= POSITION_REGEX ( [ <regex position start or after> ]
+--   <XQuery pattern> [ FLAG <XQuery option flag> ] IN <regex subject string> )
+    OCCURRENCES_REGEX ( 'a' IN s ) , POSITION_REGEX ( START 'a' IN s ) , POSITION_REGEX ( AFTER 'a' FLAG 'x' IN s )
+--  ^^^^^^^^^^^^^^^^^ support.function.sql
+--                          ^^ keyword.other.sql
+--                             ^ meta.column-name.sql
+--                                   ^^^^^^^^^^^^^^ support.function.sql
+--                                                    ^^^^^ keyword.other.sql
+--                                                              ^^ keyword.other.sql
+--                                                                       ^^^^^^^^^^^^^^ support.function.sql
+--                                                                                        ^^^^^ keyword.other.sql
+--                                                                                                  ^^^^ keyword.other.sql
+--                                                                                                           ^^ keyword.other.sql
+--                                                                                                              ^ meta.column-name.sql
+
+-- <regex transliteration> ::= TRANSLATE_REGEX ( <XQuery pattern> IN <regex subject string>
+--   WITH <XQuery replacement string> FROM <start position> OCCURRENCE ALL )
+    TRANSLATE_REGEX ( 'a' IN s WITH 'b' FROM 1 OCCURRENCE ALL )
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql - meta.clause.with
+--  ^^^^^^^^^^^^^^^ support.function.sql
+--                        ^^ keyword.other.sql
+--                           ^ meta.column-name.sql
+--                             ^^^^ keyword.other.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                             ^^^^^^^^^^ keyword.other.sql
+--                                                        ^^^ keyword.other.sql
+
+-- <regex position expression> ::= POSITION_REGEX ( <XQuery pattern> IN <regex subject string> )
+--   (START and AFTER as column names)
+    POSITION_REGEX ( 'a' IN after ) , SUBSTRING_REGEX ( 'a' IN start )
+--  ^^^^^^^^^^^^^^ support.function.sql
+--                       ^^ keyword.other.sql
+--                          ^^^^^ meta.column-name.sql
+--                                    ^^^^^^^^^^^^^^^ support.function.sql
+--                                                          ^^ keyword.other.sql
+--                                                             ^^^^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
