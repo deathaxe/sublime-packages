@@ -1320,7 +1320,71 @@ contexts:
     # (NOT is a logical operator)
     - match: \b(?i:final|instantiable)\b
       scope: storage.modifier.sql
+    # <subtype clause> ::= UNDER <supertype name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subtype-clause
+    - match: \b(?i:under)\b
+      scope: keyword.other.ddl.sql
+      push: expect-user-defined-type-name
+    # <reference type specification> ::= <user-defined representation>
+    #   | <derived representation> | <system-generated representation>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#reference-type-specification
+    - match: \b(?i:ref)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-reference-type-specification
+    # <cast to ref> ::= CAST ( SOURCE AS REF ) WITH <cast to ref identifier>
+    # <cast to type> ::= CAST ( REF AS SOURCE ) WITH <cast to type identifier>
+    # <cast to distinct> ::= CAST ( SOURCE AS DISTINCT ) WITH <cast to distinct identifier>
+    # <cast to source> ::= CAST ( DISTINCT AS SOURCE ) WITH <cast to source identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-to-ref
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-to-type
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-to-distinct
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-to-source
+    - match: \b(?i:cast)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - maybe-cast-identifier-with-clause
+        - maybe-cast-option-group
     - include: inside-create-common-statement
+
+  maybe-reference-type-specification:
+    # <user-defined representation> ::= REF USING <predefined type>
+    # <derived representation> ::= REF FROM <list of attributes>
+    # <system-generated representation> ::= REF IS SYSTEM GENERATED
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-representation
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-representation
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#system-generated-representation
+    - match: \b(?i:using)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      set: maybe-column-name-list
+    - match: \b(?i:is)\b
+      scope: keyword.other.ddl.sql
+      set: maybe-reference-generation
+    - include: else-pop
+
+  maybe-cast-option-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-cast-option-group
+    - include: else-pop
+
+  inside-cast-option-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: assignment-as-operators
+    - match: \b(?i:source|ref|distinct)\b
+      scope: keyword.other.ddl.sql
+    - include: pop-before-terminator
+
+  maybe-cast-identifier-with-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - expect-function-name
+    - include: else-pop
 
   inside-create-type-as-clause:
     # <representation> ::= <predefined type> | <collection type> | <member list>

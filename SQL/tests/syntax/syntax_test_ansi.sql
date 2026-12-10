@@ -6309,6 +6309,72 @@ CREATE TYPE money AS DECIMAL(10, 2) NOT FINAL;
 --                                      ^^^^^ storage.modifier.sql
 --                                           ^ punctuation.terminator.statement.sql
 
+-- CREATE TYPE <type name> UNDER <supertype name> AS <member list> NOT INSTANTIABLE NOT FINAL
+--     REF USING <predefined type> CAST ( SOURCE AS REF ) WITH <cast to ref identifier>
+--     CAST ( REF AS SOURCE ) WITH <cast to type identifier>
+CREATE TYPE emp UNDER person AS ( salary INT ) NOT INSTANTIABLE NOT FINAL REF USING INT CAST ( SOURCE AS REF ) WITH f1 CAST ( REF AS SOURCE ) WITH f2 ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--                                                                                                                                                    ^ - meta.statement - meta.type
+--                                                                                                                  ^^ meta.clause.with.sql
+--                                                                                                                                                 ^^ meta.clause.with.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^ support.type.sql
+--                                                                        ^^^ keyword.other.ddl.sql
+--                                                                            ^^^^^ keyword.other.ddl.sql
+--                                                                                  ^^^ storage.type.sql
+--                                                                                      ^^^^ keyword.other.ddl.sql
+--                                                                                           ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                                             ^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                                                    ^^ meta.group.sql keyword.operator.assignment.as.sql
+--                                                                                                       ^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                                                           ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                                             ^^^^ meta.clause.with.sql keyword.other.sql
+--                                                                                                                  ^^ meta.procedure-name.sql
+--                                                                                                                     ^^^^ keyword.other.ddl.sql
+--                                                                                                                            ^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                                                                                ^^ meta.group.sql keyword.operator.assignment.as.sql
+--                                                                                                                                   ^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                                                                                            ^^^^ meta.clause.with.sql keyword.other.sql
+--                                                                                                                                                 ^^ meta.procedure-name.sql
+-- CREATE TYPE <type name> AS <predefined type> FINAL CAST ( SOURCE AS DISTINCT ) WITH <cast to distinct identifier>
+--     CAST ( DISTINCT AS SOURCE ) WITH <cast to source identifier>
+CREATE TYPE money AS DECIMAL(9,2) FINAL CAST ( SOURCE AS DISTINCT ) WITH to_money CAST ( DISTINCT AS SOURCE ) WITH from_money ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--                                                                                                                            ^ - meta.statement - meta.type
+--                                ^^^^^ storage.modifier.sql
+--                                      ^^^^ keyword.other.ddl.sql
+--                                             ^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                       ^^^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                       ^^^^^^^^ meta.clause.with.sql meta.procedure-name.sql
+--                                                                                ^^^^ keyword.other.ddl.sql
+--                                                                                       ^^^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                                                   ^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                                                                                 ^^^^^^^^^^ meta.clause.with.sql meta.procedure-name.sql
+-- CREATE TYPE <type name> AS <member list> NOT FINAL REF FROM ( <attribute name> [ , ... ] )
+CREATE TYPE p AS ( a INT ) NOT FINAL REF FROM ( a ) ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--                                                  ^ - meta.statement - meta.type
+--                                   ^^^ keyword.other.ddl.sql
+--                                       ^^^^ keyword.other.ddl.sql
+--                                            ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
+--                                              ^ meta.group.table-columns.sql meta.column-name.sql
+-- CREATE TYPE <type name> AS <member list> NOT FINAL REF IS SYSTEM GENERATED
+CREATE TYPE q AS ( a INT ) NOT FINAL REF IS SYSTEM GENERATED ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--                                                           ^ - meta.statement - meta.type
+--                                   ^^^ keyword.other.ddl.sql
+--                                       ^^ keyword.other.ddl.sql
+--                                          ^^^^^^ storage.modifier.sql
+--                                                 ^^^^^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------
