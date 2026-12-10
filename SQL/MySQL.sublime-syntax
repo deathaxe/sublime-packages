@@ -26,6 +26,7 @@ contexts:
     - include: mysql-replication-statement
     - include: mysql-show-statement
     - include: deallocate-statement
+    - include: get-statement
     - include: prepare-statement
 
 ###[ COMMENTS ]################################################################

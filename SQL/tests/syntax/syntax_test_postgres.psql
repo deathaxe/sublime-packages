@@ -63,7 +63,7 @@ ALLOCATE DESCRIPTOR d ;
 
 -- GET <descriptor name> (ISO SQL only)
 GET DESCRIPTOR d ;
--- <- - keyword.other.verb - meta.statement.get
+-- <- - keyword.other.verb.dynamic
 
 -- DESCRIBE <SQL statement name> USING DESCRIPTOR <descriptor name> (ISO SQL only)
 DESCRIBE s USING DESCRIPTOR d ;
@@ -12428,6 +12428,23 @@ END LOOP;
 --^^^^^^^ - meta.statement
 --^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- GET statements
+-- ----------------------------------------------------------------------------
+
+-- DO $$ BEGIN GET [ STACKED ] DIAGNOSTICS <variable> { = | := } <item> [ , ... ] ; END $$
+DO $$ BEGIN GET DIAGNOSTICS n = ROW_COUNT ; GET STACKED DIAGNOSTICS n := PG_EXCEPTION_DETAIL ; END $$ ;
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.get.sql
+--                                        ^ meta.block.sql - meta.statement.get
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.get.sql
+--          ^^^ meta.statement.get.sql keyword.other.verb.diagnostics.sql
+--              ^^^^^^^^^^^ keyword.other.sql
+--                              ^^^^^^^^^ variable.language.diagnostics.sql
+--                                          ^^^ meta.statement.get.sql keyword.other.verb.diagnostics.sql
+--                                              ^^^^^^^ keyword.other.sql
+--                                                                    ^^ keyword.operator.assignment.sql
+--                                                                       ^^^^^^^^^^^^^^^^^^^ variable.language.diagnostics.sql
 
 -- ----------------------------------------------------------------------------
 -- GRANT statements

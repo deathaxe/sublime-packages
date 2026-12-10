@@ -11497,6 +11497,35 @@ FLUSH
 --    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- GET statements
+-- ----------------------------------------------------------------------------
+
+-- GET DIAGNOSTICS <user variable> = <statement information item name> [ , ... ]
+GET DIAGNOSTICS @n = NUMBER , @r = ROW_COUNT ;
+-- <- meta.statement.get.sql keyword.other.verb.diagnostics.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                           ^ - meta.statement
+--  ^^^^^^^^^^^ keyword.other.sql
+--              ^ variable.other.sql punctuation.definition.variable.sql
+--               ^ variable.other.sql
+--                 ^ keyword.operator.assignment.sql
+--                   ^^^^^^ variable.language.diagnostics.sql
+--                             ^ variable.other.sql
+--                                 ^^^^^^^^^ variable.language.diagnostics.sql
+-- GET STACKED DIAGNOSTICS CONDITION <condition number> <user variable> = <condition information item name>
+GET STACKED DIAGNOSTICS CONDITION 1 @e = MYSQL_ERRNO ;
+-- <- meta.statement.get.sql keyword.other.verb.diagnostics.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                                   ^ - meta.statement
+--  ^^^^^^^ keyword.other.sql
+--          ^^^^^^^^^^^ keyword.other.sql
+--                      ^^^^^^^^^ keyword.other.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                   ^ variable.other.sql
+--                                     ^ keyword.operator.assignment.sql
+--                                       ^^^^^^^^^^^ variable.language.diagnostics.sql
+
+-- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------
 

@@ -4451,6 +4451,69 @@ contexts:
       set: condition-value
     - include: else-pop
 
+###[ DIAGNOSTICS STATEMENTS ]##################################################
+
+  get-statement:
+    # <get diagnostics statement> ::= GET [ <which area> ] DIAGNOSTICS
+    #   <SQL diagnostics information>
+    # <which area> ::= CURRENT | STACKED
+    # (<which area> is SQL/PSM)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-diagnostics-statement
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#get-diagnostics-statement
+    - match: \b(?i:get)\b
+      scope: keyword.other.verb.diagnostics.sql
+      set:
+        - get-meta
+        - inside-get-diagnostics-statement
+        - maybe-diagnostics-keyword
+
+  get-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.get.sql
+    - include: immediately-pop
+
+  maybe-diagnostics-keyword:
+    - match: \b(?i:current|stacked)\b
+      scope: keyword.other.sql
+    - match: \b(?i:diagnostics)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  inside-get-diagnostics-statement:
+    # <SQL diagnostics information> ::= <statement information> | <condition information>
+    #   | <all information>
+    # <statement information item> ::= <simple target specification> = <statement information item name>
+    # <condition information> ::= CONDITION <condition number> <condition information item>
+    #   [ { , <condition information item> }... ]
+    # <condition information item> ::= <simple target specification> =
+    #   <condition information item name>
+    # <all information> ::= <all info target> = ALL [ <all qualifier> ]
+    # <all qualifier> ::= STATEMENT | CONDITION [ <condition number> ]
+    # (:= is PL/pgSQL)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-diagnostics-information
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#statement-information-item
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#all-information
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#all-qualifier
+    - include: pop-before-statement-end
+    - match: \b(?i:all|condition|statement)\b
+      scope: keyword.other.sql
+    - match: |-
+        (?x)\b(?: {{statement_information_items}} | {{condition_information_items}}
+               | {{additional_condition_information_items}} )\b
+      scope: variable.language.diagnostics.sql
+    - include: information-assignments
+
+  information-assignments:
+    # <simple target specification> = <item name> | <item name> = <simple value specification>
+    # (GET DIAGNOSTICS, GET | SET DESCRIPTOR)
+    - match: ':?='
+      scope: keyword.operator.assignment.sql
+    - include: variable-parameters
+    - include: expressions
+
 ###[ DYNAMIC STATEMENTS ]######################################################
 
   allocate-statement:
@@ -4608,24 +4671,18 @@ contexts:
       pop: 1
     - include: else-pop
 
-  get-statement:
+  get-descriptor-statement:
     # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
     #   <get descriptor information>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
-    - match: \b(?i:get)\b
+    # (the lookahead tells the dynamic statement from GET DIAGNOSTICS)
+    - match: \b(?i:get)\b(?=\s+(?i:sql|descriptor)\b)
       scope: keyword.other.verb.dynamic.sql
       set:
         - get-meta
-        - expect-get-statement-target
-
-  get-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.get.sql
-    - include: immediately-pop
-
-  expect-get-statement-target:
-    - include: descriptor-information-targets
-    - include: else-pop
+        - inside-descriptor-information
+        - expect-descriptor-name
+        - maybe-descriptor-keyword
 
   descriptor-information-targets:
     # [ SQL ] DESCRIPTOR <descriptor name> <get | set descriptor information>
@@ -4654,10 +4711,7 @@ contexts:
       scope: keyword.other.sql
     - match: \b(?:{{descriptor_header_items}}|{{descriptor_items}})\b
       scope: variable.language.descriptor.sql
-    - match: =
-      scope: keyword.operator.assignment.sql
-    - include: variable-parameters
-    - include: expressions
+    - include: information-assignments
 
   maybe-descriptor-keyword:
     # see [ SQL ] DESCRIPTOR
@@ -9056,6 +9110,11 @@ variables:
     | scope_catalog | scope_name | scope_schema | sort_direction | type | unnamed
     | user_defined_type_catalog | user_defined_type_name | user_defined_type_schema
     | user_defined_type_code )
+  # <statement information item name> (GET DIAGNOSTICS)
+  statement_information_items: |-
+    (?xi: number | more | command_function | command_function_code | dynamic_function
+    | dynamic_function_code | row_count | transactions_committed | transactions_rolled_back
+    | transaction_active )
   condition_information_items: |-
     (?xi: catalog_name | class_origin | column_name | condition_number | connection_name
     | constraint_catalog

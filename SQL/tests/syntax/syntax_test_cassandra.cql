@@ -2939,6 +2939,14 @@ DROP USER IF EXISTS iffy ;
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- GET statements
+-- ----------------------------------------------------------------------------
+
+-- GET DIAGNOSTICS <target> = <item> (ISO SQL, MySQL, PL/pgSQL)
+GET DIAGNOSTICS n = ROW_COUNT ;
+-- <- - keyword.other.verb - meta.statement.get
+
+-- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------
 

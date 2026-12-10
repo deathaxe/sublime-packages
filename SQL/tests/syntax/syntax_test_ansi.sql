@@ -7998,6 +7998,59 @@ GET SQL DESCRIPTOR d VALUE 1 :t = TYPE , :v = DATA ;
 --                                          ^ keyword.operator.assignment.sql
 --                                            ^^^^ variable.language.descriptor.sql
 
+-- GET DIAGNOSTICS <simple target specification> = <statement information item name> [ , ... ]
+GET DIAGNOSTICS :n = NUMBER , :r = ROW_COUNT ;
+-- <- meta.statement.get.sql keyword.other.verb.diagnostics.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                           ^ - meta.statement
+--  ^^^^^^^^^^^ keyword.other.sql
+--              ^ punctuation.definition.variable.sql
+--               ^ variable.other.sql
+--                 ^ keyword.operator.assignment.sql
+--                   ^^^^^^ variable.language.diagnostics.sql
+--                          ^ punctuation.separator.sequence.sql
+--                            ^ punctuation.definition.variable.sql
+--                             ^ variable.other.sql
+--                               ^ keyword.operator.assignment.sql
+--                                 ^^^^^^^^^ variable.language.diagnostics.sql
+-- GET STACKED DIAGNOSTICS CONDITION <condition number>
+--     <simple target specification> = <condition information item name> [ , ... ]
+GET STACKED DIAGNOSTICS CONDITION 1 :s = RETURNED_SQLSTATE , :m = MESSAGE_TEXT ;
+-- <- meta.statement.get.sql keyword.other.verb.diagnostics.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                                                             ^ - meta.statement
+--  ^^^^^^^ keyword.other.sql
+--          ^^^^^^^^^^^ keyword.other.sql
+--                      ^^^^^^^^^ keyword.other.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                   ^ variable.other.sql
+--                                       ^^^^^^^^^^^^^^^^^ variable.language.diagnostics.sql
+--                                                            ^ variable.other.sql
+--                                                                ^^^^^^^^^^^^ variable.language.diagnostics.sql
+-- GET CURRENT DIAGNOSTICS <all info target> = ALL CONDITION <condition number>
+GET CURRENT DIAGNOSTICS :a = ALL CONDITION 1 ;
+-- <- meta.statement.get.sql keyword.other.verb.diagnostics.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                           ^ - meta.statement
+--  ^^^^^^^ keyword.other.sql
+--          ^^^^^^^^^^^ keyword.other.sql
+--                       ^ variable.other.sql
+--                         ^ keyword.operator.assignment.sql
+--                           ^^^ keyword.other.sql
+--                               ^^^^^^^^^ keyword.other.sql
+--                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- GET DIAGNOSTICS <all info target> = ALL STATEMENT
+GET DIAGNOSTICS :a = ALL STATEMENT ;
+-- <- meta.statement.get.sql keyword.other.verb.diagnostics.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                 ^ - meta.statement
+--  ^^^^^^^^^^^ keyword.other.sql
+--               ^ variable.other.sql
+--                 ^ keyword.operator.assignment.sql
+--                   ^^^ keyword.other.sql
+--                       ^^^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------

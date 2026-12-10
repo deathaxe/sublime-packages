@@ -19,6 +19,7 @@ contexts:
     - include: allocate-statement
     - include: deallocate-statement
     - include: describe-statement
+    - include: get-descriptor-statement
     - include: get-statement
     - include: prepare-statement
 

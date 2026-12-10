@@ -8108,6 +8108,14 @@ IF (@a > 0) FETCH NEXT FROM c INTO @a;
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- GET statements
+-- ----------------------------------------------------------------------------
+
+-- GET DIAGNOSTICS <target> = <item> (ISO SQL, MySQL, PL/pgSQL)
+GET DIAGNOSTICS n = ROW_COUNT ;
+-- <- - keyword.other.verb - meta.statement.get
+
+-- ----------------------------------------------------------------------------
 -- GO statements
 -- ----------------------------------------------------------------------------
 

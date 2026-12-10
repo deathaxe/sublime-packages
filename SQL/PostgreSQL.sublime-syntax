@@ -27,6 +27,7 @@ contexts:
     - include: pgsql-show-statement
     - include: pgsql-wait-statement
     - include: deallocate-statement
+    - include: get-statement
     - include: prepare-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################
@@ -4254,6 +4255,12 @@ contexts:
 ###############################################################################
 
 variables:
+  # PL/pgSQL GET DIAGNOSTICS items
+  # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-DIAGNOSTICS
+  # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-EXCEPTION-DIAGNOSTICS
+  additional_condition_information_items: |-
+    (?xi: pg_context | pg_routine_oid | pg_datatype_name | pg_exception_detail
+    | pg_exception_hint | pg_exception_context )
 
   schema_object_types: (?i:database|schema)
 
