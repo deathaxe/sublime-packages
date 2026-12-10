@@ -575,6 +575,41 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                      ^^^^ keyword.other.unit.sql
 --                                                   ^^^^^^^^^ - keyword.other.unit
 
+-- <multiset value expression> ::= <multiset value expression> MULTISET { UNION | EXCEPT }
+--     [ ALL | DISTINCT ] <multiset term>
+--   <multiset term> ::= <multiset term> MULTISET INTERSECT [ ALL | DISTINCT ] <multiset primary>
+    a MULTISET UNION ALL b , a MULTISET EXCEPT DISTINCT b , a MULTISET INTERSECT b , MULTISET [ 1 ]
+--  ^ meta.column-name.sql
+--    ^^^^^^^^ keyword.operator.word.sql
+--             ^^^^^ keyword.operator.word.sql
+--                   ^^^ keyword.operator.word.sql
+--                       ^ meta.column-name.sql
+--                             ^^^^^^^^ keyword.operator.word.sql
+--                                      ^^^^^^ keyword.operator.word.sql
+--                                             ^^^^^^^^ keyword.operator.word.sql
+--                                                            ^^^^^^^^ keyword.operator.word.sql
+--                                                                     ^^^^^^^^^ keyword.operator.word.sql
+--                                                                               ^ meta.column-name.sql
+--                                                                                   ^^^^^^^^ keyword.declaration.sql
+
+-- <member predicate> ::= <row value predicand> [ NOT ] MEMBER [ OF ] <multiset value expression>
+--   <submultiset predicate> ::= <row value predicand> [ NOT ] SUBMULTISET [ OF ]
+--     <multiset value expression>
+    x MEMBER OF m , x NOT MEMBER m , m SUBMULTISET OF n , m NOT SUBMULTISET n
+--  ^ meta.column-name.sql
+--    ^^^^^^ keyword.operator.comparison.sql
+--           ^^ keyword.operator.comparison.sql
+--              ^ meta.column-name.sql
+--                    ^^^ keyword.operator.logical.sql
+--                        ^^^^^^ keyword.operator.comparison.sql
+--                               ^ meta.column-name.sql
+--                                     ^^^^^^^^^^^ keyword.operator.comparison.sql
+--                                                 ^^ keyword.operator.comparison.sql
+--                                                    ^ meta.column-name.sql
+--                                                          ^^^ keyword.operator.logical.sql
+--                                                              ^^^^^^^^^^^ keyword.operator.comparison.sql
+--                                                                          ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

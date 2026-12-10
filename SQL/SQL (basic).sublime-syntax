@@ -7810,7 +7810,7 @@ contexts:
     #   { SOURCE | DESTINATION } OF <edge reference>
     - match: \b(?i:source|destination)\b
       scope: keyword.operator.comparison.sql
-      set: maybe-source-destination-of-keyword
+      set: maybe-predicate-of-keyword
     # SQL/PGQ: <labeled predicate> ::= <element reference> IS [ NOT ] LABELED <label expression>
     - match: \b(?i:labeled)\b
       scope: keyword.operator.comparison.sql
@@ -7861,9 +7861,41 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-source-destination-of-keyword:
+  maybe-predicate-of-keyword:
     - match: \b(?i:of)\b
       scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
+  multiset-operators:
+    # <multiset value expression> ::= <multiset term>
+    #   | <multiset value expression> MULTISET UNION [ ALL | DISTINCT ] <multiset term>
+    #   | <multiset value expression> MULTISET EXCEPT [ ALL | DISTINCT ] <multiset term>
+    # <multiset term> ::= <multiset primary>
+    #   | <multiset term> MULTISET INTERSECT [ ALL | DISTINCT ] <multiset primary>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-expression
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-term
+    # (the lookahead tells the operator from multiset value constructors)
+    - match: \b(?i:multiset)\b(?=\s+(?i:union|except|intersect)\b)
+      scope: keyword.operator.word.sql
+      push: maybe-multiset-set-operator-keyword
+    # <member predicate part 2> ::= [ NOT ] MEMBER [ OF ] <multiset value expression>
+    # <submultiset predicate part 2> ::= [ NOT ] SUBMULTISET [ OF ] <multiset value expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#member-predicate-part-2
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#submultiset-predicate-part-2
+    - match: \b(?i:member|submultiset)\b
+      scope: keyword.operator.comparison.sql
+      push: maybe-predicate-of-keyword
+
+  maybe-multiset-set-operator-keyword:
+    - match: \b(?i:union|except|intersect)\b
+      scope: keyword.operator.word.sql
+      set: maybe-multiset-set-quantifier
+    - include: else-pop
+
+  maybe-multiset-set-quantifier:
+    - match: \b(?i:all|distinct)\b
+      scope: keyword.operator.word.sql
       pop: 1
     - include: else-pop
 

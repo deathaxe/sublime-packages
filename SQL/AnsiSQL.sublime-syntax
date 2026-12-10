@@ -95,6 +95,10 @@ contexts:
     - include: collection-constructor-begin
     - include: dereference-operators
 
+  operators:
+    - meta_prepend: true
+    - include: multiset-operators
+
 ###############################################################################
 
 variables:
