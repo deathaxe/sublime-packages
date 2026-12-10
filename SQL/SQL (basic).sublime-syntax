@@ -4734,6 +4734,13 @@ contexts:
       scope: punctuation.section.brackets.begin.sql
       set: inside-collection-element-list-trigraph
 
+  table-value-constructors:
+    # <table value constructor by query> ::= TABLE <table subquery>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor-by-query
+    # (the subquery is a group of the enclosing expression)
+    - match: \b(?i:table)\b
+      scope: keyword.declaration.sql
+
   inside-collection-element-list:
     - meta_scope: meta.brackets.sql
     - include: brackets-end

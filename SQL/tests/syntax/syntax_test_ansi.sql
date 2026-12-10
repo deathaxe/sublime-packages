@@ -2683,6 +2683,18 @@ CREATE FUNCTION f ( ) RETURNS INT LANGUAGE JAVA PARAMETER STYLE JAVA EXTERNAL TR
 --                                                                                      ^^^^^ storage.modifier.sql
 --                                                                                            ^ meta.group-name.sql
 
+-- CREATE FUNCTION <routine name> ( ) RETURNS TABLE ( <column definition> ) RETURN <table value constructor by query>
+--   <table value constructor by query> ::= TABLE <table subquery>
+CREATE FUNCTION f ( ) RETURNS TABLE ( a INT ) RETURN TABLE ( SELECT 1 ) ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                                                           ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
+--                                                                      ^ - meta.statement
+--                                            ^^^^^^ keyword.control.flow.return.sql
+--                                                   ^^^^^ keyword.declaration.sql
+--                                                         ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                           ^^^^^^ keyword.other.verb.dml.sql
+--                                                                    ^ meta.group.sql punctuation.section.group.end.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
