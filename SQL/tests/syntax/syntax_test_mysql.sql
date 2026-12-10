@@ -12374,6 +12374,62 @@ INSERT INTO t VALUES (1, 2) AS new ON DUPLICATE KEY UPDATE a = new.a;
 --                                                                 ^ meta.column-name.sql
 --                                                                  ^ punctuation.terminator.statement.sql
 
+-- INSERT INTO <table name> VALUES ( <value list> ) ON DUPLICATE KEY UPDATE <assignment list>
+--   (split after ON)
+INSERT INTO t VALUES (1) ON
+-- <- meta.statement.insert.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                       ^^ keyword.other.dml.sql
+    DUPLICATE KEY UPDATE a = 2;
+-- <- meta.statement.insert.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                            ^ - meta.statement
+--  ^^^^^^^^^ keyword.other.dml.sql
+--            ^^^ keyword.other.dml.sql
+--                ^^^^^^ keyword.other.dml.sql
+--                       ^ meta.column-name.sql
+--                         ^ keyword.operator.assignment.sql
+--                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- INSERT INTO <table name> VALUES ( <value list> ) AS <row alias>
+--   ON DUPLICATE KEY UPDATE <assignment list>  (split after ON)
+INSERT INTO t VALUES (1) AS new ON
+-- <- meta.statement.insert.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                              ^^ keyword.other.dml.sql
+    DUPLICATE KEY UPDATE a = 2;
+-- <- meta.statement.insert.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                            ^ - meta.statement
+--  ^^^^^^^^^ keyword.other.dml.sql
+--            ^^^ keyword.other.dml.sql
+--                ^^^^^^ keyword.other.dml.sql
+--                       ^ meta.column-name.sql
+--                         ^ keyword.operator.assignment.sql
+--                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- INSERT INTO <table name> <query expression> ON DUPLICATE KEY UPDATE <assignment list>
+--   (split after ON)
+INSERT INTO t SELECT a FROM u ON
+-- <- meta.statement.insert.sql keyword.other.verb.dml.sql - meta.statement.select
+-- ^^^^^^^^^^^ meta.statement.insert.sql - meta.statement.select
+--            ^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
+--                            ^^ meta.statement.insert.sql - meta.statement.select
+--                            ^^ keyword.other.dml.sql
+    DUPLICATE KEY UPDATE a = 2;
+-- <- meta.statement.insert.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                            ^ - meta.statement
+--  ^^^^^^^^^ keyword.other.dml.sql
+--            ^^^ keyword.other.dml.sql
+--                ^^^^^^ keyword.other.dml.sql
+--                       ^ meta.column-name.sql
+--                         ^ keyword.operator.assignment.sql
+--                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                            ^ punctuation.terminator.statement.sql
+
 -- INSERT INTO <table name> ( <column name> ) <query expression>
 INSERT INTO t (a) SELECT a FROM u;
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql

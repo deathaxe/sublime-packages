@@ -1145,7 +1145,16 @@ contexts:
     - meta_prepend: true
     - include: mysql-insert-partition-clauses
     - include: mysql-insert-set-clauses
-    # see <on duplicate key update clause>
+    - include: mysql-on-duplicate-key-clauses
+
+  inside-insert-columns-and-source:
+    # see <insert statement>
+    - meta_prepend: true
+    - include: mysql-on-duplicate-key-clauses
+
+  mysql-on-duplicate-key-clauses:
+    # <on duplicate key update clause> ::= ON DUPLICATE KEY UPDATE <assignment list>
+    # https://dev.mysql.com/doc/refman/26.10/en/insert-on-duplicate.html
     - match: \b(?i:on)\b
       scope: keyword.other.dml.sql
       push: mysql-inside-on-duplicate-key-clause
@@ -1286,7 +1295,8 @@ contexts:
     # see <insert statement>: [ ON DUPLICATE KEY UPDATE <assignment list> ] follows the query
     # of INSERT ... SELECT, which it ends
     - meta_prepend: true
-    - match: (?=\b(?i:on\s+duplicate)\b)
+    # (no join condition: joins consume their ON)
+    - match: (?=\b(?i:on)\b)
       pop: 1
 
 ###[ DML SET STATEMENTS ]######################################################
@@ -1542,23 +1552,6 @@ contexts:
     #   [ ON DUPLICATE KEY UPDATE <assignment list> ]
     # https://dev.mysql.com/doc/refman/26.10/en/insert.html
     - include: mysql-into-clauses
-    # <on duplicate key update clause> ::= ON DUPLICATE KEY UPDATE <assignment list>
-    # (ON is matched by joins of a query before it, hence the lookahead)
-    # https://dev.mysql.com/doc/refman/26.10/en/insert-on-duplicate.html
-    - match: \b(?i:on)\b(?=\s+(?i:duplicate)\b)
-      scope: keyword.other.dml.sql
-      push: mysql-inside-on-duplicate-key-clause
-
-  mysql-inside-on-duplicate-key-clause:
-    - match: \b(?i:duplicate|key)\b
-      scope: keyword.other.dml.sql
-    - match: \b(?i:update)\b
-      scope: keyword.other.dml.sql
-      set: mysql-insert-set-clause-list
-    - include: else-pop
-
-  mysql-insert-set-clause-list:
-    - include: set-clause-list
 
   mysql-into-clauses:
     # <into option> ::=
@@ -1596,6 +1589,17 @@ contexts:
     - match: \b(?i:set)\b
       scope: keyword.other.dml.sql
       push: mysql-insert-set-clause-list
+
+  mysql-insert-set-clause-list:
+    - include: set-clause-list
+
+  mysql-inside-on-duplicate-key-clause:
+    - match: \b(?i:duplicate|key)\b
+      scope: keyword.other.dml.sql
+    - match: \b(?i:update)\b
+      scope: keyword.other.dml.sql
+      set: mysql-insert-set-clause-list
+    - include: else-pop
 
 ###[ DML JOIN CLAUSES ]########################################################
 
