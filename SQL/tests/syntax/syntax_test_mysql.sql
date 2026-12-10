@@ -7461,7 +7461,7 @@ CREATE TABLE foo LIKE bar;
 --                       ^ - meta.statement
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^^ entity.name.struct.table.sql
---               ^^^^ keyword.other.sql
+--               ^^^^ keyword.other.ddl.sql
 --                    ^^^ meta.table-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -8405,7 +8405,7 @@ CREATE TEMPORARY TABLE temporary_table LIKE target_table;
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^^^ keyword.other.ddl.sql
 --                     ^^^^^^^^^^^^^^^ entity.name.struct.table.sql
---                                     ^^^^ keyword.other.sql
+--                                     ^^^^ keyword.other.ddl.sql
 --                                          ^^^^^^^^^^^^ meta.table-name.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
@@ -8685,7 +8685,7 @@ CREATE TABLE t (LIKE u);
 --     ^^^^^ keyword.other.ddl.sql
 --           ^ entity.name.struct.table.sql
 --             ^ punctuation.section.group.begin.sql
---              ^^^^ keyword.other.sql
+--              ^^^^ keyword.other.ddl.sql
 --                   ^ meta.table-name.sql
 --                    ^ punctuation.section.group.end.sql
 --                     ^ punctuation.terminator.statement.sql

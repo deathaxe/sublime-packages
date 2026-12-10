@@ -4721,9 +4721,30 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#application-time-period-specification
     - match: (?=\b{{table_period_begin}}\b)
       push: table-period-definition
+    - include: like-clauses
     - include: column-modifiers
     - include: expressions
     - include: expect-column-declarations
+
+  like-clauses:
+    # <like clause> ::= LIKE <table name> [ <like options> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-clause
+    - match: \b(?i:like)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - maybe-like-options
+        - expect-table-name
+
+  maybe-like-options:
+    # <like options> ::= <like option>...
+    # <like option> ::= { INCLUDING | EXCLUDING } { IDENTITY | DEFAULTS | GENERATION }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-options
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-option
+    - match: \b(?i:including|excluding)\b
+      scope: keyword.other.ddl.sql
+    - match: \b{{like_options}}\b
+      scope: keyword.other.ddl.sql
+    - include: else-pop
 
   column-modifiers:
     # <column constraint definition> ::= [ <constraint name definition> ] <column constraint>
@@ -8467,6 +8488,8 @@ variables:
     (?xi: (?: current | session | system )_user | current_role )
 
   like_keyword: (?i:like|similar)
+  # <like option> of a <like clause>
+  like_options: (?i:identity|defaults|generation)
 
   # <interval qualifier> ::= <start field> TO <end field> | <single datetime field>
   # (the fields end with `\b`, the precisions with a parenthesis)

@@ -9392,6 +9392,19 @@ CREATE TABLE t (a int) PARTITION
 --          ^ punctuation.section.group.end.sql
 --           ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( LIKE <source table> [ { INCLUDING | EXCLUDING } <like option> ... ] )
+CREATE TABLE t ( LIKE u INCLUDING ALL EXCLUDING INDEXES ) ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                                        ^ - meta.statement - meta.table
+--               ^^^^ meta.group.table-columns.sql keyword.other.ddl.sql
+--                    ^ meta.table-name.sql
+--                      ^^^^^^^^^ keyword.other.ddl.sql
+--                                ^^^ keyword.other.ddl.sql
+--                                    ^^^^^^^^^ keyword.other.ddl.sql
+--                                              ^^^^^^^ keyword.other.ddl.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

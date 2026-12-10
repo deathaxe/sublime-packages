@@ -4253,6 +4253,11 @@ variables:
 
   like_keyword: |-
     (?xi: ilike | like | similar )
+  # LIKE <source table> [ { INCLUDING | EXCLUDING } <like option> ... ]
+  # https://www.postgresql.org/docs/current/sql-createtable.html
+  like_options: |-
+    (?xi: all | comments | compression | constraints | defaults | generated | identity | indexes
+    | statistics | storage )
 
   ddl_target_other: |-
     (?xi: aggregate | collation | configuration | conversion | database

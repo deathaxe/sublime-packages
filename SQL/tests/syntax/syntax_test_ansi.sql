@@ -5486,6 +5486,25 @@ CREATE TABLE t2 AS ((SELECT a FROM t) UNION (SELECT b FROM u)) WITH DATA;
 --                                                                  ^^^^ storage.modifier.sql
 --                                                                      ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <like clause> , <column definition> )
+--   <like clause> ::= LIKE <table name> [ { INCLUDING | EXCLUDING } { IDENTITY | DEFAULTS | GENERATION } ... ]
+CREATE TABLE t ( LIKE s.u INCLUDING IDENTITY EXCLUDING DEFAULTS INCLUDING GENERATION , a INT ) ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                                                                             ^ - meta.statement - meta.table
+--               ^^^^ meta.group.table-columns.sql keyword.other.ddl.sql
+--                    ^ meta.table-name.sql
+--                      ^ meta.table-name.sql
+--                        ^^^^^^^^^ keyword.other.ddl.sql
+--                                  ^^^^^^^^ keyword.other.ddl.sql
+--                                           ^^^^^^^^^ keyword.other.ddl.sql
+--                                                     ^^^^^^^^ keyword.other.ddl.sql
+--                                                              ^^^^^^^^^ keyword.other.ddl.sql
+--                                                                        ^^^^^^^^^^ keyword.other.ddl.sql
+--                                                                                     ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                       ^^^ storage.type.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------

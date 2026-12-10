@@ -2578,8 +2578,6 @@ contexts:
 
   inside-column-declaration-list:
     - meta_prepend: true
-    # see <create table statement>: ( LIKE <table name> )
-    - include: mysql-like-table-names
     - match: \b(?i:auto_increment)\b
       scope: storage.modifier.sql
     # <json table column> ::= <column name> FOR ORDINALITY
@@ -3153,7 +3151,7 @@ contexts:
     - include: mysql-comment-keywords
     # table options with special treatment
     - include: mysql-tablespaces
-    - include: mysql-like-table-names
+    - include: like-clauses
     - match: \b(?i:union)\b
       scope: variable.parameter.sql
       push: mysql-maybe-table-name-list
@@ -3177,12 +3175,6 @@ contexts:
       scope: constant.language.sql
     # <table option> [ = ] DEFAULT
     - include: default-constants
-
-  mysql-like-table-names:
-    # LIKE <table name>
-    - match: \b(?i:like)\b
-      scope: keyword.other.sql
-      push: expect-table-name
 
   mysql-maybe-insert-method-value:
     - include: equals-assignment-operators
