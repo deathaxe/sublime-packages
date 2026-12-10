@@ -1355,8 +1355,7 @@ contexts:
     - include: inside-create-common-statement
 
   method-specifications:
-    - match: \b(?i:instance|static|constructor|overriding)\b
-      scope: storage.modifier.sql
+    - include: method-modifiers
     - match: \b(?i:method)\b
       scope: keyword.other.ddl.sql
       push:
@@ -1364,6 +1363,10 @@ contexts:
         - inside-method-specification
         - maybe-function-parameter-list
         - expect-function-creation-name
+
+  method-modifiers:
+    - match: \b(?i:instance|static|constructor|overriding)\b
+      scope: storage.modifier.sql
 
   inside-method-specification:
     # <original method specification> ::= <partial method specification> [ SELF AS RESULT ]
@@ -2713,6 +2716,11 @@ contexts:
     - include: inside-alter-common-statement
 
   inside-alter-type-add-action:
+    # <add original method specification> ::= ADD <original method specification>
+    # <add overriding method specification> ::= ADD <overriding method specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-original-method-specification
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-overriding-method-specification
+    - include: method-specifications
     - match: \b(?i:attribute)\b
       scope: keyword.other.ddl.sql
       set:
@@ -2722,6 +2730,19 @@ contexts:
     - include: else-pop
 
   inside-alter-type-drop-action:
+    # <drop method specification> ::= DROP <specific method specification designator> RESTRICT
+    # <specific method specification designator> ::= [ INSTANCE | STATIC | CONSTRUCTOR ]
+    #   METHOD <method name> <data type list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-method-specification
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-method-specification-designator
+    - include: method-modifiers
+    - match: \b(?i:method)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-drop-behavior
+        - function-meta
+        - maybe-function-signature
+        - expect-function-name
     - match: \b(?i:attribute)\b
       scope: keyword.other.ddl.sql
       set:

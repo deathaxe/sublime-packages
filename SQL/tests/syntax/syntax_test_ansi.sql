@@ -1791,6 +1791,37 @@ ALTER TYPE addr DROP ATTRIBUTE city RESTRICT;
 --                                  ^^^^^^^^ keyword.other.sql
 --                                          ^ punctuation.terminator.statement.sql
 
+-- ALTER TYPE <type name> ADD OVERRIDING METHOD <method name> <SQL parameter declaration list> RETURNS <data type>
+ALTER TYPE p ADD OVERRIDING METHOD m2 ( ) RETURNS INT ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
+--                          ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql
+--                                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql
+--                                                    ^ - meta.statement - meta.type
+--           ^^^ keyword.other.ddl.sql
+--               ^^^^^^^^^^ storage.modifier.sql
+--                          ^^^^^^ keyword.other.ddl.sql
+--                                 ^^ meta.function.identifier.sql entity.name.function.sql
+--                                    ^ meta.function.parameters.sql meta.group.sql punctuation.section.group.begin.sql
+--                                        ^^^^^^^ keyword.other.ddl.sql
+--                                                ^^^ storage.type.sql
+-- ALTER TYPE <type name> DROP STATIC METHOD <method name> <data type list> RESTRICT
+ALTER TYPE p DROP STATIC METHOD s ( INT ) RESTRICT ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
+--                       ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql
+--                                ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql
+--                                       ^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
+--                                                 ^ - meta.statement - meta.type
+--           ^^^^ keyword.other.ddl.sql
+--                ^^^^^^ storage.modifier.sql
+--                       ^^^^^^ keyword.other.ddl.sql
+--                              ^ meta.procedure-name.sql
+--                                  ^^^ storage.type.sql
+--                                        ^^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
 -- ----------------------------------------------------------------------------
