@@ -1724,11 +1724,10 @@ ALTER TABLE t ALTER COLUMN c RESTART WITH 10;
 --   <add column scope clause> ::= ADD SCOPE <table name>
 ALTER TABLE t ALTER COLUMN c ADD SCOPE s.u ;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                         ^ - meta.statement
 --                           ^^^ keyword.other.ddl.sql
 --                               ^^^^^ keyword.other.ddl.sql
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                     ^ meta.table-name.sql
 --                                       ^ meta.table-name.sql
 
@@ -2439,9 +2438,6 @@ CREATE FUNCTION f (x integer) RETURNS integer RETURN x + 1;
 --                            ^^^^^^^ keyword.other.ddl.sql
 --                                    ^^^^^^^ storage.type.sql
 --                                            ^^^^^^ keyword.control.flow.return.sql
---     ^^^^^^^^^ meta.statement.create.sql
---               ^ meta.statement.create.sql
---                           ^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                   ^ meta.column-name.sql
 --                                                     ^ keyword.operator.arithmetic.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3049,8 +3045,6 @@ CREATE ORDERING
 CREATE PROCEDURE p ()
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---     ^^^^^^^^^^ meta.statement.create.sql
---                ^ meta.statement.create.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.function.sql
@@ -3100,8 +3094,6 @@ END;
 CREATE PROCEDURE p (IN n INTEGER)
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---     ^^^^^^^^^^ meta.statement.create.sql
---                ^ meta.statement.create.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.function.sql
@@ -8311,7 +8303,6 @@ GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.sql
 --                        ^^^^^^^^ keyword.other.sql
---                        ^^^^^^^^^^^ meta.statement.grant.sql
 --                                 ^^ meta.procedure-name.sql
 --                                    ^^ keyword.context.sql
 --                                       ^ meta.role-name.sql

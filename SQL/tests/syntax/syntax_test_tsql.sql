@@ -976,8 +976,6 @@ ALTER SYNONYM x;
 alter table foo
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^ meta.statement.alter.sql meta.table.sql
--- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --          ^^^ meta.statement.alter meta.table.sql meta.table-name
 -- ^^ keyword.other.verb.ddl.sql
@@ -995,8 +993,6 @@ add bar uniqueidentifier
 alter table foo
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^ meta.statement.alter.sql meta.table.sql
--- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 -- ^^ keyword.other.verb.ddl.sql
 --   ^ - keyword
@@ -1005,8 +1001,7 @@ alter table foo
 --          ^^^ meta.table-name
 alter column bar uniqueidentifier not null
 -- <- meta.statement.alter.sql meta.table.sql keyword.other.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 -- ^^ keyword.other.ddl.sql
 --   ^ - keyword
 --    ^^^^^^ keyword.other.ddl.sql
@@ -1073,8 +1068,7 @@ ALTER TABLE a.b WITH CHECK
 --                   ^^^^^ constant.language.with.tsql
     ADD CONSTRAINT fk_b_c
 -- <- meta.statement.alter.sql meta.table.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^ meta.constraint-name.sql
@@ -5545,8 +5539,6 @@ ALTER USER [yourUser] WITH DEFAULT_SCHEMA = myschema;
 create user user_name_in_sql
 -- <- meta.statement.create.sql - meta.role
 --^^^^^ meta.statement.create.sql - meta.role
---     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
--- ^^^^ meta.statement.create.sql - meta.role
 --     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -6006,9 +5998,7 @@ SET NOCOUNT ON
 -- SET <set option> , <set option> ON
 set nocount, xact_abort on
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
--- <- meta.statement.set
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --  ^^^^^^^ constant.language.switch
 --         ^ punctuation.separator.sequence
 --           ^^^^^^^^^^ constant.language.switch

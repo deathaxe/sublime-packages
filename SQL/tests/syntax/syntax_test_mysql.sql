@@ -7807,8 +7807,7 @@ CREATE
 --            ^^ keyword.other.sql
         LINEAR HASH( 20 + YEAR(col2) )
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^ storage.modifier.sql
 --             ^^^^ support.function.sql
 --                 ^^^^^^^^^^^^^^^^^^^ meta.group.sql
@@ -7824,8 +7823,7 @@ CREATE
 --                                   ^ punctuation.section.group.end.sql
         LINEAR KEY(col1, col2)
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^ storage.modifier.sql
 --             ^^^ support.function.sql
 --                ^^^^^^^^^^^^ meta.group.table-columns.sql
@@ -7836,8 +7834,7 @@ CREATE
 --                           ^ punctuation.section.group.end.sql
         RANGE(10)
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^ support.function.sql
 --           ^^^^ meta.group.sql
 --           ^ punctuation.section.group.begin.sql
@@ -7845,16 +7842,14 @@ CREATE
 --              ^ punctuation.section.group.end.sql
         LIST()
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^ support.function.sql
 --          ^^ meta.group.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^ punctuation.section.group.end.sql
         SYSTEM_TIME INTERVAL 10 DAY LIMIT 10
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^^^^^^ keyword.other.sql
 --                  ^^^^^^^^ storage.type.interval.sql
 --                           ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -7865,20 +7860,17 @@ CREATE
 -- <partition options> ::= ... PARTITIONS <unsigned integer> SUBPARTITION BY ...
     PARTITIONS 3
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^ keyword.other.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     SUBPARTITION BY
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^^ keyword.other.sql
 --               ^^ keyword.other.sql
         LINEAR HASH(10 + 20)
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^ storage.modifier.sql
 --             ^^^^ support.function.sql
 --                 ^ punctuation.section.group.begin.sql
@@ -7890,8 +7882,7 @@ CREATE
 -- SUBPARTITION BY LINEAR KEY ( <column name> [ , ... ] ) SUBPARTITIONS <unsigned integer>
         LINEAR KEY(col1, col2)
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^ storage.modifier.sql
 --             ^^^ support.function.sql
 --                ^ punctuation.section.group.begin.sql
@@ -7901,8 +7892,7 @@ CREATE
 --                           ^ punctuation.section.group.end.sql
         SUBPARTITIONS 3
 -- <- meta.statement.create.sql meta.table.sql
--- ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^^^^^^^^ keyword.other.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
@@ -9851,8 +9841,7 @@ DEALLOCATE PREPARE stmt ;
 -- <condition declaration> ::= DECLARE <condition name> CONDITION FOR <mysql error code>
     DECLARE condition CONDITION FOR 102044
 -- <- meta.statement.declare.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^^^^ variable.other.sql
 --                    ^^^^^^^^^ storage.type.condition.sql

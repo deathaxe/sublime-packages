@@ -3667,7 +3667,6 @@ CLUSTER VERBOSE t;
 --  ^^^^^^^ keyword.other.verb.ddl.sql
 --          ^^ keyword.other.ddl.psql
 --             ^^^^^^^^ keyword.other.ddl.psql
---             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
 --                      ^^^^^^^^^^^^^ meta.procedure-name.sql
 --                                    ^^ keyword.operator.assignment.is.sql
 --                                       ^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -3825,7 +3824,6 @@ CLUSTER VERBOSE t;
 --  ^^^^^^^ keyword.other.verb.ddl.sql
 --          ^^ keyword.other.ddl.psql
 --             ^^^^^^^^^ keyword.other.ddl.psql
---             ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
 --                       ^^^^^^^^^^^^^^ meta.procedure-name.sql
 --                                      ^^ keyword.operator.assignment.is.sql
 --                                         ^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -3868,7 +3866,6 @@ CLUSTER VERBOSE t;
 --  ^^^^^^^ keyword.other.verb.ddl.sql
 --          ^^ keyword.other.ddl.psql
 --             ^^^^^^^ keyword.other.ddl.psql
---             ^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
 --                     ^^^^^^^^^^^^ meta.procedure-name.sql
 --                                  ^^ keyword.operator.assignment.is.sql
 --                                     ^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -3883,7 +3880,6 @@ CLUSTER VERBOSE t;
 --  ^^^^^^^ keyword.other.verb.ddl.sql
 --          ^^ keyword.other.ddl.psql
 --             ^^^^^^^ keyword.other.ddl.psql
---             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
 --                     ^^^^^^^^^^^^ meta.procedure-name.sql
 --                                  ^^^^^^^^^ meta.group.sql
 --                                  ^ punctuation.section.group.begin.sql
@@ -5062,8 +5058,6 @@ CREATE FUNCTION highlight_result_array(vals varchar[], something tsquery, someth
 --                                                                                                               ^ meta.brackets.psql punctuation.section.brackets.begin.sql
 --                                                                                                                ^ meta.brackets.psql punctuation.section.brackets.end.sql
 --                                                                                                                  ^^ keyword.operator.assignment.as.sql
---     ^^^^^^^^^ meta.statement.create.sql
---                                                                                               ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                                                                     ^^ meta.block.psql
 --                                                                                                                     ^^ punctuation.section.block.begin
 DECLARE
@@ -5156,7 +5150,6 @@ END;
 $$ LANGUAGE plpgsql STABLE;
 -- <- meta.statement.create.sql meta.block.psql punctuation.section.block.end
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                        ^ - meta.statement
 --^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.block
 -- ^^^^^^^^ storage.modifier.sql
@@ -5172,7 +5165,6 @@ $$ LANGUAGE plpgsql STABLE;
 CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---                ^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
 --        ^^^^^^^ keyword.other.verb.ddl.sql
@@ -5215,7 +5207,6 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --                                                                  ^ punctuation.section.group.end.sql
     RETURNS TABLE("sCliTS" character varying, "sCustID" character varying, "sCliAcctNum" character varying, "cCrdOrdAmt" numeric, "bLnRqst" smallint, "sDcsnCd" character varying, "sCrdTy" character varying, "cDecision" numeric, "sRsnCd1" character varying, "sPONum" character varying, "sApprNum" character varying, "dtShip" timestamp without time zone, "dtExp" timestamp without time zone, "sCliCmmt" character varying, "sCustNm" character varying, "sDesc" character varying, "sDcsnDesc" character varying, "sCrdDesc" character varying, "sRsnDesc" character varying, "sCliTrmCd" character varying, "lCARNum" integer, "sNotes" character varying, "sStsCd" character varying)
 -- <- meta.statement.create.sql - meta.clause.without
--- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.without
 --                                                                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.without.sql
 --                                                                                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.without
@@ -5364,8 +5355,6 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^ punctuation.section.group.end.sql
     LANGUAGE 'plpgsql'
 -- <- meta.statement.create.sql
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^^ storage.modifier.sql
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -5373,23 +5362,17 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
     COST 100
 -- <- meta.statement.create.sql
--- <- meta.statement.create.sql
---^^^^^^^^^^ meta.statement.create.sql
 --^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^ storage.modifier.psql
 --       ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     VOLATILE PARALLEL UNSAFE
 -- <- meta.statement.create.sql
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^^^^^ storage.modifier.psql
 --           ^^^^^^^^ storage.modifier.psql
 --                    ^^^^^^ storage.modifier.psql
     ROWS 1000
 -- <- meta.statement.create.sql
--- <- meta.statement.create.sql
---^^^^^^^^^^^ meta.statement.create.sql
 --^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^ storage.modifier.psql
 --       ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -5399,7 +5382,6 @@ AS $BODY$
 -- <- meta.statement.create.sql keyword.operator.assignment.as.sql - meta.block
 --^^^^^^^ meta.statement.create.sql
 --^ - meta.block
---^ meta.statement.create.sql
 -- ^^^^^^ meta.block.psql
 -- ^^^^^^ punctuation.section.block.begin.psql
 
@@ -6174,8 +6156,6 @@ $BODY$;
 CREATE FUNCTION f(x int) RETURNS int AS $$ SELECT x + 1 $$ LANGUAGE sql IMMUTABLE;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
---     ^^^^^^^^^ meta.statement.create.sql - meta.statement.select
---                      ^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
 --                                         ^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
 --                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
 --                                                                               ^ - meta.statement
@@ -6192,7 +6172,6 @@ CREATE FUNCTION f(x int) RETURNS int AS $$ SELECT x + 1 $$ LANGUAGE sql IMMUTABL
 --                                      ^^ punctuation.section.block.begin.psql
 --                                         ^^^^^^ keyword.other.verb.dml.sql
 --                                                ^ meta.column-name.sql
---                                                         ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
 --                                                  ^ keyword.operator.arithmetic.sql
 --                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                      ^^ punctuation.section.block.end.psql
@@ -6207,8 +6186,6 @@ CREATE FUNCTION f(x int) RETURNS int AS $$ SELECT x + 1 $$ LANGUAGE sql IMMUTABL
 CREATE OR REPLACE FUNCTION g() RETURNS trigger AS $body$
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---                ^^^^^^^^^ meta.statement.create.sql
---                            ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
 --        ^^^^^^^ keyword.other.verb.ddl.sql
@@ -6241,7 +6218,6 @@ END;
 $body$ LANGUAGE plpgsql;
 -- <- meta.statement.create.sql punctuation.section.block.end.psql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---     ^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                     ^ - meta.statement
 --^^^^ punctuation.section.block.end.psql
 --     ^^^^^^^^ storage.modifier.sql
@@ -6253,8 +6229,6 @@ $body$ LANGUAGE plpgsql;
 CREATE FUNCTION f() RETURNS int CALLED ON NULL INPUT AS $$ SELECT 1 $$;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
---     ^^^^^^^^^ meta.statement.create.sql - meta.statement.select
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
 --                                                         ^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
 --                                                                  ^^ meta.statement.create.sql - meta.statement.select
 --                                                                    ^ - meta.statement
@@ -6280,8 +6254,6 @@ CREATE FUNCTION f() RETURNS int CALLED ON NULL INPUT AS $$ SELECT 1 $$;
 CREATE FUNCTION g() RETURNS int RETURNS NULL ON NULL INPUT AS $$ SELECT 1 $$;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
---     ^^^^^^^^^ meta.statement.create.sql - meta.statement.select
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
 --                                                               ^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
 --                                                                        ^^ meta.statement.create.sql - meta.statement.select
 --                                                                          ^ - meta.statement
@@ -6757,8 +6729,6 @@ CREATE METHOD m ( ) FOR p ;
 CREATE INDEX index_name
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
---     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
--- ^^^^ meta.statement.create.sql - meta.index
 --     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
@@ -6768,8 +6738,6 @@ CREATE INDEX index_name
 CREATE INDEX index_name USING method_name
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
--- ^^^^ meta.statement.create.sql - meta.index
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^^ keyword.other.ddl.sql
@@ -6781,8 +6749,6 @@ CREATE INDEX index_name USING method_name
 CREATE UNIQUE INDEX IF NOT EXISTS index_name ON table_name
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^^^^^^^^ meta.statement.create.sql - meta.index
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
--- ^^^^^^^^^^^ meta.statement.create.sql - meta.index
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
@@ -6798,8 +6764,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS index_name ON table_name
 CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS index_name ON ONLY table_name
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^^^^^^^^ meta.statement.create.sql - meta.index
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
--- ^^^^^^^^^^^ meta.statement.create.sql - meta.index
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
@@ -6818,8 +6782,6 @@ CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS index_name ON ONLY table_name
 CREATE UNIQUE INDEX CONCURRENTLY IF EXISTS index_name ON ONLY table_name USING method_name
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^^^^^^^^ meta.statement.create.sql - meta.index
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
--- ^^^^^^^^^^^ meta.statement.create.sql - meta.index
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql
@@ -8584,9 +8546,7 @@ SELECT b, char_length(b) FROM test2;
 CREATE TABLE IF NOT EXISTS public.dropzone_details
 -- <- meta.statement.create.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
--- ^^^^ meta.statement.create - meta.table
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create meta.table.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^^ keyword.other.ddl
 --           ^^ keyword.control.conditional.if
@@ -10783,8 +10743,6 @@ CREATE FUNCTION g() RETURNS int AS $fn$
 --                          ^^^ storage.type.sql
 --                              ^^ keyword.operator.assignment.as.sql
 --                                 ^^^^ meta.block.psql punctuation.section.block.begin.psql
---     ^^^^^^^^^ meta.statement.create.sql
---                 ^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                 ^^^^ meta.block.psql
 
 DECLARE
@@ -10825,7 +10783,6 @@ END $fn$ LANGUAGE plpgsql IMMUTABLE STRICT;
 -- <- meta.block.psql keyword.control.flow.end.sql
 -- <- meta.block.psql
 --^^^^^^ meta.block.psql
---       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --  ^^^^ meta.block.psql punctuation.section.block.end.psql
 --      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.block
 --       ^^^^^^^^ storage.modifier.sql - meta.block
@@ -12598,7 +12555,6 @@ GRANT EXECUTE ON FUNCTION f TO bob;
 --    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.sql
---               ^^^^^^^^^^ meta.statement.grant.sql
 --                        ^ meta.procedure-name.sql
 --                          ^^ keyword.context.sql
 --                             ^^^ meta.role-name.sql
@@ -13855,8 +13811,6 @@ REFRESH MATERIALIZED VIEW CONCURRENTLY mv;
 CREATE FUNCTION f() RETURNS int AS
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
---     ^^^^^^^^^ meta.statement.create.sql
---                 ^^^^^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.function.sql
@@ -13868,13 +13822,11 @@ CREATE FUNCTION f() RETURNS int AS
 
   $body$ SELECT 1 $body$ LANGUAGE sql;
 -- <- meta.statement.create.sql - meta.statement.select
--- <- meta.statement.create.sql
 --^^^^^^^ meta.statement.create.sql - meta.statement.select
 --       ^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
 --                ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
 --                                   ^ - meta.statement
 --^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
---                       ^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
 --^^^^^^ punctuation.section.block.begin.psql
 --       ^^^^^^ keyword.other.verb.dml.sql
 --              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
