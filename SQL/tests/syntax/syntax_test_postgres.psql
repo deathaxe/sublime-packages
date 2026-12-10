@@ -8033,9 +8033,11 @@ CREATE RULE r AS ON SELECT TO t;
 
 -- CREATE RULE <name> AS ON UPDATE TO <table name> DO ALSO ( <notify command> )
 CREATE RULE r AS ON UPDATE TO t DO ALSO (NOTIFY t);
--- <- meta.statement.create.sql keyword.other.verb.ddl.sql
---^^^^^ meta.statement.create.sql
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.rule.sql
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.statement.notify - meta.rule
+--^^^^^ meta.statement.create.sql - meta.statement.notify - meta.rule
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.rule.sql - meta.statement.notify
+--                                       ^^^^^^^^ meta.statement.create.sql meta.rule.sql meta.statement.notify.sql
+--                                               ^ meta.statement.create.sql meta.rule.sql - meta.statement.notify
 --                                                ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -8052,6 +8054,26 @@ CREATE RULE r AS ON UPDATE TO t DO ALSO (NOTIFY t);
 --                                              ^ meta.other-name.sql
 --                                               ^ punctuation.section.group.end.sql
 --                                                ^ punctuation.terminator.statement.sql
+
+-- CREATE RULE <name> AS ON DELETE TO <table name> DO <notify command>
+CREATE RULE r AS ON DELETE TO t DO NOTIFY t;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.statement.notify - meta.rule
+--^^^^^ meta.statement.create.sql - meta.statement.notify - meta.rule
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.rule.sql - meta.statement.notify
+--                                 ^^^^^^^^ meta.statement.create.sql meta.rule.sql meta.statement.notify.sql
+--                                         ^ - meta.statement
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^ entity.name.struct.other.sql
+--            ^^ keyword.operator.assignment.as.sql
+--               ^^ keyword.other.sql
+--                  ^^^^^^ keyword.other.verb.dml.sql
+--                         ^^ keyword.other.ddl.psql
+--                            ^ meta.table-name.sql
+--                              ^^ keyword.other.ddl.psql
+--                                 ^^^^^^ keyword.other.verb.session.sql
+--                                        ^ meta.other-name.sql
+--                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE SCHEMA statements

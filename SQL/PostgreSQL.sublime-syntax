@@ -830,7 +830,9 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: pgsql-inside-rule-action-group
+    # <command> ::= SELECT | INSERT | UPDATE | DELETE | NOTIFY
     - include: dml-statement
+    - include: pgsql-notify-statement
     - include: else-pop
 
   pgsql-inside-rule-action-group:
@@ -845,6 +847,7 @@ contexts:
     - match: (?=[;)])
       pop: 1
     - include: dml-statement
+    - include: pgsql-notify-statement
     - include: sql-fragments
 
   pgsql-maybe-rule-event:
