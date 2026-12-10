@@ -15471,6 +15471,23 @@ SELECT * FROM (t1, t2);
 --                   ^ punctuation.section.group.end.sql
 --                    ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM ( <table name> LEFT JOIN <table name> ON <search condition> )
+SELECT * FROM (t1 LEFT JOIN t2 ON t1.a = t2.a);
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                            ^ - meta.statement
+--            ^ punctuation.section.group.begin.sql
+--             ^^ meta.table-name.sql
+--                ^^^^ keyword.other.dml.sql
+--                     ^^^^ keyword.other.dml.sql
+--                          ^^ meta.table-name.sql
+--                             ^^ keyword.control.conditional.sql
+--                                ^^^^ meta.column-name.sql
+--                                     ^ keyword.operator.comparison.sql
+--                                           ^ punctuation.section.group.end.sql
+--                                            ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM ( <table name> , <reserved word> )  (a reserved word is no name)
 SELECT * FROM (t1, ORDER);
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
