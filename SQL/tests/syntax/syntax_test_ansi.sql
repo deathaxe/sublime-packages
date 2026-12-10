@@ -14210,6 +14210,22 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( NESTED '$.a' COLUMNS ( a INT ) ) PL
 --                                                                                                   ^^^^^ meta.group.sql keyword.other.json.sql
 --                                                                                                         ^ meta.group.sql punctuation.section.group.end.sql
 
+-- SELECT * FROM JSON_TABLE ( <context item> , <path> COLUMNS ( <column name> <data type>
+--   (unterminated: the statement ends at the terminator)
+SELECT * FROM JSON_TABLE(j, '$' COLUMNS (a INT;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                            ^ - meta.statement - meta.function-call - meta.group
+--                              ^^^^^^^ keyword.other.json.sql
+--                                      ^ meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                                       ^ meta.column-name.sql
+--                                         ^^^ storage.type.sql
+--                                            ^ punctuation.terminator.statement.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function-call - meta.group
+-- ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--      ^ punctuation.terminator.statement.sql - meta.statement
+
 -- SELECT * FROM <table name> WHERE <regex like predicate> AND <regex like predicate>
 --   <regex like predicate> ::= <row value predicand> [ NOT ] LIKE_REGEX <XQuery pattern>
 --   [ FLAG <XQuery option flag> ]

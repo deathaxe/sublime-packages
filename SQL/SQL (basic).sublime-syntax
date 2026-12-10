@@ -7828,6 +7828,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: comma-separators
+    - include: pop-before-terminator
     # <JSON table nested columns> ::= NESTED [ PATH ] <JSON table nested path specification>
     #   [ AS <JSON table nested path name> ] <JSON table columns clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-nested-columns
