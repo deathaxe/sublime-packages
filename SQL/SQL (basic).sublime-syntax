@@ -1320,6 +1320,14 @@ contexts:
     # (NOT is a logical operator)
     - match: \b(?i:final|instantiable)\b
       scope: storage.modifier.sql
+    # <method specification list> ::= <method specification> [ { , <method specification> }... ]
+    # <overriding method specification> ::= OVERRIDING <partial method specification>
+    # <partial method specification> ::= [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name>
+    #   <SQL parameter declaration list> <returning clause> [ SPECIFIC <specific method name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#method-specification-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overriding-method-specification
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#partial-method-specification
+    - include: method-specifications
     # <subtype clause> ::= UNDER <supertype name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subtype-clause
     - match: \b(?i:under)\b
@@ -1345,6 +1353,38 @@ contexts:
         - maybe-cast-identifier-with-clause
         - maybe-cast-option-group
     - include: inside-create-common-statement
+
+  method-specifications:
+    - match: \b(?i:instance|static|constructor|overriding)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:method)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - function-meta
+        - inside-method-specification
+        - maybe-function-parameter-list
+        - expect-function-creation-name
+
+  inside-method-specification:
+    # <original method specification> ::= <partial method specification> [ SELF AS RESULT ]
+    #   [ SELF AS LOCATOR ] [ <method characteristics> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#original-method-specification
+    # (inline: the function scope ends with the last word, not with the whitespace after it)
+    - match: (?=\s*[,;)])
+      pop: 1
+    - match: \b(?i:self)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - maybe-self-as-keyword
+        - maybe-assignment-as
+    - include: routine-characteristics
+    - include: else-pop
+
+  maybe-self-as-keyword:
+    - match: \b(?i:result|locator)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   maybe-reference-type-specification:
     # <user-defined representation> ::= REF USING <predefined type>
@@ -5821,6 +5861,15 @@ contexts:
         | {{simple_identifier}} \s* : \s* {{psm_labeled_statements}}\b
         )
       set: expect-function-body
+    - include: routine-characteristics
+    # <alter routine behavior> ::= RESTRICT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-behavior
+    - include: behaviors
+    - include: column-modifiers
+    - include: inside-create-common-statement
+
+  routine-characteristics:
+    # see <routine characteristic>, <method characteristic>
     - include: language-clauses
     - include: returns-clauses
     # <deterministic characteristic> ::= DETERMINISTIC | NOT DETERMINISTIC
@@ -5866,11 +5915,6 @@ contexts:
     - match: \b(?i:specific)\b
       scope: keyword.other.ddl.sql
       push: expect-function-name
-    # <alter routine behavior> ::= RESTRICT
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-behavior
-    - include: behaviors
-    - include: column-modifiers
-    - include: inside-create-common-statement
 
   expect-locator-or-function-body:
     # see <locator indication>

@@ -6375,6 +6375,47 @@ CREATE TYPE q AS ( a INT ) NOT FINAL REF IS SYSTEM GENERATED ;
 --                                          ^^^^^^ storage.modifier.sql
 --                                                 ^^^^^^^^^ storage.modifier.sql
 
+-- CREATE TYPE <type name> AS <member list> NOT FINAL
+--     [ INSTANCE | STATIC | OVERRIDING ] METHOD <method name> <SQL parameter declaration list>
+--     RETURNS <data type> [ SELF AS RESULT ] [ <method characteristics> ] [ SPECIFIC <specific method name> ] [ , ... ]
+CREATE TYPE p AS ( a INT ) NOT FINAL INSTANCE METHOD m ( x INT ) RETURNS INT SELF AS RESULT LANGUAGE SQL DETERMINISTIC , STATIC METHOD s ( ) RETURNS p SPECIFIC s1 , OVERRIDING METHOD m2 ( ) RETURNS INT ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.function
+--                                            ^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
+--                                                   ^ meta.statement.create.sql meta.type.sql meta.function.identifier.sql
+--                                                     ^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.parameters.sql
+--                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
+--                                                                                                                     ^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.function
+--                                                                                                                              ^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
+--                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
+--                                                                                                                                                                ^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.function
+--                                                                                                                                                                              ^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
+--                                                                                                                                                                                           ^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
+--                                                                                                                                                                                                        ^ - meta.statement - meta.type
+--                                   ^^^^^^^^ storage.modifier.sql
+--                                            ^^^^^^ keyword.other.ddl.sql
+--                                                   ^ entity.name.function.sql
+--                                                     ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                       ^ variable.parameter.sql
+--                                                               ^^^^^^^ keyword.other.ddl.sql
+--                                                                           ^^^^ keyword.other.ddl.sql
+--                                                                                ^^ keyword.operator.assignment.as.sql
+--                                                                                   ^^^^^^ storage.modifier.sql
+--                                                                                          ^^^^^^^^ storage.modifier.sql
+--                                                                                                   ^^^ constant.other.language.sql
+--                                                                                                       ^^^^^^^^^^^^^ storage.modifier.sql
+--                                                                                                                     ^ punctuation.separator.sequence.sql
+--                                                                                                                       ^^^^^^ storage.modifier.sql
+--                                                                                                                              ^^^^^^ keyword.other.ddl.sql
+--                                                                                                                                     ^ entity.name.function.sql
+--                                                                                                                                                     ^^^^^^^^ keyword.other.ddl.sql
+--                                                                                                                                                              ^^ meta.procedure-name.sql
+--                                                                                                                                                                 ^ punctuation.separator.sequence.sql
+--                                                                                                                                                                   ^^^^^^^^^^ storage.modifier.sql
+--                                                                                                                                                                              ^^^^^^ keyword.other.ddl.sql
+--                                                                                                                                                                                     ^^ entity.name.function.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------
