@@ -2631,6 +2631,45 @@ CREATE FUNCTION f() RETURNS INT RETURN (SELECT a FROM t);
 --                                                     ^ punctuation.section.group.end.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
+-- CREATE FUNCTION <routine name> ( <SQL parameter declaration> [ , ... ] ) RETURNS <returns type>
+--     <routine characteristics> <SQL routine body>
+--   <SQL parameter declaration> ::= <SQL parameter name> <data type> [ AS LOCATOR ] [ RESULT ] [ DEFAULT <value> ]
+--   <returns type> ::= <data type> [ AS LOCATOR ] [ CAST FROM <data type> [ AS LOCATOR ] ]
+CREATE FUNCTION f ( a INT AS LOCATOR , b INT RESULT , c INT DEFAULT 1 ) RETURNS INT CAST FROM VARCHAR(10) AS LOCATOR LANGUAGE SQL SQL SECURITY INVOKER RETURN 1 ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                                                                                                                                                              ^ - meta.statement
+--                  ^ variable.parameter.sql
+--                    ^^^ storage.type.sql
+--                        ^^ keyword.operator.assignment.as.sql
+--                           ^^^^^^^ storage.modifier.sql
+--                                     ^ variable.parameter.sql
+--                                           ^^^^^^ storage.modifier.sql
+--                                                    ^ variable.parameter.sql
+--                                                          ^^^^^^^ keyword.other.ddl.sql
+--                                                                      ^^^^^^^ keyword.other.ddl.sql
+--                                                                              ^^^ storage.type.sql
+--                                                                                  ^^^^ keyword.other.ddl.sql
+--                                                                                       ^^^^ keyword.other.ddl.sql
+--                                                                                            ^^^^^^^ storage.type.sql
+--                                                                                                        ^^ keyword.operator.assignment.as.sql - meta.function.body
+--                                                                                                           ^^^^^^^ storage.modifier.sql
+--                                                                                                                   ^^^^^^^^ storage.modifier.sql
+--                                                                                                                            ^^^ constant.other.language.sql
+--                                                                                                                                ^^^ storage.modifier.sql
+--                                                                                                                                    ^^^^^^^^ storage.modifier.sql
+--                                                                                                                                             ^^^^^^^ storage.modifier.sql
+--                                                                                                                                                     ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
+
+-- CREATE FUNCTION <routine name> ( ) RETURNS <data type> AS LOCATOR <SQL routine body>
+CREATE FUNCTION f ( ) RETURNS BLOB AS LOCATOR RETURN NULL ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                                                        ^ - meta.statement
+--                    ^^^^^^^ keyword.other.ddl.sql
+--                            ^^^^ storage.type.sql
+--                                 ^^ keyword.operator.assignment.as.sql - meta.function.body
+--                                    ^^^^^^^ storage.modifier.sql
+--                                            ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
