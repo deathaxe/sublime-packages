@@ -5130,7 +5130,9 @@ contexts:
       scope: support.function.scalar.sql
       push: maybe-function-call-argument-list
     # see <cast specification>
-    - match: \b(?i:cast)(?=\s*\()
+    # <subtype treatment> ::= TREAT ( <subtype operand> AS <target subtype> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subtype-treatment
+    - match: \b(?i:cast|treat)(?=\s*\()
       scope: support.function.sql
       push: maybe-cast-argument-list
     # functions with keyword separated arguments

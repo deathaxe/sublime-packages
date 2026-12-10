@@ -453,6 +453,16 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                                              ^^^^ meta.column-name.sql
 --                                                     ^^^^^ meta.column-name.sql
 
+-- <subtype treatment> ::= TREAT ( <subtype operand> AS <target subtype> )
+    TREAT ( a AS person )
+--  ^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^^^ support.function.sql
+--        ^ punctuation.section.arguments.begin.sql
+--          ^ meta.column-name.sql
+--            ^^ keyword.operator.assignment.as.sql
+--               ^^^^^^ support.type.sql
+--                      ^ punctuation.section.arguments.end.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
