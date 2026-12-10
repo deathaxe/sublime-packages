@@ -646,6 +646,31 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                                                                               ^^^^ keyword.other.sql
 --                                                                                                                    ^ meta.window-name.sql
 
+-- <routine invocation> ::= <routine name> <SQL argument list>  (reserved words as arguments,
+--   reserved function names as function calls)
+    f ( where ) , g ( a , union ) , h ( left ( s , 1 ) )
+--  ^ meta.function-call.sql support.function.sql
+--    ^ meta.function-call.sql punctuation.section.arguments.begin.sql
+--      ^^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--            ^ meta.function-call.sql punctuation.section.arguments.end.sql
+--              ^ punctuation.separator.sequence.sql - meta.function-call
+--                ^ meta.function-call.sql support.function.sql
+--                  ^ meta.function-call.sql punctuation.section.arguments.begin.sql
+--                    ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                      ^ meta.function-call.sql meta.group.sql punctuation.separator.arguments.sql
+--                        ^^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                              ^ meta.function-call.sql punctuation.section.arguments.end.sql
+--                                ^ punctuation.separator.sequence.sql - meta.function-call
+--                                  ^ meta.function-call.sql support.function.sql
+--                                    ^ meta.function-call.sql punctuation.section.arguments.begin.sql
+--                                      ^^^^ meta.function-call.sql meta.group.sql meta.function-call.sql support.function.sql
+--                                           ^ meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                             ^ meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                               ^ meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql punctuation.separator.arguments.sql
+--                                                 ^ meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                   ^ meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                     ^ meta.function-call.sql punctuation.section.arguments.end.sql
+
 -- ----------------------------------------------------------------------------
 -- ALLOCATE statements
 -- ----------------------------------------------------------------------------

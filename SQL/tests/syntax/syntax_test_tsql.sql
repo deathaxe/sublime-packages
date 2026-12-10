@@ -12988,6 +12988,21 @@ SELECT a.*
 --                               ^ meta.alias.table
 --                                ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM OPENROWSET ( BULK '<data file>' , <bulk option> ) AS <table alias> ;
+SELECT * FROM OPENROWSET(BULK 'f.txt', SINGLE_CLOB) AS r;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                      ^ - meta.statement
+--            ^^^^^^^^^^ meta.function-call.tsql support.function.tsql
+--                      ^ meta.function-call.tsql punctuation.section.arguments.begin.sql
+--                       ^^^^ meta.group.sql keyword.other.sql
+--                            ^^^^^^^ meta.group.sql meta.string.sql string.quoted.single.sql
+--                                   ^ meta.group.sql punctuation.separator.arguments.sql
+--                                                ^ meta.function-call.tsql meta.group.tsql punctuation.section.arguments.end.sql
+--                                                  ^^ keyword.operator.assignment.as.sql
+--                                                     ^ meta.alias.table.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM <table name> WHERE <search condition> OPTION ( OPTIMIZE FOR UNKNOWN ) ;
 SELECT * FROM Person.Address
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql

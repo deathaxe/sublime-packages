@@ -5924,6 +5924,10 @@ contexts:
     - include: sort-order-keywords
     - include: distinct-quantifiers
     - include: all-quantifiers
+    # (a reserved word is an argument keyword, e.g. T-SQL OPENROWSET ( BULK ... ): column
+    # names end before reserved words; reserved function names stay function calls)
+    - match: \b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b(?!\s*\()
+      scope: keyword.other.sql
     - include: expressions-or-column-names
 
   function-call-argument-list-end:
