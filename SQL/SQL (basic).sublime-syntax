@@ -3193,6 +3193,28 @@ contexts:
     - match: \b{{set_statement_targets}}\b
       scope: keyword.other.sql
       pop: 1
+    # <set transform group statement> ::= SET <transform group characteristic>
+    # <transform group characteristic> ::= DEFAULT TRANSFORM GROUP <value specification>
+    #   | TRANSFORM GROUP FOR TYPE <path-resolved user-defined type name> <value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transform-group-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group-characteristic
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
+    - match: \b(?i:transform)\b
+      scope: keyword.other.sql
+      set: maybe-set-transform-group-keyword
+    # <set session collation statement> ::= SET COLLATION <collation specification>
+    #   [ FOR <character set specification list> ]
+    #   | SET NO COLLATION [ FOR <character set specification list> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-collation-statement
+    - match: \b(?i:collation)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-character-set-for-clause
+        - expect-simple-value-specification
+    - match: \b(?i:no)\b
+      scope: keyword.other.sql
+      set: maybe-no-collation-keyword
     # <set connection statement> ::= SET CONNECTION <connection object>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-connection-statement
     - match: \b(?i:connection)\b
@@ -3202,6 +3224,31 @@ contexts:
     #   <set descriptor information>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-statement
     - include: descriptor-information-targets
+    - include: else-pop
+
+  maybe-set-transform-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.sql
+      set:
+        - expect-transform-group-name
+        - maybe-group-specification-for-type
+    - include: else-pop
+
+  maybe-no-collation-keyword:
+    - match: \b(?i:collation)\b
+      scope: keyword.other.sql
+      set: maybe-character-set-for-clause
+    - include: else-pop
+
+  maybe-character-set-for-clause:
+    # <character set specification list> ::= <character set specification>
+    #   [ { , <character set specification> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-specification-list
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-other-name-sequence
+        - expect-other-name
     - include: else-pop
 
   expect-set-role-value:

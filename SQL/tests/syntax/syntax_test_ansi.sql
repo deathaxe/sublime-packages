@@ -14282,6 +14282,56 @@ SET CONNECTION 'c1' ;
 --  ^^^^^^^^^^ keyword.other.sql
 --             ^^^^ meta.string.sql string.quoted.single.sql
 
+-- SET DEFAULT TRANSFORM GROUP <value specification>
+SET DEFAULT TRANSFORM GROUP g ;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                            ^ - meta.statement
+--  ^^^^^^^ keyword.other.sql
+--          ^^^^^^^^^ keyword.other.sql
+--                    ^^^^^ keyword.other.sql
+--                          ^ meta.group-name.sql
+-- SET TRANSFORM GROUP FOR TYPE <path-resolved user-defined type name> <value specification>
+SET TRANSFORM GROUP FOR TYPE s.t g ;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                 ^ - meta.statement
+--  ^^^^^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.sql
+--                  ^^^ keyword.other.ddl.sql
+--                      ^^^^ keyword.other.ddl.sql
+--                           ^ support.type.sql
+--                             ^ support.type.sql
+--                               ^ meta.group-name.sql
+-- SET COLLATION <collation specification> FOR <character set specification> [ , ... ]
+SET COLLATION 'de_DE' FOR cs1 , cs2 ;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                  ^ - meta.statement
+--  ^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                    ^^^ keyword.other.sql
+--                        ^^^ meta.other-name.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^^^ meta.other-name.sql
+-- SET NO COLLATION
+SET NO COLLATION ;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^ meta.statement.set.sql
+--               ^ - meta.statement
+--  ^^ keyword.other.sql
+--     ^^^^^^^^^ keyword.other.sql
+
+-- SET NO COLLATION FOR <character set specification>
+SET NO COLLATION FOR cs ;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                      ^ - meta.statement
+--  ^^ keyword.other.sql
+--     ^^^^^^^^^ keyword.other.sql
+--               ^^^ keyword.other.sql
+--                   ^^ meta.other-name.sql
+
 -- ----------------------------------------------------------------------------
 -- START statements
 -- ----------------------------------------------------------------------------
