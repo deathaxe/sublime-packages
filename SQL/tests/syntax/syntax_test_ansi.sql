@@ -810,8 +810,8 @@ ALTER INDEX i RENAME TO j;
 ALTER STATIC METHOD s ( ) FOR p NO SQL RESTRICT ;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^^^^^^^ meta.statement.alter.sql - meta.function
---           ^^^^^^^ meta.statement.alter.sql meta.function.sql
---                       ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql
+--           ^^^^^^^^^ meta.statement.alter.sql meta.function.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql
 --                                              ^ - meta.statement
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^^^^ keyword.other.ddl.sql
@@ -1728,6 +1728,7 @@ ALTER TABLE t ALTER COLUMN c ADD SCOPE s.u ;
 --                                         ^ - meta.statement
 --                           ^^^ keyword.other.ddl.sql
 --                               ^^^^^ keyword.other.ddl.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                     ^ meta.table-name.sql
 --                                       ^ meta.table-name.sql
 
@@ -1854,7 +1855,7 @@ ALTER TYPE p ADD OVERRIDING METHOD m2 ( ) RETURNS INT ;
 --^^^^ meta.statement.alter.sql - meta.type
 --    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
 --                          ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql
---                                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql
+--                                       ^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql
 --                                                    ^ - meta.statement - meta.type
 --           ^^^ keyword.other.ddl.sql
 --               ^^^^^^^^^^ keyword.other.ddl.sql
@@ -1868,9 +1869,9 @@ ALTER TYPE p DROP STATIC METHOD s ( INT ) RESTRICT ;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.type
 --^^^^ meta.statement.alter.sql - meta.type
 --    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
---                       ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql
+--                       ^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.sql
 --                                ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql
---                                       ^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
+--                                       ^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function
 --                                                 ^ - meta.statement - meta.type
 --           ^^^^ keyword.other.ddl.sql
 --                ^^^^^^ keyword.other.ddl.sql
@@ -2438,6 +2439,9 @@ CREATE FUNCTION f (x integer) RETURNS integer RETURN x + 1;
 --                            ^^^^^^^ keyword.other.ddl.sql
 --                                    ^^^^^^^ storage.type.sql
 --                                            ^^^^^^ keyword.control.flow.return.sql
+--     ^^^^^^^^^ meta.statement.create.sql
+--               ^ meta.statement.create.sql
+--                           ^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                   ^ meta.column-name.sql
 --                                                     ^ keyword.operator.arithmetic.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -2817,7 +2821,9 @@ CREATE FUNCTION f ( ) RETURNS TABLE ( a INT ) RETURN TABLE ( SELECT 1 ) ;
 -- CREATE FUNCTION <routine name> ( ) RETURNS TABLE ( <column name> <data type> [ , ... ] ) <routine body>
 CREATE FUNCTION f ( ) RETURNS TABLE ( a INT , b VARCHAR(10) ) RETURN NULL ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
---                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
+--               ^ meta.statement.create.sql meta.function.sql - meta.function.body
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
 --                                                                        ^ - meta.statement
 --                    ^^^^^^^ keyword.other.ddl.sql
 --                            ^^^^^ storage.type.sql
@@ -2923,6 +2929,7 @@ CREATE INSTANCE METHOD m ( x INT ) RETURNS INT FOR s.p RETURN x ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
 --              ^^^^^^^ meta.statement.create.sql meta.function.sql
+--                      ^ meta.statement.create.sql meta.function.sql
 --                                ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --                                                     ^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                                                              ^ - meta.statement
@@ -3042,6 +3049,8 @@ CREATE ORDERING
 CREATE PROCEDURE p ()
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^ meta.statement.create.sql
+--                ^ meta.statement.create.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.function.sql
@@ -3091,6 +3100,8 @@ END;
 CREATE PROCEDURE p (IN n INTEGER)
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^ meta.statement.create.sql
+--                ^ meta.statement.create.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.function.sql
@@ -5887,7 +5898,7 @@ CREATE TABLE t2 AS ((SELECT a FROM t) UNION (SELECT b FROM u)) WITH DATA;
 CREATE TABLE t ( LIKE s.u INCLUDING IDENTITY EXCLUDING DEFAULTS INCLUDING GENERATION , a INT ) ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
 --^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                                                             ^ - meta.statement - meta.table
 --               ^^^^ meta.group.table-columns.sql keyword.other.ddl.sql
 --                    ^ meta.table-name.sql
@@ -5910,7 +5921,7 @@ CREATE TABLE t ( LIKE s.u INCLUDING IDENTITY EXCLUDING DEFAULTS INCLUDING GENERA
 CREATE TABLE t OF s.person UNDER super ( REF IS oid SYSTEM GENERATED , a WITH OPTIONS SCOPE u DEFAULT 0 NOT NULL , CONSTRAINT c CHECK ( a > 0 ) ) ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                                                                                                                ^ - meta.statement - meta.table
 --             ^^ keyword.other.ddl.sql
 --                ^ support.type.sql
@@ -5941,7 +5952,7 @@ CREATE TABLE t OF s.person UNDER super ( REF IS oid SYSTEM GENERATED , a WITH OP
 CREATE TABLE t OF person ( CHECK ( a > 0 ) , FOREIGN KEY ( a ) REFERENCES u ( b ) ) ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                                                  ^ - meta.statement - meta.table
 --             ^^ keyword.other.ddl.sql
 --                         ^^^^^ keyword.other.sql
@@ -6555,7 +6566,7 @@ CREATE TYPE money AS DECIMAL(10, 2) NOT FINAL;
 CREATE TYPE emp UNDER person AS ( salary INT ) NOT INSTANTIABLE NOT FINAL REF USING INT CAST ( SOURCE AS REF ) WITH f1 CAST ( REF AS SOURCE ) WITH f2 ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
 --^^^^^ meta.statement.create.sql - meta.type
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
 --                                                                                                                                                    ^ - meta.statement - meta.type
 --                                                                                                                  ^^ meta.clause.with.sql
 --                                                                                                                                                 ^^ meta.clause.with.sql
@@ -6583,7 +6594,7 @@ CREATE TYPE emp UNDER person AS ( salary INT ) NOT INSTANTIABLE NOT FINAL REF US
 CREATE TYPE money AS DECIMAL(9,2) FINAL CAST ( SOURCE AS DISTINCT ) WITH to_money CAST ( DISTINCT AS SOURCE ) WITH from_money ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
 --^^^^^ meta.statement.create.sql - meta.type
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
 --                                                                                                                            ^ - meta.statement - meta.type
 --                                ^^^^^ storage.modifier.sql
 --                                      ^^^^ keyword.other.ddl.sql
@@ -6598,7 +6609,7 @@ CREATE TYPE money AS DECIMAL(9,2) FINAL CAST ( SOURCE AS DISTINCT ) WITH to_mone
 CREATE TYPE p AS ( a INT ) NOT FINAL REF FROM ( a ) ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
 --^^^^^ meta.statement.create.sql - meta.type
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
 --                                                  ^ - meta.statement - meta.type
 --                                   ^^^ keyword.other.ddl.sql
 --                                       ^^^^ keyword.other.ddl.sql
@@ -6608,7 +6619,7 @@ CREATE TYPE p AS ( a INT ) NOT FINAL REF FROM ( a ) ;
 CREATE TYPE q AS ( a INT ) NOT FINAL REF IS SYSTEM GENERATED ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
 --^^^^^ meta.statement.create.sql - meta.type
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
 --                                                           ^ - meta.statement - meta.type
 --                                   ^^^ keyword.other.ddl.sql
 --                                       ^^ keyword.other.ddl.sql
@@ -6624,6 +6635,7 @@ CREATE TYPE p AS ( a INT ) NOT FINAL INSTANCE METHOD m ( x INT ) RETURNS INT SEL
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.function
 --                                            ^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
 --                                                   ^ meta.statement.create.sql meta.type.sql meta.function.identifier.sql
+--                                                    ^ meta.statement.create.sql meta.type.sql meta.function.sql
 --                                                     ^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.parameters.sql
 --                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
 --                                                                                                                     ^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.function
@@ -6631,7 +6643,7 @@ CREATE TYPE p AS ( a INT ) NOT FINAL INSTANCE METHOD m ( x INT ) RETURNS INT SEL
 --                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
 --                                                                                                                                                                ^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.function
 --                                                                                                                                                                              ^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
---                                                                                                                                                                                           ^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
+--                                                                                                                                                                                           ^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql
 --                                                                                                                                                                                                        ^ - meta.statement - meta.type
 --                                   ^^^^^^^^ keyword.other.ddl.sql
 --                                            ^^^^^^ keyword.other.ddl.sql
@@ -7093,7 +7105,7 @@ DECLARE c CURSOR FOR (SELECT a FROM t);
 DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ON COMMIT PRESERVE ROWS ;
 -- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.table
---                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.table.sql
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.table.sql
 --                                                                      ^ - meta.statement - meta.table
 --      ^^^^^ keyword.other.ddl.sql
 --            ^^^^^^^^^ keyword.other.ddl.sql
@@ -7583,7 +7595,7 @@ DROP SPECIFIC FUNCTION f1 RESTRICT;
 DROP CONSTRUCTOR METHOD p ( INT ) FOR p CASCADE ;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
---               ^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--               ^^^^^^^^^ meta.statement.drop.sql meta.function.sql
 --                        ^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
 --                               ^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
 --                                              ^ - meta.statement
@@ -8299,6 +8311,7 @@ GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.sql
 --                        ^^^^^^^^ keyword.other.sql
+--                        ^^^^^^^^^^^ meta.statement.grant.sql
 --                                 ^^ meta.procedure-name.sql
 --                                    ^^ keyword.context.sql
 --                                       ^ meta.role-name.sql
@@ -8471,7 +8484,7 @@ GRANT SELECT ON PROPERTY GRAPH g TO u ;
 GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
---                        ^^^^^^^^ meta.statement.grant.sql meta.function.sql
+--                        ^^^^^^^^^ meta.statement.grant.sql meta.function.sql
 --                                 ^^^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql
 --                                        ^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
 --                                                    ^ - meta.statement
@@ -8487,7 +8500,7 @@ GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
 GRANT EXECUTE ON FUNCTION s.f ( INT , VARCHAR(10) ) TO u ;
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 --^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
---               ^^^^^^^^^^^^ meta.statement.grant.sql meta.function.sql
+--               ^^^^^^^^^^^^^ meta.statement.grant.sql meta.function.sql
 --                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql
 --                                                 ^^^^^^ meta.statement.grant.sql - meta.function
 --                                                       ^ - meta.statement
