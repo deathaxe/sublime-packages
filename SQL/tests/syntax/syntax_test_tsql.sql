@@ -6391,8 +6391,8 @@ SET @g = geography::Point(47.65100, -122.34900, 4326)
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^ variable.other.readwrite.sql
 --     ^ keyword.operator.assignment.sql
---       ^^^^^^^^^ storage.type.tsql
---                ^^ punctuation.accessor.double-colon.tsql
+--       ^^^^^^^^^ support.type.sql
+--                ^^ punctuation.accessor.double-colon.sql
 --                  ^^^^^ meta.function-call.sql support.function.sql
 --                       ^ punctuation.section.arguments.begin.sql
 --                        ^^ meta.number.float.decimal.sql constant.numeric.value.sql

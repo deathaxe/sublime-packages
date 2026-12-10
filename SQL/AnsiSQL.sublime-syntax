@@ -55,6 +55,13 @@ contexts:
     - include: alter-transform
     - include: alter-type
 
+###[ EXPRESSIONS ]#############################################################
+
+  expressions:
+    - meta_prepend: true
+    - include: new-specifications
+    - include: static-method-invocations
+
 ###[ LITERALS ]################################################################
 
   strings:
@@ -76,6 +83,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-element-reference
     - meta_prepend: true
     - include: collection-constructor-begin
+    - include: dereference-operators
 
 ###############################################################################
 

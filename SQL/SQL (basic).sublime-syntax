@@ -4466,6 +4466,19 @@ contexts:
     - include: illegal-stray-parens
     - include: pop-before-terminator
 
+  new-specifications:
+    # <new specification> ::= NEW <path-resolved user-defined type name> <SQL argument list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#new-specification
+    - match: \b(?i:new)\b
+      scope: keyword.operator.word.new.sql
+      push:
+        - maybe-function-call-argument-list
+        - expect-user-defined-type-name
+
+  expect-user-defined-type-name:
+    - match: (?=\S)
+      set: inside-user-type
+
   next-value-expressions:
     # <next value expression> ::= NEXT VALUE FOR <sequence generator name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#next-value-expression
@@ -4480,6 +4493,26 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       set: expect-other-name
+    - include: else-pop
+
+  static-method-invocations:
+    # <static method invocation> ::= <path-resolved user-defined type name> :: <method name>
+    #   [ <SQL argument list> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#static-method-invocation
+    - match: \b{{simple_identifier}}(?=\s*::)
+      scope: support.type.sql
+      push: inside-static-method-invocation
+
+  inside-static-method-invocation:
+    - match: '::'
+      scope: punctuation.accessor.double-colon.sql
+      set: expect-static-method-name
+    - include: else-pop
+
+  expect-static-method-name:
+    - match: \b{{simple_identifier}}
+      scope: support.function.sql
+      set: maybe-function-call-argument-list
     - include: else-pop
 
   case-expressions:
@@ -7839,6 +7872,13 @@ contexts:
   equals-assignment-operators:
     - match: '='
       scope: keyword.operator.assignment.sql
+
+  dereference-operators:
+    # <dereference operation> ::= <reference value expression> -> <attribute name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dereference-operation
+    - match: '->'
+      scope: punctuation.accessor.arrow.sql
+      pop: 1
 
   modulo-operators:
     # % (MySQL, T-SQL)

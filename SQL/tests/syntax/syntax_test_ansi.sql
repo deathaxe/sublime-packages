@@ -513,6 +513,40 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                   ^ variable.function.sql
 --                                                     ^ punctuation.section.arguments.begin.sql
 
+-- <new specification> ::= NEW <path-resolved user-defined type name> <SQL argument list>
+    NEW person ( 'x' ) , NEW s.person ( )
+--  ^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--                       ^^^^^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^ keyword.operator.word.new.sql
+--      ^^^^^^ support.type.sql
+--             ^ punctuation.section.arguments.begin.sql
+--                   ^ punctuation.section.arguments.end.sql
+--                       ^^^ keyword.operator.word.new.sql
+--                           ^ support.type.sql
+--                            ^ support.type.sql punctuation.accessor.dot.sql
+--                             ^^^^^^ support.type.sql
+
+-- <static method invocation> ::= <path-resolved user-defined type name> :: <method name>
+--     [ <SQL argument list> ]
+    person::create ( 1 ) , person :: m
+--          ^^^^^^^^^^^^ meta.function-call.sql
+--  ^^^^^^ support.type.sql - meta.function-call
+--        ^^ punctuation.accessor.double-colon.sql - meta.function-call
+--          ^^^^^^ support.function.sql
+--                 ^ punctuation.section.arguments.begin.sql
+--                         ^^^^^^ support.type.sql
+--                                ^^ punctuation.accessor.double-colon.sql
+--                                   ^ meta.function-call.sql support.function.sql
+
+-- <dereference operation> ::= <reference value expression> -> <attribute name>
+    r -> name , r->name
+--  ^ meta.column-name.sql
+--    ^^ punctuation.accessor.arrow.sql
+--       ^^^^ meta.column-name.sql
+--              ^ meta.column-name.sql
+--               ^^ punctuation.accessor.arrow.sql
+--                 ^^^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------

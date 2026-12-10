@@ -28,7 +28,7 @@ contexts:
     - meta_prepend: true
     - include: tsql-pivot-clauses
     - include: tsql-for-clauses
-    - include: tsql-scope-resolution-operators
+    - include: static-method-invocations
     - include: tsql-label-definitions
 
 ###[ DDL CREATE STATEMENTS ]###################################################
@@ -3279,21 +3279,12 @@ contexts:
     # <modulo operation> ::= <dividend> % <divisor>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/modulo-transact-sql
     - include: modulo-operators
-    # see <scope resolution>
-    - match: '::'
-      scope: punctuation.accessor.double-colon.tsql
 
   tsql-augmented-assignment-operators:
     # <compound assignment operator> ::= += | -= | *= | /= | %= | &= | ^= | |=
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/compound-operators-transact-sql
     - match: '[-+/*%&^|]='
       scope: keyword.operator.assignment.tsql
-
-  tsql-scope-resolution-operators:
-    # <scope resolution> ::= <type name> :: <static member>
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/scope-resolution-operator-transact-sql
-    - match: \b\w+(?=::)
-      scope: storage.type.tsql
 
   tsql-to-keywords:
     # TO of BACKUP ... TO, MOVE ... TO, <range>
