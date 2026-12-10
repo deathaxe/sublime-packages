@@ -6589,6 +6589,13 @@ contexts:
     - match: \b(?i:keep|omit)\b
       scope: keyword.other.json.sql
       push: maybe-json-quotes-keyword
+    # <JSON table specific plan> ::= PLAN ( <JSON table plan> )
+    # <JSON table default plan> ::= PLAN DEFAULT ( <JSON table default plan choices> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-specific-plan
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-default-plan
+    - match: \b(?i:plan)\b
+      scope: keyword.other.json.sql
+      push: maybe-json-table-plan-clause
     # <JSON constructor null clause> ::= NULL ON NULL | ABSENT ON NULL
     # <JSON value empty behavior> ::= ERROR | NULL | DEFAULT <value expression> ON EMPTY
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-constructor-null-clause
@@ -6687,6 +6694,37 @@ contexts:
       scope: keyword.other.json.sql
       pop: 1
     - include: else-pop
+
+  maybe-json-table-plan-clause:
+    - match: \b(?i:default)\b
+      scope: keyword.other.json.sql
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-json-table-plan
+    - include: else-pop
+
+  inside-json-table-plan:
+    # <JSON table plan> ::= <JSON table path name> | <JSON table plan parent/child>
+    #   | <JSON table plan sibling>
+    # <JSON table plan parent/child> ::= <JSON table path name> { OUTER | INNER }
+    #   <JSON table plan primary>
+    # <JSON table plan sibling> ::= <JSON table plan primary> { UNION | CROSS }
+    #   <JSON table plan primary> [ ... ]
+    # <JSON table plan primary> ::= <JSON table path name> | ( <JSON table plan> )
+    # <JSON table default plan choices> ::= { INNER | OUTER } [ , { UNION | CROSS } ]
+    #   | { UNION | CROSS } [ , { INNER | OUTER } ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-plan
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-default-plan-choices
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-json-table-plan
+    - include: comma-separators
+    - match: \b(?i:outer|inner|union|cross)\b
+      scope: keyword.other.json.sql
+    - include: pop-before-terminator
+    - include: expect-other-names
 
   maybe-json-table-columns-clause:
     - match: \(
@@ -8411,9 +8449,9 @@ variables:
   regex_function_keywords: (?i:flag|in|with|from|occurrence|group|all)
   json_clause_keywords: |-
     (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
-  # <JSON query empty behavior>, ORDINALITY and PLAN DEFAULT
-  json_clause_prefixes: (?i:empty|for|plan)
-  json_clause_arguments: (?i:array|object|ordinality|path|default)
+  # <JSON query empty behavior> and ORDINALITY
+  json_clause_prefixes: (?i:empty|for)
+  json_clause_arguments: (?i:array|object|ordinality)
   json_behavior_events: (?i:null|empty|error)
   json_wrapper_modifiers: (?i:conditional|unconditional|array)
   referential_action_modifiers: (?i:cascade|restrict)

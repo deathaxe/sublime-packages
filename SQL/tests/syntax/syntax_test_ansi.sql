@@ -13035,6 +13035,40 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON
 --                                                                                                                                                                                   ^^^ storage.type.sql
 --                                                                                                                                                                                                ^^ meta.alias.table.sql
 
+-- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( ... ) <JSON table specific plan> ) AS jt
+--   <JSON table specific plan> ::= PLAN ( <JSON table plan> )
+--   <JSON table plan> ::= <JSON table path name> { OUTER | INNER } <JSON table plan primary>
+--     | <JSON table plan primary> { UNION | CROSS } <JSON table plan primary>
+SELECT * FROM JSON_TABLE ( j , '$' AS p COLUMNS ( NESTED '$.a' AS pa COLUMNS ( a INT ) , NESTED '$.b' AS pb COLUMNS ( b INT ) ) PLAN ( p OUTER ( pa UNION pb ) ) ) AS jt ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                                                                       ^ - meta.statement
+--                                                                                                                              ^^^^ keyword.other.json.sql
+--                                                                                                                                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                                                                                     ^ meta.group.sql meta.other-name.sql
+--                                                                                                                                       ^^^^^ meta.group.sql keyword.other.json.sql
+--                                                                                                                                             ^ meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                                                                                                                                               ^^ meta.group.sql meta.group.sql meta.other-name.sql
+--                                                                                                                                                  ^^^^^ meta.group.sql meta.group.sql keyword.other.json.sql
+--                                                                                                                                                        ^^ meta.group.sql meta.group.sql meta.other-name.sql
+--                                                                                                                                                           ^ meta.group.sql meta.group.sql punctuation.section.group.end.sql
+--                                                                                                                                                             ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                                                                                               ^ punctuation.section.arguments.end.sql
+
+-- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( ... ) <JSON table default plan> ) AS jt
+--   <JSON table default plan> ::= PLAN DEFAULT ( { INNER | OUTER } [ , { UNION | CROSS } ] )
+SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( NESTED '$.a' COLUMNS ( a INT ) ) PLAN DEFAULT ( INNER , CROSS ) ) AS jt ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                   ^ - meta.statement
+--                                                                            ^^^^ keyword.other.json.sql
+--                                                                                 ^^^^^^^ keyword.other.json.sql
+--                                                                                         ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                                           ^^^^^ meta.group.sql keyword.other.json.sql
+--                                                                                                 ^ meta.group.sql punctuation.separator.sequence.sql
+--                                                                                                   ^^^^^ meta.group.sql keyword.other.json.sql
+--                                                                                                         ^ meta.group.sql punctuation.section.group.end.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
