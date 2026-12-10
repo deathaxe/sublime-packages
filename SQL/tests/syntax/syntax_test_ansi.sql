@@ -304,6 +304,70 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                                           ^^^^ keyword.other.dml.sql
 --                                                ^ meta.table-name.sql
 
+-- <general set function> ::= <computational operation> ( <value expression> ) ,
+--   <computational operation> ::= EVERY | STDDEV_POP | STDDEV_SAMP | VAR_POP | VAR_SAMP
+    EVERY ( b ) , STDDEV_POP ( a ) , STDDEV_SAMP ( a ) , VAR_POP ( a ) , VAR_SAMP ( a )
+--  ^^^^^ support.function.aggregate.sql
+--        ^ punctuation.section.arguments.begin.sql
+--                ^^^^^^^^^^ support.function.aggregate.sql
+--                                   ^^^^^^^^^^^ support.function.aggregate.sql
+--                                                       ^^^^^^^ support.function.aggregate.sql
+--                                                                       ^^^^^^^^ support.function.aggregate.sql
+
+-- <computational operation> ::= COLLECT | FUSION | INTERSECTION ,
+--   <binary set function type> ::= COVAR_POP | COVAR_SAMP | CORR
+    COLLECT ( m ) , FUSION ( m ) , INTERSECTION ( m ) , COVAR_POP ( a , b ) , COVAR_SAMP ( a , b ) , CORR ( a , b )
+--  ^^^^^^^ support.function.aggregate.sql
+--                  ^^^^^^ support.function.aggregate.sql
+--                                 ^^^^^^^^^^^^ support.function.aggregate.sql
+--                                                      ^^^^^^^^^ support.function.aggregate.sql
+--                                                                            ^^^^^^^^^^ support.function.aggregate.sql
+--                                                                                                   ^^^^ support.function.aggregate.sql
+
+-- <binary set function type> ::= REGR_SLOPE | REGR_INTERCEPT | REGR_COUNT | REGR_R2 | REGR_AVGX | ...
+    REGR_SLOPE ( a , b ) , REGR_INTERCEPT ( a , b ) , REGR_COUNT ( a , b ) , REGR_R2 ( a , b ) , REGR_AVGX ( a , b )
+--  ^^^^^^^^^^ support.function.aggregate.sql
+--                         ^^^^^^^^^^^^^^ support.function.aggregate.sql
+--                                                    ^^^^^^^^^^ support.function.aggregate.sql
+--                                                                           ^^^^^^^ support.function.aggregate.sql
+--                                                                                               ^^^^^^^^^ support.function.aggregate.sql
+
+-- <binary set function type> ::= ... | REGR_AVGY | REGR_SXX | REGR_SYY | REGR_SXY ,
+--   <grouping operation> ::= GROUPING ( <column reference> [ { , <column reference> }... ] )
+    REGR_AVGY ( a , b ) , REGR_SXX ( a , b ) , REGR_SYY ( a , b ) , REGR_SXY ( a , b ) , GROUPING ( a , b )
+--  ^^^^^^^^^ support.function.aggregate.sql
+--                        ^^^^^^^^ support.function.aggregate.sql
+--                                             ^^^^^^^^ support.function.aggregate.sql
+--                                                                  ^^^^^^^^ support.function.aggregate.sql
+--                                                                                       ^^^^^^^^ support.function.aggregate.sql
+
+-- <inverse distribution function> ::= PERCENTILE_DISC ( <inverse distribution function argument> )
+--   <within group specification>
+    PERCENTILE_DISC ( 0.5 ) WITHIN GROUP ( ORDER BY a DESC )
+--  ^^^^^^^^^^^^^^^ support.function.aggregate.sql
+--                          ^^^^^^ keyword.other.sql
+--                                 ^^^^^ keyword.other.sql
+--                                         ^^^^^ keyword.other.dml.sql
+--                                                    ^^^^ keyword.other.order.sql
+
+-- <hypothetical set function> ::= <rank function type>
+--   ( <hypothetical set function value expression list> ) <within group specification> ,
+--   <rank function type> ::= RANK | DENSE_RANK | PERCENT_RANK | CUME_DIST
+    RANK ( 1 ) WITHIN GROUP ( ORDER BY a ) , DENSE_RANK ( 1 ) WITHIN GROUP ( ORDER BY a DESC ) , PERCENT_RANK ( 1 ) WITHIN GROUP ( ORDER BY a ) , CUME_DIST ( 1 ) WITHIN GROUP ( ORDER BY a )
+--  ^^^^ support.function.aggregate.sql
+--             ^^^^^^ keyword.other.sql
+--                                           ^^^^^^^^^^ support.function.aggregate.sql
+--                                                                                      ^^^^ keyword.other.order.sql
+--                                                                                               ^^^^^^^^^^^^ support.function.aggregate.sql
+--                                                                                                                                                ^^^^^^^^^ support.function.aggregate.sql
+
+-- <rank function> ::= <rank function type> ( ) OVER <window name>
+    RANK ( ) OVER w , DENSE_RANK ( ) OVER w , PERCENT_RANK ( ) OVER w , CUME_DIST ( ) OVER w
+--  ^^^^ support.function.sql
+--                    ^^^^^^^^^^ support.function.sql
+--                                            ^^^^^^^^^^^^ support.function.sql
+--                                                                      ^^^^^^^^^ support.function.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
 -- ----------------------------------------------------------------------------
@@ -9083,7 +9147,7 @@ SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x), LISTAGG(n, ',') WITHIN GR
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                                     ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
---     ^^^^^^^^^^^^^^^ support.function.sql
+--     ^^^^^^^^^^^^^^^ support.function.aggregate.sql
 --                    ^ punctuation.section.arguments.begin.sql
 --                     ^ meta.number.float.decimal.sql constant.numeric.value.sql
 --                      ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql

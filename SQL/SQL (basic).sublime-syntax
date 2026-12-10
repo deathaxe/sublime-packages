@@ -4960,10 +4960,30 @@ contexts:
     # <aggregate function> ::= COUNT ( * ) [ <filter clause> ]
     #   | <general set function> [ <filter clause> ] | ...
     # <general set function> ::= <set function type> ( [ <set quantifier> ] <value expression> )
+    # <computational operation> ::= AVG | MAX | MIN | SUM | EVERY | ANY | SOME | COUNT
+    #   | STDDEV_POP | STDDEV_SAMP | VAR_SAMP | VAR_POP | COLLECT | FUSION | INTERSECTION
+    # <binary set function type> ::= COVAR_POP | COVAR_SAMP | CORR | REGR_SLOPE
+    #   | REGR_INTERCEPT | REGR_COUNT | REGR_R2 | REGR_AVGX | REGR_AVGY | REGR_SXX | REGR_SYY
+    #   | REGR_SXY
+    # <inverse distribution function type> ::= PERCENTILE_CONT | PERCENTILE_DISC
+    # <grouping operation> ::= GROUPING ( <column reference> [ { , <column reference> }... ] )
     # (ANY_VALUE is SQL:2023, T626)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#aggregate-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-set-function
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#computational-operation
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-set-function-type
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#inverse-distribution-function-type
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grouping-operation
     - match: \b{{aggregate_functions}}(?=\s*\()
+      scope: support.function.aggregate.sql
+      push: maybe-function-call-argument-list
+    # <hypothetical set function> ::= <rank function type>
+    #   ( <hypothetical set function value expression list> ) <within group specification>
+    # <rank function type> ::= RANK | DENSE_RANK | PERCENT_RANK | CUME_DIST
+    # (with empty parentheses they are window functions)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#hypothetical-set-function
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rank-function-type
+    - match: \b{{rank_function_types}}(?=\s*\(\s*[^\s)])
       scope: support.function.aggregate.sql
       push: maybe-function-call-argument-list
 
@@ -8037,7 +8057,12 @@ variables:
   set_statement_targets: (?i:schema|catalog|names|path)
   transaction_mode_constants: (?i:read|repeatable|serializable|diagnostics)
   transaction_mode_arguments: (?i:uncommitted|committed|only|write|read|size)
-  aggregate_functions: (?i:AVG|COUNT|MIN|MAX|SUM|ANY_VALUE)
+  aggregate_functions: |-
+    (?xi: avg | count | min | max | sum | any_value | every | stddev_(?:pop|samp)
+    | var_(?:pop|samp) | collect | fusion | intersection | covar_(?:pop|samp) | corr
+    | regr_(?:slope|intercept|count|r2|avgx|avgy|sxx|syy|sxy) | percentile_(?:cont|disc)
+    | grouping )
+  rank_function_types: (?i:rank|dense_rank|percent_rank|cume_dist)
   special_argument_functions: (?i:position|substring|trim|overlay|char(?:acter)?_length)
   special_function_argument_keywords: (?i:from|for|in|placing|leading|trailing|both|similar|escape)
   char_length_units: (?i:characters|octets)
