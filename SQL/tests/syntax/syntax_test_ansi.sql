@@ -2670,6 +2670,19 @@ CREATE FUNCTION f ( ) RETURNS BLOB AS LOCATOR RETURN NULL ;
 --                                    ^^^^^^^ storage.modifier.sql
 --                                            ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
 
+-- CREATE FUNCTION <routine name> ( ) RETURNS <data type> LANGUAGE JAVA PARAMETER STYLE JAVA EXTERNAL
+--     TRANSFORM GROUP <group name>
+CREATE FUNCTION f ( ) RETURNS INT LANGUAGE JAVA PARAMETER STYLE JAVA EXTERNAL TRANSFORM GROUP g ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                                                                                              ^ - meta.statement
+--                                              ^^^^^^^^^ storage.modifier.sql
+--                                                        ^^^^^ storage.modifier.sql
+--                                                              ^^^^ storage.modifier.sql
+--                                                                   ^^^^^^^^ storage.modifier.sql
+--                                                                            ^^^^^^^^^ storage.modifier.sql
+--                                                                                      ^^^^^ storage.modifier.sql
+--                                                                                            ^ meta.group-name.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
@@ -4127,6 +4140,43 @@ END;
 -- ^ - meta.statement - meta.block - meta.function.body
 --^ keyword.control.flow.end.sql
 -- ^ punctuation.terminator.statement.sql
+
+-- CREATE PROCEDURE <routine name> ( ... ) <language clause> <external body reference>
+--   <external body reference> ::= EXTERNAL [ NAME <external routine name> ] [ <parameter style clause> ]
+--     [ TRANSFORM GROUP <group name> FOR TYPE <type name> [ , ... ] ] [ <external security clause> ]
+--   <external security clause> ::= EXTERNAL SECURITY { DEFINER | INVOKER | IMPLEMENTATION DEFINED }
+CREATE PROCEDURE p ( a INT ) LANGUAGE C EXTERNAL NAME 'lib!p' PARAMETER STYLE GENERAL TRANSFORM GROUP g1 FOR TYPE t1 , g2 FOR TYPE s.t2 EXTERNAL SECURITY IMPLEMENTATION DEFINED ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                                                                                                                                                                               ^ - meta.statement
+--                           ^^^^^^^^ storage.modifier.sql
+--                                      ^^^^^^^^ storage.modifier.sql
+--                                               ^^^^ storage.modifier.sql
+--                                                    ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                            ^^^^^^^^^ storage.modifier.sql
+--                                                                      ^^^^^ storage.modifier.sql
+--                                                                            ^^^^^^^ storage.modifier.sql
+--                                                                                    ^^^^^^^^^ storage.modifier.sql
+--                                                                                              ^^^^^ storage.modifier.sql
+--                                                                                                    ^^ meta.group-name.sql
+--                                                                                                       ^^^ keyword.other.ddl.sql
+--                                                                                                           ^^^^ keyword.other.ddl.sql
+--                                                                                                                ^^ support.type.sql
+--                                                                                                                     ^^ meta.group-name.sql
+--                                                                                                                        ^^^ keyword.other.ddl.sql
+--                                                                                                                            ^^^^ keyword.other.ddl.sql
+--                                                                                                                                   ^^ support.type.sql
+--                                                                                                                                      ^^^^^^^^ storage.modifier.sql
+--                                                                                                                                               ^^^^^^^^ storage.modifier.sql
+--                                                                                                                                                        ^^^^^^^^^^^^^^ storage.modifier.sql
+--                                                                                                                                                                       ^^^^^^^ storage.modifier.sql
+
+-- CREATE PROCEDURE <routine name> ( ) LANGUAGE C EXTERNAL NAME <external routine name>
+CREATE PROCEDURE p ( ) LANGUAGE C EXTERNAL NAME p_impl ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                                                     ^ - meta.statement
+--                                ^^^^^^^^ storage.modifier.sql
+--                                         ^^^^ storage.modifier.sql
+--                                              ^^^^^^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements

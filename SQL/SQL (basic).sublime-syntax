@@ -5774,6 +5774,22 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: maybe-null-call-keyword
+    # <external body reference> ::= EXTERNAL [ NAME <external routine name> ]
+    #   [ <parameter style clause> ] [ <transform group specification> ]
+    #   [ <external security clause> ]
+    # <external security clause> ::= EXTERNAL SECURITY { DEFINER | INVOKER
+    #   | IMPLEMENTATION DEFINED }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-body-reference
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-security-clause
+    - match: \b(?i:external)\b
+      scope: storage.modifier.sql
+      push: maybe-external-body-keyword
+    # <transform group specification> ::= TRANSFORM GROUP
+    #   { <single group specification> | <multiple group specification> }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group-specification
+    - match: \b(?i:transform)\b
+      scope: storage.modifier.sql
+      push: maybe-transform-group-keyword
     # SPECIFIC <specific name>
     - match: \b(?i:specific)\b
       scope: keyword.other.ddl.sql
@@ -5814,6 +5830,50 @@ contexts:
     - match: \b(?i:input)\b
       scope: storage.modifier.sql
       pop: 1
+    - include: else-pop
+
+  maybe-external-body-keyword:
+    # <external routine name> ::= <identifier> | <character string literal>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-routine-name
+    - match: \b(?i:name)\b
+      scope: storage.modifier.sql
+      set: expect-other-name
+    - match: \b(?i:security)\b
+      scope: storage.modifier.sql
+      set: maybe-routine-characteristic-keyword
+    - include: else-pop
+
+  maybe-transform-group-keyword:
+    - match: \b(?i:group)\b
+      scope: storage.modifier.sql
+      set:
+        - maybe-group-specification-list
+        - maybe-group-specification-for-type
+        - expect-group-name
+    - include: else-pop
+
+  maybe-group-specification-list:
+    # <multiple group specification> ::= <group specification> [ { , <group specification> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiple-group-specification
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - maybe-group-specification-for-type
+        - expect-group-name
+    - include: else-pop
+
+  maybe-group-specification-for-type:
+    # <group specification> ::= <group name> FOR TYPE <path-resolved user-defined type name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#group-specification
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.sql
+      set: maybe-for-type-keyword
+    - include: else-pop
+
+  maybe-for-type-keyword:
+    - match: \b(?i:type)\b
+      scope: keyword.other.ddl.sql
+      set: expect-user-defined-type-name
     - include: else-pop
 
   maybe-routine-characteristic-keyword:
@@ -8700,9 +8760,10 @@ variables:
   routine_characteristic_keywords: |-
     (?xi: deterministic | called | no | contains | reads | modifies | parameter | dynamic
     | new | old | sql )
+  # (JAVA: SQL/JRT parameter style)
   routine_characteristic_arguments: |-
-    (?xi: sql | data | style | general | result | sets | savepoint | level | security
-    | invoker | definer )
+    (?xi: sql | data | style | general | java | result | sets | savepoint | level | security
+    | invoker | definer | implementation | defined )
   sequence_option_keywords: (?i:minvalue|maxvalue|cycle)
   handler_types: (?i:continue|exit|undo)
   grant_object_types: |-
