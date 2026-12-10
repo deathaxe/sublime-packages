@@ -7061,6 +7061,16 @@ contexts:
     - include: double-quoted-identifier-part
     - include: simple-identifier-part
 
+  unicode-delimited-identifier-part:
+    # <Unicode delimited identifier> ::= U <ampersand> <double quote> <Unicode delimiter body>
+    #   <double quote> <Unicode escape specifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-delimited-identifier
+    - match: (?i:U&)\"
+      scope: punctuation.definition.identifier.begin.sql
+      set:
+        - maybe-unicode-escape-specifier
+        - inside-double-quoted-identifier-part
+
   double-quoted-identifier-part:
     - match: \"
       scope: punctuation.definition.identifier.begin.sql
@@ -7626,6 +7636,26 @@ contexts:
         1: punctuation.separator.decimal.sql
     - match: \b{{decimal_digits}}\b
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
+
+  unicode-strings:
+    # <Unicode character string literal> ::= [ <introducer> <character set specification> ]
+    #   U <ampersand> <quote> [ <Unicode representation> ... ] <quote>
+    #   [ { <separator> <quote> [ <Unicode representation> ... ] <quote> }... ]
+    #   <Unicode escape specifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
+    - match: \b(?i:U&)\'
+      scope: punctuation.definition.string.begin.sql
+      push:
+        - maybe-unicode-escape-specifier
+        - inside-single-quoted-string
+
+  maybe-unicode-escape-specifier:
+    # <Unicode escape specifier> ::= [ UESCAPE <quote> <Unicode escape character> <quote> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-escape-specifier
+    - match: \b(?i:uescape)\b
+      scope: keyword.other.sql
+      set: maybe-single-string
+    - include: else-pop
 
   strings:
     # <character string literal> ::= [ <introducer> <character set specification> ]

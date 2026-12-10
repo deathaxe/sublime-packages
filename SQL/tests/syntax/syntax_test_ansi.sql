@@ -12979,6 +12979,26 @@ SELECT * FROM t WHERE p PRECEDES q AND p SUCCEEDS q AND p IMMEDIATELY PRECEDES q
 --  ^^^^^^^^ keyword.operator.comparison.sql
 --           ^ meta.column-name.sql
 
+-- SELECT <Unicode delimited identifier> , <Unicode character string literal> FROM <table name>
+--   <Unicode delimited identifier> ::= U & " <Unicode delimiter body> " [ UESCAPE ' <escape character> ' ]
+--   <Unicode character string literal> ::= U & ' ... ' [ UESCAPE ' <escape character> ' ]
+SELECT U&"d\0061t" UESCAPE '!' , U&'x' UESCAPE '#' FROM U&"t" ;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                            ^ - meta.statement
+--^^^^ keyword.other.verb.dml.sql
+--     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--        ^^^^^^^ meta.column-name.sql
+--               ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                 ^^^^^^^ meta.column-name.sql keyword.other.sql
+--                         ^^^ meta.column-name.sql meta.string.sql string.quoted.single.sql
+--                               ^^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                     ^^^^^^^ keyword.other.sql - meta.column-name
+--                                             ^^^ meta.string.sql string.quoted.single.sql
+--                                                 ^^^^ keyword.other.dml.sql
+--                                                      ^^^ meta.table-name.sql punctuation.definition.identifier.begin.sql
+--                                                         ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

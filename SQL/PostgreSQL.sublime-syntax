@@ -4058,6 +4058,12 @@ contexts:
     - match: (?=\S)
       set: [pgsql-member-name, single-identifier]
 
+  identifier-part:
+    # <unicode escape identifier> ::= U& " <character> ... " [ UESCAPE '<escape character>' ]
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS
+    - meta_prepend: true
+    - include: unicode-delimited-identifier-part
+
   pgsql-member-name:
     - meta_include_prototype: false
     - meta_content_scope: meta.member-name.psql
@@ -4079,14 +4085,9 @@ contexts:
     - meta_prepend: true
     # see <dollar-quoted string constant>
     - include: dollar-quoted-strings
-    # U&'d\0061t\+000061' [ UESCAPE '!' ]
     # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE '<escape character>' ]
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
-    - match: \b(?i:U&)\'
-      scope: punctuation.definition.string.begin.sql
-      push:
-        - pgsql-maybe-uescape
-        - inside-single-quoted-string
+    - include: unicode-strings
     # B'1001'
     # <bit-string constant> ::= B ' [ { 0 | 1 } ... ] ' | X ' [ <hexit> ... ] '
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
@@ -4155,13 +4156,6 @@ contexts:
     # \b \f \n \r \t and any other escaped character
     - match: \\[^0-7xuU]
       scope: constant.character.escape.sql
-
-  pgsql-maybe-uescape:
-    # see <unicode escape string constant>: [ UESCAPE '<escape character>' ]
-    - match: \b(?i:uescape)\b
-      scope: keyword.other.psql
-      set: maybe-single-string
-    - include: else-pop
 
 ###[ OPERATORS ]###############################################################
 

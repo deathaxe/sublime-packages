@@ -72,18 +72,17 @@ contexts:
     - meta_prepend: true
     - include: interval-qualifiers
 
+###[ IDENTIFIERS ]#############################################################
+
+  identifier-part:
+    - meta_prepend: true
+    - include: unicode-delimited-identifier-part
+
 ###[ LITERALS ]################################################################
 
   strings:
     - meta_prepend: true
-    # <Unicode character string literal> ::= [ <introducer> <character set specification> ]
-    #   U <ampersand> <quote> [ <Unicode representation> ... ] <quote>
-    #   [ { <separator> <quote> [ <Unicode representation> ... ] <quote> }... ]
-    #   <Unicode escape specifier>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
-    - match: \b(?i:U&)\'
-      scope: punctuation.definition.string.begin.sql
-      push: inside-single-quoted-string
+    - include: unicode-strings
 
 ###[ OPERATORS ]###############################################################
 
