@@ -2695,6 +2695,22 @@ CREATE FUNCTION f ( ) RETURNS TABLE ( a INT ) RETURN TABLE ( SELECT 1 ) ;
 --                                                           ^^^^^^ keyword.other.verb.dml.sql
 --                                                                    ^ meta.group.sql punctuation.section.group.end.sql
 
+-- CREATE FUNCTION <routine name> ( ) RETURNS TABLE ( <column name> <data type> [ , ... ] ) <routine body>
+CREATE FUNCTION f ( ) RETURNS TABLE ( a INT , b VARCHAR(10) ) RETURN NULL ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
+--                                                                        ^ - meta.statement
+--                    ^^^^^^^ keyword.other.ddl.sql
+--                            ^^^^^ storage.type.sql
+--                                  ^ meta.group.sql punctuation.section.group.begin.sql
+--                                    ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                      ^^^ meta.group.sql storage.type.sql
+--                                          ^ meta.group.sql punctuation.separator.sequence.sql
+--                                            ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                              ^^^^^^^ meta.group.sql storage.type.sql
+--                                                          ^ meta.group.sql punctuation.section.group.end.sql
+--                                                            ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------

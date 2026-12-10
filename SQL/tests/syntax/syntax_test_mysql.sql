@@ -4574,7 +4574,7 @@ CREATE FUNCTION myFunction(id INT) RETURNS TABLE
 --                            ^^^ storage.type.sql
 --                               ^ punctuation.section.group.end.sql
 --                                 ^^^^^^^ keyword.other.ddl.sql
---                                         ^^^^^ support.type.sql
+--                                         ^^^^^ storage.type.sql
 BEGIN
 -- ^^ meta.block.sql
 -- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql

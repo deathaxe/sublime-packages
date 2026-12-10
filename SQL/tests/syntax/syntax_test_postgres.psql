@@ -5187,7 +5187,7 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.without.sql
 --                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.without
 --  ^^^^^^^ keyword.other.ddl.sql
---          ^^^^^ support.type.sql
+--          ^^^^^ storage.type.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --                 ^^^^^^ meta.column-name.sql
@@ -6670,6 +6670,22 @@ CREATE FUNCTION f (int) RETURNS int SUPPORT s.g AS 'x' LANGUAGE internal;
 --                                                     ^^^^^^^^ storage.modifier.sql
 --                                                              ^^^^^^^^ constant.other.language.sql
 --                                                                      ^ punctuation.terminator.statement.sql
+
+-- CREATE FUNCTION <routine name> ( ) RETURNS TABLE ( <column name> <data type> [ , ... ] ) <routine body>
+CREATE FUNCTION f ( ) RETURNS TABLE ( a int , b VARCHAR(10) ) RETURN NULL ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
+--                                                                        ^ - meta.statement
+--                    ^^^^^^^ keyword.other.ddl.sql
+--                            ^^^^^ storage.type.sql
+--                                  ^ meta.group.sql punctuation.section.group.begin.sql
+--                                    ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                      ^^^ meta.group.sql storage.type.sql
+--                                          ^ meta.group.sql punctuation.separator.sequence.sql
+--                                            ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                              ^^^^^^^ meta.group.sql storage.type.sql
+--                                                          ^ meta.group.sql punctuation.section.group.end.sql
+--                                                            ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements

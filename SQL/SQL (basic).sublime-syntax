@@ -5943,7 +5943,34 @@ contexts:
   expect-returns-type:
     # see <null-call clause>
     - include: null-value
+    # <returns table type> ::= TABLE <table function column list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-table-type
+    - match: \b(?i:table)\b
+      scope: storage.type.sql
+      set: maybe-table-function-column-list
     - include: expect-type
+
+  maybe-table-function-column-list:
+    # <table function column list> ::= ( <table function column list element>
+    #   [ { , <table function column list element> }... ] )
+    # <table function column list element> ::= <column name> <data type>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-function-column-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-function-column-list-element
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-table-function-column-list
+    - include: else-pop
+
+  inside-table-function-column-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: comma-separators
+    - include: pop-before-terminator
+    - match: (?=\S)
+      push:
+        - maybe-type-modifier
+        - expect-type
+        - expect-column-name-declaration
 
   null-value:
     - match: \b(?i:null)\b
