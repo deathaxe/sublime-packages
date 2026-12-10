@@ -4492,8 +4492,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-orientation
     - match: \b{{fetch_orientations}}\b
       scope: keyword.other.sql
-    - match: '[-+]'
-      scope: keyword.operator.arithmetic.sql
+    - include: sign-operators
     - include: numbers
     - match: \b(?i:from)\b
       scope: keyword.other.sql
@@ -7644,6 +7643,11 @@ contexts:
       scope: keyword.operator.arithmetic.sql
       pop: 1
     - include: else-pop
+
+  sign-operators:
+    # see <sign>
+    - match: '[-+]'
+      scope: keyword.operator.arithmetic.sql
 
 ###[ JSON CLAUSES ]############################################################
 

@@ -1854,8 +1854,7 @@ contexts:
         - maybe-statement
     - match: \b(?i:not|exists)\b
       scope: keyword.operator.logical.sql
-    - match: '[-+]'
-      scope: keyword.operator.arithmetic.sql
+    - include: sign-operators
     - match: (?=\S)
       set:
         - tsql-maybe-condition-operator
