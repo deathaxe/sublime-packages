@@ -23,6 +23,8 @@ contexts:
   other-statement:
     - meta_prepend: true
     - include: use-statement
+    # (END CONVERSATION before the END of control-flow-statements)
+    - include: tsql-service-broker-statement
     - include: control-flow-statements
     - include: tsql-administration-statement
     - include: tsql-backup-statement
@@ -2833,6 +2835,19 @@ contexts:
     - match: \b(?i:delay|time)\b
       scope: storage.type.tsql
       pop: 1
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - tsql-maybe-waitfor-timeout-clause
+        - inside-group
+        - maybe-statement
+    - include: else-pop
+
+  tsql-maybe-waitfor-timeout-clause:
+    # see <waitfor statement>: [ , TIMEOUT <timeout> ]
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      set: tsql-maybe-timeout-keyword
     - include: else-pop
 
   tsql-label-definitions:
@@ -3128,6 +3143,217 @@ contexts:
       scope: constant.language.with.tsql
     - include: comma-separators
     - include: else-pop
+
+###[ SERVICE BROKER STATEMENTS ]###############################################
+
+  tsql-service-broker-statement:
+    # <send statement> ::= SEND ON CONVERSATION { <conversation handle>
+    #   | ( <conversation handle> [ , ... ] ) } [ MESSAGE TYPE <message type name> ]
+    #   [ ( <message body expression> ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/send-transact-sql
+    - match: \b(?i:send)\b
+      scope: keyword.other.verb.dml.sql
+      set:
+        - tsql-send-meta
+        - tsql-inside-send-statement
+    # <receive statement> ::= [ WAITFOR ( ] RECEIVE [ TOP ( <n> ) ] <column specifier> [ , ... ]
+    #   FROM <queue name> [ INTO <table variable> ] [ WHERE { CONVERSATION_HANDLE
+    #   = <conversation handle> | CONVERSATION_GROUP_ID = <conversation group id> } ]
+    #   [ ) ] [ , TIMEOUT <timeout> ]
+    # <column specifier> ::= * | { <column name> | [ ] <expression> } [ [ AS ] <column alias> ]
+    # (WAITFOR ( ... ) is a <waitfor statement> holding the statement)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/receive-transact-sql
+    - match: \b(?i:receive)\b
+      scope: keyword.other.verb.dml.sql
+      set:
+        - tsql-receive-meta
+        - tsql-inside-receive-statement
+    # <get conversation group statement> ::= [ WAITFOR ( ] GET CONVERSATION GROUP
+    #   <conversation group id variable> FROM <queue name> [ ) ] [ , TIMEOUT <timeout> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/get-conversation-group-transact-sql
+    # (the lookahead tells it from GET DIAGNOSTICS, which T-SQL lacks)
+    - match: \b(?i:get)\b(?=\s+(?i:conversation)\b)
+      scope: keyword.other.verb.dml.sql
+      set:
+        - get-meta
+        - tsql-inside-get-conversation-group-statement
+    # <begin dialog statement> ::= BEGIN DIALOG [ CONVERSATION ] <dialog handle>
+    #   FROM SERVICE <initiator service name> TO SERVICE '<target service name>'
+    #   [ , { '<service broker guid>' | 'CURRENT DATABASE' } ] [ ON CONTRACT <contract name> ]
+    #   [ WITH [ { RELATED_CONVERSATION = <related conversation handle>
+    #   | RELATED_CONVERSATION_GROUP = <related conversation group id> } ]
+    #   [ [ , ] LIFETIME = <dialog lifetime> ] [ [ , ] ENCRYPTION = { ON | OFF } ] ]
+    # <begin conversation timer statement> ::= BEGIN CONVERSATION TIMER ( <conversation handle> )
+    #   TIMEOUT = <timeout>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-dialog-conversation-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-conversation-timer-transact-sql
+    # (the lookahead tells them from BEGIN ... END blocks)
+    - match: \b(?i:begin)\b(?=\s+(?i:dialog|conversation)\b)
+      scope: keyword.other.verb.session.sql
+      set:
+        - tsql-conversation-meta
+        - tsql-expect-begin-conversation-keyword
+    # <end conversation statement> ::= END CONVERSATION <conversation handle>
+    #   [ WITH ERROR = <failure code> DESCRIPTION = '<failure text>' | WITH CLEANUP ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/end-conversation-transact-sql
+    # (the lookahead tells it from the END of a block)
+    - match: \b(?i:end)\b(?=\s+(?i:conversation)\b)
+      scope: keyword.other.verb.session.sql
+      set:
+        - tsql-conversation-meta
+        - tsql-inside-end-conversation-statement
+        - tsql-maybe-conversation-statement-keyword
+    # <move conversation statement> ::= MOVE CONVERSATION <conversation handle>
+    #   TO <conversation group id>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/move-conversation-transact-sql
+    - match: \b(?i:move)\b
+      scope: keyword.other.verb.session.sql
+      set:
+        - tsql-conversation-meta
+        - tsql-inside-move-conversation-statement
+        - tsql-maybe-conversation-statement-keyword
+
+  tsql-conversation-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.conversation.sql
+    - include: immediately-pop
+
+  tsql-expect-begin-conversation-keyword:
+    - match: \b(?i:dialog)\b
+      scope: keyword.other.tsql
+      set:
+        - tsql-inside-begin-dialog-statement
+        - tsql-maybe-conversation-statement-keyword
+    - match: \b(?i:conversation)\b
+      scope: keyword.other.tsql
+      set:
+        - tsql-inside-conversation-timer-statement
+        - tsql-maybe-timeout-keyword
+        - maybe-group
+        - tsql-maybe-timer-keyword
+
+  tsql-inside-begin-dialog-statement:
+    # see <begin dialog statement>
+    - match: \b(?i:from|on)\b
+      scope: keyword.other.tsql
+    - include: tsql-to-keywords
+    - match: \b(?i:service|contract)\b
+      scope: storage.type.tsql
+      push: tsql-expect-broker-service-name
+    - include: tsql-conversation-with-clauses
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  tsql-conversation-with-clauses:
+    # WITH <option> [ [ , ] ... ] of BEGIN DIALOG, END CONVERSATION
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - tsql-conversation-option-list
+
+  tsql-conversation-option-list:
+    # see <begin dialog statement>: RELATED_CONVERSATION | RELATED_CONVERSATION_GROUP | LIFETIME
+    #   | ENCRYPTION = <value>
+    # see <end conversation statement>: ERROR = <failure code> DESCRIPTION = '<failure text>'
+    #   | CLEANUP
+    # (options follow each other without a comma)
+    - match: |-
+        \b(?xi: related_conversation | related_conversation_group | lifetime | encryption
+        | error | description | cleanup )\b
+      scope: constant.language.with.tsql
+      push: tsql-maybe-assignment-operator
+    - include: onoff-constants
+    - include: expressions
+    - include: else-pop
+
+  tsql-expect-broker-service-name:
+    # a service or contract name (TO SERVICE takes a string)
+    - match: (?=(?:\b(?i:N))?')
+      pop: 1
+    - include: expect-other-name
+
+  tsql-inside-conversation-timer-statement:
+    # see <begin conversation timer statement>: TIMEOUT = <timeout>
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  tsql-maybe-conversation-statement-keyword:
+    # CONVERSATION of BEGIN DIALOG CONVERSATION, END | MOVE CONVERSATION
+    - match: \b(?i:conversation)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-timeout-keyword:
+    # TIMEOUT [ = ] <timeout> of WAITFOR, BEGIN CONVERSATION TIMER
+    - match: \b(?i:timeout)\b
+      scope: keyword.other.tsql
+      set: tsql-maybe-assignment-operator
+    - include: else-pop
+
+  tsql-maybe-timer-keyword:
+    - match: \b(?i:timer)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-inside-end-conversation-statement:
+    # see <end conversation statement>
+    - include: tsql-conversation-with-clauses
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  tsql-inside-get-conversation-group-statement:
+    # see <get conversation group statement>
+    - match: \b(?i:conversation|group)\b
+      scope: keyword.other.dml.sql
+    - include: tsql-queue-from-clauses
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  tsql-queue-from-clauses:
+    # FROM <queue name> of RECEIVE, GET CONVERSATION GROUP
+    - match: \b(?i:from)\b
+      scope: keyword.other.dml.sql
+      push: expect-other-name
+
+  tsql-inside-move-conversation-statement:
+    # see <move conversation statement>
+    - include: tsql-to-keywords
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  tsql-inside-receive-statement:
+    # see <receive statement>
+    - include: tsql-top-clauses
+    - include: tsql-queue-from-clauses
+    - match: \b(?i:into|where)\b
+      scope: keyword.other.dml.sql
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  tsql-inside-send-statement:
+    # see <send statement>
+    - match: \b(?i:on|conversation)\b
+      scope: keyword.other.dml.sql
+    - match: \b(?i:message)\b
+      scope: storage.type.tsql
+    - match: \b(?i:type)\b
+      scope: storage.type.tsql
+      push: expect-other-name
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  tsql-receive-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.receive.sql
+    - include: immediately-pop
+
+  tsql-send-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.send.sql
+    - include: immediately-pop
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 

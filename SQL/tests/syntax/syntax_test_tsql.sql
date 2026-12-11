@@ -2817,6 +2817,217 @@ SELECT 1;
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.terminator.statement.sql
 
+-- BEGIN DIALOG <dialog handle> FROM SERVICE <initiator service name>
+--   TO SERVICE '<target service name>' ;
+BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't';
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                                           ^ - meta.statement
+--^^^ keyword.other.verb.session.sql
+--    ^^^^^^ keyword.other.tsql
+--           ^^ variable.other.readwrite.sql
+--              ^^^^ keyword.other.tsql
+--                   ^^^^^^^ storage.type.tsql
+--                           ^ meta.other-name.sql
+--                             ^^ keyword.other.tsql
+--                                ^^^^^^^ storage.type.tsql
+--                                        ^^^ meta.string.sql string.quoted.single.sql
+--                                           ^ punctuation.terminator.statement.sql
+
+-- BEGIN DIALOG CONVERSATION <dialog handle> FROM SERVICE <initiator service name>
+--   TO SERVICE '<target service name>' , 'CURRENT DATABASE' ON CONTRACT <contract name> ;
+BEGIN DIALOG CONVERSATION @h FROM SERVICE [//a/s] TO SERVICE '//b/s', 'CURRENT DATABASE' ON CONTRACT [//c];
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                                                                                                        ^ - meta.statement
+--    ^^^^^^ keyword.other.tsql
+--           ^^^^^^^^^^^^ keyword.other.tsql
+--                        ^^ variable.other.readwrite.sql
+--                                        ^^^^^^^ meta.other-name.sql
+--                                                           ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                  ^ punctuation.separator.sequence.sql
+--                                                                    ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                       ^^ keyword.other.tsql
+--                                                                                          ^^^^^^^^ storage.type.tsql
+--                                                                                                   ^^^^^ meta.other-name.sql
+--                                                                                                        ^ punctuation.terminator.statement.sql
+
+-- BEGIN DIALOG <dialog handle> FROM SERVICE <initiator service name>
+--   TO SERVICE '<target service name>' WITH RELATED_CONVERSATION = <related conversation handle> ,
+--   LIFETIME = <dialog lifetime> , ENCRYPTION = OFF ;
+BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't' WITH RELATED_CONVERSATION = @r, LIFETIME = 60, ENCRYPTION = OFF;
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
+--                                                                                                           ^ - meta.statement - meta.clause.with.sql
+--                                            ^^^^ keyword.other.tsql
+--                                                 ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                      ^ keyword.operator.assignment.tsql
+--                                                                        ^^ variable.other.readwrite.sql
+--                                                                          ^ punctuation.separator.sequence.sql
+--                                                                            ^^^^^^^^ constant.language.with.tsql
+--                                                                                     ^ keyword.operator.assignment.tsql
+--                                                                                       ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                         ^ punctuation.separator.sequence.sql
+--                                                                                           ^^^^^^^^^^ constant.language.with.tsql
+--                                                                                                      ^ keyword.operator.assignment.tsql
+--                                                                                                        ^^^ constant.language.boolean.sql
+--                                                                                                           ^ punctuation.terminator.statement.sql
+
+-- BEGIN DIALOG CONVERSATION <dialog handle> FROM SERVICE <initiator service name>
+--   TO SERVICE '<target service name>' , '<service broker guid>' ON CONTRACT <contract name>
+--   WITH RELATED_CONVERSATION_GROUP = <related conversation group id> LIFETIME = <dialog lifetime> ;
+BEGIN DIALOG
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^ meta.statement.conversation.sql
+--^^^ keyword.other.verb.session.sql
+--    ^^^^^^ keyword.other.tsql
+    CONVERSATION @h
+-- <- meta.statement.conversation.sql
+--  ^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--  ^^^^^^^^^^^^ keyword.other.tsql
+--               ^^ variable.other.readwrite.sql
+    FROM SERVICE [//a/s]
+-- <- meta.statement.conversation.sql
+--  ^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--  ^^^^ keyword.other.tsql
+--       ^^^^^^^ storage.type.tsql
+--               ^^^^^^^ meta.other-name.sql
+    TO
+-- <- meta.statement.conversation.sql
+--  ^^ meta.statement.conversation.sql keyword.other.tsql
+    SERVICE '//b/s',
+-- <- meta.statement.conversation.sql
+--  ^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--  ^^^^^^^ storage.type.tsql
+--          ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                 ^ punctuation.separator.sequence.sql
+    'a326e034-d4cf-4e8b-8d98-4d7e1926c904'
+-- <- meta.statement.conversation.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.string.sql string.quoted.single.sql
+    ON CONTRACT [//c]
+-- <- meta.statement.conversation.sql
+--  ^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--  ^^ keyword.other.tsql
+--     ^^^^^^^^ storage.type.tsql
+--              ^^^^^ meta.other-name.sql
+    WITH RELATED_CONVERSATION_GROUP = @g
+-- <- meta.statement.conversation.sql - meta.clause.with.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
+--  ^^^^ keyword.other.tsql
+--       ^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                  ^ keyword.operator.assignment.tsql
+--                                    ^^ variable.other.readwrite.sql
+    LIFETIME = 600;
+-- <- meta.statement.conversation.sql meta.clause.with.sql
+--  ^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
+--                ^ - meta.statement - meta.clause.with.sql
+--  ^^^^^^^^ constant.language.with.tsql
+--           ^ keyword.operator.assignment.tsql
+--             ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- BEGIN DIALOG <dialog handle> FROM SERVICE <initiator service name>
+--   TO SERVICE '<target service name>' WITH LIFETIME = <dialog lifetime> (unterminated)
+BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't' WITH LIFETIME = 60
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                                                 ^^^^^^^^ constant.language.with.tsql
+--                                                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.conversation - meta.clause.with.sql
+
+-- BEGIN CONVERSATION TIMER ( <conversation handle> ) TIMEOUT = <timeout> ;
+BEGIN CONVERSATION TIMER (@h) TIMEOUT = 120;
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                                         ^ - meta.statement
+--^^^ keyword.other.verb.session.sql
+--    ^^^^^^^^^^^^ keyword.other.tsql
+--                 ^^^^^ keyword.other.tsql - meta.function-call
+--                       ^ meta.group.sql punctuation.section.group.begin.sql
+--                        ^^ meta.group.sql variable.other.readwrite.sql
+--                          ^ meta.group.sql punctuation.section.group.end.sql
+--                            ^^^^^^^ keyword.other.tsql
+--                                    ^ keyword.operator.assignment.tsql
+--                                      ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- BEGIN CONVERSATION TIMER ( <conversation handle> ) TIMEOUT = <timeout> ;
+BEGIN CONVERSATION
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--^^^ keyword.other.verb.session.sql
+--    ^^^^^^^^^^^^ keyword.other.tsql
+  TIMER
+-- <- meta.statement.conversation.sql
+--^^^^^ meta.statement.conversation.sql keyword.other.tsql
+  (@h)
+-- <- meta.statement.conversation.sql
+--^^^^ meta.statement.conversation.sql
+--^ meta.group.sql punctuation.section.group.begin.sql
+--   ^ meta.group.sql punctuation.section.group.end.sql
+  TIMEOUT
+-- <- meta.statement.conversation.sql
+--^^^^^^^ meta.statement.conversation.sql keyword.other.tsql
+  = 120;
+-- <- meta.statement.conversation.sql
+--^^^^^ meta.statement.conversation.sql
+--     ^ - meta.statement
+--^ keyword.operator.assignment.tsql
+--  ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- BEGIN CONVERSATION TIMER ( <conversation handle> ) TIMEOUT = <timeout> (unterminated)
+BEGIN CONVERSATION TIMER (@h) TIMEOUT = 120
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                                      ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.conversation
+
+-- BEGIN CONVERSATION ( <conversation handle> ) TIMEOUT = <timeout> (incomplete)
+BEGIN CONVERSATION (@h) TIMEOUT = 120;
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                                   ^ - meta.statement
+--    ^^^^^^^^^^^^ keyword.other.tsql
+--                 ^ meta.group.sql punctuation.section.group.begin.sql
+--                    ^ meta.group.sql punctuation.section.group.end.sql
+--                      ^^^^^^^ keyword.other.tsql
+--                              ^ keyword.operator.assignment.tsql
+--                                ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- BEGIN CONVERSATION TIMER ( <conversation handle> ) (incomplete)
+BEGIN CONVERSATION TIMER (@h);
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                           ^ - meta.statement
+--                 ^^^^^ keyword.other.tsql
+--                       ^ meta.group.sql punctuation.section.group.begin.sql
+--                          ^ meta.group.sql punctuation.section.group.end.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- BEGIN END CONVERSATION <conversation handle> WITH CLEANUP END
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+  END CONVERSATION @h WITH CLEANUP
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql
+--^^^ keyword.other.verb.session.sql - keyword.control
+--                         ^^^^^^^ constant.language.with.tsql
+END
+-- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
+
+-- BEGIN TRY END CONVERSATION <conversation handle> END TRY
+BEGIN TRY
+-- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+  END CONVERSATION @h
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql
+--^^^ keyword.other.verb.session.sql
+END TRY
+-- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CHECKPOINT statements
 -- ----------------------------------------------------------------------------
@@ -9779,6 +9990,53 @@ ENABLE TRIGGER tr ON ALL SERVER ;
 --                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- END statements
+-- ----------------------------------------------------------------------------
+
+-- END CONVERSATION <conversation handle> ;
+END CONVERSATION @h;
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                 ^ - meta.statement
+--^ keyword.other.verb.session.sql
+--  ^^^^^^^^^^^^ keyword.other.tsql
+--               ^^ variable.other.readwrite.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- END CONVERSATION <conversation handle> WITH ERROR = <failure code> DESCRIPTION = '<failure text>' ;
+END CONVERSATION @h WITH ERROR = 1 DESCRIPTION = 'x';
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with.sql
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
+--                                                  ^ - meta.statement - meta.clause.with.sql
+--                  ^^^^ keyword.other.tsql
+--                       ^^^^^ constant.language.with.tsql
+--                             ^ keyword.operator.assignment.tsql
+--                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^^^^^^^^^^^ constant.language.with.tsql
+--                                             ^ keyword.operator.assignment.tsql
+--                                               ^^^ meta.string.sql string.quoted.single.sql
+--                                                  ^ punctuation.terminator.statement.sql
+
+-- END CONVERSATION <conversation handle> WITH CLEANUP ;
+END CONVERSATION @h WITH CLEANUP;
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with.sql
+--                  ^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
+--                              ^ - meta.statement - meta.clause.with.sql
+--                  ^^^^ keyword.other.tsql
+--                       ^^^^^^^ constant.language.with.tsql
+--                              ^ punctuation.terminator.statement.sql
+
+-- END CONVERSATION <conversation handle> (unterminated)
+END CONVERSATION @h
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--               ^^ variable.other.readwrite.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.conversation
+
+-- ----------------------------------------------------------------------------
 -- EXEC statements
 -- ----------------------------------------------------------------------------
 
@@ -10345,6 +10603,47 @@ FREE LOCATOR a ;
 -- GET DIAGNOSTICS <target> = <item> (ISO SQL, MySQL, PL/pgSQL)
 GET DIAGNOSTICS n = ROW_COUNT ;
 -- <- - keyword.other.verb - meta.statement.get
+
+-- GET CONVERSATION GROUP <conversation group id> FROM <queue name> ;
+GET CONVERSATION GROUP @g FROM db.dbo.q;
+-- <- meta.statement.get.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                     ^ - meta.statement
+--^ keyword.other.verb.dml.sql
+--  ^^^^^^^^^^^^ keyword.other.dml.sql
+--               ^^^^^ keyword.other.dml.sql
+--                     ^^ variable.other.readwrite.sql
+--                        ^^^^ keyword.other.dml.sql
+--                             ^^^^^^^^ meta.other-name.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- GET CONVERSATION GROUP <conversation group id> FROM <queue name> ;
+GET CONVERSATION
+-- <- meta.statement.get.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^ meta.statement.get.sql
+--^ keyword.other.verb.dml.sql
+--  ^^^^^^^^^^^^ keyword.other.dml.sql
+  GROUP
+-- <- meta.statement.get.sql
+--^^^^^ meta.statement.get.sql keyword.other.dml.sql
+  @g
+-- <- meta.statement.get.sql
+--^^ meta.statement.get.sql variable.other.readwrite.sql
+  FROM
+-- <- meta.statement.get.sql
+--^^^^ meta.statement.get.sql keyword.other.dml.sql
+  q;
+-- <- meta.statement.get.sql
+--^ meta.statement.get.sql meta.other-name.sql
+-- ^ - meta.statement
+
+-- GET CONVERSATION GROUP <conversation group id> FROM <queue name> (unterminated)
+GET CONVERSATION GROUP @g FROM q
+-- <- meta.statement.get.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                             ^ meta.other-name.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.get
 
 -- ----------------------------------------------------------------------------
 -- GO statements
@@ -11184,6 +11483,26 @@ IF @a = t.c SELECT 1;
 --^^^^^^^^^ - meta.statement
 --          ^^^^^^^^ meta.statement.select.sql
 --          ^^^^^^ keyword.other.verb.dml.sql
+
+-- IF <condition> END CONVERSATION <conversation handle> WITH ERROR = <failure code>
+--   DESCRIPTION = '<failure text>' ; ELSE END CONVERSATION <conversation handle> ;
+IF @e <> 0
+-- <- keyword.control.conditional.if.sql - meta.statement
+  END CONVERSATION @h WITH ERROR = @e DESCRIPTION = @d;
+-- <- - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                                                    ^ - meta.statement
+--^^^ keyword.other.verb.session.sql
+--                         ^^^^^ constant.language.with.tsql
+--                                    ^^^^^^^^^^^ constant.language.with.tsql
+--                                                  ^^ variable.other.readwrite.sql
+ELSE
+-- <- keyword.control.conditional.else.sql - meta.statement
+  END CONVERSATION @h;
+-- <- - meta.statement
+--^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                   ^ - meta.statement
+--^^^ keyword.other.verb.session.sql
 
 -- ----------------------------------------------------------------------------
 -- INSERT statements
@@ -13057,6 +13376,48 @@ GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- MOVE statements
+-- ----------------------------------------------------------------------------
+
+-- MOVE CONVERSATION <conversation handle> TO <conversation group id> ;
+MOVE CONVERSATION @h TO @g;
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                        ^ - meta.statement
+--^^ keyword.other.verb.session.sql
+--   ^^^^^^^^^^^^ keyword.other.tsql
+--                ^^ variable.other.readwrite.sql
+--                   ^^ keyword.other.tsql
+--                      ^^ variable.other.readwrite.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- MOVE CONVERSATION <conversation handle> TO <conversation group id> ;
+MOVE
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^ meta.statement.conversation.sql keyword.other.verb.session.sql
+  CONVERSATION
+-- <- meta.statement.conversation.sql
+--^^^^^^^^^^^^ meta.statement.conversation.sql keyword.other.tsql
+  @h
+-- <- meta.statement.conversation.sql
+--^^ meta.statement.conversation.sql variable.other.readwrite.sql
+  TO
+-- <- meta.statement.conversation.sql
+--^^ meta.statement.conversation.sql keyword.other.tsql
+  @g;
+-- <- meta.statement.conversation.sql
+--^^ meta.statement.conversation.sql variable.other.readwrite.sql
+--  ^ - meta.statement
+
+-- MOVE CONVERSATION <conversation handle> TO <conversation group id> (unterminated)
+MOVE CONVERSATION @h TO @g
+-- <- meta.statement.conversation.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--                      ^^ variable.other.readwrite.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.conversation
+
+-- ----------------------------------------------------------------------------
 -- OPEN statements
 -- ----------------------------------------------------------------------------
 
@@ -13293,6 +13654,115 @@ RAISERROR
 --            ^ meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --             ^ meta.group.sql punctuation.section.arguments.end.sql
 --              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- RECEIVE statements
+-- ----------------------------------------------------------------------------
+
+-- RECEIVE * FROM <queue name> ;
+RECEIVE * FROM q;
+-- <- meta.statement.receive.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^ meta.statement.receive.sql
+--              ^ - meta.statement
+--^^^^^ keyword.other.verb.dml.sql
+--      ^ constant.other.wildcard.asterisk.sql
+--        ^^^^ keyword.other.dml.sql
+--             ^ meta.other-name.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- RECEIVE TOP ( <n> ) <column name> , <column name> AS <column alias> FROM <queue name>
+--   INTO <table variable> WHERE CONVERSATION_HANDLE = <conversation handle> ;
+RECEIVE TOP (1) conversation_handle, message_body AS b FROM db.dbo.q INTO @t WHERE conversation_handle = @h;
+-- <- meta.statement.receive.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.receive.sql
+--                                                                                                         ^ - meta.statement
+--      ^^^ keyword.other.dml.tsql
+--          ^ meta.group.sql punctuation.section.group.begin.sql
+--           ^ meta.group.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--            ^ meta.group.sql punctuation.section.group.end.sql
+--              ^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^^^^^^^^^^ meta.column-name.sql
+--                                                ^^ keyword.operator.assignment.as.sql
+--                                                   ^ meta.alias.column.sql
+--                                                     ^^^^ keyword.other.dml.sql
+--                                                          ^^^^^^^^ meta.other-name.sql
+--                                                                   ^^^^ keyword.other.dml.sql
+--                                                                        ^^ variable.other.readwrite.sql
+--                                                                           ^^^^^ keyword.other.dml.sql
+--                                                                                 ^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
+--                                                                                                     ^ keyword.operator.comparison.sql
+--                                                                                                       ^^ variable.other.readwrite.sql
+--                                                                                                         ^ punctuation.terminator.statement.sql
+
+-- RECEIVE <column name> , CASE ... END AS <column alias> , ( <query expression> ) AS <column alias>
+--   FROM <queue name> ;
+RECEIVE message_type_name,
+-- <- meta.statement.receive.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.receive.sql
+--      ^^^^^^^^^^^^^^^^^ meta.column-name.sql
+  CASE WHEN validation = 'X' THEN message_body ELSE NULL END AS b,
+-- <- meta.statement.receive.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.receive.sql meta.statement.conditional.case.sql
+--                                                           ^^^^^ meta.statement.receive.sql - meta.statement.conditional
+--^^^^ keyword.control.conditional.case.sql
+--                                                       ^^^ keyword.control.conditional.end.sql
+--                                                           ^^ keyword.operator.assignment.as.sql
+--                                                              ^ meta.alias.column.sql
+  (SELECT TOP (1) s FROM st WHERE st.h = conversation_handle) AS c
+-- <- meta.statement.receive.sql
+--^ meta.statement.receive.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.receive.sql meta.statement.select.sql
+--                                                          ^^^^^^ meta.statement.receive.sql - meta.statement.select
+-- ^^^^^^ keyword.other.verb.dml.sql
+--                                                               ^ meta.alias.column.sql
+FROM q;
+-- <- meta.statement.receive.sql keyword.other.dml.sql
+--^^^^ meta.statement.receive.sql
+--    ^ - meta.statement
+--^^ keyword.other.dml.sql
+--   ^ meta.other-name.sql
+
+-- RECEIVE TOP ( <n> ) * FROM <queue name> INTO <table variable>
+--   WHERE CONVERSATION_GROUP_ID = <conversation group id> ;
+RECEIVE
+-- <- meta.statement.receive.sql keyword.other.verb.dml.sql
+--^^^^^ meta.statement.receive.sql keyword.other.verb.dml.sql
+  TOP (1)
+-- <- meta.statement.receive.sql
+--^^^^^^^ meta.statement.receive.sql
+--^^^ keyword.other.dml.tsql
+  *
+-- <- meta.statement.receive.sql
+--^ meta.statement.receive.sql constant.other.wildcard.asterisk.sql
+  FROM
+-- <- meta.statement.receive.sql
+--^^^^ meta.statement.receive.sql keyword.other.dml.sql
+  q
+-- <- meta.statement.receive.sql
+--^ meta.statement.receive.sql meta.other-name.sql
+  INTO
+-- <- meta.statement.receive.sql
+--^^^^ meta.statement.receive.sql keyword.other.dml.sql
+  @t
+-- <- meta.statement.receive.sql
+--^^ meta.statement.receive.sql variable.other.readwrite.sql
+  WHERE
+-- <- meta.statement.receive.sql
+--^^^^^ meta.statement.receive.sql keyword.other.dml.sql
+  conversation_group_id = @g;
+-- <- meta.statement.receive.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.receive.sql
+--                          ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
+
+-- RECEIVE * FROM <queue name> (unterminated)
+RECEIVE * FROM q
+-- <- meta.statement.receive.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^ meta.statement.receive.sql
+--             ^ meta.other-name.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.receive
 
 -- ----------------------------------------------------------------------------
 -- RECONFIGURE statements
@@ -17431,6 +17901,100 @@ SELECT * FROM t AS a (NOLOCK);
 --                          ^ punctuation.section.group.end.tsql
 --                           ^ punctuation.terminator.statement.sql
 
+-- SELECT <column name> , ... FROM <table name> (Service Broker verbs as column names)
+SELECT send, receive, move, get FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.send - meta.statement.receive - meta.statement.conversation - meta.statement.get
+--     ^^^^ meta.column-name.sql
+--           ^^^^^^^ meta.column-name.sql
+--                    ^^^^ meta.column-name.sql
+--                          ^^^ meta.column-name.sql
+
+-- ----------------------------------------------------------------------------
+-- SEND statements
+-- ----------------------------------------------------------------------------
+
+-- SEND ON CONVERSATION <conversation handle> ;
+SEND ON CONVERSATION @h;
+-- <- meta.statement.send.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql
+--                     ^ - meta.statement
+--^^ keyword.other.verb.dml.sql
+--   ^^ keyword.other.dml.sql
+--      ^^^^^^^^^^^^ keyword.other.dml.sql
+--                   ^^ variable.other.readwrite.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- SEND ON CONVERSATION <conversation handle> MESSAGE TYPE <message type name>
+--   ( <message body expression> ) ;
+SEND ON CONVERSATION @h MESSAGE TYPE [//a/m] (@b);
+-- <- meta.statement.send.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql
+--                                               ^ - meta.statement
+--                   ^^ variable.other.readwrite.sql
+--                      ^^^^^^^ storage.type.tsql
+--                              ^^^^ storage.type.tsql
+--                                   ^^^^^^^ meta.other-name.sql - meta.function-call
+--                                           ^ meta.group.sql punctuation.section.group.begin.sql
+--                                            ^^ meta.group.sql variable.other.readwrite.sql
+--                                              ^ meta.group.sql punctuation.section.group.end.sql
+--                                               ^ punctuation.terminator.statement.sql
+
+-- SEND ON CONVERSATION ( <conversation handle> , <conversation handle> )
+--   MESSAGE TYPE <message type name> ( <message body expression> ) ;
+SEND ON CONVERSATION (@h1, @h2) MESSAGE TYPE m (@b);
+-- <- meta.statement.send.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql
+--                                                 ^ - meta.statement
+--      ^^^^^^^^^^^^ keyword.other.dml.sql - meta.function-call
+--                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                    ^^^ meta.group.sql variable.other.readwrite.sql
+--                       ^ meta.group.sql punctuation.separator.sequence.sql
+--                         ^^^ meta.group.sql variable.other.readwrite.sql
+--                            ^ meta.group.sql punctuation.section.group.end.sql
+--                              ^^^^^^^ storage.type.tsql
+--                                      ^^^^ storage.type.tsql
+--                                           ^ meta.other-name.sql
+--                                             ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                ^ meta.group.sql punctuation.section.group.end.sql
+
+-- SEND ON CONVERSATION <conversation handle> MESSAGE TYPE <message type name>
+--   ( <message body expression> ) ;
+SEND
+-- <- meta.statement.send.sql keyword.other.verb.dml.sql
+--^^ meta.statement.send.sql keyword.other.verb.dml.sql
+  ON
+-- <- meta.statement.send.sql
+--^^ meta.statement.send.sql keyword.other.dml.sql
+  CONVERSATION @h
+-- <- meta.statement.send.sql
+--^^^^^^^^^^^^^^^ meta.statement.send.sql
+--^^^^^^^^^^^^ keyword.other.dml.sql
+--             ^^ variable.other.readwrite.sql
+  MESSAGE
+-- <- meta.statement.send.sql
+--^^^^^^^ meta.statement.send.sql storage.type.tsql
+  TYPE m
+-- <- meta.statement.send.sql
+--^^^^^^ meta.statement.send.sql
+--^^^^ storage.type.tsql
+--     ^ meta.other-name.sql
+  (@b);
+-- <- meta.statement.send.sql
+--^^^^ meta.statement.send.sql
+--    ^ - meta.statement
+--^ meta.group.sql punctuation.section.group.begin.sql
+--   ^ meta.group.sql punctuation.section.group.end.sql
+--    ^ punctuation.terminator.statement.sql
+
+-- SEND ON CONVERSATION <conversation handle> MESSAGE TYPE <message type name> (unterminated)
+SEND ON CONVERSATION @h MESSAGE TYPE m
+-- <- meta.statement.send.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql
+--                                   ^ meta.other-name.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.send
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -18538,6 +19102,73 @@ WAITFOR TIME @t;
 --           ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --            ^ variable.other.readwrite.sql
 --             ^ punctuation.terminator.statement.sql
+
+-- WAITFOR ( RECEIVE * FROM <queue name> ) ;
+WAITFOR (RECEIVE * FROM q);
+-- <- keyword.control.flow.waitfor.tsql - meta.statement
+--^^^^^^^ - meta.statement
+--       ^^^^^^^^^^^^^^^^ meta.group.sql meta.statement.receive.sql
+--                       ^^ - meta.statement
+--      ^ meta.group.sql punctuation.section.group.begin.sql
+--       ^^^^^^^ keyword.other.verb.dml.sql
+--                      ^ meta.other-name.sql
+--                       ^ meta.group.sql punctuation.section.group.end.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- WAITFOR ( RECEIVE TOP ( <n> ) * FROM <queue name> ) , TIMEOUT <timeout> ;
+WAITFOR (RECEIVE TOP (1) * FROM q), TIMEOUT 60000;
+-- <- keyword.control.flow.waitfor.tsql - meta.statement
+--^^^^^^^ - meta.statement
+--       ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql meta.statement.receive.sql
+--                               ^^^^^^^^^^^^^^^^^ - meta.statement
+--      ^ meta.group.sql punctuation.section.group.begin.sql
+--       ^^^^^^^ keyword.other.verb.dml.sql
+--               ^^^ keyword.other.dml.tsql
+--                               ^ meta.group.sql punctuation.section.group.end.sql
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^^^^^^^ keyword.other.tsql
+--                                          ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                               ^ punctuation.terminator.statement.sql
+
+-- WAITFOR ( GET CONVERSATION GROUP <conversation group id> FROM <queue name> ) , TIMEOUT <timeout> ;
+WAITFOR (GET CONVERSATION GROUP @g FROM q), TIMEOUT 100;
+-- <- keyword.control.flow.waitfor.tsql - meta.statement
+--^^^^^^^ - meta.statement
+--       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql meta.statement.get.sql
+--                                       ^^^^^^^^^^^^^^^ - meta.statement
+--      ^ meta.group.sql punctuation.section.group.begin.sql
+--       ^^^ keyword.other.verb.dml.sql
+--                        ^^^^^ keyword.other.dml.sql
+--                                      ^ meta.other-name.sql
+--                                       ^ meta.group.sql punctuation.section.group.end.sql
+--                                          ^^^^^^^ keyword.other.tsql
+--                                                  ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- WAITFOR ( RECEIVE * FROM <queue name> ) , TIMEOUT <timeout> ;
+WAITFOR (
+-- <- keyword.control.flow.waitfor.tsql - meta.statement
+--^^^^^^^ - meta.statement
+--      ^ meta.group.sql punctuation.section.group.begin.sql
+    RECEIVE *
+-- <- meta.group.sql - meta.statement
+--  ^^^^^^^^^ meta.group.sql meta.statement.receive.sql
+--  ^^^^^^^ keyword.other.verb.dml.sql
+    FROM q ),
+-- <- meta.group.sql meta.statement.receive.sql
+--^^^^^^^^ meta.group.sql meta.statement.receive.sql
+--         ^^ - meta.statement
+--  ^^^^ keyword.other.dml.sql
+--         ^ meta.group.sql punctuation.section.group.end.sql
+--          ^ punctuation.separator.sequence.sql
+TIMEOUT 60000;
+-- <- keyword.other.tsql - meta.statement
+--^^^^^^^^^^^^ - meta.statement
+--      ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- WAITFOR (incomplete)
+WAITFOR;
+-- <- keyword.control.flow.waitfor.tsql - meta.statement
+--     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- WHILE statements
