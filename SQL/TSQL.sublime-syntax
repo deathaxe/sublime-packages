@@ -546,6 +546,117 @@ contexts:
     - meta_scope: meta.rule.sql
     - include: immediately-pop
 
+###[ DDL CREATE SCHEMA STATEMENTS ]############################################
+
+  inside-create-schema-statement:
+    # <create database statement> ::= CREATE DATABASE <database name>
+    #   [ CONTAINMENT = { NONE | PARTIAL } ] [ ON [ PRIMARY ] <filespec> [ , ... ]
+    #   [ , <filegroup> [ , ... ] ] [ LOG ON <filespec> [ , ... ] ] ]
+    #   [ COLLATE <collation name> ] [ WITH <option> [ , ... ] ]
+    #   | ... ON <filespec> [ , ... ] FOR { ATTACH [ WITH <attach database option> [ , ... ] ]
+    #   | ATTACH_REBUILD_LOG } | ... ON <filespec> [ , ... ] AS SNAPSHOT OF <source database name>
+    # <create database statement> (Azure SQL Database) ::= CREATE DATABASE <database name>
+    #   [ COLLATE <collation name> ] [ ( <edition options> [ , ... ] ) ] [ WITH <with options> ]
+    #   | ... AS COPY OF [ <source server name> . ] <source database name> ...
+    # (DATABASE and SCHEMA share the tree: SCHEMA accepts the DATABASE options)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:containment)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-containment-value
+    - match: \b(?i:on)\b
+      scope: keyword.other.tsql
+      push: tsql-inside-create-database-on-clause
+    # LOG ON <filespec> [ , ... ] (ON follows)
+    - match: \b(?i:log)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-create-database-for-clause
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: tsql-inside-create-database-as-clause
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-database-option-list
+    - include: tsql-option-groups
+
+  tsql-database-option-list:
+    # <option> ::= <option name> [ = ] <value> | <option name> [ = ON ] ( <option> [ , ... ] )
+    #   (generic: option names and bare values are option constants)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
+    # (inline: WITH <termination> of ALTER DATABASE ... SET follows the options)
+    - match: (?=\b(?i:with)\b)
+      pop: 1
+    - include: pop-before-statement-end
+    - include: onoff-constants
+    - include: tsql-option-groups
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      push:
+        - tsql-with-other-assignment
+        - tsql-maybe-with-group-assignment
+    - include: tsql-with-simple-option-list
+
+  tsql-inside-create-database-as-clause:
+    # see <create database statement>: AS SNAPSHOT OF <source database name>
+    #   | AS COPY OF [ <source server name> . ] <source database name>
+    - match: \b(?i:snapshot|copy)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:of)\b
+      scope: keyword.other.ddl.tsql
+      set: expect-database-name
+    - include: else-pop
+
+  tsql-inside-create-database-for-clause:
+    # see <create database statement>: FOR { ATTACH | ATTACH_REBUILD_LOG }
+    - match: \b(?i:attach|attach_rebuild_log)\b
+      scope: keyword.other.ddl.tsql
+    - include: else-pop
+
+  tsql-inside-create-database-on-clause:
+    # see <create database statement>: ON [ PRIMARY ] <filespec> [ , ... ] [ , <filegroup> [ , ... ] ]
+    # <filespec> ::= ( NAME = <logical file name> , FILENAME = { '<os file name>'
+    #   | '<filestream path>' } [ , SIZE = <size> [ KB | MB | GB | TB ] ] [ , MAXSIZE = { <max size>
+    #   [ KB | MB | GB | TB ] | UNLIMITED } ] [ , FILEGROWTH = <growth increment>
+    #   [ KB | MB | GB | TB | % ] ] )
+    # <filegroup> ::= FILEGROUP <filegroup name> [ [ CONTAINS FILESTREAM ] [ DEFAULT ]
+    #   | CONTAINS MEMORY_OPTIMIZED_DATA ] <filespec> [ , ... ]
+    - match: \b(?i:primary|default)\b
+      scope: storage.modifier.tsql
+    - include: tsql-filegroup-clauses
+    - include: tsql-filegroup-contains-clauses
+    - include: tsql-option-groups
+    - include: comma-separators
+    - include: else-pop
+
+  tsql-filegroup-clauses:
+    # see <filegroup>: FILEGROUP <filegroup name>
+    - match: \b(?i:filegroup)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-expect-filegroup-name
+
+  tsql-filegroup-contains-clauses:
+    # see <filegroup>: CONTAINS { FILESTREAM | MEMORY_OPTIMIZED_DATA }
+    - match: \b(?i:contains)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-filegroup-contains-value
+
+  tsql-maybe-filegroup-contains-value:
+    - match: \b(?i:filestream|memory_optimized_data)\b
+      scope: constant.language.tsql
+    - include: else-pop
+
+  tsql-maybe-containment-value:
+    # see <create database statement>: CONTAINMENT = { NONE | PARTIAL }
+    - match: =
+      scope: keyword.operator.assignment.tsql
+    - match: \b(?i:none|partial)\b
+      scope: constant.language.tsql
+    - include: else-pop
+
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
   sequence-options:
@@ -945,6 +1056,16 @@ contexts:
         - expect-other-name
         - maybe-if-exists-clause
 
+###[ DDL DROP SCHEMA STATEMENTS ]##############################################
+
+  inside-drop-schema-statement:
+    # <drop database statement> ::= DROP DATABASE [ IF EXISTS ] <database name> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-transact-sql
+    - meta_prepend: true
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-database-name
+
 ###[ DDL DROP STATISTICS STATEMENTS ]##########################################
 
   tsql-drop-statistics:
@@ -1243,14 +1364,108 @@ contexts:
 
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
+  expect-alter-schema-name:
+    # see <alter database statement>: ALTER DATABASE { <database name> | CURRENT }
+    - meta_prepend: true
+    - match: \b(?i:current)\b
+      scope: keyword.other.sql
+      pop: 1
+
   inside-alter-schema-statement:
     # <alter schema statement> ::= ALTER SCHEMA <schema name>
     #   TRANSFER [ <entity type> :: ] <securable name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-schema-transact-sql
+    # <alter database statement> ::= ALTER DATABASE { <database name> | CURRENT }
+    #   { MODIFY NAME = <new database name> | COLLATE <collation name>
+    #   | <add or modify files> | <add or modify filegroups>
+    #   | SET <option spec> [ , ... ] [ WITH <termination> ] }
+    # (DATABASE and SCHEMA share the tree: SCHEMA accepts the DATABASE actions)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql
     - meta_prepend: true
     - match: \b(?i:transfer)\b
       scope: keyword.other.ddl.tsql
       push: tsql-qualified-identifier
+    - match: \b(?i:add)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-inside-alter-database-add-action
+    - match: \b(?i:modify)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-alter-database-modify-action
+    - match: \b(?i:remove)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-alter-database-remove-action
+    - include: collate-clauses
+    # (SET ends the statement: its options end before the next statement, e.g. SET NOCOUNT ON)
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-maybe-alter-database-with-clause
+        - tsql-database-option-list
+
+  tsql-inside-alter-database-add-action:
+    # <add or modify files> ::= ADD FILE <filespec> [ , ... ] [ TO FILEGROUP <filegroup name> ]
+    #   | ADD LOG FILE <filespec> [ , ... ] | REMOVE FILE <logical file name>
+    #   | MODIFY FILE <filespec>
+    # <add or modify filegroups> ::= ADD FILEGROUP <filegroup name>
+    #   [ CONTAINS FILESTREAM | CONTAINS MEMORY_OPTIMIZED_DATA ]
+    #   | REMOVE FILEGROUP <filegroup name> | MODIFY FILEGROUP <filegroup name>
+    #   { <filegroup updatability option> | DEFAULT | NAME = <new filegroup name>
+    #   | { AUTOGROW_SINGLE_FILE | AUTOGROW_ALL_FILES } }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
+    - match: \b(?i:log|file)\b
+      scope: keyword.other.ddl.tsql
+    - include: tsql-filegroup-clauses
+    - include: tsql-filegroup-contains-clauses
+    - include: tsql-to-keywords
+    - include: tsql-option-groups
+    - include: comma-separators
+    - include: else-pop
+
+  tsql-inside-alter-database-modify-action:
+    # see <alter database statement>: MODIFY NAME = <new database name>
+    # see <add or modify files>: MODIFY FILE <filespec>
+    # see <add or modify filegroups>: MODIFY FILEGROUP <filegroup name> { ... }
+    - match: \b(?i:name)\b
+      scope: keyword.other.ddl.tsql
+      set:
+        - expect-database-creation-name
+        - tsql-maybe-assignment-operator
+    - match: \b(?i:file)\b
+      scope: keyword.other.ddl.tsql
+      set: tsql-maybe-with-group
+    - match: \b(?i:filegroup)\b
+      scope: keyword.other.ddl.tsql
+      set:
+        - tsql-database-option-list
+        - tsql-expect-filegroup-name
+    - include: else-pop
+
+  tsql-inside-alter-database-remove-action:
+    # see <add or modify files>: REMOVE FILE <logical file name>
+    # see <add or modify filegroups>: REMOVE FILEGROUP <filegroup name>
+    - match: \b(?i:file)\b
+      scope: keyword.other.ddl.tsql
+      set: expect-other-name
+    - match: \b(?i:filegroup)\b
+      scope: keyword.other.ddl.tsql
+      set: tsql-expect-filegroup-name
+    - include: else-pop
+
+  tsql-maybe-alter-database-with-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      set:
+        - with-clause-meta
+        - tsql-inside-alter-database-with-clause
+    - include: else-pop
+
+  tsql-inside-alter-database-with-clause:
+    # <termination> ::= ROLLBACK AFTER <number> [ SECONDS ] | ROLLBACK IMMEDIATE | NO_WAIT
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
+    - match: \b(?i:rollback|after|seconds|immediate|no_wait)\b
+      scope: constant.language.with.tsql
+    - include: numbers
+    - include: else-pop
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -1740,7 +1955,7 @@ contexts:
     #   | { DISK | TAPE | URL } = { '<physical device name>' | <physical device name var> | 'NUL' }
     - match: \b{{backup_devices}}\b
       scope: keyword.other.tsql
-      push: tsql-maybe-backup-device-assignment-operator
+      push: tsql-maybe-assignment-operator
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
       push:
@@ -1756,12 +1971,6 @@ contexts:
     - include: tsql-to-keywords
     - include: strings
     - include: tsql-with-simple-option-list
-
-  tsql-maybe-backup-device-assignment-operator:
-    - match: =
-      scope: keyword.operator.assignment.tsql
-      pop: 1
-    - include: else-pop
 
   tsql-inside-restore-statement:
     - meta_scope: meta.statement.restore.sql
@@ -3024,6 +3233,12 @@ contexts:
     - include: onoff-constants
     - include: else-pop
 
+  tsql-option-groups:
+    # ( <option> [ , ... ] ) of <filespec>, <edition options> and option values
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: tsql-inside-with-group
+
   tsql-with-options-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
@@ -3323,6 +3538,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/compound-operators-transact-sql
     - match: '[-+/*%&^|]='
       scope: keyword.operator.assignment.tsql
+
+  tsql-maybe-assignment-operator:
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      pop: 1
+    - include: else-pop
 
   tsql-to-keywords:
     # TO of BACKUP ... TO, MOVE ... TO, <range>

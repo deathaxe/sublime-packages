@@ -441,6 +441,368 @@ ALTER DATABASE d;
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^ meta.database-name.sql
 
+-- ALTER DATABASE <database name> MODIFY NAME = <new database name>
+ALTER DATABASE d MODIFY NAME = d2;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                               ^ - meta.statement - meta.schema
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.database-name.sql
+--               ^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^ keyword.other.ddl.tsql
+--                           ^ keyword.operator.assignment.tsql
+--                             ^^ entity.name.struct.database.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> MODIFY NAME = <new database name>
+ALTER DATABASE d MODIFY
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--               ^^^^^^ keyword.other.ddl.tsql
+NAME
+-- <- meta.statement.alter.sql meta.schema.sql keyword.other.ddl.tsql
+--^^ meta.statement.alter.sql meta.schema.sql
+= d2;
+-- <- meta.statement.alter.sql meta.schema.sql keyword.operator.assignment.tsql
+--^^ meta.statement.alter.sql meta.schema.sql
+--  ^ - meta.statement - meta.schema
+--^^ entity.name.struct.database.sql
+--  ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE CURRENT COLLATE <collation name>
+ALTER DATABASE CURRENT COLLATE Latin1_General_CI_AS;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                                 ^ - meta.statement - meta.schema
+--             ^^^^^^^ keyword.other.sql - meta.database-name
+--                     ^^^^^^^ keyword.other.sql
+--                             ^^^^^^^^^^^^^^^^^^^^ support.constant.sql
+--                                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> ADD FILE <filespec> , <filespec> TO FILEGROUP <filegroup name>
+ALTER DATABASE d ADD FILE (NAME = a, FILENAME = 'a.ndf'), (NAME = b, FILENAME = 'b.ndf') TO FILEGROUP fg;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
+--                                                      ^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
+--                                                                                      ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--                                                                                                      ^ - meta.statement - meta.schema
+--               ^^^ keyword.other.ddl.sql
+--                   ^^^^ keyword.other.ddl.tsql
+--                        ^ meta.group.sql punctuation.section.group.begin.sql
+--                         ^^^^ constant.language.with.tsql
+--                                ^ string.unquoted.sql
+--                                              ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                     ^ meta.group.sql punctuation.section.group.end.sql
+--                                                      ^ punctuation.separator.sequence.sql
+--                                                        ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                                ^ string.unquoted.sql
+--                                                                                     ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                       ^^ keyword.other.tsql
+--                                                                                          ^^^^^^^^^ keyword.other.ddl.tsql
+--                                                                                                    ^^ meta.filegroup-name.tsql
+--                                                                                                      ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> ADD LOG FILE <filespec>
+ALTER DATABASE d ADD
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--               ^^^ keyword.other.ddl.sql
+LOG
+-- <- meta.statement.alter.sql meta.schema.sql keyword.other.ddl.tsql
+--^ meta.statement.alter.sql meta.schema.sql
+FILE (NAME = l, FILENAME = 'l.ldf');
+-- <- meta.statement.alter.sql meta.schema.sql keyword.other.ddl.tsql - meta.group
+--^^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
+--                                 ^ - meta.statement - meta.schema - meta.group
+--   ^ meta.group.sql punctuation.section.group.begin.sql
+--    ^^^^ constant.language.with.tsql
+--           ^ string.unquoted.sql
+--                         ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                ^ meta.group.sql punctuation.section.group.end.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> ADD FILEGROUP <filegroup name> CONTAINS MEMORY_OPTIMIZED_DATA
+ALTER DATABASE d ADD FILEGROUP fg CONTAINS MEMORY_OPTIMIZED_DATA;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                                              ^ - meta.statement - meta.schema
+--               ^^^ keyword.other.ddl.sql
+--                   ^^^^^^^^^ keyword.other.ddl.tsql
+--                             ^^ meta.filegroup-name.tsql
+--                                ^^^^^^^^ keyword.other.ddl.tsql
+--                                         ^^^^^^^^^^^^^^^^^^^^^ constant.language.tsql
+--                                                              ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> REMOVE FILE <logical file name>
+ALTER DATABASE d REMOVE FILE a;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                            ^ - meta.statement - meta.schema
+--               ^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^ keyword.other.ddl.tsql
+--                           ^ meta.other-name.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> REMOVE FILEGROUP <filegroup name>
+ALTER DATABASE d REMOVE FILEGROUP fg;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                  ^ - meta.statement - meta.schema
+--               ^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^^^^^ keyword.other.ddl.tsql
+--                                ^^ meta.filegroup-name.tsql
+--                                  ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> MODIFY FILE <filespec>
+ALTER DATABASE d MODIFY FILE (NAME = a, SIZE = 20 MB);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
+--                                                   ^ - meta.statement - meta.schema - meta.group
+--               ^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^ keyword.other.ddl.tsql
+--                           ^ meta.group.sql punctuation.section.group.begin.sql
+--                            ^^^^ constant.language.with.tsql
+--                                   ^ string.unquoted.sql
+--                                      ^^^^ constant.language.with.tsql
+--                                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                ^^ string.unquoted.sql
+--                                                  ^ meta.group.sql punctuation.section.group.end.sql
+--                                                   ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> MODIFY FILEGROUP <filegroup name> <filegroup updatability option>
+ALTER DATABASE d MODIFY FILEGROUP fg READ_ONLY;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                            ^ - meta.statement - meta.schema
+--               ^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^^^^^ keyword.other.ddl.tsql
+--                                ^^ meta.filegroup-name.tsql
+--                                   ^^^^^^^^^ constant.language.with.tsql
+--                                            ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> MODIFY FILEGROUP <filegroup name> NAME = <new filegroup name>
+ALTER DATABASE d MODIFY FILEGROUP fg NAME = fg2;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                             ^ - meta.statement - meta.schema
+--                      ^^^^^^^^^ keyword.other.ddl.tsql
+--                                ^^ meta.filegroup-name.tsql
+--                                   ^^^^ constant.language.with.tsql
+--                                        ^ keyword.operator.assignment.tsql
+--                                          ^^^ string.unquoted.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET RECOVERY { FULL | BULK_LOGGED | SIMPLE }
+ALTER DATABASE d SET RECOVERY SIMPLE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.statement.set
+--                                  ^ - meta.statement - meta.schema
+--               ^^^ keyword.other.ddl.sql - keyword.other.verb
+--                   ^^^^^^^^ constant.language.with.tsql
+--                            ^^^^^^ constant.language.with.tsql
+--                                  ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET RECOVERY FULL
+ALTER DATABASE d SET RECOVERY FULL;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.statement.set
+--                                ^ - meta.statement - meta.schema
+--               ^^^ keyword.other.ddl.sql - keyword.other.verb
+--                   ^^^^^^^^ constant.language.with.tsql
+--                            ^^^^ constant.language.with.tsql
+--                                ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET <option>
+ALTER DATABASE d SET
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--               ^^^ keyword.other.ddl.sql - keyword.other.verb
+RECOVERY BULK_LOGGED;
+-- <- meta.statement.alter.sql meta.schema.sql constant.language.with.tsql - meta.statement.set
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.statement.set
+--                  ^ - meta.statement - meta.schema
+--       ^^^^^^^^^^^ constant.language.with.tsql
+--                  ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET SINGLE_USER WITH ROLLBACK IMMEDIATE
+ALTER DATABASE d SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.clause.with
+--                               ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
+--                                                      ^ - meta.statement - meta.schema - meta.clause.with
+--               ^^^ keyword.other.ddl.sql - keyword.other.verb
+--                   ^^^^^^^^^^^ constant.language.with.tsql
+--                               ^^^^ keyword.other.tsql
+--                                    ^^^^^^^^ constant.language.with.tsql - keyword
+--                                             ^^^^^^^^^ constant.language.with.tsql
+--                                                      ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET OFFLINE WITH ROLLBACK AFTER <number> SECONDS
+ALTER DATABASE d SET OFFLINE WITH ROLLBACK AFTER 30 SECONDS;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.clause.with
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
+--                                                         ^ - meta.statement - meta.schema - meta.clause.with
+--                   ^^^^^^^ constant.language.with.tsql
+--                           ^^^^ keyword.other.tsql
+--                                ^^^^^^^^ constant.language.with.tsql
+--                                         ^^^^^ constant.language.with.tsql
+--                                               ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                  ^^^^^^^ constant.language.with.tsql
+--                                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET READ_ONLY WITH NO_WAIT
+ALTER DATABASE d SET READ_ONLY WITH NO_WAIT;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.clause.with
+--                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
+--                                         ^ - meta.statement - meta.schema - meta.clause.with
+--                   ^^^^^^^^^ constant.language.with.tsql
+--                             ^^^^ keyword.other.tsql
+--                                  ^^^^^^^ constant.language.with.tsql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET AUTO_CLOSE { ON | OFF } , ALLOW_SNAPSHOT_ISOLATION { ON | OFF }
+ALTER DATABASE d SET AUTO_CLOSE OFF, ALLOW_SNAPSHOT_ISOLATION ON;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                                              ^ - meta.statement - meta.schema
+--               ^^^ keyword.other.ddl.sql - keyword.other.verb
+--                   ^^^^^^^^^^ constant.language.with.tsql
+--                              ^^^ constant.language.boolean.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                            ^^ constant.language.boolean.sql
+--                                                              ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET COMPATIBILITY_LEVEL = <level>
+ALTER DATABASE d SET COMPATIBILITY_LEVEL = 160;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                            ^ - meta.statement - meta.schema
+--               ^^^ keyword.other.ddl.sql - keyword.other.verb
+--                   ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                       ^ keyword.operator.assignment.tsql
+--                                         ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                            ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET QUERY_STORE = ON ( <query store option> [ , ... ] )
+ALTER DATABASE d SET QUERY_STORE = ON (OPERATION_MODE = READ_WRITE, MAX_STORAGE_SIZE_MB = 100);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
+--                                                                                            ^ - meta.statement - meta.schema - meta.group
+--                   ^^^^^^^^^^^ constant.language.with.tsql
+--                               ^ keyword.operator.assignment.tsql
+--                                 ^^ constant.language.boolean.sql
+--                                    ^ meta.group.sql punctuation.section.group.begin.sql
+--                                     ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                    ^ keyword.operator.assignment.tsql
+--                                                      ^^^^^^^^^^ string.unquoted.sql
+--                                                                ^ punctuation.separator.sequence.sql
+--                                                                  ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                        ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                           ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                            ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET CHANGE_TRACKING = ON ( <change tracking option> [ , ... ] )
+ALTER DATABASE d SET CHANGE_TRACKING = ON (CHANGE_RETENTION = 2 DAYS, AUTO_CLEANUP = ON);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
+--                                                                                      ^ - meta.statement - meta.schema - meta.group
+--                   ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                     ^^ constant.language.boolean.sql
+--                                        ^ meta.group.sql punctuation.section.group.begin.sql
+--                                         ^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                              ^^^^ string.unquoted.sql
+--                                                                    ^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                   ^^ constant.language.boolean.sql
+--                                                                                     ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                      ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET <option> (unterminated: ends before the next statement)
+ALTER DATABASE d SET RECOVERY SIMPLE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                            ^^^^^^ constant.language.with.tsql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.schema
+--^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.schema
+
+-- ALTER DATABASE <database name> SET <option> (unterminated: ends before a SET statement)
+ALTER DATABASE d SET RECOVERY SIMPLE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                            ^^^^^^ constant.language.with.tsql
+SET NOCOUNT ON;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql - meta.statement.alter - meta.schema
+--^^^^^^^^^^^^ meta.statement.set.sql - meta.statement.alter - meta.schema
+-- ALTER DATABASE <database name> ADD FILEGROUP <filegroup name> CONTAINS (incomplete)
+ALTER DATABASE d ADD FILEGROUP fg CONTAINS;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                        ^ - meta.statement - meta.schema
+--                                ^^^^^^^^ keyword.other.ddl.tsql
+--                                        ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> MODIFY (incomplete)
+ALTER DATABASE d MODIFY;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                     ^ - meta.statement - meta.schema
+--               ^^^^^^ keyword.other.ddl.tsql
+--                     ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> MODIFY NAME (incomplete)
+ALTER DATABASE d MODIFY NAME;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                          ^ - meta.statement - meta.schema
+--                      ^^^^ keyword.other.ddl.tsql
+--                          ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> REMOVE (incomplete)
+ALTER DATABASE d REMOVE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                     ^ - meta.statement - meta.schema
+--               ^^^^^^ keyword.other.ddl.tsql
+--                     ^ punctuation.terminator.statement.sql
+
+
 -- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
 -- ----------------------------------------------------------------------------
@@ -2460,6 +2822,286 @@ CREATE DATABASE d;
 --               ^ - meta.statement - meta.schema
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.struct.database.sql
+
+-- CREATE DATABASE <database name> CONTAINMENT = PARTIAL
+CREATE DATABASE d CONTAINMENT = PARTIAL;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                                     ^ - meta.statement - meta.schema
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.struct.database.sql
+--                ^^^^^^^^^^^ keyword.other.ddl.tsql
+--                            ^ keyword.operator.assignment.tsql
+--                              ^^^^^^^ constant.language.tsql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> ON PRIMARY <filespec> LOG ON <filespec> COLLATE <collation name>
+CREATE DATABASE d
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.struct.database.sql
+ON PRIMARY
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.tsql
+--^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
+-- ^^^^^^^ storage.modifier.tsql
+    (NAME = n, FILENAME = 'f.mdf', SIZE = 10 MB, MAXSIZE = UNLIMITED, FILEGROWTH = 10%)
+-- <- meta.statement.create.sql meta.schema.sql - meta.group
+--^^ meta.statement.create.sql meta.schema.sql - meta.group
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+--  ^ meta.group.sql punctuation.section.group.begin.sql
+--   ^^^^ constant.language.with.tsql
+--        ^ keyword.operator.assignment.tsql
+--          ^ string.unquoted.sql
+--           ^ punctuation.separator.sequence.sql
+--             ^^^^^^^^ constant.language.with.tsql
+--                      ^ keyword.operator.assignment.tsql
+--                        ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^^^^ constant.language.with.tsql
+--                                      ^ keyword.operator.assignment.tsql
+--                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                           ^^ string.unquoted.sql
+--                                             ^ punctuation.separator.sequence.sql
+--                                               ^^^^^^^ constant.language.with.tsql
+--                                                       ^ keyword.operator.assignment.tsql
+--                                                         ^^^^^^^^^ string.unquoted.sql
+--                                                                  ^ punctuation.separator.sequence.sql
+--                                                                    ^^^^^^^^^^ constant.language.with.tsql
+--                                                                               ^ keyword.operator.assignment.tsql
+--                                                                                 ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                    ^ meta.group.sql punctuation.section.group.end.sql
+LOG
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.tsql
+--^ meta.statement.create.sql meta.schema.sql
+ON (NAME = l, FILENAME = 'l.ldf')
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.tsql - meta.group
+--^ meta.statement.create.sql meta.schema.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+-- ^ meta.group.sql punctuation.section.group.begin.sql
+--  ^^^^ constant.language.with.tsql
+--       ^ keyword.operator.assignment.tsql
+--         ^ string.unquoted.sql
+--          ^ punctuation.separator.sequence.sql
+--            ^^^^^^^^ constant.language.with.tsql
+--                     ^ keyword.operator.assignment.tsql
+--                       ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                              ^ meta.group.sql punctuation.section.group.end.sql
+COLLATE Latin1_General_CI_AS;
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                          ^ - meta.statement - meta.schema
+--      ^^^^^^^^^^^^^^^^^^^^ support.constant.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> ON <filespec> , <filespec> , FILEGROUP <filegroup name>
+--   CONTAINS FILESTREAM DEFAULT <filespec> , FILEGROUP <filegroup name>
+--   CONTAINS MEMORY_OPTIMIZED_DATA <filespec>
+CREATE DATABASE d ON (NAME = a, FILENAME = 'a'), (NAME = b, FILENAME = 'b'),
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+--                                             ^^ meta.statement.create.sql meta.schema.sql - meta.group
+--                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+--                                                                         ^ meta.statement.create.sql meta.schema.sql - meta.group
+--                ^^ keyword.other.tsql
+--                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                    ^^^^ constant.language.with.tsql
+--                           ^ string.unquoted.sql
+--                                         ^^^ meta.string.sql string.quoted.single.sql
+--                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                             ^ punctuation.separator.sequence.sql
+--                                               ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                ^^^^ constant.language.with.tsql
+--                                                       ^ string.unquoted.sql
+--                                                                     ^^^ meta.string.sql string.quoted.single.sql
+--                                                                        ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                         ^ punctuation.separator.sequence.sql
+FILEGROUP fg CONTAINS FILESTREAM DEFAULT (NAME = c, FILENAME = 'c'),
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.tsql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+--                                                                 ^ meta.statement.create.sql meta.schema.sql - meta.group
+--        ^^ meta.filegroup-name.tsql
+--           ^^^^^^^^ keyword.other.ddl.tsql
+--                    ^^^^^^^^^^ constant.language.tsql
+--                               ^^^^^^^ storage.modifier.tsql
+--                                       ^ meta.group.sql punctuation.section.group.begin.sql
+--                                        ^^^^ constant.language.with.tsql
+--                                               ^ string.unquoted.sql
+--                                                                ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                 ^ punctuation.separator.sequence.sql
+FILEGROUP fg2 CONTAINS
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.tsql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--        ^^^ meta.filegroup-name.tsql
+--            ^^^^^^^^ keyword.other.ddl.tsql
+MEMORY_OPTIMIZED_DATA (NAME = e, FILENAME = 'e');
+-- <- meta.statement.create.sql meta.schema.sql constant.language.tsql - meta.group
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+--                                              ^ - meta.statement - meta.schema
+--^^^^^^^^^^^^^^^^^^^ constant.language.tsql
+--                    ^ meta.group.sql punctuation.section.group.begin.sql
+--                     ^^^^ constant.language.with.tsql
+--                            ^ string.unquoted.sql
+--                                          ^^^ meta.string.sql string.quoted.single.sql
+--                                             ^ meta.group.sql punctuation.section.group.end.sql
+--                                              ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> COLLATE <collation name> WITH <option> [ , ... ]
+CREATE DATABASE d COLLATE c WITH FILESTREAM (NON_TRANSACTED_ACCESS = OFF, DIRECTORY_NAME = 'x'), DB_CHAINING ON, TRUSTWORTHY OFF, DEFAULT_FULLTEXT_LANGUAGE = 1033, LEDGER = ON;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.clause.with
+--                          ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.clause.with.sql - meta.group
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.clause.with.sql meta.group.sql
+--                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.clause.with.sql - meta.group
+--                                                                                                                                                                             ^ - meta.statement - meta.schema - meta.clause.with
+--              ^ entity.name.struct.database.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^ support.constant.sql
+--                          ^^^^ keyword.other.sql
+--                               ^^^^^^^^^^ constant.language.with.tsql
+--                                          ^ meta.group.sql punctuation.section.group.begin.sql
+--                                           ^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                 ^ keyword.operator.assignment.tsql
+--                                                                   ^^^ constant.language.boolean.sql
+--                                                                      ^ punctuation.separator.sequence.sql
+--                                                                        ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                         ^^^ meta.string.sql string.quoted.single.sql
+--                                                                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                             ^ punctuation.separator.sequence.sql
+--                                                                                               ^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                                           ^^ constant.language.boolean.sql
+--                                                                                                               ^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                                                           ^^^ constant.language.boolean.sql
+--                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                                                                                          ^ keyword.operator.assignment.tsql
+--                                                                                                                                                            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                                                  ^^^^^^ constant.language.with.tsql
+--                                                                                                                                                                         ^ keyword.operator.assignment.tsql
+--                                                                                                                                                                           ^^ constant.language.boolean.sql
+--                                                                                                                                                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> ON <filespec> FOR ATTACH WITH <attach database option>
+CREATE DATABASE d ON (FILENAME = 'f.mdf') FOR ATTACH WITH ENABLE_BROKER;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.clause.with
+--                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.clause.with.sql
+--                                                                     ^ - meta.statement - meta.schema - meta.clause.with
+--                ^^ keyword.other.tsql
+--                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                    ^^^^^^^^ constant.language.with.tsql
+--                               ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                      ^ meta.group.sql punctuation.section.group.end.sql
+--                                        ^^^ keyword.other.ddl.tsql
+--                                            ^^^^^^ keyword.other.ddl.tsql
+--                                                   ^^^^ keyword.other.sql
+--                                                        ^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> ON <filespec> FOR ATTACH_REBUILD_LOG
+CREATE DATABASE d ON (FILENAME = 'f.mdf') FOR ATTACH_REBUILD_LOG;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                                                              ^ - meta.statement - meta.schema
+--                                        ^^^ keyword.other.ddl.tsql
+--                                            ^^^^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+--                                                              ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database snapshot name> ON <filespec> AS SNAPSHOT OF <source database name>
+CREATE DATABASE s ON (NAME = n, FILENAME = 'f.ss') AS SNAPSHOT OF d;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                                                                 ^ - meta.statement - meta.schema
+--              ^ entity.name.struct.database.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
+--                                                    ^^^^^^^^ keyword.other.ddl.tsql
+--                                                             ^^ keyword.other.ddl.tsql
+--                                                                ^ meta.database-name.sql
+--                                                                 ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> ( <edition options> [ , ... ] )
+CREATE DATABASE d (EDITION = 'GeneralPurpose', MAXSIZE = 100 GB);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+--                                                              ^ - meta.statement - meta.schema - meta.group
+--              ^ entity.name.struct.database.sql
+--                ^ meta.group.sql punctuation.section.group.begin.sql
+--                 ^^^^^^^ constant.language.with.tsql
+--                         ^ keyword.operator.assignment.tsql
+--                           ^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                           ^ punctuation.separator.sequence.sql
+--                                             ^^^^^^^ constant.language.with.tsql
+--                                                     ^ keyword.operator.assignment.tsql
+--                                                       ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                           ^^ string.unquoted.sql
+--                                                             ^ meta.group.sql punctuation.section.group.end.sql
+--                                                              ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> AS COPY OF <source server name> . <source database name>
+CREATE DATABASE d AS
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--              ^ entity.name.struct.database.sql
+--                ^^ keyword.operator.assignment.as.sql
+COPY
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.tsql
+--^^ meta.statement.create.sql meta.schema.sql
+OF srv.db;
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.tsql
+--^^^^^^^ meta.statement.create.sql meta.schema.sql
+--       ^ - meta.statement - meta.schema
+-- ^^^^^^ meta.database-name.sql
+--       ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> ON <filespec> (unterminated: ends before the next statement)
+CREATE DATABASE d ON (NAME = n, FILENAME = 'f')
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                ^^ keyword.other.tsql
+--                                            ^ meta.group.sql punctuation.section.group.end.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.schema
+--^^^^^^ meta.statement.select.sql - meta.statement.create - meta.schema
+-- CREATE DATABASE <database name> CONTAINMENT (incomplete)
+CREATE DATABASE d CONTAINMENT;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                           ^ - meta.statement - meta.schema
+--                ^^^^^^^^^^^ keyword.other.ddl.tsql
+--                           ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> FOR (incomplete)
+CREATE DATABASE d FOR;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                   ^ - meta.statement - meta.schema
+--                ^^^ keyword.other.ddl.tsql
+--                   ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> AS (incomplete)
+CREATE DATABASE d AS;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                  ^ - meta.statement - meta.schema
+--                ^^ keyword.operator.assignment.as.sql
+--                  ^ punctuation.terminator.statement.sql
+
 
 -- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements
@@ -7113,6 +7755,18 @@ DROP DATABASE d;
 --             ^ - meta.statement - meta.schema
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^ meta.database-name.sql
+
+-- DROP DATABASE IF EXISTS <database name> , <database name>
+DROP DATABASE IF EXISTS d1, d2;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.schema
+--^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
+--                            ^ - meta.statement - meta.schema
+--   ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^ meta.database-name.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^ meta.database-name.sql
+--                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements
