@@ -682,6 +682,7 @@ ALLOCATE DESCRIPTOR d ;
 --                    ^ - meta.statement
 --       ^^^^^^^^^^ keyword.other.ddl.sql
 --                  ^ meta.other-name.sql
+
 -- ALLOCATE SQL DESCRIPTOR <scope option> <simple value specification> WITH MAX <occurrences>
 ALLOCATE SQL DESCRIPTOR GLOBAL :d WITH MAX 10 ;
 -- <- meta.statement.allocate.sql keyword.other.verb.dynamic.sql
@@ -1889,6 +1890,7 @@ ALTER TYPE p ADD OVERRIDING METHOD m2 ( ) RETURNS INT ;
 --                                    ^ meta.function.parameters.sql meta.group.sql punctuation.section.group.begin.sql
 --                                        ^^^^^^^ keyword.other.ddl.sql
 --                                                ^^^ storage.type.sql
+
 -- ALTER TYPE <type name> DROP STATIC METHOD <method name> <data type list> RESTRICT
 ALTER TYPE p DROP STATIC METHOD s ( INT ) RESTRICT ;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.type
@@ -2070,6 +2072,7 @@ CONNECT TO 'srv' AS 'c1' USER 'u' ;
 --                  ^^^^ meta.string.sql string.quoted.single.sql
 --                       ^^^^ keyword.other.sql
 --                            ^^^ meta.string.sql string.quoted.single.sql
+
 -- CONNECT TO <host parameter name>
 CONNECT TO :srv ;
 -- <- meta.statement.connect.sql keyword.other.verb.session.sql
@@ -2078,6 +2081,7 @@ CONNECT TO :srv ;
 --      ^^ keyword.other.sql
 --         ^ punctuation.definition.variable.sql
 --          ^^^ variable.other.sql
+
 -- CONNECT TO DEFAULT
 CONNECT TO DEFAULT ;
 -- <- meta.statement.connect.sql keyword.other.verb.session.sql
@@ -2965,6 +2969,7 @@ CREATE INSTANCE METHOD m ( x INT ) RETURNS INT FOR s.p RETURN x ;
 --                                                  ^ support.type.sql punctuation.accessor.dot.sql
 --                                                   ^ support.type.sql
 --                                                     ^^^^^^ keyword.control.flow.return.sql
+
 -- CREATE METHOD <method name> <SQL parameter declaration list> FOR <type name> <routine body>
 CREATE METHOD m ( ) FOR p BEGIN END ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
@@ -2993,6 +2998,7 @@ CREATE ORDERING FOR t EQUALS ONLY BY STATE ;
 --                           ^^^^ keyword.other.ddl.sql
 --                                ^^ keyword.other.ddl.sql
 --                                   ^^^^^ keyword.other.ddl.sql
+
 -- CREATE ORDERING FOR <user-defined type name> EQUALS ONLY BY STATE <specific name>
 CREATE ORDERING FOR t EQUALS ONLY BY STATE sn ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.ordering
@@ -3001,6 +3007,7 @@ CREATE ORDERING FOR t EQUALS ONLY BY STATE sn ;
 --                                            ^ - meta.statement - meta.ordering
 --                                   ^^^^^ keyword.other.ddl.sql
 --                                         ^^ meta.other-name.sql
+
 -- CREATE ORDERING FOR <user-defined type name> ORDER FULL BY RELATIVE
 --   WITH FUNCTION <function name> ( <data type> [ , ... ] )
 CREATE ORDERING FOR s.t ORDER FULL BY RELATIVE WITH FUNCTION f ( s.t , s.t ) ;
@@ -3022,6 +3029,7 @@ CREATE ORDERING FOR s.t ORDER FULL BY RELATIVE WITH FUNCTION f ( s.t , s.t ) ;
 --                                                             ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                                   ^ meta.group.sql punctuation.separator.sequence.sql
 --                                                                         ^ meta.group.sql punctuation.section.group.end.sql
+
 -- CREATE ORDERING FOR <user-defined type name> ORDER FULL BY MAP
 --   WITH SPECIFIC FUNCTION <specific name>
 CREATE ORDERING FOR t ORDER FULL BY MAP WITH SPECIFIC FUNCTION sf ;
@@ -3082,6 +3090,7 @@ BEGIN ATOMIC
 --^^^^^^^^^^ meta.statement.create.sql
 --^^^ keyword.control.flow.begin.sql
 --    ^^^^^^ keyword.control.flow.begin.sql
+
 -- DELETE FROM <target table>
     DELETE FROM t;
 -- <- meta.statement.create.sql
@@ -3092,6 +3101,7 @@ BEGIN ATOMIC
 --         ^^^^ keyword.other.dml.sql
 --              ^ meta.table-name.sql
 --               ^ punctuation.terminator.statement.sql
+
 -- INSERT INTO <insertion target> VALUES ( <row value expression> )
     INSERT INTO t VALUES (1);
 -- <- meta.statement.create.sql
@@ -3133,6 +3143,7 @@ BEGIN ATOMIC
 --^^^^^^^^^^ meta.statement.create.sql meta.block.sql
 --^^^ keyword.control.flow.begin.sql
 --    ^^^^^^ keyword.control.flow.begin.sql
+
 -- DECLARE <SQL variable name> <data type> DEFAULT <default option>
     DECLARE i INTEGER DEFAULT 0;
 -- <- meta.statement.create.sql
@@ -3145,6 +3156,7 @@ BEGIN ATOMIC
 --                    ^^^^^^^ keyword.other.ddl.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.terminator.statement.sql
+
 -- DECLARE EXIT HANDLER FOR SQLEXCEPTION <handler action>
     DECLARE EXIT HANDLER FOR SQLEXCEPTION RESIGNAL;
 -- <- meta.statement.create.sql
@@ -3158,6 +3170,7 @@ BEGIN ATOMIC
 --                           ^^^^^^^^^^^^ constant.language.condition.sql
 --                                        ^^^^^^^^ keyword.control.flow.signal.sql
 --                                                ^ punctuation.terminator.statement.sql
+
 -- <beginning label> : WHILE <search condition> DO <SQL statement list> END WHILE <ending label>
     lbl: WHILE i < n DO
 -- <- meta.statement.create.sql
@@ -3169,6 +3182,7 @@ BEGIN ATOMIC
 --               ^ keyword.operator.comparison.sql
 --                 ^ meta.column-name.sql
 --                   ^^ keyword.control.loop.sql
+
 -- SET <assignment target> = <assignment source>
         SET i = i + 1;
 -- <- meta.statement.create.sql
@@ -3182,6 +3196,7 @@ BEGIN ATOMIC
 --                ^ keyword.operator.arithmetic.sql
 --                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                   ^ punctuation.terminator.statement.sql
+
 -- IF <search condition> THEN ITERATE <statement label> ;
 --   ELSEIF <search condition> THEN LEAVE <statement label> ;
 --   ELSE SIGNAL SQLSTATE <character string literal> SET MESSAGE_TEXT = <simple value> ; END IF
@@ -3219,6 +3234,7 @@ BEGIN ATOMIC
 --                                                                                                                 ^ punctuation.terminator.statement.sql
 --                                                                                                                   ^^^^^^ keyword.control.conditional.endif.sql
 --                                                                                                                         ^ punctuation.terminator.statement.sql
+
 -- ELSIF <search condition> THEN (PL/pgSQL, no SQL/PSM keyword)
         ELSIF i > 8 THEN LEAVE lbl;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -3237,6 +3253,7 @@ BEGIN ATOMIC
 --  ^^^^^^^^^ keyword.control.loop.end.sql
 --            ^^^ meta.label-name.sql
 --               ^ punctuation.terminator.statement.sql
+
 -- REPEAT <SQL statement list> UNTIL <search condition> END REPEAT
     REPEAT SET i = i - 1; UNTIL i = 0 END REPEAT;
 -- <- meta.statement.create.sql
@@ -3257,6 +3274,7 @@ BEGIN ATOMIC
 --                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                    ^^^^^^^^^^ keyword.control.loop.end.sql
 --                                              ^ punctuation.terminator.statement.sql
+
 -- FOR <for loop variable name> AS <cursor specification> DO <SQL statement list> END FOR
     FOR r AS SELECT a FROM t DO INSERT INTO u VALUES (r.a); END FOR;
 -- <- meta.statement.create.sql
@@ -3285,6 +3303,7 @@ BEGIN ATOMIC
 --                                                        ^ punctuation.terminator.statement.sql
 --                                                          ^^^^^^^ keyword.control.loop.end.sql
 --                                                                 ^ punctuation.terminator.statement.sql
+
 -- CASE <case operand> WHEN <when operand list> THEN <SQL statement list>
 --   ELSE <SQL statement list> END CASE
     CASE i WHEN 0 THEN SET i = 1; ELSE SET i = 2; END CASE;
@@ -3312,6 +3331,7 @@ BEGIN ATOMIC
 --                                              ^ punctuation.terminator.statement.sql
 --                                                ^^^^^^^^ keyword.control.conditional.end.sql
 --                                                        ^ punctuation.terminator.statement.sql
+
 -- LOOP <SQL statement list> END LOOP
     LOOP LEAVE lbl; END LOOP;
 -- <- meta.statement.create.sql
@@ -6686,6 +6706,7 @@ CREATE TYPE emp UNDER person AS ( salary INT ) NOT INSTANTIABLE NOT FINAL REF US
 --                                                                                                                                   ^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                                                                                                                            ^^^^ meta.clause.with.sql keyword.other.sql
 --                                                                                                                                                 ^^ meta.procedure-name.sql
+
 -- CREATE TYPE <type name> AS <predefined type> FINAL CAST ( SOURCE AS DISTINCT ) WITH <cast to distinct identifier>
 --   CAST ( DISTINCT AS SOURCE ) WITH <cast to source identifier>
 CREATE TYPE money AS DECIMAL(9,2) FINAL CAST ( SOURCE AS DISTINCT ) WITH to_money CAST ( DISTINCT AS SOURCE ) WITH from_money ;
@@ -6702,6 +6723,7 @@ CREATE TYPE money AS DECIMAL(9,2) FINAL CAST ( SOURCE AS DISTINCT ) WITH to_mone
 --                                                                                       ^^^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                                                                                   ^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                                                                                                 ^^^^^^^^^^ meta.clause.with.sql meta.procedure-name.sql
+
 -- CREATE TYPE <type name> AS <member list> NOT FINAL REF FROM ( <attribute name> [ , ... ] )
 CREATE TYPE p AS ( a INT ) NOT FINAL REF FROM ( a ) ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
@@ -6712,6 +6734,7 @@ CREATE TYPE p AS ( a INT ) NOT FINAL REF FROM ( a ) ;
 --                                       ^^^^ keyword.other.ddl.sql
 --                                            ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
 --                                              ^ meta.group.table-columns.sql meta.column-name.sql
+
 -- CREATE TYPE <type name> AS <member list> NOT FINAL REF IS SYSTEM GENERATED
 CREATE TYPE q AS ( a INT ) NOT FINAL REF IS SYSTEM GENERATED ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
@@ -7439,6 +7462,7 @@ DESCRIBE s USING DESCRIPTOR d ;
 --         ^^^^^ keyword.other.sql
 --               ^^^^^^^^^^ keyword.other.ddl.sql
 --                          ^ meta.other-name.sql
+
 -- DESCRIBE INPUT <SQL statement name> USING SQL DESCRIPTOR <descriptor name> WITH NESTING
 DESCRIBE INPUT s USING SQL DESCRIPTOR d WITH NESTING ;
 -- <- meta.statement.describe.sql keyword.other.verb.dynamic.sql
@@ -7452,6 +7476,7 @@ DESCRIBE INPUT s USING SQL DESCRIPTOR d WITH NESTING ;
 --                         ^^^^^^^^^^ keyword.other.ddl.sql
 --                                      ^^^^ keyword.other.sql
 --                                           ^^^^^^^ keyword.other.sql
+
 -- DESCRIBE OUTPUT CURSOR <cursor name> STRUCTURE USING DESCRIPTOR <descriptor name> WITHOUT NESTING
 DESCRIBE OUTPUT CURSOR c STRUCTURE USING DESCRIPTOR d WITHOUT NESTING ;
 -- <- meta.statement.describe.sql keyword.other.verb.dynamic.sql
@@ -7477,18 +7502,21 @@ DISCONNECT ALL ;
 --^^^^^^^^^^^^^ meta.statement.disconnect.sql
 --             ^ - meta.statement
 --         ^^^ keyword.other.sql
+
 -- DISCONNECT CURRENT
 DISCONNECT CURRENT ;
 -- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql
 --                 ^ - meta.statement
 --         ^^^^^^^ keyword.other.sql
+
 -- DISCONNECT DEFAULT
 DISCONNECT DEFAULT ;
 -- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql
 --                 ^ - meta.statement
 --         ^^^^^^^ constant.language.default.sql
+
 -- DISCONNECT <connection name>
 DISCONNECT c1 ;
 -- <- meta.statement.disconnect.sql keyword.other.verb.session.sql
@@ -7703,6 +7731,7 @@ DROP CONSTRUCTOR METHOD p ( INT ) FOR p CASCADE ;
 --                                ^^^ keyword.other.ddl.sql
 --                                    ^ support.type.sql
 --                                      ^^^^^^^ keyword.other.sql
+
 -- DROP SPECIFIC METHOD <specific name> RESTRICT
 DROP SPECIFIC METHOD sm RESTRICT ;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
@@ -8137,6 +8166,7 @@ EXECUTE IMMEDIATE :src ;
 --      ^^^^^^^^^ keyword.other.sql
 --                ^ punctuation.definition.variable.sql
 --                 ^^^ variable.other.sql
+
 -- EXECUTE IMMEDIATE <character string literal>
 EXECUTE IMMEDIATE 'DELETE FROM t' ;
 -- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
@@ -8286,6 +8316,7 @@ GET DESCRIPTOR d :n = COUNT ;
 --                ^ variable.other.sql
 --                  ^ keyword.operator.assignment.sql
 --                    ^^^^^ variable.language.descriptor.sql
+
 -- GET SQL DESCRIPTOR <descriptor name> VALUE <item number>
 --     <simple target specification> = <descriptor item name> [ , ... ]
 GET SQL DESCRIPTOR d VALUE 1 :t = TYPE , :v = DATA ;
@@ -8322,6 +8353,7 @@ GET DIAGNOSTICS :n = NUMBER , :r = ROW_COUNT ;
 --                             ^ variable.other.sql
 --                               ^ keyword.operator.assignment.sql
 --                                 ^^^^^^^^^ variable.language.diagnostics.sql
+
 -- GET STACKED DIAGNOSTICS CONDITION <condition number>
 --     <simple target specification> = <condition information item name> [ , ... ]
 GET STACKED DIAGNOSTICS CONDITION 1 :s = RETURNED_SQLSTATE , :m = MESSAGE_TEXT ;
@@ -8336,6 +8368,7 @@ GET STACKED DIAGNOSTICS CONDITION 1 :s = RETURNED_SQLSTATE , :m = MESSAGE_TEXT ;
 --                                       ^^^^^^^^^^^^^^^^^ variable.language.diagnostics.sql
 --                                                            ^ variable.other.sql
 --                                                                ^^^^^^^^^^^^ variable.language.diagnostics.sql
+
 -- GET CURRENT DIAGNOSTICS <all info target> = ALL CONDITION <condition number>
 GET CURRENT DIAGNOSTICS :a = ALL CONDITION 1 ;
 -- <- meta.statement.get.sql keyword.other.verb.diagnostics.sql
@@ -8575,6 +8608,7 @@ GRANT SELECT ON PROPERTY GRAPH g TO u ;
 --                       ^^^^^ keyword.other.sql
 --                             ^ meta.other-name.sql
 --                               ^^ keyword.context.sql
+
 -- GRANT EXECUTE ON [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name> <data type list>
 --   FOR <type name> TO <grantee>
 GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
@@ -8592,6 +8626,7 @@ GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
 --                                             ^ support.type.sql
 --                                               ^^ keyword.context.sql
 --                                                  ^ meta.role-name.sql
+
 -- GRANT EXECUTE ON FUNCTION <member name> <data type list> TO <grantee>
 GRANT EXECUTE ON FUNCTION s.f ( INT , VARCHAR(10) ) TO u ;
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
@@ -9170,6 +9205,7 @@ PREPARE s FROM 'SELECT 1' ;
 --      ^ meta.other-name.sql
 --        ^^^^ keyword.other.sql
 --             ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
 -- PREPARE <SQL statement name> ATTRIBUTES <attributes variable> FROM <SQL statement variable>
 PREPARE s ATTRIBUTES :attr FROM :src ;
 -- <- meta.statement.prepare.sql keyword.other.verb.dynamic.sql
@@ -9856,6 +9892,7 @@ SELECT 1
 --^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
 --^^^^ keyword.other.verb.dml.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
 -- CREATE TABLE <table name> ( <column definition> )
 CREATE TABLE x (a int);
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.statement.select - meta.table
@@ -14599,6 +14636,7 @@ SET DESCRIPTOR d COUNT = 2 ;
 --               ^^^^^ variable.language.descriptor.sql
 --                     ^ keyword.operator.assignment.sql
 --                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
 -- SET SQL DESCRIPTOR <descriptor name> VALUE <item number>
 --     <descriptor item name> = <simple value specification> [ , ... ]
 SET SQL DESCRIPTOR d VALUE :i TYPE = 4 , DATA = :v ;
@@ -14625,6 +14663,7 @@ SET CONNECTION DEFAULT ;
 --                     ^ - meta.statement
 --  ^^^^^^^^^^ keyword.other.sql
 --             ^^^^^^^ constant.language.default.sql
+
 -- SET CONNECTION <connection name>
 SET CONNECTION 'c1' ;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -14642,6 +14681,7 @@ SET DEFAULT TRANSFORM GROUP g ;
 --          ^^^^^^^^^ keyword.other.sql
 --                    ^^^^^ keyword.other.sql
 --                          ^ meta.group-name.sql
+
 -- SET TRANSFORM GROUP FOR TYPE <path-resolved user-defined type name> <value specification>
 SET TRANSFORM GROUP FOR TYPE s.t g ;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -14654,6 +14694,7 @@ SET TRANSFORM GROUP FOR TYPE s.t g ;
 --                           ^ support.type.sql
 --                             ^ support.type.sql
 --                               ^ meta.group-name.sql
+
 -- SET COLLATION <collation specification> FOR <character set specification> [ , ... ]
 SET COLLATION 'de_DE' FOR cs1 , cs2 ;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -14665,6 +14706,7 @@ SET COLLATION 'de_DE' FOR cs1 , cs2 ;
 --                        ^^^ meta.other-name.sql
 --                            ^ punctuation.separator.sequence.sql
 --                              ^^^ meta.other-name.sql
+
 -- SET NO COLLATION
 SET NO COLLATION ;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -14695,6 +14737,7 @@ START TRANSACTION;
 -- ^^ keyword.other.verb.tcl.sql
 --    ^^^^^^^^^^^ keyword.other.luw.sql
 --               ^ punctuation.terminator.statement.sql
+
 -- SAVEPOINT <savepoint specifier>
 SAVEPOINT sp1;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
@@ -14702,6 +14745,7 @@ SAVEPOINT sp1;
 --           ^ - meta.statement
 --        ^^^ meta.savepoint-name.sql
 --           ^ punctuation.terminator.statement.sql
+
 -- ROLLBACK WORK TO SAVEPOINT <savepoint specifier>
 ROLLBACK WORK TO SAVEPOINT sp1;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
@@ -14713,6 +14757,7 @@ ROLLBACK WORK TO SAVEPOINT sp1;
 --               ^^^^^^^^^ keyword.other.luw.sql
 --                         ^^^ meta.savepoint-name.sql
 --                            ^ punctuation.terminator.statement.sql
+
 -- RELEASE SAVEPOINT <savepoint specifier>
 RELEASE SAVEPOINT sp1;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
@@ -14721,6 +14766,7 @@ RELEASE SAVEPOINT sp1;
 --      ^^^^^^^^^ keyword.other.luw.sql
 --                ^^^ meta.savepoint-name.sql
 --                   ^ punctuation.terminator.statement.sql
+
 -- COMMIT WORK
 COMMIT WORK;
 -- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql

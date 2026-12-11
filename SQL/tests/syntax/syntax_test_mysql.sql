@@ -2126,6 +2126,7 @@ ALTER TABLE tbl_name
 --      ^^^^^^^^^ keyword.other.ddl.sql
 --                ^^ meta.group.partitions.sql
 --                ^ punctuation.section.group.begin.sql
+
 --
             partition1
 -- <- meta.statement.alter.sql meta.table.sql
@@ -3950,6 +3951,7 @@ COMMIT;
 --    ^ - meta.statement
 -- ^^^ keyword.other.verb.tcl.sql
 --    ^ punctuation.terminator.statement.sql
+
 -- UNLOCK TABLES
 UNLOCK TABLES;
 -- <- meta.statement.lock.sql keyword.other.verb.tcl.sql
@@ -4450,6 +4452,7 @@ CREATE FUNCTION func_name(IN param_name number, IN OUT out varchar) RETURN
 --                                                         ^^^^^^^ storage.type.sql
 --                                                                ^ punctuation.section.group.end.sql
 --                                                                  ^^^^^^ keyword.control.flow.return.sql
+
 --
 
 -- CREATE AGGREGATE FUNCTION
@@ -4833,6 +4836,7 @@ SET GLOBAL max_connections = 1000;
 --                         ^ keyword.operator.assignment
 --                           ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^ punctuation.terminator.statement.sql
+
 -- SET @@GLOBAL. <system variable name> = <expression>
 SET @@GLOBAL.max_connections = 1000;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -8082,6 +8086,7 @@ CREATE
 --                                       ^ punctuation.separator.sequence.sql
 --                                         ^^^^^^^^ meta.string.sql string.quoted.double.sql
 --                                                 ^ punctuation.section.group.end.sql
+
 --
             STORAGE ENGINE = engine_name
 -- <- meta.statement.create.sql meta.table.sql
@@ -8401,6 +8406,7 @@ CREATE TABLE jokes
 --              ^^^^ constant.language.null.sql
 --                  ^ punctuation.section.group.end.sql
 --                   ^ punctuation.terminator.statement.sql
+
 -- LOAD DATA INFILE <file name> INTO TABLE <table name> FIELDS TERMINATED BY <string literal>
 --   LINES TERMINATED BY <string literal> ( <column name> )
 LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
@@ -9412,6 +9418,7 @@ CREATE USER 'read' IDENTIFIED BY 'toor';
 --                                ^^^^ meta.string.sql string.quoted.single.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                     ^ punctuation.terminator.statement.sql
+
 -- GRANT <privilege type> ON *.* TO <account name>
 GRANT SELECT ON * . * TO 'read';
 -- <- meta.statement.grant.sql
@@ -9429,6 +9436,7 @@ GRANT SELECT ON * . * TO 'read';
 --                       ^ punctuation.definition.identifier.begin.sql
 --                            ^ punctuation.definition.identifier.end.sql
 --                             ^ punctuation.terminator.statement.sql
+
 -- FLUSH PRIVILEGES
 FLUSH PRIVILEGES;
 -- <- meta.statement.flush.sql keyword.other.verb.admin.sql
@@ -10414,6 +10422,7 @@ DESCRIBE City;
 -- ^^^^^ keyword.other.verb.admin.sql
 --       ^^^^ meta.table-name.sql
 --           ^ punctuation.terminator.statement.sql
+
 -- <show columns statement> ::= SHOW COLUMNS FROM <table name>
 SHOW COLUMNS FROM City;
 -- <- meta.statement.show.sql
@@ -10424,6 +10433,7 @@ SHOW COLUMNS FROM City;
 --           ^^^^ keyword.other.mysql
 --                ^^^^ meta.table-name.sql
 --                    ^ punctuation.terminator.statement.sql
+
 -- <show columns statement> ::= SHOW FULL COLUMNS FROM <table name> FROM <database name>
 SHOW FULL COLUMNS FROM mytable FROM mydb;
 -- <- meta.statement.show.sql keyword.other.verb.session.sql
@@ -11228,6 +11238,7 @@ EXPLAIN FORMAT=JSON INTO @myselect
 --                              ^ keyword.operator.comparison.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
+
 -- SELECT <user variable>
 SELECT @myselect
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -11258,6 +11269,7 @@ EXPLAIN FORMAT=TREE FOR SCHEMA s1 SELECT * FROM t WHERE c2 > 50;
 --                                                         ^ keyword.operator.comparison.sql
 --                                                           ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                             ^ punctuation.terminator.statement.sql
+
 -- SELECT <system variable>
 SELECT @@explain_format;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -11267,6 +11279,7 @@ SELECT @@explain_format;
 --     ^^ variable.language.sql punctuation.definition.variable.sql
 --       ^^^^^^^^^^^^^^ variable.language.sql
 --                     ^ punctuation.terminator.statement.sql
+
 -- SET <system variable> = <expression>
 SET @@explain_format=TREE;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -11303,6 +11316,7 @@ EXPLAIN ANALYZE SELECT * FROM t1 JOIN t2 ON (t1.c1 = t2.c2);
 --                                                      ^^ meta.column-name.sql
 --                                                        ^ punctuation.section.group.end.sql
 --                                                         ^ punctuation.terminator.statement.sql
+
 -- EXPLAIN ANALYZE FORMAT = TREE <query expression>
 EXPLAIN ANALYZE FORMAT=TREE SELECT * FROM t3 WHERE pk > 17;
 -- <- meta.statement.explain.sql
@@ -11621,6 +11635,7 @@ GET DIAGNOSTICS @n = NUMBER , @r = ROW_COUNT ;
 --                   ^^^^^^ variable.language.diagnostics.sql
 --                             ^ variable.other.sql
 --                                 ^^^^^^^^^ variable.language.diagnostics.sql
+
 -- GET STACKED DIAGNOSTICS CONDITION <condition number> <user variable> = <condition information item name>
 GET STACKED DIAGNOSTICS CONDITION 1 @e = MYSQL_ERRNO ;
 -- <- meta.statement.get.sql keyword.other.verb.diagnostics.sql
@@ -13159,6 +13174,7 @@ LOCK TABLES trans READ, customer WRITE;
 --                      ^^^^^^^^ meta.table-name.sql
 --                               ^^^^^ constant.language.lock-type.mysql
 --                                    ^ punctuation.terminator.statement.sql
+
 -- SELECT <select list> FROM <table name> WHERE <search condition>
 SELECT SUM(value) FROM trans WHERE customer_id=some_id;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -13176,6 +13192,7 @@ SELECT SUM(value) FROM trans WHERE customer_id=some_id;
 --                                            ^ keyword.operator.comparison.sql
 --                                             ^^^^^^^ meta.column-name.sql
 --                                                    ^ punctuation.terminator.statement.sql
+
 -- UPDATE <table name> SET <set clause list> WHERE <search condition>
 UPDATE customer
 -- <- meta.statement.update.sql keyword.other.verb.dml.sql
@@ -13198,6 +13215,7 @@ UPDATE customer
 --                 ^ keyword.operator.comparison.sql
 --                  ^^^^^^^ meta.column-name.sql
 --                         ^ punctuation.terminator.statement.sql
+
 -- UNLOCK TABLES
 UNLOCK TABLES;
 -- <- meta.statement.lock.sql
@@ -13451,6 +13469,7 @@ REPLACE INTO test2 VALUES (1, 'Old', '2014-08-20 18:47:00');
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                        ^ punctuation.section.group.end.sql
 --                                                         ^ punctuation.terminator.statement.sql
+
 -- REPLACE <table name> VALUES ( <value list> )
 REPLACE test2 VALUES (1, 'Old', '2014-08-20 18:47:00');
 -- <- meta.statement.replace.sql
@@ -14685,12 +14704,14 @@ select
 --  ^^^^ meta.column-name.sql
 --      ^ punctuation.separator.sequence.sql
 --        ^^^^ meta.column-name.sql
+
 -- comment two
 from table1
 -- <- meta.statement.select.sql keyword.other.dml.sql
 -- ^^^^^^^^ meta.statement.select.sql
 -- ^ keyword.other.dml.sql
 --   ^^^^^^ meta.table-name.sql
+
 -- comment three
 left join lateral (
 -- <- meta.statement.select.sql keyword.other.dml.sql
@@ -15043,6 +15064,7 @@ SELECT 1
 -- ^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
 -- ^^^ keyword.other.verb.dml.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
 -- <show statement> ::= SHOW TABLES
 SHOW TABLES;
 -- <- meta.statement.show.sql keyword.other.verb.session.sql
@@ -16479,6 +16501,7 @@ SET SESSION sql_mode = 'TRADITIONAL';
 --                      ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                  ^ punctuation.terminator.statement.sql
+
 -- SET LOCAL <system variable name> = <expression>
 SET LOCAL sql_mode = 'TRADITIONAL';
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -16491,6 +16514,7 @@ SET LOCAL sql_mode = 'TRADITIONAL';
 --                    ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^ punctuation.terminator.statement.sql
+
 -- SET @@SESSION. <system variable name> = <expression>
 SET @@SESSION.sql_mode = 'TRADITIONAL';
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -16505,6 +16529,7 @@ SET @@SESSION.sql_mode = 'TRADITIONAL';
 --                        ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                    ^ punctuation.terminator.statement.sql
+
 -- SET @@LOCAL. <system variable name> = <expression>
 SET @@LOCAL.sql_mode = 'TRADITIONAL';
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -16519,6 +16544,7 @@ SET @@LOCAL.sql_mode = 'TRADITIONAL';
 --                      ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                  ^ punctuation.terminator.statement.sql
+
 -- SET @@ <system variable name> = <expression>
 SET @@sql_mode = 'TRADITIONAL';
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -16531,6 +16557,7 @@ SET @@sql_mode = 'TRADITIONAL';
 --                ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                            ^ punctuation.terminator.statement.sql
+
 -- SET <system variable name> = <expression>
 SET sql_mode = 'TRADITIONAL';
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -16553,6 +16580,7 @@ SET PERSIST max_connections = 1000;
 --                          ^ keyword.operator.assignment.sql
 --                            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                ^ punctuation.terminator.statement.sql
+
 -- SET @@PERSIST. <system variable name> = <expression>
 SET @@PERSIST.max_connections = 1000;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -16576,6 +16604,7 @@ SET PERSIST_ONLY back_log = 100;
 --                        ^ keyword.operator.assignment.sql
 --                          ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.terminator.statement.sql
+
 -- SET @@PERSIST_ONLY. <system variable name> = <expression>
 SET @@PERSIST_ONLY.back_log = 100;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -16601,6 +16630,7 @@ SET @@SESSION.max_join_size = DEFAULT;
 --                          ^ keyword.operator.assignment.sql
 --                            ^^^^^^^ constant.language.default.sql
 --                                   ^ punctuation.terminator.statement.sql
+
 -- SET @@SESSION. <system variable name> = @@GLOBAL. <system variable name>
 SET @@SESSION.max_join_size = @@GLOBAL.max_join_size;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -16626,6 +16656,7 @@ SET AUTOCOMMIT=0;
 --            ^ keyword.operator.assignment.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --              ^ punctuation.terminator.statement.sql
+
 -- SET <system variable name> = <expression>
 SET foreign_key_checks = 0;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -17021,6 +17052,7 @@ show open tables where in_use>0;
 --                           ^ keyword.operator.comparison.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.terminator.statement.sql
+
 -- SHOW PROCESSLIST
 show processlist;
 -- <- meta.statement.show.sql
@@ -17029,6 +17061,7 @@ show processlist;
 -- ^ keyword.other.verb.session.sql
 --   ^^^^^^^^^^^ constant.language.mysql
 --              ^ punctuation.terminator.statement.sql
+
 -- SHOW ENGINE <engine name> STATUS
 SHOW ENGINE INNODB STATUS;
 -- <- meta.statement.show.sql keyword.other.verb.session.sql
@@ -17050,6 +17083,7 @@ SHOW INDEX FROM temporary_table;
 --         ^^^^ keyword.other.mysql
 --              ^^^^^^^^^^^^^^^ meta.table-name.sql
 --                             ^ punctuation.terminator.statement.sql
+
 -- DROP INDEX <index name> ON <table name>
 DROP INDEX `PRIMARY` ON temporary_table;
 -- <- meta.statement.drop.sql - meta.index
@@ -17065,6 +17099,7 @@ DROP INDEX `PRIMARY` ON temporary_table;
 --                   ^^ keyword.other.sql
 --                      ^^^^^^^^^^^^^^^ meta.table-name.sql
 --                                     ^ punctuation.terminator.statement.sql
+
 -- DROP INDEX <index name> ON <table name>
 DROP INDEX `some_other_index` ON temporary_table;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.index
@@ -17090,6 +17125,7 @@ SHOW COLUMNS FROM target_table;
 --           ^^^^ keyword.other.mysql
 --                ^^^^^^^^^^^^ meta.table-name.sql
 --                            ^ punctuation.terminator.statement.sql
+
 -- INSERT INTO <table name> <query expression> ON DUPLICATE KEY UPDATE <assignment list>
 INSERT INTO target_table
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql

@@ -1736,6 +1736,7 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --                              ^ punctuation.section.group.end.sql
 );
 -- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end
+
 -- CREATE TABLE IF NOT EXISTS <table name> ( <column definition> [ , ... ]
 --   , PRIMARY KEY ( ( <column name> ) , <clustering columns> ) )
 CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
@@ -1781,6 +1782,7 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --                                 ^ punctuation.section.group.end.sql
 );
 -- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end
+
 -- CREATE TABLE IF NOT EXISTS <table name> ( <column definition> [ , ... ]
 --   , PRIMARY KEY ( ( <column name> , <column name> ) , <clustering columns> ) )
 CREATE TABLE IF NOT EXISTS test_by_userid_otherid (

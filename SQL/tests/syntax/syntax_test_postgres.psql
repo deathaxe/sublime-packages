@@ -42,6 +42,7 @@ value := ts_headline(value, query, E'HighlightAll=TRUE, StartSel="\002", StopSel
 --                                                                                     ^ punctuation.definition.string.end
 --                                                                                      ^ punctuation.section.arguments.end.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
+
 -- <assignment> ::= <variable> := E ' <backslash escape sequence> ... '
 value := E'\u1234 \U9876A001'
 -- <- meta.column-name.sql
@@ -738,6 +739,7 @@ ALTER EXTENSION extension_name SET SCHEMA new_schema;
 --                                 ^^^^^^ storage.modifier.psql
 --                                        ^^^^^^^^^^ meta.database-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
+
 --
 
 -- ALTER EXTENSION <extension name> ADD <member object>
@@ -4139,6 +4141,7 @@ COMMENT ON TABLE users
 --      ^^ keyword.other.ddl.psql
 --         ^^^^^ keyword.other.ddl.sql
 --               ^^^^^ meta.table-name.sql
+
 -- <query specification> ::= SELECT * FROM <table name>
 SELECT * FROM assets;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -4162,6 +4165,7 @@ COMMENT ON COLUMN users.id;
 --                     ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                      ^^ meta.column-name.sql
 --                        ^ punctuation.terminator.statement.sql
+
 -- <query specification> ::= SELECT <column name> FROM <table name>
 SELECT id FROM users;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -6275,6 +6279,7 @@ CREATE FUNCTION f() RETURNS int CALLED ON NULL INPUT AS $$ SELECT 1 $$;
 --                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                  ^^ punctuation.section.block.end.psql
 --                                                                    ^ punctuation.terminator.statement.sql
+
 -- CREATE FUNCTION <function name> ( ) RETURNS <rettype> RETURNS NULL ON NULL INPUT
 --   AS <dollar-quoted string constant>
 CREATE FUNCTION g() RETURNS int RETURNS NULL ON NULL INPUT AS $$ SELECT 1 $$;
@@ -8514,6 +8519,7 @@ CREATE TABLE test2 (b varchar(5));
 --                            ^ constant.numeric
 --                              ^ punctuation.section.group.end
 --                               ^ punctuation.terminator.statement
+
 -- INSERT INTO <table name> VALUES ( <string literal> )
 INSERT INTO test2 VALUES ('ok');
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
@@ -8529,6 +8535,7 @@ INSERT INTO test2 VALUES ('ok');
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                            ^ punctuation.section.group.end.sql
 --                             ^ punctuation.terminator.statement.sql
+
 -- INSERT INTO <table name> VALUES ( <string literal> )
 INSERT INTO test2 VALUES ('good      ');
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
@@ -8544,6 +8551,7 @@ INSERT INTO test2 VALUES ('good      ');
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                    ^ punctuation.section.group.end.sql
 --                                     ^ punctuation.terminator.statement.sql
+
 -- INSERT INTO <table name> VALUES ( <string literal> )
 INSERT INTO test2 VALUES ('too long');
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
@@ -8574,6 +8582,7 @@ INSERT INTO test2 VALUES ('too long');
 --                                                ^ storage.type.sql punctuation.definition.parens.begin.sql
 --                                                 ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ storage.type.sql punctuation.definition.parens.end.sql
+
 -- INSERT INTO <table name> VALUES ( <string literal> :: <data type> )
 INSERT INTO test2 VALUES ('too long'::varchar(5)); -- explicit truncation
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
@@ -8589,6 +8598,7 @@ INSERT INTO test2 VALUES ('too long'::varchar(5)); -- explicit truncation
 --                                    ^^^^^^^^^^ storage.type
 --                                              ^ punctuation.section.group.end.sql
 --                                               ^ punctuation.terminator.statement.sql
+
 -- SELECT <column name> , <function name> ( <column name> ) FROM <table name>
 SELECT b, char_length(b) FROM test2;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -8690,6 +8700,7 @@ SELECT '\xDEADBEEF'::bytea;
 --                 ^^ keyword.operator.cast
 --                   ^^^^^ storage.type
 --                        ^ punctuation.terminator.statement.sql
+
 -- <set statement> ::= SET <configuration parameter> = <value>
 SET bytea_output = 'escape';
 -- <- meta.statement.set.sql keyword.other.verb.session.sql
@@ -8702,6 +8713,7 @@ SET bytea_output = 'escape';
 --                  ^^^^^^ meta.string.sql string.quoted.single.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                         ^ punctuation.terminator.statement.sql
+
 -- <bytea escape constant> ::= ' \ <octal digit> ... ' :: BYTEA
 SELECT 'abc \153\154\155 \052\251\124'::bytea;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -8744,6 +8756,7 @@ CREATE TABLE test (a BIT(3), b BIT VARYING(5));
 --                                          ^ storage.type.sql punctuation.definition.parens.end.sql
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.terminator.statement.sql
+
 -- INSERT INTO <table name> VALUES ( <bit-string constant> , <bit-string constant> )
 INSERT INTO test VALUES (B'101', B'00');
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
@@ -8763,6 +8776,7 @@ INSERT INTO test VALUES (B'101', B'00');
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                    ^ punctuation.section.group.end.sql
 --                                     ^ punctuation.terminator.statement.sql
+
 -- INSERT INTO <table name> VALUES ( <bit-string constant> , <bit-string constant> )
 INSERT INTO test VALUES (B'10', B'101');
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
@@ -8782,6 +8796,7 @@ INSERT INTO test VALUES (B'10', B'101');
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                    ^ punctuation.section.group.end.sql
 --                                     ^ punctuation.terminator.statement.sql
+
 -- INSERT INTO <table name> VALUES ( <bit-string constant> :: <data type> , <bit-string constant> )
 INSERT INTO test VALUES (B'10'::bit(3), B'101');
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
@@ -10251,6 +10266,7 @@ CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy');
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^ punctuation.section.group.end.sql
 --                                             ^ punctuation.terminator.statement.sql
+
 -- CREATE TABLE <table name> ( <column name> <data type> , <column name> <type name> )
 CREATE TABLE person (
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
@@ -10273,6 +10289,7 @@ CREATE TABLE person (
 --               ^^^^ support.type
 );
 -- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end.sql
+
 -- INSERT INTO <table name> VALUES ( <string literal> , <string literal> )
 INSERT INTO person VALUES ('Moe', 'happy');
 -- <- meta.statement.insert.sql keyword.other.verb.dml.sql
@@ -10292,6 +10309,7 @@ INSERT INTO person VALUES ('Moe', 'happy');
 --                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                       ^ punctuation.section.group.end.sql
 --                                        ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM <table name> WHERE <column name> = <string literal>
 SELECT * FROM person WHERE current_mood = 'happy';
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -10550,6 +10568,7 @@ DEALLOCATE q ;
 --^^^^^^^^^^^ meta.statement.deallocate.sql
 --           ^ - meta.statement
 --         ^ meta.other-name.sql
+
 -- DEALLOCATE PREPARE ALL
 DEALLOCATE PREPARE ALL ;
 -- <- meta.statement.deallocate.sql keyword.other.verb.dynamic.sql
@@ -12920,6 +12939,7 @@ INSERT INTO test1 VALUES ('ok');
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                            ^ punctuation.section.group.end.sql
 --                             ^ punctuation.terminator.statement.sql
+
 -- SELECT <column name> , <function name> ( <column name> ) FROM <table name>
 SELECT a, char_length(a) FROM test1;
 -- <- meta.statement.select.sql
