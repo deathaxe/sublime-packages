@@ -1141,6 +1141,37 @@ ALTER INDEX ix ON t SET (ALLOW_PAGE_LOCKS = OFF);
 --                                             ^ punctuation.section.group.end.sql
 --                                              ^ punctuation.terminator.statement.sql
 
+-- ALTER INDEX <index name> ON <object> RESUME WITH ( WAIT_AT_LOW_PRIORITY ( MAX_DURATION = <time> ,
+--   ABORT_AFTER_WAIT = SELF ) ) ;
+ALTER INDEX ix ON t RESUME WITH (WAIT_AT_LOW_PRIORITY (MAX_DURATION = 10, ABORT_AFTER_WAIT = SELF));
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.index
+--^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql - meta.clause.with
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql - meta.group meta.group
+--                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                                                                                ^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--                                                                                                 ^ - meta.statement - meta.clause.with
+--^^^ keyword.other.verb.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^ meta.index-name.sql
+--             ^^ keyword.other.sql
+--                ^ meta.table-name.sql
+--                  ^^^^^^ keyword.other.ddl.tsql
+--                         ^^^^ keyword.other.tsql
+--                              ^ punctuation.section.group.begin.sql
+--                               ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                    ^ punctuation.section.group.begin.sql
+--                                                     ^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                  ^ keyword.operator.assignment.tsql
+--                                                                    ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                      ^ punctuation.separator.sequence.sql
+--                                                                        ^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                         ^ keyword.operator.assignment.tsql
+--                                                                                           ^^^^ string.unquoted.sql
+--                                                                                               ^ punctuation.section.group.end.sql
+--                                                                                                ^ punctuation.section.group.end.sql
+--                                                                                                 ^ punctuation.terminator.statement.sql
+
 -- ALTER INDEX <index name> ON <object> DISABLE ;
 ALTER INDEX ix
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.index
