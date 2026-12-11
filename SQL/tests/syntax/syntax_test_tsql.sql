@@ -383,6 +383,32 @@ ALTER AUTHORIZATION ON SCHEMA::s TO u;
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER BROKER PRIORITY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER BROKER PRIORITY <conversation priority name> FOR CONVERSATION SET ( PRIORITY_LEVEL
+--   = DEFAULT )
+ALTER BROKER PRIORITY p FOR CONVERSATION SET (PRIORITY_LEVEL = DEFAULT);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.broker-priority
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.broker-priority
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.broker-priority.sql - meta.group
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.broker-priority.sql meta.group.sql
+--                                                                     ^ - meta.statement - meta.broker-priority
+--^^^ keyword.other.verb.ddl.sql
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^ keyword.other.ddl.sql
+--                    ^ meta.other-name.sql
+--                      ^^^ keyword.other.ddl.tsql
+--                          ^^^^^^^^^^^^ keyword.other.ddl.tsql
+--                                       ^^^ keyword.other.ddl.sql - meta.statement.set
+--                                           ^ meta.group.sql punctuation.section.group.begin.sql
+--                                            ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                           ^ keyword.operator.assignment.tsql
+--                                                             ^^^^^^^ constant.language.default.sql
+--                                                                    ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                     ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER CERTIFICATE statements
 -- ----------------------------------------------------------------------------
 
@@ -545,6 +571,16 @@ ALTER DATABASE SCOPED CONFIGURATION FOR SECONDARY SET MAXDOP = 1
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.configuration
 --^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.configuration
+
+-- ----------------------------------------------------------------------------
+-- ALTER CONTRACT statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER CONTRACT <contract name> (no T-SQL statement)
+ALTER CONTRACT c;
+--    ^^^^^^^^^^ - meta.contract
+--    ^^^^^^^^ - keyword.other.ddl
+--             ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
 -- ALTER CREDENTIAL statements
@@ -1202,6 +1238,53 @@ ALTER MASTER KEY FORCE REGENERATE WITH ENCRYPTION BY PASSWORD = 'p';
 --                                                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER MESSAGE TYPE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER MESSAGE TYPE <message type name> VALIDATION = NONE
+ALTER MESSAGE TYPE m VALIDATION = NONE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^ meta.statement.alter.sql - meta.message-type
+--            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.message-type.sql
+--                                    ^ - meta.statement - meta.message-type
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^^^^ keyword.other.ddl.sql
+--                 ^ meta.other-name.sql
+--                   ^^^^^^^^^^ keyword.other.ddl.tsql
+--                              ^ keyword.operator.assignment.tsql
+--                                ^^^^ constant.language.tsql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- ALTER MESSAGE TYPE <message type name> VALIDATION = VALID_XML WITH SCHEMA COLLECTION
+--   <schema collection name>
+ALTER MESSAGE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.message-type
+--    ^^^^^^^ keyword.other.ddl.sql
+TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION sc;
+-- <- meta.statement.alter.sql meta.message-type.sql keyword.other.ddl.sql - meta.type
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.message-type.sql - meta.clause.with.sql
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.message-type.sql meta.clause.with.sql
+--                                                     ^ - meta.statement - meta.message-type - meta.clause.with.sql
+--   ^ meta.other-name.sql
+--     ^^^^^^^^^^ keyword.other.ddl.tsql
+--                  ^^^^^^^^^ constant.language.tsql
+--                            ^^^^ keyword.other.tsql
+--                                 ^^^^^^ storage.modifier.tsql
+--                                        ^^^^^^^^^^ storage.type.tsql
+--                                                   ^^ meta.other-name.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER MESSAGE <name> (incomplete)
+ALTER MESSAGE m;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.message-type
+--            ^^ - meta.statement - meta.message-type
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^ - meta.other-name
+--             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER PARTITION FUNCTION statements
 -- ----------------------------------------------------------------------------
 
@@ -1285,6 +1368,156 @@ END
 ALTER PROPERTY GRAPH g ADD VERTEX TABLES (t);
 --             ^^^^^ - keyword.other.ddl - meta.graph
 --                   ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- ALTER QUEUE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER QUEUE <queue name> WITH STATUS = OFF
+ALTER QUEUE q WITH STATUS = OFF;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^ meta.statement.alter.sql - meta.queue
+--    ^^^^^^^^ meta.statement.alter.sql meta.queue.sql - meta.clause.with.sql
+--            ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql
+--                             ^ - meta.statement - meta.queue - meta.clause.with.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.other-name.sql
+--            ^^^^ keyword.other.sql
+--                 ^^^^^^ constant.language.with.tsql
+--                        ^ keyword.operator.assignment.tsql
+--                          ^^^ constant.language.boolean.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- ALTER QUEUE <queue name> WITH ACTIVATION ( DROP )
+ALTER QUEUE q WITH ACTIVATION (DROP);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^ meta.statement.alter.sql - meta.queue
+--    ^^^^^^^^ meta.statement.alter.sql meta.queue.sql - meta.clause.with.sql
+--            ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql - meta.group
+--                            ^^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql meta.group.sql
+--                                  ^ - meta.statement - meta.queue - meta.clause.with.sql
+--                 ^^^^^^^^^^ constant.language.with.tsql
+--                            ^ meta.group.sql punctuation.section.group.begin.sql
+--                             ^^^^ keyword.other.ddl.tsql - meta.statement.drop
+--                                 ^ meta.group.sql punctuation.section.group.end.sql
+--                                  ^ punctuation.terminator.statement.sql
+
+-- ALTER QUEUE <queue name> REBUILD WITH ( MAXDOP = <max degree of parallelism> )
+ALTER QUEUE q REBUILD WITH (MAXDOP = 2);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^ meta.statement.alter.sql - meta.queue
+--    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql - meta.clause.with.sql
+--                    ^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql - meta.group
+--                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql meta.group.sql
+--                                     ^ - meta.statement - meta.queue - meta.clause.with.sql
+--            ^^^^^^^ keyword.other.ddl.tsql
+--                    ^^^^ keyword.other.sql
+--                         ^ meta.group.sql punctuation.section.group.begin.sql
+--                          ^^^^^^ constant.language.with.tsql
+--                                 ^ keyword.operator.assignment.tsql
+--                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                    ^ meta.group.sql punctuation.section.group.end.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER QUEUE <queue name> REORGANIZE WITH ( LOB_COMPACTION = ON )
+ALTER QUEUE q REORGANIZE WITH (LOB_COMPACTION = ON);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^ meta.statement.alter.sql - meta.queue
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql - meta.clause.with.sql
+--                       ^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql - meta.group
+--                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql meta.group.sql
+--                                                 ^ - meta.statement - meta.queue - meta.clause.with.sql
+--            ^^^^^^^^^^ keyword.other.ddl.tsql
+--                            ^ meta.group.sql punctuation.section.group.begin.sql
+--                             ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                              ^^ constant.language.boolean.sql
+--                                                ^ meta.group.sql punctuation.section.group.end.sql
+--                                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER QUEUE <queue name> MOVE TO <filegroup>
+ALTER QUEUE q MOVE TO fg;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^ meta.statement.alter.sql - meta.queue
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql
+--                      ^ - meta.statement - meta.queue
+--            ^^^^ keyword.other.ddl.tsql
+--                 ^^ keyword.other.tsql
+--                    ^^ meta.filegroup-name.tsql
+--                      ^ punctuation.terminator.statement.sql
+
+-- ALTER QUEUE <queue name> MOVE TO "default"
+ALTER QUEUE q MOVE TO "default";
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^ meta.statement.alter.sql - meta.queue
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql
+--                             ^ - meta.statement - meta.queue
+--            ^^^^ keyword.other.ddl.tsql
+--                 ^^ keyword.other.tsql
+--                    ^^^^^^^^^ meta.filegroup-name.tsql
+--                             ^ punctuation.terminator.statement.sql
+
+-- ALTER QUEUE <queue name> REORGANIZE (unterminated)
+ALTER QUEUE q REORGANIZE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^ meta.statement.alter.sql - meta.queue
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql
+--            ^^^^^^^^^^ keyword.other.ddl.tsql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter.sql - meta.queue
+--^^^^^^ meta.statement.select.sql - meta.statement.alter.sql - meta.queue
+
+-- ALTER QUEUE <queue name> MOVE (incomplete)
+ALTER QUEUE q MOVE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^ meta.statement.alter.sql - meta.queue
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql
+--                ^ - meta.statement - meta.queue - meta.group
+--            ^^^^ keyword.other.ddl.tsql
+--                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER REMOTE SERVICE BINDING statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER REMOTE SERVICE BINDING <binding name> WITH USER = <user name> , ANONYMOUS = OFF
+ALTER REMOTE SERVICE BINDING b WITH USER = u, ANONYMOUS = OFF;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.remote-service-binding
+--                   ^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql - meta.clause.with.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql meta.clause.with.sql
+--                                                           ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^ keyword.other.ddl.sql
+--                           ^ meta.other-name.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^^^^ constant.language.with.tsql
+--                                       ^ keyword.operator.assignment.tsql
+--                                         ^ meta.role-name.sql
+--                                          ^ punctuation.separator.sequence.sql
+--                                            ^^^^^^^^^ constant.language.with.tsql
+--                                                        ^^^ constant.language.boolean.sql
+--                                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER REMOTE SERVICE BINDING <binding name> WITH ANONYMOUS = ON
+ALTER REMOTE SERVICE BINDING b WITH ANONYMOUS = ON;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.remote-service-binding
+--                   ^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql - meta.clause.with.sql
+--                             ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql meta.clause.with.sql
+--                                                ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
+--                                  ^^^^^^^^^ constant.language.with.tsql
+--                                              ^^ constant.language.boolean.sql
+--                                                ^ punctuation.terminator.statement.sql
+
+-- ALTER REMOTE <name> (incomplete)
+ALTER REMOTE b;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^^ meta.statement.alter.sql - meta.remote-service-binding
+--           ^^ - meta.statement - meta.remote-service-binding
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^ - meta.other-name
+--            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER ROLE statements
@@ -1401,6 +1634,36 @@ ALTER ROLE r
 --   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER ROUTE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ROUTE <route name> WITH ADDRESS = '<next hop address>'
+ALTER ROUTE r WITH ADDRESS = 'TCP://h:1234';
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.route
+--^^^^ meta.statement.alter.sql - meta.route
+--    ^^^^^^^^ meta.statement.alter.sql meta.route.sql - meta.clause.with.sql
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.route.sql meta.clause.with.sql
+--                                         ^ - meta.statement - meta.route - meta.clause.with.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.other-name.sql
+--            ^^^^ keyword.other.sql
+--                 ^^^^^^^ constant.language.with.tsql
+--                         ^ keyword.operator.assignment.tsql
+--                           ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER ROUTE <route name> WITH LIFETIME = <route lifetime> (unterminated)
+ALTER ROUTE r WITH LIFETIME = 10
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.route
+--^^^^ meta.statement.alter.sql - meta.route
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.route.sql
+--                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter.sql - meta.route - meta.clause.with.sql
+--^^^^^^ meta.statement.select.sql - meta.statement.alter.sql - meta.route - meta.clause.with.sql
+--^^^^ - constant.language.with.tsql
+
+-- ----------------------------------------------------------------------------
 -- ALTER RULE statements
 -- ----------------------------------------------------------------------------
 
@@ -1465,6 +1728,126 @@ ALTER SEQUENCE dbo.s RESTART WITH 1;
 --                           ^^^^ keyword.other.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER SERVICE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SERVICE <service name> ON QUEUE <queue name>
+ALTER SERVICE s ON QUEUE q;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.service
+--^^^^ meta.statement.alter.sql - meta.service
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.service.sql
+--                        ^ - meta.statement - meta.service
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.other-name.sql
+--              ^^ keyword.other.tsql
+--                 ^^^^^ storage.type.tsql
+--                       ^ meta.other-name.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- ALTER SERVICE <service name> ( ADD CONTRACT <contract name> , DROP CONTRACT <contract name> )
+ALTER SERVICE s
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.service
+--^^^^ meta.statement.alter.sql - meta.service
+--    ^^^^^^^^^ meta.statement.alter.sql meta.service.sql
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.other-name.sql
+    (ADD CONTRACT a,
+-- <- meta.statement.alter.sql meta.service.sql - meta.group
+--^^ meta.statement.alter.sql meta.service.sql - meta.group
+--  ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.service.sql meta.group.sql
+--  ^ meta.group.sql punctuation.section.group.begin.sql
+--   ^^^ keyword.other.ddl.tsql
+--       ^^^^^^^^ storage.type.tsql
+--                ^ meta.other-name.sql
+--                 ^ punctuation.separator.sequence.sql
+     DROP CONTRACT b);
+-- <- meta.statement.alter.sql meta.service.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.service.sql meta.group.sql
+--                   ^ - meta.statement - meta.service - meta.group
+--   ^^^^ keyword.other.ddl.tsql - meta.statement.drop
+--        ^^^^^^^^ storage.type.tsql
+--                 ^ meta.other-name.sql
+--                  ^ meta.group.sql punctuation.section.group.end.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- ALTER SERVICE <service name> ( ADD CONTRACT <contract name> ) (unterminated)
+ALTER SERVICE s (ADD CONTRACT a)
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.service
+--^^^^ meta.statement.alter.sql - meta.service
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.service.sql
+--               ^^^ keyword.other.ddl.tsql
+--                             ^ meta.group.sql punctuation.section.group.end.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter.sql - meta.service
+--^^^^^^ meta.statement.select.sql - meta.statement.alter.sql - meta.service
+
+-- ALTER SERVICE <service name> ( ADD CONTRACT <contract name> (unclosed)
+ALTER SERVICE s (ADD CONTRACT a;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.service
+--^^^^ meta.statement.alter.sql - meta.service
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.service.sql
+--                             ^ - meta.statement - meta.service - meta.group
+--              ^ meta.group.sql punctuation.section.group.begin.sql
+--                            ^ meta.other-name.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER SERVICE MASTER KEY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SERVICE MASTER KEY REGENERATE
+ALTER SERVICE MASTER KEY REGENERATE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key - meta.service
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.service
+--                   ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.service
+--                                 ^ - meta.statement - meta.key
+--    ^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^^^^^^^^^^ keyword.other.ddl.tsql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER SERVICE MASTER KEY FORCE REGENERATE
+ALTER SERVICE MASTER KEY FORCE REGENERATE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key - meta.service
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.service
+--                   ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.service
+--                                       ^ - meta.statement - meta.key
+--                       ^^^^^ keyword.other.ddl.tsql
+--                             ^^^^^^^^^^ keyword.other.ddl.tsql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER SERVICE MASTER KEY WITH OLD_ACCOUNT = '<account name>' , OLD_PASSWORD = '<password>'
+ALTER SERVICE MASTER KEY WITH OLD_ACCOUNT = 'a', OLD_PASSWORD = 'p';
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key - meta.service
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.service
+--                   ^^^^ meta.statement.alter.sql meta.key.sql - meta.service - meta.clause.with.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql - meta.service
+--                                                                 ^ - meta.statement - meta.key - meta.clause.with.sql
+--                       ^^^^ keyword.other.tsql
+--                            ^^^^^^^^^^^ constant.language.with.tsql
+--                                        ^ keyword.operator.assignment.tsql
+--                                          ^^^ meta.string.sql string.quoted.single.sql
+--                                             ^ punctuation.separator.sequence.sql
+--                                               ^^^^^^^^^^^^ constant.language.with.tsql
+--                                                            ^ keyword.operator.assignment.tsql
+--                                                              ^^^ meta.string.sql string.quoted.single.sql
+--                                                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER SERVICE MASTER KEY WITH NEW_ACCOUNT = '<account name>' , NEW_PASSWORD = '<password>'
+ALTER SERVICE MASTER KEY WITH NEW_ACCOUNT = 'a', NEW_PASSWORD = 'p';
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key - meta.service
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.service
+--                   ^^^^ meta.statement.alter.sql meta.key.sql - meta.service - meta.clause.with.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql - meta.service
+--                                                                 ^ - meta.statement - meta.key - meta.clause.with.sql
+--                            ^^^^^^^^^^^ constant.language.with.tsql
+--                                          ^^^ meta.string.sql string.quoted.single.sql
+--                                               ^^^^^^^^^^^^ constant.language.with.tsql
+--                                                              ^^^ meta.string.sql string.quoted.single.sql
+--                                                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER STATISTICS statements
@@ -2821,6 +3204,142 @@ CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk' ENCRYPTION BY PASSWORD = 'p';
 --                                                                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE BROKER PRIORITY statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION
+CREATE BROKER PRIORITY p FOR CONVERSATION;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.broker-priority
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--                                       ^ - meta.statement - meta.broker-priority
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^ keyword.other.ddl.sql
+--                     ^ entity.name.struct.other.sql
+--                       ^^^ keyword.other.ddl.tsql
+--                           ^^^^^^^^^^^^ keyword.other.ddl.tsql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION SET ( CONTRACT_NAME
+--   = <contract name> , LOCAL_SERVICE_NAME = <local service name> , REMOTE_SERVICE_NAME
+--   = '<remote service name>' , PRIORITY_LEVEL = <priority value> )
+CREATE BROKER PRIORITY [//a/p] FOR CONVERSATION
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.broker-priority
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
+--            ^^^^^^^^ keyword.other.ddl.sql
+--                     ^^^^^^^ entity.name.struct.other.sql
+--                             ^^^ keyword.other.ddl.tsql
+--                                 ^^^^^^^^^^^^ keyword.other.ddl.tsql
+    SET (CONTRACT_NAME = c, LOCAL_SERVICE_NAME = [//a/s],
+-- <- meta.statement.create.sql meta.broker-priority.sql - meta.group
+--^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql meta.group.sql
+--  ^^^ keyword.other.ddl.sql
+--      ^ meta.group.sql punctuation.section.group.begin.sql
+--       ^^^^^^^^^^^^^ constant.language.with.tsql
+--                     ^ keyword.operator.assignment.tsql
+--                       ^ meta.other-name.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                             ^ keyword.operator.assignment.tsql
+--                                               ^^^^^^^ meta.other-name.sql
+--                                                      ^ punctuation.separator.sequence.sql
+         REMOTE_SERVICE_NAME = N'//a/r', PRIORITY_LEVEL = 3);
+-- <- meta.statement.create.sql meta.broker-priority.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql meta.group.sql
+--                                                          ^ - meta.statement - meta.broker-priority - meta.group
+--       ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                           ^ keyword.operator.assignment.tsql
+--                             ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                      ^ keyword.operator.assignment.tsql
+--                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                         ^ meta.group.sql punctuation.section.group.end.sql
+--                                                          ^ punctuation.terminator.statement.sql
+
+-- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION SET ( CONTRACT_NAME
+--   = ANY , LOCAL_SERVICE_NAME = ANY , REMOTE_SERVICE_NAME = ANY , PRIORITY_LEVEL = DEFAULT )
+CREATE BROKER PRIORITY p FOR CONVERSATION SET (CONTRACT_NAME = ANY,
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.broker-priority
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
+--                                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql meta.group.sql
+--                                        ^^^ keyword.other.ddl.sql
+--                                            ^ meta.group.sql punctuation.section.group.begin.sql
+--                                             ^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                           ^ keyword.operator.assignment.tsql
+--                                                             ^^^ constant.language.tsql
+--                                                                ^ punctuation.separator.sequence.sql
+    LOCAL_SERVICE_NAME = ANY, REMOTE_SERVICE_NAME = ANY, PRIORITY_LEVEL = DEFAULT);
+-- <- meta.statement.create.sql meta.broker-priority.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql meta.group.sql
+--                                                                                ^ - meta.statement - meta.broker-priority - meta.group
+--  ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                       ^^^ constant.language.tsql - meta.other-name.sql
+--                            ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                  ^^^ constant.language.tsql - string
+--                                                       ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                        ^^^^^^^ constant.language.default.sql
+--                                                                               ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                ^ punctuation.terminator.statement.sql
+
+-- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION
+CREATE BROKER
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.broker-priority
+--^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^ keyword.other.ddl.sql
+PRIORITY p
+-- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.ddl.sql
+--^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--^^^^^^ keyword.other.ddl.sql
+--       ^ entity.name.struct.other.sql
+FOR
+-- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.ddl.tsql
+--^ meta.statement.create.sql meta.broker-priority.sql keyword.other.ddl.tsql
+CONVERSATION;
+-- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.ddl.tsql
+--^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--          ^ - meta.statement - meta.broker-priority
+--^^^^^^^^^^ keyword.other.ddl.tsql
+--          ^ punctuation.terminator.statement.sql
+
+-- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION SET ( PRIORITY_LEVEL
+--   = <priority value> ) (unterminated)
+CREATE BROKER PRIORITY p FOR CONVERSATION SET (PRIORITY_LEVEL = 1)
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.broker-priority
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--                                        ^^^ keyword.other.ddl.sql
+--                                            ^ meta.group.sql punctuation.section.group.begin.sql
+--                                             ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                               ^ meta.group.sql punctuation.section.group.end.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create.sql - meta.broker-priority
+--^^^^^^ meta.statement.select.sql - meta.statement.create.sql - meta.broker-priority
+
+-- CREATE BROKER PRIORITY <conversation priority name> FOR (incomplete)
+CREATE BROKER PRIORITY p FOR;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.broker-priority
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
+--            ^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--                          ^ - meta.statement - meta.broker-priority - meta.group
+--                       ^^^ keyword.other.ddl.tsql
+--                          ^ punctuation.terminator.statement.sql
+
+-- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION SET (incomplete)
+CREATE BROKER PRIORITY p FOR CONVERSATION SET;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.broker-priority
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--                                           ^ - meta.statement - meta.broker-priority - meta.group
+--                                        ^^^ keyword.other.ddl.sql
+--                                           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE CAST statements
 -- ----------------------------------------------------------------------------
 
@@ -2935,6 +3454,79 @@ CREATE COLLATION c FROM "C";
 CREATE DATABASE SCOPED CONFIGURATION c;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --                     ^^^^^^^^^^^^^ - keyword.other.ddl - meta.configuration
+
+-- ----------------------------------------------------------------------------
+-- CREATE CONTRACT statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CONTRACT <contract name> ( <message type name> SENT BY INITIATOR )
+CREATE CONTRACT c (m SENT BY INITIATOR);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.contract
+--^^^^^ meta.statement.create.sql - meta.contract
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql meta.group.sql
+--                                     ^ - meta.statement - meta.contract - meta.group
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.struct.other.sql
+--                ^ meta.group.sql punctuation.section.group.begin.sql
+--                 ^ meta.other-name.sql
+--                   ^^^^ keyword.other.ddl.tsql
+--                        ^^ keyword.other.ddl.tsql
+--                           ^^^^^^^^^ constant.language.tsql
+--                                    ^ meta.group.sql punctuation.section.group.end.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE CONTRACT <contract name> AUTHORIZATION <owner name> ( <message type name>
+--   SENT BY TARGET , [DEFAULT] SENT BY ANY )
+CREATE CONTRACT [//a/c] AUTHORIZATION dbo
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.contract
+--^^^^^ meta.statement.create.sql - meta.contract
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql - meta.group
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^ entity.name.struct.other.sql
+--                      ^^^^^^^^^^^^^ storage.modifier.sql
+--                                    ^^^ meta.role-name.sql
+    ([//a/m] SENT BY TARGET,
+-- <- meta.statement.create.sql meta.contract.sql - meta.group
+--^^ meta.statement.create.sql meta.contract.sql - meta.group
+--  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql meta.group.sql
+--  ^ meta.group.sql punctuation.section.group.begin.sql
+--   ^^^^^^^ meta.other-name.sql
+--           ^^^^ keyword.other.ddl.tsql
+--                ^^ keyword.other.ddl.tsql
+--                   ^^^^^^ constant.language.tsql
+--                         ^ punctuation.separator.sequence.sql
+     [DEFAULT] SENT BY ANY);
+-- <- meta.statement.create.sql meta.contract.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql meta.group.sql
+--                         ^ - meta.statement - meta.contract - meta.group
+--   ^^^^^^^^^ meta.other-name.sql - constant
+--             ^^^^ keyword.other.ddl.tsql
+--                  ^^ keyword.other.ddl.tsql
+--                     ^^^ constant.language.tsql
+--                        ^ meta.group.sql punctuation.section.group.end.sql
+--                         ^ punctuation.terminator.statement.sql
+
+-- CREATE CONTRACT <contract name> ( <message type name> SENT BY ANY ) (unterminated)
+CREATE CONTRACT c (m SENT BY ANY)
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.contract
+--^^^^^ meta.statement.create.sql - meta.contract
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql
+--                           ^^^ constant.language.tsql
+--                              ^ meta.group.sql punctuation.section.group.end.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create.sql - meta.contract
+--^^^^^^ meta.statement.select.sql - meta.statement.create.sql - meta.contract
+
+-- CREATE CONTRACT <contract name> ( <message type name> SENT BY ANY (unclosed)
+CREATE CONTRACT c (m SENT BY ANY;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.contract
+--^^^^^ meta.statement.create.sql - meta.contract
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql
+--                              ^ - meta.statement - meta.contract - meta.group
+--                ^ meta.group.sql punctuation.section.group.begin.sql
+--                           ^^^ constant.language.tsql
+--                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE CONVERSION statements
@@ -4182,6 +4774,122 @@ CREATE MEMBER x;
 --            ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
+-- CREATE MESSAGE TYPE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE MESSAGE TYPE <message type name>
+CREATE MESSAGE TYPE m;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--             ^^^^^^ meta.statement.create.sql meta.message-type.sql - meta.type
+--                   ^ - meta.statement - meta.message-type
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^^^ keyword.other.ddl.sql
+--                  ^ entity.name.struct.other.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- CREATE MESSAGE TYPE <message type name> AUTHORIZATION <owner name>
+--   VALIDATION = WELL_FORMED_XML
+CREATE MESSAGE TYPE [//a/m] AUTHORIZATION dbo VALIDATION = WELL_FORMED_XML;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
+--                                                                        ^ - meta.statement - meta.message-type
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^ entity.name.struct.other.sql
+--                          ^^^^^^^^^^^^^ storage.modifier.sql
+--                                        ^^^ meta.role-name.sql
+--                                            ^^^^^^^^^^ keyword.other.ddl.tsql
+--                                                       ^ keyword.operator.assignment.tsql
+--                                                         ^^^^^^^^^^^^^^^ constant.language.tsql
+--                                                                        ^ punctuation.terminator.statement.sql
+
+-- CREATE MESSAGE TYPE <message type name> VALIDATION = VALID_XML WITH SCHEMA COLLECTION
+--   <schema collection name>
+CREATE MESSAGE TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION dbo.sc;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql - meta.clause.with.sql
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql meta.clause.with.sql
+--                                                                        ^ - meta.statement - meta.message-type - meta.clause.with.sql
+--                    ^^^^^^^^^^ keyword.other.ddl.tsql
+--                               ^ keyword.operator.assignment.tsql
+--                                 ^^^^^^^^^ constant.language.tsql
+--                                           ^^^^ keyword.other.tsql
+--                                                ^^^^^^ storage.modifier.tsql
+--                                                       ^^^^^^^^^^ storage.type.tsql
+--                                                                  ^^^^^^ meta.other-name.sql
+--                                                                        ^ punctuation.terminator.statement.sql
+
+-- CREATE MESSAGE TYPE <message type name> VALIDATION = NONE
+CREATE MESSAGE TYPE m VALIDATION = NONE;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--             ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
+--                                     ^ - meta.statement - meta.message-type
+--                    ^^^^^^^^^^ keyword.other.ddl.tsql
+--                               ^ keyword.operator.assignment.tsql
+--                                 ^^^^ constant.language.tsql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE MESSAGE TYPE <message type name> VALIDATION = EMPTY
+CREATE MESSAGE
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^ keyword.other.ddl.sql
+TYPE m
+-- <- meta.statement.create.sql meta.message-type.sql keyword.other.ddl.sql
+--^^^^ meta.statement.create.sql meta.message-type.sql - meta.type
+--^^ keyword.other.ddl.sql
+--   ^ entity.name.struct.other.sql
+VALIDATION
+-- <- meta.statement.create.sql meta.message-type.sql keyword.other.ddl.tsql
+--^^^^^^^^ meta.statement.create.sql meta.message-type.sql keyword.other.ddl.tsql
+= EMPTY;
+-- <- meta.statement.create.sql meta.message-type.sql keyword.operator.assignment.tsql
+--^^^^^ meta.statement.create.sql meta.message-type.sql
+--     ^ - meta.statement - meta.message-type
+--^^^^^ constant.language.tsql
+--     ^ punctuation.terminator.statement.sql
+
+-- CREATE MESSAGE <name> (incomplete)
+CREATE MESSAGE m;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--             ^^ - meta.statement - meta.message-type
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^ - entity.name
+--              ^ punctuation.terminator.statement.sql
+
+-- CREATE MESSAGE TYPE <message type name> VALIDATION (incomplete)
+CREATE MESSAGE TYPE m VALIDATION;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--             ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
+--                              ^ - meta.statement - meta.message-type - meta.group
+--                    ^^^^^^^^^^ keyword.other.ddl.tsql
+--                              ^ punctuation.terminator.statement.sql
+
+-- CREATE MESSAGE TYPE <message type name> VALIDATION = VALID_XML (incomplete)
+CREATE MESSAGE TYPE m VALIDATION = VALID_XML;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
+--                                          ^ - meta.statement - meta.message-type - meta.group
+--                                 ^^^^^^^^^ constant.language.tsql
+--                                          ^ punctuation.terminator.statement.sql
+
+-- CREATE MESSAGE TYPE <message type name> VALIDATION = VALID_XML WITH (incomplete)
+CREATE MESSAGE TYPE m VALIDATION = VALID_XML WITH;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
+--                                               ^ - meta.statement - meta.message-type - meta.group
+--                                           ^^^^ keyword.other.tsql
+--                                               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE OPERATOR statements
 -- ----------------------------------------------------------------------------
 
@@ -5059,6 +5767,246 @@ CREATE PROPERTY GRAPH g VERTEX TABLES (t);
 --                    ^ - meta.graph - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- CREATE QUEUE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE QUEUE <queue name>
+CREATE QUEUE q;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^^ meta.statement.create.sql - meta.queue
+--     ^^^^^^^ meta.statement.create.sql meta.queue.sql
+--            ^ - meta.statement - meta.queue
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.other.sql
+--            ^ punctuation.terminator.statement.sql
+
+-- CREATE QUEUE <database name> . <schema name> . <queue name> WITH STATUS = OFF ,
+--   RETENTION = ON , ACTIVATION ( STATUS = ON , PROCEDURE_NAME = <procedure name> ,
+--   MAX_QUEUE_READERS = <max readers> , EXECUTE AS SELF ) , POISON_MESSAGE_HANDLING (
+--   STATUS = ON ) ON [DEFAULT]
+CREATE QUEUE db.dbo.q
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^^ meta.statement.create.sql - meta.queue
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql - meta.clause.with.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^ entity.name.struct.other.sql
+    WITH STATUS = OFF, RETENTION = ON,
+-- <- meta.statement.create.sql meta.queue.sql - meta.clause.with.sql
+--^^ meta.statement.create.sql meta.queue.sql - meta.clause.with.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql - meta.group
+--  ^^^^ keyword.other.sql
+--       ^^^^^^ constant.language.with.tsql
+--              ^ keyword.operator.assignment.tsql
+--                ^^^ constant.language.boolean.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^^^^^^^^^ constant.language.with.tsql
+--                               ^ keyword.operator.assignment.tsql
+--                                 ^^ constant.language.boolean.sql
+--                                   ^ punctuation.separator.sequence.sql
+    ACTIVATION (STATUS = ON, PROCEDURE_NAME = db.dbo.p,
+-- <- meta.statement.create.sql meta.queue.sql meta.clause.with.sql - meta.group
+--^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^ constant.language.with.tsql
+--             ^ meta.group.sql punctuation.section.group.begin.sql
+--              ^^^^^^ constant.language.with.tsql
+--                     ^ keyword.operator.assignment.tsql
+--                       ^^ constant.language.boolean.sql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                          ^ keyword.operator.assignment.tsql
+--                                            ^^^^^^^^ meta.procedure-name.sql
+--                                                    ^ punctuation.separator.sequence.sql
+        MAX_QUEUE_READERS = 5, EXECUTE AS SELF),
+-- <- meta.statement.create.sql meta.queue.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql meta.group.sql
+--                                             ^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                        ^ keyword.operator.assignment.tsql
+--                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^^^^^^^ constant.language.with.tsql - meta.statement.execute
+--                                     ^^ keyword.operator.assignment.as.sql
+--                                        ^^^^ constant.language.tsql
+--                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                             ^ punctuation.separator.sequence.sql
+    POISON_MESSAGE_HANDLING (STATUS = ON)
+-- <- meta.statement.create.sql meta.queue.sql meta.clause.with.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql - meta.group
+--                          ^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                          ^ meta.group.sql punctuation.section.group.begin.sql
+--                           ^^^^^^ constant.language.with.tsql
+--                                  ^ keyword.operator.assignment.tsql
+--                                    ^^ constant.language.boolean.sql
+--                                      ^ meta.group.sql punctuation.section.group.end.sql
+    ON [DEFAULT];
+-- <- meta.statement.create.sql meta.queue.sql meta.clause.with.sql
+--^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql
+--  ^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql - meta.clause.with.sql
+--              ^ - meta.statement - meta.queue
+--  ^^ keyword.other.tsql - constant
+--     ^^^^^^^^^ meta.filegroup-name.tsql
+--              ^ punctuation.terminator.statement.sql
+
+-- CREATE QUEUE <queue name> WITH ACTIVATION ( PROCEDURE_NAME = <procedure name> ,
+--   MAX_QUEUE_READERS = <max readers> , EXECUTE AS '<user name>' )
+CREATE QUEUE q WITH ACTIVATION (PROCEDURE_NAME = p, MAX_QUEUE_READERS = 1, EXECUTE AS 'u');
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^^ meta.statement.create.sql - meta.queue
+--     ^^^^^^^^ meta.statement.create.sql meta.queue.sql - meta.clause.with.sql
+--             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql - meta.group
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql meta.group.sql
+--                                                                                        ^ - meta.statement - meta.queue - meta.clause.with.sql
+--             ^^^^ keyword.other.sql
+--                  ^^^^^^^^^^ constant.language.with.tsql
+--                             ^ meta.group.sql punctuation.section.group.begin.sql
+--                              ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                               ^ meta.procedure-name.sql
+--                                                  ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                         ^^^^^^^ constant.language.with.tsql
+--                                                                                 ^^ keyword.operator.assignment.as.sql
+--                                                                                    ^^^ meta.string.sql string.quoted.single.sql
+--                                                                                       ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                        ^ punctuation.terminator.statement.sql
+
+-- CREATE QUEUE <queue name> WITH ACTIVATION ( EXECUTE AS OWNER )
+CREATE QUEUE q WITH ACTIVATION (EXECUTE AS OWNER);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^^ meta.statement.create.sql - meta.queue
+--     ^^^^^^^^ meta.statement.create.sql meta.queue.sql - meta.clause.with.sql
+--             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql - meta.group
+--                             ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql meta.group.sql
+--                                               ^ - meta.statement - meta.queue - meta.clause.with.sql
+--                              ^^^^^^^ constant.language.with.tsql
+--                                      ^^ keyword.operator.assignment.as.sql
+--                                         ^^^^^ constant.language.tsql
+--                                              ^ meta.group.sql punctuation.section.group.end.sql
+--                                               ^ punctuation.terminator.statement.sql
+
+-- CREATE QUEUE <queue name> ON <filegroup>
+CREATE QUEUE q ON fg;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^^ meta.statement.create.sql - meta.queue
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql
+--                  ^ - meta.statement - meta.queue
+--           ^ entity.name.struct.other.sql
+--             ^^ keyword.other.tsql
+--                ^^ meta.filegroup-name.tsql
+--                  ^ punctuation.terminator.statement.sql
+
+-- CREATE QUEUE <queue name> WITH STATUS = ON (unterminated)
+CREATE QUEUE q WITH STATUS = ON
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^^ meta.statement.create.sql - meta.queue
+--     ^^^^^^^^ meta.statement.create.sql meta.queue.sql - meta.clause.with.sql
+--             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql
+--                           ^^ constant.language.boolean.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create.sql - meta.queue - meta.clause.with.sql
+--^^^^^^ meta.statement.select.sql - meta.statement.create.sql - meta.queue - meta.clause.with.sql
+
+-- CREATE QUEUE <queue name> WITH ACTIVATION (incomplete)
+CREATE QUEUE q WITH ACTIVATION;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^^^ meta.statement.create.sql - meta.queue
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql
+--                            ^ - meta.statement - meta.queue - meta.group
+--                  ^^^^^^^^^^ constant.language.with.tsql
+--                            ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE REMOTE SERVICE BINDING statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE REMOTE SERVICE BINDING <binding name> TO SERVICE '<service name>'
+--   WITH USER = <user name>
+CREATE REMOTE SERVICE BINDING b TO SERVICE '//a/s' WITH USER = u;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql - meta.clause.with.sql
+--                                                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql meta.clause.with.sql
+--                                                              ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^ keyword.other.ddl.sql
+--                            ^ entity.name.struct.other.sql
+--                              ^^ keyword.other.tsql
+--                                 ^^^^^^^ storage.type.tsql
+--                                         ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                 ^^^^ keyword.other.sql
+--                                                      ^^^^ constant.language.with.tsql
+--                                                           ^ keyword.operator.assignment.tsql
+--                                                             ^ meta.role-name.sql
+--                                                              ^ punctuation.terminator.statement.sql
+
+-- CREATE REMOTE SERVICE BINDING <binding name> AUTHORIZATION <owner name>
+--   TO SERVICE '<service name>' WITH USER = <user name> , ANONYMOUS = ON
+CREATE REMOTE SERVICE BINDING [//a/b] AUTHORIZATION dbo
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql
+--                            ^^^^^^^ entity.name.struct.other.sql
+--                                    ^^^^^^^^^^^^^ storage.modifier.sql
+--                                                  ^^^ meta.role-name.sql
+    TO SERVICE N'//a/s' WITH USER = [u], ANONYMOUS = ON;
+-- <- meta.statement.create.sql meta.remote-service-binding.sql - meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql - meta.clause.with.sql
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql meta.clause.with.sql
+--                                                     ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
+--  ^^ keyword.other.tsql
+--     ^^^^^^^ storage.type.tsql
+--             ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                      ^^^^ keyword.other.sql
+--                           ^^^^ constant.language.with.tsql
+--                                  ^^^ meta.role-name.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^^^^^^^^^ constant.language.with.tsql
+--                                                 ^ keyword.operator.assignment.tsql
+--                                                   ^^ constant.language.boolean.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE REMOTE SERVICE BINDING <binding name> TO SERVICE '<service name>'
+--   WITH USER = <user name>
+CREATE REMOTE
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--     ^^^^^^ keyword.other.ddl.sql
+SERVICE
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.remote-service-binding - meta.service
+--^^^^^ meta.statement.create.sql - meta.remote-service-binding
+BINDING b TO SERVICE 's' WITH USER = u;
+-- <- meta.statement.create.sql meta.remote-service-binding.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql - meta.clause.with.sql
+--                       ^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql meta.clause.with.sql
+--                                    ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
+--^^^^^ keyword.other.ddl.sql
+--      ^ entity.name.struct.other.sql
+--        ^^ keyword.other.tsql
+--           ^^^^^^^ storage.type.tsql
+--                                   ^ meta.role-name.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- CREATE REMOTE <name> (incomplete)
+CREATE REMOTE b;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--            ^^ - meta.statement - meta.remote-service-binding
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^ - entity.name
+--             ^ punctuation.terminator.statement.sql
+
+-- CREATE REMOTE SERVICE BINDING <binding name> TO (incomplete)
+CREATE REMOTE SERVICE BINDING b TO;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--                    ^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql
+--                                ^ - meta.statement - meta.remote-service-binding - meta.group
+--                              ^^ keyword.other.tsql
+--                                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
 -- ----------------------------------------------------------------------------
 
@@ -5074,6 +6022,68 @@ CREATE ROLE r AUTHORIZATION dbo;
 --            ^^^^^^^^^^^^^ storage.modifier.sql
 --                          ^^^ meta.role-name.sql
 --                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE ROUTE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ROUTE <route name> WITH ADDRESS = '<next hop address>'
+CREATE ROUTE r WITH ADDRESS = 'LOCAL';
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.route
+--^^^^^ meta.statement.create.sql - meta.route
+--     ^^^^^^^^ meta.statement.create.sql meta.route.sql - meta.clause.with.sql
+--             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.route.sql meta.clause.with.sql
+--                                   ^ - meta.statement - meta.route - meta.clause.with.sql
+--     ^^^^^ keyword.other.ddl.sql
+--           ^ entity.name.struct.other.sql
+--             ^^^^ keyword.other.sql
+--                  ^^^^^^^ constant.language.with.tsql
+--                          ^ keyword.operator.assignment.tsql
+--                            ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- CREATE ROUTE <route name> AUTHORIZATION <owner name> WITH SERVICE_NAME = '<service name>' ,
+--   BROKER_INSTANCE = '<broker instance identifier>' , LIFETIME = <route lifetime> ,
+--   ADDRESS = '<next hop address>' , MIRROR_ADDRESS = '<next hop mirror address>'
+CREATE ROUTE r AUTHORIZATION dbo
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.route
+--^^^^^ meta.statement.create.sql - meta.route
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.route.sql - meta.clause.with.sql
+--           ^ entity.name.struct.other.sql
+--             ^^^^^^^^^^^^^ storage.modifier.sql
+--                           ^^^ meta.role-name.sql
+    WITH SERVICE_NAME = '//a/s', BROKER_INSTANCE = 'D8D4D268-00A3-4C62-8F91-634B89C1E315',
+-- <- meta.statement.create.sql meta.route.sql - meta.clause.with.sql
+--^^ meta.statement.create.sql meta.route.sql - meta.clause.with.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.route.sql meta.clause.with.sql
+--  ^^^^ keyword.other.sql
+--       ^^^^^^^^^^^^ constant.language.with.tsql
+--                    ^ keyword.operator.assignment.tsql
+--                      ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                               ^ keyword.operator.assignment.tsql
+--                                                                                       ^ punctuation.separator.sequence.sql
+    LIFETIME = 259200, ADDRESS = 'TCP://h:1234', MIRROR_ADDRESS = 'TCP://m:1234';
+-- <- meta.statement.create.sql meta.route.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.route.sql meta.clause.with.sql
+--                                                                              ^ - meta.statement - meta.route - meta.clause.with.sql
+--  ^^^^^^^^ constant.language.with.tsql
+--             ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^^^^^^^ constant.language.with.tsql
+--                               ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                               ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                              ^ punctuation.terminator.statement.sql
+
+-- CREATE ROUTE <route name> WITH ADDRESS = '<next hop address>' (unterminated)
+CREATE ROUTE r WITH ADDRESS = 'LOCAL'
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.route
+--^^^^^ meta.statement.create.sql - meta.route
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.route.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create.sql - meta.route - meta.clause.with.sql
+--^^^^^^ meta.statement.select.sql - meta.statement.create.sql - meta.route - meta.clause.with.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE RULE statements
@@ -5220,6 +6230,74 @@ CREATE SEQUENCE s
 --  ^^^^^ storage.modifier.tsql
 --        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE SERVICE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE SERVICE <service name> ON QUEUE <queue name>
+CREATE SERVICE s ON QUEUE q;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.service
+--^^^^^ meta.statement.create.sql - meta.service
+--     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.service.sql
+--                         ^ - meta.statement - meta.service
+--     ^^^^^^^ keyword.other.ddl.sql
+--             ^ entity.name.struct.other.sql
+--               ^^ keyword.other.tsql
+--                  ^^^^^ storage.type.tsql
+--                        ^ meta.other-name.sql
+--                         ^ punctuation.terminator.statement.sql
+
+-- CREATE SERVICE <service name> AUTHORIZATION <owner name> ON QUEUE <schema name> .
+--   <queue name> ( <contract name> , [DEFAULT] )
+CREATE SERVICE [//a/s] AUTHORIZATION dbo ON QUEUE dbo.q
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.service
+--^^^^^ meta.statement.create.sql - meta.service
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.service.sql - meta.group
+--             ^^^^^^^ entity.name.struct.other.sql
+--                     ^^^^^^^^^^^^^ storage.modifier.sql
+--                                   ^^^ meta.role-name.sql
+--                                       ^^ keyword.other.tsql
+--                                          ^^^^^ storage.type.tsql
+--                                                ^^^^^ meta.other-name.sql
+    ([//a/c], [DEFAULT]);
+-- <- meta.statement.create.sql meta.service.sql - meta.group
+--^^ meta.statement.create.sql meta.service.sql - meta.group
+--  ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.service.sql meta.group.sql
+--                      ^ - meta.statement - meta.service - meta.group
+--  ^ meta.group.sql punctuation.section.group.begin.sql
+--   ^^^^^^^ meta.other-name.sql
+--          ^ punctuation.separator.sequence.sql
+--            ^^^^^^^^^ meta.other-name.sql
+--                     ^ meta.group.sql punctuation.section.group.end.sql
+--                      ^ punctuation.terminator.statement.sql
+
+-- CREATE SERVICE <service name> ON QUEUE <queue name> ( <contract name> )
+CREATE SERVICE s ON
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.service
+--^^^^^ meta.statement.create.sql - meta.service
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.service.sql
+--               ^^ keyword.other.tsql
+QUEUE
+-- <- meta.statement.create.sql meta.service.sql storage.type.tsql
+--^^^ meta.statement.create.sql meta.service.sql storage.type.tsql
+q (c);
+-- <- meta.statement.create.sql meta.service.sql meta.other-name.sql
+--^^^ meta.statement.create.sql meta.service.sql
+--   ^ - meta.statement - meta.service
+--^ meta.group.sql punctuation.section.group.begin.sql
+-- ^ meta.other-name.sql
+--  ^ meta.group.sql punctuation.section.group.end.sql
+--   ^ punctuation.terminator.statement.sql
+
+-- CREATE SERVICE <service name> ON (incomplete)
+CREATE SERVICE s ON;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.service
+--^^^^^ meta.statement.create.sql - meta.service
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.service.sql
+--                 ^ - meta.statement - meta.service - meta.group
+--               ^^ keyword.other.tsql
+--                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE STATISTICS statements
@@ -7877,6 +8955,21 @@ DROP ASYMMETRIC KEY k REMOVE PROVIDER KEY;
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP BROKER PRIORITY statements
+-- ----------------------------------------------------------------------------
+
+-- DROP BROKER PRIORITY <conversation priority name>
+DROP BROKER PRIORITY p;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.broker-priority
+--^^^^^^^^^^ meta.statement.drop.sql - meta.broker-priority
+--          ^^^^^^^^^^ meta.statement.drop.sql meta.broker-priority.sql
+--                    ^ - meta.statement - meta.broker-priority
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^^ keyword.other.ddl.sql
+--                   ^ meta.other-name.sql
+--                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP CAST statements
 -- ----------------------------------------------------------------------------
 
@@ -7942,6 +9035,20 @@ DROP DATABASE SCOPED CONFIGURATION c;
 DROP CONSTRAINT x;
 --   ^^^^^^^^^^ - keyword.other.ddl
 --              ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- DROP CONTRACT statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CONTRACT <contract name>
+DROP CONTRACT c;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.contract
+--^^^ meta.statement.drop.sql - meta.contract
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.contract.sql
+--             ^ - meta.statement - meta.contract
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.other-name.sql
+--             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP CREDENTIAL statements
@@ -8108,6 +9215,30 @@ DROP MASTER KEY;
 --             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP MESSAGE TYPE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP MESSAGE TYPE <message type name>
+DROP MESSAGE TYPE m;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^^ meta.statement.drop.sql - meta.message-type
+--           ^^^^^^ meta.statement.drop.sql meta.message-type.sql - meta.type
+--                 ^ - meta.statement - meta.message-type
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^^^^ keyword.other.ddl.sql
+--                ^ meta.other-name.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- DROP MESSAGE <name> (incomplete)
+DROP MESSAGE m;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.message-type
+--^^^^^^^^^^ meta.statement.drop.sql - meta.message-type
+--           ^^ - meta.statement - meta.message-type
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^ - meta.other-name
+--            ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP ORDERING statements
 -- ----------------------------------------------------------------------------
 
@@ -8176,6 +9307,59 @@ DROP PROPERTY GRAPH g;
 --                  ^ - meta.graph - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- DROP QUEUE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP QUEUE <schema name> . <queue name>
+DROP QUEUE dbo.q;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.queue
+--^^^ meta.statement.drop.sql - meta.queue
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.queue.sql
+--              ^ - meta.statement - meta.queue
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^^^^ meta.other-name.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP REMOTE SERVICE BINDING statements
+-- ----------------------------------------------------------------------------
+
+-- DROP REMOTE SERVICE BINDING <binding name>
+DROP REMOTE SERVICE BINDING b;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.remote-service-binding
+--                  ^^^^^^^^^ meta.statement.drop.sql meta.remote-service-binding.sql
+--                           ^ - meta.statement - meta.remote-service-binding
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql - meta.service
+--                  ^^^^^^^ keyword.other.ddl.sql
+--                          ^ meta.other-name.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- DROP REMOTE <name> (incomplete)
+DROP REMOTE b;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.remote-service-binding
+--^^^^^^^^^ meta.statement.drop.sql - meta.remote-service-binding
+--          ^^ - meta.statement - meta.remote-service-binding
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^ - meta.other-name
+--           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP ROUTE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ROUTE <route name>
+DROP ROUTE r;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.route
+--^^^ meta.statement.drop.sql - meta.route
+--   ^^^^^^^ meta.statement.drop.sql meta.route.sql
+--          ^ - meta.statement - meta.route
+--   ^^^^^ keyword.other.ddl.sql
+--         ^ meta.other-name.sql
+--          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP RULE statements
 -- ----------------------------------------------------------------------------
 
@@ -8221,6 +9405,20 @@ DROP SEQUENCE s1, s2;
 --              ^ punctuation.separator.sequence.sql
 --                ^^ meta.other-name.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SERVICE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SERVICE <service name>
+DROP SERVICE s;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.service
+--^^^ meta.statement.drop.sql - meta.service
+--   ^^^^^^^^^ meta.statement.drop.sql meta.service.sql
+--            ^ - meta.statement - meta.service
+--   ^^^^^^^ keyword.other.ddl.sql
+--           ^ meta.other-name.sql
+--            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP STATISTICS statements

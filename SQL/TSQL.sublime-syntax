@@ -45,14 +45,21 @@ contexts:
       scope: keyword.other.ddl.sql
     - include: tsql-create-aggregate
     - include: tsql-create-assembly
+    - include: tsql-create-broker-priority
     - include: tsql-create-catalog
     - include: tsql-create-certificate
+    - include: tsql-create-contract
     - include: tsql-create-credential
     - include: tsql-master-key
     - include: tsql-create-key
     - include: tsql-create-login
+    - include: tsql-create-message-type
     - include: tsql-create-partition-object
+    - include: tsql-create-queue
+    - include: tsql-create-remote-service-binding
+    - include: tsql-create-route
     - include: tsql-create-rule
+    - include: tsql-create-service
     - include: tsql-create-statistics
     - include: tsql-create-synonym
     - include: tsql-create-user
@@ -116,6 +123,69 @@ contexts:
     - include: tsql-create-from-keywords
     - include: create-with-clauses
     - include: inside-create-common-statement
+
+###[ DDL CREATE BROKER PRIORITY STATEMENTS ]###################################
+
+  tsql-create-broker-priority:
+    # <create broker priority statement> ::= CREATE BROKER PRIORITY <conversation priority name>
+    #   FOR CONVERSATION [ SET ( [ CONTRACT_NAME = { <contract name> | ANY } ]
+    #   [ [ , ] LOCAL_SERVICE_NAME = { <local service name> | ANY } ]
+    #   [ [ , ] REMOTE_SERVICE_NAME = { '<remote service name>' | ANY } ]
+    #   [ [ , ] PRIORITY_LEVEL = { <priority value> | DEFAULT } ] ) ]
+    # (BROKER: ddl_target_other_prefixes)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-broker-priority-transact-sql
+    - match: \b(?i:priority)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-broker-priority-meta
+        - tsql-inside-create-broker-priority-statement
+        - expect-other-creation-name
+
+  tsql-broker-priority-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.broker-priority.sql
+    - include: immediately-pop
+
+  tsql-inside-create-broker-priority-statement:
+    - include: tsql-broker-priority-clauses
+    - include: inside-create-common-statement
+
+  tsql-broker-priority-clauses:
+    # see <create broker priority statement>: FOR CONVERSATION [ SET ( ... ) ]
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-conversation-keyword
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-maybe-broker-priority-set-group
+
+  tsql-maybe-broker-priority-set-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-broker-priority-set-group
+    - include: else-pop
+
+  tsql-inside-broker-priority-set-group:
+    # see <create broker priority statement>: CONTRACT_NAME | LOCAL_SERVICE_NAME
+    #   | REMOTE_SERVICE_NAME = { <name> | ANY } (other options: generic)
+    - meta_scope: meta.group.sql
+    - match: \b(?i:contract_name|local_service_name|remote_service_name)\b
+      scope: constant.language.with.tsql
+      push:
+        - tsql-expect-broker-priority-criterion-value
+        - tsql-maybe-assignment-operator
+    - include: tsql-inside-with-group
+
+  tsql-expect-broker-priority-criterion-value:
+    - match: \b(?i:any)\b
+      scope: constant.language.tsql
+    - include: strings
+    - include: expect-other-name
+
+  tsql-maybe-conversation-keyword:
+    - match: \b(?i:conversation)\b
+      scope: keyword.other.ddl.tsql
+    - include: else-pop
 
 ###[ DDL CREATE CATALOG STATEMENTS ]###########################################
 
@@ -219,6 +289,43 @@ contexts:
     - match: \b(?i:assembly)\b
       scope: storage.type.tsql
       set: expect-other-name
+
+###[ DDL CREATE CONTRACT STATEMENTS ]##########################################
+
+  tsql-create-contract:
+    # <create contract statement> ::= CREATE CONTRACT <contract name> [ AUTHORIZATION <owner name> ]
+    #   ( { <message type name> | [DEFAULT] } SENT BY { INITIATOR | TARGET | ANY } [ , ... ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-contract-transact-sql
+    - match: \b(?i:contract)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-contract-meta
+        - tsql-inside-create-contract-statement
+        - expect-other-creation-name
+
+  tsql-contract-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.contract.sql
+    - include: immediately-pop
+
+  tsql-inside-create-contract-statement:
+    - include: authorization-clauses
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: tsql-inside-create-contract-group
+    - include: inside-create-common-statement
+
+  tsql-inside-create-contract-group:
+    # see <create contract statement>: <message type name> SENT BY { INITIATOR | TARGET | ANY }
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
+    - match: \b(?i:sent|by)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:initiator|target|any)\b
+      scope: constant.language.tsql
+    - include: expect-other-names
 
 ###[ DDL CREATE CREDENTIAL STATEMENTS ]########################################
 
@@ -386,6 +493,12 @@ contexts:
   tsql-inside-master-key-with-clause:
     # see <alter master key statement>: REGENERATE WITH ENCRYPTION BY PASSWORD = '<password>'
     - include: tsql-encryption-clauses
+    # see <alter service master key statement>: WITH { OLD | NEW }_ACCOUNT = '<account name>' ,
+    #   { OLD | NEW }_PASSWORD = '<password>'
+    - match: \b(?i:(?:old|new)_(?:account|password))\b
+      scope: constant.language.with.tsql
+      push: tsql-maybe-string-assignment-value
+    - include: comma-separators
     - include: else-pop
 
   tsql-maybe-external-provider-keyword:
@@ -428,6 +541,69 @@ contexts:
     - match: \b(?i:external)\b
       scope: storage.modifier.tsql
       set: tsql-maybe-external-provider-keyword
+
+###[ DDL CREATE MESSAGE TYPE STATEMENTS ]######################################
+
+  tsql-create-message-type:
+    # <create message type statement> ::= CREATE MESSAGE TYPE <message type name>
+    #   [ AUTHORIZATION <owner name> ] [ VALIDATION = { NONE | EMPTY | WELL_FORMED_XML
+    #   | VALID_XML WITH SCHEMA COLLECTION <schema collection name> } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-message-type-transact-sql
+    - match: \b(?i:message)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-message-type-keyword
+
+  tsql-maybe-create-message-type-keyword:
+    - match: \b(?i:type)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-message-type-meta
+        - tsql-inside-create-message-type-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-inside-create-message-type-statement:
+    - include: authorization-clauses
+    - include: tsql-message-type-validation-clauses
+    - include: inside-create-common-statement
+
+  tsql-message-type-validation-clauses:
+    # see <create message type statement>: VALIDATION = { ... }
+    - match: \b(?i:validation)\b
+      scope: keyword.other.ddl.tsql
+      push:
+        - tsql-maybe-message-type-validation-value
+        - tsql-maybe-assignment-operator
+
+  tsql-maybe-message-type-validation-value:
+    - match: \b(?i:none|empty|well_formed_xml)\b
+      scope: constant.language.tsql
+    - match: \b(?i:valid_xml)\b
+      scope: constant.language.tsql
+      set: tsql-maybe-valid-xml-with-clause
+    - include: else-pop
+
+  tsql-maybe-valid-xml-with-clause:
+    # see <create message type statement>: VALID_XML WITH SCHEMA COLLECTION <schema collection name>
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      set:
+        - with-clause-meta
+        - tsql-inside-valid-xml-with-clause
+    - include: else-pop
+
+  tsql-inside-valid-xml-with-clause:
+    - match: \b(?i:schema)\b
+      scope: storage.modifier.tsql
+    - match: \b(?i:collection)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - include: else-pop
+
+  tsql-message-type-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.message-type.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE PARTITION STATEMENTS ]#########################################
 
@@ -520,6 +696,132 @@ contexts:
     - meta_scope: meta.partition-scheme.sql
     - include: immediately-pop
 
+###[ DDL CREATE QUEUE STATEMENTS ]#############################################
+
+  tsql-create-queue:
+    # <create queue statement> ::= CREATE QUEUE <queue name> [ WITH <queue option> [ , ... ] ]
+    #   [ ON { <filegroup> | [DEFAULT] } ]
+    # <queue option> ::= STATUS = { ON | OFF } | RETENTION = { ON | OFF }
+    #   | ACTIVATION ( [ STATUS = { ON | OFF } , ] PROCEDURE_NAME = <procedure name> ,
+    #   MAX_QUEUE_READERS = <max readers> , EXECUTE AS { SELF | '<user name>' | OWNER } )
+    #   | POISON_MESSAGE_HANDLING ( [ STATUS = { ON | OFF } ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-queue-transact-sql
+    - match: \b(?i:queue)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-queue-meta
+        - tsql-inside-create-queue-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-queue-statement:
+    - include: tsql-queue-with-clauses
+    - include: tsql-filegroup-clause
+    - include: inside-create-common-statement
+
+  tsql-queue-with-clauses:
+    # WITH <queue option> [ , ... ] of CREATE | ALTER QUEUE (also REBUILD | REORGANIZE WITH ( ... ))
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-queue-option-list
+
+  tsql-queue-option-list:
+    # see <queue option>
+    # (ON <filegroup> follows the options)
+    - match: (?=\b(?i:on)\b)
+      pop: 1
+    - match: \b(?i:activation)\b
+      scope: constant.language.with.tsql
+      push: tsql-maybe-queue-activation-group
+    - include: tsql-database-option-list
+
+  tsql-maybe-queue-activation-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-queue-activation-group
+    - include: else-pop
+
+  tsql-inside-queue-activation-group:
+    # see <queue option>: ACTIVATION ( ... ), <alter queue statement>: ACTIVATION ( DROP )
+    - meta_scope: meta.group.sql
+    - match: \b(?i:drop)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:procedure_name)\b
+      scope: constant.language.with.tsql
+      push:
+        - expect-function-name
+        - tsql-maybe-assignment-operator
+    - include: tsql-execute-as-clauses
+    - include: tsql-inside-with-group
+
+  tsql-queue-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.queue.sql
+    - include: immediately-pop
+
+###[ DDL CREATE REMOTE SERVICE BINDING STATEMENTS ]############################
+
+  tsql-create-remote-service-binding:
+    # <create remote service binding statement> ::= CREATE REMOTE SERVICE BINDING <binding name>
+    #   [ AUTHORIZATION <owner name> ] TO SERVICE '<service name>'
+    #   WITH USER = <user name> [ , ANONYMOUS = { ON | OFF } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-remote-service-binding-transact-sql
+    - match: \b(?i:remote)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-remote-service-binding-type
+
+  tsql-maybe-create-remote-service-binding-type:
+    - include: tsql-remote-service-keywords
+    - match: \b(?i:binding)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-remote-service-binding-meta
+        - tsql-inside-create-remote-service-binding-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-inside-create-remote-service-binding-statement:
+    - include: authorization-clauses
+    - match: \b(?i:to)\b
+      scope: keyword.other.tsql
+      push: tsql-inside-remote-service-binding-to-clause
+    - include: tsql-remote-service-binding-with-clauses
+    - include: inside-create-common-statement
+
+  tsql-inside-remote-service-binding-to-clause:
+    # see <create remote service binding statement>: TO SERVICE '<service name>'
+    - match: \b(?i:service)\b
+      scope: storage.type.tsql
+    - include: else-pop
+
+  tsql-remote-service-binding-with-clauses:
+    # WITH [ USER = <user name> ] [ , ANONYMOUS = { ON | OFF } ] of CREATE | ALTER REMOTE SERVICE
+    # BINDING
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-inside-remote-service-binding-with-clause
+
+  tsql-inside-remote-service-binding-with-clause:
+    - match: \b(?i:user)\b
+      scope: constant.language.with.tsql
+      push:
+        - expect-role-name
+        - tsql-maybe-assignment-operator
+    - include: tsql-database-option-list
+
+  tsql-remote-service-binding-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.remote-service-binding.sql
+    - include: immediately-pop
+
+  tsql-remote-service-keywords:
+    # SERVICE of REMOTE SERVICE BINDING
+    - match: \b(?i:service)\b
+      scope: keyword.other.ddl.sql
+
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
   inside-create-role-statement:
@@ -527,6 +829,31 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-role-transact-sql
     - meta_prepend: true
     - include: authorization-clauses
+
+###[ DDL CREATE ROUTE STATEMENTS ]#############################################
+
+  tsql-create-route:
+    # <create route statement> ::= CREATE ROUTE <route name> [ AUTHORIZATION <owner name> ]
+    #   WITH [ SERVICE_NAME = '<service name>' , ] [ BROKER_INSTANCE = '<broker instance>' , ]
+    #   [ LIFETIME = <route lifetime> , ] ADDRESS = '<next hop address>'
+    #   [ , MIRROR_ADDRESS = '<next hop mirror address>' ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-route-transact-sql
+    - match: \b(?i:route)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-route-meta
+        - tsql-inside-create-route-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-route-statement:
+    - include: authorization-clauses
+    - include: tsql-option-list-with-clauses
+    - include: inside-create-common-statement
+
+  tsql-route-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.route.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE RULE STATEMENTS ]##############################################
 
@@ -576,29 +903,8 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: tsql-inside-create-database-as-clause
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-database-option-list
+    - include: tsql-option-list-with-clauses
     - include: tsql-option-groups
-
-  tsql-database-option-list:
-    # <option> ::= <option name> [ = ] <value> | <option name> [ = ON ] ( <option> [ , ... ] )
-    #   (generic: option names and bare values are option constants)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
-    # (inline: WITH <termination> of ALTER DATABASE ... SET follows the options)
-    - match: (?=\b(?i:with)\b)
-      pop: 1
-    - include: pop-before-statement-end
-    - include: onoff-constants
-    - include: tsql-option-groups
-    - match: =
-      scope: keyword.operator.assignment.tsql
-      push:
-        - tsql-with-other-assignment
-        - tsql-maybe-with-group-assignment
-    - include: tsql-with-simple-option-list
 
   tsql-inside-create-database-as-clause:
     # see <create database statement>: AS SNAPSHOT OF <source database name>
@@ -657,6 +963,31 @@ contexts:
       scope: constant.language.tsql
     - include: else-pop
 
+  tsql-option-list-with-clauses:
+    # WITH <option> [ , ... ] of CREATE DATABASE, CREATE | ALTER ROUTE (generic option list)
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-database-option-list
+
+  tsql-database-option-list:
+    # <option> ::= <option name> [ = ] <value> | <option name> [ = ON ] ( <option> [ , ... ] )
+    #   (generic: option names and bare values are option constants)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
+    # (inline: WITH <termination> of ALTER DATABASE ... SET follows the options)
+    - match: (?=\b(?i:with)\b)
+      pop: 1
+    - include: pop-before-statement-end
+    - include: onoff-constants
+    - include: tsql-option-groups
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      push:
+        - tsql-with-other-assignment
+        - tsql-maybe-with-group-assignment
+    - include: tsql-with-simple-option-list
+
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
   sequence-options:
@@ -668,6 +999,58 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:cache)\b
       scope: storage.modifier.tsql
+
+###[ DDL CREATE SERVICE STATEMENTS ]###########################################
+
+  tsql-create-service:
+    # <create service statement> ::= CREATE SERVICE <service name> [ AUTHORIZATION <owner name> ]
+    #   ON QUEUE [ <schema name> . ] <queue name> [ ( { <contract name> | [DEFAULT] } [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-service-transact-sql
+    - match: \b(?i:service)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-service-meta
+        - tsql-inside-create-service-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-service-statement:
+    - include: authorization-clauses
+    - include: tsql-service-clauses
+    - include: inside-create-common-statement
+
+  tsql-service-clauses:
+    # ON QUEUE <queue name> and the contract list of CREATE | ALTER SERVICE
+    - match: \b(?i:on)\b
+      scope: keyword.other.tsql
+      push: tsql-inside-service-on-clause
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: tsql-inside-service-contract-group
+
+  tsql-inside-service-contract-group:
+    # see <create service statement>: ( { <contract name> | [DEFAULT] } [ , ... ] )
+    # see <alter service statement>: ( { ADD | DROP } CONTRACT <contract name> [ , ... ] )
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
+    - match: \b(?i:add|drop)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:contract)\b
+      scope: storage.type.tsql
+    - include: expect-other-names
+
+  tsql-inside-service-on-clause:
+    # see <create service statement>: ON QUEUE [ <schema name> . ] <queue name>
+    - match: \b(?i:queue)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - include: else-pop
+
+  tsql-service-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.service.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE STATISTICS STATEMENTS ]########################################
 
@@ -904,11 +1287,18 @@ contexts:
     - meta_prepend: true
     - include: tsql-drop-aggregate
     - include: tsql-drop-assembly
+    - include: tsql-drop-broker-priority
     - include: tsql-drop-catalog
     - include: tsql-drop-certificate
+    - include: tsql-drop-contract
     - include: tsql-drop-credential
     - include: tsql-drop-key
+    - include: tsql-drop-message-type
+    - include: tsql-drop-queue
+    - include: tsql-drop-remote-service-binding
+    - include: tsql-drop-route
     - include: tsql-drop-rule
+    - include: tsql-drop-service
     - include: tsql-drop-statistics
     - include: tsql-drop-synonym
     - include: tsql-partition-object
@@ -957,6 +1347,18 @@ contexts:
         - tsql-with-simple-option-list
     - include: else-pop
 
+###[ DDL DROP BROKER PRIORITY STATEMENTS ]#####################################
+
+  tsql-drop-broker-priority:
+    # <drop broker priority statement> ::= DROP BROKER PRIORITY <conversation priority name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-broker-priority-transact-sql
+    - match: \b(?i:priority)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-broker-priority-meta
+        - inside-drop-common-statement
+        - expect-other-name
+
 ###[ DDL DROP CATALOG STATEMENTS ]#############################################
 
   tsql-drop-catalog:
@@ -982,6 +1384,18 @@ contexts:
         - inside-drop-common-statement
         - expect-other-name
         - maybe-if-exists-clause
+
+###[ DDL DROP CONTRACT STATEMENTS ]############################################
+
+  tsql-drop-contract:
+    # <drop contract statement> ::= DROP CONTRACT <contract name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-contract-transact-sql
+    - match: \b(?i:contract)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-contract-meta
+        - inside-drop-common-statement
+        - expect-other-name
 
 ###[ DDL DROP CREDENTIAL STATEMENTS ]##########################################
 
@@ -1043,6 +1457,67 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DDL DROP MESSAGE TYPE STATEMENTS ]########################################
+
+  tsql-drop-message-type:
+    # <drop message type statement> ::= DROP MESSAGE TYPE <message type name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-message-type-transact-sql
+    - match: \b(?i:message)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-message-type-keyword
+
+  tsql-maybe-drop-message-type-keyword:
+    - match: \b(?i:type)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-message-type-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
+###[ DDL DROP QUEUE STATEMENTS ]###############################################
+
+  tsql-drop-queue:
+    # <drop queue statement> ::= DROP QUEUE <queue name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-queue-transact-sql
+    - match: \b(?i:queue)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-queue-meta
+        - inside-drop-common-statement
+        - expect-other-name
+
+###[ DDL DROP REMOTE SERVICE BINDING STATEMENTS ]##############################
+
+  tsql-drop-remote-service-binding:
+    # <drop remote service binding statement> ::= DROP REMOTE SERVICE BINDING <binding name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-remote-service-binding-transact-sql
+    - match: \b(?i:remote)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-remote-service-binding-type
+
+  tsql-maybe-drop-remote-service-binding-type:
+    - include: tsql-remote-service-keywords
+    - match: \b(?i:binding)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-remote-service-binding-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
+###[ DDL DROP ROUTE STATEMENTS ]###############################################
+
+  tsql-drop-route:
+    # <drop route statement> ::= DROP ROUTE <route name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-route-transact-sql
+    - match: \b(?i:route)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-route-meta
+        - inside-drop-common-statement
+        - expect-other-name
+
 ###[ DDL DROP RULE STATEMENTS ]################################################
 
   tsql-drop-rule:
@@ -1065,6 +1540,18 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-database-name
+
+###[ DDL DROP SERVICE STATEMENTS ]#############################################
+
+  tsql-drop-service:
+    # <drop service statement> ::= DROP SERVICE <service name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-service-transact-sql
+    - match: \b(?i:service)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-service-meta
+        - inside-drop-common-statement
+        - expect-other-name
 
 ###[ DDL DROP STATISTICS STATEMENTS ]##########################################
 
@@ -1116,10 +1603,16 @@ contexts:
     - meta_prepend: true
     - include: tsql-alter-assembly
     - include: tsql-alter-authorization
+    - include: tsql-alter-broker-priority
     - include: tsql-alter-catalog
     - include: tsql-alter-certificate
     - include: tsql-alter-configuration
     - include: tsql-alter-credential
+    - include: tsql-alter-message-type
+    - include: tsql-alter-queue
+    - include: tsql-alter-remote-service-binding
+    - include: tsql-alter-route
+    - include: tsql-alter-service
     - include: tsql-alter-trigger
     - include: tsql-alter-view
     - include: tsql-partition-object
@@ -1190,6 +1683,11 @@ contexts:
     - meta_prepend: true
     - include: tsql-with-options-clause
 
+  tsql-rebuild-keywords:
+    # REBUILD | REORGANIZE of ALTER FULLTEXT CATALOG | QUEUE
+    - match: \b(?i:rebuild|reorganize)\b
+      scope: keyword.other.ddl.tsql
+
 ###[ DDL ALTER ASSEMBLY STATEMENTS ]###########################################
 
   tsql-alter-assembly:
@@ -1205,6 +1703,24 @@ contexts:
         - expect-other-name
         - maybe-alter-other-if-exists-clause
 
+###[ DDL ALTER BROKER PRIORITY STATEMENTS ]####################################
+
+  tsql-alter-broker-priority:
+    # <alter broker priority statement> ::= ALTER BROKER PRIORITY <conversation priority name>
+    #   FOR CONVERSATION SET ( [ CONTRACT_NAME = { <contract name> | ANY } ] [ ... ] )
+    #   (the options of <create broker priority statement>)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-broker-priority-transact-sql
+    - match: \b(?i:priority)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-broker-priority-meta
+        - tsql-inside-alter-broker-priority-statement
+        - expect-other-name
+
+  tsql-inside-alter-broker-priority-statement:
+    - include: tsql-broker-priority-clauses
+    - include: inside-alter-common-statement
+
 ###[ DDL ALTER CATALOG STATEMENTS ]############################################
 
   tsql-alter-catalog:
@@ -1219,8 +1735,7 @@ contexts:
         - expect-other-name
 
   tsql-inside-alter-catalog-statement:
-    - match: \b(?i:rebuild|reorganize)\b
-      scope: keyword.other.ddl.tsql
+    - include: tsql-rebuild-keywords
     - include: tsql-catalog-as-default-clauses
     - include: create-with-clauses
     - include: inside-alter-common-statement
@@ -1393,6 +1908,85 @@ contexts:
       scope: keyword.other.ddl.tsql
     - include: inside-alter-common-statement
 
+###[ DDL ALTER MESSAGE TYPE STATEMENTS ]#######################################
+
+  tsql-alter-message-type:
+    # <alter message type statement> ::= ALTER MESSAGE TYPE <message type name>
+    #   VALIDATION = { NONE | EMPTY | WELL_FORMED_XML
+    #   | VALID_XML WITH SCHEMA COLLECTION <schema collection name> }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-message-type-transact-sql
+    - match: \b(?i:message)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-message-type-keyword
+
+  tsql-maybe-alter-message-type-keyword:
+    - match: \b(?i:type)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-message-type-meta
+        - tsql-inside-alter-message-type-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-message-type-statement:
+    - include: tsql-message-type-validation-clauses
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER QUEUE STATEMENTS ]##############################################
+
+  tsql-alter-queue:
+    # <alter queue statement> ::= ALTER QUEUE <queue name> { WITH <queue option> [ , ... ]
+    #   | REBUILD [ WITH ( MAXDOP = <max degree of parallelism> ) ]
+    #   | REORGANIZE [ WITH ( LOB_COMPACTION = { ON | OFF } ) ]
+    #   | MOVE TO { <filegroup> | "default" } }
+    # (<queue option> as in CREATE QUEUE, also ACTIVATION ( DROP ))
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-queue-transact-sql
+    - match: \b(?i:queue)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-queue-meta
+        - tsql-inside-alter-queue-statement
+        - expect-other-name
+
+  tsql-inside-alter-queue-statement:
+    - include: tsql-queue-with-clauses
+    - include: tsql-rebuild-keywords
+    - match: \b(?i:move)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-alter-queue-move-action
+    - include: inside-alter-common-statement
+
+  tsql-inside-alter-queue-move-action:
+    # see <alter queue statement>: MOVE TO { <filegroup> | "default" }
+    - match: \b(?i:to)\b
+      scope: keyword.other.tsql
+      set: tsql-expect-filegroup-name
+    - include: else-pop
+
+###[ DDL ALTER REMOTE SERVICE BINDING STATEMENTS ]#############################
+
+  tsql-alter-remote-service-binding:
+    # <alter remote service binding statement> ::= ALTER REMOTE SERVICE BINDING <binding name>
+    #   WITH [ USER = <user name> ] [ , ANONYMOUS = { ON | OFF } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-remote-service-binding-transact-sql
+    - match: \b(?i:remote)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-remote-service-binding-type
+
+  tsql-maybe-alter-remote-service-binding-type:
+    - include: tsql-remote-service-keywords
+    - match: \b(?i:binding)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-remote-service-binding-meta
+        - tsql-inside-alter-remote-service-binding-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-remote-service-binding-statement:
+    - include: tsql-remote-service-binding-with-clauses
+    - include: inside-alter-common-statement
+
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
   inside-alter-role-statement:
@@ -1407,6 +2001,25 @@ contexts:
       scope: keyword.other.ddl.sql
       set: expect-role-name
     - include: else-pop
+
+###[ DDL ALTER ROUTE STATEMENTS ]##############################################
+
+  tsql-alter-route:
+    # <alter route statement> ::= ALTER ROUTE <route name> WITH [ SERVICE_NAME = '<service name>' ]
+    #   [ [ , ] BROKER_INSTANCE = '<broker instance>' ] [ [ , ] LIFETIME = <route lifetime> ]
+    #   [ [ , ] ADDRESS = '<next hop address>' ]
+    #   [ [ , ] MIRROR_ADDRESS = '<next hop mirror address>' ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-route-transact-sql
+    - match: \b(?i:route)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-route-meta
+        - tsql-inside-alter-route-statement
+        - expect-other-name
+
+  tsql-inside-alter-route-statement:
+    - include: tsql-option-list-with-clauses
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
@@ -1512,6 +2125,31 @@ contexts:
       scope: constant.language.with.tsql
     - include: numbers
     - include: else-pop
+
+###[ DDL ALTER SERVICE STATEMENTS ]############################################
+
+  tsql-alter-service:
+    # <alter service statement> ::= ALTER SERVICE <service name>
+    #   [ ON QUEUE [ <schema name> . ] <queue name> ]
+    #   [ ( { ADD | DROP } CONTRACT <contract name> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-transact-sql
+    # <alter service master key statement> ::= ALTER SERVICE MASTER KEY [ [ FORCE ] REGENERATE
+    #   | WITH { OLD_ACCOUNT = '<account name>' , OLD_PASSWORD = '<password>'
+    #   | NEW_ACCOUNT = '<account name>' , NEW_PASSWORD = '<password>' } ]
+    # (SERVICE MASTER on one line: the master key tree takes MASTER KEY)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-master-key-transact-sql
+    - match: \b(?i:service)\b(?=\s+(?i:master)\b)
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:service)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-service-meta
+        - tsql-inside-alter-service-statement
+        - expect-other-name
+
+  tsql-inside-alter-service-statement:
+    - include: tsql-service-clauses
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -2839,13 +3477,17 @@ contexts:
   tsql-inside-function-with-clause:
     - match: \b{{routine_options}}\b
       scope: constant.language.with.tsql
+    - include: tsql-execute-as-clauses
+    - include: comma-separators
+    - include: else-pop
+
+  tsql-execute-as-clauses:
     # <execute as clause> ::= { EXEC | EXECUTE } AS { CALLER | SELF | OWNER | '<user name>' }
+    #   (routine options, queue activation)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/execute-as-clause-transact-sql
     - match: \b(?i:exec(?:ute)?)\b
       scope: constant.language.with.tsql
       push: tsql-inside-function-execute-clause
-    - include: comma-separators
-    - include: else-pop
 
   tsql-inside-function-execute-clause:
     - match: \b(?i:as)\b
@@ -3638,9 +4280,9 @@ variables:
     (?xi: aggregate | assembly | catalog | certificate | credential
     | database | key | login | role | rule | schema | sequence | statistics | synonym | trigger
     | type | user | view )
-  # ASYMMETRIC KEY, SYMMETRIC KEY, DATABASE SCOPED CREDENTIAL (DATABASE alone is a schema;
-  # FULLTEXT CATALOG: FULLTEXT is an index modifier)
-  ddl_target_other_prefixes: (?i:asymmetric|symmetric|database(?=\s+scoped\b)|scoped)
+  # ASYMMETRIC KEY, SYMMETRIC KEY, DATABASE SCOPED CREDENTIAL, BROKER PRIORITY (DATABASE alone
+  # is a schema; FULLTEXT CATALOG: FULLTEXT is an index modifier)
+  ddl_target_other_prefixes: (?i:asymmetric|symmetric|database(?=\s+scoped\b)|scoped|broker)
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
   # SYNONYM
 
