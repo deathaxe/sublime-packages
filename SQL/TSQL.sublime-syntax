@@ -1118,6 +1118,7 @@ contexts:
     - include: tsql-alter-authorization
     - include: tsql-alter-catalog
     - include: tsql-alter-certificate
+    - include: tsql-alter-configuration
     - include: tsql-alter-credential
     - include: tsql-alter-trigger
     - include: tsql-alter-view
@@ -1238,6 +1239,51 @@ contexts:
         - inside-alter-other-statement
         - expect-other-name
         - maybe-alter-other-if-exists-clause
+
+###[ DDL ALTER CONFIGURATION STATEMENTS ]######################################
+
+  tsql-alter-configuration:
+    # <alter database scoped configuration statement> ::= ALTER DATABASE SCOPED CONFIGURATION
+    #   { [ FOR SECONDARY ] SET <set options> | CLEAR PROCEDURE_CACHE [ <plan handle> ] }
+    # <set options> ::= <option name> = { ON | OFF | PRIMARY | <value> | ... }
+    # (DATABASE SCOPED: ddl_target_other_prefixes; no CREATE | DROP statement)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-configuration-transact-sql
+    - match: \b(?i:configuration)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-configuration-meta
+        - tsql-inside-alter-configuration-statement
+
+  tsql-configuration-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.configuration.sql
+    - include: immediately-pop
+
+  tsql-inside-alter-configuration-statement:
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-for-secondary-keyword
+    # (SET ends the statement: its options end before the next statement)
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-database-option-list
+    - match: \b(?i:clear)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-alter-configuration-clear-action
+    - include: inside-alter-common-statement
+
+  tsql-inside-alter-configuration-clear-action:
+    # see <alter database scoped configuration statement>: CLEAR PROCEDURE_CACHE [ <plan handle> ]
+    # (the plan handle, a binary constant, follows in the statement)
+    - match: \b(?i:procedure_cache)\b
+      scope: keyword.other.ddl.tsql
+    - include: else-pop
+
+  tsql-maybe-for-secondary-keyword:
+    # see <alter database scoped configuration statement>: FOR SECONDARY
+    - match: \b(?i:secondary)\b
+      scope: keyword.other.ddl.tsql
+    - include: else-pop
 
 ###[ DDL ALTER CREDENTIAL STATEMENTS ]#########################################
 
@@ -3072,6 +3118,14 @@ contexts:
     - match: \b{{tsql_permission_words}}\b
       scope: constant.language.tsql
 
+  maybe-privilege-target-keyword:
+    # <securable class> of ALTER ANY <securable class>: DATABASE SCOPED CONFIGURATION
+    # (not in ddl_target_other: ALTER TABLE ... DROP <name> must not end at the word)
+    # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
+    - meta_prepend: true
+    - match: \b(?i:configuration)\b
+      scope: constant.language.sql
+
 ###[ WITH EXPRESSIONS ]########################################################
 
   tsql-maybe-encrypted-with:
@@ -3578,6 +3632,8 @@ variables:
   string_escape: (?:'')
   simple_identifier_break: (?![\w#@])
 
+  # (without CONFIGURATION: ALTER TABLE ... DROP configuration drops a constraint;
+  # privilege targets take it in maybe-privilege-target-keyword)
   ddl_target_other: |-
     (?xi: aggregate | assembly | catalog | certificate | credential
     | database | key | login | role | rule | schema | sequence | statistics | synonym | trigger

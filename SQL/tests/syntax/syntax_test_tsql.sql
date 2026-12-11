@@ -396,6 +396,150 @@ ALTER CERTIFICATE c WITH ACTIVE FOR BEGIN_DIALOG = ON;
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER CONFIGURATION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER DATABASE SCOPED CONFIGURATION SET <option name> = <value>
+ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP = 1;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
+--                                                ^ - meta.statement - meta.configuration
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                  ^^^ keyword.other.ddl.sql - keyword.other.verb - meta.statement.set
+--                                      ^^^^^^ constant.language.with.tsql
+--                                             ^ keyword.operator.assignment.tsql
+--                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION FOR SECONDARY SET <option name> = PRIMARY
+ALTER DATABASE SCOPED
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^ keyword.other.ddl.sql
+CONFIGURATION
+-- <- meta.statement.alter.sql meta.configuration.sql keyword.other.ddl.sql
+--^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+FOR SECONDARY
+-- <- meta.statement.alter.sql meta.configuration.sql keyword.other.ddl.tsql
+--^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--  ^^^^^^^^^ keyword.other.ddl.tsql
+SET MAXDOP = PRIMARY;
+-- <- meta.statement.alter.sql meta.configuration.sql keyword.other.ddl.sql - meta.statement.set
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                  ^ - meta.statement - meta.configuration
+--  ^^^^^^ constant.language.with.tsql
+--         ^ keyword.operator.assignment.tsql
+--           ^^^^^^^ string.unquoted.sql
+--                  ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION SET <option name> = ON
+ALTER DATABASE SCOPED CONFIGURATION SET LEGACY_CARDINALITY_ESTIMATION = ON;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
+--                                                                        ^ - meta.statement - meta.configuration
+--                                  ^^^ keyword.other.ddl.sql - keyword.other.verb - meta.statement.set
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                    ^ keyword.operator.assignment.tsql
+--                                                                      ^^ constant.language.boolean.sql
+--                                                                        ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION SET <option name> = WHEN_SUPPORTED
+ALTER DATABASE SCOPED CONFIGURATION SET ELEVATE_ONLINE = WHEN_SUPPORTED;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
+--                                                                     ^ - meta.statement - meta.configuration
+--                                      ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                     ^ keyword.operator.assignment.tsql
+--                                                       ^^^^^^^^^^^^^^ string.unquoted.sql
+--                                                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION SET TIME_ZONE = '<time zone>'
+ALTER DATABASE SCOPED CONFIGURATION SET TIME_ZONE = 'UTC';
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
+--                                                       ^ - meta.statement - meta.configuration
+--                                      ^^^^^^^^^ constant.language.with.tsql
+--                                                ^ keyword.operator.assignment.tsql
+--                                                  ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION CLEAR PROCEDURE_CACHE
+ALTER DATABASE SCOPED CONFIGURATION CLEAR PROCEDURE_CACHE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
+--                                                       ^ - meta.statement - meta.configuration
+--                                  ^^^^^ keyword.other.ddl.tsql
+--                                        ^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+--                                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION CLEAR PROCEDURE_CACHE <plan handle>
+ALTER DATABASE SCOPED CONFIGURATION CLEAR PROCEDURE_CACHE 0x06000500F443610F;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
+--                                                                          ^ - meta.statement - meta.configuration
+--                                  ^^^^^ keyword.other.ddl.tsql
+--                                        ^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+--                                                        ^^^^^^^^^^^^^^^^^^ meta.number.integer.hexadecimal.tsql
+--                                                                          ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION (incomplete)
+ALTER DATABASE SCOPED CONFIGURATION;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
+--                                 ^ - meta.statement - meta.configuration
+--                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION FOR (incomplete)
+ALTER DATABASE SCOPED CONFIGURATION FOR;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
+--                                     ^ - meta.statement - meta.configuration
+--                                  ^^^ keyword.other.ddl.tsql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION CLEAR (incomplete)
+ALTER DATABASE SCOPED CONFIGURATION CLEAR;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
+--                                       ^ - meta.statement - meta.configuration
+--                                  ^^^^^ keyword.other.ddl.tsql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE SCOPED CONFIGURATION SET <option name> = <value> (unterminated: ends before a SET statement)
+ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP = 1
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+SET NOCOUNT ON;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql - meta.statement.alter - meta.configuration
+--^^^^^^^^^^^^ meta.statement.set.sql - meta.statement.alter - meta.configuration
+
+-- ALTER DATABASE SCOPED CONFIGURATION FOR SECONDARY SET <option name> = <value> (unterminated: ends before the next statement)
+ALTER DATABASE SCOPED CONFIGURATION FOR SECONDARY SET MAXDOP = 1
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                  ^^^ keyword.other.ddl.tsql
+--                                      ^^^^^^^^^ keyword.other.ddl.tsql
+--                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.configuration
+--^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.configuration
+
+-- ----------------------------------------------------------------------------
 -- ALTER CREDENTIAL statements
 -- ----------------------------------------------------------------------------
 
@@ -801,7 +945,6 @@ ALTER DATABASE d REMOVE;
 --                     ^ - meta.statement - meta.schema
 --               ^^^^^^ keyword.other.ddl.tsql
 --                     ^ punctuation.terminator.statement.sql
-
 
 -- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
@@ -1598,6 +1741,15 @@ ALTER TABLE t DROP CONSTRAINT c;
 --                 ^^^^^^^^^^ keyword.other.ddl.sql
 --                            ^ meta.constraint-name.sql
 --                             ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP <constraint name> (named like an object type without DROP statement)
+ALTER TABLE t DROP configuration;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.statement.drop
+--                              ^ - meta.statement
+--            ^^^^ keyword.other.ddl.sql - keyword.other.verb
+--                 ^^^^^^^^^^^^^ - keyword - constant
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -2759,6 +2911,15 @@ CREATE COLLATION c FROM "C";
 --               ^ - meta.collation - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- CREATE CONFIGURATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE DATABASE SCOPED CONFIGURATION (no T-SQL statement)
+CREATE DATABASE SCOPED CONFIGURATION c;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                     ^^^^^^^^^^^^^ - keyword.other.ddl - meta.configuration
+
+-- ----------------------------------------------------------------------------
 -- CREATE CONVERSION statements
 -- ----------------------------------------------------------------------------
 
@@ -3101,7 +3262,6 @@ CREATE DATABASE d AS;
 --                  ^ - meta.statement - meta.schema
 --                ^^ keyword.operator.assignment.as.sql
 --                  ^ punctuation.terminator.statement.sql
-
 
 -- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements
@@ -7709,6 +7869,15 @@ DROP COLUMN x;
 --          ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
+-- DROP CONFIGURATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP DATABASE SCOPED CONFIGURATION (no T-SQL statement)
+DROP DATABASE SCOPED CONFIGURATION c;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql
+--                   ^^^^^^^^^^^^^ - keyword.other.ddl - meta.configuration
+
+-- ----------------------------------------------------------------------------
 -- DROP CONSTRAINT statements
 -- ----------------------------------------------------------------------------
 
@@ -8973,6 +9142,20 @@ GRANT CREATE TABLE, ALTER ANY SCHEMA TO me
 --                            ^^^^^^ constant.language.sql
 --                                   ^^ keyword.context.sql
 --                                      ^^ meta.role-name.sql
+
+-- GRANT ALTER ANY DATABASE SCOPED CONFIGURATION TO <principal>
+GRANT ALTER ANY DATABASE SCOPED CONFIGURATION TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^^^ constant.language.sql
+--                       ^^^^^^ constant.language.sql
+--                              ^^^^^^^^^^^^^ constant.language.sql - meta.other-name
+--                                            ^^ keyword.context.sql
+--                                               ^ meta.role-name.sql
+--                                                ^ punctuation.terminator.statement.sql
 
 -- GRANT <permission> TO <principal> WITH GRANT OPTION ;
 GRANT CREATE VIEW TO CarmineEs WITH GRANT OPTION;
