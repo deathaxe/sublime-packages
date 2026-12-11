@@ -330,7 +330,8 @@ ALLOCATE DESCRIPTOR d ;
 
 -- GET <descriptor name> (ISO SQL only)
 GET DESCRIPTOR d ;
--- <- - keyword.other.verb - meta.statement.get
+-- <- meta.statement.get.sql keyword.other.verb.dml.sql
+--  ^^^^^^^^^^ - keyword
 
 -- DESCRIBE <SQL statement name> USING DESCRIPTOR <descriptor name> (ISO SQL only)
 DESCRIBE s USING DESCRIPTOR d ;
@@ -10633,7 +10634,8 @@ FREE LOCATOR a ;
 
 -- GET DIAGNOSTICS <target> = <item> (ISO SQL, MySQL, PL/pgSQL)
 GET DIAGNOSTICS n = ROW_COUNT ;
--- <- - keyword.other.verb - meta.statement.get
+-- <- meta.statement.get.sql keyword.other.verb.dml.sql
+--  ^^^^^^^^^^^ - keyword
 
 -- GET CONVERSATION GROUP <conversation group id> FROM <queue name> ;
 GET CONVERSATION GROUP @g FROM db.dbo.q;

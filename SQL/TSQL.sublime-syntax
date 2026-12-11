@@ -3172,7 +3172,7 @@ contexts:
     #   <conversation group id variable> FROM <queue name> [ ) ] [ , TIMEOUT <timeout> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/get-conversation-group-transact-sql
     # (the lookahead tells it from GET DIAGNOSTICS, which T-SQL lacks)
-    - match: \b(?i:get)\b(?=\s+(?i:conversation)\b)
+    - match: \b(?i:get)\b
       scope: keyword.other.verb.dml.sql
       set:
         - get-meta
