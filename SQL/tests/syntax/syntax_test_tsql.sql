@@ -415,6 +415,32 @@ ALTER CREDENTIAL c WITH IDENTITY = 'i';
 --                                   ^ meta.clause.with.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                    ^ punctuation.terminator.statement.sql
 
+-- ALTER DATABASE SCOPED CREDENTIAL <credential name> WITH IDENTITY = '<identity name>'
+ALTER DATABASE SCOPED CREDENTIAL c WITH IDENTITY = 'i';
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.credential - meta.schema
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.credential - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.credential.sql - meta.schema
+--                                                    ^ - meta.statement - meta.credential
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^^^^ keyword.other.ddl.sql
+--                               ^ meta.other-name.sql
+--                                 ^^^^ meta.clause.with.sql keyword.other.tsql
+--                                      ^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
+
+-- ----------------------------------------------------------------------------
+-- ALTER DATABASE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER DATABASE <database name> (incomplete)
+ALTER DATABASE d;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--              ^ - meta.statement - meta.schema
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^ meta.database-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
 -- ----------------------------------------------------------------------------
@@ -2406,6 +2432,34 @@ CREATE CREDENTIAL c WITH IDENTITY = 'i', SECRET = 's';
 --                                                 ^ meta.string.sql string.quoted.single.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                   ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE SCOPED CREDENTIAL <credential name> WITH IDENTITY = '<identity name>' , SECRET = '<secret>'
+CREATE DATABASE SCOPED CREDENTIAL c WITH IDENTITY = 'i', SECRET = 's';
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.credential - meta.schema
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.credential - meta.schema
+--                     ^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql - meta.clause.with - meta.schema
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql meta.clause.with.sql - meta.schema
+--                                                                   ^ - meta.statement - meta.clause.with - meta.credential
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^ keyword.other.ddl.sql
+--                     ^^^^^^^^^^ keyword.other.ddl.sql
+--                                ^ entity.name.struct.other.sql
+--                                  ^^^^ keyword.other.sql
+--                                       ^^^^^^^^ constant.language.with.tsql
+--                                                       ^^^^^^ constant.language.with.tsql
+
+-- ----------------------------------------------------------------------------
+-- CREATE DATABASE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE DATABASE <database name>
+CREATE DATABASE d;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--               ^ - meta.statement - meta.schema
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^ entity.name.struct.database.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements
@@ -7034,6 +7088,31 @@ DROP CREDENTIAL c;
 --   ^^^^^^^^^^ keyword.other.ddl.sql
 --              ^ meta.other-name.sql
 --               ^ punctuation.terminator.statement.sql
+
+-- DROP DATABASE SCOPED CREDENTIAL <credential name>
+DROP DATABASE SCOPED CREDENTIAL c;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.credential - meta.schema
+--^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.credential - meta.schema
+--                   ^^^^^^^^^^^^ meta.statement.drop.sql meta.credential.sql - meta.schema
+--                               ^ - meta.statement - meta.credential
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^^^^ keyword.other.ddl.sql
+--                              ^ meta.other-name.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP DATABASE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP DATABASE <database name>
+DROP DATABASE d;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.schema
+--^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
+--             ^ - meta.statement - meta.schema
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^ meta.database-name.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements

@@ -226,7 +226,11 @@ contexts:
     # <create credential statement> ::= CREATE CREDENTIAL <credential name>
     #   WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ] [ FOR CRYPTOGRAPHIC PROVIDER
     #   <cryptographic provider name> ]
+    # <create database scoped credential statement> ::= CREATE DATABASE SCOPED CREDENTIAL
+    #   <credential name> WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ]
+    # (DATABASE SCOPED: ddl_target_other_prefixes)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-credential-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-scoped-credential-transact-sql
     - match: \b(?i:credential)\b
       scope: keyword.other.ddl.sql
       set:
@@ -871,8 +875,9 @@ contexts:
 ###[ DDL DROP CREDENTIAL STATEMENTS ]##########################################
 
   tsql-drop-credential:
-    # <drop credential statement> ::= DROP CREDENTIAL <credential name>
+    # <drop credential statement> ::= DROP [ DATABASE SCOPED ] CREDENTIAL <credential name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-credential-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-scoped-credential-transact-sql
     - match: \b(?i:credential)\b
       scope: keyword.other.ddl.sql
       set:
@@ -1116,9 +1121,10 @@ contexts:
 ###[ DDL ALTER CREDENTIAL STATEMENTS ]#########################################
 
   tsql-alter-credential:
-    # <alter credential statement> ::= ALTER CREDENTIAL <credential name>
+    # <alter credential statement> ::= ALTER [ DATABASE SCOPED ] CREDENTIAL <credential name>
     #   WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-credential-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-credential-transact-sql
     - match: \b(?i:credential)\b
       scope: keyword.other.ddl.sql
       set:
@@ -3355,8 +3361,9 @@ variables:
     (?xi: aggregate | assembly | catalog | certificate | credential
     | database | key | login | role | rule | schema | sequence | statistics | synonym | trigger
     | type | user | view )
-  # ASYMMETRIC KEY, SYMMETRIC KEY (FULLTEXT CATALOG: FULLTEXT is an index modifier)
-  ddl_target_other_prefixes: (?i:asymmetric|symmetric)
+  # ASYMMETRIC KEY, SYMMETRIC KEY, DATABASE SCOPED CREDENTIAL (DATABASE alone is a schema;
+  # FULLTEXT CATALOG: FULLTEXT is an index modifier)
+  ddl_target_other_prefixes: (?i:asymmetric|symmetric|database(?=\s+scoped\b)|scoped)
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
   # SYNONYM
 

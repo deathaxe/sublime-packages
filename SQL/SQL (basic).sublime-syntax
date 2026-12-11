@@ -180,6 +180,7 @@ contexts:
     - include: else-pop
 
   maybe-create-target:
+    - include: ddl-target-modifiers
     - include: create-function
     - include: create-index
     - include: create-role
@@ -188,7 +189,6 @@ contexts:
     - include: create-trigger
     - include: create-view
     - include: create-other
-    - include: ddl-target-modifiers
     # see <view definition>
     - match: \b{{ddl_target_other_modifier}}\b
       scope: storage.modifier.sql
