@@ -8877,6 +8877,38 @@ DENY CREATE TABLE TO u;
 --                   ^ meta.role-name.sql
 --                    ^ punctuation.terminator.statement.sql
 
+-- DENY CREATE QUEUE , ALTER ANY MESSAGE TYPE TO <principal> CASCADE ;
+DENY CREATE QUEUE, ALTER ANY MESSAGE TYPE TO u CASCADE;
+-- <- meta.statement.deny.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql
+--                                                    ^ - meta.statement
+--   ^^^^^^ keyword.other.verb.ddl.sql
+--          ^^^^^ constant.language.sql - meta.other-name.sql
+--                 ^^^^^ keyword.other.verb.ddl.sql
+--                       ^^^ constant.language.tsql
+--                           ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                   ^^^^ constant.language.sql - meta.other-name.sql
+--                                        ^^ keyword.context.sql
+--                                           ^ meta.role-name.sql
+--                                             ^^^^^^^ keyword.other.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- DENY <permission> ON MESSAGE TYPE :: <message type name> TO <principal> ;
+DENY VIEW DEFINITION ON MESSAGE TYPE::m TO u;
+-- <- meta.statement.deny.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql
+--                                          ^ - meta.statement
+--   ^^^^ constant.language.tsql
+--        ^^^^^^^^^^ constant.language.tsql
+--                   ^^ keyword.context.resource.tsql
+--                      ^^^^^^^ storage.type.tsql
+--                              ^^^^ storage.type.tsql
+--                                  ^^ punctuation.accessor.double-colon.tsql
+--                                    ^ meta.other-name.sql
+--                                      ^^ keyword.context.sql
+--                                         ^ meta.role-name.sql
+--                                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DISABLE TRIGGER statements
 -- ----------------------------------------------------------------------------
@@ -10731,6 +10763,196 @@ GRANT CONTROL ON ASSEMBLY::a TO u;
 --                           ^^ keyword.context.sql
 --                              ^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
+
+-- GRANT CREATE QUEUE , CREATE SERVICE , CREATE CONTRACT , CREATE ROUTE TO <principal> ;
+GRANT CREATE QUEUE, CREATE SERVICE, CREATE CONTRACT, CREATE ROUTE TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                    ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^^^ constant.language.sql - meta.other-name.sql
+--                  ^^^^^^ keyword.other.verb.ddl.sql
+--                         ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                  ^^^^^^ keyword.other.verb.ddl.sql
+--                                         ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                   ^^^^^^ keyword.other.verb.ddl.sql
+--                                                          ^^^^^ constant.language.sql - meta.other-name.sql
+--                                                                ^^ keyword.context.sql
+--                                                                   ^ meta.role-name.sql
+--                                                                    ^ punctuation.terminator.statement.sql
+
+-- GRANT CREATE MESSAGE TYPE , CREATE REMOTE SERVICE BINDING TO <principal> ;
+GRANT CREATE MESSAGE TYPE, CREATE REMOTE SERVICE BINDING TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                           ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                   ^^^^ constant.language.sql - meta.other-name.sql
+--                         ^^^^^^ keyword.other.verb.ddl.sql
+--                                ^^^^^^ constant.language.sql - meta.other-name.sql
+--                                       ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                               ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                       ^^ keyword.context.sql
+--                                                          ^ meta.role-name.sql
+--                                                           ^ punctuation.terminator.statement.sql
+
+-- GRANT ALTER ANY MESSAGE TYPE , ALTER ANY REMOTE SERVICE BINDING TO <principal> ;
+GRANT ALTER ANY MESSAGE TYPE, ALTER ANY REMOTE SERVICE BINDING TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                 ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                      ^^^^ constant.language.sql - meta.other-name.sql
+--                            ^^^^^ keyword.other.verb.ddl.sql
+--                                  ^^^ constant.language.tsql
+--                                      ^^^^^^ constant.language.sql - meta.other-name.sql
+--                                             ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                     ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                             ^^ keyword.context.sql
+--                                                                ^ meta.role-name.sql
+--                                                                 ^ punctuation.terminator.statement.sql
+
+-- GRANT ALTER ANY CONTRACT , ALTER ANY ROUTE , ALTER ANY SERVICE TO <principal> ;
+GRANT ALTER ANY CONTRACT, ALTER ANY ROUTE, ALTER ANY SERVICE TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                               ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                        ^^^^^ keyword.other.verb.ddl.sql
+--                              ^^^ constant.language.tsql
+--                                  ^^^^^ constant.language.sql - meta.other-name.sql
+--                                         ^^^^^ keyword.other.verb.ddl.sql
+--                                               ^^^ constant.language.tsql
+--                                                   ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                           ^^ keyword.context.sql
+--                                                              ^ meta.role-name.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- GRANT CREATE MESSAGE TYPE , CREATE REMOTE SERVICE BINDING TO <principal> ; (split lines)
+GRANT CREATE MESSAGE
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^^^^^ constant.language.sql - meta.other-name
+    TYPE, CREATE REMOTE
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--  ^^^^ constant.language.sql - meta.other-name
+--      ^ punctuation.separator.sequence.sql
+--        ^^^^^^ keyword.other.verb.ddl.sql
+--               ^^^^^^ constant.language.sql - meta.other-name
+    SERVICE
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^ meta.statement.grant.sql
+--  ^^^^^^^ constant.language.sql - meta.other-name
+    BINDING TO u;
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^^^^^ meta.statement.grant.sql
+--              ^ - meta.statement
+--  ^^^^^^^ constant.language.sql - meta.other-name
+--          ^^ keyword.context.sql
+--             ^ meta.role-name.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- GRANT CREATE REMOTE SERVICE TO <principal> (incomplete)
+GRANT CREATE REMOTE SERVICE TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                              ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^^^^ constant.language.sql - meta.other-name.sql
+--                  ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                          ^^ keyword.context.sql
+--                             ^ meta.role-name.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- GRANT <permission> ON MESSAGE TYPE :: <message type name> TO <principal> ;
+GRANT CONTROL ON MESSAGE TYPE::m TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                   ^ - meta.statement
+--    ^^^^^^^ constant.language.tsql
+--            ^^ keyword.context.resource.tsql
+--               ^^^^^^^ storage.type.tsql - meta.table-name
+--                       ^^^^ storage.type.tsql - meta.other-name.sql
+--                           ^^ punctuation.accessor.double-colon.tsql
+--                             ^ meta.other-name.sql
+--                               ^^ keyword.context.sql
+--                                  ^ meta.role-name.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- GRANT <permission> ON REMOTE SERVICE BINDING :: <binding name> TO <principal> ;
+GRANT ALTER ON REMOTE SERVICE BINDING::b TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                           ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^ keyword.context.resource.tsql
+--             ^^^^^^ storage.type.tsql - meta.table-name
+--                    ^^^^^^^ storage.type.tsql - meta.other-name.sql
+--                            ^^^^^^^ storage.type.tsql - meta.other-name.sql
+--                                   ^^ punctuation.accessor.double-colon.tsql
+--                                     ^ meta.other-name.sql
+--                                       ^^ keyword.context.sql
+--                                          ^ meta.role-name.sql
+--                                           ^ punctuation.terminator.statement.sql
+
+-- GRANT SEND ON SERVICE :: <service name> TO <principal> ;
+GRANT SEND ON SERVICE::s TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                           ^ - meta.statement
+--    ^^^^ constant.language.tsql
+--         ^^ keyword.context.resource.tsql
+--            ^^^^^^^ storage.type.tsql
+--                   ^^ punctuation.accessor.double-colon.tsql
+--                     ^ meta.other-name.sql
+--                       ^^ keyword.context.sql
+--                          ^ meta.role-name.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- GRANT RECEIVE ON OBJECT :: <queue name> TO <principal> ;
+GRANT RECEIVE ON OBJECT::q TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                             ^ - meta.statement
+--    ^^^^^^^ constant.language.tsql
+--            ^^ keyword.context.resource.tsql
+--               ^^^^^^ storage.type.tsql
+--                     ^^ punctuation.accessor.double-colon.tsql
+--                       ^ meta.table-name.sql
+--                         ^^ keyword.context.sql
+--                            ^ meta.role-name.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- GRANT <permission> ON <securable> TO <principal> ; (no class type)
+GRANT SELECT ON message TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                          ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.dml.sql
+--           ^^ keyword.context.resource.tsql
+--              ^^^^^^^ meta.table-name.sql - storage
+--                      ^^ keyword.context.sql
+--                         ^ meta.role-name.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- GRANT <permission> ON <securable> TO <principal> ; (no class type)
+GRANT SELECT ON remote TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                         ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.dml.sql
+--           ^^ keyword.context.resource.tsql
+--              ^^^^^^ meta.table-name.sql - storage
+--                     ^^ keyword.context.sql
+--                        ^ meta.role-name.sql
+--                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- IF statements
@@ -13214,6 +13436,41 @@ REVERT WITH COOKIE = @c;
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                    ^ variable.other.readwrite.sql
 --                     ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- REVOKE statements
+-- ----------------------------------------------------------------------------
+
+-- REVOKE CREATE REMOTE SERVICE BINDING FROM <principal> ;
+REVOKE CREATE REMOTE SERVICE BINDING FROM u;
+-- <- meta.statement.revoke.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                         ^ - meta.statement
+--     ^^^^^^ keyword.other.verb.ddl.sql
+--            ^^^^^^ constant.language.sql - meta.other-name.sql
+--                   ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                           ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                   ^^^^ keyword.context.sql
+--                                        ^ meta.role-name.sql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- REVOKE GRANT OPTION FOR <permission> ON REMOTE SERVICE BINDING :: <name> FROM <principal> CASCADE ;
+REVOKE GRANT OPTION FOR ALTER ON REMOTE SERVICE BINDING::b FROM u CASCADE;
+-- <- meta.statement.revoke.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                                                       ^ - meta.statement
+--     ^^^^^ keyword.other.sql
+--                      ^^^^^ keyword.other.verb.ddl.sql
+--                            ^^ keyword.context.resource.tsql
+--                               ^^^^^^ storage.type.tsql
+--                                      ^^^^^^^ storage.type.tsql
+--                                              ^^^^^^^ storage.type.tsql
+--                                                     ^^ punctuation.accessor.double-colon.tsql
+--                                                       ^ meta.other-name.sql
+--                                                         ^^^^ keyword.context.sql
+--                                                              ^ meta.role-name.sql
+--                                                                ^^^^^^^ keyword.other.sql
+--                                                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements
