@@ -1519,7 +1519,6 @@ ALTER ONLINE IGNORE TABLE IF EXISTS tbl_name WAIT 100
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
 -- ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.table
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 
 -- ^^ keyword.other.verb.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^^^^ keyword.other.ddl.sql
@@ -2127,7 +2126,6 @@ ALTER TABLE tbl_name
 --                ^^ meta.group.partitions.sql
 --                ^ punctuation.section.group.begin.sql
 
---
             partition1
 -- <- meta.statement.alter.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
@@ -4453,8 +4451,6 @@ CREATE FUNCTION func_name(IN param_name number, IN OUT out varchar) RETURN
 --                                                                ^ punctuation.section.group.end.sql
 --                                                                  ^^^^^^ keyword.control.flow.return.sql
 
---
-
 -- CREATE AGGREGATE FUNCTION
 CREATE AGGREGATE FUNCTION
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
@@ -4823,7 +4819,6 @@ DELIMITER ;
 -- ^^^^^^^^ meta.statement.delimiter.sql
 -- ^^^^^^ keyword.other.verb.admin.sql
 --        ^ punctuation.terminator.mysql
-
 
 -- SET GLOBAL <system variable name> = <expression>
 -- https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
@@ -8087,7 +8082,6 @@ CREATE
 --                                         ^^^^^^^^ meta.string.sql string.quoted.double.sql
 --                                                 ^ punctuation.section.group.end.sql
 
---
             STORAGE ENGINE = engine_name
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
@@ -8099,7 +8093,6 @@ CREATE
 -- <- meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 -- ^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 --  ^ punctuation.section.group.end.sql
-
 
 -- ----------------------------------------------------------------------------
 -- Create User Statements
@@ -14189,7 +14182,6 @@ USING a
 -- ^ keyword.operator.assignment.as.sql
 --   ^^^^^^ meta.alias.column.sql
 
-
 -- <bracketed comment> ::= /* <comment character> ... */
 /*
 -- <- comment.block punctuation.definition.comment.begin
@@ -14210,7 +14202,6 @@ select
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
 -- ^^^ meta.statement.select.sql
 -- ^^^ keyword.other.verb.dml.sql
-
 
 -- <null-safe equal operator> ::= <=>
    <=>
@@ -14998,12 +14989,10 @@ SELECT
 -- ^^^^ punctuation.section.block.end.diff
 --      ^^^^^^ entity.name.section.diff
 
-
 -- ============================================================================
 -- Programmatic & Compound Statements
 -- see: https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements
 -- ============================================================================
-
 
 -- ----------------------------------------------------------------------------
 -- DECLARE CURSOR

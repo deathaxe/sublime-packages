@@ -740,8 +740,6 @@ ALTER EXTENSION extension_name SET SCHEMA new_schema;
 --                                        ^^^^^^^^^^ meta.database-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
---
-
 -- ALTER EXTENSION <extension name> ADD <member object>
 ALTER EXTENSION extension_name ADD member_object;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.extension

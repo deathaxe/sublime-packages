@@ -14560,8 +14560,6 @@ SELECT * FROM table FOR SYSTEM_TIME CONTAINED IN (131512, 231) alias
 --                                                           ^ punctuation.section.group.end.sql
 --                                                             ^^^^^ meta.alias.table.sql
 
---
-
 -- SELECT <select list> , <column name> . <method name> ( <expression> , <expression> ) AS ... , ...
 --   FROM <table name> <table alias> CROSS APPLY <column name> . nodes ( '<xpath>' ) AS
 --   <table alias> ( ... )
