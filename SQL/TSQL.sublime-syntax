@@ -49,6 +49,7 @@ contexts:
       scope: keyword.other.ddl.sql
     - include: tsql-create-aggregate
     - include: tsql-create-assembly
+    - include: tsql-create-audit
     - include: tsql-create-broker-priority
     - include: tsql-create-catalog
     - include: tsql-create-certificate
@@ -133,6 +134,142 @@ contexts:
     - include: tsql-create-from-keywords
     - include: create-with-clauses
     - include: inside-create-common-statement
+
+###[ DDL CREATE AUDIT STATEMENTS ]##############################################
+
+  tsql-create-audit:
+    # <create server audit statement> ::= CREATE SERVER AUDIT <audit name>
+    #   TO { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL
+    #   | EXTERNAL_MONITOR } [ WITH ( <audit option> [ , ... ] ) ] [ WHERE <predicate expression> ]
+    # <create server audit specification statement> ::= CREATE SERVER AUDIT SPECIFICATION
+    #   <audit specification name> FOR SERVER AUDIT <audit name>
+    #   { ADD ( <audit action group name> ) } [ , ... ] [ WITH ( STATE = { ON | OFF } ) ]
+    # <create database audit specification statement> ::= CREATE DATABASE AUDIT SPECIFICATION
+    #   <audit specification name> FOR SERVER AUDIT <audit name>
+    #   [ ADD ( { <audit action specification> | <audit action group name> } [ , ... ] ) ]
+    #   [ WITH ( STATE = { ON | OFF } ) ]
+    # (SERVER, DATABASE: ddl_target_other_prefixes)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-specification-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-audit-specification-transact-sql
+    - match: \b(?i:audit(?=\s+specification\b))\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-audit-specification-keyword
+    - match: \b(?i:audit)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-audit-meta
+        - tsql-inside-create-audit-statement
+        - expect-other-creation-name
+
+  tsql-audit-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.audit.sql
+    - include: immediately-pop
+
+  tsql-inside-create-audit-statement:
+    - include: tsql-audit-clauses
+    - include: inside-create-common-statement
+
+  tsql-audit-clauses:
+    # TO, WITH ( <audit option> [ , ... ] ) and WHERE of CREATE | ALTER SERVER AUDIT
+    # <predicate expression> ::= [ NOT ] <predicate factor>
+    #   [ { AND | OR } [ NOT ] <predicate factor> ] [ , ... ]
+    # <predicate factor> ::= <event field name> { = | <> | != | > | >= | < | <= | LIKE }
+    #   { <number> | '<string>' }
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - match: \b(?i:to)\b
+      scope: keyword.other.tsql
+      push: tsql-inside-audit-to-clause
+    - include: tsql-with-group-clauses
+    - include: where-search-condition-clauses
+
+  tsql-inside-audit-to-clause:
+    # TO { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL
+    #   | EXTERNAL_MONITOR }
+    # <file option> ::= FILEPATH = '<os file path>'
+    #   | MAXSIZE = { <max size> { MB | GB | TB } | UNLIMITED }
+    #   | MAX_ROLLOVER_FILES = { <integer> | UNLIMITED } | MAX_FILES = <integer>
+    #   | RESERVE_DISK_SPACE = { ON | OFF }
+    - match: \b(?i:file)\b
+      scope: constant.language.tsql
+      set: tsql-maybe-with-group
+    - match: \b(?i:application_log|security_log|url|external_monitor)\b
+      scope: constant.language.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-create-audit-specification-keyword:
+    - match: \b(?i:specification)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-audit-specification-meta
+        - tsql-inside-create-audit-specification-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-audit-specification-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.audit-specification.sql
+    - include: immediately-pop
+
+  tsql-inside-create-audit-specification-statement:
+    - include: tsql-audit-specification-clauses
+    - include: inside-create-common-statement
+
+  tsql-audit-specification-clauses:
+    # FOR SERVER AUDIT, { ADD | DROP } ( ... ) [ , ... ] and WITH ( STATE = { ON | OFF } ) of
+    # CREATE | ALTER { SERVER | DATABASE } AUDIT SPECIFICATION
+    # (only DROP ( is an action: DROP <object> starts the next statement)
+    - match: \b(?i:add|drop(?=\s*\())\b
+      scope: keyword.other.ddl.sql
+      push: tsql-maybe-audit-action-group
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-audit-specification-for-clause
+    - include: comma-separators
+    - include: tsql-with-group-clauses
+
+  tsql-inside-audit-specification-for-clause:
+    # FOR SERVER AUDIT <audit name>
+    - match: \b(?i:server)\b
+      scope: storage.type.tsql
+    - match: \b(?i:audit)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+    - include: else-pop
+
+  tsql-maybe-audit-action-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-audit-action-group
+    - include: else-pop
+
+  tsql-inside-audit-action-group:
+    # ( { <audit action specification> | <audit action group name> } [ , ... ] )
+    # <audit action specification> ::= <action> [ , ... ] ON [ <class> :: ] <securable>
+    #   BY <principal> [ , ... ]
+    # <action> ::= SELECT | UPDATE | INSERT | DELETE | EXECUTE | RECEIVE | REFERENCES
+    # <audit action group name> ::= FAILED_LOGIN_GROUP | SCHEMA_OBJECT_ACCESS_GROUP | ...
+    # https://learn.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: tsql-securable-on-clauses
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-grantee-list
+        - expect-grantee
+    - include: comma-separators
+    # (actions take the scopes of the privileges)
+    - include: user-privileges
+    # (after the actions: SELECT, INSERT, ... are no statements here)
+    - include: pop-before-statement-end
+    - match: '{{simple_identifier}}'
+      scope: constant.language.event.tsql
 
 ###[ DDL CREATE BROKER PRIORITY STATEMENTS ]###################################
 
@@ -1738,6 +1875,7 @@ contexts:
     - meta_prepend: true
     - include: tsql-drop-aggregate
     - include: tsql-drop-assembly
+    - include: tsql-drop-audit
     - include: tsql-drop-broker-priority
     - include: tsql-drop-catalog
     - include: tsql-drop-certificate
@@ -1801,6 +1939,36 @@ contexts:
       set:
         - with-clause-meta
         - tsql-with-simple-option-list
+    - include: else-pop
+
+###[ DDL DROP AUDIT STATEMENTS ]################################################
+
+  tsql-drop-audit:
+    # <drop server audit statement> ::= DROP SERVER AUDIT <audit name>
+    # <drop server audit specification statement> ::= DROP SERVER AUDIT SPECIFICATION
+    #   <audit specification name>
+    # <drop database audit specification statement> ::= DROP DATABASE AUDIT SPECIFICATION
+    #   <audit specification name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-audit-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-audit-specification-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-audit-specification-transact-sql
+    - match: \b(?i:audit(?=\s+specification\b))\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-audit-specification-keyword
+    - match: \b(?i:audit)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-audit-meta
+        - inside-drop-common-statement
+        - expect-other-name
+
+  tsql-maybe-drop-audit-specification-keyword:
+    - match: \b(?i:specification)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-audit-specification-meta
+        - inside-drop-common-statement
+        - expect-other-name
     - include: else-pop
 
 ###[ DDL DROP BROKER PRIORITY STATEMENTS ]#####################################
@@ -2225,6 +2393,7 @@ contexts:
   maybe-alter-target:
     - meta_prepend: true
     - include: tsql-alter-assembly
+    - include: tsql-alter-audit
     - include: tsql-alter-authorization
     - include: tsql-alter-broker-priority
     - include: tsql-alter-catalog
@@ -2349,6 +2518,66 @@ contexts:
         - inside-alter-other-statement
         - expect-other-name
         - maybe-alter-other-if-exists-clause
+
+###[ DDL ALTER AUDIT STATEMENTS ]###############################################
+
+  tsql-alter-audit:
+    # <alter server audit statement> ::= ALTER SERVER AUDIT <audit name>
+    #   { [ TO { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL } ]
+    #   [ WITH ( <audit option> [ , ... ] ) ] [ WHERE <predicate expression> ]
+    #   | REMOVE WHERE | MODIFY NAME = <new audit name> }
+    # <alter server audit specification statement> ::= ALTER SERVER AUDIT SPECIFICATION
+    #   <audit specification name> [ FOR SERVER AUDIT <audit name> ]
+    #   [ { { ADD | DROP } ( <audit action group name> ) } [ , ... ] ]
+    #   [ WITH ( STATE = { ON | OFF } ) ]
+    # <alter database audit specification statement> ::= ALTER DATABASE AUDIT SPECIFICATION
+    #   <audit specification name> [ FOR SERVER AUDIT <audit name> ]
+    #   [ { { ADD | DROP } ( { <audit action specification> | <audit action group name> } ) }
+    #   [ , ... ] ] [ WITH ( STATE = { ON | OFF } ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-specification-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-audit-specification-transact-sql
+    - match: \b(?i:audit(?=\s+specification\b))\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-audit-specification-keyword
+    - match: \b(?i:audit)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-audit-meta
+        - tsql-inside-alter-audit-statement
+        - expect-other-name
+
+  tsql-inside-alter-audit-statement:
+    # (REMOVE WHERE: the WHERE of tsql-audit-clauses without a predicate)
+    - include: tsql-audit-clauses
+    - match: \b(?i:remove)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:modify)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-alter-audit-modify-action
+    - include: inside-alter-common-statement
+
+  tsql-inside-alter-audit-modify-action:
+    # see <alter server audit statement>: MODIFY NAME = <new audit name>
+    - match: \b(?i:name)\b
+      scope: keyword.other.ddl.tsql
+      set:
+        - expect-other-creation-name
+        - tsql-maybe-assignment-operator
+    - include: else-pop
+
+  tsql-maybe-alter-audit-specification-keyword:
+    - match: \b(?i:specification)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-audit-specification-meta
+        - tsql-inside-alter-audit-specification-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-audit-specification-statement:
+    - include: tsql-audit-specification-clauses
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER BROKER PRIORITY STATEMENTS ]####################################
 
@@ -4807,10 +5036,15 @@ contexts:
     #   TO <principal> [ , ... ] [ WITH GRANT OPTION ] [ AS <principal> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
     - meta_prepend: true
+    - include: tsql-securable-on-clauses
+    - include: grant-as-clauses
+
+  tsql-securable-on-clauses:
+    # ON [ <class type> :: ] <securable> of GRANT | DENY | REVOKE, ALTER AUTHORIZATION and
+    # <audit action specification>
     - match: \b(?i:on)\b
       scope: keyword.context.resource.tsql
       push: tsql-qualified-identifier
-    - include: grant-as-clauses
 
   tsql-qualified-identifier:
     # <class type> ::= LOGIN | DATABASE | OBJECT | ROLE | SCHEMA | USER
@@ -4882,16 +5116,21 @@ contexts:
     # | MODEL | STREAM }, CREATE [ ANY ] EXTERNAL { LANGUAGE | LIBRARY | MODEL } and EXECUTE ANY
     # EXTERNAL { ENDPOINT | SCRIPT }, ALTER ANY SECURITY POLICY, ALTER ANY COLUMN MASTER KEY
     # [ DEFINITION ], ALTER ANY COLUMN ENCRYPTION KEY and VIEW ANY COLUMN { MASTER | ENCRYPTION }
-    # KEY DEFINITION (not in ddl_target_other: ALTER TABLE ... DROP <name> must not end at the
-    # word; TYPE is in it)
+    # KEY DEFINITION, ALTER ANY SERVER AUDIT and ALTER ANY DATABASE AUDIT (not in
+    # ddl_target_other: ALTER TABLE ... DROP <name> must not end at the word; TYPE is in it)
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-permissions-transact-sql
     - meta_prepend: true
     - match: |-
-        (?xi)\b(?: binding | column | configuration | contract | data | encryption | endpoint
-          | external | file | format | job | language | library | master | message | model
-          | policy | queue | remote | route | script | security | service | source | stream )\b
+        (?xi)\b(?: audit | binding | column | configuration | contract | data | encryption
+          | endpoint | external | file | format | job | language | library | master | message
+          | model | policy | queue | remote | route | script | security | service | source
+          | stream )\b
+      scope: constant.language.sql
+    # (DATABASE AUDIT: DATABASE alone is a schema and ends the object type)
+    - match: \b(?i:database(?=\s+audit\b))\b
       scope: constant.language.sql
 
 ###[ WITH EXPRESSIONS ]########################################################
@@ -4932,6 +5171,14 @@ contexts:
     # <system versioning option> ::= SYSTEM_VERSIONING = ON [ ( HISTORY_TABLE = <schema name> .
     #   <history table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    # <audit option> ::= ... | ON_FAILURE = { CONTINUE | SHUTDOWN | FAIL_OPERATION } | ...
+    # (CONTINUE and SHUTDOWN would start statements)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
+    - match: \b(?i:on_failure)\b
+      scope: constant.language.with.tsql
+      push:
+        - tsql-maybe-on-failure-value
+        - tsql-maybe-assignment-operator
     - match: \b(?i:system_versioning)\b
       scope: constant.language.with.tsql
       push: inside-system-versioning-clause
@@ -5006,6 +5253,12 @@ contexts:
     - include: column-name-list
     - include: literals-and-variables
     - include: expect-index-names
+
+  tsql-maybe-on-failure-value:
+    - match: \b(?i:continue|shutdown|fail_operation)\b
+      scope: constant.language.tsql
+      pop: 1
+    - include: else-pop
 
   tsql-maybe-partitions-group:
     # ( <range> [ , ... ] ) of TRUNCATE TABLE ... PARTITIONS and resource pool AFFINITY
@@ -5422,12 +5675,16 @@ variables:
     | type | user | view )
   # ASYMMETRIC KEY, SYMMETRIC KEY, DATABASE SCOPED CREDENTIAL, BROKER PRIORITY (DATABASE alone
   # is a schema; FULLTEXT CATALOG: FULLTEXT is an index modifier); APPLICATION ROLE and SERVER
-  # ROLE are roles (SERVER only before ROLE: CONTROL SERVER, ALTER SERVER STATE)
+  # ROLE are roles; SERVER AUDIT [ SPECIFICATION ], DATABASE AUDIT SPECIFICATION (SERVER only
+  # before ROLE or AUDIT: CONTROL SERVER, ALTER SERVER STATE; DATABASE only before SCOPED or
+  # AUDIT SPECIFICATION: a database named audit)
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-application-role-transact-sql
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-role-transact-sql
+  # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-audit-transact-sql
+  # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-audit-specification-transact-sql
   ddl_target_other_prefixes: |-
-    (?xi: application | asymmetric | symmetric | database(?=\s+scoped\b) | scoped | broker
-    | server(?=\s+role\b) )
+    (?xi: application | asymmetric | symmetric | database(?=\s+(?:scoped|audit\s+specification)\b)
+    | scoped | broker | server(?=\s+(?:role|audit)\b) )
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
   # SYNONYM
 

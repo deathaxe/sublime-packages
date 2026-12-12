@@ -478,13 +478,16 @@ contexts:
     - include: immediately-pop
 
   inside-create-index-statement:
+    - include: where-search-condition-clauses
+    - include: on-table-names
+    - include: inside-create-common-statement
+
+  where-search-condition-clauses:
     # <index predicate> ::= WHERE <search condition>
-    # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL)
+    # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL), T-SQL server audit predicate
     - match: \b(?i:where)\b
       scope: keyword.other.dml.sql
       push: conditional-expression
-    - include: on-table-names
-    - include: inside-create-common-statement
 
   maybe-index-if-exists-clause:
     - include: maybe-if-exists-clause

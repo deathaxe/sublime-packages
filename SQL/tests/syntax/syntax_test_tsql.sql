@@ -1217,6 +1217,83 @@ ALTER DATABASE encryption SET ENCRYPTION ON;
 --                            ^^^^^^^^^^ constant.language.with.tsql
 --                                       ^^ constant.language.boolean.sql
 
+-- ALTER DATABASE <database name> SET <option> (a database named audit)
+ALTER DATABASE audit SET OFFLINE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.audit-specification
+--                              ^ punctuation.terminator.statement.sql - meta.statement - meta.schema
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ meta.database-name.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^^^^^^^ constant.language.with.tsql
+
+-- ----------------------------------------------------------------------------
+-- ALTER DATABASE AUDIT SPECIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER DATABASE AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
+--   ADD ( <action> ON <class> :: <securable> BY <principal> ) WITH ( STATE = ON )
+ALTER DATABASE AUDIT SPECIFICATION HIPAA_Audit_DB_Specification
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit-specification - meta.schema
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ keyword.other.ddl.sql - meta.database-name
+--                   ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+FOR SERVER AUDIT HIPAA_Audit
+-- <- meta.statement.alter.sql meta.audit-specification.sql keyword.other.ddl.tsql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql
+--  ^^^^^^ storage.type.tsql
+--         ^^^^^ storage.type.tsql
+--               ^^^^^^^^^^^ meta.other-name.sql
+    ADD (SELECT
+-- <- meta.statement.alter.sql meta.audit-specification.sql
+--^^^^^^ meta.statement.alter.sql meta.audit-specification.sql - meta.group
+--      ^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--  ^^^ keyword.other.ddl.sql
+--       ^^^^^^ keyword.other.verb.dml.sql - meta.statement.select
+         ON OBJECT::dbo.Table1
+-- <- meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--       ^^ keyword.context.resource.tsql
+--          ^^^^^^ storage.type.tsql
+--                ^^ punctuation.accessor.double-colon.tsql
+--                  ^^^^^^^^^^ meta.table-name.sql
+         BY dbo)
+-- <- meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--       ^^ keyword.other.sql
+--          ^^^ meta.role-name.sql
+--             ^ punctuation.section.group.end.sql
+    WITH (STATE = ON);
+-- <- meta.statement.alter.sql meta.audit-specification.sql
+--^^ meta.statement.alter.sql meta.audit-specification.sql - meta.clause.with
+--  ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.clause.with.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
+--  ^^^^ keyword.other.tsql
+
+-- ALTER DATABASE AUDIT SPECIFICATION <audit specification name>
+--   DROP ( <action> , <action> , <action> ON <securable> BY <principal> , <principal> )
+ALTER DATABASE AUDIT SPECIFICATION s DROP ( EXECUTE, RECEIVE, REFERENCES ON dbo.t BY u1, u2 );
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit-specification
+--                   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql - meta.group
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--                                                                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.group
+--                                 ^ meta.other-name.sql
+--                                   ^^^^ keyword.other.ddl.sql
+--                                          ^^^^^^^ keyword.other.verb.control.sql
+--                                                   ^^^^^^^ constant.language.tsql
+--                                                            ^^^^^^^^^^ constant.language.sql
+--                                                                       ^^ keyword.context.resource.tsql
+--                                                                          ^^^^^ meta.table-name.sql
+--                                                                                ^^ keyword.other.sql
+--                                                                                   ^^ meta.role-name.sql
+--                                                                                     ^ punctuation.separator.sequence.sql
+--                                                                                       ^^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE ENCRYPTION KEY statements
 -- ----------------------------------------------------------------------------
@@ -2512,6 +2589,279 @@ ALTER SEQUENCE dbo.s RESTART WITH 1;
 --                           ^^^^ keyword.other.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER SERVER AUDIT statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SERVER AUDIT <audit name> WITH ( STATE = OFF )
+ALTER SERVER AUDIT HIPAA_Audit WITH (STATE = OFF);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql - meta.clause.with
+--                             ^^^^^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql - meta.group
+--                                  ^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.audit - meta.clause.with
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^ keyword.other.ddl.sql
+--                 ^^^^^^^^^^^ meta.other-name.sql
+--                             ^^^^ keyword.other.tsql
+--                                  ^ punctuation.section.group.begin.sql
+--                                   ^^^^^ constant.language.with.tsql
+--                                         ^ keyword.operator.assignment.tsql
+--                                           ^^^ constant.language.boolean.sql
+--                                              ^ punctuation.section.group.end.sql
+
+-- ALTER SERVER AUDIT <audit name> TO FILE ( FILEPATH = '<os file path>' ,
+--   MAXSIZE = <max size> MB , RESERVE_DISK_SPACE = OFF )
+--   WITH ( QUEUE_DELAY = <integer> , ON_FAILURE = CONTINUE )
+ALTER SERVER AUDIT [HIPAA_Audit] TO FILE (
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql - meta.group
+--                                       ^ meta.statement.alter.sql meta.audit.sql meta.group.sql punctuation.section.group.begin.sql
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^ keyword.other.ddl.sql
+--                 ^^^^^^^^^^^^^ meta.other-name.sql
+--                               ^^ keyword.other.tsql
+--                                  ^^^^ constant.language.tsql
+    FILEPATH = '\\SQLPROD_1\Audit\',
+-- <- meta.statement.alter.sql meta.audit.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.group.sql
+--  ^^^^^^^^ constant.language.with.tsql
+--           ^ keyword.operator.assignment.tsql
+--             ^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+    MAXSIZE = 1000 MB,
+-- <- meta.statement.alter.sql meta.audit.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.group.sql
+--  ^^^^^^^ constant.language.with.tsql
+--            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^^ string.unquoted.sql
+    RESERVE_DISK_SPACE = OFF
+-- <- meta.statement.alter.sql meta.audit.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                       ^^^ constant.language.boolean.sql
+)
+-- <- meta.statement.alter.sql meta.audit.sql meta.group.sql punctuation.section.group.end.sql - meta.clause.with
+WITH (
+-- <- meta.statement.alter.sql meta.audit.sql meta.clause.with.sql keyword.other.tsql - meta.group
+--^^^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql - meta.group
+--   ^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+    QUEUE_DELAY = 1000,
+-- <- meta.statement.alter.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^^ constant.language.with.tsql
+--                ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+    ON_FAILURE = CONTINUE
+-- <- meta.statement.alter.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^ constant.language.with.tsql
+--             ^ keyword.operator.assignment.tsql
+--               ^^^^^^^^ constant.language.tsql - keyword
+);
+-- <- meta.statement.alter.sql meta.audit.sql meta.clause.with.sql meta.group.sql punctuation.section.group.end.sql
+
+-- ALTER SERVER AUDIT <audit name> TO SECURITY_LOG
+ALTER SERVER AUDIT HIPAA_Audit TO SECURITY_LOG;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+--                                            ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^ keyword.other.ddl.sql
+--                 ^^^^^^^^^^^ meta.other-name.sql
+--                             ^^ keyword.other.tsql
+--                                ^^^^^^^^^^^^ constant.language.tsql
+
+-- ALTER SERVER AUDIT <audit name> WHERE <event field name> = <number>
+ALTER SERVER AUDIT [FilterForSensitiveData]
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+    WHERE user_defined_event_id = 27;
+-- <- meta.statement.alter.sql meta.audit.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+--                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--  ^^^^^ keyword.other.dml.sql
+--        ^^^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
+--                              ^ keyword.operator.comparison.sql
+--                                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- ALTER SERVER AUDIT <audit name> REMOVE WHERE ;
+ALTER SERVER AUDIT [FilterForSensitiveData] REMOVE WHERE ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+--                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                          ^^^^^^ keyword.other.ddl.tsql
+--                                                 ^^^^^ keyword.other.dml.sql
+
+-- ALTER SERVER AUDIT <audit name> MODIFY NAME = <new audit name>
+ALTER SERVER AUDIT [FilterForSensitiveData] MODIFY NAME = AuditDataAccess;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+--                                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                          ^^^^^^ keyword.other.ddl.tsql
+--                                                 ^^^^ keyword.other.ddl.tsql
+--                                                      ^ keyword.operator.assignment.tsql
+--                                                        ^^^^^^^^^^^^^^^ entity.name.struct.other.sql
+
+-- ALTER SERVER AUDIT <audit name> REMOVE WHERE (unterminated statements)
+ALTER SERVER AUDIT a REMOVE WHERE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+--                   ^^^^^^ keyword.other.ddl.tsql
+--                          ^^^^^ keyword.other.dml.sql
+ALTER SERVER AUDIT a WITH (STATE = ON)
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^ meta.statement.alter.sql meta.audit.sql - meta.clause.with
+--                   ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql
+--    ^^^^^^ keyword.other.ddl.sql
+--                 ^ meta.other-name.sql
+--                         ^^^^^ constant.language.with.tsql
+ALTER SERVER AUDIT a WHERE user_defined_event_id = 27
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit - meta.clause.with
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+--                   ^^^^^ keyword.other.dml.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
+--                                                 ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+DROP SERVER AUDIT a
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.audit
+--^^^^^^^^^^ meta.statement.drop.sql - meta.audit
+--          ^^^^^^^ meta.statement.drop.sql meta.audit.sql
+--   ^^^^^^ keyword.other.ddl.sql
+--                ^ meta.other-name.sql
+
+-- ALTER SERVER AUDIT <audit name> TO (incomplete statement)
+ALTER SERVER AUDIT a TO ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+--                      ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--                   ^^ keyword.other.tsql
+
+-- ALTER SERVER AUDIT <audit name> MODIFY (incomplete statement)
+ALTER SERVER AUDIT a MODIFY ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
+--           ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--                   ^^^^^^ keyword.other.ddl.tsql
+
+-- ----------------------------------------------------------------------------
+-- ALTER SERVER AUDIT SPECIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SERVER AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
+--   DROP ( <audit action group name> ) , ADD ( <audit action group name> ) WITH ( STATE = ON )
+ALTER SERVER AUDIT SPECIFICATION HIPAA_Audit_Specification
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit-specification
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^ keyword.other.ddl.sql - meta.audit-specification
+--                 ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+FOR SERVER AUDIT HIPAA_Audit
+-- <- meta.statement.alter.sql meta.audit-specification.sql keyword.other.ddl.tsql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql
+--  ^^^^^^ storage.type.tsql
+--         ^^^^^ storage.type.tsql
+--               ^^^^^^^^^^^ meta.other-name.sql
+    DROP (FAILED_LOGIN_GROUP),
+-- <- meta.statement.alter.sql meta.audit-specification.sql
+--^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql - meta.group
+--       ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--                           ^ meta.statement.alter.sql meta.audit-specification.sql punctuation.separator.sequence.sql - meta.group
+--  ^^^^ keyword.other.ddl.sql - keyword.other.verb
+--        ^^^^^^^^^^^^^^^^^^ constant.language.event.tsql
+    ADD (DATABASE_OBJECT_ACCESS_GROUP)
+-- <- meta.statement.alter.sql meta.audit-specification.sql
+--^^^^^^ meta.statement.alter.sql meta.audit-specification.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--  ^^^ keyword.other.ddl.sql
+--       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.event.tsql
+    WITH (STATE=ON);
+-- <- meta.statement.alter.sql meta.audit-specification.sql
+--^^ meta.statement.alter.sql meta.audit-specification.sql - meta.clause.with
+--  ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.clause.with.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
+--  ^^^^ keyword.other.tsql
+--        ^^^^^ constant.language.with.tsql
+
+-- ALTER SERVER AUDIT SPECIFICATION <audit specification name> WITH ( STATE = OFF )
+ALTER SERVER AUDIT SPECIFICATION s WITH ( STATE = OFF );
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit-specification
+--                 ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql - meta.clause.with
+--                                 ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.clause.with.sql
+--                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
+--                 ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                               ^ meta.other-name.sql
+--                                 ^^^^ keyword.other.tsql
+--                                        ^^^^^ constant.language.with.tsql
+--                                                ^^^ constant.language.boolean.sql
+
+-- ALTER SERVER AUDIT SPECIFICATION <audit specification name> ADD ( <audit action group name> )
+--   (unterminated statements)
+ALTER SERVER AUDIT SPECIFICATION s ADD ( LOGOUT_GROUP )
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit-specification
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql
+--                                       ^^^^^^^^^^^^ constant.language.event.tsql
+DROP SERVER AUDIT SPECIFICATION s
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.audit-specification
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.audit-specification
+--                ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.audit-specification.sql
+--                              ^ meta.other-name.sql
+ALTER SERVER AUDIT SPECIFICATION s ADD ( LOGOUT_GROUP )
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.drop - meta.audit-specification
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit-specification
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql
+DROP TABLE t;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.audit-specification
+--^^^ meta.statement.drop.sql - meta.audit-specification - meta.table
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql - meta.audit-specification
+--          ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^ keyword.other.ddl.sql
+--         ^ meta.table-name.sql
+
+-- ALTER SERVER AUDIT SPECIFICATION <audit specification name> ADD ( <audit action group name> ;
+--   (unclosed group)
+ALTER SERVER AUDIT SPECIFICATION s ADD ( LOGOUT_GROUP ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit-specification
+--                 ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql - meta.group
+--                                     ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.group
+--                                       ^^^^^^^^^^^^ constant.language.event.tsql
+
+-- ALTER SERVER AUDIT SPECIFICATION <audit specification name> ADD ( <audit action group name>
+--   (unclosed group, unterminated statement)
+ALTER SERVER AUDIT SPECIFICATION s ADD ( LOGOUT_GROUP
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit-specification
+--                 ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql - meta.group
+--                                     ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
+--                                       ^^^^^^^^^^^^ constant.language.event.tsql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement - meta.audit-specification - meta.group
+
+-- ALTER SERVER AUDIT SPECIFICATION <audit specification name> ADD (incomplete statement)
+ALTER SERVER AUDIT SPECIFICATION s ADD ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit-specification
+--                 ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification
+--                                 ^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER SERVER ROLE statements
@@ -5211,6 +5561,111 @@ CREATE DATABASE encryption;
 --                        ^ - meta.statement - meta.schema
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^^^^^ entity.name.struct.database.sql
+
+-- CREATE DATABASE <database name> (a database named audit)
+CREATE DATABASE audit;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.audit-specification
+--                   ^ punctuation.terminator.statement.sql - meta.statement - meta.schema
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ entity.name.struct.database.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE DATABASE AUDIT SPECIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE DATABASE AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
+--   ADD ( <action> , <action> ON <securable> BY PUBLIC ) WITH ( STATE = ON )
+CREATE DATABASE AUDIT SPECIFICATION Audit_Pay_Tables
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification - meta.schema
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql - entity
+--                    ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                  ^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
+FOR SERVER AUDIT Payroll_Security_Audit ADD (
+-- <- meta.statement.create.sql meta.audit-specification.sql keyword.other.ddl.tsql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.group
+--                                          ^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql punctuation.section.group.begin.sql
+--  ^^^^^^ storage.type.tsql
+--         ^^^^^ storage.type.tsql
+--               ^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                      ^^^ keyword.other.ddl.sql
+    SELECT, INSERT ON HumanResources.EmployeePayHistory BY PUBLIC
+-- <- meta.statement.create.sql meta.audit-specification.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql - meta.statement.select - meta.statement.insert
+--  ^^^^^^ keyword.other.verb.dml.sql
+--        ^ punctuation.separator.sequence.sql
+--          ^^^^^^ keyword.other.verb.dml.sql
+--                 ^^ keyword.context.resource.tsql
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name.sql
+--                                                      ^^ keyword.other.sql
+--                                                         ^^^^^^ constant.language.public.sql
+)
+-- <- meta.statement.create.sql meta.audit-specification.sql meta.group.sql punctuation.section.group.end.sql
+WITH (STATE = ON);
+-- <- meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql keyword.other.tsql
+--^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql
+--               ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
+--    ^^^^^ constant.language.with.tsql
+--            ^^ constant.language.boolean.sql
+
+-- CREATE DATABASE AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
+--   ADD ( <action> , <action> , <action> ON <class> :: <securable> BY <principal> )
+CREATE DATABASE AUDIT SPECIFICATION Audit_Data_Modification_On_All_Sales_Tables
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
+FOR SERVER AUDIT DataModification_Security_Audit ADD (
+-- <- meta.statement.create.sql meta.audit-specification.sql keyword.other.ddl.tsql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.group
+--                                                   ^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+    INSERT, UPDATE, DELETE ON SCHEMA::Sales BY SalesUK
+-- <- meta.statement.create.sql meta.audit-specification.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql
+--  ^^^^^^ keyword.other.verb.dml.sql
+--          ^^^^^^ keyword.other.verb.dml.sql
+--                  ^^^^^^ keyword.other.verb.dml.sql
+--                         ^^ keyword.context.resource.tsql
+--                            ^^^^^^ storage.type.tsql
+--                                  ^^ punctuation.accessor.double-colon.tsql
+--                                    ^^^^^ meta.database-name.sql
+--                                          ^^ keyword.other.sql
+--                                             ^^^^^^^ meta.role-name.sql
+);
+-- <- meta.statement.create.sql meta.audit-specification.sql meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE DATABASE AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
+--   ADD ( <audit action group name> )
+CREATE DATABASE AUDIT SPECIFICATION s FOR SERVER AUDIT a ADD ( DATABASE_OBJECT_CHANGE_GROUP );
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.group
+--                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql
+--                                                                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.group
+--                                  ^ entity.name.struct.other.sql
+--                                                     ^ meta.other-name.sql
+--                                                       ^^^ keyword.other.ddl.sql
+--                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.event.tsql
+
+-- CREATE DATABASE AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
+CREATE DATABASE AUDIT SPECIFICATION s FOR SERVER AUDIT a;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
+--                                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                  ^ entity.name.struct.other.sql
+--                                    ^^^ keyword.other.ddl.tsql
+--                                        ^^^^^^ storage.type.tsql
+--                                               ^^^^^ storage.type.tsql
+--                                                     ^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE ENCRYPTION KEY statements
@@ -8567,6 +9022,375 @@ CREATE SEQUENCE s
 --          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE SERVER AUDIT statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE SERVER AUDIT <audit name> TO FILE ( FILEPATH = '<os file path>' )
+CREATE SERVER AUDIT HIPAA_Audit TO FILE ( FILEPATH = 'D:\SQLAudit\' );
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.group
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+--                                                                   ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^^^^^ entity.name.struct.other.sql
+--                              ^^ keyword.other.tsql
+--                                 ^^^^ constant.language.tsql
+--                                      ^ punctuation.section.group.begin.sql
+--                                        ^^^^^^^^ constant.language.with.tsql
+--                                                 ^ keyword.operator.assignment.tsql
+--                                                   ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                  ^ punctuation.section.group.end.sql
+
+-- CREATE SERVER AUDIT <audit name> TO FILE ( FILEPATH = '<os file path>' ,
+--   MAXSIZE = <max size> MB , MAX_ROLLOVER_FILES = UNLIMITED , RESERVE_DISK_SPACE = OFF )
+CREATE SERVER AUDIT a1
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^ meta.statement.create.sql meta.audit.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^ entity.name.struct.other.sql
+TO FILE (
+-- <- meta.statement.create.sql meta.audit.sql keyword.other.tsql - meta.group
+--^^^^^^ meta.statement.create.sql meta.audit.sql - meta.group
+--      ^ meta.statement.create.sql meta.audit.sql meta.group.sql punctuation.section.group.begin.sql
+-- ^^^^ constant.language.tsql
+    FILEPATH = 'D:\SQLAudit\',
+-- <- meta.statement.create.sql meta.audit.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+--  ^^^^^^^^ constant.language.with.tsql
+--           ^ keyword.operator.assignment.tsql
+--             ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                           ^ punctuation.separator.sequence.sql
+    MAXSIZE = 1000 MB,
+-- <- meta.statement.create.sql meta.audit.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+--  ^^^^^^^ constant.language.with.tsql
+--          ^ keyword.operator.assignment.tsql
+--            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^^ string.unquoted.sql
+--                   ^ punctuation.separator.sequence.sql
+    MAX_ROLLOVER_FILES = UNLIMITED,
+-- <- meta.statement.create.sql meta.audit.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                     ^ keyword.operator.assignment.tsql
+--                       ^^^^^^^^^ string.unquoted.sql
+--                                ^ punctuation.separator.sequence.sql
+    RESERVE_DISK_SPACE = OFF
+-- <- meta.statement.create.sql meta.audit.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                     ^ keyword.operator.assignment.tsql
+--                       ^^^ constant.language.boolean.sql
+);
+-- <- meta.statement.create.sql meta.audit.sql meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE SERVER AUDIT <audit name> TO FILE ( FILEPATH = '<os file path>' ,
+--   MAXSIZE = UNLIMITED , MAX_FILES = <integer> )
+CREATE SERVER AUDIT a2 TO FILE ( FILEPATH = 'D:\SQLAudit\',
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.group
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^ entity.name.struct.other.sql
+--                     ^^ keyword.other.tsql
+--                        ^^^^ constant.language.tsql
+--                             ^ punctuation.section.group.begin.sql
+--                               ^^^^^^^^ constant.language.with.tsql
+--                                        ^ keyword.operator.assignment.tsql
+--                                          ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                        ^ punctuation.separator.sequence.sql
+    MAXSIZE = UNLIMITED, MAX_FILES = 10 );
+-- <- meta.statement.create.sql meta.audit.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.audit - meta.group
+--  ^^^^^^^ constant.language.with.tsql
+--          ^ keyword.operator.assignment.tsql
+--            ^^^^^^^^^ string.unquoted.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^^^^^^^^^ constant.language.with.tsql
+--                                 ^ keyword.operator.assignment.tsql
+--                                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^ punctuation.section.group.end.sql
+
+-- CREATE SERVER AUDIT <audit name> TO APPLICATION_LOG WITH ( QUEUE_DELAY = <integer> ,
+--   ON_FAILURE = SHUTDOWN )
+CREATE SERVER AUDIT HIPAA_Audit
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^^^^^ entity.name.struct.other.sql
+TO APPLICATION_LOG
+-- <- meta.statement.create.sql meta.audit.sql keyword.other.tsql - meta.clause.with
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.clause.with
+-- ^^^^^^^^^^^^^^^ constant.language.tsql
+WITH (
+-- <- meta.statement.create.sql meta.audit.sql meta.clause.with.sql keyword.other.tsql - meta.group
+--^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql - meta.group
+--   ^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+    QUEUE_DELAY = 1000,
+-- <- meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^^ constant.language.with.tsql
+--              ^ keyword.operator.assignment.tsql
+--                ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                    ^ punctuation.separator.sequence.sql
+    ON_FAILURE = SHUTDOWN
+-- <- meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql - meta.statement.shutdown
+--  ^^^^^^^^^^ constant.language.with.tsql
+--             ^ keyword.operator.assignment.tsql
+--               ^^^^^^^^ constant.language.tsql - keyword
+);
+-- <- meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE SERVER AUDIT <audit name> TO SECURITY_LOG WITH ( ON_FAILURE = FAIL_OPERATION ,
+--   AUDIT_GUID = '<uniqueidentifier>' )
+CREATE SERVER AUDIT a3 TO SECURITY_LOG WITH ( ON_FAILURE
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.clause.with
+--                                     ^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql - meta.group
+--                                          ^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^ entity.name.struct.other.sql
+--                     ^^ keyword.other.tsql
+--                        ^^^^^^^^^^^^ constant.language.tsql
+--                                     ^^^^ keyword.other.tsql
+--                                          ^ punctuation.section.group.begin.sql
+--                                            ^^^^^^^^^^ constant.language.with.tsql
+    = FAIL_OPERATION, AUDIT_GUID = '0b1c5d2e-0000-4000-8000-000000000001' );
+-- <- meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--                                                                         ^ punctuation.terminator.statement.sql - meta.statement - meta.audit - meta.clause.with
+--  ^ keyword.operator.assignment.tsql
+--    ^^^^^^^^^^^^^^ constant.language.tsql
+--                  ^ punctuation.separator.sequence.sql
+--                    ^^^^^^^^^^ constant.language.with.tsql
+--                               ^ keyword.operator.assignment.tsql
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                        ^ punctuation.section.group.end.sql
+
+-- CREATE SERVER AUDIT <audit name> TO URL WITH ( OPERATOR_AUDIT = ON , RETENTION_DAYS = <integer> )
+CREATE SERVER AUDIT a4 TO URL WITH ( OPERATOR_AUDIT = ON, RETENTION_DAYS = 30 );
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.clause.with
+--                            ^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql - meta.group
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--                                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.audit - meta.clause.with
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^ entity.name.struct.other.sql
+--                     ^^ keyword.other.tsql
+--                        ^^^ constant.language.tsql
+--                            ^^^^ keyword.other.tsql
+--                                   ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                    ^^ constant.language.boolean.sql
+--                                                        ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- CREATE SERVER AUDIT <audit name> TO EXTERNAL_MONITOR
+CREATE SERVER AUDIT a5 TO EXTERNAL_MONITOR;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql
+--                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^ entity.name.struct.other.sql
+--                     ^^ keyword.other.tsql
+--                        ^^^^^^^^^^^^^^^^ constant.language.tsql
+
+-- CREATE SERVER AUDIT <audit name> TO FILE ( FILEPATH = '<os file path>' )
+--   WHERE <event field name> = '<string>'
+CREATE SERVER AUDIT AuditDataAccess TO FILE (FILEPATH = 'C:\SQLAudit\')
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.group
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^^^^^^^^^ entity.name.struct.other.sql
+--                                  ^^ keyword.other.tsql
+--                                     ^^^^ constant.language.tsql
+--                                           ^^^^^^^^ constant.language.with.tsql
+    WHERE object_name = 'SensitiveData';
+-- <- meta.statement.create.sql meta.audit.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--  ^^^^^ keyword.other.dml.sql
+--        ^^^^^^^^^^^ meta.column-name.sql
+--                    ^ keyword.operator.comparison.sql
+--                      ^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- CREATE SERVER AUDIT <audit name> TO APPLICATION_LOG WHERE NOT <event field name> <> <number>
+--   AND <event field name> >= <number> OR <event field name> LIKE '<string>'
+CREATE SERVER AUDIT a6 TO APPLICATION_LOG
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^ entity.name.struct.other.sql
+--                     ^^ keyword.other.tsql
+--                        ^^^^^^^^^^^^^^^ constant.language.tsql
+WHERE NOT action_id <> 1 AND class_type >= 2
+-- <- meta.statement.create.sql meta.audit.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql
+--    ^^^ keyword.operator.logical.sql
+--        ^^^^^^^^^ meta.column-name.sql
+--                  ^^ keyword.operator.comparison.sql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^^^ keyword.operator.logical.sql
+--                           ^^^^^^^^^^ meta.column-name.sql
+--                                      ^^ keyword.operator.comparison.sql
+--                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+    OR server_principal_name LIKE 'adm%';
+-- <- meta.statement.create.sql meta.audit.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--  ^^ keyword.operator.logical.sql
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
+--                           ^^^^ keyword.operator.comparison.sql
+--                                ^^^^^^ meta.string.like.sql string.quoted.single.sql
+
+-- CREATE SERVER AUDIT <audit name> TO APPLICATION_LOG WITH ( ON_FAILURE = CONTINUE )
+--   (unterminated statements)
+CREATE SERVER AUDIT a7 TO APPLICATION_LOG WITH ( ON_FAILURE = CONTINUE )
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.clause.with
+--                                        ^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql - meta.group
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--                  ^^ entity.name.struct.other.sql
+--                        ^^^^^^^^^^^^^^^ constant.language.tsql
+--                                               ^^^^^^^^^^ constant.language.with.tsql
+--                                                            ^^^^^^^^ constant.language.tsql - keyword
+--                                                                     ^ punctuation.section.group.end.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.audit
+--^^^^^^ meta.statement.select.sql - meta.statement.create - meta.audit
+--      ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE SERVER AUDIT <audit name> TO APPLICATION_LOG (unterminated statements)
+CREATE SERVER AUDIT a8 TO APPLICATION_LOG
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql
+--                        ^^^^^^^^^^^^^^^ constant.language.tsql
+WITH q AS ( SELECT 1 AS c ) SELECT c FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.create - meta.audit
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.create - meta.audit
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+--   ^ meta.cte-table-name.sql
+
+-- CREATE SERVER AUDIT <audit name> TO APPLICATION_LOG WITH ( ON_FAILURE = ) (incomplete option)
+CREATE SERVER AUDIT a9 TO APPLICATION_LOG WITH ( ON_FAILURE = );
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.audit
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.clause.with
+--                                        ^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql - meta.group
+--                                             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql
+--                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.audit - meta.clause.with
+--                                               ^^^^^^^^^^ constant.language.with.tsql
+--                                                          ^ keyword.operator.assignment.tsql
+--                                                            ^ punctuation.section.group.end.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE SERVER AUDIT SPECIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE SERVER AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
+--   ADD ( <audit action group name> ) WITH ( STATE = ON )
+CREATE SERVER AUDIT SPECIFICATION HIPAA_Audit_Specification
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql - meta.audit-specification
+--                  ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
+FOR SERVER AUDIT HIPAA_Audit
+-- <- meta.statement.create.sql meta.audit-specification.sql keyword.other.ddl.tsql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
+--  ^^^^^^ storage.type.tsql
+--         ^^^^^ storage.type.tsql
+--               ^^^^^^^^^^^ meta.other-name.sql
+    ADD (FAILED_LOGIN_GROUP)
+-- <- meta.statement.create.sql meta.audit-specification.sql
+--^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql
+--  ^^^ keyword.other.ddl.sql
+--      ^ punctuation.section.group.begin.sql
+--       ^^^^^^^^^^^^^^^^^^ constant.language.event.tsql
+--                         ^ punctuation.section.group.end.sql
+    WITH (STATE=ON);
+-- <- meta.statement.create.sql meta.audit-specification.sql
+--^^ meta.statement.create.sql meta.audit-specification.sql - meta.clause.with
+--  ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
+--  ^^^^ keyword.other.tsql
+--        ^^^^^ constant.language.with.tsql
+--             ^ keyword.operator.assignment.tsql
+--              ^^ constant.language.boolean.sql
+
+-- CREATE SERVER AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
+--   ADD ( <audit action group name> ) , ADD ( <audit action group name> )
+CREATE SERVER AUDIT SPECIFICATION s FOR SERVER AUDIT a
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
+--                                ^ entity.name.struct.other.sql
+--                                  ^^^ keyword.other.ddl.tsql
+--                                      ^^^^^^ storage.type.tsql
+--                                             ^^^^^ storage.type.tsql
+--                                                   ^ meta.other-name.sql
+    ADD ( FAILED_LOGIN_GROUP ), ADD ( SUCCESSFUL_LOGIN_GROUP );
+-- <- meta.statement.create.sql meta.audit-specification.sql
+--^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql
+--                            ^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql
+--                                                            ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification
+--  ^^^ keyword.other.ddl.sql
+--        ^^^^^^^^^^^^^^^^^^ constant.language.event.tsql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^^^ keyword.other.ddl.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^^^ constant.language.event.tsql
+
+-- CREATE SERVER AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
+--   ADD ( <audit action group name> ) WITH ( STATE = OFF ) (unterminated statements)
+CREATE SERVER AUDIT SPECIFICATION s FOR SERVER AUDIT a ADD ( LOGOUT_GROUP ) WITH ( STATE = OFF )
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.clause.with
+--                                                                          ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql
+--                                                           ^^^^^^^^^^^^ constant.language.event.tsql
+--                                                                          ^^^^ keyword.other.tsql
+WITH q AS ( SELECT 1 AS c ) SELECT c FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.create - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.create - meta.audit-specification
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+--   ^ meta.cte-table-name.sql
+
+-- CREATE SERVER AUDIT SPECIFICATION <audit specification name> FOR (incomplete statement)
+CREATE SERVER AUDIT SPECIFICATION s FOR ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification
+--                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification
+--                                  ^^^ keyword.other.ddl.tsql
+
+-- ----------------------------------------------------------------------------
 -- CREATE SERVER ROLE statements
 -- ----------------------------------------------------------------------------
 
@@ -8592,7 +9416,7 @@ CREATE SERVER ROLE auditors AUTHORIZATION securityadmin;
 --                          ^^^^^^^^^^^^^ storage.modifier.sql
 --                                        ^^^^^^^^^^^^^ meta.role-name.sql
 
--- CREATE SERVER <server name> (no T-SQL statement: SERVER only before ROLE)
+-- CREATE SERVER <server name> (no T-SQL statement: SERVER only before ROLE or AUDIT)
 CREATE SERVER
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --     ^^^^^^ - keyword.other.ddl - meta.role
@@ -11215,6 +12039,18 @@ DELETE TOP (10) PERCENT FROM t OUTPUT deleted.a;
 -- DENY statements
 -- ----------------------------------------------------------------------------
 
+-- DENY ALTER ANY SERVER AUDIT TO <principal>
+DENY ALTER ANY SERVER AUDIT TO u;
+-- <- meta.statement.deny.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql - meta.audit
+--                              ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^ keyword.other.verb.ddl.sql
+--         ^^^ constant.language.tsql
+--             ^^^^^^ constant.language.sql
+--                    ^^^^^ constant.language.sql
+--                          ^^ keyword.context.sql
+--                             ^ meta.role-name.sql
+
 -- DENY <permission> ON <class type> :: <securable> TO <principal> CASCADE ;
 DENY SELECT ON OBJECT::dbo.t TO u CASCADE;
 -- <- meta.statement.deny.sql keyword.other.verb.dcl.sql
@@ -11599,6 +12435,30 @@ DROP DATABASE encryption;
 --                      ^ - meta.statement - meta.schema
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^^^^^^^^^ meta.database-name.sql
+
+-- DROP DATABASE <database name> (a database named audit)
+DROP DATABASE audit;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql - meta.audit-specification
+--                 ^ punctuation.terminator.statement.sql - meta.statement - meta.schema
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ meta.database-name.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP DATABASE AUDIT SPECIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP DATABASE AUDIT SPECIFICATION <audit specification name>
+DROP DATABASE AUDIT SPECIFICATION HIPAA_Audit_DB_Specification;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.audit-specification - meta.schema
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.audit-specification.sql
+--                                                            ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP DATABASE ENCRYPTION KEY statements
@@ -12121,6 +12981,35 @@ DROP SEQUENCE s1, s2;
 --              ^ punctuation.separator.sequence.sql
 --                ^^ meta.other-name.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SERVER AUDIT statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SERVER AUDIT <audit name>
+DROP SERVER AUDIT HIPAA_Audit;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.audit
+--^^^^^^^^^^ meta.statement.drop.sql - meta.audit
+--          ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.audit.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^ keyword.other.ddl.sql
+--                ^^^^^^^^^^^ meta.other-name.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SERVER AUDIT SPECIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SERVER AUDIT SPECIFICATION <audit specification name>
+DROP SERVER AUDIT SPECIFICATION HIPAA_Audit_Specification;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.audit-specification
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.audit-specification
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.audit-specification.sql
+--                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^ keyword.other.ddl.sql
+--                ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP SERVER ROLE statements
@@ -13936,6 +14825,32 @@ GRANT ALTER SERVER STATE, CONTROL SERVER TO u;
 --                        ^^^^^^^ constant.language.tsql
 --                                ^^^^^^ constant.language.tsql
 --                                          ^ meta.role-name.sql
+
+-- GRANT ALTER ANY SERVER AUDIT , ALTER ANY DATABASE AUDIT TO <principal>
+GRANT ALTER ANY SERVER AUDIT, ALTER ANY DATABASE AUDIT TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.audit
+--                                                         ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^ constant.language.sql
+--                     ^^^^^ constant.language.sql
+--                            ^^^^^ keyword.other.verb.ddl.sql
+--                                  ^^^ constant.language.tsql
+--                                      ^^^^^^^^ constant.language.sql
+--                                               ^^^^^ constant.language.sql
+--                                                     ^^ keyword.context.sql
+--                                                        ^ meta.role-name.sql
+
+-- GRANT ALTER ANY DATABASE TO <principal>
+GRANT ALTER ANY DATABASE TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement
+--          ^^^ constant.language.tsql
+--              ^^^^^^^^ constant.language.sql
+--                       ^^ keyword.context.sql
+--                          ^ meta.role-name.sql
 
 -- GRANT ALTER ANY SECURITY POLICY TO <principal>
 GRANT ALTER ANY SECURITY POLICY TO u;
