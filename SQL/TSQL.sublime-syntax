@@ -52,6 +52,7 @@ contexts:
     - include: tsql-create-certificate
     - include: tsql-create-contract
     - include: tsql-create-credential
+    - include: tsql-create-external
     - include: tsql-master-key
     - include: tsql-create-key
     - include: tsql-create-login
@@ -76,7 +77,8 @@ contexts:
     - include: tsql-with-simple-option-list
 
   tsql-create-from-keywords:
-    # FROM of CREATE ASSEMBLY | TYPE (without a clause scope)
+    # FROM of CREATE ASSEMBLY | TYPE | EXTERNAL LANGUAGE | EXTERNAL LIBRARY (without a clause
+    # scope)
     - match: \b(?i:from)\b
       scope: keyword.other.ddl.sql
 
@@ -356,6 +358,94 @@ contexts:
     - include: create-with-clauses
     - include: inside-create-common-statement
 
+###[ DDL CREATE DATA SOURCE STATEMENTS ]#######################################
+
+  tsql-create-data-source:
+    # <create external data source statement> ::= CREATE EXTERNAL DATA SOURCE <data source name>
+    #   WITH ( [ LOCATION = '<prefix>://<path>[:<port>]' ]
+    #   [ [ , ] CONNECTION_OPTIONS = '<key value pairs>' ] [ [ , ] CREDENTIAL = <credential name> ]
+    #   [ [ , ] PUSHDOWN = { ON | OFF } ]
+    #   [ [ , ] TYPE = { HADOOP | BLOB_STORAGE | RDBMS | SHARD_MAP_MANAGER } ]
+    #   [ [ , ] RESOURCE_MANAGER_LOCATION = '<resource manager>[:<port>]' ]
+    #   [ [ , ] DATABASE_NAME = '<database name>' ] [ [ , ] SHARD_MAP_NAME = '<shard map>' ] )
+    # (options: generic option list)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-data-source-transact-sql
+    - match: \b(?i:data)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-data-source-keyword
+
+  tsql-maybe-create-data-source-keyword:
+    - match: \b(?i:source)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-data-source-meta
+        - tsql-inside-create-data-source-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-data-source-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.data-source.sql
+    - include: immediately-pop
+
+  tsql-inside-create-data-source-statement:
+    - include: tsql-option-list-with-clauses
+    - include: inside-create-common-statement
+
+###[ DDL CREATE EXTERNAL STATEMENTS ]##########################################
+
+  tsql-create-external:
+    # CREATE EXTERNAL { DATA SOURCE | FILE FORMAT | LANGUAGE | LIBRARY | MODEL | RESOURCE POOL
+    #   | TABLE } (see the statement of each object)
+    - match: \b(?i:external)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-external-target
+
+  tsql-maybe-create-external-target:
+    - include: create-table
+    - include: tsql-create-data-source
+    - include: tsql-create-file-format
+    - include: tsql-create-language
+    - include: tsql-create-library
+    - include: tsql-create-model
+    - include: tsql-create-resource-pool
+    - include: else-pop
+
+###[ DDL CREATE FILE FORMAT STATEMENTS ]#######################################
+
+  tsql-create-file-format:
+    # <create external file format statement> ::= CREATE EXTERNAL FILE FORMAT <file format name>
+    #   WITH ( FORMAT_TYPE = { DELIMITEDTEXT | RCFILE | ORC | PARQUET | JSON | DELTA }
+    #   [ , FORMAT_OPTIONS ( <format option> [ , ... ] ) ] [ , SERDE_METHOD = '<serde method>' ]
+    #   [ , DATA_COMPRESSION = '<codec>' ] )
+    # <format option> ::= FIELD_TERMINATOR = '<field terminator>'
+    #   | STRING_DELIMITER = '<string delimiter>' | FIRST_ROW = <row number>
+    #   | DATE_FORMAT = '<datetime format>' | USE_TYPE_DEFAULT = { TRUE | FALSE }
+    #   | ENCODING = { 'UTF8' | 'UTF16' } | PARSER_VERSION = '<parser version>'
+    # (options: generic option list)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-file-format-transact-sql
+    - match: \b(?i:file)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-file-format-keyword
+
+  tsql-maybe-create-file-format-keyword:
+    - match: \b(?i:format)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-file-format-meta
+        - tsql-inside-create-file-format-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-file-format-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.file-format.sql
+    - include: immediately-pop
+
+  tsql-inside-create-file-format-statement:
+    - include: tsql-option-list-with-clauses
+    - include: inside-create-common-statement
+
 ###[ DDL CREATE KEY STATEMENTS ]###############################################
 
   tsql-create-key:
@@ -509,6 +599,63 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
+
+  tsql-create-language:
+    # <create external language statement> ::= CREATE EXTERNAL LANGUAGE <language name>
+    #   [ AUTHORIZATION <owner name> ] FROM <file spec> [ , ... ]
+    # <file spec> ::= ( CONTENT = { '<path>' | <content bits> } , FILE_NAME = '<file name>'
+    #   [ , PLATFORM = { WINDOWS | LINUX } ] [ , PARAMETERS = '<parameters>' ]
+    #   [ , ENVIRONMENT_VARIABLES = '<environment variables>' ] )
+    # (file specs: generic option groups)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql
+    - match: \b(?i:language)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-language-meta
+        - tsql-inside-create-language-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-language-statement:
+    - include: authorization-clauses
+    - include: tsql-create-from-keywords
+    - include: tsql-option-groups
+    - include: inside-create-common-statement
+
+  tsql-language-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.language.sql
+    - include: immediately-pop
+
+###[ DDL CREATE LIBRARY STATEMENTS ]###########################################
+
+  tsql-create-library:
+    # <create external library statement> ::= CREATE EXTERNAL LIBRARY <library name>
+    #   [ AUTHORIZATION <owner name> ] FROM <file spec> [ , ... ] WITH ( LANGUAGE = <language> )
+    # <file spec> ::= ( CONTENT = { '<path>' | <library bits> }
+    #   [ , PLATFORM = { WINDOWS | LINUX } ] )
+    # <language> ::= 'R' | 'Python' | <external language name>
+    # (file specs: generic option groups)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-library-transact-sql
+    - match: \b(?i:library)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-library-meta
+        - tsql-inside-create-library-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-library-statement:
+    - include: authorization-clauses
+    - include: tsql-create-from-keywords
+    - include: tsql-option-groups
+    - include: tsql-option-list-with-clauses
+    - include: inside-create-common-statement
+
+  tsql-library-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.library.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE LOGIN STATEMENTS ]#############################################
 
   tsql-create-login:
@@ -605,6 +752,32 @@ contexts:
   tsql-message-type-meta:
     - meta_include_prototype: false
     - meta_scope: meta.message-type.sql
+    - include: immediately-pop
+
+###[ DDL CREATE MODEL STATEMENTS ]#############################################
+
+  tsql-create-model:
+    # <create external model statement> ::= CREATE EXTERNAL MODEL <model name>
+    #   [ AUTHORIZATION <owner name> ] WITH ( LOCATION = '<url>' , API_FORMAT = '<api format>' ,
+    #   MODEL_TYPE = EMBEDDINGS , MODEL = '<model>' [ , CREDENTIAL = <credential name> ]
+    #   [ , PARAMETERS = '<json>' ] [ , LOCAL_RUNTIME_PATH = '<path>' ] )
+    # (options: generic option list)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql
+    - match: \b(?i:model)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-model-meta
+        - tsql-inside-create-model-statement
+        - expect-other-creation-name
+
+  tsql-inside-create-model-statement:
+    - include: authorization-clauses
+    - include: tsql-option-list-with-clauses
+    - include: inside-create-common-statement
+
+  tsql-model-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.model.sql
     - include: immediately-pop
 
 ###[ DDL CREATE PARTITION STATEMENTS ]#########################################
@@ -824,6 +997,78 @@ contexts:
     - match: \b(?i:service)\b
       scope: keyword.other.ddl.sql
 
+###[ DDL CREATE RESOURCE POOL STATEMENTS ]#####################################
+
+  tsql-create-resource-pool:
+    # <create external resource pool statement> ::= CREATE EXTERNAL RESOURCE POOL <pool name>
+    #   [ WITH ( <resource pool option> [ , ... ] ) ]
+    # (also the base of CREATE RESOURCE POOL, which adds options)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-resource-pool-transact-sql
+    - match: \b(?i:resource)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-resource-pool-keyword
+
+  tsql-maybe-create-resource-pool-keyword:
+    - match: \b(?i:pool)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-resource-pool-meta
+        - tsql-inside-create-resource-pool-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-inside-create-resource-pool-statement:
+    - include: tsql-resource-pool-with-clauses
+    - include: inside-create-common-statement
+
+  tsql-resource-pool-with-clauses:
+    # WITH ( <resource pool option> [ , ... ] ) of CREATE | ALTER [ EXTERNAL ] RESOURCE POOL
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-maybe-resource-pool-option-group
+
+  tsql-maybe-resource-pool-option-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-resource-pool-option-group
+    - include: else-pop
+
+  tsql-inside-resource-pool-option-group:
+    # <resource pool option> ::= MAX_CPU_PERCENT = <value> | MAX_MEMORY_PERCENT = <value>
+    #   | MAX_PROCESSES = <value> | AFFINITY { CPU | SCHEDULER | NUMANODE }
+    #   = { AUTO | ( <range> [ , ... ] ) } | ...
+    # <range> ::= <id> | <id> TO <id>
+    # (the 2017 syntax block nests NUMANODE in CPU = { ... }; its argument text and CREATE
+    # RESOURCE POOL have AFFINITY NUMANODE = ( ... ); other options: generic)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-resource-pool-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-resource-pool-transact-sql
+    - meta_scope: meta.group.sql
+    - match: \b(?i:affinity)\b
+      scope: constant.language.with.tsql
+      push: tsql-maybe-affinity-target
+    - include: tsql-inside-with-group
+
+  tsql-maybe-affinity-target:
+    - match: \b(?i:cpu|scheduler|numanode)\b
+      scope: constant.language.with.tsql
+      set:
+        - tsql-maybe-affinity-value
+        - tsql-maybe-assignment-operator
+    - include: else-pop
+
+  tsql-maybe-affinity-value:
+    - match: \b(?i:auto)\b
+      scope: constant.language.tsql
+      pop: 1
+    - include: tsql-maybe-partitions-group
+
+  tsql-resource-pool-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.resource-pool.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
   inside-create-role-statement:
@@ -966,7 +1211,8 @@ contexts:
     - include: else-pop
 
   tsql-option-list-with-clauses:
-    # WITH <option> [ , ... ] of CREATE DATABASE, CREATE | ALTER ROUTE (generic option list)
+    # WITH <option> [ , ... ] of CREATE DATABASE, CREATE | ALTER ROUTE, CREATE EXTERNAL DATA
+    # SOURCE | FILE FORMAT | LIBRARY | MODEL, ALTER EXTERNAL LIBRARY (generic option list)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -1294,6 +1540,7 @@ contexts:
     - include: tsql-drop-certificate
     - include: tsql-drop-contract
     - include: tsql-drop-credential
+    - include: tsql-drop-external
     - include: tsql-drop-key
     - include: tsql-drop-message-type
     - include: tsql-drop-queue
@@ -1412,6 +1659,61 @@ contexts:
         - inside-drop-common-statement
         - expect-other-name
 
+###[ DDL DROP DATA SOURCE STATEMENTS ]#########################################
+
+  tsql-drop-data-source:
+    # <drop external data source statement> ::= DROP EXTERNAL DATA SOURCE <data source name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-data-source-transact-sql
+    - match: \b(?i:data)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-data-source-keyword
+
+  tsql-maybe-drop-data-source-keyword:
+    - match: \b(?i:source)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-data-source-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
+###[ DDL DROP EXTERNAL STATEMENTS ]############################################
+
+  tsql-drop-external:
+    # DROP EXTERNAL { DATA SOURCE | FILE FORMAT | LANGUAGE | LIBRARY | MODEL | RESOURCE POOL
+    #   | TABLE } (see the statement of each object)
+    - match: \b(?i:external)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-external-target
+
+  tsql-maybe-drop-external-target:
+    - include: drop-table
+    - include: tsql-drop-data-source
+    - include: tsql-drop-file-format
+    - include: tsql-drop-language
+    - include: tsql-drop-library
+    - include: tsql-drop-model
+    - include: tsql-drop-resource-pool
+    - include: else-pop
+
+###[ DDL DROP FILE FORMAT STATEMENTS ]#########################################
+
+  tsql-drop-file-format:
+    # <drop external file format statement> ::= DROP EXTERNAL FILE FORMAT <file format name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-file-format-transact-sql
+    - match: \b(?i:file)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-file-format-keyword
+
+  tsql-maybe-drop-file-format-keyword:
+    - match: \b(?i:format)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-file-format-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
   inside-drop-function-statement:
@@ -1459,6 +1761,35 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DDL DROP LANGUAGE STATEMENTS ]############################################
+
+  tsql-drop-language:
+    # <drop external language statement> ::= DROP EXTERNAL LANGUAGE <language name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-language-transact-sql
+    - match: \b(?i:language)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-language-meta
+        - inside-drop-common-statement
+        - expect-other-name
+
+###[ DDL DROP LIBRARY STATEMENTS ]#############################################
+
+  tsql-drop-library:
+    # <drop external library statement> ::= DROP EXTERNAL LIBRARY <library name>
+    #   [ AUTHORIZATION <owner name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-library-transact-sql
+    - match: \b(?i:library)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-library-meta
+        - tsql-inside-drop-library-statement
+        - expect-other-name
+
+  tsql-inside-drop-library-statement:
+    - include: authorization-clauses
+    - include: inside-drop-common-statement
+
 ###[ DDL DROP MESSAGE TYPE STATEMENTS ]########################################
 
   tsql-drop-message-type:
@@ -1476,6 +1807,18 @@ contexts:
         - inside-drop-common-statement
         - expect-other-name
     - include: else-pop
+
+###[ DDL DROP MODEL STATEMENTS ]###############################################
+
+  tsql-drop-model:
+    # <drop external model statement> ::= DROP EXTERNAL MODEL <model name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-model-transact-sql
+    - match: \b(?i:model)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-model-meta
+        - inside-drop-common-statement
+        - expect-other-name
 
 ###[ DDL DROP QUEUE STATEMENTS ]###############################################
 
@@ -1504,6 +1847,24 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - tsql-remote-service-binding-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
+###[ DDL DROP RESOURCE POOL STATEMENTS ]#######################################
+
+  tsql-drop-resource-pool:
+    # <drop external resource pool statement> ::= DROP EXTERNAL RESOURCE POOL <pool name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-resource-pool-transact-sql
+    - match: \b(?i:resource)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-resource-pool-keyword
+
+  tsql-maybe-drop-resource-pool-keyword:
+    - match: \b(?i:pool)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-resource-pool-meta
         - inside-drop-common-statement
         - expect-other-name
     - include: else-pop
@@ -1610,6 +1971,7 @@ contexts:
     - include: tsql-alter-certificate
     - include: tsql-alter-configuration
     - include: tsql-alter-credential
+    - include: tsql-alter-external
     - include: tsql-alter-message-type
     - include: tsql-alter-queue
     - include: tsql-alter-remote-service-binding
@@ -1684,6 +2046,20 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
     - meta_prepend: true
     - include: tsql-with-options-clause
+
+  tsql-alter-set-option-clauses:
+    # SET <option> [ , ... ] | SET ( <option> [ , ... ] ) [ WITH ( <option> [ , ... ] ) ]
+    #   of ALTER EXTERNAL DATA SOURCE | LANGUAGE | LIBRARY | MODEL
+    # (SET ends the statement: its options end before the next statement, e.g. SET NOCOUNT ON)
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-maybe-option-list-with-clause
+        - tsql-database-option-list
+
+  tsql-maybe-option-list-with-clause:
+    - include: tsql-option-list-with-clauses
+    - include: else-pop
 
   tsql-rebuild-keywords:
     # REBUILD | REORGANIZE of ALTER FULLTEXT CATALOG | QUEUE
@@ -1816,6 +2192,47 @@ contexts:
         - inside-alter-other-statement
         - expect-other-name
 
+###[ DDL ALTER DATA SOURCE STATEMENTS ]########################################
+
+  tsql-alter-data-source:
+    # <alter external data source statement> ::= ALTER EXTERNAL DATA SOURCE <data source name>
+    #   SET { LOCATION = '<location>' | RESOURCE_MANAGER_LOCATION = '<ip address;port>'
+    #   | CREDENTIAL = <credential name> } [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-data-source-transact-sql
+    - match: \b(?i:data)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-data-source-keyword
+
+  tsql-maybe-alter-data-source-keyword:
+    - match: \b(?i:source)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-data-source-meta
+        - tsql-inside-alter-data-source-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-data-source-statement:
+    - include: tsql-alter-set-option-clauses
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER EXTERNAL STATEMENTS ]###########################################
+
+  tsql-alter-external:
+    # ALTER EXTERNAL { DATA SOURCE | LANGUAGE | LIBRARY | MODEL | RESOURCE POOL }
+    #   (see the statement of each object; no ALTER EXTERNAL FILE FORMAT | TABLE)
+    - match: \b(?i:external)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-external-target
+
+  tsql-maybe-alter-external-target:
+    - include: tsql-alter-data-source
+    - include: tsql-alter-language
+    - include: tsql-alter-library
+    - include: tsql-alter-model
+    - include: tsql-alter-resource-pool
+    - include: else-pop
+
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
 
   maybe-alter-function-signature:
@@ -1891,6 +2308,62 @@ contexts:
     - include: tsql-encryption-clauses
     - include: inside-alter-common-statement
 
+###[ DDL ALTER LANGUAGE STATEMENTS ]###########################################
+
+  tsql-alter-language:
+    # <alter external language statement> ::= ALTER EXTERNAL LANGUAGE <language name>
+    #   [ AUTHORIZATION <owner name> ] { SET <file spec> | ADD <file spec>
+    #   | REMOVE PLATFORM { WINDOWS | LINUX } }
+    # (<file spec> as in CREATE EXTERNAL LANGUAGE)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-language-transact-sql
+    - match: \b(?i:language)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-language-meta
+        - tsql-inside-alter-language-statement
+        - expect-other-name
+
+  tsql-inside-alter-language-statement:
+    - include: authorization-clauses
+    - include: tsql-alter-set-option-clauses
+    - match: \b(?i:add)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:remove)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-alter-language-remove-action
+    - include: tsql-option-groups
+    - include: inside-alter-common-statement
+
+  tsql-inside-alter-language-remove-action:
+    # see <alter external language statement>: REMOVE PLATFORM { WINDOWS | LINUX }
+    - match: \b(?i:platform)\b
+      scope: keyword.other.ddl.tsql
+    # (the platform as in <file spec>: PLATFORM = WINDOWS, a generic option value)
+    - match: \b(?i:windows|linux)\b
+      scope: string.unquoted.sql
+      pop: 1
+    - include: else-pop
+
+###[ DDL ALTER LIBRARY STATEMENTS ]############################################
+
+  tsql-alter-library:
+    # <alter external library statement> ::= ALTER EXTERNAL LIBRARY <library name>
+    #   [ AUTHORIZATION <owner name> ] SET <file spec> WITH ( LANGUAGE = <language> )
+    # <file spec> ::= ( CONTENT = { '<path>' | <library bits> | NONE }
+    #   [ , PLATFORM = { WINDOWS | LINUX } ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-library-transact-sql
+    - match: \b(?i:library)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-library-meta
+        - tsql-inside-alter-library-statement
+        - expect-other-name
+
+  tsql-inside-alter-library-statement:
+    - include: authorization-clauses
+    - include: tsql-alter-set-option-clauses
+    - include: inside-alter-common-statement
+
 ###[ DDL ALTER LOGIN STATEMENTS ]##############################################
 
   tsql-alter-login:
@@ -1932,6 +2405,24 @@ contexts:
 
   tsql-inside-alter-message-type-statement:
     - include: tsql-message-type-validation-clauses
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER MODEL STATEMENTS ]##############################################
+
+  tsql-alter-model:
+    # <alter external model statement> ::= ALTER EXTERNAL MODEL <model name>
+    #   SET ( <model option> [ , ... ] )
+    # (<model option>: the options of CREATE EXTERNAL MODEL)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-model-transact-sql
+    - match: \b(?i:model)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-model-meta
+        - tsql-inside-alter-model-statement
+        - expect-other-name
+
+  tsql-inside-alter-model-statement:
+    - include: tsql-alter-set-option-clauses
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER QUEUE STATEMENTS ]##############################################
@@ -1987,6 +2478,29 @@ contexts:
 
   tsql-inside-alter-remote-service-binding-statement:
     - include: tsql-remote-service-binding-with-clauses
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER RESOURCE POOL STATEMENTS ]######################################
+
+  tsql-alter-resource-pool:
+    # <alter external resource pool statement> ::= ALTER EXTERNAL RESOURCE POOL
+    #   { <pool name> | "default" } [ WITH ( <resource pool option> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-resource-pool-transact-sql
+    - match: \b(?i:resource)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-resource-pool-keyword
+
+  tsql-maybe-alter-resource-pool-keyword:
+    - match: \b(?i:pool)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-resource-pool-meta
+        - tsql-inside-alter-resource-pool-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-resource-pool-statement:
+    - include: tsql-resource-pool-with-clauses
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
@@ -4115,6 +4629,7 @@ contexts:
     - include: expect-index-names
 
   tsql-maybe-partitions-group:
+    # ( <range> [ , ... ] ) of TRUNCATE TABLE ... PARTITIONS and resource pool AFFINITY
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: tsql-inside-partitions-group

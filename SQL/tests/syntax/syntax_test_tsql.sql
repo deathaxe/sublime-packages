@@ -1001,6 +1001,335 @@ ALTER DOMAIN d DROP DEFAULT;
 --           ^ - meta.domain - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- ALTER EXTERNAL DATA SOURCE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER EXTERNAL DATA SOURCE <data source name> SET LOCATION = '<location>' ,
+--   CREDENTIAL = <credential name>
+ALTER EXTERNAL DATA SOURCE ds SET LOCATION = 'abs://c', CREDENTIAL = cred;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.data-source
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.data-source.sql - meta.clause - meta.statement.set
+--                                                                       ^ - meta.statement - meta.data-source
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^ keyword.other.ddl.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^^ meta.other-name.sql
+--                            ^^^ keyword.other.ddl.sql
+--                                ^^^^^^^^ constant.language.with.tsql
+--                                         ^ keyword.operator.assignment.tsql
+--                                           ^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^^^^^^^^^^ constant.language.with.tsql
+--                                                                 ^ keyword.operator.assignment.tsql
+--                                                                   ^^^^ string.unquoted.sql
+--                                                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL DATA SOURCE <data source name> SET RESOURCE_MANAGER_LOCATION = '<ip address;port>'
+ALTER EXTERNAL DATA SOURCE ds SET RESOURCE_MANAGER_LOCATION = '10.0.0.1:8032'
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.data-source
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.data-source.sql - meta.statement.set
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^ keyword.other.ddl.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^^ meta.other-name.sql
+--                            ^^^ keyword.other.ddl.sql
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                          ^ keyword.operator.assignment.tsql
+--                                                            ^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- SET NOCOUNT ON
+SET NOCOUNT ON;
+-- <- meta.statement.set.sql keyword.other.verb.session.sql - meta.statement.alter - meta.data-source
+--^^^^^^^^^^^^ meta.statement.set.sql - meta.statement.alter - meta.data-source
+--  ^^^^^^^ constant.language.switch.tsql
+--          ^^ constant.language.boolean.sql
+--            ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL DATA (incomplete)
+ALTER EXTERNAL DATA;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.data-source
+--                 ^ - meta.statement
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^ keyword.other.ddl.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL DATA SOURCE <data source name> (incomplete)
+ALTER EXTERNAL DATA SOURCE ds;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.data-source
+--                  ^^^^^^^^^ meta.statement.alter.sql meta.data-source.sql
+--                           ^ - meta.statement - meta.data-source
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^ keyword.other.ddl.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^^ meta.other-name.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER EXTERNAL FILE FORMAT statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER EXTERNAL FILE FORMAT <file format name> (no T-SQL statement)
+ALTER EXTERNAL FILE FORMAT ff;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--             ^^^^^^^^^^^^^^ - meta.file-format
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^ - keyword.other.ddl
+--                  ^^^^^^ - keyword.other.ddl
+--                         ^^ - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- ALTER EXTERNAL LANGUAGE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER EXTERNAL LANGUAGE <language name> SET ( CONTENT = '<path>' , FILE_NAME = '<file name>' )
+ALTER EXTERNAL LANGUAGE Java SET (CONTENT = 'C:\java.zip', FILE_NAME = 'java.dll');
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.language
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.language
+--             ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql - meta.group - meta.statement.set
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql meta.group.sql - meta.function-call
+--                                                                                ^ - meta.statement - meta.language
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^ meta.other-name.sql
+--                           ^^^ keyword.other.ddl.sql
+--                               ^ meta.group.sql punctuation.section.group.begin.sql
+--                                ^^^^^^^ constant.language.with.tsql
+--                                        ^ keyword.operator.assignment.tsql
+--                                          ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^ punctuation.separator.sequence.sql
+--                                                         ^^^^^^^^^ constant.language.with.tsql
+--                                                                   ^ keyword.operator.assignment.tsql
+--                                                                     ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                               ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL LANGUAGE <language name> AUTHORIZATION <owner name>
+--   ADD ( CONTENT = '<path>' , FILE_NAME = '<file name>' , PLATFORM = LINUX )
+ALTER EXTERNAL LANGUAGE Java AUTHORIZATION dbo
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.language
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.language
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^ meta.other-name.sql
+--                           ^^^^^^^^^^^^^ storage.modifier.sql
+--                                         ^^^ meta.role-name.sql
+    ADD (CONTENT = '/opt/java.tar.gz', FILE_NAME = 'java.so', PLATFORM = LINUX);
+-- <- meta.statement.alter.sql meta.language.sql - meta.group
+--^^^^^^ meta.statement.alter.sql meta.language.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql meta.group.sql
+--                                                                             ^ - meta.statement - meta.language - meta.group
+--  ^^^ keyword.other.ddl.sql
+--      ^ meta.group.sql punctuation.section.group.begin.sql
+--       ^^^^^^^ constant.language.with.tsql
+--               ^ keyword.operator.assignment.tsql
+--                 ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^^^^^^^^^ constant.language.with.tsql
+--                                               ^ keyword.operator.assignment.tsql
+--                                                 ^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                          ^ punctuation.separator.sequence.sql
+--                                                            ^^^^^^^^ constant.language.with.tsql
+--                                                                     ^ keyword.operator.assignment.tsql
+--                                                                       ^^^^^ string.unquoted.sql
+--                                                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                             ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL LANGUAGE <language name> REMOVE PLATFORM WINDOWS
+ALTER EXTERNAL LANGUAGE Java REMOVE PLATFORM WINDOWS;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.language
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.language
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql
+--                                                  ^ - meta.statement - meta.language
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^ meta.other-name.sql
+--                           ^^^^^^ keyword.other.ddl.tsql
+--                                  ^^^^^^^^ keyword.other.ddl.tsql
+--                                           ^^^^^^^ string.unquoted.sql
+--                                                  ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL LANGUAGE <language name> REMOVE PLATFORM (incomplete)
+ALTER EXTERNAL LANGUAGE l REMOVE PLATFORM;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.language
+--^^^^^^^^^^^^ meta.statement.alter.sql - meta.language
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.language.sql
+--                                       ^ - meta.statement - meta.language
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^ meta.other-name.sql
+--                        ^^^^^^ keyword.other.ddl.tsql
+--                               ^^^^^^^^ keyword.other.ddl.tsql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER EXTERNAL LIBRARY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER EXTERNAL LIBRARY <library name> SET ( CONTENT = '<path>' ) WITH ( LANGUAGE = '<language>' )
+ALTER EXTERNAL LIBRARY lib SET (CONTENT = 'C:\lib.zip') WITH (LANGUAGE = 'R');
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.library
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.library
+--             ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.library.sql - meta.group - meta.clause.with
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.library.sql meta.group.sql - meta.clause.with - meta.function-call
+--                                                     ^ meta.statement.alter.sql meta.library.sql - meta.group - meta.clause.with
+--                                                      ^^^^^ meta.statement.alter.sql meta.library.sql meta.clause.with.sql - meta.group
+--                                                           ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.library.sql meta.clause.with.sql meta.group.sql
+--                                                                           ^ - meta.statement - meta.library - meta.clause.with
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ keyword.other.ddl.sql
+--                     ^^^ meta.other-name.sql
+--                         ^^^ keyword.other.ddl.sql
+--                             ^ meta.group.sql punctuation.section.group.begin.sql
+--                              ^^^^^^^ constant.language.with.tsql
+--                                      ^ keyword.operator.assignment.tsql
+--                                        ^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                    ^ meta.group.sql punctuation.section.group.end.sql
+--                                                      ^^^^ keyword.other.sql
+--                                                           ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                            ^^^^^^^^ constant.language.with.tsql
+--                                                                     ^ keyword.operator.assignment.tsql
+--                                                                       ^^^ meta.string.sql string.quoted.single.sql
+--                                                                          ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL LIBRARY <library name> AUTHORIZATION <owner name>
+--   SET ( CONTENT = NONE , PLATFORM = LINUX ) WITH ( LANGUAGE = '<language>' )
+ALTER EXTERNAL LIBRARY lib AUTHORIZATION dbo
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.library
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.library
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.library.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ keyword.other.ddl.sql
+--                     ^^^ meta.other-name.sql
+--                         ^^^^^^^^^^^^^ storage.modifier.sql
+--                                       ^^^ meta.role-name.sql
+    SET (CONTENT = NONE, PLATFORM = LINUX) WITH (LANGUAGE = 'Python');
+-- <- meta.statement.alter.sql meta.library.sql - meta.group
+--^^^^^^ meta.statement.alter.sql meta.library.sql - meta.group - meta.statement.set
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.library.sql meta.group.sql - meta.clause.with
+--                                        ^ meta.statement.alter.sql meta.library.sql - meta.group - meta.clause.with
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.library.sql meta.clause.with.sql
+--                                                                   ^ - meta.statement - meta.library - meta.clause.with
+--  ^^^ keyword.other.ddl.sql
+--      ^ meta.group.sql punctuation.section.group.begin.sql
+--       ^^^^^^^ constant.language.with.tsql
+--               ^ keyword.operator.assignment.tsql
+--                 ^^^^ string.unquoted.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^^^^^^^^ constant.language.with.tsql
+--                                ^ keyword.operator.assignment.tsql
+--                                  ^^^^^ string.unquoted.sql
+--                                       ^ meta.group.sql punctuation.section.group.end.sql
+--                                         ^^^^ keyword.other.sql
+--                                              ^ meta.group.sql punctuation.section.group.begin.sql
+--                                               ^^^^^^^^ constant.language.with.tsql
+--                                                        ^ keyword.operator.assignment.tsql
+--                                                          ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                  ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                   ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL LIBRARY <library name> (incomplete)
+ALTER EXTERNAL LIBRARY l;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.library
+--^^^^^^^^^^^^ meta.statement.alter.sql - meta.library
+--             ^^^^^^^^^ meta.statement.alter.sql meta.library.sql
+--                      ^ - meta.statement - meta.library
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ keyword.other.ddl.sql
+--                     ^ meta.other-name.sql
+--                      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER EXTERNAL MODEL statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER EXTERNAL MODEL <model name> SET ( MODEL = '<model>' )
+ALTER EXTERNAL MODEL m SET (MODEL = 'text-embedding-3-large');
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.model
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.model
+--             ^^^^^^^^^^^^ meta.statement.alter.sql meta.model.sql - meta.group - meta.statement.set
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.model.sql meta.group.sql - meta.function-call
+--                                                           ^ - meta.statement - meta.model
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ keyword.other.ddl.sql
+--                   ^ meta.other-name.sql
+--                     ^^^ keyword.other.ddl.sql
+--                         ^ meta.group.sql punctuation.section.group.begin.sql
+--                          ^^^^^ constant.language.with.tsql
+--                                ^ keyword.operator.assignment.tsql
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                          ^ meta.group.sql punctuation.section.group.end.sql
+--                                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL MODEL <model name> (incomplete)
+ALTER EXTERNAL MODEL m;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.model
+--^^^^^^^^^^^^ meta.statement.alter.sql - meta.model
+--             ^^^^^^^ meta.statement.alter.sql meta.model.sql
+--                    ^ - meta.statement - meta.model
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ keyword.other.ddl.sql
+--                   ^ meta.other-name.sql
+--                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER EXTERNAL RESOURCE POOL statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER EXTERNAL RESOURCE POOL "default" WITH ( MAX_CPU_PERCENT = <value> , AFFINITY CPU = AUTO )
+ALTER EXTERNAL RESOURCE POOL "default" WITH (MAX_CPU_PERCENT = 50, AFFINITY CPU = AUTO);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-pool
+--                      ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql - meta.clause.with
+--                                     ^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--                                                                                     ^ - meta.statement - meta.resource-pool - meta.clause.with
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^ keyword.other.ddl.sql
+--                           ^^^^^^^^^ meta.other-name.sql
+--                           ^ meta.other-name.sql punctuation.definition.identifier.begin.sql
+--                                   ^ meta.other-name.sql punctuation.definition.identifier.end.sql
+--                                     ^^^^ keyword.other.sql
+--                                          ^ meta.group.sql punctuation.section.group.begin.sql
+--                                           ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                           ^ keyword.operator.assignment.tsql
+--                                                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                               ^ punctuation.separator.sequence.sql
+--                                                                 ^^^^^^^^ constant.language.with.tsql
+--                                                                          ^^^ constant.language.with.tsql
+--                                                                              ^ keyword.operator.assignment.tsql
+--                                                                                ^^^^ constant.language.tsql
+--                                                                                    ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTERNAL RESOURCE (incomplete)
+ALTER EXTERNAL RESOURCE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-pool
+--                     ^ - meta.statement
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER EXTERNAL TABLE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER EXTERNAL TABLE <table name> (no T-SQL statement)
+ALTER EXTERNAL TABLE t;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--             ^^^^^^^ - meta.table
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ - keyword.other.ddl
+--                   ^ - meta.table-name - entity.name
+
+-- ----------------------------------------------------------------------------
 -- ALTER FULLTEXT CATALOG statements
 -- ----------------------------------------------------------------------------
 
@@ -4124,6 +4453,841 @@ CREATE DATABASE d AS;
 CREATE DOMAIN d AS int;
 --     ^^^^^^ - keyword.other.ddl - meta.domain
 --            ^ - meta.domain - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- CREATE EXTERNAL DATA SOURCE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE EXTERNAL DATA SOURCE <data source name> WITH ( LOCATION = '<location>' )
+CREATE EXTERNAL DATA SOURCE ds WITH (LOCATION = 'abs://c@a.blob.core.windows.net');
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.data-source
+--                   ^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql - meta.clause.with
+--                             ^^^^^ meta.statement.create.sql meta.data-source.sql meta.clause.with.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql meta.clause.with.sql meta.group.sql
+--                                                                                ^ - meta.statement - meta.data-source - meta.clause.with
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                   ^^^^^^ keyword.other.ddl.sql
+--                          ^^ entity.name.struct.other.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^ meta.group.sql punctuation.section.group.begin.sql
+--                                   ^^^^^^^^ constant.language.with.tsql
+--                                            ^ keyword.operator.assignment.tsql
+--                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                               ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL DATA SOURCE <data source name> WITH ( LOCATION = '<location>' ,
+--   CONNECTION_OPTIONS = '<key value pairs>' , CREDENTIAL = <credential name> ,
+--   PUSHDOWN = { ON | OFF } , TYPE = HADOOP )
+CREATE EXTERNAL DATA SOURCE [ds] WITH (
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.data-source
+--                   ^^^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql - meta.clause.with
+--                               ^^^^^ meta.statement.create.sql meta.data-source.sql meta.clause.with.sql - meta.group
+--                                    ^ meta.statement.create.sql meta.data-source.sql meta.clause.with.sql meta.group.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                   ^^^^^^ keyword.other.ddl.sql
+--                          ^^^^ entity.name.struct.other.sql
+--                          ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
+--                             ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
+--                               ^^^^ keyword.other.sql
+--                                    ^ meta.group.sql punctuation.section.group.begin.sql
+    LOCATION = 'sqlserver://h:1433', CONNECTION_OPTIONS = 'Server=%s\SQL2019',
+-- <- meta.statement.create.sql meta.data-source.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^ constant.language.with.tsql
+--           ^ keyword.operator.assignment.tsql
+--             ^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                      ^ keyword.operator.assignment.tsql
+--                                                        ^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                           ^ punctuation.separator.sequence.sql
+    CREDENTIAL = cred, PUSHDOWN = OFF, TYPE = HADOOP);
+-- <- meta.statement.create.sql meta.data-source.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql meta.clause.with.sql meta.group.sql
+--                                                   ^ - meta.statement - meta.data-source - meta.clause.with - meta.group
+--  ^^^^^^^^^^ constant.language.with.tsql
+--             ^ keyword.operator.assignment.tsql
+--               ^^^^ string.unquoted.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^^^^^^^^ constant.language.with.tsql
+--                              ^ keyword.operator.assignment.tsql
+--                                ^^^ constant.language.boolean.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^^^^ constant.language.with.tsql
+--                                          ^ keyword.operator.assignment.tsql
+--                                            ^^^^^^ string.unquoted.sql
+--                                                  ^ meta.group.sql punctuation.section.group.end.sql
+--                                                   ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL DATA SOURCE <data source name> WITH ( LOCATION = '<location>' )
+CREATE EXTERNAL
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.data-source
+--     ^^^^^^^^ keyword.other.ddl.sql
+    DATA
+-- <- meta.statement.create.sql - meta.data-source
+--^^^^^^ meta.statement.create.sql - meta.data-source
+--  ^^^^ keyword.other.ddl.sql
+    SOURCE ds WITH (LOCATION = 'hdfs://h:8020');
+-- <- meta.statement.create.sql - meta.data-source
+--^^ meta.statement.create.sql - meta.data-source
+--  ^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql - meta.clause.with
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql meta.clause.with.sql
+--                                             ^ - meta.statement - meta.data-source
+--  ^^^^^^ keyword.other.ddl.sql
+--         ^^ entity.name.struct.other.sql
+--            ^^^^ keyword.other.sql
+--                 ^ meta.group.sql punctuation.section.group.begin.sql
+--                  ^^^^^^^^ constant.language.with.tsql
+--                           ^ keyword.operator.assignment.tsql
+--                             ^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL DATA SOURCE <data source name> WITH ( LOCATION = '<location>' )
+CREATE EXTERNAL DATA SOURCE ds WITH (LOCATION = 'abs://c')
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.data-source
+--                   ^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql - meta.clause.with
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql meta.clause.with.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                   ^^^^^^ keyword.other.ddl.sql
+--                          ^^ entity.name.struct.other.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^ meta.group.sql punctuation.section.group.begin.sql
+--                                   ^^^^^^^^ constant.language.with.tsql
+--                                            ^ keyword.operator.assignment.tsql
+--                                              ^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^ meta.group.sql punctuation.section.group.end.sql
+
+-- SELECT <value>
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.data-source
+--^^^^^^ meta.statement.select.sql - meta.statement.create - meta.data-source - meta.clause.with
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL (incomplete)
+CREATE EXTERNAL;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^^^^ meta.statement.create.sql
+--             ^ - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL DATA (incomplete)
+CREATE EXTERNAL DATA;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.data-source
+--                  ^ - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE EXTERNAL FILE FORMAT statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE EXTERNAL FILE FORMAT <file format name> WITH ( FORMAT_TYPE = PARQUET )
+CREATE EXTERNAL FILE
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.file-format
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.file-format
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+    FORMAT ff WITH (FORMAT_TYPE = PARQUET);
+-- <- meta.statement.create.sql - meta.file-format
+--^^ meta.statement.create.sql - meta.file-format
+--  ^^^^^^^^^^ meta.statement.create.sql meta.file-format.sql - meta.clause.with
+--            ^^^^^ meta.statement.create.sql meta.file-format.sql meta.clause.with.sql - meta.group
+--                 ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.file-format.sql meta.clause.with.sql meta.group.sql
+--                                        ^ - meta.statement - meta.file-format - meta.clause.with
+--  ^^^^^^ keyword.other.ddl.sql
+--         ^^ entity.name.struct.other.sql
+--            ^^^^ keyword.other.sql
+--                 ^ meta.group.sql punctuation.section.group.begin.sql
+--                  ^^^^^^^^^^^ constant.language.with.tsql
+--                              ^ keyword.operator.assignment.tsql
+--                                ^^^^^^^ string.unquoted.sql
+--                                       ^ meta.group.sql punctuation.section.group.end.sql
+--                                        ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL FILE FORMAT <file format name> WITH ( FORMAT_TYPE = DELIMITEDTEXT ,
+--   FORMAT_OPTIONS ( FIELD_TERMINATOR = '<field terminator>' , FIRST_ROW = <row number> ,
+--   USE_TYPE_DEFAULT = TRUE ) , DATA_COMPRESSION = '<codec>' )
+CREATE EXTERNAL FILE FORMAT ff WITH (FORMAT_TYPE = DELIMITEDTEXT,
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.file-format
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.file-format
+--                   ^^^^^^^^^^ meta.statement.create.sql meta.file-format.sql - meta.clause.with
+--                             ^^^^^ meta.statement.create.sql meta.file-format.sql meta.clause.with.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.file-format.sql meta.clause.with.sql meta.group.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                   ^^^^^^ keyword.other.ddl.sql
+--                          ^^ entity.name.struct.other.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^ meta.group.sql punctuation.section.group.begin.sql
+--                                   ^^^^^^^^^^^ constant.language.with.tsql
+--                                               ^ keyword.operator.assignment.tsql
+--                                                 ^^^^^^^^^^^^^ string.unquoted.sql
+--                                                              ^ punctuation.separator.sequence.sql
+    FORMAT_OPTIONS (FIELD_TERMINATOR = '|', FIRST_ROW = 2, USE_TYPE_DEFAULT = TRUE),
+-- <- meta.statement.create.sql meta.file-format.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.file-format.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.file-format.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                                                                 ^ meta.statement.create.sql meta.file-format.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--  ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                 ^ meta.group.sql punctuation.section.group.begin.sql
+--                  ^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                   ^ keyword.operator.assignment.tsql
+--                                     ^^^ meta.string.sql string.quoted.single.sql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^^^^^^^^^ constant.language.with.tsql
+--                                                    ^ keyword.operator.assignment.tsql
+--                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                       ^ punctuation.separator.sequence.sql
+--                                                         ^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                          ^ keyword.operator.assignment.tsql
+--                                                                            ^^^^ constant.language.boolean.true.sql
+--                                                                                ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                 ^ punctuation.separator.sequence.sql
+    DATA_COMPRESSION = 'org.apache.hadoop.io.compress.GzipCodec');
+-- <- meta.statement.create.sql meta.file-format.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.file-format.sql meta.clause.with.sql meta.group.sql
+--                                                               ^ - meta.statement - meta.file-format - meta.clause.with - meta.group
+--  ^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                   ^ keyword.operator.assignment.tsql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                              ^ meta.group.sql punctuation.section.group.end.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL FILE (incomplete)
+CREATE EXTERNAL FILE;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.file-format
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.file-format
+--                  ^ - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE EXTERNAL LANGUAGE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE EXTERNAL LANGUAGE <language name> FROM ( CONTENT = '<path>' , FILE_NAME = '<file name>' )
+CREATE EXTERNAL LANGUAGE Java FROM (CONTENT = N'C:\java.zip', FILE_NAME = 'java.dll');
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.language
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.language
+--              ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.language.sql - meta.group
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.language.sql meta.group.sql
+--                                                                                   ^ - meta.statement - meta.language
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^ entity.name.struct.other.sql
+--                            ^^^^ keyword.other.ddl.sql
+--                                 ^ meta.group.sql punctuation.section.group.begin.sql
+--                                  ^^^^^^^ constant.language.with.tsql
+--                                          ^ keyword.operator.assignment.tsql
+--                                            ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                          ^ punctuation.separator.sequence.sql
+--                                                            ^^^^^^^^^ constant.language.with.tsql
+--                                                                      ^ keyword.operator.assignment.tsql
+--                                                                        ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                  ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                   ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL LANGUAGE <language name> AUTHORIZATION <owner name>
+--   FROM ( CONTENT = <content bits> , FILE_NAME = '<file name>' , PLATFORM = WINDOWS ) ,
+--   ( CONTENT = '<path>' , FILE_NAME = '<file name>' , PLATFORM = LINUX ,
+--   PARAMETERS = '<parameters>' , ENVIRONMENT_VARIABLES = '<variables>' )
+CREATE EXTERNAL LANGUAGE [Java] AUTHORIZATION dbo
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.language
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.language
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.language.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^^^ entity.name.struct.other.sql
+--                       ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
+--                            ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
+--                              ^^^^^^^^^^^^^ storage.modifier.sql
+--                                            ^^^ meta.role-name.sql
+    FROM (CONTENT = 0x504B, FILE_NAME = 'java.dll', PLATFORM = WINDOWS),
+-- <- meta.statement.create.sql meta.language.sql - meta.group
+--^^^^^^^ meta.statement.create.sql meta.language.sql - meta.group
+--       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.language.sql meta.group.sql
+--                                                                     ^ meta.statement.create.sql meta.language.sql - meta.group
+--  ^^^^ keyword.other.ddl.sql
+--       ^ meta.group.sql punctuation.section.group.begin.sql
+--        ^^^^^^^ constant.language.with.tsql
+--                ^ keyword.operator.assignment.tsql
+--                  ^^ meta.number.integer.hexadecimal.tsql constant.numeric.base.tsql
+--                    ^^^^ meta.number.integer.hexadecimal.tsql constant.numeric.value.tsql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^^^^^^^^ constant.language.with.tsql
+--                                    ^ keyword.operator.assignment.tsql
+--                                      ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                ^ punctuation.separator.sequence.sql
+--                                                  ^^^^^^^^ constant.language.with.tsql
+--                                                           ^ keyword.operator.assignment.tsql
+--                                                             ^^^^^^^ string.unquoted.sql
+--                                                                    ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                     ^ punctuation.separator.sequence.sql
+    (CONTENT = '/opt/java.tar.gz', FILE_NAME = 'java.so', PLATFORM = LINUX,
+-- <- meta.statement.create.sql meta.language.sql - meta.group
+--^^ meta.statement.create.sql meta.language.sql - meta.group
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.language.sql meta.group.sql
+--  ^ meta.group.sql punctuation.section.group.begin.sql
+--   ^^^^^^^ constant.language.with.tsql
+--           ^ keyword.operator.assignment.tsql
+--             ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^^^^^^^^^ constant.language.with.tsql
+--                                           ^ keyword.operator.assignment.tsql
+--                                             ^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                      ^ punctuation.separator.sequence.sql
+--                                                        ^^^^^^^^ constant.language.with.tsql
+--                                                                 ^ keyword.operator.assignment.tsql
+--                                                                   ^^^^^ string.unquoted.sql
+--                                                                        ^ punctuation.separator.sequence.sql
+    PARAMETERS = '-x', ENVIRONMENT_VARIABLES = '{"JRE_HOME":"/opt/jre"}');
+-- <- meta.statement.create.sql meta.language.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.language.sql meta.group.sql
+--                                                                       ^ - meta.statement - meta.language - meta.group
+--  ^^^^^^^^^^ constant.language.with.tsql
+--             ^ keyword.operator.assignment.tsql
+--               ^^^^ meta.string.sql string.quoted.single.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                           ^ keyword.operator.assignment.tsql
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                      ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE EXTERNAL LIBRARY statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE EXTERNAL LIBRARY <library name> FROM ( CONTENT = '<path>' )
+--   WITH ( LANGUAGE = '<language>' )
+CREATE EXTERNAL LIBRARY lib FROM (CONTENT = 'C:\lib.zip') WITH (LANGUAGE = 'R');
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.library
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.library
+--              ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql - meta.group - meta.clause.with
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql meta.group.sql - meta.clause.with
+--                                                       ^ meta.statement.create.sql meta.library.sql - meta.group - meta.clause.with
+--                                                        ^^^^^ meta.statement.create.sql meta.library.sql meta.clause.with.sql - meta.group
+--                                                             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql meta.clause.with.sql meta.group.sql
+--                                                                             ^ - meta.statement - meta.library - meta.clause.with
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^ keyword.other.ddl.sql
+--                      ^^^ entity.name.struct.other.sql
+--                          ^^^^ keyword.other.ddl.sql
+--                               ^ meta.group.sql punctuation.section.group.begin.sql
+--                                ^^^^^^^ constant.language.with.tsql
+--                                        ^ keyword.operator.assignment.tsql
+--                                          ^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                      ^ meta.group.sql punctuation.section.group.end.sql
+--                                                        ^^^^ keyword.other.sql
+--                                                             ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                              ^^^^^^^^ constant.language.with.tsql
+--                                                                       ^ keyword.operator.assignment.tsql
+--                                                                         ^^^ meta.string.sql string.quoted.single.sql
+--                                                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL LIBRARY <library name> AUTHORIZATION <owner name>
+--   FROM ( CONTENT = <library bits> , PLATFORM = WINDOWS ) , ( CONTENT = '<path>' ,
+--   PLATFORM = LINUX ) WITH ( LANGUAGE = <external language name> )
+CREATE EXTERNAL LIBRARY [lib] AUTHORIZATION dbo
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.library
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.library
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^^ entity.name.struct.other.sql
+--                      ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
+--                          ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
+--                            ^^^^^^^^^^^^^ storage.modifier.sql
+--                                          ^^^ meta.role-name.sql
+    FROM (CONTENT = 0x504B, PLATFORM = WINDOWS), (CONTENT = '/lib.tar.gz', PLATFORM = LINUX)
+-- <- meta.statement.create.sql meta.library.sql - meta.group
+--^^^^^^^ meta.statement.create.sql meta.library.sql - meta.group
+--       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql meta.group.sql
+--                                             ^^ meta.statement.create.sql meta.library.sql - meta.group
+--                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql meta.group.sql
+--  ^^^^ keyword.other.ddl.sql
+--       ^ meta.group.sql punctuation.section.group.begin.sql
+--        ^^^^^^^ constant.language.with.tsql
+--                ^ keyword.operator.assignment.tsql
+--                  ^^ meta.number.integer.hexadecimal.tsql constant.numeric.base.tsql
+--                    ^^^^ meta.number.integer.hexadecimal.tsql constant.numeric.value.tsql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^^^^^^^ constant.language.with.tsql
+--                                   ^ keyword.operator.assignment.tsql
+--                                     ^^^^^^^ string.unquoted.sql
+--                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                             ^ punctuation.separator.sequence.sql
+--                                               ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                ^^^^^^^ constant.language.with.tsql
+--                                                        ^ keyword.operator.assignment.tsql
+--                                                          ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                       ^ punctuation.separator.sequence.sql
+--                                                                         ^^^^^^^^ constant.language.with.tsql
+--                                                                                  ^ keyword.operator.assignment.tsql
+--                                                                                    ^^^^^ string.unquoted.sql
+--                                                                                         ^ meta.group.sql punctuation.section.group.end.sql
+    WITH (LANGUAGE = Java);
+-- <- meta.statement.create.sql meta.library.sql - meta.clause.with
+--^^ meta.statement.create.sql meta.library.sql - meta.clause.with
+--  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.library.sql meta.clause.with.sql
+--                        ^ - meta.statement - meta.library - meta.clause.with
+--  ^^^^ keyword.other.sql
+--       ^ meta.group.sql punctuation.section.group.begin.sql
+--        ^^^^^^^^ constant.language.with.tsql
+--                 ^ keyword.operator.assignment.tsql
+--                   ^^^^ string.unquoted.sql
+--                       ^ meta.group.sql punctuation.section.group.end.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE EXTERNAL MODEL statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE EXTERNAL MODEL <model name> WITH ( LOCATION = '<url>' , API_FORMAT = '<format>' ,
+--   MODEL_TYPE = EMBEDDINGS , MODEL = '<model>' )
+CREATE EXTERNAL MODEL m WITH (LOCATION = 'https://localhost:11435/api/embed',
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.model
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.model
+--              ^^^^^^^^ meta.statement.create.sql meta.model.sql - meta.clause.with
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.model.sql meta.clause.with.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^ entity.name.struct.other.sql
+--                      ^^^^ keyword.other.sql
+--                           ^ meta.group.sql punctuation.section.group.begin.sql
+--                            ^^^^^^^^ constant.language.with.tsql
+--                                     ^ keyword.operator.assignment.tsql
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                          ^ punctuation.separator.sequence.sql
+    API_FORMAT = 'Ollama', MODEL_TYPE = EMBEDDINGS, MODEL = 'all-minilm');
+-- <- meta.statement.create.sql meta.model.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.model.sql meta.clause.with.sql meta.group.sql
+--                                                                       ^ - meta.statement - meta.model - meta.clause.with
+--  ^^^^^^^^^^ constant.language.with.tsql
+--             ^ keyword.operator.assignment.tsql
+--               ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                       ^ punctuation.separator.sequence.sql
+--                         ^^^^^^^^^^ constant.language.with.tsql
+--                                    ^ keyword.operator.assignment.tsql
+--                                      ^^^^^^^^^^ string.unquoted.sql
+--                                                ^ punctuation.separator.sequence.sql
+--                                                  ^^^^^ constant.language.with.tsql
+--                                                        ^ keyword.operator.assignment.tsql
+--                                                          ^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                      ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                       ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL MODEL <model name> AUTHORIZATION <owner name> WITH ( LOCATION = '<url>' ,
+--   API_FORMAT = '<format>' , MODEL_TYPE = EMBEDDINGS , MODEL = '<model>' ,
+--   CREDENTIAL = <credential name> , PARAMETERS = '<json>' , LOCAL_RUNTIME_PATH = '<path>' )
+CREATE EXTERNAL MODEL m AUTHORIZATION u WITH (LOCATION = 'C:\m', API_FORMAT = 'ONNX Runtime',
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.model
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.model
+--              ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.model.sql - meta.clause.with
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.model.sql meta.clause.with.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^ entity.name.struct.other.sql
+--                      ^^^^^^^^^^^^^ storage.modifier.sql
+--                                    ^ meta.role-name.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^ meta.group.sql punctuation.section.group.begin.sql
+--                                            ^^^^^^^^ constant.language.with.tsql
+--                                                     ^ keyword.operator.assignment.tsql
+--                                                       ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                             ^ punctuation.separator.sequence.sql
+--                                                               ^^^^^^^^^^ constant.language.with.tsql
+--                                                                          ^ keyword.operator.assignment.tsql
+--                                                                            ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                          ^ punctuation.separator.sequence.sql
+    MODEL_TYPE = EMBEDDINGS, MODEL = 'allMiniLM', CREDENTIAL = [https://openai.com],
+-- <- meta.statement.create.sql meta.model.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.model.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^ constant.language.with.tsql
+--             ^ keyword.operator.assignment.tsql
+--               ^^^^^^^^^^ string.unquoted.sql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^^^^ constant.language.with.tsql
+--                                 ^ keyword.operator.assignment.tsql
+--                                   ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                              ^ punctuation.separator.sequence.sql
+--                                                ^^^^^^^^^^ constant.language.with.tsql
+--                                                           ^ keyword.operator.assignment.tsql
+--                                                             ^^^^^^^^^^^^^^^^^^^^ string.quoted.tsql
+--                                                             ^ string.quoted.tsql punctuation.definition.identifier.begin.sql
+--                                                                                ^ string.quoted.tsql punctuation.definition.identifier.end.sql
+--                                                                                 ^ punctuation.separator.sequence.sql
+    PARAMETERS = '{"valid":"JSON"}', LOCAL_RUNTIME_PATH = 'C:\onnx_runtime\');
+-- <- meta.statement.create.sql meta.model.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.model.sql meta.clause.with.sql meta.group.sql
+--                                                                           ^ - meta.statement - meta.model - meta.clause.with
+--  ^^^^^^^^^^ constant.language.with.tsql
+--             ^ keyword.operator.assignment.tsql
+--               ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                      ^ keyword.operator.assignment.tsql
+--                                                        ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                          ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                           ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE EXTERNAL RESOURCE POOL statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE EXTERNAL RESOURCE POOL <pool name>
+CREATE EXTERNAL RESOURCE
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+    POOL p;
+-- <- meta.statement.create.sql - meta.resource-pool
+--^^ meta.statement.create.sql - meta.resource-pool
+--  ^^^^^^ meta.statement.create.sql meta.resource-pool.sql
+--        ^ - meta.statement - meta.resource-pool
+--  ^^^^ keyword.other.ddl.sql
+--       ^ entity.name.struct.other.sql
+--        ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL RESOURCE POOL <pool name> WITH ( MAX_CPU_PERCENT = <value> ,
+--   AFFINITY CPU = AUTO , MAX_MEMORY_PERCENT = <value> , MAX_PROCESSES = <value> )
+CREATE EXTERNAL RESOURCE POOL p WITH (MAX_CPU_PERCENT = 75, AFFINITY CPU = AUTO,
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--                       ^^^^^^^ meta.statement.create.sql meta.resource-pool.sql - meta.clause.with
+--                              ^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^ keyword.other.ddl.sql
+--                            ^ entity.name.struct.other.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                                    ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                    ^ keyword.operator.assignment.tsql
+--                                                      ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                        ^ punctuation.separator.sequence.sql
+--                                                          ^^^^^^^^ constant.language.with.tsql
+--                                                                   ^^^ constant.language.with.tsql
+--                                                                       ^ keyword.operator.assignment.tsql
+--                                                                         ^^^^ constant.language.tsql
+--                                                                             ^ punctuation.separator.sequence.sql
+    MAX_MEMORY_PERCENT = 30, MAX_PROCESSES = 0);
+-- <- meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--                                             ^ - meta.statement - meta.resource-pool - meta.clause.with
+--  ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                     ^ keyword.operator.assignment.tsql
+--                       ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^^^^^^^^^^^^ constant.language.with.tsql
+--                                         ^ keyword.operator.assignment.tsql
+--                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL RESOURCE POOL <pool name> WITH ( AFFINITY CPU = ( <cpu id> TO <cpu id> ,
+--   <cpu id> ) )
+CREATE EXTERNAL RESOURCE POOL p WITH (AFFINITY CPU = (0 TO 3, 5));
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--                       ^^^^^^^ meta.statement.create.sql meta.resource-pool.sql - meta.clause.with
+--                              ^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--                                   ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--                                                   ^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                                              ^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--                                                               ^ - meta.statement - meta.resource-pool - meta.clause.with
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^ keyword.other.ddl.sql
+--                            ^ entity.name.struct.other.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                                    ^^^^^^^^ constant.language.with.tsql
+--                                             ^^^ constant.language.with.tsql
+--                                                 ^ keyword.operator.assignment.tsql
+--                                                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                      ^^ keyword.other.tsql
+--                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                          ^ punctuation.separator.sequence.sql
+--                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                             ^ meta.group.sql punctuation.section.group.end.sql
+--                                                              ^ meta.group.sql punctuation.section.group.end.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL RESOURCE POOL <pool name> WITH ( AFFINITY NUMANODE = ( <numa node id> ) )
+CREATE EXTERNAL RESOURCE POOL p WITH (AFFINITY NUMANODE = (1));
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql
+--                                                            ^ - meta.statement - meta.resource-pool
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^ keyword.other.ddl.sql
+--                            ^ entity.name.struct.other.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                                    ^^^^^^^^ constant.language.with.tsql
+--                                             ^^^^^^^^ constant.language.with.tsql
+--                                                      ^ keyword.operator.assignment.tsql
+--                                                        ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                          ^ meta.group.sql punctuation.section.group.end.sql
+--                                                           ^ meta.group.sql punctuation.section.group.end.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL RESOURCE (incomplete)
+CREATE EXTERNAL RESOURCE;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--                      ^ - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                      ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL RESOURCE POOL <pool name> WITH (incomplete)
+CREATE EXTERNAL RESOURCE POOL p WITH;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--                       ^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql
+--                                  ^ - meta.statement - meta.resource-pool
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^ keyword.other.ddl.sql
+--                            ^ entity.name.struct.other.sql
+--                              ^^^^ meta.clause.with.sql keyword.other.sql
+--                                  ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL RESOURCE POOL <pool name> WITH ( AFFINITY ) (incomplete)
+CREATE EXTERNAL RESOURCE POOL p WITH (AFFINITY);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--                       ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql
+--                                             ^ - meta.statement - meta.resource-pool
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^ keyword.other.ddl.sql
+--                            ^ entity.name.struct.other.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                                    ^^^^^^^^ constant.language.with.tsql
+--                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE EXTERNAL TABLE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE EXTERNAL TABLE <schema name> . <table name> ( <column name> <data type>
+--   COLLATE <collation name> NOT NULL , <column name> <data type> ) WITH ( LOCATION = '<path>' ,
+--   DATA_SOURCE = <data source name> , FILE_FORMAT = <file format name> , REJECT_TYPE = VALUE ,
+--   REJECT_VALUE = <reject value> )
+CREATE EXTERNAL TABLE dbo.t (a varchar(10) COLLATE Latin1_General_BIN2 NOT NULL, b int)
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
+--              ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^^^^^ entity.name.struct.table.sql
+--                       ^ entity.name.struct.table.sql punctuation.accessor.dot.sql
+--                          ^ punctuation.section.group.begin.sql
+--                           ^ meta.column-name.sql variable.other.member.declaration.sql
+--                             ^^^^^^^ storage.type.sql
+--                                    ^ storage.type.sql punctuation.section.group.begin.tsql
+--                                     ^^ storage.type.sql constant.numeric.sql
+--                                       ^ storage.type.sql punctuation.section.group.end.tsql
+--                                         ^^^^^^^ keyword.other.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^ support.constant.sql
+--                                                                     ^^^ keyword.operator.logical.sql
+--                                                                         ^^^^ constant.language.null.sql
+--                                                                             ^ punctuation.separator.sequence.sql
+--                                                                               ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                 ^^^ storage.type.sql
+--                                                                                    ^ punctuation.section.group.end.sql
+    WITH (LOCATION = '/t/', DATA_SOURCE = ds, FILE_FORMAT = ff,
+-- <- meta.statement.create.sql meta.table.sql - meta.clause.with
+--^^ meta.statement.create.sql meta.table.sql - meta.clause.with
+--  ^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql - meta.group
+--       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--  ^^^^ keyword.other.sql
+--       ^ meta.group.sql punctuation.section.group.begin.sql
+--        ^^^^^^^^ constant.language.with.tsql
+--                 ^ keyword.operator.assignment.tsql
+--                   ^^^^^ meta.string.sql string.quoted.single.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^^^^^^^^^^ constant.language.with.tsql
+--                                      ^ keyword.operator.assignment.tsql
+--                                        ^^ string.unquoted.sql
+--                                          ^ punctuation.separator.sequence.sql
+--                                            ^^^^^^^^^^^ constant.language.with.tsql
+--                                                        ^ keyword.operator.assignment.tsql
+--                                                          ^^ string.unquoted.sql
+--                                                            ^ punctuation.separator.sequence.sql
+    REJECT_TYPE = VALUE, REJECT_VALUE = 0);
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                        ^ - meta.statement - meta.table - meta.clause.with
+--  ^^^^^^^^^^^ constant.language.with.tsql
+--              ^ keyword.operator.assignment.tsql
+--                ^^^^^ string.unquoted.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^^^^^^^^^^^^ constant.language.with.tsql
+--                                    ^ keyword.operator.assignment.tsql
+--                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                       ^ meta.group.sql punctuation.section.group.end.sql
+--                                        ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL TABLE <table name> ( <column name> <data type> ) WITH (
+--   DATA_SOURCE = <data source name> , SCHEMA_NAME = N'<schema name>' ,
+--   OBJECT_NAME = N'<object name>' , DISTRIBUTION = REPLICATED )
+CREATE EXTERNAL TABLE t (a int) WITH (DATA_SOURCE = ds, SCHEMA_NAME = N'dbo',
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
+--              ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^ entity.name.struct.table.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^ meta.column-name.sql variable.other.member.declaration.sql
+--                         ^^^ storage.type.sql
+--                            ^ punctuation.section.group.end.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                                    ^^^^^^^^^^^ constant.language.with.tsql
+--                                                ^ keyword.operator.assignment.tsql
+--                                                  ^^ string.unquoted.sql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^^^^^^^^^^^ constant.language.with.tsql
+--                                                                  ^ keyword.operator.assignment.tsql
+--                                                                    ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                          ^ punctuation.separator.sequence.sql
+    OBJECT_NAME = N't', DISTRIBUTION = REPLICATED);
+-- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                ^ - meta.statement - meta.table - meta.clause.with
+--  ^^^^^^^^^^^ constant.language.with.tsql
+--              ^ keyword.operator.assignment.tsql
+--                ^^^^ meta.string.sql string.quoted.single.sql
+--                    ^ punctuation.separator.sequence.sql
+--                      ^^^^^^^^^^^^ constant.language.with.tsql
+--                                   ^ keyword.operator.assignment.tsql
+--                                     ^^^^^^^^^^ string.unquoted.sql
+--                                               ^ meta.group.sql punctuation.section.group.end.sql
+--                                                ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL TABLE <table name> WITH ( LOCATION = '<path>' ,
+--   DATA_SOURCE = <data source name> , FILE_FORMAT = <file format name> ) AS SELECT ...
+CREATE EXTERNAL TABLE t WITH (LOCATION = '/t/', DATA_SOURCE = ds, FILE_FORMAT = ff)
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
+--              ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^ entity.name.struct.table.sql
+--                      ^^^^ keyword.other.sql
+--                           ^ meta.group.sql punctuation.section.group.begin.sql
+--                            ^^^^^^^^ constant.language.with.tsql
+--                                     ^ keyword.operator.assignment.tsql
+--                                       ^^^^^ meta.string.sql string.quoted.single.sql
+--                                            ^ punctuation.separator.sequence.sql
+--                                              ^^^^^^^^^^^ constant.language.with.tsql
+--                                                          ^ keyword.operator.assignment.tsql
+--                                                            ^^ string.unquoted.sql
+--                                                              ^ punctuation.separator.sequence.sql
+--                                                                ^^^^^^^^^^^ constant.language.with.tsql
+--                                                                            ^ keyword.operator.assignment.tsql
+--                                                                              ^^ string.unquoted.sql
+--                                                                                ^ meta.group.sql punctuation.section.group.end.sql
+    AS SELECT a, b FROM c;
+-- <- meta.statement.create.sql meta.table.sql - meta.clause.with
+--^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with - meta.statement.select
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.select.sql
+--                       ^ - meta.statement - meta.table
+--  ^^ keyword.operator.assignment.as.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
+--            ^ meta.column-name.sql
+--             ^ punctuation.separator.sequence.sql
+--               ^ meta.column-name.sql
+--                 ^^^^ keyword.other.dml.sql
+--                      ^ meta.table-name.sql
+--                       ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTERNAL TABLE <table name> ( <column name> [ , ... ] ) WITH ( LOCATION = '<path>' ,
+--   DATA_SOURCE = <data source name> , FILE_FORMAT = <file format name> )
+--   AS WITH <query name> AS ( <query expression> ) SELECT ...
+CREATE EXTERNAL TABLE t (a, b) WITH (LOCATION = '/t/', DATA_SOURCE = ds, FILE_FORMAT = ff)
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
+--              ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                      ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql - meta.group.table-columns.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^ entity.name.struct.table.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^ meta.column-name.sql variable.other.member.declaration.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^ meta.column-name.sql variable.other.member.declaration.sql
+--                           ^ punctuation.section.group.end.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^ meta.group.sql punctuation.section.group.begin.sql
+--                                   ^^^^^^^^ constant.language.with.tsql
+--                                            ^ keyword.operator.assignment.tsql
+--                                              ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                   ^ punctuation.separator.sequence.sql
+--                                                     ^^^^^^^^^^^ constant.language.with.tsql
+--                                                                 ^ keyword.operator.assignment.tsql
+--                                                                   ^^ string.unquoted.sql
+--                                                                     ^ punctuation.separator.sequence.sql
+--                                                                       ^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                   ^ keyword.operator.assignment.tsql
+--                                                                                     ^^ string.unquoted.sql
+--                                                                                       ^ meta.group.sql punctuation.section.group.end.sql
+    AS WITH q AS (SELECT 1 AS a, 2 AS b) SELECT a, b FROM q;
+-- <- meta.statement.create.sql meta.table.sql - meta.clause.with
+--^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
+--                                                         ^ - meta.statement - meta.table
+--  ^^ keyword.operator.assignment.as.sql
+--     ^^^^ keyword.other.dml.sql
+--          ^ meta.cte-table-name.sql
+--            ^^ keyword.operator.assignment.as.sql
+--               ^ meta.group.sql punctuation.section.group.begin.sql
+--                ^^^^^^ keyword.other.verb.dml.sql
+--                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^^ keyword.operator.assignment.as.sql
+--                            ^ meta.alias.column.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^^ keyword.operator.assignment.as.sql
+--                                    ^ meta.alias.column.sql
+--                                     ^ meta.group.sql punctuation.section.group.end.sql
+--                                       ^^^^^^ keyword.other.verb.dml.sql
+--                                              ^ meta.column-name.sql
+--                                               ^ punctuation.separator.sequence.sql
+--                                                 ^ meta.column-name.sql
+--                                                   ^^^^ keyword.other.dml.sql
+--                                                        ^ meta.table-name.sql
+--                                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE FULLTEXT CATALOG statements
@@ -9384,6 +10548,164 @@ DROP DATABASE IF EXISTS d1, d2;
 DROP DOMAIN d;
 --   ^^^^^^ - keyword.other.ddl - meta.domain
 --          ^ - meta.domain - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- DROP EXTERNAL DATA SOURCE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EXTERNAL DATA SOURCE <data source name>
+DROP EXTERNAL DATA SOURCE ds;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.data-source
+--                 ^^^^^^^^^ meta.statement.drop.sql meta.data-source.sql
+--                          ^ - meta.statement - meta.data-source
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^ keyword.other.ddl.sql
+--                        ^^ meta.other-name.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- DROP EXTERNAL (incomplete)
+DROP EXTERNAL;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^^ meta.statement.drop.sql
+--           ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--           ^ punctuation.terminator.statement.sql
+
+-- DROP EXTERNAL DATA (incomplete)
+DROP EXTERNAL DATA;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.data-source
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.data-source
+--                ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^ keyword.other.ddl.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP EXTERNAL FILE FORMAT statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EXTERNAL FILE FORMAT <file format name>
+DROP EXTERNAL FILE FORMAT ff;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.file-format
+--^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.file-format
+--                 ^^^^^^^^^ meta.statement.drop.sql meta.file-format.sql
+--                          ^ - meta.statement - meta.file-format
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^ keyword.other.ddl.sql
+--                        ^^ meta.other-name.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- DROP EXTERNAL FILE (incomplete)
+DROP EXTERNAL FILE;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.file-format
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.file-format
+--                ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^ keyword.other.ddl.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP EXTERNAL LANGUAGE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EXTERNAL LANGUAGE <language name>
+DROP EXTERNAL LANGUAGE Java;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.language
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.language
+--            ^^^^^^^^^^^^^ meta.statement.drop.sql meta.language.sql
+--                         ^ - meta.statement - meta.language
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^ keyword.other.ddl.sql
+--                     ^^^^ meta.other-name.sql
+--                         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP EXTERNAL LIBRARY statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EXTERNAL LIBRARY <library name>
+DROP EXTERNAL LIBRARY lib;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.library
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.library
+--            ^^^^^^^^^^^ meta.statement.drop.sql meta.library.sql
+--                       ^ - meta.statement - meta.library
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^ keyword.other.ddl.sql
+--                    ^^^ meta.other-name.sql
+--                       ^ punctuation.terminator.statement.sql
+
+-- DROP EXTERNAL LIBRARY <library name> AUTHORIZATION <owner name>
+DROP EXTERNAL LIBRARY lib AUTHORIZATION dbo;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.library
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.library
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.library.sql
+--                                         ^ - meta.statement - meta.library
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^ keyword.other.ddl.sql
+--                    ^^^ meta.other-name.sql
+--                        ^^^^^^^^^^^^^ storage.modifier.sql
+--                                      ^^^ meta.role-name.sql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP EXTERNAL MODEL statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EXTERNAL MODEL <model name>
+DROP EXTERNAL MODEL m;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.model
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.model
+--            ^^^^^^^ meta.statement.drop.sql meta.model.sql
+--                   ^ - meta.statement - meta.model
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP EXTERNAL RESOURCE POOL statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EXTERNAL RESOURCE POOL <pool name>
+DROP EXTERNAL RESOURCE POOL p;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.resource-pool
+--                     ^^^^^^ meta.statement.drop.sql meta.resource-pool.sql
+--                           ^ - meta.statement - meta.resource-pool
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^ keyword.other.ddl.sql
+--                     ^^^^ keyword.other.ddl.sql
+--                          ^ meta.other-name.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- DROP EXTERNAL RESOURCE (incomplete)
+DROP EXTERNAL RESOURCE;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.resource-pool
+--                    ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^ keyword.other.ddl.sql
+--                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP EXTERNAL TABLE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EXTERNAL TABLE <database name> . <schema name> . <table name>
+DROP EXTERNAL TABLE db.dbo.t;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.table
+--            ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
+--                          ^ - meta.statement - meta.table
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^^ meta.table-name.sql
+--                    ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                        ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP FULLTEXT CATALOG statements
