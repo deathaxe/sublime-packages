@@ -56,7 +56,7 @@ ALTER KEYSPACE IF EXISTS k WITH replication = {'class': 'SimpleStrategy'} AND du
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
---                ^^^^^^ keyword.operator.logical.sql
+--                ^^^^^^ support.function.sql
 --                       ^ meta.database-name.sql
 --                         ^^^^ keyword.other.cql
 --                              ^^^^^^^^^^^ string.unquoted.cql
@@ -263,7 +263,7 @@ ALTER TABLE IF EXISTS t DROP (a, b);
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^ keyword.control.conditional.if.sql
---             ^^^^^^ keyword.operator.logical.sql
+--             ^^^^^^ support.function.sql
 --                    ^ meta.table-name.sql
 --                      ^^^^ keyword.other.ddl.sql
 --                           ^ punctuation.section.group.begin.sql
@@ -326,7 +326,7 @@ ALTER TABLE t ADD IF NOT EXISTS c int;
 --            ^^^ keyword.other.ddl.sql
 --                ^^ keyword.control.conditional.if.sql
 --                   ^^^ keyword.operator.logical.sql
---                       ^^^^^^ keyword.operator.logical.sql
+--                       ^^^^^^ support.function.sql
 --                              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                ^^^ storage.type.sql
 --                                   ^ punctuation.terminator.statement.sql
@@ -342,7 +342,7 @@ ALTER TABLE t DROP IF EXISTS c;
 --          ^ meta.table-name.sql
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^ keyword.control.conditional.if.sql
---                    ^^^^^^ keyword.operator.logical.sql
+--                    ^^^^^^ support.function.sql
 --                           ^ meta.column-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -391,12 +391,12 @@ ALTER TYPE IF EXISTS ty ADD IF NOT EXISTS c frozen<list<text>>;
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^ keyword.control.conditional.if.sql
---            ^^^^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
 --                   ^^ meta.other-name.sql
 --                      ^^^ keyword.other.ddl.sql
 --                          ^^ keyword.control.conditional.if.sql
 --                             ^^^ keyword.operator.logical.sql
---                                 ^^^^^^ keyword.operator.logical.sql
+--                                 ^^^^^^ support.function.sql
 --                                        ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                          ^^^^^^ storage.type.cql
 --                                                ^ meta.generic.cql punctuation.definition.generic.begin.cql
@@ -418,7 +418,7 @@ ALTER TYPE ty RENAME IF EXISTS a TO b AND c TO d;
 --         ^^ meta.other-name.sql
 --            ^^^^^^ keyword.other.ddl.sql
 --                   ^^ keyword.control.conditional.if.sql
---                      ^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^^ support.function.sql
 --                             ^ meta.column-name.sql
 --                               ^^ keyword.other.ddl.sql
 --                                  ^ meta.column-name.sql
@@ -460,7 +460,7 @@ ALTER USER IF EXISTS u NOSUPERUSER;
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^ keyword.control.conditional.if.sql
---            ^^^^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
 --                   ^ meta.role-name.sql
 --                     ^^^^^^^^^^^ storage.modifier.cql
 --                                ^ punctuation.terminator.statement.sql
@@ -791,7 +791,7 @@ CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 --                ^^^^^^^^^ keyword.other.ddl.sql
 --                          ^^ keyword.control.conditional.if.sql
 --                             ^^^ keyword.operator.logical.sql
---                                 ^^^^^^ keyword.operator.logical.sql
+--                                 ^^^^^^ support.function.sql
 --                                        ^^ entity.name.function.sql
 --                                          ^ entity.name.function.sql punctuation.accessor.dot.sql
 --                                           ^^^^^^^ entity.name.function.sql
@@ -909,7 +909,7 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --                ^^^^^^^^ keyword.other.ddl.sql
 --                         ^^ keyword.control.conditional.if.sql
 --                            ^^^ keyword.operator.logical.sql
---                                ^^^^^^ keyword.operator.logical.sql
+--                                ^^^^^^ support.function.sql
 --                                       ^^ entity.name.function.sql
 --                                         ^ entity.name.function.sql punctuation.accessor.dot.sql
 --                                          ^ entity.name.function.sql
@@ -1079,7 +1079,7 @@ CREATE INDEX IF NOT EXISTS i ON t (b) USING 'sai';
 --     ^^^^^ meta.index.sql keyword.other.ddl.sql
 --           ^^ meta.index.sql keyword.control.conditional.if.sql
 --              ^^^ meta.index.sql keyword.operator.logical.sql
---                  ^^^^^^ meta.index.sql keyword.operator.logical.sql
+--                  ^^^^^^ meta.index.sql support.function.sql
 --                         ^ meta.index.sql entity.name.struct.index.sql
 --                           ^^ meta.index.sql keyword.other.sql
 --                              ^ meta.index.sql meta.table-name.sql
@@ -1141,7 +1141,7 @@ CREATE CUSTOM INDEX IF NOT EXISTS i ON t (b) USING 'StorageAttachedIndex' WITH O
 --            ^^^^^ meta.index.sql keyword.other.ddl.sql
 --                  ^^ meta.index.sql keyword.control.conditional.if.sql
 --                     ^^^ meta.index.sql keyword.operator.logical.sql
---                         ^^^^^^ meta.index.sql keyword.operator.logical.sql
+--                         ^^^^^^ meta.index.sql support.function.sql
 --                                ^ meta.index.sql entity.name.struct.index.sql
 --                                  ^^ meta.index.sql keyword.other.sql
 --                                     ^ meta.index.sql meta.table-name.sql
@@ -1251,7 +1251,7 @@ CREATE KEYSPACE IF NOT EXISTS k
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^ keyword.control.conditional.if.sql
 --                 ^^^ keyword.operator.logical.sql
---                     ^^^^^^ keyword.operator.logical.sql
+--                     ^^^^^^ support.function.sql
 --                            ^ entity.name.struct.database.sql
     WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 3} AND durable_writes = false;
 -- <- meta.statement.create.sql meta.schema.sql - meta.clause.with
@@ -1297,7 +1297,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 --                  ^^^^ keyword.other.ddl
 --                       ^^ keyword.control.conditional.if
 --                          ^^^ keyword.operator.logical
---                              ^^^^^^ keyword.operator.logical
+--                              ^^^^^^ support.function
 --                                     ^^^^^^^^^^ entity.name.struct.other
 --                                                ^^ keyword.operator.assignment.as.sql
     SELECT *
@@ -1532,7 +1532,7 @@ CREATE ROLE IF NOT EXISTS r WITH SUPERUSER = true AND OPTIONS = {'k': 'v'};
 --     ^^^^ keyword.other.ddl.sql
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^ keyword.operator.logical.sql
---                 ^^^^^^ keyword.operator.logical.sql
+--                 ^^^^^^ support.function.sql
 --                        ^ entity.name.role.sql
 --                          ^^^^ keyword.other.sql
 --                               ^^^^^^^^^ storage.modifier.cql
@@ -1637,7 +1637,7 @@ CREATE TABLE IF NOT EXISTS userpermissions_by_userid (
 --     ^^^^^ keyword.other.ddl
 --           ^^ keyword.control.conditional.if
 --              ^^^ keyword.operator.logical
---                  ^^^^^^ keyword.operator.logical
+--                  ^^^^^^ support.function
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct
 --                                                   ^ meta.group.table-columns punctuation.section.group.begin
     userid uuid,
@@ -1703,7 +1703,7 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
---                  ^^^^^^ keyword.operator.logical.sql
+--                  ^^^^^^ support.function.sql
 --                         ^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.table.sql
 --                                                ^ punctuation.section.group.begin.sql
     userid uuid,
@@ -1747,7 +1747,7 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
---                  ^^^^^^ keyword.operator.logical.sql
+--                  ^^^^^^ support.function.sql
 --                         ^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.table.sql
 --                                                ^ punctuation.section.group.begin.sql
     userid uuid,
@@ -1793,7 +1793,7 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
---                  ^^^^^^ keyword.operator.logical.sql
+--                  ^^^^^^ support.function.sql
 --                         ^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.table.sql
 --                                                ^ punctuation.section.group.begin.sql
     userid uuid,
@@ -1841,7 +1841,7 @@ CREATE TABLE IF NOT EXISTS date_by_userid (
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
---                  ^^^^^^ keyword.operator.logical.sql
+--                  ^^^^^^ support.function.sql
 --                         ^^^^^^^^^^^^^^ entity.name.struct.table.sql
 --                                        ^ punctuation.section.group.begin.sql
     userid uuid PRIMARY KEY,
@@ -1872,7 +1872,7 @@ CREATE TABLE IF NOT EXISTS someentity_by_somefield (
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
---                  ^^^^^^ keyword.operator.logical.sql
+--                  ^^^^^^ support.function.sql
 --                         ^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.table.sql
 --                                                 ^ punctuation.section.group.begin.sql
     entityid uuid,
@@ -2297,7 +2297,7 @@ CREATE TRIGGER IF NOT EXISTS tr ON t USING 'org.apache.cassandra.Trigger';
 --     ^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^ keyword.operator.logical.sql
---                    ^^^^^^ keyword.operator.logical.sql
+--                    ^^^^^^ support.function.sql
 --                           ^^ entity.name.struct.other.sql
 --                              ^^ keyword.other.sql
 --                                 ^ meta.table-name.sql
@@ -2426,7 +2426,7 @@ CREATE TYPE IF NOT EXISTS ks.ty (a int, b frozen<list<text>>);
 --     ^^^^ keyword.other.ddl.sql
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^ keyword.operator.logical.sql
---                 ^^^^^^ keyword.operator.logical.sql
+--                 ^^^^^^ support.function.sql
 --                        ^^ entity.name.type.sql
 --                          ^ entity.name.type.sql punctuation.accessor.dot.sql
 --                           ^^ entity.name.type.sql
@@ -2472,7 +2472,7 @@ CREATE USER IF NOT EXISTS u WITH PASSWORD 'x' SUPERUSER;
 --     ^^^^ keyword.other.ddl.sql
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^ keyword.operator.logical.sql
---                 ^^^^^^ keyword.operator.logical.sql
+--                 ^^^^^^ support.function.sql
 --                        ^ entity.name.role.sql
 --                          ^^^^ keyword.other.cql
 --                               ^^^^^^^^ storage.modifier.cql
@@ -2550,7 +2550,7 @@ DELETE b, m['k'] FROM t USING TIMESTAMP 123 WHERE a = 1 IF EXISTS;
 --                                                  ^ keyword.operator.comparison.sql
 --                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                      ^^ keyword.control.conditional.if.sql
---                                                         ^^^^^^ keyword.operator.logical.sql
+--                                                         ^^^^^^ support.function.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
 -- DELETE FROM <table name> WHERE <where clause> IF <condition> AND <condition>
@@ -2605,7 +2605,7 @@ DROP AGGREGATE IF EXISTS ks.average;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
---                ^^^^^^ keyword.operator.logical.sql
+--                ^^^^^^ support.function.sql
 --                       ^^ meta.procedure-name.sql
 --                         ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                          ^^^^^^^ meta.procedure-name.sql
@@ -2621,7 +2621,7 @@ DROP AGGREGATE IF EXISTS ks.average (int);
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
---                ^^^^^^ keyword.operator.logical.sql
+--                ^^^^^^ support.function.sql
 --                       ^^ meta.procedure-name.sql
 --                         ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                          ^^^^^^^ meta.procedure-name.sql
@@ -2715,7 +2715,7 @@ DROP INDEX IF EXISTS ks.i;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^ meta.index.sql keyword.other.ddl.sql
 --         ^^ meta.index.sql keyword.control.conditional.if.sql
---            ^^^^^^ meta.index.sql keyword.operator.logical.sql
+--            ^^^^^^ meta.index.sql support.function.sql
 --                   ^^ meta.index.sql meta.index-name.sql
 --                     ^ meta.index.sql meta.index-name.sql punctuation.accessor.dot.sql
 --                      ^ meta.index.sql meta.index-name.sql
@@ -2745,7 +2745,7 @@ DROP KEYSPACE IF EXISTS k;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
---               ^^^^^^ keyword.operator.logical.sql
+--               ^^^^^^ support.function.sql
 --                      ^ meta.database-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -2763,7 +2763,7 @@ DROP MATERIALIZED VIEW IF EXISTS mv;
 --   ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^^ keyword.control.conditional.if.sql
---                        ^^^^^^ keyword.operator.logical.sql
+--                        ^^^^^^ support.function.sql
 --                               ^^ meta.other-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -2808,7 +2808,7 @@ DROP ROLE IF EXISTS r;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql
+--           ^^^^^^ support.function.sql
 --                  ^ meta.role-name.sql
 --                   ^ punctuation.terminator.statement.sql
 
@@ -2844,7 +2844,7 @@ DROP TABLE IF EXISTS userpermissions_by_userid;
 -- ^ keyword.other.verb.ddl.sql
 --   ^^^^^ keyword.other.ddl
 --         ^^ keyword.control.conditional.if
---            ^^^^^^ keyword.operator.logical
+--            ^^^^^^ support.function
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
 --                                            ^ punctuation.terminator.statement
 
@@ -2879,7 +2879,7 @@ DROP TRIGGER IF EXISTS tr ON t;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
---              ^^^^^^ keyword.operator.logical.sql
+--              ^^^^^^ support.function.sql
 --                     ^^ meta.other-name.sql
 --                        ^^ keyword.other.sql
 --                           ^ meta.table-name.sql
@@ -2908,7 +2908,7 @@ DROP TRIGGER IF EXISTS tr
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
---              ^^^^^^ keyword.operator.logical.sql
+--              ^^^^^^ support.function.sql
 --                     ^^ meta.other-name.sql
     ON t;
 --^^^^^^ meta.statement.drop.sql meta.trigger.sql
@@ -2941,7 +2941,7 @@ DROP TYPE IF EXISTS ks.ty;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql
+--           ^^^^^^ support.function.sql
 --                  ^^ meta.other-name.sql
 --                    ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                     ^^ meta.other-name.sql
@@ -2969,7 +2969,7 @@ DROP USER IF EXISTS iffy ;
 --                       ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql
+--           ^^^^^^ support.function.sql
 --                  ^^^^ meta.role-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -3337,7 +3337,7 @@ INSERT INTO t JSON '{"a": 1}' DEFAULT
 --^^^^ constant.language.null.sql
 --     ^^ keyword.control.conditional.if.sql
 --        ^^^ keyword.operator.logical.sql
---            ^^^^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
 --                  ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> ( <column name> , ... ) VALUES ( <term> , ... ) IF NOT EXISTS
@@ -3362,7 +3362,7 @@ INSERT INTO t (a, b) VALUES (1, 2) IF NOT EXISTS USING TTL 86400 AND TIMESTAMP 1
 --                               ^ punctuation.section.group.end.sql
 --                                 ^^ keyword.control.conditional.if.sql
 --                                    ^^^ keyword.operator.logical.sql
---                                        ^^^^^^ keyword.operator.logical.sql
+--                                        ^^^^^^ support.function.sql
 --                                               ^^^^^ keyword.other.cql
 --                                                     ^^^ storage.modifier.cql
 --                                                         ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -4284,7 +4284,7 @@ UPDATE t USING TIMESTAMP 1 AND TTL 2 SET b = 3 WHERE a = 1 IF EXISTS;
 --                                                     ^ keyword.operator.comparison.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^^ keyword.control.conditional.if.sql
---                                                            ^^^^^^ keyword.operator.logical.sql
+--                                                            ^^^^^^ support.function.sql
 --                                                                  ^ punctuation.terminator.statement.sql
 
 -- UPDATE <table name> SET <column name> [ <term> ] = <term> WHERE <where clause>

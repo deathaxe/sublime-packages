@@ -8409,7 +8409,7 @@ IF EXISTS (SELECT proceed FROM tempdb..continue_script WHERE proceed = 0)
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                      ^ - meta.statement
 -- <- keyword.control.conditional.if.sql - meta.statement
--- ^^^^^^ keyword.operator.logical.sql
+-- ^^^^^^ support.function.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
 --                ^^^^^^^ meta.column-name.sql
@@ -13115,7 +13115,7 @@ DROP AGGREGATE IF EXISTS dbo.a;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
---                ^^^^^^ keyword.operator.logical.sql
+--                ^^^^^^ support.function.sql
 --                       ^^^ meta.procedure-name.sql
 --                          ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                           ^ meta.procedure-name.sql
@@ -13149,7 +13149,7 @@ DROP ASSEMBLY IF EXISTS a, b WITH NO DEPENDENTS;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
---               ^^^^^^ keyword.operator.logical.sql
+--               ^^^^^^ support.function.sql
 --                      ^ meta.other-name.sql
 --                       ^ punctuation.separator.sequence.sql
 --                         ^ meta.other-name.sql
@@ -13647,7 +13647,7 @@ DROP FUNCTION IF EXISTS f1, f2;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
---               ^^^^^^ keyword.operator.logical.sql
+--               ^^^^^^ support.function.sql
 --                      ^^ meta.procedure-name.sql
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^ meta.procedure-name.sql
@@ -13908,7 +13908,7 @@ DROP RULE IF EXISTS r;
 --                   ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql
+--           ^^^^^^ support.function.sql
 --                  ^ meta.other-name.sql
 --                   ^ punctuation.terminator.statement.sql
 
@@ -13925,7 +13925,7 @@ DROP SECURITY POLICY IF EXISTS rls.SecPol;
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^^^^^ keyword.other.ddl.sql
 --                   ^^ keyword.control.conditional.if.sql
---                      ^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^^ support.function.sql
 --                             ^^^^^^^^^^ meta.other-name.sql
 
 -- DROP SECURITY (incomplete)
@@ -13947,7 +13947,7 @@ DROP SEQUENCE IF EXISTS dbo.s;
 --                           ^ - meta.statement
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
---               ^^^^^^ keyword.operator.logical.sql
+--               ^^^^^^ support.function.sql
 --                      ^^^ meta.other-name.sql
 --                         ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                          ^ meta.other-name.sql
@@ -14093,7 +14093,7 @@ DROP TABLE IF EXISTS t1, s.t2;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
 --         ^^ keyword.control.conditional.if.sql
---            ^^^^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
 --                   ^^ meta.table-name.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^ meta.table-name.sql
@@ -14146,7 +14146,7 @@ DROP TRIGGER IF EXISTS s.tr, tr2;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
---              ^^^^^^ keyword.operator.logical.sql
+--              ^^^^^^ support.function.sql
 --                     ^ meta.other-name.sql
 --                      ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                       ^^ meta.other-name.sql
@@ -14177,7 +14177,7 @@ DROP TRIGGER IF EXISTS tr
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
---              ^^^^^^ keyword.operator.logical.sql
+--              ^^^^^^ support.function.sql
 --                     ^^ meta.other-name.sql
     ON ALL SERVER;
 -- <- meta.statement.drop.sql meta.trigger.sql
@@ -14200,7 +14200,7 @@ DROP TYPE IF EXISTS dbo.t;
 --                       ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql
+--           ^^^^^^ support.function.sql
 --                  ^^^ meta.other-name.sql
 --                     ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                      ^ meta.other-name.sql
@@ -14241,7 +14241,7 @@ DROP USER IF EXISTS iffy ;
 --                       ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql - meta.role-name
 --        ^^ keyword.control.conditional.if.sql - meta.role-name
---           ^^^^^^ keyword.operator.logical.sql - meta.role-name
+--           ^^^^^^ support.function.sql - meta.role-name
 --                  ^^^^ meta.role-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -14254,7 +14254,7 @@ DROP USER IF EXISTS "some-name-here";
 -- ^ keyword.other.verb.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql - meta.role-name
+--           ^^^^^^ support.function.sql - meta.role-name
 --                  ^ punctuation.definition.identifier.begin.sql
 --                   ^^^^^^^^^^^^^^ meta.role-name.sql
 --                                 ^ punctuation.definition.identifier.end.sql
@@ -14268,7 +14268,7 @@ DROP USER IF EXISTS [foo]
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql
+--           ^^^^^^ support.function.sql
 --                  ^ punctuation.definition.identifier.begin.sql
 --                   ^^^ meta.role-name.sql
 --                      ^ punctuation.definition.identifier.end.sql
@@ -16105,7 +16105,7 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 --                        ^^ - meta.statement
 --                          ^^^^^^^^^ meta.statement.print.sql - meta.statement.select
 -- <- keyword.control.conditional.if.sql - meta.statement
--- ^^^^^^ keyword.operator.logical.sql
+-- ^^^^^^ support.function.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
 --                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -16116,6 +16116,20 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 --                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                 ^ meta.string.sql string.quoted.single.sql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
+-- IF NOT EXISTS ( <query> ) <print statement>
+IF NOT EXISTS (SELECT 1 FROM t) PRINT 'x'
+--^^^^^^^^^^^^^ - meta.statement
+--             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
+--                            ^^ - meta.statement
+--                              ^^^^^^^^^ meta.statement.print.sql - meta.statement.select
+-- <- keyword.control.conditional.if.sql - meta.statement
+-- ^^^ keyword.operator.logical.sql
+--     ^^^^^^ support.function.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^^^^^^ keyword.other.verb.dml.sql
+--                            ^ punctuation.section.group.end.sql
+--                              ^^^^^ support.function.tsql
 
 -- IF ( <query expression> ) > <value> <sql statement>
 IF (SELECT a FROM t) > 0 PRINT 'x';
@@ -16138,6 +16152,20 @@ IF (SELECT a FROM t) > 0 PRINT 'x';
 --                              ^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^ punctuation.terminator.statement.sql
+
+-- IF NOT ( <query expression> ) > <value> <sql statement>
+IF NOT (SELECT a FROM t) > 0 PRINT 'x';
+-- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^ - meta.statement
+--      ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                     ^^^^^^ - meta.statement
+--                           ^^^^^^^^^ meta.statement.print.sql
+-- ^^^ keyword.operator.logical.sql
+--     ^ punctuation.section.group.begin.sql
+--      ^^^^^^ keyword.other.verb.dml.sql
+--                     ^ punctuation.section.group.end.sql
+--                       ^ keyword.operator.comparison.sql
+--                           ^^^^^ support.function.tsql
 
 -- IF <boolean expression> <sql statement> ELSE ( <query expression> ) UNION ( <query expression> )
 IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
@@ -16184,7 +16212,7 @@ IF EXISTS (SELECT 1 FROM t) (SELECT 1) ORDER BY 1;
 --^^^^^^^ - meta.statement
 --        ^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group
 --                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
--- ^^^^^^ keyword.operator.logical.sql
+-- ^^^^^^ support.function.sql
 --                                     ^^^^^ meta.statement.select.sql keyword.other.dml.sql
 
 -- IF <variable> IN ( <query expression> ) ( <query expression> )
@@ -16445,7 +16473,7 @@ DROP TABLE IF EXISTS #SampleTempTable;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
 --         ^^ keyword.control.conditional.if.sql
---            ^^^^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
 --                   ^ meta.table-name.sql punctuation.definition.variable.tsql
 --                    ^^^^^^^^^^^^^^^ meta.table-name.sql
 --                                   ^ punctuation.terminator.statement.sql
@@ -17359,7 +17387,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmp
 --^^^^^^^^^ - meta.statement
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                                                       ^ - meta.statement
--- ^^^^^^ keyword.operator.logical.sql
+-- ^^^^^^ support.function.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
 --                ^ constant.other.wildcard.asterisk.sql
@@ -19501,7 +19529,7 @@ where exists(select * from other_table where id = some_table.id)
 --           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
 --                                                             ^ meta.statement.select.sql
 --^^^ keyword.other.dml.sql
---    ^^^^^^ keyword.operator.logical
+--    ^^^^^^ support.function
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^ keyword.other.verb.dml.sql
 --                  ^ constant.other.wildcard.asterisk.sql
@@ -21271,7 +21299,7 @@ DROP TABLE IF EXISTS #SampleTempTable;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
 --         ^^ keyword.control.conditional.if.sql
---            ^^^^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
 --                   ^ meta.table-name.sql punctuation.definition.variable.tsql
 --                    ^^^^^^^^^^^^^^^ meta.table-name.sql
 --                                   ^ punctuation.terminator.statement.sql

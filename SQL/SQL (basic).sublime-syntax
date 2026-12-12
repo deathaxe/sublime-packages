@@ -7866,7 +7866,7 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-SQLJSON-TABLE
     - include: pop-before-next-item
     - match: \b(?i:exists)\b
-      scope: keyword.other.json.sql
+      scope: support.function.sql
     - include: json-clauses
     - include: expressions
 
@@ -9098,21 +9098,23 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2
     # (the lookaheads leave MySQL MATCH ... AGAINST and UNIQUE constraints alone)
     - match: \b(?i:unique)\b(?=\s*\(\s*{{subquery_start}}\b)
-      scope: keyword.operator.logical.sql
+      scope: support.function.sql
     - match: |-
         (?x)\b(?i:match)\b
         (?= \s+ (?i: unique | simple | partial | full ) \b | \s* \( \s* {{subquery_start}} \b )
       scope: keyword.operator.logical.sql
       push: maybe-match-predicate-keyword
+    # <exists predicate> ::= EXISTS <table subquery>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
+    - match: \b(?i:exists)\b
+      scope: support.function.sql
     # <between predicate part 2> ::= [ NOT ] BETWEEN [ ASYMMETRIC | SYMMETRIC ]
     #   <row value predicand> AND <row value predicand>
-    # <exists predicate> ::= EXISTS <table subquery>
     # <boolean value expression> ::= <boolean term> | <boolean value expression> OR <boolean term>
     # <boolean term> ::= <boolean factor> | <boolean term> AND <boolean factor>
     # <boolean factor> ::= [ NOT ] <boolean test>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate-part-2
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-value-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-term
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-factor
@@ -9742,7 +9744,7 @@ variables:
     (?xi: row | rows | per | match | empty | matches | skip | past | to | next | first | last )
   system_time_operators: (?i:of|between|and|from|to)
   constraint_name_end: (?i:check|foreign|primary|unique|index|key|using|with)
-  logical_operator_keywords: (?i:and|or|exists|not)
+  logical_operator_keywords: (?i:and|or|not)
   normal_forms: (?i:nfc|nfd|nfkc|nfkd)
   json_predicate_types: (?i:value|array|object|scalar)
   quantifiers: (?i:any|some|all)

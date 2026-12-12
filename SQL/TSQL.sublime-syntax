@@ -4050,8 +4050,11 @@ contexts:
         - tsql-maybe-condition-operator
         - inside-group
         - maybe-statement
-    - match: \b(?i:not|exists)\b
+    - match: \b(?i:not)\b
       scope: keyword.operator.logical.sql
+    # <exists predicate> ::= EXISTS <table subquery>
+    - match: \b(?i:exists)\b
+      scope: support.function.sql
     - include: sign-operators
     - match: (?=\S)
       set:

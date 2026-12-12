@@ -2108,7 +2108,7 @@ CREATE ASSERTION a CHECK (NOT EXISTS (SELECT * FROM t));
 --                 ^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^^^ keyword.operator.logical.sql
---                            ^^^^^^ keyword.operator.logical.sql
+--                            ^^^^^^ support.function.sql
 --                                   ^ punctuation.section.group.begin.sql
 --                                    ^^^^^^ keyword.other.verb.dml.sql
 --                                           ^ constant.other.wildcard.asterisk.sql
@@ -9969,7 +9969,7 @@ SELECT * FROM t WHERE EXISTS (SELECT 1 FROM u WHERE u.id IN (SELECT id FROM v));
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^^^^ keyword.other.dml.sql
---                    ^^^^^^ keyword.operator.logical.sql
+--                    ^^^^^^ support.function.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^^^^^ keyword.other.verb.dml.sql
 --                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -10640,7 +10640,7 @@ SELECT * FROM t WHERE UNIQUE (SELECT a FROM u) AND s LIKE_REGEX '^a';
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^^^^ keyword.other.dml.sql
---                    ^^^^^^ keyword.operator.logical.sql
+--                    ^^^^^^ support.function.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^^^^^ keyword.other.verb.dml.sql
 --                                   ^ meta.column-name.sql
@@ -14189,7 +14189,7 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON
 --                                                                                                                                                                                                   ^ - meta.statement
 --                                           ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                             ^^^^^^^ storage.type.sql
---                                                     ^^^^^^ keyword.other.json.sql
+--                                                     ^^^^^^ support.function.sql
 --                                                            ^^^^ keyword.other.json.sql
 --                                                                       ^^^^ constant.language.boolean.true.sql
 --                                                                            ^^ keyword.other.json.sql

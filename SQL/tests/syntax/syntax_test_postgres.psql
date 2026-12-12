@@ -491,7 +491,7 @@ ALTER DOMAIN d DROP CONSTRAINT IF EXISTS c CASCADE;
 --             ^^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^^^ keyword.other.ddl.sql
 --                             ^^ keyword.control.conditional.if.sql
---                                ^^^^^^ keyword.operator.logical.sql
+--                                ^^^^^^ support.function.sql
 --                                       ^ meta.constraint-name.sql
 --                                         ^^^^^^^ keyword.other.sql
 --                                                ^ punctuation.terminator.statement.sql
@@ -1103,7 +1103,7 @@ ALTER INDEX IF EXISTS i RENAME TO j;
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^ keyword.control.conditional.if.sql
---             ^^^^^^ keyword.operator.logical.sql
+--             ^^^^^^ support.function.sql
 --                    ^ meta.index-name.sql
 --                      ^^^^^^ keyword.other.ddl.sql
 --                             ^^ keyword.other.ddl.sql
@@ -2252,7 +2252,7 @@ ALTER TABLE IF EXISTS t ADD COLUMN a int;
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^ keyword.control.conditional.if.sql
---             ^^^^^^ keyword.operator.logical.sql
+--             ^^^^^^ support.function.sql
 --                    ^ meta.table-name.sql
 --                      ^^^ keyword.other.ddl.sql
 --                          ^^^^^^ keyword.other.ddl.sql
@@ -2464,7 +2464,7 @@ ALTER TABLE IF EXISTS ONLY t * ADD COLUMN a int;
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^ keyword.control.conditional.if.sql
---             ^^^^^^ keyword.operator.logical.sql
+--             ^^^^^^ support.function.sql
 --                    ^^^^ storage.modifier.psql
 --                         ^ meta.table-name.sql
 --                           ^ constant.other.wildcard.asterisk.sql
@@ -2502,7 +2502,7 @@ ALTER TABLE t DROP CONSTRAINT IF EXISTS c CASCADE;
 --            ^^^^ keyword.other.ddl.sql
 --                 ^^^^^^^^^^ keyword.other.ddl.sql
 --                            ^^ keyword.control.conditional.if.sql
---                               ^^^^^^ keyword.operator.logical.sql
+--                               ^^^^^^ support.function.sql
 --                                      ^ meta.constraint-name.sql
 --                                        ^^^^^^^ keyword.other.sql
 --                                               ^ punctuation.terminator.statement.sql
@@ -2944,7 +2944,7 @@ ALTER TEXT SEARCH CONFIGURATION c DROP MAPPING IF EXISTS FOR word;
 --                                ^^^^ keyword.other.ddl.sql
 --                                     ^^^^^^^ keyword.other.ddl.psql
 --                                             ^^ keyword.control.conditional.if.sql
---                                                ^^^^^^ keyword.operator.logical.sql
+--                                                ^^^^^^ support.function.sql
 --                                                       ^^^ keyword.other.ddl.psql
 --                                                           ^^^^ meta.other-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
@@ -3181,7 +3181,7 @@ ALTER VIEW IF EXISTS v OWNER TO bob;
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^ keyword.control.conditional.if.sql
---            ^^^^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
 --                   ^ meta.other-name.sql
 --                     ^^^^^ keyword.other.ddl.psql
 --                           ^^ keyword.other.ddl.psql
@@ -4639,7 +4639,7 @@ CREATE COLLATION IF NOT EXISTS german (provider = libc, locale = 'de_DE', determ
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^ keyword.control.conditional.if.sql
 --                  ^^^ keyword.operator.logical.sql
---                      ^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^^ support.function.sql
 --                             ^^^^^^ entity.name.struct.other.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^^^^^ variable.parameter.psql
@@ -4933,7 +4933,7 @@ CREATE EXTENSION IF NOT EXISTS extension_name WITH SCHEMA schema_name VERSION 1.
 --     ^^^^^^^^^ keyword.other.ddl.psql
 --               ^^ keyword.control.conditional.if.sql
 --                  ^^^ keyword.operator.logical.sql
---                      ^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^^ support.function.sql
 --                             ^^^^^^^^^^^^^^ entity.name.namespace.psql
 --                                            ^^^^ keyword.other.psql
 --                                                 ^^^^^^ storage.modifier.psql
@@ -4954,7 +4954,7 @@ CREATE EXTENSION IF NOT EXISTS hstore WITH SCHEMA public;
 --     ^^^^^^^^^ keyword.other.ddl.psql
 --               ^^ keyword.control.conditional.if.sql
 --                  ^^^ keyword.operator.logical.sql
---                      ^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^^ support.function.sql
 --                             ^^^^^^ entity.name.namespace.psql
 --                                    ^^^^ keyword.other.psql
 --                                         ^^^^^^ storage.modifier.psql
@@ -6784,7 +6784,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS index_name ON table_name
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^ keyword.control.conditional.if.sql
 --                     ^^^ keyword.operator.logical.sql
---                         ^^^^^^ keyword.operator.logical.sql
+--                         ^^^^^^ support.function.sql
 --                                ^^^^^^^^^^ entity.name.struct.index.sql
 --                                           ^^ keyword.other.sql
 --                                              ^^^^^^^^^^ meta.table-name.sql
@@ -6800,7 +6800,7 @@ CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS index_name ON ONLY table_name
 --                  ^^^^^^^^^^^^ keyword.other.ddl.psql
 --                               ^^ keyword.control.conditional.if.sql
 --                                  ^^^ keyword.operator.logical.sql
---                                      ^^^^^^ keyword.operator.logical.sql
+--                                      ^^^^^^ support.function.sql
 --                                             ^^^^^^^^^^ entity.name.struct.index.sql
 --                                                        ^^ keyword.other.sql
 --                                                           ^^^^ meta.index.sql storage.modifier.sql
@@ -6817,7 +6817,7 @@ CREATE UNIQUE INDEX CONCURRENTLY IF EXISTS index_name ON ONLY table_name USING m
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^^^^^ keyword.other.ddl.psql
 --                               ^^ keyword.control.conditional.if.sql
---                                  ^^^^^^ keyword.operator.logical.sql
+--                                  ^^^^^^ support.function.sql
 --                                         ^^^^^^^^^^ entity.name.struct.index.sql
 --                                                    ^^ keyword.other.sql
 --                                                       ^^^^ meta.index.sql storage.modifier.sql
@@ -7082,7 +7082,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS mv (a) WITH (fillfactor = 70) AS SELECT 1
 --                  ^^^^ keyword.other.ddl.sql
 --                       ^^ keyword.control.conditional.if.sql
 --                          ^^^ keyword.operator.logical.sql
---                              ^^^^^^ keyword.operator.logical.sql
+--                              ^^^^^^ support.function.sql
 --                                     ^^ entity.name.struct.other.sql
 --                                        ^ punctuation.section.group.begin.sql
 --                                         ^ meta.column-name.sql
@@ -8158,7 +8158,7 @@ CREATE SCHEMA IF NOT EXISTS s;
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
 --               ^^^ keyword.operator.logical.sql
---                   ^^^^^^ keyword.operator.logical.sql
+--                   ^^^^^^ support.function.sql
 --                          ^ entity.name.struct.database.sql
 --                           ^ punctuation.terminator.statement.sql
 
@@ -8221,7 +8221,7 @@ CREATE SEQUENCE IF NOT EXISTS s AS bigint INCREMENT 2 MINVALUE 1 NO MAXVALUE CYC
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^ keyword.control.conditional.if.sql
 --                 ^^^ keyword.operator.logical.sql
---                     ^^^^^^ keyword.operator.logical.sql
+--                     ^^^^^^ support.function.sql
 --                            ^ entity.name.struct.other.sql
 --                              ^^ keyword.operator.assignment.as.sql
 --                                 ^^^^^^ storage.type.sql
@@ -8266,7 +8266,7 @@ CREATE TEMPORARY SEQUENCE IF NOT EXISTS s OWNED BY t.a;
 --               ^^^^^^^^ keyword.other.ddl.sql
 --                        ^^ keyword.control.conditional.if.sql
 --                           ^^^ keyword.operator.logical.sql
---                               ^^^^^^ keyword.operator.logical.sql
+--                               ^^^^^^ support.function.sql
 --                                      ^ entity.name.struct.other.sql
 --                                        ^^^^^ storage.modifier.psql
 --                                              ^^ storage.modifier.psql
@@ -8330,7 +8330,7 @@ CREATE SERVER IF NOT EXISTS s TYPE 'oracle' VERSION '19' FOREIGN DATA WRAPPER w;
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
 --               ^^^ keyword.operator.logical.sql
---                   ^^^^^^ keyword.operator.logical.sql
+--                   ^^^^^^ support.function.sql
 --                          ^ entity.name.struct.other.sql
 --                            ^^^^ storage.modifier.psql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -8361,7 +8361,7 @@ CREATE STATISTICS IF NOT EXISTS s1 (ndistinct, mcv) ON a, (b + 1) FROM t1;
 --     ^^^^^^^^^^ keyword.other.ddl.sql
 --                ^^ keyword.control.conditional.if.sql
 --                   ^^^ keyword.operator.logical.sql
---                       ^^^^^^ keyword.operator.logical.sql
+--                       ^^^^^^ support.function.sql
 --                              ^^ entity.name.struct.other.sql
 --                                 ^ punctuation.section.group.begin.sql
 --                                  ^^^^^^^^^ storage.modifier.psql
@@ -8623,7 +8623,7 @@ CREATE TABLE IF NOT EXISTS public.dropzone_details
 --     ^^^^^ keyword.other.ddl
 --           ^^ keyword.control.conditional.if
 --              ^^^ keyword.operator.logical
---                  ^^^^^^ keyword.operator.logical
+--                  ^^^^^^ support.function
 --                         ^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct
 --                               ^ punctuation.accessor.dot
 (
@@ -10443,7 +10443,7 @@ CREATE USER MAPPING IF NOT EXISTS FOR PUBLIC SERVER s;
 --          ^^^^^^^ keyword.other.ddl.sql
 --                  ^^ keyword.control.conditional.if.sql
 --                     ^^^ keyword.operator.logical.sql
---                         ^^^^^^ keyword.operator.logical.sql
+--                         ^^^^^^ support.function.sql
 --                                ^^^ keyword.other.ddl.psql
 --                                    ^^^^^^ constant.language.public.sql
 --                                           ^^^^^^ keyword.other.ddl.psql
@@ -11312,7 +11312,7 @@ DROP AGGREGATE IF EXISTS myavg (integer, text) CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
---                ^^^^^^ keyword.operator.logical.sql
+--                ^^^^^^ support.function.sql
 --                       ^^^^^ meta.procedure-name.sql
 --                             ^ punctuation.section.group.begin.sql
 --                              ^^^^^^^ storage.type.sql
@@ -11362,7 +11362,7 @@ DROP CAST IF EXISTS (bigint AS int) RESTRICT;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql
+--           ^^^^^^ support.function.sql
 --                  ^ punctuation.section.group.begin.sql
 --                   ^^^^^^ storage.type.sql
 --                          ^^ keyword.operator.assignment.as.sql
@@ -11392,7 +11392,7 @@ DROP COLLATION IF EXISTS german;
 --                             ^ - meta.statement
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
---                ^^^^^^ keyword.operator.logical.sql
+--                ^^^^^^ support.function.sql
 --                       ^^^^^^ meta.other-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
@@ -11442,7 +11442,7 @@ DROP DATABASE IF EXISTS d WITH (FORCE);
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
---               ^^^^^^ keyword.operator.logical.sql
+--               ^^^^^^ support.function.sql
 --                      ^ meta.database-name.sql
 --                        ^^^^ keyword.other.psql
 --                             ^ punctuation.section.group.begin.sql
@@ -11478,7 +11478,7 @@ DROP DOMAIN IF EXISTS d, e CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
 --          ^^ keyword.control.conditional.if.sql
---             ^^^^^^ keyword.operator.logical.sql
+--             ^^^^^^ support.function.sql
 --                    ^ meta.other-name.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^ meta.other-name.sql
@@ -11512,7 +11512,7 @@ DROP EVENT TRIGGER IF EXISTS e CASCADE;
 --   ^^^^^ keyword.other.ddl.sql
 --         ^^^^^^^ keyword.other.ddl.sql
 --                 ^^ keyword.control.conditional.if.sql
---                    ^^^^^^ keyword.operator.logical.sql
+--                    ^^^^^^ support.function.sql
 --                           ^ meta.other-name.sql
 --                             ^^^^^^^ keyword.other.sql
 --                                    ^ punctuation.terminator.statement.sql
@@ -11556,7 +11556,7 @@ DROP EXTENSION IF EXISTS name, second RESTRICT;
 -- ^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.psql
 --             ^^ keyword.control.conditional.if.sql
---                ^^^^^^ keyword.operator.logical.sql
+--                ^^^^^^ support.function.sql
 --                       ^^^^ meta.extension-name.psql
 --                           ^ punctuation.separator.sequence.psql
 --                             ^^^^^^ meta.extension-name.psql
@@ -11607,7 +11607,7 @@ DROP FUNCTION IF EXISTS f (IN a int, text) CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
---               ^^^^^^ keyword.operator.logical.sql
+--               ^^^^^^ support.function.sql
 --                      ^ meta.procedure-name.sql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^ storage.modifier.sql
@@ -11696,7 +11696,7 @@ DROP INDEX IF EXISTS i, s.j CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
 --         ^^ keyword.control.conditional.if.sql
---            ^^^^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
 --                   ^ meta.index-name.sql
 --                    ^ punctuation.separator.sequence.sql
 --                      ^ meta.index-name.sql
@@ -11716,7 +11716,7 @@ DROP INDEX CONCURRENTLY IF EXISTS i, s.j RESTRICT;
 --   ^^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^^^ keyword.other.ddl.psql
 --                      ^^ keyword.control.conditional.if.sql
---                         ^^^^^^ keyword.operator.logical.sql
+--                         ^^^^^^ support.function.sql
 --                                ^ meta.index-name.sql
 --                                 ^ punctuation.separator.sequence.sql
 --                                   ^ meta.index-name.sql
@@ -11765,7 +11765,7 @@ DROP OPERATOR IF EXISTS ^ (integer, integer), ~ (none, bit) CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
---               ^^^^^^ keyword.operator.logical.sql
+--               ^^^^^^ support.function.sql
 --                      ^ meta.other-name.sql keyword.operator.psql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^^^^ storage.type.sql
@@ -11811,7 +11811,7 @@ DROP OPERATOR CLASS IF EXISTS widget_ops USING btree CASCADE;
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^ keyword.control.conditional.if.sql
---                     ^^^^^^ keyword.operator.logical.sql
+--                     ^^^^^^ support.function.sql
 --                            ^^^^^^^^^^ meta.other-name.sql
 --                                       ^^^^^ keyword.other.ddl.psql
 --                                             ^^^^^ meta.other-name.sql
@@ -11872,7 +11872,7 @@ DROP POLICY IF EXISTS p ON t CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^ keyword.other.ddl.sql
 --          ^^ keyword.control.conditional.if.sql
---             ^^^^^^ keyword.operator.logical.sql
+--             ^^^^^^ support.function.sql
 --                    ^ meta.other-name.sql
 --                      ^^ keyword.other.sql
 --                         ^ meta.table-name.sql
@@ -11957,7 +11957,7 @@ DROP SEQUENCE IF EXISTS s CASCADE;
 --                               ^ - meta.statement
 --   ^^^^^^^^ keyword.other.ddl.sql
 --            ^^ keyword.control.conditional.if.sql
---               ^^^^^^ keyword.operator.logical.sql
+--               ^^^^^^ support.function.sql
 --                      ^ meta.other-name.sql
 --                        ^^^^^^^ keyword.other.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -12018,7 +12018,7 @@ DROP TABLE IF EXISTS t1, s.t2 CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^ keyword.other.ddl.sql
 --         ^^ keyword.control.conditional.if.sql
---            ^^^^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
 --                   ^^ meta.table-name.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^ meta.table-name.sql
@@ -12056,7 +12056,7 @@ DROP TEXT SEARCH CONFIGURATION IF EXISTS c CASCADE;
 --        ^^^^^^ keyword.other.ddl.sql
 --               ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                             ^^ keyword.control.conditional.if.sql
---                                ^^^^^^ keyword.operator.logical.sql
+--                                ^^^^^^ support.function.sql
 --                                       ^ meta.other-name.sql
 --                                         ^^^^^^^ keyword.other.sql
 --                                                ^ punctuation.terminator.statement.sql
@@ -12111,7 +12111,7 @@ DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE plpython3u CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
---                ^^^^^^ keyword.operator.logical.sql
+--                ^^^^^^ support.function.sql
 --                       ^^^ keyword.other.ddl.sql
 --                           ^^^^^^ support.type.sql
 --                                  ^^^^^^^^ keyword.other.ddl.psql
@@ -12155,7 +12155,7 @@ DROP TRIGGER IF EXISTS tr ON t CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
---              ^^^^^^ keyword.operator.logical.sql
+--              ^^^^^^ support.function.sql
 --                     ^^ meta.other-name.sql
 --                        ^^ keyword.other.sql
 --                           ^ meta.table-name.sql
@@ -12200,7 +12200,7 @@ DROP TRIGGER IF EXISTS tr
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^ keyword.other.ddl.sql
 --           ^^ keyword.control.conditional.if.sql
---              ^^^^^^ keyword.operator.logical.sql
+--              ^^^^^^ support.function.sql
 --                     ^^ meta.other-name.sql
     ON t
 -- <- meta.statement.drop.sql meta.trigger.sql
@@ -12226,7 +12226,7 @@ DROP TYPE IF EXISTS t CASCADE;
 --                           ^ - meta.statement
 --   ^^^^ keyword.other.ddl.sql
 --        ^^ keyword.control.conditional.if.sql
---           ^^^^^^ keyword.operator.logical.sql
+--           ^^^^^^ support.function.sql
 --                  ^ meta.other-name.sql
 --                    ^^^^^^^ keyword.other.sql
 --                           ^ punctuation.terminator.statement.sql
@@ -12245,7 +12245,7 @@ DROP USER MAPPING IF EXISTS FOR bob SERVER s;
 --   ^^^^ keyword.other.ddl.sql
 --        ^^^^^^^ keyword.other.ddl.sql
 --                ^^ keyword.control.conditional.if.sql
---                   ^^^^^^ keyword.operator.logical.sql
+--                   ^^^^^^ support.function.sql
 --                          ^^^ keyword.other.ddl.psql
 --                              ^^^ meta.role-name.sql
 --                                  ^^^^^^ keyword.other.ddl.psql
