@@ -449,6 +449,208 @@ ALTER AUTHORIZATION ON SERVER ROLE::auditors TO sa;
 --                                              ^^ meta.role-name.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER AVAILABILITY GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER AVAILABILITY GROUP <group name> SET ( <set option spec> )
+ALTER AVAILABILITY GROUP ag SET (HEALTH_CHECK_TIMEOUT = 600);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.availability-group
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
+--    ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                 ^^^^^ keyword.other.ddl.sql
+--                       ^^ meta.other-name.sql
+--                          ^^^ keyword.other.ddl.sql
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
+--                               ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> ADD DATABASE <database name>
+ALTER AVAILABILITY GROUP ag ADD DATABASE db;
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                         ^ - meta.statement - meta.availability-group
+--                          ^^^ keyword.other.ddl.sql
+--                              ^^^^^^^^ keyword.other.ddl.sql
+--                                       ^^ meta.database-name.sql
+
+-- ALTER AVAILABILITY GROUP <group name> REMOVE DATABASE <database name>
+ALTER AVAILABILITY GROUP ag REMOVE DATABASE db;
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                            ^ - meta.statement - meta.availability-group
+--                          ^^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^^^ keyword.other.ddl.sql
+--                                          ^^ meta.database-name.sql
+
+-- ALTER AVAILABILITY GROUP <group name> MODIFY REPLICA ON <server instance> WITH ( SECONDARY_ROLE ( <option> ) )
+ALTER AVAILABILITY GROUP ag MODIFY REPLICA ON 'srv' WITH (SECONDARY_ROLE (ALLOW_CONNECTIONS = ALL));
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql
+--                                                                                                 ^ - meta.statement - meta.availability-group - meta.clause
+--                          ^^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^^ keyword.other.ddl.tsql
+--                                         ^^ keyword.other.ddl.tsql
+--                                            ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                  ^^^^ keyword.other.tsql
+--                                                        ^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                                        ^^^^^^^^^^^^^^^^^ meta.group.sql meta.group.sql constant.language.with.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> REMOVE REPLICA ON <server instance>
+ALTER AVAILABILITY GROUP ag REMOVE REPLICA ON 'srv';
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                                 ^ - meta.statement - meta.availability-group
+--                          ^^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^^ keyword.other.ddl.tsql
+--                                         ^^ keyword.other.ddl.tsql
+--                                            ^^^^^ meta.string.sql string.quoted.single.sql
+
+-- ALTER AVAILABILITY GROUP <group name> JOIN
+ALTER AVAILABILITY GROUP ag JOIN;
+--                 ^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                              ^ - meta.statement - meta.availability-group
+--                          ^^^^ keyword.other.ddl.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> JOIN AVAILABILITY GROUP ON <ag name> WITH ( <option> [ , ... ] )
+ALTER AVAILABILITY GROUP dag JOIN AVAILABILITY GROUP ON 'ag1' WITH (LISTENER_URL = 'TCP://a:5022');
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause
+--                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql
+--                                                                                                ^ - meta.statement - meta.availability-group - meta.clause
+--                           ^^^^ keyword.other.ddl.tsql
+--                                ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                             ^^^^^ keyword.other.ddl.sql
+--                                                   ^^ keyword.other.ddl.tsql
+--                                                      ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                  ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> MODIFY AVAILABILITY GROUP ON <ag name> WITH ( <option> )
+ALTER AVAILABILITY GROUP dag MODIFY AVAILABILITY GROUP ON 'ag1' WITH (SEEDING_MODE = MANUAL);
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                                                                          ^ - meta.statement - meta.availability-group
+--                           ^^^^^^ keyword.other.ddl.sql
+--                                  ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                               ^^^^^ keyword.other.ddl.sql
+--                                                                    ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> MODIFY AVAILABILITY GROUP ON <ag name> WITH ( <option> ) , <ag name> WITH ( <option> )
+ALTER AVAILABILITY GROUP dag MODIFY AVAILABILITY GROUP ON 'ag1' WITH (SEEDING_MODE = MANUAL), 'ag2' WITH (SEEDING_MODE = AUTOMATIC);
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                                                                                                                 ^ - meta.statement - meta.availability-group
+--                                                                                          ^ punctuation.separator.sequence.sql
+--                                                                                            ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                                  ^^^^ keyword.other.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> FAILOVER
+ALTER AVAILABILITY GROUP ag FAILOVER;
+--                 ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                  ^ - meta.statement - meta.availability-group
+--                          ^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> FORCE_FAILOVER_ALLOW_DATA_LOSS
+ALTER AVAILABILITY GROUP ag FORCE_FAILOVER_ALLOW_DATA_LOSS;
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                                        ^ - meta.statement - meta.availability-group
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> OFFLINE
+ALTER AVAILABILITY GROUP ag OFFLINE;
+--                 ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                 ^ - meta.statement - meta.availability-group
+--                          ^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> ADD LISTENER '<dns name>' ( WITH IP ( ( '<ipv4 address>' , '<ipv4 mask>' ) ) , PORT = <listener port> )
+ALTER AVAILABILITY GROUP ag ADD LISTENER 'lsn' (WITH IP (('10.0.0.1', '255.0.0.0')), PORT = 1433);
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
+--                                             ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.clause
+--                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql
+--                                                                                 ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.clause
+--                                                                                               ^ - meta.statement - meta.availability-group - meta.group
+--                          ^^^ keyword.other.ddl.sql
+--                              ^^^^^^^^ keyword.other.ddl.tsql
+--                                       ^^^^^ meta.string.sql string.quoted.single.sql
+--                                              ^^^^ keyword.other.sql
+--                                                   ^^ constant.language.with.tsql
+--                                                        ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                   ^^^^ constant.language.with.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> ADD LISTENER '<dns name>' ( WITH DHCP )
+ALTER AVAILABILITY GROUP ag ADD LISTENER 'lsn' (WITH DHCP);
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
+--                                             ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql punctuation.section.group.begin.sql - meta.clause
+--                                              ^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql
+--                                                       ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql punctuation.section.group.end.sql - meta.clause
+--                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group - meta.group
+--                                                   ^^^^ constant.language.with.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> DENY ( incomplete )
+ALTER AVAILABILITY GROUP ag DENY;
+--                 ^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
+--                          ^^^^ keyword.other.dcl.sql
+
+-- ALTER AVAILABILITY ( incomplete )
+ALTER AVAILABILITY;
+--^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
+--                ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^^^^^^ keyword.other.ddl.sql
+
+-- ALTER AVAILABILITY GROUP <group name> MODIFY LISTENER '<dns name>' ( ADD IP ( '<ipv4 address>' , '<ipv4 mask>' ) )
+ALTER AVAILABILITY GROUP ag MODIFY LISTENER 'lsn' (ADD IP ('10.0.0.2', '255.0.0.0'));
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                                                                  ^ - meta.statement - meta.availability-group
+--                          ^^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^^^ keyword.other.ddl.tsql
+--                                                 ^^^ meta.group.sql keyword.other.ddl.sql
+--                                                     ^^ meta.group.sql constant.language.with.tsql
+--                                                         ^^^^^^^^^^ meta.group.sql meta.group.sql meta.string.sql string.quoted.single.sql
+
+-- ALTER AVAILABILITY GROUP <group name> MODIFY LISTENER '<dns name>' ( REMOVE IP ( '<ipv6 address>' ) )
+ALTER AVAILABILITY GROUP ag MODIFY LISTENER 'lsn' (REMOVE IP ('::1'));
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                                                   ^ - meta.statement - meta.availability-group
+--                                                 ^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                        ^^ meta.group.sql constant.language.with.tsql
+
+-- ALTER AVAILABILITY GROUP <group name> RESTART LISTENER '<dns name>'
+ALTER AVAILABILITY GROUP ag RESTART LISTENER 'lsn';
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                                                ^ - meta.statement - meta.availability-group
+--                          ^^^^^^^ keyword.other.ddl.tsql
+--                                  ^^^^^^^^ keyword.other.ddl.tsql
+--                                           ^^^^^ meta.string.sql string.quoted.single.sql
+
+-- ALTER AVAILABILITY GROUP <group name> REMOVE LISTENER '<dns name>'
+ALTER AVAILABILITY GROUP ag REMOVE LISTENER 'lsn'
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+--                          ^^^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^^^ keyword.other.ddl.tsql
+--                                          ^^^^^ meta.string.sql string.quoted.single.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement - meta.availability-group
+
+-- ALTER AVAILABILITY GROUP <group name> GRANT CREATE ANY DATABASE
+ALTER AVAILABILITY GROUP ag GRANT CREATE ANY DATABASE
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.statement.grant - meta.statement.create
+--                          ^^^^^ keyword.other.dcl.sql
+--                                ^^^^^^ keyword.other.verb.ddl.sql
+--                                       ^^^ keyword.other.ddl.sql
+--                                           ^^^^^^^^ keyword.other.ddl.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.availability-group
+
+-- ALTER AVAILABILITY GROUP <group name> DENY CREATE ANY DATABASE
+ALTER AVAILABILITY GROUP ag
+--                 ^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+DENY
+-- <- meta.statement.alter.sql meta.availability-group.sql keyword.other.dcl.sql - meta.statement.deny
+--^^ meta.statement.alter.sql meta.availability-group.sql keyword.other.dcl.sql - meta.statement.deny
+CREATE ANY DATABASE
+-- <- meta.statement.alter.sql meta.availability-group.sql keyword.other.verb.ddl.sql - meta.statement.create
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.statement.create
+--     ^^^ keyword.other.ddl.sql
+--         ^^^^^^^^ keyword.other.ddl.sql
+WITH q AS (SELECT 1) SELECT * FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.alter - meta.availability-group
+
+-- ----------------------------------------------------------------------------
 -- ALTER BROKER PRIORITY statements
 -- ----------------------------------------------------------------------------
 
@@ -5551,6 +5753,114 @@ CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk' ENCRYPTION BY PASSWORD = 'p';
 --                                                                    ^ meta.string.sql string.quoted.single.sql
 --                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE AVAILABILITY GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE AVAILABILITY GROUP <group name> WITH ( <with option spec> [ , ... ] ) FOR DATABASE <database name> [ , ... ] REPLICA ON <server instance> WITH ( <add replica option> [ , ... ] ) [ , ... ] LISTENER '<dns name>' ( WITH IP ( ( '<ipv4 address>' , '<ipv4 mask>' ) , ( '<ipv6 address>' ) ) , PORT = <listener port> )
+CREATE AVAILABILITY GROUP ag WITH (DB_FAILOVER = ON) FOR DATABASE db1, db2 REPLICA ON 'srv1' WITH (ENDPOINT_URL = 'TCP://srv1:5022', SECONDARY_ROLE (ALLOW_CONNECTIONS = ALL)), 'srv2' WITH (FAILOVER_MODE = MANUAL) LISTENER 'lsn' (WITH IP (('10.0.0.1', '255.0.0.0'), ('::1')), PORT = 1433);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.availability-group
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.availability-group
+--                  ^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause
+--                           ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause
+--                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql
+--                                                                                                                                                                            ^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause
+--                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql
+--                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause - meta.group
+--                                                                                                                                                                                                                                  ^ meta.statement.create.sql meta.availability-group.sql meta.group.sql - meta.clause
+--                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql
+--                                                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql - meta.clause
+--                                                                                                                                                                                                                                                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
+--     ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                  ^^^^^ keyword.other.ddl.sql
+--                        ^^ entity.name.struct.other.sql
+--                           ^^^^ keyword.other.tsql
+--                                 ^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                 ^ punctuation.section.group.end.sql
+--                                                   ^^^ keyword.other.ddl.tsql
+--                                                       ^^^^^^^^ keyword.other.ddl.sql
+--                                                                ^^^ meta.database-name.sql
+--                                                                   ^ punctuation.separator.sequence.sql
+--                                                                     ^^^ meta.database-name.sql
+--                                                                         ^^^^^^^ keyword.other.ddl.tsql
+--                                                                                 ^^ keyword.other.ddl.tsql
+--                                                                                    ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                                 ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                                                                                                   ^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                                                                                                                   ^^^^^^^^^^^^^^^^^ meta.group.sql meta.group.sql constant.language.with.tsql
+--                                                                                                                                                                            ^ punctuation.separator.sequence.sql
+--                                                                                                                                                                              ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                                                                                                                                                   ^^^^^^^^ keyword.other.ddl.tsql
+--                                                                                                                                                                                                                            ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                                                                                                                                                                   ^^^^ keyword.other.sql
+--                                                                                                                                                                                                                                        ^^ constant.language.with.tsql
+--                                                                                                                                                                                                                                             ^^^^^^^^^^ meta.group.sql meta.group.sql meta.string.sql string.quoted.single.sql
+--                                                                                                                                                                                                                                                         ^^^^^^^^^^^ meta.group.sql meta.group.sql meta.string.sql string.quoted.single.sql
+--                                                                                                                                                                                                                                                                        ^^^^^ meta.group.sql meta.group.sql meta.string.sql string.quoted.single.sql
+--                                                                                                                                                                                                                                                                                 ^^^^ meta.group.sql constant.language.with.tsql
+
+-- CREATE AVAILABILITY GROUP <group name> WITH ( <with option spec> ) FOR REPLICA ON <server instance> WITH ( <add replica option> ) LISTENER '<dns name>' ( WITH DHCP ON ( '<ipv4 address>' , '<ipv4 mask>' ) )
+CREATE AVAILABILITY
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.availability-group
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.availability-group
+--     ^^^^^^^^^^^^ keyword.other.ddl.sql
+GROUP ag
+-- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.sql
+--^^^^^^ meta.statement.create.sql meta.availability-group.sql
+--    ^^ entity.name.struct.other.sql
+WITH (CLUSTER_TYPE = NONE)
+-- <- meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql keyword.other.tsql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql
+--    ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+FOR
+-- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.tsql
+--^ meta.statement.create.sql meta.availability-group.sql - meta.clause
+REPLICA
+-- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.tsql
+--^^^^^ meta.statement.create.sql meta.availability-group.sql
+ON 'srv1' WITH (PRIMARY_ROLE (READ_ONLY_ROUTING_LIST = ('srv2', 'srv3')))
+-- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.tsql
+--^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause
+--        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql
+-- ^^^^^^ meta.string.sql string.quoted.single.sql
+--              ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                            ^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql meta.group.sql constant.language.with.tsql
+LISTENER
+-- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.tsql
+--^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause
+'lsn' (WITH DHCP ON ('10.0.0.0', '255.0.0.0'))
+-- <- meta.statement.create.sql meta.availability-group.sql meta.string.sql string.quoted.single.sql
+--^^^^ meta.statement.create.sql meta.availability-group.sql - meta.group
+--    ^ meta.statement.create.sql meta.availability-group.sql meta.group.sql - meta.clause
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql
+--                                           ^ meta.statement.create.sql meta.availability-group.sql meta.group.sql - meta.clause
+--     ^^^^ keyword.other.sql
+--          ^^^^ constant.language.with.tsql
+--               ^^ keyword.other.ddl.tsql
+--                   ^^^^^^^^^^ meta.group.sql meta.group.sql meta.string.sql string.quoted.single.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement - meta.availability-group
+
+-- CREATE AVAILABILITY GROUP <group name> WITH ( DISTRIBUTED ) AVAILABILITY GROUP ON <ag name> WITH ( <option> [ , ... ] ) [ , ... ]
+CREATE AVAILABILITY GROUP dag WITH (DISTRIBUTED) AVAILABILITY GROUP ON 'ag1' WITH (LISTENER_URL = 'TCP://a:5022'), 'ag2' WITH (FAILOVER_MODE = MANUAL)
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql
+--                                  ^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                               ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                                            ^^^^^ keyword.other.ddl.sql
+--                                                                  ^^ keyword.other.ddl.tsql
+--                                                                     ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                 ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                                                                                 ^^^^^ meta.string.sql string.quoted.single.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.availability-group
+
+-- CREATE AVAILABILITY ( incomplete )
+CREATE AVAILABILITY;
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.availability-group
+--                 ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE BROKER PRIORITY statements
@@ -14320,6 +14630,31 @@ DROP ASYMMETRIC KEY k REMOVE PROVIDER KEY;
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP AVAILABILITY GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- DROP AVAILABILITY GROUP <group name>
+DROP AVAILABILITY GROUP ag;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.availability-group
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.availability-group
+--                ^^^^^^^^ meta.statement.drop.sql meta.availability-group.sql
+--                        ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
+--   ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                ^^^^^ keyword.other.ddl.sql
+--                      ^^ meta.other-name.sql
+
+-- DROP AVAILABILITY GROUP <group name> ( whitespace before the terminator )
+DROP AVAILABILITY GROUP ag ;
+--                ^^^^^^^^^ meta.statement.drop.sql meta.availability-group.sql
+--                         ^ - meta.statement - meta.availability-group
+
+-- DROP AVAILABILITY ( incomplete )
+DROP AVAILABILITY;
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.availability-group
+--               ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^^^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP BROKER PRIORITY statements
 -- ----------------------------------------------------------------------------
 
@@ -17241,6 +17576,28 @@ GRANT CREATE XML SCHEMA COLLECTION, ALTER ANY FULLTEXT CATALOG TO u;
 --                                            ^^^^^^^^ keyword.other.ddl.sql
 --                                                     ^^^^^^^ keyword.other.ddl.sql
 --                                                                ^ meta.role-name.sql
+
+-- GRANT CREATE AVAILABILITY GROUP , ALTER ANY AVAILABILITY GROUP TO <principal>
+GRANT CREATE AVAILABILITY GROUP, ALTER ANY AVAILABILITY GROUP TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                        ^^^^^ keyword.other.ddl.sql
+--                               ^^^^^ keyword.other.verb.ddl.sql
+--                                     ^^^ keyword.other.ddl.sql
+--                                         ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                                      ^^^^^ keyword.other.ddl.sql
+--                                                               ^ meta.role-name.sql
+
+-- GRANT <permission> ON AVAILABILITY GROUP :: <group name> TO <principal>
+GRANT ALTER ON AVAILABILITY GROUP::ag TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                        ^ - meta.statement
+--             ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^ keyword.other.ddl.sql
+--                               ^^ punctuation.accessor.double-colon.tsql
+--                                 ^^ meta.other-name.sql
 
 -- GRANT <permission> ON XML SCHEMA COLLECTION :: <schema name> . <collection name> TO <principal>
 GRANT ALTER ON XML SCHEMA COLLECTION::dbo.sc TO u;
@@ -24201,6 +24558,13 @@ SELECT server, application, policy, security, provider FROM t;
 --                          ^^^^^^ meta.column-name.sql
 --                                  ^^^^^^^^ meta.column-name.sql
 --                                            ^^^^^^^^ meta.column-name.sql
+
+-- SELECT <column name> [ , ... ] FROM <table name> ( columns named like T-SQL object words )
+SELECT endpoint, availability, listener, replica FROM t;
+--     ^^^^^^^^ meta.column-name.sql
+--               ^^^^^^^^^^^^ meta.column-name.sql
+--                             ^^^^^^^^ meta.column-name.sql
+--                                       ^^^^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SEND statements

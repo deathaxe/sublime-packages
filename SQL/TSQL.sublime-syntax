@@ -50,6 +50,7 @@ contexts:
     - include: tsql-create-aggregate
     - include: tsql-create-assembly
     - include: tsql-create-audit
+    - include: tsql-create-availability-group
     - include: tsql-create-broker-priority
     - include: tsql-create-catalog
     - include: tsql-create-certificate
@@ -277,6 +278,107 @@ contexts:
     - include: pop-before-statement-end
     - match: '{{simple_identifier}}'
       scope: constant.language.event.tsql
+
+###[ DDL CREATE AVAILABILITY GROUP STATEMENTS ]################################
+
+  tsql-create-availability-group:
+    # <create availability group statement> ::= CREATE AVAILABILITY GROUP <group name>
+    #   WITH ( <with option spec> [ , ... ] ) FOR [ DATABASE <database name> [ , ... ] ]
+    #   { REPLICA ON <add replica spec> [ , ... ]
+    #   | AVAILABILITY GROUP ON <add availability group spec> [ , ... ] }
+    #   [ LISTENER '<dns name>' ( <listener option> ) ]
+    # <add replica spec> ::= <server instance> WITH ( <add replica option> [ , ... ] )
+    # <add availability group spec> ::= <ag name> WITH ( <option> [ , ... ] )
+    #   (options: generic option lists)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-availability-group-transact-sql
+    - match: \b(?i:availability)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-availability-group-keyword
+
+  tsql-maybe-create-availability-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-availability-group-meta
+        - tsql-inside-create-availability-group-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-availability-group-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.availability-group.sql
+    - include: immediately-pop
+
+  tsql-inside-create-availability-group-statement:
+    - include: tsql-availability-group-clauses
+    - include: inside-create-common-statement
+
+  tsql-availability-group-clauses:
+    # FOR, DATABASE, REPLICA ON, AVAILABILITY GROUP ON, LISTENER and WITH of CREATE | ALTER
+    # AVAILABILITY GROUP
+    - match: \b(?i:for|replica|on)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:database)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - tsql-maybe-database-name-list
+        - expect-database-name
+    - match: \b(?i:availability)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-maybe-availability-group-keyword
+    - match: \b(?i:listener)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-listener-option-group
+    - include: comma-separators
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - include: tsql-with-group-clauses
+
+  tsql-maybe-availability-group-keyword:
+    # GROUP of AVAILABILITY GROUP
+    - match: \b(?i:group)\b
+      scope: keyword.other.ddl.sql
+    - include: else-pop
+
+  tsql-maybe-database-name-list:
+    # see <create availability group statement>: DATABASE <database name> [ , ... ]
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-database-name
+    - include: else-pop
+
+  tsql-maybe-listener-option-group:
+    # <listener option> ::= WITH DHCP [ ON ( <network subnet option> ) ]
+    #   | WITH IP ( ( <ip address option> ) [ , ... ] ) [ , PORT = <listener port> ]
+    # <modify listener option> ::= ADD IP ( <ip address option> ) | PORT = <listener port>
+    #   | REMOVE IP ( '<ip address>' )
+    # (LISTENER '<dns name>' of RESTART | REMOVE LISTENER takes no options)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-availability-group-transact-sql
+    - include: strings
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-listener-option-group
+    - include: else-pop
+
+  tsql-inside-listener-option-group:
+    - meta_scope: meta.group.sql
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-inside-listener-with-clause
+    - match: \b(?i:add|remove)\b
+      scope: keyword.other.ddl.sql
+    - include: tsql-inside-with-group
+
+  tsql-inside-listener-with-clause:
+    # see <listener option>: WITH DHCP [ ON ( ... ) ] | WITH IP ( ... )
+    - match: \b(?i:dhcp|ip)\b
+      scope: constant.language.with.tsql
+    - match: \b(?i:on)\b
+      scope: keyword.other.ddl.tsql
+    - include: tsql-with-group
+    - include: else-pop
 
 ###[ DDL CREATE BROKER PRIORITY STATEMENTS ]###################################
 
@@ -2550,6 +2652,7 @@ contexts:
     - include: tsql-drop-aggregate
     - include: tsql-drop-assembly
     - include: tsql-drop-audit
+    - include: tsql-drop-availability-group
     - include: tsql-drop-broker-priority
     - include: tsql-drop-catalog
     - include: tsql-drop-certificate
@@ -2648,6 +2751,24 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - tsql-audit-specification-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
+###[ DDL DROP AVAILABILITY GROUP STATEMENTS ]##################################
+
+  tsql-drop-availability-group:
+    # <drop availability group statement> ::= DROP AVAILABILITY GROUP <group name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-availability-group-transact-sql
+    - match: \b(?i:availability)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-availability-group-keyword
+
+  tsql-maybe-drop-availability-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-availability-group-meta
         - inside-drop-common-statement
         - expect-other-name
     - include: else-pop
@@ -3200,6 +3321,7 @@ contexts:
     - meta_prepend: true
     - include: tsql-alter-assembly
     - include: tsql-alter-audit
+    - include: tsql-alter-availability-group
     - include: tsql-alter-authorization
     - include: tsql-alter-broker-priority
     - include: tsql-alter-catalog
@@ -3397,6 +3519,54 @@ contexts:
   tsql-inside-alter-audit-specification-statement:
     - include: tsql-audit-specification-clauses
     - include: inside-alter-common-statement
+
+###[ DDL ALTER AVAILABILITY GROUP STATEMENTS ]#################################
+
+  tsql-alter-availability-group:
+    # <alter availability group statement> ::= ALTER AVAILABILITY GROUP <group name>
+    #   { SET ( <set option spec> ) | { ADD | REMOVE } DATABASE <database name>
+    #   | ADD REPLICA ON <add replica spec> | MODIFY REPLICA ON <modify replica spec>
+    #   | REMOVE REPLICA ON <server instance> | JOIN
+    #   | JOIN AVAILABILITY GROUP ON <add availability group spec> [ , ... ]
+    #   | MODIFY AVAILABILITY GROUP ON <modify availability group spec> [ , ... ]
+    #   | { GRANT | DENY } CREATE ANY DATABASE | FAILOVER | FORCE_FAILOVER_ALLOW_DATA_LOSS
+    #   | ADD LISTENER '<dns name>' ( <add listener option> )
+    #   | MODIFY LISTENER '<dns name>' ( <modify listener option> )
+    #   | RESTART LISTENER '<dns name>' | REMOVE LISTENER '<dns name>' | OFFLINE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-availability-group-transact-sql
+    - match: \b(?i:availability)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-availability-group-keyword
+
+  tsql-maybe-alter-availability-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-availability-group-meta
+        - tsql-inside-alter-availability-group-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-availability-group-statement:
+    - match: \b(?i:add|modify|remove|set)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:join|failover|force_failover_allow_data_loss|restart|offline)\b
+      scope: keyword.other.ddl.tsql
+    # (GRANT | DENY CREATE ANY DATABASE is an action, no statement)
+    - match: \b(?i:grant|deny)\b
+      scope: keyword.other.dcl.sql
+      push: tsql-maybe-create-any-database-privilege
+    - include: tsql-availability-group-clauses
+    # SET ( <set option spec> [ , ... ] )
+    - include: tsql-option-groups
+    - include: inside-alter-common-statement
+
+  tsql-maybe-create-any-database-privilege:
+    # see <alter availability group statement>: { GRANT | DENY } CREATE ANY DATABASE
+    - match: \b(?i:create)\b
+      scope: keyword.other.verb.ddl.sql
+      set: maybe-privilege-target-keyword
+    - include: else-pop
 
 ###[ DDL ALTER BROKER PRIORITY STATEMENTS ]####################################
 
@@ -6183,6 +6353,10 @@ contexts:
         \b(?xi: fulltext(?=\s+(?:catalog|stoplist)::) | search(?=\s+property\s+list::)
         | property(?=\s+list::) | xml(?=\s+schema\s+collection::) | schema(?=\s+collection::) )\b
       scope: keyword.other.ddl.sql
+    # <class type> of availability groups (AVAILABILITY GROUP)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
+    - match: \b(?i:availability(?=\s+group::))\b
+      scope: keyword.other.ddl.sql
     - match: \b(?i:(\w+))(::)
       captures:
         1: keyword.other.ddl.sql
@@ -6237,6 +6411,11 @@ contexts:
     # schemas and end the object type)
     - match: \b(?i:database(?=\s+(?:audit|ddl|event)\b)|schema(?=\s+collection\b))\b
       scope: keyword.other.ddl.sql
+    # CREATE AVAILABILITY GROUP, ALTER ANY AVAILABILITY GROUP
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
+    - match: \b(?i:availability)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-maybe-availability-group-keyword
 
 ###[ WITH EXPRESSIONS ]########################################################
 
@@ -6314,6 +6493,9 @@ contexts:
     #   ABORT_AFTER_WAIT = { NONE | SELF | BLOCKERS } )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-index-transact-sql
     - include: tsql-option-groups
+    # string items: <ip address option> ::= '<ipv4 address>' , '<ipv4 mask>' | '<ipv6 address>'
+    #   of availability group listeners
+    - include: strings
     - include: tsql-with-simple-option-list
 
   tsql-expect-classifier-function-value:
