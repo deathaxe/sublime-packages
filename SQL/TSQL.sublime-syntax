@@ -59,6 +59,7 @@ contexts:
     - include: tsql-create-cryptographic-provider
     - include: tsql-create-event
     - include: tsql-create-external
+    - include: tsql-create-fulltext
     - include: tsql-database-encryption-key
     - include: tsql-master-key
     - include: tsql-create-key
@@ -793,6 +794,223 @@ contexts:
   tsql-inside-create-file-format-statement:
     - include: tsql-option-list-with-clauses
     - include: inside-create-common-statement
+
+###[ DDL CREATE FULLTEXT STATEMENTS ]##########################################
+
+  tsql-create-fulltext:
+    # CREATE FULLTEXT { CATALOG | INDEX } (see the statement of each object)
+    - match: \b(?i:fulltext)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-fulltext-target
+
+  tsql-maybe-create-fulltext-target:
+    - include: tsql-create-catalog
+    - include: tsql-create-fulltext-index
+    - include: else-pop
+
+###[ DDL CREATE INDEX STATEMENTS ]#############################################
+
+  inside-create-index-statement:
+    # <create selective xml index statement> ::= CREATE SELECTIVE XML INDEX <index name>
+    #   ON <table object> ( <xml column name> ) [ WITH XMLNAMESPACES ( <xmlnamespace list> ) ]
+    #   FOR ( <promoted node path list> ) [ WITH ( <index options> ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-selective-xml-index-transact-sql
+    # <create json index statement> ::= CREATE JSON INDEX <index name> ON <table name>
+    #   ( <json column name> ) [ FOR ( <sql json path> [ , ... ] ) ]
+    #   [ WITH ( <json index option> [ , ... ] ) ] [ ON { <filegroup name> | "default" } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-json-index-transact-sql
+    # <create vector index statement> ::= CREATE VECTOR INDEX <index name> ON <object>
+    #   ( <vector column> ) [ WITH ( [ , ] METRIC = <metric> [ [ , ] TYPE = 'DiskANN' ]
+    #   [ [ , ] MAXDOP = <max degree of parallelism> ] ) ] [ ON { <filegroup name> | "default" } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-vector-index-transact-sql
+    - meta_prepend: true
+    - include: tsql-index-for-clauses
+    # <create xml index statement> ::= CREATE [ PRIMARY ] XML INDEX <index name>
+    #   ON <object> ( <xml column name> ) [ USING XML INDEX <xml index name>
+    #   [ FOR { VALUE | PATH | PROPERTY } ] ] [ WITH ( <xml index option> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-xml-index-transact-sql
+    # <create secondary selective xml index statement> ::= CREATE XML INDEX <index name>
+    #   ON <table object> ( <xml column name> ) USING XML INDEX <sxi index name>
+    #   FOR ( <xquery or sql values path> ) [ WITH ( <index options> ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-xml-index-selective-xml-indexes
+    - match: \b(?i:using)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-maybe-using-xml-index-keyword
+
+  tsql-index-for-clauses:
+    # FOR ( <promoted node path list> ) of CREATE SELECTIVE XML INDEX, ALTER INDEX (selective
+    # XML indexes), FOR ( <sql json path> [ , ... ] ) of CREATE JSON INDEX
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-index-path-group
+
+  tsql-maybe-index-path-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-index-path-group
+    - include: else-pop
+
+  tsql-inside-index-path-group:
+    # <named promoted node path item> ::= <path name> = <node path>
+    #   [ AS XQUERY <xsd type or node hint> ] [ SINGLETON ] | <path name> = <node path>
+    #   AS SQL <sql type> [ SINGLETON ]
+    # <xsd type or node hint> ::= [ <xsd type> ] [ MAXLENGTH ( <x> ) ] | node()
+    # <promoted node path action item> ::= ADD <path name> = <promoted node path item>
+    #   | REMOVE <path name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-index-selective-xml-indexes
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
+    - match: \b(?i:add)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:remove)\b
+      scope: keyword.other.ddl.tsql
+      push: expect-column-name
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: tsql-maybe-index-path-type
+    - match: \b(?i:maxlength|singleton)\b
+      scope: keyword.other.ddl.tsql
+    - include: equals-assignment-operators
+    - include: groups
+    - include: strings
+    - match: (?={{identifier_for_lookahead}})
+      push: expect-column-name-declaration
+
+  tsql-maybe-index-path-type:
+    - match: \b(?i:xquery)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:sql)\b
+      scope: keyword.other.ddl.tsql
+      set: expect-type
+    - include: else-pop
+
+  tsql-maybe-using-xml-index-keyword:
+    - match: \b(?i:xml)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:index)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-maybe-xml-index-for-clause
+        - expect-index-name
+    - include: else-pop
+
+  tsql-maybe-xml-index-for-clause:
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.tsql
+      set: tsql-maybe-xml-index-for-value
+    - include: else-pop
+
+  tsql-maybe-xml-index-for-value:
+    - match: \b(?i:value|path|property)\b
+      scope: constant.language.tsql
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-xml-index-path-names-group
+    - include: else-pop
+
+  tsql-inside-xml-index-path-names-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: expect-column-names
+
+  tsql-create-fulltext-index:
+    # <create fulltext index statement> ::= CREATE FULLTEXT INDEX ON <table name>
+    #   [ ( <fulltext column> [ , ... ] ) ] KEY INDEX <index name>
+    #   [ ON <catalog filegroup option> ] [ WITH [ ( ] <with option> [ , ... ] [ ) ] ]
+    # <with option> ::= CHANGE_TRACKING [ = ] { MANUAL | AUTO | OFF [ , NO POPULATION ] }
+    #   | STOPLIST [ = ] { OFF | SYSTEM | <stoplist name> }
+    #   | SEARCH PROPERTY LIST [ = ] <property list name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-index-transact-sql
+    - match: \b(?i:index)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - index-meta
+        - tsql-inside-create-fulltext-index-statement
+
+  tsql-inside-create-fulltext-index-statement:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push:
+        - tsql-maybe-fulltext-index-column-group
+        - expect-table-name
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-key-index-keyword
+    - include: tsql-option-list-with-clauses
+    - include: inside-create-index-statement
+
+  tsql-maybe-fulltext-index-column-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - tsql-inside-fulltext-index-column-group
+        - tsql-maybe-fulltext-column-options
+        - expect-column-name
+    - include: else-pop
+
+  tsql-inside-fulltext-index-column-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - tsql-maybe-fulltext-column-options
+        - expect-column-name
+
+  tsql-maybe-fulltext-column-options:
+    # <fulltext column> ::= <column name> [ TYPE COLUMN <type column name> ]
+    #   [ LANGUAGE <language term> ] [ STATISTICAL_SEMANTICS ]
+    - match: \b(?i:type)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-type-column-keyword
+    - match: \b(?i:language|statistical_semantics)\b
+      scope: keyword.other.ddl.tsql
+    - include: literals-and-variables
+    - include: else-pop
+
+  tsql-maybe-type-column-keyword:
+    - match: \b(?i:column)\b
+      scope: keyword.other.ddl.tsql
+      set: expect-column-name
+    - include: else-pop
+
+  tsql-maybe-key-index-keyword:
+    # KEY INDEX <index name> [ ON <catalog filegroup option> ]
+    - match: \b(?i:index)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-maybe-fulltext-catalog-clause
+        - expect-index-name
+    - include: else-pop
+
+  tsql-maybe-fulltext-catalog-clause:
+    # <catalog filegroup option> ::= <fulltext catalog name>
+    #   | ( <fulltext catalog name> , FILEGROUP <filegroup name> )
+    #   | ( FILEGROUP <filegroup name> , <fulltext catalog name> ) | ( FILEGROUP <filegroup name> )
+    - match: \b(?i:on)\b
+      scope: keyword.other.tsql
+      set: tsql-expect-fulltext-catalog-value
+    - include: else-pop
+
+  tsql-expect-fulltext-catalog-value:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-fulltext-catalog-group
+    - include: expect-other-name
+
+  tsql-inside-fulltext-catalog-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
+    - match: \b(?i:filegroup)\b
+      scope: keyword.other.tsql
+      push: tsql-expect-filegroup-name
+    - include: expect-other-names
 
 ###[ DDL CREATE KEY STATEMENTS ]###############################################
 
@@ -2738,6 +2956,7 @@ contexts:
     - include: tsql-alter-cryptographic-provider
     - include: tsql-alter-event
     - include: tsql-alter-external
+    - include: tsql-alter-fulltext
     - include: tsql-alter-message-type
     - include: tsql-alter-queue
     - include: tsql-alter-remote-service-binding
@@ -3135,6 +3354,19 @@ contexts:
     - include: tsql-alter-resource
     - include: else-pop
 
+###[ DDL ALTER FULLTEXT STATEMENTS ]###########################################
+
+  tsql-alter-fulltext:
+    # ALTER FULLTEXT { CATALOG | INDEX } (see the statement of each object)
+    - match: \b(?i:fulltext)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-fulltext-target
+
+  tsql-maybe-alter-fulltext-target:
+    - include: tsql-alter-catalog
+    - include: tsql-alter-fulltext-index
+    - include: else-pop
+
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
 
   maybe-alter-function-signature:
@@ -3169,6 +3401,7 @@ contexts:
       scope: keyword.other.ddl.tsql
       push: tsql-maybe-with-group
     - include: tsql-with-group-clauses
+    - include: tsql-index-for-clauses
 
   tsql-maybe-alter-index-partition-value:
     - include: equals-assignment-operators
@@ -3183,6 +3416,50 @@ contexts:
     - match: \b(?i:all)\b
       scope: constant.language.all.tsql
       pop: 2
+
+  tsql-alter-fulltext-index:
+    # <alter fulltext index statement> ::= ALTER FULLTEXT INDEX ON <table name>
+    #   { ENABLE | DISABLE | SET CHANGE_TRACKING [ = ] { MANUAL | AUTO | OFF }
+    #   | ADD ( <fulltext column> [ , ... ] ) [ WITH NO POPULATION ]
+    #   | ALTER COLUMN <column name> { ADD | DROP } STATISTICAL_SEMANTICS [ WITH NO POPULATION ]
+    #   | DROP ( <column name> [ , ... ] ) [ WITH NO POPULATION ]
+    #   | START { FULL | INCREMENTAL | UPDATE } POPULATION | { STOP | PAUSE | RESUME } POPULATION
+    #   | SET STOPLIST [ = ] { OFF | SYSTEM | <stoplist name> } [ WITH NO POPULATION ]
+    #   | SET SEARCH PROPERTY LIST [ = ] { OFF | <property list name> } [ WITH NO POPULATION ] }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-index-transact-sql
+    - match: \b(?i:index)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - index-meta
+        - tsql-inside-alter-fulltext-index-statement
+
+  tsql-inside-alter-fulltext-index-statement:
+    - include: tsql-status-keywords
+    - match: \b(?i:add|drop{{alter_clause_lookahead}})\b
+      scope: keyword.other.ddl.sql
+      push: tsql-maybe-fulltext-index-column-group
+    - match: \b(?i:alter{{alter_clause_lookahead}})\b
+      scope: keyword.other.ddl.sql
+      push: tsql-maybe-alter-column-keyword
+    - match: \b(?i:start)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-start-population-value
+    - match: \b(?i:stop|pause|resume|population|statistical_semantics)\b
+      scope: keyword.other.ddl.tsql
+    - include: tsql-alter-set-option-clauses
+    - include: tsql-option-list-with-clauses
+    - include: inside-alter-index-statement
+
+  tsql-maybe-alter-column-keyword:
+    - match: \b(?i:column)\b
+      scope: keyword.other.ddl.sql
+      set: expect-column-name
+    - include: else-pop
+
+  tsql-maybe-start-population-value:
+    - match: \b(?i:full|incremental|update)\b
+      scope: constant.language.tsql
+    - include: else-pop
 
 ###[ DDL ALTER KEY STATEMENTS ]################################################
 
@@ -5605,6 +5882,10 @@ contexts:
 
   tsql-maybe-with-group:
     - include: tsql-with-group
+    # see <create selective xml index statement>: WITH XMLNAMESPACES ( <xmlnamespace list> )
+    - match: \b(?i:xmlnamespaces)\b
+      scope: keyword.other.tsql
+      set: tsql-maybe-xmlnamespace-declaration-list
     - include: else-pop
 
   tsql-with-group:
@@ -6239,7 +6520,9 @@ variables:
     (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
     | readcommitted | tablock | tablockx | paglock | rowlock | nowait
     | readpast | xlock | snapshot | noexpand )
-  index_modifiers: (?i:unique|clustered|nonclustered|columnstore|primary|xml)
+  index_modifiers: |-
+    (?xi: unique | clustered | nonclustered | columnstore | primary | selective | xml | json
+    | vector )
   alter_index_actions: (?i:rebuild|reorganize|disable|resume|pause|abort)
   set_switches: (?i:nocount|ansi_nulls|quoted_identifier|xact_abort|ansi_warnings|noexec|showplan_(?:all|text|xml))
   deadlock_priorities: (?i:low|normal|high)

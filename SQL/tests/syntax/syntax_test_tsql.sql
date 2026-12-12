@@ -2040,6 +2040,155 @@ DISABLE;
 --^^^^^ keyword.other.ddl.tsql
 --     ^ punctuation.terminator.statement.sql
 
+-- ALTER FULLTEXT INDEX ON <table name> ENABLE
+ALTER FULLTEXT INDEX ON t ENABLE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.index
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.index
+--             ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                              ^ - meta.statement
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ keyword.other.ddl.sql
+--                   ^^ keyword.other.sql
+--                      ^ meta.table-name.sql
+--                        ^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER FULLTEXT INDEX ON <table name> DISABLE
+ALTER FULLTEXT INDEX ON t DISABLE
+--             ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                        ^^^^^^^ keyword.other.ddl.tsql
+DROP TABLE x;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.index
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql - meta.statement.alter
+
+-- ALTER FULLTEXT INDEX ON <table name> ADD ( <column name> TYPE COLUMN <type column name> LANGUAGE <language term> STATISTICAL_SEMANTICS ) WITH NO POPULATION
+ALTER FULLTEXT INDEX ON t ADD (a TYPE COLUMN b LANGUAGE 1033 STATISTICAL_SEMANTICS) WITH NO POPULATION;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql - meta.clause
+--                                                                                  ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql
+--                                                                                                    ^ - meta.statement
+--                        ^^^ keyword.other.ddl.sql
+--                            ^ meta.group.sql punctuation.section.group.begin.sql
+--                             ^ meta.group.sql meta.column-name.sql
+--                               ^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                    ^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                           ^ meta.group.sql meta.column-name.sql
+--                                             ^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                                           ^^^^^^^^^^^^^^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                                                                ^ meta.group.sql punctuation.section.group.end.sql
+--                                                                                  ^^^^ keyword.other.sql
+--                                                                                       ^^ constant.language.with.tsql
+--                                                                                          ^^^^^^^^^^ constant.language.with.tsql
+
+-- ALTER FULLTEXT INDEX ON <table name> ALTER COLUMN <column name> DROP STATISTICAL_SEMANTICS
+ALTER FULLTEXT INDEX ON t ALTER COLUMN a DROP STATISTICAL_SEMANTICS;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                                                 ^ - meta.statement
+--                        ^^^^^ keyword.other.ddl.sql
+--                              ^^^^^^ keyword.other.ddl.sql
+--                                     ^ meta.column-name.sql
+--                                       ^^^^ keyword.other.ddl.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER FULLTEXT INDEX ON <table name> ALTER COLUMN <column name> ADD STATISTICAL_SEMANTICS
+ALTER FULLTEXT INDEX ON t ALTER COLUMN start ADD STATISTICAL_SEMANTICS;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                                                    ^ - meta.statement
+--                                     ^^^^^ meta.column-name.sql - keyword
+--                                           ^^^ keyword.other.ddl.sql
+
+-- ALTER FULLTEXT INDEX ON <table name> ALTER COLUMN <column name> ADD STATISTICAL_SEMANTICS
+ALTER FULLTEXT INDEX ON t ALTER
+--             ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                        ^^^^^ keyword.other.ddl.sql
+COLUMN a ADD STATISTICAL_SEMANTICS;
+-- <- meta.statement.alter.sql meta.index.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                ^ - meta.statement
+--     ^ meta.column-name.sql
+--       ^^^ keyword.other.ddl.sql
+--           ^^^^^^^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER FULLTEXT INDEX ON <table name> DROP ( <column name> [ , ... ] )
+ALTER FULLTEXT INDEX ON t DROP (a, b);
+--             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                   ^ - meta.statement
+--                        ^^^^ keyword.other.ddl.sql
+--                             ^ meta.group.sql punctuation.section.group.begin.sql
+--                              ^ meta.group.sql meta.column-name.sql
+--                                 ^ meta.group.sql meta.column-name.sql
+--                                  ^ meta.group.sql punctuation.section.group.end.sql
+
+-- ALTER FULLTEXT INDEX ON <table name> START INCREMENTAL POPULATION
+ALTER FULLTEXT INDEX ON t START INCREMENTAL POPULATION;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                                    ^ - meta.statement
+--                        ^^^^^ keyword.other.ddl.tsql
+--                              ^^^^^^^^^^^ constant.language.tsql
+--                                          ^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER FULLTEXT INDEX ON <table name> STOP POPULATION
+ALTER FULLTEXT INDEX ON t STOP POPULATION;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                       ^ - meta.statement
+--                        ^^^^ keyword.other.ddl.tsql
+--                             ^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER FULLTEXT INDEX ON <table name> SET STOPLIST = SYSTEM WITH NO POPULATION
+ALTER FULLTEXT INDEX ON t SET STOPLIST = SYSTEM WITH NO POPULATION;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql - meta.clause
+--                                              ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql
+--                                                                ^ - meta.statement
+--                        ^^^ keyword.other.ddl.sql
+--                            ^^^^^^^^ constant.language.with.tsql
+--                                     ^ keyword.operator.assignment.tsql
+--                                       ^^^^^^ string.unquoted.sql
+--                                              ^^^^ keyword.other.sql
+
+-- ALTER FULLTEXT INDEX ON <table name> SET SEARCH PROPERTY LIST <property list name>
+ALTER FULLTEXT INDEX ON t SET SEARCH PROPERTY LIST l;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                                  ^ - meta.statement
+--                        ^^^ keyword.other.ddl.sql
+--                            ^^^^^^ constant.language.with.tsql
+--                                   ^^^^^^^^ constant.language.with.tsql
+--                                            ^^^^ constant.language.with.tsql
+
+-- ALTER FULLTEXT INDEX ON <table name> START UPDATE POPULATION
+ALTER FULLTEXT INDEX ON t START UPDATE POPULATION
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                        ^^^^^ keyword.other.ddl.tsql
+--                              ^^^^^^ constant.language.tsql
+--                                     ^^^^^^^^^^ keyword.other.ddl.tsql
+UPDATE t SET a = 1;
+-- <- meta.statement.update.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.index
+
+-- ALTER INDEX <index name> ON <table name> FOR ( ADD <path name> = <node path> AS XQUERY 'node()' , REMOVE <path name> )
+ALTER INDEX ix ON t FOR (ADD p = '/a' AS XQUERY 'node()', REMOVE q);
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                                                 ^ - meta.statement
+--                  ^^^ keyword.other.ddl.tsql
+--                      ^ meta.group.sql punctuation.section.group.begin.sql
+--                       ^^^ meta.group.sql keyword.other.ddl.sql
+--                           ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                    ^^ keyword.operator.assignment.as.sql
+--                                       ^^^^^^ keyword.other.ddl.tsql
+--                                                        ^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                                               ^ meta.group.sql meta.column-name.sql - variable.other.member.declaration
+--                                                                ^ meta.group.sql punctuation.section.group.end.sql
+
+-- ALTER FULLTEXT (incomplete)
+ALTER FULLTEXT;
+--            ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER FULLTEXT INDEX ON <table name> ALTER (incomplete)
+ALTER FULLTEXT INDEX ON t ALTER;
+--             ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                             ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER FULLTEXT INDEX ON <table name> START (incomplete)
+ALTER FULLTEXT INDEX ON t START;
+--             ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                             ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER LOGIN statements
 -- ----------------------------------------------------------------------------
@@ -3693,6 +3842,14 @@ ALTER TABLE t WITH NOCHECK ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES u (a);
 --                                                                         ^ meta.column-name.sql
 --                                                                          ^ punctuation.section.group.end.sql
 --                                                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP COLUMN <column name> [ , ... ]
+ALTER TABLE t DROP COLUMN json, vector, selective;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                        ^^^^ meta.column-name.sql
+--                              ^^^^^^ meta.column-name.sql
+--                                      ^^^^^^^^^ meta.column-name.sql
+--                                               ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> PRIMARY KEY CLUSTERED
 --   ( <column name> ) WITH ( <index option> ) ON <filegroup> ;
@@ -8135,6 +8292,271 @@ CREATE PRIMARY XML INDEX ix ON t (x);
 --                                ^ meta.index.sql meta.column-name.sql
 --                                 ^ meta.index.sql punctuation.section.group.end.sql
 --                                  ^ punctuation.terminator.statement.sql
+
+-- CREATE SELECTIVE XML INDEX <index name> ON <table name> ( <xml column name> ) FOR ( <path name> = <node path> )
+CREATE SELECTIVE XML INDEX ix ON t (x) FOR (p = '/a/b');
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                     ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^ keyword.other.ddl.sql
+--                                     ^^^ keyword.other.ddl.tsql
+--                                         ^ meta.group.sql punctuation.section.group.begin.sql
+--                                          ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--                                            ^ meta.group.sql keyword.operator.assignment.sql
+--                                              ^^^^^^ meta.group.sql string.quoted.single.sql
+--                                                    ^ meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE SELECTIVE XML INDEX <index name> ON <table name> ( <xml column name> ) WITH XMLNAMESPACES ( <xmlnamespace item> ) FOR ( <path name> = <node path> AS XQUERY <xsd type> MAXLENGTH ( <x> ) SINGLETON , <path name> = <node path> AS XQUERY 'node()' , <path name> = <node path> AS SQL <sql type> SINGLETON ) WITH ( <index option> )
+CREATE SELECTIVE XML INDEX ix ON t (x)
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
+--                   ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+WITH XMLNAMESPACES ('http://x' AS n)
+-- <- meta.statement.create.sql meta.index.sql meta.clause.with.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
+--   ^^^^^^^^^^^^^ keyword.other.tsql
+--                 ^ meta.group.sql punctuation.section.group.begin.sql
+--                             ^^ keyword.operator.assignment.as.sql
+--                                 ^ meta.group.sql punctuation.section.group.end.sql
+FOR (p = '/n:a' AS XQUERY 'xs:string' MAXLENGTH(20) SINGLETON,
+-- <- meta.statement.create.sql meta.index.sql keyword.other.ddl.tsql - meta.clause
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause
+--  ^ meta.group.sql punctuation.section.group.begin.sql
+--   ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--     ^ keyword.operator.assignment.sql
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^^^^^^ keyword.other.ddl.tsql
+--                        ^^^^^^^^^^^ string.quoted.single.sql
+--                                    ^^^^^^^^^ keyword.other.ddl.tsql
+--                                              ^^ meta.group.sql meta.group.sql constant.numeric.value.sql
+--                                                  ^^^^^^^^^ keyword.other.ddl.tsql
+--                                                           ^ meta.group.sql punctuation.separator.sequence.sql
+  q = '/n:b' AS XQUERY 'node()',
+-- <- meta.statement.create.sql meta.index.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--^ meta.column-name.sql variable.other.member.declaration.sql
+--           ^^ keyword.operator.assignment.as.sql
+--              ^^^^^^ keyword.other.ddl.tsql
+--                     ^^^^^^^^ string.quoted.single.sql
+  r = '/n:c' AS SQL NVARCHAR(10) SINGLETON)
+-- <- meta.statement.create.sql meta.index.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--              ^^^ keyword.other.ddl.tsql
+--                  ^^^^^^^^ storage.type.sql
+--                               ^^^^^^^^^ keyword.other.ddl.tsql
+--                                        ^ meta.group.sql punctuation.section.group.end.sql
+WITH (PAD_INDEX = ON);
+-- <- meta.statement.create.sql meta.index.sql meta.clause.with.sql keyword.other.dml.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
+--                   ^ - meta.statement
+--    ^^^^^^^^^ constant.language.with.tsql
+
+-- CREATE XML INDEX <index name> ON <table name> ( <xml column name> ) USING XML INDEX <selective xml index name> FOR ( <path name> )
+CREATE XML INDEX ix2 ON t (x) USING XML INDEX ix FOR (p);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
+--^^^^^^^^^ meta.statement.create.sql - meta.index
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                      ^ - meta.statement
+--                            ^^^^^ keyword.other.ddl.sql
+--                                  ^^^ keyword.other.ddl.sql
+--                                      ^^^^^ keyword.other.ddl.sql
+--                                            ^^ meta.index-name.sql
+--                                               ^^^ keyword.other.ddl.tsql
+--                                                   ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                    ^ meta.group.sql meta.column-name.sql
+--                                                     ^ meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE XML INDEX <index name> ON <table name> ( <xml column name> ) USING XML INDEX <xml index name> FOR PATH WITH ( <xml index option> )
+CREATE XML INDEX ix2 ON t (x) USING XML INDEX ix FOR PATH WITH (XML_COMPRESSION = ON);
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                                                   ^ - meta.statement
+--                            ^^^^^ keyword.other.ddl.sql
+--                                            ^^ meta.index-name.sql
+--                                               ^^^ keyword.other.ddl.tsql
+--                                                   ^^^^ constant.language.tsql
+--                                                        ^^^^ meta.clause.with.sql keyword.other.dml.sql
+--                                                              ^^^^^^^^^^^^^^^ constant.language.with.tsql
+
+-- CREATE XML INDEX <index name> ON <table name> ( <xml column name> ) USING XML INDEX <xml index name> FOR VALUE
+CREATE XML INDEX ix2 ON t (x) USING
+--         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                            ^^^^^ keyword.other.ddl.sql
+XML INDEX
+-- <- meta.statement.create.sql meta.index.sql keyword.other.ddl.sql
+--^^^^^^^ meta.statement.create.sql meta.index.sql
+--  ^^^^^ keyword.other.ddl.sql
+ix FOR
+-- <- meta.statement.create.sql meta.index.sql meta.index-name.sql
+--^^^^ meta.statement.create.sql meta.index.sql
+-- ^^^ keyword.other.ddl.tsql
+VALUE;
+-- <- meta.statement.create.sql meta.index.sql constant.language.tsql
+--^^^ meta.statement.create.sql meta.index.sql
+--   ^ - meta.statement
+
+-- CREATE JSON INDEX <index name> ON <table name> ( <json column name> ) FOR ( <sql json path> [ , ... ] ) WITH ( <json index option> ) ON <filegroup name>
+CREATE JSON INDEX ix ON t (j) FOR ('$.a', '$.b.c') WITH (OPTIMIZE_FOR_ARRAY_SEARCH = ON) ON fg;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
+--^^^^^^^^^^ meta.statement.create.sql - meta.index
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                                                            ^ - meta.statement
+--     ^^^^ keyword.other.ddl.sql
+--                            ^^^ keyword.other.ddl.tsql
+--                                ^ meta.group.sql punctuation.section.group.begin.sql
+--                                 ^^^^^ meta.group.sql string.quoted.single.sql
+--                                      ^ meta.group.sql punctuation.separator.sequence.sql
+--                                        ^^^^^^^ meta.group.sql string.quoted.single.sql
+--                                               ^ meta.group.sql punctuation.section.group.end.sql
+--                                                 ^^^^ meta.clause.with.sql keyword.other.dml.sql
+--                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                       ^^ keyword.other.tsql
+--                                                                                          ^^ meta.filegroup-name.tsql
+
+-- CREATE VECTOR INDEX <index name> ON <table name> ( <vector column name> ) WITH ( METRIC = <metric> , TYPE = <type> , MAXDOP = <max degree of parallelism> )
+CREATE VECTOR INDEX ix ON t (v) WITH (METRIC = 'cosine', TYPE = 'DiskANN', MAXDOP = 4);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                                                    ^ - meta.statement
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ meta.index.sql keyword.other.ddl.sql
+--                  ^^ meta.index.sql entity.name.struct.index.sql
+--                              ^^^^ meta.clause.with.sql keyword.other.dml.sql
+--                                    ^^^^^^ constant.language.with.tsql
+--                                                       ^^^^ constant.language.with.tsql
+--                                                                         ^^^^^^ constant.language.with.tsql
+
+-- CREATE FULLTEXT INDEX ON <table name> KEY INDEX <index name>
+CREATE FULLTEXT INDEX ON t KEY INDEX pk;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
+--              ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                     ^ - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^^ keyword.other.sql
+--                       ^ meta.table-name.sql
+--                         ^^^ keyword.other.ddl.tsql
+--                             ^^^^^ keyword.other.ddl.sql
+--                                   ^^ meta.index-name.sql
+
+-- CREATE FULLTEXT INDEX ON <table name> ( <column name> , <column name> LANGUAGE <language term> ) KEY INDEX <index name>
+CREATE FULLTEXT INDEX ON t (type, language LANGUAGE 1033) KEY INDEX pk;
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                                    ^ - meta.statement
+--                          ^^^^ meta.group.sql meta.column-name.sql
+--                                ^^^^^^^^ meta.group.sql meta.column-name.sql
+--                                         ^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+
+-- CREATE FULLTEXT INDEX ON <table name> ( <column name> TYPE COLUMN <type column name> LANGUAGE <language term> STATISTICAL_SEMANTICS , <column name> LANGUAGE <language term> ) KEY INDEX <index name> ON ( <fulltext catalog name> , FILEGROUP <filegroup name> ) WITH ( <with option> [ , ... ] )
+CREATE FULLTEXT INDEX ON t (a TYPE COLUMN b LANGUAGE 1033 STATISTICAL_SEMANTICS, c LANGUAGE 'English')
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                         ^ meta.group.sql punctuation.section.group.begin.sql
+--                          ^ meta.group.sql meta.column-name.sql
+--                            ^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                 ^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                        ^ meta.group.sql meta.column-name.sql
+--                                          ^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                                   ^^^^ meta.group.sql constant.numeric.value.sql
+--                                                        ^^^^^^^^^^^^^^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                                                             ^ meta.group.sql punctuation.separator.sequence.sql
+--                                                                               ^ meta.group.sql meta.column-name.sql
+--                                                                                 ^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                                                                          ^^^^^^^^^ meta.group.sql string.quoted.single.sql
+--                                                                                                   ^ meta.group.sql punctuation.section.group.end.sql
+KEY INDEX pk ON (cat, FILEGROUP fg)
+-- <- meta.statement.create.sql meta.index.sql keyword.other.ddl.tsql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--  ^^^^^ keyword.other.ddl.sql
+--        ^^ meta.index-name.sql
+--           ^^ keyword.other.tsql
+--              ^ meta.group.sql punctuation.section.group.begin.sql
+--               ^^^ meta.group.sql meta.other-name.sql
+--                  ^ meta.group.sql punctuation.separator.sequence.sql
+--                    ^^^^^^^^^ meta.group.sql keyword.other.tsql
+--                              ^^ meta.group.sql meta.filegroup-name.tsql
+--                                ^ meta.group.sql punctuation.section.group.end.sql
+WITH (CHANGE_TRACKING = OFF, NO POPULATION, STOPLIST = SYSTEM, SEARCH PROPERTY LIST = l);
+-- <- meta.statement.create.sql meta.index.sql meta.clause.with.sql keyword.other.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
+--                                                                                      ^ - meta.statement
+--    ^^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                          ^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                             ^^^^^^ meta.group.sql constant.language.with.tsql
+
+-- CREATE FULLTEXT INDEX ON <table name> ( <column name> ) KEY INDEX <index name> ON <fulltext catalog name> WITH CHANGE_TRACKING <value>
+CREATE FULLTEXT INDEX ON t (a) KEY INDEX pk ON cat WITH CHANGE_TRACKING AUTO;
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
+--                                                                          ^ - meta.statement
+--                          ^ meta.group.sql meta.column-name.sql
+--                                          ^^ keyword.other.tsql
+--                                             ^^^ meta.other-name.sql
+--                                                 ^^^^ keyword.other.sql
+--                                                      ^^^^^^^^^^^^^^^ constant.language.with.tsql
+
+-- CREATE FULLTEXT INDEX ON <table name> KEY INDEX <index name> ON ( FILEGROUP <filegroup name> )
+CREATE FULLTEXT INDEX ON t KEY INDEX pk ON (FILEGROUP fg)
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                          ^^^^^^^^^ meta.group.sql keyword.other.tsql
+--                                                    ^^ meta.group.sql meta.filegroup-name.tsql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.index
+
+-- CREATE XML INDEX <index name> ON <table name> ( <xml column name> ) USING XML INDEX <xml index name> WITH ( <xml index option> )
+CREATE XML INDEX ix2 ON t (x) USING XML INDEX ix WITH (PAD_INDEX = ON);
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause
+--                                               ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
+--                                                                    ^ punctuation.terminator.statement.sql - meta.statement
+--                                            ^^ meta.index-name.sql
+--                                               ^^^^ keyword.other.dml.sql
+
+-- CREATE XML INDEX <index name> ON <table name> ( <xml column name> ) USING (incomplete)
+CREATE XML INDEX ix2 ON t (x) USING;
+--         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                 ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE XML INDEX <index name> ON <table name> ( <xml column name> ) USING XML INDEX <xml index name> FOR (incomplete)
+CREATE XML INDEX ix2 ON t (x) USING XML INDEX ix FOR;
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                  ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE XML INDEX <index name> ON <table name> ( <xml column name> ) USING XML INDEX <xml index name> FOR ( <path name> (unclosed)
+CREATE XML INDEX ix2 ON t (x) USING XML INDEX ix FOR (p;
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                     ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE SELECTIVE XML INDEX <index name> ON <table name> ( <xml column name> ) FOR (incomplete)
+CREATE SELECTIVE XML INDEX ix ON t (x) FOR;
+--                   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                        ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE SELECTIVE XML INDEX <index name> ON <table name> ( <xml column name> ) FOR ( <path name> = <node path> AS (unclosed)
+CREATE SELECTIVE XML INDEX ix ON t (x) FOR (p = '/a' AS;
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                     ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE FULLTEXT INDEX ON <table name> KEY (incomplete)
+CREATE FULLTEXT INDEX ON t KEY;
+--              ^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                            ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE FULLTEXT INDEX ON <table name> ( <column name> TYPE (unclosed)
+CREATE FULLTEXT INDEX ON t (a TYPE;
+--              ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE FULLTEXT INDEX ON <table name> KEY INDEX <index name> ON ( <fulltext catalog name> (unclosed)
+CREATE FULLTEXT INDEX ON t KEY INDEX pk ON (cat;
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                             ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE FULLTEXT (incomplete)
+CREATE FULLTEXT;
+--             ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CREATE LANGUAGE statements
@@ -14157,6 +14579,17 @@ DROP INDEX t.i, u.j;
 --               ^ meta.index-name.sql punctuation.accessor.dot.sql
 --                ^ meta.index-name.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- DROP FULLTEXT INDEX ON <table name>
+DROP FULLTEXT INDEX ON t;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.index
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.index
+--            ^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--                      ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^ keyword.other.sql
+--                     ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP LOGIN statements
