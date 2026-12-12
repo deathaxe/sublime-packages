@@ -11838,9 +11838,9 @@ SELECT * FROM t WHERE a MATCH UNIQUE SIMPLE (SELECT a FROM u);
 --            ^ meta.table-name.sql
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
---                      ^^^^^ keyword.operator.logical.sql
---                            ^^^^^^ keyword.operator.logical.sql
---                                   ^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^ keyword.operator.comparison.sql
+--                            ^^^^^^ keyword.operator.comparison.sql
+--                                   ^^^^^^ keyword.operator.comparison.sql
 --                                          ^ punctuation.section.group.begin.sql
 --                                           ^^^^^^ keyword.other.verb.dml.sql
 --                                                  ^ meta.column-name.sql
@@ -11864,8 +11864,8 @@ SELECT * FROM t WHERE a MATCH PARTIAL (SELECT a FROM u) OR b MATCH FULL (SELECT 
 --            ^ meta.table-name.sql
 --              ^^^^^ keyword.other.dml.sql
 --                    ^ meta.column-name.sql
---                      ^^^^^ keyword.operator.logical.sql
---                            ^^^^^^^ keyword.operator.logical.sql
+--                      ^^^^^ keyword.operator.comparison.sql
+--                            ^^^^^^^ keyword.operator.comparison.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^^^ keyword.other.verb.dml.sql
 --                                            ^ meta.column-name.sql
@@ -11874,8 +11874,8 @@ SELECT * FROM t WHERE a MATCH PARTIAL (SELECT a FROM u) OR b MATCH FULL (SELECT 
 --                                                    ^ punctuation.section.group.end.sql
 --                                                      ^^ keyword.operator.logical.sql
 --                                                         ^ meta.column-name.sql
---                                                           ^^^^^ keyword.operator.logical.sql
---                                                                 ^^^^ keyword.operator.logical.sql
+--                                                           ^^^^^ keyword.operator.comparison.sql
+--                                                                 ^^^^ keyword.operator.comparison.sql
 --                                                                      ^ punctuation.section.group.begin.sql
 --                                                                       ^^^^^^ keyword.other.verb.dml.sql
 --                                                                              ^ meta.column-name.sql

@@ -9102,7 +9102,7 @@ contexts:
     - match: |-
         (?x)\b(?i:match)\b
         (?= \s+ (?i: unique | simple | partial | full ) \b | \s* \( \s* {{subquery_start}} \b )
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
       push: maybe-match-predicate-keyword
     # <exists predicate> ::= EXISTS <table subquery>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
@@ -9251,7 +9251,7 @@ contexts:
 
   maybe-match-predicate-keyword:
     - match: \b(?i:unique|simple|partial|full)\b
-      scope: keyword.operator.logical.sql
+      scope: keyword.operator.comparison.sql
     - include: else-pop
 
   maybe-operator:
