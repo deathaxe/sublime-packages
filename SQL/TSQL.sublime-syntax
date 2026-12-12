@@ -1,5 +1,7 @@
 %YAML 1.2
 ---
+# https://learn.microsoft.com/en-us/sql/t-sql/
+# https://www.sublimetext.com/docs/syntax.html
 name: T-SQL
 scope: source.sql.tsql
 version: 2

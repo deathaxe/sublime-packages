@@ -1,5 +1,7 @@
 %YAML 1.2
 ---
+# https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html
+# https://www.sublimetext.com/docs/syntax.html
 name: SQL (Basic)
 scope: source.sql.basic
 version: 2

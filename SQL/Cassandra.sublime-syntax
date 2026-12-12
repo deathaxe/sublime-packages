@@ -1,6 +1,7 @@
 %YAML 1.2
 ---
 # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/
+# https://www.sublimetext.com/docs/syntax.html
 name: Cassandra Query Language
 scope: source.sql.cql
 version: 2

@@ -1,7 +1,9 @@
 %YAML 1.2
 ---
 # ANSI/ISO SQL (ISO/IEC 9075)
+# https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html
 # https://ronsavage.github.io/SQL/sql-2003-2.bnf.html
+# https://www.sublimetext.com/docs/syntax.html
 #
 # `SQL (basic)` implements the ANSI SQL core shared by all dialects.
 # This syntax adds what's specific to the standard only.

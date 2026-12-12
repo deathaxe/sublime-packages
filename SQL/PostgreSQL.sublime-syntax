@@ -1,5 +1,7 @@
 %YAML 1.2
 ---
+# https://www.postgresql.org/docs/current/
+# https://www.sublimetext.com/docs/syntax.html
 name: PostgreSQL
 scope: source.sql.psql
 version: 2
