@@ -2031,7 +2031,7 @@ contexts:
 
   mysql-grant-on-user:
     - match: \b(?i:on)\b
-      scope: keyword.context.sql
+      scope: keyword.other.dcl.sql
     - include: expect-role-name
 
   mysql-grant-operation-list:
@@ -2053,7 +2053,7 @@ contexts:
 
   mysql-grant-to-user:
     - match: \b(?i:to)\b
-      scope: keyword.context.sql
+      scope: keyword.other.dcl.sql
     - include: mysql-expect-user-identification-list
 
   mysql-maybe-grant-options:
@@ -2061,7 +2061,7 @@ contexts:
     # <with option> ::= GRANT OPTION | ADMIN OPTION | <resource option>
     # https://mariadb.com/kb/en/grant
     - match: \b(?i:with)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.dcl.sql
       push:
         - with-clause-meta
         - mysql-inside-grant-with-clause
@@ -2344,7 +2344,7 @@ contexts:
 
   mysql-maybe-revoke-options:
     - match: \b(?i:for|from)\b
-      scope: keyword.context.sql
+      scope: keyword.other.dcl.sql
       push:
         - maybe-role-name-list
         - expect-role-name
@@ -3578,7 +3578,7 @@ contexts:
 
   mysql-on-privilege-level:
     - match: \b(?i:on)\b
-      scope: keyword.context.sql
+      scope: keyword.other.dcl.sql
       set: mysql-privilege-level
 
   mysql-privilege-level:

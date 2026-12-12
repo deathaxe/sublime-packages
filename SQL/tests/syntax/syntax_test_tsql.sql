@@ -427,11 +427,11 @@ ALTER AUTHORIZATION ON SCHEMA::s TO u;
 --                                   ^ - meta.statement
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^^^^^^^^^ keyword.other.ddl.sql
---                  ^^ keyword.context.resource.tsql
+--                  ^^ keyword.other.dcl.sql
 --                     ^^^^^^ keyword.other.ddl.sql
 --                           ^^ punctuation.accessor.double-colon.tsql
 --                             ^ meta.database-name.sql
---                               ^^ keyword.context.sql
+--                               ^^ keyword.other.dcl.sql
 --                                  ^ meta.role-name.sql
 --                                   ^ punctuation.terminator.statement.sql
 
@@ -440,12 +440,12 @@ ALTER AUTHORIZATION ON SERVER ROLE::auditors TO sa;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.role
 --                                                ^ - meta.statement
---                  ^^ keyword.context.resource.tsql
+--                  ^^ keyword.other.dcl.sql
 --                     ^^^^^^ keyword.other.ddl.sql
 --                            ^^^^ keyword.other.ddl.sql
 --                                ^^ punctuation.accessor.double-colon.tsql
 --                                  ^^^^^^^^ meta.role-name.sql
---                                           ^^ keyword.context.sql
+--                                           ^^ keyword.other.dcl.sql
 --                                              ^^ meta.role-name.sql
 
 -- ----------------------------------------------------------------------------
@@ -1257,7 +1257,7 @@ FOR SERVER AUDIT HIPAA_Audit
          ON OBJECT::dbo.Table1
 -- <- meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.group.sql
---       ^^ keyword.context.resource.tsql
+--       ^^ keyword.other.dcl.sql
 --          ^^^^^^ keyword.other.ddl.sql
 --                ^^ punctuation.accessor.double-colon.tsql
 --                  ^^^^^^^^^^ meta.table-name.sql
@@ -1287,7 +1287,7 @@ ALTER DATABASE AUDIT SPECIFICATION s DROP ( EXECUTE, RECEIVE, REFERENCES ON dbo.
 --                                          ^^^^^^^ keyword.other.verb.control.sql
 --                                                   ^^^^^^^ keyword.other.verb.dml.sql
 --                                                            ^^^^^^^^^^ keyword.other.dcl.sql
---                                                                       ^^ keyword.context.resource.tsql
+--                                                                       ^^ keyword.other.dcl.sql
 --                                                                          ^^^^^ meta.table-name.sql
 --                                                                                ^^ keyword.other.sql
 --                                                                                   ^^ meta.role-name.sql
@@ -6008,7 +6008,7 @@ FOR SERVER AUDIT Payroll_Security_Audit ADD (
 --  ^^^^^^ keyword.other.verb.dml.sql
 --        ^ punctuation.separator.sequence.sql
 --          ^^^^^^ keyword.other.verb.dml.sql
---                 ^^ keyword.context.resource.tsql
+--                 ^^ keyword.other.dcl.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name.sql
 --                                                      ^^ keyword.other.sql
 --                                                         ^^^^^^ constant.language.public.sql
@@ -6039,7 +6039,7 @@ FOR SERVER AUDIT DataModification_Security_Audit ADD (
 --  ^^^^^^ keyword.other.verb.dml.sql
 --          ^^^^^^ keyword.other.verb.dml.sql
 --                  ^^^^^^ keyword.other.verb.dml.sql
---                         ^^ keyword.context.resource.tsql
+--                         ^^ keyword.other.dcl.sql
 --                            ^^^^^^ keyword.other.ddl.sql
 --                                  ^^ punctuation.accessor.double-colon.tsql
 --                                    ^^^^^ meta.database-name.sql
@@ -13004,7 +13004,7 @@ DENY ALTER ANY SERVER AUDIT TO u;
 --         ^^^ keyword.other.ddl.sql
 --             ^^^^^^ keyword.other.ddl.sql
 --                    ^^^^^ keyword.other.ddl.sql
---                          ^^ keyword.context.sql
+--                          ^^ keyword.other.dcl.sql
 --                             ^ meta.role-name.sql
 
 -- DENY <permission> ON <class type> :: <securable> TO <principal> CASCADE ;
@@ -13014,15 +13014,15 @@ DENY SELECT ON OBJECT::dbo.t TO u CASCADE;
 --                                       ^ - meta.statement
 --^^ keyword.other.verb.dcl.sql
 --   ^^^^^^ keyword.other.verb.dml.sql
---          ^^ keyword.context.resource.tsql
+--          ^^ keyword.other.dcl.sql
 --             ^^^^^^ keyword.other.ddl.sql
 --                   ^^ punctuation.accessor.double-colon.tsql
 --                     ^^^ meta.table-name.sql
 --                        ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                         ^ meta.table-name.sql
---                           ^^ keyword.context.sql
+--                           ^^ keyword.other.dcl.sql
 --                              ^ meta.role-name.sql
---                                ^^^^^^^ keyword.other.sql
+--                                ^^^^^^^ keyword.other.dcl.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- DENY <permission> TO <principal> ;
@@ -13033,7 +13033,7 @@ DENY CREATE TABLE TO u;
 --^^ keyword.other.verb.dcl.sql
 --   ^^^^^^ keyword.other.verb.ddl.sql
 --          ^^^^^ keyword.other.ddl.sql
---                ^^ keyword.context.sql
+--                ^^ keyword.other.dcl.sql
 --                   ^ meta.role-name.sql
 --                    ^ punctuation.terminator.statement.sql
 
@@ -13048,9 +13048,9 @@ DENY CREATE QUEUE, ALTER ANY MESSAGE TYPE TO u CASCADE;
 --                       ^^^ keyword.other.ddl.sql
 --                           ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                   ^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                        ^^ keyword.context.sql
+--                                        ^^ keyword.other.dcl.sql
 --                                           ^ meta.role-name.sql
---                                             ^^^^^^^ keyword.other.sql
+--                                             ^^^^^^^ keyword.other.dcl.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- DENY <permission> ON MESSAGE TYPE :: <message type name> TO <principal> ;
@@ -13060,12 +13060,12 @@ DENY VIEW DEFINITION ON MESSAGE TYPE::m TO u;
 --                                          ^ - meta.statement
 --   ^^^^ keyword.other.dcl.sql
 --        ^^^^^^^^^^ keyword.other.dcl.sql
---                   ^^ keyword.context.resource.tsql
+--                   ^^ keyword.other.dcl.sql
 --                      ^^^^^^^ keyword.other.ddl.sql
 --                              ^^^^ keyword.other.ddl.sql
 --                                  ^^ punctuation.accessor.double-colon.tsql
 --                                    ^ meta.other-name.sql
---                                      ^^ keyword.context.sql
+--                                      ^^ keyword.other.dcl.sql
 --                                         ^ meta.role-name.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -13077,12 +13077,12 @@ DENY EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::Java TO u;
 --   ^^^^^^^ keyword.other.verb.control.sql
 --           ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                    ^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                           ^^ keyword.context.resource.tsql
+--                           ^^ keyword.other.dcl.sql
 --                              ^^^^^^^^ keyword.other.ddl.sql
 --                                       ^^^^^^^^ keyword.other.ddl.sql
 --                                               ^^ punctuation.accessor.double-colon.tsql
 --                                                 ^^^^ meta.other-name.sql
---                                                      ^^ keyword.context.sql
+--                                                      ^^ keyword.other.dcl.sql
 --                                                         ^ meta.role-name.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
@@ -15133,7 +15133,7 @@ GRANT CREATE TABLE TO MelanieK;
 -- ^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^^ keyword.other.ddl.sql
---                 ^^ keyword.context.sql
+--                 ^^ keyword.other.dcl.sql
 --                    ^^^^^^^^ meta.role-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -15145,7 +15145,7 @@ GRANT CREATE ASYMMETRIC KEY TO u;
 --    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^^^^^^^ keyword.other.ddl.sql
 --                      ^^^ keyword.other.ddl.sql
---                          ^^ keyword.context.sql
+--                          ^^ keyword.other.dcl.sql
 --                             ^ meta.role-name.sql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -15160,7 +15160,7 @@ GRANT CREATE TABLE, ALTER ANY SCHEMA TO me
 --                  ^^^^^ keyword.other.verb.ddl.sql
 --                        ^^^ keyword.other.ddl.sql
 --                            ^^^^^^ keyword.other.ddl.sql
---                                   ^^ keyword.context.sql
+--                                   ^^ keyword.other.dcl.sql
 --                                      ^^ meta.role-name.sql
 
 -- GRANT ALTER ANY DATABASE SCOPED CONFIGURATION TO <principal>
@@ -15173,7 +15173,7 @@ GRANT ALTER ANY DATABASE SCOPED CONFIGURATION TO u;
 --              ^^^^^^^^ keyword.other.ddl.sql
 --                       ^^^^^^ keyword.other.ddl.sql
 --                              ^^^^^^^^^^^^^ keyword.other.ddl.sql - meta.other-name
---                                            ^^ keyword.context.sql
+--                                            ^^ keyword.other.dcl.sql
 --                                               ^ meta.role-name.sql
 --                                                ^ punctuation.terminator.statement.sql
 
@@ -15186,9 +15186,9 @@ GRANT CREATE VIEW TO CarmineEs WITH GRANT OPTION;
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^ keyword.other.ddl.sql
---                ^^ keyword.context.sql
+--                ^^ keyword.other.dcl.sql
 --                   ^^^^^^^^^ meta.role-name.sql
---                             ^^^^ keyword.other.sql
+--                             ^^^^ keyword.other.dcl.sql
 --                                  ^^^^^ keyword.other.dcl.sql
 --                                        ^^^^^^ keyword.other.dcl.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -15200,11 +15200,11 @@ GRANT CONTROL ON DATABASE::AdventureWorks2012 TO Sarah;
 --                                                    ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.dcl.sql
---            ^^ keyword.context.resource.tsql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^^^ keyword.other.ddl.sql
 --                       ^^ punctuation.accessor.double-colon.tsql
 --                         ^^^^^^^^^^^^^^^^^^ meta.database-name.sql
---                                            ^^ keyword.context.sql
+--                                            ^^ keyword.other.dcl.sql
 --                                               ^^^^^ meta.role-name.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
@@ -15215,11 +15215,11 @@ GRANT CONTROL ON ROLE::Admin TO Sarah;
 --                                   ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.dcl.sql
---            ^^ keyword.context.resource.tsql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^ keyword.other.ddl.sql
 --                   ^^ punctuation.accessor.double-colon.tsql
 --                     ^^^^^ meta.role-name.sql
---                           ^^ keyword.context.sql
+--                           ^^ keyword.other.dcl.sql
 --                              ^^^^^ meta.role-name.sql
 --                                   ^ punctuation.terminator.statement.sql
 
@@ -15230,11 +15230,11 @@ GRANT INSERT ON dbo.some_table TO Sarah;
 --                                     ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.dml.sql
---           ^^ keyword.context.resource.tsql
+--           ^^ keyword.other.dcl.sql
 --              ^^^ meta.table-name.sql
 --                 ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                  ^^^^^^^^^^ meta.table-name.sql
---                             ^^ keyword.context.sql
+--                             ^^ keyword.other.dcl.sql
 --                                ^^^^^ meta.role-name.sql
 --                                     ^ punctuation.terminator.statement.sql
 
@@ -15245,7 +15245,7 @@ GRANT UPDATE ON dbo.some_table (some_id, [some_field]) TO Sarah;
 --                                                             ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.dml.sql
---           ^^ keyword.context.resource.tsql
+--           ^^ keyword.other.dcl.sql
 --              ^^^ meta.table-name.sql
 --                 ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                  ^^^^^^^^^^ meta.table-name.sql
@@ -15256,7 +15256,7 @@ GRANT UPDATE ON dbo.some_table (some_id, [some_field]) TO Sarah;
 --                                        ^^^^^^^^^^ meta.column-name.sql
 --                                                  ^ meta.column-name.sql punctuation.definition.identifier.end.sql
 --                                                   ^ punctuation.section.group.end.sql
---                                                     ^^ keyword.context.sql
+--                                                     ^^ keyword.other.dcl.sql
 --                                                        ^^^^^ meta.role-name.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
@@ -15267,11 +15267,11 @@ GRANT SELECT ON schema::some_schema TO Sarah;
 --                                          ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.dml.sql
---           ^^ keyword.context.resource.tsql
+--           ^^ keyword.other.dcl.sql
 --              ^^^^^^ keyword.other.ddl.sql
 --                    ^^ punctuation.accessor.double-colon.tsql
 --                      ^^^^^^^^^^^ meta.database-name.sql
---                                  ^^ keyword.context.sql
+--                                  ^^ keyword.other.dcl.sql
 --                                     ^^^^^ meta.role-name.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -15282,7 +15282,7 @@ GRANT SHOWPLAN TO AuditMonitor;
 --                            ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^^ keyword.other.dcl.sql
---             ^^ keyword.context.sql
+--             ^^ keyword.other.dcl.sql
 --                ^^^^^^^^^^^^ meta.role-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -15312,7 +15312,7 @@ grant view server state to somebody;
 --    ^^^^ keyword.other.dcl.sql
 --         ^^^^^^ keyword.other.dcl.sql
 --                ^^^^^ keyword.other.dcl.sql
---                      ^^ keyword.context.sql
+--                      ^^ keyword.other.dcl.sql
 --                         ^^^^^^^^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -15323,11 +15323,11 @@ grant execute on some_schema.some_procedure to somebody;
 --                                                     ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.verb.control.sql
---            ^^ keyword.context.resource.tsql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^^^^^^ meta.table-name.sql
 --                          ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                           ^^^^^^^^^^^^^^ meta.table-name.sql
---                                          ^^ keyword.context.sql
+--                                          ^^ keyword.other.dcl.sql
 --                                             ^^^^^^^^ meta.role-name.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
@@ -15339,11 +15339,11 @@ GRANT CREATE SEQUENCE ON SCHEMA::Test TO [AdventureWorks\Larry];
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^^^^^ keyword.other.ddl.sql
---                    ^^ keyword.context.resource.tsql
+--                    ^^ keyword.other.dcl.sql
 --                       ^^^^^^ keyword.other.ddl.sql
 --                             ^^ punctuation.accessor.double-colon.tsql
 --                               ^^^^ meta.database-name.sql
---                                    ^^ keyword.context.sql
+--                                    ^^ keyword.other.dcl.sql
 --                                       ^ punctuation.definition.identifier.begin.sql
 --                                        ^^^^^^^^^^^^^^^^^^^^ meta.role-name.sql
 --                                                            ^ punctuation.definition.identifier.end.sql
@@ -15411,11 +15411,11 @@ GRANT ALTER ON LOGIN::l TO u;
 --                          ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^ keyword.other.verb.ddl.sql
---          ^^ keyword.context.resource.tsql
+--          ^^ keyword.other.dcl.sql
 --             ^^^^^ keyword.other.ddl.sql
 --                  ^^ punctuation.accessor.double-colon.tsql
 --                    ^ meta.role-name.sql
---                      ^^ keyword.context.sql
+--                      ^^ keyword.other.dcl.sql
 --                         ^ meta.role-name.sql
 --                          ^ punctuation.terminator.statement.sql
 
@@ -15426,11 +15426,11 @@ GRANT IMPERSONATE ON USER::u TO v;
 --                               ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^^^^^ keyword.other.dcl.sql
---                ^^ keyword.context.resource.tsql
+--                ^^ keyword.other.dcl.sql
 --                   ^^^^ keyword.other.ddl.sql
 --                       ^^ punctuation.accessor.double-colon.tsql
 --                         ^ meta.role-name.sql
---                           ^^ keyword.context.sql
+--                           ^^ keyword.other.dcl.sql
 --                              ^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -15443,13 +15443,13 @@ GRANT VIEW DEFINITION ON OBJECT::dbo.t TO u1, u2 AS dbo;
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^ keyword.other.dcl.sql
 --         ^^^^^^^^^^ keyword.other.dcl.sql
---                    ^^ keyword.context.resource.tsql
+--                    ^^ keyword.other.dcl.sql
 --                       ^^^^^^ keyword.other.ddl.sql
 --                             ^^ punctuation.accessor.double-colon.tsql
 --                               ^^^ meta.table-name.sql
 --                                  ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                                   ^ meta.table-name.sql
---                                     ^^ keyword.context.sql
+--                                     ^^ keyword.other.dcl.sql
 --                                        ^^ meta.role-name.sql
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^^ meta.role-name.sql
@@ -15470,12 +15470,12 @@ GRANT TAKE
     ON t
 -- <- meta.statement.grant.sql
 --^^^^^^ meta.statement.grant.sql
---  ^^ keyword.context.resource.tsql
+--  ^^ keyword.other.dcl.sql
 --     ^ meta.table-name.sql
     TO u
 -- <- meta.statement.grant.sql
 --^^^^^^ meta.statement.grant.sql
---  ^^ keyword.context.sql
+--  ^^ keyword.other.dcl.sql
 --     ^ meta.role-name.sql
     AS
 -- <- meta.statement.grant.sql
@@ -15495,11 +15495,11 @@ GRANT CONTROL ON ASSEMBLY::a TO u;
 --                               ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.dcl.sql
---            ^^ keyword.context.resource.tsql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^^^ keyword.other.ddl.sql - meta.other-name
 --                       ^^ punctuation.accessor.double-colon.tsql - meta.other-name
 --                         ^ meta.other-name.sql
---                           ^^ keyword.context.sql
+--                           ^^ keyword.other.dcl.sql
 --                              ^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -15516,7 +15516,7 @@ GRANT CREATE QUEUE, CREATE SERVICE, CREATE CONTRACT, CREATE ROUTE TO u;
 --                                         ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                                   ^^^^^^ keyword.other.verb.ddl.sql
 --                                                          ^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                                                ^^ keyword.context.sql
+--                                                                ^^ keyword.other.dcl.sql
 --                                                                   ^ meta.role-name.sql
 --                                                                    ^ punctuation.terminator.statement.sql
 
@@ -15532,7 +15532,7 @@ GRANT CREATE MESSAGE TYPE, CREATE REMOTE SERVICE BINDING TO u;
 --                                ^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                       ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                               ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                                       ^^ keyword.context.sql
+--                                                       ^^ keyword.other.dcl.sql
 --                                                          ^ meta.role-name.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
@@ -15550,7 +15550,7 @@ GRANT ALTER ANY MESSAGE TYPE, ALTER ANY REMOTE SERVICE BINDING TO u;
 --                                      ^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                             ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                                     ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                                             ^^ keyword.context.sql
+--                                                             ^^ keyword.other.dcl.sql
 --                                                                ^ meta.role-name.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
@@ -15568,7 +15568,7 @@ GRANT ALTER ANY CONTRACT, ALTER ANY ROUTE, ALTER ANY SERVICE TO u;
 --                                         ^^^^^ keyword.other.verb.ddl.sql
 --                                               ^^^ keyword.other.ddl.sql
 --                                                   ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                                           ^^ keyword.context.sql
+--                                                           ^^ keyword.other.dcl.sql
 --                                                              ^ meta.role-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
@@ -15594,7 +15594,7 @@ GRANT CREATE MESSAGE
 --^^^^^^^^^^^^^^ meta.statement.grant.sql
 --              ^ - meta.statement
 --  ^^^^^^^ keyword.other.ddl.sql - meta.other-name
---          ^^ keyword.context.sql
+--          ^^ keyword.other.dcl.sql
 --             ^ meta.role-name.sql
 --              ^ punctuation.terminator.statement.sql
 
@@ -15606,7 +15606,7 @@ GRANT CREATE REMOTE SERVICE TO u;
 --    ^^^^^^ keyword.other.verb.ddl.sql
 --           ^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                  ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                          ^^ keyword.context.sql
+--                          ^^ keyword.other.dcl.sql
 --                             ^ meta.role-name.sql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -15616,12 +15616,12 @@ GRANT CONTROL ON MESSAGE TYPE::m TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                   ^ - meta.statement
 --    ^^^^^^^ keyword.other.dcl.sql
---            ^^ keyword.context.resource.tsql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^^ keyword.other.ddl.sql - meta.table-name
 --                       ^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                           ^^ punctuation.accessor.double-colon.tsql
 --                             ^ meta.other-name.sql
---                               ^^ keyword.context.sql
+--                               ^^ keyword.other.dcl.sql
 --                                  ^ meta.role-name.sql
 --                                   ^ punctuation.terminator.statement.sql
 
@@ -15631,13 +15631,13 @@ GRANT ALTER ON REMOTE SERVICE BINDING::b TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                           ^ - meta.statement
 --    ^^^^^ keyword.other.verb.ddl.sql
---          ^^ keyword.context.resource.tsql
+--          ^^ keyword.other.dcl.sql
 --             ^^^^^^ keyword.other.ddl.sql - meta.table-name
 --                    ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                            ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                   ^^ punctuation.accessor.double-colon.tsql
 --                                     ^ meta.other-name.sql
---                                       ^^ keyword.context.sql
+--                                       ^^ keyword.other.dcl.sql
 --                                          ^ meta.role-name.sql
 --                                           ^ punctuation.terminator.statement.sql
 
@@ -15647,11 +15647,11 @@ GRANT SEND ON SERVICE::s TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                           ^ - meta.statement
 --    ^^^^ keyword.other.verb.dml.sql
---         ^^ keyword.context.resource.tsql
+--         ^^ keyword.other.dcl.sql
 --            ^^^^^^^ keyword.other.ddl.sql
 --                   ^^ punctuation.accessor.double-colon.tsql
 --                     ^ meta.other-name.sql
---                       ^^ keyword.context.sql
+--                       ^^ keyword.other.dcl.sql
 --                          ^ meta.role-name.sql
 --                           ^ punctuation.terminator.statement.sql
 
@@ -15661,11 +15661,11 @@ GRANT RECEIVE ON OBJECT::q TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                             ^ - meta.statement
 --    ^^^^^^^ keyword.other.verb.dml.sql
---            ^^ keyword.context.resource.tsql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^ keyword.other.ddl.sql
 --                     ^^ punctuation.accessor.double-colon.tsql
 --                       ^ meta.table-name.sql
---                         ^^ keyword.context.sql
+--                         ^^ keyword.other.dcl.sql
 --                            ^ meta.role-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
@@ -15675,9 +15675,9 @@ GRANT SELECT ON message TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                          ^ - meta.statement
 --    ^^^^^^ keyword.other.verb.dml.sql
---           ^^ keyword.context.resource.tsql
+--           ^^ keyword.other.dcl.sql
 --              ^^^^^^^ meta.table-name.sql - storage
---                      ^^ keyword.context.sql
+--                      ^^ keyword.other.dcl.sql
 --                         ^ meta.role-name.sql
 --                          ^ punctuation.terminator.statement.sql
 
@@ -15687,9 +15687,9 @@ GRANT SELECT ON remote TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                         ^ - meta.statement
 --    ^^^^^^ keyword.other.verb.dml.sql
---           ^^ keyword.context.resource.tsql
+--           ^^ keyword.other.dcl.sql
 --              ^^^^^^ meta.table-name.sql - storage
---                     ^^ keyword.context.sql
+--                     ^^ keyword.other.dcl.sql
 --                        ^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
@@ -15708,7 +15708,7 @@ GRANT ALTER ANY EXTERNAL DATA SOURCE, ALTER ANY EXTERNAL FILE FORMAT TO u;
 --                                              ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                                       ^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                                            ^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                                                   ^^ keyword.context.sql
+--                                                                   ^^ keyword.other.dcl.sql
 --                                                                      ^ meta.role-name.sql
 --                                                                       ^ punctuation.terminator.statement.sql
 
@@ -15725,7 +15725,7 @@ GRANT ALTER ANY EXTERNAL LANGUAGE, ALTER ANY EXTERNAL LIBRARY TO u;
 --                                       ^^^ keyword.other.ddl.sql
 --                                           ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                                    ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                                            ^^ keyword.context.sql
+--                                                            ^^ keyword.other.dcl.sql
 --                                                               ^ meta.role-name.sql
 --                                                                ^ punctuation.terminator.statement.sql
 
@@ -15746,7 +15746,7 @@ GRANT ALTER ANY EXTERNAL MODEL, ALTER ANY EXTERNAL JOB, ALTER ANY EXTERNAL STREA
 --                                                            ^^^ keyword.other.ddl.sql
 --                                                                ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                                                         ^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                                                                ^^ keyword.context.sql
+--                                                                                ^^ keyword.other.dcl.sql
 --                                                                                   ^ meta.role-name.sql
 --                                                                                    ^ punctuation.terminator.statement.sql
 
@@ -15764,7 +15764,7 @@ GRANT CREATE EXTERNAL LANGUAGE, CREATE EXTERNAL LIBRARY, CREATE EXTERNAL MODEL T
 --                                                       ^^^^^^ keyword.other.verb.ddl.sql
 --                                                              ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                                                       ^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                                                             ^^ keyword.context.sql
+--                                                                             ^^ keyword.other.dcl.sql
 --                                                                                ^ meta.role-name.sql
 --                                                                                 ^ punctuation.terminator.statement.sql
 
@@ -15777,7 +15777,7 @@ GRANT CREATE ANY EXTERNAL LIBRARY TO u;
 --           ^^^ keyword.other.ddl.sql
 --               ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                        ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                ^^ keyword.context.sql
+--                                ^^ keyword.other.dcl.sql
 --                                   ^ meta.role-name.sql
 --                                    ^ punctuation.terminator.statement.sql
 
@@ -15794,7 +15794,7 @@ GRANT EXECUTE ANY EXTERNAL SCRIPT, EXECUTE ANY EXTERNAL ENDPOINT TO u;
 --                                         ^^^ keyword.other.ddl.sql
 --                                             ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                                                      ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                                               ^^ keyword.context.sql
+--                                                               ^^ keyword.other.dcl.sql
 --                                                                  ^ meta.role-name.sql
 --                                                                   ^ punctuation.terminator.statement.sql
 
@@ -15806,12 +15806,12 @@ GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::Java TO u;
 --    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                     ^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                            ^^ keyword.context.resource.tsql
+--                            ^^ keyword.other.dcl.sql
 --                               ^^^^^^^^ keyword.other.ddl.sql
 --                                        ^^^^^^^^ keyword.other.ddl.sql
 --                                                ^^ punctuation.accessor.double-colon.tsql
 --                                                  ^^^^ meta.other-name.sql
---                                                       ^^ keyword.context.sql
+--                                                       ^^ keyword.other.dcl.sql
 --                                                          ^ meta.role-name.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
@@ -15821,12 +15821,12 @@ GRANT EXECUTE ON EXTERNAL MODEL::m TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                     ^ - meta.statement
 --    ^^^^^^^ keyword.other.verb.control.sql
---            ^^ keyword.context.resource.tsql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^^^ keyword.other.ddl.sql
 --                        ^^^^^ keyword.other.ddl.sql
 --                             ^^ punctuation.accessor.double-colon.tsql
 --                               ^ meta.other-name.sql
---                                 ^^ keyword.context.sql
+--                                 ^^ keyword.other.dcl.sql
 --                                    ^ meta.role-name.sql
 --                                     ^ punctuation.terminator.statement.sql
 
@@ -15846,7 +15846,7 @@ GRANT ALTER ANY EXTERNAL
 --^^^^^^^^^^^^^ meta.statement.grant.sql
 --             ^ - meta.statement
 --  ^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---         ^^ keyword.context.sql
+--         ^^ keyword.other.dcl.sql
 --            ^ meta.role-name.sql
 --             ^ punctuation.terminator.statement.sql
 
@@ -15859,7 +15859,7 @@ GRANT ALTER ANY APPLICATION ROLE TO u;
 --          ^^^ keyword.other.ddl.sql
 --              ^^^^^^^^^^^ keyword.other.ddl.sql
 --                          ^^^^ keyword.other.ddl.sql
---                               ^^ keyword.context.sql
+--                               ^^ keyword.other.dcl.sql
 --                                  ^ meta.role-name.sql
 
 -- GRANT CREATE SERVER ROLE , ALTER ANY SERVER ROLE TO <principal>
@@ -15902,7 +15902,7 @@ GRANT ALTER ANY SERVER AUDIT, ALTER ANY DATABASE AUDIT TO u;
 --                                  ^^^ keyword.other.ddl.sql
 --                                      ^^^^^^^^ keyword.other.ddl.sql
 --                                               ^^^^^ keyword.other.ddl.sql
---                                                     ^^ keyword.context.sql
+--                                                     ^^ keyword.other.dcl.sql
 --                                                        ^ meta.role-name.sql
 
 -- GRANT ALTER ANY DATABASE TO <principal>
@@ -15912,7 +15912,7 @@ GRANT ALTER ANY DATABASE TO u;
 --                           ^ punctuation.terminator.statement.sql - meta.statement
 --          ^^^ keyword.other.ddl.sql
 --              ^^^^^^^^ keyword.other.ddl.sql
---                       ^^ keyword.context.sql
+--                       ^^ keyword.other.dcl.sql
 --                          ^ meta.role-name.sql
 
 -- GRANT ALTER ANY SECURITY POLICY TO <principal>
@@ -15924,7 +15924,7 @@ GRANT ALTER ANY SECURITY POLICY TO u;
 --          ^^^ keyword.other.ddl.sql
 --              ^^^^^^^^ keyword.other.ddl.sql
 --                       ^^^^^^ keyword.other.ddl.sql
---                              ^^ keyword.context.sql
+--                              ^^ keyword.other.dcl.sql
 --                                 ^ meta.role-name.sql
 
 -- GRANT ALTER ANY COLUMN MASTER KEY DEFINITION , ALTER ANY COLUMN ENCRYPTION KEY
@@ -15955,7 +15955,7 @@ GRANT ALTER ANY COLUMN MASTER KEY TO u;
 --              ^^^^^^ keyword.other.ddl.sql
 --                     ^^^^^^ keyword.other.ddl.sql
 --                            ^^^ keyword.other.ddl.sql
---                                ^^ keyword.context.sql
+--                                ^^ keyword.other.dcl.sql
 
 -- GRANT VIEW ANY COLUMN MASTER KEY DEFINITION ,
 --   VIEW ANY COLUMN ENCRYPTION KEY DEFINITION TO <principal>
@@ -15986,12 +15986,12 @@ GRANT CONTROL ON APPLICATION ROLE::weekly_receipts TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                     ^ - meta.statement
 --    ^^^^^^^ keyword.other.dcl.sql
---            ^^ keyword.context.resource.tsql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^^^^^^ keyword.other.ddl.sql
 --                           ^^^^ keyword.other.ddl.sql
 --                               ^^ punctuation.accessor.double-colon.tsql
 --                                 ^^^^^^^^^^^^^^^ meta.role-name.sql
---                                                 ^^ keyword.context.sql
+--                                                 ^^ keyword.other.dcl.sql
 --                                                    ^ meta.role-name.sql
 
 -- GRANT <permission> ON SERVER ROLE :: <server role name> TO <principal>
@@ -16000,7 +16000,7 @@ GRANT ALTER ON SERVER ROLE::auditors TO l;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                       ^ - meta.statement
 --    ^^^^^ keyword.other.verb.ddl.sql
---          ^^ keyword.context.resource.tsql
+--          ^^ keyword.other.dcl.sql
 --             ^^^^^^ keyword.other.ddl.sql
 --                    ^^^^ keyword.other.ddl.sql
 --                        ^^ punctuation.accessor.double-colon.tsql
@@ -18764,7 +18764,7 @@ REVOKE CREATE REMOTE SERVICE BINDING FROM u;
 --            ^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                   ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                           ^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
---                                   ^^^^ keyword.context.sql
+--                                   ^^^^ keyword.other.dcl.sql
 --                                        ^ meta.role-name.sql
 --                                         ^ punctuation.terminator.statement.sql
 
@@ -18775,15 +18775,15 @@ REVOKE GRANT OPTION FOR ALTER ON REMOTE SERVICE BINDING::b FROM u CASCADE;
 --                                                                       ^ - meta.statement
 --     ^^^^^ keyword.other.dcl.sql
 --                      ^^^^^ keyword.other.verb.ddl.sql
---                            ^^ keyword.context.resource.tsql
+--                            ^^ keyword.other.dcl.sql
 --                               ^^^^^^ keyword.other.ddl.sql
 --                                      ^^^^^^^ keyword.other.ddl.sql
 --                                              ^^^^^^^ keyword.other.ddl.sql
 --                                                     ^^ punctuation.accessor.double-colon.tsql
 --                                                       ^ meta.other-name.sql
---                                                         ^^^^ keyword.context.sql
+--                                                         ^^^^ keyword.other.dcl.sql
 --                                                              ^ meta.role-name.sql
---                                                                ^^^^^^^ keyword.other.sql
+--                                                                ^^^^^^^ keyword.other.dcl.sql
 --                                                                       ^ punctuation.terminator.statement.sql
 
 -- REVOKE CREATE EXTERNAL MODEL , EXECUTE ON EXTERNAL MODEL :: <model name> FROM <principal> ;
@@ -18795,12 +18795,12 @@ REVOKE CREATE EXTERNAL MODEL, EXECUTE ON EXTERNAL MODEL::m FROM u;
 --            ^^^^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                     ^^^^^ keyword.other.ddl.sql - meta.other-name.sql
 --                            ^^^^^^^ keyword.other.verb.control.sql
---                                    ^^ keyword.context.resource.tsql
+--                                    ^^ keyword.other.dcl.sql
 --                                       ^^^^^^^^ keyword.other.ddl.sql
 --                                                ^^^^^ keyword.other.ddl.sql
 --                                                     ^^ punctuation.accessor.double-colon.tsql
 --                                                       ^ meta.other-name.sql
---                                                         ^^^^ keyword.context.sql
+--                                                         ^^^^ keyword.other.dcl.sql
 --                                                              ^ meta.role-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
 

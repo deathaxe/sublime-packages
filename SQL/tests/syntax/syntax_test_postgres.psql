@@ -371,9 +371,9 @@ ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA s, t GRANT SELECT ON TABLES TO
 --                                                   ^ meta.database-name.sql
 --                                                     ^^^^^ keyword.other.verb.dcl.sql
 --                                                           ^^^^^^ keyword.other.verb.dml.sql
---                                                                  ^^ keyword.other.sql
+--                                                                  ^^ keyword.other.dcl.sql
 --                                                                     ^^^^^^ keyword.other.ddl.sql
---                                                                            ^^ keyword.context.sql
+--                                                                            ^^ keyword.other.dcl.sql
 --                                                                               ^^^^^^ constant.language.public.sql
 --                                                                                     ^ punctuation.terminator.statement.sql
 
@@ -388,9 +388,9 @@ ALTER DEFAULT PRIVILEGES REVOKE ALL ON FUNCTIONS FROM PUBLIC;
 --            ^^^^^^^^^^ keyword.other.ddl.psql
 --                       ^^^^^^ keyword.other.verb.dcl.sql
 --                              ^^^ keyword.other.dcl.sql
---                                  ^^ keyword.other.sql
+--                                  ^^ keyword.other.dcl.sql
 --                                     ^^^^^^^^^ keyword.other.ddl.sql
---                                               ^^^^ keyword.context.sql
+--                                               ^^^^ keyword.other.dcl.sql
 --                                                    ^^^^^^ constant.language.public.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
@@ -12587,15 +12587,15 @@ GRANT SELECT, USAGE ON ALL TABLES IN SCHEMA app TO bob WITH GRANT OPTION;
 --    ^^^^^^ keyword.other.verb.dml.sql
 --          ^ punctuation.separator.sequence.sql
 --            ^^^^^ keyword.other.dcl.sql
---                  ^^ keyword.other.sql
+--                  ^^ keyword.other.dcl.sql
 --                     ^^^ keyword.other.ddl.sql
 --                         ^^^^^^ keyword.other.ddl.sql
 --                                ^^ keyword.other.ddl.sql
 --                                   ^^^^^^ keyword.other.ddl.sql
 --                                          ^^^ meta.database-name.sql
---                                              ^^ keyword.context.sql
+--                                              ^^ keyword.other.dcl.sql
 --                                                 ^^^ meta.role-name.sql
---                                                     ^^^^ keyword.other.sql
+--                                                     ^^^^ keyword.other.dcl.sql
 --                                                          ^^^^^ keyword.other.dcl.sql
 --                                                                ^^^^^^ keyword.other.dcl.sql
 --                                                                      ^ punctuation.terminator.statement.sql
@@ -12608,10 +12608,10 @@ GRANT ALL PRIVILEGES ON TABLE t TO bob;
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^ keyword.other.dcl.sql
 --        ^^^^^^^^^^ keyword.other.dcl.sql
---                   ^^ keyword.other.sql
+--                   ^^ keyword.other.dcl.sql
 --                      ^^^^^ keyword.other.ddl.sql
 --                            ^ meta.table-name.sql
---                              ^^ keyword.context.sql
+--                              ^^ keyword.other.dcl.sql
 --                                 ^^^ meta.role-name.sql
 --                                    ^ punctuation.terminator.statement.sql
 
@@ -12635,9 +12635,9 @@ GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON t TO bob;
 --                                              ^^^^^^^^^^ keyword.other.dcl.sql
 --                                                        ^ punctuation.separator.sequence.sql
 --                                                          ^^^^^^^ keyword.other.dcl.sql
---                                                                  ^^ keyword.other.sql
+--                                                                  ^^ keyword.other.dcl.sql
 --                                                                     ^ meta.table-name.sql
---                                                                       ^^ keyword.context.sql
+--                                                                       ^^ keyword.other.dcl.sql
 --                                                                          ^^^ meta.role-name.sql
 --                                                                             ^ punctuation.terminator.statement.sql
 
@@ -12648,10 +12648,10 @@ GRANT EXECUTE ON FUNCTION f TO bob;
 --                                ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.verb.control.sql
---            ^^ keyword.other.sql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^^^ keyword.other.ddl.sql
 --                        ^ meta.procedure-name.sql
---                          ^^ keyword.context.sql
+--                          ^^ keyword.other.dcl.sql
 --                             ^^^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -12662,10 +12662,10 @@ GRANT USAGE ON SCHEMA s TO bob;
 --                            ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^ keyword.other.dcl.sql
---          ^^ keyword.other.sql
+--          ^^ keyword.other.dcl.sql
 --             ^^^^^^ keyword.other.ddl.sql
 --                    ^ meta.other-name.sql
---                      ^^ keyword.context.sql
+--                      ^^ keyword.other.dcl.sql
 --                         ^^^ meta.role-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -12679,13 +12679,13 @@ GRANT CONNECT, TEMPORARY ON DATABASE d TO bob GRANTED BY admin;
 --    ^^^^^^^ keyword.other.dcl.sql
 --           ^ punctuation.separator.sequence.sql
 --             ^^^^^^^^^ keyword.other.dcl.sql
---                       ^^ keyword.other.sql
+--                       ^^ keyword.other.dcl.sql
 --                          ^^^^^^^^ keyword.other.ddl.sql
 --                                   ^ meta.other-name.sql
---                                     ^^ keyword.context.sql
+--                                     ^^ keyword.other.dcl.sql
 --                                        ^^^ meta.role-name.sql
---                                            ^^^^^^^ keyword.other.sql
---                                                    ^^ keyword.other.sql
+--                                            ^^^^^^^ keyword.other.dcl.sql
+--                                                    ^^ keyword.other.dcl.sql
 --                                                       ^^^^^ meta.role-name.sql
 --                                                            ^ punctuation.terminator.statement.sql
 
@@ -12713,9 +12713,9 @@ GRANT r TO bob WITH ADMIN OPTION;
 --                              ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^ meta.other-name.sql
---      ^^ keyword.context.sql
+--      ^^ keyword.other.dcl.sql
 --         ^^^ meta.role-name.sql
---             ^^^^ keyword.other.sql
+--             ^^^^ keyword.other.dcl.sql
 --                  ^^^^^ keyword.other.dcl.sql
 --                        ^^^^^^ keyword.other.dcl.sql
 --                              ^ punctuation.terminator.statement.sql
@@ -12729,10 +12729,10 @@ GRANT CREATE, CONNECT ON DATABASE d TO bob;
 --    ^^^^^^ keyword.other.verb.ddl.sql
 --          ^ punctuation.separator.sequence.sql
 --            ^^^^^^^ keyword.other.dcl.sql
---                    ^^ keyword.other.sql
+--                    ^^ keyword.other.dcl.sql
 --                       ^^^^^^^^ keyword.other.ddl.sql
 --                                ^ meta.other-name.sql
---                                  ^^ keyword.context.sql
+--                                  ^^ keyword.other.dcl.sql
 --                                     ^^^ meta.role-name.sql
 --                                        ^ punctuation.terminator.statement.sql
 
@@ -12743,11 +12743,11 @@ GRANT ALL ON t, u TO PUBLIC;
 --                         ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^ keyword.other.dcl.sql
---        ^^ keyword.other.sql
+--        ^^ keyword.other.dcl.sql
 --           ^ meta.table-name.sql
 --            ^ punctuation.separator.sequence.sql
 --              ^ meta.table-name.sql
---                ^^ keyword.context.sql
+--                ^^ keyword.other.dcl.sql
 --                   ^^^^^^ constant.language.public.sql
 --                         ^ punctuation.terminator.statement.sql
 
@@ -12758,14 +12758,14 @@ GRANT USAGE ON FOREIGN DATA WRAPPER w, x TO bob;
 --                                             ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^ keyword.other.dcl.sql
---          ^^ keyword.other.sql
+--          ^^ keyword.other.dcl.sql
 --             ^^^^^^^ keyword.other.ddl.sql
 --                     ^^^^ keyword.other.ddl.sql
 --                          ^^^^^^^ keyword.other.ddl.sql
 --                                  ^ meta.other-name.sql
 --                                   ^ punctuation.separator.sequence.sql
 --                                     ^ meta.other-name.sql
---                                       ^^ keyword.context.sql
+--                                       ^^ keyword.other.dcl.sql
 --                                          ^^^ meta.role-name.sql
 --                                             ^ punctuation.terminator.statement.sql
 
@@ -12779,10 +12779,10 @@ GRANT SET, ALTER SYSTEM ON PARAMETER work_mem TO bob;
 --       ^ punctuation.separator.sequence.sql
 --         ^^^^^ keyword.other.verb.ddl.sql
 --               ^^^^^^ keyword.other.ddl.psql
---                      ^^ keyword.other.sql
+--                      ^^ keyword.other.dcl.sql
 --                         ^^^^^^^^^ keyword.other.ddl.sql
 --                                   ^^^^^^^^ meta.other-name.sql
---                                            ^^ keyword.context.sql
+--                                            ^^ keyword.other.dcl.sql
 --                                               ^^^ meta.role-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
@@ -12794,9 +12794,9 @@ GRANT r TO bob WITH INHERIT TRUE;
 --                              ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.dcl.sql
 --    ^ meta.other-name.sql
---      ^^ keyword.context.sql
+--      ^^ keyword.other.dcl.sql
 --         ^^^ meta.role-name.sql
---             ^^^^ keyword.other.sql
+--             ^^^^ keyword.other.dcl.sql
 --                  ^^^^^^^ keyword.other.dcl.sql
 --                          ^^^^ constant.language.boolean.psql
 --                              ^ punctuation.terminator.statement.sql
@@ -12807,7 +12807,7 @@ GRANT SELECT ON ALL
 --^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.dml.sql
---           ^^ keyword.other.sql
+--           ^^ keyword.other.dcl.sql
 --              ^^^ keyword.other.ddl.sql
     TABLES
 -- <- meta.statement.grant.sql
@@ -12825,7 +12825,7 @@ GRANT SELECT ON ALL
 --         ^ meta.database-name.sql
 --          ^ punctuation.separator.sequence.sql
 --            ^ meta.database-name.sql
---              ^^ keyword.context.sql
+--              ^^ keyword.other.dcl.sql
 --                 ^^^ meta.role-name.sql
 --                    ^ punctuation.terminator.statement.sql
 
@@ -12836,12 +12836,12 @@ GRANT USAGE ON SCHEMA s, t TO bob;
 --                               ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^ keyword.other.dcl.sql
---          ^^ keyword.other.sql
+--          ^^ keyword.other.dcl.sql
 --             ^^^^^^ keyword.other.ddl.sql
 --                    ^ meta.other-name.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^ meta.other-name.sql
---                         ^^ keyword.context.sql
+--                         ^^ keyword.other.dcl.sql
 --                            ^^^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -12852,12 +12852,12 @@ GRANT SELECT ON TABLE t, u TO bob;
 --                               ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.dml.sql
---           ^^ keyword.other.sql
+--           ^^ keyword.other.dcl.sql
 --              ^^^^^ keyword.other.ddl.sql
 --                    ^ meta.table-name.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^ meta.table-name.sql
---                         ^^ keyword.context.sql
+--                         ^^ keyword.other.dcl.sql
 --                            ^^^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -12868,13 +12868,13 @@ GRANT SELECT ON LARGE OBJECT 1234, 5678 TO bob;
 --                                            ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.dml.sql
---           ^^ keyword.other.sql
+--           ^^ keyword.other.dcl.sql
 --              ^^^^^ keyword.other.ddl.sql
 --                    ^^^^^^ keyword.other.ddl.sql
 --                           ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^ punctuation.separator.sequence.sql
 --                                 ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                      ^^ keyword.context.sql
+--                                      ^^ keyword.other.dcl.sql
 --                                         ^^^ meta.role-name.sql
 --                                            ^ punctuation.terminator.statement.sql
 
@@ -14159,12 +14159,12 @@ REVOKE CONNECT ON DATABASE db FROM bob CASCADE;
 --                                            ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^^^ keyword.other.dcl.sql
---             ^^ keyword.other.sql
+--             ^^ keyword.other.dcl.sql
 --                ^^^^^^^^ keyword.other.ddl.sql
 --                         ^^ meta.other-name.sql
---                            ^^^^ keyword.context.sql
+--                            ^^^^ keyword.other.dcl.sql
 --                                 ^^^ meta.role-name.sql
---                                     ^^^^^^^ keyword.other.sql
+--                                     ^^^^^^^ keyword.other.dcl.sql
 --                                            ^ punctuation.terminator.statement.sql
 
 -- REVOKE SELECT ON <table name> FROM <role specification>
@@ -14174,9 +14174,9 @@ REVOKE SELECT ON t FROM bob;
 --                         ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^^ keyword.other.verb.dml.sql
---            ^^ keyword.other.sql
+--            ^^ keyword.other.dcl.sql
 --               ^ meta.table-name.sql
---                 ^^^^ keyword.context.sql
+--                 ^^^^ keyword.other.dcl.sql
 --                      ^^^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
@@ -14187,15 +14187,15 @@ REVOKE ALL ON ALL TABLES IN SCHEMA s FROM PUBLIC RESTRICT;
 --                                                       ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^ keyword.other.dcl.sql
---         ^^ keyword.other.sql
+--         ^^ keyword.other.dcl.sql
 --            ^^^ keyword.other.ddl.sql
 --                ^^^^^^ keyword.other.ddl.sql
 --                       ^^ keyword.other.ddl.sql
 --                          ^^^^^^ keyword.other.ddl.sql
 --                                 ^ meta.database-name.sql
---                                   ^^^^ keyword.context.sql
+--                                   ^^^^ keyword.other.dcl.sql
 --                                        ^^^^^^ constant.language.public.sql
---                                               ^^^^^^^^ keyword.other.sql
+--                                               ^^^^^^^^ keyword.other.dcl.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
 -- REVOKE <role name> FROM <role specification> GRANTED BY <role specification>
@@ -14205,10 +14205,10 @@ REVOKE r FROM bob GRANTED BY admin;
 --                                ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^ meta.other-name.sql
---       ^^^^ keyword.context.sql
+--       ^^^^ keyword.other.dcl.sql
 --            ^^^ meta.role-name.sql
---                ^^^^^^^ keyword.other.sql
---                        ^^ keyword.other.sql
+--                ^^^^^^^ keyword.other.dcl.sql
+--                        ^^ keyword.other.dcl.sql
 --                           ^^^^^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
 

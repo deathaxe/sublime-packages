@@ -3955,9 +3955,6 @@ contexts:
     #   | MAINTAIN | USAGE | CREATE | CONNECT | TEMPORARY | TEMP | EXECUTE | SET | ALTER SYSTEM
     # https://www.postgresql.org/docs/current/sql-grant.html
     - meta_prepend: true
-    # CASCADE | RESTRICT (REVOKE)
-    # https://www.postgresql.org/docs/current/sql-revoke.html
-    - include: behaviors
     - match: \b(?i:set)\b
       scope: keyword.other.verb.session.sql
 

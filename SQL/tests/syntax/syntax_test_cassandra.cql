@@ -3000,7 +3000,7 @@ GRANT r1 TO r2;
 --            ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^ meta.other-name.sql
---       ^^ keyword.context.sql
+--       ^^ keyword.other.dcl.sql
 --          ^^ meta.role-name.sql
 --            ^ punctuation.terminator.statement.sql
 
@@ -3011,10 +3011,10 @@ GRANT SELECT ON ALL KEYSPACES TO r;
 --                                ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.dml.sql
---           ^^ keyword.other.sql
+--           ^^ keyword.other.dcl.sql
 --              ^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^^ keyword.other.ddl.sql
---                            ^^ keyword.context.sql
+--                            ^^ keyword.other.dcl.sql
 --                               ^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -3026,10 +3026,10 @@ GRANT ALL PERMISSIONS ON KEYSPACE k TO r;
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^ keyword.other.dcl.sql
 --        ^^^^^^^^^^^ keyword.other.dcl.sql
---                    ^^ keyword.other.sql
+--                    ^^ keyword.other.dcl.sql
 --                       ^^^^^^^^ keyword.other.ddl.sql
 --                                ^ meta.other-name.sql
---                                  ^^ keyword.context.sql
+--                                  ^^ keyword.other.dcl.sql
 --                                     ^ meta.role-name.sql
 --                                      ^ punctuation.terminator.statement.sql
 
@@ -3040,12 +3040,12 @@ GRANT MODIFY ON TABLE ks.t TO r;
 --                             ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.dcl.sql
---           ^^ keyword.other.sql
+--           ^^ keyword.other.dcl.sql
 --              ^^^^^ keyword.other.ddl.sql
 --                    ^^ meta.table-name.sql
 --                      ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                       ^ meta.table-name.sql
---                         ^^ keyword.context.sql
+--                         ^^ keyword.other.dcl.sql
 --                            ^ meta.role-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
@@ -3065,13 +3065,13 @@ GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE k TO r;
 --                                              ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^ keyword.other.verb.ddl.sql
---           ^^ keyword.other.sql
+--           ^^ keyword.other.dcl.sql
 --              ^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^^ keyword.other.ddl.sql
 --                            ^^ keyword.other.ddl.sql
 --                               ^^^^^^^^ keyword.other.ddl.sql
 --                                        ^ meta.other-name.sql
---                                          ^^ keyword.context.sql
+--                                          ^^ keyword.other.dcl.sql
 --                                             ^ meta.role-name.sql
 --                                              ^ punctuation.terminator.statement.sql
 
@@ -3082,7 +3082,7 @@ GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 --                                      ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.verb.control.sql
---            ^^ keyword.other.sql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^^^ keyword.other.ddl.sql
 --                        ^^ meta.procedure-name.sql
 --                          ^ meta.procedure-name.sql punctuation.accessor.dot.sql
@@ -3090,7 +3090,7 @@ GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^^ storage.type.sql
 --                                ^ punctuation.section.group.end.sql
---                                  ^^ keyword.context.sql
+--                                  ^^ keyword.other.dcl.sql
 --                                     ^ meta.role-name.sql
 --                                      ^ punctuation.terminator.statement.sql
 
@@ -3104,14 +3104,14 @@ GRANT ALL
 -- <- meta.statement.grant.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --^^^^^^^^^^^ keyword.other.dcl.sql
---            ^^ keyword.other.sql
+--            ^^ keyword.other.dcl.sql
 --               ^^^ keyword.other.ddl.sql
   KEYSPACES TO r;
 -- <- meta.statement.grant.sql
 --^^^^^^^^^^^^^^ meta.statement.grant.sql
 --              ^ - meta.statement
 --^^^^^^^^^ keyword.other.ddl.sql
---          ^^ keyword.context.sql
+--          ^^ keyword.other.dcl.sql
 --             ^ meta.role-name.sql
 --              ^ punctuation.terminator.statement.sql
 
@@ -3453,7 +3453,7 @@ LIST SELECT ON t OF r NORECURSIVE;
 --                               ^ - meta.statement
 --^^ keyword.other.verb.session.sql
 --   ^^^^^^ keyword.other.verb.dml.sql
---          ^^ keyword.other.sql
+--          ^^ keyword.other.dcl.sql
 --             ^ meta.table-name.sql
 --               ^^ keyword.other.cql
 --                  ^ meta.role-name.sql
@@ -3500,7 +3500,7 @@ REVOKE r1 FROM r2;
 --               ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^ meta.other-name.sql
---        ^^^^ keyword.context.sql
+--        ^^^^ keyword.other.dcl.sql
 --             ^^ meta.role-name.sql
 --               ^ punctuation.terminator.statement.sql
 
@@ -3511,10 +3511,10 @@ REVOKE DESCRIBE ON ALL ROLES FROM r;
 --                                 ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^^^^ keyword.other.verb.admin.sql
---              ^^ keyword.other.sql
+--              ^^ keyword.other.dcl.sql
 --                 ^^^ keyword.other.ddl.sql
 --                     ^^^^^ keyword.other.ddl.sql
---                           ^^^^ keyword.context.sql
+--                           ^^^^ keyword.other.dcl.sql
 --                                ^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -3525,10 +3525,10 @@ REVOKE AUTHORIZE ON ROLE r1 FROM r2;
 --                                 ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^^^^^ keyword.other.dcl.sql
---               ^^ keyword.other.sql
+--               ^^ keyword.other.dcl.sql
 --                  ^^^^ keyword.other.ddl.sql
 --                       ^^ meta.role-name.sql
---                          ^^^^ keyword.context.sql
+--                          ^^^^ keyword.other.dcl.sql
 --                               ^^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -3539,10 +3539,10 @@ REVOKE EXECUTE ON ALL MBEANS FROM r;
 --                                 ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^^^ keyword.other.verb.control.sql
---             ^^ keyword.other.sql
+--             ^^ keyword.other.dcl.sql
 --                ^^^ keyword.other.ddl.sql
 --                    ^^^^^^ keyword.other.ddl.sql
---                           ^^^^ keyword.context.sql
+--                           ^^^^ keyword.other.dcl.sql
 --                                ^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -3553,12 +3553,12 @@ REVOKE MODIFY ON MBEAN 'org.apache.cassandra.db:type=Tables' FROM r;
 --                                                                 ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^^ keyword.other.dcl.sql
---            ^^ keyword.other.sql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^ keyword.other.ddl.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                           ^^^^ keyword.context.sql
+--                                                           ^^^^ keyword.other.dcl.sql
 --                                                                ^ meta.role-name.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 

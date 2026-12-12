@@ -5247,7 +5247,7 @@ contexts:
     # ON [ <class type> :: ] <securable> of GRANT | DENY | REVOKE, ALTER AUTHORIZATION and
     # <audit action specification>
     - match: \b(?i:on)\b
-      scope: keyword.context.resource.tsql
+      scope: keyword.other.dcl.sql
       push: tsql-qualified-identifier
 
   tsql-qualified-identifier:

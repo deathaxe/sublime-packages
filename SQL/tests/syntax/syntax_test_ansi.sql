@@ -8412,9 +8412,9 @@ GRANT r TO u WITH ADMIN OPTION;
 --                            ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.dcl.sql
 --    ^ meta.other-name.sql
---      ^^ keyword.context.sql
+--      ^^ keyword.other.dcl.sql
 --         ^ meta.role-name.sql
---           ^^^^ keyword.other.sql
+--           ^^^^ keyword.other.dcl.sql
 --                ^^^^^ keyword.other.dcl.sql
 --                      ^^^^^^ keyword.other.dcl.sql
 --                            ^ punctuation.terminator.statement.sql
@@ -8426,6 +8426,33 @@ GRANT r TO u WITH ADMIN;
 --           ^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                     ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
 --                ^^^^^ keyword.other.dcl.sql
+
+-- GRANT <role name> TO <grantee> WITH
+GRANT r TO u WITH;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
+--           ^^^^ meta.statement.grant.sql meta.clause.with.sql keyword.other.dcl.sql
+--               ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+
+-- GRANT <role name> TO <grantee> WITH ADMIN OPTION GRANTED BY <grantor>
+GRANT r TO u WITH ADMIN OPTION GRANTED BY CURRENT_USER;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
+--           ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
+--                                                    ^ - meta.statement
+--           ^^^^ keyword.other.dcl.sql
+--                ^^^^^ keyword.other.dcl.sql
+--                      ^^^^^^ keyword.other.dcl.sql
+--                             ^^^^^^^ keyword.other.dcl.sql
+--                                     ^^ keyword.other.dcl.sql
+
+-- GRANT <role name> TO <grantee> GRANTED
+GRANT r TO u GRANTED;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+--           ^^^^^^^ keyword.other.dcl.sql
 
 -- GRANT SELECT , UPDATE ( <privilege column list> ) ON TABLE <table name> TO PUBLIC
 GRANT SELECT, UPDATE (a) ON TABLE t TO PUBLIC;
@@ -8439,10 +8466,10 @@ GRANT SELECT, UPDATE (a) ON TABLE t TO PUBLIC;
 --                   ^ punctuation.section.group.begin.sql
 --                    ^ meta.column-name.sql
 --                     ^ punctuation.section.group.end.sql
---                       ^^ keyword.other.sql
+--                       ^^ keyword.other.dcl.sql
 --                          ^^^^^ keyword.other.ddl.sql
 --                                ^ meta.table-name.sql
---                                  ^^ keyword.context.sql
+--                                  ^^ keyword.other.dcl.sql
 --                                     ^^^^^^ constant.language.public.sql
 --                                           ^ punctuation.terminator.statement.sql
 
@@ -8453,11 +8480,11 @@ GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 --                                        ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.verb.control.sql
---            ^^ keyword.other.sql
+--            ^^ keyword.other.dcl.sql
 --               ^^^^^^^^ keyword.other.ddl.sql
 --                        ^^^^^^^^ keyword.other.ddl.sql
 --                                 ^^ meta.procedure-name.sql
---                                    ^^ keyword.context.sql
+--                                    ^^ keyword.other.dcl.sql
 --                                       ^ meta.role-name.sql
 --                                        ^ punctuation.terminator.statement.sql
 
@@ -8470,11 +8497,11 @@ GRANT ALL PRIVILEGES ON t TO u WITH GRANT OPTION;
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^ keyword.other.dcl.sql
 --        ^^^^^^^^^^ keyword.other.dcl.sql
---                   ^^ keyword.other.sql
+--                   ^^ keyword.other.dcl.sql
 --                      ^ meta.table-name.sql
---                        ^^ keyword.context.sql
+--                        ^^ keyword.other.dcl.sql
 --                           ^ meta.role-name.sql
---                             ^^^^ keyword.other.sql
+--                             ^^^^ keyword.other.dcl.sql
 --                                  ^^^^^ keyword.other.dcl.sql
 --                                        ^^^^^^ keyword.other.dcl.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -8493,10 +8520,10 @@ GRANT INSERT (a, b), DELETE ON TABLE t TO u;
 --                ^ punctuation.section.group.end.sql
 --                 ^ punctuation.separator.sequence.sql
 --                   ^^^^^^ keyword.other.verb.dml.sql
---                          ^^ keyword.other.sql
+--                          ^^ keyword.other.dcl.sql
 --                             ^^^^^ keyword.other.ddl.sql
 --                                   ^ meta.table-name.sql
---                                     ^^ keyword.context.sql
+--                                     ^^ keyword.other.dcl.sql
 --                                        ^ meta.role-name.sql
 --                                         ^ punctuation.terminator.statement.sql
 
@@ -8509,7 +8536,7 @@ GRANT r1, r2 TO u;
 --    ^^ meta.other-name.sql
 --      ^ punctuation.separator.sequence.sql
 --        ^^ meta.other-name.sql
---           ^^ keyword.context.sql
+--           ^^ keyword.other.dcl.sql
 --              ^ meta.role-name.sql
 --               ^ punctuation.terminator.statement.sql
 
@@ -8521,9 +8548,9 @@ GRANT ALL PRIVILEGES ON t TO u1, u2;
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^ keyword.other.dcl.sql
 --        ^^^^^^^^^^ keyword.other.dcl.sql
---                   ^^ keyword.other.sql
+--                   ^^ keyword.other.dcl.sql
 --                      ^ meta.table-name.sql
---                        ^^ keyword.context.sql
+--                        ^^ keyword.other.dcl.sql
 --                           ^^ meta.role-name.sql
 --                             ^ punctuation.separator.sequence.sql
 --                               ^^ meta.role-name.sql
@@ -8536,10 +8563,10 @@ GRANT USAGE ON DOMAIN d TO u;
 --                          ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^ keyword.other.dcl.sql
---          ^^ keyword.other.sql
+--          ^^ keyword.other.dcl.sql
 --             ^^^^^^ keyword.other.ddl.sql
 --                    ^ meta.other-name.sql
---                      ^^ keyword.context.sql
+--                      ^^ keyword.other.dcl.sql
 --                         ^ meta.role-name.sql
 --                          ^ punctuation.terminator.statement.sql
 
@@ -8558,9 +8585,9 @@ GRANT REFERENCES ON t TO u, PUBLIC;
 --                                ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^^^^ keyword.other.dcl.sql
---               ^^ keyword.other.sql
+--               ^^ keyword.other.dcl.sql
 --                  ^ meta.table-name.sql
---                    ^^ keyword.context.sql
+--                    ^^ keyword.other.dcl.sql
 --                       ^ meta.role-name.sql
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^^^^^ constant.language.public.sql
@@ -8575,10 +8602,10 @@ GRANT r1, r2 TO u GRANTED BY CURRENT_USER;
 --    ^^ meta.other-name.sql
 --      ^ punctuation.separator.sequence.sql
 --        ^^ meta.other-name.sql
---           ^^ keyword.context.sql
+--           ^^ keyword.other.dcl.sql
 --              ^ meta.role-name.sql
---                ^^^^^^^ keyword.other.sql
---                        ^^ keyword.other.sql
+--                ^^^^^^^ keyword.other.dcl.sql
+--                        ^^ keyword.other.dcl.sql
 --                           ^^^^^^^^^^^^ support.function.user.sql
 --                                       ^ punctuation.terminator.statement.sql
 
@@ -8588,14 +8615,14 @@ GRANT r TO u GRANTED
 --^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --^^^ keyword.other.verb.dcl.sql
 --    ^ meta.other-name.sql
---      ^^ keyword.context.sql
+--      ^^ keyword.other.dcl.sql
 --         ^ meta.role-name.sql
---           ^^^^^^^ keyword.other.sql
+--           ^^^^^^^ keyword.other.dcl.sql
     BY CURRENT_USER;
 -- <- meta.statement.grant.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                 ^ - meta.statement
---  ^^ keyword.other.sql
+--  ^^ keyword.other.dcl.sql
 --     ^^^^^^^^^^^^ support.function.user.sql
 --                 ^ punctuation.terminator.statement.sql
 
@@ -8610,11 +8637,11 @@ PRIVILEGES ON t TO u WITH GRANT
 --^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
 --                   ^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --^^^^^^^^ keyword.other.dcl.sql
---         ^^ keyword.other.sql
+--         ^^ keyword.other.dcl.sql
 --            ^ meta.table-name.sql
---              ^^ keyword.context.sql
+--              ^^ keyword.other.dcl.sql
 --                 ^ meta.role-name.sql
---                   ^^^^ keyword.other.sql
+--                   ^^^^ keyword.other.dcl.sql
 --                        ^^^^^ keyword.other.dcl.sql
 OPTION;
 -- <- meta.statement.grant.sql meta.clause.with.sql keyword.other.dcl.sql
@@ -8630,7 +8657,7 @@ GRANT SELECT ON PROPERTY GRAPH g TO u ;
 --              ^^^^^^^^ keyword.other.ddl.sql
 --                       ^^^^^ keyword.other.ddl.sql
 --                             ^ meta.other-name.sql
---                               ^^ keyword.context.sql
+--                               ^^ keyword.other.dcl.sql
 
 -- GRANT EXECUTE ON [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name> <data type list>
 --   FOR <type name> TO <grantee>
@@ -8647,7 +8674,7 @@ GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
 --                                   ^^^ storage.type.sql
 --                                         ^^^ keyword.other.ddl.sql
 --                                             ^ support.type.sql
---                                               ^^ keyword.context.sql
+--                                               ^^ keyword.other.dcl.sql
 --                                                  ^ meta.role-name.sql
 
 -- GRANT EXECUTE ON FUNCTION <member name> <data type list> TO <grantee>
@@ -9281,13 +9308,13 @@ REVOKE GRANT OPTION FOR SELECT ON t FROM u CASCADE;
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^ keyword.other.dcl.sql
 --           ^^^^^^ keyword.other.dcl.sql
---                  ^^^ keyword.other.sql
+--                  ^^^ keyword.other.dcl.sql
 --                      ^^^^^^ keyword.other.verb.dml.sql
---                             ^^ keyword.other.sql
+--                             ^^ keyword.other.dcl.sql
 --                                ^ meta.table-name.sql
---                                  ^^^^ keyword.context.sql
+--                                  ^^^^ keyword.other.dcl.sql
 --                                       ^ meta.role-name.sql
---                                         ^^^^^^^ keyword.other.sql
+--                                         ^^^^^^^ keyword.other.dcl.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- REVOKE <privileges> FROM <grantee> RESTRICT
@@ -9297,11 +9324,11 @@ REVOKE SELECT ON t FROM u RESTRICT;
 --                                ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^^ keyword.other.verb.dml.sql
---            ^^ keyword.other.sql
+--            ^^ keyword.other.dcl.sql
 --               ^ meta.table-name.sql
---                 ^^^^ keyword.context.sql
+--                 ^^^^ keyword.other.dcl.sql
 --                      ^ meta.role-name.sql
---                        ^^^^^^^^ keyword.other.sql
+--                        ^^^^^^^^ keyword.other.dcl.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- REVOKE <role revoked> FROM <grantee> CASCADE
@@ -9311,9 +9338,9 @@ REVOKE r FROM u CASCADE;
 --                     ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^ meta.other-name.sql
---       ^^^^ keyword.context.sql
+--       ^^^^ keyword.other.dcl.sql
 --            ^ meta.role-name.sql
---              ^^^^^^^ keyword.other.sql
+--              ^^^^^^^ keyword.other.dcl.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- REVOKE ADMIN OPTION FOR <role revoked> FROM <grantee> RESTRICT
@@ -9324,11 +9351,11 @@ REVOKE ADMIN OPTION FOR r FROM u RESTRICT;
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^ keyword.other.dcl.sql
 --           ^^^^^^ keyword.other.dcl.sql
---                  ^^^ keyword.other.sql
+--                  ^^^ keyword.other.dcl.sql
 --                      ^ meta.other-name.sql
---                        ^^^^ keyword.context.sql
+--                        ^^^^ keyword.other.dcl.sql
 --                             ^ meta.role-name.sql
---                               ^^^^^^^^ keyword.other.sql
+--                               ^^^^^^^^ keyword.other.dcl.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- REVOKE HIERARCHY OPTION FOR <privileges> FROM <grantee> CASCADE
@@ -9339,13 +9366,13 @@ REVOKE HIERARCHY OPTION FOR SELECT ON t FROM u CASCADE;
 --^^^^ keyword.other.verb.dcl.sql
 --     ^^^^^^^^^ keyword.other.dcl.sql
 --               ^^^^^^ keyword.other.dcl.sql
---                      ^^^ keyword.other.sql
+--                      ^^^ keyword.other.dcl.sql
 --                          ^^^^^^ keyword.other.verb.dml.sql
---                                 ^^ keyword.other.sql
+--                                 ^^ keyword.other.dcl.sql
 --                                    ^ meta.table-name.sql
---                                      ^^^^ keyword.context.sql
+--                                      ^^^^ keyword.other.dcl.sql
 --                                           ^ meta.role-name.sql
---                                             ^^^^^^^ keyword.other.sql
+--                                             ^^^^^^^ keyword.other.dcl.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- REVOKE <role revoked> FROM <grantee> , <grantee> GRANTED BY <grantor> CASCADE
@@ -9355,14 +9382,14 @@ REVOKE r FROM u1, u2 GRANTED BY CURRENT_ROLE CASCADE;
 --                                                  ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
 --     ^ meta.other-name.sql
---       ^^^^ keyword.context.sql
+--       ^^^^ keyword.other.dcl.sql
 --            ^^ meta.role-name.sql
 --              ^ punctuation.separator.sequence.sql
 --                ^^ meta.role-name.sql
---                   ^^^^^^^ keyword.other.sql
---                           ^^ keyword.other.sql
+--                   ^^^^^^^ keyword.other.dcl.sql
+--                           ^^ keyword.other.dcl.sql
 --                              ^^^^^^^^^^^^ support.function.user.sql
---                                           ^^^^^^^ keyword.other.sql
+--                                           ^^^^^^^ keyword.other.dcl.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
