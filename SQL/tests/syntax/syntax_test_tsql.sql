@@ -1663,6 +1663,25 @@ ALTER EXTERNAL RESOURCE;
 --             ^^^^^^^^ keyword.other.ddl.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- ALTER EXTERNAL RESOURCE POOL <pool name> (unterminated)
+-- WITH <query name> AS ( <query expression> ) SELECT <select list> FROM <query name> ;
+ALTER EXTERNAL RESOURCE POOL p
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-pool
+--                      ^^^^^^ meta.statement.alter.sql meta.resource-pool.sql
+--                           ^ meta.other-name.sql
+WITH q AS (SELECT 1 AS a) SELECT a FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.alter - meta.resource-pool
+--^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.alter - meta.resource-pool - meta.group
+--        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql - meta.statement.alter - meta.resource-pool
+--                       ^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.group
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--   ^ meta.cte-table-name.sql
+--         ^^^^^^ meta.statement.select.sql keyword.other.verb.dml.sql
+--                        ^^^^^^ keyword.other.verb.dml.sql
+--                                      ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER EXTERNAL TABLE statements
 -- ----------------------------------------------------------------------------
@@ -2225,6 +2244,305 @@ ALTER REMOTE b;
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^ - meta.other-name
 --            ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER RESOURCE GOVERNOR statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER RESOURCE GOVERNOR RECONFIGURE ;
+ALTER RESOURCE GOVERNOR RECONFIGURE ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER RESOURCE GOVERNOR DISABLE ;
+ALTER RESOURCE GOVERNOR DISABLE ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER RESOURCE GOVERNOR RESET STATISTICS ;
+ALTER RESOURCE GOVERNOR RESET STATISTICS ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^^ keyword.other.ddl.tsql
+--                            ^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER RESOURCE GOVERNOR WITH ( CLASSIFIER_FUNCTION = <schema name> . <function name> ) ;
+ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = dbo.rg_classifier);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.clause.with
+--                      ^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql - meta.group
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql
+--                                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor - meta.clause.with - meta.group
+--                      ^^^^ keyword.other.tsql
+--                           ^ punctuation.section.group.begin.sql
+--                            ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                ^ keyword.operator.assignment.tsql
+--                                                  ^^^^^^^^^^^^^^^^^ meta.procedure-name.sql
+--                                                     ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                                                                   ^ punctuation.section.group.end.sql
+
+-- ALTER RESOURCE GOVERNOR WITH ( CLASSIFIER_FUNCTION = NULL , MAX_OUTSTANDING_IO_PER_VOLUME = <value> ) ;
+ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = NULL, MAX_OUTSTANDING_IO_PER_VOLUME = 20);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.clause.with
+--                      ^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql - meta.group
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql
+--                                                                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor - meta.clause.with - meta.group
+--                            ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                ^ keyword.operator.assignment.tsql
+--                                                  ^^^^ constant.language.null.sql
+--                                                      ^ punctuation.separator.sequence.sql
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                      ^ keyword.operator.assignment.tsql
+--                                                                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- ALTER RESOURCE GOVERNOR WITH ( CLASSIFIER_FUNCTION = <schema name> . <function name> ) ;
+ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.clause.with
+--                      ^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql - meta.group
+--                           ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql
+--                            ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+    = [dbo].[f] );
+-- <- meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql
+--               ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor - meta.clause.with - meta.group
+--  ^ keyword.operator.assignment.tsql
+--    ^^^^^^^^^ meta.procedure-name.sql
+--         ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--              ^ punctuation.section.group.end.sql
+
+-- ALTER RESOURCE GOVERNOR RESET STATISTICS ;
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+    RESOURCE
+-- <- meta.statement.alter.sql - meta.resource-governor
+--^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--  ^^^^^^^^ keyword.other.ddl.sql
+    GOVERNOR
+-- <- meta.statement.alter.sql - meta.resource-governor
+--^^ meta.statement.alter.sql - meta.resource-governor
+--  ^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql keyword.other.ddl.sql
+    RESET
+-- <- meta.statement.alter.sql meta.resource-governor.sql
+--^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--  ^^^^^ keyword.other.ddl.tsql
+    STATISTICS;
+-- <- meta.statement.alter.sql meta.resource-governor.sql
+--^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+--  ^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER RESOURCE GOVERNOR RECONFIGURE (unterminated)
+-- DISABLE TRIGGER <trigger name> ON DATABASE ;
+ALTER RESOURCE GOVERNOR RECONFIGURE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--                      ^^^^^^^^^^^ keyword.other.ddl.tsql
+DISABLE TRIGGER safety ON DATABASE;
+-- <- meta.statement.disable.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.resource-governor
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.disable.sql - meta.statement.alter - meta.resource-governor
+--                                ^ punctuation.terminator.statement.sql - meta.statement
+--      ^^^^^^^ keyword.other.ddl.sql
+
+-- ALTER RESOURCE GOVERNOR DISABLE (unterminated)
+-- RECONFIGURE WITH OVERRIDE (unterminated)
+-- ALTER RESOURCE GOVERNOR RESET STATISTICS (unterminated)
+-- SELECT <value> ;
+ALTER RESOURCE GOVERNOR DISABLE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--                      ^^^^^^^ keyword.other.ddl.tsql
+RECONFIGURE WITH OVERRIDE
+-- <- meta.statement.reconfigure.sql keyword.other.verb.admin.sql - meta.statement.alter - meta.resource-governor
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reconfigure.sql - meta.statement.alter - meta.resource-governor
+--               ^^^^^^^^ constant.language.with.tsql
+ALTER RESOURCE GOVERNOR RESET STATISTICS
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.reconfigure - meta.clause.with - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor - meta.statement.reconfigure - meta.clause.with
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--                      ^^^^^ keyword.other.ddl.tsql
+--                            ^^^^^^^^^^ keyword.other.ddl.tsql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.resource-governor
+--^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.resource-governor
+--      ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER RESOURCE GOVERNOR WITH ( CLASSIFIER_FUNCTION = NULL ) (unterminated)
+-- ALTER RESOURCE GOVERNOR RECONFIGURE ;
+ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = NULL)
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.clause.with
+--                      ^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql - meta.group
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql
+--                                                  ^^^^ constant.language.null.sql
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor - meta.clause.with - meta.group
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor - meta.clause.with - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.clause.with - meta.group
+--                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+--                      ^^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER RESOURCE GOVERNOR (unterminated, no action)
+-- DISABLE TRIGGER <trigger name> ON DATABASE (unterminated)
+-- WITH <query name> AS ( <query expression> ) SELECT <select list> FROM <query name> ;
+ALTER RESOURCE GOVERNOR
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql keyword.other.ddl.sql
+DISABLE TRIGGER safety ON DATABASE
+-- <- meta.statement.disable.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.resource-governor
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.disable.sql - meta.statement.alter - meta.resource-governor
+WITH q AS (SELECT 1 AS a) SELECT a FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.disable
+--^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.disable - meta.group
+--        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
+--                       ^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.group
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--   ^ meta.cte-table-name.sql
+
+-- ALTER RESOURCE GOVERNOR RESET (incomplete)
+ALTER RESOURCE GOVERNOR RESET;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+--                      ^^^^^ keyword.other.ddl.tsql
+
+-- ALTER RESOURCE GOVERNOR RECONFIGURE (unterminated)
+-- RECONFIGURE ;
+ALTER RESOURCE GOVERNOR RECONFIGURE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--                      ^^^^^^^^^^^ keyword.other.ddl.tsql
+RECONFIGURE;
+-- <- meta.statement.reconfigure.sql keyword.other.verb.admin.sql - meta.statement.alter - meta.resource-governor
+--^^^^^^^^^ meta.statement.reconfigure.sql - meta.statement.alter - meta.resource-governor
+--         ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
+-- ALTER RESOURCE POOL statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER RESOURCE POOL "default" WITH ( MAX_CPU_PERCENT = <value> ) ;
+ALTER RESOURCE POOL [default] WITH (MAX_CPU_PERCENT = 25);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-pool
+--             ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql - meta.clause.with
+--                            ^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--                                 ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-pool - meta.clause.with - meta.group
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^^^ meta.other-name.sql
+--                  ^ meta.other-name.sql punctuation.definition.identifier.begin.sql
+--                          ^ meta.other-name.sql punctuation.definition.identifier.end.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^ punctuation.section.group.begin.sql
+--                                  ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                  ^ keyword.operator.assignment.tsql
+--                                                    ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                      ^ punctuation.section.group.end.sql
+
+-- ALTER RESOURCE POOL <pool name> WITH ( MIN_CPU_PERCENT = <value> , MAX_CPU_PERCENT = <value> ,
+--   CAP_CPU_PERCENT = <value> , MIN_MEMORY_PERCENT = <value> , MAX_MEMORY_PERCENT = <value> ,
+--   AFFINITY SCHEDULER = ( <scheduler id> TO <scheduler id> , <scheduler id> TO <scheduler id> ) ) ;
+ALTER RESOURCE POOL Pool25
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-pool
+--             ^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql
+--                  ^^^^^^ meta.other-name.sql
+WITH(
+-- <- meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql keyword.other.sql - meta.group
+--^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--  ^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+     MIN_CPU_PERCENT = 5,
+-- <- meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+     MAX_CPU_PERCENT = 10,
+-- <- meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^ constant.language.with.tsql
+     CAP_CPU_PERCENT = 20,
+-- <- meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^ constant.language.with.tsql
+     MIN_MEMORY_PERCENT = 5,
+-- <- meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+     MAX_MEMORY_PERCENT = 15,
+-- <- meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                      ^ keyword.operator.assignment.tsql
+--                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^ punctuation.separator.sequence.sql
+     AFFINITY SCHEDULER = (8 TO 12, 13 TO 16)
+-- <- meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--                        ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--   ^^^^^^^^ constant.language.with.tsql
+--            ^^^^^^^^^ constant.language.with.tsql
+--                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^^ keyword.other.tsql
+--                                     ^^ keyword.other.tsql
+--                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                          ^ punctuation.section.group.end.sql
+);
+-- <- meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql punctuation.section.group.end.sql
+
+-- ALTER RESOURCE POOL "default" WITH ( AFFINITY SCHEDULER = AUTO ) ;
+ALTER RESOURCE POOL "default" WITH (AFFINITY SCHEDULER = AUTO);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-pool
+--             ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql - meta.clause.with
+--                            ^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--                                                            ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-pool - meta.clause.with - meta.group
+--                  ^^^^^^^^^ meta.other-name.sql
+--                  ^ meta.other-name.sql punctuation.definition.identifier.begin.sql
+--                          ^ meta.other-name.sql punctuation.definition.identifier.end.sql
+--                                  ^^^^^^^^ constant.language.with.tsql
+--                                           ^^^^^^^^^ constant.language.with.tsql
+--                                                       ^^^^ constant.language.tsql
+
+-- ALTER RESOURCE POOL <pool name> WITH ( MAX_CPU_PERCENT = <value> ) (unterminated)
+-- ALTER RESOURCE GOVERNOR RECONFIGURE
+ALTER RESOURCE POOL p WITH (MAX_CPU_PERCENT = 25)
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-pool
+--             ^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql - meta.clause.with
+--                    ^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--                         ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--                  ^ meta.other-name.sql
+ALTER RESOURCE GOVERNOR RECONFIGURE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-pool - meta.clause.with - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.resource-pool - meta.clause.with
+--                      ^^^^^^^^^^^ keyword.other.ddl.tsql
 
 -- ----------------------------------------------------------------------------
 -- ALTER ROLE statements
@@ -3360,6 +3678,20 @@ ALTER TABLE t DROP master, encryption, policy, security;
 --                                     ^^^^^^ meta.column-name.sql
 --                                             ^^^^^^^^ meta.column-name.sql
 
+-- ALTER TABLE <table name> DROP <column name> (a column named workload)
+ALTER TABLE t DROP workload;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.workload-group - meta.workload-classifier
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^^^ meta.column-name.sql
+
+-- ALTER TABLE <table name> DROP <column name> (a column named resource)
+ALTER TABLE t DROP resource;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.resource-pool - meta.resource-governor
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -3521,6 +3853,83 @@ ALTER VIEW dbo.v (a, b) AS SELECT 1, 2;
 --                      ^^ keyword.operator.assignment.as.sql
 --                         ^^^^^^ keyword.other.verb.dml.sql
 --                                    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER WORKLOAD CLASSIFIER statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER WORKLOAD CLASSIFIER <classifier name> (no T-SQL statement)
+ALTER WORKLOAD CLASSIFIER c;
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^^^^^ - meta.workload-classifier
+--             ^^^^^^^^^^ - keyword.other.ddl
+--                        ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- ALTER WORKLOAD GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER WORKLOAD GROUP "default" WITH ( IMPORTANCE = LOW ) ;
+ALTER WORKLOAD GROUP [default]
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.workload-group
+--             ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^^^ meta.other-name.sql
+--                   ^ meta.other-name.sql punctuation.definition.identifier.begin.sql
+--                           ^ meta.other-name.sql punctuation.definition.identifier.end.sql
+WITH (IMPORTANCE = LOW);
+-- <- meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql keyword.other.tsql
+--^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql - meta.group
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group - meta.clause.with - meta.group
+--    ^^^^^^^^^^ constant.language.with.tsql
+--               ^ keyword.operator.assignment.tsql
+--                 ^^^ string.unquoted.sql
+--                    ^ punctuation.section.group.end.sql
+
+-- ALTER WORKLOAD GROUP <group name> USING "default" ;
+ALTER WORKLOAD GROUP adHoc
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.workload-group
+--             ^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql
+--                   ^^^^^ meta.other-name.sql
+USING [default];
+-- <- meta.statement.alter.sql meta.workload-group.sql keyword.other.ddl.tsql
+--^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
+--    ^^^^^^^^^ meta.other-name.sql
+
+-- ALTER WORKLOAD GROUP <group name> WITH ( MIN_PERCENTAGE_RESOURCE = <value> ,
+--   CAP_PERCENTAGE_RESOURCE = <value> , REQUEST_MIN_RESOURCE_GRANT_PERCENT = <value> ) (unterminated)
+-- SELECT * FROM <table name> WHERE <column name> = '<string>' ;
+ALTER WORKLOAD GROUP wgDataLoads WITH
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.workload-group
+--             ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql - meta.clause.with
+--                               ^^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql keyword.other.tsql - meta.group
+--                   ^^^^^^^^^^^ meta.other-name.sql
+( MIN_PERCENTAGE_RESOURCE = 40
+-- <- meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+  ,CAP_PERCENTAGE_RESOURCE = 60
+-- <- meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^ punctuation.separator.sequence.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+  ,REQUEST_MIN_RESOURCE_GRANT_PERCENT = 10 )
+-- <- meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                         ^ punctuation.section.group.end.sql
+SELECT * FROM t WHERE c = 'x';
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.workload-group - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.workload-group - meta.clause.with
+--                           ^ punctuation.terminator.statement.sql - meta.statement
+--            ^ meta.table-name.sql
+--                        ^^^ meta.string.sql string.quoted.single.sql
 
 -- ----------------------------------------------------------------------------
 -- BACKUP statements
@@ -8686,6 +9095,201 @@ CREATE REMOTE SERVICE BINDING b TO;
 --                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE RESOURCE POOL statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE RESOURCE POOL <pool name> ;
+CREATE RESOURCE POOL bigPool ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--              ^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-pool
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^ entity.name.struct.other.sql
+
+-- CREATE RESOURCE POOL <pool name> WITH ( MIN_CPU_PERCENT = <value> , MAX_CPU_PERCENT = <value> ,
+--   CAP_CPU_PERCENT = <value> , MIN_MEMORY_PERCENT = <value> , MAX_MEMORY_PERCENT = <value> ,
+--   AFFINITY SCHEDULER = ( <scheduler id> TO <scheduler id> , <scheduler id> TO <scheduler id> ) ) ;
+CREATE RESOURCE POOL adhocPool
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--              ^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^^^ entity.name.struct.other.sql
+WITH (
+-- <- meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql keyword.other.sql - meta.group
+--^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--   ^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+     MIN_CPU_PERCENT = 10,
+-- <- meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                   ^ keyword.operator.assignment.tsql
+--                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^ punctuation.separator.sequence.sql
+     MAX_CPU_PERCENT = 20,
+-- <- meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                   ^ keyword.operator.assignment.tsql
+--                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^ punctuation.separator.sequence.sql
+     CAP_CPU_PERCENT = 30,
+-- <- meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                   ^ keyword.operator.assignment.tsql
+--                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^ punctuation.separator.sequence.sql
+     MIN_MEMORY_PERCENT = 5,
+-- <- meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                      ^ keyword.operator.assignment.tsql
+--                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^ punctuation.separator.sequence.sql
+     MAX_MEMORY_PERCENT = 15,
+-- <- meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                      ^ keyword.operator.assignment.tsql
+--                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^ punctuation.separator.sequence.sql
+     AFFINITY SCHEDULER = (0 TO 63, 128 TO 191)
+-- <- meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql - meta.group meta.group.sql
+--                        ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--   ^^^^^^^^ constant.language.with.tsql
+--            ^^^^^^^^^ constant.language.with.tsql
+--                      ^ keyword.operator.assignment.tsql
+--                        ^ punctuation.section.group.begin.sql
+--                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^^ keyword.other.tsql
+--                              ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^^ keyword.other.tsql
+--                                         ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                            ^ punctuation.section.group.end.sql
+     );
+-- <- meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--    ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-pool - meta.clause.with - meta.group
+--   ^ punctuation.section.group.end.sql
+
+-- CREATE RESOURCE POOL <pool name> WITH ( MIN_IOPS_PER_VOLUME = <value> , MAX_IOPS_PER_VOLUME = <value> ) ;
+CREATE RESOURCE POOL PoolAdmin WITH (MIN_IOPS_PER_VOLUME = 200, MAX_IOPS_PER_VOLUME = 1000);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--              ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql - meta.clause.with
+--                             ^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--                                                                                         ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-pool - meta.clause.with - meta.group
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^^^ entity.name.struct.other.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^ punctuation.section.group.begin.sql
+--                                   ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                       ^ keyword.operator.assignment.tsql
+--                                                         ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                            ^ punctuation.separator.sequence.sql
+--                                                              ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                  ^ keyword.operator.assignment.tsql
+--                                                                                    ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                        ^ punctuation.section.group.end.sql
+
+-- CREATE RESOURCE POOL <pool name> WITH ( AFFINITY NUMANODE = ( <NUMA node id> , <NUMA node id> TO <NUMA node id> ) ) ;
+CREATE RESOURCE POOL p WITH ( AFFINITY NUMANODE = ( 0, 2 TO 3 ) );
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--              ^^^^^^^ meta.statement.create.sql meta.resource-pool.sql - meta.clause.with
+--                     ^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--                          ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql - meta.group meta.group.sql
+--                                                ^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                                             ^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql - meta.group meta.group.sql
+--                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-pool - meta.clause.with - meta.group
+--                   ^ entity.name.struct.other.sql
+--                            ^^^^^^^^ constant.language.with.tsql
+--                                     ^^^^^^^^ constant.language.with.tsql
+--                                              ^ keyword.operator.assignment.tsql
+--                                                ^ punctuation.section.group.begin.sql
+--                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                       ^^ keyword.other.tsql
+--                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                            ^ punctuation.section.group.end.sql
+--                                                              ^ punctuation.section.group.end.sql
+
+-- CREATE RESOURCE POOL <pool name> WITH ( AFFINITY SCHEDULER = AUTO ) ;
+CREATE RESOURCE POOL p WITH ( AFFINITY SCHEDULER = AUTO );
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--              ^^^^^^^ meta.statement.create.sql meta.resource-pool.sql - meta.clause.with
+--                     ^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql - meta.group
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql meta.clause.with.sql meta.group.sql
+--                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-pool - meta.clause.with - meta.group
+--                            ^^^^^^^^ constant.language.with.tsql
+--                                     ^^^^^^^^^ constant.language.with.tsql
+--                                               ^ keyword.operator.assignment.tsql
+--                                                 ^^^^ constant.language.tsql
+--                                                      ^ punctuation.section.group.end.sql
+
+-- CREATE RESOURCE POOL <pool name> ;
+CREATE RESOURCE
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--     ^^^^^^^^ keyword.other.ddl.sql
+    POOL p;
+-- <- meta.statement.create.sql - meta.resource-pool
+--^^ meta.statement.create.sql - meta.resource-pool
+--  ^^^^^^ meta.statement.create.sql meta.resource-pool.sql
+--        ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-pool
+--  ^^^^ keyword.other.ddl.sql
+--       ^ entity.name.struct.other.sql
+
+-- CREATE RESOURCE POOL <pool name> (unterminated)
+-- ALTER RESOURCE GOVERNOR RECONFIGURE ;
+CREATE RESOURCE POOL bigPool
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--              ^^^^^^^^^^^^ meta.statement.create.sql meta.resource-pool.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^ entity.name.struct.other.sql
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.create - meta.resource-pool - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.create - meta.resource-pool - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
+--                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- CREATE RESOURCE POOL <pool name> (unterminated)
+-- WITH <query name> AS ( <query expression> ) SELECT <select list> FROM <query name> ;
+CREATE RESOURCE POOL p
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.resource-pool
+--              ^^^^^^ meta.statement.create.sql meta.resource-pool.sql
+--                   ^ entity.name.struct.other.sql
+WITH q AS (SELECT 1 AS a) SELECT a FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.create - meta.resource-pool
+--^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.create - meta.resource-pool - meta.group
+--        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql - meta.statement.create - meta.resource-pool
+--                       ^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.group
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--         ^^^^^^ meta.statement.select.sql keyword.other.verb.dml.sql
+--                        ^^^^^^ keyword.other.verb.dml.sql
+--                                 ^^^^ keyword.other.dml.sql
+--                                      ^ meta.table-name.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
 -- ----------------------------------------------------------------------------
 
@@ -10918,6 +11522,338 @@ CREATE VIEW v WITH SCHEMABINDING AS SELECT a FROM dbo.t;
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE WORKLOAD CLASSIFIER statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE WORKLOAD CLASSIFIER <classifier name> WITH ( WORKLOAD_GROUP = '<name>' ,
+--   MEMBERNAME = '<security account>' , IMPORTANCE = ABOVE_NORMAL ) ;
+CREATE WORKLOAD CLASSIFIER wcELTLoads WITH
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-classifier
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-classifier
+--              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql - meta.clause.with
+--                                    ^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql keyword.other.tsql - meta.group
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^^^ keyword.other.ddl.sql
+--                         ^^^^^^^^^^ entity.name.struct.other.sql
+( WORKLOAD_GROUP = 'wgDataLoads'
+-- <- meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^ constant.language.with.tsql
+--               ^ keyword.operator.assignment.tsql
+--                 ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+ ,MEMBERNAME = 'ELTLogin'
+-- <- meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^ constant.language.with.tsql
+--             ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+ ,IMPORTANCE = ABOVE_NORMAL );
+-- <- meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-classifier - meta.clause.with - meta.group
+--^^^^^^^^^^ constant.language.with.tsql
+--             ^^^^^^^^^^^^ string.unquoted.sql
+--                          ^ punctuation.section.group.end.sql
+
+-- CREATE WORKLOAD CLASSIFIER <classifier name> WITH ( WORKLOAD_GROUP = '<name>' ,
+--   MEMBERNAME = '<security account>' , WLM_LABEL = '<label>' , WLM_CONTEXT = '<context>' ,
+--   START_TIME = '<HH:MM>' , END_TIME = '<HH:MM>' ) ;
+CREATE WORKLOAD
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-classifier
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-classifier
+--     ^^^^^^^^ keyword.other.ddl.sql
+    CLASSIFIER wcNight WITH (WORKLOAD_GROUP = 'wgNight', MEMBERNAME = 'etl',
+-- <- meta.statement.create.sql - meta.workload-classifier
+--^^ meta.statement.create.sql - meta.workload-classifier
+--  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql - meta.clause.with
+--                     ^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql - meta.group
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^ entity.name.struct.other.sql
+--                           ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                       ^^^^^^^^^^ constant.language.with.tsql
+    WLM_LABEL = 'nightly', WLM_CONTEXT = 'dim_load', START_TIME = '22:00', END_TIME = '02:00');
+-- <- meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--                                                                                            ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-classifier - meta.clause.with - meta.group
+--  ^^^^^^^^^ constant.language.with.tsql
+--              ^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                         ^^^^^^^^^^^ constant.language.with.tsql
+--                                                   ^^^^^^^^^^ constant.language.with.tsql
+--                                                                         ^^^^^^^^ constant.language.with.tsql
+--                                                                                           ^ punctuation.section.group.end.sql
+
+-- CREATE WORKLOAD CLASSIFIER <classifier name> WITH ( WORKLOAD_GROUP = '<name>' ,
+--   MEMBERNAME = '<security account>' , WLM_LABEL = '<label>' ) (unterminated)
+-- SELECT COUNT ( * ) FROM <table name> OPTION ( LABEL = '<label>' ) ;
+CREATE WORKLOAD CLASSIFIER wcDL WITH (WORKLOAD_GROUP = 'wgDL', MEMBERNAME = 'u', WLM_LABEL = 'fact')
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-classifier
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-classifier
+--              ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql - meta.clause.with
+--                              ^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql - meta.group
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--                                                                               ^^^^^^^^^ constant.language.with.tsql
+SELECT COUNT(*) FROM t OPTION (LABEL = 'fact');
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.workload-classifier - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.create - meta.workload-classifier - meta.clause.with
+--                                            ^ punctuation.terminator.statement.sql - meta.statement
+--                   ^ meta.table-name.sql
+
+-- CREATE WORKLOAD CLASSIFIER <classifier name> WITH ( WORKLOAD_GROUP = '<name>' ,
+--   MEMBERNAME = '<security account>' ) (unterminated)
+-- WITH <query name> AS ( <query expression> ) SELECT <select list> FROM <query name> ;
+CREATE WORKLOAD CLASSIFIER c WITH (WORKLOAD_GROUP = 'g', MEMBERNAME = 'u')
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-classifier
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-classifier
+--              ^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql - meta.clause.with
+--                           ^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql - meta.group
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql meta.group.sql
+--                         ^ entity.name.struct.other.sql
+WITH q AS (SELECT 1 AS a) SELECT a FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.create - meta.workload-classifier
+--^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.create - meta.workload-classifier - meta.group
+--        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql - meta.statement.create - meta.workload-classifier
+--                       ^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.group
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--   ^ meta.cte-table-name.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE WORKLOAD GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE WORKLOAD GROUP <group name> WITH ( REQUEST_MAX_MEMORY_GRANT_PERCENT = <value> ,
+--   REQUEST_MAX_CPU_TIME_SEC = <value> , MAX_DOP = <value> ) USING "default" ;
+CREATE WORKLOAD GROUP newReports
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^^^^ entity.name.struct.other.sql
+    WITH
+-- <- meta.statement.create.sql meta.workload-group.sql - meta.clause.with
+--^^ meta.statement.create.sql meta.workload-group.sql - meta.clause.with
+--  ^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql keyword.other.tsql - meta.group
+        (REQUEST_MAX_MEMORY_GRANT_PERCENT = 2.5
+-- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql - meta.group
+--^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--      ^ punctuation.section.group.begin.sql
+--       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                        ^ keyword.operator.assignment.tsql
+--                                          ^^^ meta.number.float.decimal.sql constant.numeric.value.sql
+        , REQUEST_MAX_CPU_TIME_SEC = 100
+-- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--      ^ punctuation.separator.sequence.sql
+--        ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                   ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+        , MAX_DOP = 4)
+-- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--                   ^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql punctuation.section.group.end.sql
+--        ^^^^^^^ constant.language.with.tsql
+--                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+    USING [default] ;
+-- <- meta.statement.create.sql meta.workload-group.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql - meta.clause.with - meta.group
+--                  ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
+--  ^^^^^ keyword.other.ddl.tsql
+--        ^^^^^^^^^ meta.other-name.sql
+--        ^ meta.other-name.sql punctuation.definition.identifier.begin.sql
+--                ^ meta.other-name.sql punctuation.definition.identifier.end.sql
+
+-- CREATE WORKLOAD GROUP <group name> WITH ( IMPORTANCE = HIGH , REQUEST_MEMORY_GRANT_TIMEOUT_SEC =
+--   <value> , GROUP_MAX_REQUESTS = <value> , GROUP_MAX_TEMPDB_DATA_MB = NULL ,
+--   GROUP_MAX_TEMPDB_DATA_PERCENT = <value> ) ;
+CREATE WORKLOAD GROUP g WITH (IMPORTANCE = HIGH, REQUEST_MEMORY_GRANT_TIMEOUT_SEC = 60,
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^ meta.statement.create.sql meta.workload-group.sql - meta.clause.with
+--                      ^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql - meta.group
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--                    ^ entity.name.struct.other.sql
+--                            ^^^^^^^^^^ constant.language.with.tsql
+--                                         ^^^^ string.unquoted.sql
+--                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+    GROUP_MAX_REQUESTS = 10, GROUP_MAX_TEMPDB_DATA_MB = NULL, GROUP_MAX_TEMPDB_DATA_PERCENT = 20);
+-- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--                                                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group - meta.clause.with - meta.group
+--  ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                      ^^^^ constant.language.null.sql
+--                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                              ^ punctuation.section.group.end.sql
+
+-- CREATE WORKLOAD GROUP <group name> USING <pool name> , EXTERNAL <external pool name> ;
+CREATE WORKLOAD GROUP g USING p, EXTERNAL ep;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
+--                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
+--                    ^ entity.name.struct.other.sql
+--                      ^^^^^ keyword.other.ddl.tsql
+--                            ^ meta.other-name.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^^^^^^^^ storage.type.tsql
+--                                        ^^ meta.other-name.sql
+
+-- CREATE WORKLOAD GROUP <group name> USING "default" EXTERNAL "default" ;
+CREATE WORKLOAD GROUP g USING "default" EXTERNAL "default";
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
+--                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
+--                      ^^^^^ keyword.other.ddl.tsql
+--                            ^^^^^^^^^ meta.other-name.sql
+--                                      ^^^^^^^^ storage.type.tsql
+--                                               ^^^^^^^^^ meta.other-name.sql
+
+-- CREATE WORKLOAD GROUP <group name> USING EXTERNAL <external pool name> ;
+CREATE WORKLOAD GROUP g USING EXTERNAL ep;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
+--                      ^^^^^ keyword.other.ddl.tsql
+--                            ^^^^^^^^ storage.type.tsql
+--                                     ^^ meta.other-name.sql
+
+-- CREATE WORKLOAD GROUP <group name> ;
+CREATE WORKLOAD GROUP g ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
+--                      ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^ entity.name.struct.other.sql
+
+-- CREATE WORKLOAD GROUP <group name> USING <pool name> ;
+CREATE WORKLOAD
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--     ^^^^^^^^ keyword.other.ddl.sql
+    GROUP g USING
+-- <- meta.statement.create.sql - meta.workload-group
+--^^ meta.statement.create.sql - meta.workload-group
+--  ^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
+--  ^^^^^ keyword.other.ddl.sql
+--        ^ entity.name.struct.other.sql
+--          ^^^^^ keyword.other.ddl.tsql
+    p;
+-- <- meta.statement.create.sql meta.workload-group.sql
+--^^^ meta.statement.create.sql meta.workload-group.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
+--  ^ meta.other-name.sql
+
+-- CREATE WORKLOAD GROUP <group name> WITH ( MIN_PERCENTAGE_RESOURCE = <value> ,
+--   REQUEST_MIN_RESOURCE_GRANT_PERCENT = <value> , CAP_PERCENTAGE_RESOURCE = <value> ) ;
+CREATE WORKLOAD GROUP wgDataLoads WITH
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql - meta.clause.with
+--                                ^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql - meta.group
+--                    ^^^^^^^^^^^ entity.name.struct.other.sql
+( MIN_PERCENTAGE_RESOURCE = 26 -- integer value
+-- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^^^^^^^^^^^^^^^^ comment.line.double-dash.sql
+  ,REQUEST_MIN_RESOURCE_GRANT_PERCENT = 3.25 -- factor of 26
+-- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^ punctuation.separator.sequence.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                      ^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                           ^^^^^^^^^^^^^^^ comment.line.double-dash.sql
+  ,CAP_PERCENTAGE_RESOURCE = 100 );
+-- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group - meta.clause.with - meta.group
+--^ punctuation.separator.sequence.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                           ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                               ^ punctuation.section.group.end.sql
+
+-- CREATE WORKLOAD GROUP <group name> WITH ( MIN_PERCENTAGE_RESOURCE = <value> ,
+--   CAP_PERCENTAGE_RESOURCE = <value> , REQUEST_MIN_RESOURCE_GRANT_PERCENT = <value> ,
+--   REQUEST_MAX_RESOURCE_GRANT_PERCENT = <value> , IMPORTANCE = ABOVE_NORMAL ,
+--   QUERY_EXECUTION_TIMEOUT_SEC = <value> ) ;
+CREATE WORKLOAD GROUP wgSales WITH (MIN_PERCENTAGE_RESOURCE = 10, CAP_PERCENTAGE_RESOURCE = 50,
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql - meta.clause.with
+--                            ^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql - meta.group
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+    REQUEST_MIN_RESOURCE_GRANT_PERCENT = 5, REQUEST_MAX_RESOURCE_GRANT_PERCENT = 10,
+-- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+    IMPORTANCE = ABOVE_NORMAL, QUERY_EXECUTION_TIMEOUT_SEC = 3600);
+-- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+--                                                                ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group - meta.clause.with - meta.group
+--  ^^^^^^^^^^ constant.language.with.tsql
+--               ^^^^^^^^^^^^ string.unquoted.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                           ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- CREATE WORKLOAD GROUP <group name> WITH ( MAX_DOP = <value> ) (unterminated)
+-- WITH <query name> AS ( <query expression> ) SELECT <select list> FROM <query name> ;
+CREATE WORKLOAD GROUP g WITH (MAX_DOP = 2)
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^ meta.statement.create.sql meta.workload-group.sql - meta.clause.with
+--                      ^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql - meta.group
+--                           ^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
+WITH q AS (SELECT 1 AS a) SELECT a FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.create - meta.workload-group
+--^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.create - meta.workload-group - meta.group
+--        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql - meta.statement.create - meta.workload-group
+--                       ^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.group
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--   ^ meta.cte-table-name.sql
+
+-- CREATE WORKLOAD GROUP <group name> USING (unterminated)
+-- GO
+CREATE WORKLOAD GROUP g USING
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
+--                      ^^^^^ keyword.other.ddl.tsql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement.create - meta.workload-group - meta.other-name.sql
+
+-- CREATE WORKLOAD GROUP <group name> USING <pool name> (unterminated)
+-- ALTER RESOURCE GOVERNOR RECONFIGURE ;
+CREATE WORKLOAD GROUP g USING p
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
+--              ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
+--                            ^ meta.other-name.sql
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.create - meta.workload-group - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.create - meta.workload-group - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.workload-group
+--                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+--    ^^^^^^^^ keyword.other.ddl.sql
+
+-- CREATE WORKLOAD (incomplete)
+CREATE WORKLOAD;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group - meta.workload-classifier
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group - meta.workload-classifier
+--             ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
 -- DBCC statements
 -- ----------------------------------------------------------------------------
 
@@ -12919,6 +13855,34 @@ DROP REMOTE b;
 --           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP RESOURCE POOL statements
+-- ----------------------------------------------------------------------------
+
+-- DROP RESOURCE POOL <pool name> ;
+DROP RESOURCE POOL big_pool ;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.resource-pool
+--            ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.resource-pool.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-pool
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^^^ meta.other-name.sql
+
+-- DROP RESOURCE POOL <pool name> (unterminated)
+-- ALTER RESOURCE GOVERNOR RECONFIGURE ;
+DROP RESOURCE POOL big_pool
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.resource-pool
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.resource-pool
+--            ^^^^^^^^^^^^^ meta.statement.drop.sql meta.resource-pool.sql
+--                 ^^^^^^^^ meta.other-name.sql
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.drop - meta.resource-pool - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.drop - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.resource-pool
+--                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+--                      ^^^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ----------------------------------------------------------------------------
 -- DROP ROUTE statements
 -- ----------------------------------------------------------------------------
 
@@ -13349,6 +14313,68 @@ DROP VIEW v1, v2;
 --          ^ punctuation.separator.sequence.sql
 --            ^^ meta.other-name.sql
 --              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP WORKLOAD CLASSIFIER statements
+-- ----------------------------------------------------------------------------
+
+-- DROP WORKLOAD CLASSIFIER <classifier name> ;
+DROP WORKLOAD CLASSIFIER wcELTLoads ;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.workload-classifier
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.workload-classifier
+--            ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.workload-classifier.sql
+--                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-classifier
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^^^^^^^ meta.other-name.sql
+
+-- DROP WORKLOAD CLASSIFIER <classifier name> (unterminated)
+-- DROP WORKLOAD GROUP <group name> ;
+DROP WORKLOAD CLASSIFIER wcELTLoads
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.workload-classifier
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.workload-classifier
+--            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.workload-classifier.sql
+--                       ^^^^^^^^^^ meta.other-name.sql
+DROP WORKLOAD GROUP wgDataLoads;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.workload-classifier - meta.workload-group
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.workload-classifier - meta.workload-group
+--            ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.workload-group.sql - meta.workload-classifier
+--                             ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
+--                  ^^^^^^^^^^^ meta.other-name.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP WORKLOAD GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- DROP WORKLOAD GROUP <group name> ;
+DROP WORKLOAD GROUP adHoc ;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.workload-group
+--            ^^^^^^^^^^^^ meta.statement.drop.sql meta.workload-group.sql
+--                        ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^ meta.other-name.sql
+
+-- DROP WORKLOAD GROUP <group name> (unterminated)
+-- ALTER RESOURCE GOVERNOR RECONFIGURE ;
+DROP WORKLOAD GROUP adHoc
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.workload-group
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.workload-group
+--            ^^^^^^^^^^^ meta.statement.drop.sql meta.workload-group.sql
+--                  ^^^^^ meta.other-name.sql
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.drop - meta.workload-group - meta.resource-governor
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.drop - meta.workload-group - meta.resource-governor
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.workload-group
+--                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
+
+-- DROP WORKLOAD (incomplete)
+DROP WORKLOAD;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.workload-group - meta.workload-classifier
+--^^^^^^^^^^^ meta.statement.drop.sql - meta.workload-group - meta.workload-classifier
+--           ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- ENABLE TRIGGER statements

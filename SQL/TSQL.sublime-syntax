@@ -66,6 +66,7 @@ contexts:
     - include: tsql-create-partition-object
     - include: tsql-create-queue
     - include: tsql-create-remote-service-binding
+    - include: tsql-create-resource-pool
     - include: tsql-create-route
     - include: tsql-create-rule
     - include: tsql-create-security-policy
@@ -73,6 +74,7 @@ contexts:
     - include: tsql-create-statistics
     - include: tsql-create-synonym
     - include: tsql-create-user
+    - include: tsql-create-workload
     - include: create-sequence
     - include: create-type
 
@@ -1247,9 +1249,11 @@ contexts:
 ###[ DDL CREATE RESOURCE POOL STATEMENTS ]#####################################
 
   tsql-create-resource-pool:
+    # <create resource pool statement> ::= CREATE RESOURCE POOL <pool name>
+    #   [ WITH ( <resource pool option> [ , ... ] ) ]
     # <create external resource pool statement> ::= CREATE EXTERNAL RESOURCE POOL <pool name>
     #   [ WITH ( <resource pool option> [ , ... ] ) ]
-    # (also the base of CREATE RESOURCE POOL, which adds options)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-resource-pool-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-resource-pool-transact-sql
     - match: \b(?i:resource)\b
       scope: keyword.other.ddl.sql
@@ -1270,6 +1274,8 @@ contexts:
 
   tsql-resource-pool-with-clauses:
     # WITH ( <resource pool option> [ , ... ] ) of CREATE | ALTER [ EXTERNAL ] RESOURCE POOL
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -1283,9 +1289,10 @@ contexts:
     - include: else-pop
 
   tsql-inside-resource-pool-option-group:
-    # <resource pool option> ::= MAX_CPU_PERCENT = <value> | MAX_MEMORY_PERCENT = <value>
-    #   | MAX_PROCESSES = <value> | AFFINITY { CPU | SCHEDULER | NUMANODE }
-    #   = { AUTO | ( <range> [ , ... ] ) } | ...
+    # <resource pool option> ::= MIN_CPU_PERCENT = <value> | MAX_CPU_PERCENT = <value>
+    #   | CAP_CPU_PERCENT = <value> | MIN_MEMORY_PERCENT = <value> | MAX_MEMORY_PERCENT = <value>
+    #   | MIN_IOPS_PER_VOLUME = <value> | MAX_IOPS_PER_VOLUME = <value> | MAX_PROCESSES = <value>
+    #   | AFFINITY { CPU | SCHEDULER | NUMANODE } = { AUTO | ( <range> [ , ... ] ) }
     # <range> ::= <id> | <id> TO <id>
     # (the 2017 syntax block nests NUMANODE in CPU = { ... }; its argument text and CREATE
     # RESOURCE POOL have AFFINITY NUMANODE = ( ... ); other options: generic)
@@ -1832,6 +1839,100 @@ contexts:
     - meta_prepend: true
     - include: create-with-clauses
 
+###[ DDL CREATE WORKLOAD STATEMENTS ]##########################################
+
+  tsql-create-workload:
+    # <create workload classifier statement> ::= CREATE WORKLOAD CLASSIFIER <classifier name>
+    #   WITH ( WORKLOAD_GROUP = '<name>' , MEMBERNAME = '<security account>'
+    #   [ [ , ] WLM_LABEL = '<label>' ] [ [ , ] WLM_CONTEXT = '<context>' ]
+    #   [ [ , ] START_TIME = '<HH:MM>' ] [ [ , ] END_TIME = '<HH:MM>' ]
+    #   [ [ , ] IMPORTANCE = { LOW | BELOW_NORMAL | NORMAL | ABOVE_NORMAL | HIGH } ] )
+    # <create workload group statement> ::= CREATE WORKLOAD GROUP <group name>
+    #   [ WITH ( <workload group option> [ , ... ] ) ]
+    #   [ USING <pool clause> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-workload-classifier-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-workload-group-transact-sql
+    - match: \b(?i:workload)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-workload-object-type
+
+  tsql-maybe-create-workload-object-type:
+    - match: \b(?i:classifier)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-workload-classifier-meta
+        - tsql-inside-create-workload-classifier-statement
+        - expect-other-creation-name
+    - match: \b(?i:group)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-workload-group-meta
+        - tsql-inside-create-workload-group-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-inside-create-workload-classifier-statement:
+    # WITH ( <classifier option> [ , ... ] ) (options generic)
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - include: tsql-with-group-clauses
+    - include: inside-create-common-statement
+
+  tsql-inside-create-workload-group-statement:
+    - include: tsql-workload-group-clauses
+    - include: inside-create-common-statement
+
+  tsql-workload-group-clauses:
+    # [ WITH ( <workload group option> [ , ... ] ) ] [ USING <pool clause> ]
+    # <workload group option> ::= IMPORTANCE = { LOW | MEDIUM | HIGH }
+    #   | REQUEST_MAX_MEMORY_GRANT_PERCENT = <value> | REQUEST_MAX_CPU_TIME_SEC = <value>
+    #   | REQUEST_MEMORY_GRANT_TIMEOUT_SEC = <value> | MAX_DOP = <value>
+    #   | GROUP_MAX_REQUESTS = <value> | GROUP_MAX_TEMPDB_DATA_MB = { <value> | NULL }
+    #   | GROUP_MAX_TEMPDB_DATA_PERCENT = { <value> | NULL }
+    # Azure Synapse Analytics: MIN_PERCENTAGE_RESOURCE = <value> | CAP_PERCENTAGE_RESOURCE = <value>
+    #   | REQUEST_MIN_RESOURCE_GRANT_PERCENT = <value>
+    #   | REQUEST_MAX_RESOURCE_GRANT_PERCENT = <value>
+    #   | IMPORTANCE = { LOW | BELOW_NORMAL | NORMAL | ABOVE_NORMAL | HIGH }
+    #   | QUERY_EXECUTION_TIMEOUT_SEC = <value>
+    # (options generic; WITH <query name> AS ( starts the next statement)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-workload-group-transact-sql
+    - include: pop-before-statement-end
+    - include: tsql-with-group-clauses
+    - match: \b(?i:using)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-workload-group-using-clause
+
+  tsql-inside-workload-group-using-clause:
+    # <pool clause> ::= { <pool name> | "default" }
+    #   [ [ , ] EXTERNAL { <external pool name> | "default" } ]
+    #   | EXTERNAL { <external pool name> | "default" }
+    # (ALTER WORKLOAD GROUP has no EXTERNAL pool; accepted)
+    - include: tsql-external-pool-clause
+    - match: (?=\S)
+      set:
+        - tsql-maybe-external-pool-clause
+        - expect-other-name
+
+  tsql-external-pool-clause:
+    - match: \b(?i:external)\b
+      scope: storage.type.tsql
+      set: expect-other-name
+
+  tsql-maybe-external-pool-clause:
+    - include: comma-separators
+    - include: tsql-external-pool-clause
+    - include: else-pop
+
+  tsql-workload-classifier-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.workload-classifier.sql
+    - include: immediately-pop
+
+  tsql-workload-group-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.workload-group.sql
+    - include: immediately-pop
+
 ###[ DDL ROUTINE BODIES ]######################################################
 
   inside-compound-statement:
@@ -1845,11 +1946,7 @@ contexts:
     # <atomic block> ::= BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
     - meta_prepend: true
-    - match: \b(?i:with)\b
-      scope: keyword.other.tsql
-      set:
-        - with-clause-meta
-        - tsql-maybe-with-group
+    - include: tsql-with-group-clause
 
   routine-statement:
     # (AS <method specifier> of CLR procedures, functions and triggers)
@@ -1888,12 +1985,14 @@ contexts:
     - include: tsql-drop-message-type
     - include: tsql-drop-queue
     - include: tsql-drop-remote-service-binding
+    - include: tsql-drop-resource-pool
     - include: tsql-drop-route
     - include: tsql-drop-rule
     - include: tsql-drop-security-policy
     - include: tsql-drop-service
     - include: tsql-drop-statistics
     - include: tsql-drop-synonym
+    - include: tsql-drop-workload
     - include: tsql-partition-object
     - include: tsql-database-encryption-key
     - include: tsql-master-key
@@ -2262,7 +2361,9 @@ contexts:
 ###[ DDL DROP RESOURCE POOL STATEMENTS ]#######################################
 
   tsql-drop-resource-pool:
+    # <drop resource pool statement> ::= DROP RESOURCE POOL <pool name>
     # <drop external resource pool statement> ::= DROP EXTERNAL RESOURCE POOL <pool name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-resource-pool-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-resource-pool-transact-sql
     - match: \b(?i:resource)\b
       scope: keyword.other.ddl.sql
@@ -2388,6 +2489,32 @@ contexts:
     - include: other-name-separators
     - include: tsql-trigger-on-clause
 
+###[ DDL DROP WORKLOAD STATEMENTS ]############################################
+
+  tsql-drop-workload:
+    # <drop workload classifier statement> ::= DROP WORKLOAD CLASSIFIER <classifier name>
+    # <drop workload group statement> ::= DROP WORKLOAD GROUP <group name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-workload-classifier-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-workload-group-transact-sql
+    - match: \b(?i:workload)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-workload-object-type
+
+  tsql-maybe-drop-workload-object-type:
+    - match: \b(?i:classifier)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-workload-classifier-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - match: \b(?i:group)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-workload-group-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   maybe-alter-target:
@@ -2406,11 +2533,13 @@ contexts:
     - include: tsql-alter-message-type
     - include: tsql-alter-queue
     - include: tsql-alter-remote-service-binding
+    - include: tsql-alter-resource
     - include: tsql-alter-route
     - include: tsql-alter-security-policy
     - include: tsql-alter-service
     - include: tsql-alter-trigger
     - include: tsql-alter-view
+    - include: tsql-alter-workload
     - include: tsql-partition-object
     - include: tsql-database-encryption-key
     - include: tsql-master-key
@@ -2754,7 +2883,7 @@ contexts:
     - include: tsql-alter-language
     - include: tsql-alter-library
     - include: tsql-alter-model
-    - include: tsql-alter-resource-pool
+    - include: tsql-alter-resource
     - include: else-pop
 
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
@@ -3019,17 +3148,29 @@ contexts:
     - include: tsql-remote-service-binding-with-clauses
     - include: inside-alter-common-statement
 
-###[ DDL ALTER RESOURCE POOL STATEMENTS ]######################################
+###[ DDL ALTER RESOURCE STATEMENTS ]###########################################
 
-  tsql-alter-resource-pool:
+  tsql-alter-resource:
+    # <alter resource governor statement> ::= ALTER RESOURCE GOVERNOR <governor action>
+    # <alter resource pool statement> ::= ALTER RESOURCE POOL { <pool name> | "default" }
+    #   [ WITH ( <resource pool option> [ , ... ] ) ]
     # <alter external resource pool statement> ::= ALTER EXTERNAL RESOURCE POOL
     #   { <pool name> | "default" } [ WITH ( <resource pool option> [ , ... ] ) ]
+    # (EXTERNAL RESOURCE GOVERNOR is accepted)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-governor-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-pool-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-resource-pool-transact-sql
     - match: \b(?i:resource)\b
       scope: keyword.other.ddl.sql
-      set: tsql-maybe-alter-resource-pool-keyword
+      set: tsql-maybe-alter-resource-object-type
 
-  tsql-maybe-alter-resource-pool-keyword:
+  tsql-maybe-alter-resource-object-type:
+    - match: \b(?i:governor)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-resource-governor-meta
+        - pop-before-next-token
+        - tsql-inside-alter-resource-governor-statement
     - match: \b(?i:pool)\b
       scope: keyword.other.ddl.sql
       set:
@@ -3038,9 +3179,39 @@ contexts:
         - expect-other-name
     - include: else-pop
 
+  tsql-inside-alter-resource-governor-statement:
+    # <governor action> ::= RECONFIGURE | DISABLE | RESET STATISTICS
+    #   | WITH ( [ CLASSIFIER_FUNCTION = { <schema name> . <function name> | NULL } ]
+    #   [ [ , ] MAX_OUTSTANDING_IO_PER_VOLUME = <value> ] )
+    # (RECONFIGURE before the bailout: it starts a statement of its own)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-governor-transact-sql
+    - match: \b(?i:reconfigure)\b
+      scope: keyword.other.ddl.tsql
+      pop: 1
+    - include: pop-before-statement-end
+    - match: \b(?i:disable)\b
+      scope: keyword.other.ddl.tsql
+      pop: 1
+    - match: \b(?i:reset)\b
+      scope: keyword.other.ddl.tsql
+      set: tsql-maybe-reset-statistics-keyword
+    - include: tsql-with-group-clause
+    - include: inside-alter-common-statement
+
+  tsql-maybe-reset-statistics-keyword:
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.ddl.tsql
+      pop: 1
+    - include: else-pop
+
   tsql-inside-alter-resource-pool-statement:
     - include: tsql-resource-pool-with-clauses
     - include: inside-alter-common-statement
+
+  tsql-resource-governor-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.resource-governor.sql
+    - include: immediately-pop
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
@@ -3323,6 +3494,30 @@ contexts:
         - view-meta
         - inside-create-view-statement
         - expect-other-name
+
+###[ DDL ALTER WORKLOAD STATEMENTS ]###########################################
+
+  tsql-alter-workload:
+    # <alter workload group statement> ::= ALTER WORKLOAD GROUP { <group name> | "default" }
+    #   [ WITH ( <workload group option> [ , ... ] ) ] [ USING { <pool name> | "default" } ]
+    # (no ALTER WORKLOAD CLASSIFIER)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-workload-group-transact-sql
+    - match: \b(?i:workload)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-workload-group-keyword
+
+  tsql-maybe-alter-workload-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-workload-group-meta
+        - tsql-inside-alter-workload-group-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-workload-group-statement:
+    - include: tsql-workload-group-clauses
+    - include: inside-alter-common-statement
 
 ###[ DML STATEMENTS ]##########################################################
 
@@ -5174,6 +5369,14 @@ contexts:
     - match: \b(?i:index|forceseek)\b
       scope: constant.language.with.tsql
       push: tsql-maybe-index-hint-value
+    # <governor action> ::= ... | WITH ( [ CLASSIFIER_FUNCTION = { <schema name> . <function name>
+    #   | NULL } ] ... )
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-governor-transact-sql
+    - match: \b(?i:classifier_function)\b
+      scope: constant.language.with.tsql
+      push:
+        - tsql-expect-classifier-function-value
+        - tsql-maybe-assignment-operator
     # <system versioning option> ::= SYSTEM_VERSIONING = ON [ ( HISTORY_TABLE = <schema name> .
     #   <history table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
@@ -5204,6 +5407,10 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-index-transact-sql
     - include: tsql-option-groups
     - include: tsql-with-simple-option-list
+
+  tsql-expect-classifier-function-value:
+    - include: null-value
+    - include: expect-function-name
 
   tsql-inside-optimize-for-clause:
     - match: \b(?i:for)\b
@@ -5331,6 +5538,15 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
       push:
+        - with-clause-meta
+        - tsql-maybe-with-group
+
+  tsql-with-group-clause:
+    # WITH ( <option> [ , ... ] ) ending its host: BEGIN ATOMIC WITH ( ... ), ALTER RESOURCE
+    # GOVERNOR WITH ( ... )
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      set:
         - with-clause-meta
         - tsql-maybe-with-group
 
