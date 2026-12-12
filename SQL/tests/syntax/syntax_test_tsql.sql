@@ -19018,7 +19018,7 @@ SELECT columns FROM table WHERE
 --                                      ^^ constant.character.escape
 --                                        ^ constant.other.wildcard.underscore
 --                                         ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                           ^^^^^^ keyword.operator.word
+--                                           ^^^^^^ keyword.operator.comparison
 --                                                  ^^^ string.quoted.single
 --                                                  ^ punctuation.definition.string.begin
 --                                                   ^ constant.character.escape
@@ -19053,7 +19053,7 @@ SELECT columns FROM table WHERE
     ESCAPE '\'
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^ meta.statement.select.sql
---  ^^^^^^ keyword.operator.word
+--  ^^^^^^ keyword.operator.comparison
 --         ^^^ string.quoted.single
 --         ^ punctuation.definition.string.begin
 --          ^ constant.character.escape
@@ -19085,7 +19085,7 @@ SELECT columns FROM table WHERE
 --                                       ^ constant.other.wildcard.underscore
 --                                        ^^ constant.character.escape
 --                                          ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                            ^^^^^^ keyword.operator.word
+--                                            ^^^^^^ keyword.operator.comparison
 --                                                   ^^^ string.quoted.single
 --                                                   ^ punctuation.definition.string.begin
 --                                                    ^ constant.character.escape
@@ -19126,7 +19126,7 @@ SELECT columns FROM table WHERE
 --                                            ^^^^ meta.string.like.sql string.quoted.single.sql
 --                                              ^^^^^^^^^^^^^^^ - comment
 --                                                ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                  ^^^^^^ keyword.operator.word
+--                                                  ^^^^^^ keyword.operator.comparison
 --                                                         ^^^ string.quoted.single
 --                                                         ^ punctuation.definition.string.begin
 --                                                          ^ constant.character.escape

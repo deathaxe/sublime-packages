@@ -517,11 +517,11 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
     NEW person ( 'x' ) , NEW s.person ( )
 --  ^^^^^^^^^^^^^^^^^^ meta.function-call.sql
 --                       ^^^^^^^^^^^^^^^^ meta.function-call.sql
---  ^^^ keyword.operator.word.new.sql
+--  ^^^ keyword.other.new.sql
 --      ^^^^^^ support.type.sql
 --             ^ punctuation.section.arguments.begin.sql
 --                   ^ punctuation.section.arguments.end.sql
---                       ^^^ keyword.operator.word.new.sql
+--                       ^^^ keyword.other.new.sql
 --                           ^ support.type.sql
 --                            ^ support.type.sql punctuation.accessor.dot.sql
 --                             ^^^^^^ support.type.sql
@@ -580,15 +580,15 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --   <multiset term> ::= <multiset term> MULTISET INTERSECT [ ALL | DISTINCT ] <multiset primary>
     a MULTISET UNION ALL b , a MULTISET EXCEPT DISTINCT b , a MULTISET INTERSECT b , MULTISET [ 1 ]
 --  ^ meta.column-name.sql
---    ^^^^^^^^ keyword.operator.word.sql
---             ^^^^^ keyword.operator.word.sql
---                   ^^^ keyword.operator.word.sql
+--    ^^^^^^^^ keyword.operator.set.sql
+--             ^^^^^ keyword.operator.set.sql
+--                   ^^^ keyword.operator.set.sql
 --                       ^ meta.column-name.sql
---                             ^^^^^^^^ keyword.operator.word.sql
---                                      ^^^^^^ keyword.operator.word.sql
---                                             ^^^^^^^^ keyword.operator.word.sql
---                                                            ^^^^^^^^ keyword.operator.word.sql
---                                                                     ^^^^^^^^^ keyword.operator.word.sql
+--                             ^^^^^^^^ keyword.operator.set.sql
+--                                      ^^^^^^ keyword.operator.set.sql
+--                                             ^^^^^^^^ keyword.operator.set.sql
+--                                                            ^^^^^^^^ keyword.operator.set.sql
+--                                                                     ^^^^^^^^^ keyword.operator.set.sql
 --                                                                               ^ meta.column-name.sql
 --                                                                                   ^^^^^^^^ keyword.declaration.sql
 
@@ -11740,7 +11740,7 @@ SELECT * FROM t WHERE a LIKE 'x%' AND b NOT LIKE 'y\_%' ESCAPE '\';
 --                                                 ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
 --                                                   ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                                    ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                      ^^^^^^ keyword.operator.word.sql
+--                                                      ^^^^^^ keyword.operator.comparison.sql
 --                                                             ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                              ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13875,7 +13875,7 @@ SELECT * FROM t WHERE a SIMILAR TO 'x\_%' ESCAPE '\';
 --                                   ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
 --                                     ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                        ^^^^^^ keyword.operator.word.sql
+--                                        ^^^^^^ keyword.operator.comparison.sql
 --                                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                                 ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13899,7 +13899,7 @@ SELECT * FROM t WHERE a SIMILAR TO 'x^_%' ESCAPE '^';
 --                                   ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
 --                                     ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                        ^^^^^^ keyword.operator.word.sql
+--                                        ^^^^^^ keyword.operator.comparison.sql
 --                                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                                 ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13923,7 +13923,7 @@ SELECT * FROM t WHERE a SIMILAR TO 'x#_%' ESCAPE '#';
 --                                   ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
 --                                     ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                        ^^^^^^ keyword.operator.word.sql
+--                                        ^^^^^^ keyword.operator.comparison.sql
 --                                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                                 ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13947,7 +13947,7 @@ SELECT * FROM t WHERE a SIMILAR TO 'x!_%' ESCAPE '!';
 --                                    ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
 --                                     ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                        ^^^^^^ keyword.operator.word.sql
+--                                        ^^^^^^ keyword.operator.comparison.sql
 --                                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                                 ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -14280,7 +14280,7 @@ SELECT * FROM t WHERE a LIKE_REGEX 'x_%' FLAG 'i' AND a NOT LIKE_REGEX 'y' ;
 --                                                                         ^ - meta.statement
 --                      ^^^^^^^^^^ keyword.operator.comparison.sql
 --                                 ^^^^^ meta.string.sql string.quoted.single.sql - meta.string.like - constant.other.wildcard
---                                       ^^^^ keyword.operator.word.sql
+--                                       ^^^^ keyword.operator.comparison.sql
 --                                            ^^^ meta.string.sql string.quoted.single.sql
 --                                                      ^^^ keyword.operator.logical.sql
 --                                                          ^^^^^^^^^^ keyword.operator.comparison.sql

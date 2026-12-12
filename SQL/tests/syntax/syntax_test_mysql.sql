@@ -14309,7 +14309,7 @@ WHERE supplier_name LIKE 'H%\__' ESCAPE '\\';
 --                          ^^ constant.character.escape.sql
 --                            ^ constant.other.wildcard.underscore.sql
 --                             ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                               ^^^^^^ keyword.operator.word.sql
+--                               ^^^^^^ keyword.operator.comparison.sql
 --                                      ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                       ^^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                         ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -14340,7 +14340,7 @@ WHERE supplier_name LIKE 'H%\_#_' ESCAPE '#';
 --                           ^ constant.other.wildcard.underscore.sql
 --                            ^^ constant.character.escape.sql
 --                              ^ punctuation.definition.string.end.sql
---                                ^^^^^^ keyword.operator.word.sql
+--                                ^^^^^^ keyword.operator.comparison.sql
 --                                       ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                        ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                         ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql

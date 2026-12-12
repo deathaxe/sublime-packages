@@ -5224,7 +5224,7 @@ contexts:
     # <new specification> ::= NEW <path-resolved user-defined type name> <SQL argument list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#new-specification
     - match: \b(?i:new)\b
-      scope: keyword.operator.word.new.sql
+      scope: keyword.other.new.sql
       push:
         - maybe-function-call-argument-list
         - expect-user-defined-type-name
@@ -6956,7 +6956,7 @@ contexts:
 
   maybe-like-escape:
     - match: \b(?i:escape)\b
-      scope: keyword.operator.word.sql
+      scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
 
@@ -7068,7 +7068,7 @@ contexts:
 
   maybe-xquery-option-flag-clause:
     - match: \b(?i:flag)\b
-      scope: keyword.operator.word.sql
+      scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
 
@@ -9311,7 +9311,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-term
     # (the lookahead tells the operator from multiset value constructors)
     - match: \b(?i:multiset)\b(?=\s+(?i:union|except|intersect)\b)
-      scope: keyword.operator.word.sql
+      scope: keyword.operator.set.sql
       push: maybe-multiset-set-operator-keyword
     # <member predicate part 2> ::= [ NOT ] MEMBER [ OF ] <multiset value expression>
     # <submultiset predicate part 2> ::= [ NOT ] SUBMULTISET [ OF ] <multiset value expression>
@@ -9323,13 +9323,13 @@ contexts:
 
   maybe-multiset-set-operator-keyword:
     - match: \b(?i:union|except|intersect)\b
-      scope: keyword.operator.word.sql
+      scope: keyword.operator.set.sql
       set: maybe-multiset-set-quantifier
     - include: else-pop
 
   maybe-multiset-set-quantifier:
     - match: \b(?i:all|distinct)\b
-      scope: keyword.operator.word.sql
+      scope: keyword.operator.set.sql
       pop: 1
     - include: else-pop
 
