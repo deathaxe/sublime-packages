@@ -6864,9 +6864,11 @@ contexts:
 
   tsql-inside-square-bracketed-identifier-part:
     # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
     - match: \]
       scope: punctuation.definition.identifier.end.sql
       pop: 1
+    - include: identifier-prototype
 
   expect-cursor-name:
     # see <open statement>: [ GLOBAL ] <cursor name>
