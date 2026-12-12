@@ -5815,6 +5815,11 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
     - match: \b(?i:(?:application|server)(?=\s+role::))\b
       scope: keyword.other.ddl.sql
+    # <class type> of full-text securables (FULLTEXT CATALOG)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
+    - match: |-
+        \b(?xi: fulltext(?=\s+catalog::) )\b
+      scope: keyword.other.ddl.sql
     - match: \b(?i:(\w+))(::)
       captures:
         1: keyword.other.ddl.sql

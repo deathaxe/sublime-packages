@@ -16819,6 +16819,15 @@ GRANT ALTER ANY EVENT SESSION, ALTER ANY EVENT NOTIFICATION TO u;
 --                                                          ^^ keyword.other.dcl.sql
 --                                                             ^ meta.role-name.sql
 
+-- GRANT <permission> ON FULLTEXT CATALOG :: <fulltext catalog name> TO <principal>
+GRANT CONTROL ON FULLTEXT CATALOG::c TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                       ^ - meta.statement
+--               ^^^^^^^^ keyword.other.ddl.sql
+--                        ^^^^^^^ keyword.other.ddl.sql
+--                               ^^ punctuation.accessor.double-colon.tsql
+--                                 ^ meta.other-name.sql
+
 -- GRANT CREATE DDL EVENT NOTIFICATION , CREATE TRACE EVENT NOTIFICATION TO <principal>
 GRANT CREATE DDL EVENT NOTIFICATION, CREATE TRACE EVENT NOTIFICATION TO u;
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
