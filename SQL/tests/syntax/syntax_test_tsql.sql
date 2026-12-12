@@ -435,6 +435,19 @@ ALTER AUTHORIZATION ON SCHEMA::s TO u;
 --                                  ^ meta.role-name.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- ALTER AUTHORIZATION ON SERVER ROLE :: <server role name> TO <principal name>
+ALTER AUTHORIZATION ON SERVER ROLE::auditors TO sa;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.role
+--                                                ^ - meta.statement
+--                  ^^ keyword.context.resource.tsql
+--                     ^^^^^^ storage.type.tsql
+--                            ^^^^ storage.type.tsql
+--                                ^^ punctuation.accessor.double-colon.tsql
+--                                  ^^^^^^^^ meta.role-name.sql
+--                                           ^^ keyword.context.sql
+--                                              ^^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER BROKER PRIORITY statements
 -- ----------------------------------------------------------------------------
@@ -2987,6 +3000,15 @@ ALTER TABLE t ALTER COLUMN encryption INT;
 --                  ^^^^^^ keyword.other.ddl.sql
 --                         ^^^^^^^^^^ meta.column-name.sql
 --                                    ^^^ storage.type.sql
+
+-- ALTER TABLE <table name> DROP <column name> (columns named like privilege target words)
+ALTER TABLE t DROP master, encryption, policy, security;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^ meta.column-name.sql
+--                         ^^^^^^^^^^ meta.column-name.sql
+--                                     ^^^^^^ meta.column-name.sql
+--                                             ^^^^^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -13915,6 +13937,108 @@ GRANT ALTER SERVER STATE, CONTROL SERVER TO u;
 --                                ^^^^^^ constant.language.tsql
 --                                          ^ meta.role-name.sql
 
+-- GRANT ALTER ANY SECURITY POLICY TO <principal>
+GRANT ALTER ANY SECURITY POLICY TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                  ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^^^ constant.language.sql
+--                       ^^^^^^ constant.language.sql
+--                              ^^ keyword.context.sql
+--                                 ^ meta.role-name.sql
+
+-- GRANT ALTER ANY COLUMN MASTER KEY DEFINITION , ALTER ANY COLUMN ENCRYPTION KEY
+--   TO <principal>
+GRANT ALTER ANY COLUMN MASTER KEY DEFINITION, ALTER ANY COLUMN ENCRYPTION KEY TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                                ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^ constant.language.sql
+--                     ^^^^^^ constant.language.sql
+--                            ^^^ constant.language.sql
+--                                ^^^^^^^^^^ constant.language.tsql
+--                                          ^ punctuation.separator.sequence.sql
+--                                            ^^^^^ keyword.other.verb.ddl.sql
+--                                                  ^^^ constant.language.tsql
+--                                                      ^^^^^^ constant.language.sql
+--                                                             ^^^^^^^^^^ constant.language.sql
+--                                                                        ^^^ constant.language.sql
+--                                                                               ^ meta.role-name.sql
+
+-- GRANT ALTER ANY COLUMN MASTER KEY TO <principal>
+GRANT ALTER ANY COLUMN MASTER KEY TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                    ^ - meta.statement
+--              ^^^^^^ constant.language.sql
+--                     ^^^^^^ constant.language.sql
+--                            ^^^ constant.language.sql
+--                                ^^ keyword.context.sql
+
+-- GRANT VIEW ANY COLUMN MASTER KEY DEFINITION ,
+--   VIEW ANY COLUMN ENCRYPTION KEY DEFINITION TO <principal>
+GRANT VIEW ANY COLUMN MASTER KEY DEFINITION,
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^ constant.language.tsql
+--         ^^^ constant.language.tsql
+--             ^^^^^^ constant.language.sql
+--                    ^^^^^^ constant.language.sql
+--                           ^^^ constant.language.sql
+--                               ^^^^^^^^^^ constant.language.tsql
+--                                         ^ punctuation.separator.sequence.sql
+    VIEW ANY COLUMN ENCRYPTION KEY DEFINITION TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                ^ - meta.statement
+--  ^^^^ constant.language.tsql
+--       ^^^ constant.language.tsql
+--           ^^^^^^ constant.language.sql
+--                  ^^^^^^^^^^ constant.language.sql
+--                             ^^^ constant.language.sql
+--                                 ^^^^^^^^^^ constant.language.tsql
+--                                               ^ meta.role-name.sql
+
+-- GRANT <permission> ON APPLICATION ROLE :: <application role name> TO <principal>
+GRANT CONTROL ON APPLICATION ROLE::weekly_receipts TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                     ^ - meta.statement
+--    ^^^^^^^ constant.language.tsql
+--            ^^ keyword.context.resource.tsql
+--               ^^^^^^^^^^^ storage.type.tsql
+--                           ^^^^ storage.type.tsql
+--                               ^^ punctuation.accessor.double-colon.tsql
+--                                 ^^^^^^^^^^^^^^^ meta.role-name.sql
+--                                                 ^^ keyword.context.sql
+--                                                    ^ meta.role-name.sql
+
+-- GRANT <permission> ON SERVER ROLE :: <server role name> TO <principal>
+GRANT ALTER ON SERVER ROLE::auditors TO l;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                       ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^ keyword.context.resource.tsql
+--             ^^^^^^ storage.type.tsql
+--                    ^^^^ storage.type.tsql
+--                        ^^ punctuation.accessor.double-colon.tsql
+--                          ^^^^^^^^ meta.role-name.sql
+--                                      ^ meta.role-name.sql
+
+-- GRANT <privilege> ( <column name> [ , ... ] ) ON <table name> TO <principal>
+--   (columns named like privilege target words)
+GRANT SELECT (master, encryption, policy, security), UPDATE (column) ON t TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--            ^^^^^^ meta.column-name.sql
+--                    ^^^^^^^^^^ meta.column-name.sql
+--                                ^^^^^^ meta.column-name.sql
+--                                        ^^^^^^^^ meta.column-name.sql
+--                                                           ^^^^^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- IF statements
 -- ----------------------------------------------------------------------------
@@ -16621,6 +16745,17 @@ REVOKE CREATE EXTERNAL MODEL, EXECUTE ON EXTERNAL MODEL::m FROM u;
 --                                                         ^^^^ keyword.context.sql
 --                                                              ^ meta.role-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
+
+-- REVOKE ALTER ANY SECURITY POLICY FROM <principal>
+REVOKE ALTER ANY SECURITY POLICY FROM u;
+-- <- meta.statement.revoke.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                     ^ - meta.statement
+--     ^^^^^ keyword.other.verb.ddl.sql
+--           ^^^ constant.language.tsql
+--               ^^^^^^^^ constant.language.sql
+--                        ^^^^^^ constant.language.sql
+--                                    ^ meta.role-name.sql
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements

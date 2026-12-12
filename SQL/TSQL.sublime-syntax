@@ -4846,6 +4846,11 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
     - match: \b(?i:external(?=\s+(?:language|model)::))\b
       scope: storage.type.tsql
+    # <class type> of application and server roles (APPLICATION ROLE | SERVER ROLE)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-principal-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
+    - match: \b(?i:(?:application|server)(?=\s+role::))\b
+      scope: storage.type.tsql
     - match: \b(?i:(\w+))(::)
       captures:
         1: storage.type.tsql
@@ -4875,16 +4880,18 @@ contexts:
     # the Service Broker CONTRACT | MESSAGE TYPE | QUEUE | REMOTE SERVICE BINDING | ROUTE
     # | SERVICE, ALTER ANY EXTERNAL { DATA SOURCE | FILE FORMAT | JOB | LANGUAGE | LIBRARY
     # | MODEL | STREAM }, CREATE [ ANY ] EXTERNAL { LANGUAGE | LIBRARY | MODEL } and EXECUTE ANY
-    # EXTERNAL { ENDPOINT | SCRIPT } (not in ddl_target_other: ALTER TABLE ... DROP <name> must
-    # not end at the word; TYPE is in it)
+    # EXTERNAL { ENDPOINT | SCRIPT }, ALTER ANY SECURITY POLICY, ALTER ANY COLUMN MASTER KEY
+    # [ DEFINITION ], ALTER ANY COLUMN ENCRYPTION KEY and VIEW ANY COLUMN { MASTER | ENCRYPTION }
+    # KEY DEFINITION (not in ddl_target_other: ALTER TABLE ... DROP <name> must not end at the
+    # word; TYPE is in it)
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
     - meta_prepend: true
     - match: |-
-        (?xi)\b(?: binding | configuration | contract | data | endpoint | external | file | format
-          | job | language | library | message | model | queue | remote | route | script | service
-          | source | stream )\b
+        (?xi)\b(?: binding | column | configuration | contract | data | encryption | endpoint
+          | external | file | format | job | language | library | master | message | model
+          | policy | queue | remote | route | script | security | service | source | stream )\b
       scope: constant.language.sql
 
 ###[ WITH EXPRESSIONS ]########################################################
