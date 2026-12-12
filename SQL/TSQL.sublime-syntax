@@ -52,9 +52,12 @@ contexts:
     - include: tsql-create-broker-priority
     - include: tsql-create-catalog
     - include: tsql-create-certificate
+    - include: tsql-create-column-key
     - include: tsql-create-contract
     - include: tsql-create-credential
+    - include: tsql-create-cryptographic-provider
     - include: tsql-create-external
+    - include: tsql-database-encryption-key
     - include: tsql-master-key
     - include: tsql-create-key
     - include: tsql-create-login
@@ -64,6 +67,7 @@ contexts:
     - include: tsql-create-remote-service-binding
     - include: tsql-create-route
     - include: tsql-create-rule
+    - include: tsql-create-security-policy
     - include: tsql-create-service
     - include: tsql-create-statistics
     - include: tsql-create-synonym
@@ -274,14 +278,19 @@ contexts:
 
   tsql-inside-create-certificate-statement:
     - include: authorization-clauses
-    - match: \b(?i:from)\b
-      scope: keyword.other.ddl.sql
-      push: tsql-inside-create-certificate-from-clause
+    - include: tsql-file-source-from-clauses
     - include: tsql-encryption-clauses
     - include: create-with-clauses
     - include: inside-create-common-statement
 
-  tsql-inside-create-certificate-from-clause:
+  tsql-file-source-from-clauses:
+    # FROM <existing keys> of CREATE CERTIFICATE, FROM FILE = <path> of CREATE | ALTER
+    # CRYPTOGRAPHIC PROVIDER
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-inside-file-source-from-clause
+
+  tsql-inside-file-source-from-clause:
     - include: tsql-assembly-or-file-sources
     - include: else-pop
 
@@ -358,6 +367,34 @@ contexts:
 
   tsql-inside-create-credential-statement:
     - include: create-with-clauses
+    - include: inside-create-common-statement
+
+###[ DDL CREATE CRYPTOGRAPHIC PROVIDER STATEMENTS ]#############################
+
+  tsql-create-cryptographic-provider:
+    # <create cryptographic provider statement> ::= CREATE CRYPTOGRAPHIC PROVIDER
+    #   <provider name> FROM FILE = <path of dll>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-cryptographic-provider-transact-sql
+    - match: \b(?i:cryptographic)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-cryptographic-provider-keyword
+
+  tsql-maybe-create-cryptographic-provider-keyword:
+    - match: \b(?i:provider)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-cryptographic-provider-meta
+        - tsql-inside-create-cryptographic-provider-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-cryptographic-provider-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.cryptographic-provider.sql
+    - include: immediately-pop
+
+  tsql-inside-create-cryptographic-provider-statement:
+    - include: tsql-file-source-from-clauses
     - include: inside-create-common-statement
 
 ###[ DDL CREATE DATA SOURCE STATEMENTS ]#######################################
@@ -450,6 +487,25 @@ contexts:
 
 ###[ DDL CREATE KEY STATEMENTS ]###############################################
 
+  tsql-create-column-key:
+    # <create column master key statement> ::= CREATE COLUMN MASTER KEY <key name>
+    #   WITH ( KEY_STORE_PROVIDER_NAME = '<key store provider name>' , KEY_PATH = '<key path>'
+    #   [ , ENCLAVE_COMPUTATIONS ( SIGNATURE = <signature> ) ] )
+    # <create column encryption key statement> ::= CREATE COLUMN ENCRYPTION KEY <key name>
+    #   WITH VALUES ( COLUMN_MASTER_KEY = <column master key name> ,
+    #   ALGORITHM = '<algorithm name>' , ENCRYPTED_VALUE = <varbinary literal> ) [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-encryption-key-transact-sql
+    - match: \b(?i:column(?=\s+(?:master|encryption)\b))\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-column-key-keyword
+
+  tsql-maybe-create-column-key-keyword:
+    - match: \b(?i:master|encryption)\b
+      scope: keyword.other.ddl.sql
+    - include: tsql-create-key
+    - include: else-pop
+
   tsql-create-key:
     # <create asymmetric key statement> ::= CREATE ASYMMETRIC KEY <asym key name>
     #   [ AUTHORIZATION <database principal name> ] [ FROM <asym key source> ]
@@ -485,6 +541,7 @@ contexts:
     # <encryption clause> ::= { ENCRYPTION | DECRYPTION } BY <encrypting mechanism> [ , ... ]
     # <encrypting mechanism> ::= CERTIFICATE <certificate name> | ASYMMETRIC KEY <asym key name>
     #   | SYMMETRIC KEY <symmetric key name> | PASSWORD = '<password>' | SERVICE MASTER KEY
+    #   | SERVER CERTIFICATE <encryptor name> | SERVER ASYMMETRIC KEY <encryptor name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
     - match: \b(?i:encryption|decryption)\b
@@ -502,7 +559,7 @@ contexts:
     - match: \b(?i:password)\b
       scope: storage.type.tsql
       set: tsql-maybe-string-assignment-value
-    - match: \b(?i:service|master)\b
+    - match: \b(?i:server|service|master)\b
       scope: storage.modifier.tsql
     - match: \b(?i:key)\b
       scope: storage.type.tsql
@@ -543,12 +600,63 @@ contexts:
     - match: \b(?i:encryption)\b
       scope: constant.language.with.tsql
       push: tsql-inside-encryption-clause
+    # see <create column master key statement>: WITH ( <option> [ , ... ] ),
+    # <create column encryption key statement>: WITH VALUES ( <option> [ , ... ] ) [ , ... ]
+    - include: tsql-option-groups
     - include: inside-create-with-clause
 
   tsql-key-meta:
     - meta_include_prototype: false
     - meta_scope: meta.key.sql
     - include: immediately-pop
+
+  tsql-database-encryption-key:
+    # <create database encryption key statement> ::= CREATE DATABASE ENCRYPTION KEY
+    #   WITH ALGORITHM = { AES_128 | AES_192 | AES_256 | TRIPLE_DES_3KEY }
+    #   ENCRYPTION BY SERVER { CERTIFICATE | ASYMMETRIC KEY } <encryptor name>
+    # <alter database encryption key statement> ::= ALTER DATABASE ENCRYPTION KEY
+    #   { { REGENERATE WITH ALGORITHM = { AES_128 | AES_192 | AES_256 | TRIPLE_DES_3KEY } }
+    #   | ENCRYPTION BY SERVER { CERTIFICATE | ASYMMETRIC KEY } <encryptor name> }
+    # <drop database encryption key statement> ::= DROP DATABASE ENCRYPTION KEY
+    # (DATABASE alone is a schema)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-encryption-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-encryption-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-encryption-key-transact-sql
+    - match: \b(?i:database(?=\s+encryption\s+key\b))\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-database-encryption-key-keyword
+
+  tsql-maybe-database-encryption-key-keyword:
+    - match: \b(?i:encryption)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-key-meta
+        - tsql-inside-database-encryption-key-statement
+    - include: else-pop
+
+  tsql-inside-database-encryption-key-statement:
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - match: \b(?i:regenerate)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-inside-database-encryption-key-with-clause
+    - include: tsql-encryption-clauses
+    - include: else-pop
+
+  tsql-inside-database-encryption-key-with-clause:
+    # WITH ALGORITHM = <algorithm>
+    - match: \b(?i:algorithm)\b
+      scope: constant.language.with.tsql
+      set:
+        - tsql-with-other-assignment
+        - tsql-maybe-assignment-operator
+    - include: else-pop
 
   tsql-master-key:
     # <create master key statement> ::= CREATE MASTER KEY
@@ -1075,9 +1183,17 @@ contexts:
 
   inside-create-role-statement:
     # <create role statement> ::= CREATE ROLE <role name> [ AUTHORIZATION <owner name> ]
+    # <create server role statement> ::= CREATE SERVER ROLE <role name>
+    #   [ AUTHORIZATION <server principal> ]
+    # <create application role statement> ::= CREATE APPLICATION ROLE <application role name>
+    #   WITH PASSWORD = '<password>' [ , DEFAULT_SCHEMA = <schema name> ]
+    # (APPLICATION, SERVER: ddl_target_other_prefixes)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-role-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-role-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-application-role-transact-sql
     - meta_prepend: true
     - include: authorization-clauses
+    - include: create-with-clauses
 
 ###[ DDL CREATE ROUTE STATEMENTS ]#############################################
 
@@ -1237,6 +1353,91 @@ contexts:
         - tsql-with-other-assignment
         - tsql-maybe-with-group-assignment
     - include: tsql-with-simple-option-list
+
+###[ DDL CREATE SECURITY POLICY STATEMENTS ]###################################
+
+  tsql-create-security-policy:
+    # <create security policy statement> ::= CREATE SECURITY POLICY
+    #   [ <schema name> . ] <security policy name>
+    #   <security predicate clause> [ , ... ]
+    #   [ WITH ( STATE = { ON | OFF } [ , ] [ SCHEMABINDING = { ON | OFF } ] ) ]
+    #   [ NOT FOR REPLICATION ]
+    # <security predicate clause> ::= ADD [ FILTER | BLOCK ] PREDICATE
+    #   <predicate function name> ( { <column name> | <expression> } [ , ... ] )
+    #   ON <table name> [ <block dml operation> ]
+    # <block dml operation> ::= AFTER { INSERT | UPDATE } | BEFORE { UPDATE | DELETE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-security-policy-transact-sql
+    - match: \b(?i:security)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-security-policy-keyword
+
+  tsql-maybe-create-security-policy-keyword:
+    - match: \b(?i:policy)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-security-policy-meta
+        - tsql-inside-create-security-policy-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-inside-create-security-policy-statement:
+    - include: tsql-security-policy-clauses
+    - include: inside-create-common-statement
+
+  tsql-security-policy-clauses:
+    # { ADD | ALTER | DROP } [ FILTER | BLOCK ] PREDICATE ... of CREATE | ALTER SECURITY POLICY
+    # (only before FILTER, BLOCK or PREDICATE: ALTER and DROP also start the next statement)
+    - match: \b(?i:(?:add|alter|drop)(?=\s+(?:filter|block|predicate)\b))\b
+      scope: keyword.other.ddl.sql
+      push: tsql-maybe-security-predicate-keyword
+    # (other ALTER | DROP and WITH <query name> AS ( start the next statement)
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - include: tsql-with-group-clauses
+    # NOT FOR REPLICATION
+    - include: not-operators
+    - include: tsql-for-replication-clauses
+
+  tsql-maybe-security-predicate-keyword:
+    - match: \b(?i:filter|block)\b
+      scope: keyword.other.ddl.tsql
+    - match: \b(?i:predicate)\b
+      scope: keyword.other.ddl.tsql
+      set:
+        - tsql-maybe-block-dml-operation
+        - tsql-maybe-security-predicate-on-clause
+        - tsql-maybe-security-predicate-function
+    - include: else-pop
+
+  tsql-maybe-block-dml-operation:
+    # <block dml operation>
+    - match: \b(?i:after|before)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-block-dml-operation-keyword
+    - include: else-pop
+
+  tsql-maybe-block-dml-operation-keyword:
+    - match: \b(?i:insert|update|delete)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-security-predicate-function:
+    # <predicate function name> ( { <column name> | <expression> } [ , ... ] )
+    # (DROP [ FILTER | BLOCK ] PREDICATE ON <table name> names none)
+    - include: user-defined-function-calls
+    - include: else-pop
+
+  tsql-maybe-security-predicate-on-clause:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      set: expect-table-name
+    - include: else-pop
+
+  tsql-security-policy-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.security-policy.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
@@ -1540,8 +1741,10 @@ contexts:
     - include: tsql-drop-broker-priority
     - include: tsql-drop-catalog
     - include: tsql-drop-certificate
+    - include: tsql-drop-column-key
     - include: tsql-drop-contract
     - include: tsql-drop-credential
+    - include: tsql-drop-cryptographic-provider
     - include: tsql-drop-external
     - include: tsql-drop-key
     - include: tsql-drop-message-type
@@ -1549,10 +1752,12 @@ contexts:
     - include: tsql-drop-remote-service-binding
     - include: tsql-drop-route
     - include: tsql-drop-rule
+    - include: tsql-drop-security-policy
     - include: tsql-drop-service
     - include: tsql-drop-statistics
     - include: tsql-drop-synonym
     - include: tsql-partition-object
+    - include: tsql-database-encryption-key
     - include: tsql-master-key
     - include: drop-sequence
     - include: drop-type
@@ -1661,6 +1866,24 @@ contexts:
         - inside-drop-common-statement
         - expect-other-name
 
+###[ DDL DROP CRYPTOGRAPHIC PROVIDER STATEMENTS ]###############################
+
+  tsql-drop-cryptographic-provider:
+    # <drop cryptographic provider statement> ::= DROP CRYPTOGRAPHIC PROVIDER <provider name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-cryptographic-provider-transact-sql
+    - match: \b(?i:cryptographic)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-cryptographic-provider-keyword
+
+  tsql-maybe-drop-cryptographic-provider-keyword:
+    - match: \b(?i:provider)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-cryptographic-provider-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
 ###[ DDL DROP DATA SOURCE STATEMENTS ]#########################################
 
   tsql-drop-data-source:
@@ -1739,6 +1962,21 @@ contexts:
     - include: index-name-separators
 
 ###[ DDL DROP KEY STATEMENTS ]#################################################
+
+  tsql-drop-column-key:
+    # <drop column master key statement> ::= DROP COLUMN MASTER KEY <key name>
+    # <drop column encryption key statement> ::= DROP COLUMN ENCRYPTION KEY <key name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-encryption-key-transact-sql
+    - match: \b(?i:column(?=\s+(?:master|encryption)\b))\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-column-key-keyword
+
+  tsql-maybe-drop-column-key-keyword:
+    - match: \b(?i:master|encryption)\b
+      scope: keyword.other.ddl.sql
+    - include: tsql-drop-key
+    - include: else-pop
 
   tsql-drop-key:
     # <drop asymmetric key statement> ::= DROP ASYMMETRIC KEY <key name>
@@ -1906,6 +2144,26 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: expect-database-name
 
+###[ DDL DROP SECURITY POLICY STATEMENTS ]#####################################
+
+  tsql-drop-security-policy:
+    # <drop security policy statement> ::= DROP SECURITY POLICY [ IF EXISTS ]
+    #   [ <schema name> . ] <security policy name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-security-policy-transact-sql
+    - match: \b(?i:security)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-security-policy-keyword
+
+  tsql-maybe-drop-security-policy-keyword:
+    - match: \b(?i:policy)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-security-policy-meta
+        - inside-drop-common-statement
+        - expect-other-name
+        - maybe-if-exists-clause
+    - include: else-pop
+
 ###[ DDL DROP SERVICE STATEMENTS ]#############################################
 
   tsql-drop-service:
@@ -1971,17 +2229,21 @@ contexts:
     - include: tsql-alter-broker-priority
     - include: tsql-alter-catalog
     - include: tsql-alter-certificate
+    - include: tsql-alter-column-key
     - include: tsql-alter-configuration
     - include: tsql-alter-credential
+    - include: tsql-alter-cryptographic-provider
     - include: tsql-alter-external
     - include: tsql-alter-message-type
     - include: tsql-alter-queue
     - include: tsql-alter-remote-service-binding
     - include: tsql-alter-route
+    - include: tsql-alter-security-policy
     - include: tsql-alter-service
     - include: tsql-alter-trigger
     - include: tsql-alter-view
     - include: tsql-partition-object
+    - include: tsql-database-encryption-key
     - include: tsql-master-key
     - include: tsql-alter-key
     - include: tsql-alter-login
@@ -2066,6 +2328,11 @@ contexts:
   tsql-rebuild-keywords:
     # REBUILD | REORGANIZE of ALTER FULLTEXT CATALOG | QUEUE
     - match: \b(?i:rebuild|reorganize)\b
+      scope: keyword.other.ddl.tsql
+
+  tsql-status-keywords:
+    # <status option> ::= ENABLE | DISABLE of ALTER LOGIN, ALTER CRYPTOGRAPHIC PROVIDER
+    - match: \b(?i:enable|disable)\b
       scope: keyword.other.ddl.tsql
 
 ###[ DDL ALTER ASSEMBLY STATEMENTS ]###########################################
@@ -2194,6 +2461,32 @@ contexts:
         - inside-alter-other-statement
         - expect-other-name
 
+###[ DDL ALTER CRYPTOGRAPHIC PROVIDER STATEMENTS ]##############################
+
+  tsql-alter-cryptographic-provider:
+    # <alter cryptographic provider statement> ::= ALTER CRYPTOGRAPHIC PROVIDER <provider name>
+    #   [ FROM FILE = <path of dll> ] [ ENABLE | DISABLE ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-cryptographic-provider-transact-sql
+    - match: \b(?i:cryptographic)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-cryptographic-provider-keyword
+
+  tsql-maybe-alter-cryptographic-provider-keyword:
+    - match: \b(?i:provider)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-cryptographic-provider-meta
+        - tsql-inside-alter-cryptographic-provider-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-cryptographic-provider-statement:
+    # (ENABLE | DISABLE TRIGGER starts the next statement)
+    - include: pop-before-statement-end
+    - include: tsql-file-source-from-clauses
+    - include: tsql-status-keywords
+    - include: inside-alter-common-statement
+
 ###[ DDL ALTER DATA SOURCE STATEMENTS ]########################################
 
   tsql-alter-data-source:
@@ -2268,11 +2561,7 @@ contexts:
     - match: \b(?i:set)\b
       scope: keyword.other.ddl.tsql
       push: tsql-maybe-with-group
-    - match: \b(?i:with)\b
-      scope: keyword.other.tsql
-      push:
-        - with-clause-meta
-        - tsql-maybe-with-group
+    - include: tsql-with-group-clauses
 
   tsql-maybe-alter-index-partition-value:
     - include: equals-assignment-operators
@@ -2289,6 +2578,22 @@ contexts:
       pop: 2
 
 ###[ DDL ALTER KEY STATEMENTS ]################################################
+
+  tsql-alter-column-key:
+    # <alter column encryption key statement> ::= ALTER COLUMN ENCRYPTION KEY <key name>
+    #   { ADD | DROP } VALUE ( COLUMN_MASTER_KEY = <column master key name>
+    #   [ , ALGORITHM = '<algorithm name>' , ENCRYPTED_VALUE = <varbinary literal> ] )
+    # (no ALTER COLUMN MASTER KEY)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-column-encryption-key-transact-sql
+    - match: \b(?i:column(?=\s+encryption\b))\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-column-key-keyword
+
+  tsql-maybe-alter-column-key-keyword:
+    - match: \b(?i:encryption)\b
+      scope: keyword.other.ddl.sql
+    - include: tsql-alter-key
+    - include: else-pop
 
   tsql-alter-key:
     # <alter symmetric key statement> ::= ALTER SYMMETRIC KEY <key name>
@@ -2307,6 +2612,10 @@ contexts:
   tsql-inside-alter-key-statement:
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
+    # see <alter column encryption key statement>: { ADD | DROP } VALUE ( <option> [ , ... ] )
+    - match: \b(?i:value)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-with-group
     - include: tsql-encryption-clauses
     - include: inside-alter-common-statement
 
@@ -2381,8 +2690,7 @@ contexts:
         - expect-role-name
 
   tsql-inside-alter-login-statement:
-    - match: \b(?i:enable|disable)\b
-      scope: keyword.other.ddl.tsql
+    - include: tsql-status-keywords
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER MESSAGE TYPE STATEMENTS ]#######################################
@@ -2509,6 +2817,16 @@ contexts:
 
   inside-alter-role-statement:
     # see <alter role statement>
+    # <alter server role statement> ::= ALTER SERVER ROLE <server role name>
+    #   { ADD MEMBER <server principal> | DROP MEMBER <server principal>
+    #   | WITH NAME = <new server role name> }
+    # <alter application role statement> ::= ALTER APPLICATION ROLE <application role name>
+    #   WITH <set item> [ , ... ]
+    # <set item> ::= NAME = <new application role name> | PASSWORD = '<password>'
+    #   | DEFAULT_SCHEMA = <schema name>
+    # (WITH: alter-common)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-role-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-application-role-transact-sql
     - meta_prepend: true
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
@@ -2643,6 +2961,39 @@ contexts:
       scope: constant.language.with.tsql
     - include: numbers
     - include: else-pop
+
+###[ DDL ALTER SECURITY POLICY STATEMENTS ]####################################
+
+  tsql-alter-security-policy:
+    # <alter security policy statement> ::= ALTER SECURITY POLICY
+    #   [ <schema name> . ] <security policy name>
+    #   [ { ADD [ FILTER | BLOCK ] PREDICATE <predicate function name>
+    #   ( { <column name> | <expression> } [ , ... ] ) ON <table name>
+    #   [ <block dml operation> ] }
+    #   | { ALTER [ FILTER | BLOCK ] PREDICATE <predicate function name>
+    #   ( { <column name> | <expression> } [ , ... ] ) ON <table name>
+    #   [ <block dml operation> ] }
+    #   | { DROP [ FILTER | BLOCK ] PREDICATE ON <table name> } ] [ , ... ]
+    #   [ WITH ( STATE = { ON | OFF } [ , ] [ SCHEMABINDING = { ON | OFF } ] ) ]
+    #   [ NOT FOR REPLICATION ]
+    # (see <create security policy statement>)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-security-policy-transact-sql
+    - match: \b(?i:security)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-security-policy-keyword
+
+  tsql-maybe-alter-security-policy-keyword:
+    - match: \b(?i:policy)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-security-policy-meta
+        - tsql-inside-alter-security-policy-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-security-policy-statement:
+    - include: tsql-security-policy-clauses
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER SERVICE STATEMENTS ]############################################
 
@@ -4184,9 +4535,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
     - include: tsql-routine-with-clauses
     # see <create procedure statement>: FOR REPLICATION
-    - match: \b(?i:for)\b
-      scope: keyword.other.ddl.tsql
-      push: tsql-inside-function-for-clause
+    - include: tsql-for-replication-clauses
 
   expect-returns-type:
     # <function return> ::= RETURNS <return data type> | RETURNS TABLE
@@ -4198,6 +4547,12 @@ contexts:
       captures:
         1: punctuation.definition.variable.tsql
       set: tsql-maybe-built-in-type
+
+  tsql-for-replication-clauses:
+    # FOR REPLICATION of CREATE PROCEDURE, NOT FOR REPLICATION of CREATE | ALTER SECURITY POLICY
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-inside-function-for-clause
 
   tsql-inside-function-for-clause:
     - include: tsql-replication-modifiers
@@ -4705,6 +5060,14 @@ contexts:
     - include: onoff-constants
     - include: else-pop
 
+  tsql-with-group-clauses:
+    # WITH ( <option> [ , ... ] ) of ALTER INDEX, CREATE | ALTER SECURITY POLICY
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - tsql-maybe-with-group
+
   tsql-with-options-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
@@ -5051,8 +5414,13 @@ variables:
     | database | key | login | role | rule | schema | sequence | statistics | synonym | trigger
     | type | user | view )
   # ASYMMETRIC KEY, SYMMETRIC KEY, DATABASE SCOPED CREDENTIAL, BROKER PRIORITY (DATABASE alone
-  # is a schema; FULLTEXT CATALOG: FULLTEXT is an index modifier)
-  ddl_target_other_prefixes: (?i:asymmetric|symmetric|database(?=\s+scoped\b)|scoped|broker)
+  # is a schema; FULLTEXT CATALOG: FULLTEXT is an index modifier); APPLICATION ROLE and SERVER
+  # ROLE are roles (SERVER only before ROLE: CONTROL SERVER, ALTER SERVER STATE)
+  # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-application-role-transact-sql
+  # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-role-transact-sql
+  ddl_target_other_prefixes: |-
+    (?xi: application | asymmetric | symmetric | database(?=\s+scoped\b) | scoped | broker
+    | server(?=\s+role\b) )
   # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
   # SYNONYM
 

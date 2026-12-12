@@ -347,6 +347,58 @@ ALTER AGGREGATE x;
 --              ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
+-- ALTER APPLICATION ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER APPLICATION ROLE <application role name> WITH NAME = <new application role name>
+ALTER APPLICATION ROLE weekly_receipts WITH NAME = receipts_ledger;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.role
+--                ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--                                                                ^ punctuation.terminator.statement.sql - meta.statement - meta.role - meta.clause
+--    ^^^^^^^^^^^ keyword.other.ddl.sql
+--                ^^^^ keyword.other.ddl.sql
+--                     ^^^^^^^^^^^^^^^ meta.role-name.sql
+--                                     ^^^^ keyword.other.tsql
+--                                          ^^^^ constant.language.with.tsql
+--                                               ^ keyword.operator.assignment.tsql
+--                                                 ^^^^^^^^^^^^^^^ string.unquoted.sql
+
+-- ALTER APPLICATION ROLE <application role name> WITH NAME = <new application role name> ,
+--   PASSWORD = '<password>' , DEFAULT_SCHEMA = <schema name>
+ALTER APPLICATION ROLE receipts_ledger
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.role
+--                ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--    ^^^^^^^^^^^ keyword.other.ddl.sql
+--                ^^^^ keyword.other.ddl.sql
+--                     ^^^^^^^^^^^^^^^ meta.role-name.sql
+    WITH NAME = weekly_ledger,
+-- <- meta.statement.alter.sql meta.role.sql - meta.clause.with
+--^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--  ^^^^ keyword.other.tsql
+--       ^^^^ constant.language.with.tsql
+--            ^ keyword.operator.assignment.tsql
+--              ^^^^^^^^^^^^^ string.unquoted.sql
+--                           ^ punctuation.separator.sequence.sql
+    PASSWORD = '897yUUbv77bsrEE00nk2i',
+-- <- meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--  ^^^^^^^^ constant.language.with.tsql
+--           ^ keyword.operator.assignment.tsql
+--             ^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                    ^ punctuation.separator.sequence.sql
+    DEFAULT_SCHEMA = Production;
+-- <- meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--                             ^ punctuation.terminator.statement.sql - meta.statement - meta.role - meta.clause
+--  ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                 ^ keyword.operator.assignment.tsql
+--                   ^^^^^^^^^^ string.unquoted.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER ASSEMBLY statements
 -- ----------------------------------------------------------------------------
 
@@ -428,6 +480,87 @@ ALTER CERTIFICATE c WITH ACTIVE FOR BEGIN_DIALOG = ON;
 --                                               ^ meta.clause.with.sql keyword.operator.assignment.tsql
 --                                                 ^^ meta.clause.with.sql constant.language.boolean.sql
 --                                                   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER COLUMN ENCRYPTION KEY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER COLUMN ENCRYPTION KEY <key name> ADD VALUE
+--   ( COLUMN_MASTER_KEY = <column master key name> ,
+--   ALGORITHM = '<algorithm name>' , ENCRYPTED_VALUE = <varbinary literal> )
+ALTER COLUMN ENCRYPTION KEY MyCEK
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key
+--                      ^^^^^^^^^ meta.statement.alter.sql meta.key.sql
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^ keyword.other.ddl.sql
+--                          ^^^^^ meta.other-name.sql
+ADD VALUE
+-- <- meta.statement.alter.sql meta.key.sql keyword.other.ddl.sql
+--^^^^^^^ meta.statement.alter.sql meta.key.sql
+--^ keyword.other.ddl.sql
+--  ^^^^^ keyword.other.ddl.tsql
+(
+-- <- meta.statement.alter.sql meta.key.sql meta.group.sql punctuation.section.group.begin.sql
+    COLUMN_MASTER_KEY = MyCMK2,
+-- <- meta.statement.alter.sql meta.key.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                    ^ keyword.operator.assignment.tsql
+--                      ^^^^^^ string.unquoted.sql
+--                            ^ punctuation.separator.sequence.sql
+    ALGORITHM = 'RSA_OAEP',
+-- <- meta.statement.alter.sql meta.key.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.group.sql
+--  ^^^^^^^^^ constant.language.with.tsql
+--            ^ keyword.operator.assignment.tsql
+--              ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                        ^ punctuation.separator.sequence.sql
+    ENCRYPTED_VALUE = 0x016E000001630075
+-- <- meta.statement.alter.sql meta.key.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                  ^ keyword.operator.assignment.tsql
+--                    ^^^^^^^^^^^^^^^^^^ meta.number.integer.hexadecimal.tsql
+);
+-- <- meta.statement.alter.sql meta.key.sql meta.group.sql punctuation.section.group.end.sql
+
+-- ALTER COLUMN ENCRYPTION KEY <key name> DROP VALUE
+--   ( COLUMN_MASTER_KEY = <column master key name> )
+ALTER COLUMN ENCRYPTION KEY MyCEK DROP VALUE (COLUMN_MASTER_KEY = MyCMK);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
+--                                                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.key - meta.group
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^^^ keyword.other.ddl.sql
+--                      ^^^ keyword.other.ddl.sql
+--                          ^^^^^ meta.other-name.sql
+--                                ^^^^ keyword.other.ddl.sql
+--                                     ^^^^^ keyword.other.ddl.tsql
+--                                           ^ meta.group.sql punctuation.section.group.begin.sql
+--                                            ^^^^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                              ^ meta.group.sql keyword.operator.assignment.tsql
+--                                                                ^^^^^ meta.group.sql string.unquoted.sql
+--                                                                     ^ meta.group.sql punctuation.section.group.end.sql
+
+-- ALTER COLUMN ENCRYPTION (incomplete)
+ALTER COLUMN ENCRYPTION;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key
+--                     ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER COLUMN MASTER KEY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER COLUMN MASTER KEY <key name> (no T-SQL statement)
+ALTER COLUMN MASTER KEY MyCMK;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^ - meta.key - keyword.other.ddl
 
 -- ----------------------------------------------------------------------------
 -- ALTER CONFIGURATION statements
@@ -615,6 +748,74 @@ ALTER DATABASE SCOPED CREDENTIAL c WITH IDENTITY = 'i';
 --                               ^ meta.other-name.sql
 --                                 ^^^^ meta.clause.with.sql keyword.other.tsql
 --                                      ^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
+
+-- ----------------------------------------------------------------------------
+-- ALTER CRYPTOGRAPHIC PROVIDER statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER CRYPTOGRAPHIC PROVIDER <provider name> DISABLE
+ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider DISABLE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
+--                                                   ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
+--    ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^^ keyword.other.ddl.sql
+--                           ^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                            ^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER CRYPTOGRAPHIC PROVIDER <provider name> FROM FILE = <path of dll>
+ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider FROM FILE = 'c:\SecurityProvider\SecurityProvider_v2.dll';
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
+--                                                                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
+--    ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^^^ keyword.other.ddl.sql
+--                           ^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                            ^^^^ keyword.other.ddl.sql
+--                                                 ^^^^ storage.type.tsql
+--                                                      ^ keyword.operator.assignment.tsql
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- ALTER CRYPTOGRAPHIC PROVIDER <provider name> FROM FILE = <path of dll> ENABLE
+ALTER CRYPTOGRAPHIC
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--    ^^^^^^^^^^^^^ keyword.other.ddl.sql
+    PROVIDER SecurityProvider
+--^^ meta.statement.alter.sql - meta.cryptographic-provider
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
+--  ^^^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^^^^^^^^^ meta.other-name.sql
+    FROM FILE = 'c:\SecurityProvider\SecurityProvider_v2.dll' ENABLE;
+-- <- meta.statement.alter.sql meta.cryptographic-provider.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
+--                                                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
+--  ^^^^ keyword.other.ddl.sql
+--       ^^^^ storage.type.tsql
+--            ^ keyword.operator.assignment.tsql
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                            ^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER CRYPTOGRAPHIC (incomplete)
+ALTER CRYPTOGRAPHIC;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--                 ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^^^^^^^ keyword.other.ddl.sql
+
+-- ALTER CRYPTOGRAPHIC PROVIDER <provider name> DISABLE (unterminated: ends before ENABLE TRIGGER)
+ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider DISABLE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
+--                                            ^^^^^^^ keyword.other.ddl.tsql
+ENABLE TRIGGER tr ON t;
+-- <- meta.statement.enable.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.enable.sql - meta.statement.alter - meta.cryptographic-provider
+--                    ^ - meta.statement
+--     ^^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE statements
@@ -990,6 +1191,61 @@ ALTER DATABASE d REMOVE;
 --                     ^ - meta.statement - meta.schema
 --               ^^^^^^ keyword.other.ddl.tsql
 --                     ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> SET <option> (a database named encryption)
+ALTER DATABASE encryption SET ENCRYPTION ON;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.key
+--                                         ^ - meta.statement - meta.schema
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^^^ meta.database-name.sql
+--                        ^^^ keyword.other.ddl.sql
+--                            ^^^^^^^^^^ constant.language.with.tsql
+--                                       ^^ constant.language.boolean.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER DATABASE ENCRYPTION KEY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER DATABASE ENCRYPTION KEY REGENERATE WITH ALGORITHM = AES_128
+ALTER DATABASE ENCRYPTION KEY REGENERATE WITH ALGORITHM = AES_128;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key - meta.schema
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.schema
+--                        ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql
+--                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.key - meta.clause
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^^^ keyword.other.ddl.sql
+--                        ^^^ keyword.other.ddl.sql
+--                            ^^^^^^^^^^ keyword.other.ddl.tsql
+--                                       ^^^^ keyword.other.sql
+--                                            ^^^^^^^^^ constant.language.with.tsql
+--                                                      ^ keyword.operator.assignment.tsql
+--                                                        ^^^^^^^ string.unquoted.sql
+
+-- ALTER DATABASE ENCRYPTION KEY ENCRYPTION BY SERVER CERTIFICATE <encryptor name>
+ALTER DATABASE ENCRYPTION KEY ENCRYPTION BY SERVER CERTIFICATE MyServerCert;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key - meta.schema
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.schema
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
+--                                                                         ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^^^ keyword.other.ddl.sql
+--                        ^^^ keyword.other.ddl.sql
+--                            ^^^^^^^^^^ keyword.other.tsql
+--                                       ^^ keyword.other.tsql
+--                                          ^^^^^^ storage.modifier.tsql
+--                                                 ^^^^^^^^^^^ storage.type.tsql
+--                                                             ^^^^^^^^^^^^ meta.other-name.sql
+
+-- ALTER DATABASE ENCRYPTION KEY REGENERATE WITH (incomplete)
+ALTER DATABASE ENCRYPTION KEY REGENERATE WITH;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.key
+--                        ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with
+--                                       ^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql keyword.other.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.key - meta.clause
+--                            ^^^^^^^^^^ keyword.other.ddl.tsql
 
 -- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
@@ -2072,6 +2328,160 @@ ALTER SCHEMA s TRANSFER TYPE::dbo.t;
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER SECURITY POLICY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SECURITY POLICY <schema name> . <security policy name>
+--   ADD FILTER PREDICATE <function> ( <column name> ) ON <table name> ,
+--   DROP FILTER PREDICATE ON <table name> ,
+--   ALTER BLOCK PREDICATE <function> ( <column name> , <expression> ) ON <table name> AFTER UPDATE
+ALTER SECURITY POLICY rls.SecPol
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
+--             ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^^^^ meta.other-name.sql
+    ADD FILTER PREDICATE rls.pred1(column1) ON dbo.t1,
+-- <- meta.statement.alter.sql meta.security-policy.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--  ^^^ keyword.other.ddl.sql
+--      ^^^^^^ keyword.other.ddl.tsql
+--             ^^^^^^^^^ keyword.other.ddl.tsql
+--                       ^^^^^^^^^ meta.function-call.sql variable.function.sql
+--                                ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                 ^^^^^^^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                        ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                          ^^ keyword.other.sql
+--                                             ^^^^^^ meta.table-name.sql
+--                                                   ^ punctuation.separator.sequence.sql
+    DROP FILTER PREDICATE ON dbo.t2,
+-- <- meta.statement.alter.sql meta.security-policy.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--  ^^^^ keyword.other.ddl.sql
+--       ^^^^^^ keyword.other.ddl.tsql
+--              ^^^^^^^^^ keyword.other.ddl.tsql
+--                        ^^ keyword.other.sql
+--                           ^^^^^^ meta.table-name.sql
+--                                 ^ punctuation.separator.sequence.sql
+    ALTER BLOCK PREDICATE rls.pred2(column2, 1) ON dbo.t3 AFTER UPDATE;
+-- <- meta.statement.alter.sql meta.security-policy.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--                                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
+--  ^^^^^ keyword.other.ddl.sql
+--        ^^^^^ keyword.other.ddl.tsql
+--              ^^^^^^^^^ keyword.other.ddl.tsql
+--                        ^^^^^^^^^ meta.function-call.sql variable.function.sql
+--                                  ^^^^^^^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                           ^ meta.function-call.sql meta.group.sql meta.number.integer.decimal.sql
+--                                              ^^ keyword.other.sql
+--                                                 ^^^^^^ meta.table-name.sql
+--                                                        ^^^^^ keyword.other.ddl.sql
+--                                                              ^^^^^^ keyword.other.ddl.sql
+
+-- ALTER SECURITY POLICY <security policy name> WITH ( STATE = OFF ) NOT FOR REPLICATION
+ALTER SECURITY POLICY pol1 WITH ( STATE = OFF ) NOT FOR REPLICATION;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
+--             ^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.clause.with
+--                         ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql meta.clause.with.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.clause.with
+--                                                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^ keyword.other.ddl.sql
+--                    ^^^^ meta.other-name.sql
+--                         ^^^^ keyword.other.tsql
+--                              ^ meta.group.sql punctuation.section.group.begin.sql
+--                                ^^^^^ meta.group.sql constant.language.with.tsql
+--                                      ^ meta.group.sql keyword.operator.assignment.tsql
+--                                        ^^^ meta.group.sql constant.language.boolean.sql
+--                                            ^ meta.group.sql punctuation.section.group.end.sql
+--                                              ^^^ keyword.operator.logical.sql
+--                                                  ^^^ keyword.other.ddl.tsql
+--                                                      ^^^^^^^^^^^ storage.modifier.tsql
+
+-- ALTER SECURITY POLICY <security policy name> WITH ( STATE = ON ) (unterminated statements)
+ALTER SECURITY POLICY pol1 WITH (STATE = ON)
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--                    ^^^^ meta.other-name.sql
+--                               ^^^^^ meta.group.sql constant.language.with.tsql
+ALTER SECURITY POLICY pol2 DROP BLOCK PREDICATE ON dbo.t
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--                    ^^^^ meta.other-name.sql
+--                         ^^^^ keyword.other.ddl.sql
+--                              ^^^^^ keyword.other.ddl.tsql
+--                                                 ^^^^^ meta.table-name.sql
+DROP SECURITY POLICY pol3
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.security-policy
+--            ^^^^^^^^^^^ meta.statement.drop.sql meta.security-policy.sql
+--                   ^^^^ meta.other-name.sql
+ALTER TABLE t DROP COLUMN c;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy - meta.table
+--^^^^ meta.statement.alter.sql - meta.security-policy - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.security-policy
+--    ^^^^^ keyword.other.ddl.sql
+
+-- ALTER SECURITY (incomplete)
+ALTER SECURITY;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
+--            ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^^ keyword.other.ddl.sql
+
+-- ALTER SECURITY POLICY <security policy name> ADD FILTER (incomplete)
+ALTER SECURITY POLICY pol1 ADD FILTER;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--                                   ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
+--                         ^^^ keyword.other.ddl.sql
+--                             ^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER SECURITY POLICY <security policy name> DROP FILTER PREDICATE (incomplete)
+ALTER SECURITY POLICY pol1 DROP FILTER PREDICATE;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
+--                         ^^^^ keyword.other.ddl.sql
+--                                     ^^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER SECURITY POLICY <security policy name> ALTER BLOCK PREDICATE <function> ( <column name> )
+--   ON <table name> AFTER (incomplete)
+ALTER SECURITY POLICY pol1 ALTER BLOCK PREDICATE f(c) ON t AFTER;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--                                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
+--                                                         ^^^^^ keyword.other.ddl.sql
+
+-- ALTER SECURITY POLICY <security policy name> ALTER BLOCK PREDICATE <function> ( <column name> )
+--   ON <table name> AFTER UPDATE (unterminated: ends before UPDATE)
+ALTER SECURITY POLICY pol1 ALTER BLOCK PREDICATE f(c) ON t AFTER UPDATE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--                                                         ^^^^^ keyword.other.ddl.sql
+--                                                               ^^^^^^ keyword.other.ddl.sql
+UPDATE t SET c = 1;
+-- <- meta.statement.update.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.security-policy
+--^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.statement.alter - meta.security-policy
+--                ^ - meta.statement
+--     ^ meta.table-name.sql
+
+-- ALTER SECURITY POLICY <security policy name> DROP FILTER PREDICATE ON <table name>
+--   (unterminated: ends before WITH <query name> AS)
+ALTER SECURITY POLICY pol1 DROP FILTER PREDICATE ON t
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.security-policy
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--                                                  ^ meta.table-name.sql
+WITH q AS (SELECT 1 AS a) SELECT a FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.alter - meta.security-policy
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.security-policy
+--                                       ^ - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- ALTER SEQUENCE statements
 -- ----------------------------------------------------------------------------
 
@@ -2089,6 +2499,50 @@ ALTER SEQUENCE dbo.s RESTART WITH 1;
 --                           ^^^^ keyword.other.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER SERVER ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SERVER ROLE <server role name> ADD MEMBER <server principal>
+ALTER SERVER ROLE Production ADD MEMBER Ted;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.role
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                                         ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^ keyword.other.ddl.sql
+--                ^^^^^^^^^^ meta.role-name.sql
+--                           ^^^ keyword.other.ddl.sql
+--                               ^^^^^^ keyword.other.ddl.sql
+--                                      ^^^ meta.role-name.sql
+
+-- ALTER SERVER ROLE <server role name> DROP MEMBER <server principal>
+ALTER SERVER ROLE Production DROP MEMBER [adventure-works\roberto0];
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.role
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                                                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^ keyword.other.ddl.sql
+--                ^^^^^^^^^^ meta.role-name.sql
+--                           ^^^^ keyword.other.ddl.sql
+--                                ^^^^^^ keyword.other.ddl.sql
+
+-- ALTER SERVER ROLE <server role name> WITH NAME = <new server role name>
+ALTER SERVER ROLE Product WITH NAME = Production;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.role
+--           ^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.role - meta.clause
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^ keyword.other.ddl.sql
+--                ^^^^^^^ meta.role-name.sql
+--                        ^^^^ keyword.other.tsql
+--                             ^^^^ constant.language.with.tsql
+--                                  ^ keyword.operator.assignment.tsql
+--                                    ^^^^^^^^^^ string.unquoted.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER SERVICE statements
@@ -2502,6 +2956,37 @@ ALTER TABLE t DROP configuration;
 --                              ^ - meta.statement
 --            ^^^^ keyword.other.ddl.sql - keyword.other.verb
 --                 ^^^^^^^^^^^^^ - keyword - constant
+
+-- ALTER TABLE <table name> DROP <column name> (a column named application)
+ALTER TABLE t DROP application;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.role
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^^^^^^ meta.column-name.sql
+
+-- ALTER TABLE <table name> DROP <column name> (a column named server)
+ALTER TABLE t DROP server;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.role
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^ meta.column-name.sql
+
+-- ALTER TABLE <table name> DROP COLUMN <column name> (a column named master)
+ALTER TABLE t DROP COLUMN master;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.key
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^ keyword.other.ddl.sql
+--                        ^^^^^^ meta.column-name.sql
+
+-- ALTER TABLE <table name> ALTER COLUMN <column name> <data type> (a column named encryption)
+ALTER TABLE t ALTER COLUMN encryption INT;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.key
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^^^^^^^^^^ meta.column-name.sql
+--                                    ^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -3658,6 +4143,50 @@ CREATE AGGREGATE a (@v nvarchar(4000), @d nvarchar(4)) RETURNS nvarchar(max) EXT
 --                                                                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE APPLICATION ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE APPLICATION ROLE <application role name> WITH PASSWORD = '<password>'
+CREATE APPLICATION ROLE weekly_receipts WITH PASSWORD = '987G^bv876sPY)Y5m23';
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.role
+--                 ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                                                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.role - meta.clause
+--     ^^^^^^^^^^^ keyword.other.ddl.sql
+--                 ^^^^ keyword.other.ddl.sql
+--                      ^^^^^^^^^^^^^^^ entity.name.role.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^^^^^^^^ constant.language.with.tsql
+--                                                    ^ keyword.operator.assignment.tsql
+--                                                      ^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- CREATE APPLICATION ROLE <application role name> WITH PASSWORD = '<password>' ,
+--   DEFAULT_SCHEMA = <schema name>
+CREATE APPLICATION
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^ keyword.other.ddl.sql
+    ROLE weekly_receipts
+--^^ meta.statement.create.sql - meta.role
+--  ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--  ^^^^ keyword.other.ddl.sql
+--       ^^^^^^^^^^^^^^^ entity.name.role.sql
+    WITH PASSWORD = '987Gbv876sPYY5m23', DEFAULT_SCHEMA = Sales;
+-- <- meta.statement.create.sql meta.role.sql - meta.clause.with
+--^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.role - meta.clause
+--  ^^^^ keyword.other.sql
+--       ^^^^^^^^ constant.language.with.tsql
+--                ^ keyword.operator.assignment.tsql
+--                  ^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                      ^ keyword.operator.assignment.tsql
+--                                                        ^^^^^ string.unquoted.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE ASSEMBLY statements
 -- ----------------------------------------------------------------------------
 
@@ -4019,6 +4548,171 @@ CREATE COLLATION c FROM "C";
 --               ^ - meta.collation - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- CREATE COLUMN ENCRYPTION KEY statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE COLUMN ENCRYPTION KEY <key name> WITH VALUES
+--   ( COLUMN_MASTER_KEY = <column master key name> , ALGORITHM = '<algorithm name>' ,
+--   ENCRYPTED_VALUE = <varbinary literal> )
+CREATE COLUMN ENCRYPTION KEY MyCEK
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--                       ^^^^^^^^^ meta.statement.create.sql meta.key.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^ keyword.other.ddl.sql
+--                           ^^^^^ entity.name.struct.other.sql
+WITH VALUES
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql keyword.other.sql
+--^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql
+--   ^^^^^^ constant.language.with.tsql
+(
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+    COLUMN_MASTER_KEY = MyCMK,
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                    ^ keyword.operator.assignment.tsql
+--                      ^^^^^ string.unquoted.sql
+--                           ^ punctuation.separator.sequence.sql
+    ALGORITHM = 'RSA_OAEP',
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^ constant.language.with.tsql
+--            ^ keyword.operator.assignment.tsql
+--              ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                        ^ punctuation.separator.sequence.sql
+    ENCRYPTED_VALUE = 0x01700000016C006F
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                  ^ keyword.operator.assignment.tsql
+--                    ^^^^^^^^^^^^^^^^^^ meta.number.integer.hexadecimal.tsql
+);
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE COLUMN ENCRYPTION KEY <key name> WITH VALUES ( <value option> [ , ... ] ) ,
+--   ( <value option> [ , ... ] ) (two values)
+CREATE COLUMN ENCRYPTION KEY TwoValueCEK WITH VALUES
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--                       ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+--                                       ^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql
+--                           ^^^^^^^^^^^ entity.name.struct.other.sql
+--                                       ^^^^ keyword.other.sql
+--                                            ^^^^^^ constant.language.with.tsql
+    (COLUMN_MASTER_KEY = CMK1, ALGORITHM = 'RSA_OAEP', ENCRYPTED_VALUE = 0x016E),
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
+--^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--                                                                              ^ meta.statement.create.sql meta.key.sql meta.clause.with.sql punctuation.separator.sequence.sql - meta.group
+--  ^ punctuation.section.group.begin.sql
+--   ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                       ^^^^ string.unquoted.sql
+--                             ^^^^^^^^^ constant.language.with.tsql
+--                                         ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                     ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                       ^^^^^^ meta.number.integer.hexadecimal.tsql
+--                                                                             ^ punctuation.section.group.end.sql
+    (COLUMN_MASTER_KEY = CMK2, ALGORITHM = 'RSA_OAEP', ENCRYPTED_VALUE = 0x016F);
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
+--^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--                                                                              ^ - meta.statement - meta.key - meta.clause - meta.group
+--  ^ punctuation.section.group.begin.sql
+--   ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                       ^^^^ string.unquoted.sql
+--                                                                             ^ punctuation.section.group.end.sql
+
+-- CREATE COLUMN <column name> (no T-SQL statement: COLUMN only before MASTER | ENCRYPTION)
+CREATE COLUMN c;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--     ^^^^^^ - keyword.other.ddl - meta.key
+--            ^ - meta.key - entity.name
+
+-- ----------------------------------------------------------------------------
+-- CREATE COLUMN MASTER KEY statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE COLUMN MASTER KEY <key name> WITH
+--   ( KEY_STORE_PROVIDER_NAME = '<key store provider name>' , KEY_PATH = '<key path>' )
+CREATE COLUMN MASTER KEY MyCMK
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--                   ^^^^^^^^^ meta.statement.create.sql meta.key.sql
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^^^ keyword.other.ddl.sql
+--                       ^^^^^ entity.name.struct.other.sql
+WITH (
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql keyword.other.sql
+--^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
+--   ^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+    KEY_STORE_PROVIDER_NAME = 'MSSQL_CERTIFICATE_STORE',
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                          ^ keyword.operator.assignment.tsql
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                     ^ punctuation.separator.sequence.sql
+    KEY_PATH = 'CurrentUser/My/f2260f28d909d21c642a3d8e0b45a830e79a1420'
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^ constant.language.with.tsql
+--           ^ keyword.operator.assignment.tsql
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+);
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE COLUMN MASTER KEY <key name> WITH
+--   ( KEY_STORE_PROVIDER_NAME = N'<key store provider name>' , KEY_PATH = N'<key path>' ,
+--   ENCLAVE_COMPUTATIONS ( SIGNATURE = <signature> ) )
+CREATE COLUMN MASTER
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^ keyword.other.ddl.sql
+    KEY MyCMK WITH (KEY_STORE_PROVIDER_NAME = N'AZURE_KEY_VAULT',
+--^^ meta.statement.create.sql - meta.key
+--  ^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+--            ^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--  ^^^ keyword.other.ddl.sql
+--      ^^^^^ entity.name.struct.other.sql
+--            ^^^^ keyword.other.sql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                          ^ keyword.operator.assignment.tsql
+--                                            ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                              ^ punctuation.separator.sequence.sql
+    KEY_PATH = N'https://myvault.vault.azure.net:443/keys/MyCMK/4c05f1a41b12488f9cba2ea964b6a700',
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^ constant.language.with.tsql
+--           ^ keyword.operator.assignment.tsql
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                               ^ punctuation.separator.sequence.sql
+    ENCLAVE_COMPUTATIONS(SIGNATURE = 0xA80F5B123F5E092F));
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
+--                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.key - meta.clause - meta.group
+--  ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                      ^ meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                       ^^^^^^^^^ constant.language.with.tsql
+--                                 ^ keyword.operator.assignment.tsql
+--                                   ^^^^^^^^^^^^^^^^^^ meta.number.integer.hexadecimal.tsql
+--                                                     ^ meta.group.sql meta.group.sql punctuation.section.group.end.sql
+--                                                      ^ meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE COLUMN MASTER (incomplete)
+CREATE COLUMN MASTER;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE CONFIGURATION statements
 -- ----------------------------------------------------------------------------
 
@@ -4151,6 +4845,48 @@ CREATE DATABASE SCOPED CREDENTIAL c WITH IDENTITY = 'i', SECRET = 's';
 --                                  ^^^^ keyword.other.sql
 --                                       ^^^^^^^^ constant.language.with.tsql
 --                                                       ^^^^^^ constant.language.with.tsql
+
+-- ----------------------------------------------------------------------------
+-- CREATE CRYPTOGRAPHIC PROVIDER statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE CRYPTOGRAPHIC PROVIDER <provider name> FROM FILE = <path of dll>
+CREATE CRYPTOGRAPHIC PROVIDER SecurityProvider FROM FILE = 'C:\SecurityProvider\SecurityProvider_v1.dll';
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.cryptographic-provider
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cryptographic-provider.sql
+--                                                                                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
+--     ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^^^^ keyword.other.ddl.sql
+--                            ^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
+--                                             ^^^^ keyword.other.ddl.sql
+--                                                  ^^^^ storage.type.tsql
+--                                                       ^ keyword.operator.assignment.tsql
+--                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- CREATE CRYPTOGRAPHIC PROVIDER <provider name> FROM FILE = <path of dll> (split over lines)
+CREATE CRYPTOGRAPHIC
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.cryptographic-provider
+--     ^^^^^^^^^^^^^ keyword.other.ddl.sql
+    PROVIDER SecurityProvider
+--^^ meta.statement.create.sql - meta.cryptographic-provider
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cryptographic-provider.sql
+--  ^^^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
+    FROM FILE = 'C:\SecurityProvider\SecurityProvider_v1.dll';
+-- <- meta.statement.create.sql meta.cryptographic-provider.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cryptographic-provider.sql
+--                                                           ^ - meta.statement - meta.cryptographic-provider
+--  ^^^^ keyword.other.ddl.sql
+--       ^^^^ storage.type.tsql
+
+-- CREATE CRYPTOGRAPHIC (incomplete)
+CREATE CRYPTOGRAPHIC;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.cryptographic-provider
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE statements
@@ -4444,6 +5180,65 @@ CREATE DATABASE d AS;
 --                  ^ - meta.statement - meta.schema
 --                ^^ keyword.operator.assignment.as.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> (a database named encryption)
+CREATE DATABASE encryption;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.key
+--                        ^ - meta.statement - meta.schema
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^^^ entity.name.struct.database.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE DATABASE ENCRYPTION KEY statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = AES_256
+--   ENCRYPTION BY SERVER CERTIFICATE <encryptor name>
+CREATE DATABASE ENCRYPTION KEY
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.key - meta.schema
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key - meta.schema
+--                         ^^^ meta.statement.create.sql meta.key.sql keyword.other.ddl.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^^^ keyword.other.ddl.sql
+WITH ALGORITHM = AES_256
+-- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql keyword.other.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql
+--   ^^^^^^^^^ constant.language.with.tsql
+--             ^ keyword.operator.assignment.tsql
+--               ^^^^^^^ string.unquoted.sql
+ENCRYPTION BY SERVER CERTIFICATE MyServerCert;
+-- <- meta.statement.create.sql meta.key.sql keyword.other.tsql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+--                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+--         ^^ keyword.other.tsql
+--            ^^^^^^ storage.modifier.tsql
+--                   ^^^^^^^^^^^ storage.type.tsql
+--                               ^^^^^^^^^^^^ meta.other-name.sql
+
+-- CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = TRIPLE_DES_3KEY
+--   ENCRYPTION BY SERVER ASYMMETRIC KEY <encryptor name>
+CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = TRIPLE_DES_3KEY ENCRYPTION BY SERVER ASYMMETRIC KEY ek;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.key - meta.schema
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key - meta.schema
+--                         ^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql
+--                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+--                                                                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^^^ keyword.other.ddl.sql
+--                         ^^^ keyword.other.ddl.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^^^^^^^^^ constant.language.with.tsql
+--                                            ^ keyword.operator.assignment.tsql
+--                                              ^^^^^^^^^^^^^^^ string.unquoted.sql
+--                                                              ^^^^^^^^^^ keyword.other.tsql
+--                                                                         ^^ keyword.other.tsql
+--                                                                            ^^^^^^ storage.modifier.tsql
+--                                                                                   ^^^^^^^^^^ storage.modifier.tsql
+--                                                                                              ^^^ storage.type.tsql
+--                                                                                                  ^^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements
@@ -7536,6 +8331,117 @@ CREATE RULE dbo.r AS @v > 0 AND @v < 10;
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE SECURITY POLICY statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE SECURITY POLICY <security policy name> ADD FILTER PREDICATE <function> ( <column name> )
+--   ON <table name>
+CREATE SECURITY POLICY [FederatedSecurityPolicy]
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.security-policy
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^ keyword.other.ddl.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
+ADD FILTER PREDICATE [rls].[fn_securitypredicate]([CustomerId])
+-- <- meta.statement.create.sql meta.security-policy.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
+--  ^^^^^^ keyword.other.ddl.tsql
+--         ^^^^^^^^^ keyword.other.ddl.tsql
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql variable.function.sql
+--                                                ^^^^^^^^^^^^ meta.function-call.sql meta.group.sql
+    ON [dbo].[Customer];
+-- <- meta.statement.create.sql meta.security-policy.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
+--  ^^ keyword.other.sql
+--     ^^^^^^^^^^^^^^^^ meta.table-name.sql
+
+-- CREATE SECURITY POLICY <security policy name>
+--   ADD FILTER PREDICATE <function> ( <column name> ) ON <table name> ,
+--   ADD BLOCK PREDICATE <function> ( <column name> ) ON <table name> AFTER INSERT
+--   WITH ( STATE = ON )
+CREATE SECURITY POLICY rls.SecPol
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.security-policy
+--              ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
+--                     ^^^^^^^^^^ entity.name.struct.other.sql
+    ADD FILTER PREDICATE rls.tenantAccessPredicate(TenantId) ON dbo.Sales,
+-- <- meta.statement.create.sql meta.security-policy.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
+--  ^^^ keyword.other.ddl.sql
+--      ^^^^^^ keyword.other.ddl.tsql
+--             ^^^^^^^^^ keyword.other.ddl.tsql
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql variable.function.sql
+--                                                ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                                 ^^^^^^^^ meta.function-call.sql meta.group.sql
+--                                                         ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                           ^^ keyword.other.sql
+--                                                              ^^^^^^^^^ meta.table-name.sql
+--                                                                       ^ punctuation.separator.sequence.sql
+    ADD BLOCK PREDICATE rls.tenantAccessPredicate(TenantId) ON dbo.Sales AFTER INSERT
+-- <- meta.statement.create.sql meta.security-policy.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
+--  ^^^ keyword.other.ddl.sql
+--      ^^^^^ keyword.other.ddl.tsql
+--            ^^^^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql variable.function.sql
+--                                                          ^^ keyword.other.sql
+--                                                             ^^^^^^^^^ meta.table-name.sql
+--                                                                       ^^^^^ keyword.other.ddl.sql
+--                                                                             ^^^^^^ keyword.other.ddl.sql
+    WITH (STATE = ON);
+-- <- meta.statement.create.sql meta.security-policy.sql - meta.clause.with
+--^^ meta.statement.create.sql meta.security-policy.sql - meta.clause.with
+--  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.clause.with.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy - meta.clause
+--  ^^^^ keyword.other.tsql
+--       ^ meta.group.sql punctuation.section.group.begin.sql
+--        ^^^^^ meta.group.sql constant.language.with.tsql
+--              ^ meta.group.sql keyword.operator.assignment.tsql
+--                ^^ meta.group.sql constant.language.boolean.sql
+--                  ^ meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE SECURITY POLICY <security policy name>
+--   ADD PREDICATE <function> ( <column name> , <expression> ) ON <table name> BEFORE DELETE
+--   WITH ( STATE = OFF , SCHEMABINDING = ON ) NOT FOR REPLICATION
+CREATE SECURITY POLICY pol ADD PREDICATE dbo.fn(col, 1)
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.security-policy
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
+--                     ^^^ entity.name.struct.other.sql
+--                         ^^^ keyword.other.ddl.sql
+--                             ^^^^^^^^^ keyword.other.ddl.tsql
+--                                       ^^^^^^ meta.function-call.sql variable.function.sql
+--                                             ^^^^^^^^ meta.function-call.sql meta.group.sql
+    ON t BEFORE DELETE WITH (STATE = OFF, SCHEMABINDING = ON) NOT FOR REPLICATION;
+-- <- meta.statement.create.sql meta.security-policy.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql - meta.clause.with
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.clause.with.sql
+--                                                           ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql - meta.clause.with
+--                                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
+--  ^^ keyword.other.sql
+--     ^ meta.table-name.sql
+--       ^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^ keyword.other.ddl.sql
+--                     ^^^^ keyword.other.tsql
+--                           ^^^^^ constant.language.with.tsql
+--                                   ^^^ constant.language.boolean.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                        ^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                        ^^ constant.language.boolean.sql
+--                                                            ^^^ keyword.operator.logical.sql
+--                                                                ^^^ keyword.other.ddl.tsql
+--                                                                    ^^^^^^^^^^^ storage.modifier.tsql
+
+-- CREATE SECURITY (incomplete)
+CREATE SECURITY;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.security-policy
+--             ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE SEQUENCE statements
 -- ----------------------------------------------------------------------------
 
@@ -7637,6 +8543,39 @@ CREATE SEQUENCE s
 --  ^^^^^ storage.modifier.tsql
 --        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE SERVER ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE SERVER ROLE <role name>
+CREATE SERVER ROLE buyers;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.role
+--            ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                       ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^ entity.name.role.sql
+
+-- CREATE SERVER ROLE <role name> AUTHORIZATION <server principal>
+CREATE SERVER ROLE auditors AUTHORIZATION securityadmin;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.role
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^ keyword.other.ddl.sql
+--                 ^^^^^^^^ entity.name.role.sql
+--                          ^^^^^^^^^^^^^ storage.modifier.sql
+--                                        ^^^^^^^^^^^^^ meta.role-name.sql
+
+-- CREATE SERVER <server name> (no T-SQL statement: SERVER only before ROLE)
+CREATE SERVER
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--     ^^^^^^ - keyword.other.ddl - meta.role
+    ROLE r;
+--  ^^^^ - meta.role
 
 -- ----------------------------------------------------------------------------
 -- CREATE SERVICE statements
@@ -10369,6 +11308,20 @@ DROP AGGREGATE IF EXISTS dbo.a;
 --                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP APPLICATION ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP APPLICATION ROLE <role name>
+DROP APPLICATION ROLE weekly_ledger;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.role
+--               ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
+--                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--   ^^^^^^^^^^^ keyword.other.ddl.sql
+--               ^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^^^^^^^ meta.role-name.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP ASSEMBLY statements
 -- ----------------------------------------------------------------------------
 
@@ -10475,6 +11428,44 @@ DROP COLUMN x;
 --          ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
+-- DROP COLUMN ENCRYPTION KEY statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLUMN ENCRYPTION KEY <key name>
+DROP COLUMN ENCRYPTION KEY MyCEK;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
+--                     ^^^^^^^^^ meta.statement.drop.sql meta.key.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^^^^ keyword.other.ddl.sql
+--                     ^^^ keyword.other.ddl.sql
+--                         ^^^^^ meta.other-name.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP COLUMN MASTER KEY statements
+-- ----------------------------------------------------------------------------
+
+-- DROP COLUMN MASTER KEY <key name>
+DROP COLUMN MASTER KEY MyCMK;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
+--                 ^^^^^^^^^ meta.statement.drop.sql meta.key.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^ keyword.other.ddl.sql
+--                 ^^^ keyword.other.ddl.sql
+--                     ^^^^^ meta.other-name.sql
+
+-- DROP COLUMN MASTER (incomplete)
+DROP COLUMN MASTER;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.key
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
+--                ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP CONFIGURATION statements
 -- ----------------------------------------------------------------------------
 
@@ -10533,6 +11524,27 @@ DROP DATABASE SCOPED CREDENTIAL c;
 --                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP CRYPTOGRAPHIC PROVIDER statements
+-- ----------------------------------------------------------------------------
+
+-- DROP CRYPTOGRAPHIC PROVIDER <provider name>
+DROP CRYPTOGRAPHIC PROVIDER SecurityProvider;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.cryptographic-provider
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.cryptographic-provider.sql
+--                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
+--   ^^^^^^^^^^^^^ keyword.other.ddl.sql
+--                 ^^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^^^^^^^^^^^^ meta.other-name.sql
+
+-- DROP CRYPTOGRAPHIC (incomplete)
+DROP CRYPTOGRAPHIC;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.cryptographic-provider
+--                ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^^^^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP DATABASE statements
 -- ----------------------------------------------------------------------------
 
@@ -10556,6 +11568,51 @@ DROP DATABASE IF EXISTS d1, d2;
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^ meta.database-name.sql
 --                            ^ punctuation.terminator.statement.sql
+
+-- DROP DATABASE <database name> (a database named encryption)
+DROP DATABASE encryption;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.schema
+--^^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql - meta.key
+--                      ^ - meta.statement - meta.schema
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^^^ meta.database-name.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP DATABASE ENCRYPTION KEY statements
+-- ----------------------------------------------------------------------------
+
+-- DROP DATABASE ENCRYPTION KEY
+DROP DATABASE ENCRYPTION KEY;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.key - meta.schema
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key - meta.schema
+--                       ^^^ meta.statement.drop.sql meta.key.sql keyword.other.ddl.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^^^ keyword.other.ddl.sql
+
+-- DROP DATABASE ENCRYPTION KEY (unterminated: ends before WITH <query name> AS)
+DROP DATABASE ENCRYPTION KEY
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.key
+--                       ^^^ meta.statement.drop.sql meta.key.sql
+WITH q AS (SELECT 1 AS a) SELECT a FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.drop - meta.key
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.drop - meta.key
+--                                       ^ - meta.statement
+
+-- DROP DATABASE ENCRYPTION KEY (unterminated: ends before GO)
+DROP DATABASE ENCRYPTION KEY
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.key
+--                       ^^^ meta.statement.drop.sql meta.key.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement - meta.key
+
+-- DROP DATABASE ENCRYPTION KEY <key name> (no T-SQL syntax: the key has no name)
+DROP DATABASE ENCRYPTION KEY dek;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.key
+--                       ^^^ meta.statement.drop.sql meta.key.sql
+--                           ^^^^ - meta.key
+--                           ^^^ - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements
@@ -10990,6 +12047,29 @@ DROP RULE IF EXISTS r;
 --                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP SECURITY POLICY statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SECURITY POLICY IF EXISTS <security policy name>
+DROP SECURITY POLICY IF EXISTS rls.SecPol;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.security-policy
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.security-policy.sql
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^^ keyword.control.conditional.if.sql
+--                      ^^^^^^ keyword.operator.logical.sql
+--                             ^^^^^^^^^^ meta.other-name.sql
+
+-- DROP SECURITY (incomplete)
+DROP SECURITY;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.security-policy
+--^^^^^^^^^^^ meta.statement.drop.sql - meta.security-policy
+--           ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP SEQUENCE statements
 -- ----------------------------------------------------------------------------
 
@@ -11019,6 +12099,20 @@ DROP SEQUENCE s1, s2;
 --              ^ punctuation.separator.sequence.sql
 --                ^^ meta.other-name.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SERVER ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SERVER ROLE <role name>
+DROP SERVER ROLE purchasing;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^^^^^^^ meta.statement.drop.sql - meta.role
+--          ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
+--                         ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^^^ meta.role-name.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP SERVICE statements
@@ -12781,6 +13875,45 @@ GRANT ALTER ANY EXTERNAL
 --         ^^ keyword.context.sql
 --            ^ meta.role-name.sql
 --             ^ punctuation.terminator.statement.sql
+
+-- GRANT ALTER ANY APPLICATION ROLE TO <principal>
+GRANT ALTER ANY APPLICATION ROLE TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                   ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^^^^^^ constant.language.sql
+--                          ^^^^ constant.language.sql
+--                               ^^ keyword.context.sql
+--                                  ^ meta.role-name.sql
+
+-- GRANT CREATE SERVER ROLE , ALTER ANY SERVER ROLE TO <principal>
+GRANT CREATE SERVER ROLE, ALTER ANY SERVER ROLE TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                  ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^^^^ constant.language.sql
+--                  ^^^^ constant.language.sql
+--                      ^ punctuation.separator.sequence.sql
+--                        ^^^^^ keyword.other.verb.ddl.sql
+--                              ^^^ constant.language.tsql
+--                                  ^^^^^^ constant.language.sql
+--                                         ^^^^ constant.language.sql
+--                                                 ^ meta.role-name.sql
+
+-- GRANT ALTER SERVER STATE , CONTROL SERVER TO <principal>
+GRANT ALTER SERVER STATE, CONTROL SERVER TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                           ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^^^^ constant.language.tsql
+--                 ^^^^^ constant.language.tsql
+--                        ^^^^^^^ constant.language.tsql
+--                                ^^^^^^ constant.language.tsql
+--                                          ^ meta.role-name.sql
 
 -- ----------------------------------------------------------------------------
 -- IF statements
@@ -19456,6 +20589,15 @@ SELECT send, receive, move, get FROM t;
 --           ^^^^^^^ meta.column-name.sql
 --                    ^^^^ meta.column-name.sql
 --                          ^^^ meta.column-name.sql
+
+-- SELECT <column name> [ , ... ] FROM <table name> (columns named like security object words)
+SELECT server, application, policy, security, provider FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--     ^^^^^^ meta.column-name.sql
+--             ^^^^^^^^^^^ meta.column-name.sql
+--                          ^^^^^^ meta.column-name.sql
+--                                  ^^^^^^^^ meta.column-name.sql
+--                                            ^^^^^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SEND statements
