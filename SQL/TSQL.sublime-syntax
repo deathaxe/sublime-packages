@@ -77,6 +77,7 @@ contexts:
     - include: tsql-create-synonym
     - include: tsql-create-user
     - include: tsql-create-workload
+    - include: tsql-create-xml
     - include: create-sequence
     - include: create-type
 
@@ -2325,6 +2326,46 @@ contexts:
     - meta_scope: meta.workload-group.sql
     - include: immediately-pop
 
+###[ DDL CREATE XML SCHEMA COLLECTION STATEMENTS ]#############################
+
+  tsql-create-xml-schema-collection:
+    # <create xml schema collection statement> ::= CREATE XML SCHEMA COLLECTION
+    #   [ <relational schema> . ] <sql identifier> AS <expression>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-xml-schema-collection-transact-sql
+    - match: \b(?i:schema)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-schema-collection-keyword
+
+  tsql-maybe-create-schema-collection-keyword:
+    - match: \b(?i:collection)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-xml-schema-collection-meta
+        - tsql-inside-create-xml-schema-collection-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-inside-create-xml-schema-collection-statement:
+    - include: inside-create-common-statement
+
+  tsql-xml-schema-collection-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.xml-schema-collection.sql
+    - include: immediately-pop
+
+###[ DDL CREATE XML STATEMENTS ]###############################################
+
+  tsql-create-xml:
+    # CREATE XML { INDEX | SCHEMA COLLECTION } (see the statement of each object)
+    - match: \b(?i:xml)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-xml-target
+
+  tsql-maybe-create-xml-target:
+    - include: create-index
+    - include: tsql-create-xml-schema-collection
+    - include: else-pop
+
 ###[ DDL ROUTINE BODIES ]######################################################
 
   inside-compound-statement:
@@ -2386,6 +2427,7 @@ contexts:
     - include: tsql-drop-statistics
     - include: tsql-drop-synonym
     - include: tsql-drop-workload
+    - include: tsql-drop-xml-schema-collection
     - include: tsql-partition-object
     - include: tsql-database-encryption-key
     - include: tsql-master-key
@@ -2940,6 +2982,27 @@ contexts:
         - expect-other-name
     - include: else-pop
 
+###[ DDL DROP XML SCHEMA COLLECTION STATEMENTS ]###############################
+
+  tsql-drop-xml-schema-collection:
+    # <drop xml schema collection statement> ::= DROP XML SCHEMA COLLECTION
+    #   [ <relational schema> . ] <sql identifier>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-xml-schema-collection-transact-sql
+    - match: \b(?i:xml)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-schema-collection-keywords
+
+  tsql-maybe-drop-schema-collection-keywords:
+    - match: \b(?i:schema)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:collection)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-xml-schema-collection-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   maybe-alter-target:
@@ -2967,6 +3030,7 @@ contexts:
     - include: tsql-alter-trigger
     - include: tsql-alter-view
     - include: tsql-alter-workload
+    - include: tsql-alter-xml-schema-collection
     - include: tsql-partition-object
     - include: tsql-database-encryption-key
     - include: tsql-master-key
@@ -3035,6 +3099,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
     - meta_prepend: true
     - include: tsql-with-options-clause
+
+  tsql-alter-add-drop-keywords:
+    # ADD | DROP of ALTER XML SCHEMA COLLECTION
+    #   (DROP TABLE ... starts the next statement)
+    - match: \b(?i:add|drop{{alter_clause_lookahead}})\b
+      scope: keyword.other.ddl.sql
 
   tsql-alter-set-option-clauses:
     # SET <option> [ , ... ] | SET ( <option> [ , ... ] ) [ WITH ( <option> [ , ... ] ) ]
@@ -4043,6 +4113,31 @@ contexts:
 
   tsql-inside-alter-workload-group-statement:
     - include: tsql-workload-group-clauses
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER XML SCHEMA COLLECTION STATEMENTS ]##############################
+
+  tsql-alter-xml-schema-collection:
+    # <alter xml schema collection statement> ::= ALTER XML SCHEMA COLLECTION
+    #   [ <relational schema> . ] <sql identifier> ADD '<schema component>'
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-xml-schema-collection-transact-sql
+    - match: \b(?i:xml)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-schema-collection-keywords
+
+  tsql-maybe-alter-schema-collection-keywords:
+    - match: \b(?i:schema)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:collection)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-xml-schema-collection-meta
+        - tsql-inside-alter-xml-schema-collection-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-xml-schema-collection-statement:
+    - include: tsql-alter-add-drop-keywords
     - include: inside-alter-common-statement
 
 ###[ DML STATEMENTS ]##########################################################
@@ -5815,10 +5910,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
     - match: \b(?i:(?:application|server)(?=\s+role::))\b
       scope: keyword.other.ddl.sql
-    # <class type> of full-text securables (FULLTEXT CATALOG)
+    # <class type> of full-text and XML securables (FULLTEXT CATALOG | XML SCHEMA COLLECTION)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-xml-schema-collection-permissions-transact-sql
     - match: |-
-        \b(?xi: fulltext(?=\s+catalog::) )\b
+        \b(?xi: fulltext(?=\s+catalog::) | xml(?=\s+schema\s+collection::)
+        | schema(?=\s+collection::) )\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:(\w+))(::)
       captures:
@@ -5854,7 +5951,7 @@ contexts:
     # [ DEFINITION ], ALTER ANY COLUMN ENCRYPTION KEY and VIEW ANY COLUMN { MASTER | ENCRYPTION }
     # KEY DEFINITION, ALTER ANY SERVER AUDIT and ALTER ANY DATABASE AUDIT, ALTER ANY [ DATABASE ]
     # EVENT { SESSION | NOTIFICATION }, CREATE [ DATABASE ] DDL EVENT NOTIFICATION and CREATE
-    # TRACE EVENT NOTIFICATION (not in
+    # TRACE EVENT NOTIFICATION, CREATE XML SCHEMA COLLECTION (not in
     # ddl_target_other: ALTER TABLE ... DROP <name> must not end at the word; TYPE is in it)
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-permissions-transact-sql
@@ -5868,10 +5965,11 @@ contexts:
         (?xi)\b(?: audit | binding | column | configuration | contract | data | ddl | encryption
           | endpoint | event | external | file | format | job | language | library | master
           | message | model | notification | policy | queue | remote | route | script | security
-          | service | session | source | stream | trace )\b
+          | service | session | source | stream | trace | xml | collection )\b
       scope: keyword.other.ddl.sql
-    # (DATABASE AUDIT | DDL | EVENT: DATABASE alone is a schema and ends the object type)
-    - match: \b(?i:database(?=\s+(?:audit|ddl|event)\b))\b
+    # (DATABASE AUDIT | DDL | EVENT, XML SCHEMA COLLECTION: DATABASE and SCHEMA alone are
+    # schemas and end the object type)
+    - match: \b(?i:database(?=\s+(?:audit|ddl|event)\b)|schema(?=\s+collection\b))\b
       scope: keyword.other.ddl.sql
 
 ###[ WITH EXPRESSIONS ]########################################################
@@ -6526,8 +6624,7 @@ variables:
     | readcommitted | tablock | tablockx | paglock | rowlock | nowait
     | readpast | xlock | snapshot | noexpand )
   index_modifiers: |-
-    (?xi: unique | clustered | nonclustered | columnstore | primary | selective | xml | json
-    | vector )
+    (?xi: unique | clustered | nonclustered | columnstore | primary | selective | json | vector )
   alter_index_actions: (?i:rebuild|reorganize|disable|resume|pause|abort)
   set_switches: (?i:nocount|ansi_nulls|quoted_identifier|xact_abort|ansi_warnings|noexec|showplan_(?:all|text|xml))
   deadlock_priorities: (?i:low|normal|high)

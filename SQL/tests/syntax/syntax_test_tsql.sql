@@ -3851,6 +3851,14 @@ ALTER TABLE t DROP COLUMN json, vector, selective;
 --                                      ^^^^^^^^^ meta.column-name.sql
 --                                               ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> DROP COLUMN <column name> [ , ... ]
+ALTER TABLE t DROP COLUMN search, stoplist, collection;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                        ^^^^^^ meta.column-name.sql
+--                                ^^^^^^^^ meta.column-name.sql
+--                                          ^^^^^^^^^^ meta.column-name.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> PRIMARY KEY CLUSTERED
 --   ( <column name> ) WITH ( <index option> ) ON <filegroup> ;
 ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80) ON [PRIMARY];
@@ -4251,6 +4259,35 @@ SELECT * FROM t WHERE c = 'x';
 --                           ^ punctuation.terminator.statement.sql - meta.statement
 --            ^ meta.table-name.sql
 --                        ^^^ meta.string.sql string.quoted.single.sql
+
+-- ----------------------------------------------------------------------------
+-- ALTER XML SCHEMA COLLECTION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER XML SCHEMA COLLECTION <relational schema> . <sql identifier> ADD <schema component>
+ALTER XML SCHEMA COLLECTION dbo.sc ADD '<xsd:schema/>';
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.xml-schema-collection
+--^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.xml-schema-collection
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.xml-schema-collection.sql
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^ keyword.other.ddl.sql
+--        ^^^^^^ keyword.other.ddl.sql - meta.schema
+--               ^^^^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^^ meta.other-name.sql
+--                                 ^^^ keyword.other.ddl.sql
+
+-- ALTER XML SCHEMA COLLECTION <sql identifier> ADD <schema component>
+ALTER XML SCHEMA
+--^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.xml-schema-collection - meta.schema
+COLLECTION sc ADD @x;
+-- <- meta.statement.alter.sql meta.xml-schema-collection.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.xml-schema-collection.sql
+--                  ^ - meta.statement
+--            ^^^ keyword.other.ddl.sql
+
+-- ALTER XML (incomplete)
+ALTER XML;
+--       ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- BACKUP statements
@@ -12670,6 +12707,49 @@ CREATE WORKLOAD;
 --     ^^^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE XML SCHEMA COLLECTION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE XML SCHEMA COLLECTION <sql identifier> AS <expression>
+CREATE XML SCHEMA COLLECTION sc AS N'<xsd:schema/>';
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.xml-schema-collection
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.xml-schema-collection
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.xml-schema-collection.sql
+--                                                 ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^ keyword.other.ddl.sql
+--         ^^^^^^ keyword.other.ddl.sql - meta.schema
+--                ^^^^^^^^^^ keyword.other.ddl.sql
+--                           ^^ entity.name.struct.other.sql
+--                              ^^ keyword.operator.assignment.as.sql
+
+-- CREATE XML SCHEMA COLLECTION <relational schema> . <sql identifier> AS <expression>
+CREATE XML
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.xml-schema-collection
+--     ^^^ keyword.other.ddl.sql - meta.xml-schema-collection
+SCHEMA COLLECTION dbo.sc AS @x;
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.xml-schema-collection - meta.schema
+--^^^^^ meta.statement.create.sql - meta.xml-schema-collection
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.xml-schema-collection.sql
+--                            ^ - meta.statement
+--     ^^^^^^^^^^ keyword.other.ddl.sql
+--                       ^^ keyword.operator.assignment.as.sql
+--                          ^^ variable.other.readwrite.sql
+
+-- CREATE XML SCHEMA COLLECTION <sql identifier> AS <expression>
+CREATE XML SCHEMA COLLECTION sc AS @x
+--                ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.xml-schema-collection.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.xml-schema-collection
+
+-- CREATE XML (incomplete)
+CREATE XML;
+--        ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE XML SCHEMA (incomplete)
+CREATE XML SCHEMA;
+--               ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- DBCC statements
 -- ----------------------------------------------------------------------------
 
@@ -15275,6 +15355,30 @@ DROP WORKLOAD;
 --   ^^^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP XML SCHEMA COLLECTION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP XML SCHEMA COLLECTION <relational schema> . <sql identifier>
+DROP XML SCHEMA COLLECTION dbo.sc;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.xml-schema-collection
+--^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.xml-schema-collection
+--              ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.xml-schema-collection.sql
+--                               ^ - meta.statement
+--   ^^^ keyword.other.ddl.sql
+--       ^^^^^^ keyword.other.ddl.sql - meta.schema
+--              ^^^^^^^^^^ keyword.other.ddl.sql
+--                         ^^^^^^ meta.other-name.sql
+
+-- DROP XML SCHEMA COLLECTION <sql identifier>
+DROP XML SCHEMA COLLECTION sc ;
+--              ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.xml-schema-collection.sql
+--                            ^ punctuation.terminator.statement.sql - meta.statement
+
+-- DROP XML (incomplete)
+DROP XML;
+--      ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- ENABLE TRIGGER statements
 -- ----------------------------------------------------------------------------
 
@@ -16818,6 +16922,29 @@ GRANT ALTER ANY EVENT SESSION, ALTER ANY EVENT NOTIFICATION TO u;
 --                                             ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                          ^^ keyword.other.dcl.sql
 --                                                             ^ meta.role-name.sql
+
+-- GRANT CREATE XML SCHEMA COLLECTION , ALTER ANY FULLTEXT CATALOG TO <principal>
+GRANT CREATE XML SCHEMA COLLECTION, ALTER ANY FULLTEXT CATALOG TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                 ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^ keyword.other.ddl.sql
+--               ^^^^^^ keyword.other.ddl.sql
+--                      ^^^^^^^^^^ keyword.other.ddl.sql
+--                                            ^^^^^^^^ keyword.other.ddl.sql
+--                                                     ^^^^^^^ keyword.other.ddl.sql
+--                                                                ^ meta.role-name.sql
+
+-- GRANT <permission> ON XML SCHEMA COLLECTION :: <schema name> . <collection name> TO <principal>
+GRANT ALTER ON XML SCHEMA COLLECTION::dbo.sc TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                               ^ - meta.statement
+--             ^^^ keyword.other.ddl.sql
+--                 ^^^^^^ keyword.other.ddl.sql
+--                        ^^^^^^^^^^ keyword.other.ddl.sql
+--                                  ^^ punctuation.accessor.double-colon.tsql
+--                                    ^^^^^^ meta.other-name.sql
+--                                              ^ meta.role-name.sql
 
 -- GRANT <permission> ON FULLTEXT CATALOG :: <fulltext catalog name> TO <principal>
 GRANT CONTROL ON FULLTEXT CATALOG::c TO u;
@@ -23734,6 +23861,12 @@ SELECT send, receive, move, get FROM t;
 --           ^^^^^^^ meta.column-name.sql
 --                    ^^^^ meta.column-name.sql
 --                          ^^^ meta.column-name.sql
+
+-- SELECT <column name> [ , ... ] FROM <table name>
+SELECT search, stoplist, collection FROM t;
+--     ^^^^^^ meta.column-name.sql
+--             ^^^^^^^^ meta.column-name.sql
+--                       ^^^^^^^^^^ meta.column-name.sql
 
 -- SELECT <column name> [ , ... ] FROM <table name> (columns named like security object words)
 SELECT server, application, policy, security, provider FROM t;
