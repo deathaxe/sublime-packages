@@ -3081,6 +3081,40 @@ ALTER SCHEMA s TRANSFER TYPE::dbo.t;
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER SEARCH PROPERTY LIST statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SEARCH PROPERTY LIST <list name> ADD <property name> WITH ( PROPERTY_SET_GUID = <property set guid> , PROPERTY_INT_ID = <property int id> , PROPERTY_DESCRIPTION = <property description> )
+ALTER SEARCH PROPERTY LIST pl ADD 'Title' WITH (PROPERTY_SET_GUID = 'F29F85E0-4FF9-1068-AB91-08002B27B3D9', PROPERTY_INT_ID = 2, PROPERTY_DESCRIPTION = 'x');
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.search-property-list
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.search-property-list
+--                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.search-property-list.sql - meta.clause
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.search-property-list.sql meta.clause.with.sql
+--                                                                                                                                                          ^ - meta.statement
+--    ^^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^ keyword.other.ddl.sql
+--                    ^^^^ keyword.other.ddl.sql
+--                         ^^ meta.other-name.sql
+--                            ^^^ keyword.other.ddl.sql
+--                                ^^^^^^^ string.quoted.single.sql
+--                                        ^^^^ keyword.other.tsql
+--                                              ^^^^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                                                                          ^^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+--                                                                                                                               ^^^^^^^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
+
+-- ALTER SEARCH PROPERTY LIST <list name> DROP <property name>
+ALTER SEARCH PROPERTY LIST pl DROP 'Title'
+--                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.search-property-list.sql
+--                            ^^^^ keyword.other.ddl.sql
+--                                 ^^^^^^^ string.quoted.single.sql
+DROP TABLE t;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.search-property-list
+
+-- ALTER SEARCH (incomplete)
+ALTER SEARCH;
+--          ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- ALTER SECURITY POLICY statements
 -- ----------------------------------------------------------------------------
 
@@ -10346,6 +10380,41 @@ CREATE RULE dbo.r AS @v > 0 AND @v < 10;
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE SEARCH PROPERTY LIST statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE SEARCH PROPERTY LIST <new list name>
+CREATE SEARCH PROPERTY LIST pl;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.search-property-list
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.search-property-list
+--                     ^^^^^^^ meta.statement.create.sql meta.search-property-list.sql
+--                            ^ - meta.statement
+--     ^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^ keyword.other.ddl.sql
+--                     ^^^^ keyword.other.ddl.sql
+--                          ^^ entity.name.struct.other.sql
+
+-- CREATE SEARCH PROPERTY LIST <new list name> FROM <database name> . <source list name> AUTHORIZATION <owner name>
+CREATE SEARCH
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.search-property-list
+--     ^^^^^^ keyword.other.ddl.sql - meta.search-property-list
+PROPERTY
+-- <- meta.statement.create.sql keyword.other.ddl.sql - meta.search-property-list
+LIST pl FROM db.src AUTHORIZATION dbo;
+-- <- meta.statement.create.sql meta.search-property-list.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.search-property-list.sql
+--                                   ^ - meta.statement
+--   ^^ entity.name.struct.other.sql
+--      ^^^^ keyword.other.ddl.sql
+--           ^^^^^^ meta.other-name.sql
+--                  ^^^^^^^^^^^^^ storage.modifier.sql
+--                                ^^^ meta.role-name.sql
+
+-- CREATE SEARCH (incomplete)
+CREATE SEARCH;
+--           ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- CREATE SECURITY POLICY statements
 -- ----------------------------------------------------------------------------
 
@@ -14991,6 +15060,30 @@ DROP RULE IF EXISTS r;
 --                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP SEARCH PROPERTY LIST statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SEARCH PROPERTY LIST <property list name>
+DROP SEARCH PROPERTY LIST pl;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.search-property-list
+--^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.search-property-list
+--                   ^^^^^^^ meta.statement.drop.sql meta.search-property-list.sql
+--                          ^ - meta.statement
+--   ^^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^^ keyword.other.ddl.sql
+--                   ^^^^ keyword.other.ddl.sql
+--                        ^^ meta.other-name.sql
+
+-- DROP SEARCH PROPERTY LIST <property list name>
+DROP SEARCH PROPERTY LIST pl ;
+--                   ^^^^^^^^ meta.statement.drop.sql meta.search-property-list.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement
+
+-- DROP SEARCH (incomplete)
+DROP SEARCH;
+--         ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- DROP SECURITY POLICY statements
 -- ----------------------------------------------------------------------------
 
@@ -17062,6 +17155,16 @@ GRANT REFERENCES ON FULLTEXT STOPLIST::s TO u;
 --                  ^^^^^^^^ keyword.other.ddl.sql
 --                           ^^^^^^^^ keyword.other.ddl.sql
 --                                     ^ meta.other-name.sql
+
+-- GRANT <permission> ON SEARCH PROPERTY LIST :: <search property list name> TO <principal>
+GRANT VIEW DEFINITION ON SEARCH PROPERTY LIST::l TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                   ^ - meta.statement
+--                       ^^^^^^ keyword.other.ddl.sql
+--                              ^^^^^^^^ keyword.other.ddl.sql
+--                                       ^^^^ keyword.other.ddl.sql
+--                                             ^ meta.other-name.sql
+--                                                  ^ meta.role-name.sql
 
 -- GRANT CREATE DDL EVENT NOTIFICATION , CREATE TRACE EVENT NOTIFICATION TO <principal>
 GRANT CREATE DDL EVENT NOTIFICATION, CREATE TRACE EVENT NOTIFICATION TO u;

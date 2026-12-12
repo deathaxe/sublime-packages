@@ -71,6 +71,7 @@ contexts:
     - include: tsql-create-resource-pool
     - include: tsql-create-route
     - include: tsql-create-rule
+    - include: tsql-create-search-property-list
     - include: tsql-create-security-policy
     - include: tsql-create-service
     - include: tsql-create-statistics
@@ -1925,6 +1926,39 @@ contexts:
         - tsql-maybe-with-group-assignment
     - include: tsql-with-simple-option-list
 
+###[ DDL CREATE SEARCH PROPERTY LIST STATEMENTS ]##############################
+
+  tsql-create-search-property-list:
+    # <create search property list statement> ::= CREATE SEARCH PROPERTY LIST <new list name>
+    #   [ FROM [ <database name> . ] <source list name> ] [ AUTHORIZATION <owner name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-search-property-list-transact-sql
+    - match: \b(?i:search)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-property-list-keywords
+
+  tsql-maybe-create-property-list-keywords:
+    - match: \b(?i:property)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:list)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-search-property-list-meta
+        - tsql-inside-create-search-property-list-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-inside-create-search-property-list-statement:
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: expect-other-name
+    - include: authorization-clauses
+    - include: inside-create-common-statement
+
+  tsql-search-property-list-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.search-property-list.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE SECURITY POLICY STATEMENTS ]###################################
 
   tsql-create-security-policy:
@@ -2460,6 +2494,7 @@ contexts:
     - include: tsql-drop-remote-service-binding
     - include: tsql-drop-resource-pool
     - include: tsql-drop-route
+    - include: tsql-drop-search-property-list
     - include: tsql-drop-rule
     - include: tsql-drop-security-policy
     - include: tsql-drop-service
@@ -2931,6 +2966,26 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: expect-database-name
 
+###[ DDL DROP SEARCH PROPERTY LIST STATEMENTS ]################################
+
+  tsql-drop-search-property-list:
+    # <drop search property list statement> ::= DROP SEARCH PROPERTY LIST <property list name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-search-property-list-transact-sql
+    - match: \b(?i:search)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-property-list-keywords
+
+  tsql-maybe-drop-property-list-keywords:
+    - match: \b(?i:property)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:list)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-search-property-list-meta
+        - inside-drop-common-statement
+        - expect-other-name
+    - include: else-pop
+
 ###[ DDL DROP SECURITY POLICY STATEMENTS ]#####################################
 
   tsql-drop-security-policy:
@@ -3076,6 +3131,7 @@ contexts:
     - include: tsql-alter-remote-service-binding
     - include: tsql-alter-resource
     - include: tsql-alter-route
+    - include: tsql-alter-search-property-list
     - include: tsql-alter-security-policy
     - include: tsql-alter-service
     - include: tsql-alter-trigger
@@ -3152,7 +3208,7 @@ contexts:
     - include: tsql-with-options-clause
 
   tsql-alter-add-drop-keywords:
-    # ADD | DROP of ALTER FULLTEXT STOPLIST | XML SCHEMA COLLECTION
+    # ADD | DROP of ALTER FULLTEXT STOPLIST | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION
     #   (DROP TABLE ... starts the next statement)
     - match: \b(?i:add|drop{{alter_clause_lookahead}})\b
       scope: keyword.other.ddl.sql
@@ -4031,6 +4087,34 @@ contexts:
       scope: constant.language.with.tsql
     - include: numbers
     - include: else-pop
+
+###[ DDL ALTER SEARCH PROPERTY LIST STATEMENTS ]###############################
+
+  tsql-alter-search-property-list:
+    # <alter search property list statement> ::= ALTER SEARCH PROPERTY LIST <list name>
+    #   { ADD '<property name>' WITH ( PROPERTY_SET_GUID = '<property set guid>'
+    #   , PROPERTY_INT_ID = <property int id> [ , PROPERTY_DESCRIPTION = '<description>' ] )
+    #   | DROP '<property name>' }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-search-property-list-transact-sql
+    - match: \b(?i:search)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-property-list-keywords
+
+  tsql-maybe-alter-property-list-keywords:
+    - match: \b(?i:property)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:list)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-search-property-list-meta
+        - tsql-inside-alter-search-property-list-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-search-property-list-statement:
+    - include: tsql-alter-add-drop-keywords
+    - include: tsql-with-group-clauses
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER SECURITY POLICY STATEMENTS ]####################################
 
@@ -5985,12 +6069,13 @@ contexts:
     - match: \b(?i:(?:application|server)(?=\s+role::))\b
       scope: keyword.other.ddl.sql
     # <class type> of full-text and XML securables (FULLTEXT CATALOG | FULLTEXT STOPLIST
-    #   | XML SCHEMA COLLECTION)
+    #   | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-search-property-list-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-xml-schema-collection-permissions-transact-sql
     - match: |-
-        \b(?xi: fulltext(?=\s+(?:catalog|stoplist)::) | xml(?=\s+schema\s+collection::)
-        | schema(?=\s+collection::) )\b
+        \b(?xi: fulltext(?=\s+(?:catalog|stoplist)::) | search(?=\s+property\s+list::)
+        | property(?=\s+list::) | xml(?=\s+schema\s+collection::) | schema(?=\s+collection::) )\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:(\w+))(::)
       captures:
