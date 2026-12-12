@@ -107,11 +107,15 @@ contexts:
     - meta_prepend: true
     - include: unicode-delimited-identifier-part
 
-###[ LITERALS ]################################################################
+###[ STRINGS ]#################################################################
 
   strings:
     - meta_prepend: true
-    - include: unicode-strings
+    - include: single-quoted-unicode-strings
+
+  string:
+    - meta_prepend: true
+    - include: single-quoted-unicode-string
 
 ###[ OPERATORS ]###############################################################
 

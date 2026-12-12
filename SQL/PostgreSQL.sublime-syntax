@@ -4119,30 +4119,6 @@ contexts:
       captures:
         1: punctuation.definition.variable.sql
 
-  strings:
-    - meta_prepend: true
-    # see <dollar-quoted string constant>
-    - include: dollar-quoted-strings
-    # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE '<escape character>' ]
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
-    - include: unicode-strings
-    # B'1001'
-    # <bit-string constant> ::= B ' [ { 0 | 1 } ... ] ' | X ' [ <hexit> ... ] '
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
-    - match: \b(?i:B)\'
-      scope: punctuation.definition.string.begin.sql
-      push: pgsql-inside-bit-string
-    # <escape string constant> ::= E ' [ <character> | <backslash escape sequence> ] ... '
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
-    - match: (?i:E)\'
-      scope: punctuation.definition.string.begin.sql
-      push: pgsql-inside-single-quoted-escape-string
-    # <bytea hex constant> ::= ' \x [ <hexit> <hexit> ... ] ' :: BYTEA
-    # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
-    - match: \'(?=[^']+'::bytea\b)
-      scope: punctuation.definition.string.begin.sql
-      push: pgsql-inside-single-quoted-bytea-string
-
   pgsql-maybe-unsigned-integer:
     # <unsigned integer> (strategy, support and column numbers)
     - match: \d+
@@ -4152,13 +4128,65 @@ contexts:
 
 ###[ STRINGS ]#################################################################
 
-  pgsql-inside-bit-string:
+  strings:
+    - meta_prepend: true
+    # see <dollar-quoted string constant>
+    - include: dollar-quoted-strings
+    # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE '<escape character>' ]
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
+    - include: single-quoted-unicode-strings
+    - include: pgsql-single-quoted-bit-strings
+    - include: pgsql-single-quoted-bytea-strings
+    - include: pgsql-single-quoted-escape-strings
+
+  string:
+    - meta_prepend: true
+    # see <dollar-quoted string constant>
+    - include: dollar-quoted-string
+    # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE '<escape character>' ]
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
+    - include: single-quoted-unicode-string
+    - include: pgsql-single-quoted-bit-string
+    - include: pgsql-single-quoted-bytea-string
+    - include: pgsql-single-quoted-escape-string
+
+  pgsql-single-quoted-bit-strings:
+    # B'1001'
+    # <bit-string constant> ::= B ' [ { 0 | 1 } ... ] ' | X ' [ <hexit> ... ] '
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
+    - match: \b(?i:B)\'
+      scope: punctuation.definition.string.begin.sql
+      push: pgsql-inside-single-quoted-bit-string
+
+  pgsql-single-quoted-bit-string:
+    # B'1001'
+    # <bit-string constant> ::= B ' [ { 0 | 1 } ... ] ' | X ' [ <hexit> ... ] '
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
+    - match: \b(?i:B)\'
+      scope: punctuation.definition.string.begin.sql
+      set: pgsql-inside-single-quoted-bit-string
+
+  pgsql-inside-single-quoted-bit-string:
     # B'1001' (see <bit-string constant>)
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
     - match: '[^01\s'']+'
       scope: invalid.illegal.not-a-bit.psql
+
+  pgsql-single-quoted-bytea-strings:
+    # <bytea hex constant> ::= ' \x [ <hexit> <hexit> ... ] ' :: BYTEA
+    # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
+    - match: \'(?=[^']+'::bytea\b)
+      scope: punctuation.definition.string.begin.sql
+      push: pgsql-inside-single-quoted-bytea-string
+
+  pgsql-single-quoted-bytea-string:
+    # <bytea hex constant> ::= ' \x [ <hexit> <hexit> ... ] ' :: BYTEA
+    # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
+    - match: \'(?=[^']+'::bytea\b)
+      scope: punctuation.definition.string.begin.sql
+      set: pgsql-inside-single-quoted-bytea-string
 
   pgsql-inside-single-quoted-bytea-string:
     # '\xDEADBEEF'::bytea (see <bytea hex constant>)
@@ -4170,9 +4198,19 @@ contexts:
     - match: \\x\h{8}
       scope: constant.character.escape.sql
 
-  pgsql-octal-escapes:
-    - match: \\[0-7]{1,3}
-      scope: constant.character.escape.sql
+  pgsql-single-quoted-escape-strings:
+    # <escape string constant> ::= E ' [ <character> | <backslash escape sequence> ] ... '
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
+    - match: (?i:E)\'
+      scope: punctuation.definition.string.begin.sql
+      push: pgsql-inside-single-quoted-escape-string
+
+  pgsql-single-quoted-escape-string:
+    # <escape string constant> ::= E ' [ <character> | <backslash escape sequence> ] ... '
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
+    - match: (?i:E)\'
+      scope: punctuation.definition.string.begin.sql
+      set: pgsql-inside-single-quoted-escape-string
 
   pgsql-inside-single-quoted-escape-string:
     # E'\n \x41 A' (see <escape string constant>)
@@ -4193,6 +4231,10 @@ contexts:
       scope: constant.character.escape.sql
     # \b \f \n \r \t and any other escaped character
     - match: \\[^0-7xuU]
+      scope: constant.character.escape.sql
+
+  pgsql-octal-escapes:
+    - match: \\[0-7]{1,3}
       scope: constant.character.escape.sql
 
 ###[ OPERATORS ]###############################################################

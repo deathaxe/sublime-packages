@@ -4681,8 +4681,7 @@ contexts:
     - include: onoff-constants
     - include: pop-before-reserved-word
     # a string value ends the assignment (PASSWORD = '<password>' MUST_CHANGE)
-    - match: (?=(?:\b(?i:N))?')
-      set: maybe-single-string
+    - include: string
     - include: expressions
     - match: (?=")
       set:

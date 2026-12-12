@@ -938,11 +938,19 @@ contexts:
     - match: \h{8}(?:-\h{4}){3}-\h{12}
       scope: constant.numeric.uuid.cql
 
+###[ STRINGS ]#################################################################
+
   strings:
     - meta_prepend: true
     # <string> ::= ' ... ' | $$ <any character other than $$> $$
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
     - include: dollar-quoted-strings
+
+  string:
+    - meta_prepend: true
+    # <string> ::= ' ... ' | $$ <any character other than $$> $$
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
+    - include: dollar-quoted-string
 
 ###[ OPERATORS ]###############################################################
 

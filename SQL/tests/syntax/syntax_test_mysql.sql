@@ -4695,7 +4695,7 @@ BEGIN
 --         ^ keyword.operator.assignment.sql
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.terminator.statement.sql
-    
+
 -- SET <user variable> := <expression>
     SET @seed := initial_seed;
 -- <- meta.statement.create.sql
@@ -11207,7 +11207,7 @@ EXPLAIN WITH c AS (SELECT 1) SELECT * FROM c;
 --                                          ^ punctuation.terminator.statement.sql
 
 -- EXPLAIN <explain type> INTO <variable> <explainable statement>
-EXPLAIN FORMAT=JSON INTO @myselect 
+EXPLAIN FORMAT=JSON INTO @myselect
 -- <- meta.statement.explain.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
 -- ^^^^ keyword.other.verb.admin.sql

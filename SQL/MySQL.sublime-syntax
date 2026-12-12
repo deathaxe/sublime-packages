@@ -1097,9 +1097,8 @@ contexts:
 
   mysql-describe-column:
     # see <describe statement>
-    - match: (?=')
-      set: maybe-single-string
     - include: pop-before-statement-end
+    - include: string
     - include: expect-column-name
 
   mysql-maybe-explain-options:
@@ -3518,9 +3517,7 @@ contexts:
       set: mysql-maybe-user-random-password
     - match: \b(?i:password)\b
       scope: storage.modifier.sql
-    - match: (?=['"])
-      set: maybe-single-string
-    - include: else-pop
+    - include: maybe-single-string
 
   mysql-maybe-user-random-password:
     - match: \b(?i:password)\b
@@ -3709,6 +3706,20 @@ contexts:
       scope: constant.language.sql
     - include: mysql-none-constants
 
+###[ COMMENT CLAUSES ]#########################################################
+
+  mysql-comment-keywords:
+    # <comment option> ::= COMMENT [ = ] <string literal>
+    #   (column, index, table, routine, event and library options)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    - match: \b(?i:comment)\b
+      scope: variable.parameter.sql
+      push: mysql-comment-value
+
+  mysql-comment-value:
+    - include: equals-assignment-operators
+    - include: maybe-single-string
+
 ###[ TYPES ]###################################################################
 
   built-in-type:
@@ -3869,19 +3880,33 @@ contexts:
       captures:
         1: punctuation.definition.variable.sql
 
+###[ STRINGS ]#################################################################
+
   strings:
     - meta_append: true
     - include: mysql-double-quoted-strings
-    - include: mysql-bit-value-strings
+    - include: mysql-single-quoted-bit-strings
 
-  mysql-bit-value-strings:
+  string:
+    - meta_append: true
+    - include: mysql-double-quoted-string
+    - include: mysql-single-quoted-bit-string
+
+  mysql-single-quoted-bit-strings:
     # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
     # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
     - match: \b(?i:b)\'
       scope: punctuation.definition.string.begin.sql
-      push: mysql-inside-bit-value-string
+      push: mysql-inside-single-quoted-bit-string
 
-  mysql-inside-bit-value-string:
+  mysql-single-quoted-bit-string:
+    # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
+    # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
+    - match: \b(?i:b)\'
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-single-quoted-bit-string
+
+  mysql-inside-single-quoted-bit-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
@@ -3896,6 +3921,14 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       push: mysql-inside-double-quoted-string
 
+  mysql-double-quoted-string:
+    # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
+    #   (unless ANSI_QUOTES SQL mode is enabled)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
+    - match: \"
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-double-quoted-string
+
   mysql-inside-double-quoted-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.double.sql
@@ -3909,19 +3942,6 @@ contexts:
     # " " inside a double-quoted string
     - match: \"\"
       scope: constant.character.escape.sql
-
-  mysql-comment-keywords:
-    # <comment option> ::= COMMENT [ = ] <string literal>
-    #   (column, index, table, routine, event and library options)
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    - match: \b(?i:comment)\b
-      scope: variable.parameter.sql
-      push: mysql-comment-value
-
-  mysql-comment-value:
-    - include: equals-assignment-operators
-    - match: (?=\S)
-      set: maybe-single-string
 
   mysql-inside-json-accessor-string:
     # <json path> ::= ' $ [ { . <key name> | [ <array index> ] } ... ] '

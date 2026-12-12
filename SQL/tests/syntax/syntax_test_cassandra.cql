@@ -437,8 +437,8 @@ ALTER USER u WITH PASSWORD 'x' SUPERUSER;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.clause.with - meta.role
 --^^^^ meta.statement.alter.sql - meta.clause.with - meta.role
 --    ^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
---           ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                             ^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--           ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--                            ^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
 --                                      ^ - meta.statement
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
@@ -2465,8 +2465,8 @@ CREATE USER IF NOT EXISTS u WITH PASSWORD 'x' SUPERUSER;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.clause.with - meta.role
 --^^^^^ meta.statement.create.sql - meta.clause.with - meta.role
 --     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
---                          ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                                            ^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                          ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                                           ^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
 --                                                     ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -2501,7 +2501,7 @@ CREATE USER u WITH HASHED
 --          ^ meta.string.sql string.quoted.single.sql
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
   NOSUPERUSER;
--- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.role.sql - meta.clause.with
 --^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
 --           ^ - meta.statement
 --^^^^^^^^^^^ storage.modifier.cql
