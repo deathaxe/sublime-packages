@@ -3667,13 +3667,19 @@ contexts:
 
   tsql-inside-admin-statement:
     # [ <argument> ] [ WITH <option> [ , ... ] ]
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.tsql
       push:
         - with-clause-meta
-        - tsql-with-simple-option-list
-    - include: pop-before-statement-end
+        - tsql-inside-admin-with-clause
     - include: expressions
+
+  tsql-inside-admin-with-clause:
+    # WITH <option> [ , ... ] of administration statements (ends before the next statement)
+    - include: pop-before-statement-end
+    - include: tsql-with-simple-option-list
 
   tsql-kill-meta:
     - meta_include_prototype: false

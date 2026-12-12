@@ -10945,6 +10945,26 @@ DBCC FREEPROCCACHE;
 --   ^^^^^^^^^^^^^ support.function.dbcc.tsql
 --                ^ punctuation.terminator.statement.sql
 
+-- DBCC <dbcc command> ( <argument> ) WITH <dbcc option> , <dbcc option> (unterminated)
+-- RECONFIGURE ;
+DBCC CHECKDB (db) WITH NO_INFOMSGS, ALL_ERRORMSGS
+-- <- meta.statement.dbcc.sql keyword.other.verb.admin.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^ meta.statement.dbcc.sql - meta.clause.with
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.dbcc.sql meta.clause.with.sql
+--^^ keyword.other.verb.admin.sql
+--   ^^^^^^^ support.function.dbcc.tsql
+--           ^ punctuation.section.arguments.begin.sql
+--            ^^ meta.column-name.sql
+--              ^ punctuation.section.arguments.end.sql
+--                ^^^^ keyword.other.tsql
+--                     ^^^^^^^^^^^ constant.language.with.tsql
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^^^^^^^^^^^^^ constant.language.with.tsql
+RECONFIGURE;
+-- <- meta.statement.reconfigure.sql keyword.other.verb.admin.sql - meta.statement.dbcc - meta.clause.with
+--^^^^^^^^^ meta.statement.reconfigure.sql keyword.other.verb.admin.sql - meta.statement.dbcc - meta.clause.with
+--         ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -15730,6 +15750,23 @@ KILL 53 WITH STATUSONLY;
 --           ^^^^^^^^^^ constant.language.with.tsql
 --                     ^ punctuation.terminator.statement.sql
 
+-- KILL <session id> WITH STATUSONLY (unterminated)
+-- DBCC <dbcc command> ;
+KILL 53 WITH STATUSONLY
+-- <- meta.statement.kill.sql keyword.other.verb.admin.sql - meta.clause.with
+--^^^^^^ meta.statement.kill.sql - meta.clause.with
+--      ^^^^^^^^^^^^^^^ meta.statement.kill.sql meta.clause.with.sql
+--^^ keyword.other.verb.admin.sql
+--   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^^^^ keyword.other.tsql
+--           ^^^^^^^^^^ constant.language.with.tsql
+DBCC FREEPROCCACHE;
+-- <- meta.statement.dbcc.sql keyword.other.verb.admin.sql - meta.statement.kill - meta.clause.with
+--^^^^^^^^^^^^^^^^ meta.statement.dbcc.sql - meta.statement.kill - meta.clause.with
+--                ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--^^ keyword.other.verb.admin.sql
+--   ^^^^^^^^^^^^^ support.function.dbcc.tsql
+
 -- ----------------------------------------------------------------------------
 -- MERGE statements
 -- ----------------------------------------------------------------------------
@@ -17500,6 +17537,22 @@ SELECT 1;
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.terminator.statement.sql
 
+-- RECONFIGURE WITH OVERRIDE (unterminated)
+-- SELECT <value> ;
+RECONFIGURE WITH OVERRIDE
+-- <- meta.statement.reconfigure.sql keyword.other.verb.admin.sql - meta.clause.with
+--^^^^^^^^^^ meta.statement.reconfigure.sql - meta.clause.with
+--          ^^^^^^^^^^^^^ meta.statement.reconfigure.sql meta.clause.with.sql
+--^^^^^^^^^ keyword.other.verb.admin.sql
+--          ^^^^ keyword.other.tsql
+--               ^^^^^^^^ constant.language.with.tsql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.reconfigure - meta.clause.with
+--^^^^^^ meta.statement.select.sql - meta.statement.reconfigure - meta.clause.with
+--      ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--^^^^ keyword.other.verb.dml.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
 -- ----------------------------------------------------------------------------
 -- RESTORE statements
 -- ----------------------------------------------------------------------------
@@ -17607,6 +17660,25 @@ REVERT WITH COOKIE = @c;
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                    ^ variable.other.readwrite.sql
 --                     ^ punctuation.terminator.statement.sql
+
+-- REVERT WITH COOKIE = @<varbinary variable> (unterminated)
+-- EXEC <procedure name> ;
+REVERT WITH COOKIE = @c
+-- <- meta.statement.revert.sql keyword.other.verb.session.sql - meta.clause.with
+--^^^^^ meta.statement.revert.sql - meta.clause.with
+--     ^^^^^^^^^^^^^^^^ meta.statement.revert.sql meta.clause.with.sql
+--^^^^ keyword.other.verb.session.sql
+--     ^^^^ keyword.other.tsql
+--          ^^^^^^ constant.language.with.tsql
+--                 ^ keyword.operator.assignment.tsql
+--                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--                    ^ variable.other.readwrite.sql
+EXEC p;
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql - meta.statement.revert - meta.clause.with
+--^^^^ meta.statement.execute.sql - meta.statement.revert - meta.clause.with
+--    ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--^^ keyword.other.verb.dynamic.sql
+--   ^ meta.procedure-name.sql
 
 -- ----------------------------------------------------------------------------
 -- REVOKE statements
@@ -22120,6 +22192,34 @@ SETUSER 'u' WITH NORESET;
 --               ^^^^^^^ constant.language.with.tsql
 --                      ^ punctuation.terminator.statement.sql
 
+-- SETUSER '<user name>' WITH NORESET (unterminated)
+-- WITH <query name> AS ( <query expression> ) SELECT <select list> FROM <query name> ;
+SETUSER 'u' WITH NORESET
+-- <- meta.statement.setuser.sql keyword.other.verb.session.sql - meta.clause.with
+--^^^^^^^^^^ meta.statement.setuser.sql - meta.clause.with
+--          ^^^^^^^^^^^^ meta.statement.setuser.sql meta.clause.with.sql
+--^^^^^ keyword.other.verb.session.sql
+--      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--       ^ meta.string.sql string.quoted.single.sql
+--        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--          ^^^^ keyword.other.tsql
+--               ^^^^^^^ constant.language.with.tsql
+WITH q AS (SELECT 1 AS a) SELECT a FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.setuser
+--^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.setuser - meta.group
+--        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql - meta.statement.setuser
+--                       ^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.group
+--                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ meta.statement.select.sql keyword.other.verb.dml.sql
+--                      ^ punctuation.section.group.end.sql
+--                        ^^^^^^ keyword.other.verb.dml.sql
+--                                 ^^^^ keyword.other.dml.sql
+--                                      ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SHUTDOWN statements
 -- ----------------------------------------------------------------------------
@@ -22134,6 +22234,27 @@ SHUTDOWN WITH NOWAIT;
 --       ^^^^ keyword.other.tsql
 --            ^^^^^^ constant.language.with.tsql
 --                  ^ punctuation.terminator.statement.sql
+
+-- SHUTDOWN WITH NOWAIT (unterminated)
+-- ALTER TABLE <table name> ADD <column name> <data type> ;
+SHUTDOWN WITH NOWAIT
+-- <- meta.statement.shutdown.sql keyword.other.verb.admin.sql - meta.clause.with
+--^^^^^^^ meta.statement.shutdown.sql - meta.clause.with
+--       ^^^^^^^^^^^ meta.statement.shutdown.sql meta.clause.with.sql
+--^^^^^^ keyword.other.verb.admin.sql
+--       ^^^^ keyword.other.tsql
+--            ^^^^^^ constant.language.with.tsql
+ALTER TABLE t ADD c INT;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.shutdown - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.table - meta.statement.shutdown - meta.clause.with
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--^^^ keyword.other.verb.ddl.sql
+--    ^^^^^ keyword.other.ddl.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.ddl.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- THROW statements
