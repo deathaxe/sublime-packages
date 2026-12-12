@@ -17577,6 +17577,26 @@ GRANT CREATE XML SCHEMA COLLECTION, ALTER ANY FULLTEXT CATALOG TO u;
 --                                                     ^^^^^^^ keyword.other.ddl.sql
 --                                                                ^ meta.role-name.sql
 
+-- GRANT CREATE ENDPOINT , ALTER ANY ENDPOINT TO <principal>
+GRANT CREATE ENDPOINT, ALTER ANY ENDPOINT TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                            ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^^^^^^ keyword.other.ddl.sql
+--                     ^^^^^ keyword.other.verb.ddl.sql
+--                           ^^^ keyword.other.ddl.sql
+--                               ^^^^^^^^ keyword.other.ddl.sql
+--                                           ^ meta.role-name.sql
+
+-- GRANT <permission> ON ENDPOINT :: <endpoint name> TO <principal>
+GRANT CONNECT ON ENDPOINT::ep TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                ^ - meta.statement
+--               ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^ punctuation.accessor.double-colon.tsql
+--                         ^^ meta.other-name.sql
+--                               ^ meta.role-name.sql
+
 -- GRANT CREATE AVAILABILITY GROUP , ALTER ANY AVAILABILITY GROUP TO <principal>
 GRANT CREATE AVAILABILITY GROUP, ALTER ANY AVAILABILITY GROUP TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
