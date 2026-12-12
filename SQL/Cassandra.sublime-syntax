@@ -752,40 +752,40 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#cql-permissions
     - meta_prepend: true
     - match: \b(?i:all)\b
-      scope: storage.modifier.cql
+      scope: keyword.other.ddl.sql
       set: cql-inside-grant-on-all-clause
     - include: cql-keyspace-resource
     - match: \b(?i:role)\b
-      scope: keyword.other.cql
+      scope: keyword.other.ddl.sql
       set: expect-role-name
     - match: \b(?i:function)\b
-      scope: keyword.other.cql
+      scope: keyword.other.ddl.sql
       set:
         - maybe-type-group
         - expect-function-name
     - match: \b(?i:mbeans?)\b
-      scope: keyword.other.cql
+      scope: keyword.other.ddl.sql
       set: maybe-single-string
 
   cql-inside-grant-on-all-clause:
     - match: \b(?i:keyspaces|roles|mbeans)\b
-      scope: keyword.other.cql
+      scope: keyword.other.ddl.sql
       pop: 1
     - match: \b(?i:functions)\b
-      scope: keyword.other.cql
+      scope: keyword.other.ddl.sql
       set: cql-inside-grant-on-all-functions-clause
     - include: else-pop
 
   cql-inside-grant-on-all-functions-clause:
     # [ IN KEYSPACE <keyspace name> ]
     - match: \b(?i:in)\b
-      scope: keyword.other.cql
+      scope: keyword.other.ddl.sql
     - include: cql-keyspace-resource
     - include: else-pop
 
   cql-keyspace-resource:
     - match: \b(?i:keyspace)\b
-      scope: keyword.other.cql
+      scope: keyword.other.ddl.sql
       set: expect-other-name
 
   user-privileges:
@@ -796,8 +796,6 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:describe)\b
       scope: keyword.other.verb.admin.sql
-    - match: \b{{cql_permissions}}\b
-      scope: constant.language.cql
 
 ###[ WITH EXPRESSIONS ]########################################################
 
@@ -1023,6 +1021,7 @@ variables:
   cql_scalar_functions: (?:token|uuid|now|toJson|TTL|WRITETIME)
   index_identifier_functions: (?i:keys|values|entries|full)
   cql_permissions: (?i:modify|authorize|unmask|select_masked|permissions?)
+  additional_privilege_keywords: '{{cql_permissions}}'
   list_statement_targets: (?i:roles|users)
   role_option_keywords: (?i:password|login|superuser|options)
   user_option_keywords: (?i:superuser|nosuperuser)

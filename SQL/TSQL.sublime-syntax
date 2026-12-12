@@ -5255,43 +5255,43 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#syntax
     - match: \b(?i:(database|schema))(::)
       captures:
-        1: storage.type.tsql
+        1: keyword.other.ddl.sql
         2: punctuation.accessor.double-colon.tsql
       set:
         - database-name
         - single-identifier
     - match: \b(?i:({{principal_types}}))(::)
       captures:
-        1: storage.type.tsql
+        1: keyword.other.ddl.sql
         2: punctuation.accessor.double-colon.tsql
       set:
         - role-name
         - single-identifier
     - match: \b(?i:(object))(::)
       captures:
-        1: storage.type.tsql
+        1: keyword.other.ddl.sql
         2: punctuation.accessor.double-colon.tsql
       set: expect-table-name
     # <class type> of Service Broker securables: CONTRACT | MESSAGE TYPE
     #   | REMOTE SERVICE BINDING | ROUTE | SERVICE (single words take the rule below)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-service-broker-permissions-transact-sql
     - match: \b(?i:message(?=\s+type::)|remote(?=\s+service\s+binding::)|service(?=\s+binding::))\b
-      scope: storage.type.tsql
+      scope: keyword.other.ddl.sql
     # <class type> of EXTERNAL LANGUAGE | EXTERNAL MODEL securables
     #   (GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::<name>, GRANT EXECUTE ON
     #   EXTERNAL MODEL::<name>)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql#permissions
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
     - match: \b(?i:external(?=\s+(?:language|model)::))\b
-      scope: storage.type.tsql
+      scope: keyword.other.ddl.sql
     # <class type> of application and server roles (APPLICATION ROLE | SERVER ROLE)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-principal-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
     - match: \b(?i:(?:application|server)(?=\s+role::))\b
-      scope: storage.type.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:(\w+))(::)
       captures:
-        1: storage.type.tsql
+        1: keyword.other.ddl.sql
         2: punctuation.accessor.double-colon.tsql
       set:
         - other-name
@@ -5307,11 +5307,12 @@ contexts:
     #   | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
+    - match: \b(?i:receive|send)\b
+      scope: keyword.other.verb.dml.sql
+    # ANY of privileges which are no statements (VIEW ANY DEFINITION, CONNECT ANY DATABASE)
     - match: \b(?i:any)\b
-      scope: constant.language.tsql
+      scope: keyword.other.dcl.sql
       push: maybe-privilege-target-keyword
-    - match: \b{{tsql_permission_words}}\b
-      scope: constant.language.tsql
 
   maybe-privilege-target-keyword:
     # <securable class> of CREATE | ALTER ANY <securable class>: DATABASE SCOPED CONFIGURATION,
@@ -5327,15 +5328,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-permissions-transact-sql
     - meta_prepend: true
+    # ALTER | CREATE | EXECUTE ANY <securable class>
+    - match: \b(?i:any)\b
+      scope: keyword.other.ddl.sql
     - match: |-
         (?xi)\b(?: audit | binding | column | configuration | contract | data | encryption
           | endpoint | external | file | format | job | language | library | master | message
           | model | policy | queue | remote | route | script | security | service | source
           | stream )\b
-      scope: constant.language.sql
+      scope: keyword.other.ddl.sql
     # (DATABASE AUDIT: DATABASE alone is a schema and ends the object type)
     - match: \b(?i:database(?=\s+audit\b))\b
-      scope: constant.language.sql
+      scope: keyword.other.ddl.sql
 
 ###[ WITH EXPRESSIONS ]########################################################
 
@@ -5976,10 +5980,10 @@ variables:
   # (APPEND: <create trigger statement> WITH APPEND)
   routine_options: |-
     (?xi: append | encryption | native_compilation | recompile | schemabinding | view_metadata )
-  tsql_permission_words: |-
-    (?xi: authenticate | connect | control | definition | impersonate
-    | external | ownership | receive | script | send | server | showplan | state | subscribe | take
-    | view )
+  # permissions which are no statements
+  additional_privilege_keywords: |-
+    (?xi: authenticate | connect | control | definition | impersonate | notifications
+    | ownership | query | server | showplan | state | subscribe | take | view )
   legacy_table_hints: |-
     (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
     | readcommitted | tablock | tablockx | paglock | rowlock | nowait

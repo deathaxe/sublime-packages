@@ -3960,8 +3960,6 @@ contexts:
     - include: behaviors
     - match: \b(?i:set)\b
       scope: keyword.other.verb.session.sql
-    - match: \b{{object_privileges}}\b
-      scope: constant.language.sql
 
   inside-grant-on-clause:
     # <grant object> ::= [ TABLE ] <table name> [ , ... ]
@@ -3972,29 +3970,29 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-grant.html
     - meta_prepend: true
     - match: \b(?i:all)\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
       set: pgsql-inside-grant-on-all-clause
     # <abbreviated grant object> ::= TABLES | SEQUENCES | FUNCTIONS | ROUTINES | TYPES | SCHEMAS
     # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
     - match: \b(?:{{grant_object_kinds_psql}}|(?i:types|schemas))\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
       pop: 1
     - match: \b(?i:foreign)\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
       set: pgsql-inside-grant-on-foreign-clause
     - match: \b(?i:large)\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
       set: pgsql-maybe-large-object-keyword
 
   pgsql-inside-grant-on-all-clause:
     # ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES }
     #   IN SCHEMA <schema name> [ , ... ]
     - match: \b{{grant_object_kinds_psql}}\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:in)\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:schema)\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
       set:
         - pgsql-maybe-schema-name-sequence
         - expect-database-name
@@ -4009,9 +4007,9 @@ contexts:
   pgsql-inside-grant-on-foreign-clause:
     # FOREIGN DATA WRAPPER | FOREIGN SERVER
     - match: \b(?i:data)\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:wrapper|server)\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
       set:
         - maybe-other-name-sequence
         - expect-other-name
@@ -4020,7 +4018,7 @@ contexts:
   pgsql-maybe-large-object-keyword:
     # LARGE OBJECT <large object oid> [ , ... ]
     - match: \b(?i:object)\b
-      scope: keyword.other.psql
+      scope: keyword.other.ddl.sql
       set: pgsql-maybe-large-object-oid-list
     - include: else-pop
 
@@ -4036,6 +4034,13 @@ contexts:
     - match: \b(?i:true|false)\b
       scope: constant.language.boolean.psql
       pop: 1
+
+  maybe-privilege-target-keyword:
+    # ALTER SYSTEM (the privilege takes the scopes of the ALTER SYSTEM statement)
+    # https://www.postgresql.org/docs/current/sql-grant.html
+    - meta_prepend: true
+    - match: \b(?i:system)\b
+      scope: keyword.other.ddl.psql
 
 ###[ TYPES ]###################################################################
 
@@ -4410,7 +4415,7 @@ variables:
   maintenance_options: (?i:analy[sz]e|verbose|full|freeze)
   discard_targets: (?i:all|plans|sequences|temp(?:orary)?)
   lock_mode_words: (?i:access|row|share|update|exclusive)
-  object_privileges: (?i:connect|temp(?:orary)?|maintain|system)
+  additional_privilege_keywords: (?i:connect|temp(?:orary)?|maintain)
   routine_kinds: (?i:function|procedure|routine)
   role_options: |-
     (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)

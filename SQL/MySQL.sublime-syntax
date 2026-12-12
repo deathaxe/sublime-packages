@@ -2023,7 +2023,7 @@ contexts:
   mysql-grant-target:
     # grant proxy on name to user
     - match: \b(?i:proxy)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.dcl.sql
       set: mysql-grant-on-user
     # grant operation on, grant role names to
     - match: (?=\S)
@@ -2368,7 +2368,7 @@ contexts:
     - match: (?=[;)]|\b(?i:for|from|ignore)\b)
       pop: 1
     - match: \b(?i:proxy)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.dcl.sql
       push: mysql-grant-on-user
     - include: mysql-privilege-or-role-name-list
 
@@ -3416,27 +3416,45 @@ contexts:
     #   | <dynamic privilege> | ...
     # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
     - meta_append: true
+    # (the object words take the scopes of the LOCK TABLES and SHOW statements)
     - match: \b(?i:lock)\b
       scope: keyword.other.verb.tcl.sql
+      push: mysql-maybe-lock-privilege-target
     - match: \b(?i:show)\b
       scope: keyword.other.verb.session.sql
+      push: mysql-maybe-show-privilege-target
     - match: \b(?i:shutdown)\b
       scope: keyword.other.verb.admin.sql
-    - match: \b{{mysql_privileges}}\b
+    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | ...
+    - match: \b(?i:\w+_admin)\b
       scope: constant.language.sql
     - include: mysql-user-grant-privileges
+
+  maybe-privilege-target-keyword:
+    # CREATE TEMPORARY TABLES
+    - meta_prepend: true
+    - match: \b(?i:tables)\b
+      scope: keyword.other.ddl.sql
+
+  mysql-maybe-lock-privilege-target:
+    # LOCK TABLES
+    - match: \b(?i:tables)\b
+      scope: keyword.context.resource.mysql
+    - include: else-pop
+
+  mysql-maybe-show-privilege-target:
+    # SHOW DATABASES | SHOW VIEW
+    - match: \b(?i:databases)\b
+      scope: constant.language.mysql
+    - match: \b(?i:view)\b
+      scope: keyword.other.ddl.sql
+    - include: else-pop
 
   mysql-user-grant-privileges:
     # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
     - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
-      scope: constant.language.sql
-      push: mysql-maybe-grant-option-keyword
-
-  mysql-maybe-grant-option-keyword:
-    - match: \b(?i:option)\b
-      scope: constant.language.sql
-      pop: 1
-    - include: else-pop
+      scope: keyword.other.dcl.sql
+      push: inside-grant-with-option-clause
 
   mysql-expect-user-identification-list:
     # prevent prototypes from inheriting syntaxes
@@ -3570,7 +3588,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/grant.html
     # object type
     - match: \b{{privilege_object_types}}\b
-      scope: storage.type.sql
+      scope: keyword.other.ddl.sql
     # wildcard privilege level
     - match: (\*)\s*(?:(\.)\s*(\*))?
       scope: meta.other-name.sql
@@ -4202,7 +4220,7 @@ variables:
     | max_statement_time )
   user_tls_options: (?i:ssl|x509|cipher|issuer|subject)
   privilege_object_types: (?i:table|function|procedure|package|library)
-  mysql_privileges: |-
-    (?xi: client | databases | event | file | index | process | reload | replication | routine
-    | slave | super | tables | tablespace | temporary | view | \w+_admin )
+  # static privileges which are no statements
+  additional_privilege_keywords: |-
+    (?xi: client | event | file | index | process | reload | replication | slave | super )
   table_alias_end: (?i:force|ignore|into|on|straight_join|use|using)

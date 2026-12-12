@@ -754,7 +754,12 @@ contexts:
     - include: inside-create-common-statement
 
   inside-create-role-with-clause:
-    - include: inside-grant-with-clause
+    # <role definition> ::= CREATE ROLE <role name> [ WITH ADMIN <grantor> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
+    - match: \b(?i:admin)\b
+      scope: storage.modifier.sql
+      set: expect-role-name
+    - include: else-pop
 
   maybe-role-name-declaration-list:
     - match: ','
@@ -5023,13 +5028,13 @@ contexts:
     # (ADMIN OPTION FOR belongs to <revoke role statement>)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-option-extension
     - match: \b(?i:grant|hierarchy|admin)\b
-      scope: keyword.other.sql
+      scope: keyword.other.dcl.sql
       set: maybe-revoke-option-for-keyword
     - include: else-pop
 
   maybe-revoke-option-for-keyword:
     - match: \b(?i:option)\b
-      scope: keyword.other.sql
+      scope: keyword.other.dcl.sql
     - include: maybe-for
 
   revoke:
@@ -7516,22 +7521,22 @@ contexts:
   inside-grant-on-clause:
     # (lists of objects: PostgreSQL)
     - match: \b{{grant_object_type_prefixes}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.ddl.sql
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
     #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
     - match: \b{{routine_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.ddl.sql
       set:
         - maybe-for-type-clause
         - function-meta
         - maybe-function-signature
         - expect-function-name
     - match: \b{{grant_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.ddl.sql
       set: expect-other-name
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.ddl.sql
       set:
         - maybe-table-name-sequence
         - expect-table-name
@@ -7542,19 +7547,16 @@ contexts:
 
   inside-grant-with-clause:
     # WITH { GRANT | HIERARCHY | ADMIN } OPTION
-    # <role definition> ::= CREATE ROLE <role name> [ WITH ADMIN <grantor> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
     - match: \b{{grant_option_kinds}}\b
-      scope: storage.modifier.sql
+      scope: keyword.other.dcl.sql
       set: inside-grant-with-option-clause
     - include: else-pop
 
   inside-grant-with-option-clause:
-    # OPTION, or the <grantor> of WITH ADMIN <grantor>
     - match: \b(?i:option)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.dcl.sql
       pop: 1
-    - include: expect-role-name
+    - include: else-pop
 
   inside-granted-by-clause:
     - match: \b(?i:by)\b
@@ -7594,9 +7596,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#action
     - include: column-name-lists
     - match: \b(?i:all)\b
-      scope: constant.language.sql
+      scope: keyword.other.dcl.sql
       push: maybe-all-privileges-keyword
-    # privileges named after the statement they allow are its verb
+    # privileges named after the statement they allow take its scopes: the verb, then the
+    # object type as in DDL statements
     - match: \b(?i:alter|create|drop)\b
       scope: keyword.other.verb.ddl.sql
       push: maybe-privilege-target-keyword
@@ -7604,23 +7607,22 @@ contexts:
       scope: keyword.other.verb.dml.sql
     - match: \b(?i:execute)\b
       scope: keyword.other.verb.control.sql
-    - match: \b{{object_privilege_actions}}\b
-      scope: constant.language.sql
+      push: maybe-privilege-target-keyword
+    # privileges which are no statements
+    - match: \b(?:{{privilege_keywords}}|{{additional_privilege_keywords}})\b
+      scope: keyword.other.dcl.sql
 
   maybe-all-privileges-keyword:
     - match: \b(?i:privileges)\b
-      scope: constant.language.sql
+      scope: keyword.other.dcl.sql
       pop: 1
     - include: else-pop
 
   maybe-privilege-target-keyword:
-    # the object type of ALTER | CREATE | DROP | GRANT | REVOKE <object type> privileges
-    - match: |-
-        (?x)\b(?: {{ddl_target_table_modifier}} | {{ddl_target_index_modifier}}
-                | {{ddl_target_function_modifier}} | {{ddl_target_other_prefixes}} )\b
-      scope: constant.language.sql
+    # the object type of ALTER | CREATE | DROP | EXECUTE <object type> privileges
+    - include: ddl-target-modifiers
     - match: \b(?:{{ddl_target_other}}|{{ddl_target_function}}|(?i:index|table))\b
-      scope: constant.language.sql
+      scope: keyword.other.ddl.sql
       pop: 1
     - include: else-pop
 
@@ -9737,6 +9739,9 @@ variables:
   json_wrapper_modifiers: (?i:conditional|unconditional|array)
   referential_action_modifiers: (?i:cascade|restrict)
   object_privilege_actions: (?i:select|insert|update|delete|truncate|references|usage|trigger|under|execute)
+  # privileges which are no statements (<action>, dialects extend additional_privilege_keywords)
+  privilege_keywords: (?i:references|usage|trigger|under)
+  additional_privilege_keywords: (?!)
   match_recognize_keywords: (?i:measures|subset|define|initial|seek|running|final)
   # <row pattern rows per match>, <row pattern skip to>, SHOW | OMIT EMPTY MATCHES
   match_recognize_option_keywords: (?i:one|all|show|omit|after)

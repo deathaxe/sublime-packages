@@ -4666,6 +4666,13 @@ CREATE ROLE r WITH ADMIN CURRENT_USER;
 --                       ^^^^^^^^^^^^ support.function.user.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- CREATE ROLE <role name> WITH
+CREATE ROLE r WITH;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+--            ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE SCHEMA statements
 -- ----------------------------------------------------------------------------
@@ -8408,9 +8415,17 @@ GRANT r TO u WITH ADMIN OPTION;
 --      ^^ keyword.context.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^ storage.modifier.sql
---                      ^^^^^^ storage.modifier.sql
+--                ^^^^^ keyword.other.dcl.sql
+--                      ^^^^^^ keyword.other.dcl.sql
 --                            ^ punctuation.terminator.statement.sql
+
+-- GRANT <role name> TO <grantee> WITH ADMIN
+GRANT r TO u WITH ADMIN;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
+--           ^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--                ^^^^^ keyword.other.dcl.sql
 
 -- GRANT SELECT , UPDATE ( <privilege column list> ) ON TABLE <table name> TO PUBLIC
 GRANT SELECT, UPDATE (a) ON TABLE t TO PUBLIC;
@@ -8425,7 +8440,7 @@ GRANT SELECT, UPDATE (a) ON TABLE t TO PUBLIC;
 --                    ^ meta.column-name.sql
 --                     ^ punctuation.section.group.end.sql
 --                       ^^ keyword.other.sql
---                          ^^^^^ keyword.other.sql
+--                          ^^^^^ keyword.other.ddl.sql
 --                                ^ meta.table-name.sql
 --                                  ^^ keyword.context.sql
 --                                     ^^^^^^ constant.language.public.sql
@@ -8439,8 +8454,8 @@ GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.other.sql
---               ^^^^^^^^ keyword.other.sql
---                        ^^^^^^^^ keyword.other.sql
+--               ^^^^^^^^ keyword.other.ddl.sql
+--                        ^^^^^^^^ keyword.other.ddl.sql
 --                                 ^^ meta.procedure-name.sql
 --                                    ^^ keyword.context.sql
 --                                       ^ meta.role-name.sql
@@ -8453,15 +8468,15 @@ GRANT ALL PRIVILEGES ON t TO u WITH GRANT OPTION;
 --                             ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                                              ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^ constant.language.sql
---        ^^^^^^^^^^ constant.language.sql
+--    ^^^ keyword.other.dcl.sql
+--        ^^^^^^^^^^ keyword.other.dcl.sql
 --                   ^^ keyword.other.sql
 --                      ^ meta.table-name.sql
 --                        ^^ keyword.context.sql
 --                           ^ meta.role-name.sql
 --                             ^^^^ keyword.other.sql
---                                  ^^^^^ storage.modifier.sql
---                                        ^^^^^^ storage.modifier.sql
+--                                  ^^^^^ keyword.other.dcl.sql
+--                                        ^^^^^^ keyword.other.dcl.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- GRANT INSERT ( <privilege column list> ) , DELETE ON TABLE <table name> TO <grantee>
@@ -8479,7 +8494,7 @@ GRANT INSERT (a, b), DELETE ON TABLE t TO u;
 --                 ^ punctuation.separator.sequence.sql
 --                   ^^^^^^ keyword.other.verb.dml.sql
 --                          ^^ keyword.other.sql
---                             ^^^^^ keyword.other.sql
+--                             ^^^^^ keyword.other.ddl.sql
 --                                   ^ meta.table-name.sql
 --                                     ^^ keyword.context.sql
 --                                        ^ meta.role-name.sql
@@ -8504,8 +8519,8 @@ GRANT ALL PRIVILEGES ON t TO u1, u2;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                 ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^ constant.language.sql
---        ^^^^^^^^^^ constant.language.sql
+--    ^^^ keyword.other.dcl.sql
+--        ^^^^^^^^^^ keyword.other.dcl.sql
 --                   ^^ keyword.other.sql
 --                      ^ meta.table-name.sql
 --                        ^^ keyword.context.sql
@@ -8520,13 +8535,21 @@ GRANT USAGE ON DOMAIN d TO u;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                          ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^ constant.language.sql
+--    ^^^^^ keyword.other.dcl.sql
 --          ^^ keyword.other.sql
---             ^^^^^^ keyword.other.sql
+--             ^^^^^^ keyword.other.ddl.sql
 --                    ^ meta.other-name.sql
 --                      ^^ keyword.context.sql
 --                         ^ meta.role-name.sql
 --                          ^ punctuation.terminator.statement.sql
+
+-- GRANT UNDER ON TYPE <type name> TO <grantee>
+GRANT UNDER ON TYPE t TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                        ^ - meta.statement
+--    ^^^^^ keyword.other.dcl.sql
+--             ^^^^ keyword.other.ddl.sql
 
 -- GRANT REFERENCES ON <object name> TO PUBLIC
 GRANT REFERENCES ON t TO u, PUBLIC;
@@ -8534,7 +8557,7 @@ GRANT REFERENCES ON t TO u, PUBLIC;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^^^^^^^^^ constant.language.sql
+--    ^^^^^^^^^^ keyword.other.dcl.sql
 --               ^^ keyword.other.sql
 --                  ^ meta.table-name.sql
 --                    ^^ keyword.context.sql
@@ -8581,31 +8604,31 @@ GRANT ALL
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 --^^^^^^^ meta.statement.grant.sql
 --^^^ keyword.other.verb.dcl.sql
---    ^^^ constant.language.sql
+--    ^^^ keyword.other.dcl.sql
 PRIVILEGES ON t TO u WITH GRANT
--- <- meta.statement.grant.sql constant.language.sql - meta.clause.with
+-- <- meta.statement.grant.sql keyword.other.dcl.sql - meta.clause.with
 --^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
 --                   ^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
---^^^^^^^^ constant.language.sql
+--^^^^^^^^ keyword.other.dcl.sql
 --         ^^ keyword.other.sql
 --            ^ meta.table-name.sql
 --              ^^ keyword.context.sql
 --                 ^ meta.role-name.sql
 --                   ^^^^ keyword.other.sql
---                        ^^^^^ storage.modifier.sql
+--                        ^^^^^ keyword.other.dcl.sql
 OPTION;
--- <- meta.statement.grant.sql meta.clause.with.sql storage.modifier.sql
+-- <- meta.statement.grant.sql meta.clause.with.sql keyword.other.dcl.sql
 --^^^^ meta.statement.grant.sql meta.clause.with.sql
 --    ^ - meta.statement - meta.clause.with
---^^^^ storage.modifier.sql
+--^^^^ keyword.other.dcl.sql
 --    ^ punctuation.terminator.statement.sql
 
 -- GRANT <privileges> ON PROPERTY GRAPH <property graph name> TO <grantee>
 GRANT SELECT ON PROPERTY GRAPH g TO u ;
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 --                                    ^ - meta.statement
---              ^^^^^^^^ keyword.other.sql
---                       ^^^^^ keyword.other.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^^ keyword.other.ddl.sql
 --                             ^ meta.other-name.sql
 --                               ^^ keyword.context.sql
 
@@ -8618,8 +8641,8 @@ GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
 --                                 ^^^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql
 --                                        ^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
 --                                                    ^ - meta.statement
---               ^^^^^^^^ keyword.other.sql
---                        ^^^^^^ keyword.other.sql
+--               ^^^^^^^^ keyword.other.ddl.sql
+--                        ^^^^^^ keyword.other.ddl.sql
 --                               ^ meta.procedure-name.sql
 --                                   ^^^ storage.type.sql
 --                                         ^^^ keyword.other.ddl.sql
@@ -8635,7 +8658,7 @@ GRANT EXECUTE ON FUNCTION s.f ( INT , VARCHAR(10) ) TO u ;
 --                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql
 --                                                 ^^^^^^ meta.statement.grant.sql - meta.function
 --                                                       ^ - meta.statement
---               ^^^^^^^^ keyword.other.sql
+--               ^^^^^^^^ keyword.other.ddl.sql
 --                        ^ meta.procedure-name.sql
 --                          ^ meta.procedure-name.sql
 --                              ^^^ storage.type.sql
@@ -9256,8 +9279,8 @@ REVOKE GRANT OPTION FOR SELECT ON t FROM u CASCADE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                                ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^^^^^ keyword.other.sql
---           ^^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.dcl.sql
+--           ^^^^^^ keyword.other.dcl.sql
 --                  ^^^ keyword.other.sql
 --                      ^^^^^^ keyword.other.verb.dml.sql
 --                             ^^ keyword.other.sql
@@ -9299,8 +9322,8 @@ REVOKE ADMIN OPTION FOR r FROM u RESTRICT;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                       ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^^^^^ keyword.other.sql
---           ^^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.dcl.sql
+--           ^^^^^^ keyword.other.dcl.sql
 --                  ^^^ keyword.other.sql
 --                      ^ meta.other-name.sql
 --                        ^^^^ keyword.context.sql
@@ -9314,8 +9337,8 @@ REVOKE HIERARCHY OPTION FOR SELECT ON t FROM u CASCADE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                                    ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^^^^^^^^^ keyword.other.sql
---               ^^^^^^ keyword.other.sql
+--     ^^^^^^^^^ keyword.other.dcl.sql
+--               ^^^^^^ keyword.other.dcl.sql
 --                      ^^^ keyword.other.sql
 --                          ^^^^^^ keyword.other.verb.dml.sql
 --                                 ^^ keyword.other.sql
