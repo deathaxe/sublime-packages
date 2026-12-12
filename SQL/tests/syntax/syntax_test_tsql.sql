@@ -1347,6 +1347,160 @@ ALTER DOMAIN d DROP DEFAULT;
 --           ^ - meta.domain - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- ALTER EVENT SESSION statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER EVENT SESSION <event session name> ON SERVER STATE = START
+ALTER EVENT SESSION s ON SERVER STATE = START;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
+--    ^^^^^ keyword.other.ddl.sql
+--          ^^^^^^^ keyword.other.ddl.sql
+--                  ^ meta.other-name.sql
+--                    ^^ keyword.other.tsql
+--                       ^^^^^^ storage.type.tsql
+--                              ^^^^^ keyword.other.ddl.tsql
+--                                    ^ keyword.operator.assignment.tsql
+--                                      ^^^^^ constant.language.tsql
+
+-- ALTER EVENT SESSION <event session name> ON DATABASE ADD EVENT <event specifier>
+--   ( ACTION ( <action name> ) WHERE <predicate compare name> ( <event field name> , <value> ) ) ,
+--   ADD TARGET <event target specifier> WITH ( STARTUP_STATE = ON )
+ALTER EVENT SESSION s ON DATABASE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
+--                       ^^^^^^^^ storage.type.tsql
+ADD EVENT sqlserver.rpc_completed (ACTION (sqlserver.sql_text)
+-- <- meta.statement.alter.sql meta.event-session.sql keyword.other.ddl.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql - meta.group
+--                                ^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql
+--                                        ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql meta.group.sql
+--  ^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                ^ punctuation.section.group.begin.sql
+--                                 ^^^^^^ keyword.other.ddl.tsql
+--                                        ^ punctuation.section.group.begin.sql
+--                                         ^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                                           ^ punctuation.section.group.end.sql
+    WHERE package0.greater_than_uint64(duration, 1000)),
+-- <- meta.statement.alter.sql meta.event-session.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql
+--                                                     ^ meta.statement.alter.sql meta.event-session.sql punctuation.separator.sequence.sql - meta.group
+--  ^^^^^ keyword.other.dml.sql
+--        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--                                     ^^^^^^^^ meta.column-name.sql
+--                                               ^^^^ constant.numeric.value.sql
+--                                                    ^ punctuation.section.group.end.sql
+ADD TARGET package0.ring_buffer
+-- <- meta.statement.alter.sql meta.event-session.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
+--  ^^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+WITH (STARTUP_STATE = ON);
+-- <- meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql keyword.other.tsql - meta.group
+--^^^ meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql - meta.group
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql meta.group.sql
+--                       ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session - meta.clause.with
+--    ^^^^^^^^^^^^^ constant.language.with.tsql
+--                    ^^ constant.language.boolean.sql
+
+-- ALTER EVENT SESSION <event session name> ON SERVER DROP EVENT <event specifier> ,
+--   DROP TARGET <event target specifier>
+ALTER EVENT SESSION s ON SERVER DROP EVENT sqlserver.rpc_completed, DROP TARGET package0.ring_buffer;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql - meta.statement.drop
+--                                                                                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
+--                              ^^^^ keyword.other.ddl.sql - keyword.other.verb
+--                                   ^^^^^ keyword.other.ddl.sql
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                                                ^ punctuation.separator.sequence.sql
+--                                                                  ^^^^ keyword.other.ddl.sql - keyword.other.verb
+--                                                                       ^^^^^^ keyword.other.ddl.sql
+--                                                                              ^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+
+-- ALTER EVENT SESSION <event session name> ON SERVER DROP EVENT <event specifier>
+--   (unterminated statements)
+ALTER EVENT SESSION s ON SERVER DROP EVENT sqlserver.rpc_completed
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
+--                              ^^^^ keyword.other.ddl.sql - keyword.other.verb
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+DROP EVENT SESSION s ON SERVER
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.event-session
+--^^^^^^^^^ meta.statement.drop.sql - meta.statement.alter - meta.event-session
+--         ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.event-session.sql
+--                      ^^^^^^ storage.type.tsql
+ALTER EVENT SESSION s ON SERVER STATE = STOP
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.drop - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
+--                                      ^^^^ constant.language.tsql
+SELECT 1
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.event-session
+--^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.event-session
+
+-- ALTER EVENT SESSION <event session name> ON SERVER ADD (incomplete statement)
+ALTER EVENT SESSION s ON SERVER ADD ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
+--                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
+--                              ^^^ keyword.other.ddl.sql
+
+-- ALTER EVENT SESSION <event session name> ON SERVER ADD EVENT <event specifier> ( ACTION )
+--   (incomplete statement)
+ALTER EVENT SESSION s ON SERVER ADD EVENT a.b (ACTION) ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql - meta.group
+--                                            ^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql
+--                                                    ^ meta.statement.alter.sql meta.event-session.sql - meta.group
+--                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
+--                                             ^^^^^^ keyword.other.ddl.tsql
+--                                                   ^ punctuation.section.group.end.sql
+
+-- ALTER EVENT SESSION <event session name> ON SERVER ADD EVENT <event specifier>
+--   ( ACTION ( <action name> (incomplete statement)
+ALTER EVENT SESSION s ON SERVER ADD EVENT a.b (ACTION (a.c;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql - meta.group
+--                                            ^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql - meta.group meta.group
+--                                                    ^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql meta.group.sql
+--                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session - meta.group
+--                                                     ^^^ meta.other-name.sql
+
+-- ALTER EVENT SESSION <event session name> ON SERVER STATE = (incomplete statement)
+ALTER EVENT SESSION s ON SERVER STATE = ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
+--                              ^^^^^ keyword.other.ddl.tsql
+
+-- ALTER EVENT SESSION <event session name> ON SERVER ADD EVENT <event specifier> WHERE
+--   (WHERE outside the event group ends the statement)
+ALTER EVENT SESSION s ON SERVER ADD EVENT a.b WHERE ;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
+--                                            ^^^^^ keyword.other.dml.sql - meta.statement - meta.event-session
+--                                                  ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER EVENT <name> (incomplete statement)
+ALTER EVENT e;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^ meta.statement.alter.sql - meta.event-session
+--         ^^ - meta.event-session
+--           ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER EXTERNAL DATA SOURCE statements
 -- ----------------------------------------------------------------------------
 
@@ -3628,6 +3782,16 @@ ALTER TABLE t DROP CONSTRAINT c;
 --                 ^^^^^^^^^^ keyword.other.ddl.sql
 --                            ^ meta.constraint-name.sql
 --                             ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP <constraint name> (named like EVENT SESSION | NOTIFICATION words)
+ALTER TABLE t DROP event, session, notification;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.statement.drop - meta.event-session - meta.event-notification
+--                                             ^ - meta.statement
+--                 ^^^^^ - keyword - constant
+--                        ^^^^^^^ - keyword - constant
+--                                 ^^^^^^^^^^^^ - keyword - constant
 
 -- ALTER TABLE <table name> DROP <constraint name> (named like an object type without DROP statement)
 ALTER TABLE t DROP configuration;
@@ -6134,6 +6298,236 @@ CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = TRIPLE_DES_3KEY ENCRYPTION BY SE
 CREATE DOMAIN d AS int;
 --     ^^^^^^ - keyword.other.ddl - meta.domain
 --            ^ - meta.domain - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- CREATE EVENT NOTIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE EVENT NOTIFICATION <event notification name> ON DATABASE FOR <event type>
+--   TO SERVICE '<broker service>' , 'current database'
+CREATE EVENT NOTIFICATION n ON DATABASE FOR ALTER_TABLE TO SERVICE 'svc', 'current database';
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.event-notification
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-notification
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql
+--                                                                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.event-notification
+--     ^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                        ^ entity.name.struct.other.sql
+--                          ^^ keyword.other.tsql
+--                             ^^^^^^^^ storage.type.tsql
+--                                      ^^^ keyword.other.ddl.sql
+--                                          ^^^^^^^^^^^ constant.language.event.tsql
+--                                                      ^^ keyword.other.tsql
+--                                                         ^^^^^^^ storage.type.tsql
+--                                                                 ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                      ^ punctuation.separator.sequence.sql
+--                                                                        ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- CREATE EVENT NOTIFICATION <event notification name> ON QUEUE <queue name> WITH FAN_IN
+--   FOR <event type> , <event type> TO SERVICE '<broker service>' , '<broker instance specifier>'
+CREATE EVENT NOTIFICATION n
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.event-notification
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-notification
+--           ^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql
+    ON QUEUE dbo.q
+-- <- meta.statement.create.sql meta.event-notification.sql
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql
+--     ^^^^^ storage.type.tsql
+--           ^^^^^ meta.other-name.sql
+    WITH FAN_IN
+-- <- meta.statement.create.sql meta.event-notification.sql - meta.clause.with
+--^^ meta.statement.create.sql meta.event-notification.sql - meta.clause.with
+--  ^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql meta.clause.with.sql
+--  ^^^^ keyword.other.tsql
+--       ^^^^^^ constant.language.with.tsql
+    FOR QUEUE_ACTIVATION, BROKER_QUEUE_DISABLED
+-- <- meta.statement.create.sql meta.event-notification.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql
+--      ^^^^^^^^^^^^^^^^ constant.language.event.tsql
+--                      ^ punctuation.separator.sequence.sql
+--                        ^^^^^^^^^^^^^^^^^^^^^ constant.language.event.tsql
+    TO SERVICE 'svc', '8140a771-3c4b-4479-8ac0-81008ab17984';
+-- <- meta.statement.create.sql meta.event-notification.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql
+--                                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.event-notification
+--     ^^^^^^^ storage.type.tsql
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- CREATE EVENT NOTIFICATION <event notification name> ON SERVER WITH FOR <event type> TO
+--   (incomplete statement)
+CREATE EVENT NOTIFICATION n ON SERVER WITH FOR Object_Created TO ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.event-notification
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-notification
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql - meta.clause.with
+--                                    ^^^^^ meta.statement.create.sql meta.event-notification.sql meta.clause.with.sql
+--                                         ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql - meta.clause.with
+--                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.event-notification
+--                                         ^^^ keyword.other.ddl.sql
+--                                             ^^^^^^^^^^^^^^ constant.language.event.tsql
+--                                                            ^^ keyword.other.tsql
+
+-- CREATE EVENT NOTIFICATION <event notification name> ON SERVER FOR <event group>
+--   TO SERVICE '<broker service>' , 'current database' (unterminated statements)
+CREATE EVENT NOTIFICATION n ON SERVER FOR DDL_DATABASE_LEVEL_EVENTS TO SERVICE 's', 'current database'
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.event-notification
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-notification
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql
+--                             ^^^^^^ storage.type.tsql
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.event.tsql
+WITH q AS (SELECT 1) SELECT * FROM q
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.create - meta.event-notification
+--^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group - meta.statement.create - meta.event-notification
+--        ^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
+--                  ^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.statement.create - meta.event-notification
+CREATE EVENT NOTIFICATION n ON SERVER WITH FAN_IN FOR Object_Created TO SERVICE 's', 'current database'
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.statement.select - meta.event-notification
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-notification
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql - meta.clause.with
+--                                    ^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql meta.clause.with.sql
+--                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql - meta.clause.with
+--                                                    ^^^^^^^^^^^^^^ constant.language.event.tsql
+SELECT 1
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.event-notification
+--^^^^^^ meta.statement.select.sql - meta.statement.create - meta.event-notification
+
+-- ----------------------------------------------------------------------------
+-- CREATE EVENT SESSION statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE EVENT SESSION <event session name> ON SERVER ADD EVENT <event specifier>
+CREATE EVENT SESSION s ON SERVER ADD EVENT sqlserver.rpc_starting;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-session
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql
+--                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
+--     ^^^^^ keyword.other.ddl.sql
+--           ^^^^^^^ keyword.other.ddl.sql
+--                   ^ entity.name.struct.other.sql
+--                     ^^ keyword.other.tsql
+--                        ^^^^^^ storage.type.tsql
+--                               ^^^ keyword.other.ddl.sql
+--                                   ^^^^^ keyword.other.ddl.sql
+--                                         ^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+
+-- CREATE EVENT SESSION <event session name> ON DATABASE
+--   ADD EVENT <event specifier> ( SET <event customizable attribute> = <value>
+--   ACTION ( <action name> , <action name> ) WHERE <event field name> > <value>
+--   AND <event field name> = '<string>' ) , ADD EVENT <event specifier> ,
+--   ADD TARGET <event target specifier> ( SET <target parameter name> = '<string>' ,
+--   <target parameter name> = <value> )
+--   WITH ( MAX_MEMORY = <size> MB , EVENT_RETENTION_MODE = ALLOW_SINGLE_EVENT_LOSS ,
+--   MAX_DISPATCH_LATENCY = <seconds> SECONDS , MEMORY_PARTITION_MODE = PER_CPU ,
+--   TRACK_CAUSALITY = ON )
+CREATE EVENT SESSION [test_session] ON DATABASE
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-session
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql
+--                   ^^^^^^^^^^^^^^ entity.name.struct.other.sql
+--                                     ^^^^^^^^ storage.type.tsql
+ADD EVENT sqlserver.sql_statement_completed (
+-- <- meta.statement.create.sql meta.event-session.sql keyword.other.ddl.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--                                          ^ meta.statement.create.sql meta.event-session.sql meta.group.sql punctuation.section.group.begin.sql
+--  ^^^^^ keyword.other.ddl.sql
+--        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+    SET collect_statement = 1
+-- <- meta.statement.create.sql meta.event-session.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql
+--  ^^^ keyword.other.ddl.sql - keyword.other.verb
+--      ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                        ^ keyword.operator.assignment.tsql
+--                          ^ constant.numeric.value.sql
+    ACTION (sqlserver.sql_text, package0.event_sequence)
+-- <- meta.statement.create.sql meta.event-session.sql meta.group.sql
+--^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.group meta.group
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.group.sql
+--  ^^^^^^ keyword.other.ddl.tsql - meta.function-call
+--          ^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                                     ^ punctuation.section.group.end.sql
+    WHERE sqlserver.database_id > 4 AND sqlserver.database_name = N'db'
+-- <- meta.statement.create.sql meta.event-session.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.group meta.group
+--  ^^^^^ keyword.other.dml.sql
+--        ^^^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
+--                              ^ keyword.operator.comparison.sql
+--                                  ^^^ keyword.operator.logical.sql
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
+),
+-- <- meta.statement.create.sql meta.event-session.sql meta.group.sql punctuation.section.group.end.sql
+ADD EVENT sqlserver.error_reported,
+-- <- meta.statement.create.sql meta.event-session.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--        ^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+ADD TARGET package0.event_file (SET filename = N'C:\xe\test.xel', max_file_size = 256)
+-- <- meta.statement.create.sql meta.event-session.sql keyword.other.ddl.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql
+--  ^^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                              ^^^ keyword.other.ddl.sql - keyword.other.verb
+--                                  ^^^^^^^^ constant.language.with.tsql
+--                                                                ^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                ^^^ constant.numeric.value.sql
+WITH (MAX_MEMORY = 4 MB, EVENT_RETENTION_MODE = ALLOW_SINGLE_EVENT_LOSS,
+-- <- meta.statement.create.sql meta.event-session.sql meta.clause.with.sql keyword.other.tsql - meta.group
+--^^^ meta.statement.create.sql meta.event-session.sql meta.clause.with.sql - meta.group
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.clause.with.sql meta.group.sql
+--    ^^^^^^^^^^ constant.language.with.tsql
+--                 ^ constant.numeric.value.sql
+--                   ^^ string.unquoted.sql
+--                       ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                              ^^^^^^^^^^^^^^^^^^^^^^^ string.unquoted.sql
+    MAX_DISPATCH_LATENCY = 30 SECONDS, MEMORY_PARTITION_MODE = PER_CPU, TRACK_CAUSALITY = ON);
+-- <- meta.statement.create.sql meta.event-session.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.clause.with.sql meta.group.sql
+--                                                                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session - meta.clause.with
+--  ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                            ^^^^^^^ string.unquoted.sql
+--                                     ^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                             ^^^^^^^ string.unquoted.sql
+--                                                                      ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                        ^^ constant.language.boolean.sql
+
+-- CREATE EVENT SESSION <event session name> ON SERVER ADD EVENT <event specifier>
+--   (unterminated statements)
+CREATE EVENT SESSION s ON SERVER ADD EVENT sqlserver.rpc_starting
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-session
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql
+WITH q AS (SELECT 1) SELECT * FROM q
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.create - meta.event-session
+--^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group - meta.statement.create - meta.event-session
+--        ^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
+--                  ^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.statement.create - meta.event-session
+CREATE EVENT SESSION s ON SERVER ADD EVENT sqlserver.rpc_starting WITH (MAX_MEMORY = 4 MB)
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.statement.select - meta.event-session
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-session
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.clause.with
+--                                                                ^^^^^ meta.statement.create.sql meta.event-session.sql meta.clause.with.sql - meta.group
+--                                                                     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.clause.with.sql meta.group.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement - meta.event-session
+
+-- CREATE EVENT SESSION <event session name> ON SERVER ADD EVENT <event specifier> WHERE
+--   (WHERE outside the event group ends the statement)
+CREATE EVENT SESSION s ON SERVER ADD EVENT a.b WHERE ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^^^ meta.statement.create.sql - meta.event-session
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql
+--                                             ^^^^^ keyword.other.dml.sql - meta.statement - meta.event-session
+--                                                   ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE EVENT <name> (incomplete statement)
+CREATE EVENT e;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^ meta.statement.create.sql - meta.event-session - meta.event-notification
+--          ^^ - meta.event-session - meta.event-notification
+--            ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE EXTERNAL DATA SOURCE statements
@@ -13462,6 +13856,77 @@ DROP DOMAIN d;
 --          ^ - meta.domain - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- DROP EVENT NOTIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EVENT NOTIFICATION <notification name> ON DATABASE
+DROP EVENT NOTIFICATION n ON DATABASE;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.event-notification
+--^^^^^^^^^ meta.statement.drop.sql - meta.event-notification
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.event-notification.sql
+--                                   ^ punctuation.terminator.statement.sql - meta.statement - meta.event-notification
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                      ^ meta.other-name.sql
+--                        ^^ keyword.other.tsql
+--                           ^^^^^^^^ storage.type.tsql
+
+-- DROP EVENT NOTIFICATION <notification name> , <notification name> ON QUEUE <queue name>
+DROP EVENT NOTIFICATION n1, n2 ON QUEUE dbo.q;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.event-notification
+--^^^^^^^^^ meta.statement.drop.sql - meta.event-notification
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.event-notification.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.event-notification
+--                      ^^ meta.other-name.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^ meta.other-name.sql
+--                                ^^^^^ storage.type.tsql
+--                                      ^^^^^ meta.other-name.sql
+
+-- DROP EVENT NOTIFICATION <notification name> ON SERVER (unterminated statements)
+DROP EVENT NOTIFICATION n ON SERVER
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.event-notification
+--^^^^^^^^^ meta.statement.drop.sql - meta.event-notification
+--         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.event-notification.sql
+--                           ^^^^^^ storage.type.tsql
+SELECT 1
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.drop - meta.event-notification
+--^^^^^^ meta.statement.select.sql - meta.statement.drop - meta.event-notification
+
+-- ----------------------------------------------------------------------------
+-- DROP EVENT SESSION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP EVENT SESSION <event session name> ON SERVER
+DROP EVENT SESSION s ON SERVER;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^ meta.statement.drop.sql - meta.event-session
+--         ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.event-session.sql
+--                            ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
+--   ^^^^^ keyword.other.ddl.sql
+--         ^^^^^^^ keyword.other.ddl.sql
+--                 ^ meta.other-name.sql
+--                   ^^ keyword.other.tsql
+--                      ^^^^^^ storage.type.tsql
+
+-- DROP EVENT SESSION <event session name> ON DATABASE
+DROP EVENT SESSION [s] ON DATABASE;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.event-session
+--^^^^^^^^^ meta.statement.drop.sql - meta.event-session
+--         ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.event-session.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
+--                 ^^^ meta.other-name.sql
+--                        ^^^^^^^^ storage.type.tsql
+
+-- DROP EVENT <name> (incomplete statement)
+DROP EVENT e;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql
+--^^^^^^^^ meta.statement.drop.sql - meta.event-session - meta.event-notification
+--        ^^ - meta.event-session - meta.event-notification
+--          ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^ keyword.other.ddl.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP EXTERNAL DATA SOURCE statements
 -- ----------------------------------------------------------------------------
 
@@ -15904,6 +16369,51 @@ GRANT ALTER ANY SERVER AUDIT, ALTER ANY DATABASE AUDIT TO u;
 --                                               ^^^^^ keyword.other.ddl.sql
 --                                                     ^^ keyword.other.dcl.sql
 --                                                        ^ meta.role-name.sql
+
+-- GRANT ALTER ANY EVENT SESSION , ALTER ANY EVENT NOTIFICATION TO <principal>
+GRANT ALTER ANY EVENT SESSION, ALTER ANY EVENT NOTIFICATION TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.event-session - meta.event-notification
+--                                                              ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ keyword.other.ddl.sql
+--              ^^^^^ keyword.other.ddl.sql
+--                    ^^^^^^^ keyword.other.ddl.sql
+--                             ^^^^^ keyword.other.verb.ddl.sql
+--                                   ^^^ keyword.other.ddl.sql
+--                                       ^^^^^ keyword.other.ddl.sql
+--                                             ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                                          ^^ keyword.other.dcl.sql
+--                                                             ^ meta.role-name.sql
+
+-- GRANT CREATE DDL EVENT NOTIFICATION , CREATE TRACE EVENT NOTIFICATION TO <principal>
+GRANT CREATE DDL EVENT NOTIFICATION, CREATE TRACE EVENT NOTIFICATION TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.event-notification
+--                                                                       ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^ keyword.other.ddl.sql
+--               ^^^^^ keyword.other.ddl.sql
+--                     ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                   ^^^^^^ keyword.other.verb.ddl.sql
+--                                          ^^^^^ keyword.other.ddl.sql
+--                                                ^^^^^ keyword.other.ddl.sql
+--                                                      ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                                                      ^ meta.role-name.sql
+
+-- GRANT ALTER ANY DATABASE EVENT SESSION , CREATE DATABASE DDL EVENT NOTIFICATION TO <principal>
+GRANT ALTER ANY DATABASE EVENT SESSION, CREATE DATABASE DDL EVENT NOTIFICATION TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                                 ^ punctuation.terminator.statement.sql - meta.statement
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^^^^ keyword.other.ddl.sql
+--                             ^^^^^^^ keyword.other.ddl.sql
+--                                             ^^^^^^^^ keyword.other.ddl.sql
+--                                                      ^^^ keyword.other.ddl.sql
+--                                                          ^^^^^ keyword.other.ddl.sql
+--                                                                ^^^^^^^^^^^^ keyword.other.ddl.sql
+--                                                                                ^ meta.role-name.sql
 
 -- GRANT ALTER ANY DATABASE TO <principal>
 GRANT ALTER ANY DATABASE TO u;

@@ -57,6 +57,7 @@ contexts:
     - include: tsql-create-contract
     - include: tsql-create-credential
     - include: tsql-create-cryptographic-provider
+    - include: tsql-create-event
     - include: tsql-create-external
     - include: tsql-database-encryption-key
     - include: tsql-master-key
@@ -569,6 +570,175 @@ contexts:
   tsql-inside-create-data-source-statement:
     - include: tsql-option-list-with-clauses
     - include: inside-create-common-statement
+
+###[ DDL CREATE EVENT STATEMENTS ]##############################################
+
+  tsql-create-event:
+    # <create event notification statement> ::= CREATE EVENT NOTIFICATION
+    #   <event notification name> ON { SERVER | DATABASE | QUEUE <queue name> } [ WITH FAN_IN ]
+    #   FOR { <event type> | <event group> } [ , ... ]
+    #   TO SERVICE '<broker service>' , { '<broker instance specifier>' | 'current database' }
+    # <create event session statement> ::= CREATE EVENT SESSION <event session name>
+    #   ON { SERVER | DATABASE } <event definition> [ , ... ]
+    #   [ <event target definition> [ , ... ] ] [ WITH ( <event session options> [ , ... ] ) ]
+    # <event definition> ::= ADD EVENT <event specifier> [ ( [ SET
+    #   { <event customizable attribute> = <value> [ , ... ] } ]
+    #   [ ACTION ( <action name> [ , ... ] ) ] [ WHERE <predicate expression> ] ) ]
+    # <event target definition> ::= ADD TARGET <event target specifier>
+    #   [ ( SET { <target parameter name> = <value> [ , ... ] } ) ]
+    # <event session options> ::= MAX_MEMORY = <size> [ KB | MB ]
+    #   | EVENT_RETENTION_MODE = { ALLOW_SINGLE_EVENT_LOSS | ALLOW_MULTIPLE_EVENT_LOSS
+    #   | NO_EVENT_LOSS } | MAX_DISPATCH_LATENCY = { <seconds> SECONDS | INFINITE }
+    #   | MAX_EVENT_SIZE = <size> [ KB | MB ] | MEMORY_PARTITION_MODE = { NONE | PER_NODE
+    #   | PER_CPU } | TRACK_CAUSALITY = { ON | OFF } | STARTUP_STATE = { ON | OFF } | ...
+    # (options: generic option list)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-notification-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
+    - match: \b(?i:event)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-create-event-object-keyword
+
+  tsql-maybe-create-event-object-keyword:
+    - match: \b(?i:notification)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-event-notification-meta
+        - tsql-inside-create-event-notification-statement
+        - expect-other-creation-name
+    - match: \b(?i:session)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-event-session-meta
+        - tsql-inside-create-event-session-statement
+        - expect-other-creation-name
+    - include: else-pop
+
+  tsql-event-notification-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.event-notification.sql
+    - include: immediately-pop
+
+  tsql-event-session-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.event-session.sql
+    - include: immediately-pop
+
+  tsql-inside-create-event-notification-statement:
+    - include: tsql-event-on-clauses
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.sql
+      push: maybe-trigger-event-list
+    - match: \b(?i:to)\b
+      scope: keyword.other.tsql
+      push: tsql-inside-event-notification-to-clause
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - match: \b(?i:with)\b
+      scope: keyword.other.tsql
+      push:
+        - with-clause-meta
+        - tsql-inside-event-notification-with-clause
+    - include: inside-create-common-statement
+
+  tsql-event-on-clauses:
+    # ON { SERVER | DATABASE | QUEUE <queue name> } of CREATE | ALTER | DROP EVENT NOTIFICATION
+    # | SESSION
+    - match: \b(?i:on)\b
+      scope: keyword.other.tsql
+      push: tsql-inside-event-on-clause
+
+  tsql-inside-event-on-clause:
+    - include: tsql-server-database-scope
+    - include: tsql-inside-service-on-clause
+
+  tsql-inside-event-notification-to-clause:
+    # see <create event notification statement>: TO SERVICE '<broker service>' , ...
+    - match: \b(?i:service)\b
+      scope: storage.type.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-inside-event-notification-with-clause:
+    # see <create event notification statement>: WITH FAN_IN
+    - match: \b(?i:fan_in)\b
+      scope: constant.language.with.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-inside-create-event-session-statement:
+    - include: tsql-event-session-clauses
+    - include: inside-create-common-statement
+
+  tsql-event-session-clauses:
+    # ON, { ADD | DROP } { EVENT | TARGET } and WITH ( <event session options> [ , ... ] ) of
+    # CREATE | ALTER EVENT SESSION
+    # (only DROP EVENT | TARGET <specifier> is an action: DROP EVENT SESSION | NOTIFICATION starts
+    # the next statement)
+    - include: tsql-event-on-clauses
+    - match: |-
+        \b(?xi: add | drop (?= \s+ (?: target | event ) \b (?! \s+ (?: session | notification ) \b ) ) )\b
+      scope: keyword.other.ddl.sql
+      push: tsql-maybe-event-session-object-keyword
+    - include: comma-separators
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - include: tsql-with-group-clauses
+
+  tsql-maybe-event-session-object-keyword:
+    # { ADD | DROP } { EVENT | TARGET } <event specifier> [ ( ... ) ]
+    # <event specifier> ::= [ <event module guid> . ] <event package name> . <event name>
+    - match: \b(?i:event|target)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-maybe-event-session-object-group
+        - expect-other-name
+    - include: else-pop
+
+  tsql-maybe-event-session-object-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-event-session-object-group
+    - include: else-pop
+
+  tsql-inside-event-session-object-group:
+    # ( [ SET { <attribute name> = <value> [ , ... ] } ] [ ACTION ( <action name> [ , ... ] ) ]
+    #   [ WHERE <predicate expression> ] )
+    # <predicate expression> ::= [ NOT ] <predicate factor> [ { AND | OR } [ NOT ]
+    #   <predicate factor> ] [ , ... ]
+    # <predicate leaf> ::= <predicate source declaration> { = | <> | != | > | >= | < | <= } <value>
+    #   | <predicate compare name> ( <predicate source declaration> , <value> )
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: \b(?i:set)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:action)\b
+      scope: keyword.other.ddl.tsql
+      push: tsql-maybe-event-session-action-group
+    - include: where-search-condition-clauses
+    # (a value ends at the next word: ACTION, WHERE)
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      push: tsql-maybe-event-session-attribute-value
+    - include: tsql-with-simple-option-list
+
+  tsql-maybe-event-session-action-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-event-session-action-group
+    - include: else-pop
+
+  tsql-inside-event-session-action-group:
+    # ( [ <event module guid> . ] <event package name> . <action name> [ , ... ] )
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
+    - include: expect-other-names
+
+  tsql-maybe-event-session-attribute-value:
+    # <value> ::= <number> | '<string>'
+    - include: literals-and-variables
+    - include: else-pop
 
 ###[ DDL CREATE EXTERNAL STATEMENTS ]##########################################
 
@@ -1768,10 +1938,14 @@ contexts:
     # see <create ddl trigger statement>: ON { ALL SERVER | DATABASE }
     - match: \b(?i:all)\b
       scope: storage.modifier.tsql
+    - include: tsql-server-database-scope
+    - include: expect-table-name
+
+  tsql-server-database-scope:
+    # SERVER | DATABASE of DDL trigger, event notification and event session ON clauses
     - match: \b(?i:server|database)\b
       scope: storage.type.tsql
       pop: 1
-    - include: expect-table-name
 
   tsql-trigger-on-clause:
     - match: \b(?i:on)\b
@@ -1980,6 +2154,7 @@ contexts:
     - include: tsql-drop-contract
     - include: tsql-drop-credential
     - include: tsql-drop-cryptographic-provider
+    - include: tsql-drop-event
     - include: tsql-drop-external
     - include: tsql-drop-key
     - include: tsql-drop-message-type
@@ -2168,6 +2343,38 @@ contexts:
         - inside-drop-common-statement
         - expect-other-name
     - include: else-pop
+
+###[ DDL DROP EVENT STATEMENTS ]################################################
+
+  tsql-drop-event:
+    # <drop event notification statement> ::= DROP EVENT NOTIFICATION <notification name>
+    #   [ , ... ] ON { SERVER | DATABASE | QUEUE <queue name> }
+    # <drop event session statement> ::= DROP EVENT SESSION <event session name>
+    #   ON { SERVER | DATABASE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-event-notification-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-event-session-transact-sql
+    - match: \b(?i:event)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-drop-event-object-keyword
+
+  tsql-maybe-drop-event-object-keyword:
+    - match: \b(?i:notification)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-event-notification-meta
+        - tsql-inside-drop-event-statement
+        - expect-other-name
+    - match: \b(?i:session)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-event-session-meta
+        - tsql-inside-drop-event-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-drop-event-statement:
+    - include: tsql-event-on-clauses
+    - include: inside-drop-common-statement
 
 ###[ DDL DROP EXTERNAL STATEMENTS ]############################################
 
@@ -2529,6 +2736,7 @@ contexts:
     - include: tsql-alter-configuration
     - include: tsql-alter-credential
     - include: tsql-alter-cryptographic-provider
+    - include: tsql-alter-event
     - include: tsql-alter-external
     - include: tsql-alter-message-type
     - include: tsql-alter-queue
@@ -2868,6 +3076,47 @@ contexts:
   tsql-inside-alter-data-source-statement:
     - include: tsql-alter-set-option-clauses
     - include: inside-alter-common-statement
+
+###[ DDL ALTER EVENT STATEMENTS ]###############################################
+
+  tsql-alter-event:
+    # <alter event session statement> ::= ALTER EVENT SESSION <event session name>
+    #   ON { SERVER | DATABASE } { [ [ <add drop event> [ , ... ]
+    #   | <add drop event target> [ , ... ] ] [ WITH ( <event session options> [ , ... ] ) ] ]
+    #   | [ STATE = { START | STOP } ] }
+    # <add drop event> ::= ADD EVENT <event specifier> [ ( ... ) ] | DROP EVENT <event specifier>
+    # <add drop event target> ::= ADD TARGET <event target specifier>
+    #   [ ( SET { <target parameter name> = <value> [ , ... ] } ) ]
+    #   | DROP TARGET <event target specifier>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-event-session-transact-sql
+    - match: \b(?i:event)\b
+      scope: keyword.other.ddl.sql
+      set: tsql-maybe-alter-event-session-keyword
+
+  tsql-maybe-alter-event-session-keyword:
+    - match: \b(?i:session)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-event-session-meta
+        - tsql-inside-alter-event-session-statement
+        - expect-other-name
+    - include: else-pop
+
+  tsql-inside-alter-event-session-statement:
+    - match: \b(?i:state)\b
+      scope: keyword.other.ddl.tsql
+      push:
+        - tsql-maybe-event-session-state-value
+        - tsql-maybe-assignment-operator
+    - include: tsql-event-session-clauses
+    - include: inside-alter-common-statement
+
+  tsql-maybe-event-session-state-value:
+    # see <alter event session statement>: STATE = { START | STOP }
+    - match: \b(?i:start|stop)\b
+      scope: constant.language.tsql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL ALTER EXTERNAL STATEMENTS ]###########################################
 
@@ -5321,7 +5570,9 @@ contexts:
     # | MODEL | STREAM }, CREATE [ ANY ] EXTERNAL { LANGUAGE | LIBRARY | MODEL } and EXECUTE ANY
     # EXTERNAL { ENDPOINT | SCRIPT }, ALTER ANY SECURITY POLICY, ALTER ANY COLUMN MASTER KEY
     # [ DEFINITION ], ALTER ANY COLUMN ENCRYPTION KEY and VIEW ANY COLUMN { MASTER | ENCRYPTION }
-    # KEY DEFINITION, ALTER ANY SERVER AUDIT and ALTER ANY DATABASE AUDIT (not in
+    # KEY DEFINITION, ALTER ANY SERVER AUDIT and ALTER ANY DATABASE AUDIT, ALTER ANY [ DATABASE ]
+    # EVENT { SESSION | NOTIFICATION }, CREATE [ DATABASE ] DDL EVENT NOTIFICATION and CREATE
+    # TRACE EVENT NOTIFICATION (not in
     # ddl_target_other: ALTER TABLE ... DROP <name> must not end at the word; TYPE is in it)
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-permissions-transact-sql
@@ -5332,13 +5583,13 @@ contexts:
     - match: \b(?i:any)\b
       scope: keyword.other.ddl.sql
     - match: |-
-        (?xi)\b(?: audit | binding | column | configuration | contract | data | encryption
-          | endpoint | external | file | format | job | language | library | master | message
-          | model | policy | queue | remote | route | script | security | service | source
-          | stream )\b
+        (?xi)\b(?: audit | binding | column | configuration | contract | data | ddl | encryption
+          | endpoint | event | external | file | format | job | language | library | master
+          | message | model | notification | policy | queue | remote | route | script | security
+          | service | session | source | stream | trace )\b
       scope: keyword.other.ddl.sql
-    # (DATABASE AUDIT: DATABASE alone is a schema and ends the object type)
-    - match: \b(?i:database(?=\s+audit\b))\b
+    # (DATABASE AUDIT | DDL | EVENT: DATABASE alone is a schema and ends the object type)
+    - match: \b(?i:database(?=\s+(?:audit|ddl|event)\b))\b
       scope: keyword.other.ddl.sql
 
 ###[ WITH EXPRESSIONS ]########################################################
