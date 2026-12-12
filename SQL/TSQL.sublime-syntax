@@ -57,6 +57,7 @@ contexts:
     - include: tsql-create-contract
     - include: tsql-create-credential
     - include: tsql-create-cryptographic-provider
+    - include: tsql-create-endpoint
     - include: tsql-create-event
     - include: tsql-create-external
     - include: tsql-create-fulltext
@@ -573,6 +574,77 @@ contexts:
   tsql-inside-create-data-source-statement:
     - include: tsql-option-list-with-clauses
     - include: inside-create-common-statement
+
+###[ DDL CREATE ENDPOINT STATEMENTS ]##########################################
+
+  tsql-create-endpoint:
+    # <create endpoint statement> ::= CREATE ENDPOINT <endpoint name> [ AUTHORIZATION <login> ]
+    #   [ STATE = { STARTED | STOPPED | DISABLED } ] AS { TCP | HTTP } ( <protocol arguments> )
+    #   FOR { TSQL | SERVICE_BROKER | DATABASE_MIRRORING } ( <language specific arguments> )
+    # <protocol arguments> ::= LISTENER_PORT = <listener port>
+    #   [ [ , ] LISTENER_IP = ALL | ( <ipv4 address> ) | ( '<ipv6 address>' ) ]
+    # <language specific arguments> ::= [ AUTHENTICATION = <authentication options> ]
+    #   [ [ , ] ENCRYPTION = { DISABLED | { SUPPORTED | REQUIRED } [ ALGORITHM <algorithm> ] } ]
+    #   [ [ , ] ROLE = { WITNESS | PARTNER | ALL } ] [ [ , ] MESSAGE_FORWARDING = ... ] [ ... ]
+    #   (generic option list)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-endpoint-transact-sql
+    - match: \b(?i:endpoint)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-endpoint-meta
+        - tsql-inside-create-endpoint-statement
+        - expect-other-creation-name
+
+  tsql-endpoint-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.endpoint.sql
+    - include: immediately-pop
+
+  tsql-inside-create-endpoint-statement:
+    - include: authorization-clauses
+    - include: tsql-endpoint-clauses
+    - include: inside-create-common-statement
+
+  tsql-endpoint-clauses:
+    # STATE, AS and FOR of CREATE | ALTER ENDPOINT
+    - match: \b(?i:state)\b
+      scope: keyword.other.ddl.tsql
+      push:
+        - tsql-maybe-endpoint-state-value
+        - tsql-maybe-assignment-operator
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push:
+        - tsql-maybe-endpoint-option-group
+        - tsql-maybe-endpoint-protocol-value
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.tsql
+      push:
+        - tsql-maybe-endpoint-option-group
+        - tsql-maybe-endpoint-payload-value
+
+  tsql-maybe-endpoint-option-group:
+    - include: tsql-with-group
+    - include: else-pop
+
+  tsql-maybe-endpoint-payload-value:
+    # see <create endpoint statement>: FOR { TSQL | SERVICE_BROKER | DATABASE_MIRRORING }
+    #   (DATA_MIRRORING: availability groups on Linux)
+    - match: \b(?i:tsql|service_broker|database_mirroring|data_mirroring)\b
+      scope: constant.language.tsql
+    - include: else-pop
+
+  tsql-maybe-endpoint-protocol-value:
+    # see <create endpoint statement>: AS { TCP | HTTP } (HTTP: before SQL Server 2012)
+    - match: \b(?i:tcp|http)\b
+      scope: constant.language.tsql
+    - include: else-pop
+
+  tsql-maybe-endpoint-state-value:
+    # see <create endpoint statement>: STATE = { STARTED | STOPPED | DISABLED }
+    - match: \b(?i:started|stopped|disabled)\b
+      scope: constant.language.tsql
+    - include: else-pop
 
 ###[ DDL CREATE EVENT STATEMENTS ]##############################################
 
@@ -2485,6 +2557,7 @@ contexts:
     - include: tsql-drop-contract
     - include: tsql-drop-credential
     - include: tsql-drop-cryptographic-provider
+    - include: tsql-drop-endpoint
     - include: tsql-drop-event
     - include: tsql-drop-external
     - include: tsql-drop-fulltext-stoplist
@@ -2677,6 +2750,18 @@ contexts:
         - inside-drop-common-statement
         - expect-other-name
     - include: else-pop
+
+###[ DDL DROP ENDPOINT STATEMENTS ]############################################
+
+  tsql-drop-endpoint:
+    # <drop endpoint statement> ::= DROP ENDPOINT <endpoint name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-endpoint-transact-sql
+    - match: \b(?i:endpoint)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-endpoint-meta
+        - inside-drop-common-statement
+        - expect-other-name
 
 ###[ DDL DROP EVENT STATEMENTS ]################################################
 
@@ -3123,6 +3208,7 @@ contexts:
     - include: tsql-alter-configuration
     - include: tsql-alter-credential
     - include: tsql-alter-cryptographic-provider
+    - include: tsql-alter-endpoint
     - include: tsql-alter-event
     - include: tsql-alter-external
     - include: tsql-alter-fulltext
@@ -3471,6 +3557,26 @@ contexts:
 
   tsql-inside-alter-data-source-statement:
     - include: tsql-alter-set-option-clauses
+    - include: inside-alter-common-statement
+
+###[ DDL ALTER ENDPOINT STATEMENTS ]###########################################
+
+  tsql-alter-endpoint:
+    # <alter endpoint statement> ::= ALTER ENDPOINT <endpoint name>
+    #   [ STATE = { STARTED | STOPPED | DISABLED } ] [ AS { TCP } ( <protocol arguments> ) ]
+    #   [ FOR { TSQL | SERVICE_BROKER | DATABASE_MIRRORING } ( <language specific arguments> ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-endpoint-transact-sql
+    - match: \b(?i:endpoint)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-endpoint-meta
+        - tsql-inside-alter-endpoint-statement
+        - expect-other-name
+
+  tsql-inside-alter-endpoint-statement:
+    - include: tsql-endpoint-clauses
+    # (WITH <query name> AS ( starts the next statement, not alter-common's WITH options)
+    - include: pop-before-statement-end
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER EVENT STATEMENTS ]###############################################

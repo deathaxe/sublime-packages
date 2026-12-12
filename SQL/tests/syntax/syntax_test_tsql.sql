@@ -1347,6 +1347,39 @@ ALTER DOMAIN d DROP DEFAULT;
 --           ^ - meta.domain - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- ALTER ENDPOINT statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ENDPOINT <endpoint name> STATE = STOPPED FOR SERVICE_BROKER ( AUTHENTICATION = CERTIFICATE <certificate name> WINDOWS , MESSAGE_FORWARD_SIZE = <size> ) AS TCP ( LISTENER_IP = ( '<ipv6 address>' ) )
+ALTER ENDPOINT ep STATE = STOPPED FOR SERVICE_BROKER (AUTHENTICATION = CERTIFICATE c WINDOWS, MESSAGE_FORWARD_SIZE = 10) AS TCP (LISTENER_IP = ('::1'));
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.endpoint
+--^^^^ meta.statement.alter.sql - meta.endpoint
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.endpoint.sql
+--                                                                                                                                                     ^ - meta.statement - meta.endpoint
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^ meta.other-name.sql
+--                ^^^^^ keyword.other.ddl.tsql
+--                        ^^^^^^^ constant.language.tsql
+--                                ^^^ keyword.other.ddl.tsql
+--                                    ^^^^^^^^^^^^^^ constant.language.tsql
+--                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
+--                                                    ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                            ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                                                       ^^ keyword.operator.assignment.as.sql
+--                                                                                                                          ^^^ constant.language.tsql
+--                                                                                                                               ^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                                                                              ^^^^^ meta.group.sql meta.group.sql
+
+-- ALTER ENDPOINT <endpoint name> STATE = STARTED FOR TSQL
+ALTER ENDPOINT ep STATE = STARTED FOR TSQL
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.endpoint.sql
+--                        ^^^^^^^ constant.language.tsql
+--                                ^^^ keyword.other.ddl.tsql
+--                                    ^^^^ constant.language.tsql
+WITH q AS (SELECT 1) SELECT * FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.alter - meta.endpoint
+
+-- ----------------------------------------------------------------------------
 -- ALTER EVENT SESSION statements
 -- ----------------------------------------------------------------------------
 
@@ -6568,6 +6601,69 @@ CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = TRIPLE_DES_3KEY ENCRYPTION BY SE
 CREATE DOMAIN d AS int;
 --     ^^^^^^ - keyword.other.ddl - meta.domain
 --            ^ - meta.domain - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- CREATE ENDPOINT statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE ENDPOINT <endpoint name> AUTHORIZATION <login> STATE = STARTED AS TCP ( LISTENER_PORT = <port> , LISTENER_IP = ALL ) FOR DATABASE_MIRRORING ( AUTHENTICATION = WINDOWS KERBEROS , ENCRYPTION = SUPPORTED ALGORITHM AES RC4 , ROLE = ALL )
+CREATE ENDPOINT ep AUTHORIZATION l STATE = STARTED AS TCP (LISTENER_PORT = 7022, LISTENER_IP = ALL) FOR DATABASE_MIRRORING (AUTHENTICATION = WINDOWS KERBEROS, ENCRYPTION = SUPPORTED ALGORITHM AES RC4, ROLE = ALL);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.endpoint
+--^^^^^ meta.statement.create.sql - meta.endpoint
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.endpoint.sql
+--                                                                                                                                                                                                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.endpoint
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^ entity.name.struct.other.sql
+--                 ^^^^^^^^^^^^^ storage.modifier.sql
+--                               ^ meta.role-name.sql
+--                                 ^^^^^ keyword.other.ddl.tsql
+--                                       ^ keyword.operator.assignment.tsql
+--                                         ^^^^^^^ constant.language.tsql
+--                                                 ^^ keyword.operator.assignment.as.sql
+--                                                    ^^^ constant.language.tsql
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
+--                                                         ^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                               ^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                                  ^^^ keyword.other.ddl.tsql
+--                                                                                                      ^^^^^^^^^^^^^^^^^^ constant.language.tsql
+--                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
+--                                                                                                                          ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                                                                                             ^^^^^^^^^^ constant.language.with.tsql
+--                                                                                                                                                                                                       ^^^^ constant.language.with.tsql
+
+-- CREATE ENDPOINT <endpoint name> AS TCP ( LISTENER_PORT = <port> ) FOR TSQL ( )
+CREATE ENDPOINT ep
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.endpoint
+--^^^^^ meta.statement.create.sql - meta.endpoint
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.endpoint.sql
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^ entity.name.struct.other.sql
+AS
+-- <- meta.statement.create.sql meta.endpoint.sql keyword.operator.assignment.as.sql
+TCP (LISTENER_PORT = 1433)
+-- <- meta.statement.create.sql meta.endpoint.sql constant.language.tsql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.endpoint.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
+FOR
+-- <- meta.statement.create.sql meta.endpoint.sql keyword.other.ddl.tsql
+--^ meta.statement.create.sql meta.endpoint.sql keyword.other.ddl.tsql
+TSQL ()
+-- <- meta.statement.create.sql meta.endpoint.sql constant.language.tsql
+--^^^^^ meta.statement.create.sql meta.endpoint.sql
+--   ^ meta.group.sql punctuation.section.group.begin.sql
+--    ^ meta.group.sql punctuation.section.group.end.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement - meta.endpoint
+
+-- CREATE ENDPOINT <endpoint name> STATE = DISABLED AS HTTP ( ... ) FOR SERVICE_BROKER ( MESSAGE_FORWARDING = ENABLED )
+CREATE ENDPOINT ep STATE = DISABLED AS HTTP (LISTENER_PORT = 4022) FOR SERVICE_BROKER (MESSAGE_FORWARDING = ENABLED)
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.endpoint.sql
+--                         ^^^^^^^^ constant.language.tsql
+--                                     ^^^^ constant.language.tsql
+--                                                                     ^^^^^^^^^^^^^^ constant.language.tsql
+--                                                                                     ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.endpoint
 
 -- ----------------------------------------------------------------------------
 -- CREATE EVENT NOTIFICATION statements
@@ -14506,6 +14602,24 @@ DROP DATABASE ENCRYPTION KEY dek;
 DROP DOMAIN d;
 --   ^^^^^^ - keyword.other.ddl - meta.domain
 --          ^ - meta.domain - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- DROP ENDPOINT statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ENDPOINT <endpoint name>
+DROP ENDPOINT ep;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.endpoint
+--^^^ meta.statement.drop.sql - meta.endpoint
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.endpoint.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement - meta.endpoint
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^ meta.other-name.sql
+
+-- DROP ENDPOINT <endpoint name> ( whitespace before the terminator )
+DROP ENDPOINT ep ;
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.endpoint.sql
+--               ^ - meta.statement - meta.endpoint
 
 -- ----------------------------------------------------------------------------
 -- DROP EVENT NOTIFICATION statements
