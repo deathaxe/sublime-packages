@@ -6874,6 +6874,14 @@ contexts:
         2: constant.numeric.value.tsql
 
   tsql-variables:
+    # <global variable> ::= @@ <identifier>
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/configuration-functions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/procid-transact-sql
+    # ...
+    - match: (@@){{builtin_variables}}\b
+      scope: support.variable.global.sql
+      captures:
+        1: punctuation.definition.variable.sql
     # <local variable> ::= @ <identifier>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/variables-transact-sql
     - match: (@){{simple_identifier}}
@@ -6881,30 +6889,23 @@ contexts:
       captures:
         1: punctuation.definition.variable.sql
       push: tsql-maybe-variable-scoped-function-call
-    # <global variable> ::= @@ <system function name>
-    # https://learn.microsoft.com/en-us/sql/t-sql/functions/configuration-functions-transact-sql
-    - match: |-
-        (?xi)(@@)
-        (?: cursor_rows | connections | cpu_busy | datefirst | dbts | error
-        | fetch_status | identity | idle | io_busy | langid | language
-        | lock_timeout | max_connections | max_precision | nestlevel | options
-        | packet_errors | pack_received | pack_sent | procid | remserver
-        | rowcount | servername | servicename | spid | textsize | timeticks
-        | total_errors | total_read | total_write | trancount | version )\b
-      scope: support.variable.global.sql
+    # see <output clause>
+    - match: (\$)action\b # has to be lowercase
+      scope: variable.language.tsql
       captures:
         1: punctuation.definition.variable.sql
-    # see <output clause>
-    - match: '\$action\b' # has to be lowercase
-      scope: variable.language.tsql
     # <identity column reference> ::= $IDENTITY | $ROWGUID
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql
-    - match: (?i:\$(?:identity|rowguid))\b
+    - match: (\$)(?i:identity|rowguid)\b
       scope: variable.language.tsql
+      captures:
+        1: punctuation.definition.variable.sql
     # <partition function call> ::= $PARTITION . <partition function name> ( <expression> )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/partition-transact-sql
-    - match: (?i:\$partition)\b
+    - match: (\$)(?i:partition)\b
       scope: variable.language.tsql
+      captures:
+        1: punctuation.definition.variable.sql
       push: tsql-maybe-variable-scoped-function-call
     - include: default-constants
 
@@ -7090,3 +7091,11 @@ variables:
   tsql_column_modifiers: (?i:clustered|filestream|nonclustered|rowguidcol|sparse)
   datepart_names: (?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)
   datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)
+
+  builtin_variables: |-
+    (?xi: cursor_rows | connections | cpu_busy | datefirst | dbts | error
+    | fetch_status | identity | idle | io_busy | langid | language
+    | lock_timeout | max_connections | max_precision | nestlevel | options
+    | packet_errors | pack_received | pack_sent | procid | remserver
+    | rowcount | servername | servicename | spid | textsize | timeticks
+    | total_errors | total_read | total_write | trancount | version )

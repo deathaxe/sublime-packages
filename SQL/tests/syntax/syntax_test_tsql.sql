@@ -24525,10 +24525,13 @@ SELECT $IDENTITY, $ROWGUID, $PARTITION.pf(a) FROM t;
 --                                                 ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^^^^^^ variable.language.tsql
+--     ^ punctuation.definition.variable.sql
 --              ^ punctuation.separator.sequence.sql
 --                ^^^^^^^^ variable.language.tsql
+--                ^ punctuation.definition.variable.sql
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^^^^^^^^^ variable.language.tsql
+--                          ^ punctuation.definition.variable.sql
 --                                    ^ punctuation.accessor.dot.tsql
 --                                     ^^ support.function.sql
 --                                       ^ punctuation.section.arguments.begin.sql
