@@ -1911,6 +1911,48 @@ ALTER FULLTEXT CATALOG c AS DEFAULT;
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER FULLTEXT STOPLIST statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER FULLTEXT STOPLIST <stoplist name> ADD <stopword> LANGUAGE <language term>
+ALTER FULLTEXT STOPLIST sl ADD N'the' LANGUAGE 'English';
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.fulltext-stoplist
+--^^^^^^^^^^^^^ meta.statement.alter.sql - meta.fulltext-stoplist
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.fulltext-stoplist.sql
+--                                                      ^ - meta.statement
+--    ^^^^^^^^ keyword.other.ddl.sql
+--             ^^^^^^^^ keyword.other.ddl.sql
+--                      ^^ meta.other-name.sql
+--                         ^^^ keyword.other.ddl.sql
+--                                    ^^^^^^^^ keyword.other.ddl.tsql
+--                                             ^^^^^^^^^ string.quoted.single.sql
+
+-- ALTER FULLTEXT STOPLIST <stoplist name> DROP <stopword> LANGUAGE <language term>
+ALTER FULLTEXT STOPLIST sl DROP 'the' LANGUAGE 1033;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.fulltext-stoplist.sql
+--                                                 ^ - meta.statement
+--                         ^^^^ keyword.other.ddl.sql
+--                              ^^^^^ string.quoted.single.sql
+--                                    ^^^^^^^^ keyword.other.ddl.tsql
+--                                             ^^^^ constant.numeric.value.sql
+
+-- ALTER FULLTEXT STOPLIST <stoplist name> DROP ALL LANGUAGE <language term>
+ALTER FULLTEXT STOPLIST sl DROP ALL LANGUAGE 1033;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.fulltext-stoplist.sql
+--                                               ^ - meta.statement
+--                         ^^^^ keyword.other.ddl.sql
+--                              ^^^ constant.language.all.tsql
+--                                  ^^^^^^^^ keyword.other.ddl.tsql
+
+-- ALTER FULLTEXT STOPLIST <stoplist name> DROP ALL
+ALTER FULLTEXT STOPLIST sl DROP ALL
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.fulltext-stoplist.sql
+--                              ^^^ constant.language.all.tsql
+DROP TABLE t;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.fulltext-stoplist
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql - meta.fulltext-stoplist
+
+-- ----------------------------------------------------------------------------
 -- ALTER INDEX statements
 -- ----------------------------------------------------------------------------
 
@@ -7641,6 +7683,45 @@ CREATE FULLTEXT CATALOG ftc ON FILEGROUP fg IN PATH 'c:\x' AUTHORIZATION dbo;
 --                                                         ^^^^^^^^^^^^^ storage.modifier.sql
 --                                                                       ^^^ meta.role-name.sql
 --                                                                          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- CREATE FULLTEXT STOPLIST statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE FULLTEXT STOPLIST <stoplist name>
+CREATE FULLTEXT STOPLIST sl;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.fulltext-stoplist
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.fulltext-stoplist
+--              ^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
+--                         ^ - meta.statement
+--     ^^^^^^^^ keyword.other.ddl.sql
+--              ^^^^^^^^ keyword.other.ddl.sql
+--                       ^^ entity.name.struct.other.sql
+
+-- CREATE FULLTEXT STOPLIST <stoplist name> FROM <database name> . <source stoplist name> AUTHORIZATION <owner name>
+CREATE FULLTEXT STOPLIST sl FROM db.src AUTHORIZATION dbo;
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
+--                                                       ^ - meta.statement
+--                          ^^^^ keyword.other.ddl.sql
+--                               ^^^^^^ meta.other-name.sql
+--                                      ^^^^^^^^^^^^^ storage.modifier.sql
+--                                                    ^^^ meta.role-name.sql
+
+-- CREATE FULLTEXT STOPLIST <stoplist name> FROM SYSTEM STOPLIST AUTHORIZATION <owner name>
+CREATE FULLTEXT STOPLIST sl FROM SYSTEM
+--              ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
+--                          ^^^^ keyword.other.ddl.sql
+--                               ^^^^^^ keyword.other.ddl.tsql
+STOPLIST AUTHORIZATION dbo;
+-- <- meta.statement.create.sql meta.fulltext-stoplist.sql keyword.other.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
+--                        ^ - meta.statement
+--       ^^^^^^^^^^^^^ storage.modifier.sql
+
+-- CREATE FULLTEXT STOPLIST <stoplist name> FROM SYSTEM (incomplete)
+CREATE FULLTEXT STOPLIST sl FROM SYSTEM;
+--              ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements
@@ -14602,6 +14683,25 @@ DROP FULLTEXT CATALOG c;
 --                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP FULLTEXT STOPLIST statements
+-- ----------------------------------------------------------------------------
+
+-- DROP FULLTEXT STOPLIST <stoplist name>
+DROP FULLTEXT STOPLIST sl;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.fulltext-stoplist
+--^^^^^^^^^^^^ meta.statement.drop.sql - meta.fulltext-stoplist
+--            ^^^^^^^^^^^ meta.statement.drop.sql meta.fulltext-stoplist.sql
+--                       ^ - meta.statement
+--   ^^^^^^^^ keyword.other.ddl.sql
+--            ^^^^^^^^ keyword.other.ddl.sql
+--                     ^^ meta.other-name.sql
+
+-- DROP FULLTEXT STOPLIST <stoplist name>
+DROP FULLTEXT STOPLIST sl ;
+--            ^^^^^^^^^^^^ meta.statement.drop.sql meta.fulltext-stoplist.sql
+--                        ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- DROP FUNCTION statements
 -- ----------------------------------------------------------------------------
 
@@ -16954,6 +17054,14 @@ GRANT CONTROL ON FULLTEXT CATALOG::c TO u;
 --                        ^^^^^^^ keyword.other.ddl.sql
 --                               ^^ punctuation.accessor.double-colon.tsql
 --                                 ^ meta.other-name.sql
+
+-- GRANT <permission> ON FULLTEXT STOPLIST :: <fulltext stoplist name> TO <principal>
+GRANT REFERENCES ON FULLTEXT STOPLIST::s TO u;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                           ^ - meta.statement
+--                  ^^^^^^^^ keyword.other.ddl.sql
+--                           ^^^^^^^^ keyword.other.ddl.sql
+--                                     ^ meta.other-name.sql
 
 -- GRANT CREATE DDL EVENT NOTIFICATION , CREATE TRACE EVENT NOTIFICATION TO <principal>
 GRANT CREATE DDL EVENT NOTIFICATION, CREATE TRACE EVENT NOTIFICATION TO u;

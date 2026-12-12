@@ -799,7 +799,7 @@ contexts:
 ###[ DDL CREATE FULLTEXT STATEMENTS ]##########################################
 
   tsql-create-fulltext:
-    # CREATE FULLTEXT { CATALOG | INDEX } (see the statement of each object)
+    # CREATE FULLTEXT { CATALOG | INDEX | STOPLIST } (see the statement of each object)
     - match: \b(?i:fulltext)\b
       scope: keyword.other.ddl.sql
       set: tsql-maybe-create-fulltext-target
@@ -807,6 +807,44 @@ contexts:
   tsql-maybe-create-fulltext-target:
     - include: tsql-create-catalog
     - include: tsql-create-fulltext-index
+    - include: tsql-create-fulltext-stoplist
+    - include: else-pop
+
+###[ DDL CREATE FULLTEXT STOPLIST STATEMENTS ]#################################
+
+  tsql-create-fulltext-stoplist:
+    # <create fulltext stoplist statement> ::= CREATE FULLTEXT STOPLIST <stoplist name>
+    #   [ FROM { [ <database name> . ] <source stoplist name> | SYSTEM STOPLIST } ]
+    #   [ AUTHORIZATION <owner name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-stoplist-transact-sql
+    - match: \b(?i:stoplist)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-fulltext-stoplist-meta
+        - tsql-inside-create-fulltext-stoplist-statement
+        - expect-other-creation-name
+
+  tsql-fulltext-stoplist-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.fulltext-stoplist.sql
+    - include: immediately-pop
+
+  tsql-inside-create-fulltext-stoplist-statement:
+    - match: \b(?i:from)\b
+      scope: keyword.other.ddl.sql
+      push: tsql-expect-source-stoplist-value
+    - include: authorization-clauses
+    - include: inside-create-common-statement
+
+  tsql-expect-source-stoplist-value:
+    - match: \b(?i:system)\b
+      scope: keyword.other.ddl.tsql
+      set: tsql-maybe-system-stoplist-keyword
+    - include: expect-other-name
+
+  tsql-maybe-system-stoplist-keyword:
+    - match: \b(?i:stoplist)\b
+      scope: keyword.other.ddl.sql
     - include: else-pop
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
@@ -2415,6 +2453,7 @@ contexts:
     - include: tsql-drop-cryptographic-provider
     - include: tsql-drop-event
     - include: tsql-drop-external
+    - include: tsql-drop-fulltext-stoplist
     - include: tsql-drop-key
     - include: tsql-drop-message-type
     - include: tsql-drop-queue
@@ -2672,6 +2711,18 @@ contexts:
         - inside-drop-common-statement
         - expect-other-name
     - include: else-pop
+
+###[ DDL DROP FULLTEXT STOPLIST STATEMENTS ]###################################
+
+  tsql-drop-fulltext-stoplist:
+    # <drop fulltext stoplist statement> ::= DROP FULLTEXT STOPLIST <stoplist name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-fulltext-stoplist-transact-sql
+    - match: \b(?i:stoplist)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-fulltext-stoplist-meta
+        - inside-drop-common-statement
+        - expect-other-name
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
@@ -3101,7 +3152,7 @@ contexts:
     - include: tsql-with-options-clause
 
   tsql-alter-add-drop-keywords:
-    # ADD | DROP of ALTER XML SCHEMA COLLECTION
+    # ADD | DROP of ALTER FULLTEXT STOPLIST | XML SCHEMA COLLECTION
     #   (DROP TABLE ... starts the next statement)
     - match: \b(?i:add|drop{{alter_clause_lookahead}})\b
       scope: keyword.other.ddl.sql
@@ -3427,7 +3478,7 @@ contexts:
 ###[ DDL ALTER FULLTEXT STATEMENTS ]###########################################
 
   tsql-alter-fulltext:
-    # ALTER FULLTEXT { CATALOG | INDEX } (see the statement of each object)
+    # ALTER FULLTEXT { CATALOG | INDEX | STOPLIST } (see the statement of each object)
     - match: \b(?i:fulltext)\b
       scope: keyword.other.ddl.sql
       set: tsql-maybe-alter-fulltext-target
@@ -3435,7 +3486,30 @@ contexts:
   tsql-maybe-alter-fulltext-target:
     - include: tsql-alter-catalog
     - include: tsql-alter-fulltext-index
+    - include: tsql-alter-fulltext-stoplist
     - include: else-pop
+
+###[ DDL ALTER FULLTEXT STOPLIST STATEMENTS ]##################################
+
+  tsql-alter-fulltext-stoplist:
+    # <alter fulltext stoplist statement> ::= ALTER FULLTEXT STOPLIST <stoplist name>
+    #   { ADD [ N ] '<stopword>' LANGUAGE <language term>
+    #   | DROP { '<stopword>' LANGUAGE <language term> | ALL LANGUAGE <language term> | ALL } }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-stoplist-transact-sql
+    - match: \b(?i:stoplist)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - tsql-fulltext-stoplist-meta
+        - tsql-inside-alter-fulltext-stoplist-statement
+        - expect-other-name
+
+  tsql-inside-alter-fulltext-stoplist-statement:
+    - include: tsql-alter-add-drop-keywords
+    - match: \b(?i:all)\b
+      scope: constant.language.all.tsql
+    - match: \b(?i:language)\b
+      scope: keyword.other.ddl.tsql
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
 
@@ -5910,11 +5984,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
     - match: \b(?i:(?:application|server)(?=\s+role::))\b
       scope: keyword.other.ddl.sql
-    # <class type> of full-text and XML securables (FULLTEXT CATALOG | XML SCHEMA COLLECTION)
+    # <class type> of full-text and XML securables (FULLTEXT CATALOG | FULLTEXT STOPLIST
+    #   | XML SCHEMA COLLECTION)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-xml-schema-collection-permissions-transact-sql
     - match: |-
-        \b(?xi: fulltext(?=\s+catalog::) | xml(?=\s+schema\s+collection::)
+        \b(?xi: fulltext(?=\s+(?:catalog|stoplist)::) | xml(?=\s+schema\s+collection::)
         | schema(?=\s+collection::) )\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:(\w+))(::)
