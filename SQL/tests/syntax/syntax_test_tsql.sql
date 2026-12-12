@@ -10316,6 +10316,23 @@ DENY VIEW DEFINITION ON MESSAGE TYPE::m TO u;
 --                                         ^ meta.role-name.sql
 --                                          ^ punctuation.terminator.statement.sql
 
+-- DENY EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE :: <language name> TO <principal> ;
+DENY EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::Java TO u;
+-- <- meta.statement.deny.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql
+--                                                          ^ - meta.statement
+--   ^^^^^^^ keyword.other.verb.control.sql
+--           ^^^^^^^^ constant.language.tsql - meta.other-name.sql
+--                    ^^^^^^ constant.language.tsql - meta.other-name.sql
+--                           ^^ keyword.context.resource.tsql
+--                              ^^^^^^^^ storage.type.tsql
+--                                       ^^^^^^^^ storage.type.tsql
+--                                               ^^ punctuation.accessor.double-colon.tsql
+--                                                 ^^^^ meta.other-name.sql
+--                                                      ^^ keyword.context.sql
+--                                                         ^ meta.role-name.sql
+--                                                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DISABLE TRIGGER statements
 -- ----------------------------------------------------------------------------
@@ -12607,6 +12624,163 @@ GRANT SELECT ON remote TO u;
 --                     ^^ keyword.context.sql
 --                        ^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
+
+-- GRANT ALTER ANY EXTERNAL DATA SOURCE , ALTER ANY EXTERNAL FILE FORMAT TO <principal> ;
+GRANT ALTER ANY EXTERNAL DATA SOURCE, ALTER ANY EXTERNAL FILE FORMAT TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                       ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                       ^^^^ constant.language.sql - meta.other-name.sql
+--                            ^^^^^^ constant.language.sql - meta.other-name.sql
+--                                    ^^^^^ keyword.other.verb.ddl.sql
+--                                          ^^^ constant.language.tsql
+--                                              ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                       ^^^^ constant.language.sql - meta.other-name.sql
+--                                                            ^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                                   ^^ keyword.context.sql
+--                                                                      ^ meta.role-name.sql
+--                                                                       ^ punctuation.terminator.statement.sql
+
+-- GRANT ALTER ANY EXTERNAL LANGUAGE , ALTER ANY EXTERNAL LIBRARY TO <principal> ;
+GRANT ALTER ANY EXTERNAL LANGUAGE, ALTER ANY EXTERNAL LIBRARY TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                       ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                 ^^^^^ keyword.other.verb.ddl.sql
+--                                       ^^^ constant.language.tsql
+--                                           ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                    ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                            ^^ keyword.context.sql
+--                                                               ^ meta.role-name.sql
+--                                                                ^ punctuation.terminator.statement.sql
+
+-- GRANT ALTER ANY EXTERNAL MODEL , ALTER ANY EXTERNAL JOB , ALTER ANY EXTERNAL STREAM TO <principal> ;
+GRANT ALTER ANY EXTERNAL MODEL, ALTER ANY EXTERNAL JOB, ALTER ANY EXTERNAL STREAM TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                                    ^ - meta.statement
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                       ^^^^^ constant.language.sql - meta.other-name.sql
+--                              ^^^^^ keyword.other.verb.ddl.sql
+--                                    ^^^ constant.language.tsql
+--                                        ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                 ^^^ constant.language.sql - meta.other-name.sql
+--                                                      ^^^^^ keyword.other.verb.ddl.sql
+--                                                            ^^^ constant.language.tsql
+--                                                                ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                                         ^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                                                ^^ keyword.context.sql
+--                                                                                   ^ meta.role-name.sql
+--                                                                                    ^ punctuation.terminator.statement.sql
+
+-- GRANT CREATE EXTERNAL LANGUAGE , CREATE EXTERNAL LIBRARY , CREATE EXTERNAL MODEL TO <principal> ;
+GRANT CREATE EXTERNAL LANGUAGE, CREATE EXTERNAL LIBRARY, CREATE EXTERNAL MODEL TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                                 ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                    ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                              ^^^^^^ keyword.other.verb.ddl.sql
+--                                     ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                              ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                       ^^^^^^ keyword.other.verb.ddl.sql
+--                                                              ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                                       ^^^^^ constant.language.sql - meta.other-name.sql
+--                                                                             ^^ keyword.context.sql
+--                                                                                ^ meta.role-name.sql
+--                                                                                 ^ punctuation.terminator.statement.sql
+
+-- GRANT CREATE ANY EXTERNAL LIBRARY TO <principal> ;
+GRANT CREATE ANY EXTERNAL LIBRARY TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                    ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.ddl.sql
+--           ^^^ constant.language.tsql
+--               ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                        ^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                ^^ keyword.context.sql
+--                                   ^ meta.role-name.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- GRANT EXECUTE ANY EXTERNAL SCRIPT , EXECUTE ANY EXTERNAL ENDPOINT TO <principal> ;
+GRANT EXECUTE ANY EXTERNAL SCRIPT, EXECUTE ANY EXTERNAL ENDPOINT TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                   ^ - meta.statement
+--    ^^^^^^^ keyword.other.verb.control.sql
+--            ^^^ constant.language.tsql
+--                ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                         ^^^^^^ constant.language.sql - meta.other-name.sql
+--                                 ^^^^^^^ keyword.other.verb.control.sql
+--                                         ^^^ constant.language.tsql
+--                                             ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                      ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                                                               ^^ keyword.context.sql
+--                                                                  ^ meta.role-name.sql
+--                                                                   ^ punctuation.terminator.statement.sql
+
+-- GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE :: <language name> TO <principal> ;
+GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::Java TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                           ^ - meta.statement
+--    ^^^^^^^ keyword.other.verb.control.sql
+--            ^^^^^^^^ constant.language.tsql - meta.other-name.sql
+--                     ^^^^^^ constant.language.tsql - meta.other-name.sql
+--                            ^^ keyword.context.resource.tsql
+--                               ^^^^^^^^ storage.type.tsql
+--                                        ^^^^^^^^ storage.type.tsql
+--                                                ^^ punctuation.accessor.double-colon.tsql
+--                                                  ^^^^ meta.other-name.sql
+--                                                       ^^ keyword.context.sql
+--                                                          ^ meta.role-name.sql
+--                                                           ^ punctuation.terminator.statement.sql
+
+-- GRANT EXECUTE ON EXTERNAL MODEL :: <model name> TO <principal> ;
+GRANT EXECUTE ON EXTERNAL MODEL::m TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                     ^ - meta.statement
+--    ^^^^^^^ keyword.other.verb.control.sql
+--            ^^ keyword.context.resource.tsql
+--               ^^^^^^^^ storage.type.tsql
+--                        ^^^^^ storage.type.tsql
+--                             ^^ punctuation.accessor.double-colon.tsql
+--                               ^ meta.other-name.sql
+--                                 ^^ keyword.context.sql
+--                                    ^ meta.role-name.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- GRANT ALTER ANY EXTERNAL DATA SOURCE TO <principal> ;
+GRANT ALTER ANY EXTERNAL
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^ keyword.other.verb.ddl.sql
+--          ^^^ constant.language.tsql
+--              ^^^^^^^^ constant.language.sql - meta.other-name.sql
+    DATA
+-- <- meta.statement.grant.sql
+--^^^^^^ meta.statement.grant.sql
+--  ^^^^ constant.language.sql - meta.other-name.sql
+    SOURCE TO u;
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^^^^ meta.statement.grant.sql
+--             ^ - meta.statement
+--  ^^^^^^ constant.language.sql - meta.other-name.sql
+--         ^^ keyword.context.sql
+--            ^ meta.role-name.sql
+--             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- IF statements
@@ -15296,6 +15470,24 @@ REVOKE GRANT OPTION FOR ALTER ON REMOTE SERVICE BINDING::b FROM u CASCADE;
 --                                                              ^ meta.role-name.sql
 --                                                                ^^^^^^^ keyword.other.sql
 --                                                                       ^ punctuation.terminator.statement.sql
+
+-- REVOKE CREATE EXTERNAL MODEL , EXECUTE ON EXTERNAL MODEL :: <model name> FROM <principal> ;
+REVOKE CREATE EXTERNAL MODEL, EXECUTE ON EXTERNAL MODEL::m FROM u;
+-- <- meta.statement.revoke.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                                               ^ - meta.statement
+--     ^^^^^^ keyword.other.verb.ddl.sql
+--            ^^^^^^^^ constant.language.sql - meta.other-name.sql
+--                     ^^^^^ constant.language.sql - meta.other-name.sql
+--                            ^^^^^^^ keyword.other.verb.control.sql
+--                                    ^^ keyword.context.resource.tsql
+--                                       ^^^^^^^^ storage.type.tsql
+--                                                ^^^^^ storage.type.tsql
+--                                                     ^^ punctuation.accessor.double-colon.tsql
+--                                                       ^ meta.other-name.sql
+--                                                         ^^^^ keyword.context.sql
+--                                                              ^ meta.role-name.sql
+--                                                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements

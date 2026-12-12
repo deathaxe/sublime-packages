@@ -4482,6 +4482,13 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-service-broker-permissions-transact-sql
     - match: \b(?i:message(?=\s+type::)|remote(?=\s+service\s+binding::)|service(?=\s+binding::))\b
       scope: storage.type.tsql
+    # <class type> of EXTERNAL LANGUAGE | EXTERNAL MODEL securables
+    #   (GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::<name>, GRANT EXECUTE ON
+    #   EXTERNAL MODEL::<name>)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql#permissions
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
+    - match: \b(?i:external(?=\s+(?:language|model)::))\b
+      scope: storage.type.tsql
     - match: \b(?i:(\w+))(::)
       captures:
         1: storage.type.tsql
@@ -4495,8 +4502,9 @@ contexts:
 
   user-privileges:
     - meta_append: true
-    # <permission> ::= ALTER | CONTROL | IMPERSONATE | RECEIVE | SEND | SHOWPLAN
-    #   | TAKE OWNERSHIP | VIEW DEFINITION | VIEW SERVER STATE | ALTER ANY <securable> | ...
+    # <permission> ::= ALTER | CONTROL | EXECUTE EXTERNAL SCRIPT | IMPERSONATE | RECEIVE | SEND
+    #   | SHOWPLAN | TAKE OWNERSHIP | VIEW DEFINITION | VIEW SERVER STATE | ALTER ANY <securable>
+    #   | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
     - match: \b(?i:any)\b
@@ -4508,11 +4516,18 @@ contexts:
   maybe-privilege-target-keyword:
     # <securable class> of CREATE | ALTER ANY <securable class>: DATABASE SCOPED CONFIGURATION,
     # the Service Broker CONTRACT | MESSAGE TYPE | QUEUE | REMOTE SERVICE BINDING | ROUTE
-    # | SERVICE (not in ddl_target_other: ALTER TABLE ... DROP <name> must not end at the word;
-    # TYPE is in it)
+    # | SERVICE, ALTER ANY EXTERNAL { DATA SOURCE | FILE FORMAT | JOB | LANGUAGE | LIBRARY
+    # | MODEL | STREAM }, CREATE [ ANY ] EXTERNAL { LANGUAGE | LIBRARY | MODEL } and EXECUTE ANY
+    # EXTERNAL { ENDPOINT | SCRIPT } (not in ddl_target_other: ALTER TABLE ... DROP <name> must
+    # not end at the word; TYPE is in it)
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
     - meta_prepend: true
-    - match: \b(?i:binding|configuration|contract|message|queue|remote|route|service)\b
+    - match: |-
+        (?xi)\b(?: binding | configuration | contract | data | endpoint | external | file | format
+          | job | language | library | message | model | queue | remote | route | script | service
+          | source | stream )\b
       scope: constant.language.sql
 
 ###[ WITH EXPRESSIONS ]########################################################
@@ -5105,7 +5120,8 @@ variables:
     (?xi: append | encryption | native_compilation | recompile | schemabinding | view_metadata )
   tsql_permission_words: |-
     (?xi: authenticate | connect | control | definition | impersonate
-    | ownership | receive | send | server | showplan | state | subscribe | take | view )
+    | external | ownership | receive | script | send | server | showplan | state | subscribe | take
+    | view )
   legacy_table_hints: |-
     (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
     | readcommitted | tablock | tablockx | paglock | rowlock | nowait
