@@ -252,14 +252,6 @@ contexts:
         - maybe-function-signature
         - expect-function-creation-name
 
-###[ DDL CREATE CAST STATEMENTS ]##############################################
-
-  inside-type-group:
-    # ( { <left type> | NONE } , <right type> ) (operator signatures)
-    - meta_prepend: true
-    - match: \b(?i:none)\b
-      scope: constant.language.psql
-
 ###[ DDL CREATE COLLATION STATEMENTS ]#########################################
 
   inside-create-collation-statement:
@@ -505,15 +497,15 @@ contexts:
     - match: \b(?i:operator)\b
       scope: keyword.other.ddl.psql
       push:
-        - maybe-type-group
+        - maybe-data-type-list
         - pgsql-expect-operator-name
         - pgsql-maybe-unsigned-integer
     - match: \b(?i:function)\b
       scope: keyword.other.ddl.psql
       push:
-        - maybe-type-group
+        - maybe-data-type-list
         - expect-function-name
-        - maybe-type-group
+        - maybe-data-type-list
         - pgsql-maybe-unsigned-integer
     - match: \b(?i:storage)\b
       scope: keyword.other.ddl.psql
@@ -1636,7 +1628,7 @@ contexts:
       set:
         - pgsql-operator-meta
         - pgsql-maybe-operator-signature-list
-        - maybe-type-group
+        - maybe-data-type-list
         - pgsql-expect-operator-name
         - maybe-if-exists-clause
 
@@ -1659,7 +1651,7 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push:
-        - maybe-type-group
+        - maybe-data-type-list
         - pgsql-expect-operator-name
     - include: else-pop
 
@@ -2337,7 +2329,7 @@ contexts:
       set:
         - pgsql-operator-meta
         - pgsql-inside-alter-operator-statement
-        - maybe-type-group
+        - maybe-data-type-list
         - pgsql-expect-operator-name
 
   pgsql-inside-alter-operator-class-statement:
@@ -2943,7 +2935,7 @@ contexts:
       set: expect-other-name
     - match: (?=\S)
       set:
-        - maybe-type-group
+        - maybe-data-type-list
         - expect-other-name
 
 ###[ DML EXPLAIN STATEMENTS ]##################################################
@@ -4038,6 +4030,14 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:system)\b
       scope: keyword.other.ddl.psql
+
+###[ CAST CLAUSES ]############################################################
+
+  inside-data-type-list:
+    # ( { <left type> | NONE } , <right type> ) (operator signatures)
+    - meta_prepend: true
+    - match: \b(?i:none)\b
+      scope: constant.language.sql
 
 ###[ TYPES ]###################################################################
 

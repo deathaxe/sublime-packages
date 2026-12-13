@@ -6086,7 +6086,7 @@ contexts:
       pop: 1
     - include: maybe-single-string
 
-###[ LIKE EXPRESSIONS ]########################################################
+###[ LIKE PREDICATE EXPRESSIONS ]##############################################
 
   inside-like-single-quoted-string:
     # <like wildcard> ::= <percent> | <underscore> | <left bracket> <character set> <right bracket>

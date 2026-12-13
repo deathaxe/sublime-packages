@@ -3031,7 +3031,7 @@ contexts:
     - match: \b(?i:nowait|wait)\b
       scope: keyword.other.ddl.sql
 
-###[ LIKE EXPRESSIONS ]########################################################
+###[ LIKE PREDICATE EXPRESSIONS ]##############################################
 
   inside-like-single-quoted-string-without-escape:
     # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]

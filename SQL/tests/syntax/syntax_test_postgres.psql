@@ -1294,7 +1294,7 @@ ALTER OPERATOR - (NONE, int) SET SCHEMA s;
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^ meta.other-name.sql keyword.operator.psql
 --               ^ punctuation.section.group.begin.sql
---                ^^^^ constant.language.psql
+--                ^^^^ constant.language.sql
 --                    ^ punctuation.separator.sequence.sql
 --                      ^^^ storage.type.sql
 --                         ^ punctuation.section.group.end.sql
@@ -11775,7 +11775,7 @@ DROP OPERATOR IF EXISTS ^ (integer, integer), ~ (none, bit) CASCADE;
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^ meta.other-name.sql keyword.operator.psql
 --                                              ^ punctuation.section.group.begin.sql
---                                               ^^^^ constant.language.psql
+--                                               ^^^^ constant.language.sql
 --                                                   ^ punctuation.separator.sequence.sql
 --                                                     ^^^ storage.type.sql
 --                                                        ^ punctuation.section.group.end.sql

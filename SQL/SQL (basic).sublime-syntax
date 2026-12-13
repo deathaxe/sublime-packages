@@ -254,7 +254,7 @@ contexts:
       set:
         - cast-meta
         - inside-create-cast-statement
-        - maybe-cast-data-type-group
+        - maybe-cast-data-type-list
 
   cast-meta:
     - meta_include_prototype: false
@@ -265,83 +265,6 @@ contexts:
     - include: cast-as-clauses
     - include: cast-with-clauses
     - include: inside-create-common-statement
-
-  cast-as-clauses:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: maybe-cast-context-keyword
-
-  maybe-cast-context-keyword:
-    - match: \b(?i:assignment|implicit)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  cast-with-clauses:
-    - match: \b(?i:without)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - without-clause-meta
-        - inside-cast-with-clause
-    - match: \b(?i:with)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - with-clause-meta
-        - inside-cast-with-clause
-
-  inside-cast-with-clause:
-    # <cast function> ::= <specific routine designator>
-    # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
-    #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
-    # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE
-    #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
-    # <cast function clause> ::= WITH FUNCTION <function name> [ ( <data type> [ , ... ] ) ]
-    #   | WITHOUT FUNCTION | WITH INOUT
-    # (WITHOUT FUNCTION and WITH INOUT are PostgreSQL extensions, not ISO)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-function
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-type
-    # https://www.postgresql.org/docs/current/sql-createcast.html
-    - match: \b(?i:specific)\b
-      scope: keyword.other.ddl.sql
-    - match: \b{{cast_function_kinds}}\b(?=\s*(?:\(|\w|"|\[|`))(?!\s*(?i:as)\b)
-      scope: keyword.other.ddl.sql
-      set:
-        - maybe-type-group
-        - expect-function-name
-    - match: \b(?i:function)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - match: \b(?i:inout)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-type-group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-type-group
-    - include: else-pop
-
-  inside-type-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: comma-separators
-    - include: expect-types
-
-  maybe-cast-data-type-group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-cast-data-type-group
-    - include: else-pop
-
-  inside-cast-data-type-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: assignment-as-operators
-    - include: expect-types
 
 ###[ DDL CREATE CHARACTER SET STATEMENTS ]#####################################
 
@@ -1879,7 +1802,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - cast-meta
-        - maybe-cast-data-type-group
+        - maybe-cast-data-type-list
         - maybe-if-exists-clause
 
 ###[ DDL DROP CHARACTER SET STATEMENTS ]#######################################
@@ -5236,10 +5159,6 @@ contexts:
         - maybe-function-call-argument-list
         - expect-user-defined-type-name
 
-  expect-user-defined-type-name:
-    - match: (?=\S)
-      set: inside-user-type
-
   static-method-invocations:
     # <static method invocation> ::= <path-resolved user-defined type name> :: <method name>
     #   [ <SQL argument list> ]
@@ -6892,7 +6811,7 @@ contexts:
     - include: group-end
     - include: expressions-or-column-names
 
-###[ LIKE EXPRESSIONS ]########################################################
+###[ LIKE PREDICATE EXPRESSIONS ]##############################################
 
   like-expressions:
     # <regex like predicate part 2> ::=
@@ -6956,21 +6875,6 @@ contexts:
         3: punctuation.definition.string.end.sql
       pop: 1
     - include: like-else-fail
-
-  like-else-fail:
-    - match: (?=\S)
-      fail: like-expressions
-
-  maybe-like-escape:
-    - match: \b(?i:escape)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - include: else-pop
-
-  similar-predicate-keywords:
-    # see <similar predicate>: SIMILAR TO <pattern>
-    - match: \b(?i:to)\b
-      scope: keyword.operator.comparison.sql
 
   maybe-like-string-followed-by-escape-hash:
     - meta_include_prototype: false
@@ -7068,9 +6972,19 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - include: inside-like-single-quoted-string
 
-  maybe-like-escape-fail:
-    - match: \b(?i:escape)\b
+  like-else-fail:
+    - match: (?=\S)
       fail: like-expressions
+
+  maybe-like-escape-fail:
+    - match: (?=\b(?i:escape)\b)
+      fail: like-expressions
+    - include: else-pop
+
+  maybe-like-escape:
+    - match: \b(?i:escape)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
     - include: else-pop
 
   maybe-xquery-option-flag-clause:
@@ -7078,6 +6992,11 @@ contexts:
       scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
+
+  similar-predicate-keywords:
+    # see <similar predicate>: SIMILAR TO <pattern>
+    - match: \b(?i:to)\b
+      scope: keyword.operator.comparison.sql
 
 ###[ GROUPS EXPRESSIONS ]######################################################
 
@@ -7677,6 +7596,220 @@ contexts:
     - match: '[-+]'
       scope: keyword.operator.arithmetic.sql
 
+###[ IS PREDICATES ]###########################################################
+
+  is-predicates:
+    - match: \b(?i:is)\b
+      scope: keyword.operator.comparison.sql
+      push: inside-is-predicate
+
+  inside-is-predicate:
+    # <null predicate> ::= <row value predicand> IS [ NOT ] NULL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-predicate
+    # <boolean test> ::= <boolean primary> [ IS [ NOT ] <truth value> ]
+    # NULL and the truth values are matched as constants by the enclosing context
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-test
+    - include: not-operators
+    # <distinct predicate> ::= <row value predicand> IS [ NOT ] DISTINCT FROM <row value predicand>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#distinct-predicate
+    - match: \b(?i:distinct)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-distinct-from-keyword
+    # <set predicate part 2> ::= IS [ NOT ] A SET
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-predicate-part-2
+    - match: \b(?i:a)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-set-predicate-keyword
+    # <type predicate part 2> ::= IS [ NOT ] OF ( <type list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#type-predicate-part-2
+    - match: \b(?i:of)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-user-defined-type-name-list
+    # SQL/PGQ: <source/destination predicate> ::= <node reference> IS [ NOT ]
+    #   { SOURCE | DESTINATION } OF <edge reference>
+    - match: \b(?i:source|destination)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-predicate-of-keyword
+    # SQL/PGQ: <labeled predicate> ::= <element reference> IS [ NOT ] LABELED <label expression>
+    - match: \b(?i:labeled)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-graph-label-expression
+    # <JSON predicate> ::= <string value expression> [ <JSON input clause> ] IS [ NOT ] JSON
+    #   [ <JSON predicate type constraint> ] [ <JSON key uniqueness constraint> ]
+    # <JSON predicate type constraint> ::= VALUE | ARRAY | OBJECT | SCALAR
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate-type-constraint
+    - match: \b(?i:json)\b
+      scope: support.type.json.sql
+      set:
+        - maybe-json-key-uniqueness-constraint
+        - maybe-json-predicate-type
+    # <normalized predicate> ::= <row value predicand> IS [ NOT ] [ <normal form> ] NORMALIZED
+    # <normal form> ::= NFC | NFD | NFKC | NFKD
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normalized-predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normal-form
+    - match: \b{{normal_forms}}\b
+      scope: constant.language.normal-form.sql
+    - match: \b(?i:normalized)\b
+      scope: constant.language.normalized.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-distinct-from-keyword:
+    - match: \b(?i:from)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-json-key-uniqueness-constraint:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - inside-json-with-clause
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      set:
+        - without-clause-meta
+        - inside-json-with-clause
+    - include: else-pop
+
+  maybe-json-predicate-type:
+    - match: \b{{json_predicate_types}}\b
+      scope: support.type.json.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-predicate-of-keyword:
+    - match: \b(?i:of)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-set-predicate-keyword:
+    - match: \b(?i:set)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-user-defined-type-name-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-user-defined-type-name-list
+    - include: else-pop
+
+  inside-user-defined-type-name-list:
+    # <type list> ::= <user-defined type specification> [ { , <user-defined type specification> }... ]
+    # <user-defined type specification> ::= <path-resolved user-defined type name>
+    #   | ONLY <path-resolved user-defined type name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#type-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exclusive-user-defined-type-specification
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - match: \b(?i:only)\b
+      scope: storage.modifier.sql
+      push: expect-user-defined-type-name
+    - match: (?=\S)
+      push: expect-user-defined-type-name
+
+###[ AS CLAUSES ]##############################################################
+
+  as-data-type-clauses:
+    # AS <data type> (CAST, sequence generator data type option)
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-type
+
+###[ CAST CLAUSES ]############################################################
+
+  cast-as-clauses:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: maybe-cast-context-keyword
+
+  maybe-cast-context-keyword:
+    - match: \b(?i:assignment|implicit)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  cast-with-clauses:
+    - match: \b(?i:without)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - without-clause-meta
+        - inside-cast-with-clause
+    - match: \b(?i:with)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - with-clause-meta
+        - inside-cast-with-clause
+
+  inside-cast-with-clause:
+    # <cast function> ::= <specific routine designator>
+    # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
+    #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
+    # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE
+    #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
+    # <cast function clause> ::= WITH FUNCTION <function name> [ ( <data type> [ , ... ] ) ]
+    #   | WITHOUT FUNCTION | WITH INOUT
+    # (WITHOUT FUNCTION and WITH INOUT are PostgreSQL extensions, not ISO)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-function
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-type
+    # https://www.postgresql.org/docs/current/sql-createcast.html
+    - match: \b(?i:specific)\b
+      scope: keyword.other.ddl.sql
+    - match: \b{{cast_function_kinds}}\b(?=\s*(?:\(|\w|"|\[|`))(?!\s*(?i:as)\b)
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-data-type-list
+        - expect-function-name
+    - match: \b(?i:function)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
+    - match: \b(?i:inout)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-cast-data-type-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-cast-data-type-list
+    - include: else-pop
+
+  inside-cast-data-type-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: assignment-as-operators
+    - include: expect-types
+
+  maybe-data-type-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-data-type-list
+    - include: else-pop
+
+  data-type-lists:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - inside-data-type-list
+        - none-constant
+
+  inside-data-type-list:
+    # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-type-list
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - include: expect-types
+
 ###[ JSON CLAUSES ]############################################################
 
   json-clauses:
@@ -8092,17 +8225,23 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
-  as-data-type-clauses:
-    # AS <data type> (CAST, sequence generator data type option)
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
+  expect-types:
+    - match: (?=\S)
       push: expect-type
 
   expect-type:
     - meta_include_prototype: false
     - include: comments
     - include: built-in-type
-    - include: expect-user-type
+    - include: expect-user-defined-type
+
+  built-in-types:
+    # <predefined type> ::= <character string type> | <binary string type> | <numeric type> | ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
+    - match: \b{{built_in_type_names}}\b(?={{type_length_args}}|(?!\s*\())
+      scope: storage.type.sql
+      push: maybe-type-length-group
+    - include: type-modifier-keywords
 
   built-in-type:
     # see <predefined type>
@@ -8155,11 +8294,15 @@ contexts:
     - include: comma-separators
     - include: pop-before-terminator
 
-  expect-user-type:
+  expect-user-defined-type:
     - match: (?=\S)
-      set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-type]
+      set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-defined-type]
 
-  inside-user-type:
+  expect-user-defined-type-name:
+    - match: (?=\S)
+      set: inside-user-defined-type
+
+  inside-user-defined-type:
     # <user-defined type name> ::= [ <schema name> <period> ] <qualified identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-name
     # note: may contain foreign variable interpolation
@@ -8209,18 +8352,6 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
-
-  built-in-types:
-    # <predefined type> ::= <character string type> | <binary string type> | <numeric type> | ...
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
-    - match: \b{{built_in_type_names}}\b(?={{type_length_args}}|(?!\s*\())
-      scope: storage.type.sql
-      push: maybe-type-length-group
-    - include: type-modifier-keywords
-
-  expect-types:
-    - match: (?=\S)
-      push: expect-type
 
   maybe-default-value:
     # see <default clause>
@@ -9066,18 +9197,6 @@ contexts:
       scope: punctuation.accessor.arrow.sql
       pop: 1
 
-  inside-data-type-list:
-    # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-type-list
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: comma-separators
-    - include: pop-before-terminator
-    - match: (?=\S)
-      push:
-        - maybe-type-modifier
-        - expect-type
-
   comma-separators:
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -9099,9 +9218,7 @@ contexts:
     - include: logical-operators
 
   logical-operators:
-    - match: \b(?i:is)\b
-      scope: keyword.operator.comparison.sql
-      push: inside-is-predicate
+    - include: is-predicates
     # <in predicate> ::= <row value predicand> [ NOT ] IN <in predicate value>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
     - match: \b(?i:in)\b
@@ -9153,116 +9270,6 @@ contexts:
     # (a BETWEEN missing its AND ends with its statement)
     - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
-
-  inside-is-predicate:
-    # <null predicate> ::= <row value predicand> IS [ NOT ] NULL
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-predicate
-    # <boolean test> ::= <boolean primary> [ IS [ NOT ] <truth value> ]
-    # NULL and the truth values are matched as constants by the enclosing context
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-test
-    - include: not-operators
-    # <distinct predicate> ::= <row value predicand> IS [ NOT ] DISTINCT FROM <row value predicand>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#distinct-predicate
-    - match: \b(?i:distinct)\b
-      scope: keyword.operator.comparison.sql
-      set: maybe-distinct-from-keyword
-    # <set predicate part 2> ::= IS [ NOT ] A SET
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-predicate-part-2
-    - match: \b(?i:a)\b
-      scope: keyword.operator.comparison.sql
-      set: maybe-set-predicate-keyword
-    # <type predicate part 2> ::= IS [ NOT ] OF ( <type list> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#type-predicate-part-2
-    - match: \b(?i:of)\b
-      scope: keyword.operator.comparison.sql
-      set: maybe-type-list
-    # SQL/PGQ: <source/destination predicate> ::= <node reference> IS [ NOT ]
-    #   { SOURCE | DESTINATION } OF <edge reference>
-    - match: \b(?i:source|destination)\b
-      scope: keyword.operator.comparison.sql
-      set: maybe-predicate-of-keyword
-    # SQL/PGQ: <labeled predicate> ::= <element reference> IS [ NOT ] LABELED <label expression>
-    - match: \b(?i:labeled)\b
-      scope: keyword.operator.comparison.sql
-      set: maybe-graph-label-expression
-    # <JSON predicate> ::= <string value expression> [ <JSON input clause> ] IS [ NOT ] JSON
-    #   [ <JSON predicate type constraint> ] [ <JSON key uniqueness constraint> ]
-    # <JSON predicate type constraint> ::= VALUE | ARRAY | OBJECT | SCALAR
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate-type-constraint
-    - match: \b(?i:json)\b
-      scope: support.type.json.sql
-      set:
-        - maybe-json-key-uniqueness-constraint
-        - maybe-json-predicate-type
-    # <normalized predicate> ::= <row value predicand> IS [ NOT ] [ <normal form> ] NORMALIZED
-    # <normal form> ::= NFC | NFD | NFKC | NFKD
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normalized-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normal-form
-    - match: \b{{normal_forms}}\b
-      scope: constant.language.normal-form.sql
-    - match: \b(?i:normalized)\b
-      scope: constant.language.normalized.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-distinct-from-keyword:
-    - match: \b(?i:from)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-json-key-uniqueness-constraint:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - inside-json-with-clause
-    - match: \b(?i:without)\b
-      scope: keyword.other.sql
-      set:
-        - without-clause-meta
-        - inside-json-with-clause
-    - include: else-pop
-
-  maybe-json-predicate-type:
-    - match: \b{{json_predicate_types}}\b
-      scope: support.type.json.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-predicate-of-keyword:
-    - match: \b(?i:of)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-set-predicate-keyword:
-    - match: \b(?i:set)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-type-list:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-type-list
-    - include: else-pop
-
-  inside-type-list:
-    # <type list> ::= <user-defined type specification> [ { , <user-defined type specification> }... ]
-    # <user-defined type specification> ::= <path-resolved user-defined type name>
-    #   | ONLY <path-resolved user-defined type name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#type-list
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exclusive-user-defined-type-specification
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: comma-separators
-    - match: \b(?i:only)\b
-      scope: storage.modifier.sql
-    - include: pop-before-terminator
-    - match: (?=\S)
-      push: expect-user-defined-type-name
 
   not-operators:
     - match: \b(?i:not)\b

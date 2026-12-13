@@ -761,7 +761,7 @@ contexts:
     - match: \b(?i:function)\b
       scope: keyword.other.ddl.sql
       set:
-        - maybe-type-group
+        - maybe-data-type-list
         - expect-function-name
     - match: \b(?i:mbeans?)\b
       scope: keyword.other.ddl.sql
