@@ -3851,14 +3851,16 @@ contexts:
 
   constants:
     - meta_append: true
-    - include: mysql-bool-constants
     - match: \b{{builtin_constants}}\b
       scope: constant.language.sql
 
-  mysql-bool-constants:
+  booleans:
+    - meta_prepend: true
     # MariaDB option values, e.g. CLUSTERING = YES, ENCRYPTED = NO
-    - match: \b(?i:yes|no)\b
-      scope: constant.language.boolean.sql
+    - match: \b(?i:yes)\b
+      scope: constant.language.boolean.true.sql
+    - match: \b(?i:no)\b
+      scope: constant.language.boolean.false.sql
 
   mysql-time-units:
     # <unit> ::= MICROSECOND | SECOND | MINUTE | HOUR | DAY | WEEK | MONTH | QUARTER | YEAR

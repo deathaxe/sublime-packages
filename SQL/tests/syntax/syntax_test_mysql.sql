@@ -1772,7 +1772,7 @@ ALTER TABLE tbl_name
 --                                                                                    ^^^^^^ meta.other-name.sql
 --                                                                                           ^^^^^^^^^^ keyword.other.ddl.sql
 --                                                                                                      ^ keyword.operator.assignment.sql
---                                                                                                        ^^ constant.language.boolean.sql
+--                                                                                                        ^^ constant.language.boolean.false.sql
 --                                                                                                           ^^^ keyword.operator.logical.sql
 --                                                                                                               ^^^^^^^ keyword.other.ddl.sql
 
@@ -5209,7 +5209,7 @@ CREATE INDEX index_name
 -- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --  ^^^^^^^^^^ keyword.other.ddl.sql
 --             ^ keyword.operator.assignment.sql
---               ^^^ constant.language.boolean.sql
+--               ^^^ constant.language.boolean.true.sql
     KEY_BLOCK_SIZE 20
 -- <- meta.statement.create.sql meta.index.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
@@ -7648,7 +7648,7 @@ CREATE TABLE foo (col1, col2)
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^ variable.parameter.sql
 --            ^ keyword.operator.assignment.sql
---              ^^ constant.language.boolean.sql
+--              ^^ constant.language.boolean.false.sql
 --                ^ punctuation.separator.sequence.sql
     ENCRYPTION_KEY_ID = 30,
 -- <- meta.statement.create.sql meta.table.sql
@@ -7662,7 +7662,7 @@ CREATE TABLE foo (col1, col2)
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment.sql
---                ^^^ constant.language.boolean.sql
+--                ^^^ constant.language.boolean.true.sql
 --                   ^ punctuation.separator.sequence.sql
     INDEX DIRECTORY = 'absolute path to directory',
 -- <- meta.statement.create.sql meta.table.sql
