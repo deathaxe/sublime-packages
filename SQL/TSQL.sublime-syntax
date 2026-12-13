@@ -2297,7 +2297,7 @@ contexts:
         - expect-other-creation-name
 
   tsql-inside-create-statistics-statement:
-    - include: on-table-names
+    - include: on-table-name-clauses
     - include: column-name-lists
     - include: create-with-clauses
     - include: inside-create-common-statement
@@ -2984,7 +2984,7 @@ contexts:
     #   { <index name> ON <table name> | <table name> . <index name> } [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-index-transact-sql
     - meta_prepend: true
-    - include: on-table-names
+    - include: on-table-name-clauses
     - include: index-name-separators
 
 ###[ DDL DROP KEY STATEMENTS ]#################################################
@@ -3867,7 +3867,7 @@ contexts:
     #   | RESUME [ WITH ( <resumable index option> [ , ... ] ) ] | PAUSE | ABORT }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-index-transact-sql
     - meta_prepend: true
-    - include: on-table-names
+    - include: on-table-name-clauses
     - match: \b{{alter_index_actions}}\b
       scope: keyword.other.ddl.tsql
     - match: \b(?i:partition)\b
@@ -4777,7 +4777,7 @@ contexts:
     # (CROSS and OUTER are matched by the base rules)
     - match: \b(?i:apply)\b
       scope: keyword.other.dml.sql
-      push: table-name-or-subquery
+      push: table-or-subquery
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 

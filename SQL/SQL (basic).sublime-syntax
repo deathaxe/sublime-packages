@@ -402,7 +402,7 @@ contexts:
 
   inside-create-index-statement:
     - include: where-search-condition-clauses
-    - include: on-table-names
+    - include: on-table-name-clauses
     - include: inside-create-common-statement
 
   where-search-condition-clauses:
@@ -1158,7 +1158,7 @@ contexts:
       push:
         - maybe-trigger-event-list
         - maybe-instead-of-keyword
-    - include: on-table-names
+    - include: on-table-name-clauses
     # <transition table or variable list> ::= <transition table or variable> ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transition-table-or-variable-list
     - match: \b(?i:referencing)\b
@@ -1924,7 +1924,7 @@ contexts:
         - maybe-index-if-exists-clause
 
   inside-drop-index-statement:
-    - include: maybe-on-table-name
+    - include: maybe-on-table-name-clause
 
 ###[ DDL DROP ORDERING STATEMENTS ]############################################
 
@@ -2090,7 +2090,7 @@ contexts:
         - maybe-if-exists-clause
 
   inside-drop-trigger-statement:
-    - include: maybe-on-table-name
+    - include: maybe-on-table-name-clause
 
 ###[ DDL DROP TYPE STATEMENTS ]################################################
 
@@ -2919,7 +2919,7 @@ contexts:
       pop: 1
     - match: \b(?i:using)\b
       scope: keyword.other.dml.sql
-      push: table-name-or-subquery
+      push: table-or-subquery
     - include: merge-on-conditions
     # <merge when clause> ::= <merge when matched clause> | <merge when not matched clause>
     # <merge when matched clause> ::= WHEN MATCHED [ AND <search condition> ]
@@ -3400,7 +3400,7 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - maybe-table-reference-list
-        - table-name-or-subquery
+        - table-or-subquery
     # see <ordering specification>
     - include: sort-order-keywords
     - include: window-clauses
@@ -3451,7 +3451,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push: table-name-or-subquery
+      push: table-or-subquery
     - include: join-clauses
     - include: else-pop
 
@@ -3616,7 +3616,7 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - maybe-join-condition
-        - table-name-or-subquery
+        - table-or-subquery
 
   maybe-join-condition:
     # <join condition> ::= ON <search condition>
@@ -7105,25 +7105,34 @@ contexts:
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
-  maybe-on-table-name:
+  maybe-on-table-name-clause:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       set: expect-table-name
     - include: else-pop
 
-  on-table-names:
+  on-table-name-clauses:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: expect-table-name
 
   table-name-clause:
-    # <explicit table> ::= TABLE <table or query name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
     - match: \b(?i:table)\b
       scope: keyword.other.dml.sql
       set: expect-table-name
 
-  table-name-or-subquery:
+  table-or-subquery-clause:
+    # <explicit table> ::= TABLE <table or query name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
+    - match: \b(?i:table)\b
+      scope: keyword.other.dml.sql
+      set: maybe-table-or-subquery
+
+  maybe-table-or-subquery:
+    - include: table-or-subquery
+    - include: else-pop
+
+  table-or-subquery:
     - meta_include_prototype: false
     - include: comments
     # <lateral derived table> ::= LATERAL <table subquery>
@@ -7362,7 +7371,7 @@ contexts:
 
   table-name-or-function-call:
     - match: (?=\S)
-      pop: 1 # pop `table-name-or-subquery` before evaluating branches
+      pop: 1 # pop `table-or-subquery` before evaluating branches
       branch_point: table-name-or-function-call
       branch:
         - table-name-not-function-call

@@ -487,7 +487,7 @@ contexts:
     #   [ <index algorithm option> | <index lock option> | <wait option> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/drop-index.html
     - meta_prepend: true
-    - include: on-table-names
+    - include: on-table-name-clauses
     - include: mysql-index-algorithm-options
     - include: mysql-index-lock-options
     - include: mysql-index-wait-options
@@ -1037,7 +1037,7 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - maybe-table-reference-list
-        - table-name-or-subquery
+        - table-or-subquery
 
   maybe-delete-from-keyword:
     # <delete statement> ::= DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name>
@@ -1617,7 +1617,7 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - maybe-join-condition
-        - table-name-or-subquery
+        - table-or-subquery
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
@@ -3311,7 +3311,7 @@ contexts:
   mysql-maybe-on-table:
     - match: \b(?i:on)\b
       scope: keyword.other.dml.sql
-      set: table-name-or-subquery
+      set: table-or-subquery
     - include: else-pop
 
   mysql-table-braced-subquery-body:
@@ -3349,7 +3349,7 @@ contexts:
     - match: (?=\S)
       push:
         - maybe-join-condition
-        - table-name-or-subquery
+        - table-or-subquery
 
 ###[ INDEX HINTS ]#############################################################
 

@@ -576,7 +576,7 @@ contexts:
         - expect-other-creation-name
 
   pgsql-inside-create-policy-statement:
-    - include: on-table-names
+    - include: on-table-name-clauses
     - include: assignment-as-operators
     - match: \b(?i:permissive|restrictive)\b
       scope: storage.modifier.psql
@@ -1683,7 +1683,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - pgsql-policy-meta
-        - maybe-on-table-name
+        - maybe-on-table-name-clause
         - expect-other-name
         - maybe-if-exists-clause
 
@@ -1711,7 +1711,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - pgsql-rule-meta
-        - maybe-on-table-name
+        - maybe-on-table-name-clause
         - expect-other-name
         - maybe-if-exists-clause
 
@@ -2365,7 +2365,7 @@ contexts:
         - expect-other-name
 
   pgsql-inside-alter-policy-statement:
-    - include: on-table-names
+    - include: on-table-name-clauses
     - include: pgsql-policy-clauses
     - include: inside-alter-common-statement
 
@@ -2454,7 +2454,7 @@ contexts:
       set:
         - pgsql-rule-meta
         - inside-alter-other-statement
-        - maybe-on-table-name
+        - maybe-on-table-name-clause
         - expect-other-name
 
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
@@ -2781,7 +2781,7 @@ contexts:
       set:
         - trigger-meta
         - pgsql-inside-alter-trigger-statement
-        - maybe-on-table-name
+        - maybe-on-table-name-clause
         - expect-other-name
 
   pgsql-inside-alter-trigger-statement:
@@ -3046,7 +3046,7 @@ contexts:
       scope: keyword.other.dml.psql
       push:
         - maybe-table-reference-list
-        - table-name-or-subquery
+        - table-or-subquery
 
   distinct-quantifiers:
     # <distinct clause> ::= DISTINCT [ ON ( <expression> [ , ... ] ) ]
@@ -3872,7 +3872,7 @@ contexts:
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
-  on-table-names:
+  on-table-name-clauses:
     # ON [ ONLY ] <table name> (CREATE INDEX)
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - meta_prepend: true
@@ -3888,7 +3888,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  table-name-or-subquery:
+  table-or-subquery:
     # <from item> ::= [ ONLY ] <table name> [ * ] [ [ AS ] <alias> ... ]
     #   | [ LATERAL ] ( <query expression> ) [ [ AS ] <alias> [ ( <column alias> [ , ... ] ) ] ]
     #   | [ LATERAL ] <function name> ( [ <argument> [ , ... ] ] ) ... | ...
