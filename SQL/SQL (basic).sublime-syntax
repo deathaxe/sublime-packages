@@ -8782,31 +8782,6 @@ contexts:
     - match: \b(?i:default)\b
       scope: constant.language.default.sql
 
-  dollar-quoted-strings:
-    # $tag$ string content $tag$ (PostgreSQL <dollar-quoted string constant>,
-    # MySQL <library code>)
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
-    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
-    - match: (\$({{dollar_quote_tag}})\$)
-      scope: punctuation.definition.string.begin.sql
-      push: inside-dollar-quoted-string
-
-  dollar-quoted-string:
-    # $tag$ string content $tag$ (PostgreSQL <dollar-quoted string constant>,
-    # MySQL <library code>)
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
-    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
-    - match: (\$({{dollar_quote_tag}})\$)
-      scope: punctuation.definition.string.begin.sql
-      set: inside-dollar-quoted-string
-
-  inside-dollar-quoted-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.dollar.sql
-    - match: \$\2\$
-      scope: punctuation.definition.string.end.sql
-      pop: 1
-
   literals-and-variables:
     - include: built-in-types
     - include: constants
@@ -8906,6 +8881,31 @@ contexts:
     - include: single-quoted-charset-string
     - include: single-quoted-hex-string
     - include: single-quoted-string
+
+  dollar-quoted-strings:
+    # $tag$ string content $tag$ (PostgreSQL <dollar-quoted string constant>,
+    # MySQL <library code>)
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
+    - match: \$({{dollar_quote_tag}})\$
+      scope: punctuation.definition.string.begin.sql
+      push: inside-dollar-quoted-string
+
+  dollar-quoted-string:
+    # $tag$ string content $tag$ (PostgreSQL <dollar-quoted string constant>,
+    # MySQL <library code>)
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
+    - match: \$({{dollar_quote_tag}})\$
+      scope: punctuation.definition.string.begin.sql
+      set: inside-dollar-quoted-string
+
+  inside-dollar-quoted-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.dollar.sql
+    - match: \$(\1)\$
+      scope: punctuation.definition.string.end.sql
+      pop: 1
 
   single-quoted-charset-strings:
     # <character string literal> ::= [ <introducer> <character set specification> ]
