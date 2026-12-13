@@ -5218,7 +5218,7 @@ contexts:
     - include: column-alias-clauses
     - include: constraint-clauses
     - include: interval-literals
-    - include: like-expressions
+    - include: like-predicates
     - include: literals-and-variables
     - include: next-value-expressions
     - include: window-function-clauses
@@ -6811,193 +6811,6 @@ contexts:
     - include: group-end
     - include: expressions-or-column-names
 
-###[ LIKE PREDICATE EXPRESSIONS ]##############################################
-
-  like-expressions:
-    # <regex like predicate part 2> ::=
-    #   [ NOT ] LIKE_REGEX <XQuery pattern> [ FLAG <XQuery option flag> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-like-predicate-part-2
-    - match: \b(?i:like_regex)\b
-      scope: keyword.operator.comparison.sql
-      push:
-        - maybe-xquery-option-flag-clause
-        - maybe-single-string
-    # <like predicate> ::= <row value predicand> [ NOT ] LIKE <pattern>
-    #   [ ESCAPE <escape character> ]
-    # <similar predicate> ::= <row value predicand> [ NOT ] SIMILAR TO <pattern>
-    #   [ ESCAPE <escape character> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#similar-predicate
-    - match: \b{{like_keyword}}\b
-      scope: keyword.operator.comparison.sql
-      branch_point: like-expressions
-      branch:
-        - maybe-like-string-not-followed-by-escape
-        - maybe-like-string-followed-by-escape-slash
-        - maybe-like-string-followed-by-escape-caret
-        - maybe-like-string-followed-by-escape-hash
-        - maybe-like-string-followed-by-unknown-escape
-
-  maybe-like-string-followed-by-escape-caret:
-    - meta_include_prototype: false
-    - include: similar-predicate-keywords
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set:
-        - like-escape-character-caret
-        - maybe-like-escape
-        - inside-like-single-quoted-string-caret-escape
-    - include: else-pop
-
-  inside-like-single-quoted-string-caret-escape:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: \^.
-      scope: constant.character.escape.sql
-    - include: inside-like-single-quoted-string
-
-  inside-like-single-quoted-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - include: single-quoted-string-end
-    - include: string-prototype
-    - include: percent-wildcards
-    - match: '_'
-      scope: constant.other.wildcard.underscore.sql
-
-  like-escape-character-caret:
-    - meta_include_prototype: false
-    - match: (\')(\^)(\')
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
-    - include: like-else-fail
-
-  maybe-like-string-followed-by-escape-hash:
-    - meta_include_prototype: false
-    - include: similar-predicate-keywords
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set:
-        - like-escape-character-hash
-        - maybe-like-escape
-        - inside-like-single-quoted-string-hash-escape
-    - include: else-pop
-
-  inside-like-single-quoted-string-hash-escape:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: '#.'
-      scope: constant.character.escape.sql
-    - include: inside-like-single-quoted-string
-
-  like-escape-character-hash:
-    - meta_include_prototype: false
-    - match: (\')(#)(\')
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
-    - include: like-else-fail
-
-  maybe-like-string-followed-by-escape-slash:
-    - meta_include_prototype: false
-    - include: similar-predicate-keywords
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set:
-        - like-escape-character-slash
-        - maybe-like-escape
-        - inside-like-single-quoted-string-slash-escape
-    - include: else-pop
-
-  inside-like-single-quoted-string-slash-escape:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: \\.
-      scope: constant.character.escape.sql
-    - include: inside-like-single-quoted-string
-
-  like-escape-character-slash:
-    - meta_include_prototype: false
-    - match: (\')({{like_escape_backslash}})(\')
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
-    - include: like-else-fail
-
-  maybe-like-string-followed-by-unknown-escape:
-    - meta_include_prototype: false
-    - include: similar-predicate-keywords
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set:
-        - maybe-like-escape-character-any
-        - maybe-like-escape
-        - inside-like-single-quoted-string
-    - include: else-pop
-
-  maybe-like-escape-character-any:
-    - meta_include_prototype: false
-    - match: (\')([^'])(\')
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-like-string-not-followed-by-escape:
-    - meta_include_prototype: false
-    - include: similar-predicate-keywords
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set:
-        - maybe-like-escape-fail
-        - inside-like-single-quoted-string-without-escape
-    - include: else-pop
-
-  inside-like-single-quoted-string-without-escape:
-    # hook for escapes of LIKE patterns without ESCAPE clause (e.g. MySQL backslash)
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - include: inside-like-single-quoted-string
-
-  like-else-fail:
-    - match: (?=\S)
-      fail: like-expressions
-
-  maybe-like-escape-fail:
-    - match: (?=\b(?i:escape)\b)
-      fail: like-expressions
-    - include: else-pop
-
-  maybe-like-escape:
-    - match: \b(?i:escape)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-xquery-option-flag-clause:
-    - match: \b(?i:flag)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - include: else-pop
-
-  similar-predicate-keywords:
-    # see <similar predicate>: SIMILAR TO <pattern>
-    - match: \b(?i:to)\b
-      scope: keyword.operator.comparison.sql
-
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   braces-end:
@@ -7746,6 +7559,193 @@ contexts:
       push: expect-user-defined-type-name
     - match: (?=\S)
       push: expect-user-defined-type-name
+
+###[ LIKE PREDICATES ]#########################################################
+
+  like-predicates:
+    # <regex like predicate part 2> ::=
+    #   [ NOT ] LIKE_REGEX <XQuery pattern> [ FLAG <XQuery option flag> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-like-predicate-part-2
+    - match: \b(?i:like_regex)\b
+      scope: keyword.operator.comparison.sql
+      push:
+        - maybe-xquery-option-flag-clause
+        - maybe-single-string
+    # <like predicate> ::= <row value predicand> [ NOT ] LIKE <pattern>
+    #   [ ESCAPE <escape character> ]
+    # <similar predicate> ::= <row value predicand> [ NOT ] SIMILAR TO <pattern>
+    #   [ ESCAPE <escape character> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#similar-predicate
+    - match: \b{{like_keyword}}\b
+      scope: keyword.operator.comparison.sql
+      branch_point: like-predicates
+      branch:
+        - maybe-like-string-not-followed-by-escape
+        - maybe-like-string-followed-by-escape-slash
+        - maybe-like-string-followed-by-escape-caret
+        - maybe-like-string-followed-by-escape-hash
+        - maybe-like-string-followed-by-unknown-escape
+
+  maybe-like-string-followed-by-escape-caret:
+    - meta_include_prototype: false
+    - include: similar-predicate-keywords
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - like-escape-character-caret
+        - maybe-like-escape
+        - inside-like-single-quoted-string-caret-escape
+    - include: else-pop
+
+  inside-like-single-quoted-string-caret-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - match: \^.
+      scope: constant.character.escape.sql
+    - include: inside-like-single-quoted-string
+
+  inside-like-single-quoted-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: single-quoted-string-end
+    - include: string-prototype
+    - include: percent-wildcards
+    - match: '_'
+      scope: constant.other.wildcard.underscore.sql
+
+  like-escape-character-caret:
+    - meta_include_prototype: false
+    - match: (\')(\^)(\')
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
+    - include: like-else-fail
+
+  maybe-like-string-followed-by-escape-hash:
+    - meta_include_prototype: false
+    - include: similar-predicate-keywords
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - like-escape-character-hash
+        - maybe-like-escape
+        - inside-like-single-quoted-string-hash-escape
+    - include: else-pop
+
+  inside-like-single-quoted-string-hash-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - match: '#.'
+      scope: constant.character.escape.sql
+    - include: inside-like-single-quoted-string
+
+  like-escape-character-hash:
+    - meta_include_prototype: false
+    - match: (\')(#)(\')
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
+    - include: like-else-fail
+
+  maybe-like-string-followed-by-escape-slash:
+    - meta_include_prototype: false
+    - include: similar-predicate-keywords
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - like-escape-character-slash
+        - maybe-like-escape
+        - inside-like-single-quoted-string-slash-escape
+    - include: else-pop
+
+  inside-like-single-quoted-string-slash-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - match: \\.
+      scope: constant.character.escape.sql
+    - include: inside-like-single-quoted-string
+
+  like-escape-character-slash:
+    - meta_include_prototype: false
+    - match: (\')({{like_escape_backslash}})(\')
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
+    - include: like-else-fail
+
+  maybe-like-string-followed-by-unknown-escape:
+    - meta_include_prototype: false
+    - include: similar-predicate-keywords
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - maybe-like-escape-character-any
+        - maybe-like-escape
+        - inside-like-single-quoted-string
+    - include: else-pop
+
+  maybe-like-escape-character-any:
+    - meta_include_prototype: false
+    - match: (\')([^'])(\')
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-like-string-not-followed-by-escape:
+    - meta_include_prototype: false
+    - include: similar-predicate-keywords
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - maybe-like-escape-fail
+        - inside-like-single-quoted-string-without-escape
+    - include: else-pop
+
+  inside-like-single-quoted-string-without-escape:
+    # hook for escapes of LIKE patterns without ESCAPE clause (e.g. MySQL backslash)
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: inside-like-single-quoted-string
+
+  like-else-fail:
+    - match: (?=\S)
+      fail: like-predicates
+
+  maybe-like-escape-fail:
+    - match: (?=\b(?i:escape)\b)
+      fail: like-predicates
+    - include: else-pop
+
+  maybe-like-escape:
+    - match: \b(?i:escape)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-xquery-option-flag-clause:
+    - match: \b(?i:flag)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
+  similar-predicate-keywords:
+    # see <similar predicate>: SIMILAR TO <pattern>
+    - match: \b(?i:to)\b
+      scope: keyword.operator.comparison.sql
 
 ###[ AS CLAUSES ]##############################################################
 

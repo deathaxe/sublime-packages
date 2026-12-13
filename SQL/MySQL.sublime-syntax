@@ -3031,15 +3031,6 @@ contexts:
     - match: \b(?i:nowait|wait)\b
       scope: keyword.other.ddl.sql
 
-###[ LIKE PREDICATE EXPRESSIONS ]##############################################
-
-  inside-like-single-quoted-string-without-escape:
-    # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
-    # LIKE 'a\_b' (backslash is the default escape character)
-    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
-    - meta_prepend: true
-    - include: string-escapes
-
 ###[ PARTITION EXPRESSIONS ]###################################################
 
   mysql-maybe-partition-declaration-list:
@@ -3725,6 +3716,15 @@ contexts:
     - match: \b{{user_tls_options}}\b
       scope: constant.language.sql
     - include: none-constants
+
+###[ LIKE PREDICATES ]#########################################################
+
+  inside-like-single-quoted-string-without-escape:
+    # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
+    # LIKE 'a\_b' (backslash is the default escape character)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
+    - meta_prepend: true
+    - include: string-escapes
 
 ###[ COMMENT CLAUSES ]#########################################################
 

@@ -5125,7 +5125,7 @@ contexts:
   tsql-maybe-condition-operator:
     # after an operand: an operator continues the condition, a bracket starts the statement,
     # anything else ends the condition (the lookahead lists only what operators consumes)
-    - include: like-expressions
+    - include: like-predicates
     - match: (?=[<>=%*/+-]|!=|\b(?i:and|or|not|in|is|between)\b)
       set:
         - tsql-expect-condition-operand
@@ -6083,27 +6083,6 @@ contexts:
       pop: 1
     - include: maybe-single-string
 
-###[ LIKE PREDICATE EXPRESSIONS ]##############################################
-
-  inside-like-single-quoted-string:
-    # <like wildcard> ::= <percent> | <underscore> | <left bracket> <character set> <right bracket>
-    #   | <left bracket> <circumflex> <character set> <right bracket>
-    # <character set> ::= { <character> | <character> <minus sign> <character> } ...
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql
-    - meta_append: true
-    - match: |-
-        (?x)
-        (\[)(\^)?
-        (?:.|[^]'-]+?)
-        (?:(-)[^]'-]*)?
-        (\])
-      scope: meta.set.like.sql
-      captures:
-        1: keyword.control.set.begin.sql
-        2: keyword.control.set.negation.sql
-        3: constant.other.range.sql
-        4: keyword.control.set.end.sql
-
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
   maybe-table-alias:
@@ -6699,6 +6678,27 @@ contexts:
     - match: \b(?i:on)\b(?!\s*{{identifier_for_lookahead}}\s*=)
       scope: keyword.other.tsql
       set: tsql-expect-filegroup-name
+
+###[ LIKE PREDICATES ]#########################################################
+
+  inside-like-single-quoted-string:
+    # <like wildcard> ::= <percent> | <underscore> | <left bracket> <character set> <right bracket>
+    #   | <left bracket> <circumflex> <character set> <right bracket>
+    # <character set> ::= { <character> | <character> <minus sign> <character> } ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql
+    - meta_append: true
+    - match: |-
+        (?x)
+        (\[)(\^)?
+        (?:.|[^]'-]+?)
+        (?:(-)[^]'-]*)?
+        (\])
+      scope: meta.set.like.sql
+      captures:
+        1: keyword.control.set.begin.sql
+        2: keyword.control.set.negation.sql
+        3: constant.other.range.sql
+        4: keyword.control.set.end.sql
 
 ###[ TYPES ]###################################################################
 
