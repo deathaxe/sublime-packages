@@ -109,7 +109,7 @@ contexts:
     - meta_prepend: true
     - include: unicode-delimited-identifier-part
 
-###[ STRINGS ]#################################################################
+###[ LITERAL STRINGS ]#########################################################
 
   strings:
     - meta_prepend: true

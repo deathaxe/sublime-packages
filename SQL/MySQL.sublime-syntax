@@ -3851,8 +3851,9 @@ contexts:
 
   constants:
     - meta_append: true
-    - match: \b{{builtin_constants}}\b
-      scope: constant.language.sql
+    - include: mysql-builtin-constants
+
+###[ LITERAL CONSTANTS ]#######################################################
 
   booleans:
     - meta_prepend: true
@@ -3862,6 +3863,10 @@ contexts:
     - match: \b(?i:no)\b
       scope: constant.language.boolean.false.sql
 
+  mysql-builtin-constants:
+    - match: \b{{builtin_constants}}\b
+      scope: constant.language.sql
+
   mysql-time-units:
     # <unit> ::= MICROSECOND | SECOND | MINUTE | HOUR | DAY | WEEK | MONTH | QUARTER | YEAR
     #   | SECOND_MICROSECOND | MINUTE_MICROSECOND | MINUTE_SECOND | HOUR_MICROSECOND | HOUR_SECOND
@@ -3870,28 +3875,7 @@ contexts:
     - match: \b{{time_units}}(?!\()\b
       scope: keyword.other.unit.sql
 
-  mysql-variables:
-    # <user variable> ::= @ <variable name>
-    # <system variable> ::= @@ [ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . ] <variable name>
-    # <named parameter marker> ::= : <parameter name>
-    # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
-    - match: (:){{simple_identifier}}\b
-      scope: variable.parameter.sql
-      captures:
-        1: punctuation.definition.variable.sql
-    - match: (@@){{simple_identifier}}\b
-      scope: variable.language.sql
-      captures:
-        1: punctuation.definition.variable.sql
-      push:
-        - mysql-variable-member
-        - maybe-identifier-accessor
-    - match: (@){{simple_identifier}}\b
-      scope: variable.other.sql
-      captures:
-        1: punctuation.definition.variable.sql
-
-###[ STRINGS ]#################################################################
+###[ LITERAL STRINGS ]#########################################################
 
   strings:
     - meta_append: true
@@ -4026,6 +4010,29 @@ contexts:
     - meta_append: true
     - match: '\$\$'
       scope: punctuation.terminator.mysql
+
+###[ VARIABLES ]###############################################################
+
+  mysql-variables:
+    # <user variable> ::= @ <variable name>
+    # <system variable> ::= @@ [ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . ] <variable name>
+    # <named parameter marker> ::= : <parameter name>
+    # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
+    - match: (:){{simple_identifier}}\b
+      scope: variable.parameter.sql
+      captures:
+        1: punctuation.definition.variable.sql
+    - match: (@@){{simple_identifier}}\b
+      scope: variable.language.sql
+      captures:
+        1: punctuation.definition.variable.sql
+      push:
+        - mysql-variable-member
+        - maybe-identifier-accessor
+    - match: (@){{simple_identifier}}\b
+      scope: variable.other.sql
+      captures:
+        1: punctuation.definition.variable.sql
 
 ###############################################################################
 

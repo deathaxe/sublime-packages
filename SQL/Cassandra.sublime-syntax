@@ -930,15 +930,7 @@ contexts:
     - meta_prepend: true
     - include: cql-variables
 
-  cql-variables:
-    # <bind marker> ::= ? | : <identifier>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#terms
-    - match: (:){{simple_identifier}}
-      scope: variable.other.constant.cql
-      captures:
-        1: punctuation.definition.variable.cql
-    - match: \?
-      scope: variable.other.constant.cql
+###[ LITERAL NUMBERS ]#########################################################
 
   numbers:
     - meta_prepend: true
@@ -947,7 +939,7 @@ contexts:
     - match: \h{8}(?:-\h{4}){3}-\h{12}
       scope: constant.numeric.uuid.cql
 
-###[ STRINGS ]#################################################################
+###[ LITERAL STRINGS ]#########################################################
 
   strings:
     - meta_prepend: true
@@ -976,6 +968,18 @@ contexts:
       scope: keyword.operator.comparison.cql
       pop: 1
     - include: else-pop
+
+###[ VARIABLES ]###############################################################
+
+  cql-variables:
+    # <bind marker> ::= ? | : <identifier>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#terms
+    - match: (:){{simple_identifier}}
+      scope: variable.other.constant.cql
+      captures:
+        1: punctuation.definition.variable.cql
+    - match: \?
+      scope: variable.other.constant.cql
 
 ###############################################################################
 

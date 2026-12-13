@@ -9590,7 +9590,7 @@ CREATE TEXT SEARCH CONFIGURATION my_cfg (PARSER = default);
 --                                      ^ punctuation.section.group.begin.sql
 --                                       ^^^^^^ variable.parameter.psql
 --                                              ^ keyword.operator.assignment.sql
---                                                ^^^^^^^ meta.other-name.sql
+--                                                ^^^^^^^ constant.language.default.sql
 --                                                       ^ punctuation.section.group.end.sql
 --                                                        ^ punctuation.terminator.statement.sql
 

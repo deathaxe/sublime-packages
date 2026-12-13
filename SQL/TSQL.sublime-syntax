@@ -6899,6 +6899,22 @@ contexts:
     - meta_prepend: true
     - include: tsql-variables
 
+###[ LITERAL CONSTANTS ]#######################################################
+
+  tsql-datepart-units:
+    # <datepart> ::= YEAR | yy | yyyy | QUARTER | qq | q | MONTH | mm | m | DAYOFYEAR | dy | y
+    #   | DAY | dd | d | WEEK | wk | ww | WEEKDAY | dw | w | HOUR | hh | MINUTE | mi | n
+    #   | SECOND | ss | s
+    #   | MILLISECOND | ms | MICROSECOND | mcs | NANOSECOND | ns
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-transact-sql?view=sql-server-ver16
+    - match: \b{{datepart_names}}\b(?!\s*\.)
+      scope: constant.language.tsql
+    # (not the N prefix of national strings)
+    - match: \b{{datepart_abbreviations}}\b(?!\s*\.|')
+      scope: constant.language.tsql
+
+###[ LITERAL NUMBERS ]#########################################################
+
   numbers:
     - meta_prepend: true
     # <binary constant> ::= 0x [ <hexadecimal digit> ... ]
@@ -6908,6 +6924,33 @@ contexts:
       captures:
         1: constant.numeric.base.tsql
         2: constant.numeric.value.tsql
+
+###[ OPERATORS ]###############################################################
+
+  operators:
+    - meta_append: true
+    # <modulo operation> ::= <dividend> % <divisor>
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/modulo-transact-sql
+    - include: modulo-operators
+
+  tsql-augmented-assignment-operators:
+    # <compound assignment operator> ::= += | -= | *= | /= | %= | &= | ^= | |=
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/compound-operators-transact-sql
+    - match: '[-+/*%&^|]='
+      scope: keyword.operator.assignment.tsql
+
+  tsql-maybe-assignment-operator:
+    - match: =
+      scope: keyword.operator.assignment.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-to-keywords:
+    # TO of BACKUP ... TO, MOVE ... TO, <range>
+    - match: \b(?i:to)\b
+      scope: keyword.other.tsql
+
+###[ VARIABLES ]###############################################################
 
   tsql-variables:
     # <global variable> ::= @@ <identifier>
@@ -6950,43 +6993,6 @@ contexts:
     - match: \s*\.(?=\s*\w+\s*\()
       scope: punctuation.accessor.dot.tsql
     - include: immediately-pop
-
-  tsql-datepart-units:
-    # <datepart> ::= YEAR | yy | yyyy | QUARTER | qq | q | MONTH | mm | m | DAYOFYEAR | dy | y
-    #   | DAY | dd | d | WEEK | wk | ww | WEEKDAY | dw | w | HOUR | hh | MINUTE | mi | n
-    #   | SECOND | ss | s
-    #   | MILLISECOND | ms | MICROSECOND | mcs | NANOSECOND | ns
-    # https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-transact-sql?view=sql-server-ver16
-    - match: \b{{datepart_names}}\b(?!\s*\.)
-      scope: constant.language.tsql
-    # (not the N prefix of national strings)
-    - match: \b{{datepart_abbreviations}}\b(?!\s*\.|')
-      scope: constant.language.tsql
-
-###[ OPERATORS ]###############################################################
-
-  operators:
-    - meta_append: true
-    # <modulo operation> ::= <dividend> % <divisor>
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/modulo-transact-sql
-    - include: modulo-operators
-
-  tsql-augmented-assignment-operators:
-    # <compound assignment operator> ::= += | -= | *= | /= | %= | &= | ^= | |=
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/compound-operators-transact-sql
-    - match: '[-+/*%&^|]='
-      scope: keyword.operator.assignment.tsql
-
-  tsql-maybe-assignment-operator:
-    - match: =
-      scope: keyword.operator.assignment.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-to-keywords:
-    # TO of BACKUP ... TO, MOVE ... TO, <range>
-    - match: \b(?i:to)\b
-      scope: keyword.other.tsql
 
 ###[ PROTOTYPES ]##############################################################
 

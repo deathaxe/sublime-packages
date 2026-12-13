@@ -8918,18 +8918,6 @@ contexts:
 
 ###[ LITERALS ]################################################################
 
-  all-constant:
-    - match: \b(?i:all)\b
-      scope: constant.language.sql
-      pop: 1
-
-  default-constants:
-    # <default specification> ::= DEFAULT
-    # DEFAULT as a value (e.g. SET var = DEFAULT, table_option = DEFAULT)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#default-specification
-    - match: \b(?i:default)\b
-      scope: constant.language.default.sql
-
   literals-and-variables:
     - include: built-in-types
     - include: constants
@@ -8937,9 +8925,17 @@ contexts:
     - include: strings
 
   constants:
+    - include: default-constants
     - include: none-constants
     - include: null-constants
     - include: booleans
+
+###[ LITERAL CONSTANTS ]#######################################################
+
+  all-constant:
+    - match: \b(?i:all)\b
+      scope: constant.language.sql
+      pop: 1
 
   booleans:
     # <boolean literal> ::= TRUE | FALSE | UNKNOWN
@@ -8950,6 +8946,13 @@ contexts:
       scope: constant.language.boolean.false.sql
     - match: \b(?i:unknown)\b
       scope: constant.language.boolean.unknown.sql
+
+  default-constants:
+    # <default specification> ::= DEFAULT
+    # DEFAULT as a value (e.g. SET var = DEFAULT, table_option = DEFAULT)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#default-specification
+    - match: \b(?i:default)\b
+      scope: constant.language.default.sql
 
   none-constants:
     - match: \b(?i:none)\b
@@ -8972,6 +8975,20 @@ contexts:
     - match: \b(?i:null)\b
       scope: constant.language.null.sql
       pop: 1
+
+  onoff-constants:
+    # PgSQL, T-SQL only
+    - match: \b(?i:on)\b
+      scope: constant.language.boolean.true.sql
+    - match: \b(?i:off)\b
+      scope: constant.language.boolean.false.sql
+
+  percent-wildcards:
+    # LIKE patterns, SQL/PGQ label expressions
+    - match: '%'
+      scope: constant.other.wildcard.percent.sql
+
+###[ LITERAL NUMBERS ]#########################################################
 
   numbers:
     # <exact numeric literal> ::= <unsigned integer> [ . [ <unsigned integer> ] ]
@@ -9019,19 +9036,7 @@ contexts:
     - match: \b{{decimal_digits}}\b
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
 
-  onoff-constants:
-    # PgSQL, T-SQL only
-    - match: \b(?i:on)\b
-      scope: constant.language.boolean.true.sql
-    - match: \b(?i:off)\b
-      scope: constant.language.boolean.false.sql
-
-  percent-wildcards:
-    # LIKE patterns, SQL/PGQ label expressions
-    - match: '%'
-      scope: constant.other.wildcard.percent.sql
-
-###[ STRINGS ]#################################################################
+###[ LITERAL STRINGS ]#########################################################
 
   strings:
     - include: single-quoted-national-strings
@@ -9412,6 +9417,8 @@ contexts:
   statement-terminators:
     - match: ';'
       scope: punctuation.terminator.statement.sql
+
+###[ VARIABLES ]###############################################################
 
 ###[ ILLEGALS ]################################################################
 

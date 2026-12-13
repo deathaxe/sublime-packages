@@ -4127,14 +4127,10 @@ contexts:
 ###[ LITERALS ]################################################################
 
   literals-and-variables:
-    # <positional parameter> ::= $ <unsigned integer>
-    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-PARAMETERS-POSITIONAL
     - meta_append: true
-    # positional parameters of prepared statements and functions
-    - match: (\$)\d+\b
-      scope: variable.parameter.sql
-      captures:
-        1: punctuation.definition.variable.sql
+    - include: pgsql-positional-parameters
+
+###[ LITERAL NUMBERS ]#########################################################
 
   pgsql-maybe-unsigned-integer:
     # <unsigned integer> (strategy, support and column numbers)
@@ -4143,7 +4139,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ STRINGS ]#################################################################
+###[ LITERAL STRINGS ]#########################################################
 
   strings:
     - meta_prepend: true
@@ -4324,6 +4320,17 @@ contexts:
     - match: ''
       embed: scope:source.regexp
       escape: (?=\')
+
+###[ VARIABLES ]###############################################################
+
+  pgsql-positional-parameters:
+    # positional parameters of prepared statements and functions
+    # <positional parameter> ::= $ <unsigned integer>
+    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-PARAMETERS-POSITIONAL
+    - match: (\$)\d+\b
+      scope: variable.parameter.sql
+      captures:
+        1: punctuation.definition.variable.sql
 
 ###############################################################################
 
