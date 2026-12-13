@@ -9038,9 +9038,15 @@ contexts:
   string-prototype: []
 
   unquoted-string:
-    - match: \w+
-      scope: string.unquoted.sql
+    - match: '{{simple_identifier_begin}}'
+      set: inside-unquoted-string
+
+  inside-unquoted-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.unquoted.sql
+    - match: '{{simple_identifier_break}}'
       pop: 1
+    - include: string-prototype
 
 ###[ OPERATORS ]###############################################################
 
@@ -9479,6 +9485,7 @@ variables:
   # ANSI strings have no escape sequences, quotes are escaped by doubling them
   string_escape: (?!)
   simple_identifier: (?:\w+)
+  simple_identifier_begin: (?=\w)
   simple_identifier_break: (?!\w)
   # a possibly qualified name, ahead of a function call
   identifier_for_lookahead: |-
