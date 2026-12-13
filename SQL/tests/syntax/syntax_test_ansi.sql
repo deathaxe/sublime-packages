@@ -14624,7 +14624,7 @@ SET ROLE NONE;
 --           ^ - meta.statement
 --^ keyword.other.verb.session.sql
 --  ^^^^ keyword.other.sql
---       ^^^^ constant.language.sql
+--       ^^^^ constant.language.null.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- SET TIME ZONE LOCAL, SET TRANSACTION ISOLATION LEVEL (split over lines)

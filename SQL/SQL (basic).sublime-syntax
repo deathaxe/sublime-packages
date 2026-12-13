@@ -6582,7 +6582,7 @@ contexts:
 
   expect-returns-type:
     # see <null-call clause>
-    - include: null-value
+    - include: null-constant
     # <returns table type> ::= TABLE <table function column list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-table-type
     - match: \b(?i:table)\b
@@ -6611,11 +6611,6 @@ contexts:
         - maybe-type-modifier
         - expect-type
         - expect-column-name-declaration
-
-  null-value:
-    - match: \b(?i:null)\b
-      scope: constant.language.null.sql
-      pop: 1
 
   maybe-result-cast:
     # <result cast> ::= CAST FROM <data type> [ <locator indication> ]
@@ -8942,6 +8937,7 @@ contexts:
     - include: strings
 
   constants:
+    - include: none-constants
     - include: null-constants
     - include: booleans
 
@@ -8955,11 +8951,27 @@ contexts:
     - match: \b(?i:unknown)\b
       scope: constant.language.boolean.unknown.sql
 
+  none-constants:
+    - match: \b(?i:none)\b
+      scope: constant.language.null.sql
+
+  none-constant:
+    - match: \b(?i:none)\b
+      scope: constant.language.null.sql
+      pop: 1
+
   null-constants:
     # <null specification> ::= NULL
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-specification
     - match: \b(?i:null)\b
       scope: constant.language.null.sql
+
+  null-constant:
+    # <null specification> ::= NULL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-specification
+    - match: \b(?i:null)\b
+      scope: constant.language.null.sql
+      pop: 1
 
   numbers:
     # <exact numeric literal> ::= <unsigned integer> [ . [ <unsigned integer> ] ]
@@ -9006,11 +9018,6 @@ contexts:
         1: punctuation.separator.decimal.sql
     - match: \b{{decimal_digits}}\b
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
-
-  none-constant:
-    - match: \b(?i:none)\b
-      scope: constant.language.sql
-      pop: 1
 
   onoff-constants:
     - match: \b(?i:on|off)\b

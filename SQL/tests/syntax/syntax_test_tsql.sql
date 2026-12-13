@@ -1954,7 +1954,7 @@ ALTER EXTERNAL LIBRARY lib AUTHORIZATION dbo
 --      ^ meta.group.sql punctuation.section.group.begin.sql
 --       ^^^^^^^ constant.language.with.tsql
 --               ^ keyword.operator.assignment.tsql
---                 ^^^^ string.unquoted.sql
+--                 ^^^^ constant.language.null.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^^^^^^^^ constant.language.with.tsql
 --                                ^ keyword.operator.assignment.tsql

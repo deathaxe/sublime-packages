@@ -1478,7 +1478,7 @@ contexts:
     - match: \b(?i:all)\b
       scope: constant.language.sql
       set: mysql-maybe-set-role-except
-    - include: mysql-none-constant
+    - include: none-constant
     - include: pop-before-statement-end
     - match: (?=\S)
       set:
@@ -3641,7 +3641,7 @@ contexts:
 
   mysql-expect-role-name-or-all:
     - include: all-constant
-    - include: mysql-none-constant
+    - include: none-constant
     - include: expect-role-name
 
   mysql-user-password-options:
@@ -3724,7 +3724,7 @@ contexts:
       scope: keyword.operator.logical.sql
     - match: \b{{user_tls_options}}\b
       scope: constant.language.sql
-    - include: mysql-none-constants
+    - include: none-constants
 
 ###[ COMMENT CLAUSES ]#########################################################
 
@@ -3852,7 +3852,6 @@ contexts:
   constants:
     - meta_append: true
     - include: mysql-bool-constants
-    - include: mysql-none-constants
     - match: \b{{builtin_constants}}\b
       scope: constant.language.sql
 
@@ -3860,16 +3859,6 @@ contexts:
     # MariaDB option values, e.g. CLUSTERING = YES, ENCRYPTED = NO
     - match: \b(?i:yes|no)\b
       scope: constant.language.boolean.sql
-
-  mysql-none-constants:
-    # e.g. REQUIRE NONE
-    - match: \b(?i:none)\b
-      scope: constant.language.null.sql
-
-  mysql-none-constant:
-    - match: \b(?i:none)\b
-      scope: constant.language.null.sql
-      pop: 1
 
   mysql-time-units:
     # <unit> ::= MICROSECOND | SECOND | MINUTE | HOUR | DAY | WEEK | MONTH | QUARTER | YEAR

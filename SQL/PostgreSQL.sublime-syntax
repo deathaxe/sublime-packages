@@ -4050,8 +4050,7 @@ contexts:
   inside-data-type-list:
     # ( { <left type> | NONE } , <right type> ) (operator signatures)
     - meta_prepend: true
-    - match: \b(?i:none)\b
-      scope: constant.language.sql
+    - include: none-constants
 
 ###[ TYPES ]###################################################################
 

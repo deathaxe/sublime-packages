@@ -6525,7 +6525,7 @@ contexts:
     - include: tsql-with-simple-option-list
 
   tsql-expect-classifier-function-value:
-    - include: null-value
+    - include: null-constant
     - include: expect-function-name
 
   tsql-inside-optimize-for-clause:
