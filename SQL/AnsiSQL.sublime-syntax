@@ -20,6 +20,7 @@ contexts:
     - meta_prepend: true
     - include: allocate-statement
     - include: connect-statement
+    - include: copy-statement
     - include: deallocate-statement
     - include: describe-statement
     - include: disconnect-statement

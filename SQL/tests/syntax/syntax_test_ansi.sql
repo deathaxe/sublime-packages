@@ -2091,6 +2091,51 @@ CONNECT TO DEFAULT ;
 --         ^^^^^^^ constant.language.default.sql
 
 -- ----------------------------------------------------------------------------
+-- COPY DESCRRIPTOR statements
+-- ----------------------------------------------------------------------------
+
+COPY source TO dest;
+-- <- meta.statement.copy.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.copy.sql
+--^^ keyword.other.verb.dynamic.sql
+--   ^^^^^^ meta.other-name.sql
+--          ^^ keyword.other.dynamic.sql
+--             ^^^^ meta.other-name.sql
+--                 ^ punctuation.terminator.statement.sql
+
+COPY PTF value TO PTF dest;
+-- <- meta.statement.copy.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql
+--^^ keyword.other.verb.dynamic.sql
+--   ^^^ storage.modifier.sql
+--       ^^^^^ meta.other-name.sql
+--             ^^ keyword.other.dynamic.sql
+--                ^^^ storage.modifier.sql
+--                    ^^^^ meta.other-name.sql
+--                        ^ punctuation.terminator.statement.sql
+
+COPY VALUE VALUE (NAME, TYPE) TO VALUE VALUE (DATA);
+-- <- meta.statement.copy.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql
+--^^ keyword.other.verb.dynamic.sql
+--   ^^^^^ meta.other-name.sql
+--         ^^^^^ keyword.other.dynamic.sql
+--               ^^^^^^^^^^^^ meta.group.sql
+--               ^ punctuation.section.group.begin.sql
+--                ^^^^ constant.language.sql
+--                    ^ punctuation.separator.sequence.sql
+--                      ^^^^ constant.language.sql
+--                          ^ punctuation.section.group.end.sql
+--                            ^^ keyword.other.dynamic.sql
+--                               ^^^^^ meta.other-name.sql
+--                                     ^^^^^ keyword.other.dynamic.sql
+--                                           ^^^^^^ meta.group.sql
+--                                           ^ punctuation.section.group.begin.sql
+--                                            ^^^^ constant.language.sql
+--                                                ^ punctuation.section.group.end.sql
+--                                                 ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE ASSERTION statements
 -- ----------------------------------------------------------------------------
 

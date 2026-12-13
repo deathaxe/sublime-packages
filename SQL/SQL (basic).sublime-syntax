@@ -4697,6 +4697,57 @@ contexts:
       pop: 1
     - include: else-pop
 
+  copy-statement:
+    # <copy descriptor statement> ::=
+    #   <copy whole descriptor statement> | <copy item descriptor statement>
+    # <copy whole descriptor statement> ::=
+    #   COPY <source descriptor name>  TO <target descriptor name>
+    # <copy item descriptor statement> ::=
+    #   COPY <source descriptor name>  VALUE <item number 1>
+    #       <left paren>  <copy descriptor options>  <right paren>
+    #       TO <target descriptor name>  VALUE <item number 2>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#copy-descriptor-statement
+    - match: \b(?i:copy)\b
+      scope: keyword.other.verb.dynamic.sql
+      set:
+        - copy-meta
+        - maybe-copy-value
+        - maybe-copy-to
+        - maybe-copy-value
+        - expect-descriptor-name
+
+  copy-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.copy.sql
+    - include: immediately-pop
+
+  maybe-copy-value:
+    - match: \b(?i:value)\b
+      scope: keyword.other.dynamic.sql
+      set:
+        - maybe-copy-descriptor-option-list
+        - expect-simple-value-specification
+    - include: else-pop
+
+  maybe-copy-descriptor-option-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-copy-descriptor-option-list
+    - include: else-pop
+
+  inside-copy-descriptor-option-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: comma-separators
+    - match: \b(?i:data|name|type)\b
+      scope: constant.language.sql
+
+  maybe-copy-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.dynamic.sql
+      set: expect-descriptor-name
+    - include: else-pop
+
   deallocate-statement:
     # <deallocate prepared statement> ::= DEALLOCATE PREPARE <SQL statement name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deallocate-prepared-statement
