@@ -9020,8 +9020,11 @@ contexts:
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
 
   onoff-constants:
-    - match: \b(?i:on|off)\b
-      scope: constant.language.boolean.sql
+    # PgSQL, T-SQL only
+    - match: \b(?i:on)\b
+      scope: constant.language.boolean.true.sql
+    - match: \b(?i:off)\b
+      scope: constant.language.boolean.false.sql
 
   percent-wildcards:
     # LIKE patterns, SQL/PGQ label expressions

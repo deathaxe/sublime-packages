@@ -12378,7 +12378,7 @@ EXPLAIN (COSTS false, BUFFERS on, FORMAT yaml) INSERT INTO t VALUES (1);
 --             ^^^^^ constant.language.boolean.false.sql
 --                  ^ punctuation.separator.sequence.sql
 --                    ^^^^^^^ storage.modifier.psql
---                            ^^ constant.language.boolean.sql
+--                            ^^ constant.language.boolean.true.sql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^^^^^^ storage.modifier.psql
 --                                       ^^^^ storage.modifier.psql

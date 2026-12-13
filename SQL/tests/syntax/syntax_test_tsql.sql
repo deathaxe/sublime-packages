@@ -693,7 +693,7 @@ ALTER CERTIFICATE c WITH ACTIVE FOR BEGIN_DIALOG = ON;
 --                              ^^^ meta.clause.with.sql constant.language.with.tsql
 --                                  ^^^^^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
 --                                               ^ meta.clause.with.sql keyword.operator.assignment.tsql
---                                                 ^^ meta.clause.with.sql constant.language.boolean.sql
+--                                                 ^^ meta.clause.with.sql constant.language.boolean.true.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -827,7 +827,7 @@ ALTER DATABASE SCOPED CONFIGURATION SET LEGACY_CARDINALITY_ESTIMATION = ON;
 --                                  ^^^ keyword.other.ddl.sql - keyword.other.verb - meta.statement.set
 --                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                    ^ keyword.operator.assignment.tsql
---                                                                      ^^ constant.language.boolean.sql
+--                                                                      ^^ constant.language.boolean.true.sql
 --                                                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE SCOPED CONFIGURATION SET <option name> = WHEN_SUPPORTED
@@ -1295,10 +1295,10 @@ ALTER DATABASE d SET AUTO_CLOSE OFF, ALLOW_SNAPSHOT_ISOLATION ON;
 --                                                              ^ - meta.statement - meta.schema
 --               ^^^ keyword.other.ddl.sql - keyword.other.verb
 --                   ^^^^^^^^^^ constant.language.with.tsql
---                              ^^^ constant.language.boolean.sql
+--                              ^^^ constant.language.boolean.false.sql
 --                                 ^ punctuation.separator.sequence.sql
 --                                   ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
---                                                            ^^ constant.language.boolean.sql
+--                                                            ^^ constant.language.boolean.true.sql
 --                                                              ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> SET COMPATIBILITY_LEVEL = <level>
@@ -1322,7 +1322,7 @@ ALTER DATABASE d SET QUERY_STORE = ON (OPERATION_MODE = READ_WRITE, MAX_STORAGE_
 --                                                                                            ^ - meta.statement - meta.schema - meta.group
 --                   ^^^^^^^^^^^ constant.language.with.tsql
 --                               ^ keyword.operator.assignment.tsql
---                                 ^^ constant.language.boolean.sql
+--                                 ^^ constant.language.boolean.true.sql
 --                                    ^ meta.group.sql punctuation.section.group.begin.sql
 --                                     ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                    ^ keyword.operator.assignment.tsql
@@ -1341,13 +1341,13 @@ ALTER DATABASE d SET CHANGE_TRACKING = ON (CHANGE_RETENTION = 2 DAYS, AUTO_CLEAN
 --                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
 --                                                                                      ^ - meta.statement - meta.schema - meta.group
 --                   ^^^^^^^^^^^^^^^ constant.language.with.tsql
---                                     ^^ constant.language.boolean.sql
+--                                     ^^ constant.language.boolean.true.sql
 --                                        ^ meta.group.sql punctuation.section.group.begin.sql
 --                                         ^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                              ^^^^ string.unquoted.sql
 --                                                                    ^^^^^^^^^^^^ constant.language.with.tsql
---                                                                                   ^^ constant.language.boolean.sql
+--                                                                                   ^^ constant.language.boolean.true.sql
 --                                                                                     ^ meta.group.sql punctuation.section.group.end.sql
 --                                                                                      ^ punctuation.terminator.statement.sql
 
@@ -1417,7 +1417,7 @@ ALTER DATABASE encryption SET ENCRYPTION ON;
 --             ^^^^^^^^^^ meta.database-name.sql
 --                        ^^^ keyword.other.ddl.sql
 --                            ^^^^^^^^^^ constant.language.with.tsql
---                                       ^^ constant.language.boolean.sql
+--                                       ^^ constant.language.boolean.true.sql
 
 -- ALTER DATABASE <database name> SET <option> (a database named audit)
 ALTER DATABASE audit SET OFFLINE;
@@ -1640,7 +1640,7 @@ WITH (STARTUP_STATE = ON);
 --   ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql meta.group.sql
 --                       ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session - meta.clause.with
 --    ^^^^^^^^^^^^^ constant.language.with.tsql
---                    ^^ constant.language.boolean.sql
+--                    ^^ constant.language.boolean.true.sql
 
 -- ALTER EVENT SESSION <event session name> ON SERVER DROP EVENT <event specifier> ,
 --   DROP TARGET <event target specifier>
@@ -1779,7 +1779,7 @@ SET NOCOUNT ON;
 -- <- meta.statement.set.sql keyword.other.verb.session.sql - meta.statement.alter - meta.data-source
 --^^^^^^^^^^^^ meta.statement.set.sql - meta.statement.alter - meta.data-source
 --  ^^^^^^^ constant.language.switch.tsql
---          ^^ constant.language.boolean.sql
+--          ^^ constant.language.boolean.true.sql
 --            ^ punctuation.terminator.statement.sql
 
 -- ALTER EXTERNAL DATA (incomplete)
@@ -2115,7 +2115,7 @@ ALTER FULLTEXT CATALOG c REBUILD WITH ACCENT_SENSITIVITY = ON;
 --                               ^^^^ keyword.other.sql
 --                                    ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                       ^ keyword.operator.assignment.tsql
---                                                         ^^ constant.language.boolean.sql
+--                                                         ^^ constant.language.boolean.true.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
 -- ALTER FULLTEXT CATALOG <catalog name> REORGANIZE
@@ -2210,7 +2210,7 @@ ALTER INDEX ALL ON dbo.t REBUILD WITH (ONLINE = ON);
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^^^ constant.language.with.tsql
 --                                            ^ keyword.operator.assignment.tsql
---                                              ^^ constant.language.boolean.sql
+--                                              ^^ constant.language.boolean.true.sql
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
@@ -2263,7 +2263,7 @@ ALTER INDEX ix ON t SET (ALLOW_PAGE_LOCKS = OFF);
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                        ^ keyword.operator.assignment.tsql
---                                          ^^^ constant.language.boolean.sql
+--                                          ^^^ constant.language.boolean.false.sql
 --                                             ^ punctuation.section.group.end.sql
 --                                              ^ punctuation.terminator.statement.sql
 
@@ -2691,7 +2691,7 @@ ALTER QUEUE q WITH STATUS = OFF;
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^ constant.language.with.tsql
 --                        ^ keyword.operator.assignment.tsql
---                          ^^^ constant.language.boolean.sql
+--                          ^^^ constant.language.boolean.false.sql
 --                             ^ punctuation.terminator.statement.sql
 
 -- ALTER QUEUE <queue name> WITH ACTIVATION ( DROP )
@@ -2736,7 +2736,7 @@ ALTER QUEUE q REORGANIZE WITH (LOB_COMPACTION = ON);
 --            ^^^^^^^^^^ keyword.other.ddl.tsql
 --                            ^ meta.group.sql punctuation.section.group.begin.sql
 --                             ^^^^^^^^^^^^^^ constant.language.with.tsql
---                                              ^^ constant.language.boolean.sql
+--                                              ^^ constant.language.boolean.true.sql
 --                                                ^ meta.group.sql punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
@@ -2802,7 +2802,7 @@ ALTER REMOTE SERVICE BINDING b WITH USER = u, ANONYMOUS = OFF;
 --                                         ^ meta.role-name.sql
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^^^^^^^^^ constant.language.with.tsql
---                                                        ^^^ constant.language.boolean.sql
+--                                                        ^^^ constant.language.boolean.false.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
 -- ALTER REMOTE SERVICE BINDING <binding name> WITH ANONYMOUS = ON
@@ -2813,7 +2813,7 @@ ALTER REMOTE SERVICE BINDING b WITH ANONYMOUS = ON;
 --                             ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql meta.clause.with.sql
 --                                                ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
 --                                  ^^^^^^^^^ constant.language.with.tsql
---                                              ^^ constant.language.boolean.sql
+--                                              ^^ constant.language.boolean.true.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- ALTER REMOTE <name> (incomplete)
@@ -3416,7 +3416,7 @@ ALTER SECURITY POLICY pol1 WITH ( STATE = OFF ) NOT FOR REPLICATION;
 --                              ^ meta.group.sql punctuation.section.group.begin.sql
 --                                ^^^^^ meta.group.sql constant.language.with.tsql
 --                                      ^ meta.group.sql keyword.operator.assignment.tsql
---                                        ^^^ meta.group.sql constant.language.boolean.sql
+--                                        ^^^ meta.group.sql constant.language.boolean.false.sql
 --                                            ^ meta.group.sql punctuation.section.group.end.sql
 --                                              ^^^ keyword.operator.logical.sql
 --                                                  ^^^ keyword.other.ddl.tsql
@@ -3541,7 +3541,7 @@ ALTER SERVER AUDIT HIPAA_Audit WITH (STATE = OFF);
 --                                  ^ punctuation.section.group.begin.sql
 --                                   ^^^^^ constant.language.with.tsql
 --                                         ^ keyword.operator.assignment.tsql
---                                           ^^^ constant.language.boolean.sql
+--                                           ^^^ constant.language.boolean.false.sql
 --                                              ^ punctuation.section.group.end.sql
 
 -- ALTER SERVER AUDIT <audit name> TO FILE ( FILEPATH = '<os file path>' ,
@@ -3573,7 +3573,7 @@ ALTER SERVER AUDIT [HIPAA_Audit] TO FILE (
 -- <- meta.statement.alter.sql meta.audit.sql meta.group.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.group.sql
 --  ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
---                       ^^^ constant.language.boolean.sql
+--                       ^^^ constant.language.boolean.false.sql
 )
 -- <- meta.statement.alter.sql meta.audit.sql meta.group.sql punctuation.section.group.end.sql - meta.clause.with
 WITH (
@@ -3740,7 +3740,7 @@ ALTER SERVER AUDIT SPECIFICATION s WITH ( STATE = OFF );
 --                               ^ meta.other-name.sql
 --                                 ^^^^ keyword.other.tsql
 --                                        ^^^^^ constant.language.with.tsql
---                                                ^^^ constant.language.boolean.sql
+--                                                ^^^ constant.language.boolean.false.sql
 
 -- ALTER SERVER AUDIT SPECIFICATION <audit specification name> ADD ( <audit action group name> )
 --   (unterminated statements)
@@ -5167,7 +5167,7 @@ BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't' WITH RELATED_CONVERSATION = @r, LI
 --                                                                                         ^ punctuation.separator.sequence.sql
 --                                                                                           ^^^^^^^^^^ constant.language.with.tsql
 --                                                                                                      ^ keyword.operator.assignment.tsql
---                                                                                                        ^^^ constant.language.boolean.sql
+--                                                                                                        ^^^ constant.language.boolean.false.sql
 --                                                                                                           ^ punctuation.terminator.statement.sql
 
 -- BEGIN DIALOG CONVERSATION <dialog handle> FROM SERVICE <initiator service name>
@@ -5462,7 +5462,7 @@ COMMIT TRANSACTION t WITH (DELAYED_DURABILITY = ON);
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                            ^ keyword.operator.assignment.tsql
---                                              ^^ constant.language.boolean.sql
+--                                              ^^ constant.language.boolean.true.sql
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
@@ -5477,7 +5477,7 @@ COMMIT WITH (DELAYED_DURABILITY = OFF);
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                              ^ keyword.operator.assignment.tsql
---                                ^^^ constant.language.boolean.sql
+--                                ^^^ constant.language.boolean.false.sql
 --                                   ^ punctuation.section.group.end.sql
 --                                    ^ punctuation.terminator.statement.sql
 
@@ -6605,22 +6605,22 @@ CREATE DATABASE d COLLATE c WITH FILESTREAM (NON_TRANSACTED_ACCESS = OFF, DIRECT
 --                                          ^ meta.group.sql punctuation.section.group.begin.sql
 --                                           ^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                 ^ keyword.operator.assignment.tsql
---                                                                   ^^^ constant.language.boolean.sql
+--                                                                   ^^^ constant.language.boolean.false.sql
 --                                                                      ^ punctuation.separator.sequence.sql
 --                                                                        ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                                         ^^^ meta.string.sql string.quoted.single.sql
 --                                                                                            ^ meta.group.sql punctuation.section.group.end.sql
 --                                                                                             ^ punctuation.separator.sequence.sql
 --                                                                                               ^^^^^^^^^^^ constant.language.with.tsql
---                                                                                                           ^^ constant.language.boolean.sql
+--                                                                                                           ^^ constant.language.boolean.true.sql
 --                                                                                                               ^^^^^^^^^^^ constant.language.with.tsql
---                                                                                                                           ^^^ constant.language.boolean.sql
+--                                                                                                                           ^^^ constant.language.boolean.false.sql
 --                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                                                                                                          ^ keyword.operator.assignment.tsql
 --                                                                                                                                                            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                                                                  ^^^^^^ constant.language.with.tsql
 --                                                                                                                                                                         ^ keyword.operator.assignment.tsql
---                                                                                                                                                                           ^^ constant.language.boolean.sql
+--                                                                                                                                                                           ^^ constant.language.boolean.true.sql
 --                                                                                                                                                                             ^ punctuation.terminator.statement.sql
 
 -- CREATE DATABASE <database name> ON <filespec> FOR ATTACH WITH <attach database option>
@@ -6796,7 +6796,7 @@ WITH (STATE = ON);
 --^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql
 --               ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
 --    ^^^^^ constant.language.with.tsql
---            ^^ constant.language.boolean.sql
+--            ^^ constant.language.boolean.true.sql
 
 -- CREATE DATABASE AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
 --   ADD ( <action> , <action> , <action> ON <class> :: <securable> BY <principal> )
@@ -7165,7 +7165,7 @@ WITH (MAX_MEMORY = 4 MB, EVENT_RETENTION_MODE = ALLOW_SINGLE_EVENT_LOSS,
 --                                     ^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                             ^^^^^^^ string.unquoted.sql
 --                                                                      ^^^^^^^^^^^^^^^ constant.language.with.tsql
---                                                                                        ^^ constant.language.boolean.sql
+--                                                                                        ^^ constant.language.boolean.true.sql
 
 -- CREATE EVENT SESSION <event session name> ON SERVER ADD EVENT <event specifier>
 --   (unterminated statements)
@@ -7267,7 +7267,7 @@ CREATE EXTERNAL DATA SOURCE [ds] WITH (
 --                   ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^^ constant.language.with.tsql
 --                              ^ keyword.operator.assignment.tsql
---                                ^^^ constant.language.boolean.sql
+--                                ^^^ constant.language.boolean.false.sql
 --                                   ^ punctuation.separator.sequence.sql
 --                                     ^^^^ constant.language.with.tsql
 --                                          ^ keyword.operator.assignment.tsql
@@ -8088,7 +8088,7 @@ CREATE FULLTEXT CATALOG ftc WITH ACCENT_SENSITIVITY = ON;
 --                          ^^^^ keyword.other.sql
 --                               ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                  ^ keyword.operator.assignment.tsql
---                                                    ^^ constant.language.boolean.sql
+--                                                    ^^ constant.language.boolean.true.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- CREATE FULLTEXT CATALOG <catalog name> WITH <catalog option> AS DEFAULT
@@ -8747,7 +8747,7 @@ CREATE UNIQUE CLUSTERED INDEX i ON t (a DESC) WITH (FILLFACTOR = 80, ONLINE = ON
 --                                                                 ^ meta.index.sql punctuation.separator.sequence.sql
 --                                                                   ^^^^^^ meta.index.sql constant.language.with.tsql
 --                                                                          ^ meta.index.sql keyword.operator.assignment.tsql
---                                                                            ^^ meta.index.sql constant.language.boolean.sql
+--                                                                            ^^ meta.index.sql constant.language.boolean.true.sql
 --                                                                              ^ meta.index.sql punctuation.section.group.end.sql
 --                                                                                ^^ meta.index.sql keyword.other.tsql
 --                                                                                   ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
@@ -8771,7 +8771,7 @@ CREATE INDEX i ON t (a) WITH
 --  ^ meta.index.sql punctuation.section.group.begin.sql
 --   ^^^^^^ meta.index.sql constant.language.with.tsql
 --          ^ meta.index.sql keyword.operator.assignment.tsql
---            ^^ meta.index.sql constant.language.boolean.sql
+--            ^^ meta.index.sql constant.language.boolean.true.sql
 --              ^ meta.index.sql punctuation.section.group.end.sql
 --                ^^ meta.index.sql keyword.other.tsql
 --                   ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
@@ -8804,7 +8804,7 @@ CREATE INDEX i ON t (a) INCLUDE (b) WITH (ONLINE = ON) ON ps (a);
 --                                       ^ meta.index.sql punctuation.section.group.begin.sql
 --                                        ^^^^^^ meta.index.sql constant.language.with.tsql
 --                                               ^ meta.index.sql keyword.operator.assignment.tsql
---                                                 ^^ meta.index.sql constant.language.boolean.sql
+--                                                 ^^ meta.index.sql constant.language.boolean.true.sql
 --                                                   ^ meta.index.sql punctuation.section.group.end.sql
 --                                                     ^^ meta.index.sql keyword.other.tsql
 --                                                        ^^ meta.index.sql meta.filegroup-name.tsql
@@ -9149,7 +9149,7 @@ CREATE LOGIN l WITH PASSWORD = 'p' MUST_CHANGE, CHECK_EXPIRATION = ON;
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                               ^ keyword.operator.assignment.tsql
---                                                                 ^^ constant.language.boolean.sql
+--                                                                 ^^ constant.language.boolean.true.sql
 --                                                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE LOGIN <login name> FROM WINDOWS ;
@@ -10259,11 +10259,11 @@ CREATE QUEUE db.dbo.q
 --  ^^^^ keyword.other.sql
 --       ^^^^^^ constant.language.with.tsql
 --              ^ keyword.operator.assignment.tsql
---                ^^^ constant.language.boolean.sql
+--                ^^^ constant.language.boolean.false.sql
 --                   ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^^^ constant.language.with.tsql
 --                               ^ keyword.operator.assignment.tsql
---                                 ^^ constant.language.boolean.sql
+--                                 ^^ constant.language.boolean.true.sql
 --                                   ^ punctuation.separator.sequence.sql
     ACTIVATION (STATUS = ON, PROCEDURE_NAME = db.dbo.p,
 -- <- meta.statement.create.sql meta.queue.sql meta.clause.with.sql - meta.group
@@ -10273,7 +10273,7 @@ CREATE QUEUE db.dbo.q
 --             ^ meta.group.sql punctuation.section.group.begin.sql
 --              ^^^^^^ constant.language.with.tsql
 --                     ^ keyword.operator.assignment.tsql
---                       ^^ constant.language.boolean.sql
+--                       ^^ constant.language.boolean.true.sql
 --                         ^ punctuation.separator.sequence.sql
 --                           ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                          ^ keyword.operator.assignment.tsql
@@ -10300,7 +10300,7 @@ CREATE QUEUE db.dbo.q
 --                          ^ meta.group.sql punctuation.section.group.begin.sql
 --                           ^^^^^^ constant.language.with.tsql
 --                                  ^ keyword.operator.assignment.tsql
---                                    ^^ constant.language.boolean.sql
+--                                    ^^ constant.language.boolean.true.sql
 --                                      ^ meta.group.sql punctuation.section.group.end.sql
     ON [DEFAULT];
 -- <- meta.statement.create.sql meta.queue.sql meta.clause.with.sql
@@ -10364,7 +10364,7 @@ CREATE QUEUE q WITH STATUS = ON
 --^^^^^ meta.statement.create.sql - meta.queue
 --     ^^^^^^^^ meta.statement.create.sql meta.queue.sql - meta.clause.with.sql
 --             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql
---                           ^^ constant.language.boolean.sql
+--                           ^^ constant.language.boolean.true.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create.sql - meta.queue - meta.clause.with.sql
 --^^^^^^ meta.statement.select.sql - meta.statement.create.sql - meta.queue - meta.clause.with.sql
@@ -10426,7 +10426,7 @@ CREATE REMOTE SERVICE BINDING [//a/b] AUTHORIZATION dbo
 --                                     ^ punctuation.separator.sequence.sql
 --                                       ^^^^^^^^^ constant.language.with.tsql
 --                                                 ^ keyword.operator.assignment.tsql
---                                                   ^^ constant.language.boolean.sql
+--                                                   ^^ constant.language.boolean.true.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- CREATE REMOTE SERVICE BINDING <binding name> TO SERVICE '<service name>'
@@ -10889,7 +10889,7 @@ CREATE SECURITY POLICY rls.SecPol
 --       ^ meta.group.sql punctuation.section.group.begin.sql
 --        ^^^^^ meta.group.sql constant.language.with.tsql
 --              ^ meta.group.sql keyword.operator.assignment.tsql
---                ^^ meta.group.sql constant.language.boolean.sql
+--                ^^ meta.group.sql constant.language.boolean.true.sql
 --                  ^ meta.group.sql punctuation.section.group.end.sql
 
 -- CREATE SECURITY POLICY <security policy name>
@@ -10916,10 +10916,10 @@ CREATE SECURITY POLICY pol ADD PREDICATE dbo.fn(col, 1)
 --              ^^^^^^ keyword.other.ddl.sql
 --                     ^^^^ keyword.other.tsql
 --                           ^^^^^ constant.language.with.tsql
---                                   ^^^ constant.language.boolean.sql
+--                                   ^^^ constant.language.boolean.false.sql
 --                                      ^ punctuation.separator.sequence.sql
 --                                        ^^^^^^^^^^^^^ constant.language.with.tsql
---                                                        ^^ constant.language.boolean.sql
+--                                                        ^^ constant.language.boolean.true.sql
 --                                                            ^^^ keyword.operator.logical.sql
 --                                                                ^^^ keyword.other.ddl.tsql
 --                                                                    ^^^^^^^^^^^ storage.modifier.tsql
@@ -11097,7 +11097,7 @@ TO FILE (
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
 --  ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                     ^ keyword.operator.assignment.tsql
---                       ^^^ constant.language.boolean.sql
+--                       ^^^ constant.language.boolean.false.sql
 );
 -- <- meta.statement.create.sql meta.audit.sql meta.group.sql punctuation.section.group.end.sql
 
@@ -11207,7 +11207,7 @@ CREATE SERVER AUDIT a4 TO URL WITH ( OPERATOR_AUDIT = ON, RETENTION_DAYS = 30 );
 --                        ^^^ constant.language.tsql
 --                            ^^^^ keyword.other.tsql
 --                                   ^^^^^^^^^^^^^^ constant.language.with.tsql
---                                                    ^^ constant.language.boolean.sql
+--                                                    ^^ constant.language.boolean.true.sql
 --                                                        ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
@@ -11354,7 +11354,7 @@ FOR SERVER AUDIT HIPAA_Audit
 --  ^^^^ keyword.other.tsql
 --        ^^^^^ constant.language.with.tsql
 --             ^ keyword.operator.assignment.tsql
---              ^^ constant.language.boolean.sql
+--              ^^ constant.language.boolean.true.sql
 
 -- CREATE SERVER AUDIT SPECIFICATION <audit specification name> FOR SERVER AUDIT <audit name>
 --   ADD ( <audit action group name> ) , ADD ( <audit action group name> )
@@ -12073,7 +12073,7 @@ CREATE TABLE t (a INT NOT NULL) WITH (SYSTEM_VERSIONING = ON);
 --                                   ^ punctuation.section.group.begin.sql
 --                                    ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                      ^ keyword.operator.assignment.tsql
---                                                        ^^ constant.language.boolean.sql
+--                                                        ^^ constant.language.boolean.true.sql
 --                                                          ^ punctuation.section.group.end.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
@@ -18861,11 +18861,11 @@ CREATE TABLE [dbo].[be_Categories](
 --                         ^ punctuation.separator.sequence
 --                           ^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                  ^ keyword.operator.assignment.tsql
---                                                    ^^^ constant.language.boolean.sql
+--                                                    ^^^ constant.language.boolean.false.sql
 --                                                       ^ punctuation.separator.sequence.sql
 --                                                         ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                        ^ keyword.operator.assignment.tsql
---                                                                          ^^^ constant.language.boolean.sql
+--                                                                          ^^^ constant.language.boolean.false.sql
 --                                                                             ^ punctuation.separator.sequence.sql
 --                                                                               ^^^^^^^^^^^^^^^ constant.language.with
 --                                                                                               ^ keyword.operator.assignment
@@ -18988,11 +18988,11 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 --                         ^ punctuation.separator.sequence
 --                           ^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                  ^ keyword.operator.assignment.tsql
---                                                    ^^^ constant.language.boolean.sql
+--                                                    ^^^ constant.language.boolean.false.sql
 --                                                       ^ punctuation.separator.sequence.sql
 --                                                         ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                        ^ keyword.operator.assignment.tsql
---                                                                          ^^^ constant.language.boolean.sql
+--                                                                          ^^^ constant.language.boolean.false.sql
 --                                                                             ^ punctuation.separator.sequence.sql
 --                                                                               ^^^^^^^^^^^^^^^ constant.language.with
 --                                                                                               ^ keyword.operator.assignment
@@ -22762,7 +22762,7 @@ WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.Department_History, DATA_CONSI
 --   ^ punctuation.section.group.begin.sql
 --    ^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                      ^ keyword.operator.assignment.tsql
---                        ^^ constant.language.boolean.sql
+--                        ^^ constant.language.boolean.true.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^^^^^^^^^^^^ constant.language.with.tsql
 --                                          ^ keyword.operator.assignment.tsql
@@ -22772,7 +22772,7 @@ WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.Department_History, DATA_CONSI
 --                                                                  ^ punctuation.separator.sequence.sql
 --                                                                    ^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                                           ^ keyword.operator.assignment.tsql
---                                                                                             ^^ constant.language.boolean.sql
+--                                                                                             ^^ constant.language.boolean.true.sql
 --                                                                                               ^ punctuation.section.group.end.sql
 --                                                                                                ^ punctuation.section.group.end.sql
 --                                                                                                 ^ punctuation.terminator.statement.sql
@@ -24957,7 +24957,7 @@ SET IDENTITY_INSERT dbo.t OFF;
 --                  ^^^ meta.table-name.sql
 --                     ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                      ^ meta.table-name.sql
---                        ^^^ constant.language.boolean.sql
+--                        ^^^ constant.language.boolean.false.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- SET <local variable> . <property name> = <expression> ;
