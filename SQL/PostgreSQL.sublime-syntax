@@ -4031,6 +4031,20 @@ contexts:
     - match: \b(?i:system)\b
       scope: keyword.other.ddl.psql
 
+###[ IF EXISTS PREDICATES ]####################################################
+
+  maybe-if-exists-keyword:
+    - match: \b(?i:exists)\b
+      scope: support.function.sql
+      set: pgsql-maybe-if-exists-only-keyword
+    - include: pgsql-maybe-if-exists-only-keyword
+
+  pgsql-maybe-if-exists-only-keyword:
+    - match: \b(?i:only)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
+
 ###[ CAST CLAUSES ]############################################################
 
   inside-data-type-list:

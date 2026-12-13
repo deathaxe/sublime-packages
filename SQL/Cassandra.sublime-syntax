@@ -314,10 +314,11 @@ contexts:
     # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
     - include: pop-before-reserved-word
     - include: if-exists-clauses
+    - match: \b(?i:and)\b
+      scope: keyword.operator.logical.sql
     - match: \b(?i:to)\b
       scope: keyword.other.ddl.sql
-    - match: (?=[\w"])
-      push: [maybe-operator, column-name, single-identifier]
+    - include: expect-column-names
 
   maybe-alter-target:
     - meta_prepend: true
@@ -864,6 +865,15 @@ contexts:
       scope: storage.modifier.cql
       pop: 1
     - include: else-pop
+
+###[ IF EXISTS PREDICATES ]####################################################
+
+  if-exists-clauses:
+    # <if exists clause> ::= IF [ NOT ] EXISTS
+    # (vendor extension of CREATE, ALTER and DROP statements, not ISO)
+    - include: if-keywords
+    - include: not-operators
+    - include: exists-keywords
 
 ###[ TYPES ]###################################################################
 

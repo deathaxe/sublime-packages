@@ -7596,6 +7596,30 @@ contexts:
     - match: '[-+]'
       scope: keyword.operator.arithmetic.sql
 
+###[ IF EXISTS PREDICATES ]####################################################
+
+  maybe-if-exists-clause:
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
+      set: maybe-if-not-exists-keyword
+    - include: maybe-if-not-exists-keyword
+
+  maybe-if-not-exists-keyword:
+    - match: \b(?i:not)\b
+      scope: keyword.operator.logical.sql
+      set: maybe-if-exists-keyword
+    - include: maybe-if-exists-keyword
+
+  maybe-if-exists-keyword:
+    - match: \b(?i:exists)\b
+      scope: support.function.sql
+      pop: 1
+    - include: else-pop
+
+  exists-keywords:
+    - match: \b(?i:exists)\b
+      scope: support.function.sql
+
 ###[ IS PREDICATES ]###########################################################
 
   is-predicates:
@@ -8011,8 +8035,6 @@ contexts:
     # (a vendor extension of PostgreSQL, MySQL and Oracle)
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-SQLJSON-TABLE
     - include: pop-before-next-item
-    - match: \b(?i:exists)\b
-      scope: support.function.sql
     - include: json-clauses
     - include: expressions
 
@@ -9207,16 +9229,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-if-exists-clause:
-    - include: if-exists-clauses
-    - include: else-pop
-
-  if-exists-clauses:
-    # <if exists clause> ::= IF [ NOT ] EXISTS
-    # (vendor extension of CREATE, ALTER and DROP statements, not ISO)
-    - include: if-keywords
-    - include: logical-operators
-
   logical-operators:
     - include: is-predicates
     # <in predicate> ::= <row value predicand> [ NOT ] IN <in predicate value>
@@ -9242,8 +9254,7 @@ contexts:
       push: maybe-match-predicate-keyword
     # <exists predicate> ::= EXISTS <table subquery>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
-    - match: \b(?i:exists)\b
-      scope: support.function.sql
+    - include: exists-keywords
     # <between predicate part 2> ::= [ NOT ] BETWEEN [ ASYMMETRIC | SYMMETRIC ]
     #   <row value predicand> AND <row value predicand>
     # <boolean value expression> ::= <boolean term> | <boolean value expression> OR <boolean term>
