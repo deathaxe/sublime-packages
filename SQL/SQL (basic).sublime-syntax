@@ -2874,7 +2874,7 @@ contexts:
     - match: \b(?i:locator)\b
       scope: keyword.other.sql
     - include: comma-separators
-    - include: variable-parameters
+    - include: host-parameters
     - include: else-pop
 
 ###[ DML INSERT STATEMENTS ]###################################################
@@ -4630,7 +4630,7 @@ contexts:
     # (GET DIAGNOSTICS, GET | SET DESCRIPTOR)
     - match: ':?='
       scope: keyword.operator.assignment.sql
-    - include: variable-parameters
+    - include: host-parameters
     - include: expressions
 
   maybe-diagnostics-keyword:
@@ -4684,7 +4684,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#occurrences
     - match: \b(?i:max)\b
       scope: keyword.other.sql
-    - include: variable-parameters
+    - include: host-parameters
     - include: numbers
     - include: else-pop
 
@@ -4845,7 +4845,7 @@ contexts:
     - include: pop-before-statement-end
     - include: input-using-clauses
     - include: output-using-clauses
-    - include: variable-parameters
+    - include: host-parameters
     - include: expressions
 
   get-descriptor-statement:
@@ -4901,7 +4901,7 @@ contexts:
     - match: \b(?i:attributes|from)\b
       scope: keyword.other.sql
     - include: pop-before-statement-end
-    - include: variable-parameters
+    - include: host-parameters
     - include: expressions
     - include: else-pop
 
@@ -8102,12 +8102,6 @@ contexts:
     - include: single-quoted-string
     - include: maybe-parameter
 
-  maybe-parameter:
-    - match: ':'
-      scope: punctuation.definition.variable.sql
-      set: expect-variable-name
-    - include: expect-other-name
-
   input-using-clauses:
     # <input using clause> ::= <using arguments> | <using input descriptor>
     #   <using arguments> ::= USING <using argument>  [ { <comma>  <using argument>  }... ]
@@ -8144,7 +8138,7 @@ contexts:
     - include: collation-for-clauses
     - include: dynamic-parameters
     - include: indicator-parameter-clauses
-    - include: variable-parameters
+    - include: host-parameters
     - match: \b{{general_value_specification_constants}}\b
       scope: constant.language.sql
     - match: (?=["\w])
@@ -8168,15 +8162,6 @@ contexts:
     - match: \b(?i:indicator)\b
       scope: keyword.other.sql
       push: maybe-parameter
-
-  variable-parameters:
-    # <embedded variable name> ::= <colon> <host identifier>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#embedded-variable-name
-    # <host parameter name> ::= <colon> <identifier>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#host-parameter-name
-    - match: ':'
-      scope: punctuation.definition.variable.sql
-      push: expect-variable-name
 
   using-descriptor-clause:
     # <using descriptor> ::= USING [ SQL ] DESCRIPTOR <descriptor name>
@@ -9416,6 +9401,30 @@ contexts:
       scope: punctuation.terminator.statement.sql
 
 ###[ VARIABLES ]###############################################################
+
+  maybe-parameter:
+    - include: host-parameter
+    - include: expect-other-name
+
+  host-parameters:
+    # <embedded variable name> ::= <colon> <host identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#embedded-variable-name
+    # <host parameter name> ::= <colon> <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#host-parameter-name
+    - match: ':{{simple_identifier_begin}}'
+      scope: punctuation.definition.variable.sql
+      push: inside-host-parameter
+
+  host-parameter:
+    - match: ':{{simple_identifier_begin}}'
+      scope: punctuation.definition.variable.sql
+      set: inside-host-parameter
+
+  inside-host-parameter:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - meta_scope: variable.parameter.sql
+    - include: inside-unquoted-identifier-part
 
   dynamic-parameters:
     # <dynamic parameter specification> ::= <question mark>

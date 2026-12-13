@@ -4014,14 +4014,9 @@ contexts:
 ###[ VARIABLES ]###############################################################
 
   mysql-variables:
-    # <user variable> ::= @ <variable name>
-    # <system variable> ::= @@ [ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . ] <variable name>
     # <named parameter marker> ::= : <parameter name>
-    # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
-    - match: (:){{simple_identifier}}\b
-      scope: variable.parameter.sql
-      captures:
-        1: punctuation.definition.variable.sql
+    - include: host-parameters
+    # <system variable> ::= @@ [ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . ] <variable name>
     - match: (@@){{simple_identifier}}\b
       scope: variable.language.sql
       captures:
@@ -4029,6 +4024,8 @@ contexts:
       push:
         - mysql-variable-member
         - maybe-identifier-accessor
+    # <user variable> ::= @ <variable name>
+    # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
     - match: (@){{simple_identifier}}\b
       scope: variable.other.sql
       captures:

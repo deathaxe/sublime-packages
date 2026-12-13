@@ -692,8 +692,8 @@ ALLOCATE SQL DESCRIPTOR GLOBAL :d WITH MAX 10 ;
 --       ^^^ keyword.other.ddl.sql
 --           ^^^^^^^^^^ keyword.other.ddl.sql
 --                      ^^^^^^ storage.modifier.sql
+--                             ^^ variable.parameter.sql
 --                             ^ punctuation.definition.variable.sql
---                              ^ variable.other.sql
 --                                ^^^^ keyword.other.sql
 --                                     ^^^ keyword.other.sql
 --                                         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -706,8 +706,8 @@ ALLOCATE DESCRIPTOR d WITH MAX :n ;
 --                                ^ - meta.statement
 --                    ^^^^ keyword.other.sql
 --                         ^^^ keyword.other.sql
+--                             ^^ variable.parameter.sql
 --                             ^ punctuation.definition.variable.sql
---                              ^ variable.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER ASSERTION statements
@@ -2079,8 +2079,8 @@ CONNECT TO :srv ;
 --^^^^^^^^^^^^^ meta.statement.connect.sql
 --              ^ - meta.statement
 --      ^^ keyword.other.sql
+--         ^^^^ variable.parameter.sql
 --         ^ punctuation.definition.variable.sql
---          ^^^ variable.other.sql
 
 -- CONNECT TO DEFAULT
 CONNECT TO DEFAULT ;
@@ -8143,11 +8143,11 @@ EXECUTE INTO INTO DESCRIPTOR what USING :host INDICATOR :param;
 --                ^^^^^^^^^^ keyword.other.ddl.sql
 --                           ^^^^ meta.other-name.sql
 --                                ^^^^^ keyword.other.sql
+--                                      ^^^^^ variable.parameter.sql
 --                                      ^ punctuation.definition.variable.sql
---                                       ^^^^ variable.other.sql
 --                                            ^^^^^^^^^ keyword.other.sql
+--                                                      ^^^^^^ variable.parameter.sql
 --                                                      ^ punctuation.definition.variable.sql
---                                                       ^^^^^ variable.other.sql
 --                                                            ^ punctuation.terminator.statement.sql
 
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
@@ -8171,8 +8171,8 @@ EXECUTE IMMEDIATE :src ;
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --                     ^ - meta.statement
 --      ^^^^^^^^^ keyword.other.sql
+--                ^^^^ variable.parameter.sql
 --                ^ punctuation.definition.variable.sql
---                 ^^^ variable.other.sql
 
 -- EXECUTE IMMEDIATE <character string literal>
 EXECUTE IMMEDIATE 'DELETE FROM t' ;
@@ -8302,11 +8302,11 @@ FREE LOCATOR :a , :b ;
 --^^^^^^^^^^^^^^^^^^ meta.statement.free.sql
 --                   ^ - meta.statement
 --   ^^^^^^^ keyword.other.sql
+--           ^^ variable.parameter.sql
 --           ^ punctuation.definition.variable.sql
---            ^ variable.other.sql
 --              ^ punctuation.separator.sequence.sql
+--                ^^ variable.parameter.sql
 --                ^ punctuation.definition.variable.sql
---                 ^ variable.other.sql
 
 -- ----------------------------------------------------------------------------
 -- GET statements
@@ -8319,8 +8319,8 @@ GET DESCRIPTOR d :n = COUNT ;
 --                          ^ - meta.statement
 --  ^^^^^^^^^^ keyword.other.ddl.sql
 --             ^ meta.other-name.sql
+--               ^^ variable.parameter.sql
 --               ^ punctuation.definition.variable.sql
---                ^ variable.other.sql
 --                  ^ keyword.operator.assignment.sql
 --                    ^^^^^ variable.language.descriptor.sql
 
@@ -8335,13 +8335,13 @@ GET SQL DESCRIPTOR d VALUE 1 :t = TYPE , :v = DATA ;
 --                 ^ meta.other-name.sql
 --                   ^^^^^ keyword.other.sql
 --                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^^ variable.parameter.sql
 --                           ^ punctuation.definition.variable.sql
---                            ^ variable.other.sql
 --                              ^ keyword.operator.assignment.sql
 --                                ^^^^ variable.language.descriptor.sql
 --                                     ^ punctuation.separator.sequence.sql
+--                                       ^^ variable.parameter.sql
 --                                       ^ punctuation.definition.variable.sql
---                                        ^ variable.other.sql
 --                                          ^ keyword.operator.assignment.sql
 --                                            ^^^^ variable.language.descriptor.sql
 
@@ -8351,13 +8351,13 @@ GET DIAGNOSTICS :n = NUMBER , :r = ROW_COUNT ;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                                           ^ - meta.statement
 --  ^^^^^^^^^^^ keyword.other.sql
+--              ^^ variable.parameter.sql
 --              ^ punctuation.definition.variable.sql
---               ^ variable.other.sql
 --                 ^ keyword.operator.assignment.sql
 --                   ^^^^^^ variable.language.diagnostics.sql
 --                          ^ punctuation.separator.sequence.sql
+--                            ^^ variable.parameter.sql
 --                            ^ punctuation.definition.variable.sql
---                             ^ variable.other.sql
 --                               ^ keyword.operator.assignment.sql
 --                                 ^^^^^^^^^ variable.language.diagnostics.sql
 
@@ -8371,9 +8371,9 @@ GET STACKED DIAGNOSTICS CONDITION 1 :s = RETURNED_SQLSTATE , :m = MESSAGE_TEXT ;
 --          ^^^^^^^^^^^ keyword.other.sql
 --                      ^^^^^^^^^ keyword.other.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                   ^ variable.other.sql
+--                                  ^^ variable.parameter.sql
 --                                       ^^^^^^^^^^^^^^^^^ variable.language.diagnostics.sql
---                                                            ^ variable.other.sql
+--                                                           ^^ variable.parameter.sql
 --                                                                ^^^^^^^^^^^^ variable.language.diagnostics.sql
 
 -- GET CURRENT DIAGNOSTICS <all info target> = ALL CONDITION <condition number>
@@ -8383,7 +8383,7 @@ GET CURRENT DIAGNOSTICS :a = ALL CONDITION 1 ;
 --                                           ^ - meta.statement
 --  ^^^^^^^ keyword.other.sql
 --          ^^^^^^^^^^^ keyword.other.sql
---                       ^ variable.other.sql
+--                      ^^ variable.parameter.sql
 --                         ^ keyword.operator.assignment.sql
 --                           ^^^ keyword.other.sql
 --                               ^^^^^^^^^ keyword.other.sql
@@ -8395,7 +8395,7 @@ GET DIAGNOSTICS :a = ALL STATEMENT ;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
 --                                 ^ - meta.statement
 --  ^^^^^^^^^^^ keyword.other.sql
---               ^ variable.other.sql
+--              ^^ variable.parameter.sql
 --                 ^ keyword.operator.assignment.sql
 --                   ^^^ keyword.other.sql
 --                       ^^^^^^^^^ keyword.other.sql
@@ -8701,8 +8701,8 @@ HOLD LOCATOR :a ;
 --^^^^^^^^^^^^^ meta.statement.hold.sql
 --              ^ - meta.statement
 --   ^^^^^^^ keyword.other.sql
+--           ^^ variable.parameter.sql
 --           ^ punctuation.definition.variable.sql
---            ^ variable.other.sql
 
 -- ----------------------------------------------------------------------------
 -- INSERT statements
@@ -9263,11 +9263,11 @@ PREPARE s ATTRIBUTES :attr FROM :src ;
 --                                   ^ - meta.statement
 --      ^ meta.other-name.sql
 --        ^^^^^^^^^^ keyword.other.sql
+--                   ^^^^^ variable.parameter.sql
 --                   ^ punctuation.definition.variable.sql
---                    ^^^^ variable.other.sql
 --                         ^^^^ keyword.other.sql
+--                              ^^^^ variable.parameter.sql
 --                              ^ punctuation.definition.variable.sql
---                               ^^^ variable.other.sql
 
 -- ----------------------------------------------------------------------------
 -- RELEASE statements
@@ -14696,15 +14696,15 @@ SET SQL DESCRIPTOR d VALUE :i TYPE = 4 , DATA = :v ;
 --  ^^^ keyword.other.ddl.sql
 --      ^^^^^^^^^^ keyword.other.ddl.sql
 --                   ^^^^^ keyword.other.sql
+--                         ^^ variable.parameter.sql
 --                         ^ punctuation.definition.variable.sql
---                          ^ variable.other.sql
 --                            ^^^^ variable.language.descriptor.sql
 --                                 ^ keyword.operator.assignment.sql
 --                                     ^ punctuation.separator.sequence.sql
 --                                       ^^^^ variable.language.descriptor.sql
 --                                            ^ keyword.operator.assignment.sql
+--                                              ^^ variable.parameter.sql
 --                                              ^ punctuation.definition.variable.sql
---                                               ^ variable.other.sql
 
 -- SET CONNECTION DEFAULT
 SET CONNECTION DEFAULT ;
