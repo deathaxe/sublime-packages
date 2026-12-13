@@ -6297,7 +6297,7 @@ contexts:
   tsql-inside-temporary-table-creation-name:
     - meta_include_prototype: false
     - meta_scope: entity.name.struct.table.sql
-    - include: inside-simple-identifier-part
+    - include: inside-unquoted-identifier-part
 
   tsql-temporary-table-names:
     - match: \#{1,2}
@@ -6312,7 +6312,7 @@ contexts:
   tsql-inside-temporary-table-name:
     - meta_include_prototype: false
     - meta_scope: meta.table-name.sql
-    - include: inside-simple-identifier-part
+    - include: inside-unquoted-identifier-part
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
@@ -6822,7 +6822,13 @@ contexts:
     - include: built-in-type
     - include: else-pop
 
-###[ IDENTIFIERS ]#############################################################
+###[ OBJECTS ]#################################################################
+
+  expect-cursor-name:
+    # see <open statement>: [ GLOBAL ] <cursor name>
+    - meta_prepend: true
+    - match: \b(?i:global)\b
+      scope: storage.modifier.tsql
 
   expect-table-creation-name:
     - meta_prepend: true
@@ -6835,43 +6841,6 @@ contexts:
   expect-table-name:
     - meta_prepend: true
     - include: tsql-temporary-table-name
-
-  identifier-part:
-    - meta_prepend: true
-    # <column name> ::= { DELETED | INSERTED | <from table name> } . { * | <column name> } | $action
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
-    - match: \b(?i:inserted|deleted)(\.)
-      scope: constant.language.table.tsql
-      captures:
-        1: punctuation.accessor.dot.tsql
-    - include: tsql-square-bracketed-identifier-part
-    - include: single-quoted-identifier-part
-
-  inside-simple-identifier-part:
-    - meta_prepend: true
-    - include: tsql-variables
-
-  tsql-square-bracketed-identifier-part:
-    # <delimited identifier> ::= <left bracket> <identifier> <right bracket>
-    #   | <double quote> <identifier> <double quote>
-    # https://learn.microsoft.com/en-us/sql/relational-databases/databases/database-identifiers
-    - match: \[
-      scope: punctuation.definition.identifier.begin.sql
-      set: tsql-inside-square-bracketed-identifier-part
-
-  tsql-inside-square-bracketed-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - match: \]
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
-
-  expect-cursor-name:
-    # see <open statement>: [ GLOBAL ] <cursor name>
-    - meta_prepend: true
-    - match: \b(?i:global)\b
-      scope: storage.modifier.tsql
 
   maybe-after-table-alias-name:
     # <table source> ::= <table or view name> [ FOR SYSTEM_TIME <system time> ]
@@ -6892,6 +6861,39 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.filegroup-name.tsql
     - include: immediately-pop
+
+###[ IDENTIFIERS ]#############################################################
+
+  identifier-part:
+    - meta_prepend: true
+    # <column name> ::= { DELETED | INSERTED | <from table name> } . { * | <column name> } | $action
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
+    - match: \b(?i:inserted|deleted)(\.)
+      scope: constant.language.table.tsql
+      captures:
+        1: punctuation.accessor.dot.tsql
+    - include: tsql-square-bracketed-identifier-part
+    - include: single-quoted-identifier-part
+
+  inside-unquoted-identifier-part:
+    - meta_prepend: true
+    - include: tsql-variables
+
+  tsql-square-bracketed-identifier-part:
+    # <delimited identifier> ::= <left bracket> <identifier> <right bracket>
+    #   | <double quote> <identifier> <double quote>
+    # https://learn.microsoft.com/en-us/sql/relational-databases/databases/database-identifiers
+    - match: \[
+      scope: punctuation.definition.identifier.begin.sql
+      set: tsql-inside-square-bracketed-identifier-part
+
+  tsql-inside-square-bracketed-identifier-part:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - match: \]
+      scope: punctuation.definition.identifier.end.sql
+      pop: 1
+    - include: identifier-prototype
 
 ###[ LITERALS ]################################################################
 

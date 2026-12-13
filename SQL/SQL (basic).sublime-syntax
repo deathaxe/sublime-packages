@@ -6363,6 +6363,11 @@ contexts:
         - variable-parameter
         - single-identifier
 
+  variable-parameter:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.parameter.sql
+    - include: immediately-pop
+
   maybe-locator-indication:
     # <locator indication> ::= AS LOCATOR
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#locator-indication
@@ -8144,12 +8149,6 @@ contexts:
         2: keyword.other.sql
       push: maybe-group
 
-  dynamic-parameters:
-    # <dynamic parameter specification> ::= <question mark>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dynamic-parameter-specification
-    - match: \?
-      scope: constant.other.wildcard.questionmark.sql
-
   indicator-parameter-clauses:
     # <indicator parameter> ::= [ INDICATOR ] <host parameter name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-parameter
@@ -8325,10 +8324,9 @@ contexts:
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
     - meta_scope: support.type.sql
-    - include: identifier-prototype
     - match: \.
       scope: punctuation.accessor.dot.sql
-    - include: pop-on-identifier-break
+    - include: inside-unquoted-identifier-part
 
   maybe-type-modifier:
     - include: type-modifier-keywords
@@ -8385,22 +8383,7 @@ contexts:
     - include: expressions
     - include: else-pop
 
-###[ IDENTIFIERS ]#############################################################
-
-  backtick-quoted-identifier-part:
-    - match: \`
-      scope: punctuation.definition.identifier.begin.sql
-      set: inside-backtick-quoted-identifier-part
-
-  inside-backtick-quoted-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - match: \`
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
-
-  identifier-prototype: []
+###[ OBJECTS ]#################################################################
 
   expect-collation-name:
     # <collation name> ::= <schema qualified name>
@@ -8413,62 +8396,6 @@ contexts:
   collation-name:
     - meta_include_prototype: false
     - meta_content_scope: support.constant.sql
-    - include: immediately-pop
-
-  single-identifier:
-    - meta_include_prototype: false
-    - include: pop-before-reserved-word
-    - match: ''
-      set:
-        - maybe-identifier-accessor
-        - identifier-part
-
-  identifier-part:
-    # <regular identifier> ::= <identifier body>
-    # <delimited identifier> ::= <double quote> <delimited identifier body> <double quote>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-identifier
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delimited-identifier
-    # ANSI only knows double-quoted "delimited identifiers".
-    # Dialects include `backtick-quoted-identifier-part`
-    # or `single-quoted-identifier-part` as needed.
-    - meta_include_prototype: false
-    - include: double-quoted-identifier-part
-    - include: simple-identifier-part
-
-  double-quoted-identifier-part:
-    - match: \"
-      scope: punctuation.definition.identifier.begin.sql
-      set: inside-double-quoted-identifier-part
-
-  inside-double-quoted-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - match: \"
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
-
-  simple-identifier-part:
-    - match: (?=\S)
-      set: inside-simple-identifier-part
-
-  inside-simple-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - include: identifier-prototype
-    - include: pop-on-identifier-break
-
-  maybe-identifier-accessor:
-    - meta_include_prototype: false
-    - match: \s*(\.)\s*(\*)
-      captures:
-        1: punctuation.accessor.dot.sql
-        2: constant.other.wildcard.asterisk.sql
-      pop: 1
-    - match: \s*(\.)
-      captures:
-        1: punctuation.accessor.dot.sql
-      set: single-identifier
     - include: immediately-pop
 
   expect-column-alias-name:
@@ -8884,6 +8811,54 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: expect-table-name
 
+###[ IDENTIFIERS ]#############################################################
+
+  single-identifier:
+    - meta_include_prototype: false
+    - include: pop-before-reserved-word
+    - match: ''
+      set:
+        - maybe-identifier-accessor
+        - identifier-part
+
+  identifier-part:
+    # <regular identifier> ::= <identifier body>
+    # <delimited identifier> ::= <double quote> <delimited identifier body> <double quote>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-identifier
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delimited-identifier
+    # ANSI only knows double-quoted "delimited identifiers".
+    # Dialects include `backtick-quoted-identifier-part`
+    # or `single-quoted-identifier-part` as needed.
+    - meta_include_prototype: false
+    - include: double-quoted-identifier-part
+    - include: unquoted-identifier-part
+
+  backtick-quoted-identifier-part:
+    - match: \`
+      scope: punctuation.definition.identifier.begin.sql
+      set: inside-backtick-quoted-identifier-part
+
+  inside-backtick-quoted-identifier-part:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - match: \`
+      scope: punctuation.definition.identifier.end.sql
+      pop: 1
+    - include: identifier-prototype
+
+  double-quoted-identifier-part:
+    - match: \"
+      scope: punctuation.definition.identifier.begin.sql
+      set: inside-double-quoted-identifier-part
+
+  inside-double-quoted-identifier-part:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - match: \"
+      scope: punctuation.definition.identifier.end.sql
+      pop: 1
+    - include: identifier-prototype
+
   single-quoted-identifier-part:
     - match: \'
       scope: punctuation.definition.identifier.begin.sql
@@ -8907,14 +8882,30 @@ contexts:
         - maybe-unicode-escape-specifier
         - inside-double-quoted-identifier-part
 
-  variable-parameter:
+  unquoted-identifier-part:
+    - match: (?=\S)
+      set: inside-unquoted-identifier-part
+
+  inside-unquoted-identifier-part:
+    # note: may contain foreign variable interpolation
     - meta_include_prototype: false
-    - meta_content_scope: variable.parameter.sql
+    - include: identifier-prototype
+    - include: pop-on-identifier-break
+
+  maybe-identifier-accessor:
+    - meta_include_prototype: false
+    - match: \s*(\.)\s*(\*)
+      captures:
+        1: punctuation.accessor.dot.sql
+        2: constant.other.wildcard.asterisk.sql
+      pop: 1
+    - match: \s*(\.)
+      captures:
+        1: punctuation.accessor.dot.sql
+      set: single-identifier
     - include: immediately-pop
 
-  wildcard-identifiers:
-    - match: \*
-      scope: constant.other.wildcard.asterisk.sql
+  identifier-prototype: []
 
 ###[ LITERALS ]################################################################
 
@@ -8982,11 +8973,6 @@ contexts:
       scope: constant.language.boolean.true.sql
     - match: \b(?i:off)\b
       scope: constant.language.boolean.false.sql
-
-  percent-wildcards:
-    # LIKE patterns, SQL/PGQ label expressions
-    - match: '%'
-      scope: constant.other.wildcard.percent.sql
 
 ###[ LITERAL NUMBERS ]#########################################################
 
@@ -9419,6 +9405,21 @@ contexts:
       scope: punctuation.terminator.statement.sql
 
 ###[ VARIABLES ]###############################################################
+
+  dynamic-parameters:
+    # <dynamic parameter specification> ::= <question mark>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dynamic-parameter-specification
+    - match: \?
+      scope: constant.other.wildcard.questionmark.sql
+
+  percent-wildcards:
+    # LIKE patterns, SQL/PGQ label expressions
+    - match: '%'
+      scope: constant.other.wildcard.percent.sql
+
+  wildcard-identifiers:
+    - match: \*
+      scope: constant.other.wildcard.asterisk.sql
 
 ###[ ILLEGALS ]################################################################
 

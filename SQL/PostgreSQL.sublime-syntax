@@ -4080,13 +4080,7 @@ contexts:
       scope: keyword.operator.assignment.sql
       set: maybe-inside-default-value
 
-###[ IDENTIFIERS ]#############################################################
-
-  identifier-part:
-    # <unicode escape identifier> ::= U& " <character> ... " [ UESCAPE '<escape character>' ]
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS
-    - meta_prepend: true
-    - include: unicode-delimited-identifier-part
+###[ OBJECTS ]#################################################################
 
   pgsql-expect-extension-declaration-name:
     # prevent prototypes from inheriting syntaxes
@@ -4123,6 +4117,14 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.member-name.psql
     - include: immediately-pop
+
+###[ IDENTIFIERS ]#############################################################
+
+  identifier-part:
+    # <unicode escape identifier> ::= U& " <character> ... " [ UESCAPE '<escape character>' ]
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS
+    - meta_prepend: true
+    - include: unicode-delimited-identifier-part
 
 ###[ LITERALS ]################################################################
 
