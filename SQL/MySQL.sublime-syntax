@@ -338,7 +338,7 @@ contexts:
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
       push:
-        - expect-other-name
+        - maybe-other-name
         - maybe-to
     - match: \b(?i:set)\b
       scope: keyword.other.ddl.sql
@@ -359,7 +359,7 @@ contexts:
     # USE LOGFILE GROUP <logfile group>
     - match: \b(?i:logfile|group)\b
       scope: keyword.other.ddl.sql
-    - include: expect-other-name
+    - include: maybe-other-name
 
   mysql-maybe-datafile-keyword:
     # { ADD | DROP } DATAFILE <file name>
@@ -506,7 +506,7 @@ contexts:
       set:
         - mysql-library-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP MASKING POLICY STATEMENTS ]######################################
@@ -519,7 +519,7 @@ contexts:
       set:
         - mysql-policy-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
@@ -542,7 +542,7 @@ contexts:
       set:
         - mysql-tablespace-meta
         - mysql-inside-tablespace-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
@@ -618,7 +618,7 @@ contexts:
       set:
         - mysql-library-meta
         - mysql-inside-alter-library-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
   mysql-inside-alter-library-statement:
@@ -955,7 +955,7 @@ contexts:
       set:
         - mysql-tablespace-meta
         - mysql-inside-tablespace-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL ALTER USER STATEMENTS ]###############################################
 
@@ -1014,7 +1014,7 @@ contexts:
       set:
         - view-meta
         - mysql-inside-alter-view-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
   mysql-inside-alter-view-statement:
@@ -1757,7 +1757,7 @@ contexts:
       pop: 1
     - match: \b(?i:plugin)\b
       scope: keyword.other.mysql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
 ###[ CONDITIONAL STATEMENTS ]##################################################
@@ -2274,7 +2274,7 @@ contexts:
   mysql-expect-channel-name:
     - match: (?=['"])
       pop: 1
-    - include: expect-other-name
+    - include: maybe-other-name
 
   mysql-replication-option-assignments:
     # <replication source option> ::= <option name> = <value>
@@ -2479,7 +2479,7 @@ contexts:
       scope: keyword.other.ddl.sql
     - match: '{{simple_identifier}}'
       scope: keyword.other.ddl.sql
-      set: expect-other-name
+      set: maybe-other-name
 
   mysql-show-create-user:
     # <show create user statement> ::= SHOW CREATE USER <account name>
@@ -2953,7 +2953,7 @@ contexts:
     - match: (?=\S)
       push:
         - mysql-maybe-library-alias-clause
-        - expect-other-name
+        - maybe-other-name
 
   mysql-maybe-library-alias-clause:
     - match: \b(?i:as)\b
@@ -3023,7 +3023,7 @@ contexts:
   mysql-inside-index-parser-with-clause:
     - match: \b(?i:parser)\b
       scope: keyword.other.ddl.sql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
   mysql-index-wait-options:
@@ -3240,7 +3240,7 @@ contexts:
     - match: (?=\S)
       set:
         - mysql-maybe-tablespace-storage
-        - expect-other-name
+        - maybe-other-name
 
   mysql-maybe-tablespace-storage:
     - match: \b(?i:storage)\b
@@ -3476,13 +3476,13 @@ contexts:
       set:
         - mysql-maybe-user-auth-plugin-string
         - with-clause-meta
-        - expect-other-name
+        - maybe-other-name
     - match: \b(?i:via)\b
       scope: keyword.other.ddl.sql
       set:
         - mysql-maybe-user-auth-list
         - mysql-inside-user-auth-clause
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   mysql-inside-user-auth-clause:
@@ -3505,13 +3505,13 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push:
         - mysql-inside-user-auth-clause
-        - expect-other-name
+        - maybe-other-name
     # used by GRANT statements
     - match: \b(?i:or)\b
       scope: keyword.operator.logical.sql
       push:
         - mysql-inside-user-auth-clause
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   mysql-maybe-user-auth-plugin-string:
@@ -3589,7 +3589,7 @@ contexts:
         3: constant.other.wildcard.asterisk.sql
       pop: 1
     # named privilege level: database, table or method
-    - include: expect-other-name
+    - include: maybe-other-name
 
   mysql-user-option-list:
     - include: mysql-user-account-options
@@ -4034,6 +4034,9 @@ contexts:
 ###############################################################################
 
 variables:
+
+  indentifier_begin: (?=['"`\w])
+
   # numeric literals: 0x/0b prefixes are case-sensitive, no 0o, no underscores
   # https://dev.mysql.com/doc/refman/26.10/en/hexadecimal-literals.html
   # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html

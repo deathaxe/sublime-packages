@@ -291,7 +291,7 @@ contexts:
     - include: assignment-as-operators
     - match: \b(?i:get)\b
       scope: keyword.other.ddl.sql
-      push: expect-other-name
+      push: maybe-other-name
     - include: inside-create-common-statement
 
 ###[ DDL CREATE COLLATION STATEMENTS ]#########################################
@@ -318,7 +318,7 @@ contexts:
   inside-create-collation-statement:
     - match: \b(?i:for|from)\b
       scope: keyword.other.ddl.sql
-      push: expect-other-name
+      push: maybe-other-name
     - match: \b(?i:no|pad|space)\b
       scope: storage.modifier.sql
     - include: inside-create-common-statement
@@ -463,7 +463,7 @@ contexts:
       scope: keyword.other.ddl.sql
     - match: \b(?i:state)\b
       scope: keyword.other.ddl.sql
-      push: expect-other-name
+      push: maybe-other-name
     - include: cast-with-clauses
     - include: inside-create-common-statement
 
@@ -1108,7 +1108,7 @@ contexts:
   inside-create-translation-statement:
     - match: \b(?i:for|to)\b
       scope: keyword.other.ddl.sql
-      push: expect-other-name
+      push: maybe-other-name
     - match: \b(?i:from)\b
       scope: keyword.other.ddl.sql
       push: expect-transliteration-source
@@ -1124,7 +1124,7 @@ contexts:
     - match: \b{{routine_types}}\b
       scope: keyword.other.ddl.sql
       set: expect-function-name
-    - include: expect-other-name
+    - include: maybe-other-name
 
   translation-meta:
     - meta_include_prototype: false
@@ -1197,7 +1197,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
     - match: \b(?i:follows|precedes)\b
       scope: keyword.other.ddl.sql
-      push: expect-other-name
+      push: maybe-other-name
     - include: expect-routine-body
 
   maybe-triggered-when-group:
@@ -1788,7 +1788,7 @@ contexts:
       set:
         - assertion-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP CAST STATEMENTS ]################################################
@@ -1815,7 +1815,7 @@ contexts:
       set:
         - character-set-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP COLLATION STATEMENTS ]###########################################
@@ -1828,7 +1828,7 @@ contexts:
       set:
         - collation-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP DOMAIN STATEMENTS ]##############################################
@@ -1841,7 +1841,7 @@ contexts:
       set:
         - domain-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
@@ -1948,7 +1948,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP PROPERTY GRAPH STATEMENTS ]######################################
@@ -1963,7 +1963,7 @@ contexts:
       set:
         - graph-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP ROLE STATEMENTS ]################################################
@@ -2014,7 +2014,7 @@ contexts:
       set:
         - sequence-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
@@ -2072,7 +2072,7 @@ contexts:
       set:
         - translation-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP TRIGGER STATEMENTS ]#############################################
@@ -2086,7 +2086,7 @@ contexts:
       set:
         - trigger-meta
         - inside-drop-trigger-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
   inside-drop-trigger-statement:
@@ -2103,7 +2103,7 @@ contexts:
       set:
         - type-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP VIEW STATEMENTS ]################################################
@@ -2116,7 +2116,7 @@ contexts:
       set:
         - view-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL ALTER STATEMENTS ]####################################################
@@ -2175,7 +2175,7 @@ contexts:
       set:
         - domain-meta
         - inside-alter-domain-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
   inside-alter-domain-statement:
@@ -2257,7 +2257,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - inside-alter-other-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-alter-other-if-exists-clause
 
   inside-alter-other-statement:
@@ -2276,7 +2276,7 @@ contexts:
       set:
         - graph-meta
         - inside-alter-property-graph-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
   inside-alter-property-graph-statement:
@@ -2381,7 +2381,7 @@ contexts:
       set:
         - sequence-meta
         - inside-alter-sequence-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
   inside-alter-sequence-statement:
@@ -2591,7 +2591,7 @@ contexts:
     - match: (?=\b{{table_period_begin}}\b)
       set:
         - maybe-drop-behavior
-        - expect-other-name
+        - maybe-other-name
         - maybe-table-period-keyword
     - match: (?=\b{{system_versioning_begin}}\b)
       set:
@@ -2685,7 +2685,7 @@ contexts:
       set:
         - type-meta
         - inside-alter-type-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
   inside-alter-type-statement:
@@ -3283,8 +3283,8 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       set:
-        - maybe-other-name-sequence
-        - expect-other-name
+        - maybe-other-name-list
+        - maybe-other-name
     - include: else-pop
 
   maybe-no-collation-keyword:
@@ -3621,7 +3621,7 @@ contexts:
       scope: keyword.other.dml.sql
       set:
         - inside-for-portion-of-clause
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   inside-for-portion-of-clause:
@@ -4763,7 +4763,7 @@ contexts:
         - maybe-descriptor-keyword
     - match: \b(?i:prepare)\b
       scope: keyword.other.sql
-    - include: expect-other-name
+    - include: maybe-other-name
 
   describe-statement:
     # <describe input statement> ::= DESCRIBE INPUT <SQL statement name> <using descriptor>
@@ -4793,7 +4793,7 @@ contexts:
       set:
         - maybe-structure-keyword
         - expect-cursor-name
-    - include: expect-other-name
+    - include: maybe-other-name
 
   maybe-structure-keyword:
     - match: \b(?i:structure)\b
@@ -4877,7 +4877,7 @@ contexts:
     - match: \b(?i:immediate)\b
       scope: keyword.other.sql
       pop: 1
-    - include: expect-other-name
+    - include: maybe-other-name
 
   inside-execute-statement:
     # (the arguments: the <SQL statement variable> of EXECUTE IMMEDIATE, vendor parameter lists)
@@ -4914,7 +4914,7 @@ contexts:
   maybe-pipe-row-keyword:
     - match: \b(?i:row)\b
       scope: keyword.other.sql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
   pipe-meta:
@@ -4935,7 +4935,7 @@ contexts:
       set:
         - prepare-meta
         - inside-prepare-statement
-        - expect-other-name
+        - maybe-other-name
 
   inside-prepare-statement:
     - match: \b(?i:attributes|from)\b
@@ -4974,7 +4974,7 @@ contexts:
     #   TO <grantee> [ { , <grantee> }... ] [ WITH ADMIN OPTION ] [ GRANTED BY <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
     - include: grant
-    - include: expect-other-names
+    - include: other-names
 
 ###[ REVOKE STATEMENTS ]#######################################################
 
@@ -5014,7 +5014,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-role-statement
     - include: revoke-from-clauses
     - include: grant
-    - include: expect-other-names
+    - include: other-names
 
   revoke-from-clauses:
     - match: \b(?i:from)\b
@@ -5380,7 +5380,7 @@ contexts:
       scope: keyword.other.sql
     - match: \b(?i:for)\b
       scope: keyword.other.sql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
   within-group-clauses:
@@ -6240,7 +6240,7 @@ contexts:
     - include: function-call-argument-separators
     - match: \b(?i:using)\b
       scope: keyword.other.sql
-      push: expect-other-name
+      push: maybe-other-name
     - include: expressions-or-column-names
 
   built-in-user-function-calls:
@@ -6561,7 +6561,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-routine-name
     - match: \b(?i:name)\b
       scope: storage.modifier.sql
-      set: expect-other-name
+      set: maybe-other-name
     - match: \b(?i:security)\b
       scope: storage.modifier.sql
       set: maybe-routine-characteristic-keyword
@@ -6693,7 +6693,7 @@ contexts:
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
         - inside-graph-table-argument-list
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   inside-graph-table-argument-list:
@@ -7320,7 +7320,7 @@ contexts:
         - expect-function-name
     - match: \b{{grant_object_types}}\b
       scope: keyword.other.ddl.sql
-      set: expect-other-name
+      set: maybe-other-name
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set:
@@ -8095,7 +8095,7 @@ contexts:
     - include: strings
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      push: expect-other-name
+      push: maybe-other-name
     - match: \b(?i:columns)\b
       scope: keyword.other.json.sql
       set: maybe-json-table-columns-clause
@@ -8123,14 +8123,14 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-default-plan-choices
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: inside-json-table-plan
-    - include: comma-separators
     - match: \b(?i:outer|inner|union|cross)\b
       scope: keyword.other.json.sql
-    - include: pop-before-terminator
-    - include: expect-other-names
+    - include: other-names
 
 ###[ USING CLAUSES ]###########################################################
 
@@ -8173,8 +8173,7 @@ contexts:
     - include: host-parameters
     - match: \b{{general_value_specification_constants}}\b
       scope: constant.language.sql
-    - match: (?=["\w])
-      push: expect-other-name
+    - include: other-names
 
   collation-for-clauses:
     # <current collation specification> ::=
@@ -8202,7 +8201,7 @@ contexts:
       captures:
         1: keyword.other.ddl.sql
         2: keyword.other.ddl.sql
-      set: expect-other-name
+      set: maybe-other-name
 
   output-using-clauses:
     # <output using clause> ::= <into arguments> | <into descriptor>
@@ -8644,19 +8643,33 @@ contexts:
     - meta_content_scope: entity.name.struct.other.sql
     - include: immediately-pop
 
-  expect-other-names:
-    - include: reserved-words
-    - match: (?=\S)
-      push: [other-name, single-identifier]
+  maybe-other-name-list:
+    - include: other-name-separators
+    - include: else-pop
 
-  expect-other-name:
+  other-name-separators:
+    # <name> [ , ... ] (lists of objects, e.g. DROP VIEW a, b in MySQL, PostgreSQL, T-SQL)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-other-name
+
+  maybe-other-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
+    - match: '{{indentifier_begin}}'
+      set: [other-name-meta, single-identifier]
     - include: comments
-    - match: (?=\S)
-      set: [other-name, single-identifier]
+    - include: else-pop
 
-  other-name:
+  other-names:
+    - include: reserved-words
+    - match: '{{indentifier_begin}}'
+      push:
+        - other-name-meta
+        - maybe-identifier-accessor
+        - identifier-part
+
+  other-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.other-name.sql
     - include: immediately-pop
@@ -8820,16 +8833,6 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-index-name
-
-  maybe-other-name-sequence:
-    - include: other-name-separators
-    - include: else-pop
-
-  other-name-separators:
-    # <name> [ , ... ] (lists of objects, e.g. DROP VIEW a, b in MySQL, PostgreSQL, T-SQL)
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-other-name
 
   maybe-role-name-list:
     - match: ','
@@ -9457,7 +9460,7 @@ contexts:
 
   maybe-parameter:
     - include: host-parameter
-    - include: expect-other-name
+    - include: maybe-other-name
 
   host-parameters:
     # <embedded variable name> ::= <colon> <host identifier>
@@ -9593,9 +9596,13 @@ contexts:
 variables:
   # ANSI strings have no escape sequences, quotes are escaped by doubling them
   string_escape: (?!)
+
+  indentifier_begin: (?=["\w])
+
   simple_identifier: (?:\w+)
   simple_identifier_begin: (?=\w)
   simple_identifier_break: (?!\w)
+
   # a possibly qualified name, ahead of a function call
   identifier_for_lookahead: |-
     (?x: (?: (?: \b\w+ | "[^"]*" ) \s* \. \s* )* (?: \b\w+ | "[^"]*" ) )

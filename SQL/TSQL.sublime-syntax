@@ -247,7 +247,7 @@ contexts:
       scope: storage.type.tsql
     - match: \b(?i:audit)\b
       scope: storage.type.tsql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
   tsql-maybe-audit-action-group:
@@ -436,7 +436,7 @@ contexts:
     - match: \b(?i:any)\b
       scope: constant.language.tsql
     - include: strings
-    - include: expect-other-name
+    - include: maybe-other-name
 
   tsql-maybe-conversation-keyword:
     - match: \b(?i:conversation)\b
@@ -549,7 +549,7 @@ contexts:
       set: tsql-maybe-string-assignment-value
     - match: \b(?i:assembly)\b
       scope: storage.type.tsql
-      set: expect-other-name
+      set: maybe-other-name
 
 ###[ DDL CREATE CONTRACT STATEMENTS ]##########################################
 
@@ -586,7 +586,7 @@ contexts:
       scope: keyword.other.ddl.tsql
     - match: \b(?i:initiator|target|any)\b
       scope: constant.language.tsql
-    - include: expect-other-names
+    - include: other-names
 
 ###[ DDL CREATE CREDENTIAL STATEMENTS ]########################################
 
@@ -868,7 +868,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - tsql-maybe-event-session-object-group
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-maybe-event-session-object-group:
@@ -910,7 +910,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
-    - include: expect-other-names
+    - include: other-names
 
   tsql-maybe-event-session-attribute-value:
     # <value> ::= <number> | '<string>'
@@ -1015,7 +1015,7 @@ contexts:
     - match: \b(?i:system)\b
       scope: keyword.other.ddl.tsql
       set: tsql-maybe-system-stoplist-keyword
-    - include: expect-other-name
+    - include: maybe-other-name
 
   tsql-maybe-system-stoplist-keyword:
     - match: \b(?i:stoplist)\b
@@ -1214,7 +1214,7 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: tsql-inside-fulltext-catalog-group
-    - include: expect-other-name
+    - include: maybe-other-name
 
   tsql-inside-fulltext-catalog-group:
     - meta_scope: meta.group.sql
@@ -1224,7 +1224,7 @@ contexts:
     - match: \b(?i:filegroup)\b
       scope: keyword.other.tsql
       push: tsql-expect-filegroup-name
-    - include: expect-other-names
+    - include: other-names
 
 ###[ DDL CREATE KEY STATEMENTS ]###############################################
 
@@ -1311,7 +1311,7 @@ contexts:
     # CERTIFICATE <certificate name> | { ASYMMETRIC | SYMMETRIC } KEY <key name>
     - match: \b(?i:certificate)\b
       scope: storage.type.tsql
-      set: expect-other-name
+      set: maybe-other-name
     - match: \b(?i:asymmetric|symmetric)\b
       scope: storage.modifier.tsql
       set: tsql-inside-asymmetric-key-clause
@@ -1319,7 +1319,7 @@ contexts:
   tsql-inside-asymmetric-key-clause:
     - match: \b(?i:key)\b
       scope: storage.type.tsql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
   tsql-maybe-string-assignment-value:
@@ -1332,7 +1332,7 @@ contexts:
   tsql-inside-create-key-from-clause:
     - match: \b(?i:provider)\b
       scope: storage.type.tsql
-      set: expect-other-name
+      set: maybe-other-name
     - include: tsql-assembly-or-file-sources
     - include: else-pop
 
@@ -1597,7 +1597,7 @@ contexts:
       scope: storage.modifier.tsql
     - match: \b(?i:collection)\b
       scope: storage.type.tsql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
   tsql-message-type-meta:
@@ -1678,7 +1678,7 @@ contexts:
       scope: keyword.other.ddl.tsql
     - match: \b(?i:partition)\b
       scope: keyword.other.ddl.tsql
-      push: expect-other-name
+      push: maybe-other-name
     - match: \b(?i:split|merge)\b
       scope: keyword.other.ddl.tsql
     - match: \b(?i:next)\b
@@ -2124,7 +2124,7 @@ contexts:
   tsql-inside-create-search-property-list-statement:
     - match: \b(?i:from)\b
       scope: keyword.other.ddl.sql
-      push: expect-other-name
+      push: maybe-other-name
     - include: authorization-clauses
     - include: inside-create-common-statement
 
@@ -2268,13 +2268,13 @@ contexts:
       scope: keyword.other.ddl.tsql
     - match: \b(?i:contract)\b
       scope: storage.type.tsql
-    - include: expect-other-names
+    - include: other-names
 
   tsql-inside-service-on-clause:
     # see <create service statement>: ON QUEUE [ <schema name> . ] <queue name>
     - match: \b(?i:queue)\b
       scope: storage.type.tsql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
   tsql-service-meta:
@@ -2550,12 +2550,12 @@ contexts:
     - match: (?=\S)
       set:
         - tsql-maybe-external-pool-clause
-        - expect-other-name
+        - maybe-other-name
 
   tsql-external-pool-clause:
     - match: \b(?i:external)\b
       scope: storage.type.tsql
-      set: expect-other-name
+      set: maybe-other-name
 
   tsql-maybe-external-pool-clause:
     - include: comma-separators
@@ -2642,7 +2642,7 @@ contexts:
   tsql-maybe-external-name-keyword:
     - match: \b(?i:name)\b
       scope: keyword.other.tsql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP STATEMENTS ]#####################################################
@@ -2713,7 +2713,7 @@ contexts:
       set:
         - tsql-assembly-meta
         - tsql-inside-drop-assembly-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
   tsql-inside-drop-assembly-statement:
@@ -2744,7 +2744,7 @@ contexts:
       set:
         - tsql-audit-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-maybe-drop-audit-specification-keyword:
     - match: \b(?i:specification)\b
@@ -2752,7 +2752,7 @@ contexts:
       set:
         - tsql-audit-specification-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP AVAILABILITY GROUP STATEMENTS ]##################################
@@ -2770,7 +2770,7 @@ contexts:
       set:
         - tsql-availability-group-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP BROKER PRIORITY STATEMENTS ]#####################################
@@ -2783,7 +2783,7 @@ contexts:
       set:
         - tsql-broker-priority-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP CATALOG STATEMENTS ]#############################################
 
@@ -2795,7 +2795,7 @@ contexts:
       set:
         - tsql-catalog-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP CERTIFICATE STATEMENTS ]#########################################
@@ -2808,7 +2808,7 @@ contexts:
       set:
         - tsql-certificate-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP CONTRACT STATEMENTS ]############################################
@@ -2821,7 +2821,7 @@ contexts:
       set:
         - tsql-contract-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP CREDENTIAL STATEMENTS ]##########################################
 
@@ -2834,7 +2834,7 @@ contexts:
       set:
         - tsql-credential-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP CRYPTOGRAPHIC PROVIDER STATEMENTS ]###############################
 
@@ -2851,7 +2851,7 @@ contexts:
       set:
         - tsql-cryptographic-provider-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP DATA SOURCE STATEMENTS ]#########################################
@@ -2869,7 +2869,7 @@ contexts:
       set:
         - tsql-data-source-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP ENDPOINT STATEMENTS ]############################################
@@ -2882,7 +2882,7 @@ contexts:
       set:
         - tsql-endpoint-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP EVENT STATEMENTS ]################################################
 
@@ -2903,13 +2903,13 @@ contexts:
       set:
         - tsql-event-notification-meta
         - tsql-inside-drop-event-statement
-        - expect-other-name
+        - maybe-other-name
     - match: \b(?i:session)\b
       scope: keyword.other.ddl.sql
       set:
         - tsql-event-session-meta
         - tsql-inside-drop-event-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-drop-event-statement:
@@ -2950,7 +2950,7 @@ contexts:
       set:
         - tsql-file-format-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP FULLTEXT STOPLIST STATEMENTS ]###################################
@@ -2963,7 +2963,7 @@ contexts:
       set:
         - tsql-fulltext-stoplist-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
@@ -3016,7 +3016,7 @@ contexts:
       set:
         - tsql-key-meta
         - tsql-maybe-remove-provider-key-keyword
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
   tsql-maybe-remove-provider-key-keyword:
@@ -3037,7 +3037,7 @@ contexts:
       set:
         - tsql-language-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP LIBRARY STATEMENTS ]#############################################
 
@@ -3050,7 +3050,7 @@ contexts:
       set:
         - tsql-library-meta
         - tsql-inside-drop-library-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-drop-library-statement:
     - include: authorization-clauses
@@ -3071,7 +3071,7 @@ contexts:
       set:
         - tsql-message-type-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP MODEL STATEMENTS ]###############################################
@@ -3084,7 +3084,7 @@ contexts:
       set:
         - tsql-model-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP QUEUE STATEMENTS ]###############################################
 
@@ -3096,7 +3096,7 @@ contexts:
       set:
         - tsql-queue-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP REMOTE SERVICE BINDING STATEMENTS ]##############################
 
@@ -3114,7 +3114,7 @@ contexts:
       set:
         - tsql-remote-service-binding-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP RESOURCE POOL STATEMENTS ]#######################################
@@ -3134,7 +3134,7 @@ contexts:
       set:
         - tsql-resource-pool-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP ROUTE STATEMENTS ]###############################################
@@ -3147,7 +3147,7 @@ contexts:
       set:
         - tsql-route-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP RULE STATEMENTS ]################################################
 
@@ -3159,7 +3159,7 @@ contexts:
       set:
         - tsql-rule-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP SCHEMA STATEMENTS ]##############################################
@@ -3189,7 +3189,7 @@ contexts:
       set:
         - tsql-search-property-list-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP SECURITY POLICY STATEMENTS ]#####################################
@@ -3208,7 +3208,7 @@ contexts:
       set:
         - tsql-security-policy-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
     - include: else-pop
 
@@ -3222,7 +3222,7 @@ contexts:
       set:
         - tsql-service-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL DROP STATISTICS STATEMENTS ]##########################################
 
@@ -3234,7 +3234,7 @@ contexts:
       set:
         - tsql-statistics-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP SYNONYM STATEMENTS ]#############################################
@@ -3247,7 +3247,7 @@ contexts:
       set:
         - tsql-synonym-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
@@ -3285,13 +3285,13 @@ contexts:
       set:
         - tsql-workload-classifier-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - match: \b(?i:group)\b
       scope: keyword.other.ddl.sql
       set:
         - tsql-workload-group-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL DROP XML SCHEMA COLLECTION STATEMENTS ]###############################
@@ -3312,7 +3312,7 @@ contexts:
       set:
         - tsql-xml-schema-collection-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
 ###[ DDL ALTER STATEMENTS ]####################################################
@@ -3376,7 +3376,7 @@ contexts:
       set:
         - trigger-meta
         - inside-create-trigger-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-partition-object:
     # <alter partition function statement> ::=
@@ -3397,13 +3397,13 @@ contexts:
       set:
         - tsql-partition-function-meta
         - tsql-inside-partition-object-statement
-        - expect-other-name
+        - maybe-other-name
     - match: \b(?i:scheme)\b
       scope: keyword.other.ddl.sql
       set:
         - tsql-partition-scheme-meta
         - tsql-inside-partition-object-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   alter-common:
@@ -3457,7 +3457,7 @@ contexts:
       set:
         - tsql-assembly-meta
         - inside-alter-other-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-alter-other-if-exists-clause
 
 ###[ DDL ALTER AUDIT STATEMENTS ]###############################################
@@ -3486,7 +3486,7 @@ contexts:
       set:
         - tsql-audit-meta
         - tsql-inside-alter-audit-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-audit-statement:
     # (REMOVE WHERE: the WHERE of tsql-audit-clauses without a predicate)
@@ -3513,7 +3513,7 @@ contexts:
       set:
         - tsql-audit-specification-meta
         - tsql-inside-alter-audit-specification-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-audit-specification-statement:
@@ -3544,7 +3544,7 @@ contexts:
       set:
         - tsql-availability-group-meta
         - tsql-inside-alter-availability-group-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-availability-group-statement:
@@ -3580,7 +3580,7 @@ contexts:
       set:
         - tsql-broker-priority-meta
         - tsql-inside-alter-broker-priority-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-broker-priority-statement:
     - include: tsql-broker-priority-clauses
@@ -3597,7 +3597,7 @@ contexts:
       set:
         - tsql-catalog-meta
         - tsql-inside-alter-catalog-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-catalog-statement:
     - include: tsql-rebuild-keywords
@@ -3617,7 +3617,7 @@ contexts:
       set:
         - tsql-certificate-meta
         - inside-alter-other-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-alter-other-if-exists-clause
 
 ###[ DDL ALTER CONFIGURATION STATEMENTS ]######################################
@@ -3677,7 +3677,7 @@ contexts:
       set:
         - tsql-credential-meta
         - inside-alter-other-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL ALTER CRYPTOGRAPHIC PROVIDER STATEMENTS ]##############################
 
@@ -3695,7 +3695,7 @@ contexts:
       set:
         - tsql-cryptographic-provider-meta
         - tsql-inside-alter-cryptographic-provider-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-cryptographic-provider-statement:
@@ -3722,7 +3722,7 @@ contexts:
       set:
         - tsql-data-source-meta
         - tsql-inside-alter-data-source-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-data-source-statement:
@@ -3741,7 +3741,7 @@ contexts:
       set:
         - tsql-endpoint-meta
         - tsql-inside-alter-endpoint-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-endpoint-statement:
     - include: tsql-endpoint-clauses
@@ -3771,7 +3771,7 @@ contexts:
       set:
         - tsql-event-session-meta
         - tsql-inside-alter-event-session-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-event-session-statement:
@@ -3833,7 +3833,7 @@ contexts:
       set:
         - tsql-fulltext-stoplist-meta
         - tsql-inside-alter-fulltext-stoplist-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-fulltext-stoplist-statement:
     - include: tsql-alter-add-drop-keywords
@@ -3967,7 +3967,7 @@ contexts:
       set:
         - tsql-key-meta
         - tsql-inside-alter-key-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-key-statement:
     - match: \b(?i:add|drop)\b
@@ -3992,7 +3992,7 @@ contexts:
       set:
         - tsql-language-meta
         - tsql-inside-alter-language-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-language-statement:
     - include: authorization-clauses
@@ -4028,7 +4028,7 @@ contexts:
       set:
         - tsql-library-meta
         - tsql-inside-alter-library-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-library-statement:
     - include: authorization-clauses
@@ -4070,7 +4070,7 @@ contexts:
       set:
         - tsql-message-type-meta
         - tsql-inside-alter-message-type-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-message-type-statement:
@@ -4089,7 +4089,7 @@ contexts:
       set:
         - tsql-model-meta
         - tsql-inside-alter-model-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-model-statement:
     - include: tsql-alter-set-option-clauses
@@ -4109,7 +4109,7 @@ contexts:
       set:
         - tsql-queue-meta
         - tsql-inside-alter-queue-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-queue-statement:
     - include: tsql-queue-with-clauses
@@ -4143,7 +4143,7 @@ contexts:
       set:
         - tsql-remote-service-binding-meta
         - tsql-inside-alter-remote-service-binding-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-remote-service-binding-statement:
@@ -4178,7 +4178,7 @@ contexts:
       set:
         - tsql-resource-pool-meta
         - tsql-inside-alter-resource-pool-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-resource-governor-statement:
@@ -4253,7 +4253,7 @@ contexts:
       set:
         - tsql-route-meta
         - tsql-inside-alter-route-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-route-statement:
     - include: tsql-option-list-with-clauses
@@ -4342,7 +4342,7 @@ contexts:
     # see <add or modify filegroups>: REMOVE FILEGROUP <filegroup name>
     - match: \b(?i:file)\b
       scope: keyword.other.ddl.tsql
-      set: expect-other-name
+      set: maybe-other-name
     - match: \b(?i:filegroup)\b
       scope: keyword.other.ddl.tsql
       set: tsql-expect-filegroup-name
@@ -4384,7 +4384,7 @@ contexts:
       set:
         - tsql-search-property-list-meta
         - tsql-inside-alter-search-property-list-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-search-property-list-statement:
@@ -4418,7 +4418,7 @@ contexts:
       set:
         - tsql-security-policy-meta
         - tsql-inside-alter-security-policy-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-security-policy-statement:
@@ -4444,7 +4444,7 @@ contexts:
       set:
         - tsql-service-meta
         - tsql-inside-alter-service-statement
-        - expect-other-name
+        - maybe-other-name
 
   tsql-inside-alter-service-statement:
     - include: tsql-service-clauses
@@ -4523,7 +4523,7 @@ contexts:
       set:
         - view-meta
         - inside-create-view-statement
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL ALTER WORKLOAD STATEMENTS ]###########################################
 
@@ -4542,7 +4542,7 @@ contexts:
       set:
         - tsql-workload-group-meta
         - tsql-inside-alter-workload-group-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-workload-group-statement:
@@ -4567,7 +4567,7 @@ contexts:
       set:
         - tsql-xml-schema-collection-meta
         - tsql-inside-alter-xml-schema-collection-statement
-        - expect-other-name
+        - maybe-other-name
     - include: else-pop
 
   tsql-inside-alter-xml-schema-collection-statement:
@@ -5384,7 +5384,7 @@ contexts:
     # see <execute statement>: AT <linked server name>
     - match: \b(?i:at)\b
       scope: keyword.other.tsql
-      push: expect-other-name
+      push: maybe-other-name
     - include: pop-before-statement-end
     # see <execute statement>: <parameter> = <value>
     - include: assignment-operators
@@ -5623,7 +5623,7 @@ contexts:
     # a service or contract name (TO SERVICE takes a string)
     - match: (?=(?:\b(?i:N))?')
       pop: 1
-    - include: expect-other-name
+    - include: maybe-other-name
 
   tsql-inside-conversation-timer-statement:
     # see <begin conversation timer statement>: TIMEOUT = <timeout>
@@ -5668,7 +5668,7 @@ contexts:
     # FROM <queue name> of RECEIVE, GET CONVERSATION GROUP
     - match: \b(?i:from)\b
       scope: keyword.other.dml.sql
-      push: expect-other-name
+      push: maybe-other-name
 
   tsql-inside-move-conversation-statement:
     # see <move conversation statement>
@@ -5693,7 +5693,7 @@ contexts:
       scope: storage.type.tsql
     - match: \b(?i:type)\b
       scope: storage.type.tsql
-      push: expect-other-name
+      push: maybe-other-name
     - include: pop-before-statement-end
     - include: sql-fragments
 
@@ -5851,7 +5851,7 @@ contexts:
     - include: tsql-trigger-on-clause
     - include: comma-separators
     - include: pop-before-statement-end
-    - include: expect-other-names
+    - include: other-names
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -6367,7 +6367,7 @@ contexts:
         1: keyword.other.ddl.sql
         2: punctuation.accessor.double-colon.tsql
       set:
-        - other-name
+        - other-name-meta
         - single-identifier
     # securables without class type are objects
     - match: (?=\S)
@@ -7005,6 +7005,8 @@ contexts:
 ###############################################################################
 
 variables:
+
+  indentifier_begin: (?=['"\[\w])
 
   # numeric literals: no octal/binary integers, no underscores (0x binary constants
   # have their own rule)

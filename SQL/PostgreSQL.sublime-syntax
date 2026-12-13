@@ -184,8 +184,7 @@ contexts:
       scope: keyword.operator.psql
     - match: (?=\b(?:{{simple_types}}|{{types_with_optional_number}})\b)
       push: expect-type
-    - match: (?=\S)
-      push: expect-other-name
+    - include: other-names
 
   pgsql-with-parameter-group-clauses:
     # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )
@@ -391,7 +390,7 @@ contexts:
     - include: unique-null-treatments
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.psql
-      push: expect-other-name
+      push: maybe-other-name
 
   maybe-index-if-exists-clause:
     # see <create index statement>: INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] <index name> ]
@@ -485,7 +484,7 @@ contexts:
     - include: pgsql-access-method-clauses
     - match: \b(?i:family)\b
       scope: keyword.other.ddl.psql
-      push: expect-other-name
+      push: maybe-other-name
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: pgsql-inside-operator-class-item-list
@@ -519,7 +518,7 @@ contexts:
       scope: keyword.other.dml.sql
     - match: \b(?i:by)\b
       scope: keyword.other.dml.sql
-      push: expect-other-name
+      push: maybe-other-name
 
   pgsql-maybe-for-type-keyword:
     - match: \b(?i:type)\b
@@ -552,13 +551,13 @@ contexts:
     # USING <access method> (CREATE MATERIALIZED VIEW, CREATE | DROP OPERATOR CLASS | FAMILY)
     - match: \b(?i:using)\b
       scope: keyword.other.ddl.psql
-      push: expect-other-name
+      push: maybe-other-name
 
   pgsql-server-clauses:
     # SERVER <server name> (CREATE | ALTER SUBSCRIPTION, CREATE USER MAPPING)
     - match: \b(?i:server)\b
       scope: keyword.other.ddl.psql
-      push: expect-other-name
+      push: maybe-other-name
 
 ###[ DDL CREATE POLICY STATEMENTS ]############################################
 
@@ -909,7 +908,7 @@ contexts:
 
   pgsql-option-other-name:
     - include: equals-assignment-operators
-    - include: expect-other-name
+    - include: maybe-other-name
 
   pgsql-database-with-clauses:
     # [ WITH ] <option> [ ... ] (CREATE | ALTER DATABASE)
@@ -979,7 +978,7 @@ contexts:
       scope: keyword.other.ddl.psql
     - match: \b(?i:wrapper)\b
       scope: keyword.other.ddl.psql
-      set: expect-other-name
+      set: maybe-other-name
     - include: else-pop
 
   pgsql-server-meta:
@@ -1069,8 +1068,8 @@ contexts:
     - match: \b(?i:publication)\b
       scope: keyword.other.ddl.psql
       push:
-        - maybe-other-name-sequence
-        - expect-other-name
+        - maybe-other-name-list
+        - maybe-other-name
     - match: \b(?i:refresh)\b
       scope: keyword.other.ddl.psql
       push: pgsql-maybe-subscription-refresh-keyword
@@ -1127,7 +1126,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-TABLESPACE
     - match: \b(?i:tablespace|using)\b
       scope: keyword.other.ddl.psql
-      push: expect-other-name
+      push: maybe-other-name
 
   maybe-on-commit-action:
     # <on commit clause> ::= ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP }
@@ -1455,7 +1454,7 @@ contexts:
       set:
         - pgsql-access-method-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
     - include: else-pop
 
@@ -1501,7 +1500,7 @@ contexts:
       set:
         - pgsql-conversion-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP EXTENSION STATEMENTS ]###########################################
@@ -1537,7 +1536,7 @@ contexts:
       set:
         - pgsql-foreign-data-wrapper-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
@@ -1592,7 +1591,7 @@ contexts:
       set:
         - pgsql-language-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP OPERATOR STATEMENTS ]############################################
@@ -1615,14 +1614,14 @@ contexts:
       set:
         - pgsql-operator-class-meta
         - pgsql-inside-drop-operator-class-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
     - match: \b(?i:family)\b
       scope: keyword.other.ddl.sql
       set:
         - pgsql-operator-family-meta
         - pgsql-inside-drop-operator-class-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
     - match: (?=\S)
       set:
@@ -1684,7 +1683,7 @@ contexts:
       set:
         - pgsql-policy-meta
         - maybe-on-table-name-clause
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP PUBLICATION STATEMENTS ]#########################################
@@ -1698,7 +1697,7 @@ contexts:
       set:
         - pgsql-publication-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP RULE STATEMENTS ]################################################
@@ -1712,7 +1711,7 @@ contexts:
       set:
         - pgsql-rule-meta
         - maybe-on-table-name-clause
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP SCHEMA STATEMENTS ]##############################################
@@ -1743,7 +1742,7 @@ contexts:
       set:
         - pgsql-server-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP STATISTICS STATEMENTS ]##########################################
@@ -1757,7 +1756,7 @@ contexts:
       set:
         - pgsql-statistics-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP SUBSCRIPTION STATEMENTS ]########################################
@@ -1771,7 +1770,7 @@ contexts:
       set:
         - pgsql-subscription-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
@@ -1792,7 +1791,7 @@ contexts:
       set:
         - pgsql-tablespace-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP TEXT SEARCH STATEMENTS ]#########################################
@@ -1810,7 +1809,7 @@ contexts:
       set:
         - pgsql-text-search-meta
         - inside-drop-common-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP TRANSFORM STATEMENTS ]###########################################
@@ -1936,7 +1935,7 @@ contexts:
       set: pgsql-inside-alter-enable-trigger-clause
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.psql
-      set: expect-other-name
+      set: maybe-other-name
     - match: \b(?i:row)\b
       scope: keyword.other.ddl.psql
       set: pgsql-maybe-row-level-security-keyword
@@ -1947,7 +1946,7 @@ contexts:
     - match: \b(?i:all|user)\b
       scope: constant.language.psql
       pop: 1
-    - include: expect-other-name
+    - include: maybe-other-name
 
   pgsql-maybe-row-level-security-keyword:
     - match: \b(?i:level)\b
@@ -1979,7 +1978,7 @@ contexts:
       set: expect-database-name
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.psql
-      set: expect-other-name
+      set: maybe-other-name
     - match: \b(?i:logged|unlogged)\b
       scope: storage.modifier.psql
       pop: 1
@@ -2026,7 +2025,7 @@ contexts:
 
   pgsql-alter-access-method-name:
     - include: pgsql-default-value-lookahead
-    - include: expect-other-name
+    - include: maybe-other-name
 
   pgsql-inside-alter-table-with-clause:
     # see <set without clause>
@@ -2080,7 +2079,7 @@ contexts:
       set:
         - collation-meta
         - pgsql-inside-alter-collation-statement
-        - expect-other-name
+        - maybe-other-name
 
   pgsql-inside-alter-collation-statement:
     - include: pgsql-refresh-version-clauses
@@ -2097,7 +2096,7 @@ contexts:
       set:
         - pgsql-conversion-meta
         - inside-alter-other-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-alter-other-if-exists-clause
 
 ###[ DDL ALTER DEFAULT PRIVILEGES STATEMENTS ]#################################
@@ -2197,7 +2196,7 @@ contexts:
       set:
         - pgsql-foreign-data-wrapper-meta
         - pgsql-inside-alter-foreign-data-wrapper-statement
-        - expect-other-name
+        - maybe-other-name
 
   pgsql-inside-alter-foreign-data-wrapper-statement:
     - include: pgsql-fdw-function-clauses
@@ -2264,7 +2263,7 @@ contexts:
       set:
         - pgsql-language-meta
         - inside-alter-other-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-alter-other-if-exists-clause
 
 ###[ DDL ALTER LARGE OBJECT STATEMENTS ]#######################################
@@ -2318,13 +2317,13 @@ contexts:
       set:
         - pgsql-operator-class-meta
         - pgsql-inside-alter-operator-class-statement
-        - expect-other-name
+        - maybe-other-name
     - match: \b(?i:family)\b
       scope: keyword.other.ddl.sql
       set:
         - pgsql-operator-family-meta
         - pgsql-inside-alter-operator-class-statement
-        - expect-other-name
+        - maybe-other-name
     - match: (?=\S)
       set:
         - pgsql-operator-meta
@@ -2362,7 +2361,7 @@ contexts:
       set:
         - pgsql-policy-meta
         - pgsql-inside-alter-policy-statement
-        - expect-other-name
+        - maybe-other-name
 
   pgsql-inside-alter-policy-statement:
     - include: on-table-name-clauses
@@ -2382,7 +2381,7 @@ contexts:
       set:
         - pgsql-publication-meta
         - pgsql-inside-alter-publication-statement
-        - expect-other-name
+        - maybe-other-name
 
   pgsql-inside-alter-publication-statement:
     - match: \b(?i:add|drop)\b
@@ -2455,7 +2454,7 @@ contexts:
         - pgsql-rule-meta
         - inside-alter-other-statement
         - maybe-on-table-name-clause
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
@@ -2485,7 +2484,7 @@ contexts:
       set:
         - pgsql-server-meta
         - pgsql-inside-alter-server-statement
-        - expect-other-name
+        - maybe-other-name
 
   pgsql-inside-alter-server-statement:
     - match: \b(?i:version)\b
@@ -2504,7 +2503,7 @@ contexts:
       set:
         - pgsql-statistics-meta
         - inside-alter-other-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-alter-other-if-exists-clause
 
 ###[ DDL ALTER SUBSCRIPTION STATEMENTS ]#######################################
@@ -2520,7 +2519,7 @@ contexts:
       set:
         - pgsql-subscription-meta
         - pgsql-inside-alter-subscription-statement
-        - expect-other-name
+        - maybe-other-name
 
   pgsql-inside-alter-subscription-statement:
     - include: pgsql-subscription-clauses
@@ -2720,7 +2719,7 @@ contexts:
       set:
         - pgsql-tablespace-meta
         - inside-alter-other-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-alter-other-if-exists-clause
 
 ###[ DDL ALTER TEXT SEARCH STATEMENTS ]########################################
@@ -2740,7 +2739,7 @@ contexts:
       set:
         - pgsql-text-search-meta
         - pgsql-inside-alter-text-search-statement
-        - expect-other-name
+        - maybe-other-name
 
   pgsql-inside-alter-text-search-statement:
     - match: \b(?i:add|alter|drop)\b
@@ -2749,17 +2748,17 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.ddl.psql
       push:
-        - maybe-other-name-sequence
-        - expect-other-name
+        - maybe-other-name-list
+        - maybe-other-name
     - match: \b(?i:replace)\b
       scope: keyword.other.ddl.psql
-      push: expect-other-name
+      push: maybe-other-name
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - maybe-other-name-sequence
-        - expect-other-name
+        - maybe-other-name-list
+        - maybe-other-name
     - include: pgsql-definition-lists
     - include: inside-alter-common-statement
 
@@ -2782,7 +2781,7 @@ contexts:
         - trigger-meta
         - pgsql-inside-alter-trigger-statement
         - maybe-on-table-name-clause
-        - expect-other-name
+        - maybe-other-name
 
   pgsql-inside-alter-trigger-statement:
     - include: pgsql-depends-on-extension-clauses
@@ -2839,7 +2838,7 @@ contexts:
       set:
         - view-meta
         - inside-alter-other-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-alter-other-if-exists-clause
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
@@ -2920,23 +2919,23 @@ contexts:
       push: expect-type
     - match: \b{{other_comment_target_types}}\b
       scope: keyword.other.ddl.psql
-      push: expect-other-name
+      push: maybe-other-name
     - include: else-pop
 
   pgsql-constraint-target-type:
     - match: (?i:domain)\b
       scope: keyword.other.ddl.sql
-      set: expect-other-name
+      set: maybe-other-name
     - include: expect-table-name
 
   pgsql-inside-comment-operator-clause:
     - match: \b(?i:class|family)\b
       scope: keyword.other.ddl.psql
-      set: expect-other-name
+      set: maybe-other-name
     - match: (?=\S)
       set:
         - maybe-data-type-list
-        - expect-other-name
+        - maybe-other-name
 
 ###[ DML EXPLAIN STATEMENTS ]##################################################
 
@@ -3440,7 +3439,7 @@ contexts:
     - match: \b(?i:database|system)\b
       scope: keyword.other.psql
       push:
-        - expect-other-name
+        - maybe-other-name
         - pgsql-maybe-concurrently
     # <table and columns> ::= [ ONLY ] <table name> [ * ] [ ( <column name> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-vacuum.html
@@ -3519,7 +3518,7 @@ contexts:
       scope: keyword.other.verb.session.sql
       set:
         - pgsql-inside-notify-statement
-        - expect-other-name
+        - maybe-other-name
 
   pgsql-inside-notify-statement:
     - meta_scope: meta.statement.notify.sql
@@ -4000,8 +3999,8 @@ contexts:
     - match: \b(?i:wrapper|server)\b
       scope: keyword.other.ddl.sql
       set:
-        - maybe-other-name-sequence
-        - expect-other-name
+        - maybe-other-name-list
+        - maybe-other-name
     - include: else-pop
 
   pgsql-maybe-large-object-keyword:

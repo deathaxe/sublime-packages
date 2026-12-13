@@ -430,7 +430,7 @@ contexts:
       set:
         - view-meta
         - cql-inside-alter-with-options-statement
-        - expect-other-name
+        - maybe-other-name
         - maybe-if-exists-clause
 
 ###[ DML DELETE STATEMENTS ]###################################################
@@ -787,7 +787,7 @@ contexts:
   cql-keyspace-resource:
     - match: \b(?i:keyspace)\b
       scope: keyword.other.ddl.sql
-      set: expect-other-name
+      set: maybe-other-name
 
   user-privileges:
     # <permissions> ::= ALL [ PERMISSIONS ] | <permission> [ PERMISSION ]
