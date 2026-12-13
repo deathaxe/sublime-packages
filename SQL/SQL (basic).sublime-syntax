@@ -3200,7 +3200,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - maybe-character-set-for-clause
-        - expect-simple-value-specification
+        - expect-simple-value
     - match: \b(?i:no)\b
       scope: keyword.other.sql
       set: maybe-no-collation-keyword
@@ -4307,7 +4307,7 @@ contexts:
     # <connection object> ::= DEFAULT | <connection name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connection-object
     - include: default-constant
-    - include: expect-simple-value-specification
+    - include: expect-simple-value
 
   maybe-connect-to-keyword:
     - match: \b(?i:to)\b
@@ -4318,13 +4318,13 @@ contexts:
   maybe-connection-name-clause:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: expect-simple-value-specification
+      set: expect-simple-value
     - include: else-pop
 
   maybe-connection-user-clause:
     - match: \b(?i:user)\b
       scope: keyword.other.sql
-      set: expect-simple-value-specification
+      set: expect-simple-value
     - include: else-pop
 
   disconnect-statement:
@@ -4660,17 +4660,6 @@ contexts:
     - meta_scope: meta.statement.allocate.sql
     - include: immediately-pop
 
-  expect-descriptor-name:
-    # <conventional descriptor name> ::= <non-extended descriptor name> | <extended descriptor name>
-    # <extended descriptor name> ::= [ <scope option> ] <simple value specification>
-    # <scope option> ::= GLOBAL | LOCAL
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#conventional-descriptor-name
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extended-descriptor-name
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-option
-    - match: \b(?i:global|local)\b
-      scope: storage.modifier.sql
-    - include: expect-simple-value-specification
-
   maybe-allocate-with-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -4726,7 +4715,7 @@ contexts:
       scope: keyword.other.dynamic.sql
       set:
         - maybe-copy-descriptor-option-list
-        - expect-simple-value-specification
+        - expect-simple-value
     - include: else-pop
 
   maybe-copy-descriptor-option-list:
@@ -8145,14 +8134,6 @@ contexts:
 
 ###[ USING CLAUSES ]###########################################################
 
-  expect-simple-value-specification:
-    # <simple value specification> ::= <literal> | <host parameter name>
-    #   | <SQL parameter reference> | <embedded variable name>
-    # (a string literal, a host parameter or a name)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
-    - include: single-quoted-string
-    - include: maybe-parameter
-
   input-using-clauses:
     # <input using clause> ::= <using arguments> | <using input descriptor>
     #   <using arguments> ::= USING <using argument>  [ { <comma>  <using argument>  }... ]
@@ -8236,6 +8217,27 @@ contexts:
   inside-output-using-clause:
     - include: using-descriptor-clause
     - include: else-pop
+
+  expect-descriptor-name:
+    # <conventional descriptor name> ::= <non-extended descriptor name> | <extended descriptor name>
+    # <extended descriptor name> ::= [ <scope option> ] <simple value specification>
+    # <PTF descriptor name> ::= PTF <simple value specification>
+    # <scope option> ::= GLOBAL | LOCAL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#conventional-descriptor-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extended-descriptor-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#PTF-descriptor-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-option
+    - match: \b(?i:global|local|ptf)\b
+      scope: storage.modifier.sql
+    - include: expect-simple-value
+
+  expect-simple-value:
+    # <simple value specification> ::= <literal> | <host parameter name>
+    #   | <SQL parameter reference> | <embedded variable name>
+    # (a string literal, a host parameter or a name)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
+    - include: single-quoted-string
+    - include: maybe-parameter
 
 ###[ KEYWORDS ]################################################################
 
