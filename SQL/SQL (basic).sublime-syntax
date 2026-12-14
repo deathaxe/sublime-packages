@@ -3212,8 +3212,35 @@ contexts:
     # <set descriptor statement> ::= SET [ SQL ] DESCRIPTOR <descriptor name>
     #   <set descriptor information>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-statement
-    - include: descriptor-information-targets
+    # [ SQL ] DESCRIPTOR <descriptor name> <get | set descriptor information>
+    - match: (?i)\b(?:(sql)\s+)?(descriptor)\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      set:
+        - inside-descriptor-information
+        - expect-descriptor-name
     - include: else-pop
+
+  inside-descriptor-information:
+    # <get descriptor information> ::= <get header information> [ { , <get header information> }... ]
+    #   | VALUE <item number> <get item information> [ { , <get item information> }... ]
+    # <get header information> ::= <simple target specification 1> = <header item name>
+    # <get item information> ::= <simple target specification 2> = <descriptor item name>
+    # <set descriptor information> ::= <set header information> [ { , <set header information> }... ]
+    #   | VALUE <item number> <set item information> [ { , <set item information> }... ]
+    # <set header information> ::= <header item name> = <simple value specification 1>
+    # <set item information> ::= <descriptor item name> = <simple value specification 2>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-information
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-information
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#header-item-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#descriptor-item-name
+    - include: pop-before-statement-end
+    - match: \b(?i:value)\b
+      scope: keyword.other.sql
+    - match: \b(?:{{descriptor_header_items}}|{{descriptor_items}})\b
+      scope: variable.language.descriptor.sql
+    - include: information-assignments
 
   expect-set-role-value:
     - include: none-constant
@@ -4652,8 +4679,7 @@ contexts:
       set:
         - allocate-meta
         - maybe-allocate-with-clause
-        - expect-descriptor-name
-        - maybe-descriptor-keyword
+        - maybe-descriptor-clause
 
   allocate-meta:
     - meta_include_prototype: false
@@ -4675,15 +4701,6 @@ contexts:
       scope: keyword.other.sql
     - include: host-parameters
     - include: numbers
-    - include: else-pop
-
-  maybe-descriptor-keyword:
-    # see [ SQL ] DESCRIPTOR
-    - match: \b(?i:sql)\b
-      scope: keyword.other.ddl.sql
-    - match: \b(?i:descriptor)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
     - include: else-pop
 
   copy-statement:
@@ -4756,13 +4773,9 @@ contexts:
     # <deallocate descriptor statement> ::= DEALLOCATE [ SQL ] DESCRIPTOR
     #   <conventional descriptor name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deallocate-descriptor-statement
-    - match: \b(?i:sql|descriptor)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - expect-descriptor-name
-        - maybe-descriptor-keyword
     - match: \b(?i:prepare)\b
       scope: keyword.other.sql
+    - include: descriptor-clause
     - include: maybe-other-name
 
   describe-statement:
@@ -4830,35 +4843,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  descriptor-information-targets:
-    # [ SQL ] DESCRIPTOR <descriptor name> <get | set descriptor information>
-    - match: \b(?i:sql|descriptor)\b
-      scope: keyword.other.ddl.sql
-      set:
-        - inside-descriptor-information
-        - expect-descriptor-name
-        - maybe-descriptor-keyword
-
-  inside-descriptor-information:
-    # <get descriptor information> ::= <get header information> [ { , <get header information> }... ]
-    #   | VALUE <item number> <get item information> [ { , <get item information> }... ]
-    # <get header information> ::= <simple target specification 1> = <header item name>
-    # <get item information> ::= <simple target specification 2> = <descriptor item name>
-    # <set descriptor information> ::= <set header information> [ { , <set header information> }... ]
-    #   | VALUE <item number> <set item information> [ { , <set item information> }... ]
-    # <set header information> ::= <header item name> = <simple value specification 1>
-    # <set item information> ::= <descriptor item name> = <simple value specification 2>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-information
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-information
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#header-item-name
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#descriptor-item-name
-    - include: pop-before-statement-end
-    - match: \b(?i:value)\b
-      scope: keyword.other.sql
-    - match: \b(?:{{descriptor_header_items}}|{{descriptor_items}})\b
-      scope: variable.language.descriptor.sql
-    - include: information-assignments
-
   execute-statement:
     # <execute statement> ::=
     #   EXECUTE <SQL statement name> [ <result using clause> ] [ <parameter using clause> ]
@@ -4898,8 +4882,7 @@ contexts:
       set:
         - get-meta
         - inside-descriptor-information
-        - expect-descriptor-name
-        - maybe-descriptor-keyword
+        - maybe-descriptor-clause
 
   pipe-statement:
     # <pipe row statement> ::= PIPE ROW <PTF descriptor name>
@@ -7886,6 +7869,10 @@ contexts:
     - include: expect-types
 
 ###[ DESCRIPTOR CLAUSES ]######################################################
+
+  maybe-descriptor-clause:
+    - include: descriptor-clause
+    - include: else-pop
 
   descriptor-clause:
     # <using descriptor> ::= USING [ SQL ] DESCRIPTOR <descriptor name>
