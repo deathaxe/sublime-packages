@@ -4861,7 +4861,7 @@ CREATE EVENT TRIGGER abort_ddl ON ddl_command_start WHEN TAG IN ('CREATE TABLE',
 --                   ^^^^^^^^^ entity.name.struct.other.sql
 --                             ^^ keyword.other.sql
 --                                ^^^^^^^^^^^^^^^^^ constant.language.psql
---                                                  ^^^^ keyword.other.ddl.sql
+--                                                  ^^^^ keyword.control.conditional.when.sql
 --                                                       ^^^ variable.language.psql
 --                                                           ^^ keyword.operator.comparison.sql
 --                                                              ^ punctuation.section.group.begin.sql
@@ -9852,7 +9852,7 @@ CREATE TRIGGER tr BEFORE UPDATE ON t FOR EACH ROW WHEN (OLD.a IS DISTINCT FROM N
 --                                   ^^^ keyword.other.ddl.sql
 --                                       ^^^^ storage.modifier.sql
 --                                            ^^^ storage.modifier.sql
---                                                ^^^^ keyword.other.ddl.sql
+--                                                ^^^^ keyword.control.conditional.when.sql
 --                                                     ^ punctuation.section.group.begin.sql
 --                                                      ^^^ variable.language.transition.sql - meta.column-name
 --                                                         ^ punctuation.accessor.dot.sql - meta.column-name
@@ -10143,7 +10143,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER DELETE ON t FOR EACH ROW WHEN (OLD.a > 0) EXE
 --                                             ^^^ keyword.other.ddl.sql
 --                                                 ^^^^ storage.modifier.sql
 --                                                      ^^^ storage.modifier.sql
---                                                          ^^^^ keyword.other.ddl.sql
+--                                                          ^^^^ keyword.control.conditional.when.sql
 --                                                               ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                                ^^^ meta.group.sql variable.language.transition.sql - meta.column-name
 --                                                                   ^ meta.group.sql punctuation.accessor.dot.sql - meta.column-name
@@ -10211,7 +10211,7 @@ CREATE CONSTRAINT TRIGGER tr
     WHEN (NEW.a IS NOT NULL)
 -- <- meta.statement.create.sql meta.trigger.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
---  ^^^^ keyword.other.ddl.sql
+--  ^^^^ keyword.control.conditional.when.sql
 --       ^ meta.group.sql punctuation.section.group.begin.sql
 --        ^^^ meta.group.sql variable.language.transition.sql - meta.column-name
 --           ^ meta.group.sql punctuation.accessor.dot.sql - meta.column-name
@@ -13682,7 +13682,7 @@ LOOP
     EXIT WHEN a > 10;
 --  ^^^^^^^^^^^^^^^^^ - meta.statement
 --  ^^^^ keyword.control.flow.exit.sql
---       ^^^^ keyword.control.conditional.when.psql
+--       ^^^^ keyword.control.conditional.when.sql
 --            ^ meta.column-name.sql
 --              ^ keyword.operator.comparison.sql
 --                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -13691,7 +13691,7 @@ LOOP
 --  ^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --  ^^^^^^^^ keyword.control.flow.continue.sql
 --           ^^^ entity.name.label.psql
---               ^^^^ keyword.control.conditional.when.psql
+--               ^^^^ keyword.control.conditional.when.sql
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql

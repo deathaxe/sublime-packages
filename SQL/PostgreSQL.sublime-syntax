@@ -313,7 +313,7 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-expect-event-name
     - match: \b(?i:when)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.control.conditional.when.sql
     - match: \b(?i:tag)\b
       scope: variable.language.psql
     - include: pgsql-triggered-execute-clauses
@@ -3168,7 +3168,7 @@ contexts:
     # see <exit statement>, <continue statement>: [ <label> ] [ WHEN <boolean expression> ]
     - meta_prepend: true
     - match: \b(?i:when)\b
-      scope: keyword.control.conditional.when.psql
+      scope: keyword.control.conditional.when.sql
       pop: 1
     - match: '{{simple_identifier}}'
       scope: entity.name.label.psql

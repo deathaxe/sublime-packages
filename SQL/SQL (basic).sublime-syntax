@@ -1191,7 +1191,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-when-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-SQL-statement
     - match: \b(?i:when)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.control.conditional.when.sql
       push: maybe-triggered-when-group
     # <trigger order> ::= { FOLLOWS | PRECEDES } <trigger name>
     # (MySQL, not ISO)
@@ -6319,7 +6319,7 @@ contexts:
 
   maybe-when-empty-keyword:
     - match: \b(?i:when)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.control.conditional.when.sql
     - match: \b(?i:empty)\b
       scope: keyword.other.dml.sql
       pop: 1

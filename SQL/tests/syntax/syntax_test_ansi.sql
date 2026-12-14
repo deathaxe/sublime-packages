@@ -6280,7 +6280,7 @@ CREATE TRIGGER tr BEFORE UPDATE ON t FOR EACH ROW WHEN (a > 0) DELETE FROM u;
 --                                   ^^^ keyword.other.ddl.sql
 --                                       ^^^^ storage.modifier.sql
 --                                            ^^^ storage.modifier.sql
---                                                ^^^^ keyword.other.ddl.sql
+--                                                ^^^^ keyword.control.conditional.when.sql
 --                                                     ^ punctuation.section.group.begin.sql
 --                                                      ^ meta.column-name.sql
 --                                                        ^ keyword.operator.comparison.sql
@@ -6506,7 +6506,7 @@ CREATE TRIGGER s.tr AFTER UPDATE OF a, b ON s.t REFERENCING OLD ROW AS o NEW ROW
 --                                                                                    ^^^ keyword.other.ddl.sql
 --                                                                                        ^^^^ storage.modifier.sql
 --                                                                                             ^^^ storage.modifier.sql
---                                                                                                 ^^^^ keyword.other.ddl.sql
+--                                                                                                 ^^^^ keyword.control.conditional.when.sql
 --                                                                                                      ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                                                                       ^ meta.group.sql meta.column-name.sql
 --                                                                                                        ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
@@ -6592,7 +6592,7 @@ CREATE TRIGGER tr BEFORE DELETE ON t REFERENCING OLD o FOR EACH ROW WHEN (o.a > 
 --                                                     ^^^ keyword.other.ddl.sql
 --                                                         ^^^^ storage.modifier.sql
 --                                                              ^^^ storage.modifier.sql
---                                                                  ^^^^ keyword.other.ddl.sql
+--                                                                  ^^^^ keyword.control.conditional.when.sql
 --                                                                       ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                                        ^ meta.group.sql meta.column-name.sql
 --                                                                         ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
@@ -14459,7 +14459,7 @@ SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER
 --                                                   ^^ keyword.other.dml.sql
 --                                                      ^ meta.column-name.sql
 --                                                        ^^^^^ keyword.other.dml.sql
---                                                              ^^^^ keyword.other.dml.sql
+--                                                              ^^^^ keyword.control.conditional.when.sql
 --                                                                   ^^^^^ keyword.other.dml.sql
 --                                                                         ^^^^^ keyword.other.dml.sql
 --                                                                               ^^ keyword.other.dml.sql
@@ -14467,7 +14467,7 @@ SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER
 --                                                                                      ^^^^^ keyword.other.dml.sql
 --                                                                                              ^^^^^^ keyword.other.verb.dml.sql
 --                                                                                                         ^^^^ keyword.other.dml.sql
---                                                                                                              ^^^^ keyword.other.dml.sql
+--                                                                                                              ^^^^ keyword.control.conditional.when.sql
 --                                                                                                                   ^^^^^ keyword.other.dml.sql
 --                                                                                                                           ^^^^ meta.column-name.sql
 --                                                                                                                                ^^ keyword.operator.assignment.sql
