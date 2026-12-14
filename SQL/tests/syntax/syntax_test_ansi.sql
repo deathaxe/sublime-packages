@@ -14375,11 +14375,31 @@ SELECT * FROM t WHERE a LIKE_REGEX 'x_%' FLAG 'i' AND a NOT LIKE_REGEX 'y' ;
 --                                                                         ^ - meta.statement
 --                      ^^^^^^^^^^ keyword.operator.comparison.sql
 --                                 ^^^^^ meta.string.sql string.quoted.single.sql - meta.string.like - constant.other.wildcard
---                                       ^^^^ keyword.operator.comparison.sql
+--                                       ^^^^ keyword.other.sql
 --                                            ^^^ meta.string.sql string.quoted.single.sql
 --                                                      ^^^ keyword.operator.logical.sql
 --                                                          ^^^^^^^^^^ keyword.operator.comparison.sql
 --                                                                     ^^^ meta.string.sql string.quoted.single.sql - meta.string.like
+
+SELECT * FROM t WHERE a LIKE_REGEX 'x_%' FLAG 'i' || 'b' COLLATE foo || UPPER ( 'c' ) ;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                    ^ - meta.statement
+--                      ^^^^^^^^^^ keyword.operator.comparison.sql
+--                                 ^^^^^ meta.string.sql string.quoted.single.sql
+--                                       ^^^^ keyword.other.sql
+--                                            ^^^ meta.string.sql string.quoted.single.sql
+--                                                ^^ keyword.operator.concatenation.sql
+--                                                   ^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^^^^^^^ keyword.other.sql
+--                                                               ^^^ support.constant.sql
+--                                                                   ^^ keyword.operator.concatenation.sql
+--                                                                      ^^^^^^^^^^^^^ meta.function-call.sql
+--                                                                      ^^^^^ support.function.sql
+--                                                                            ^^^^^^^ meta.group.sql
+--                                                                            ^ punctuation.section.arguments.begin.sql
+--                                                                              ^^^ meta.string.sql string.quoted.single.sql
+--                                                                                  ^ punctuation.section.arguments.end.sql
+--                                                                                    ^ punctuation.terminator.statement.sql
 
 -- SELECT <column name> [ , ... ] FROM <table name>  (non-reserved words are names)
 SELECT ordering , flag , overflow , descriptor , plan , nested , uescape , octets , ordinality , path FROM t ;

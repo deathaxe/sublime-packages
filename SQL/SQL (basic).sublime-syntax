@@ -7606,7 +7606,7 @@ contexts:
     - match: \b(?i:like_regex)\b
       scope: keyword.operator.comparison.sql
       push:
-        - maybe-xquery-option-flag-clause
+        - maybe-xquery-option-flag-keyword
         - maybe-single-string
     # <like predicate> ::= <row value predicand> [ NOT ] LIKE <pattern>
     #   [ ESCAPE <escape character> ]
@@ -7631,7 +7631,7 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set:
         - like-escape-character-caret
-        - maybe-like-escape
+        - maybe-like-escape-keyword
         - inside-like-single-quoted-string-caret-escape
     - include: else-pop
 
@@ -7669,7 +7669,7 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set:
         - like-escape-character-hash
-        - maybe-like-escape
+        - maybe-like-escape-keyword
         - inside-like-single-quoted-string-hash-escape
     - include: else-pop
 
@@ -7698,7 +7698,7 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set:
         - like-escape-character-slash
-        - maybe-like-escape
+        - maybe-like-escape-keyword
         - inside-like-single-quoted-string-slash-escape
     - include: else-pop
 
@@ -7727,7 +7727,7 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set:
         - maybe-like-escape-character-any
-        - maybe-like-escape
+        - maybe-like-escape-keyword
         - inside-like-single-quoted-string
     - include: else-pop
 
@@ -7767,15 +7767,15 @@ contexts:
       fail: like-predicates
     - include: else-pop
 
-  maybe-like-escape:
+  maybe-like-escape-keyword:
     - match: \b(?i:escape)\b
       scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
 
-  maybe-xquery-option-flag-clause:
+  maybe-xquery-option-flag-keyword:
     - match: \b(?i:flag)\b
-      scope: keyword.operator.comparison.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
