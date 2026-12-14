@@ -492,7 +492,6 @@ contexts:
     - include: mysql-index-lock-options
     - include: mysql-index-wait-options
     - include: equals-assignment-operators
-    - include: default-constants
     - include: constants
     - include: numbers
 
@@ -3855,7 +3854,7 @@ contexts:
 
 ###[ LITERAL CONSTANTS ]#######################################################
 
-  booleans:
+  boolean-constants:
     - meta_prepend: true
     # MariaDB option values, e.g. CLUSTERING = YES, ENCRYPTED = NO
     - match: \b(?i:yes)\b

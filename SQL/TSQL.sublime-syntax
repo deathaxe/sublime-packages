@@ -3837,8 +3837,6 @@ contexts:
 
   tsql-inside-alter-fulltext-stoplist-statement:
     - include: tsql-alter-add-drop-keywords
-    - match: \b(?i:all)\b
-      scope: constant.language.all.tsql
     - match: \b(?i:language)\b
       scope: keyword.other.ddl.tsql
     - include: inside-alter-common-statement
@@ -3881,16 +3879,14 @@ contexts:
 
   tsql-maybe-alter-index-partition-value:
     - include: equals-assignment-operators
-    - match: \b(?i:all)\b
-      scope: constant.language.all.tsql
-      pop: 1
+    - include: all-constant
     - include: else-pop
 
   maybe-alter-index-if-exists-clause:
     # see <alter index statement>: ALL (instead of the index name)
     - meta_prepend: true
     - match: \b(?i:all)\b
-      scope: constant.language.all.tsql
+      scope: constant.language.sql
       pop: 2
 
   tsql-alter-fulltext-index:
@@ -5846,8 +5842,7 @@ contexts:
 
   tsql-maybe-trigger-name-list:
     # see <enable trigger statement>: { <trigger name> [ , ... ] | ALL } ON <target>
-    - match: \b(?i:all)\b
-      scope: constant.language.all.tsql
+    - include: all-constants
     - include: tsql-trigger-on-clause
     - include: comma-separators
     - include: pop-before-statement-end

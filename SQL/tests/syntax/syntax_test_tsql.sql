@@ -2176,13 +2176,13 @@ ALTER FULLTEXT STOPLIST sl DROP ALL LANGUAGE 1033;
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.fulltext-stoplist.sql
 --                                               ^ - meta.statement
 --                         ^^^^ keyword.other.ddl.sql
---                              ^^^ constant.language.all.tsql
+--                              ^^^ constant.language.sql
 --                                  ^^^^^^^^ keyword.other.ddl.tsql
 
 -- ALTER FULLTEXT STOPLIST <stoplist name> DROP ALL
 ALTER FULLTEXT STOPLIST sl DROP ALL
 --             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.fulltext-stoplist.sql
---                              ^^^ constant.language.all.tsql
+--                              ^^^ constant.language.sql
 DROP TABLE t;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.fulltext-stoplist
 --   ^^^^^^^ meta.statement.drop.sql meta.table.sql - meta.fulltext-stoplist
@@ -2200,7 +2200,7 @@ ALTER INDEX ALL ON dbo.t REBUILD WITH (ONLINE = ON);
 --                                                 ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
---          ^^^ constant.language.all.tsql
+--          ^^^ constant.language.sql
 --              ^^ keyword.other.sql
 --                 ^^^ meta.table-name.sql
 --                    ^ meta.table-name.sql punctuation.accessor.dot.sql
@@ -2245,7 +2245,7 @@ ALTER INDEX ix ON t REBUILD PARTITION = ALL;
 --                  ^^^^^^^ keyword.other.ddl.tsql
 --                          ^^^^^^^^^ keyword.other.ddl.tsql
 --                                    ^ keyword.operator.assignment.sql
---                                      ^^^ constant.language.all.tsql
+--                                      ^^^ constant.language.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER INDEX <index name> ON <object> SET ( <set index option> ) ;
@@ -14549,7 +14549,7 @@ DISABLE TRIGGER ALL ON DATABASE ;
 --                              ^ - meta.statement
 --^^^^^ keyword.other.verb.ddl.sql
 --      ^^^^^^^ keyword.other.ddl.sql
---              ^^^ constant.language.all.tsql
+--              ^^^ constant.language.sql
 --                  ^^ keyword.other.sql
 --                     ^^^^^^^^ storage.type.tsql
 --                              ^ punctuation.terminator.statement.sql

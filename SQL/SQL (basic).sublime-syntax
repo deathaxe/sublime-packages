@@ -3256,8 +3256,7 @@ contexts:
   inside-set-constraints-statement:
     - include: pop-before-statement-end
     - include: constraint-check-time
-    - match: \b(?i:all)\b
-      scope: constant.language.sql
+    - include: all-constants
     - include: comma-separators
     - include: expect-constraint-names
 
@@ -5249,6 +5248,8 @@ contexts:
     - include: window-function-clauses
     - include: within-group-clauses
     - include: function-calls
+    - include: host-parameters
+    - include: dynamic-parameters
     - include: illegal-stray-brackets
     - include: illegal-stray-parens
     - include: pop-before-terminator
@@ -8997,19 +8998,24 @@ contexts:
     - include: strings
 
   constants:
+    - include: all-constants
+    - include: boolean-constants
     - include: default-constants
     - include: none-constants
     - include: null-constants
-    - include: booleans
 
 ###[ LITERAL CONSTANTS ]#######################################################
+
+  all-constants:
+    - match: \b(?i:all)\b
+      scope: constant.language.sql
 
   all-constant:
     - match: \b(?i:all)\b
       scope: constant.language.sql
       pop: 1
 
-  booleans:
+  boolean-constants:
     # <boolean literal> ::= TRUE | FALSE | UNKNOWN
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-literal
     - match: \b(?i:true)\b
