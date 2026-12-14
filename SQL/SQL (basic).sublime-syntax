@@ -4805,7 +4805,7 @@ contexts:
     # <nesting option> ::= WITH NESTING | WITHOUT NESTING
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nesting-option
     - include: pop-before-statement-end
-    - include: input-using-clauses
+    - include: using-clauses
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -4883,8 +4883,8 @@ contexts:
     # (the arguments: the <SQL statement variable> of EXECUTE IMMEDIATE, vendor parameter lists)
     - meta_scope: meta.statement.execute.sql
     - include: pop-before-statement-end
-    - include: input-using-clauses
-    - include: output-using-clauses
+    - include: using-clauses
+    - include: into-clauses
     - include: host-parameters
     - include: expressions
 
@@ -7885,6 +7885,78 @@ contexts:
     - include: comma-separators
     - include: expect-types
 
+###[ DESCRIPTOR CLAUSES ]######################################################
+
+  descriptor-clause:
+    # <using descriptor> ::= USING [ SQL ] DESCRIPTOR <descriptor name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#using-descriptor
+    - match: (?i)\b(?:(sql)\s+)?(descriptor)\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.ddl.sql
+      set: expect-descriptor-name
+
+  expect-descriptor-name:
+    # <conventional descriptor name> ::= <non-extended descriptor name> | <extended descriptor name>
+    # <extended descriptor name> ::= [ <scope option> ] <simple value specification>
+    # <PTF descriptor name> ::= PTF <simple value specification>
+    # <scope option> ::= GLOBAL | LOCAL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#conventional-descriptor-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extended-descriptor-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#PTF-descriptor-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-option
+    - match: \b(?i:global|local|ptf)\b
+      scope: storage.modifier.sql
+    - include: expect-simple-value
+
+  expect-simple-value:
+    # <simple value specification> ::= <literal> | <host parameter name>
+    #   | <SQL parameter reference> | <embedded variable name>
+    # (a string literal, a host parameter or a name)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
+    - include: single-quoted-string
+    - include: maybe-parameter
+
+###[ INTO CLAUSES ]############################################################
+
+  into-clauses:
+    # <output using clause> ::= <into arguments> | <into descriptor>
+    #   <into arguments> ::= INTO <into argument>  [ { <comma>  <into argument>  }... ]
+    #   <into argument> ::= <target specification>
+    #   <into descriptor> ::= INTO [ SQL ] DESCRIPTOR <descriptor name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#output-using-clause
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      push: inside-into-clause
+
+  into-clause:
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      set: inside-into-clause
+
+  inside-into-clause:
+    - include: descriptor-clause
+    - match: (?=\S)
+      set: inside-into-arguments-clause
+
+  inside-into-arguments-clause:
+    # <target specification> ::=
+    #     <host parameter specification>
+    #   | <SQL parameter reference>
+    #   | <column reference>
+    #   | <target array element specification>
+    #   | <dynamic parameter specification>
+    #   | <embedded variable specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-specification
+    - match: (?=\b(?i:using)\b)
+      pop: 1
+    - include: comma-separators
+    - include: dynamic-parameters
+    - include: host-parameters
+    - include: indicator-parameter-clauses
+    - include: other-names
+    - include: else-pop
+
 ###[ JSON CLAUSES ]############################################################
 
   json-clauses:
@@ -8134,7 +8206,7 @@ contexts:
 
 ###[ USING CLAUSES ]###########################################################
 
-  input-using-clauses:
+  using-clauses:
     # <input using clause> ::= <using arguments> | <using input descriptor>
     #   <using arguments> ::= USING <using argument>  [ { <comma>  <using argument>  }... ]
     #   <using argument> ::= <general value specification>
@@ -8142,14 +8214,22 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#input-using-clause
     - match: \b(?i:using)\b
       scope: keyword.other.sql
-      push: inside-input-using-clause
+      push: inside-using-clause
 
-  inside-input-using-clause:
-    - include: using-descriptor-clause
-    - include: general-value-specification
-    - include: else-pop
+  using-clause:
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      set: inside-using-clause
 
-  general-value-specification:
+  inside-using-clause:
+    - include: descriptor-clause
+    - include: expect-using-arguments-clause
+
+  expect-using-arguments-clause:
+    - match: (?=\S)
+      set: inside-using-arguments-clause
+
+  inside-using-arguments-clause:
     # <general value specification> ::=
     #     <host parameter specification>
     #   | <SQL parameter reference>
@@ -8167,13 +8247,19 @@ contexts:
     #   | SYSTEM_USER
     #   | USER
     #   | VALUE
-    - include: collation-for-clauses
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
+    - include: comma-separators
     - include: dynamic-parameters
-    - include: indicator-parameter-clauses
     - include: host-parameters
+    - include: collation-for-clauses
+    - include: indicator-parameter-clauses
+    - match: \b(?i:current_transform_group_for_type)\b
+      scope: support.function.scalar.sql
+      push: expect-user-defined-type-name
     - match: \b{{general_value_specification_constants}}\b
       scope: constant.language.sql
     - include: other-names
+    - include: else-pop
 
   collation-for-clauses:
     # <current collation specification> ::=
@@ -8193,50 +8279,6 @@ contexts:
     - match: \b(?i:indicator)\b
       scope: keyword.other.sql
       push: maybe-parameter
-
-  using-descriptor-clause:
-    # <using descriptor> ::= USING [ SQL ] DESCRIPTOR <descriptor name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#using-descriptor
-    - match: (?i)\b(?:(sql)\s+)?(descriptor)\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.ddl.sql
-      set: maybe-other-name
-
-  output-using-clauses:
-    # <output using clause> ::= <into arguments> | <into descriptor>
-    #   <into arguments> ::= INTO <into argument>  [ { <comma>  <into argument>  }... ]
-    #   <into argument> ::= <target specification>
-    #   <into descriptor> ::= INTO [ SQL ] DESCRIPTOR <descriptor name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#output-using-clause
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-      push: inside-output-using-clause
-
-  inside-output-using-clause:
-    - include: using-descriptor-clause
-    - include: else-pop
-
-  expect-descriptor-name:
-    # <conventional descriptor name> ::= <non-extended descriptor name> | <extended descriptor name>
-    # <extended descriptor name> ::= [ <scope option> ] <simple value specification>
-    # <PTF descriptor name> ::= PTF <simple value specification>
-    # <scope option> ::= GLOBAL | LOCAL
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#conventional-descriptor-name
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extended-descriptor-name
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#PTF-descriptor-name
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-option
-    - match: \b(?i:global|local|ptf)\b
-      scope: storage.modifier.sql
-    - include: expect-simple-value
-
-  expect-simple-value:
-    # <simple value specification> ::= <literal> | <host parameter name>
-    #   | <SQL parameter reference> | <embedded variable name>
-    # (a string literal, a host parameter or a name)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
-    - include: single-quoted-string
-    - include: maybe-parameter
 
 ###[ KEYWORDS ]################################################################
 
