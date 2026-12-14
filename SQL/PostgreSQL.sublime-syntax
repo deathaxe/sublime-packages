@@ -97,6 +97,7 @@ contexts:
       scope: storage.modifier.psql
       push: expect-database-name
     - include: pgsql-extension-attributes
+    - include: pop-before-terminator
     - include: expressions
 
   pgsql-create-extension-with-option-list:
@@ -122,6 +123,7 @@ contexts:
   pgsql-inside-parameter-group:
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     # OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] )
     #   (ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
     # https://www.postgresql.org/docs/current/sql-alterserver.html
@@ -3079,6 +3081,7 @@ contexts:
       push: pgsql-inside-conflict-on-clause
     - match: \b(?i:where)\b
       scope: keyword.other.dml.sql
+    - include: pop-before-terminator
     - include: expressions-or-column-names
 
   pgsql-inside-conflict-on-clause:
@@ -3185,6 +3188,7 @@ contexts:
     # the query of a query FOR loop, or the loop body
     - match: (?=\b{{for_loop_body_begin}}\b)
       pop: 1
+    - include: pop-before-terminator
     - include: expressions-or-column-names
 
   pgsql-inside-raise-statement:
@@ -3203,6 +3207,7 @@ contexts:
       scope: storage.modifier.psql
     - match: ':?='
       scope: keyword.operator.assignment.psql
+    - include: pop-before-terminator
     - include: expressions
 
   pgsql-maybe-raise-level:
@@ -3795,6 +3800,7 @@ contexts:
 
   pgsql-assignment-subscript:
     - include: brackets-end
+    - include: pop-before-terminator
     - include: expressions-or-column-names
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################

@@ -1899,6 +1899,7 @@ contexts:
     # <condition value> ::= <mysql error code> | SQLSTATE [ VALUE ] <sqlstate value>
     #   | <condition name> | SQLWARNING | NOT FOUND | SQLEXCEPTION
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
+    - include: pop-before-terminator
     - match: (?=\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}}|{{handler_action_keywords}})\b)
       set: routine-body
     - include: mysql-sqlstate-keywords

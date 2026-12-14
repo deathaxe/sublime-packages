@@ -1001,6 +1001,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-options
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-option-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-column-option
+    - include: pop-before-terminator
     - include: pop-before-next-item
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -1210,6 +1211,7 @@ contexts:
     # the search condition, with NEW and OLD of the triggering row
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-reserved-word
     - include: transition-variables
     - include: sql-fragments
 
@@ -2931,9 +2933,6 @@ contexts:
     - include: dml-clauses
     - include: sql-fragments
 
-  insert-statement-end:
-    - include: pop-before-dml-statement-end
-
   inside-insert-columns-and-source:
     # a query after VALUES starts a new statement
     - include: pop-before-query
@@ -2941,6 +2940,9 @@ contexts:
     - include: values-row-groups
     - include: dml-clauses
     - include: sql-fragments
+
+  insert-statement-end:
+    - include: pop-before-dml-statement-end
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
@@ -3614,6 +3616,7 @@ contexts:
   set-clause-value:
     # <update source> ::= <value expression> | <contextually typed value specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-source
+    - include: pop-before-terminator
     - include: pop-before-comma
     - include: set-clause-list-end
     - include: default-constants
@@ -5252,7 +5255,6 @@ contexts:
     - include: dynamic-parameters
     - include: illegal-stray-brackets
     - include: illegal-stray-parens
-    - include: pop-before-terminator
 
   case-expressions:
     # <case expression> ::= <case abbreviation> | <case specification>
@@ -5411,6 +5413,7 @@ contexts:
   inside-column-name-list:
     - meta_scope: meta.group.table-columns.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: expressions-or-column-names
 
   maybe-column-declaration-list:
@@ -5432,6 +5435,7 @@ contexts:
   inside-column-declaration-list:
     - meta_scope: meta.group.table-columns.sql
     - include: group-end
+    - include: pop-before-terminator
     # <table period definition> ::= <system or application time period specification>
     #   ( <period begin column name> , <period end column name> )
     # <system time period specification> ::= PERIOD FOR SYSTEM_TIME
@@ -5612,6 +5616,7 @@ contexts:
   inside-identity-option-list:
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: sequence-options
     - include: expressions
 
@@ -5775,6 +5780,7 @@ contexts:
   inside-aggregate-filter:
     - meta_scope: meta.aggregate-filter.sql meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: expressions-or-column-names
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
@@ -5855,6 +5861,7 @@ contexts:
     - match: \)
       scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
       pop: 1
+    - include: pop-before-terminator
 
   function-call-argument-separators:
     - match: ','
@@ -6298,6 +6305,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-partitioning
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-pruning
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-ordering
+    - include: pop-before-terminator
     - include: pop-before-next-item
     - match: \b(?i:partition)\b
       scope: keyword.other.dml.sql
@@ -6835,6 +6843,7 @@ contexts:
   inside-graph-table-column-list:
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: expressions-or-column-names
 
 ###[ GROUPS EXPRESSIONS ]######################################################
@@ -6865,6 +6874,7 @@ contexts:
   inside-group:
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-statement-end
     # <index element> ::= { <column name> | ( <expression> ) } [ ASC | DESC ]
     #   [ NULLS { FIRST | LAST } ]
     # (index and key column lists of the dialects, not ISO)
@@ -7031,6 +7041,7 @@ contexts:
   inside-match-recognize:
     - meta_scope: meta.group.match-recognize.sql
     - include: group-end
+    - include: pop-before-terminator
     - match: \b(?i:partition|order)\b
       scope: keyword.other.dml.sql
       push: maybe-dml-by-keyword
@@ -8145,6 +8156,7 @@ contexts:
     #   [ PATH <JSON table column path specification> ] [ { TRUE | FALSE | UNKNOWN | ERROR } ON ERROR ]
     # (a vendor extension of PostgreSQL, MySQL and Oracle)
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-SQLJSON-TABLE
+    - include: pop-before-terminator
     - include: pop-before-next-item
     - include: json-clauses
     - include: expressions
