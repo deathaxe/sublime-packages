@@ -553,7 +553,7 @@ contexts:
     - match: (?=\S)
       set:
         - inside-graph-element-table-clause
-        - maybe-graph-element-table-alias
+        - maybe-as-table-name-clause
         - expect-table-name
 
   inside-graph-element-table-clause:
@@ -641,10 +641,6 @@ contexts:
 
   maybe-graph-vertex-table-references-clause:
     - include: column-reference-definitions
-    - include: else-pop
-
-  maybe-graph-element-table-alias:
-    - include: table-alias-clause
     - include: else-pop
 
   inside-graph-element-table-list:
@@ -6284,7 +6280,7 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - inside-table-argument
-        - maybe-table-argument-alias
+        - maybe-as-table-name-clause
         - maybe-table-argument-proper
     # <copartition clause> ::= COPARTITION <copartition specification> [ , ... ]
     # <copartition specification> ::= ( <range variable> , <range variable> [ , ... ] )
@@ -6318,10 +6314,6 @@ contexts:
     - match: \b(?i:empty)\b
       scope: keyword.other.dml.sql
       pop: 1
-    - include: else-pop
-
-  maybe-table-argument-alias:
-    - include: table-alias-clause
     - include: else-pop
 
   maybe-table-argument-proper:
@@ -6949,17 +6941,6 @@ contexts:
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
-  maybe-on-table-name-clause:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      set: expect-table-name
-    - include: else-pop
-
-  on-table-name-clauses:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: expect-table-name
-
   table-name-clause:
     - match: \b(?i:table)\b
       scope: keyword.other.dml.sql
@@ -7015,7 +6996,7 @@ contexts:
     - match: (?=\b(?i:for)\s+{{locking_clause_words}}\b)
       pop: 1
     - include: table-timespecs
-    - include: table-alias-clause
+    - include: as-table-name-clause
     - include: expect-table-alias-name
 
   row-pattern-recognition-clauses:
@@ -7150,11 +7131,6 @@ contexts:
       scope: support.constant.sql
       pop: 1
     - include: else-pop
-
-  table-alias-clause:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: expect-table-alias-name
 
   table-timespecs:
     # <query system time period specification> ::= FOR SYSTEM_TIME AS OF <point in time 1>
@@ -7787,6 +7763,15 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       push: expect-type
 
+  maybe-as-table-name-clause:
+    - include: as-table-name-clause
+    - include: else-pop
+
+  as-table-name-clause:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: expect-table-alias-name
+
 ###[ CAST CLAUSES ]############################################################
 
   cast-as-clauses:
@@ -8198,6 +8183,19 @@ contexts:
     - match: \b(?i:outer|inner|union|cross)\b
       scope: keyword.other.json.sql
     - include: other-names
+
+###[ ON CLAUSES ]##############################################################
+
+  maybe-on-table-name-clause:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      set: expect-table-name
+    - include: else-pop
+
+  on-table-name-clauses:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: expect-table-name
 
 ###[ USING CLAUSES ]###########################################################
 
