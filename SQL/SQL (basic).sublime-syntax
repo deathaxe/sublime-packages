@@ -15,8 +15,10 @@ contexts:
   main:
     # <SQL statement list> of a file or an embedded fragment
     - include: statement-terminators
+    - match: (?=\()
+      push: maybe-query-expression-group
     - match: (?=\S)
-      push: [statement-list-item, maybe-query-expression-group]
+      push: statement-list-item
 
   statement-list-item:
     # a statement of a statement list, or a fragment of SQL
