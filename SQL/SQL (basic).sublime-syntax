@@ -5359,13 +5359,13 @@ contexts:
     # <next value expression> ::= NEXT VALUE FOR <sequence generator name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#next-value-expression
     # (the lookahead tells the expression from columns named next)
-    - match: \b(?i:next)\b(?=\s+(?i:value)\b)
-      scope: keyword.other.sql
+    - match: \b(?i:(next)\s+(value))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
       push: inside-next-value-expression
 
   inside-next-value-expression:
-    - match: \b(?i:value)\b
-      scope: keyword.other.sql
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       set: maybe-other-name
