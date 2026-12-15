@@ -3709,8 +3709,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-condition
     - include: pop-before-comma
     - include: pop-before-reserved-word
-    - include: expressions
-    - include: expect-column-names
+    - include: expressions-or-column-names
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
