@@ -9693,7 +9693,7 @@ CREATE TRANSFORM FOR hstore LANGUAGE plpython3u (FROM SQL WITH FUNCTION f(intern
 --                                                                                                                   ^ meta.statement.create.sql meta.transform.sql - meta.clause
 --                                                                                                                    ^ - meta.statement
 --     ^^^^^^^^^ keyword.other.ddl.sql
---               ^^^ keyword.other.ddl.sql
+--               ^^^ keyword.other.sql
 --                   ^^^^^^ support.type.sql
 --                          ^^^^^^^^ keyword.other.ddl.psql
 --                                   ^^^^^^^^^^ constant.other.language.sql
@@ -12112,7 +12112,7 @@ DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE plpython3u CASCADE;
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^^^^ support.function.sql
---                       ^^^ keyword.other.ddl.sql
+--                       ^^^ keyword.other.sql
 --                           ^^^^^^ support.type.sql
 --                                  ^^^^^^^^ keyword.other.ddl.psql
 --                                           ^^^^^^^^^^ constant.other.language.sql

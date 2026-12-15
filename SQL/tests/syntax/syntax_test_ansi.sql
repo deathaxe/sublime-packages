@@ -1772,7 +1772,7 @@ ALTER TRANSFORM FOR t1 g (ADD (TO SQL WITH FUNCTION f2), DROP (FROM SQL CASCADE)
 --                                                                               ^ - meta.statement
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^^^^^ keyword.other.ddl.sql
---              ^^^ keyword.other.ddl.sql
+--              ^^^ keyword.other.sql
 --                  ^^ support.type.sql
 --                     ^ meta.group-name.sql
 --                       ^ meta.group.sql punctuation.section.group.begin.sql
@@ -1804,7 +1804,7 @@ ALTER TRANSFORMS FOR t1 g (DROP (TO SQL, FROM SQL RESTRICT)) ;
 --                                                           ^ - meta.statement
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^^^^^^ keyword.other.ddl.sql
---               ^^^ keyword.other.ddl.sql
+--               ^^^ keyword.other.sql
 --                   ^^ support.type.sql
 --                      ^ meta.group-name.sql
 --                        ^ meta.group.sql punctuation.section.group.begin.sql
@@ -3037,7 +3037,7 @@ CREATE ORDERING FOR t EQUALS ONLY BY STATE ;
 --                                         ^ - meta.statement - meta.ordering
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.ddl.sql
---              ^^^ keyword.other.ddl.sql
+--              ^^^ keyword.other.sql
 --                  ^ support.type.sql
 --                    ^^^^^^ keyword.other.ddl.sql
 --                           ^^^^ keyword.other.ddl.sql
@@ -3098,7 +3098,7 @@ CREATE ORDERING
   FOR t
 -- <- meta.statement.create.sql meta.ordering.sql
 --^^^^^^ meta.statement.create.sql meta.ordering.sql
---^^^ keyword.other.ddl.sql
+--^^^ keyword.other.sql
 --    ^ support.type.sql
   ORDER FULL BY
 -- <- meta.statement.create.sql meta.ordering.sql
@@ -6146,7 +6146,7 @@ CREATE TRANSFORM FOR t1 g (FROM SQL WITH FUNCTION f1 (t1), TO SQL WITH FUNCTION 
 --                                                                                           ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
---               ^^^ keyword.other.ddl.sql
+--               ^^^ keyword.other.sql
 --                   ^^ support.type.sql
 --                      ^ meta.group-name.sql
 --                        ^ punctuation.section.group.begin.sql
@@ -6181,7 +6181,7 @@ CREATE TRANSFORMS FOR t1 g (TO SQL WITH FUNCTION f2) ;
 --                                                   ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^^ keyword.other.ddl.sql
---                ^^^ keyword.other.ddl.sql
+--                ^^^ keyword.other.sql
 --                    ^^ support.type.sql
 --                       ^ meta.group-name.sql
 --                         ^ punctuation.section.group.begin.sql
@@ -7808,7 +7808,7 @@ DROP ORDERING FOR t RESTRICT ;
 --                  ^^^^^^^^ meta.statement.drop.sql - meta.ordering
 --                            ^ - meta.statement
 --   ^^^^^^^^ keyword.other.ddl.sql
---            ^^^ keyword.other.ddl.sql
+--            ^^^ keyword.other.sql
 --                ^ support.type.sql
 --                  ^^^^^^^^ keyword.other.sql
 
@@ -7967,7 +7967,7 @@ DROP TRANSFORM ALL FOR t1 CASCADE;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^^ constant.language.sql
---                 ^^^ keyword.other.ddl.sql
+--                 ^^^ keyword.other.sql
 --                     ^^ support.type.sql
 --                        ^^^^^^^ keyword.other.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -7982,7 +7982,7 @@ DROP TRANSFORMS g FOR t1 RESTRICT;
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^^ keyword.other.ddl.sql
 --              ^ meta.group-name.sql
---                ^^^ keyword.other.ddl.sql
+--                ^^^ keyword.other.sql
 --                    ^^ support.type.sql
 --                       ^^^^^^^^ keyword.other.sql
 --                               ^ punctuation.terminator.statement.sql

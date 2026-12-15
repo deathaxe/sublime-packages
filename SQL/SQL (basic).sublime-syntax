@@ -442,7 +442,7 @@ contexts:
         - ordering-meta
         - inside-create-ordering-statement
         - expect-user-defined-type-name
-        - maybe-ddl-for-keyword
+        - maybe-for-keyword
 
   inside-create-ordering-statement:
     # <ordering form> ::= <equals ordering form> | <full ordering form>
@@ -1052,7 +1052,7 @@ contexts:
         - maybe-transform-element-list
         - expect-transform-group-name
         - expect-type
-        - maybe-ddl-for-keyword
+        - maybe-for-keyword
 
   expect-transform-group-name:
     # hook for dialect transform groups
@@ -1940,7 +1940,7 @@ contexts:
         - ordering-meta
         - inside-drop-common-statement
         - expect-user-defined-type-name
-        - maybe-ddl-for-keyword
+        - maybe-for-keyword
 
 ###[ DDL DROP OTHER STATEMENTS ]###############################################
 
@@ -2048,7 +2048,7 @@ contexts:
         - transform-meta
         - inside-drop-transform-statement
         - expect-type
-        - maybe-ddl-for-keyword
+        - maybe-for-keyword
         - maybe-transforms-to-be-dropped
         - maybe-if-exists-clause
 
@@ -2635,7 +2635,7 @@ contexts:
         - maybe-alter-transform-action-list
         - expect-group-name
         - expect-type
-        - maybe-ddl-for-keyword
+        - maybe-for-keyword
 
   maybe-alter-transform-action-list:
     - match: \(
@@ -4512,7 +4512,7 @@ contexts:
   maybe-handler-for-keyword:
     - match: \b(?i:handler)\b
       scope: storage.type.handler.sql
-    - include: maybe-for
+    - include: maybe-for-keyword
 
   variable-declarations:
     - match: (?=\S)
@@ -8265,11 +8265,11 @@ contexts:
     # <current collation specification> ::=
     #   COLLATION FOR <left paren> <string value expression> <right paren>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#current-collation-specification
-    - match: \b(?i:(collation)\s+(for))\b
-      captures:
-        1: keyword.other.ddl.sql
-        2: keyword.other.sql
-      push: maybe-group
+    - match: \b(?i:collation)\b
+      scope: keyword.other.ddl.sql
+      push:
+        - maybe-group
+        - maybe-for-keyword
 
   indicator-parameter-clauses:
     # <indicator parameter> ::= [ INDICATOR ] <host parameter name>
@@ -8293,13 +8293,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-ddl-for-keyword:
-    - match: \b(?i:for)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-for:
+  maybe-for-keyword:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       pop: 1
