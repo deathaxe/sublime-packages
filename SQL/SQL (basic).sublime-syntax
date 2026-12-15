@@ -5250,6 +5250,7 @@ contexts:
     - include: like-predicates
     - include: literals-and-variables
     - include: next-value-expressions
+    - include: order-by-keywords
     - include: window-function-clauses
     - include: within-group-clauses
     - include: function-calls
@@ -5394,7 +5395,6 @@ contexts:
     # ( ORDER BY <sort specification list> )
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: order-by-keywords
     - include: sort-order-keywords
     - include: expressions-or-column-names
 
@@ -5849,14 +5849,9 @@ contexts:
     # <array aggregate function> ::=
     #   ARRAY_AGG ( <value expression> [ ORDER BY <sort specification list> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-aggregate-function
-    - include: order-by-keywords
     - include: sort-order-keywords
     - include: distinct-quantifiers
     - include: all-quantifiers
-    # (a reserved word is an argument keyword, e.g. T-SQL OPENROWSET ( BULK ... ): column
-    # names end before reserved words; reserved function names stay function calls)
-    - match: \b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b(?!\s*\()
-      scope: keyword.other.sql
     - include: expressions-or-column-names
 
   function-call-argument-list-end:
@@ -6138,7 +6133,6 @@ contexts:
     #   [ <JSON output clause> ] )
     # <JSON array aggregate order by clause> ::= ORDER BY <sort specification list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
-    - include: order-by-keywords
     - include: sort-order-keywords
     - include: json-clauses
     - include: expressions-or-column-names
@@ -6315,7 +6309,6 @@ contexts:
     - match: \b(?i:prune|keep)\b
       scope: keyword.other.dml.sql
       push: maybe-when-empty-keyword
-    - include: order-by-keywords
     - include: sort-order-keywords
     - include: expressions-or-column-names
 
