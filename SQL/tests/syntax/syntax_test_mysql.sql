@@ -8415,7 +8415,7 @@ LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
 --                     ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^^^^ keyword.other.dml.mysql
---                                     ^^^^^ keyword.other.dml.mysql
+--                                     ^^^^^ keyword.other.dml.sql
 --                                           ^^^^^ meta.table-name.sql
   FIELDS TERMINATED BY ''
 -- <- meta.statement.load.sql
@@ -12714,7 +12714,7 @@ IGNORE
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 --  ^^^^ keyword.other.dml.mysql
---       ^^^^^ keyword.other.dml.mysql
+--       ^^^^^ keyword.other.dml.sql
 --             ^^^^^^^^^^ meta.table-name.sql
 COLUMNS TERMINATED BY '|'
 -- <- meta.statement.load.sql
@@ -12775,7 +12775,7 @@ LOAD DATA INFILE 'file.txt'
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^ meta.statement.load.sql
 -- ^^^ keyword.other.dml.mysql
---     ^^^^^ keyword.other.dml.mysql
+--     ^^^^^ keyword.other.dml.sql
 --           ^^ meta.table-name.sql
     (column1, @dummy, column2, @dummy, column3);
 -- <- meta.statement.load.sql
@@ -12812,7 +12812,7 @@ LOAD DATA INFILE 'file.txt'
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^ meta.statement.load.sql
 -- ^^^ keyword.other.dml.mysql
---     ^^^^^ keyword.other.dml.mysql
+--     ^^^^^ keyword.other.dml.sql
 --           ^^ meta.table-name.sql
   (column1, @var1)
 -- <- meta.statement.load.sql
@@ -12850,7 +12850,7 @@ LOAD DATA INFILE 'file.txt'
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^ meta.statement.load.sql
 -- ^^^ keyword.other.dml.mysql
---     ^^^^^ keyword.other.dml.mysql
+--     ^^^^^ keyword.other.dml.sql
 --           ^^ meta.table-name.sql
   (column1, column2)
 -- <- meta.statement.load.sql
@@ -12885,7 +12885,7 @@ INTO TABLE temporary_table
 -- <- meta.statement.load.sql keyword.other.dml.mysql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^ keyword.other.dml.mysql
---   ^^^^^ keyword.other.dml.mysql
+--   ^^^^^ keyword.other.dml.sql
 --         ^^^^^^^^^^^^^^^ meta.table-name.sql
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
 -- <- meta.statement.load.sql storage.modifier.mysql
@@ -12924,7 +12924,7 @@ LOAD DATA INFILE 'f.txt' INTO TABLE t;
 --                ^^^^^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                     ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                       ^^^^ keyword.other.dml.mysql
---                            ^^^^^ keyword.other.dml.mysql
+--                            ^^^^^ keyword.other.dml.sql
 --                                  ^ meta.table-name.sql
 --                                   ^ punctuation.terminator.statement.sql
 
@@ -12941,7 +12941,7 @@ LOAD DATA CONCURRENT INFILE 'f.txt' INTO TABLE t;
 --                           ^^^^^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                                ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                  ^^^^ keyword.other.dml.mysql
---                                       ^^^^^ keyword.other.dml.mysql
+--                                       ^^^^^ keyword.other.dml.sql
 --                                             ^ meta.table-name.sql
 --                                              ^ punctuation.terminator.statement.sql
 
@@ -12957,7 +12957,7 @@ LOAD DATA INFILE 'f.txt' INTO TABLE t PARTITION (p1, p2);
 --                ^^^^^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                     ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                       ^^^^ keyword.other.dml.mysql
---                            ^^^^^ keyword.other.dml.mysql
+--                            ^^^^^ keyword.other.dml.sql
 --                                  ^ meta.table-name.sql
 --                                    ^^^^^^^^^ keyword.other.ddl.sql
 --                                              ^ punctuation.section.group.begin.sql
@@ -12984,7 +12984,7 @@ LOAD DATA LOW_PRIORITY LOCAL INFILE 'f.txt' REPLACE INTO TABLE t
 --                                        ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                          ^^^^^^^ keyword.other.verb.dml.sql
 --                                                  ^^^^ keyword.other.dml.mysql
---                                                       ^^^^^ keyword.other.dml.mysql
+--                                                       ^^^^^ keyword.other.dml.sql
 --                                                             ^ meta.table-name.sql
     FIELDS TERMINATED BY ',' ENCLOSED BY '"'
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
@@ -13032,7 +13032,7 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                 ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                   ^^^^ keyword.other.dml.mysql
---                        ^^^^^ keyword.other.dml.mysql
+--                        ^^^^^ keyword.other.dml.sql
 --                              ^ meta.table-name.sql
 --                                ^^^^^^^^^ storage.modifier.mysql
 --                                          ^^^ storage.modifier.mysql
@@ -13060,7 +13060,7 @@ LOAD DATA LOCAL INFILE 'f' REPLACE INTO TABLE t PARTITION (p1) FIELDS TERMINATED
 --                       ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                         ^^^^^^^ keyword.other.verb.dml.sql
 --                                 ^^^^ keyword.other.dml.mysql
---                                      ^^^^^ keyword.other.dml.mysql
+--                                      ^^^^^ keyword.other.dml.sql
 --                                            ^ meta.table-name.sql
 --                                              ^^^^^^^^^ keyword.other.ddl.sql
 --                                                        ^ punctuation.section.group.begin.sql
@@ -13117,7 +13117,7 @@ LOAD
   TABLE t
 -- <- meta.statement.load.sql
 -- ^^^^^^ meta.statement.load.sql
--- ^^^^ keyword.other.dml.mysql
+-- ^^^^ keyword.other.dml.sql
 --      ^ meta.table-name.sql
   FIELDS
 -- <- meta.statement.load.sql
@@ -13150,7 +13150,7 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARSET utf8mb4 FIELDS TERMINATED BY ',';
 --                ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                 ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                   ^^^^ keyword.other.dml.mysql
---                        ^^^^^ keyword.other.dml.mysql
+--                        ^^^^^ keyword.other.dml.sql
 --                              ^ meta.table-name.sql
 --                                ^^^^^^^ storage.modifier.mysql
 --                                        ^^^^^^^ constant.language.mysql

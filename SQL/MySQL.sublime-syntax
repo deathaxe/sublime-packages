@@ -1206,7 +1206,7 @@ contexts:
       scope: storage.modifier.mysql
     - match: \b(?i:into)\b
       scope: keyword.other.dml.mysql
-      push: mysql-inside-dml-load-data-into-clause
+      push: maybe-table-name-clause
     - match: \b(?i:partition)\b
       scope: keyword.other.ddl.sql
       push: mysql-maybe-partition-name-list
@@ -1244,12 +1244,6 @@ contexts:
     - match: \b(?i:by)\b
       scope: keyword.other.dml.mysql
       set: maybe-single-string
-    - include: else-pop
-
-  mysql-inside-dml-load-data-into-clause:
-    - match: \b(?i:table)\b
-      scope: keyword.other.dml.mysql
-      set: expect-table-name
     - include: else-pop
 
   mysql-meta-filepath:
