@@ -8593,7 +8593,7 @@ GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.other.dcl.sql
---               ^^^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^ keyword.other.ddl.sql
 --                                 ^^ meta.procedure-name.sql
 --                                    ^^ keyword.other.dcl.sql
@@ -8780,7 +8780,7 @@ GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
 --                                 ^^^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql
 --                                        ^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
 --                                                    ^ - meta.statement
---               ^^^^^^^^ keyword.other.ddl.sql
+--               ^^^^^^^^ storage.modifier.sql
 --                        ^^^^^^ keyword.other.ddl.sql
 --                               ^ meta.procedure-name.sql
 --                                   ^^^ storage.type.sql

@@ -7244,12 +7244,11 @@ contexts:
       push: inside-grant-on-clause
 
   inside-grant-on-clause:
-    # (lists of objects: PostgreSQL)
-    - match: \b{{grant_object_type_prefixes}}\b
-      scope: keyword.other.ddl.sql
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
     #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
+    - match: \b{{routine_type_modifiers}}\b
+      scope: storage.modifier.sql
     - match: \b{{routine_types}}\b
       scope: keyword.other.ddl.sql
       set:
@@ -7257,9 +7256,13 @@ contexts:
         - function-meta
         - maybe-function-signature
         - expect-function-name
+    # (lists of objects: PostgreSQL)
+    - match: \b{{grant_object_type_prefixes}}\b
+      scope: keyword.other.ddl.sql
     - match: \b{{grant_object_types}}\b
       scope: keyword.other.ddl.sql
       set: maybe-other-name
+    # target tables
     - match: \b(?i:table)\b
       scope: keyword.other.ddl.sql
       set:
@@ -9882,7 +9885,7 @@ variables:
     (?xi: domain | collation | set | translation | type | sequence | graph )
   # CHARACTER SET, PROPERTY GRAPH, SPECIFIC { FUNCTION | PROCEDURE | ROUTINE | METHOD },
   # [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
-  grant_object_type_prefixes: (?i:character|property|specific|instance|static|constructor)
+  grant_object_type_prefixes: (?i:character|property)
   # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
   routine_types: (?i:routine|function|procedure|method)
   routine_type_modifiers: (?i:specific|instance|static|constructor)
