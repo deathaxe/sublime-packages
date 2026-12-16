@@ -2192,8 +2192,8 @@ CREATE CAST (t1 AS t2) WITH FUNCTION f (t1) AS ASSIGNMENT;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.cast
 --^^^^^ meta.statement.create.sql - meta.clause.with - meta.cast
 --     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql - meta.clause.with
---                     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql
---                                         ^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql - meta.clause.with
+--                     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql
+--                                          ^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql - meta.clause.with
 --                                                       ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^ keyword.other.ddl.sql
@@ -2287,12 +2287,80 @@ CREATE CAST (t1 AS t2) WITH SPECIFIC FUNCTION sf AS ASSIGNMENT;
 --                 ^^ support.type.sql
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^ keyword.other.ddl.sql
---                          ^^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^^^^ storage.modifier.sql
 --                                   ^^^^^^^^ keyword.other.ddl.sql
 --                                            ^^ meta.procedure-name.sql
 --                                               ^^ keyword.operator.assignment.as.sql
 --                                                  ^^^^^^^^^^ storage.modifier.sql
 --                                                            ^ punctuation.terminator.statement.sql
+
+CREATE CAST (t1 AS t2) WITH CONSTRUCTOR METHOD meth AS ASSIGNMENT;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.cast
+--^^^^^ meta.statement.create.sql - meta.cast
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql
+--                                                  ^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql
+--                                                               ^ - meta.statement
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^ punctuation.section.group.begin.sql
+--           ^^ support.type.sql
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^^ support.type.sql
+--                   ^ punctuation.section.group.end.sql
+--                     ^^^^ keyword.other.ddl.sql
+--                          ^^^^^^^^^^^ storage.modifier.sql
+--                                      ^^^^^^ keyword.other.ddl.sql
+--                                             ^^^^ meta.procedure-name.sql
+--                                                  ^^ keyword.operator.assignment.as.sql
+--                                                     ^^^^^^^^^^ storage.modifier.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+CREATE CAST (t1 AS t2) WITH INSTANCE METHOD meth AS ASSIGNMENT;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.cast
+--^^^^^ meta.statement.create.sql - meta.cast
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql
+--                                               ^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql
+--                                                            ^ - meta.statement
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^ punctuation.section.group.begin.sql
+--           ^^ support.type.sql
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^^ support.type.sql
+--                   ^ punctuation.section.group.end.sql
+--                     ^^^^ keyword.other.ddl.sql
+--                          ^^^^^^^^ storage.modifier.sql
+--                                   ^^^^^^ keyword.other.ddl.sql
+--                                          ^^^^ meta.procedure-name.sql
+--                                               ^^ keyword.operator.assignment.as.sql
+--                                                  ^^^^^^^^^^ storage.modifier.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
+CREATE CAST (t1 AS t2) WITH STATIC METHOD meth FOR me AS ASSIGNMENT;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.cast
+--^^^^^ meta.statement.create.sql - meta.cast
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql
+--                                                   ^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql
+--                                                                 ^ - meta.statement
+--^^^^ keyword.other.verb.ddl.sql
+--     ^^^^ keyword.other.ddl.sql
+--          ^ punctuation.section.group.begin.sql
+--           ^^ support.type.sql
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^^ support.type.sql
+--                   ^ punctuation.section.group.end.sql
+--                     ^^^^ keyword.other.ddl.sql
+--                          ^^^^^^ storage.modifier.sql
+--                                 ^^^^^^ keyword.other.ddl.sql
+--                                        ^^^^ meta.procedure-name.sql
+--                                             ^^^ keyword.other.ddl.sql
+--                                                 ^^ support.type.sql
+--                                                    ^^ keyword.operator.assignment.as.sql
+--                                                       ^^^^^^^^^^ storage.modifier.sql
+--                                                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE CHARACTER SET statements
@@ -3059,8 +3127,7 @@ CREATE ORDERING FOR s.t ORDER FULL BY RELATIVE WITH FUNCTION f ( s.t , s.t ) ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.ordering
 --^^^^^ meta.statement.create.sql - meta.ordering
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql - meta.clause.with
---                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql meta.clause.with.sql
---                                                                          ^ meta.statement.create.sql meta.ordering.sql - meta.clause.with
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql meta.clause.with.sql
 --                                                                           ^ - meta.statement - meta.ordering
 --                  ^ support.type.sql
 --                   ^ support.type.sql punctuation.accessor.dot.sql
@@ -3085,7 +3152,7 @@ CREATE ORDERING FOR t ORDER FULL BY MAP WITH SPECIFIC FUNCTION sf ;
 --                                                                ^ - meta.statement - meta.ordering
 --                                  ^^^ keyword.other.ddl.sql
 --                                      ^^^^ keyword.other.ddl.sql
---                                           ^^^^^^^^ keyword.other.ddl.sql
+--                                           ^^^^^^^^ storage.modifier.sql
 --                                                    ^^^^^^^^ keyword.other.ddl.sql
 --                                                             ^^ meta.procedure-name.sql
 

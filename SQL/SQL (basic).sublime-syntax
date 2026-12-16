@@ -1868,10 +1868,6 @@ contexts:
     - match: (?=\s*[^\s,])
       pop: 1
 
-  maybe-for-type-clause:
-    - include: for-type-clauses
-    - include: else-pop
-
   maybe-function-signature:
     # <member name> ::= <member name alternatives> [ <data type list> ]
     # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
@@ -6463,16 +6459,6 @@ contexts:
       set: expect-function-characteristic-list
     - include: expect-function-body
 
-  for-type-clauses:
-    # <method specification designator> ::= SPECIFIC METHOD <specific method name>
-    #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name>
-    #   <SQL parameter declaration list> [ <returns clause> ]
-    #   FOR <schema-resolved user-defined type name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#method-specification-designator
-    - match: \b(?i:for)\b
-      scope: keyword.other.ddl.sql
-      push: expect-user-defined-type-name
-
   routine-characteristics:
     # see <routine characteristic>, <method characteristic>
     - include: language-clauses
@@ -7797,16 +7783,14 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-type
     # https://www.postgresql.org/docs/current/sql-createcast.html
-    - match: \b(?i:specific)\b
-      scope: keyword.other.ddl.sql
-    - match: \b{{cast_function_kinds}}\b(?=\s*(?:\(|\w|"|\[|`))(?!\s*(?i:as)\b)
+    - match: \b{{routine_type_modifiers}}\b
+      scope: storage.modifier.sql
+    - match: \b{{routine_types}}\b
       scope: keyword.other.ddl.sql
       set:
+        - maybe-for-type-clause
         - maybe-data-type-list
         - expect-function-name
-    - match: \b(?i:function)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
     - match: \b(?i:inout)\b
       scope: storage.modifier.sql
       pop: 1
@@ -7882,6 +7866,24 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
     - include: single-quoted-string
     - include: maybe-parameter
+
+###[ FOR CLAUSES ]#############################################################
+
+  for-type-clauses:
+    # <method specification designator> ::= SPECIFIC METHOD <specific method name>
+    #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name>
+    #   <SQL parameter declaration list> [ <returns clause> ]
+    #   FOR <schema-resolved user-defined type name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#method-specification-designator
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.sql
+      push: expect-user-defined-type-name
+
+  maybe-for-type-clause:
+    - match: \b(?i:for)\b
+      scope: keyword.other.ddl.sql
+      set: expect-user-defined-type-name
+    - include: else-pop
 
 ###[ INTO CLAUSES ]############################################################
 
@@ -9881,7 +9883,6 @@ variables:
   # CHARACTER SET, PROPERTY GRAPH, SPECIFIC { FUNCTION | PROCEDURE | ROUTINE | METHOD },
   # [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
   grant_object_type_prefixes: (?i:character|property|specific|instance|static|constructor)
-  cast_function_kinds: (?i:routine|function|method)
   # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
   routine_types: (?i:routine|function|procedure|method)
   routine_type_modifiers: (?i:specific|instance|static|constructor)
