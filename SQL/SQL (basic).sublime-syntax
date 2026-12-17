@@ -213,6 +213,7 @@ contexts:
 
   create-with-clauses:
     # used by PostgreSQL and T-SQL
+    # <create with clause> ::= WITH ...
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -659,6 +660,7 @@ contexts:
     - include: else-pop
 
   inside-graph-properties-all-clause:
+    # <graph properties all clause> ::= ALL COLUMNS [ EXCEPT ( <column name list> ) ]
     - match: \b(?i:columns)\b
       scope: storage.modifier.sql
       set: maybe-graph-properties-except
@@ -736,6 +738,7 @@ contexts:
     - include: inside-create-common-statement
 
   inside-create-role-with-clause:
+    # <create role with clause> ::= WITH ADMIN <role name>
     # see <role definition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
     - match: \b(?i:admin)\b
@@ -786,6 +789,7 @@ contexts:
     - include: inside-create-common-statement
 
   authorization-clauses:
+    # <authorization clause> ::= AUTHORIZATION <role name>
     # see <schema name clause>
     # (AUTHORIZATION <owner name> of other objects is a vendor extension)
     - match: \b(?i:authorization)\b
@@ -1006,6 +1010,7 @@ contexts:
     - include: else-pop
 
   inside-system-versioning-clause:
+    # see <system versioning clause>
     - match: \b(?i:versioning)\b
       scope: storage.modifier.sql
       pop: 1
@@ -1307,6 +1312,7 @@ contexts:
     - include: sql-fragments
 
   inside-create-trigger-referencing-clause:
+    # <create trigger referencing clause> ::= REFERENCING <transition table or variable list>
     # see <transition table or variable>
     - match: \b(?i:old|new)\b
       scope: storage.modifier.sql
@@ -2314,6 +2320,7 @@ contexts:
     - include: else-pop
 
   inside-alter-common-statement:
+    # <alter common statement> ::= ALTER <object type> <other name> ...
     - include: alter-common
     - include: literals-and-variables
     - include: else-pop
@@ -2355,10 +2362,13 @@ contexts:
     - include: inside-alter-common-statement
 
   inside-alter-domain-add-action:
+    # <alter domain add action> ::= <add domain constraint definition>
     - include: add-constraint-clause
     - include: else-pop
 
   inside-alter-domain-set-action:
+    # <alter domain set action> ::= <set domain default clause> | <drop domain default clause>
+    #   | <drop domain constraint definition>
     - include: drop-constraint-clause
     - include: inside-alter-column-action
 
@@ -2428,6 +2438,7 @@ contexts:
         - maybe-alter-other-if-exists-clause
 
   inside-alter-other-statement:
+    # <alter other statement> ::= ALTER <object type> [ IF EXISTS ] <other name> ...
     # hook for the actions of dialect objects
     - include: inside-alter-common-statement
 
@@ -2456,6 +2467,9 @@ contexts:
     - include: inside-alter-common-statement
 
   inside-alter-property-graph-action:
+    # <alter property graph action> ::= ADD { <vertex tables clause> | <edge tables clause> }
+    #   | DROP { VERTEX | EDGE } TABLES ( <table alias> [ , ... ] ) <drop behavior>
+    #   | <alter graph element action>
     - include: inside-alter-graph-element-action
     - include: else-pop
 
@@ -2608,6 +2622,8 @@ contexts:
       push: inside-alter-table-drop-action
 
   inside-alter-table-add-action:
+    # <alter table add action> ::= <add column definition> | <add table constraint definition>
+    #   | <add table period definition> | <add system versioning clause>
     # <add table constraint definition> ::= ADD <table constraint definition>
     # <add table period definition> ::= ADD <table period definition>
     #   [ <add system time period column list> ]
@@ -3089,6 +3105,7 @@ contexts:
     - include: immediately-pop
 
   inside-insert-clause:
+    # <insert clause> ::= INSERT [ INTO ]
     # see <insert statement>: INTO (dialects prepend their modifiers)
     - include: maybe-into
 
@@ -3456,7 +3473,8 @@ contexts:
     - include: constraint-names
 
   inside-set-session-clause:
-    # see <set session characteristics statement>, <set session user identifier statement>
+    # <set session clause> ::= <set session characteristics statement>
+    #   | <set session user identifier statement>
     - match: \b(?i:authorization)\b
       scope: keyword.other.sql
       pop: 1
@@ -3836,6 +3854,7 @@ contexts:
     - include: else-pop
 
   inside-target-table-for-clause:
+    # <target table for clause> ::= <for portion of clause>
     - match: \b(?i:portion)\b
       scope: keyword.other.dml.sql
       set: inside-for-portion-clause
@@ -4022,6 +4041,7 @@ contexts:
     - include: else-pop
 
   inside-row-limiting-with-clause:
+    # <row limiting with clause> ::= WITH TIES
     - match: \b(?i:ties)\b
       scope: storage.modifier.sql
       pop: 1
@@ -4216,6 +4236,7 @@ contexts:
 ###[ DML WITH CLAUSES ]########################################################
 
   other-with-clauses:
+    # <other with clause> ::= WITH ...
     # a WITH clause of another construct (MySQL WITH ROLLUP, T-SQL table hints on the next line;
     # WITH options start with a bracket)
     - match: \b(?i:with)\b(?!\s*\()
@@ -4436,6 +4457,7 @@ contexts:
       push: inside-exit-statement
 
   inside-exit-statement:
+    # <exit statement> ::= { CONTINUE | EXIT } ...
     # hook for the arguments of CONTINUE and EXIT (PostgreSQL label and condition)
     - include: else-pop
 
@@ -5574,6 +5596,7 @@ contexts:
       push: expect-column-alias-name
 
   constraint-clauses:
+    # <constraint clause> ::= <constraint name definition>
     # see <table constraint definition>
     # <constraint name definition> ::= CONSTRAINT <constraint name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-constraint-definition
@@ -5599,6 +5622,7 @@ contexts:
     - include: else-pop
 
   within-group-clauses:
+    # <within group clause> ::= <within group specification>
     # <within group specification> ::= WITHIN GROUP ( ORDER BY <sort specification list> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#within-group-specification
     - match: \b(?i:within)\b
@@ -7287,6 +7311,7 @@ contexts:
     - include: reserved-words
 
   inside-match-recognize-with-clause:
+    # <match recognize with clause> ::= WITH UNMATCHED ROWS
     # see <row pattern rows per match>: ALL ROWS PER MATCH WITH UNMATCHED ROWS
     - match: \b(?i:unmatched)\b
       scope: storage.modifier.sql
@@ -7386,6 +7411,8 @@ contexts:
     - include: else-pop
 
   inside-table-timespec-clause:
+    # <table timespec clause> ::= <query system time period specification>
+    #   | FOR SYSTEM_TIME { CONTAINED IN ( <point in time> , <point in time> ) | ALL }
     - include: assignment-as-operators
     - match: \b{{system_time_operators}}\b
       scope: keyword.operator.comparison.sql
@@ -7408,6 +7435,7 @@ contexts:
     - include: immediately-pop
 
   with-ordinality-clauses:
+    # <with ordinality clause> ::= WITH ORDINALITY
     # see <collection derived table>
     - match: \b(?i:with)\b(?=\s+(?i:ordinality)\b)
       scope: keyword.other.sql
@@ -7565,6 +7593,7 @@ contexts:
     - include: else-pop
 
   inside-grant-with-option-clause:
+    # <grant with option clause> ::= WITH { GRANT | HIERARCHY | ADMIN } OPTION
     - match: \b(?i:option)\b
       scope: keyword.other.sql
       pop: 1
@@ -7619,7 +7648,8 @@ contexts:
 
   grant-as-clauses:
     # used by MySQL and T-SQL
-    # AS <grantor> of GRANT (not ISO: MySQL, T-SQL)
+    # <grant as clause> ::= AS <role name>
+    # (the grantor of GRANT, not ISO: MySQL, T-SQL)
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: expect-role-name
@@ -8020,6 +8050,7 @@ contexts:
 ###[ CAST CLAUSES ]############################################################
 
   cast-as-clauses:
+    # <cast as clause> ::= AS { ASSIGNMENT | IMPLICIT }
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: maybe-cast-context-keyword
@@ -8108,7 +8139,7 @@ contexts:
 ###[ CHARACTER SET CLAUSES ]###################################################
 
   character-set-clauses:
-    # CHARACTER SET <character set name>
+    # <character set clause> ::= CHARACTER SET <character set name>
     - match: \b(?i:character)\b
       scope: keyword.other.sql
       push: maybe-character-set-keyword
@@ -8186,10 +8217,11 @@ contexts:
 ###[ INTO CLAUSES ]############################################################
 
   into-clauses:
+    # <into clause> ::= <output using clause>
     # <output using clause> ::= <into arguments> | <into descriptor>
-    #   <into arguments> ::= INTO <into argument>  [ { ,  <into argument>  }... ]
-    #   <into argument> ::= <target specification>
-    #   <into descriptor> ::= INTO [ SQL ] DESCRIPTOR <descriptor name>
+    # <into arguments> ::= INTO <into argument> [ { , <into argument> }... ]
+    # <into argument> ::= <target specification>
+    # <into descriptor> ::= INTO [ SQL ] DESCRIPTOR <descriptor name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#output-using-clause
     - match: \b(?i:into)\b
       scope: keyword.other.sql
@@ -8206,6 +8238,7 @@ contexts:
       set: inside-into-arguments-clause
 
   inside-into-arguments-clause:
+    # <into arguments clause> ::= <target specification> [ , ... ]
     # see <target specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-specification
     - match: (?=\b(?i:using)\b)
@@ -8220,6 +8253,9 @@ contexts:
 ###[ JSON CLAUSES ]############################################################
 
   json-clauses:
+    # <json clause> ::= <JSON output clause> | <JSON table columns clause> | <JSON passing clause>
+    #   | <JSON input clause> | <JSON table plan clause> | <JSON constructor null clause>
+    #   | <JSON query wrapper behavior> | <JSON key uniqueness constraint> | ...
     # <JSON returning clause> ::= RETURNING <data type>
     # <JSON output clause> ::= RETURNING <data type> [ FORMAT <JSON representation> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-returning-clause
@@ -8300,7 +8336,8 @@ contexts:
     - include: key-value-separators
 
   inside-json-with-clause:
-    # see <JSON key uniqueness constraint>, <JSON query wrapper behavior>
+    # <json with clause> ::= <JSON query wrapper behavior> WRAPPER
+    #   | <JSON key uniqueness constraint>
     - match: \b{{json_wrapper_modifiers}}\b
       scope: storage.modifier.sql
     - match: \b(?i:unique)\b
@@ -8375,6 +8412,7 @@ contexts:
     - include: else-pop
 
   inside-json-table-columns-clause:
+    # <json table columns clause> ::= <JSON table column definition> [ , ... ]
     # <JSON table column definition> ::= <JSON table ordinality column definition>
     #   | <JSON table regular column definition> | <JSON table formatted column definition>
     #   | <JSON table nested columns>
@@ -8478,6 +8516,7 @@ contexts:
     - include: else-pop
 
   on-table-name-clauses:
+    # <on table name clause> ::= ON <table name>
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: expect-table-name
@@ -9901,6 +9940,7 @@ contexts:
       push: inside-between-predicate
 
   inside-between-predicate:
+    # <between predicate> ::= <expression> <between predicate part 2>
     # see <between predicate part 2>: the lower bound ends at its AND
     - match: \b(?i:asymmetric|symmetric)\b
       scope: keyword.operator.comparison.sql
