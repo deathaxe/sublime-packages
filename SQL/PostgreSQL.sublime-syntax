@@ -3161,16 +3161,11 @@ contexts:
     # inside-return-statement)
     # TODO: prioritize variables over columns when not in a select statement etc.
     - meta_prepend: true
-    # <integer for loop> ::= [ << <label name> >> ] FOR <variable name> IN [ REVERSE ] <expression>
-    #   .. <expression> [ BY <expression> ] LOOP <statement list> END LOOP [ <label name> ]
-    # <query for loop> ::= [ << <label name> >> ] FOR <target> IN <query expression>
-    #   LOOP <statement list> END LOOP [ <label name> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-INTEGER-FOR
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING
+    # see <integer for loop>, <query for loop> (outside function bodies)
     - match: \b(?i:for)\b(?!\s+{{for_non_loop_keywords}}\b)
       scope: keyword.control.loop.sql
       push:
-        - pgsql-inside-for-loop-clause
+        - pgsql-maybe-for-loop-in-clause
         - expect-variable-name
     # <raise statement> ::= RAISE [ <level> ] <format> [ , <expression> [ , ... ] ]
     #   [ USING <raise option> { = | := } <expression> [ , ... ] ]
@@ -3226,17 +3221,27 @@ contexts:
     - include: case-statement
     - include: if-statement
     - include: loop-statement
+    - include: pgsql-for-statement
     - include: while-statement
 
-  inside-return-statement:
-    # see <return statement>: RETURN NEXT | RETURN QUERY
-    - meta_prepend: true
-    - match: \b(?i:next)\b
-      scope: keyword.control.flow.return.sql
-      pop: 1
-    - match: \b(?i:query)\b
-      scope: keyword.control.flow.return.sql
-      set: maybe-query-expression-group
+  pgsql-for-statement:
+    # <integer for loop> ::= [ << <label name> >> ] FOR <variable name> IN [ REVERSE ] <expression>
+    #   .. <expression> [ BY <expression> ] LOOP <statement list> END LOOP [ <label name> ]
+    # <query for loop> ::= [ << <label name> >> ] FOR <variable name> [ , ... ]
+    #   IN <query expression> LOOP <statement list> END LOOP [ <label name> ]
+    # <execute for loop> ::= [ << <label name> >> ] FOR <variable name> [ , ... ]
+    #   IN EXECUTE <expression> [ USING <expression> [ , ... ] ]
+    #   LOOP <statement list> END LOOP [ <label name> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-INTEGER-FOR
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING
+    - match: \b(?i:for)\b
+      scope: keyword.control.loop.sql
+      set:
+        - for-statement-meta
+        - inside-loop-statement
+        - maybe-loop-body-keyword
+        - pgsql-maybe-for-loop-in-clause
+        - fetch-target-list
 
   maybe-loop-body-keyword:
     # <while statement> ::= [ << <label name> >> ] WHILE <expression>
@@ -3248,11 +3253,20 @@ contexts:
       scope: keyword.control.loop.sql
       pop: 1
 
-  pgsql-inside-for-loop-clause:
+  pgsql-maybe-for-loop-in-clause:
     - match: \b(?i:in)\b
       scope: keyword.operator.comparison.sql
-      set: pgsql-for-loop-range
+      set: pgsql-for-loop-source
     - include: else-pop
+
+  pgsql-for-loop-source:
+    # see <query for loop>, <execute for loop>, <integer for loop>
+    - include: execute-statement
+    - include: select-statement
+    - include: values-clause
+    - include: with-clause
+    - match: (?=\S)
+      set: pgsql-for-loop-range
 
   pgsql-for-loop-range:
     # see <integer for loop>: [ REVERSE ] <expression> .. <expression> [ BY <expression> ]
@@ -3260,12 +3274,19 @@ contexts:
       scope: storage.modifier.psql
     - match: \b(?i:by)\b
       scope: keyword.other.sql
-    # the query of a query FOR loop, or the loop body
-    - match: (?=\b{{for_loop_body_begin}}\b)
-      pop: 1
     - include: pop-before-terminator
     - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
+
+  inside-return-statement:
+    # see <return statement>: RETURN NEXT | RETURN QUERY
+    - meta_prepend: true
+    - match: \b(?i:next)\b
+      scope: keyword.control.flow.return.sql
+      pop: 1
+    - match: \b(?i:query)\b
+      scope: keyword.control.flow.return.sql
+      set: maybe-query-expression-group
 
   pgsql-inside-raise-statement:
     - meta_scope: meta.statement.raise.sql
@@ -4524,7 +4545,6 @@ variables:
     (?xi: subtype_opclass | collation | canonical | subtype_diff | multirange_type_name )
   partition_bound_keywords: (?i:in|from|to)
   partition_strategies: (?i:range|list|hash)
-  for_loop_body_begin: (?i:select|execute|loop)
   enable_disable_actions: (?i:enable|disable|force)
   grant_option_kinds: (?i:grant|admin|inherit|set)
   role_object_types: (?i:group|role|user)
