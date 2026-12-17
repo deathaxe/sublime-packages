@@ -2927,6 +2927,9 @@ contexts:
     - include: dml-clauses
     - include: sql-fragments
 
+  insert-statement-end:
+    - include: pop-before-dml-statement-end
+
   inside-insert-columns-and-source:
     # a query after VALUES starts a new statement
     - include: pop-before-query
@@ -2934,9 +2937,6 @@ contexts:
     - include: values-row-groups
     - include: dml-clauses
     - include: sql-fragments
-
-  insert-statement-end:
-    - include: pop-before-dml-statement-end
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
@@ -3218,6 +3218,17 @@ contexts:
         - expect-descriptor-name
     - include: else-pop
 
+  expect-set-role-value:
+    - include: none-constant
+    - include: expect-role-name
+
+  inside-assignment-target-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - include: expect-variable-names
+
   inside-descriptor-information:
     # <get descriptor information> ::= <get header information> [ { , <get header information> }... ]
     #   | VALUE <item number> <get item information> [ { , <get item information> }... ]
@@ -3237,17 +3248,6 @@ contexts:
     - match: \b(?:{{descriptor_header_items}}|{{descriptor_items}})\b
       scope: variable.language.descriptor.sql
     - include: information-assignments
-
-  expect-set-role-value:
-    - include: none-constant
-    - include: expect-role-name
-
-  inside-assignment-target-list:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: comma-separators
-    - include: expect-variable-names
 
   inside-set-constraints-statement:
     - include: pop-before-statement-end
@@ -4722,6 +4722,12 @@ contexts:
     - meta_scope: meta.statement.copy.sql
     - include: immediately-pop
 
+  maybe-copy-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.dynamic.sql
+      set: expect-descriptor-name
+    - include: else-pop
+
   maybe-copy-value:
     - match: \b(?i:value)\b
       scope: keyword.other.dynamic.sql
@@ -4742,12 +4748,6 @@ contexts:
     - include: comma-separators
     - match: \b(?i:data|name|type)\b
       scope: constant.language.sql
-
-  maybe-copy-to:
-    - match: \b(?i:to)\b
-      scope: keyword.other.dynamic.sql
-      set: expect-descriptor-name
-    - include: else-pop
 
   deallocate-statement:
     # <deallocate prepared statement> ::= DEALLOCATE PREPARE <SQL statement name>
@@ -7404,6 +7404,10 @@ contexts:
 
 ###[ IF EXISTS PREDICATES ]####################################################
 
+  exists-keywords:
+    - match: \b(?i:exists)\b
+      scope: support.function.sql
+
   maybe-if-exists-clause:
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.sql
@@ -7421,10 +7425,6 @@ contexts:
       scope: support.function.sql
       pop: 1
     - include: else-pop
-
-  exists-keywords:
-    - match: \b(?i:exists)\b
-      scope: support.function.sql
 
 ###[ IS PREDICATES ]###########################################################
 
@@ -7609,6 +7609,21 @@ contexts:
       pop: 1
     - include: like-else-fail
 
+  like-else-fail:
+    - match: (?=\S)
+      fail: like-predicates
+
+  maybe-like-escape-keyword:
+    - match: \b(?i:escape)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
+  similar-predicate-keywords:
+    # see <similar predicate>: SIMILAR TO <pattern>
+    - match: \b(?i:to)\b
+      scope: keyword.operator.comparison.sql
+
   maybe-like-string-followed-by-escape-hash:
     - meta_include_prototype: false
     - include: similar-predicate-keywords
@@ -7705,19 +7720,9 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - include: inside-like-single-quoted-string
 
-  like-else-fail:
-    - match: (?=\S)
-      fail: like-predicates
-
   maybe-like-escape-fail:
     - match: (?=\b(?i:escape)\b)
       fail: like-predicates
-    - include: else-pop
-
-  maybe-like-escape-keyword:
-    - match: \b(?i:escape)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
     - include: else-pop
 
   maybe-xquery-option-flag-keyword:
@@ -7725,11 +7730,6 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
-
-  similar-predicate-keywords:
-    # see <similar predicate>: SIMILAR TO <pattern>
-    - match: \b(?i:to)\b
-      scope: keyword.operator.comparison.sql
 
 ###[ AS CLAUSES ]##############################################################
 
@@ -7799,6 +7799,28 @@ contexts:
       pop: 1
     - include: else-pop
 
+  maybe-data-type-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-data-type-list
+    - include: else-pop
+
+  inside-data-type-list:
+    # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-type-list
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - include: expect-types
+
+  data-type-lists:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - inside-data-type-list
+        - none-constant
+
   maybe-cast-data-type-list:
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -7810,28 +7832,6 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: assignment-as-operators
-    - include: expect-types
-
-  maybe-data-type-list:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-data-type-list
-    - include: else-pop
-
-  data-type-lists:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push:
-        - inside-data-type-list
-        - none-constant
-
-  inside-data-type-list:
-    # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-type-list
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: comma-separators
     - include: expect-types
 
 ###[ DESCRIPTOR CLAUSES ]######################################################
@@ -8334,16 +8334,6 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
-  expect-types:
-    - match: (?=\S)
-      push: expect-type
-
-  expect-type:
-    - meta_include_prototype: false
-    - include: comments
-    - include: built-in-type
-    - include: expect-user-defined-type
-
   built-in-types:
     # <predefined type> ::= <character string type> | <binary string type> | <numeric type> | ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
@@ -8403,36 +8393,6 @@ contexts:
     - include: comma-separators
     - include: pop-before-terminator
 
-  expect-user-defined-type:
-    - match: (?=\S)
-      set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-defined-type]
-
-  expect-user-defined-type-name:
-    - match: (?=\S)
-      set: inside-user-defined-type
-
-  inside-user-defined-type:
-    # <user-defined type name> ::= [ <schema name> <period> ] <qualified identifier>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-name
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - meta_scope: support.type.sql
-    - match: \.
-      scope: punctuation.accessor.dot.sql
-    - include: inside-unquoted-identifier-part
-
-  maybe-type-modifier:
-    - include: type-modifier-keywords
-    # <array type> ::= <data type> ARRAY
-    #   [ <left bracket or trigraph> <maximum cardinality> <right bracket or trigraph> ]
-    # <multiset type> ::= <data type> MULTISET
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-type
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-type
-    - match: \b(?i:array|multiset)\b
-      scope: storage.type.sql
-      push: maybe-collection-value-constructor
-    - include: else-pop
-
   type-modifier-keywords:
     # <with or without time zone> ::= WITH TIME ZONE | WITHOUT TIME ZONE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-time-zone
@@ -8460,6 +8420,46 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  expect-types:
+    - match: (?=\S)
+      push: expect-type
+
+  expect-type:
+    - meta_include_prototype: false
+    - include: comments
+    - include: built-in-type
+    - include: expect-user-defined-type
+
+  expect-user-defined-type:
+    - match: (?=\S)
+      set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-defined-type]
+
+  inside-user-defined-type:
+    # <user-defined type name> ::= [ <schema name> <period> ] <qualified identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-name
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - meta_scope: support.type.sql
+    - match: \.
+      scope: punctuation.accessor.dot.sql
+    - include: inside-unquoted-identifier-part
+
+  maybe-type-modifier:
+    - include: type-modifier-keywords
+    # <array type> ::= <data type> ARRAY
+    #   [ <left bracket or trigraph> <maximum cardinality> <right bracket or trigraph> ]
+    # <multiset type> ::= <data type> MULTISET
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-type
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-type
+    - match: \b(?i:array|multiset)\b
+      scope: storage.type.sql
+      push: maybe-collection-value-constructor
+    - include: else-pop
+
+  expect-user-defined-type-name:
+    - match: (?=\S)
+      set: inside-user-defined-type
 
   maybe-default-value:
     # see <default clause>
@@ -8688,37 +8688,6 @@ contexts:
     - meta_content_scope: entity.name.struct.other.sql
     - include: immediately-pop
 
-  maybe-other-name-list:
-    - include: other-name-separators
-    - include: else-pop
-
-  other-name-separators:
-    # <name> [ , ... ] (lists of objects, e.g. DROP VIEW a, b in MySQL, PostgreSQL, T-SQL)
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: maybe-other-name
-
-  maybe-other-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - match: '{{indentifier_begin}}'
-      set: [other-name-meta, single-identifier]
-    - include: comments
-    - include: else-pop
-
-  other-names:
-    - include: reserved-words
-    - match: '{{indentifier_begin}}'
-      push:
-        - other-name-meta
-        - maybe-identifier-accessor
-        - identifier-part
-
-  other-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.other-name.sql
-    - include: immediately-pop
-
   expect-partition-creation-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -8879,6 +8848,29 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: expect-index-name
 
+  maybe-other-name-list:
+    - include: other-name-separators
+    - include: else-pop
+
+  other-name-separators:
+    # <name> [ , ... ] (lists of objects, e.g. DROP VIEW a, b in MySQL, PostgreSQL, T-SQL)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-other-name
+
+  maybe-other-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - match: '{{indentifier_begin}}'
+      set: [other-name-meta, single-identifier]
+    - include: comments
+    - include: else-pop
+
+  other-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.other-name.sql
+    - include: immediately-pop
+
   maybe-role-name-list:
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -8908,27 +8900,15 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: expect-table-name
 
-###[ IDENTIFIERS ]#############################################################
-
-  single-identifier:
-    - meta_include_prototype: false
-    - include: pop-before-reserved-word
-    - match: ''
-      set:
+  other-names:
+    - include: reserved-words
+    - match: '{{indentifier_begin}}'
+      push:
+        - other-name-meta
         - maybe-identifier-accessor
         - identifier-part
 
-  identifier-part:
-    # <regular identifier> ::= <identifier body>
-    # <delimited identifier> ::= <double quote> <delimited identifier body> <double quote>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-identifier
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delimited-identifier
-    # ANSI only knows double-quoted "delimited identifiers".
-    # Dialects include `backtick-quoted-identifier-part`
-    # or `single-quoted-identifier-part` as needed.
-    - meta_include_prototype: false
-    - include: double-quoted-identifier-part
-    - include: unquoted-identifier-part
+###[ IDENTIFIERS ]#############################################################
 
   backtick-quoted-identifier-part:
     - match: \`
@@ -8943,18 +8923,7 @@ contexts:
       pop: 1
     - include: identifier-prototype
 
-  double-quoted-identifier-part:
-    - match: \"
-      scope: punctuation.definition.identifier.begin.sql
-      set: inside-double-quoted-identifier-part
-
-  inside-double-quoted-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - match: \"
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
+  identifier-prototype: []
 
   single-quoted-identifier-part:
     - match: \'
@@ -8979,6 +8948,39 @@ contexts:
         - maybe-unicode-escape-specifier
         - inside-double-quoted-identifier-part
 
+  inside-double-quoted-identifier-part:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - match: \"
+      scope: punctuation.definition.identifier.end.sql
+      pop: 1
+    - include: identifier-prototype
+
+  single-identifier:
+    - meta_include_prototype: false
+    - include: pop-before-reserved-word
+    - match: ''
+      set:
+        - maybe-identifier-accessor
+        - identifier-part
+
+  identifier-part:
+    # <regular identifier> ::= <identifier body>
+    # <delimited identifier> ::= <double quote> <delimited identifier body> <double quote>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-identifier
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delimited-identifier
+    # ANSI only knows double-quoted "delimited identifiers".
+    # Dialects include `backtick-quoted-identifier-part`
+    # or `single-quoted-identifier-part` as needed.
+    - meta_include_prototype: false
+    - include: double-quoted-identifier-part
+    - include: unquoted-identifier-part
+
+  double-quoted-identifier-part:
+    - match: \"
+      scope: punctuation.definition.identifier.begin.sql
+      set: inside-double-quoted-identifier-part
+
   unquoted-identifier-part:
     - match: (?=\S)
       set: inside-unquoted-identifier-part
@@ -9001,8 +9003,6 @@ contexts:
         1: punctuation.accessor.dot.sql
       set: single-identifier
     - include: immediately-pop
-
-  identifier-prototype: []
 
 ###[ LITERALS ]################################################################
 
@@ -9126,18 +9126,6 @@ contexts:
 
 ###[ LITERAL STRINGS ]#########################################################
 
-  strings:
-    - include: single-quoted-national-strings
-    - include: single-quoted-charset-strings
-    - include: single-quoted-hex-strings
-    - include: single-quoted-strings
-
-  string:
-    - include: single-quoted-national-string
-    - include: single-quoted-charset-string
-    - include: single-quoted-hex-string
-    - include: single-quoted-string
-
   dollar-quoted-strings:
     # $tag$ string content $tag$ (PostgreSQL <dollar-quoted string constant>,
     # MySQL <library code>)
@@ -9163,65 +9151,6 @@ contexts:
       scope: punctuation.definition.string.end.sql
       pop: 1
 
-  single-quoted-charset-strings:
-    # <character string literal> ::= [ <introducer> <character set specification> ]
-    #   <quote> [ <character representation> ... ] <quote> [ ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
-    - match: \b(_\w+)(\')
-      captures:
-        1: storage.modifier.charset.sql
-        2: punctuation.definition.string.begin.sql
-      push: inside-single-quoted-string
-
-  single-quoted-charset-string:
-    # <character string literal> ::= [ <introducer> <character set specification> ]
-    #   <quote> [ <character representation> ... ] <quote> [ ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
-    - match: \b(_\w+)(\')
-      captures:
-        1: storage.modifier.charset.sql
-        2: punctuation.definition.string.begin.sql
-      set: inside-single-quoted-string
-
-  single-quoted-hex-strings:
-    # <binary string literal> ::= X <quote> [ <space> ... ]
-    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] <quote> [ ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
-    - match: \b(?i:X)\'
-      scope: punctuation.definition.string.begin.sql
-      push: inside-single-quoted-hex-string
-
-  single-quoted-hex-string:
-    # <binary string literal> ::= X <quote> [ <space> ... ]
-    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] <quote> [ ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
-    - match: \b(?i:X)\'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-single-quoted-hex-string
-
-  inside-single-quoted-hex-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
-    - include: single-quoted-string-end
-    - match: '[^\h\s'']+'
-      scope: invalid.illegal.not-a-hex-digit.sql
-
-  single-quoted-national-strings:
-    # <national character string literal> ::=
-    #   N <quote> [ <character representation> ... ] <quote> [ ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
-    - match: \b(?i:N)\'
-      scope: punctuation.definition.string.begin.sql
-      push: inside-single-quoted-string
-
-  single-quoted-national-string:
-    # <national character string literal> ::=
-    #   N <quote> [ <character representation> ... ] <quote> [ ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
-    - match: \b(?i:N)\'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-single-quoted-string
-
   single-quoted-unicode-strings:
     # <Unicode character string literal> ::= [ <introducer> <character set specification> ]
     #   U <ampersand> <quote> [ <Unicode representation> ... ] <quote>
@@ -9245,28 +9174,6 @@ contexts:
       set:
         - maybe-unicode-escape-specifier
         - inside-single-quoted-string
-
-  maybe-unicode-escape-specifier:
-    # <Unicode escape specifier> ::= [ UESCAPE <quote> <Unicode escape character> <quote> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-escape-specifier
-    - match: \b(?i:uescape)\b
-      scope: keyword.other.sql
-      set: maybe-single-string
-    - include: else-pop
-
-  maybe-single-string:
-    - include: string
-    - include: else-pop
-
-  single-quoted-strings:
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      push: inside-single-quoted-string
-
-  single-quoted-string:
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-single-quoted-string
 
   inside-single-quoted-string:
     - meta_include_prototype: false
@@ -9293,6 +9200,99 @@ contexts:
 
   string-prototype: []
 
+  maybe-unicode-escape-specifier:
+    # <Unicode escape specifier> ::= [ UESCAPE <quote> <Unicode escape character> <quote> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-escape-specifier
+    - match: \b(?i:uescape)\b
+      scope: keyword.other.sql
+      set: maybe-single-string
+    - include: else-pop
+
+  maybe-single-string:
+    - include: string
+    - include: else-pop
+
+  string:
+    - include: single-quoted-national-string
+    - include: single-quoted-charset-string
+    - include: single-quoted-hex-string
+    - include: single-quoted-string
+
+  single-quoted-charset-string:
+    # <character string literal> ::= [ <introducer> <character set specification> ]
+    #   <quote> [ <character representation> ... ] <quote> [ ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
+    - match: \b(_\w+)(\')
+      captures:
+        1: storage.modifier.charset.sql
+        2: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-string
+
+  single-quoted-hex-string:
+    # <binary string literal> ::= X <quote> [ <space> ... ]
+    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] <quote> [ ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
+    - match: \b(?i:X)\'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-hex-string
+
+  inside-single-quoted-hex-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.single.sql
+    - include: single-quoted-string-end
+    - match: '[^\h\s'']+'
+      scope: invalid.illegal.not-a-hex-digit.sql
+
+  single-quoted-national-string:
+    # <national character string literal> ::=
+    #   N <quote> [ <character representation> ... ] <quote> [ ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
+    - match: \b(?i:N)\'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-string
+
+  single-quoted-string:
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-string
+
+  strings:
+    - include: single-quoted-national-strings
+    - include: single-quoted-charset-strings
+    - include: single-quoted-hex-strings
+    - include: single-quoted-strings
+
+  single-quoted-charset-strings:
+    # <character string literal> ::= [ <introducer> <character set specification> ]
+    #   <quote> [ <character representation> ... ] <quote> [ ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
+    - match: \b(_\w+)(\')
+      captures:
+        1: storage.modifier.charset.sql
+        2: punctuation.definition.string.begin.sql
+      push: inside-single-quoted-string
+
+  single-quoted-hex-strings:
+    # <binary string literal> ::= X <quote> [ <space> ... ]
+    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] <quote> [ ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
+    - match: \b(?i:X)\'
+      scope: punctuation.definition.string.begin.sql
+      push: inside-single-quoted-hex-string
+
+  single-quoted-national-strings:
+    # <national character string literal> ::=
+    #   N <quote> [ <character representation> ... ] <quote> [ ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
+    - match: \b(?i:N)\'
+      scope: punctuation.definition.string.begin.sql
+      push: inside-single-quoted-string
+
+  single-quoted-strings:
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      push: inside-single-quoted-string
+
   unquoted-string:
     - match: '{{simple_identifier_begin}}'
       set: inside-unquoted-string
@@ -9315,6 +9315,10 @@ contexts:
     - match: ':='
       scope: keyword.operator.assignment.sql
 
+  comma-separators:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+
   dereference-operators:
     # <dereference operation> ::= <reference value expression> -> <attribute name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dereference-operation
@@ -9322,76 +9326,10 @@ contexts:
       scope: punctuation.accessor.arrow.sql
       pop: 1
 
-  comma-separators:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-
   maybe-assignment-as:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       pop: 1
-    - include: else-pop
-
-  logical-operators:
-    - include: is-predicates
-    # <in predicate> ::= <row value predicand> [ NOT ] IN <in predicate value>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
-    - match: \b(?i:in)\b
-      scope: keyword.operator.comparison.sql
-    # <overlaps predicate part 2> ::= OVERLAPS <row value predicand 2>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
-    - match: \b(?i:overlaps)\b(?=\s*\()
-      scope: keyword.operator.comparison.sql
-    # <unique predicate> ::= UNIQUE <table subquery>
-    # <match predicate part 2> ::= MATCH [ UNIQUE ] [ SIMPLE | PARTIAL | FULL ] <table subquery>
-    # UNIQUE and MATCH predicates take a table subquery
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2
-    # (the lookaheads leave MySQL MATCH ... AGAINST and UNIQUE constraints alone)
-    - match: \b(?i:unique)\b(?=\s*\(\s*{{subquery_start}}\b)
-      scope: support.function.sql
-    - match: |-
-        (?x)\b(?i:match)\b
-        (?= \s+ (?i: unique | simple | partial | full ) \b | \s* \( \s* {{subquery_start}} \b )
-      scope: keyword.operator.comparison.sql
-      push: maybe-match-predicate-keyword
-    # <exists predicate> ::= EXISTS <table subquery>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
-    - include: exists-keywords
-    # <between predicate part 2> ::= [ NOT ] BETWEEN [ ASYMMETRIC | SYMMETRIC ]
-    #   <row value predicand> AND <row value predicand>
-    # <boolean value expression> ::= <boolean term> | <boolean value expression> OR <boolean term>
-    # <boolean term> ::= <boolean factor> | <boolean term> AND <boolean factor>
-    # <boolean factor> ::= [ NOT ] <boolean test>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate-part-2
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-value-expression
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-term
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-factor
-    - match: \b{{logical_operator_keywords}}\b
-      scope: keyword.operator.logical.sql
-    - match: \b(?i:between)\b
-      scope: keyword.operator.comparison.sql
-      push: inside-between-predicate
-
-  inside-between-predicate:
-    # see <between predicate part 2>: the lower bound ends at its AND
-    - match: \b(?i:asymmetric|symmetric)\b
-      scope: keyword.operator.comparison.sql
-    - match: \b(?i:and)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    # (a BETWEEN missing its AND ends with its statement)
-    - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
-
-  not-operators:
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
-
-  maybe-match-predicate-keyword:
-    - match: \b(?i:unique|simple|partial|full)\b
-      scope: keyword.operator.comparison.sql
     - include: else-pop
 
   maybe-operator:
@@ -9473,6 +9411,10 @@ contexts:
       pop: 1
     - include: else-pop
 
+  not-operators:
+    - match: \b(?i:not)\b
+      scope: keyword.operator.logical.sql
+
   operators:
     # <comp op> ::= = | <> | < | > | <= | >=
     # <concatenation> ::= <character value expression> || <character factor>
@@ -9493,6 +9435,64 @@ contexts:
       scope: keyword.operator.arithmetic.sql
     - include: logical-operators
 
+  logical-operators:
+    - include: is-predicates
+    # <in predicate> ::= <row value predicand> [ NOT ] IN <in predicate value>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
+    # <overlaps predicate part 2> ::= OVERLAPS <row value predicand 2>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
+    - match: \b(?i:overlaps)\b(?=\s*\()
+      scope: keyword.operator.comparison.sql
+    # <unique predicate> ::= UNIQUE <table subquery>
+    # <match predicate part 2> ::= MATCH [ UNIQUE ] [ SIMPLE | PARTIAL | FULL ] <table subquery>
+    # UNIQUE and MATCH predicates take a table subquery
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2
+    # (the lookaheads leave MySQL MATCH ... AGAINST and UNIQUE constraints alone)
+    - match: \b(?i:unique)\b(?=\s*\(\s*{{subquery_start}}\b)
+      scope: support.function.sql
+    - match: |-
+        (?x)\b(?i:match)\b
+        (?= \s+ (?i: unique | simple | partial | full ) \b | \s* \( \s* {{subquery_start}} \b )
+      scope: keyword.operator.comparison.sql
+      push: maybe-match-predicate-keyword
+    # <exists predicate> ::= EXISTS <table subquery>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
+    - include: exists-keywords
+    # <between predicate part 2> ::= [ NOT ] BETWEEN [ ASYMMETRIC | SYMMETRIC ]
+    #   <row value predicand> AND <row value predicand>
+    # <boolean value expression> ::= <boolean term> | <boolean value expression> OR <boolean term>
+    # <boolean term> ::= <boolean factor> | <boolean term> AND <boolean factor>
+    # <boolean factor> ::= [ NOT ] <boolean test>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate-part-2
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-value-expression
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-term
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-factor
+    - match: \b{{logical_operator_keywords}}\b
+      scope: keyword.operator.logical.sql
+    - match: \b(?i:between)\b
+      scope: keyword.operator.comparison.sql
+      push: inside-between-predicate
+
+  inside-between-predicate:
+    # see <between predicate part 2>: the lower bound ends at its AND
+    - match: \b(?i:asymmetric|symmetric)\b
+      scope: keyword.operator.comparison.sql
+    - match: \b(?i:and)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    # (a BETWEEN missing its AND ends with its statement)
+    - include: pop-before-reserved-word-except-call
+    - include: expressions-or-column-names
+
+  maybe-match-predicate-keyword:
+    - match: \b(?i:unique|simple|partial|full)\b
+      scope: keyword.operator.comparison.sql
+    - include: else-pop
+
   period-predicates:
     # <period predicate> ::= <period predicand 1> { OVERLAPS | EQUALS | CONTAINS | PRECEDES
     #   | SUCCEEDS | IMMEDIATELY PRECEDES | IMMEDIATELY SUCCEEDS } <period predicand 2>
@@ -9508,9 +9508,11 @@ contexts:
 
 ###[ VARIABLES ]###############################################################
 
-  maybe-parameter:
-    - include: host-parameter
-    - include: maybe-other-name
+  dynamic-parameters:
+    # <dynamic parameter specification> ::= <question mark>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dynamic-parameter-specification
+    - match: \?
+      scope: constant.other.wildcard.questionmark.sql
 
   host-parameters:
     # <embedded variable name> ::= <colon> <host identifier>
@@ -9532,11 +9534,9 @@ contexts:
     - meta_scope: variable.parameter.sql
     - include: inside-unquoted-identifier-part
 
-  dynamic-parameters:
-    # <dynamic parameter specification> ::= <question mark>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dynamic-parameter-specification
-    - match: \?
-      scope: constant.other.wildcard.questionmark.sql
+  maybe-parameter:
+    - include: host-parameter
+    - include: maybe-other-name
 
   percent-wildcards:
     # LIKE patterns, SQL/PGQ label expressions

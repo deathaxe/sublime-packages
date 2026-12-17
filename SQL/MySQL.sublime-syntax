@@ -3250,21 +3250,6 @@ contexts:
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
-  mysql-multiple-table-targets:
-    # <table name> [ , <table name> ] ... of multiple table DELETE and UPDATE statements
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - maybe-table-alias
-        - target-table
-
-  maybe-table-alias:
-    # see <table factor>
-    - meta_prepend: true
-    - match: (?={{table_alias_end}}\b)
-      pop: 1
-    - include: mysql-insert-partition-clauses
-
   maybe-after-table-name:
     # <table factor> ::=
     #     <table name> [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <alias> ]
@@ -3275,6 +3260,13 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
     - meta_prepend: true
     - include: mysql-index-hint-lists
+
+  maybe-table-alias:
+    # see <table factor>
+    - meta_prepend: true
+    - match: (?={{table_alias_end}}\b)
+      pop: 1
+    - include: mysql-insert-partition-clauses
 
   table-subquery:
     # <escaped table reference> ::= <table reference> | { OJ <table reference> }
@@ -3335,6 +3327,14 @@ contexts:
       push:
         - maybe-join-condition
         - table-or-subquery
+
+  mysql-multiple-table-targets:
+    # <table name> [ , <table name> ] ... of multiple table DELETE and UPDATE statements
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - maybe-table-alias
+        - target-table
 
 ###[ INDEX HINTS ]#############################################################
 
@@ -3736,6 +3736,19 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
+  built-in-types:
+    - meta_prepend: true
+    # <enum type> ::= ENUM ( <string literal> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/enum.html
+    - match: \b(?i:enum)\b
+      scope: storage.type.sql
+      push: maybe-group
+    # <set type> ::= SET ( <string literal> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/set.html
+    - match: \b(?i:set)(?=\s*\()
+      scope: storage.type.sql
+      push: maybe-group
+
   built-in-type:
     - meta_prepend: true
     # <json table column> ::= <column name> FOR ORDINALITY
@@ -3772,33 +3785,13 @@ contexts:
       pop: 1
     - include: else-pop
 
-  built-in-types:
-    - meta_prepend: true
-    # <enum type> ::= ENUM ( <string literal> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/enum.html
-    - match: \b(?i:enum)\b
-      scope: storage.type.sql
-      push: maybe-group
-    # <set type> ::= SET ( <string literal> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/set.html
-    - match: \b(?i:set)(?=\s*\()
-      scope: storage.type.sql
-      push: maybe-group
-
   mysql-intervals:
     # <temporal interval> ::= INTERVAL <expression> <unit>
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
     - match: \b(?i:interval)\b
       scope: storage.type.interval.sql
 
-###[ IDENTIFIERS ]#############################################################
-
-  identifier-part:
-    # <quoted identifier> ::= ` <quoted identifier character> ... `
-    # https://dev.mysql.com/doc/refman/26.10/en/identifiers.html
-    - meta_prepend: true
-    - include: backtick-quoted-identifier-part
-    - include: single-quoted-identifier-part
+###[ OBJECTS ]#################################################################
 
   user-identifier-accessor:
     # <account name> ::= <user name> [ @ <host name> ]
@@ -3810,6 +3803,8 @@ contexts:
       captures:
         1: punctuation.accessor.at.sql
       set: mysql-identifier-host-part
+
+###[ IDENTIFIERS ]#############################################################
 
   mysql-identifier-host-part:
     - meta_include_prototype: false
@@ -3835,6 +3830,13 @@ contexts:
         3: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-part
+
+  identifier-part:
+    # <quoted identifier> ::= ` <quoted identifier character> ... `
+    # https://dev.mysql.com/doc/refman/26.10/en/identifiers.html
+    - meta_prepend: true
+    - include: backtick-quoted-identifier-part
+    - include: single-quoted-identifier-part
 
 ###[ LITERALS ]################################################################
 
@@ -3871,44 +3873,27 @@ contexts:
 
 ###[ LITERAL STRINGS ]#########################################################
 
-  strings:
-    - meta_append: true
-    - include: mysql-double-quoted-strings
-    - include: mysql-single-quoted-bit-strings
+  mysql-inside-json-accessor-string:
+    # <json path> ::= ' $ [ { . <key name> | [ <array index> ] } ... ] '
+    # https://dev.mysql.com/doc/refman/26.10/en/json.html
+    - meta_include_prototype: false
+    - meta_content_scope: meta.string.mysql meta.json-accessor.mysql
+    - match: \'
+      scope: meta.string.mysql punctuation.definition.string.end.mysql
+      pop: 1
+    - include: string-prototype
+    # <key name> ::= <ECMAScript identifier> | " <character> ... "
+    - match: \"[^"']*\"
+      scope: variable.other.member.mysql
+    - match: '[$.\[\]]'
+      scope: punctuation.accessor.mysql
+    - match: \w+
+      scope: variable.other.member.mysql
 
   string:
     - meta_append: true
     - include: mysql-double-quoted-string
     - include: mysql-single-quoted-bit-string
-
-  mysql-single-quoted-bit-strings:
-    # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
-    # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
-    - match: \b(?i:b)\'
-      scope: punctuation.definition.string.begin.sql
-      push: mysql-inside-single-quoted-bit-string
-
-  mysql-single-quoted-bit-string:
-    # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
-    # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
-    - match: \b(?i:b)\'
-      scope: punctuation.definition.string.begin.sql
-      set: mysql-inside-single-quoted-bit-string
-
-  mysql-inside-single-quoted-bit-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
-    - include: single-quoted-string-end
-    - match: '[^01'']+'
-      scope: invalid.illegal.not-a-bit.sql
-
-  mysql-double-quoted-strings:
-    # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
-    #   (unless ANSI_QUOTES SQL mode is enabled)
-    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
-    - match: \"
-      scope: punctuation.definition.string.begin.sql
-      push: mysql-inside-double-quoted-string
 
   mysql-double-quoted-string:
     # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
@@ -3932,22 +3917,39 @@ contexts:
     - match: \"\"
       scope: constant.character.escape.sql
 
-  mysql-inside-json-accessor-string:
-    # <json path> ::= ' $ [ { . <key name> | [ <array index> ] } ... ] '
-    # https://dev.mysql.com/doc/refman/26.10/en/json.html
+  mysql-single-quoted-bit-string:
+    # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
+    # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
+    - match: \b(?i:b)\'
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-single-quoted-bit-string
+
+  mysql-inside-single-quoted-bit-string:
     - meta_include_prototype: false
-    - meta_content_scope: meta.string.mysql meta.json-accessor.mysql
-    - match: \'
-      scope: meta.string.mysql punctuation.definition.string.end.mysql
-      pop: 1
-    - include: string-prototype
-    # <key name> ::= <ECMAScript identifier> | " <character> ... "
-    - match: \"[^"']*\"
-      scope: variable.other.member.mysql
-    - match: '[$.\[\]]'
-      scope: punctuation.accessor.mysql
-    - match: \w+
-      scope: variable.other.member.mysql
+    - meta_scope: meta.string.sql string.quoted.single.sql
+    - include: single-quoted-string-end
+    - match: '[^01'']+'
+      scope: invalid.illegal.not-a-bit.sql
+
+  strings:
+    - meta_append: true
+    - include: mysql-double-quoted-strings
+    - include: mysql-single-quoted-bit-strings
+
+  mysql-double-quoted-strings:
+    # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
+    #   (unless ANSI_QUOTES SQL mode is enabled)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
+    - match: \"
+      scope: punctuation.definition.string.begin.sql
+      push: mysql-inside-double-quoted-string
+
+  mysql-single-quoted-bit-strings:
+    # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
+    # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
+    - match: \b(?i:b)\'
+      scope: punctuation.definition.string.begin.sql
+      push: mysql-inside-single-quoted-bit-string
 
 ###[ OPERATORS ]###############################################################
 

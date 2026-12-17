@@ -6202,10 +6202,6 @@ contexts:
         - maybe-table-alias
         - tsql-maybe-table-function-argument-list
 
-  table-name-or-function-call:
-    - meta_prepend: true
-    - include: tsql-temporary-table-name
-
   tsql-maybe-table-function-argument-list:
     - meta_include_prototype: false
     - meta_scope: meta.function-call.sql
@@ -6232,9 +6228,23 @@ contexts:
         - maybe-column-declaration-list
     - include: else-pop
 
+  table-name-or-function-call:
+    - meta_prepend: true
+    - include: tsql-temporary-table-name
+
   maybe-table-name-fail-if-function-call:
     - meta_prepend: true
     - include: tsql-legacy-table-hints
+
+  tsql-temporary-table-name:
+    - match: \#{1,2}
+      scope: punctuation.definition.variable.tsql
+      set: tsql-inside-temporary-table-name
+
+  tsql-inside-temporary-table-name:
+    - meta_include_prototype: false
+    - meta_scope: meta.table-name.sql
+    - include: inside-unquoted-identifier-part
 
   table-subquery:
     - meta_append: true
@@ -6277,16 +6287,6 @@ contexts:
     - match: \#{1,2}
       scope: punctuation.definition.variable.tsql
       push: tsql-inside-temporary-table-name
-
-  tsql-temporary-table-name:
-    - match: \#{1,2}
-      scope: punctuation.definition.variable.tsql
-      set: tsql-inside-temporary-table-name
-
-  tsql-inside-temporary-table-name:
-    - meta_include_prototype: false
-    - meta_scope: meta.table-name.sql
-    - include: inside-unquoted-identifier-part
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
@@ -6697,15 +6697,6 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
-  expect-type:
-    # <computed column definition> ::= <column name> AS <computed column expression>
-    #   [ PERSISTED [ NOT NULL ] ] ...
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: tsql-computed-column-definition
-
   built-in-type:
     # <data type> ::= [ <type schema name> . ] <type name>
     #   [ ( <precision> [ , <scale> ] | MAX ) ] (optionally enclosed in brackets)
@@ -6760,10 +6751,14 @@ contexts:
       pop: 1
     - include: else-pop
 
-  inside-user-type:
-    # see <data type>: [ <type schema name> . ] <type name>
+  expect-type:
+    # <computed column definition> ::= <column name> AS <computed column expression>
+    #   [ PERSISTED [ NOT NULL ] ] ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - meta_prepend: true
-    - include: tsql-variables
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: tsql-computed-column-definition
 
   maybe-type-modifier:
     - meta_prepend: true
@@ -6793,6 +6788,11 @@ contexts:
     - match: \b(?i:persisted)\b
       scope: storage.modifier.tsql
     - include: expressions-or-column-names
+
+  inside-user-type:
+    # see <data type>: [ <type schema name> . ] <type name>
+    - meta_prepend: true
+    - include: tsql-variables
 
   maybe-default-value:
     # see <procedure parameter>: [ = <default> ] [ OUT | OUTPUT | READONLY ]
@@ -6825,6 +6825,14 @@ contexts:
     - match: \b(?i:global)\b
       scope: storage.modifier.tsql
 
+  maybe-after-table-alias-name:
+    # <table source> ::= <table or view name> [ FOR SYSTEM_TIME <system time> ]
+    #   [ [ AS ] <table alias> ] [ <tablesample clause> ] [ WITH ( <table hint> [ [ , ] ... ] ) ]
+    #   | ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
+    - meta_prepend: true
+    - include: tsql-table-sample-hints
+
   expect-table-creation-name:
     - meta_prepend: true
     - include: tsql-temporary-table-creation-name
@@ -6836,14 +6844,6 @@ contexts:
   expect-table-name:
     - meta_prepend: true
     - include: tsql-temporary-table-name
-
-  maybe-after-table-alias-name:
-    # <table source> ::= <table or view name> [ FOR SYSTEM_TIME <system time> ]
-    #   [ [ AS ] <table alias> ] [ <tablesample clause> ] [ WITH ( <table hint> [ [ , ] ... ] ) ]
-    #   | ...
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
-    - meta_prepend: true
-    - include: tsql-table-sample-hints
 
   tsql-expect-filegroup-name:
     # prevent prototypes from inheriting syntaxes
@@ -6870,10 +6870,6 @@ contexts:
     - include: tsql-square-bracketed-identifier-part
     - include: single-quoted-identifier-part
 
-  inside-unquoted-identifier-part:
-    - meta_prepend: true
-    - include: tsql-variables
-
   tsql-square-bracketed-identifier-part:
     # <delimited identifier> ::= <left bracket> <identifier> <right bracket>
     #   | <double quote> <identifier> <double quote>
@@ -6889,6 +6885,10 @@ contexts:
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
+
+  inside-unquoted-identifier-part:
+    - meta_prepend: true
+    - include: tsql-variables
 
 ###[ LITERALS ]################################################################
 
