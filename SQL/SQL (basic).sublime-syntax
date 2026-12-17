@@ -4320,7 +4320,64 @@ contexts:
     - include: pop-before-terminator
     - include: control-statement
     - include: statement
+    - include: control-keywords
     - include: sql-fragments
+
+  control-keywords:
+    # see <if statement>, <loop statement>, <while statement>, <repeat statement>,
+    # <for statement>
+    # keywords of control statements without their statement (partial or broken code) keep
+    # their scopes, starting nothing
+    - include: psm-end-keywords
+    - include: then-keywords
+    - include: elseif-keywords
+    - include: else-keywords
+    - match: \b(?i:until)\b
+      scope: keyword.control.loop.sql
+
+  else-keywords:
+    # ELSE of CASE expressions and IF statements
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+
+  elseif-keywords:
+    - match: \b{{elseif_keywords}}\b
+      scope: keyword.control.conditional.elseif.sql
+
+  psm-end-keywords:
+    # see <if statement>, <loop statement>, <while statement>, <repeat statement>,
+    # <for statement>: END IF, END { LOOP | WHILE | REPEAT | FOR } [ <label name> ]
+    # (END alone ends a compound statement, so these are one keyword each)
+    - match: \b(?i:end\s+if)\b
+      scope: keyword.control.conditional.endif.sql
+    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
+      scope: keyword.control.loop.end.sql
+      push: maybe-label-name
+
+  maybe-label-name:
+    # the label follows on the same line
+    - match: (?=\b{{simple_identifier}}\s*;)
+      set: expect-label-name
+    - include: pop-at-end-of-line
+    - include: else-pop
+
+  expect-label-name:
+    # <label name> ::= <identifier>
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [label-name-meta, single-identifier]
+
+  label-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.label-name.sql
+    - include: immediately-pop
+
+  then-keywords:
+    # THEN of CASE expressions and IF statements
+    - match: \b(?i:then)\b
+      scope: keyword.control.conditional.then.sql
 
   control-statement:
     # <SQL control statement> ::= <call statement> | <return statement>
@@ -4355,26 +4412,6 @@ contexts:
     - match: \b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b)
       scope: keyword.control.flow.end.sql
       set: maybe-label-name
-
-  maybe-label-name:
-    # the label follows on the same line
-    - match: (?=\b{{simple_identifier}}\s*;)
-      set: expect-label-name
-    - include: pop-at-end-of-line
-    - include: else-pop
-
-  expect-label-name:
-    # <label name> ::= <identifier>
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [label-name-meta, single-identifier]
-
-  label-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.label-name.sql
-    - include: immediately-pop
 
   compound-statement-list-item:
     # a statement of a compound statement (END alone ends the compound statement)
@@ -4476,11 +4513,6 @@ contexts:
     # used by Cassandra
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.sql
-
-  else-keywords:
-    # ELSE of CASE expressions and IF statements
-    - match: \b(?i:else)\b
-      scope: keyword.control.conditional.else.sql
 
   exit-statements:
     # see <handler type>
@@ -4585,8 +4617,7 @@ contexts:
     # see <if statement>: IF (not the IF() function of MySQL), THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
     - match: \b(?i:if)\b(?!{{if_function_args}})
       scope: keyword.control.conditional.if.sql
-    - match: \b{{elseif_keywords}}\b
-      scope: keyword.control.conditional.elseif.sql
+    - include: elseif-keywords
     - include: then-statements
     - include: else-statements
 
@@ -4692,33 +4723,6 @@ contexts:
     - meta_scope: meta.statement.loop.sql
     - include: immediately-pop
 
-  psm-statements:
-    # used by AnsiSQL and MySQL
-    # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
-    - include: statement-labels
-    - include: psm-end-keywords
-
-  psm-end-keywords:
-    # see <if statement>, <loop statement>, <while statement>, <repeat statement>,
-    # <for statement>: END IF, END { LOOP | WHILE | REPEAT | FOR } [ <label name> ]
-    # (END alone ends a compound statement, so these are one keyword each)
-    - match: \b(?i:end\s+if)\b
-      scope: keyword.control.conditional.endif.sql
-    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
-      scope: keyword.control.loop.end.sql
-      push: maybe-label-name
-
-  statement-labels:
-    # <beginning label> ::= <statement label>
-    # <statement label> ::= <identifier>
-    # labels precede BEGIN, LOOP, WHILE, REPEAT and FOR statements
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#beginning-label
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#statement-label
-    - match: ({{simple_identifier}})\s*(:)(?=\s*{{psm_labeled_statements}}\b)
-      captures:
-        1: entity.name.label.sql
-        2: punctuation.separator.label.sql
-
   repeat-statement:
     # used by AnsiSQL and MySQL
     # <repeat statement> ::= [ <beginning label> : ] REPEAT <statement list>
@@ -4813,10 +4817,16 @@ contexts:
       pop: 1
     - include: else-pop
 
-  then-keywords:
-    # THEN of CASE expressions and IF statements
-    - match: \b(?i:then)\b
-      scope: keyword.control.conditional.then.sql
+  statement-labels:
+    # <beginning label> ::= <statement label>
+    # <statement label> ::= <identifier>
+    # labels precede BEGIN, LOOP, WHILE, REPEAT and FOR statements
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#beginning-label
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#statement-label
+    - match: ({{simple_identifier}})\s*(:)(?=\s*{{psm_labeled_statements}}\b)
+      captures:
+        1: entity.name.label.sql
+        2: punctuation.separator.label.sql
 
   while-statement:
     # used by AnsiSQL and MySQL

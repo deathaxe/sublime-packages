@@ -3354,7 +3354,7 @@ BEGIN ATOMIC
 --                                                                                                                   ^^^^^^ keyword.control.conditional.endif.sql
 --                                                                                                                         ^ punctuation.terminator.statement.sql
 
--- ELSIF <search condition> THEN (PL/pgSQL, no SQL/PSM keyword; THEN without IF statement)
+-- ELSIF <search condition> THEN (PL/pgSQL, no SQL/PSM keyword; THEN without IF statement keeps its scope)
         ELSIF i > 8 THEN LEAVE lbl;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
@@ -3362,7 +3362,7 @@ BEGIN ATOMIC
 --            ^ meta.column-name.sql
 --              ^ keyword.operator.comparison.sql
 --                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                  ^^^^ - keyword.control
+--                  ^^^^ keyword.control.conditional.then.sql
 --                       ^^^^^ keyword.control.flow.sql
 --                             ^^^ meta.label-name.sql
 --                                ^ punctuation.terminator.statement.sql
@@ -5483,6 +5483,30 @@ BEGIN
     RETURN 4
 --^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --  ^^^^^^ keyword.control.flow.return.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- ^ - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN THEN ... ; ELSEIF ... ; ELSE ... ; UNTIL ... ; END IF ; END LOOP <label name> ; END (keywords of control statements without their statement)
+CREATE PROCEDURE p()
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+  THEN SELECT 1;
+--^^^^ keyword.control.conditional.then.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
+  ELSEIF a;
+--^^^^^^ keyword.control.conditional.elseif.sql
+  ELSE SELECT 2;
+--^^^^ keyword.control.conditional.else.sql
+--     ^^^^^^ keyword.other.verb.dml.sql
+  UNTIL a;
+--^^^^^ keyword.control.loop.sql
+  END IF;
+--^^^^^^ keyword.control.conditional.endif.sql
+  END LOOP l;
+--^^^^^^^^ keyword.control.loop.end.sql
+--         ^ meta.label-name.sql
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
 -- ^ - meta.block

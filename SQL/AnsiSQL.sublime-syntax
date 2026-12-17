@@ -86,7 +86,7 @@ contexts:
     - include: repeat-statement
     - include: signal-statement
     - include: while-statement
-    - include: psm-statements
+    - include: statement-labels
 
 ###[ DECLARE STATEMENTS ]######################################################
 
