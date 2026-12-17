@@ -208,6 +208,7 @@ contexts:
       scope: keyword.other.ddl.sql
 
   create-with-clauses:
+    # used by PostgreSQL and T-SQL
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -215,6 +216,7 @@ contexts:
         - inside-create-with-clause
 
   inside-create-with-clause:
+    # used by T-SQL
     # hook for the options of dialect WITH clauses of CREATE statements
     - include: else-pop
 
@@ -225,6 +227,7 @@ contexts:
 ###[ DDL CREATE ASSERTION STATEMENTS ]#########################################
 
   create-assertion:
+    # used by ANSI SQL
     # <assertion definition> ::= CREATE ASSERTION <constraint name>
     #   CHECK ( <search condition> ) [ <constraint characteristics> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#assertion-definition
@@ -248,6 +251,7 @@ contexts:
 ###[ DDL CREATE CAST STATEMENTS ]##############################################
 
   create-cast:
+    # used by ANSI SQL and PostgreSQL
     # <user-defined cast definition> ::= CREATE CAST ( <source data type> AS <target data type> )
     #   WITH <cast function> [ AS ASSIGNMENT ]
     # (AS IMPLICIT is a PostgreSQL extension)
@@ -272,6 +276,7 @@ contexts:
 ###[ DDL CREATE CHARACTER SET STATEMENTS ]#####################################
 
   create-character-set:
+    # used by ANSI SQL
     # <character set definition> ::= CREATE CHARACTER SET <character set name> [ AS ]
     #   <character set source> [ <collate clause> ]
     # <character set source> ::= GET <character set specification>
@@ -300,6 +305,7 @@ contexts:
 ###[ DDL CREATE COLLATION STATEMENTS ]#########################################
 
   create-collation:
+    # used by ANSI SQL and PostgreSQL
     # <collation definition> ::= CREATE COLLATION <collation name>
     #   FOR <character set specification> FROM <existing collation name> [ <pad characteristic> ]
     # <pad characteristic> ::= NO PAD | PAD SPACE
@@ -314,6 +320,7 @@ contexts:
         - maybe-if-exists-clause
 
   collation-meta:
+    # used by PostgreSQL
     - meta_include_prototype: false
     - meta_scope: meta.collation.sql
     - include: immediately-pop
@@ -329,6 +336,7 @@ contexts:
 ###[ DDL CREATE DOMAIN STATEMENTS ]############################################
 
   create-domain:
+    # used by ANSI SQL and PostgreSQL
     # <domain definition> ::= CREATE DOMAIN <domain name> [ AS ] <predefined type>
     #   [ <default clause> ] [ <domain constraint> ... ] [ <collate clause> ]
     # <domain constraint> ::= [ <constraint name definition> ] <check constraint definition>
@@ -419,6 +427,7 @@ contexts:
     - include: maybe-if-exists-clause
 
   index-methods:
+    # used by MySQL and PostgreSQL
     # <index method clause> ::= USING <index method>
     # (not ISO; dialects define index_methods)
     # https://www.postgresql.org/docs/current/sql-createindex.html
@@ -436,6 +445,7 @@ contexts:
 ###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
 
   create-language:
+    # used by PostgreSQL and T-SQL
     # CREATE LANGUAGE (PostgreSQL), CREATE EXTERNAL LANGUAGE (T-SQL)
     - match: \b(?i:language)\b
       scope: keyword.other.sql
@@ -449,6 +459,7 @@ contexts:
     - include: inside-create-common-statement
 
   language-meta:
+    # used by PostgreSQL and T-SQL
     - meta_include_prototype: false
     - meta_scope: meta.language.sql
     - include: immediately-pop
@@ -456,6 +467,7 @@ contexts:
 ###[ DDL CREATE LIBRARY STATEMENTS ]###########################################
 
   library-meta:
+    # used by MySQL and T-SQL
     - meta_include_prototype: false
     - meta_scope: meta.library.sql
     - include: immediately-pop
@@ -463,6 +475,7 @@ contexts:
 ###[ DDL CREATE ORDERING STATEMENTS ]##########################################
 
   create-ordering:
+    # used by ANSI SQL
     # <user-defined ordering definition> ::= CREATE ORDERING FOR
     #   <schema-resolved user-defined type name> <ordering form>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-ordering-definition
@@ -527,6 +540,7 @@ contexts:
 ###[ DDL CREATE POLICY STATEMENTS ]############################################
 
   policy-meta:
+    # used by MySQL and PostgreSQL
     - meta_include_prototype: false
     - meta_scope: meta.policy.sql
     - include: immediately-pop
@@ -534,6 +548,7 @@ contexts:
 ###[ DDL CREATE PROPERTY GRAPH STATEMENTS ]####################################
 
   create-property-graph:
+    # used by ANSI SQL
     # see <property graph definition>
     - match: \b(?i:graph)\b
       scope: keyword.other.sql
@@ -732,6 +747,7 @@ contexts:
 ###[ DDL CREATE RULE STATEMENTS ]##############################################
 
   rule-meta:
+    # used by PostgreSQL and T-SQL
     - meta_include_prototype: false
     - meta_scope: meta.rule.sql
     - include: immediately-pop
@@ -779,6 +795,7 @@ contexts:
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
   create-sequence:
+    # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
     # <sequence generator definition> ::=
     #   CREATE SEQUENCE <sequence generator name> [ <sequence generator options> ]
     # <sequence generator option> ::= <sequence generator data type option>
@@ -862,6 +879,7 @@ contexts:
 ###[ DDL CREATE STATISTICS STATEMENTS ]########################################
 
   statistics-meta:
+    # used by PostgreSQL and T-SQL
     - meta_include_prototype: false
     - meta_scope: meta.statistics.sql
     - include: immediately-pop
@@ -1090,6 +1108,7 @@ contexts:
 ###[ DDL CREATE TABLESPACE STATEMENTS ]########################################
 
   tablespace-meta:
+    # used by MySQL and PostgreSQL
     - meta_include_prototype: false
     - meta_scope: meta.tablespace.sql
     - include: immediately-pop
@@ -1097,6 +1116,7 @@ contexts:
 ###[ DDL CREATE TRANSFORM STATEMENTS ]#########################################
 
   create-transform:
+    # used by ANSI SQL and PostgreSQL
     # <transform definition> ::= CREATE { TRANSFORM | TRANSFORMS } FOR
     #   <schema-resolved user-defined type name> <transform group> ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-definition
@@ -1149,6 +1169,7 @@ contexts:
 ###[ DDL CREATE TRANSLATION STATEMENTS ]#######################################
 
   create-translation:
+    # used by ANSI SQL
     # <transliteration definition> ::= CREATE TRANSLATION <transliteration name>
     #   FOR <source character set specification> TO <target character set specification>
     #   FROM <transliteration source>
@@ -1319,6 +1340,7 @@ contexts:
 ###[ DDL CREATE TYPE STATEMENTS ]##############################################
 
   create-type:
+    # used by ANSI SQL, PostgreSQL, T-SQL and Cassandra
     # <user-defined type definition> ::= CREATE TYPE <user-defined type body>
     # <user-defined type body> ::= <schema-resolved user-defined type name> [ <subtype clause> ]
     #   [ AS <representation> ] [ <user-defined type option list> ]
@@ -1335,6 +1357,7 @@ contexts:
         - maybe-if-exists-clause
 
   inside-create-type-statement:
+    # used by PostgreSQL
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: inside-create-type-as-clause
@@ -1838,6 +1861,7 @@ contexts:
 ###[ DDL DROP ASSERTION STATEMENTS ]###########################################
 
   drop-assertion:
+    # used by ANSI SQL
     # <drop assertion statement> ::= DROP ASSERTION <constraint name> [ <drop behavior> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-assertion-statement
     - match: \b(?i:assertion)\b
@@ -1851,6 +1875,7 @@ contexts:
 ###[ DDL DROP CAST STATEMENTS ]################################################
 
   drop-cast:
+    # used by ANSI SQL and PostgreSQL
     # <drop user-defined cast statement> ::= DROP CAST
     #   ( <source data type> AS <target data type> ) <drop behavior>
     # (IF EXISTS is a PostgreSQL extension)
@@ -1865,6 +1890,7 @@ contexts:
 ###[ DDL DROP CHARACTER SET STATEMENTS ]#######################################
 
   drop-character-set:
+    # used by ANSI SQL
     # <drop character set statement> ::= DROP CHARACTER SET <character set name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-character-set-statement
     - match: \b(?i:set)\b
@@ -1878,6 +1904,7 @@ contexts:
 ###[ DDL DROP COLLATION STATEMENTS ]###########################################
 
   drop-collation:
+    # used by ANSI SQL and PostgreSQL
     # <drop collation statement> ::= DROP COLLATION <collation name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-collation-statement
     - match: \b(?i:collation)\b
@@ -1891,6 +1918,7 @@ contexts:
 ###[ DDL DROP DOMAIN STATEMENTS ]##############################################
 
   drop-domain:
+    # used by ANSI SQL and PostgreSQL
     # <drop domain statement> ::= DROP DOMAIN <domain name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-statement
     - match: \b(?i:domain)\b
@@ -1954,6 +1982,7 @@ contexts:
         - expect-type
 
   function-name-separators:
+    # used by PostgreSQL and T-SQL
     # <function name> [ <data type list> ] [ , ... ] (lists of routines,
     # e.g. DROP FUNCTION f ( int ), g in PostgreSQL, T-SQL)
     - match: ','
@@ -1982,6 +2011,7 @@ contexts:
 ###[ DDL DROP ORDERING STATEMENTS ]############################################
 
   drop-ordering:
+    # used by ANSI SQL
     # <drop user-defined ordering statement> ::= DROP ORDERING FOR
     #   <schema-resolved user-defined type name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-user-defined-ordering-statement
@@ -2007,6 +2037,7 @@ contexts:
 ###[ DDL DROP PROPERTY GRAPH STATEMENTS ]######################################
 
   drop-property-graph:
+    # used by ANSI SQL
     # SQL/PGQ: <drop property graph statement> ::=
     #   DROP PROPERTY GRAPH <property graph name> <drop behavior>
     # (IF EXISTS is an Oracle extension)
@@ -2059,6 +2090,7 @@ contexts:
 ###[ DDL DROP SEQUENCE STATEMENTS ]############################################
 
   drop-sequence:
+    # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
     # <drop sequence generator statement> ::=
     #   DROP SEQUENCE <sequence generator name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-sequence-generator-statement
@@ -2073,7 +2105,8 @@ contexts:
 ###[ DDL DROP STATISTICS STATEMENTS ]##########################################
 
   drop-statistics:
-    # DROP STATISTICS [ IF EXISTS ] <name> [ , ... ] (PostgreSQL, T-SQL)
+    # used by PostgreSQL and T-SQL
+    # DROP STATISTICS [ IF EXISTS ] <name> [ , ... ]
     - match: \b(?i:statistics)\b
       scope: keyword.other.sql
       set:
@@ -2102,6 +2135,7 @@ contexts:
 ###[ DDL DROP TRANSFORM STATEMENTS ]###########################################
 
   drop-transform:
+    # used by ANSI SQL and PostgreSQL
     # <drop transform statement> ::= DROP { TRANSFORM | TRANSFORMS } <transforms to be dropped>
     #   FOR <schema-resolved user-defined type name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transform-statement
@@ -2130,6 +2164,7 @@ contexts:
 ###[ DDL DROP TRANSLATION STATEMENTS ]#########################################
 
   drop-translation:
+    # used by ANSI SQL
     # <drop transliteration statement> ::= DROP TRANSLATION <transliteration name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transliteration-statement
     - match: \b(?i:translation)\b
@@ -2160,6 +2195,7 @@ contexts:
 ###[ DDL DROP TYPE STATEMENTS ]################################################
 
   drop-type:
+    # used by ANSI SQL, PostgreSQL, T-SQL and Cassandra
     # <drop data type statement> ::=
     #   DROP TYPE <schema-resolved user-defined type name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-data-type-statement
@@ -2187,6 +2223,7 @@ contexts:
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   alter-rename-clauses:
+    # used by PostgreSQL and Cassandra
     # RENAME [ IF EXISTS ] ... (IF EXISTS: vendor extension, not ISO)
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
@@ -2195,6 +2232,7 @@ contexts:
         - maybe-if-exists-clause
 
   maybe-alter-rename-target:
+    # used by PostgreSQL
     # <rename clause> ::= RENAME TO <new name>
     # <rename column clause> ::= RENAME [ COLUMN | ATTRIBUTE ] <column name> TO <new column name>
     # <rename constraint clause> ::= RENAME CONSTRAINT <constraint name> TO <new constraint name>
@@ -2219,6 +2257,7 @@ contexts:
     - include: else-pop
 
   maybe-rename-column-to:
+    # used by MySQL and Cassandra
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set:
@@ -2267,6 +2306,7 @@ contexts:
 ###[ DDL ALTER DOMAIN STATEMENTS ]#############################################
 
   alter-domain:
+    # used by ANSI SQL and PostgreSQL
     # <alter domain statement> ::= ALTER DOMAIN <domain name> <alter domain action>
     # <alter domain action> ::= <set domain default clause> | <drop domain default clause>
     #   | <add domain constraint definition> | <drop domain constraint definition>
@@ -2307,6 +2347,7 @@ contexts:
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
 
   alter-function:
+    # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
     # <alter routine statement> ::= ALTER <specific routine designator>
     #   <alter routine characteristics> <alter routine behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-statement
@@ -2336,6 +2377,7 @@ contexts:
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 
   alter-index:
+    # used by PostgreSQL and T-SQL
     # <alter index statement> ::= ALTER INDEX <index name> <alter index action>
     # (not ISO)
     # https://www.postgresql.org/docs/current/sql-alterindex.html
@@ -2348,6 +2390,7 @@ contexts:
         - maybe-alter-index-if-exists-clause
 
   inside-alter-index-statement:
+    # used by T-SQL
     - include: alter-common
     - include: pop-before-reserved-word
     - include: expressions-or-column-names
@@ -2376,6 +2419,7 @@ contexts:
 ###[ DDL ALTER PROPERTY GRAPH STATEMENTS ]#####################################
 
   alter-property-graph:
+    # used by ANSI SQL
     # see <alter property graph statement>
     - match: \b(?i:graph)\b
       scope: keyword.other.sql
@@ -2432,6 +2476,7 @@ contexts:
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
   alter-role:
+    # used by PostgreSQL, T-SQL and Cassandra
     # <alter role statement> ::= ALTER { ROLE | USER } [ IF EXISTS ] <role name> <alter role action>
     # (not ISO: PostgreSQL, T-SQL, CQL; see role_object_types)
     # https://www.postgresql.org/docs/current/sql-alterrole.html
@@ -2479,6 +2524,7 @@ contexts:
 ###[ DDL ALTER SEQUENCE STATEMENTS ]###########################################
 
   alter-sequence:
+    # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
     # <alter sequence generator statement> ::=
     #   ALTER SEQUENCE <sequence generator name> <alter sequence generator options>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-sequence-generator-statement
@@ -2733,6 +2779,7 @@ contexts:
 ###[ DDL ALTER TRANSFORM STATEMENTS ]##########################################
 
   alter-transform:
+    # used by ANSI SQL
     # <alter transform statement> ::= ALTER { TRANSFORM | TRANSFORMS } FOR
     #   <schema-resolved user-defined type name> <alter group> ...
     # <alter group> ::= <group name> ( <alter transform action list> )
@@ -2789,6 +2836,7 @@ contexts:
 ###[ DDL ALTER TYPE STATEMENTS ]###############################################
 
   alter-type:
+    # used by ANSI SQL, PostgreSQL and Cassandra
     # <alter type statement> ::=
     #   ALTER TYPE <schema-resolved user-defined type name> <alter type action>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-type-statement
@@ -2859,6 +2907,7 @@ contexts:
       scope: keyword.other.sql
 
   explain-meta:
+    # used by MySQL and PostgreSQL
     - meta_include_prototype: false
     - meta_scope: meta.statement.explain.sql
     - include: immediately-pop
@@ -2948,6 +2997,7 @@ contexts:
 ###[ DML FREE LOCATOR STATEMENTS ]##############################################
 
   free-statement:
+    # used by ANSI SQL
     # <free locator statement> ::= FREE LOCATOR <locator reference>
     #   [ { , <locator reference> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#free-locator-statement
@@ -2965,6 +3015,7 @@ contexts:
 ###[ DML HOLD LOCATOR STATEMENTS ]#############################################
 
   hold-statement:
+    # used by ANSI SQL
     # <hold locator statement> ::= HOLD LOCATOR <locator reference>
     #   [ { , <locator reference> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#hold-locator-statement
@@ -4295,6 +4346,7 @@ contexts:
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
   shutdown-meta:
+    # used by MySQL and T-SQL
     - meta_include_prototype: false
     - meta_scope: meta.statement.shutdown.sql
     - include: immediately-pop
@@ -4328,6 +4380,7 @@ contexts:
 ###[ CONDITIONAL STATEMENTS ]##################################################
 
   control-flow-statements:
+    # used by MySQL, PostgreSQL and T-SQL
     # control flow of procedural code outside SQL/PSM routine bodies (dialects include
     # it in other-statement and extend it)
     # (END IF etc. before END)
@@ -4370,6 +4423,7 @@ contexts:
       push: maybe-query-expression-group
 
   if-keywords:
+    # used by Cassandra
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.sql
 
@@ -4424,6 +4478,7 @@ contexts:
 ###[ CONNECTION STATEMENTS ]###################################################
 
   connect-statement:
+    # used by ANSI SQL
     # <connect statement> ::= CONNECT TO <connection target>
     # <connection target> ::= <SQL-server name> [ AS <connection name> ]
     #   [ USER <connection user name> ] | DEFAULT
@@ -4469,6 +4524,7 @@ contexts:
     - include: else-pop
 
   disconnect-statement:
+    # used by ANSI SQL
     # <disconnect statement> ::= DISCONNECT <disconnect object>
     # <disconnect object> ::= <connection object> | ALL | CURRENT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#disconnect-statement
@@ -4706,6 +4762,7 @@ contexts:
     - include: else-pop
 
   temporary-table-declaration:
+    # used by ANSI SQL
     # <temporary table declaration> ::= DECLARE LOCAL TEMPORARY TABLE <table name>
     #   <table element list> [ ON COMMIT <table commit action> ROWS ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#temporary-table-declaration
@@ -4722,6 +4779,7 @@ contexts:
 ###[ DIAGNOSTICS STATEMENTS ]##################################################
 
   get-statement:
+    # used by ANSI SQL, MySQL and PostgreSQL
     # <get diagnostics statement> ::= GET [ <which area> ] DIAGNOSTICS
     #   <SQL diagnostics information>
     # <which area> ::= CURRENT | STACKED
@@ -4736,6 +4794,7 @@ contexts:
         - maybe-diagnostics-keyword
 
   get-meta:
+    # used by T-SQL
     - meta_include_prototype: false
     - meta_scope: meta.statement.get.sql
     - include: immediately-pop
@@ -4785,6 +4844,7 @@ contexts:
 ###[ DYNAMIC STATEMENTS ]######################################################
 
   allocate-statement:
+    # used by ANSI SQL
     # <allocate descriptor statement> ::= ALLOCATE [ SQL ] DESCRIPTOR <conventional descriptor name>
     #   [ WITH MAX <occurrences> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#allocate-descriptor-statement
@@ -4818,6 +4878,7 @@ contexts:
     - include: else-pop
 
   copy-statement:
+    # used by ANSI SQL
     # <copy descriptor statement> ::=
     #   <copy whole descriptor statement> | <copy item descriptor statement>
     # <copy whole descriptor statement> ::=
@@ -4869,6 +4930,7 @@ contexts:
       scope: constant.language.sql
 
   deallocate-statement:
+    # used by ANSI SQL, MySQL and PostgreSQL
     # <deallocate prepared statement> ::= DEALLOCATE PREPARE <SQL statement name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deallocate-prepared-statement
     - match: \b(?i:deallocate)\b
@@ -4893,6 +4955,7 @@ contexts:
     - include: maybe-other-name
 
   describe-statement:
+    # used by ANSI SQL
     # <describe input statement> ::= DESCRIBE INPUT <SQL statement name> <using descriptor>
     #   [ <nesting option> ]
     # <describe output statement> ::= DESCRIBE [ OUTPUT ] <described object> <using descriptor>
@@ -4988,6 +5051,7 @@ contexts:
     - include: maybe-other-name
 
   get-descriptor-statement:
+    # used by ANSI SQL
     # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
     #   <get descriptor information>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
@@ -5000,6 +5064,7 @@ contexts:
         - maybe-descriptor-clause
 
   pipe-statement:
+    # used by ANSI SQL
     # <pipe row statement> ::= PIPE ROW <PTF descriptor name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pipe-row-statement
     - match: \b(?i:pipe)\b
@@ -5021,6 +5086,7 @@ contexts:
     - include: immediately-pop
 
   prepare-statement:
+    # used by ANSI SQL, MySQL and PostgreSQL
     # <prepare statement> ::= PREPARE <SQL statement name> [ <attributes specification> ]
     #   FROM <SQL statement variable>
     # <attributes specification> ::= ATTRIBUTES <attributes variable>
@@ -5273,6 +5339,7 @@ contexts:
 ###[ USE STATEMENTS ]##########################################################
 
   use-statement:
+    # used by T-SQL and Cassandra
     # <use statement> ::= USE <database name>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/use-transact-sql
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#use-statement
@@ -5291,6 +5358,7 @@ contexts:
 ###[ EXPRESSIONS ]#############################################################
 
   new-specifications:
+    # used by ANSI SQL
     # <new specification> ::= NEW <path-resolved user-defined type name> <SQL argument list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#new-specification
     - match: \b(?i:new)\b
@@ -5300,6 +5368,7 @@ contexts:
         - expect-user-defined-type-name
 
   static-method-invocations:
+    # used by ANSI SQL and T-SQL
     # <static method invocation> ::= <path-resolved user-defined type name> :: <method name>
     #   [ <SQL argument list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#static-method-invocation
@@ -5320,6 +5389,7 @@ contexts:
     - include: else-pop
 
   table-value-constructors:
+    # used by ANSI SQL
     # <table value constructor by query> ::= TABLE <table subquery>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor-by-query
     # (the subquery is a group of the enclosing expression)
@@ -5327,6 +5397,7 @@ contexts:
       scope: keyword.declaration.sql
 
   time-zone-expressions:
+    # used by ANSI SQL, PostgreSQL and T-SQL
     # <time zone> ::= AT <time zone specifier>
     # <time zone specifier> ::= LOCAL | TIME ZONE <interval primary>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone
@@ -5534,6 +5605,7 @@ contexts:
     - include: reserved-words
 
   expect-column-declaration:
+    # used by MySQL
     - include: column-declaration-list
     - match: (?=\S)
       set:
@@ -6395,6 +6467,7 @@ contexts:
         - maybe-json-function-argument-list
 
   table-arguments:
+    # used by ANSI SQL
     # <table argument> ::= <table argument proper>
     #   [ [ AS ] <table argument correlation name> [ <parenthesized derived column list> ] ]
     #   [ <table argument partitioning> ] [ <table argument pruning> ] [ <table argument ordering> ]
@@ -6954,6 +7027,7 @@ contexts:
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   braces-end:
+    # used by MySQL and Cassandra
     - match: \}
       scope: punctuation.section.braces.end.sql
       pop: 1
@@ -7489,12 +7563,14 @@ contexts:
     - include: else-pop
 
   grant-as-clauses:
+    # used by MySQL and T-SQL
     # AS <grantor> of GRANT (not ISO: MySQL, T-SQL)
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: expect-role-name
 
   to-user-names:
+    # used by MySQL and PostgreSQL
     # TO <grantee> of other statements (PostgreSQL CREATE POLICY, MySQL RENAME USER)
     - match: \b(?i:to)\b
       scope: keyword.other.sql
@@ -7934,12 +8010,14 @@ contexts:
     - include: else-pop
 
   maybe-data-type-list:
+    # used by PostgreSQL and Cassandra
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-data-type-list
     - include: else-pop
 
   inside-data-type-list:
+    # used by PostgreSQL
     # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-type-list
     - meta_scope: meta.group.sql
@@ -8338,6 +8416,7 @@ contexts:
       set: maybe-table-or-subquery
 
   maybe-table-name-clause:
+    # used by MySQL
     - include: table-name-clause
     - include: else-pop
 
@@ -8432,6 +8511,7 @@ contexts:
       scope: keyword.other.sql
 
   maybe-column:
+    # used by MySQL
     - match: \b(?i:column)\b
       scope: keyword.other.sql
       pop: 1
@@ -8450,6 +8530,7 @@ contexts:
     - include: else-pop
 
   maybe-to:
+    # used by MySQL
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       pop: 1
@@ -8639,6 +8720,7 @@ contexts:
     - include: immediately-pop
 
   database-names:
+    # used by PostgreSQL
     - match: '{{name_begin}}'
       push: [database-name-meta, single-identifier]
 
@@ -8732,6 +8814,7 @@ contexts:
       set: [database-name-meta, single-identifier]
 
   expect-event-creation-name:
+    # used by MySQL
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8744,6 +8827,7 @@ contexts:
     - include: immediately-pop
 
   expect-event-name:
+    # used by MySQL
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8816,6 +8900,7 @@ contexts:
     - include: immediately-pop
 
   expect-partition-creation-name:
+    # used by MySQL
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8828,6 +8913,7 @@ contexts:
     - include: immediately-pop
 
   expect-partition-name:
+    # used by MySQL
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8907,6 +8993,7 @@ contexts:
     - include: immediately-pop
 
   expect-type-creation-name:
+    # used by MySQL
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8943,6 +9030,7 @@ contexts:
     - include: immediately-pop
 
   index-name-separators:
+    # used by PostgreSQL and T-SQL
     # <index name> [ , ... ] (lists of indexes, e.g. DROP INDEX a, b in PostgreSQL, T-SQL)
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -8961,6 +9049,7 @@ contexts:
     - include: immediately-pop
 
   index-names:
+    # used by MySQL and T-SQL
     - match: '{{name_begin}}'
       push: [index-name-meta, single-identifier]
 
@@ -9036,14 +9125,17 @@ contexts:
         - identifier-part
 
   partition-names:
+    # used by MySQL
     - match: '{{name_begin}}'
       push: [partition-name-meta, single-identifier]
 
   role-names:
+    # used by MySQL
     - match: '{{name_begin}}'
       push: [role-name-meta, user-identifier]
 
   table-names:
+    # used by MySQL and PostgreSQL
     - match: '{{name_begin}}'
       push: [table-name-meta, single-identifier]
 
@@ -9054,6 +9146,7 @@ contexts:
 ###[ IDENTIFIERS ]#############################################################
 
   backtick-quoted-identifier-part:
+    # used by MySQL and Cassandra
     - match: \`
       scope: punctuation.definition.identifier.begin.sql
       set: inside-backtick-quoted-identifier-part
@@ -9069,6 +9162,7 @@ contexts:
   identifier-prototype: []
 
   single-quoted-identifier-part:
+    # used by MySQL and T-SQL
     - match: \'
       scope: punctuation.definition.identifier.begin.sql
       set: inside-single-quoted-identifier-part
@@ -9082,6 +9176,7 @@ contexts:
     - include: identifier-prototype
 
   unicode-delimited-identifier-part:
+    # used by ANSI SQL and PostgreSQL
     # <Unicode delimited identifier> ::= U <ampersand> <double quote> <Unicode delimiter body>
     #   <double quote> <Unicode escape specifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-delimited-identifier
@@ -9218,6 +9313,7 @@ contexts:
       pop: 1
 
   onoff-constants:
+    # used by PostgreSQL and T-SQL
     # PgSQL, T-SQL only
     - match: \b(?i:on)\b
       scope: constant.language.boolean.true.sql
@@ -9275,6 +9371,7 @@ contexts:
 ###[ LITERAL STRINGS ]#########################################################
 
   dollar-quoted-strings:
+    # used by MySQL, PostgreSQL and Cassandra
     # $tag$ string content $tag$ (PostgreSQL <dollar-quoted string constant>,
     # MySQL <library code>)
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
@@ -9284,6 +9381,7 @@ contexts:
       push: inside-dollar-quoted-string
 
   dollar-quoted-string:
+    # used by PostgreSQL and Cassandra
     # $tag$ string content $tag$ (PostgreSQL <dollar-quoted string constant>,
     # MySQL <library code>)
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
@@ -9300,6 +9398,7 @@ contexts:
       pop: 1
 
   single-quoted-unicode-strings:
+    # used by ANSI SQL and PostgreSQL
     # <Unicode character string literal> ::= [ <introducer> <character set specification> ]
     #   U <ampersand> <quote> [ <Unicode representation> ... ] <quote>
     #   [ { <separator> <quote> [ <Unicode representation> ... ] <quote> }... ]
@@ -9312,6 +9411,7 @@ contexts:
         - inside-single-quoted-string
 
   single-quoted-unicode-string:
+    # used by ANSI SQL and PostgreSQL
     # <Unicode character string literal> ::= [ <introducer> <character set specification> ]
     #   U <ampersand> <quote> [ <Unicode representation> ... ] <quote>
     #   [ { <separator> <quote> [ <Unicode representation> ... ] <quote> }... ]
@@ -9442,6 +9542,7 @@ contexts:
       set: inside-single-quoted-string
 
   unquoted-string:
+    # used by MySQL and T-SQL
     - match: '{{simple_identifier_begin}}'
       set: inside-unquoted-string
 
@@ -9460,6 +9561,7 @@ contexts:
       scope: keyword.operator.assignment.as.sql
 
   colon-equals-assignment-operators:
+    # used by MySQL and PostgreSQL
     - match: ':='
       scope: keyword.operator.assignment.sql
 
@@ -9468,6 +9570,7 @@ contexts:
       scope: punctuation.separator.sequence.sql
 
   dereference-operators:
+    # used by ANSI SQL
     # <dereference operation> ::= <reference value expression> -> <attribute name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dereference-operation
     - match: '->'
@@ -9523,11 +9626,13 @@ contexts:
     - include: else-pop
 
   modulo-operators:
+    # used by MySQL and T-SQL
     # % (MySQL, T-SQL)
     - match: '%'
       scope: keyword.operator.arithmetic.sql
 
   multiset-operators:
+    # used by ANSI SQL
     # <multiset value expression> ::= <multiset term>
     #   | <multiset value expression> MULTISET UNION [ ALL | DISTINCT ] <multiset term>
     #   | <multiset value expression> MULTISET EXCEPT [ ALL | DISTINCT ] <multiset term>
@@ -9642,6 +9747,7 @@ contexts:
     - include: else-pop
 
   period-predicates:
+    # used by ANSI SQL
     # <period predicate> ::= <period predicand 1> { OVERLAPS | EQUALS | CONTAINS | PRECEDES
     #   | SUCCEEDS | IMMEDIATELY PRECEDES | IMMEDIATELY SUCCEEDS } <period predicand 2>
     # <period predicand> ::= <period reference> | PERIOD ( <period start value> , <period end value> )
