@@ -964,6 +964,8 @@ variables:
 
   # $$ strings have no tag
   dollar_quote_tag: ''
+  # identifiers may be quoted with backticks (see identifier-part)
+  identifier_begin: (?=["`\w])
   # numeric literals: 0x blobs, no octal/binary integers, no underscores
   # <integer> ::= [ - ] <digit>...
   # <blob> ::= 0 { x | X } <hex>...

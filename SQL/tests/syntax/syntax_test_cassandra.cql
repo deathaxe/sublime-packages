@@ -1089,6 +1089,12 @@ CREATE INDEX rnumbers_idx ON cycling.race_starts (FULL(rnumbers));
 --                                                              ^ punctuation.section.group.end
 --                                                               ^ punctuation.terminator.statement.sql
 
+-- CREATE INDEX <index name> ON <table name> ( <quoted column name> )
+CREATE INDEX i ON t (`c`);
+--                   ^^^ meta.index.sql meta.group.sql meta.column-name.sql
+--                   ^ punctuation.definition.identifier.begin.sql
+--                     ^ punctuation.definition.identifier.end.sql
+
 -- CREATE INDEX <index name> ON <table name> ( <reserved word> ) (a reserved word stays a keyword)
 CREATE INDEX i ON t (JOIN);
 --                   ^^^^ meta.index.sql meta.group.sql keyword.other.sql - meta.column-name
