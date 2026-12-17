@@ -4300,109 +4300,8 @@ contexts:
       scope: keyword.control.flow.exit.sql
       push: inside-exit-statement
 
-  then-keywords:
-    # THEN of CASE expressions and IF statements
-    - match: \b(?i:then)\b
-      scope: keyword.control.conditional.then.sql
-
-  condition-value:
-    # <condition value> ::= <sqlstate value> | <condition name> | SQLEXCEPTION | SQLWARNING
-    #   | NOT FOUND
-    # <sqlstate value> ::= SQLSTATE [ VALUE ] <character string literal>
-    # (the <condition name> of RESIGNAL is optional)
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#sqlstate-value
-    - match: \b(?i:sqlstate)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-single-string
-        - maybe-sqlstate-value-keyword
-    - match: \b{{psm_condition_values}}\b
-      scope: constant.language.condition.sql
-      pop: 1
-    - match: \b(?i:not)\b
-      scope: constant.language.condition.sql
-      set: maybe-not-found-keyword
-    - include: expect-variable-name
-
-  maybe-not-found-keyword:
-    - match: \b(?i:found)\b
-      scope: constant.language.condition.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-sqlstate-value-keyword:
-    - match: \b(?i:value)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  else-keywords:
-    # ELSE of CASE expressions and IF statements
-    - match: \b(?i:else)\b
-      scope: keyword.control.conditional.else.sql
-
-  compound-statement:
-    # <compound statement> ::= [ <beginning label> : ] BEGIN [ [ NOT ] ATOMIC ]
-    #   [ <local declaration list> ] [ <local cursor declaration list> ]
-    #   [ <local handler declaration list> ] [ <statement list> ] END [ <label name> ]
-    # (<compound statement> is SQL/PSM, ISO/IEC 9075-4)
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#compound-statement
-    - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
-      scope: keyword.control.flow.begin.sql
-      set:
-        - inside-compound-statement
-        - maybe-begin-atomic-keyword
-
-  inside-compound-statement:
-    - meta_scope: meta.block.sql
-    - include: compound-statement-end
-    - include: statement-terminators
-    - match: (?=\S)
-      push: [compound-statement-list-item, maybe-query-expression-group]
-
-  compound-statement-end:
-    # END [ <label name> ]
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#ending-label
-    - match: \b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b)
-      scope: keyword.control.flow.end.sql
-      set: maybe-label-name
-
-  maybe-label-name:
-    # the label follows on the same line
-    - match: (?=\b{{simple_identifier}}\s*;)
-      set: expect-label-name
-    - include: pop-at-end-of-line
-    - include: else-pop
-
-  expect-label-name:
-    # <label name> ::= <identifier>
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [label-name-meta, single-identifier]
-
-  label-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.label-name.sql
-    - include: immediately-pop
-
-  compound-statement-list-item:
-    # a statement of a compound statement (END alone ends the compound statement)
-    - include: pop-before-compound-statement-end
-    - include: psm-statement-list-item
-
-  psm-statement-list-item:
-    # a statement of a <statement list>, nested compound statements included
-    - include: pop-before-terminator
-    - include: compound-statement
-    - include: psm-statements
-    - include: return-statements
-    - include: statement
-    - include: sql-fragments
-
   psm-statements:
+    # used by AnsiSQL and MySQL
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
     - include: statement-labels
     # <if statement> ::= IF <search condition> <if statement then clause>
@@ -4472,6 +4371,51 @@ contexts:
         - maybe-set-signal-information
         - condition-value
 
+  condition-value:
+    # <condition value> ::= <sqlstate value> | <condition name> | SQLEXCEPTION | SQLWARNING
+    #   | NOT FOUND
+    # <sqlstate value> ::= SQLSTATE [ VALUE ] <character string literal>
+    # (the <condition name> of RESIGNAL is optional)
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#sqlstate-value
+    - match: \b(?i:sqlstate)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-single-string
+        - maybe-sqlstate-value-keyword
+    - match: \b{{psm_condition_values}}\b
+      scope: constant.language.condition.sql
+      pop: 1
+    - match: \b(?i:not)\b
+      scope: constant.language.condition.sql
+      set: maybe-not-found-keyword
+    - include: expect-variable-name
+
+  maybe-not-found-keyword:
+    - match: \b(?i:found)\b
+      scope: constant.language.condition.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-sqlstate-value-keyword:
+    - match: \b(?i:value)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  expect-label-name:
+    # <label name> ::= <identifier>
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [label-name-meta, single-identifier]
+
+  label-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.label-name.sql
+    - include: immediately-pop
+
   if-statements:
     # see <if statement>: IF (not the IF() function of MySQL), THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
     - match: \b(?i:if)\b(?!{{if_function_args}})
@@ -4532,6 +4476,75 @@ contexts:
       pop: 1
     - include: psm-statement-list-item
 
+  psm-statement-list-item:
+    # a statement of a <statement list>, nested compound statements included
+    - include: pop-before-terminator
+    - include: control-statement
+    - include: statement
+    - include: sql-fragments
+
+  control-statement:
+    # <SQL control statement> ::= <call statement> | <return statement>
+    #   | <compound statement> | <case statement> | <if statement> | <iterate statement>
+    #   | <leave statement> | <loop statement> | <while statement> | <repeat statement>
+    #   | <for statement> | ...
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#_11_2_sql_procedure_statement
+    # (CALL and the assignment SET are statements of all lists; dialects prepend their
+    # control statements)
+    - include: compound-statement
+    - include: return-statements
+
+  compound-statement:
+    # <compound statement> ::= [ <beginning label> : ] BEGIN [ [ NOT ] ATOMIC ]
+    #   [ <local declaration list> ] [ <local cursor declaration list> ]
+    #   [ <local handler declaration list> ] [ <statement list> ] END [ <label name> ]
+    # (<compound statement> is SQL/PSM, ISO/IEC 9075-4)
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#compound-statement
+    - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
+      scope: keyword.control.flow.begin.sql
+      set:
+        - inside-compound-statement
+        - maybe-begin-atomic-keyword
+
+  inside-compound-statement:
+    - meta_scope: meta.block.sql
+    - include: compound-statement-end
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [compound-statement-list-item, maybe-query-expression-group]
+
+  compound-statement-end:
+    # END [ <label name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#ending-label
+    - match: \b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b)
+      scope: keyword.control.flow.end.sql
+      set: maybe-label-name
+
+  maybe-label-name:
+    # the label follows on the same line
+    - match: (?=\b{{simple_identifier}}\s*;)
+      set: expect-label-name
+    - include: pop-at-end-of-line
+    - include: else-pop
+
+  compound-statement-list-item:
+    # a statement of a compound statement (END alone ends the compound statement)
+    - include: pop-before-compound-statement-end
+    - include: psm-statement-list-item
+
+  maybe-begin-atomic-keyword:
+    # see <compound statement>: [ [ NOT ] ATOMIC ]
+    - match: \b(?i:not)\b
+      scope: keyword.control.flow.begin.sql
+    - match: \b(?i:atomic)\b
+      scope: keyword.control.flow.begin.sql
+      set: maybe-after-atomic-keyword
+    - include: else-pop
+
+  maybe-after-atomic-keyword:
+    # hook for the options of dialect atomic blocks
+    - include: else-pop
+
   psm-end-keywords:
     # see <if statement>, <loop statement>, <while statement>, <repeat statement>,
     # <for statement>: END IF, END { LOOP | WHILE | REPEAT | FOR } [ <label name> ]
@@ -4564,6 +4577,11 @@ contexts:
     - match: (?=\S)
       push: [psm-case-statement-list-item, maybe-query-expression-group]
 
+  else-keywords:
+    # ELSE of CASE expressions and IF statements
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+
   statement-labels:
     # <beginning label> ::= <statement label>
     # <statement label> ::= <identifier>
@@ -4575,18 +4593,10 @@ contexts:
         1: entity.name.label.sql
         2: punctuation.separator.label.sql
 
-  maybe-begin-atomic-keyword:
-    # see <compound statement>: [ [ NOT ] ATOMIC ]
-    - match: \b(?i:not)\b
-      scope: keyword.control.flow.begin.sql
-    - match: \b(?i:atomic)\b
-      scope: keyword.control.flow.begin.sql
-      set: maybe-after-atomic-keyword
-    - include: else-pop
-
-  maybe-after-atomic-keyword:
-    # hook for the options of dialect atomic blocks
-    - include: else-pop
+  then-keywords:
+    # THEN of CASE expressions and IF statements
+    - match: \b(?i:then)\b
+      scope: keyword.control.conditional.then.sql
 
 ###[ CURSOR STATEMENTS ]#######################################################
 

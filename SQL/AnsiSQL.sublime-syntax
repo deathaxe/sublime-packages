@@ -74,6 +74,12 @@ contexts:
     - include: alter-transform
     - include: alter-type
 
+###[ CONTROL STATEMENTS ]######################################################
+
+  control-statement:
+    - meta_prepend: true
+    - include: psm-statements
+
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:

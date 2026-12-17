@@ -6851,6 +6851,27 @@ CREATE METHOD m ( ) FOR p ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
 --     ^^^^^^ - meta.function - meta.access-method
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> LANGUAGE <language name>
+--   BEGIN ATOMIC <statement> ; [ ... ] END (SQL statements only, no SQL/PSM control statements)
+CREATE FUNCTION f() RETURNS int LANGUAGE sql
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--                                       ^^^ meta.statement.create.sql meta.function.sql constant.other.language.sql
+BEGIN ATOMIC
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+--    ^^^^^^ keyword.control.flow.begin.sql
+  LEAVE l;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^^^ - keyword.control
+  SIGNAL x;
+--^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^^^^ - keyword.control
+  RETURN 1;
+--^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--^^^^^^ keyword.control.flow.return.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
