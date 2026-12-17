@@ -3254,11 +3254,11 @@ contexts:
       set:
         - for-statement-meta
         - inside-loop-statement
-        - maybe-loop-body-keyword
+        - loop-body-keyword
         - pgsql-maybe-for-loop-in-clause
         - fetch-target-list
 
-  maybe-loop-body-keyword:
+  loop-body-keyword:
     # <while statement> ::= [ << <label name> >> ] WHILE <expression>
     #   LOOP <statement list> END LOOP [ <label name> ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-WHILE
@@ -3302,7 +3302,7 @@ contexts:
       set:
         - pgsql-foreach-statement-meta
         - inside-loop-statement
-        - maybe-loop-body-keyword
+        - loop-body-keyword
         - pgsql-maybe-foreach-in-array-clause
         - pgsql-maybe-foreach-slice-clause
         - fetch-target-list

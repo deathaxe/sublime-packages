@@ -5132,14 +5132,13 @@ END;
 SELECT 2;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
 
--- CREATE PROCEDURE <procedure name> ( ) BEGIN WHILE <search condition> <statement> ; END WHILE ; END (missing DO)
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN WHILE <search condition> <statement> ; END WHILE ; END (missing DO: the WHILE statement ends, END WHILE is left alone)
 CREATE PROCEDURE p() BEGIN
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
   WHILE a SELECT 1; END WHILE;
 --^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
---        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql
---                ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
---                           ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.statement.loop
+--                ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop - meta.statement.select
 --      ^ meta.column-name.sql
 --        ^^^^^^ keyword.other.verb.dml.sql
 --                  ^^^^^^^^^ keyword.control.loop.end.sql

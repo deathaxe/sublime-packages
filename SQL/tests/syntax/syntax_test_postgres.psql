@@ -11585,6 +11585,35 @@ DO $$ BEGIN RAISE NOTICE 'x'; END $$;
 DO $$ BEGIN FOR i IN 1..10 JOIN LOOP END LOOP; END $$;
 --                         ^^^^ meta.block.psql meta.block.sql keyword.other.sql
 
+-- FOR <variable name> IN <expression> .. <expression> <reserved word> LOOP <statement list> END LOOP (LOOP missing after the range: the FOR statement ends, a LOOP statement follows)
+DO $$ BEGIN FOR i IN 1..10 JOIN LOOP NULL; END LOOP; END $$;
+--          ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql
+--                         ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
+--                              ^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.loop.for
+--                                                 ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
+--          ^^^ keyword.control.loop.sql
+--                              ^^^^ keyword.control.loop.sql
+--                                         ^^^^^^^^ keyword.control.loop.end.sql
+--                                                   ^^^ keyword.control.flow.end.sql
+
+-- WHILE <expression> <statement> ; END LOOP (LOOP missing: the WHILE statement ends, END LOOP is left alone)
+DO $$ BEGIN WHILE a SELECT 1; END LOOP; END $$;
+--          ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--                  ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql - meta.statement.loop
+--                          ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop - meta.statement.select
+--          ^^^^^ keyword.control.loop.sql
+--                            ^^^^^^^^ keyword.control.loop.end.sql
+--                                      ^^^ keyword.control.flow.end.sql
+
+-- FOREACH <variable name> IN ARRAY <expression> <statement> ; END LOOP (LOOP missing: the FOREACH statement ends, END LOOP is left alone)
+DO $$ BEGIN FOREACH x IN ARRAY a SELECT 1; END LOOP; END $$;
+--          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql - meta.statement.select
+--                               ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql - meta.statement.loop
+--                                       ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop - meta.statement.select
+--          ^^^^^^^ keyword.control.loop.sql
+--                                         ^^^^^^^^ keyword.control.loop.end.sql
+--                                                   ^^^ keyword.control.flow.end.sql
+
 -- <variable name> [ <subscript> <reserved word> ] := <expression> (a reserved word ends the subscript)
 DO $$ BEGIN a[1 JOIN] := 1; END $$;
 --              ^^^^ meta.block.sql meta.statement.assignment.sql keyword.other.sql
