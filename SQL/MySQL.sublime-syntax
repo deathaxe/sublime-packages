@@ -1749,7 +1749,7 @@ contexts:
     - meta_scope: meta.statement.restart.sql
     - include: immediately-pop
 
-###[ CONDITIONAL STATEMENTS ]##################################################
+###[ CONTROL STATEMENTS ]######################################################
 
   control-flow-statements:
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-statements.html

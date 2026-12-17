@@ -3141,7 +3141,7 @@ contexts:
     - match: \b(?i:materialized)\b
       scope: storage.modifier.psql
 
-###[ CONDITIONAL STATEMENTS ]##################################################
+###[ CONTROL STATEMENTS ]######################################################
 
   control-flow-statements:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
