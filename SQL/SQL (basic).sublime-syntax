@@ -440,6 +440,7 @@ contexts:
       push: maybe-index-method-name
 
   maybe-index-method-name:
+    # <index method name> ::= <identifier>
     - match: \b{{index_methods}}\b
       scope: constant.language.sql
       pop: 1
@@ -1041,7 +1042,7 @@ contexts:
     # <typed table element> ::= <column options> | <table constraint definition>
     #   | <self-referencing column specification>
     # <view element> ::= <self-referencing column specification> | <view column option>
-    # <self-referencing column specification> ::= REF IS <self-referencing column name>
+    # <self-referencing column specification> ::= REF IS <column name>
     #   [ <reference generation> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#typed-table-element-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#typed-table-element
@@ -1196,7 +1197,7 @@ contexts:
     - include: inside-create-common-statement
 
   maybe-transliteration-source:
-    # <transliteration source> ::= <existing transliteration name> | <transliteration routine>
+    # <transliteration source> ::= <transliteration name> | <transliteration routine>
     # <transliteration routine> ::= <specific routine designator>
     # see <specific routine designator>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transliteration-source
@@ -1377,12 +1378,12 @@ contexts:
     # <method specification list> ::= <method specification> [ { , <method specification> }... ]
     # <overriding method specification> ::= OVERRIDING <partial method specification>
     # <partial method specification> ::= [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name>
-    #   <SQL parameter declaration list> <returning clause> [ SPECIFIC <specific method name> ]
+    #   <SQL parameter declaration list> <returning clause> [ SPECIFIC <specific name> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#method-specification-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overriding-method-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#partial-method-specification
     - include: method-specifications
-    # <subtype clause> ::= UNDER <supertype name>
+    # <subtype clause> ::= UNDER <user-defined type name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subtype-clause
     - match: \b(?i:under)\b
       scope: keyword.other.sql
@@ -1410,8 +1411,8 @@ contexts:
 
   inside-create-type-as-clause:
     # <representation> ::= <predefined type> | <collection type> | <member list>
-    # <table type definition> ::= CREATE TYPE <user-defined type name> AS TABLE ( <column
-    #   definition> [ , ... ] )
+    # <table type definition> ::= CREATE TYPE <user-defined type name> AS TABLE (
+    #   <column definition> [ , ... ] )
     # (AS TABLE is T-SQL, not ISO)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#representation
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
@@ -1642,7 +1643,7 @@ contexts:
     #   <statement list> END WHILE [ <label name> ]
     # <repeat statement> ::= [ <beginning label> : ] REPEAT <statement list>
     #   UNTIL <search condition> END REPEAT [ <label name> ]
-    # <for statement> ::= [ <beginning label> : ] FOR [ <for loop variable name> AS ]
+    # <for statement> ::= [ <beginning label> : ] FOR [ <variable name> AS ]
     #   [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
     #   DO <statement list> END FOR [ <label name> ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#loop-statement
@@ -2336,7 +2337,7 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
       push: inside-alter-domain-add-action
-    # (DROP <other name> starts a new statement)
+    # (DROP <object type> starts a new statement)
     - match: \b(?i:set|drop{{alter_clause_lookahead}})\b
       scope: keyword.other.sql
       push: inside-alter-domain-set-action
@@ -2437,7 +2438,7 @@ contexts:
 
   inside-alter-property-graph-statement:
     - include: graph-element-labels-and-properties
-    # (ALTER | DROP <other name> start a new statement)
+    # (ALTER | DROP <object type> start a new statement)
     - match: \b(?i:add|alter{{alter_clause_lookahead}}|drop{{alter_clause_lookahead}})\b
       scope: keyword.other.ddl.sql
       push: inside-alter-property-graph-action
@@ -2582,7 +2583,7 @@ contexts:
     # <alter table constraint definition> ::=
     #   ALTER CONSTRAINT <constraint name> <constraint enforcement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-table-constraint-definition
-    # (ALTER TABLE and DROP <other name> start new statements)
+    # (ALTER TABLE and DROP <object type> start new statements)
     - match: \b(?i:alter)\b(?!\s+(?i:table)\b)
       scope: keyword.other.ddl.sql
       push: inside-alter-table-alter-action
@@ -2862,7 +2863,7 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
       push: inside-alter-type-add-action
-    # (DROP <other name> starts a new statement)
+    # (DROP <object type> starts a new statement)
     - match: \b(?i:drop{{alter_clause_lookahead}})\b
       scope: keyword.other.ddl.sql
       push: inside-alter-type-drop-action
@@ -2968,7 +2969,7 @@ contexts:
 
   delete-statement:
     # <delete statement: searched> ::= DELETE FROM <target table>
-    #   [ FOR PORTION OF <application time period name> FROM <point in time 1>
+    #   [ FOR PORTION OF <period name> FROM <point in time 1>
     #     TO <point in time 2> ] [ [ AS ] <table alias> ] [ WHERE <search condition> ]
     # <target table> ::= <table name> | ONLY ( <table name> )
     # (DELETE without FROM is a vendor extension)
@@ -3501,10 +3502,10 @@ contexts:
     - include: else-pop
 
   transition-variables:
-    # <transition table or variable> ::= OLD [ ROW ] [ AS ] <old transition variable name>
-    #   | NEW [ ROW ] [ AS ] <new transition variable name>
-    #   | OLD TABLE [ AS ] <old transition table name>
-    #   | NEW TABLE [ AS ] <new transition table name>
+    # <transition table or variable> ::= OLD [ ROW ] [ AS ] <table alias>
+    #   | NEW [ ROW ] [ AS ] <table alias>
+    #   | OLD TABLE [ AS ] <table alias>
+    #   | NEW TABLE [ AS ] <table alias>
     # trigger bodies: NEW.<column name> / OLD.<column name> (default names without
     # REFERENCING are a vendor extension: MySQL, PostgreSQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transition-table-or-variable
@@ -3556,7 +3557,7 @@ contexts:
 
   update-statement:
     # <update statement: searched> ::= UPDATE <target table>
-    #   [ FOR PORTION OF <application time period name> FROM <point in time 1>
+    #   [ FOR PORTION OF <period name> FROM <point in time 1>
     #     TO <point in time 2> ] [ [ AS ] <table alias> ] SET <set clause list>
     #   [ WHERE <search condition> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
@@ -3649,7 +3650,7 @@ contexts:
     - include: window-clauses
     - include: row-limiting-clauses
     - include: locking-clauses
-    # <returning clause> ::= RETURNING { * | <expression> [ [ AS ] <output name> ] }
+    # <returning clause> ::= RETURNING { * | <expression> [ [ AS ] <column alias> ] }
     #   [ , ... ]
     # (vendor extension: PostgreSQL, SQLite, MariaDB; not ISO)
     # https://www.postgresql.org/docs/current/dml-returning.html
@@ -3803,7 +3804,7 @@ contexts:
         - target-table
 
   maybe-for-portion-of:
-    # FOR PORTION OF <application time period name> FROM <point in time 1> TO <point in time 2>
+    # FOR PORTION OF <period name> FROM <point in time 1> TO <point in time 2>
     # (see <delete statement: searched>, <update statement: searched>)
     - match: \b(?i:for)\b
       scope: keyword.other.sql
@@ -4488,8 +4489,8 @@ contexts:
   connect-statement:
     # used by ANSI SQL
     # <connect statement> ::= CONNECT TO <connection target>
-    # <connection target> ::= <SQL-server name> [ AS <connection name> ]
-    #   [ USER <connection user name> ] | DEFAULT
+    # <connection target> ::= <server name> [ AS <connection name> ]
+    #   [ USER <role name> ] | DEFAULT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connect-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connection-target
     - match: \b(?i:connect)\b
@@ -4810,8 +4811,8 @@ contexts:
   inside-get-diagnostics-statement:
     # <SQL diagnostics information> ::= <statement information> | <condition information>
     #   | <all information>
-    # <statement information item> ::= <simple target specification> = <statement information item
-    #   name>
+    # <statement information item> ::= <simple target specification> =
+    #   <statement information item name>
     # <condition information> ::= CONDITION <condition number> <condition information item>
     #   [ { , <condition information item> }... ]
     # <condition information item> ::= <simple target specification> =
@@ -4891,11 +4892,11 @@ contexts:
     # <copy descriptor statement> ::=
     #   <copy whole descriptor statement> | <copy item descriptor statement>
     # <copy whole descriptor statement> ::=
-    #   COPY <source descriptor name>  TO <target descriptor name>
+    #   COPY <descriptor name>  TO <descriptor name>
     # <copy item descriptor statement> ::=
-    #   COPY <source descriptor name>  VALUE <item number 1>
+    #   COPY <descriptor name>  VALUE <item number 1>
     #       (  <copy descriptor options>  )
-    #       TO <target descriptor name>  VALUE <item number 2>
+    #       TO <descriptor name>  VALUE <item number 2>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#copy-descriptor-statement
     - match: \b(?i:copy)\b
       scope: keyword.other.verb.dynamic.sql
@@ -4940,7 +4941,7 @@ contexts:
 
   deallocate-statement:
     # used by ANSI SQL, MySQL and PostgreSQL
-    # <deallocate prepared statement> ::= DEALLOCATE PREPARE <SQL statement name>
+    # <deallocate prepared statement> ::= DEALLOCATE PREPARE <statement name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deallocate-prepared-statement
     - match: \b(?i:deallocate)\b
       scope: keyword.other.verb.dynamic.sql
@@ -4965,7 +4966,7 @@ contexts:
 
   describe-statement:
     # used by ANSI SQL
-    # <describe input statement> ::= DESCRIBE INPUT <SQL statement name> <using descriptor>
+    # <describe input statement> ::= DESCRIBE INPUT <statement name> <using descriptor>
     #   [ <nesting option> ]
     # <describe output statement> ::= DESCRIBE [ OUTPUT ] <described object> <using descriptor>
     #   [ <nesting option> ]
@@ -5014,7 +5015,7 @@ contexts:
     - include: else-pop
 
   maybe-described-object:
-    # <described object> ::= <SQL statement name> | CURSOR <cursor name> STRUCTURE
+    # <described object> ::= <statement name> | CURSOR <cursor name> STRUCTURE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#described-object
     - match: \b(?i:cursor)\b
       scope: keyword.other.sql
@@ -5031,7 +5032,7 @@ contexts:
 
   execute-statement:
     # <execute statement> ::=
-    #   EXECUTE <SQL statement name> [ <result using clause> ] [ <parameter using clause> ]
+    #   EXECUTE <statement name> [ <result using clause> ] [ <parameter using clause> ]
     # <result using clause> ::= <output using clause>
     # <parameter using clause> ::= <input using clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#_20_13_execute_statement
@@ -5096,7 +5097,7 @@ contexts:
 
   prepare-statement:
     # used by ANSI SQL, MySQL and PostgreSQL
-    # <prepare statement> ::= PREPARE <SQL statement name> [ <attributes specification> ]
+    # <prepare statement> ::= PREPARE <statement name> [ <attributes specification> ]
     #   FROM <SQL statement variable>
     # <attributes specification> ::= ATTRIBUTES <attributes variable>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#prepare-statement
@@ -5642,9 +5643,9 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     # <table period definition> ::= <system or application time period specification>
-    #   ( <period begin column name> , <period end column name> )
+    #   ( <column name> , <column name> )
     # <system time period specification> ::= PERIOD FOR SYSTEM_TIME
-    # <application time period specification> ::= PERIOD FOR <application time period name>
+    # <application time period specification> ::= PERIOD FOR <period name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-period-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#system-time-period-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#application-time-period-specification
@@ -6176,7 +6177,7 @@ contexts:
     # <JSON exists predicate> ::=
     #   JSON_EXISTS ( <JSON API common syntax> [ <JSON exists error behavior> ON ERROR ] )
     # <JSON API common syntax> ::= <JSON context item> , <JSON path specification>
-    #   [ AS <JSON table path name> ] [ <JSON passing clause> ]
+    #   [ AS <path name> ] [ <JSON passing clause> ]
     # SQL:2023 (T801, T802): <JSON function> ::= JSON ( <expression>
     #   [ FORMAT JSON ] [ { WITH | WITHOUT } UNIQUE [ KEYS ] ] )
     # (JSON_SERIALIZE and JSON_SCALAR are SQL:2023 as well)
@@ -6733,6 +6734,7 @@ contexts:
       push: maybe-function-language-name
 
   maybe-function-language-name:
+    # <language name> ::= <identifier>
     - match: '{{simple_identifier}}'
       scope: constant.other.language.sql
       pop: 1
@@ -6944,8 +6946,8 @@ contexts:
     - include: graph-pattern-where-clauses
 
   graph-pattern-where-clauses:
-    # <graph pattern where clause>, <element pattern where clause>, <parenthesized path
-    #   pattern where clause> ::= WHERE <search condition>
+    # <graph pattern where clause>, <element pattern where clause> ::= WHERE <search condition>
+    # <parenthesized path pattern where clause> ::= WHERE <search condition>
     - match: \b(?i:where)\b
       scope: keyword.other.sql
       push: inside-graph-pattern-where-clause
@@ -7182,7 +7184,7 @@ contexts:
 
   maybe-table-alias:
     # <correlation or recognition> ::= [ AS ] <table alias>
-    #   [ <parenthesized derived column list> ] | <row pattern recognition clause and name>
+    #   [ <parenthesized derived column list> ] | <row pattern recognition clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-or-recognition
     - include: pop-before-reserved-word
     - include: sample-clauses
@@ -7232,9 +7234,9 @@ contexts:
       scope: keyword.other.dml.sql
       push: maybe-row-pattern-group
     # <row pattern subset item> ::=
-    #   <row pattern subset item variable name> = ( <row pattern subset rhs> )
+    #   <row pattern variable name> = ( <row pattern subset rhs> )
     # <row pattern definition> ::=
-    #   <row pattern definition variable name> AS <search condition>
+    #   <row pattern variable name> AS <search condition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-subset-item
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-definition
     - match: \b({{simple_identifier}})\s*(=)(?=\s*\()
@@ -7294,6 +7296,7 @@ contexts:
     - include: comma-separators
 
   row-pattern-variables:
+    # <row pattern variable name> ::= <identifier>
     - match: '{{simple_identifier}}'
       scope: variable.other.pattern.sql
 
@@ -8104,7 +8107,7 @@ contexts:
       set: maybe-descriptor-name
 
   maybe-descriptor-name:
-    # <conventional descriptor name> ::= <non-extended descriptor name> | <extended descriptor name>
+    # <conventional descriptor name> ::= <descriptor name> | <extended descriptor name>
     # <extended descriptor name> ::= [ <scope option> ] <simple value specification>
     # <PTF descriptor name> ::= PTF <simple value specification>
     # <scope option> ::= GLOBAL | LOCAL
@@ -8127,7 +8130,7 @@ contexts:
 ###[ FOR CLAUSES ]#############################################################
 
   for-type-clauses:
-    # <method specification designator> ::= SPECIFIC METHOD <specific method name>
+    # <method specification designator> ::= SPECIFIC METHOD <specific name>
     #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name>
     #   <SQL parameter declaration list> [ <returns clause> ]
     #   FOR <user-defined type name>
@@ -8207,7 +8210,7 @@ contexts:
     # <JSON query quotes behavior> ::= KEEP | OMIT
     # <JSON table ordinality column definition> ::= <column name> FOR ORDINALITY
     # <JSON table nested columns> ::= NESTED [ PATH ] <JSON table nested path specification>
-    #   [ AS <JSON table nested path name> ] <JSON table columns clause>
+    #   [ AS <path name> ] <JSON table columns clause>
     # <JSON table plan clause> ::= <JSON table specific plan> | <JSON table default plan>
     # (KEY ... VALUE: see <JSON name and value>)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-passing-clause
@@ -8260,6 +8263,7 @@ contexts:
         - inside-json-with-clause
     # <JSON name and value> ::= [ KEY ] <JSON name> VALUE <expression>
     #   | <JSON name> : <expression>
+    # <JSON name> ::= <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-name-and-value
     - include: key-value-separators
 
@@ -8353,7 +8357,7 @@ contexts:
     - include: comma-separators
     - include: pop-before-terminator
     # <JSON table nested columns> ::= NESTED [ PATH ] <JSON table nested path specification>
-    #   [ AS <JSON table nested path name> ] <JSON table columns clause>
+    #   [ AS <path name> ] <JSON table columns clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-nested-columns
     - match: \b(?i:nested)\b
       scope: keyword.other.json.sql
@@ -8370,8 +8374,8 @@ contexts:
     - include: expect-type
 
   inside-json-table-column-definition:
-    # <JSON table formatted column definition> ::= <column name> <data type> FORMAT <JSON
-    #   representation>
+    # <JSON table formatted column definition> ::= <column name> <data type> FORMAT
+    #   <JSON representation>
     #   [ PATH <JSON table column path specification> ]
     #   [ <JSON table formatted column wrapper behavior>
     #   WRAPPER ] [ <JSON table formatted column quotes behavior> QUOTES [ ON SCALAR STRING ] ]
@@ -8411,13 +8415,13 @@ contexts:
     - include: else-pop
 
   inside-json-table-plan:
-    # <JSON table plan> ::= <JSON table path name> | <JSON table plan parent/child>
+    # <JSON table plan> ::= <path name> | <JSON table plan parent/child>
     #   | <JSON table plan sibling>
-    # <JSON table plan parent/child> ::= <JSON table path name> { OUTER | INNER }
+    # <JSON table plan parent/child> ::= <path name> { OUTER | INNER }
     #   <JSON table plan primary>
     # <JSON table plan sibling> ::= <JSON table plan primary> { UNION | CROSS }
     #   <JSON table plan primary> [ ... ]
-    # <JSON table plan primary> ::= <JSON table path name> | ( <JSON table plan> )
+    # <JSON table plan primary> ::= <path name> | ( <JSON table plan> )
     # <JSON table default plan choices> ::= { INNER | OUTER } [ , { UNION | CROSS } ]
     #   | { UNION | CROSS } [ , { INNER | OUTER } ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-plan
@@ -9213,6 +9217,15 @@ contexts:
 
   other-names:
     # <other name> ::= <identifier chain>
+    # <attribute name>, <condition name>, <connection name>, <descriptor name> ::= <other name>
+    # <domain name>, <field name>, <method name>, <path name>, <period name> ::= <other name>
+    # <property name>, <property graph name>, <sequence name>, <server name> ::= <other name>
+    # <specific name>, <statement name>, <transcoding name> ::= <other name>
+    # <transliteration name>, <trigger name>, <view name> ::= <other name>
+    # <aggregate name>, <library name>, <policy name>, <rule name> ::= <other name>
+    # <statistics name>, <tablespace name> ::= <other name>
+    # <option name> ::= <identifier>
+    # <file name> ::= <string literal>
     # (the names of objects without a name context of their own, written `<x name>`
     # per object: `<sequence name>`, `<tablespace name>`, …)
     - match: '{{name_begin}}'
@@ -10066,10 +10079,11 @@ variables:
     (?xi: cross | except | fetch | from | full | group | inner | intersect | join | left | limit
     | natural | offset | on | order | outer | returning | right | union | where | window )
   additional_clause_begin: (?!)
-  # <condition information item name> (SIGNAL ... SET, GET DIAGNOSTICS)
-  # <header item name>, <descriptor item name> (GET | SET DESCRIPTOR)
+  # <header item name> ::= COUNT | KEY_TYPE | DYNAMIC_FUNCTION | DYNAMIC_FUNCTION_CODE
+  #   | TOP_LEVEL_COUNT (GET | SET DESCRIPTOR)
   descriptor_header_items: |-
     (?xi: count | key_type | dynamic_function | dynamic_function_code | top_level_count )
+  # <descriptor item name> ::= CARDINALITY | ... | USER_DEFINED_TYPE_CODE (GET | SET DESCRIPTOR)
   descriptor_items: |-
     (?xi: cardinality | character_set_catalog | character_set_name | character_set_schema
     | collation_catalog | collation_name | collation_schema | data | datetime_interval_code
@@ -10080,11 +10094,14 @@ variables:
     | scope_catalog | scope_name | scope_schema | sort_direction | type | unnamed
     | user_defined_type_catalog | user_defined_type_name | user_defined_type_schema
     | user_defined_type_code )
-  # <statement information item name> (GET DIAGNOSTICS)
+  # <statement information item name> ::= NUMBER | MORE | ... | TRANSACTION_ACTIVE
+  #   (GET DIAGNOSTICS)
   statement_information_items: |-
     (?xi: number | more | command_function | command_function_code | dynamic_function
     | dynamic_function_code | row_count | transactions_committed | transactions_rolled_back
     | transaction_active )
+  # <condition information item name> ::= CATALOG_NAME | ... | TRIGGER_SCHEMA
+  #   (SIGNAL ... SET, GET DIAGNOSTICS)
   condition_information_items: |-
     (?xi: catalog_name | class_origin | column_name | condition_number | connection_name
     | constraint_catalog
@@ -10111,6 +10128,7 @@ variables:
   # dialects without mandatory statement terminators add keywords here
   additional_insert_statement_end: (?!)
 
+  # <object type> ::= TABLE | INDEX | FUNCTION | PROCEDURE | VIEW | ... (ddl_target)
   ddl_target: |-
     (?xi: (?: {{ddl_target_other_prefixes}} \s+ )* {{ddl_target_other}}
     | (?: {{ddl_target_function_modifier}} \s+ )? {{ddl_target_function}}
@@ -10120,7 +10138,7 @@ variables:
     (?xi: procedure | function | routine )
   # routine types of CREATE | ALTER | DROP (ISO SQL adds METHOD)
   ddl_target_routine: '{{ddl_target_function}}'
-  # ANSI/ISO SQL schema objects: ALTER | DROP <other name> ends ALTER statements,
+  # ANSI/ISO SQL schema objects: ALTER | DROP <object type> ends ALTER statements,
   # <object type> of privileges
   ddl_target_other: |-
     (?xi: assertion | collation | domain | graph | role | schema
@@ -10140,7 +10158,7 @@ variables:
   graph_path_prefixes: (?i:walk|trail|simple|acyclic|any|all|shortest|paths?|groups?)
   graph_pattern_end: (?i:columns|one)
 
-  # ALTER and DROP clauses of ALTER statements (ALTER | DROP <other name> start a new statement)
+  # ALTER and DROP clauses of ALTER statements (ALTER | DROP <object type> start a new statement)
   alter_clause_lookahead: |-
     (?x)(?! \s+ {{ddl_target}} \b )
 

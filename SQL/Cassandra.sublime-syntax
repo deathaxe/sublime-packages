@@ -71,7 +71,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push: cql-inside-index-identifier
     # see <create index statement>: USING <index type>
-    # <index type> ::= 'sai' | 'legacy_local_table' | <fully qualified class name>
+    # <index type> ::= 'sai' | 'legacy_local_table' | '<fully qualified class name>'
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#index-types
     - include: cql-using-class-clauses
     # see <create index statement>: WITH OPTIONS = <map literal>
@@ -859,14 +859,14 @@ contexts:
 
   built-in-type:
     - meta_prepend: true
-    # <collection type> ::= MAP <less than operator> <data type> , <data type> <greater than
-    #   operator>
+    # <collection type> ::= MAP <less than operator> <data type> , <data type>
+    #   <greater than operator>
     #   | SET <less than operator> <data type> <greater than operator>
     #   | LIST <less than operator> <data type> <greater than operator>
     # <tuple type> ::= TUPLE <less than operator> <data type> [ , <data type> ... ]
     #   <greater than operator>
-    # <vector type> ::= VECTOR <less than operator> <data type> , <unsigned integer> <greater than
-    #   operator>
+    # <vector type> ::= VECTOR <less than operator> <data type> , <unsigned integer>
+    #   <greater than operator>
     # FROZEN <less than operator> <data type> <greater than operator>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#tuples
@@ -979,6 +979,7 @@ variables:
   octal_integer_prefix: (?!)
   binary_integer_prefix: (?!)
 
+  # <keyspace name> ::= <schema name>
   schema_object_types: (?i:keyspace)
 
   # reserved words starting statements, which end unterminated statements

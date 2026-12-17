@@ -1613,6 +1613,7 @@ contexts:
       set: mysql-inside-clone-statement
     # <install component statement> ::= INSTALL COMPONENT <component name> [ , ... ]
     #   [ SET <variable name> = <expression> [ , ... ] ]
+    # <component name> ::= <string literal>
     # <uninstall component statement> ::= UNINSTALL COMPONENT <component name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/install-component.html
     # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
@@ -2235,7 +2236,7 @@ contexts:
 
   mysql-replication-option-assignments:
     # <replication source option> ::= <option name> = <expression>
-    # <replication filter> ::= <filter name> = ( [ <expression> [ , ... ] ] )
+    # <replication filter> ::= <option name> = ( [ <expression> [ , ... ] ] )
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
     - match: \b({{simple_identifier}})\s*(=)
@@ -3010,7 +3011,7 @@ contexts:
     #   [ DATA DIRECTORY [ = ] <string literal> ] [ INDEX DIRECTORY [ = ] <string literal> ]
     #   [ MAX_ROWS [ = ] <unsigned integer> ] [ MIN_ROWS [ = ] <unsigned integer> ]
     #   [ TABLESPACE [ = ] <tablespace name> ] [ ( <subpartition definition> [ , ... ] ) ]
-    # <subpartition definition> ::= SUBPARTITION <logical name>
+    # <subpartition definition> ::= SUBPARTITION <partition name>
     #   [ [ STORAGE ] ENGINE [ = ] <engine name> ] [ COMMENT [ = ] <string literal> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - meta_scope: meta.group.partitions.sql
@@ -3170,7 +3171,7 @@ contexts:
       push: mysql-maybe-engine-name
 
   mysql-maybe-engine-name:
-    # <engine name> is any identifier, reserved words included (ENGINE = MERGE)
+    # <engine name> ::= <identifier> (reserved words included: ENGINE = MERGE)
     - include: equals-assignment-operators
     - match: (?={{identifier_begin}})
       set: [mysql-engine-name-meta, identifier-part]
@@ -4063,6 +4064,8 @@ variables:
   # ESCAPE '\\' (backslashes are escaped in MySQL strings)
   like_escape_backslash: \\\\
 
+  # names of other objects:
+  # <channel name>, <parser name>, <plugin name> ::= <other name>
   ddl_target_other: |-
     (?xi: database | library | policy | role | schema | sequence
     | tablespace | trigger | user | view )

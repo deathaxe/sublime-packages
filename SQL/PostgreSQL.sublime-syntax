@@ -397,7 +397,7 @@ contexts:
 
   maybe-index-if-exists-clause:
     # see <create index statement>: INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] <index name> ]
-    # see <drop index statement>: INDEX [ CONCURRENTLY ] [ IF EXISTS ] <name>
+    # see <drop index statement>: INDEX [ CONCURRENTLY ] [ IF EXISTS ] <index name>
     - meta_prepend: true
     - match: (?=\b(?i:concurrently)\b)
       set:
@@ -424,9 +424,9 @@ contexts:
     #   [ , COMMUTATOR = <operator> ] [ , NEGATOR = <operator> ] [ , RESTRICT = <function name> ]
     #   [ , JOIN = <function name> ] [ , HASHES ] [ , MERGES ] )
     # <create operator class statement> ::= CREATE OPERATOR CLASS <operator class name> [ DEFAULT ]
-    #   FOR TYPE <data type> USING <index method name> [ FAMILY <family name> ] AS
+    #   FOR TYPE <data type> USING <index method name> [ FAMILY <operator family name> ] AS
     #   { OPERATOR <strategy number> <operator name> [ ( <op type> , <op type> ) ]
-    #   [ FOR SEARCH | FOR ORDER BY <sort family name> ]
+    #   [ FOR SEARCH | FOR ORDER BY <operator family name> ]
     #   | FUNCTION <support number> [ ( <op type> [ , <op type> ] ) ] <function name>
     #   ( <data type> [ , ... ] ) | STORAGE <storage type> } [ , ... ]
     # <create operator family statement> ::= CREATE OPERATOR FAMILY <operator family name>
@@ -491,7 +491,7 @@ contexts:
     - match: \b(?i:storage)\b
       scope: keyword.other.ddl.psql
       push: expect-type
-    # FOR SEARCH | FOR ORDER BY <sort family name>
+    # FOR SEARCH | FOR ORDER BY <operator family name>
     - match: \b(?i:for)\b
       scope: keyword.other.sql
     - match: \b(?i:search)\b
@@ -1297,7 +1297,7 @@ contexts:
     #   <subtype>
     #   [ , SUBTYPE_OPCLASS = <subtype operator class> ] [ , COLLATION = <collation name> ]
     #   [ , CANONICAL = <function name> ] [ , SUBTYPE_DIFF = <subtype diff function> ]
-    #   [ , MULTIRANGE_TYPE_NAME = <multirange type name> ] )
+    #   [ , MULTIRANGE_TYPE_NAME = <user-defined type name> ] )
     # https://www.postgresql.org/docs/current/sql-createtype.html
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -1365,7 +1365,7 @@ contexts:
   inside-create-view-statement:
     # <create view statement> ::= CREATE [ OR REPLACE ] [ TEMP | TEMPORARY ] [ RECURSIVE ] VIEW
     #   <view name> [ ( <column name> [ , ... ] ) ]
-    #   [ WITH ( <view option name> [ = <expression> ] [ , ... ] ) ]
+    #   [ WITH ( <option name> [ = <expression> ] [ , ... ] ) ]
     #   AS <query> [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
     # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
     #   <table name> [ ( <column name> [ , ... ] ) ] [ USING <index method name> ]
@@ -1407,7 +1407,7 @@ contexts:
     - include: drop-type
 
   inside-drop-common-statement:
-    # DROP <object type> [ IF EXISTS ] <name> [ , ... ] [ CASCADE | RESTRICT ]
+    # DROP <object type> [ IF EXISTS ] <other name> [ , ... ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropdomain.html
     - meta_prepend: true
     - include: other-name-separators
@@ -2143,8 +2143,8 @@ contexts:
 ###[ DDL ALTER FOREIGN DATA WRAPPER STATEMENTS ]###############################
 
   pgsql-alter-foreign-data-wrapper:
-    # <alter foreign data wrapper statement> ::= ALTER FOREIGN DATA WRAPPER <foreign data wrapper
-    #   name>
+    # <alter foreign data wrapper statement> ::= ALTER FOREIGN DATA WRAPPER
+    #   <foreign data wrapper name>
     #   [ HANDLER <function name> | NO HANDLER ] [ VALIDATOR <function name>
     #   | NO VALIDATOR ] [ OPTIONS ( [ ADD | SET | DROP ] <option> [ '<expression>' ] [ , ... ] ) ]
     #   | OWNER TO <role name> | RENAME TO <foreign data wrapper name>
@@ -2261,14 +2261,14 @@ contexts:
       set: pgsql-maybe-alter-operator-class-keyword
 
   pgsql-maybe-alter-operator-class-keyword:
-    # <alter operator class statement> ::= ALTER OPERATOR CLASS <operator class name> USING <index
-    #   method name>
+    # <alter operator class statement> ::= ALTER OPERATOR CLASS <operator class name> USING
+    #   <index method name>
     #   { RENAME TO <operator class name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alteropclass.html
     # <alter operator family statement> ::= ALTER OPERATOR FAMILY <operator family name> USING
     #   <index method name>
     #   { ADD { OPERATOR <strategy number> <operator name> ( <op type> , <op type> )
-    #   [ FOR SEARCH | FOR ORDER BY <sort family name> ] | FUNCTION <support number>
+    #   [ FOR SEARCH | FOR ORDER BY <operator family name> ] | FUNCTION <support number>
     #   [ ( <op type> [ , <op type> ] ) ] <function name> ( <data type> [ , ... ] ) } [ , ... ]
     #   | DROP { OPERATOR | FUNCTION } <numeric literal> ( <op type> [ , <op type> ] ) [ , ... ]
     #   | RENAME TO <operator family name> | OWNER TO <role name> | SET SCHEMA <schema name> }
@@ -2313,8 +2313,8 @@ contexts:
 ###[ DDL ALTER POLICY STATEMENTS ]#############################################
 
   pgsql-alter-policy:
-    # <alter policy statement> ::= ALTER POLICY <policy name> ON <table name> RENAME TO <policy
-    #   name>
+    # <alter policy statement> ::= ALTER POLICY <policy name> ON <table name> RENAME TO
+    #   <policy name>
     #   | ALTER POLICY <policy name> ON <table name> [ TO <role specification> [ , ... ] ]
     #   [ USING ( <expression> ) ] [ WITH CHECK ( <expression> ) ]
     # https://www.postgresql.org/docs/current/sql-alterpolicy.html
@@ -2657,15 +2657,15 @@ contexts:
 ###[ DDL ALTER TEXT SEARCH STATEMENTS ]########################################
 
   pgsql-alter-text-search:
-    # <alter text search configuration statement> ::= ALTER TEXT SEARCH CONFIGURATION <text search
-    #   configuration name>
+    # <alter text search configuration statement> ::= ALTER TEXT SEARCH CONFIGURATION
+    #   <text search name>
     #   { { ADD | ALTER } MAPPING FOR <token type> [ , ... ] WITH <dictionary name> [ , ... ]
     #   | ALTER MAPPING [ FOR <token type> [ , ... ] ] REPLACE <old dictionary>
     #   WITH <new dictionary> | DROP MAPPING [ IF EXISTS ] FOR <token type> [ , ... ]
-    #   | RENAME TO <text search configuration name> | OWNER TO <role name>
+    #   | RENAME TO <text search name> | OWNER TO <role name>
     #   | SET SCHEMA <schema name> }
-    # <alter text search dictionary statement> ::= ALTER TEXT SEARCH DICTIONARY <text search
-    #   dictionary name>
+    # <alter text search dictionary statement> ::= ALTER TEXT SEARCH DICTIONARY
+    #   <dictionary name>
     #   ( <option> [ = <expression> ] [ , ... ] ) | RENAME TO ... | OWNER TO ... | SET SCHEMA ...
     # https://www.postgresql.org/docs/current/sql-altertsconfig.html
     # https://www.postgresql.org/docs/current/sql-altertsdictionary.html
@@ -2706,11 +2706,11 @@ contexts:
 ###[ DDL ALTER TRIGGER STATEMENTS ]############################################
 
   pgsql-alter-trigger:
-    # <alter trigger statement> ::= ALTER TRIGGER <trigger name> ON <table name> RENAME TO <trigger
-    #   name>
+    # <alter trigger statement> ::= ALTER TRIGGER <trigger name> ON <table name> RENAME TO
+    #   <trigger name>
     #   | ALTER TRIGGER <trigger name> ON <table name> [ NO ] DEPENDS ON EXTENSION <extension name>
     # https://www.postgresql.org/docs/current/sql-altertrigger.html
-    # (also ALTER EVENT TRIGGER <name> { ENABLE | DISABLE | OWNER TO | RENAME TO })
+    # (also ALTER EVENT TRIGGER <event trigger name> { ENABLE | DISABLE | OWNER TO | RENAME TO })
     - match: \b(?i:trigger)\b
       scope: keyword.other.sql
       set:
@@ -2765,8 +2765,8 @@ contexts:
     # <alter view statement> ::= ALTER [ MATERIALIZED ] VIEW [ IF EXISTS ] <view name>
     #   { ALTER [ COLUMN ] <column name> { SET DEFAULT <expression> | DROP DEFAULT }
     #   | OWNER TO <role name> | RENAME [ [ COLUMN ] <column name> ] TO <view name>
-    #   | SET SCHEMA <schema name> | SET ( <view option name> [ = <expression> ] [ , ... ] )
-    #   | RESET ( <view option name> [ , ... ] ) | ... }
+    #   | SET SCHEMA <schema name> | SET ( <option name> [ = <expression> ] [ , ... ] )
+    #   | RESET ( <option name> [ , ... ] ) | ... }
     # https://www.postgresql.org/docs/current/sql-alterview.html
     # https://www.postgresql.org/docs/current/sql-altermaterializedview.html
     - match: \b(?i:view)\b
@@ -3251,7 +3251,7 @@ contexts:
 
   inside-deallocate-statement:
     - meta_prepend: true
-    # <deallocate statement> ::= DEALLOCATE [ PREPARE ] { <SQL statement name> | ALL }
+    # <deallocate statement> ::= DEALLOCATE [ PREPARE ] { <statement name> | ALL }
     # https://www.postgresql.org/docs/current/sql-deallocate.html
     - match: \b(?i:all)\b
       scope: keyword.other.sql
@@ -3259,7 +3259,7 @@ contexts:
 
   inside-prepare-statement:
     - meta_prepend: true
-    # <prepare statement> ::= PREPARE <SQL statement name> [ ( <data type>
+    # <prepare statement> ::= PREPARE <statement name> [ ( <data type>
     #   [ , ... ] ) ] AS <statement>
     # https://www.postgresql.org/docs/current/sql-prepare.html
     - match: \(
@@ -3851,6 +3851,7 @@ contexts:
     #   <expression> PASSING [ BY { REF | VALUE } ] <expression> [ BY { REF | VALUE } ]
     #   COLUMNS <column name> { <data type> [ PATH <expression> ] [ DEFAULT <expression> ]
     #   [ NOT NULL | NULL ] | FOR ORDINALITY } [ , ... ] )
+    # <namespace name> ::= <identifier>
     # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-PROCESSING-XMLTABLE
     - match: \b(?i:xmltable)(?=\s*\()
       scope: support.function.psql
@@ -4041,6 +4042,7 @@ contexts:
     - include: immediately-pop
 
   pgsql-expect-extension-name:
+    # <extension name> ::= <identifier>
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -4317,6 +4319,11 @@ variables:
     (?xi: all | comments | compression | constraints | defaults | generated | identity | indexes
     | statistics | storage )
 
+  # names of other objects:
+  # <access method name>, <conversion name>, <dictionary name> ::= <other name>
+  # <event trigger name>, <foreign data wrapper name>, <operator class name> ::= <other name>
+  # <operator family name>, <publication name>, <subscription name> ::= <other name>
+  # <text search name> ::= <other name>
   ddl_target_other: |-
     (?xi: aggregate | collation | configuration | conversion | database
     | dictionary | domain | group | language | method | operator | parser | policy
