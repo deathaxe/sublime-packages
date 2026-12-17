@@ -4918,10 +4918,27 @@ contexts:
 
   tsql-inside-update-statistics-with-clause:
     # <update statistics with clause> ::= WITH <update statistics option> [ , ... ]
+    # <update statistics option> ::=
+    #   RESAMPLE [ ON PARTITIONS ( { <expression> | <range> } [ , ... ] ) ] | ...
     # see <update statistics statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
     - include: pop-before-statement-end
+    - match: \b(?i:resample)\b
+      scope: constant.language.with.tsql
+      push: tsql-maybe-resample-on-keyword
     - include: tsql-with-simple-option-list
+
+  tsql-maybe-resample-on-keyword:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      set: tsql-maybe-resample-partitions-keyword
+    - include: else-pop
+
+  tsql-maybe-resample-partitions-keyword:
+    - match: \b(?i:partitions)\b
+      scope: constant.language.with.tsql
+      set: tsql-maybe-partitions-group
+    - include: else-pop
 
   tsql-pivot-clauses:
     # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
@@ -6794,7 +6811,8 @@ contexts:
     - include: else-pop
 
   tsql-maybe-partitions-group:
-    # ( <range> [ , ... ] ) of TRUNCATE TABLE ... PARTITIONS and resource pool AFFINITY
+    # ( <range> [ , ... ] ) of TRUNCATE TABLE ... PARTITIONS, UPDATE STATISTICS ... RESAMPLE
+    # ON PARTITIONS and resource pool AFFINITY
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: tsql-inside-partitions-group

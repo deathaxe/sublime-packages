@@ -25674,6 +25674,65 @@ UPDATE STATISTICS dbo.t ix WITH FULLSCAN, NORECOMPUTE;
 --                                        ^^^^^^^^^^^ constant.language.with.tsql
 --                                                   ^ punctuation.terminator.statement.sql
 
+-- UPDATE STATISTICS <table name> WITH RESAMPLE , NORECOMPUTE ;
+UPDATE STATISTICS t WITH RESAMPLE, NORECOMPUTE;
+-- <- meta.statement.update.sql keyword.other.verb.dml.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.clause.with
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql
+--                                            ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--                       ^^^^^^^^ constant.language.with.tsql
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^^^^^^^^^^^ constant.language.with.tsql
+
+-- UPDATE STATISTICS <table name> WITH RESAMPLE ON , NORECOMPUTE ; (incomplete)
+UPDATE STATISTICS t WITH RESAMPLE ON, NORECOMPUTE;
+-- <- meta.statement.update.sql keyword.other.verb.dml.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.clause.with
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql
+--                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--                       ^^^^^^^^ constant.language.with.tsql
+--                                ^^ keyword.other.sql
+--                                  ^ punctuation.separator.sequence.sql
+--                                    ^^^^^^^^^^^ constant.language.with.tsql
+
+-- UPDATE STATISTICS <table name> WITH RESAMPLE ON PARTITIONS ( <expression> , <range> ) , NORECOMPUTE ;
+UPDATE STATISTICS t WITH RESAMPLE ON PARTITIONS (1, 2 TO 4), NORECOMPUTE;
+-- <- meta.statement.update.sql keyword.other.verb.dml.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.clause.with
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql - meta.group
+--                                              ^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql meta.group.sql
+--                                                         ^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql - meta.group
+--                                                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--                  ^^^^ keyword.other.sql
+--                       ^^^^^^^^ constant.language.with.tsql
+--                                ^^ keyword.other.sql
+--                                   ^^^^^^^^^^ constant.language.with.tsql
+--                                              ^ punctuation.section.group.begin.sql
+--                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                ^ punctuation.separator.sequence.sql
+--                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                    ^^ keyword.other.sql
+--                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                        ^ punctuation.section.group.end.sql
+--                                                         ^ punctuation.separator.sequence.sql
+--                                                           ^^^^^^^^^^^ constant.language.with.tsql
+
+-- UPDATE STATISTICS <table name> WITH RESAMPLE ON PARTITIONS ( <expression> )
+--   (split over lines)
+UPDATE STATISTICS t WITH RESAMPLE
+--                  ^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql
+--                       ^^^^^^^^ constant.language.with.tsql
+ON
+-- <- meta.statement.update.sql meta.clause.with.sql keyword.other.sql
+PARTITIONS (1);
+-- <- meta.statement.update.sql meta.clause.with.sql constant.language.with.tsql
+--^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql - meta.group
+--         ^^^ meta.statement.update.sql meta.clause.with.sql meta.group.sql
+--            ^ - meta.statement - meta.clause.with
+--         ^ punctuation.section.group.begin.sql
+--          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--           ^ punctuation.section.group.end.sql
+
 -- UPDATE STATISTICS <table name>
 UPDATE STATISTICS t
 -- <- meta.statement.update.sql keyword.other.verb.dml.sql
