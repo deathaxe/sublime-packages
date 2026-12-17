@@ -5459,9 +5459,14 @@ contexts:
     - include: pop-before-terminator
     - include: expressions-or-column-names
 
-  maybe-column-declaration-list:
+  expect-column-declaration:
     - include: column-declaration-list
-    - include: else-pop
+    - match: (?=\S)
+      set:
+        - maybe-column-modifier
+        - expect-type
+        - column-name-declaration
+        - single-identifier
 
   column-declaration-list:
     # <table element list> ::= ( <table element> [ { , <table element> }... ] )
@@ -5491,7 +5496,26 @@ contexts:
     - include: like-clauses
     - include: column-modifiers
     - include: expressions
-    - include: expect-column-declarations
+    - include: reserved-words
+    - include: column-declarations
+
+  column-declarations:
+    # <column definition> ::= <column name> [ <data type or domain name> ]
+    #   [ <default clause> | <identity column specification> | <generation clause>
+    #   | <system time period start column specification>
+    #   | <system time period end column specification> ]
+    #   [ <column constraint definition> ... ] [ <collate clause> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-definition
+    - match: '{{name_begin}}'
+      push:
+        - maybe-column-modifier
+        - expect-type
+        - column-name-declaration
+        - single-identifier
+
+  maybe-column-modifier:
+    - include: column-modifiers
+    - include: maybe-type-modifier
 
   column-modifiers:
     # <column constraint definition> ::= [ <constraint name definition> ] <column constraint>
@@ -5721,33 +5745,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  expect-column-declarations:
-    # <column definition> ::= <column name> [ <data type or domain name> ]
-    #   [ <default clause> | <identity column specification> | <generation clause>
-    #   | <system time period start column specification>
-    #   | <system time period end column specification> ]
-    #   [ <column constraint definition> ... ] [ <collate clause> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-definition
-    - match: (?=\S)
-      push:
-        - maybe-column-modifier
-        - expect-type
-        - column-name-declaration
-        - single-identifier
-
-  expect-column-declaration:
-    - include: column-declaration-list
-    - match: (?=\S)
-      set:
-        - maybe-column-modifier
-        - expect-type
-        - column-name-declaration
-        - single-identifier
-
-  maybe-column-modifier:
-    - include: column-modifiers
-    - include: maybe-type-modifier
-
   like-clauses:
     # <like clause> ::= LIKE <table name> [ <like options> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-clause
@@ -5796,6 +5793,10 @@ contexts:
 
   maybe-after-column-declaration-list:
     # hook for options following a column declaration list
+    - include: else-pop
+
+  maybe-column-declaration-list:
+    - include: column-declaration-list
     - include: else-pop
 
 ###[ FILTER EXPRESSIONS ]######################################################
@@ -8481,8 +8482,10 @@ contexts:
     - include: expect-user-defined-type
 
   expect-user-defined-type:
-    - match: (?=\S)
+    # reserved words are no type names
+    - match: '{{non_reserved_begin}}(?=\S)'
       set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-defined-type]
+    - include: else-pop
 
   inside-user-defined-type:
     # <user-defined type name> ::= [ <schema name> <period> ] <qualified identifier>

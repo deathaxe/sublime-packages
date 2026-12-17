@@ -4979,6 +4979,17 @@ CREATE GLOBAL TEMPORARY TABLE tmp (
 );
 -- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end.sql
 
+-- CAST ( <cast operand> AS <reserved word> ) (a reserved word is no type name)
+SELECT CAST(a AS JOIN);
+--               ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql - support.type
+
+-- CREATE TABLE <table name> ( <column name> <reserved word> , <column name> <data type> ) (a reserved word is no type or column name)
+CREATE TABLE t (a JOIN, b int);
+--              ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^^ meta.group.table-columns.sql keyword.other.sql - support.type - meta.column-name
+--                      ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
+--                        ^^^ storage.type.sql
+
 -- CREATE TABLE <table name> ( <column name> <data type> ( <length> [ , <scale> ] ) , ... )
 --   (spaces around the length)
 CREATE TABLE t (a VARCHAR ( 10 ), b DECIMAL ( 10 , 2 ), c CHAR (5));
