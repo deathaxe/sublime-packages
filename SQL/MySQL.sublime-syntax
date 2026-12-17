@@ -1784,6 +1784,7 @@ contexts:
 
   control-statement:
     - meta_prepend: true
+    - include: if-statement
     - include: psm-statements
 
 ###[ DECLARE STATEMENTS ]######################################################

@@ -3200,6 +3200,16 @@ contexts:
     - match: '{{simple_identifier}}'
       scope: entity.name.label.psql
 
+  inside-return-statement:
+    # see <return statement>: RETURN NEXT | RETURN QUERY
+    - meta_prepend: true
+    - match: \b(?i:next)\b
+      scope: keyword.control.flow.return.sql
+      pop: 1
+    - match: \b(?i:query)\b
+      scope: keyword.control.flow.return.sql
+      set: maybe-query-expression-group
+
   pgsql-inside-for-loop-clause:
     - match: \b(?i:in)\b
       scope: keyword.operator.comparison.sql
@@ -3258,16 +3268,6 @@ contexts:
       scope: constant.other.condition.psql
       pop: 1
     - include: else-pop
-
-  inside-return-statement:
-    # see <return statement>: RETURN NEXT | RETURN QUERY
-    - meta_prepend: true
-    - match: \b(?i:next)\b
-      scope: keyword.control.flow.return.sql
-      pop: 1
-    - match: \b(?i:query)\b
-      scope: keyword.control.flow.return.sql
-      set: maybe-query-expression-group
 
 ###[ COPY STATEMENTS ]#########################################################
 

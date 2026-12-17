@@ -4304,15 +4304,7 @@ contexts:
     # used by AnsiSQL and MySQL
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
     - include: statement-labels
-    # <if statement> ::= IF <search condition> <if statement then clause>
-    #   [ <if statement elseif clause> ... ] [ <if statement else clause> ] END IF
-    # <if statement then clause> ::= THEN <statement list>
-    # <if statement elseif clause> ::= ELSEIF <search condition> THEN <statement list>
-    # <if statement else clause> ::= ELSE <statement list>
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-then-clause
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-elseif-clause
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-else-clause
+    # (THEN, ELSEIF, ELSE without their IF statement, THEN of CASE statements)
     - include: if-statements
     - include: psm-end-keywords
     # <case statement> ::= <simple case statement> | <searched case statement>
@@ -4422,57 +4414,80 @@ contexts:
       scope: keyword.control.conditional.if.sql
     - match: \b{{elseif_keywords}}\b
       scope: keyword.control.conditional.elseif.sql
-    # (THEN and ELSE start a statement list)
-    - match: \b(?i:then)\b
-      scope: keyword.control.conditional.then.sql
-      push: maybe-query-expression-group
+    - include: then-statements
     - include: else-statements
 
-  maybe-psm-for-name:
-    - match: (?={{simple_identifier}})
+  if-statement:
+    # used by AnsiSQL and MySQL
+    # <if statement> ::= IF <search condition> <if statement then clause>
+    #   [ <if statement elseif clause> ... ] [ <if statement else clause> ] END IF
+    # <if statement then clause> ::= THEN <statement list>
+    # <if statement elseif clause> ::= ELSEIF <search condition> THEN <statement list>
+    # <if statement else clause> ::= ELSE <statement list>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-then-clause
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-elseif-clause
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-else-clause
+    # (IF before a bracket without THEN is the IF() function of MySQL)
+    - match: \b(?i:if)\b(?!{{if_function_args}})
+      scope: keyword.control.conditional.if.sql
       set:
-        - psm-for-cursor
-        - maybe-assignment-as
-        - expect-variable-name
-    - include: else-pop
+        - if-statement-meta
+        - inside-if-statement
+        - search-condition
 
-  psm-for-cursor:
-    # [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
-    # (the cursor specification is a query)
-    - match: (?=\(|\b{{subquery_start}}\b)
-      pop: 1
+  if-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.conditional.if.sql
+    - include: immediately-pop
+
+  inside-if-statement:
+    # see <if statement>: the clauses up to END IF
+    - include: if-statement-end
+    - match: \b{{elseif_keywords}}\b
+      scope: keyword.control.conditional.elseif.sql
+      push: search-condition
+    - include: then-statements
+    - include: else-statements
+    - include: statement-terminators
     - match: (?=\S)
-      set:
-        - variable-declaration-type
-        - expect-cursor-name
+      push: [if-statement-list-item, maybe-query-expression-group]
 
-  maybe-set-signal-information:
-    # <set signal information> ::= SET <signal information item list>
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#set-signal-information
-    - match: \b(?i:set)\b
-      scope: keyword.other.sql
-      set: maybe-signal-information-item-list
-    - include: else-pop
+  if-statement-end:
+    # END IF; END at the end of a line followed by IF on another one, or the END of an
+    # enclosing statement, which ends an IF statement lacking END IF
+    - match: \b(?i:end\s+if)\b
+      scope: keyword.control.conditional.endif.sql
+      pop: 1
+    - match: (?=\b(?i:end)\b\s*$)
+      branch_point: if-statement-end
+      branch:
+        - if-statement-split-end
+        - if-statement-other-end
+    - match: (?=\b(?i:end)\b)
+      pop: 1
 
-  maybe-signal-information-item-list:
-    # <signal information item list> ::=
-    #   <signal information item> [ { , <signal information item> }... ]
-    # <signal information item> ::=
-    #   <condition information item name> = <simple value specification>
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item-list
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name
-    - match: \b(?:{{condition_information_items}}|{{additional_condition_information_items}})\b
-      scope: variable.language.diagnostics.sql
-      push:
-        - set-clause-value
-        - maybe-set-clause-operator
-    - include: comma-separators
-    - include: else-pop
+  if-statement-other-end:
+    # pops the IF statement as well
+    - match: ''
+      pop: 2
 
-  psm-case-statement-list-item:
-    # a statement of a branch of a CASE statement
-    - match: (?=\b(?i:when|else|end\s+case)\b)
+  if-statement-split-end:
+    - match: \b(?i:end)\b
+      scope: keyword.control.conditional.endif.sql
+      set: if-statement-split-end-keyword
+
+  if-statement-split-end-keyword:
+    # pops the IF statement as well
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.endif.sql
+      pop: 2
+    - match: (?=\S)
+      fail: if-statement-end
+
+  if-statement-list-item:
+    # a statement of a branch of an IF statement
+    - match: (?=\b(?:{{elseif_keywords}}|(?i:else|end))\b)
       pop: 1
     - include: psm-statement-list-item
 
@@ -4541,6 +4556,67 @@ contexts:
   maybe-after-atomic-keyword:
     # hook for the options of dialect atomic blocks
     - include: else-pop
+
+  search-condition:
+    # see <search condition>
+    # (the condition of a control statement ends before THEN, not at calls like LEFT ( ... ))
+    - include: pop-before-then
+    - include: pop-before-reserved-word-except-call
+    - include: expressions-or-column-names
+
+  then-statements:
+    # THEN of IF statements and procedural code (starts a statement list)
+    - match: \b(?i:then)\b
+      scope: keyword.control.conditional.then.sql
+      push: maybe-query-expression-group
+
+  maybe-psm-for-name:
+    - match: (?={{simple_identifier}})
+      set:
+        - psm-for-cursor
+        - maybe-assignment-as
+        - expect-variable-name
+    - include: else-pop
+
+  psm-for-cursor:
+    # [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
+    # (the cursor specification is a query)
+    - match: (?=\(|\b{{subquery_start}}\b)
+      pop: 1
+    - match: (?=\S)
+      set:
+        - variable-declaration-type
+        - expect-cursor-name
+
+  maybe-set-signal-information:
+    # <set signal information> ::= SET <signal information item list>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#set-signal-information
+    - match: \b(?i:set)\b
+      scope: keyword.other.sql
+      set: maybe-signal-information-item-list
+    - include: else-pop
+
+  maybe-signal-information-item-list:
+    # <signal information item list> ::=
+    #   <signal information item> [ { , <signal information item> }... ]
+    # <signal information item> ::=
+    #   <condition information item name> = <simple value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item-list
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name
+    - match: \b(?:{{condition_information_items}}|{{additional_condition_information_items}})\b
+      scope: variable.language.diagnostics.sql
+      push:
+        - set-clause-value
+        - maybe-set-clause-operator
+    - include: comma-separators
+    - include: else-pop
+
+  psm-case-statement-list-item:
+    # a statement of a branch of a CASE statement
+    - match: (?=\b(?i:when|else|end\s+case)\b)
+      pop: 1
+    - include: psm-statement-list-item
 
   psm-end-keywords:
     # see <if statement>, <loop statement>, <while statement>, <repeat statement>,
@@ -10174,6 +10250,10 @@ contexts:
 
   pop-before-terminator:
     - match: (?=;)
+      pop: 1
+
+  pop-before-then:
+    - match: (?=\b(?i:then)\b)
       pop: 1
 
   pop-on-identifier-break:
