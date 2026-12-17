@@ -451,7 +451,8 @@ contexts:
   tsql-maybe-broker-priority-criterion-value:
     - match: \b(?i:any)\b
       scope: constant.language.tsql
-    - include: strings
+      pop: 1
+    - include: string
     - include: maybe-other-name
 
   tsql-maybe-conversation-keyword:
