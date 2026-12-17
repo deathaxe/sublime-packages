@@ -6872,6 +6872,26 @@ END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
 -- ^ punctuation.terminator.statement.sql - meta.statement
 
+-- CREATE FUNCTION <function name> ( ) RETURNS trigger AS $$ BEGIN <variable name> := NEW . <column name> + <value> ; INSERT INTO <table name> VALUES ( OLD . <column name> ) ; RETURN NEW ; END ; $$ LANGUAGE plpgsql (trigger record variables in expressions)
+CREATE FUNCTION f() RETURNS trigger AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  x := NEW.a + 1;
+--     ^^^ variable.language.transition.sql - meta.column-name
+--        ^ punctuation.accessor.dot.sql - meta.column-name
+--         ^ meta.column-name.sql
+  INSERT INTO t VALUES (OLD.a);
+--                      ^^^ variable.language.transition.sql - meta.column-name
+--                         ^ punctuation.accessor.dot.sql - meta.column-name
+--                          ^ meta.column-name.sql
+  RETURN NEW;
+--^^^^^^ keyword.control.flow.return.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
