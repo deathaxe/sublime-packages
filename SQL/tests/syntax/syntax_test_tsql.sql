@@ -18355,6 +18355,48 @@ IF @a = 1
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement.conditional
 
+-- IF <boolean expression> { GOTO <label> | BREAK | CONTINUE | THROW <error number> , <message> , <state> | WAITFOR DELAY <time> } <sql statement> (the statement after an unterminated branch statement follows the IF)
+IF @a = 1 GOTO lbl
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^ keyword.control.flow.goto.tsql
+--             ^^^ meta.label-name.sql
+SELECT 1
+-- <- meta.statement.select.sql - meta.statement.conditional
+--^^^^^^ meta.statement.select.sql - meta.statement.conditional
+IF @a = 1 BREAK
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^^ keyword.control.flow.break.tsql
+SELECT 2
+-- <- meta.statement.select.sql - meta.statement.conditional
+--^^^^^^ meta.statement.select.sql - meta.statement.conditional
+IF @a = 1 CONTINUE
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^^^^^ keyword.control.flow.continue.sql
+SELECT 3
+-- <- meta.statement.select.sql - meta.statement.conditional
+--^^^^^^ meta.statement.select.sql - meta.statement.conditional
+IF @a = 1 THROW 50000, 'x', 1
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^^ keyword.control.flow.throw.tsql
+--              ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^^^ meta.string.sql string.quoted.single.sql
+SELECT 4
+-- <- meta.statement.select.sql - meta.statement.conditional
+--^^^^^^ meta.statement.select.sql - meta.statement.conditional
+IF @a = 1 WAITFOR DELAY '00:00:01'
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^^^^ keyword.control.flow.waitfor.tsql
+--                ^^^^^ storage.type.tsql
+SELECT 5
+-- <- meta.statement.select.sql - meta.statement.conditional
+--^^^^^^ meta.statement.select.sql - meta.statement.conditional
+
 -- ----------------------------------------------------------------------------
 -- INSERT statements
 -- ----------------------------------------------------------------------------
@@ -21531,8 +21573,8 @@ IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 
 -- EXEC <return status> = <module name> <parameter> = <value> , <parameter> = <value>
 EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'(local)'
--- <- meta.statement.conditional.if.sql meta.statement.execute.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.execute.sql
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql - meta.statement.conditional
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.statement.conditional
 --^^ keyword.other.verb.dynamic.sql
 --   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --    ^^^^^^^^^^ variable.other.readwrite.sql
@@ -21575,8 +21617,8 @@ IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 
 -- COMMIT TRANSACTION
 COMMIT TRANSACTION
--- <- meta.statement.conditional.if.sql meta.statement.transaction.sql keyword.other.verb.tcl.sql
---^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.transaction.sql
+-- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql - meta.statement.conditional
+--^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.statement.conditional
 --^^^^ keyword.other.verb.tcl.sql
 --     ^^^^^^^^^^^ keyword.other.luw.sql
 

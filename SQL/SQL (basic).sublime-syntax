@@ -4403,6 +4403,11 @@ contexts:
 
   inside-return-statement:
     # the <expression> (dialects prepend their RETURN variants: PostgreSQL RETURN NEXT | QUERY)
+    - include: inside-expression-statement
+
+  inside-expression-statement:
+    # the expressions of a statement of a keyword and expressions (RETURN, T-SQL THROW):
+    # up to the end of the statement, of a branch or body, or a reserved word
     - include: pop-before-statement-end
     - include: pop-before-statement-list-end
     - include: pop-before-reserved-word-except-call
