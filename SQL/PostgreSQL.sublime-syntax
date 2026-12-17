@@ -1921,14 +1921,6 @@ contexts:
       scope: keyword.other.ddl.sql
       push: pgsql-inside-alter-reset-action
 
-  inside-alter-rename-clause:
-    - meta_prepend: true
-    # <rename clause> ::= RENAME TO <new name>
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: expect-other-creation-name
-    - include: pgsql-alter-rename-target
-
   pgsql-inside-alter-enable-action:
     - match: \b(?i:replica|always)\b
       scope: storage.modifier.psql
@@ -2643,40 +2635,7 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set: expect-table-creation-name
-    - include: pgsql-alter-rename-target
-    - include: else-pop
-
-  pgsql-alter-rename-target:
-    # <rename column clause> ::= RENAME [ COLUMN | ATTRIBUTE ] <column name> TO <new column name>
-    # <rename constraint clause> ::= RENAME CONSTRAINT <constraint name> TO <new constraint name>
-    # https://www.postgresql.org/docs/current/sql-altertable.html
-    # https://www.postgresql.org/docs/current/sql-altertype.html
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
-      set:
-        - pgsql-maybe-rename-constraint-to
-        - expect-constraint-name
-    - match: \b(?i:column|attribute)\b
-      scope: keyword.other.sql
-      set:
-        - pgsql-maybe-rename-column-to
-        - expect-column-name
-    - match: (?=[\w"])
-      set:
-        - pgsql-maybe-rename-column-to
-        - expect-column-name
-
-  pgsql-maybe-rename-column-to:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: expect-column-name-declaration
-    - include: else-pop
-
-  pgsql-maybe-rename-constraint-to:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: expect-constraint-name
-    - include: else-pop
+    - include: maybe-alter-rename-target
 
   pgsql-inside-alter-table-replica-action:
     - match: \b(?i:identity)\b

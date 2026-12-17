@@ -285,12 +285,20 @@ ALTER TABLE t RENAME a TO b AND c TO d;
 --            ^^^^^^ keyword.other.ddl.sql
 --                   ^ meta.column-name.sql
 --                     ^^ keyword.other.sql
---                        ^ meta.column-name.sql
+--                        ^ meta.column-name.sql variable.other.member.declaration.sql
 --                          ^^^ keyword.operator.logical.sql
 --                              ^ meta.column-name.sql
 --                                ^^ keyword.other.sql
---                                   ^ meta.column-name.sql
+--                                   ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                    ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> RENAME (incomplete)
+ALTER TABLE t RENAME;
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+SELECT;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
 
 -- ALTER TABLE <table name> RENAME <column name> (incomplete)
 ALTER TABLE t RENAME a;
@@ -450,11 +458,11 @@ ALTER TYPE ty RENAME IF EXISTS a TO b AND c TO d;
 --                      ^^^^^^ support.function.sql
 --                             ^ meta.column-name.sql
 --                               ^^ keyword.other.sql
---                                  ^ meta.column-name.sql
+--                                  ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                    ^^^ keyword.operator.logical.sql
 --                                        ^ meta.column-name.sql
 --                                          ^^ keyword.other.sql
---                                             ^ meta.column-name.sql
+--                                             ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------

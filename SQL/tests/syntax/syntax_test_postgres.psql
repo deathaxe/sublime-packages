@@ -2289,6 +2289,23 @@ ALTER TABLE t DROP IF EXISTS a;
 --                           ^ meta.column-name.sql
 --                            ^ punctuation.terminator.statement.sql - meta.statement
 
+-- ALTER TABLE <table name> RENAME COLUMN (incomplete)
+ALTER TABLE t RENAME COLUMN;
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^^ keyword.other.sql
+--                         ^ punctuation.terminator.statement.sql - meta.statement
+SELECT;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+
+-- ALTER DOMAIN <domain name> RENAME (incomplete)
+ALTER DOMAIN d RENAME;
+--    ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql
+--             ^^^^^^ keyword.other.ddl.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement
+SELECT;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+
 -- ALTER TABLE <table name> RENAME TO <new name>
 ALTER TABLE t RENAME TO u;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table

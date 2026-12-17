@@ -309,26 +309,14 @@ contexts:
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
-  inside-alter-rename-clause:
+  maybe-rename-column-separator:
     - meta_prepend: true
     # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
-    - match: (?=[\w"])
-      set:
-        - cql-maybe-rename-column-and
-        - cql-maybe-rename-column-to
-        - expect-column-name
-
-  cql-maybe-rename-column-and:
     - match: \b(?i:and)\b
       scope: keyword.operator.logical.sql
-      set: inside-alter-rename-clause
-    - include: else-pop
-
-  cql-maybe-rename-column-to:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: expect-column-name
-    - include: else-pop
+      set:
+        - maybe-rename-column-to
+        - expect-column-name
 
   maybe-alter-target:
     - meta_prepend: true
