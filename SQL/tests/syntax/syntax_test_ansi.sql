@@ -3399,12 +3399,14 @@ BEGIN ATOMIC
 
 -- FOR <for loop variable name> AS <cursor specification> DO <SQL statement list> END FOR
     FOR r AS SELECT a FROM t DO INSERT INTO u VALUES (r.a); END FOR;
--- <- meta.statement.create.sql
---^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select
---           ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
---                           ^^^ meta.statement.create.sql - meta.statement.select - meta.statement.insert
---                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.insert.sql
---                                                        ^^^^^^^^^^ meta.statement.create.sql - meta.statement.insert
+-- <- meta.statement.create.sql - meta.statement.loop.for
+--^^ meta.statement.create.sql - meta.statement.select - meta.statement.loop.for
+--  ^^^^^^^^^ meta.statement.create.sql meta.statement.loop.for.sql - meta.statement.select
+--           ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.loop.for.sql meta.statement.select.sql
+--                           ^^^ meta.statement.create.sql meta.statement.loop.for.sql - meta.statement.select - meta.statement.insert
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.loop.for.sql meta.statement.insert.sql
+--                                                        ^^^^^^^^^ meta.statement.create.sql meta.statement.loop.for.sql - meta.statement.insert
+--                                                                 ^ meta.statement.create.sql - meta.statement.insert - meta.statement.loop.for
 --  ^^^ keyword.control.loop.sql
 --      ^ variable.other.sql
 --        ^^ keyword.operator.assignment.as.sql
@@ -4186,10 +4188,11 @@ BEGIN
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^ keyword.control.flow.begin.sql
     FOR r AS c CURSOR FOR SELECT a FROM t DO
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---                        ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                                        ^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop.for
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop.for
+--  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
+--                        ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql
+--                                        ^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
 --  ^^^ keyword.control.loop.sql
 --      ^ variable.other.sql
 --        ^^ keyword.operator.assignment.as.sql
@@ -4202,10 +4205,10 @@ BEGIN
 --                                      ^ meta.table-name.sql
 --                                        ^^ keyword.control.loop.sql
         SET x = r.a;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
---^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
---      ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.set.sql
---                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.set
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.set
+--      ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.set.sql
+--                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.set
 --      ^^^ keyword.other.verb.session.sql
 --          ^ variable.other.sql
 --            ^ keyword.operator.assignment.sql
@@ -4214,8 +4217,9 @@ BEGIN
 --                ^ meta.column-name.sql
 --                 ^ punctuation.terminator.statement.sql
     END FOR;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql
+--^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql
+--         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop.for
 --  ^^^^^^^ keyword.control.loop.end.sql
 --         ^ punctuation.terminator.statement.sql
 END;
@@ -5264,6 +5268,104 @@ CREATE PROCEDURE p() BEGIN
 --                   ^^^^^^^^^^ keyword.control.loop.end.sql
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN <beginning label> : FOR <for loop variable name> AS <cursor name> CURSOR FOR <cursor specification> DO FOR <cursor specification> DO <statement> ; END FOR ; END FOR <ending label> ; END
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  f1: FOR r AS c CURSOR FOR SELECT a FROM t DO
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
+--                          ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql
+--                                          ^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql keyword.control.loop.sql - meta.statement.select
+--^^ entity.name.label.sql
+--    ^^^ keyword.control.loop.sql
+--        ^ variable.other.sql
+--          ^^ keyword.operator.assignment.as.sql
+--             ^ meta.cursor-name.sql
+--               ^^^^^^ storage.type.cursor.sql
+--                      ^^^ keyword.other.sql
+--                          ^^^^^^ keyword.other.verb.dml.sql
+--                                        ^ meta.table-name.sql
+    FOR SELECT b FROM u DO SELECT 1; END FOR;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.loop.for meta.statement.loop.for
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.loop.for meta.statement.loop.for
+--  ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.loop.for.sql - meta.statement.select
+--      ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.loop.for.sql meta.statement.select.sql
+--                      ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.loop.for.sql - meta.statement.select
+--                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.loop.for.sql meta.statement.select.sql
+--                                 ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.loop.for.sql - meta.statement.select
+--                                          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.loop.for meta.statement.loop.for
+--  ^^^ keyword.control.loop.sql
+--      ^^^^^^ keyword.other.verb.dml.sql
+--                    ^ meta.table-name.sql
+--                      ^^ keyword.control.loop.sql
+--                         ^^^^^^ keyword.other.verb.dml.sql
+--                                   ^^^^^^^ keyword.control.loop.end.sql
+  END FOR f1;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql
+--          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--^^^^^^^ keyword.control.loop.end.sql
+--        ^^ meta.label-name.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN FOR <for loop variable name> AS <cursor specification> DO <statement> ; END FOR ; END (query and END FOR over several lines)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  FOR r AS
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
+--^^^ keyword.control.loop.sql
+--    ^ variable.other.sql
+--      ^^ keyword.operator.assignment.as.sql
+    SELECT a
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql
+--  ^^^^^^ keyword.other.verb.dml.sql
+    FROM t
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql
+--       ^ meta.table-name.sql
+  DO
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql keyword.control.loop.sql - meta.statement.select
+    SELECT 1;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql
+--          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
+  END
+--^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql keyword.control.loop.end.sql
+  FOR;
+--^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql keyword.control.loop.end.sql
+--   ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+  SELECT 2;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.statement.loop
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+SELECT 3;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN FOR <for loop variable name> AS ( <query expression> ) DO <statement> ; END (missing END FOR)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  FOR r AS (SELECT a FROM t) DO SELECT 1;
+--^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.group - meta.statement.select
+--         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.group meta.statement.select
+--          ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql meta.group.sql - meta.group meta.statement.select
+--                          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql - meta.group
+--                           ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.group - meta.statement.select
+--                              ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql
+--                                      ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
+--                         ^ punctuation.section.group.end.sql
+--                           ^^ keyword.control.loop.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements

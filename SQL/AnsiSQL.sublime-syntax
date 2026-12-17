@@ -79,6 +79,7 @@ contexts:
   control-statement:
     - meta_prepend: true
     - include: case-statement
+    - include: for-statement
     - include: if-statement
     - include: loop-statement
     - include: repeat-statement

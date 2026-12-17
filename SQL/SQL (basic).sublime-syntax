@@ -4480,6 +4480,97 @@ contexts:
       scope: keyword.control.flow.exit.sql
       push: inside-exit-statement
 
+  for-statement:
+    # used by AnsiSQL
+    # <for statement> ::= [ <beginning label> : ] FOR [ <for loop variable name> AS ]
+    #   [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
+    #   DO <statement list> END FOR [ <label name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-statement
+    # (the cursor specification is a query)
+    - match: \b(?i:for)\b
+      scope: keyword.control.loop.sql
+      set:
+        - for-statement-meta
+        - inside-loop-statement
+        - maybe-do-keyword
+        - maybe-query-statement
+        - for-cursor-declaration
+        - maybe-for-loop-variable-name
+
+  for-cursor-declaration:
+    # [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] (the cursor specification follows)
+    - match: (?=\(|\b{{subquery_start}}\b)
+      pop: 1
+    - match: (?=\S)
+      set:
+        - variable-declaration-type
+        - expect-cursor-name
+
+  for-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.loop.for.sql
+    - include: immediately-pop
+
+  inside-loop-statement:
+    # the statement list of a loop statement up to END { LOOP | WHILE | REPEAT | FOR }
+    # [ <label name> ]
+    # (UNTIL <search condition> of a repeat statement included)
+    - include: loop-statement-end
+    - match: \b(?i:until)\b
+      scope: keyword.control.loop.sql
+      push: search-condition
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [loop-statement-list-item, maybe-query-expression-group]
+
+  loop-statement-end:
+    # END LOOP; END at the end of a line followed by LOOP on another one, or the END of an
+    # enclosing statement, which ends a loop statement lacking END LOOP
+    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
+      scope: keyword.control.loop.end.sql
+      set: maybe-label-name
+    - match: (?=\b(?i:end)\b\s*$)
+      branch_point: loop-statement-end
+      branch:
+        - loop-statement-split-end
+        - immediately-pop-2
+    - include: pop-before-end
+
+  loop-statement-split-end:
+    - match: \b(?i:end)\b
+      scope: keyword.control.loop.end.sql
+      set: loop-statement-split-end-keyword
+
+  loop-statement-split-end-keyword:
+    # pops the loop statement's statement list as well
+    - match: \b{{psm_end_loop_keywords}}\b
+      scope: keyword.control.loop.end.sql
+      pop: 2
+      push: maybe-label-name
+    - match: (?=\S)
+      fail: loop-statement-end
+
+  loop-statement-list-item:
+    # a statement of a loop statement
+    - match: (?=\b(?i:until|end)\b)
+      pop: 1
+    - include: psm-statement-list-item
+
+  maybe-do-keyword:
+    - match: \b(?i:do)\b
+      scope: keyword.control.loop.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-for-loop-variable-name:
+    # <for loop variable name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-loop-variable-name
+    - match: (?={{simple_identifier}}\s+(?i:as)\b)
+      set:
+        - maybe-assignment-as
+        - expect-variable-name
+    - include: else-pop
+
   if-statements:
     # see <if statement>: IF (not the IF() function of MySQL), THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
     - match: \b(?i:if)\b(?!{{if_function_args}})
@@ -4569,50 +4660,6 @@ contexts:
         - loop-statement-meta
         - inside-loop-statement
 
-  inside-loop-statement:
-    # the statement list of a loop statement up to END { LOOP | WHILE | REPEAT } [ <label name> ]
-    # (UNTIL <search condition> of a repeat statement included)
-    - include: loop-statement-end
-    - match: \b(?i:until)\b
-      scope: keyword.control.loop.sql
-      push: search-condition
-    - include: statement-terminators
-    - match: (?=\S)
-      push: [loop-statement-list-item, maybe-query-expression-group]
-
-  loop-statement-end:
-    # END LOOP; END at the end of a line followed by LOOP on another one, or the END of an
-    # enclosing statement, which ends a loop statement lacking END LOOP
-    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
-      scope: keyword.control.loop.end.sql
-      set: maybe-label-name
-    - match: (?=\b(?i:end)\b\s*$)
-      branch_point: loop-statement-end
-      branch:
-        - loop-statement-split-end
-        - immediately-pop-2
-    - include: pop-before-end
-
-  loop-statement-split-end:
-    - match: \b(?i:end)\b
-      scope: keyword.control.loop.end.sql
-      set: loop-statement-split-end-keyword
-
-  loop-statement-split-end-keyword:
-    # pops the loop statement's statement list as well
-    - match: \b{{psm_end_loop_keywords}}\b
-      scope: keyword.control.loop.end.sql
-      pop: 2
-      push: maybe-label-name
-    - match: (?=\S)
-      fail: loop-statement-end
-
-  loop-statement-list-item:
-    # a statement of a loop statement
-    - match: (?=\b(?i:until|end)\b)
-      pop: 1
-    - include: psm-statement-list-item
-
   loop-statement-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.loop.sql
@@ -4623,17 +4670,6 @@ contexts:
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
     - include: statement-labels
     - include: psm-end-keywords
-    # <for statement> ::= [ <beginning label> : ] FOR [ <variable name> AS ]
-    #   [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
-    #   DO <statement list> END FOR [ <label name> ]
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-statement
-    # (DO starts a statement list)
-    - match: \b(?i:for)\b(?=\s+{{simple_identifier}}\s+(?i:as)\b)
-      scope: keyword.control.loop.sql
-      push: maybe-psm-for-name
-    - match: \b(?i:do)\b
-      scope: keyword.control.loop.sql
-      push: maybe-query-expression-group
     # <leave statement> ::= LEAVE <statement label>
     # <iterate statement> ::= ITERATE <statement label>
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#leave-statement
@@ -4684,24 +4720,6 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
-
-  maybe-psm-for-name:
-    - match: (?={{simple_identifier}})
-      set:
-        - psm-for-cursor
-        - maybe-assignment-as
-        - expect-variable-name
-    - include: else-pop
-
-  psm-for-cursor:
-    # [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
-    # (the cursor specification is a query)
-    - match: (?=\(|\b{{subquery_start}}\b)
-      pop: 1
-    - match: (?=\S)
-      set:
-        - variable-declaration-type
-        - expect-cursor-name
 
   maybe-set-signal-information:
     # <set signal information> ::= SET <signal information item list>
@@ -4783,12 +4801,6 @@ contexts:
         - inside-loop-statement
         - maybe-do-keyword
         - search-condition
-
-  maybe-do-keyword:
-    - match: \b(?i:do)\b
-      scope: keyword.control.loop.sql
-      pop: 1
-    - include: else-pop
 
   while-statement-meta:
     - meta_include_prototype: false

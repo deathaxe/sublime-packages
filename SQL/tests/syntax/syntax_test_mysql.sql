@@ -7440,6 +7440,19 @@ CREATE PROCEDURE p() BEGIN
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
 
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN FOR ... ; END (no MySQL statement: MySQL has no FOR loop)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  FOR r AS SELECT 1;
+-- ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop - meta.statement.select
+--         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.statement.loop
+--                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+-- ^^ - keyword.control
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
