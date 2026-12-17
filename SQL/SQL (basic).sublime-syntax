@@ -2142,7 +2142,7 @@ contexts:
         - expect-constraint-name
     - match: \b(?i:column|attribute)\b
       scope: keyword.other.sql
-    - match: '{{indentifier_begin}}'
+    - match: '{{identifier_begin}}'
       set:
         - maybe-rename-column-to
         - expect-column-name
@@ -8902,7 +8902,7 @@ contexts:
   maybe-other-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
-    - match: '{{indentifier_begin}}'
+    - match: '{{identifier_begin}}'
       set: [other-name-meta, single-identifier]
     - include: comments
     - include: else-pop
@@ -8943,7 +8943,7 @@ contexts:
 
   other-names:
     - include: reserved-words
-    - match: '{{indentifier_begin}}'
+    - match: '{{identifier_begin}}'
       push:
         - other-name-meta
         - maybe-identifier-accessor
@@ -9693,7 +9693,7 @@ variables:
   # ANSI strings have no escape sequences, quotes are escaped by doubling them
   string_escape: (?!)
 
-  indentifier_begin: (?=["\w])
+  identifier_begin: (?=["\w])
 
   simple_identifier: (?:\w+)
   simple_identifier_begin: (?=\w)

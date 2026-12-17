@@ -6996,7 +6996,7 @@ contexts:
 
 variables:
 
-  indentifier_begin: (?=['"\[\w])
+  identifier_begin: (?=['"\[\w])
 
   # numeric literals: no octal/binary integers, no underscores (0x binary constants
   # have their own rule)

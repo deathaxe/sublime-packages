@@ -4031,7 +4031,7 @@ contexts:
 
 variables:
 
-  indentifier_begin: (?=['"`\w])
+  identifier_begin: (?=['"`\w])
 
   # numeric literals: 0x/0b prefixes are case-sensitive, no 0o, no underscores
   # https://dev.mysql.com/doc/refman/26.10/en/hexadecimal-literals.html
