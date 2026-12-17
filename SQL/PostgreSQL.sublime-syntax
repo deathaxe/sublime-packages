@@ -311,7 +311,7 @@ contexts:
   pgsql-inside-create-event-trigger-statement:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      push: pgsql-expect-event-name
+      push: pgsql-maybe-event-name
     - match: \b(?i:when)\b
       scope: keyword.control.conditional.when.sql
     - match: \b(?i:tag)\b
@@ -319,7 +319,7 @@ contexts:
     - include: pgsql-triggered-execute-clauses
     - include: inside-create-common-statement
 
-  pgsql-expect-event-name:
+  pgsql-maybe-event-name:
     - match: '{{simple_identifier}}'
       scope: constant.language.psql
       pop: 1
@@ -467,15 +467,7 @@ contexts:
       set:
         - pgsql-operator-meta
         - pgsql-inside-create-definition-statement
-        - pgsql-expect-operator-creation-name
-
-  pgsql-expect-operator-creation-name:
-    - match: (?:({{simple_identifier}})(\.))?({{operator_chars}})
-      scope: entity.name.function.sql
-      captures:
-        2: punctuation.accessor.dot.sql
-      pop: 1
-    - include: else-pop
+        - pgsql-maybe-operator-creation-name
 
   pgsql-inside-create-operator-class-statement:
     - match: \b(?i:default)\b
@@ -499,7 +491,7 @@ contexts:
       scope: keyword.other.ddl.psql
       push:
         - maybe-data-type-list
-        - pgsql-expect-operator-name
+        - pgsql-maybe-operator-name
         - pgsql-maybe-unsigned-integer
     - match: \b(?i:function)\b
       scope: keyword.other.ddl.psql
@@ -531,6 +523,14 @@ contexts:
   pgsql-inside-create-operator-family-statement:
     - include: pgsql-access-method-clauses
     - include: inside-create-common-statement
+
+  pgsql-maybe-operator-creation-name:
+    - match: (?:({{simple_identifier}})(\.))?({{operator_chars}})
+      scope: entity.name.function.sql
+      captures:
+        2: punctuation.accessor.dot.sql
+      pop: 1
+    - include: else-pop
 
   pgsql-operator-class-meta:
     - meta_include_prototype: false
@@ -1630,10 +1630,14 @@ contexts:
         - pgsql-operator-meta
         - pgsql-maybe-operator-signature-list
         - maybe-data-type-list
-        - pgsql-expect-operator-name
+        - pgsql-maybe-operator-name
         - maybe-if-exists-clause
 
-  pgsql-expect-operator-name:
+  pgsql-inside-drop-operator-class-statement:
+    - include: pgsql-access-method-clauses
+    - include: else-pop
+
+  pgsql-maybe-operator-name:
     # <operator name> ::= [ <schema name> . ] <operator characters>
     # https://www.postgresql.org/docs/current/sql-createoperator.html
     - match: (?:({{simple_identifier}})(\.))?({{operator_chars}})
@@ -1644,16 +1648,12 @@ contexts:
       pop: 1
     - include: else-pop
 
-  pgsql-inside-drop-operator-class-statement:
-    - include: pgsql-access-method-clauses
-    - include: else-pop
-
   pgsql-maybe-operator-signature-list:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push:
         - maybe-data-type-list
-        - pgsql-expect-operator-name
+        - pgsql-maybe-operator-name
     - include: else-pop
 
 ###[ DDL DROP OWNED STATEMENTS ]###############################################
@@ -2331,7 +2331,7 @@ contexts:
         - pgsql-operator-meta
         - pgsql-inside-alter-operator-statement
         - maybe-data-type-list
-        - pgsql-expect-operator-name
+        - pgsql-maybe-operator-name
 
   pgsql-inside-alter-operator-class-statement:
     - include: pgsql-access-method-clauses

@@ -3767,11 +3767,33 @@ contexts:
     - match: \b(?i:fetch)\b
       scope: keyword.other.dml.sql
       set:
-        - expect-fetch-first-row-keyword
+        - maybe-fetch-first-row-keyword
         - maybe-fetch-first-quantity
         - maybe-fetch-first-orientation-keyword
 
-  expect-fetch-first-row-keyword:
+  maybe-fetch-first-orientation-keyword:
+    # FIRST | NEXT
+    - match: \b(?i:first|next)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-fetch-first-quantity:
+    # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
+    # <fetch first row count> ::= <simple value specification>
+    # <fetch first percentage> ::= <simple value specification> PERCENT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-quantity
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-row-count
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-percentage
+    - match: \b(?i:percent)\b
+      scope: keyword.other.dml.sql
+      pop: 1
+    - match: (?=\b(?i:rows?)\b)
+      pop: 1
+    - include: pop-before-reserved-word
+    - include: expressions-or-column-names
+
+  maybe-fetch-first-row-keyword:
     # ROW | ROWS
     - match: \b(?i:rows?)\b
       scope: keyword.other.dml.sql
@@ -3799,28 +3821,6 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
-
-  maybe-fetch-first-orientation-keyword:
-    # FIRST | NEXT
-    - match: \b(?i:first|next)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-fetch-first-quantity:
-    # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
-    # <fetch first row count> ::= <simple value specification>
-    # <fetch first percentage> ::= <simple value specification> PERCENT
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-quantity
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-row-count
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-percentage
-    - match: \b(?i:percent)\b
-      scope: keyword.other.dml.sql
-      pop: 1
-    - match: (?=\b(?i:rows?)\b)
-      pop: 1
-    - include: pop-before-reserved-word
-    - include: expressions-or-column-names
 
   maybe-limit-value:
     - include: all-constant
@@ -5190,10 +5190,10 @@ contexts:
   inside-static-method-invocation:
     - match: '::'
       scope: punctuation.accessor.double-colon.sql
-      set: expect-static-method-name
+      set: maybe-static-method-name
     - include: else-pop
 
-  expect-static-method-name:
+  maybe-static-method-name:
     - match: \b{{simple_identifier}}
       scope: support.function.sql
       set: maybe-function-call-argument-list
