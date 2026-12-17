@@ -411,7 +411,8 @@ contexts:
         - index-meta
         - inside-create-index-statement
         - expect-index-creation-name
-        - maybe-index-if-exists-clause
+        - maybe-if-exists-clause
+        - maybe-index-modifier
 
   index-meta:
     - meta_include_prototype: false
@@ -431,8 +432,10 @@ contexts:
       scope: keyword.other.sql
       push: conditional-expression
 
-  maybe-index-if-exists-clause:
-    - include: maybe-if-exists-clause
+  maybe-index-modifier:
+    # used by PostgreSQL
+    - meta_include_prototype: false
+    - include: immediately-pop
 
   index-methods:
     # used by MySQL and PostgreSQL
@@ -2042,7 +2045,8 @@ contexts:
         - index-meta
         - inside-drop-index-statement
         - expect-index-name
-        - maybe-index-if-exists-clause
+        - maybe-if-exists-clause
+        - maybe-index-modifier
 
   inside-drop-index-statement:
     - include: maybe-on-table-name-clause

@@ -418,14 +418,10 @@ contexts:
       scope: keyword.other.ddl.sql
       push: maybe-other-name
 
-  maybe-index-if-exists-clause:
+  maybe-index-modifier:
     # see <create index statement>: INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] <index name> ]
     # see <drop index statement>: INDEX [ CONCURRENTLY ] [ IF EXISTS ] <index name>
-    - meta_prepend: true
-    - match: (?=\b(?i:concurrently)\b)
-      set:
-        - maybe-if-exists-clause
-        - pgsql-maybe-concurrently
+    - include: pgsql-maybe-concurrently-keyword
 
 ###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
 
@@ -3468,22 +3464,22 @@ contexts:
       scope: keyword.other.sql
       push:
         - expect-index-name
-        - pgsql-maybe-concurrently
+        - pgsql-maybe-concurrently-keyword
     - match: \b(?i:table)\b
       scope: keyword.other.sql
       push:
         - expect-table-name
-        - pgsql-maybe-concurrently
+        - pgsql-maybe-concurrently-keyword
     - match: \b(?i:schema)\b
       scope: keyword.other.sql
       push:
         - expect-database-name
-        - pgsql-maybe-concurrently
+        - pgsql-maybe-concurrently-keyword
     - match: \b(?i:database|system)\b
       scope: keyword.other.sql
       push:
         - maybe-other-name
-        - pgsql-maybe-concurrently
+        - pgsql-maybe-concurrently-keyword
     # <table and columns> ::= [ ONLY ] <table name> [ * ] [ ( <column name> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-vacuum.html
     - include: pgsql-only-modifiers
@@ -3500,7 +3496,7 @@ contexts:
       set: expect-index-name
     - include: expect-index-name
 
-  pgsql-maybe-concurrently:
+  pgsql-maybe-concurrently-keyword:
     # see <refresh materialized view statement>, <create index statement>: [ CONCURRENTLY ]
     - match: \b(?i:concurrently)\b
       scope: keyword.other.psql
@@ -3610,7 +3606,7 @@ contexts:
       set:
         - maybe-create-query-options
         - expect-table-name
-        - pgsql-maybe-concurrently
+        - pgsql-maybe-concurrently-keyword
     - include: else-pop
 
 ###[ SHOW STATEMENTS ]#########################################################
