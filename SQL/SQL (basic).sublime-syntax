@@ -5645,11 +5645,6 @@ contexts:
     - include: default-constant
     - include: else-pop
 
-  default-constant:
-    - match: \b(?i:default)\b
-      scope: constant.language.default.sql
-      pop: 1
-
   maybe-no-action-keyword:
     - match: \b(?i:action)\b
       scope: storage.modifier.sql
@@ -9047,6 +9042,11 @@ contexts:
     - match: \b(?i:default)\b
       scope: constant.language.default.sql
 
+  default-constant:
+    - match: \b(?i:default)\b
+      scope: constant.language.default.sql
+      pop: 1
+
   none-constants:
     - match: \b(?i:none)\b
       scope: constant.language.null.sql
@@ -9212,11 +9212,27 @@ contexts:
     - include: string
     - include: else-pop
 
+  strings:
+    - include: single-quoted-national-strings
+    - include: single-quoted-charset-strings
+    - include: single-quoted-hex-strings
+    - include: single-quoted-strings
+
   string:
     - include: single-quoted-national-string
     - include: single-quoted-charset-string
     - include: single-quoted-hex-string
     - include: single-quoted-string
+
+  single-quoted-charset-strings:
+    # <character string literal> ::= [ <introducer> <character set specification> ]
+    #   <quote> [ <character representation> ... ] <quote> [ ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
+    - match: \b(_\w+)(\')
+      captures:
+        1: storage.modifier.charset.sql
+        2: punctuation.definition.string.begin.sql
+      push: inside-single-quoted-string
 
   single-quoted-charset-string:
     # <character string literal> ::= [ <introducer> <character set specification> ]
@@ -9227,6 +9243,14 @@ contexts:
         1: storage.modifier.charset.sql
         2: punctuation.definition.string.begin.sql
       set: inside-single-quoted-string
+
+  single-quoted-hex-strings:
+    # <binary string literal> ::= X <quote> [ <space> ... ]
+    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] <quote> [ ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
+    - match: \b(?i:X)\'
+      scope: punctuation.definition.string.begin.sql
+      push: inside-single-quoted-hex-string
 
   single-quoted-hex-string:
     # <binary string literal> ::= X <quote> [ <space> ... ]
@@ -9243,43 +9267,6 @@ contexts:
     - match: '[^\h\s'']+'
       scope: invalid.illegal.not-a-hex-digit.sql
 
-  single-quoted-national-string:
-    # <national character string literal> ::=
-    #   N <quote> [ <character representation> ... ] <quote> [ ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
-    - match: \b(?i:N)\'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-single-quoted-string
-
-  single-quoted-string:
-    - match: \'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-single-quoted-string
-
-  strings:
-    - include: single-quoted-national-strings
-    - include: single-quoted-charset-strings
-    - include: single-quoted-hex-strings
-    - include: single-quoted-strings
-
-  single-quoted-charset-strings:
-    # <character string literal> ::= [ <introducer> <character set specification> ]
-    #   <quote> [ <character representation> ... ] <quote> [ ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
-    - match: \b(_\w+)(\')
-      captures:
-        1: storage.modifier.charset.sql
-        2: punctuation.definition.string.begin.sql
-      push: inside-single-quoted-string
-
-  single-quoted-hex-strings:
-    # <binary string literal> ::= X <quote> [ <space> ... ]
-    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] <quote> [ ... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
-    - match: \b(?i:X)\'
-      scope: punctuation.definition.string.begin.sql
-      push: inside-single-quoted-hex-string
-
   single-quoted-national-strings:
     # <national character string literal> ::=
     #   N <quote> [ <character representation> ... ] <quote> [ ... ]
@@ -9288,10 +9275,23 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
 
+  single-quoted-national-string:
+    # <national character string literal> ::=
+    #   N <quote> [ <character representation> ... ] <quote> [ ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
+    - match: \b(?i:N)\'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-string
+
   single-quoted-strings:
     - match: \'
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
+
+  single-quoted-string:
+    - match: \'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-single-quoted-string
 
   unquoted-string:
     - match: '{{simple_identifier_begin}}'

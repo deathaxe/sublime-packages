@@ -3890,10 +3890,23 @@ contexts:
     - match: \w+
       scope: variable.other.member.mysql
 
+  strings:
+    - meta_append: true
+    - include: mysql-double-quoted-strings
+    - include: mysql-single-quoted-bit-strings
+
   string:
     - meta_append: true
     - include: mysql-double-quoted-string
     - include: mysql-single-quoted-bit-string
+
+  mysql-double-quoted-strings:
+    # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
+    #   (unless ANSI_QUOTES SQL mode is enabled)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
+    - match: \"
+      scope: punctuation.definition.string.begin.sql
+      push: mysql-inside-double-quoted-string
 
   mysql-double-quoted-string:
     # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
@@ -3917,6 +3930,13 @@ contexts:
     - match: \"\"
       scope: constant.character.escape.sql
 
+  mysql-single-quoted-bit-strings:
+    # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
+    # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
+    - match: \b(?i:b)\'
+      scope: punctuation.definition.string.begin.sql
+      push: mysql-inside-single-quoted-bit-string
+
   mysql-single-quoted-bit-string:
     # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
     # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
@@ -3930,26 +3950,6 @@ contexts:
     - include: single-quoted-string-end
     - match: '[^01'']+'
       scope: invalid.illegal.not-a-bit.sql
-
-  strings:
-    - meta_append: true
-    - include: mysql-double-quoted-strings
-    - include: mysql-single-quoted-bit-strings
-
-  mysql-double-quoted-strings:
-    # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
-    #   (unless ANSI_QUOTES SQL mode is enabled)
-    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
-    - match: \"
-      scope: punctuation.definition.string.begin.sql
-      push: mysql-inside-double-quoted-string
-
-  mysql-single-quoted-bit-strings:
-    # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
-    # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
-    - match: \b(?i:b)\'
-      scope: punctuation.definition.string.begin.sql
-      push: mysql-inside-single-quoted-bit-string
 
 ###[ OPERATORS ]###############################################################
 
