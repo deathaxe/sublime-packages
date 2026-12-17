@@ -3144,12 +3144,6 @@ contexts:
   procedural-statement-list-item:
     # a statement of a function body or of a PL/pgSQL block
     - meta_prepend: true
-    # <block> ::= [ << <label name> >> ] [ DECLARE <declarations> ]
-    #   BEGIN <statement list> END [ <label name> ] ;
-    # https://www.postgresql.org/docs/current/plpgsql-structure.html
-    - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
-      scope: keyword.control.flow.begin.sql
-      set: pgsql-inside-plpgsql-block
     - include: pgsql-statement-labels
     # <assignment> ::= <variable name> { := | = } <expression> ;
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
@@ -3165,6 +3159,10 @@ contexts:
     - include: psm-control-keywords
 
   control-statement:
+    # <block> ::= [ << <label name> >> ] [ DECLARE <declarations> ]
+    #   BEGIN <statement list> END [ <label name> ] ;
+    # https://www.postgresql.org/docs/current/plpgsql-structure.html
+    # (base compound-statement)
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
     # <if statement> ::= IF <expression> THEN <statement list>
     #   [ ELSIF <expression> THEN <statement list> ... ] [ ELSE <statement list> ] END IF
@@ -3906,14 +3904,6 @@ contexts:
     - match: (?=\S)
       push: [procedural-statement-list-item, maybe-query-expression-group]
 
-  pgsql-inside-plpgsql-block:
-    # see <block>: BEGIN <statement list> END [ <label name> ]
-    - meta_scope: meta.block.sql
-    - include: compound-statement-end
-    - include: statement-terminators
-    - match: (?=\S)
-      push: [compound-statement-list-item, maybe-query-expression-group]
-
   pgsql-maybe-assignment-operator:
     - match: \[
       scope: punctuation.section.brackets.begin.sql
@@ -4604,5 +4594,4 @@ variables:
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   function_parameter_modifier: (?i:inout|in|out|variadic)
   function_attribute_values: (?i:invoker|definer|unsafe|restricted|safe)
-  begin_transaction_keywords: (?i:work|transaction|isolation)
   index_methods: (?i:btree|hash|gist|spgist|gin|brin)
