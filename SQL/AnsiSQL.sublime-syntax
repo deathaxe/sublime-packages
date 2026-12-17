@@ -81,6 +81,7 @@ contexts:
     - include: case-statement
     - include: for-statement
     - include: if-statement
+    - include: leave-statement
     - include: loop-statement
     - include: repeat-statement
     - include: while-statement

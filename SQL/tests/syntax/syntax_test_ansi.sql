@@ -5367,6 +5367,59 @@ END;
 SELECT 2;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
 
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN <beginning label> : LOOP IF <search condition> THEN LEAVE <statement label> ; END IF ; IF <search condition> THEN ITERATE ... END IF ; LEAVE ... END LOOP <ending label> ; END (label on the next line or missing)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  l1: LOOP
+--    ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql
+--^^ entity.name.label.sql
+    IF a THEN LEAVE
+--  ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql meta.statement.conditional.if.sql
+--  ^^ keyword.control.conditional.if.sql
+--            ^^^^^ keyword.control.flow.sql
+      l1; END IF;
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql meta.statement.conditional.if.sql
+--              ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql - meta.statement.conditional
+--    ^^ meta.label-name.sql
+--      ^ punctuation.terminator.statement.sql
+--        ^^^^^^ keyword.control.conditional.endif.sql
+    IF b THEN ITERATE
+--  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql meta.statement.conditional.if.sql
+--            ^^^^^^^ keyword.control.flow.sql
+    END IF;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql meta.statement.conditional.if.sql
+--        ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql - meta.statement.conditional
+--  ^^^^^^ keyword.control.conditional.endif.sql
+    LEAVE
+--^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql
+--  ^^^^^ keyword.control.flow.sql
+  END LOOP l1;
+--^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql
+--           ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--^^^^^^^^ keyword.control.loop.end.sql
+--         ^^ meta.label-name.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN LOOP ITERATE <statement> ; END LOOP ; END (missing label before a statement)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  LOOP ITERATE
+--^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql
+--     ^^^^^^^ keyword.control.flow.sql
+    SELECT 1;
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql meta.statement.select.sql
+--          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql - meta.statement.select
+--  ^^^^^^ keyword.other.verb.dml.sql - meta.label-name
+  END LOOP;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql keyword.control.loop.end.sql
+--        ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------

@@ -4648,6 +4648,23 @@ contexts:
       pop: 1
     - include: psm-statement-list-item
 
+  leave-statement:
+    # used by AnsiSQL and MySQL
+    # <leave statement> ::= LEAVE <statement label>
+    # <iterate statement> ::= ITERATE <statement label>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#leave-statement
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#iterate-statement
+    - match: \b(?i:leave|iterate)\b
+      scope: keyword.control.flow.sql
+      set: inside-leave-statement
+
+  inside-leave-statement:
+    # see <leave statement>: the statement label (missing before END, no reserved word in
+    # every dialect; single-identifier pops before reserved words and the terminator)
+    - include: pop-before-end
+    - match: (?=\S)
+      set: expect-label-name
+
   loop-statement:
     # used by AnsiSQL and MySQL
     # <loop statement> ::= [ <beginning label> : ] LOOP <statement list>
@@ -4670,13 +4687,6 @@ contexts:
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
     - include: statement-labels
     - include: psm-end-keywords
-    # <leave statement> ::= LEAVE <statement label>
-    # <iterate statement> ::= ITERATE <statement label>
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#leave-statement
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#iterate-statement
-    - match: \b(?i:leave|iterate)\b
-      scope: keyword.control.flow.sql
-      push: expect-label-name
     # <signal statement> ::= SIGNAL <signal value> [ <set signal information> ]
     # <resignal statement> ::= RESIGNAL [ <signal value> ] [ <set signal information> ]
     # <signal value> ::= <condition name> | <sqlstate value>
