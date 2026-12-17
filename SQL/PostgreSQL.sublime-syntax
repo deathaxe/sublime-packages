@@ -3166,7 +3166,7 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
     # (keywords: base rules; labels and WHEN: inside-exit-statement; RETURN NEXT | QUERY:
-    # maybe-return-keyword)
+    # inside-return-statement)
     # TODO: prioritize variables over columns when not in a select statement etc.
     - meta_prepend: true
     # <integer for loop> ::= [ << <label name> >> ] FOR <variable name> IN [ REVERSE ] <expression>
@@ -3261,7 +3261,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-return-keyword:
+  inside-return-statement:
     # see <return statement>: RETURN NEXT | RETURN QUERY
     - meta_prepend: true
     - match: \b(?i:next)\b
