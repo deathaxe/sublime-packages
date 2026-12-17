@@ -4161,7 +4161,6 @@ contexts:
         - maybe-column-name-list
         - expect-query-name
     - include: expressions
-    - include: reserved-words
     - include: column-names
 
   inside-cte-search-clause:
@@ -5002,7 +5001,6 @@ contexts:
     #   TO <grantee> [ { , <grantee> }... ] [ WITH ADMIN OPTION ] [ GRANTED BY <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
     - include: grant
-    - include: reserved-words
     - include: other-names
 
 ###[ REVOKE STATEMENTS ]#######################################################
@@ -5043,7 +5041,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-role-statement
     - include: revoke-from-clauses
     - include: grant
-    - include: reserved-words
     - include: other-names
 
   revoke-from-clauses:
@@ -8380,7 +8377,7 @@ contexts:
 
   reserved-words:
     # reserved words are never names: one that no rule of its context takes stays a keyword
-    # (name lists push a name at any token, which pops before a reserved word)
+    # (name collections start at name_begin, which excludes reserved words)
     - match: \b{{reserved}}\b
       scope: keyword.other.sql
 

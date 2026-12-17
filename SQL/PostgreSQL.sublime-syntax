@@ -3319,7 +3319,6 @@ contexts:
     - include: comma-separators
     - include: pop-before-reserved-word
     - include: pop-before-statement-end
-    - include: reserved-words
     - include: table-names
 
   pgsql-maybe-lock-mode:
