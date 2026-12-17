@@ -5453,7 +5453,7 @@ contexts:
     - match: (?=\b(?i:end)\b\s+(?i:try|catch)\b)
       pop: 1
     - include: tsql-pop-before-go
-    - include: statement-list-item
+    - include: procedural-statement-list-item
 
   tsql-maybe-waitfor-keyword:
     # <waitfor statement> ::= WAITFOR { DELAY <time to pass> | TIME <time to execute>
