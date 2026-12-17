@@ -5411,9 +5411,6 @@ contexts:
   tsql-condition-operand:
     # one operand (nested contexts pop before the next token: a reserved word or a bracket
     # there follows the operand)
-    - include: pop-before-reserved-word-except-call
-    - match: (?=\(|\b(?:(?i:if)|{{loop_condition_keywords}})\b)
-      pop: 1
     - include: expressions-or-column-names
     - include: immediately-pop
 
