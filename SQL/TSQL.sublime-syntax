@@ -86,6 +86,7 @@ contexts:
 
   inside-create-with-clause:
     - meta_prepend: true
+    # <create with clause> ::= WITH <option name> [ = <expression> ] [ , ... ]
     - include: pop-before-statement-end
     # options end at AS of CREATE VIEW ... AS <query>, CREATE FULLTEXT CATALOG ... AS DEFAULT
     - include: pop-before-as
@@ -180,7 +181,9 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-audit-clauses:
-    # TO, WITH ( <audit option> [ , ... ] ) and WHERE of CREATE | ALTER SERVER AUDIT
+    # <audit clause> ::= <audit to clause> | WITH ( <audit option> [ , ... ] )
+    #   | WHERE <predicate expression>
+    # (of CREATE | ALTER SERVER AUDIT)
     # <predicate expression> ::= [ NOT ] <predicate factor>
     #   [ { AND | OR } [ NOT ] <predicate factor> ] [ , ... ]
     # <predicate factor> ::= <event field name> { = | <> | != | > | >= | < | <= | LIKE }
@@ -225,12 +228,16 @@ contexts:
     - include: immediately-pop
 
   tsql-inside-create-audit-specification-statement:
+    # <create audit specification statement> ::= <create server audit specification statement>
+    #   | <create database audit specification statement>
     - include: tsql-audit-specification-clauses
     - include: inside-create-common-statement
 
   tsql-audit-specification-clauses:
-    # FOR SERVER AUDIT, { ADD | DROP } ( ... ) [ , ... ] and WITH ( STATE = { ON | OFF } ) of
-    # CREATE | ALTER { SERVER | DATABASE } AUDIT SPECIFICATION
+    # <audit specification clause> ::= <audit specification for clause>
+    #   | { ADD | DROP } ( { <audit action specification> | <audit action group name> } [ , ... ] )
+    #   | WITH ( STATE = { ON | OFF } )
+    # (of CREATE | ALTER { SERVER | DATABASE } AUDIT SPECIFICATION)
     # (only DROP ( is an action: DROP <object type> starts the next statement)
     - match: \b(?i:add|drop(?=\s*\())\b
       scope: keyword.other.ddl.sql
@@ -244,7 +251,7 @@ contexts:
     - include: tsql-with-group-clauses
 
   tsql-inside-audit-specification-for-clause:
-    # FOR SERVER AUDIT <audit name>
+    # <audit specification for clause> ::= FOR SERVER AUDIT <audit name>
     - match: \b(?i:server)\b
       scope: storage.type.tsql
     - match: \b(?i:audit)\b
@@ -368,7 +375,8 @@ contexts:
     - include: tsql-inside-with-group
 
   tsql-inside-listener-with-clause:
-    # see <listener option>: WITH DHCP [ ON ( ... ) ] | WITH IP ( ... )
+    # <listener with clause> ::= WITH DHCP [ ON ( ... ) ] | WITH IP ( ... )
+    # see <listener option>
     - match: \b(?i:dhcp|ip)\b
       scope: constant.language.with.tsql
     - match: \b(?i:on)\b
@@ -403,7 +411,8 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-broker-priority-clauses:
-    # see <create broker priority statement>: FOR CONVERSATION [ SET ( ... ) ]
+    # <broker priority clause> ::= FOR CONVERSATION | SET ( ... )
+    # see <create broker priority statement>
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: tsql-maybe-conversation-keyword
@@ -471,7 +480,8 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-catalog-as-default-clauses:
-    # AS DEFAULT of CREATE | ALTER FULLTEXT CATALOG
+    # <catalog as default clause> ::= AS DEFAULT
+    # (of CREATE | ALTER FULLTEXT CATALOG)
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: tsql-maybe-default-catalog-keyword
@@ -526,13 +536,14 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-file-source-from-clauses:
-    # FROM <existing keys> of CREATE CERTIFICATE, FROM FILE = <path> of CREATE | ALTER
-    # CRYPTOGRAPHIC PROVIDER
+    # <file source from clause> ::= FROM <existing keys>
+    # (of CREATE CERTIFICATE, CREATE | ALTER CRYPTOGRAPHIC PROVIDER: FROM FILE = <path>)
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       push: tsql-inside-file-source-from-clause
 
   tsql-inside-file-source-from-clause:
+    # see <file source from clause>
     - include: tsql-assembly-or-file-sources
     - include: else-pop
 
@@ -671,6 +682,7 @@ contexts:
     - include: immediately-pop
 
   tsql-inside-create-data-source-statement:
+    # <create data source statement> ::= <create external data source statement>
     - include: tsql-option-list-with-clauses
     - include: inside-create-common-statement
 
@@ -815,25 +827,29 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-event-on-clauses:
-    # ON { SERVER | DATABASE | QUEUE <queue name> } of CREATE | ALTER | DROP EVENT NOTIFICATION
-    # | SESSION
+    # <event on clause> ::= ON { SERVER | DATABASE | QUEUE [ <schema name> . ] <queue name> }
+    # (of CREATE | ALTER | DROP EVENT NOTIFICATION | SESSION)
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: tsql-inside-event-on-clause
 
   tsql-inside-event-on-clause:
+    # see <event on clause>
     - include: tsql-server-database-scope
     - include: tsql-inside-service-on-clause
 
   tsql-inside-event-notification-to-clause:
-    # see <create event notification statement>: TO SERVICE <broker service> , ...
+    # <event notification to clause> ::= TO SERVICE <broker service> ,
+    #   { <broker instance specifier> | 'current database' }
+    # see <create event notification statement>
     - match: \b(?i:service)\b
       scope: storage.type.tsql
       pop: 1
     - include: else-pop
 
   tsql-inside-event-notification-with-clause:
-    # see <create event notification statement>: WITH FAN_IN
+    # <event notification with clause> ::= WITH FAN_IN
+    # see <create event notification statement>
     - match: \b(?i:fan_in)\b
       scope: constant.language.with.tsql
       pop: 1
@@ -969,6 +985,7 @@ contexts:
     - include: immediately-pop
 
   tsql-inside-create-file-format-statement:
+    # <create file format statement> ::= <create external file format statement>
     - include: tsql-option-list-with-clauses
     - include: inside-create-common-statement
 
@@ -1053,8 +1070,8 @@ contexts:
       push: tsql-maybe-using-xml-index-keyword
 
   tsql-index-for-clauses:
-    # FOR ( <promoted node path list> ) of CREATE SELECTIVE XML INDEX, ALTER INDEX (selective
-    # XML indexes), FOR ( <sql json path> [ , ... ] ) of CREATE JSON INDEX
+    # <index for clause> ::= FOR ( <promoted node path list> ) | FOR ( <sql json path> [ , ... ] )
+    # (of CREATE SELECTIVE XML INDEX, ALTER INDEX of selective XML indexes, CREATE JSON INDEX)
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: tsql-maybe-index-path-group
@@ -1353,6 +1370,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-key-from-clause:
+    # <create key from clause> ::= FROM <asym key source>
+    # see <create asymmetric key statement>, <create symmetric key statement>
     - match: \b(?i:provider)\b
       scope: storage.type.tsql
       set: maybe-other-name
@@ -1360,6 +1379,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-key-with-clause:
+    # <create key with clause> ::= WITH
+    #   { <key option> | ENCRYPTION BY <encrypting mechanism> | ( ... ) | VALUES ( ... ) } [ , ... ]
     # see <create symmetric key statement>: WITH ... ENCRYPTION BY <encrypting mechanism>
     - match: \b(?i:encryption)\b
       scope: constant.language.with.tsql
@@ -1403,6 +1424,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-database-encryption-key-statement:
+    # <database encryption key statement> ::= <create database encryption key statement>
+    #   | <alter database encryption key statement> | <drop database encryption key statement>
     # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:regenerate)\b
@@ -1416,7 +1439,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-database-encryption-key-with-clause:
-    # WITH ALGORITHM = <algorithm>
+    # <database encryption key with clause> ::= WITH ALGORITHM =
+    #   { AES_128 | AES_192 | AES_256 | TRIPLE_DES_3KEY }
     - match: \b(?i:algorithm)\b
       scope: constant.language.with.tsql
       set:
@@ -1459,6 +1483,9 @@ contexts:
     - include: else-pop
 
   tsql-inside-master-key-with-clause:
+    # <master key with clause> ::= WITH ENCRYPTION BY PASSWORD = <password>
+    #   | WITH { OLD_ACCOUNT = <role name> , OLD_PASSWORD = <password>
+    #   | NEW_ACCOUNT = <role name> , NEW_PASSWORD = <password> }
     # see <alter master key statement>: REGENERATE WITH ENCRYPTION BY PASSWORD = <password>
     - include: tsql-encryption-clauses
     # see <alter service master key statement>: WITH { OLD | NEW }_ACCOUNT = <role name> ,
@@ -1538,6 +1565,9 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-inside-create-login-from-clause:
+    # <create login from clause> ::= FROM { WINDOWS | EXTERNAL PROVIDER
+    #   | CERTIFICATE <certificate name> | ASYMMETRIC KEY <asymmetric key name> }
+    # see <create login statement>
     - match: \b(?i:windows)\b
       scope: storage.type.tsql
       pop: 1
@@ -1577,7 +1607,9 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-message-type-validation-clauses:
-    # see <create message type statement>: VALIDATION = { ... }
+    # <message type validation clause> ::= VALIDATION = { NONE | EMPTY | WELL_FORMED_XML
+    #   | VALID_XML WITH SCHEMA COLLECTION <schema collection name> }
+    # see <create message type statement>
     - match: \b(?i:validation)\b
       scope: keyword.other.ddl.tsql
       push:
@@ -1699,6 +1731,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-partition-next-used-clause:
+    # <partition next used clause> ::= NEXT USED [ <filegroup name> ]
     # <alter partition scheme statement> ::= ALTER PARTITION SCHEME <partition scheme name>
     #   NEXT USED [ <filegroup name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-partition-scheme-transact-sql
@@ -1829,14 +1862,16 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-inside-remote-service-binding-to-clause:
-    # see <create remote service binding statement>: TO SERVICE <service name>
+    # <remote service binding to clause> ::= TO SERVICE <service name>
+    # see <create remote service binding statement>
     - match: \b(?i:service)\b
       scope: storage.type.tsql
     - include: else-pop
 
   tsql-remote-service-binding-with-clauses:
-    # WITH [ USER = <user name> ] [ , ANONYMOUS = { ON | OFF } ] of CREATE | ALTER REMOTE SERVICE
-    # BINDING
+    # <remote service binding with clause> ::= WITH [ USER = <user name> ]
+    #   [ , ANONYMOUS = { ON | OFF } ]
+    # (of CREATE | ALTER REMOTE SERVICE BINDING)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -1844,6 +1879,7 @@ contexts:
         - tsql-inside-remote-service-binding-with-clause
 
   tsql-inside-remote-service-binding-with-clause:
+    # see <remote service binding with clause>
     - match: \b(?i:user)\b
       scope: constant.language.with.tsql
       push:
@@ -1888,7 +1924,8 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-resource-pool-with-clauses:
-    # WITH ( <resource pool option> [ , ... ] ) of CREATE | ALTER [ EXTERNAL ] RESOURCE POOL
+    # <resource pool with clause> ::= WITH ( <resource pool option> [ , ... ] )
+    # (of CREATE | ALTER [ EXTERNAL ] RESOURCE POOL)
     # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
@@ -2029,8 +2066,9 @@ contexts:
     - include: tsql-option-groups
 
   tsql-inside-create-database-as-clause:
-    # see <create database statement>: AS SNAPSHOT OF <database name>
-    #   | AS COPY OF [ <source server name> . ] <database name>
+    # <create database as clause> ::= AS SNAPSHOT OF <database name>
+    #   | AS COPY OF [ <server name> . ] <database name>
+    # see <create database statement>
     - match: \b(?i:snapshot|copy)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:of)\b
@@ -2039,7 +2077,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-database-for-clause:
-    # see <create database statement>: FOR { ATTACH | ATTACH_REBUILD_LOG }
+    # <create database for clause> ::= FOR { ATTACH | ATTACH_REBUILD_LOG }
+    # see <create database statement>
     - match: \b(?i:attach|attach_rebuild_log)\b
       scope: keyword.other.ddl.sql
     - include: else-pop
@@ -2065,13 +2104,14 @@ contexts:
     - include: else-pop
 
   tsql-filegroup-clauses:
-    # see <filegroup>: FILEGROUP <filegroup name>
+    # <filegroup clause> ::= FILEGROUP <filegroup name>
+    # see <filegroup>
     - match: \b(?i:filegroup)\b
       scope: keyword.other.ddl.tsql
       push: tsql-expect-filegroup-name
 
   tsql-filegroup-clause:
-    # <filegroup clause> ::= ON { <partition scheme name> ( <column name> ) | <filegroup>
+    # <on filegroup clause> ::= ON { <partition scheme name> ( <column name> ) | <filegroup>
     #   | "default" }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - match: \b(?i:on)\b(?!\s*{{identifier_for_lookahead}}\s*=)
@@ -2079,7 +2119,8 @@ contexts:
       set: tsql-expect-filegroup-name
 
   tsql-filegroup-contains-clauses:
-    # see <filegroup>: CONTAINS { FILESTREAM | MEMORY_OPTIMIZED_DATA }
+    # <filegroup contains clause> ::= CONTAINS { FILESTREAM | MEMORY_OPTIMIZED_DATA }
+    # see <filegroup>
     - match: \b(?i:contains)\b
       scope: keyword.other.ddl.sql
       push: tsql-maybe-filegroup-contains-value
@@ -2188,7 +2229,10 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-security-policy-clauses:
-    # { ADD | ALTER | DROP } [ FILTER | BLOCK ] PREDICATE ... of CREATE | ALTER SECURITY POLICY
+    # <security policy clause> ::= { ADD | ALTER | DROP } [ FILTER | BLOCK ] PREDICATE ...
+    #   | WITH ( STATE = { ON | OFF } [ , ] [ SCHEMABINDING = { ON | OFF } ] )
+    #   | NOT <for replication clause>
+    # (of CREATE | ALTER SECURITY POLICY)
     # (only before FILTER, BLOCK or PREDICATE: ALTER and DROP also start the next statement)
     - match: \b(?i:(?:add|alter|drop)(?=\s+(?:filter|block|predicate)\b))\b
       scope: keyword.other.ddl.sql
@@ -2297,7 +2341,8 @@ contexts:
     - include: other-names
 
   tsql-inside-service-on-clause:
-    # see <create service statement>: ON QUEUE [ <schema name> . ] <queue name>
+    # <service on clause> ::= ON QUEUE [ <schema name> . ] <queue name>
+    # see <create service statement>
     - match: \b(?i:queue)\b
       scope: storage.type.tsql
       set: maybe-other-name
@@ -2367,7 +2412,8 @@ contexts:
       set: inside-create-table-statement
 
   inside-create-table-with-clause:
-    # see <create table statement>: WITH ( <table option> [ , ... ] )
+    # <create table with clause> ::= WITH ( <table option> [ , ... ] )
+    # see <create table statement>
     - meta_prepend: true
     - include: tsql-with-group
 
@@ -2477,6 +2523,9 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-inside-create-user-for-clause:
+    # <create user for clause> ::= { FOR | FROM } { LOGIN <role name> | EXTERNAL PROVIDER
+    #   | CERTIFICATE <certificate name> | ASYMMETRIC KEY <asymmetric key name> }
+    # see <create user statement>
     - match: \b(?i:login)\b
       scope: storage.type.tsql
       set: expect-role-name
@@ -2484,6 +2533,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-user-without-clause:
+    # <create user without clause> ::= WITHOUT LOGIN
+    # see <create user statement>
     - match: \b(?i:login)\b
       scope: storage.modifier.tsql
       pop: 1
@@ -2939,6 +2990,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-drop-event-statement:
+    # <drop event statement> ::= <drop event notification statement>
+    #   | <drop event session statement>
     - include: tsql-event-on-clauses
     - include: inside-drop-common-statement
 
@@ -3515,7 +3568,8 @@ contexts:
     - include: inside-alter-common-statement
 
   tsql-inside-alter-audit-modify-action:
-    # see <alter server audit statement>: MODIFY NAME = <audit name>
+    # <alter audit modify action> ::= MODIFY NAME = <audit name>
+    # see <alter server audit statement>
     - match: \b(?i:name)\b
       scope: keyword.other.ddl.sql
       set:
@@ -3533,6 +3587,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-audit-specification-statement:
+    # <alter audit specification statement> ::= <alter server audit specification statement>
+    #   | <alter database audit specification statement>
     - include: tsql-audit-specification-clauses
     - include: inside-alter-common-statement
 
@@ -3670,7 +3726,8 @@ contexts:
     - include: inside-alter-common-statement
 
   tsql-inside-alter-configuration-clear-action:
-    # see <alter database scoped configuration statement>: CLEAR PROCEDURE_CACHE [ <plan handle> ]
+    # <alter configuration clear action> ::= CLEAR PROCEDURE_CACHE [ <plan handle> ]
+    # see <alter database scoped configuration statement>
     # (the plan handle, a binary constant, follows in the statement)
     - match: \b(?i:procedure_cache)\b
       scope: keyword.other.ddl.tsql
@@ -3744,6 +3801,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-data-source-statement:
+    # <alter data source statement> ::= <alter external data source statement>
     - include: tsql-alter-set-option-clauses
     - include: inside-alter-common-statement
 
@@ -4024,7 +4082,8 @@ contexts:
     - include: inside-alter-common-statement
 
   tsql-inside-alter-language-remove-action:
-    # see <alter external language statement>: REMOVE PLATFORM { WINDOWS | LINUX }
+    # <alter language remove action> ::= REMOVE PLATFORM { WINDOWS | LINUX }
+    # see <alter external language statement>
     - match: \b(?i:platform)\b
       scope: keyword.other.ddl.tsql
     # (the platform as in <file specification>: PLATFORM = WINDOWS, a generic option value)
@@ -4139,7 +4198,8 @@ contexts:
     - include: inside-alter-common-statement
 
   tsql-inside-alter-queue-move-action:
-    # see <alter queue statement>: MOVE TO { <filegroup> | "default" }
+    # <alter queue move action> ::= MOVE TO { <filegroup name> | "default" }
+    # see <alter queue statement>
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set: tsql-expect-filegroup-name
@@ -4340,9 +4400,9 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-database-modify-action:
-    # see <alter database statement>: MODIFY NAME = <database name>
-    # see <add or modify files>: MODIFY FILE <filespec>
-    # see <add or modify filegroups>: MODIFY FILEGROUP <filegroup name> { ... }
+    # <alter database modify action> ::= MODIFY NAME = <database name> | MODIFY FILE <filespec>
+    #   | MODIFY FILEGROUP <filegroup name> { ... }
+    # see <alter database statement>, <add or modify files>, <add or modify filegroups>
     - match: \b(?i:name)\b
       scope: keyword.other.ddl.sql
       set:
@@ -4359,8 +4419,9 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-database-remove-action:
-    # see <add or modify files>: REMOVE FILE <logical file name>
-    # see <add or modify filegroups>: REMOVE FILEGROUP <filegroup name>
+    # <alter database remove action> ::= REMOVE FILE <logical file name>
+    #   | REMOVE FILEGROUP <filegroup name>
+    # see <add or modify files>, <add or modify filegroups>
     - match: \b(?i:file)\b
       scope: keyword.other.sql
       set: maybe-other-name
@@ -4524,7 +4585,8 @@ contexts:
     - include: pop-before-statement-end
 
   tsql-inside-bulk-insert-with-clause:
-    # see <bulk insert statement>: WITH ( <bulk insert option> [ [ , ] ... ] )
+    # <bulk insert with clause> ::= WITH ( <bulk insert option> [ [ , ] ... ] )
+    # see <bulk insert statement>
     - include: tsql-with-group
     - include: else-pop
 
@@ -4776,6 +4838,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-update-statistics-with-clause:
+    # <update statistics with clause> ::= WITH <update statistics option> [ , ... ]
+    # see <update statistics statement>
     - include: pop-before-statement-end
     - include: tsql-with-simple-option-list
 
@@ -4805,6 +4869,7 @@ contexts:
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
   inside-locking-clause:
+    # <locking clause> ::= <for clause> | <updatability clause>
     # <for clause> ::= FOR { BROWSE | <xml> | <json> }
     # <xml> ::= XML { RAW [ ( <element name> ) ] | AUTO | EXPLICIT
     #   | PATH [ ( <element name> ) ] } [ <common directives for xml> ]
@@ -4835,6 +4900,7 @@ contexts:
 
   inside-other-with-clause:
     - meta_prepend: true
+    # <other with clause> ::= <table hint clause>
     # see <table hint clause> (WITH at the end of a line, options on the next one)
     - include: tsql-with-group
 
@@ -4950,7 +5016,8 @@ contexts:
     - include: expressions
 
   tsql-inside-admin-with-clause:
-    # WITH <option> [ , ... ] of administration statements (ends before the next statement)
+    # <admin with clause> ::= WITH <option name> [ = <expression> ] [ , ... ]
+    # (of administration statements; ends before the next statement)
     - include: pop-before-statement-end
     - include: tsql-with-simple-option-list
 
@@ -5026,8 +5093,9 @@ contexts:
     - include: sql-fragments
 
   tsql-inside-backup-with-clause:
-    # see <backup statement>: WITH { DIFFERENTIAL | <general with options> [ , ... ] }
-    # see <restore statement>: WITH MOVE <logical file name> TO <file name>
+    # <backup with clause> ::= WITH { DIFFERENTIAL | <general with options> [ , ... ] }
+    #   | WITH MOVE <logical file name> TO <file name> [ , ... ]
+    # see <backup statement>, <restore statement>
     - include: pop-before-statement-end
     - include: tsql-to-keywords
     - include: strings
@@ -5697,7 +5765,8 @@ contexts:
     - include: sql-fragments
 
   tsql-queue-from-clauses:
-    # FROM <queue name> of RECEIVE, GET CONVERSATION GROUP
+    # <queue from clause> ::= FROM <queue name>
+    # (of RECEIVE, GET CONVERSATION GROUP)
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       push: maybe-other-name
@@ -5814,8 +5883,9 @@ contexts:
         - tsql-inside-transaction-with-clause
 
   tsql-inside-transaction-with-clause:
-    # see <begin transaction statement>: WITH MARK [ <description> ]
-    # see <commit transaction statement>: WITH ( DELAYED_DURABILITY = { OFF | ON } )
+    # <transaction with clause> ::= WITH MARK [ <description> ]
+    #   | WITH ( DELAYED_DURABILITY = { OFF | ON } )
+    # see <begin transaction statement>, <commit transaction statement>
     - match: \b(?i:mark)\b
       scope: constant.language.with.tsql
       set: maybe-single-string
@@ -5955,7 +6025,7 @@ contexts:
     - include: else-pop
 
   maybe-after-column-declaration-list:
-    # see <create table statement>: ( <column definition> [ , ... ] ) [ <filegroup clause> ]
+    # see <create table statement>: ( <column definition> [ , ... ] ) [ <on filegroup clause> ]
     #   [ WITH ( <table option> [ , ... ] ) ]
     - meta_prepend: true
     - include: tsql-filegroup-clause
@@ -6069,12 +6139,14 @@ contexts:
       set: tsql-maybe-built-in-type
 
   tsql-for-replication-clauses:
-    # FOR REPLICATION of CREATE PROCEDURE, NOT FOR REPLICATION of CREATE | ALTER SECURITY POLICY
+    # <for replication clause> ::= <function for clause>
+    # (FOR REPLICATION of CREATE PROCEDURE, NOT FOR REPLICATION of CREATE | ALTER SECURITY POLICY)
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: tsql-inside-function-for-clause
 
   tsql-inside-function-for-clause:
+    # <function for clause> ::= FOR REPLICATION
     - include: tsql-replication-modifiers
     - include: else-pop
 
@@ -6085,6 +6157,7 @@ contexts:
       pop: 1
 
   tsql-routine-with-clauses:
+    # <routine with clause> ::= <function with clause>
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -6092,6 +6165,8 @@ contexts:
         - tsql-inside-function-with-clause
 
   tsql-inside-function-with-clause:
+    # <function with clause> ::= WITH { <function option> | <procedure option> } [ , ... ]
+    # see <create procedure statement>
     - match: \b{{routine_options}}\b
       scope: constant.language.with.tsql
     - include: tsql-execute-as-clauses
