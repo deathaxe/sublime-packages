@@ -602,14 +602,14 @@ contexts:
 ###[ SOURCE STATEMENTS ]#######################################################
 
   cql-source-statement:
-    # <source command> ::= SOURCE <string literal>
+    # <source statement> ::= SOURCE <string literal>
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#source
     - match: \b(?i:source)\b
       scope: keyword.other.verb.admin.sql
       set: cql-inside-source-statement
 
   cql-inside-source-statement:
-    # see <source command>
+    # see <source statement>
     - meta_scope: meta.statement.source.sql
     - include: pop-before-statement-end
     - include: sql-fragments

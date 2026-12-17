@@ -1671,6 +1671,9 @@ contexts:
     - include: else-pop
 
   tsql-inside-partition-object-statement:
+    # <partition object statement> ::= <create partition function statement>
+    #   | <create partition scheme statement> | <alter partition function statement>
+    #   | <alter partition scheme statement>
     # see <create partition function statement>, <create partition scheme statement>,
     #   <alter partition function statement>, <alter partition scheme statement>
     - match: \(
@@ -3983,6 +3986,8 @@ contexts:
         - maybe-other-name
 
   tsql-inside-alter-key-statement:
+    # <alter key statement> ::= <alter symmetric key statement> | <alter asymmetric key statement>
+    #   | <alter column encryption key statement> | ...
     - match: \b(?i:add|drop)\b
       scope: keyword.other.ddl.sql
     # see <alter column encryption key statement>: { ADD | DROP } VALUE ( <option> [ , ... ] )
@@ -5282,6 +5287,7 @@ contexts:
     - include: immediately-pop
 
   tsql-inside-open-key-statement:
+    # <open key statement> ::= <open symmetric key statement> | <close symmetric key statement>
     # see <open symmetric key statement>, <close symmetric key statement>
     - match: \b(?i:all|master)\b
       scope: storage.modifier.tsql
@@ -5651,6 +5657,7 @@ contexts:
     - include: maybe-other-name
 
   tsql-inside-conversation-timer-statement:
+    # <conversation timer statement> ::= <begin conversation timer statement>
     # see <begin conversation timer statement>: TIMEOUT = <timeout>
     - include: pop-before-statement-end
     - include: sql-fragments
@@ -6510,7 +6517,7 @@ contexts:
     - match: \b(?i:history_table)\b
       scope: constant.language.with.tsql
       push: tsql-maybe-history-table-value
-    # <truncate table statement> ::= TRUNCATE TABLE <table name>
+    # <truncate statement> ::= TRUNCATE TABLE <table name>
     #   [ WITH ( PARTITIONS ( { <expression> | <range> } [ , ... ] ) ) ]
     # <range> ::= <expression> [ TO <expression> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/truncate-table-transact-sql

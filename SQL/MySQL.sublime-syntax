@@ -1681,6 +1681,7 @@ contexts:
     - include: expressions
 
   mysql-inside-install-statement:
+    # <install statement> ::= <install component statement> | <install plugin statement>
     - meta_scope: meta.statement.install.sql
     # see <install component statement>
     - match: \b(?i:set)\b
@@ -1934,6 +1935,7 @@ contexts:
     - include: reserved-words
 
   mysql-inside-flush-tables-statement:
+    # <flush tables statement> ::= FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ] TABLES <tables option>
     # see <tables option>
     - match: \b(?i:with)\b
       scope: keyword.other.sql

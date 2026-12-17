@@ -50,7 +50,7 @@ contexts:
     - include: drop-statement
 
   dml-statement:
-    # see <query specification>
+    # see <select statement>
     - include: values-clause
     - include: with-clause
     - include: delete-statement
@@ -154,11 +154,11 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   create-statement:
-    # <SQL schema definition statement> ::= <schema definition> | <table definition>
-    #   | <view definition> | <SQL-invoked routine> | <grant statement> | <role definition>
+    # <SQL schema definition statement> ::= <schema definition> | <create table statement>
+    #   | <create view statement> | <SQL-invoked routine> | <grant statement> | <role definition>
     #   | <domain definition> | <character set definition> | <collation definition>
-    #   | <transliteration definition> | <assertion definition> | <trigger definition>
-    #   | <user-defined type definition> | <user-defined cast definition>
+    #   | <transliteration definition> | <assertion definition> | <create trigger statement>
+    #   | <create type statement> | <user-defined cast definition>
     #   | <user-defined ordering definition> | <transform definition>
     #   | <sequence generator definition>
     # ([ OR REPLACE | OR ALTER ] ar vendor extensions)
@@ -198,7 +198,7 @@ contexts:
     - include: create-trigger
     - include: create-view
     - include: create-other
-    # see <view definition>
+    # see <create view statement>
     - match: \b{{ddl_target_other_modifier}}\b
       scope: storage.modifier.sql
     - include: else-pop
@@ -451,7 +451,8 @@ contexts:
 
   create-language:
     # used by PostgreSQL and T-SQL
-    # CREATE LANGUAGE (PostgreSQL), CREATE EXTERNAL LANGUAGE (T-SQL)
+    # <create language statement> ::= CREATE ... LANGUAGE ... (PostgreSQL)
+    #   | <create external language statement> (T-SQL)
     - match: \b(?i:language)\b
       scope: keyword.other.sql
       set:
@@ -524,9 +525,9 @@ contexts:
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
   create-other:
-    # <schema element> ::= <table definition> | <view definition> | <domain definition>
+    # <schema element> ::= <create table statement> | <create view statement> | <domain definition>
     #   | <character set definition> | <collation definition> | <transliteration definition>
-    #   | <assertion definition> | <trigger definition> | <user-defined type definition>
+    #   | <assertion definition> | <create trigger statement> | <create type statement>
     #   | <user-defined cast definition> | <user-defined ordering definition>
     #   | <transform definition> | <schema routine> | <sequence generator definition>
     #   | <grant statement> | <role definition>
@@ -896,7 +897,8 @@ contexts:
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   create-table:
-    # <table definition> ::= CREATE [ <table scope> ] TABLE <table name> <table contents source>
+    # <create table statement> ::= CREATE [ <table scope> ] TABLE <table name>
+    #   <table contents source>
     #   [ WITH <system versioning clause> ] [ ON COMMIT <table commit action> ROWS ]
     # <table scope> ::= <global or local> TEMPORARY
     # <table contents source> ::= <table element list> | <typed table clause>
@@ -937,7 +939,7 @@ contexts:
       set: create-query-expression
 
   create-query-expression:
-    # <view definition> ::=
+    # <create view statement> ::=
     #   CREATE [ RECURSIVE ] VIEW <table name> <view specification> AS <query expression>
     #   [ WITH [ <levels clause> ] CHECK OPTION ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
@@ -1222,7 +1224,8 @@ contexts:
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
 
   create-trigger:
-    # <trigger definition> ::= CREATE TRIGGER <trigger name> <trigger action time> <trigger event>
+    # <create trigger statement> ::= CREATE TRIGGER <trigger name>
+    #   <trigger action time> <trigger event>
     #   ON <table name> [ REFERENCING <transition table or variable list> ] <triggered action>
     # <trigger action time> ::= BEFORE | AFTER | INSTEAD OF
     # <trigger event> ::= INSERT | DELETE | UPDATE [ OF <trigger column list> ]
@@ -1353,7 +1356,7 @@ contexts:
 
   create-type:
     # used by ANSI SQL, PostgreSQL, T-SQL and Cassandra
-    # <user-defined type definition> ::= CREATE TYPE <user-defined type body>
+    # <create type statement> ::= CREATE TYPE <user-defined type body>
     # <user-defined type body> ::= <user-defined type name> [ <subtype clause> ]
     #   [ AS <representation> ] [ <user-defined type option list> ]
     #   [ <method specification list> ]
@@ -1517,7 +1520,7 @@ contexts:
 ###[ DDL CREATE VIEW STATEMENTS ]##############################################
 
   create-view:
-    # see <view definition>
+    # see <create view statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
     - match: \b(?i:view)\b
       scope: keyword.other.sql
@@ -1831,7 +1834,7 @@ contexts:
 
   drop-statement:
     # <SQL schema manipulation statement> ::= <drop schema statement> | <alter table statement>
-    #   | <drop table statement> | <drop view statement> | <alter routine statement>
+    #   | <drop table statement> | <drop view statement> | <alter function statement>
     #   | <drop routine statement> | ... | <drop sequence generator statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-manipulation-statement
     - match: \b(?i:drop)\b
@@ -1868,6 +1871,8 @@ contexts:
     - include: else-pop
 
   inside-drop-common-statement:
+    # <drop common statement> ::= DROP <object type> [ IF EXISTS ] <other name> [ , ... ]
+    #   [ <drop behavior> ]
     # hook for the rest of DROP statements (dialects: lists of names)
     - include: else-pop
 
@@ -2361,7 +2366,7 @@ contexts:
 
   alter-function:
     # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
-    # <alter routine statement> ::= ALTER <specific routine designator>
+    # <alter function statement> ::= ALTER <specific routine designator>
     #   <alter routine characteristics> <alter routine behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-statement
     - match: \b{{ddl_target_routine}}\b
@@ -2982,7 +2987,7 @@ contexts:
 ###[ DML DELETE STATEMENTS ]###################################################
 
   delete-statement:
-    # <delete statement: searched> ::= DELETE FROM <target table>
+    # <delete statement> ::= DELETE FROM <target table>
     #   [ FOR PORTION OF <period name> FROM <point in time 1>
     #     TO <point in time 2> ] [ [ AS ] <table alias> ] [ WHERE <search condition> ]
     # see <target table>
@@ -3000,7 +3005,7 @@ contexts:
     - include: target-table-clause
 
   inside-delete-statement:
-    # see <delete statement: searched>
+    # see <delete statement>
     - meta_scope: meta.statement.delete.sql
     - include: pop-before-query
     - include: pop-before-dml-statement-end
@@ -3009,7 +3014,7 @@ contexts:
     - include: sql-fragments
 
   maybe-delete-from-keyword:
-    # see <delete statement: searched>: FROM (dialects prepend their modifiers)
+    # see <delete statement>: FROM (dialects prepend their modifiers)
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       pop: 1
@@ -3254,7 +3259,7 @@ contexts:
         - maybe-select-modifiers
 
   inside-select-statement:
-    # <query specification> ::=
+    # <select statement> ::=
     #   SELECT [ <set quantifier> ] <select list> <table expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-specification
     - meta_scope: meta.statement.select.sql
@@ -3296,7 +3301,7 @@ contexts:
   inside-set-statement:
     - meta_scope: meta.statement.set.sql
     - include: pop-before-statement-end
-    # <assignment statement> ::= <singleton variable assignment> | <multiple variable assignment>
+    # <set statement> ::= <singleton variable assignment> | <multiple variable assignment>
     # <singleton variable assignment> ::= SET <assignment target> = <assignment source>
     # <multiple variable assignment> ::= SET <assignment target list> = <assigned row>
     # (SQL/PSM; := is a vendor extension)
@@ -3534,7 +3539,7 @@ contexts:
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
   truncate-statement:
-    # <truncate table statement> ::=
+    # <truncate statement> ::=
     #   TRUNCATE TABLE <target table> [ <identity column restart option> ]
     # <identity column restart option> ::= CONTINUE IDENTITY | RESTART IDENTITY
     # (TRUNCATE without TABLE is a vendor extension)
@@ -3563,7 +3568,7 @@ contexts:
     - include: else-pop
 
   maybe-truncate-table-keyword:
-    # see <truncate table statement>: TABLE
+    # see <truncate statement>: TABLE
     - match: \b(?i:table)\b
       scope: keyword.other.sql
       pop: 1
@@ -3572,7 +3577,7 @@ contexts:
 ###[ DML UPDATE STATEMENTS ]###################################################
 
   update-statement:
-    # <update statement: searched> ::= UPDATE <target table>
+    # <update statement> ::= UPDATE <target table>
     #   [ FOR PORTION OF <period name> FROM <point in time 1>
     #     TO <point in time 2> ] [ [ AS ] <table alias> ] SET <set clause list>
     #   [ WHERE <search condition> ]
@@ -3587,7 +3592,7 @@ contexts:
     - include: target-table-clause
 
   inside-update-statement:
-    # see <update statement: searched>
+    # see <update statement>
     - meta_scope: meta.statement.update.sql
     - match: \b(?i:set)\b
       scope: keyword.other.sql
@@ -3601,9 +3606,10 @@ contexts:
 ###[ DML CLAUSES ]#############################################################
 
   current-of-clauses:
-    # <delete statement: positioned> ::= DELETE FROM <target table>
+    # <current of clause> ::= WHERE CURRENT OF <cursor name>
+    # <positioned delete statement> ::= DELETE FROM <target table>
     #   [ [ AS ] <table alias> ] WHERE CURRENT OF <cursor name>
-    # <update statement: positioned> ::= UPDATE <target table>
+    # <positioned update statement> ::= UPDATE <target table>
     #   [ [ AS ] <table alias> ] SET <set clause list> WHERE CURRENT OF <cursor name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delete-statement:-positioned
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-positioned
@@ -3823,7 +3829,7 @@ contexts:
 
   maybe-for-portion-of:
     # FOR PORTION OF <period name> FROM <point in time 1> TO <point in time 2>
-    # (see <delete statement: searched>, <update statement: searched>)
+    # (see <delete statement>, <update statement>)
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       set: inside-target-table-for-clause
@@ -4964,7 +4970,7 @@ contexts:
 
   deallocate-statement:
     # used by ANSI SQL, MySQL and PostgreSQL
-    # <deallocate prepared statement> ::= DEALLOCATE PREPARE <statement name>
+    # <deallocate statement> ::= DEALLOCATE PREPARE <statement name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deallocate-prepared-statement
     - match: \b(?i:deallocate)\b
       scope: keyword.other.verb.dynamic.sql
@@ -4989,6 +4995,7 @@ contexts:
 
   describe-statement:
     # used by ANSI SQL
+    # <describe statement> ::= <describe input statement> | <describe output statement>
     # <describe input statement> ::= DESCRIBE INPUT <statement name> <using descriptor>
     #   [ <nesting option> ]
     # <describe output statement> ::= DESCRIBE [ OUTPUT ] <described object> <using descriptor>
@@ -5150,6 +5157,7 @@ contexts:
 ###[ GRANT STATEMENTS ]########################################################
 
   grant-statement:
+    # <grant statement> ::= <grant privilege statement> | <grant role statement>
     # <grant privilege statement> ::= GRANT <privileges> TO <grantee> [ { , <grantee> }... ]
     #   [ WITH HIERARCHY OPTION ] [ WITH GRANT OPTION ] [ GRANTED BY <grantor> ]
     # <privileges> ::= <object privileges> ON <object name>
