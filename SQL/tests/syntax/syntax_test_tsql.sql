@@ -4170,6 +4170,16 @@ ALTER TABLE t DROP COLUMN search, stoplist, collection;
 --                                          ^^^^^^^^^^ meta.column-name.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> DROP COLUMN IF EXISTS <column name> [ , ... ]
+ALTER TABLE t DROP COLUMN IF EXISTS a, b;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                 ^^^^^^ keyword.other.sql
+--                        ^^ keyword.control.conditional.if.sql
+--                           ^^^^^^ support.function.sql
+--                                  ^ meta.column-name.sql
+--                                     ^ meta.column-name.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> PRIMARY KEY CLUSTERED
 --   ( <column name> ) WITH ( <index option> ) ON <filegroup> ;
 ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80) ON [PRIMARY];

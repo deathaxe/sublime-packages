@@ -2260,6 +2260,35 @@ ALTER TABLE IF EXISTS t ADD COLUMN a int;
 --                                   ^^^ storage.type.sql
 --                                      ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD COLUMN IF NOT EXISTS <column name> <data type>
+ALTER TABLE t ADD COLUMN IF NOT EXISTS a int;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                ^^^^^^ keyword.other.sql
+--                       ^^ keyword.control.conditional.if.sql
+--                          ^^^ keyword.operator.logical.sql
+--                              ^^^^^^ support.function.sql
+--                                     ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                       ^^^ storage.type.sql
+--                                          ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE <table name> DROP COLUMN IF EXISTS <column name> CASCADE
+ALTER TABLE t DROP COLUMN IF EXISTS a CASCADE;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                 ^^^^^^ keyword.other.sql
+--                        ^^ keyword.control.conditional.if.sql
+--                           ^^^^^^ support.function.sql
+--                                  ^ meta.column-name.sql
+--                                    ^^^^^^^ keyword.other.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE <table name> DROP IF EXISTS <column name>
+ALTER TABLE t DROP IF EXISTS a;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                 ^^ keyword.control.conditional.if.sql
+--                    ^^^^^^ support.function.sql
+--                           ^ meta.column-name.sql
+--                            ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ALTER TABLE <table name> RENAME TO <new name>
 ALTER TABLE t RENAME TO u;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table

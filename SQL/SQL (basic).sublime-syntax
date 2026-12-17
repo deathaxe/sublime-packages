@@ -2446,11 +2446,14 @@ contexts:
     - match: (?=\b{{table_period_begin}}\b)
       set: table-period-definition
     - include: add-system-versioning-clause
+    # <add column definition> ::= ADD [ COLUMN ] [ IF NOT EXISTS ] <column definition>
+    # (IF NOT EXISTS: vendor extension, not ISO)
     - match: (?=\S)
       set:
         - maybe-column-modifier
         - expect-type
         - expect-column-name-declaration
+        - maybe-if-exists-clause
 
   add-constraint-clause:
     # <add table constraint definition> ::= ADD <table constraint definition>
@@ -2593,10 +2596,13 @@ contexts:
       set:
         - maybe-drop-behavior
         - maybe-system-versioning-clause
+    # <drop column definition> ::= DROP [ COLUMN ] [ IF EXISTS ] <column name> <drop behavior>
+    # (IF EXISTS: vendor extension, not ISO)
     - match: (?=\S)
       set:
         - maybe-drop-behavior
         - expect-column-name
+        - maybe-if-exists-clause
 
   drop-constraint-clause:
     # <drop table constraint definition> ::= DROP CONSTRAINT <constraint name> <drop behavior>
