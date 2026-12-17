@@ -3197,11 +3197,6 @@ contexts:
         - pgsql-assignment
         - pgsql-maybe-assignment-operator
         - pgsql-assignment-target
-    # <trigger record variable> ::= NEW | OLD
-    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
-    - include: transition-variables
-    - match: \b(?i:new|old)\b
-      scope: variable.language.transition.sql
 
   control-statement:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
@@ -3390,10 +3385,13 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:next)\b
       scope: keyword.control.flow.return.sql
-      pop: 1
     - match: \b(?i:query)\b
       scope: keyword.control.flow.return.sql
       set: maybe-query-expression-group
+    # <trigger record variable> ::= NEW | OLD
+    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
+    - match: \b(?i:new|old)\b
+      scope: variable.language.transition.sql
 
   pgsql-statement-labels:
     # see <block>, <loop statement>: << <label name> >>

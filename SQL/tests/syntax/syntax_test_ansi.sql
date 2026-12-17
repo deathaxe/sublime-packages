@@ -5456,6 +5456,37 @@ END;
 SELECT 2;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <data type> BEGIN IF <search condition> THEN RETURN <expression> ELSE RETURN <expression> END IF ; RETURN <expression> FETCH <cursor name> INTO <target> ; RETURN <expression> END (missing terminators)
+CREATE FUNCTION f() RETURNS INT
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+    IF a THEN RETURN 1 ELSE RETURN 2 END IF;
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.if.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
+--                                         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.if.sql
+--            ^^^^^^ keyword.control.flow.return.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^^^^ keyword.control.conditional.else.sql
+--                          ^^^^^^ keyword.control.flow.return.sql
+--                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+    RETURN 3
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--  ^^^^^^ keyword.control.flow.return.sql
+--         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+    FETCH c INTO x;
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.cursor
+--  ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.cursor.sql
+--                ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.cursor
+--  ^^^^^ keyword.other.verb.dml.sql
+--               ^ variable.other.sql
+    RETURN 4
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--  ^^^^^^ keyword.control.flow.return.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- ^ - meta.block
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------

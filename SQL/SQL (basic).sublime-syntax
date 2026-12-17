@@ -4328,7 +4328,7 @@ contexts:
     # (CALL is a statement of all lists; SQL/PSM adds <compound statement> and the
     # statements of psm-statements, dialects prepend their control statements)
     - include: compound-statement
-    - include: return-statements
+    - include: return-statement
 
   compound-statement:
     # <compound statement> ::= [ <beginning label> : ] BEGIN [ [ NOT ] ATOMIC ]
@@ -4394,16 +4394,19 @@ contexts:
     # hook for the options of dialect atomic blocks
     - include: else-pop
 
-  return-statements:
+  return-statement:
     # <return statement> ::= RETURN <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
     - match: \b(?i:return)\b
       scope: keyword.control.flow.return.sql
-      push: inside-return-statement
+      set: inside-return-statement
 
   inside-return-statement:
-    # hook for dialect return variants (PostgreSQL RETURN NEXT | QUERY)
-    - include: else-pop
+    # the <expression> (dialects prepend their RETURN variants: PostgreSQL RETURN NEXT | QUERY)
+    - include: pop-before-statement-end
+    - include: pop-before-statement-list-end
+    - include: pop-before-reserved-word-except-call
+    - include: expressions-or-column-names
 
   else-statements:
     # see <if statement>: ELSE <statement list>
@@ -4434,7 +4437,7 @@ contexts:
     # it in other-statement and prepend their own statements: MySQL and PostgreSQL
     # psm-end-keywords, exit-statements and if-statements, END IF etc. before END)
     - include: continue-statements
-    - include: return-statements
+    - include: return-statement
     - include: control-flow-keywords
 
   continue-statements:
@@ -10415,6 +10418,11 @@ contexts:
     # subqueries are parenthesized, so a query (SELECT, WITH <query name> AS) at this level
     # starts a new statement
     - match: (?=\b(?:(?i:select)\b|{{with_query_start}}))
+      pop: 1
+
+  pop-before-statement-list-end:
+    # the keywords ending a branch or the body of a control statement, and END of a block
+    - match: (?=\b(?:{{elseif_keywords}}|(?i:else|end|until|when))\b)
       pop: 1
 
   pop-before-terminator:
