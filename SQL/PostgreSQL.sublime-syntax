@@ -47,7 +47,7 @@ contexts:
     - include: pgsql-create-event-trigger
     - include: pgsql-create-extension
     - include: pgsql-create-foreign-data-wrapper
-    - include: pgsql-create-language
+    - include: create-language
     - include: pgsql-create-operator
     - include: pgsql-create-policy
     - include: pgsql-create-publication
@@ -405,23 +405,15 @@ contexts:
 
 ###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
 
-  pgsql-create-language:
+  inside-create-language-statement:
     # <create language statement> ::= CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ]
     #   LANGUAGE <name> [ HANDLER <call handler> [ INLINE <inline handler> ]
     #   [ VALIDATOR <validator function> ] ]
     # https://www.postgresql.org/docs/current/sql-createlanguage.html
-    - match: \b(?i:language)\b
-      scope: keyword.other.sql
-      set:
-        - language-meta
-        - pgsql-inside-create-language-statement
-        - expect-other-creation-name
-
-  pgsql-inside-create-language-statement:
+    - meta_prepend: true
     - match: \b(?i:handler|inline|validator)\b
       scope: keyword.other.ddl.psql
       push: expect-function-name
-    - include: inside-create-common-statement
 
 ###[ DDL CREATE OPERATOR STATEMENTS ]##########################################
 
@@ -1396,7 +1388,7 @@ contexts:
     - include: pgsql-drop-publication
     - include: pgsql-drop-rule
     - include: pgsql-drop-server
-    - include: pgsql-drop-statistics
+    - include: drop-statistics
     - include: pgsql-drop-subscription
     - include: pgsql-drop-tablespace
     - include: pgsql-drop-text-search
@@ -1717,20 +1709,6 @@ contexts:
       scope: keyword.other.sql
       set:
         - pgsql-server-meta
-        - inside-drop-common-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
-
-###[ DDL DROP STATISTICS STATEMENTS ]##########################################
-
-  pgsql-drop-statistics:
-    # <drop statistics statement> ::= DROP STATISTICS [ IF EXISTS ] <name> [ , ... ]
-    #   [ CASCADE | RESTRICT ]
-    # https://www.postgresql.org/docs/current/sql-dropstatistics.html
-    - match: \b(?i:statistics)\b
-      scope: keyword.other.sql
-      set:
-        - statistics-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause

@@ -435,6 +435,19 @@ contexts:
 
 ###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
 
+  create-language:
+    # CREATE LANGUAGE (PostgreSQL), CREATE EXTERNAL LANGUAGE (T-SQL)
+    - match: \b(?i:language)\b
+      scope: keyword.other.sql
+      set:
+        - language-meta
+        - inside-create-language-statement
+        - expect-other-creation-name
+
+  inside-create-language-statement:
+    # hook: dialects prepend their clauses
+    - include: inside-create-common-statement
+
   language-meta:
     - meta_include_prototype: false
     - meta_scope: meta.language.sql
@@ -2053,6 +2066,18 @@ contexts:
       scope: keyword.other.sql
       set:
         - sequence-meta
+        - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP STATISTICS STATEMENTS ]##########################################
+
+  drop-statistics:
+    # DROP STATISTICS [ IF EXISTS ] <name> [ , ... ] (PostgreSQL, T-SQL)
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.sql
+      set:
+        - statistics-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause

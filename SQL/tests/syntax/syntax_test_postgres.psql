@@ -12085,6 +12085,15 @@ DROP STATISTICS s;
 --              ^ meta.other-name.sql
 --               ^ punctuation.terminator.statement.sql
 
+-- DROP STATISTICS IF EXISTS <name> , <name> CASCADE
+DROP STATISTICS IF EXISTS s1, s2 CASCADE;
+--              ^^ meta.statement.drop.sql meta.statistics.sql keyword.control.conditional.if.sql
+--                 ^^^^^^ meta.statistics.sql support.function.sql
+--                        ^^ meta.statistics.sql meta.other-name.sql
+--                          ^ meta.statistics.sql punctuation.separator.sequence.sql
+--                            ^^ meta.statistics.sql meta.other-name.sql
+--                               ^^^^^^^ meta.statement.drop.sql keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP SUBSCRIPTION statements
 -- ----------------------------------------------------------------------------

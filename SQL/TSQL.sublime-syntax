@@ -932,7 +932,7 @@ contexts:
     - include: create-table
     - include: tsql-create-data-source
     - include: tsql-create-file-format
-    - include: tsql-create-language
+    - include: create-language
     - include: tsql-create-library
     - include: tsql-create-model
     - include: tsql-create-resource-pool
@@ -1456,7 +1456,7 @@ contexts:
 
 ###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
 
-  tsql-create-language:
+  inside-create-language-statement:
     # <create external language statement> ::= CREATE EXTERNAL LANGUAGE <language name>
     #   [ AUTHORIZATION <owner name> ] FROM <file spec> [ , ... ]
     # <file spec> ::= ( CONTENT = { '<path>' | <content bits> } , FILE_NAME = '<file name>'
@@ -1464,18 +1464,10 @@ contexts:
     #   [ , ENVIRONMENT_VARIABLES = '<environment variables>' ] )
     # (file specs: generic option groups)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql
-    - match: \b(?i:language)\b
-      scope: keyword.other.sql
-      set:
-        - language-meta
-        - tsql-inside-create-language-statement
-        - expect-other-creation-name
-
-  tsql-inside-create-language-statement:
+    - meta_prepend: true
     - include: authorization-clauses
     - include: tsql-create-from-keywords
     - include: tsql-option-groups
-    - include: inside-create-common-statement
 
 ###[ DDL CREATE LIBRARY STATEMENTS ]###########################################
 
@@ -2667,7 +2659,7 @@ contexts:
     - include: tsql-drop-rule
     - include: tsql-drop-security-policy
     - include: tsql-drop-service
-    - include: tsql-drop-statistics
+    - include: drop-statistics
     - include: tsql-drop-synonym
     - include: tsql-drop-workload
     - include: tsql-drop-xml-schema-collection
@@ -3216,19 +3208,6 @@ contexts:
         - tsql-service-meta
         - inside-drop-common-statement
         - maybe-other-name
-
-###[ DDL DROP STATISTICS STATEMENTS ]##########################################
-
-  tsql-drop-statistics:
-    # <drop statistics statement> ::= DROP STATISTICS <table name> . <statistics name> [ , ... ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-statistics-transact-sql
-    - match: \b(?i:statistics)\b
-      scope: keyword.other.sql
-      set:
-        - statistics-meta
-        - inside-drop-common-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
 
 ###[ DDL DROP SYNONYM STATEMENTS ]#############################################
 
