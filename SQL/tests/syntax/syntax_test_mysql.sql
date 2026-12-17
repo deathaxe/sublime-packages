@@ -725,11 +725,11 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 --  ^^^ keyword.control.flow.end.sql
 --  ^^^^^^^ - keyword.control.loop.end
 
--- <handler action> ::= CONTINUE
+-- <handler type> ::= CONTINUE
     CONTINUE
 --  ^^^^^^^^ keyword.control.flow.continue.sql
 
--- <handler action> ::= EXIT
+-- <handler type> ::= EXIT
     EXIT
 --  ^^^^ keyword.control.flow.exit.sql
 
@@ -10051,7 +10051,7 @@ DEALLOCATE PREPARE stmt ;
 --               ^^^^^^^ storage.type.handler.sql
 --                      ^ punctuation.terminator.statement.sql
 
--- <handler declaration> ::= DECLARE <handler action> HANDLER (invalid action)
+-- <handler declaration> ::= DECLARE <handler type> HANDLER (invalid type)
     DECLARE name HANDLER;
 --  ^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                      ^ - meta.statement

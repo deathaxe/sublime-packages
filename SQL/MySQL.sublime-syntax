@@ -1884,9 +1884,8 @@ contexts:
       push: maybe-value
 
   mysql-maybe-handler-declaration-value:
-    # <handler declaration> ::= DECLARE <handler action> HANDLER
-    #   FOR <condition value> [ , ... ] <statement>
-    # <handler action> ::= CONTINUE | EXIT | UNDO
+    # <handler declaration> ::= DECLARE <handler type> HANDLER
+    #   FOR <condition value> [ , ... ] <handler action>
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
     - match: (?i:for)\b
       scope: keyword.other.sql
