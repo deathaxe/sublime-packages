@@ -3188,6 +3188,7 @@ contexts:
     - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
       scope: keyword.control.flow.begin.sql
       set: pgsql-inside-plpgsql-block
+    - include: pgsql-statement-labels
     # <assignment> ::= <variable name> { := | = } <expression> ;
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
     # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
@@ -3393,6 +3394,15 @@ contexts:
     - match: \b(?i:query)\b
       scope: keyword.control.flow.return.sql
       set: maybe-query-expression-group
+
+  pgsql-statement-labels:
+    # see <block>, <loop statement>: << <label name> >>
+    # (labels precede blocks and loops, which they name)
+    - match: (<<)\s*({{simple_identifier}})\s*(>>)
+      captures:
+        1: punctuation.definition.label.begin.psql
+        2: entity.name.label.sql
+        3: punctuation.definition.label.end.psql
 
 ###[ COPY STATEMENTS ]#########################################################
 

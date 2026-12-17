@@ -7407,6 +7407,59 @@ END;
 $$ LANGUAGE plpgsql;
 -- ^^^^^^^^ meta.function.sql storage.modifier.sql
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ << <label name> >> DECLARE ... BEGIN << <label name> >> LOOP ... END LOOP ; << <label name> >> WHILE ... END LOOP ; << <label name> >> BEGIN ... END ; END ; $$ LANGUAGE plpgsql
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+<<blk>>
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql punctuation.definition.label.begin.psql
+--^^^ entity.name.label.sql
+--   ^^ punctuation.definition.label.end.psql
+DECLARE x int;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.declare.sql keyword.declaration.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  << l1 >> LOOP
+--^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+--         ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql keyword.control.loop.sql
+--^^ punctuation.definition.label.begin.psql
+--   ^^ entity.name.label.sql
+--      ^^ punctuation.definition.label.end.psql
+    x := x << 1;
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.assignment
+--  ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql meta.statement.assignment.sql
+--             ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.assignment
+--  ^ variable.other.sql
+--         ^^ - punctuation.definition.label - entity.name.label
+    EXIT l1;
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--       ^^ meta.label-name.sql
+  END LOOP l1;
+--^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--           ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+--^^^^^^^^ keyword.control.loop.end.sql
+--         ^^ meta.label-name.sql
+  <<l2>>
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+--^^ punctuation.definition.label.begin.psql
+--  ^^ entity.name.label.sql
+--    ^^ punctuation.definition.label.end.psql
+  WHILE x > 0 LOOP x := x - 1; END LOOP;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.while.sql
+--                                     ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+--^^^^^ keyword.control.loop.sql
+  <<inner_blk>> BEGIN NULL; END;
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.block.sql meta.block.sql
+--              ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.block.sql
+--                             ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.block.sql meta.block.sql
+--^^ punctuation.definition.label.begin.psql
+--  ^^^^^^^^^ entity.name.label.sql
+--           ^^ punctuation.definition.label.end.psql
+--              ^^^^^ keyword.control.flow.begin.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
 -- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN LOOP EXIT WHEN <expression> END LOOP ; END ; $$ LANGUAGE plpgsql (missing terminator)
 CREATE FUNCTION f() RETURNS void AS $$
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
