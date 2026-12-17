@@ -571,11 +571,6 @@ contexts:
 
   join-clauses: []
 
-###[ DML WITH CLAUSES ]########################################################
-
-  # CQL has no WITH queries
-  with-clauses: []
-
 ###[ LIST STATEMENTS ]#########################################################
 
   cql-list-statement:

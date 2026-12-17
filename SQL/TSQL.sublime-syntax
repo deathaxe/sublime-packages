@@ -6789,11 +6789,6 @@ contexts:
       scope: storage.modifier.tsql
     - include: expressions-or-column-names
 
-  inside-user-type:
-    # see <data type>: [ <type schema name> . ] <type name>
-    - meta_prepend: true
-    - include: tsql-variables
-
   maybe-default-value:
     # see <procedure parameter>: [ = <default> ] [ OUT | OUTPUT | READONLY ]
     - meta_prepend: true
