@@ -253,21 +253,18 @@ contexts:
     # see <create database statement>
     - match: \b{{database_option_words}}\b
       scope: variable.parameter.database.sql
-    - match: \b(?i:charset|collate|set)\b
+    - match: \b(?i:charset|set)\b
       scope: variable.parameter.database.sql
-      push: mysql-maybe-database-charset-value
+      push: mysql-maybe-character-set-value
+    - match: \b(?i:collate)\b
+      scope: variable.parameter.database.sql
+      push: mysql-maybe-collation-value
     - match: \b(?i:only)\b
       scope: variable.parameter.database.sql
       push: mysql-maybe-database-read-only-value
     - include: mysql-assignment-operators-constants
     - include: mysql-comment-keywords
     - include: strings
-
-  mysql-maybe-database-charset-value:
-    # [ = ] <character set name> | [ = ] <collation name>
-    - include: assignment-operators
-    - include: unquoted-string
-    - include: else-pop
 
   mysql-maybe-database-read-only-value:
     # READ ONLY [ = ] { DEFAULT | 0 | 1 }
@@ -1194,10 +1191,7 @@ contexts:
     #       [ [ OPTIONALLY ] ENCLOSED BY <string literal> ] [ ESCAPED BY <string literal> ] ]
     #     [ LINES [ STARTING BY <string literal> ] [ TERMINATED BY <string literal> ] ]
     # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
-    - match: \b(?i:character)\b
-      scope: storage.modifier.mysql
-      push: mysql-inside-character-set-clause
-    - include: mysql-charset-keywords
+    - include: character-set-clauses
     - match: \b{{load_data_format_keywords}}\b
       scope: storage.modifier.mysql
     - match: \b(?i:optionally)\b
@@ -1207,12 +1201,6 @@ contexts:
       push: mysql-inside-import-export-by-clause
     - include: numbers
     - include: pop-before-reserved-word
-
-  mysql-inside-character-set-clause:
-    - match: \b(?i:set)\b
-      scope: storage.modifier.mysql
-      set: mysql-maybe-charset
-    - include: else-pop
 
   mysql-inside-import-export-by-clause:
     - match: \b(?i:by)\b
@@ -1358,13 +1346,10 @@ contexts:
     - include: else-pop
 
   mysql-inside-set-names-clause:
-    - match: \b(?i:collate)\b
-      scope: keyword.other.sql
-    - include: default-constants
-    - include: strings
-    - match: \w+
-      scope: string.unquoted.mysql
-    - include: else-pop
+    # { <character set name> | DEFAULT } (COLLATE: the SET expressions)
+    - include: default-constant
+    - match: (?=\S)
+      set: expect-character-set-name
 
   mysql-set-password:
     # <set password statement> ::= SET PASSWORD [ FOR <account name> ] <set password option>
@@ -2396,7 +2381,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/show-engine.html
     - match: \b(?i:engine)\b
       scope: keyword.other.sql
-      push: mysql-maybe-charset
+      push: mysql-maybe-engine-name
     - match: \b{{show_targets}}\b
       scope: keyword.other.sql
     - match: \b(?i:from|in)\b
@@ -2535,6 +2520,14 @@ contexts:
     - include: else-pop
 
 ###[ EXPRESSIONS ]#############################################################
+
+  character-set-clauses:
+    # <character set clause> ::= { CHARACTER SET | CHARSET } <character set name>
+    # https://dev.mysql.com/doc/refman/26.10/en/charset-column.html
+    - meta_prepend: true
+    - match: \b(?i:charset)\b
+      scope: keyword.other.sql
+      push: expect-character-set-name
 
   expressions:
     - meta_prepend: true
@@ -3153,6 +3146,12 @@ contexts:
       push: mysql-maybe-insert-method-value
     # common table options
     - include: mysql-engine-options
+    - match: \b(?i:charset)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-character-set-value
+    - match: \b(?i:collate)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-collation-value
     - match: \b{{table_parameters}}\b
       scope: variable.parameter.sql
     - include: mysql-table-option-prefixes
@@ -3213,7 +3212,10 @@ contexts:
     - match: \b(?i:engine)\b
       scope: variable.parameter.sql
       set: mysql-maybe-engine-name
-    - match: \b(?i:directory|set)\b
+    - match: \b(?i:set)\b
+      scope: variable.parameter.sql
+      set: mysql-maybe-character-set-value
+    - match: \b(?i:directory)\b
       scope: variable.parameter.sql
       pop: 1
     - include: else-pop
@@ -3771,28 +3773,23 @@ contexts:
       scope: storage.type.sql
       set: maybe-group
 
-  maybe-type-modifier:
-    # <character set clause> ::= { CHARACTER SET | CHARSET } <character set name>
-    # https://dev.mysql.com/doc/refman/26.10/en/charset-column.html
-    - meta_prepend: true
-    - include: mysql-charset-keywords
-
-  mysql-charset-keywords:
-    - match: \b(?i:charset)\b
-      scope: storage.modifier.mysql
-      push: mysql-maybe-charset
-
-  mysql-maybe-charset:
-    - match: \w+
-      scope: constant.language.mysql
-      pop: 1
-    - include: else-pop
-
   mysql-intervals:
     # <temporal interval> ::= INTERVAL <expression> <unit>
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
     - match: \b(?i:interval)\b
       scope: storage.type.interval.sql
+
+  mysql-maybe-character-set-value:
+    # [ = ] <character set name>
+    - include: assignment-operators
+    - match: (?=\S)
+      set: expect-character-set-name
+
+  mysql-maybe-collation-value:
+    # [ = ] <collation name>
+    - include: assignment-operators
+    - match: (?=\S)
+      set: expect-collation-name
 
 ###[ OBJECTS ]#################################################################
 
@@ -4101,8 +4098,7 @@ variables:
   partition_parameters: (?i:max_rows|min_rows|nodegroup)
 
   table_parameters: |-
-    (?xi: charset | collate
-    | auto_increment | avg_row_length | checksum | connection
+    (?xi: auto_increment | avg_row_length | checksum | connection
     | delay_key_write | encrypted | encryption_key_id | ietf_quotes
     | key_block_size | max_rows | min_rows | pack_keys | page_checksum
     | page_compressed | page_compression_level | password | row_format | sequence

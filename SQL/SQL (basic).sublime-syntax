@@ -5359,11 +5359,15 @@ contexts:
 
   character-set-clauses:
     # CHARACTER SET <character set specification>
-    - match: \b((?i:character))\s+((?i:set))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
-      push: expect-character-set-name
+    - match: \b(?i:character)\b
+      scope: keyword.other.sql
+      push: maybe-character-set-keyword
+
+  maybe-character-set-keyword:
+    - match: \b(?i:set)\b
+      scope: keyword.other.sql
+      set: expect-character-set-name
+    - include: else-pop
 
   new-specifications:
     # used by ANSI SQL
