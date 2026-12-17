@@ -175,8 +175,8 @@ contexts:
     - include: else-pop
 
   pgsql-inside-definition-value:
-    # <definition value> ::= <data type> | <other name> | <operator> | <numeric literal>
-    #   | <string literal> | NONE
+    # <definition value> ::= <data type> | <other name> | <operator>
+    #   | OPERATOR ( <operator name> ) | <numeric literal> | <string literal> | NONE
     # https://www.postgresql.org/docs/current/sql-createoperator.html
     - include: pop-before-next-item
     - include: pop-before-terminator
@@ -185,11 +185,27 @@ contexts:
     - include: strings
     - match: '{{operator_chars}}'
       scope: keyword.operator.sql
+    - match: \b(?i:operator)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-operator-name-group
     - match: (?=\b(?:{{simple_types}}|{{types_with_optional_number}})\b)
       push: expect-type
     # <reserved keyword> (def_arg of the PostgreSQL grammar)
     - include: reserved-words
     - include: other-names
+
+  pgsql-maybe-operator-name-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - pgsql-inside-operator-name-group
+        - pgsql-maybe-operator-name
+    - include: else-pop
+
+  pgsql-inside-operator-name-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: else-pop
 
   pgsql-with-parameter-group-clauses:
     # <with parameter group clause> ::= <with parameter clause> (CREATE INDEX, COPY, WAIT)
