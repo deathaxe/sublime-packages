@@ -3175,11 +3175,16 @@ contexts:
       push: mysql-maybe-engine-name
 
   mysql-maybe-engine-name:
-    # <engine name> is any word, reserved ones included (ENGINE = MERGE)
+    # <engine name> is any identifier, reserved words included (ENGINE = MERGE)
     - include: equals-assignment-operators
-    - match: \w+
-      pop: 1
+    - match: (?={{identifier_begin}})
+      set: [mysql-engine-name-meta, identifier-part]
     - include: else-pop
+
+  mysql-engine-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: support.constant.sql
+    - include: immediately-pop
 
   mysql-maybe-insert-method-value:
     - include: equals-assignment-operators

@@ -2636,7 +2636,7 @@ ALTER TABLE t ENGINE = InnoDB, ROW_FORMAT = COMPRESSED;
 --          ^ meta.table-name.sql
 --            ^^^^^^ variable.parameter.sql
 --                   ^ keyword.operator.assignment.sql
---                     ^^^^^^ - meta.column-name
+--                     ^^^^^^ support.constant.sql
 --                           ^ punctuation.separator.sequence.sql
 --                             ^^^^^^^^^^ variable.parameter.sql
 --                                        ^ keyword.operator.assignment.sql
@@ -8514,22 +8514,27 @@ CREATE TABLE t (a INT AUTO_INCREMENT PRIMARY KEY, b VARCHAR(10)) ENGINE=InnoDB D
 --                                                                                             ^^^^^^^ meta.table.sql
 --                                                                                                    ^ punctuation.terminator.statement.sql
 
--- ENGINE [ = ] <engine name> (any word, MERGE included)
+-- ENGINE [ = ] <engine name> (any identifier, MERGE included)
 CREATE TABLE t (a int) ENGINE=MERGE UNION=(t1,t2) INSERT_METHOD=LAST;
 --                     ^^^^^^ meta.statement.create.sql meta.table.sql variable.parameter.sql
 --                           ^ meta.table.sql keyword.operator.assignment.sql
---                            ^^^^^ meta.statement.create.sql meta.table.sql - keyword
+--                            ^^^^^ meta.statement.create.sql meta.table.sql support.constant.sql
 --                                  ^^^^^ meta.statement.create.sql meta.table.sql variable.parameter.sql
 --                                                ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql variable.parameter.sql
 CREATE TABLE t (a int) STORAGE ENGINE MERGE;
---                                    ^^^^^ meta.statement.create.sql meta.table.sql - keyword
+--                                    ^^^^^ meta.statement.create.sql meta.table.sql support.constant.sql
 ALTER TABLE t ENGINE MERGE;
---                   ^^^^^ meta.statement.alter.sql meta.table.sql - keyword
+--                   ^^^^^ meta.statement.alter.sql meta.table.sql support.constant.sql
 CREATE TABLE t (a int) PARTITION BY HASH(a) (PARTITION p0 ENGINE=MERGE);
 --                                                              ^ meta.group.partitions.sql keyword.operator.assignment.sql
---                                                               ^^^^^ meta.table.sql meta.group.partitions.sql - keyword
+--                                                               ^^^^^ meta.table.sql meta.group.partitions.sql support.constant.sql
 CREATE TABLESPACE ts ADD DATAFILE 'x' ENGINE = MERGE;
---                                             ^^^^^ meta.statement.create.sql meta.tablespace.sql - keyword
+--                                             ^^^^^ meta.statement.create.sql meta.tablespace.sql support.constant.sql
+
+-- <engine name> ::= <identifier> (quoted in any MySQL way)
+CREATE TABLE t (a int) ENGINE = 'InnoDB', STORAGE ENGINE `InnoDB`;
+--                              ^^^^^^^^ meta.table.sql support.constant.sql
+--                                                       ^^^^^^^^ meta.table.sql support.constant.sql
 
 -- CREATE TABLE <table name> <query expression>
 CREATE TABLE t2 SELECT * FROM t;
