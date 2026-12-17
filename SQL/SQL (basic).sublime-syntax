@@ -7779,6 +7779,7 @@ contexts:
 ###[ LIKE PREDICATES ]#########################################################
 
   like-predicates:
+    # <escape character> ::= <expression>
     # <regex like predicate part 2> ::=
     #   [ NOT ] LIKE_REGEX <XQuery pattern> [ FLAG <XQuery option flag> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-like-predicate-part-2

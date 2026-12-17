@@ -120,7 +120,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
-    # OPTIONS ( [ ADD | SET | DROP ] <option> [ '<expression>' ] [ , ... ] )
+    # OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] )
     #   (ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
     # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:add|set|drop)\b
@@ -267,7 +267,7 @@ contexts:
 
   pgsql-create-conversion:
     # <create conversion statement> ::= CREATE [ DEFAULT ] CONVERSION <conversion name>
-    #   FOR '<source encoding>' TO '<dest encoding>' FROM <function name>
+    #   FOR <source encoding> TO <dest encoding> FROM <function name>
     # https://www.postgresql.org/docs/current/sql-createconversion.html
     - match: \b(?i:conversion)\b
       scope: keyword.other.ddl.sql
@@ -333,7 +333,7 @@ contexts:
     #   <foreign data wrapper name> [ HANDLER <function name> | NO HANDLER ]
     #   [ VALIDATOR <function name> | NO VALIDATOR ]
     #   [ CONNECTION <connection function> | NO CONNECTION ]
-    #   [ OPTIONS ( <option> '<expression>' [ , ... ] ) ]
+    #   [ OPTIONS ( <option> <expression> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createforeigndatawrapper.html
     - match: \b(?i:wrapper)\b
       scope: keyword.other.sql
@@ -370,7 +370,7 @@ contexts:
     - include: else-pop
 
   pgsql-options-clauses:
-    # OPTIONS ( <option> '<expression>' [ , ... ] ) (FOREIGN DATA WRAPPER, SERVER, USER MAPPING)
+    # OPTIONS ( <option> <expression> [ , ... ] ) (FOREIGN DATA WRAPPER, SERVER, USER MAPPING)
     - match: \b(?i:options)\b
       scope: keyword.other.ddl.sql
       push: pgsql-maybe-parameter-group
@@ -717,8 +717,8 @@ contexts:
   inside-create-role-statement:
     # <create role statement> ::= CREATE ROLE <role name> [ [ WITH ] <role option> [ ... ] ]
     # <role option> ::= SUPERUSER | NOSUPERUSER | CREATEDB | NOCREATEDB | ...
-    #   | CONNECTION LIMIT <connlimit> | [ ENCRYPTED ] PASSWORD '<password>' | PASSWORD NULL
-    #   | VALID UNTIL '<timestamp>' | IN ROLE <role name> [ , ... ] | ROLE <role name> [ , ... ]
+    #   | CONNECTION LIMIT <connlimit> | [ ENCRYPTED ] PASSWORD <password> | PASSWORD NULL
+    #   | VALID UNTIL <timestamp> | IN ROLE <role name> [ , ... ] | ROLE <role name> [ , ... ]
     #   | ADMIN <role name> [ , ... ] | SYSID <uid>
     # https://www.postgresql.org/docs/current/sql-createrole.html
     # <create user statement> ::= CREATE USER <user name> [ [ WITH ] <option> [ ... ] ]
@@ -735,7 +735,7 @@ contexts:
       push:
         - maybe-grantee-list
         - expect-grantee
-    # VALID UNTIL '<timestamp>'
+    # VALID UNTIL <timestamp>
     - match: \b(?i:valid)\b
       scope: storage.modifier.psql
       push: pgsql-maybe-valid-until-keyword
@@ -931,8 +931,8 @@ contexts:
 
   pgsql-create-server:
     # <create server statement> ::= CREATE SERVER [ IF NOT EXISTS ] <server name>
-    #   [ TYPE '<server type>' ] [ VERSION '<server version>' ]
-    #   FOREIGN DATA WRAPPER <foreign data wrapper name> [ OPTIONS ( <option> '<expression>'
+    #   [ TYPE <server type> ] [ VERSION <server version> ]
+    #   FOREIGN DATA WRAPPER <foreign data wrapper name> [ OPTIONS ( <option> <expression>
     #   [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createserver.html
     - match: \b(?i:server)\b
@@ -1014,7 +1014,7 @@ contexts:
 
   pgsql-create-subscription:
     # <create subscription statement> ::= CREATE SUBSCRIPTION <subscription name>
-    #   { SERVER <server name> | CONNECTION '<conninfo>' }
+    #   { SERVER <server name> | CONNECTION <conninfo> }
     #   PUBLICATION <publication name> [ , ... ]
     #   [ WITH ( <subscription parameter> [ = <expression> ] [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createsubscription.html
@@ -1187,7 +1187,7 @@ contexts:
   pgsql-create-tablespace:
     # <create tablespace statement> ::= CREATE TABLESPACE <tablespace name>
     #   [ OWNER { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } ]
-    #   LOCATION '<directory>' [ WITH ( <tablespace option> = <expression> [ , ... ] ) ]
+    #   LOCATION <directory> [ WITH ( <tablespace option> = <expression> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createtablespace.html
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
@@ -1280,7 +1280,7 @@ contexts:
 ###[ DDL CREATE TYPE STATEMENTS ]##############################################
 
   inside-create-type-as-clause:
-    # <create type statement> ::= CREATE TYPE <user-defined type name> AS ENUM ( [ '<label name>'
+    # <create type statement> ::= CREATE TYPE <user-defined type name> AS ENUM ( [ <label name>
     #   [ , ... ] ] )
     #   | CREATE TYPE <user-defined type name> AS RANGE ( SUBTYPE = <subtype> [ , ... ] ) | ...
     # https://www.postgresql.org/docs/current/sql-createtype.html
@@ -1342,7 +1342,7 @@ contexts:
   pgsql-inside-create-user-mapping-statement:
     # <create user mapping statement> ::= CREATE USER MAPPING [ IF NOT EXISTS ]
     #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | PUBLIC }
-    #   SERVER <server name> [ OPTIONS ( <option> '<expression>' [ , ... ] ) ]
+    #   SERVER <server name> [ OPTIONS ( <option> <expression> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createusermapping.html
     - include: pgsql-user-mapping-for-clauses
     - include: pgsql-server-clauses
@@ -2145,8 +2145,8 @@ contexts:
   pgsql-alter-foreign-data-wrapper:
     # <alter foreign data wrapper statement> ::= ALTER FOREIGN DATA WRAPPER
     #   <foreign data wrapper name>
-    #   [ HANDLER <function name> | NO HANDLER ] [ VALIDATOR <function name>
-    #   | NO VALIDATOR ] [ OPTIONS ( [ ADD | SET | DROP ] <option> [ '<expression>' ] [ , ... ] ) ]
+    #   [ HANDLER <function name> | NO HANDLER ] [ VALIDATOR <function name> | NO VALIDATOR ]
+    #   [ OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] ) ]
     #   | OWNER TO <role name> | RENAME TO <foreign data wrapper name>
     # https://www.postgresql.org/docs/current/sql-alterforeigndatawrapper.html
     - match: \b(?i:wrapper)\b
@@ -2438,8 +2438,8 @@ contexts:
 ###[ DDL ALTER SERVER STATEMENTS ]#############################################
 
   pgsql-alter-server:
-    # <alter server statement> ::= ALTER SERVER <server name> [ VERSION '<new version>' ]
-    #   [ OPTIONS ( [ ADD | SET | DROP ] <option> [ '<expression>' ] [ , ... ] ) ]
+    # <alter server statement> ::= ALTER SERVER <server name> [ VERSION <new version> ]
+    #   [ OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] ) ]
     #   | OWNER TO <role name> | RENAME TO <server name>
     # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:server)\b
@@ -2473,7 +2473,7 @@ contexts:
 
   pgsql-alter-subscription:
     # <alter subscription statement> ::= ALTER SUBSCRIPTION <subscription name>
-    #   { SERVER <server name> | CONNECTION '<conninfo>'
+    #   { SERVER <server name> | CONNECTION <conninfo>
     #   | { SET | ADD | DROP } PUBLICATION <publication name> [ , ... ] [ WITH ( ... ) ]
     #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
     # https://www.postgresql.org/docs/current/sql-altersubscription.html
@@ -2750,7 +2750,8 @@ contexts:
   pgsql-maybe-alter-user-mapping:
     # <alter user mapping statement> ::= ALTER USER MAPPING
     #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | SESSION_USER | PUBLIC }
-    #   SERVER <server name> OPTIONS ( [ ADD | SET | DROP ] <option> [ '<expression>' ] [ , ... ] )
+    #   SERVER <server name>
+    #   OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] )
     # https://www.postgresql.org/docs/current/sql-alterusermapping.html
     - match: \b(?i:mapping)\b
       scope: keyword.other.ddl.sql
@@ -3087,10 +3088,10 @@ contexts:
       push:
         - pgsql-inside-for-loop-clause
         - expect-variable-name
-    # <raise statement> ::= RAISE [ <level> ] '<format>' [ , <expression> [ , ... ] ]
+    # <raise statement> ::= RAISE [ <level> ] <format> [ , <expression> [ , ... ] ]
     #   [ USING <option> { = | := } <expression> [ , ... ] ]
     #   | RAISE [ <level> ] <condition name> [ USING ... ]
-    #   | RAISE [ <level> ] SQLSTATE '<sqlstate>' [ USING ... ]
+    #   | RAISE [ <level> ] SQLSTATE <sqlstate> [ USING ... ]
     #   | RAISE [ <level> ] USING <option> { = | := } <expression> [ , ... ] | RAISE
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
     - match: \b(?i:raise)\b
@@ -3156,7 +3157,7 @@ contexts:
     - include: pgsql-maybe-raise-condition
 
   pgsql-maybe-raise-condition:
-    # RAISE [ <level> ] { <condition name> | SQLSTATE '<sqlstate>' }
+    # RAISE [ <level> ] { <condition name> | SQLSTATE <sqlstate> }
     - match: \b(?i:sqlstate)\b
       scope: keyword.other.sql
       pop: 1
@@ -3181,10 +3182,10 @@ contexts:
 
   pgsql-copy-statement:
     # <copy statement> ::= COPY <table name> [ ( <column name> [ , ... ] ) ]
-    #   FROM { '<filename>' | PROGRAM '<command>' | STDIN }
+    #   FROM { <file name> | PROGRAM <command> | STDIN }
     #   [ [ WITH ] ( <copy option> [ , ... ] ) ] [ WHERE <expression> ]
     #   | COPY { <table name> [ ( <column name> [ , ... ] ) ] | ( <query expression> ) }
-    #   TO { '<filename>' | PROGRAM '<command>' | STDOUT }
+    #   TO { <file name> | PROGRAM <command> | STDOUT }
     #   [ [ WITH ] ( <copy option> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:copy)\b
@@ -3195,13 +3196,13 @@ contexts:
 
   pgsql-inside-copy-statement:
     - meta_scope: meta.statement.copy.sql
-    # <copy source> ::= '<filename>' | PROGRAM '<command>' | STDIN | STDOUT
+    # <copy source> ::= <file name> | PROGRAM <command> | STDIN | STDOUT
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b{{copy_sources}}\b
       scope: support.constant.psql
     # see <copy statement>: [ [ WITH ] ( <copy option> [ , ... ] ) ]
     - include: pgsql-with-parameter-group-clauses
-    # see <copy statement>: TO { '<filename>' | PROGRAM '<command>' | STDOUT }
+    # see <copy statement>: TO { <file name> | PROGRAM <command> | STDOUT }
     - match: \b(?i:to)\b
       scope: keyword.other.sql
     - include: pop-before-statement-end
@@ -3576,8 +3577,8 @@ contexts:
 ###[ WAIT STATEMENTS ]#########################################################
 
   pgsql-wait-statement:
-    # <wait statement> ::= WAIT FOR LSN '<lsn>' [ WITH ( <wait option> [ , ... ] ) ]
-    # <wait option> ::= MODE '<mode>' | TIMEOUT '<timeout>' | NO_THROW
+    # <wait statement> ::= WAIT FOR LSN <lsn> [ WITH ( <wait option> [ , ... ] ) ]
+    # <wait option> ::= MODE <mode> | TIMEOUT <timeout> | NO_THROW
     # https://www.postgresql.org/docs/current/sql-wait.html
     # (statements are reachable from expressions: the lookaheads keep column names)
     - match: \b(?i:wait)\b(?=\s+(?i:for)\b)
@@ -3752,7 +3753,7 @@ contexts:
     #   ( [ [ <argmode> ] [ <parameter name> ] <data type> [ { DEFAULT
     #   | = } <expression> ] [ , ... ] ] )
     #   [ RETURNS <rettype> | RETURNS TABLE ( <column name> <data type> [ , ... ] ) ]
-    #   { LANGUAGE <language name> | ... | AS '<definition>' | AS '<obj file>' , '<link symbol>'
+    #   { LANGUAGE <language name> | ... | AS <definition> | AS <obj file> , <link symbol>
     #   | <statement list> } ...
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     - meta_prepend: true
@@ -3773,7 +3774,7 @@ contexts:
       set: [function-body-meta, pgsql-maybe-function-body-definition]
 
   pgsql-maybe-function-body-definition:
-    # <function definition> ::= '<definition>' | '<obj file>' , '<link symbol>'
+    # <function definition> ::= <definition> | <obj file> , <link symbol>
     #   | <dollar-quoted string constant>
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     - include: pgsql-dollar-quoted-blocks
@@ -4069,7 +4070,7 @@ contexts:
 ###[ IDENTIFIERS ]#############################################################
 
   identifier-part:
-    # <unicode escape identifier> ::= U& " <character> ... " [ UESCAPE '<escape character>' ]
+    # <unicode escape identifier> ::= U& " <character> ... " [ UESCAPE <escape character> ]
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS
     - meta_prepend: true
     - include: unicode-delimited-identifier-part
@@ -4093,9 +4094,13 @@ contexts:
 
   strings:
     - meta_prepend: true
+    # <conninfo>, <dest encoding>, <directory>, <format> ::= <string literal>
+    # <link symbol>, <lsn>, <mode>, <new version>, <obj file>, <password> ::= <string literal>
+    # <server type>, <server version>, <source encoding>, <sqlstate>, <timeout> ::= <string literal>
+    # <timestamp> ::= <string literal>
     # see <dollar-quoted string constant>
     - include: dollar-quoted-strings
-    # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE '<escape character>' ]
+    # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE <escape character> ]
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
     - include: single-quoted-unicode-strings
     - include: pgsql-single-quoted-bit-strings
@@ -4106,7 +4111,7 @@ contexts:
     - meta_prepend: true
     # see <dollar-quoted string constant>
     - include: dollar-quoted-string
-    # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE '<escape character>' ]
+    # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE <escape character> ]
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
     - include: single-quoted-unicode-string
     - include: pgsql-single-quoted-bit-string

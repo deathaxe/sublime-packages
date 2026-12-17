@@ -71,7 +71,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push: cql-inside-index-identifier
     # see <create index statement>: USING <index type>
-    # <index type> ::= 'sai' | 'legacy_local_table' | '<fully qualified class name>'
+    # <index type> ::= 'sai' | 'legacy_local_table' | <fully qualified class name>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#index-types
     - include: cql-using-class-clauses
     # see <create index statement>: WITH OPTIONS = <map literal>
@@ -926,6 +926,7 @@ contexts:
   strings:
     - meta_prepend: true
     # <string literal> ::= ' ... ' | $$ <any character other than $$> $$
+    # <fully qualified class name> ::= <string literal>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
     - include: dollar-quoted-strings
 

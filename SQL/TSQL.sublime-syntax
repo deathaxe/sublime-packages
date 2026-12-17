@@ -184,7 +184,7 @@ contexts:
     # <predicate expression> ::= [ NOT ] <predicate factor>
     #   [ { AND | OR } [ NOT ] <predicate factor> ] [ , ... ]
     # <predicate factor> ::= <event field name> { = | <> | != | > | >= | < | <= | LIKE }
-    #   { <numeric literal> | '<string literal>' }
+    #   { <numeric literal> | <string literal> }
     # <event field name> ::= <identifier>
     # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
@@ -197,7 +197,7 @@ contexts:
   tsql-inside-audit-to-clause:
     # TO { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL
     #   | EXTERNAL_MONITOR }
-    # <file option> ::= FILEPATH = '<os file path>'
+    # <file option> ::= FILEPATH = <os file path>
     #   | MAXSIZE = { <max size> { MB | GB | TB } | UNLIMITED }
     #   | MAX_ROLLOVER_FILES = { <unsigned integer> | UNLIMITED } | MAX_FILES = <unsigned integer>
     #   | RESERVE_DISK_SPACE = { ON | OFF }
@@ -287,7 +287,7 @@ contexts:
     #   WITH ( <with option spec> [ , ... ] ) FOR [ DATABASE <database name> [ , ... ] ]
     #   { REPLICA ON <add replica spec> [ , ... ]
     #   | AVAILABILITY GROUP ON <add availability group spec> [ , ... ] }
-    #   [ LISTENER '<dns name>' ( <listener option> ) ]
+    #   [ LISTENER <dns name> ( <listener option> ) ]
     # <add replica spec> ::= <server instance> WITH ( <add replica option> [ , ... ] )
     # <add availability group spec> ::= <availability group name> WITH ( <option> [ , ... ] )
     #   (options: generic option lists)
@@ -345,8 +345,8 @@ contexts:
     # <listener option> ::= WITH DHCP [ ON ( <network subnet option> ) ]
     #   | WITH IP ( ( <ip address option> ) [ , ... ] ) [ , PORT = <listener port> ]
     # <modify listener option> ::= ADD IP ( <ip address option> ) | PORT = <listener port>
-    #   | REMOVE IP ( '<ip address>' )
-    # (LISTENER '<dns name>' of RESTART | REMOVE LISTENER takes no options)
+    #   | REMOVE IP ( <ip address> )
+    # (LISTENER <dns name> of RESTART | REMOVE LISTENER takes no options)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-availability-group-transact-sql
     - include: strings
     - match: \(
@@ -380,7 +380,7 @@ contexts:
     # <create broker priority statement> ::= CREATE BROKER PRIORITY <conversation priority name>
     #   FOR CONVERSATION [ SET ( [ CONTRACT_NAME = { <contract name> | ANY } ]
     #   [ [ , ] LOCAL_SERVICE_NAME = { <service name> | ANY } ]
-    #   [ [ , ] REMOTE_SERVICE_NAME = { '<service name>' | ANY } ]
+    #   [ [ , ] REMOTE_SERVICE_NAME = { <service name> | ANY } ]
     #   [ [ , ] PRIORITY_LEVEL = { <priority value> | DEFAULT } ] ) ]
     # (BROKER: ddl_target_other_prefixes)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-broker-priority-transact-sql
@@ -441,7 +441,7 @@ contexts:
 
   tsql-create-catalog:
     # <create fulltext catalog statement> ::= CREATE FULLTEXT CATALOG <catalog name>
-    #   [ ON FILEGROUP <filegroup> ] [ IN PATH '<rootpath>' ] [ WITH <catalog option> ]
+    #   [ ON FILEGROUP <filegroup> ] [ IN PATH <rootpath> ] [ WITH <catalog option> ]
     #   [ AS DEFAULT ] [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-catalog-transact-sql
     - match: \b(?i:catalog)\b
@@ -488,7 +488,7 @@ contexts:
     - include: else-pop
 
   tsql-maybe-path-keyword:
-    # IN PATH '<rootpath>'
+    # IN PATH <rootpath>
     - match: \b(?i:path)\b
       scope: keyword.other.sql
       pop: 1
@@ -500,9 +500,9 @@ contexts:
     # <create certificate statement> ::= CREATE CERTIFICATE <certificate name>
     #   [ AUTHORIZATION <user name> ] { FROM <existing keys> | <generate new keys> }
     # <existing keys> ::= ASSEMBLY <assembly name>
-    #   | { [ EXECUTABLE ] FILE = '<path>' | BINARY = <bits> }
-    # <generate new keys> ::= [ ENCRYPTION BY PASSWORD = '<password>' ]
-    #   WITH SUBJECT = '<certificate subject name>' [ , <date options> [ , ... ] ]
+    #   | { [ EXECUTABLE ] FILE = <path> | BINARY = <bits> }
+    # <generate new keys> ::= [ ENCRYPTION BY PASSWORD = <password> ]
+    #   WITH SUBJECT = <certificate subject name> [ , <date options> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
     - match: \b(?i:certificate)\b
       scope: keyword.other.ddl.sql
@@ -535,7 +535,7 @@ contexts:
     - include: else-pop
 
   tsql-assembly-or-file-sources:
-    # ASSEMBLY <assembly name> | [ EXECUTABLE ] FILE = '<path>' | BINARY = <bits>
+    # ASSEMBLY <assembly name> | [ EXECUTABLE ] FILE = <path> | BINARY = <bits>
     - match: \b(?i:executable)\b
       scope: storage.modifier.tsql
     - match: \b(?i:file|binary)\b
@@ -587,10 +587,10 @@ contexts:
 
   tsql-create-credential:
     # <create credential statement> ::= CREATE CREDENTIAL <credential name>
-    #   WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ] [ FOR CRYPTOGRAPHIC PROVIDER
+    #   WITH IDENTITY = <identity name> [ , SECRET = <secret> ] [ FOR CRYPTOGRAPHIC PROVIDER
     #   <cryptographic provider name> ]
     # <create database scoped credential statement> ::= CREATE DATABASE SCOPED CREDENTIAL
-    #   <credential name> WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ]
+    #   <credential name> WITH IDENTITY = <identity name> [ , SECRET = <secret> ]
     # (DATABASE SCOPED: ddl_target_other_prefixes)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-credential-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-scoped-credential-transact-sql
@@ -642,12 +642,12 @@ contexts:
 
   tsql-create-data-source:
     # <create external data source statement> ::= CREATE EXTERNAL DATA SOURCE <data source name>
-    #   WITH ( [ LOCATION = '<prefix>://<path>[:<port>]' ]
-    #   [ [ , ] CONNECTION_OPTIONS = '<key value pairs>' ] [ [ , ] CREDENTIAL = <credential name> ]
+    #   WITH ( [ LOCATION = <location> ]
+    #   [ [ , ] CONNECTION_OPTIONS = <key value pairs> ] [ [ , ] CREDENTIAL = <credential name> ]
     #   [ [ , ] PUSHDOWN = { ON | OFF } ]
     #   [ [ , ] TYPE = { HADOOP | BLOB_STORAGE | RDBMS | SHARD_MAP_MANAGER } ]
-    #   [ [ , ] RESOURCE_MANAGER_LOCATION = '<resource manager>[:<port>]' ]
-    #   [ [ , ] DATABASE_NAME = '<database name>' ] [ [ , ] SHARD_MAP_NAME = '<shard map>' ] )
+    #   [ [ , ] RESOURCE_MANAGER_LOCATION = <resource manager location> ]
+    #   [ [ , ] DATABASE_NAME = <database name> ] [ [ , ] SHARD_MAP_NAME = <shard map> ] )
     # (options: generic option list)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-data-source-transact-sql
     - match: \b(?i:data)\b
@@ -679,7 +679,7 @@ contexts:
     #   [ STATE = { STARTED | STOPPED | DISABLED } ] AS { TCP | HTTP } ( <protocol arguments> )
     #   FOR { TSQL | SERVICE_BROKER | DATABASE_MIRRORING } ( <language specific arguments> )
     # <protocol arguments> ::= LISTENER_PORT = <listener port>
-    #   [ [ , ] LISTENER_IP = ALL | ( <ipv4 address> ) | ( '<ipv6 address>' ) ]
+    #   [ [ , ] LISTENER_IP = ALL | ( <ipv4 address> ) | ( <ipv6 address> ) ]
     # <language specific arguments> ::= [ AUTHENTICATION = <authentication options> ]
     #   [ [ , ] ENCRYPTION = { DISABLED | { SUPPORTED | REQUIRED } [ ALGORITHM <algorithm> ] } ]
     #   [ [ , ] ROLE = { WITNESS | PARTNER | ALL } ] [ [ , ] MESSAGE_FORWARDING = ... ] [ ... ]
@@ -749,7 +749,7 @@ contexts:
     # <create event notification statement> ::= CREATE EVENT NOTIFICATION
     #   <event notification name> ON { SERVER | DATABASE | QUEUE <queue name> } [ WITH FAN_IN ]
     #   FOR { <event type> | <event group> } [ , ... ]
-    #   TO SERVICE '<broker service>' , { '<broker instance specifier>' | 'current database' }
+    #   TO SERVICE <broker service> , { <broker instance specifier> | 'current database' }
     # <create event session statement> ::= CREATE EVENT SESSION <event session name>
     #   ON { SERVER | DATABASE } <event definition> [ , ... ]
     #   [ <event target definition> [ , ... ] ] [ WITH ( <event session options> [ , ... ] ) ]
@@ -824,7 +824,7 @@ contexts:
     - include: tsql-inside-service-on-clause
 
   tsql-inside-event-notification-to-clause:
-    # see <create event notification statement>: TO SERVICE '<broker service>' , ...
+    # see <create event notification statement>: TO SERVICE <broker service> , ...
     - match: \b(?i:service)\b
       scope: storage.type.tsql
       pop: 1
@@ -941,12 +941,12 @@ contexts:
   tsql-create-file-format:
     # <create external file format statement> ::= CREATE EXTERNAL FILE FORMAT <file format name>
     #   WITH ( FORMAT_TYPE = { DELIMITEDTEXT | RCFILE | ORC | PARQUET | JSON | DELTA }
-    #   [ , FORMAT_OPTIONS ( <format option> [ , ... ] ) ] [ , SERDE_METHOD = '<serde method>' ]
-    #   [ , DATA_COMPRESSION = '<codec>' ] )
-    # <format option> ::= FIELD_TERMINATOR = '<field terminator>'
-    #   | STRING_DELIMITER = '<string delimiter>' | FIRST_ROW = <row number>
-    #   | DATE_FORMAT = '<datetime format>' | USE_TYPE_DEFAULT = { TRUE | FALSE }
-    #   | ENCODING = { 'UTF8' | 'UTF16' } | PARSER_VERSION = '<parser version>'
+    #   [ , FORMAT_OPTIONS ( <format option> [ , ... ] ) ] [ , SERDE_METHOD = <serde method> ]
+    #   [ , DATA_COMPRESSION = <codec> ] )
+    # <format option> ::= FIELD_TERMINATOR = <field terminator>
+    #   | STRING_DELIMITER = <string delimiter> | FIRST_ROW = <row number>
+    #   | DATE_FORMAT = <datetime format> | USE_TYPE_DEFAULT = { TRUE | FALSE }
+    #   | ENCODING = { 'UTF8' | 'UTF16' } | PARSER_VERSION = <parser version>
     # (options: generic option list)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-file-format-transact-sql
     - match: \b(?i:file)\b
@@ -1232,12 +1232,12 @@ contexts:
 
   tsql-create-column-key:
     # <create column master key statement> ::= CREATE COLUMN MASTER KEY <column master key name>
-    #   WITH ( KEY_STORE_PROVIDER_NAME = '<key store provider name>' , KEY_PATH = '<key path>'
+    #   WITH ( KEY_STORE_PROVIDER_NAME = <key store provider name> , KEY_PATH = <key path>
     #   [ , ENCLAVE_COMPUTATIONS ( SIGNATURE = <signature> ) ] )
     # <create column encryption key statement> ::= CREATE COLUMN ENCRYPTION KEY
     #   <column encryption key name>
     #   WITH VALUES ( COLUMN_MASTER_KEY = <column master key name> ,
-    #   ALGORITHM = '<algorithm name>' , ENCRYPTED_VALUE = <varbinary literal> ) [ , ... ]
+    #   ALGORITHM = <algorithm name> , ENCRYPTED_VALUE = <varbinary literal> ) [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-encryption-key-transact-sql
     - match: \b(?i:column(?=\s+(?:master|encryption)\b))\b
@@ -1253,8 +1253,8 @@ contexts:
   tsql-create-key:
     # <create asymmetric key statement> ::= CREATE ASYMMETRIC KEY <asymmetric key name>
     #   [ AUTHORIZATION <role name> ] [ FROM <asym key source> ]
-    #   [ WITH <key option> ] [ ENCRYPTION BY PASSWORD = '<password>' ]
-    # <asym key source> ::= FILE = '<path>' | EXECUTABLE FILE = '<path>'
+    #   [ WITH <key option> ] [ ENCRYPTION BY PASSWORD = <password> ]
+    # <asym key source> ::= FILE = <path> | EXECUTABLE FILE = <path>
     #   | ASSEMBLY <assembly name> | PROVIDER <cryptographic provider name>
     # <create symmetric key statement> ::= CREATE SYMMETRIC KEY <symmetric key name>
     #   [ AUTHORIZATION <role name> ] [ FROM PROVIDER <cryptographic provider name> ]
@@ -1285,7 +1285,7 @@ contexts:
     # <encryption clause> ::= { ENCRYPTION | DECRYPTION } BY <encrypting mechanism> [ , ... ]
     # <encrypting mechanism> ::= CERTIFICATE <certificate name>
     #   | ASYMMETRIC KEY <asymmetric key name>
-    #   | SYMMETRIC KEY <symmetric key name> | PASSWORD = '<password>' | SERVICE MASTER KEY
+    #   | SYMMETRIC KEY <symmetric key name> | PASSWORD = <password> | SERVICE MASTER KEY
     #   | SERVER CERTIFICATE <certificate name>
     #   | SERVER ASYMMETRIC KEY <asymmetric key name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
@@ -1329,7 +1329,23 @@ contexts:
     - include: else-pop
 
   tsql-maybe-string-assignment-value:
-    # = '<string literal>'
+    # <api format>, <broker instance>, <broker instance specifier> ::= <string literal>
+    # <broker service>, <codec>, <contains search condition>, <context> ::= <string literal>
+    # <data file>, <datasource>, <datetime format>, <description>, <dns name> ::= <string literal>
+    # <environment variables>, <failure text>, <field terminator> ::= <string literal>
+    # <filestream path>, <freetext string>, <ip address>, <ipv4 address> ::= <string literal>
+    # <ipv4 mask>, <ipv6 address>, <key path>, <key value pairs>, <location> ::= <string literal>
+    # <model>, <next hop address>, <next hop mirror address>, <os file path> ::= <string literal>
+    # <parameters>, <parser version>, <password>, <path>, <property set guid> ::= <string literal>
+    # <provider string>, <query>, <resource manager location>, <rootpath> ::= <string literal>
+    # <algorithm name>, <certificate subject name>, <element name> ::= <string literal>
+    # <identity name> ::= <string literal>
+    # <key store provider name>, <provider name>, <root name> ::= <string literal>
+    # <schema component>, <secret>, <security account>, <serde method> ::= <string literal>
+    # <service broker guid>, <shard map>, <stopword>, <string delimiter> ::= <string literal>
+    # <target namespace uri>, <time>, <time to execute>, <time to pass> ::= <string literal>
+    # <tsql string>, <url>, <user id> ::= <string literal>
+    # = <string literal>
     - match: =
       scope: keyword.operator.assignment.sql
       set: maybe-single-string
@@ -1409,10 +1425,10 @@ contexts:
 
   tsql-master-key:
     # <create master key statement> ::= CREATE MASTER KEY
-    #   [ ENCRYPTION BY PASSWORD = '<password>' ]
+    #   [ ENCRYPTION BY PASSWORD = <password> ]
     # <alter master key statement> ::= ALTER MASTER KEY { [ FORCE ] REGENERATE WITH ENCRYPTION BY
-    #   PASSWORD = '<password>' | { ADD | DROP } ENCRYPTION BY { SERVICE MASTER KEY
-    #   | PASSWORD = '<password>' } }
+    #   PASSWORD = <password> | { ADD | DROP } ENCRYPTION BY { SERVICE MASTER KEY
+    #   | PASSWORD = <password> } }
     # <drop master key statement> ::= DROP MASTER KEY
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-master-key-transact-sql
@@ -1442,10 +1458,10 @@ contexts:
     - include: else-pop
 
   tsql-inside-master-key-with-clause:
-    # see <alter master key statement>: REGENERATE WITH ENCRYPTION BY PASSWORD = '<password>'
+    # see <alter master key statement>: REGENERATE WITH ENCRYPTION BY PASSWORD = <password>
     - include: tsql-encryption-clauses
-    # see <alter service master key statement>: WITH { OLD | NEW }_ACCOUNT = '<role name>' ,
-    #   { OLD | NEW }_PASSWORD = '<password>'
+    # see <alter service master key statement>: WITH { OLD | NEW }_ACCOUNT = <role name> ,
+    #   { OLD | NEW }_PASSWORD = <password>
     - match: \b(?i:(?:old|new)_(?:account|password))\b
       scope: constant.language.with.tsql
       push: tsql-maybe-string-assignment-value
@@ -1463,9 +1479,9 @@ contexts:
   inside-create-language-statement:
     # <create external language statement> ::= CREATE EXTERNAL LANGUAGE <language name>
     #   [ AUTHORIZATION <role name> ] FROM <file spec> [ , ... ]
-    # <file spec> ::= ( CONTENT = { '<path>' | <content bits> } , FILE_NAME = '<file name>'
-    #   [ , PLATFORM = { WINDOWS | LINUX } ] [ , PARAMETERS = '<parameters>' ]
-    #   [ , ENVIRONMENT_VARIABLES = '<environment variables>' ] )
+    # <file spec> ::= ( CONTENT = { <path> | <content bits> } , FILE_NAME = <file name>
+    #   [ , PLATFORM = { WINDOWS | LINUX } ] [ , PARAMETERS = <parameters> ]
+    #   [ , ENVIRONMENT_VARIABLES = <environment variables> ] )
     # (file specs: generic option groups)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql
     - meta_prepend: true
@@ -1478,7 +1494,7 @@ contexts:
   tsql-create-library:
     # <create external library statement> ::= CREATE EXTERNAL LIBRARY <library name>
     #   [ AUTHORIZATION <role name> ] FROM <file spec> [ , ... ] WITH ( LANGUAGE = <language> )
-    # <file spec> ::= ( CONTENT = { '<path>' | <library bits> }
+    # <file spec> ::= ( CONTENT = { <path> | <library bits> }
     #   [ , PLATFORM = { WINDOWS | LINUX } ] )
     # <language> ::= 'R' | 'Python' | <language name>
     # (file specs: generic option groups)
@@ -1600,9 +1616,9 @@ contexts:
 
   tsql-create-model:
     # <create external model statement> ::= CREATE EXTERNAL MODEL <external model name>
-    #   [ AUTHORIZATION <role name> ] WITH ( LOCATION = '<url>' , API_FORMAT = '<api format>' ,
-    #   MODEL_TYPE = EMBEDDINGS , MODEL = '<model>' [ , CREDENTIAL = <credential name> ]
-    #   [ , PARAMETERS = '<json>' ] [ , LOCAL_RUNTIME_PATH = '<path>' ] )
+    #   [ AUTHORIZATION <role name> ] WITH ( LOCATION = <url> , API_FORMAT = <api format> ,
+    #   MODEL_TYPE = EMBEDDINGS , MODEL = <model> [ , CREDENTIAL = <credential name> ]
+    #   [ , PARAMETERS = <json> ] [ , LOCAL_RUNTIME_PATH = <path> ] )
     # (options: generic option list)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql
     - match: \b(?i:model)\b
@@ -1720,7 +1736,7 @@ contexts:
     #   [ ON { <filegroup> | '[DEFAULT]' } ]
     # <queue option> ::= STATUS = { ON | OFF } | RETENTION = { ON | OFF }
     #   | ACTIVATION ( [ STATUS = { ON | OFF } , ] PROCEDURE_NAME = <procedure name> ,
-    #   MAX_QUEUE_READERS = <max readers> , EXECUTE AS { SELF | '<user name>' | OWNER } )
+    #   MAX_QUEUE_READERS = <max readers> , EXECUTE AS { SELF | <user name> | OWNER } )
     #   | POISON_MESSAGE_HANDLING ( [ STATUS = { ON | OFF } ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-queue-transact-sql
     - match: \b(?i:queue)\b
@@ -1782,7 +1798,7 @@ contexts:
   tsql-create-remote-service-binding:
     # <create remote service binding statement> ::= CREATE REMOTE SERVICE BINDING
     #   <remote service binding name>
-    #   [ AUTHORIZATION <role name> ] TO SERVICE '<service name>'
+    #   [ AUTHORIZATION <role name> ] TO SERVICE <service name>
     #   WITH USER = <user name> [ , ANONYMOUS = { ON | OFF } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-remote-service-binding-transact-sql
     - match: \b(?i:remote)\b
@@ -1808,7 +1824,7 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-inside-remote-service-binding-to-clause:
-    # see <create remote service binding statement>: TO SERVICE '<service name>'
+    # see <create remote service binding statement>: TO SERVICE <service name>
     - match: \b(?i:service)\b
       scope: storage.type.tsql
     - include: else-pop
@@ -1926,7 +1942,7 @@ contexts:
     # <create server role statement> ::= CREATE SERVER ROLE <role name>
     #   [ AUTHORIZATION <role name> ]
     # <create application role statement> ::= CREATE APPLICATION ROLE <role name>
-    #   WITH PASSWORD = '<password>' [ , DEFAULT_SCHEMA = <schema name> ]
+    #   WITH PASSWORD = <password> [ , DEFAULT_SCHEMA = <schema name> ]
     # (APPLICATION, SERVER: ddl_target_other_prefixes)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-role-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-role-transact-sql
@@ -1939,9 +1955,9 @@ contexts:
 
   tsql-create-route:
     # <create route statement> ::= CREATE ROUTE <route name> [ AUTHORIZATION <role name> ]
-    #   WITH [ SERVICE_NAME = '<service name>' , ] [ BROKER_INSTANCE = '<broker instance>' , ]
-    #   [ LIFETIME = <route lifetime> , ] ADDRESS = '<next hop address>'
-    #   [ , MIRROR_ADDRESS = '<next hop mirror address>' ]
+    #   WITH [ SERVICE_NAME = <service name> , ] [ BROKER_INSTANCE = <broker instance> , ]
+    #   [ LIFETIME = <route lifetime> , ] ADDRESS = <next hop address>
+    #   [ , MIRROR_ADDRESS = <next hop mirror address> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-route-transact-sql
     - match: \b(?i:route)\b
       scope: keyword.other.sql
@@ -2025,8 +2041,8 @@ contexts:
   tsql-inside-create-database-on-clause:
     # see <create database statement>: ON [ PRIMARY ] <filespec> [ , ... ] [ , <filegroup>
     #   [ , ... ] ]
-    # <filespec> ::= ( NAME = <logical file name> , FILENAME = { '<file name>'
-    #   | '<filestream path>' } [ , SIZE = <size> [ KB | MB | GB | TB ] ] [ , MAXSIZE = { <max size>
+    # <filespec> ::= ( NAME = <logical file name> , FILENAME = { <file name>
+    #   | <filestream path> } [ , SIZE = <size> [ KB | MB | GB | TB ] ] [ , MAXSIZE = { <max size>
     #   [ KB | MB | GB | TB ] | UNLIMITED } ] [ , FILEGROWTH = <growth increment>
     #   [ KB | MB | GB | TB | % ] ] )
     # <filegroup> ::= FILEGROUP <filegroup name> [ [ CONTAINS FILESTREAM ] [ DEFAULT ]
@@ -2479,9 +2495,9 @@ contexts:
 
   tsql-create-workload:
     # <create workload classifier statement> ::= CREATE WORKLOAD CLASSIFIER <classifier name>
-    #   WITH ( WORKLOAD_GROUP = '<workload group name>' , MEMBERNAME = '<security account>'
-    #   [ [ , ] WLM_LABEL = '<label name>' ] [ [ , ] WLM_CONTEXT = '<context>' ]
-    #   [ [ , ] START_TIME = '<HH:MM>' ] [ [ , ] END_TIME = '<HH:MM>' ]
+    #   WITH ( WORKLOAD_GROUP = <workload group name> , MEMBERNAME = <security account>
+    #   [ [ , ] WLM_LABEL = <label name> ] [ [ , ] WLM_CONTEXT = <context> ]
+    #   [ [ , ] START_TIME = <time> ] [ [ , ] END_TIME = <time> ]
     #   [ [ , ] IMPORTANCE = { LOW | BELOW_NORMAL | NORMAL | ABOVE_NORMAL | HIGH } ] )
     # <create workload group statement> ::= CREATE WORKLOAD GROUP <group name>
     #   [ WITH ( <workload group option> [ , ... ] ) ]
@@ -3519,9 +3535,9 @@ contexts:
     #   | JOIN AVAILABILITY GROUP ON <add availability group spec> [ , ... ]
     #   | MODIFY AVAILABILITY GROUP ON <modify availability group spec> [ , ... ]
     #   | { GRANT | DENY } CREATE ANY DATABASE | FAILOVER | FORCE_FAILOVER_ALLOW_DATA_LOSS
-    #   | ADD LISTENER '<dns name>' ( <add listener option> )
-    #   | MODIFY LISTENER '<dns name>' ( <modify listener option> )
-    #   | RESTART LISTENER '<dns name>' | REMOVE LISTENER '<dns name>' | OFFLINE }
+    #   | ADD LISTENER <dns name> ( <add listener option> )
+    #   | MODIFY LISTENER <dns name> ( <modify listener option> )
+    #   | RESTART LISTENER <dns name> | REMOVE LISTENER <dns name> | OFFLINE }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-availability-group-transact-sql
     - match: \b(?i:availability)\b
       scope: keyword.other.sql
@@ -3658,7 +3674,7 @@ contexts:
 
   tsql-alter-credential:
     # <alter credential statement> ::= ALTER [ DATABASE SCOPED ] CREDENTIAL <credential name>
-    #   WITH IDENTITY = '<identity name>' [ , SECRET = '<secret>' ]
+    #   WITH IDENTITY = <identity name> [ , SECRET = <secret> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-credential-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-credential-transact-sql
     - match: \b(?i:credential)\b
@@ -3699,7 +3715,7 @@ contexts:
 
   tsql-alter-data-source:
     # <alter external data source statement> ::= ALTER EXTERNAL DATA SOURCE <data source name>
-    #   SET { LOCATION = '<location>' | RESOURCE_MANAGER_LOCATION = '<ip address;port>'
+    #   SET { LOCATION = <location> | RESOURCE_MANAGER_LOCATION = <resource manager location>
     #   | CREDENTIAL = <credential name> } [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-data-source-transact-sql
     - match: \b(?i:data)\b
@@ -3815,8 +3831,8 @@ contexts:
 
   tsql-alter-fulltext-stoplist:
     # <alter fulltext stoplist statement> ::= ALTER FULLTEXT STOPLIST <stoplist name>
-    #   { ADD [ N ] '<stopword>' LANGUAGE <language term>
-    #   | DROP { '<stopword>' LANGUAGE <language term> | ALL LANGUAGE <language term> | ALL } }
+    #   { ADD [ N ] <stopword> LANGUAGE <language term>
+    #   | DROP { <stopword> LANGUAGE <language term> | ALL LANGUAGE <language term> | ALL } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-stoplist-transact-sql
     - match: \b(?i:stoplist)\b
       scope: keyword.other.sql
@@ -3930,7 +3946,7 @@ contexts:
     # <alter column encryption key statement> ::= ALTER COLUMN ENCRYPTION KEY
     #   <column encryption key name>
     #   { ADD | DROP } VALUE ( COLUMN_MASTER_KEY = <column master key name>
-    #   [ , ALGORITHM = '<algorithm name>' , ENCRYPTED_VALUE = <varbinary literal> ] )
+    #   [ , ALGORITHM = <algorithm name> , ENCRYPTED_VALUE = <varbinary literal> ] )
     # (no ALTER COLUMN MASTER KEY)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-column-encryption-key-transact-sql
     - match: \b(?i:column(?=\s+encryption\b))\b
@@ -4008,7 +4024,7 @@ contexts:
   tsql-alter-library:
     # <alter external library statement> ::= ALTER EXTERNAL LIBRARY <library name>
     #   [ AUTHORIZATION <role name> ] SET <file spec> WITH ( LANGUAGE = <language> )
-    # <file spec> ::= ( CONTENT = { '<path>' | <library bits> | NONE }
+    # <file spec> ::= ( CONTENT = { <path> | <library bits> | NONE }
     #   [ , PLATFORM = { WINDOWS | LINUX } ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-library-transact-sql
     - match: \b(?i:library)\b
@@ -4213,7 +4229,7 @@ contexts:
     #   | WITH NAME = <role name> }
     # <alter application role statement> ::= ALTER APPLICATION ROLE <role name>
     #   WITH <set item> [ , ... ]
-    # <set item> ::= NAME = <role name> | PASSWORD = '<password>'
+    # <set item> ::= NAME = <role name> | PASSWORD = <password>
     #   | DEFAULT_SCHEMA = <schema name>
     # (WITH: alter-common)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-role-transact-sql
@@ -4232,10 +4248,10 @@ contexts:
 ###[ DDL ALTER ROUTE STATEMENTS ]##############################################
 
   tsql-alter-route:
-    # <alter route statement> ::= ALTER ROUTE <route name> WITH [ SERVICE_NAME = '<service name>' ]
-    #   [ [ , ] BROKER_INSTANCE = '<broker instance>' ] [ [ , ] LIFETIME = <route lifetime> ]
-    #   [ [ , ] ADDRESS = '<next hop address>' ]
-    #   [ [ , ] MIRROR_ADDRESS = '<next hop mirror address>' ]
+    # <alter route statement> ::= ALTER ROUTE <route name> WITH [ SERVICE_NAME = <service name> ]
+    #   [ [ , ] BROKER_INSTANCE = <broker instance> ] [ [ , ] LIFETIME = <route lifetime> ]
+    #   [ [ , ] ADDRESS = <next hop address> ]
+    #   [ [ , ] MIRROR_ADDRESS = <next hop mirror address> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-route-transact-sql
     - match: \b(?i:route)\b
       scope: keyword.other.sql
@@ -4358,9 +4374,9 @@ contexts:
   tsql-alter-search-property-list:
     # <alter search property list statement> ::= ALTER SEARCH PROPERTY LIST
     #   <search property list name>
-    #   { ADD '<property name>' WITH ( PROPERTY_SET_GUID = '<property set guid>'
-    #   , PROPERTY_INT_ID = <property int id> [ , PROPERTY_DESCRIPTION = '<description>' ] )
-    #   | DROP '<property name>' }
+    #   { ADD <property name> WITH ( PROPERTY_SET_GUID = <property set guid>
+    #   , PROPERTY_INT_ID = <property int id> [ , PROPERTY_DESCRIPTION = <description> ] )
+    #   | DROP <property name> }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.sql
@@ -4423,8 +4439,8 @@ contexts:
     #   [ ( { ADD | DROP } CONTRACT <contract name> [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-transact-sql
     # <alter service master key statement> ::= ALTER SERVICE MASTER KEY [ [ FORCE ] REGENERATE
-    #   | WITH { OLD_ACCOUNT = '<role name>' , OLD_PASSWORD = '<password>'
-    #   | NEW_ACCOUNT = '<role name>' , NEW_PASSWORD = '<password>' } ]
+    #   | WITH { OLD_ACCOUNT = <role name> , OLD_PASSWORD = <password>
+    #   | NEW_ACCOUNT = <role name> , NEW_PASSWORD = <password> } ]
     # (SERVICE MASTER on one line: the master key tree takes MASTER KEY)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-master-key-transact-sql
     - match: \b(?i:service)\b(?=\s+(?i:master)\b)
@@ -4468,7 +4484,7 @@ contexts:
 ###[ DML BULK INSERT STATEMENTS ]##############################################
 
   tsql-bulk-insert-statement:
-    # <bulk insert statement> ::= BULK INSERT <table name> FROM '<data file>'
+    # <bulk insert statement> ::= BULK INSERT <table name> FROM <data file>
     #   [ WITH ( <bulk insert option> [ [ , ] ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
     - match: \b(?i:bulk)\b
@@ -4543,7 +4559,7 @@ contexts:
 
   tsql-alter-xml-schema-collection:
     # <alter xml schema collection statement> ::= ALTER XML SCHEMA COLLECTION
-    #   [ <relational schema> . ] <sql identifier> ADD '<schema component>'
+    #   [ <relational schema> . ] <sql identifier> ADD <schema component>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-xml-schema-collection-transact-sql
     - match: \b(?i:xml)\b
       scope: keyword.other.sql
@@ -4773,13 +4789,13 @@ contexts:
 
   inside-locking-clause:
     # <for clause> ::= FOR { BROWSE | <xml> | <json> }
-    # <xml> ::= XML { RAW [ ( '<element name>' ) ] | AUTO | EXPLICIT
-    #   | PATH [ ( '<element name>' ) ] } [ <common directives for xml> ]
-    #   [ , { XMLDATA | XMLSCHEMA [ ( '<target namespace uri>' ) ] } ]
+    # <xml> ::= XML { RAW [ ( <element name> ) ] | AUTO | EXPLICIT
+    #   | PATH [ ( <element name> ) ] } [ <common directives for xml> ]
+    #   [ , { XMLDATA | XMLSCHEMA [ ( <target namespace uri> ) ] } ]
     #   [ , ELEMENTS [ XSINIL | ABSENT ] ]
     # <common directives for xml> ::= [ , BINARY BASE64 ] [ , TYPE ]
-    #   [ , ROOT [ ( '<root name>' ) ] ]
-    # <json> ::= JSON { AUTO | PATH } [ , ROOT [ ( '<root name>' ) ] ]
+    #   [ , ROOT [ ( <root name> ) ] ]
+    # <json> ::= JSON { AUTO | PATH } [ , ROOT [ ( <root name> ) ] ]
     #   [ , INCLUDE_NULL_VALUES ] [ , WITHOUT_ARRAY_WRAPPER ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-for-clause-transact-sql
     # (the base context covers the cursor <updatability clause>)
@@ -4880,7 +4896,7 @@ contexts:
       set:
         - tsql-revert-meta
         - tsql-inside-admin-statement
-    # <setuser statement> ::= SETUSER [ '<user name>' [ WITH NORESET ] ]
+    # <setuser statement> ::= SETUSER [ <user name> [ WITH NORESET ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/setuser-transact-sql
     - match: \b(?i:setuser)\b
       scope: keyword.other.verb.session.sql
@@ -4980,7 +4996,7 @@ contexts:
     # see <backup statement>: TO <backup device> [ , ... ]
     - include: tsql-to-keywords
     # <backup device> ::= <backup device name> | <logical device name var>
-    #   | { DISK | TAPE | URL } = { '<file name>' | <physical device name var> | 'NUL' }
+    #   | { DISK | TAPE | URL } = { <file name> | <physical device name var> | 'NUL' }
     - match: \b{{backup_devices}}\b
       scope: keyword.other.tsql
       push: tsql-maybe-assignment-operator
@@ -4994,7 +5010,7 @@ contexts:
 
   tsql-inside-backup-with-clause:
     # see <backup statement>: WITH { DIFFERENTIAL | <general with options> [ , ... ] }
-    # see <restore statement>: WITH MOVE '<logical file name>' TO '<file name>'
+    # see <restore statement>: WITH MOVE <logical file name> TO <file name>
     - include: pop-before-statement-end
     - include: tsql-to-keywords
     - include: strings
@@ -5170,7 +5186,7 @@ contexts:
     - include: statement-list-item
 
   tsql-maybe-waitfor-keyword:
-    # <waitfor statement> ::= WAITFOR { DELAY '<time to pass>' | TIME '<time to execute>'
+    # <waitfor statement> ::= WAITFOR { DELAY <time to pass> | TIME <time to execute>
     #   | [ ( <receive statement> ) | ( <get conversation group statement> ) ]
     #   [ , TIMEOUT <timeout> ] }
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/waitfor-transact-sql
@@ -5224,7 +5240,7 @@ contexts:
     #   DECRYPTION BY <decryption mechanism>
     # <close symmetric key statement> ::= CLOSE { SYMMETRIC KEY <symmetric key name>
     #   | ALL SYMMETRIC KEYS }
-    # <open master key statement> ::= OPEN MASTER KEY DECRYPTION BY PASSWORD = '<password>'
+    # <open master key statement> ::= OPEN MASTER KEY DECRYPTION BY PASSWORD = <password>
     # <close master key statement> ::= CLOSE MASTER KEY
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/close-symmetric-key-transact-sql
@@ -5350,11 +5366,11 @@ contexts:
     #   [ [ <parameter name> = ] { <expression> | <variable name> [ OUTPUT ]
     #   | [ DEFAULT ] } ] [ , ... ]
     #   [ WITH <execute option> [ , ... ] ]
-    #   | { EXEC | EXECUTE } ( { <string variable> | [ N ] '<tsql string>' } [ + ... ] )
-    #   [ AS { LOGIN | USER } = '<role name>' ] [ AT <linked server name> ]
+    #   | { EXEC | EXECUTE } ( { <string variable> | [ N ] <tsql string> } [ + ... ] )
+    #   [ AS { LOGIN | USER } = <role name> ] [ AT <linked server name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - include: pop-before-reserved-word
-    # <execute as statement> ::= { EXEC | EXECUTE } AS { LOGIN | USER } = '<role name>'
+    # <execute as statement> ::= { EXEC | EXECUTE } AS { LOGIN | USER } = <role name>
     #   [ WITH { NO REVERT | COOKIE INTO @<varbinary variable> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/execute-as-transact-sql
     - include: pop-before-as
@@ -5370,7 +5386,7 @@ contexts:
       push:
         - with-clause-meta
         - tsql-inside-execute-with-clause
-    # see <execute statement>: AS { LOGIN | USER } = '<name>'
+    # see <execute statement>: AS { LOGIN | USER } = <role name>
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: tsql-maybe-execute-as-context-keyword
@@ -5525,8 +5541,8 @@ contexts:
         - get-meta
         - tsql-inside-get-conversation-group-statement
     # <begin dialog statement> ::= BEGIN DIALOG [ CONVERSATION ] <dialog handle>
-    #   FROM SERVICE <service name> TO SERVICE '<service name>'
-    #   [ , { '<service broker guid>' | 'CURRENT DATABASE' } ] [ ON CONTRACT <contract name> ]
+    #   FROM SERVICE <service name> TO SERVICE <service name>
+    #   [ , { <service broker guid> | 'CURRENT DATABASE' } ] [ ON CONTRACT <contract name> ]
     #   [ WITH [ { RELATED_CONVERSATION = <related conversation handle>
     #   | RELATED_CONVERSATION_GROUP = <related conversation group id> } ]
     #   [ [ , ] LIFETIME = <dialog lifetime> ] [ [ , ] ENCRYPTION = { ON | OFF } ] ]
@@ -5541,7 +5557,7 @@ contexts:
         - tsql-conversation-meta
         - tsql-expect-begin-conversation-keyword
     # <end conversation statement> ::= END CONVERSATION <conversation handle>
-    #   [ WITH ERROR = <failure code> DESCRIPTION = '<failure text>' | WITH CLEANUP ]
+    #   [ WITH ERROR = <failure code> DESCRIPTION = <failure text> | WITH CLEANUP ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/end-conversation-transact-sql
     # (the lookahead tells it from the END of a block)
     - match: \b(?i:end)\b(?=\s+(?i:conversation)\b)
@@ -5602,7 +5618,7 @@ contexts:
   tsql-maybe-conversation-option-list:
     # see <begin dialog statement>: RELATED_CONVERSATION | RELATED_CONVERSATION_GROUP | LIFETIME
     #   | ENCRYPTION = <expression>
-    # see <end conversation statement>: ERROR = <failure code> DESCRIPTION = '<failure text>'
+    # see <end conversation statement>: ERROR = <failure code> DESCRIPTION = <failure text>
     #   | CLEANUP
     # (options follow each other without a comma)
     - match: |-
@@ -5706,7 +5722,7 @@ contexts:
 
   transaction-statement:
     # <begin transaction statement> ::= BEGIN { TRAN | TRANSACTION }
-    #   [ { <transaction name> | <variable name> } [ WITH MARK [ '<description>' ] ] ]
+    #   [ { <transaction name> | <variable name> } [ WITH MARK [ <description> ] ] ]
     # <begin distributed transaction statement> ::= BEGIN DISTRIBUTED { TRAN | TRANSACTION }
     #   [ <transaction name> | <variable name> ]
     # <save transaction statement> ::= SAVE { TRAN | TRANSACTION }
@@ -5777,7 +5793,7 @@ contexts:
         - tsql-inside-transaction-with-clause
 
   tsql-inside-transaction-with-clause:
-    # see <begin transaction statement>: WITH MARK [ '<description>' ]
+    # see <begin transaction statement>: WITH MARK [ <description> ]
     # see <commit transaction statement>: WITH ( DELAYED_DURABILITY = { OFF | ON } )
     - match: \b(?i:mark)\b
       scope: constant.language.with.tsql
@@ -6062,7 +6078,7 @@ contexts:
     - include: else-pop
 
   tsql-execute-as-clauses:
-    # <execute as clause> ::= { EXEC | EXECUTE } AS { CALLER | SELF | OWNER | '<user name>' }
+    # <execute as clause> ::= { EXEC | EXECUTE } AS { CALLER | SELF | OWNER | <user name> }
     #   (routine options, queue activation)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/execute-as-clause-transact-sql
     - match: \b(?i:exec(?:ute)?)\b
@@ -6179,7 +6195,7 @@ contexts:
         - maybe-table-alias
         - tsql-maybe-with-column-definition
         - tsql-maybe-table-function-argument-list
-    # <openquery function> ::= OPENQUERY ( <linked server> , '<query>' )
+    # <openquery function> ::= OPENQUERY ( <linked server> , <query> )
     # <string split function> ::= STRING_SPLIT ( <string literal> , <separator>
     #   [ , <enable ordinal> ] )
     # <generate series function> ::= GENERATE_SERIES ( <start> , <stop> [ , <step> ] )
@@ -6187,10 +6203,10 @@ contexts:
     #   | VERSION <table name> , <primary key values> } [ , FORCESEEK ] )
     # <containstable function> ::= CONTAINSTABLE ( <table name>
     #   , { <column name> | ( <column list> ) | * }
-    #   , '<contains search condition>' [ , LANGUAGE <language term> ] [ , <top n by rank> ] )
+    #   , <contains search condition> [ , LANGUAGE <language term> ] [ , <top n by rank> ] )
     # <freetexttable function> ::= FREETEXTTABLE ( <table name>
     #   , { <column name> | ( <column list> ) | * }
-    #   , '<freetext string>' [ , LANGUAGE <language term> ] [ , <top n by rank> ] )
+    #   , <freetext string> [ , LANGUAGE <language term> ] [ , <top n by rank> ] )
     # <predict function> ::= PREDICT ( MODEL = { <model variable> | <model literal> }
     #   , DATA = <table name> AS <table alias> ) WITH ( <result set definition> )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openquery-transact-sql
@@ -6265,9 +6281,9 @@ contexts:
     - include: else-pop
 
   tsql-inside-openrowset-call:
-    # <openrowset function> ::= OPENROWSET ( '<provider name>'
-    #   , { '<datasource>' ; '<user id>' ; '<password>' | '<provider string>' }
-    #   , { <table name> | '<query>' } )
+    # <openrowset function> ::= OPENROWSET ( <provider name>
+    #   , { <datasource> ; <user id> ; <password> | <provider string> }
+    #   , { <table name> | <query> } )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-transact-sql
     - meta_content_scope: meta.group.sql
     - match: \)
@@ -6492,7 +6508,7 @@ contexts:
     #   ABORT_AFTER_WAIT = { NONE | SELF | BLOCKERS } )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-index-transact-sql
     - include: tsql-option-groups
-    # string items: <ip address option> ::= '<ipv4 address>' , '<ipv4 mask>' | '<ipv6 address>'
+    # string items: <ip address option> ::= <ipv4 address> , <ipv4 mask> | <ipv6 address>
     #   of availability group listeners
     - include: strings
     - include: tsql-with-simple-option-list
@@ -6600,7 +6616,7 @@ contexts:
     - include: pop-before-as
     - include: onoff-constants
     - include: pop-before-reserved-word
-    # a string value ends the assignment (PASSWORD = '<password>' MUST_CHANGE)
+    # a string value ends the assignment (PASSWORD = <password> MUST_CHANGE)
     - include: string
     - include: expressions
     - match: (?=")
@@ -6756,7 +6772,7 @@ contexts:
     - meta_prepend: true
     # <encrypted with clause> ::= ENCRYPTED WITH ( COLUMN_ENCRYPTION_KEY =
     #   <column encryption key name>
-    #   , ENCRYPTION_TYPE = { DETERMINISTIC | RANDOMIZED } , ALGORITHM = '<algorithm name>' )
+    #   , ENCRYPTION_TYPE = { DETERMINISTIC | RANDOMIZED } , ALGORITHM = <algorithm name> )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - match: \b(?i:encrypted)\b
       scope: storage.modifier.tsql
@@ -7025,6 +7041,7 @@ variables:
   # <queue name>, <remote service binding name>, <route name> ::= <other name>
   # <schema collection name>, <search property list name> ::= <other name>
   # <security policy name>, <service name>, <stoplist name> ::= <other name>
+  # <workload group name> ::= <other name>
   # <asymmetric key name>, <symmetric key name>, <synonym name> ::= <other name>
   ddl_target_other: |-
     (?xi: aggregate | assembly | catalog | certificate | credential
