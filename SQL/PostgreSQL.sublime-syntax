@@ -104,6 +104,7 @@ contexts:
     - include: pgsql-create-extension-option-list
 
   inside-create-with-clause:
+    # <create with clause> ::= <with parameter clause>
     # <with parameter clause> ::= WITH ( <parameter name> [ = <expression> ] [ , ... ] )
     #   (CREATE TABLESPACE | VIEW | MATERIALIZED VIEW | PUBLICATION, ...)
     # https://www.postgresql.org/docs/current/sql-createtablespace.html
@@ -190,7 +191,7 @@ contexts:
     - include: other-names
 
   pgsql-with-parameter-group-clauses:
-    # see <with parameter clause> (CREATE INDEX, COPY, WAIT)
+    # <with parameter group clause> ::= <with parameter clause> (CREATE INDEX, COPY, WAIT)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -353,7 +354,11 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-fdw-function-clauses:
+    # <fdw function clause> ::= { HANDLER | VALIDATOR | CONNECTION } <function name>
+    #   | NO { HANDLER | VALIDATOR | CONNECTION }
     # see <create foreign data wrapper statement>, <alter foreign data wrapper statement>
+    # (and HANDLER <function name> of CREATE ACCESS METHOD)
+    # https://www.postgresql.org/docs/current/sql-createforeigndatawrapper.html
     - match: \b{{fdw_function_kinds}}\b
       scope: keyword.other.sql
       push: expect-function-name
@@ -369,7 +374,9 @@ contexts:
     - include: else-pop
 
   pgsql-options-clauses:
-    # OPTIONS ( <option> <expression> [ , ... ] ) (FOREIGN DATA WRAPPER, SERVER, USER MAPPING)
+    # <options clause> ::= OPTIONS ( [ ADD | SET | DROP ] <option name> [ <expression> ] [ , ... ] )
+    # (CREATE | ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
+    # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:options)\b
       scope: keyword.other.ddl.sql
       push: pgsql-maybe-parameter-group
@@ -537,13 +544,17 @@ contexts:
 ###[ DDL CREATE OTHER STATEMENTS ]#############################################
 
   pgsql-access-method-clauses:
-    # USING <access method> (CREATE MATERIALIZED VIEW, CREATE | DROP OPERATOR CLASS | FAMILY)
+    # <access method clause> ::= USING <access method name>
+    # (CREATE MATERIALIZED VIEW, CREATE | ALTER | DROP OPERATOR CLASS | FAMILY)
+    # https://www.postgresql.org/docs/current/sql-createopclass.html
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: maybe-other-name
 
   pgsql-server-clauses:
-    # SERVER <server name> (CREATE | ALTER SUBSCRIPTION, CREATE USER MAPPING)
+    # <server clause> ::= SERVER <server name>
+    # (CREATE | ALTER SUBSCRIPTION, CREATE | ALTER | DROP USER MAPPING)
+    # https://www.postgresql.org/docs/current/sql-createusermapping.html
     - match: \b(?i:server)\b
       scope: keyword.other.sql
       push: maybe-other-name
@@ -582,8 +593,10 @@ contexts:
     - include: else-pop
 
   pgsql-policy-clauses:
+    # <policy clause> ::= TO { <role specification> | PUBLIC } [ , ... ] | USING ( <expression> )
+    #   | WITH CHECK ( <expression> )
     # see <create policy statement>, <alter policy statement>
-    #   [ TO <role> [ , ... ] ] [ USING ( ... ) ] [ WITH CHECK ( ... ) ]
+    # https://www.postgresql.org/docs/current/sql-createpolicy.html
     - include: to-user-names
     - match: \b(?i:using)\b
       scope: keyword.other.sql
@@ -689,6 +702,9 @@ contexts:
       push: pgsql-inside-create-publication-for-clause
 
   pgsql-inside-publication-tables-in-clause:
+    # <publication tables in clause> ::= TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA }
+    #   [ , ... ]
+    # https://www.postgresql.org/docs/current/sql-createpublication.html
     - match: \b(?i:in)\b
       scope: keyword.other.sql
     - match: \b(?i:schema)\b
@@ -716,7 +732,7 @@ contexts:
   inside-create-role-statement:
     # <create role statement> ::= CREATE ROLE <role name> [ [ WITH ] <role option> [ ... ] ]
     # <role option> ::= SUPERUSER | NOSUPERUSER | CREATEDB | NOCREATEDB | ...
-    #   | CONNECTION LIMIT <connlimit> | [ ENCRYPTED ] PASSWORD <password> | PASSWORD NULL
+    #   | CONNECTION LIMIT <connection limit> | [ ENCRYPTED ] PASSWORD <password> | PASSWORD NULL
     #   | VALID UNTIL <timestamp> | IN ROLE <role name> [ , ... ] | ROLE <role name> [ , ... ]
     #   | ADMIN <role name> [ , ... ] | SYSID <uid>
     # https://www.postgresql.org/docs/current/sql-createrole.html
@@ -743,7 +759,8 @@ contexts:
       scope: storage.modifier.psql
 
   inside-create-role-with-clause:
-    # see <create role statement>: WITH <role option> [ ... ]
+    # <create role with clause> ::= WITH <role option> [ ... ]
+    # https://www.postgresql.org/docs/current/sql-createrole.html
     - meta_prepend: true
     - match: (?={{simple_identifier}})
       set: pgsql-create-role-with-option-list
@@ -795,7 +812,9 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-inside-create-rule-where-clause:
-    # WHERE <expression> (up to DO, which is no reserved word)
+    # <create rule where clause> ::= WHERE <search condition>
+    # (up to DO, which is no reserved word)
+    # https://www.postgresql.org/docs/current/sql-createrule.html
     - match: (?=\b(?i:do)\b)
       pop: 1
     - include: conditional-expression
@@ -843,7 +862,7 @@ contexts:
     #   [ WITH ] [ OWNER [ = ] <user name> ] [ TEMPLATE [ = ] <template> ]
     #   [ ENCODING [ = ] <encoding> ] [ STRATEGY [ = ] <strategy> ] ...
     #   [ TABLESPACE [ = ] <tablespace name> ] [ ALLOW_CONNECTIONS [ = ] <allowconn> ]
-    #   [ CONNECTION LIMIT [ = ] <connlimit> ] [ IS_TEMPLATE [ = ] <istemplate> ]
+    #   [ CONNECTION LIMIT [ = ] <connection limit> ] [ IS_TEMPLATE [ = ] <istemplate> ]
     #   [ OID [ = ] <oid> ]
     # https://www.postgresql.org/docs/current/sql-createdatabase.html
     - meta_prepend: true
@@ -863,7 +882,10 @@ contexts:
       scope: storage.modifier.psql
 
   pgsql-connection-limit-clauses:
-    # CONNECTION LIMIT <connlimit> (CREATE ROLE, CREATE DATABASE)
+    # <connection limit clause> ::= CONNECTION LIMIT [ = ] <connection limit>
+    # <connection limit> ::= <numeric literal>
+    # (CREATE | ALTER ROLE, CREATE | ALTER DATABASE)
+    # https://www.postgresql.org/docs/current/sql-createdatabase.html
     - match: \b(?i:connection)\b
       scope: keyword.other.sql
       push: pgsql-maybe-connection-limit-keyword
@@ -879,7 +901,9 @@ contexts:
     - include: expect-role-name
 
   pgsql-tablespace-clauses:
-    # TABLESPACE [ = ] <tablespace name> (CREATE DATABASE, CREATE MATERIALIZED VIEW)
+    # <tablespace clause> ::= TABLESPACE [ = ] <tablespace name>
+    # (CREATE DATABASE, CREATE MATERIALIZED VIEW)
+    # https://www.postgresql.org/docs/current/sql-createdatabase.html
     - match: \b(?i:tablespace)\b
       scope: storage.modifier.psql
       push: pgsql-maybe-option-other-name
@@ -889,7 +913,9 @@ contexts:
     - include: maybe-other-name
 
   pgsql-database-with-clauses:
-    # [ WITH ] <database option> [ ... ] (CREATE | ALTER DATABASE)
+    # <database with clause> ::= WITH <database option> [ ... ]
+    # (CREATE | ALTER DATABASE)
+    # https://www.postgresql.org/docs/current/sql-createdatabase.html
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -991,7 +1017,9 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-inside-create-statistics-on-clause:
-    # { <column name> | ( <expression> ) } , ... (up to FROM)
+    # <create statistics on clause> ::= ON { <column name> | ( <expression> ) } [ , ... ]
+    # (up to FROM)
+    # https://www.postgresql.org/docs/current/sql-createstatistics.html
     - include: pop-before-reserved-word
     - include: expressions-or-column-names
 
@@ -1031,7 +1059,11 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-subscription-clauses:
+    # <subscription clause> ::= <server clause> | CONNECTION <conninfo>
+    #   | [ ADD | SET | DROP ] PUBLICATION <publication name> [ , ... ]
+    #   | <subscription refresh clause> | <with parameter clause>
     # see <create subscription statement>, <alter subscription statement>
+    # https://www.postgresql.org/docs/current/sql-altersubscription.html
     - include: pgsql-server-clauses
     - match: \b(?i:connection)\b
       scope: keyword.other.sql
@@ -1098,7 +1130,7 @@ contexts:
       push:
         - without-clause-meta
         - inside-create-table-with-clause
-    # <tablespace clause> ::= TABLESPACE <tablespace name>
+    # see <tablespace clause>
     # <table access method clause> ::= USING <table access method>
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-TABLESPACE
     - match: \b(?i:tablespace|using)\b
@@ -1268,12 +1300,16 @@ contexts:
     - include: pgsql-triggered-execute-clauses
 
   pgsql-triggered-execute-clauses:
-    # EXECUTE { FUNCTION | PROCEDURE } <function name> ( <arguments> ) (CREATE [ EVENT ] TRIGGER)
+    # <triggered execute clause> ::= EXECUTE { FUNCTION | PROCEDURE } <function name>
+    #   ( [ <string literal> [ , ... ] ] )
+    # (CREATE [ EVENT ] TRIGGER)
+    # https://www.postgresql.org/docs/current/sql-createtrigger.html
     - match: \b(?i:execute)\b
       scope: keyword.other.sql
       set: pgsql-inside-triggered-execute-clause
 
   pgsql-inside-triggered-execute-clause:
+    # see <triggered execute clause>
     - match: \b(?i:function|procedure)\b
       scope: keyword.other.sql
       set: inside-create-common-statement
@@ -1352,7 +1388,9 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-user-mapping-for-clauses:
-    # FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | PUBLIC } (USER MAPPING)
+    # <user mapping for clause> ::= FOR { <user name> | USER | <role specification> | PUBLIC }
+    # (CREATE | ALTER | DROP USER MAPPING)
+    # https://www.postgresql.org/docs/current/sql-createusermapping.html
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: expect-grantee
@@ -1901,7 +1939,9 @@ contexts:
     - include: else-pop
 
   pgsql-inside-alter-enable-trigger-clause:
-    # <trigger name> | ALL | USER
+    # <alter enable trigger clause> ::= { ENABLE [ REPLICA | ALWAYS ] | DISABLE } TRIGGER
+    #   { <trigger name> | ALL | USER }
+    # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:all|user)\b
       scope: constant.language.psql
       pop: 1
@@ -1922,7 +1962,7 @@ contexts:
     - include: else-pop
 
   pgsql-inside-alter-reset-action:
-    # see <reset clause>
+    # <alter reset action> ::= <reset clause>
     - include: pgsql-parameter-group
     - include: pgsql-expect-setting-name
 
@@ -1989,7 +2029,8 @@ contexts:
     - include: maybe-other-name
 
   pgsql-inside-alter-table-with-clause:
-    # see <set without clause>
+    # <alter table with clause> ::= SET WITHOUT { OIDS | CLUSTER }
+    # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:oids|cluster)\b
       scope: storage.modifier.psql
       pop: 1
@@ -2135,6 +2176,8 @@ contexts:
     - include: else-pop
 
   pgsql-inside-alter-extension-update-clause:
+    # <alter extension update clause> ::= UPDATE [ TO <new version> ]
+    # https://www.postgresql.org/docs/current/sql-alterextension.html
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set: pgsql-maybe-alter-extension-version
@@ -2311,7 +2354,8 @@ contexts:
     - include: inside-alter-common-statement
 
   pgsql-inside-alter-operator-set-action:
-    # SET ( <definition> [ , ... ] ) | SET SCHEMA <new schema>
+    # <alter operator set action> ::= SET <definition> | SET SCHEMA <schema name>
+    # https://www.postgresql.org/docs/current/sql-alteroperator.html
     - include: pgsql-definition-list
     - include: pgsql-inside-alter-set-action
 
@@ -2360,7 +2404,10 @@ contexts:
     - include: inside-alter-common-statement
 
   pgsql-inside-alter-publication-set-action:
-    # SET ( <publication parameter> ... ) | SET <publication object> [ , ... ]
+    # <alter publication set action> ::= SET <publication object> [ , ... ]
+    #   | SET ( <publication parameter> [ = <expression> ] [ , ... ] )
+    # <publication parameter> ::= <parameter name>
+    # https://www.postgresql.org/docs/current/sql-alterpublication.html
     - include: pgsql-parameter-group
     - include: pgsql-inside-create-publication-for-clause
 
@@ -2432,7 +2479,7 @@ contexts:
     #   | REFRESH COLLATION VERSION | SET <configuration parameter> { TO | = }
     #   { <expression> | DEFAULT }
     #   | SET <configuration parameter> FROM CURRENT | RESET { <configuration parameter> | ALL }
-    # <database option> ::= ALLOW_CONNECTIONS <allowconn> | CONNECTION LIMIT <connlimit>
+    # <database option> ::= ALLOW_CONNECTIONS <allowconn> | CONNECTION LIMIT <connection limit>
     #   | IS_TEMPLATE <istemplate>
     # https://www.postgresql.org/docs/current/sql-alterdatabase.html
     - meta_prepend: true
@@ -2621,6 +2668,9 @@ contexts:
     - include: else-pop
 
   pgsql-inside-replica-identity-clause:
+    # <replica identity clause> ::= REPLICA IDENTITY
+    #   { DEFAULT | <replica identity using clause> | FULL | NOTHING }
+    # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:full|nothing)\b
       scope: constant.language.psql
       pop: 1
@@ -2630,6 +2680,8 @@ contexts:
     - include: maybe-default-constant
 
   pgsql-inside-replica-identity-using-clause:
+    # <replica identity using clause> ::= USING INDEX <index name>
+    # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:index)\b
       scope: keyword.other.sql
       set: expect-index-name
@@ -2731,7 +2783,9 @@ contexts:
     - include: inside-alter-common-statement
 
   pgsql-depends-on-extension-clauses:
-    # [ NO ] DEPENDS ON EXTENSION <extension name>
+    # <depends on extension clause> ::= [ NO ] DEPENDS ON EXTENSION <extension name>
+    # (ALTER FUNCTION | PROCEDURE | ROUTINE, ALTER TRIGGER)
+    # https://www.postgresql.org/docs/current/sql-altertrigger.html
     - match: \b(?i:no)\b
       scope: storage.modifier.sql
     - match: \b(?i:depends)\b
@@ -2944,6 +2998,8 @@ contexts:
       set: [pgsql-set-value, variable-name-meta, single-identifier]
 
   inside-set-session-clause:
+    # <set session clause> ::= SESSION AUTHORIZATION { <user name> | DEFAULT }
+    #   | SESSION CHARACTERISTICS AS TRANSACTION <transaction mode> [ , ... ]
     # <set session authorization statement> ::= SET [ SESSION | LOCAL ]
     #   SESSION AUTHORIZATION { <user name> | DEFAULT }
     # https://www.postgresql.org/docs/current/sql-set-session-authorization.html
@@ -3962,7 +4018,8 @@ contexts:
     - include: else-pop
 
   inside-grant-with-option-clause:
-    # <grant with clause> ::= WITH { GRANT | ADMIN | INHERIT | SET } { OPTION | TRUE | FALSE }
+    # <grant with option clause> ::= WITH { GRANT | ADMIN | INHERIT | SET }
+    #   { OPTION | TRUE | FALSE }
     # https://www.postgresql.org/docs/current/sql-grant.html
     - meta_prepend: true
     - match: \b(?i:true|false)\b
@@ -4000,7 +4057,8 @@ contexts:
 ###[ ON CLAUSES ]##############################################################
 
   on-table-name-clauses:
-    # ON [ ONLY ] <table name> (CREATE INDEX)
+    # <on table name clause> ::= ON [ ONLY ] <table name>
+    # (CREATE INDEX, CREATE | ALTER POLICY)
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - meta_prepend: true
     - match: \b(?i:on)\b
