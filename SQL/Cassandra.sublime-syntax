@@ -316,15 +316,6 @@ contexts:
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
-  maybe-rename-column-separator:
-    - meta_prepend: true
-    # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
-    - match: \b(?i:and)\b
-      scope: keyword.operator.logical.sql
-      set:
-        - maybe-rename-column-to
-        - expect-column-name
-
   maybe-alter-target:
     - meta_prepend: true
     - include: cql-alter-user
@@ -801,6 +792,17 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:describe)\b
       scope: keyword.other.verb.admin.sql
+
+###[ RENAME CLAUSES ]##########################################################
+
+  maybe-rename-column-separator:
+    - meta_prepend: true
+    # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
+    - match: \b(?i:and)\b
+      scope: keyword.operator.logical.sql
+      set:
+        - maybe-rename-column-to
+        - expect-column-name
 
 ###[ WITH EXPRESSIONS ]########################################################
 

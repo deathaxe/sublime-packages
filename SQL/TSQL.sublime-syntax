@@ -4932,11 +4932,6 @@ contexts:
     - include: merge-on-conditions
     - include: tsql-top-clauses
 
-  maybe-into:
-    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
-    - meta_prepend: true
-    - include: tsql-top-clauses
-
   tsql-top-clauses:
     # <top clause> ::= TOP ( <expression> ) [ PERCENT ] [ WITH TIES ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql
@@ -4950,6 +4945,11 @@ contexts:
     - match: \b(?i:percent)\b
       scope: keyword.other.dml.sql
     - include: maybe-row-limiting-with-clause
+
+  maybe-into:
+    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
+    - meta_prepend: true
+    - include: tsql-top-clauses
 
   set-clause-target-variable:
     # <set clause> ::= ... | <local variable> = <expression>

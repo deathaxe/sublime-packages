@@ -3540,6 +3540,13 @@ contexts:
 
 ###[ DML CLAUSES ]#############################################################
 
+  all-quantifiers:
+    # <set quantifier> ::= DISTINCT | ALL
+    # (DISTINCT is matched by all statements, ALL followed by a parenthesis is a <quantifier>)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-quantifier
+    - match: \b(?i:all)\b(?!\s*\()
+      scope: keyword.other.sql
+
   current-of-clauses:
     # <current of clause> ::= WHERE CURRENT OF <cursor name>
     # <positioned delete statement> ::= DELETE FROM <target table>
@@ -3686,8 +3693,20 @@ contexts:
       pop: 1
     - include: else-pop
 
+  explain-meta:
+    # used by MySQL and PostgreSQL
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.explain.sql
+    - include: immediately-pop
+
   maybe-default-values-keyword:
     - match: \b(?i:values)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-into:
+    - match: \b(?i:into)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
@@ -3798,25 +3817,6 @@ contexts:
     - include: interval-literals
     - include: literals-and-variables
     - include: function-calls
-    - include: else-pop
-
-  all-quantifiers:
-    # <set quantifier> ::= DISTINCT | ALL
-    # (DISTINCT is matched by all statements, ALL followed by a parenthesis is a <quantifier>)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-quantifier
-    - match: \b(?i:all)\b(?!\s*\()
-      scope: keyword.other.sql
-
-  explain-meta:
-    # used by MySQL and PostgreSQL
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.explain.sql
-    - include: immediately-pop
-
-  maybe-into:
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-      pop: 1
     - include: else-pop
 
   target-table:
@@ -4461,6 +4461,27 @@ contexts:
       scope: keyword.control.conditional.else.sql
       push: maybe-query-expression-group
 
+  if-keywords:
+    # used by Cassandra
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
+
+  return-statements:
+    # <return statement> ::= RETURN <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
+    - match: \b(?i:return)\b
+      scope: keyword.control.flow.return.sql
+      push: inside-return-statement
+
+  inside-return-statement:
+    # hook for dialect return variants (PostgreSQL RETURN NEXT | QUERY)
+    - include: else-pop
+
+  else-keywords:
+    # ELSE of CASE expressions and IF statements
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+
   exit-statements:
     # see <handler type>
     # EXIT of PostgreSQL loops, MySQL handler type
@@ -4489,27 +4510,6 @@ contexts:
     - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
       scope: keyword.control.loop.end.sql
       push: maybe-label-name
-
-  return-statements:
-    # <return statement> ::= RETURN <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
-    - match: \b(?i:return)\b
-      scope: keyword.control.flow.return.sql
-      push: inside-return-statement
-
-  inside-return-statement:
-    # hook for dialect return variants (PostgreSQL RETURN NEXT | QUERY)
-    - include: else-pop
-
-  else-keywords:
-    # ELSE of CASE expressions and IF statements
-    - match: \b(?i:else)\b
-      scope: keyword.control.conditional.else.sql
-
-  if-keywords:
-    # used by Cassandra
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.sql
 
   then-keywords:
     # THEN of CASE expressions and IF statements
