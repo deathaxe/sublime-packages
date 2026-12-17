@@ -2636,7 +2636,7 @@ ALTER TABLE t ENGINE = InnoDB, ROW_FORMAT = COMPRESSED;
 --          ^ meta.table-name.sql
 --            ^^^^^^ variable.parameter.sql
 --                   ^ keyword.operator.assignment.sql
---                     ^^^^^^ meta.column-name.sql
+--                     ^^^^^^ - meta.column-name
 --                           ^ punctuation.separator.sequence.sql
 --                             ^^^^^^^^^^ variable.parameter.sql
 --                                        ^ keyword.operator.assignment.sql
@@ -7994,7 +7994,7 @@ CREATE
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --         ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 --          ^^^^^^ variable.parameter.sql
---                 ^ keyword.operator.comparison.sql
+--                 ^ keyword.operator.assignment.sql
             COMMENT = 'comment_text'
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
@@ -8113,7 +8113,7 @@ CREATE
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 --          ^^^^^^^ variable.parameter.sql
 --                  ^^^^^^ variable.parameter.sql
---                         ^ keyword.operator.comparison.sql
+--                         ^ keyword.operator.assignment.sql
     )
 -- <- meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 -- ^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
@@ -8513,6 +8513,23 @@ CREATE TABLE t (a INT AUTO_INCREMENT PRIMARY KEY, b VARCHAR(10)) ENGINE=InnoDB D
 --                                                                                            ^ keyword.operator.assignment.sql
 --                                                                                             ^^^^^^^ meta.table.sql
 --                                                                                                    ^ punctuation.terminator.statement.sql
+
+-- ENGINE [ = ] <engine name> (any word, MERGE included)
+CREATE TABLE t (a int) ENGINE=MERGE UNION=(t1,t2) INSERT_METHOD=LAST;
+--                     ^^^^^^ meta.statement.create.sql meta.table.sql variable.parameter.sql
+--                           ^ meta.table.sql keyword.operator.assignment.sql
+--                            ^^^^^ meta.statement.create.sql meta.table.sql - keyword
+--                                  ^^^^^ meta.statement.create.sql meta.table.sql variable.parameter.sql
+--                                                ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql variable.parameter.sql
+CREATE TABLE t (a int) STORAGE ENGINE MERGE;
+--                                    ^^^^^ meta.statement.create.sql meta.table.sql - keyword
+ALTER TABLE t ENGINE MERGE;
+--                   ^^^^^ meta.statement.alter.sql meta.table.sql - keyword
+CREATE TABLE t (a int) PARTITION BY HASH(a) (PARTITION p0 ENGINE=MERGE);
+--                                                              ^ meta.group.partitions.sql keyword.operator.assignment.sql
+--                                                               ^^^^^ meta.table.sql meta.group.partitions.sql - keyword
+CREATE TABLESPACE ts ADD DATAFILE 'x' ENGINE = MERGE;
+--                                             ^^^^^ meta.statement.create.sql meta.tablespace.sql - keyword
 
 -- CREATE TABLE <table name> <query expression>
 CREATE TABLE t2 SELECT * FROM t;

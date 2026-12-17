@@ -334,6 +334,7 @@ contexts:
       push: mysql-inside-tablespace-use-clause
     - match: \b(?i:wait)\b
       scope: storage.modifier.sql
+    - include: mysql-engine-options
     - match: \b{{tablespace_options}}\b
       scope: variable.parameter.sql
     - include: mysql-comment-keywords
@@ -3038,6 +3039,7 @@ contexts:
     - match: \b(?i:less)\b
       scope: keyword.operator.comparison.sql
       push: mysql-inside-partition-less-than-clause
+    - include: mysql-engine-options
     - match: \b{{partition_parameters}}\b
       scope: variable.parameter.sql
     - include: mysql-table-option-prefixes
@@ -3149,6 +3151,7 @@ contexts:
       scope: variable.parameter.sql
       push: mysql-maybe-insert-method-value
     # common table options
+    - include: mysql-engine-options
     - match: \b{{table_parameters}}\b
       scope: variable.parameter.sql
     - include: mysql-table-option-prefixes
@@ -3163,6 +3166,19 @@ contexts:
       scope: constant.language.sql
     # <table option> [ = ] DEFAULT
     - include: default-constants
+
+  mysql-engine-options:
+    # ENGINE [ = ] <engine name>
+    - match: \b(?i:engine)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-engine-name
+
+  mysql-maybe-engine-name:
+    # <engine name> is any word, reserved ones included (ENGINE = MERGE)
+    - include: equals-assignment-operators
+    - match: \w+
+      pop: 1
+    - include: else-pop
 
   mysql-maybe-insert-method-value:
     - include: equals-assignment-operators
@@ -3188,7 +3204,10 @@ contexts:
     - include: table-names
 
   mysql-maybe-table-option-keyword:
-    - match: \b(?i:engine|directory|set)\b
+    - match: \b(?i:engine)\b
+      scope: variable.parameter.sql
+      set: mysql-maybe-engine-name
+    - match: \b(?i:directory|set)\b
       scope: variable.parameter.sql
       pop: 1
     - include: else-pop
@@ -4073,17 +4092,17 @@ variables:
 
   database_option_words: (?i:character|default|encryption|read)
 
-  partition_parameters: (?i:engine|max_rows|min_rows|nodegroup)
+  partition_parameters: (?i:max_rows|min_rows|nodegroup)
 
   table_parameters: |-
-    (?xi: engine | charset | collate
+    (?xi: charset | collate
     | auto_increment | avg_row_length | checksum | connection
     | delay_key_write | encrypted | encryption_key_id | ietf_quotes
     | key_block_size | max_rows | min_rows | pack_keys | page_checksum
     | page_compressed | page_compression_level | password | row_format | sequence
     | stats_auto_recalc | stats_persistent | stats_sample_pages | transactional )
   tablespace_options: |-
-    (?xi: autoextend_size | encryption | engine_attribute | engine | extent_size
+    (?xi: autoextend_size | encryption | engine_attribute | extent_size
     | file_block_size | initial_size | max_size | nodegroup )
   table_row_formats: |-
     (?xi: dynamic | fixed | compressed | redundant | compact | page )
