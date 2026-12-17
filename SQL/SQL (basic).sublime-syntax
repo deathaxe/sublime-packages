@@ -651,7 +651,7 @@ contexts:
       push: maybe-default-label-keyword
     - match: \b(?i:label)\b
       scope: keyword.other.ddl.sql
-      push: maybe-graph-label-definition
+      push: maybe-label-definition-name
     # <element table properties> ::= PROPERTIES ( <derived property> [ , ... ] )
     #   | PROPERTIES [ ARE ] ALL COLUMNS [ EXCEPT ( <column name list> ) ] | NO PROPERTIES
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
@@ -700,11 +700,15 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-graph-label-definition:
-    - match: '"[^"]*"|{{simple_identifier}}'
-      scope: entity.name.label.sql
-      pop: 1
+  maybe-label-definition-name:
+    - match: '{{identifier_begin}}'
+      set: [label-definition-name-meta, single-identifier]
     - include: else-pop
+
+  label-definition-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: entity.name.label.sql
+    - include: immediately-pop
 
   graph-vertex-table-reference:
     - match: \b(?i:key)\b
@@ -2464,7 +2468,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - maybe-drop-behavior
-        - maybe-graph-label-definition
+        - maybe-label-definition-name
     - match: \b(?i:properties)\b
       scope: keyword.other.ddl.sql
       set:
