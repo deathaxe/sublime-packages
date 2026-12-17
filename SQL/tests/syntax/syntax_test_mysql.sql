@@ -2519,7 +2519,7 @@ ALTER TABLE tbl_name
 --         ^^^^^^ keyword.other.sql
 --                ^^^^ meta.column-name.sql
 --                     ^^ keyword.other.sql
---                        ^^^^^^^^ meta.column-name.sql
+--                        ^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 
 -- <alter option> ::= RENAME INDEX <index name> TO <index name>
     RENAME INDEX name TO new_name
@@ -2540,6 +2540,16 @@ ALTER TABLE tbl_name
 --             ^^^^ meta.index-name.sql
 --                  ^^ keyword.other.sql
 --                     ^^^^^^^^ meta.index-name.sql
+
+-- ALTER TABLE <table name> RENAME INDEX <index name> (incomplete)
+ALTER TABLE t RENAME INDEX i;
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^^^^^ keyword.other.sql
+--                         ^ meta.index-name.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement
+SELECT;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
 
 -- ALTER TABLE <table name> ALGORITHM = INPLACE
 ALTER TABLE tbl_name ALGORITHM = INPLACE

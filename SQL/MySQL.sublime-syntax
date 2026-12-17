@@ -913,17 +913,21 @@ contexts:
     - match: \b(?i:column)\b
       scope: keyword.other.sql
       set:
-        - expect-column-name
-        - maybe-to
+        - maybe-rename-column-to
         - expect-column-name
 
   mysql-alter-table-rename-index:
     - match: \b(?i:index|key)\b
       scope: keyword.other.sql
       set:
+        - mysql-maybe-rename-index-to
         - expect-index-name
-        - maybe-to
-        - expect-index-name
+
+  mysql-maybe-rename-index-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: expect-index-name
+    - include: else-pop
 
   mysql-alter-table-rename-table:
     - match: (?=\S)
