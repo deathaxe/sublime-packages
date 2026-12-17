@@ -4986,14 +4986,16 @@ contexts:
 
   tsql-inside-update-statistics-with-clause:
     # <update statistics with clause> ::= WITH <update statistics option> [ , ... ]
-    # <update statistics option> ::=
-    #   RESAMPLE [ ON PARTITIONS ( { <expression> | <range> } [ , ... ] ) ] | ...
+    # <update statistics option> ::= SAMPLE <n> { PERCENT | ROWS }
+    #   | RESAMPLE [ ON PARTITIONS ( { <expression> | <range> } [ , ... ] ) ] | ...
     # see <update statistics statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
     - include: pop-before-statement-end
     - match: \b(?i:resample)\b
       scope: constant.language.with.tsql
       push: tsql-maybe-resample-on-keyword
+    # (the sample size precedes the option names, which would take digits)
+    - include: numbers
     - include: tsql-with-simple-option-list
 
   tsql-maybe-resample-on-keyword:

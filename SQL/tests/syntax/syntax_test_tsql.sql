@@ -25895,6 +25895,27 @@ PARTITIONS (1);
 --          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --           ^ punctuation.section.group.end.sql
 
+-- UPDATE STATISTICS <table name> WITH SAMPLE <n> PERCENT , NORECOMPUTE ;
+UPDATE STATISTICS t WITH SAMPLE 50 PERCENT, NORECOMPUTE;
+-- <- meta.statement.update.sql keyword.other.verb.dml.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.clause.with
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql
+--                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--                  ^^^^ keyword.other.sql
+--                       ^^^^^^ constant.language.with.tsql
+--                              ^^ meta.number.integer.decimal.sql constant.numeric.value.sql - constant.language
+--                                 ^^^^^^^ constant.language.with.tsql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^^^^^^^^^^^ constant.language.with.tsql
+
+-- UPDATE STATISTICS <table name> WITH SAMPLE <n> ROWS ;
+UPDATE STATISTICS t WITH SAMPLE 1000 ROWS;
+--                  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql
+--                                       ^ - meta.statement - meta.clause.with
+--                       ^^^^^^ constant.language.with.tsql
+--                              ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql - constant.language
+--                                   ^^^^ constant.language.with.tsql
+
 -- UPDATE STATISTICS <table name>
 UPDATE STATISTICS t
 -- <- meta.statement.update.sql keyword.other.verb.dml.sql
