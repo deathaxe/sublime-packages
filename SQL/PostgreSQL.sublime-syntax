@@ -2048,7 +2048,7 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-alter-access-method-name:
-    - include: pgsql-default-value-lookahead
+    - include: default-constant
     - include: maybe-other-name
 
   pgsql-inside-alter-table-with-clause:
@@ -3036,7 +3036,7 @@ contexts:
       set: pgsql-expect-session-authorization-value
 
   pgsql-expect-session-authorization-value:
-    - include: pgsql-default-value-lookahead
+    - include: default-constant
     - include: expect-role-name
 
   pgsql-set-value:
@@ -3758,11 +3758,6 @@ contexts:
       scope: constant.language.psql
       pop: 1
     - include: maybe-default-constant
-
-  pgsql-default-value-lookahead:
-    # DEFAULT instead of a name
-    - match: (?=\b(?i:default)\b)
-      set: maybe-default-constant
 
 ###[ EXTENSION EXPRESSIONS ]###################################################
 
