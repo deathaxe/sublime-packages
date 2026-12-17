@@ -4594,4 +4594,7 @@ variables:
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   function_parameter_modifier: (?i:inout|in|out|variadic)
   function_attribute_values: (?i:invoker|definer|unsafe|restricted|safe)
+  # the terminator, or the end of the line: the last END of a PL/pgSQL block needs no
+  # semicolon (the escape of the dollar-quoted body hides its closing tag)
+  ending_label_end: (?:;|$)
   index_methods: (?i:btree|hash|gist|spgist|gin|brin)

@@ -4374,7 +4374,7 @@ contexts:
 
   maybe-label-name:
     # the label follows on the same line
-    - match: (?=\b{{simple_identifier}}\s*;)
+    - match: (?=\b{{simple_identifier}}\s*{{ending_label_end}})
       set: expect-label-name
     - include: pop-at-end-of-line
     - include: else-pop
@@ -10571,6 +10571,8 @@ variables:
 
   # BEGIN of a compound statement (not of a transaction)
   routine_begin_exclusions: (?i:work|tran(?:saction)?)
+  # what follows an <ending label> (the terminator)
+  ending_label_end: ;
   # END of a compound statement (not of a control flow statement)
   compound_statement_end_exclusions: (?i:if|loop|while|repeat|case|for)
   # a single statement routine body ends with the statement or before the next DDL statement

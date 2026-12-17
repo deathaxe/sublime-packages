@@ -11618,6 +11618,23 @@ DO $$ BEGIN FOREACH x IN ARRAY a SELECT 1; END LOOP; END $$;
 DO $$ BEGIN a[1 JOIN] := 1; END $$;
 --              ^^^^ meta.block.sql meta.statement.assignment.sql keyword.other.sql
 
+-- << <label name> >> BEGIN <statement list> END <label name> (no semicolon after the last END of a block)
+DO $$ <<l1>> BEGIN NULL; END l1 $$;
+--           ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                          ^^^^^^ meta.statement.do.sql meta.block.psql - meta.block.sql
+--                                ^ - meta.statement
+--      ^^ entity.name.label.sql
+--                       ^^^ keyword.control.flow.end.sql
+--                           ^^ meta.label-name.sql - meta.column-name
+--                              ^^ punctuation.section.block.end.psql
+
+-- << <label name> >> BEGIN <statement list> END <label name> (the label at the end of a line)
+DO $$ <<l1>> BEGIN NULL; END l1
+--                       ^^^ keyword.control.flow.end.sql
+--                           ^^ meta.label-name.sql - meta.column-name
+$$;
+-- <- meta.statement.do.sql meta.block.psql punctuation.section.block.end.psql - meta.block.sql
+
 -- DO LANGUAGE <language name> <dollar-quoted string constant>
 -- <block> ::= BEGIN <perform statement> END
 DO LANGUAGE plpgsql $$ BEGIN PERFORM 1; END $$;
