@@ -3141,22 +3141,6 @@ contexts:
 
 ###[ CONTROL STATEMENTS ]######################################################
 
-  inside-return-statement:
-    # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
-    #   | RETURN QUERY <query expression>
-    #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
-    - meta_prepend: true
-    - match: \b(?i:next)\b
-      scope: keyword.control.flow.return.sql
-    - match: \b(?i:query)\b
-      scope: keyword.control.flow.return.sql
-      set: maybe-query-expression-group
-    # <trigger record variable> ::= NEW | OLD
-    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
-    - match: \b(?i:new|old)\b
-      scope: variable.language.transition.sql
-
   procedural-statement-list-item:
     # a statement of a function body or of a PL/pgSQL block
     - meta_prepend: true
@@ -3366,6 +3350,22 @@ contexts:
       scope: constant.other.condition.psql
       pop: 1
     - include: else-pop
+
+  inside-return-statement:
+    # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
+    #   | RETURN QUERY <query expression>
+    #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
+    - meta_prepend: true
+    - match: \b(?i:next)\b
+      scope: keyword.control.flow.return.sql
+    - match: \b(?i:query)\b
+      scope: keyword.control.flow.return.sql
+      set: maybe-query-expression-group
+    # <trigger record variable> ::= NEW | OLD
+    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
+    - match: \b(?i:new|old)\b
+      scope: variable.language.transition.sql
 
   pgsql-statement-labels:
     # see <block>, <loop statement>: << <label name> >>

@@ -25,9 +25,7 @@ contexts:
   other-statement:
     - meta_prepend: true
     - include: use-statement
-    # (END CONVERSATION before the END of control-flow-statements)
     - include: tsql-service-broker-statement
-    - include: control-flow-statements
     - include: tsql-administration-statement
     - include: tsql-backup-statement
     - include: tsql-execute-statement
@@ -5281,17 +5279,7 @@ contexts:
 
 ###[ CONTROL STATEMENTS ]######################################################
 
-  inside-compound-statement:
-    - meta_prepend: true
-    - include: tsql-pop-before-go
-
-  maybe-after-atomic-keyword:
-    # see <atomic block>
-    # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
-    - meta_prepend: true
-    - include: tsql-with-group-clause
-
-  control-flow-statements:
+  control-statement:
     - meta_prepend: true
     - include: tsql-if-statement
     - include: tsql-while-statement
@@ -5310,7 +5298,7 @@ contexts:
     # <atomic block> ::= BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] )
     #   <statement> ... END
     # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
-    - include: compound-statement
+    # (base compound-statement)
     # <break statement> ::= BREAK
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/break-transact-sql
     - match: \b(?i:break)\b
@@ -5321,8 +5309,6 @@ contexts:
     - match: \b(?i:continue)\b
       scope: keyword.control.flow.continue.sql
       pop: 1
-    # (IF and WHILE of control-flow-keywords, ELSE and END of the base context follow
-    # tsql-end-try-catch-keywords, which takes END TRY | CATCH)
     # <go command> ::= GO [ <count> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go
     - match: \b(?i:go)\b
@@ -5344,6 +5330,16 @@ contexts:
     - match: \b(?i:waitfor)\b
       scope: keyword.control.flow.waitfor.tsql
       set: tsql-maybe-waitfor-keyword
+
+  inside-compound-statement:
+    - meta_prepend: true
+    - include: tsql-pop-before-go
+
+  maybe-after-atomic-keyword:
+    # see <atomic block>
+    # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
+    - meta_prepend: true
+    - include: tsql-with-group-clause
 
   tsql-end-try-catch-keywords:
     # END TRY | END CATCH without matching BEGIN
@@ -7489,7 +7485,6 @@ variables:
     (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | GLOBAL | KEYSET | LOCAL | OPTIMISTIC
     | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
   # <updatability clause> words of cursor declarations
-  loop_condition_keywords: (?i:while)
   locking_clause_words: (?i:update|read_only|browse|xml|json)
   for_xml_json_directives: |-
     (?xi: absent | auto | base64 | binary | elements | explicit | include_null_values | path

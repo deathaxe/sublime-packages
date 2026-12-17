@@ -18409,6 +18409,19 @@ SELECT 5
 -- <- meta.statement.select.sql - meta.statement.conditional
 --^^^^^^ meta.statement.select.sql - meta.statement.conditional
 
+-- ( BREAK ) , ( WHILE ) (no control statement in a group: the statement keyword ends the SELECT, its control statement follows in the statement list)
+SELECT (BREAK) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^ meta.statement.select.sql - meta.group
+--     ^ meta.statement.select.sql meta.group.sql
+--      ^^^^^^^^^^^^^^ - meta.statement - meta.group
+--      ^^^^^ keyword.control.flow.break.tsql
+--           ^ invalid.illegal.stray.sql
+SELECT (WHILE) FROM t;
+--     ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
+--      ^^^^^ meta.statement.loop.while.sql - meta.statement.select - meta.group
+--      ^^^^^ keyword.control.loop.sql
+
 -- ----------------------------------------------------------------------------
 -- INSERT statements
 -- ----------------------------------------------------------------------------

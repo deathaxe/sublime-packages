@@ -4452,34 +4452,6 @@ contexts:
       scope: keyword.control.conditional.then.sql
       push: maybe-query-expression-group
 
-  control-flow-statements:
-    # used by T-SQL
-    # control flow of procedural code outside SQL/PSM routine bodies (T-SQL includes it in
-    # other-statement and prepends its own statements)
-    - include: return-statement
-    - include: control-flow-keywords
-
-  control-flow-keywords:
-    # see <if statement>, <loop statement>, <while statement>, <repeat statement>
-    # control keywords of procedural code outside SQL/PSM structures: IF, ELSE,
-    # loops and END (dialects define loop_keywords and loop_condition_keywords;
-    # control-flow-statements adds THEN and ELSEIF)
-    # (ELSE and the keywords opening a loop body start a statement list)
-    - include: if-keywords
-    - include: else-statements
-    - match: \b{{loop_keywords}}\b
-      scope: keyword.control.loop.sql
-      push: maybe-query-expression-group
-    - match: \b{{loop_condition_keywords}}\b
-      scope: keyword.control.loop.sql
-    - match: \b(?i:end)\b
-      scope: keyword.control.flow.end.sql
-
-  if-keywords:
-    # used by Cassandra
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.sql
-
   for-statement:
     # used by AnsiSQL
     # <for statement> ::= [ <beginning label> : ] FOR [ <for loop variable name> AS ]
@@ -4574,6 +4546,11 @@ contexts:
         - maybe-assignment-as
         - expect-variable-name
     - include: else-pop
+
+  if-keywords:
+    # used by Cassandra
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
 
   if-statement:
     # used by AnsiSQL, MySQL and PostgreSQL
@@ -10467,10 +10444,6 @@ variables:
   binary_integer_prefix: 0[bB]
   binary_digits: (?:_?[01])+
 
-  # control keywords of procedural dialects (control-flow-keywords): keywords opening a
-  # loop body, keywords followed by a loop condition
-  loop_keywords: (?!)
-  loop_condition_keywords: (?!)
   # USING <index method name> (index-methods)
   index_methods: (?!)
 
