@@ -15,6 +15,7 @@ contexts:
   main:
     # <statement list> ::= <statement> [ { ; <statement> }... ] [ ; ]
     # (a file or an embedded fragment)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#direct-SQL-statement
     - include: statement-terminators
     - match: (?=\()
       push: maybe-query-expression-group
@@ -214,6 +215,7 @@ contexts:
   create-with-clauses:
     # used by PostgreSQL and T-SQL
     # <create with clause> ::= WITH ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-definition
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -424,6 +426,7 @@ contexts:
   where-search-condition-clauses:
     # <where search condition clause> ::= WHERE <search condition>
     # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL), T-SQL server audit predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#where-clause
     - match: \b(?i:where)\b
       scope: keyword.other.sql
       push: conditional-expression
@@ -454,6 +457,8 @@ contexts:
     # used by PostgreSQL and T-SQL
     # <create language statement> ::= CREATE ... LANGUAGE ... (PostgreSQL)
     #   | <create external language statement> (T-SQL)
+    # https://www.postgresql.org/docs/current/sql-createlanguage.html
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql
     - match: \b(?i:language)\b
       scope: keyword.other.sql
       set:
@@ -582,7 +587,7 @@ contexts:
     #   <vertex tables clause> [ <edge tables clause> ]
     # <vertex tables clause> ::= { VERTEX | NODE } TABLES ( <vertex table definition> [ , ... ] )
     # <edge tables clause> ::= { EDGE | RELATIONSHIP } TABLES ( <edge table definition> [ , ... ] )
-    # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/create-property-graph.html
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - match: \b{{graph_element_kinds}}\b
       scope: keyword.other.sql
       push: inside-graph-element-tables-clause
@@ -607,6 +612,7 @@ contexts:
     # <edge table definition> ::= <table name> [ AS <element table alias> ]
     #   [ <element table key clause> ] <source vertex table> <destination vertex table>
     #   [ <element table label and properties> ]
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - include: comments
     - include: pop-before-next-item
     - match: (?=\S)
@@ -619,12 +625,14 @@ contexts:
     # <graph element table clause> ::= <element table key clause> | <source vertex table>
     #   | <destination vertex table> | ...
     # <element table key clause> ::= KEY ( <column name list> )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - match: \b(?i:key)\b
       scope: storage.modifier.sql
       push: column-name-list
     # <source vertex table> ::= SOURCE [ KEY ( <column name list> ) REFERENCES ]
     #   <vertex table alias> [ ( <column name list> ) ]
     # <destination vertex table> ::= DESTINATION ... (likewise)
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - match: \b(?i:source|destination)\b
       scope: keyword.other.sql
       push: graph-vertex-table-reference
@@ -632,8 +640,9 @@ contexts:
     - include: else-pop
 
   graph-element-labels-and-properties:
-    # <element table label and properties> ::= { LABEL <label name> | DEFAULT LABEL }
-    #   [ <element table properties> ] ... | <element table properties>
+    # <element table label and properties> ::= [ <element table properties> ]
+    #   [ { LABEL <label name> | DEFAULT LABEL } [ <element table properties> ] ]...
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - match: \b(?i:default)\b
       scope: keyword.other.sql
       push: maybe-default-label-keyword
@@ -642,6 +651,7 @@ contexts:
       push: maybe-graph-label-definition
     # <element table properties> ::= PROPERTIES ( <derived property> [ , ... ] )
     #   | PROPERTIES [ ARE ] ALL COLUMNS [ EXCEPT ( <column name list> ) ] | NO PROPERTIES
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - match: \b(?i:no)\b
       scope: keyword.other.sql
     - match: \b(?i:properties)\b
@@ -661,6 +671,7 @@ contexts:
 
   inside-graph-properties-all-clause:
     # <graph properties all clause> ::= ALL COLUMNS [ EXCEPT ( <column name list> ) ]
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - match: \b(?i:columns)\b
       scope: storage.modifier.sql
       set: maybe-graph-properties-except
@@ -673,7 +684,8 @@ contexts:
     - include: else-pop
 
   inside-graph-properties-list:
-    # <derived property> ::= <expression> [ AS <property name> ]
+    # <derived property> ::= <column name> [ AS <property name> ] | <expression> AS <property name>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - meta_scope: meta.group.sql
     - include: group-end
     - include: expressions-or-column-names
@@ -792,6 +804,7 @@ contexts:
     # <authorization clause> ::= AUTHORIZATION <role name>
     # see <schema name clause>
     # (AUTHORIZATION <owner name> of other objects is a vendor extension)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-clause
     - match: \b(?i:authorization)\b
       scope: storage.modifier.sql
       push: expect-role-name
@@ -1314,6 +1327,7 @@ contexts:
   inside-create-trigger-referencing-clause:
     # <create trigger referencing clause> ::= REFERENCING <transition table or variable list>
     # see <transition table or variable>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-definition
     - match: \b(?i:old|new)\b
       scope: storage.modifier.sql
       push:
@@ -1880,6 +1894,7 @@ contexts:
     # <drop common statement> ::= DROP <object type> [ IF EXISTS ] <other name> [ , ... ]
     #   [ <drop behavior> ]
     # hook for the rest of DROP statements (dialects: lists of names)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-manipulation-statement
     - include: else-pop
 
 ###[ DDL DROP ASSERTION STATEMENTS ]###########################################
@@ -2065,7 +2080,7 @@ contexts:
     # SQL/PGQ: <drop property graph statement> ::=
     #   DROP PROPERTY GRAPH <property graph name> <drop behavior>
     # (IF EXISTS is an Oracle extension)
-    # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/drop-property-graph.html
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/drop-property-graph.html
     - match: \b(?i:graph)\b
       scope: keyword.other.sql
       set:
@@ -2321,6 +2336,7 @@ contexts:
 
   inside-alter-common-statement:
     # <alter common statement> ::= ALTER <object type> <other name> ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-manipulation-statement
     - include: alter-common
     - include: literals-and-variables
     - include: else-pop
@@ -2369,6 +2385,7 @@ contexts:
   inside-alter-domain-set-action:
     # <alter domain set action> ::= <set domain default clause> | <drop domain default clause>
     #   | <drop domain constraint definition>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-constraint-definition
     - include: drop-constraint-clause
     - include: inside-alter-column-action
 
@@ -2440,6 +2457,7 @@ contexts:
   inside-alter-other-statement:
     # <alter other statement> ::= ALTER <object type> [ IF EXISTS ] <other name> ...
     # hook for the actions of dialect objects
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-manipulation-statement
     - include: inside-alter-common-statement
 
   maybe-alter-other-if-exists-clause:
@@ -2470,6 +2488,7 @@ contexts:
     # <alter property graph action> ::= ADD { <vertex tables clause> | <edge tables clause> }
     #   | DROP { VERTEX | EDGE } TABLES ( <table alias> [ , ... ] ) <drop behavior>
     #   | <alter graph element action>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/alter-property-graph.html
     - include: inside-alter-graph-element-action
     - include: else-pop
 
@@ -2487,7 +2506,7 @@ contexts:
     #   | ALTER LABEL <label name>
     #     { ADD PROPERTIES ( ... ) | DROP PROPERTIES ( ... ) <drop behavior> }
     # (Oracle implements ALTER PROPERTY GRAPH … COMPILE only)
-    # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/alter-property-graph.html
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/alter-property-graph.html
     - match: \b{{graph_element_kinds}}\b
       scope: keyword.other.sql
     - match: \b(?i:label)\b
@@ -2640,6 +2659,7 @@ contexts:
     - include: add-system-versioning-clause
     # <add column definition> ::= ADD [ COLUMN ] [ IF NOT EXISTS ] <column definition>
     # (IF NOT EXISTS: vendor extension, not ISO)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-column-definition
     - match: (?=\S)
       set:
         - maybe-column-modifier
@@ -2792,6 +2812,7 @@ contexts:
         - maybe-system-versioning-clause
     # <drop column definition> ::= DROP [ COLUMN ] [ IF EXISTS ] <column name> <drop behavior>
     # (IF EXISTS: vendor extension, not ISO)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-definition
     - match: (?=\S)
       set:
         - maybe-drop-behavior
@@ -3107,6 +3128,7 @@ contexts:
   inside-insert-clause:
     # <insert clause> ::= INSERT [ INTO ]
     # see <insert statement>: INTO (dialects prepend their modifiers)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#insert-statement
     - include: maybe-into
 
   inside-insert-statement:
@@ -3475,6 +3497,7 @@ contexts:
   inside-set-session-clause:
     # <set session clause> ::= <set session characteristics statement>
     #   | <set session user identifier statement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-characteristics-statement
     - match: \b(?i:authorization)\b
       scope: keyword.other.sql
       pop: 1
@@ -3871,6 +3894,7 @@ contexts:
   inside-for-portion-of-clause:
     # <for portion of clause> ::= FOR PORTION OF <period name> FROM <point in time> TO
     #   <point in time>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
     - match: \b(?i:from|to)\b
       scope: keyword.operator.comparison.sql
     # <point in time> ::= <expression> (the correlation name follows)
@@ -4042,6 +4066,7 @@ contexts:
 
   inside-row-limiting-with-clause:
     # <row limiting with clause> ::= WITH TIES
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-clause
     - match: \b(?i:ties)\b
       scope: storage.modifier.sql
       pop: 1
@@ -4239,6 +4264,8 @@ contexts:
     # <other with clause> ::= WITH ...
     # a WITH clause of another construct (MySQL WITH ROLLUP, T-SQL table hints on the next line;
     # WITH options start with a bracket)
+    # https://dev.mysql.com/doc/refman/26.10/en/group-by-modifiers.html
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table
     - match: \b(?i:with)\b(?!\s*\()
       scope: keyword.other.sql
       push:
@@ -4459,6 +4486,8 @@ contexts:
   inside-exit-statement:
     # <exit statement> ::= { CONTINUE | EXIT } ...
     # hook for the arguments of CONTINUE and EXIT (PostgreSQL label and condition)
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#iterate-statement
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
     - include: else-pop
 
   control-flow-keywords:
@@ -6703,6 +6732,7 @@ contexts:
       set: expect-locator-or-function-body
     # <SQL routine body> ::= <statement> (a single statement or a labeled
     # compound statement)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-routine-body
     - match: |-
         (?x)(?=
           \b{{routine_body_begin}}\b
@@ -6921,7 +6951,7 @@ contexts:
   graph-table-function:
     # SQL/PGQ: <graph table> ::= GRAPH_TABLE ( <property graph reference>
     #   MATCH <graph pattern> [ <graph table rows clause> ] <graph table columns clause> )
-    # https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/graph_table-operator.html
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph_table-operator.html
     - match: \b(?i:graph_table)(?=\s*\()
       scope: support.function.sql
       set:
@@ -6945,11 +6975,14 @@ contexts:
       scope: keyword.other.graph.sql
       push: graph-pattern
     # <graph table rows clause> ::= ONE ROW PER MATCH
-    #   | ONE ROW PER { VERTEX | STEP } ( <element variable> [ , ... ] ) [ IN <path variable> ]
+    #   | ONE ROW PER { VERTEX | STEP } ( <element variable> [ , ... ] )
+    #   [ IN ( <path variable> [ , ... ] ) ]
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-table-shape.html
     - match: \b(?i:one)\b
       scope: keyword.other.graph.sql
       push: inside-graph-table-rows-clause
     # <graph table columns clause> ::= COLUMNS ( <derived column> [ , ... ] )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-table-shape.html
     - match: \b(?i:columns)\b
       scope: keyword.other.graph.sql
       push: maybe-graph-table-column-list
@@ -6957,6 +6990,7 @@ contexts:
   graph-pattern:
     # <graph pattern> ::= <path pattern list> [ <keep clause> ] [ <graph pattern where clause> ]
     # <keep clause> ::= KEEP <path pattern prefix>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: (?=\)|\b{{graph_pattern_end}}\b)
       pop: 1
     - include: pop-before-statement-end
@@ -6967,6 +7001,7 @@ contexts:
 
   graph-path-patterns:
     # <path pattern> ::= [ <path variable> = ] [ <path pattern prefix> ] <path pattern expression>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: ({{simple_identifier}})\s*(=)
       captures:
         1: variable.other.graph.sql
@@ -6974,30 +7009,36 @@ contexts:
     # <path pattern prefix> ::= { WALK | TRAIL | SIMPLE | ACYCLIC } [ PATH | PATHS ]
     #   | ALL [ <path mode> ] | ANY [ <number of paths> ] | ALL SHORTEST | ANY SHORTEST
     #   | SHORTEST <number of paths> [ PATH | PATHS ] [ GROUP | GROUPS ]
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: \b{{graph_path_prefixes}}\b
       scope: storage.modifier.sql
     - include: numbers
     # <parenthesized path pattern expression> ::=
     #   ( [ <subpath variable> = ] [ <path mode prefix> ] <path pattern expression> [ WHERE ... ] )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: \((?=\s*(?:[-<~(]|{{simple_identifier}}\s*=(?!=)|{{graph_path_prefixes}}\b))
       scope: punctuation.section.group.begin.sql
       push: inside-graph-path-group
     # <node pattern> ::= ( <element pattern filler> )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: inside-graph-vertex
     # <full edge pattern> ::= '<-[' … ']-' | '~[' … ']~' | '-[' … ']->' | '<~[' … ']~'
     #   | '~[' … ']~>' | '<-[' … ']->' | '-[' … ']-'
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: (<?[-~])(\[)
       captures:
         1: keyword.operator.edge.sql
         2: punctuation.section.brackets.begin.sql
       push: inside-graph-edge
     # <abbreviated edge pattern> ::= <- | ~ | -> | <~ | ~> | <-> | -
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: <->|<-|->|<~|~>|-|~
       scope: keyword.operator.edge.sql
     # <graph pattern quantifier> ::= * | + | ? | '{' [ <lower bound> ] , [ <upper bound> ] '}'
     #   | '{' <unsigned integer> '}'
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: \{\s*\d*\s*(?:,\s*\d*\s*)?\}|[*+?]
       scope: keyword.operator.quantifier.sql
     - include: graph-pattern-where-clauses
@@ -7005,6 +7046,7 @@ contexts:
   graph-pattern-where-clauses:
     # <graph pattern where clause>, <element pattern where clause> ::= WHERE <search condition>
     # <parenthesized path pattern where clause> ::= WHERE <search condition>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: \b(?i:where)\b
       scope: keyword.other.sql
       push: inside-graph-pattern-where-clause
@@ -7028,6 +7070,7 @@ contexts:
     # <element pattern filler> ::= [ <element variable> ] [ <is label expression> ]
     #   [ <element pattern where clause> ]
     # <is label expression> ::= { IS | : } <label expression>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: \b(?i:is)\b
       scope: keyword.operator.comparison.sql
       push: maybe-graph-label-expression
@@ -7049,6 +7092,7 @@ contexts:
     # <label term> ::= <label factor> | <label term> & <label factor>
     # <label factor> ::= <label primary> | ! <label primary>
     # <label primary> ::= <label name> | % | ( <label expression> )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: '[|&!]'
       scope: keyword.operator.logical.sql
     - include: percent-wildcards
@@ -7313,6 +7357,7 @@ contexts:
   inside-match-recognize-with-clause:
     # <match recognize with clause> ::= WITH UNMATCHED ROWS
     # see <row pattern rows per match>: ALL ROWS PER MATCH WITH UNMATCHED ROWS
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-empty-match-handling
     - match: \b(?i:unmatched)\b
       scope: storage.modifier.sql
     - include: maybe-rows
@@ -7413,6 +7458,8 @@ contexts:
   inside-table-timespec-clause:
     # <table timespec clause> ::= <query system time period specification>
     #   | FOR SYSTEM_TIME { CONTAINED IN ( <point in time> , <point in time> ) | ALL }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql#table_or_view_name-for-system_time-system_time
     - include: assignment-as-operators
     - match: \b{{system_time_operators}}\b
       scope: keyword.operator.comparison.sql
@@ -7437,6 +7484,7 @@ contexts:
   with-ordinality-clauses:
     # <with ordinality clause> ::= WITH ORDINALITY
     # see <collection derived table>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collection-derived-table
     - match: \b(?i:with)\b(?=\s+(?i:ordinality)\b)
       scope: keyword.other.sql
       push:
@@ -7594,6 +7642,8 @@ contexts:
 
   inside-grant-with-option-clause:
     # <grant with option clause> ::= WITH { GRANT | HIERARCHY | ADMIN } OPTION
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-privilege-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
     - match: \b(?i:option)\b
       scope: keyword.other.sql
       pop: 1
@@ -7650,6 +7700,8 @@ contexts:
     # used by MySQL and T-SQL
     # <grant as clause> ::= AS <role name>
     # (the grantor of GRANT, not ISO: MySQL, T-SQL)
+    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#as-principal
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: expect-role-name
@@ -8051,6 +8103,8 @@ contexts:
 
   cast-as-clauses:
     # <cast as clause> ::= AS { ASSIGNMENT | IMPLICIT }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-cast-definition
+    # https://www.postgresql.org/docs/current/sql-createcast.html
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: maybe-cast-context-keyword
@@ -8140,6 +8194,7 @@ contexts:
 
   character-set-clauses:
     # <character set clause> ::= CHARACTER SET <character set name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
     - match: \b(?i:character)\b
       scope: keyword.other.sql
       push: maybe-character-set-keyword
@@ -8338,6 +8393,7 @@ contexts:
   inside-json-with-clause:
     # <json with clause> ::= <JSON query wrapper behavior> WRAPPER
     #   | <JSON key uniqueness constraint>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-query
     - match: \b{{json_wrapper_modifiers}}\b
       scope: storage.modifier.sql
     - match: \b(?i:unique)\b
@@ -8517,6 +8573,8 @@ contexts:
 
   on-table-name-clauses:
     # <on table name clause> ::= ON <table name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-definition
+    # https://www.postgresql.org/docs/current/sql-createindex.html
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: expect-table-name
@@ -9448,6 +9506,7 @@ contexts:
   constants:
     # <constant> ::= <boolean literal> | <null specification> | <default specification>
     #   | ALL | NONE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#contextually-typed-value-specification
     - include: all-constants
     - include: boolean-constants
     - include: default-constants
@@ -9942,6 +10001,7 @@ contexts:
   inside-between-predicate:
     # <between predicate> ::= <expression> <between predicate part 2>
     # see <between predicate part 2>: the lower bound ends at its AND
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#between-predicate
     - match: \b(?i:asymmetric|symmetric)\b
       scope: keyword.operator.comparison.sql
     - match: \b(?i:and)\b
@@ -10162,9 +10222,11 @@ variables:
   additional_clause_begin: (?!)
   # <header item name> ::= COUNT | KEY_TYPE | DYNAMIC_FUNCTION | DYNAMIC_FUNCTION_CODE
   #   | TOP_LEVEL_COUNT (GET | SET DESCRIPTOR)
+  # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#header-item-name
   descriptor_header_items: |-
     (?xi: count | key_type | dynamic_function | dynamic_function_code | top_level_count )
   # <descriptor item name> ::= CARDINALITY | ... | USER_DEFINED_TYPE_CODE (GET | SET DESCRIPTOR)
+  # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#descriptor-item-name
   descriptor_items: |-
     (?xi: cardinality | character_set_catalog | character_set_name | character_set_schema
     | collation_catalog | collation_name | collation_schema | data | datetime_interval_code
@@ -10177,12 +10239,14 @@ variables:
     | user_defined_type_code )
   # <statement information item name> ::= NUMBER | MORE | ... | TRANSACTION_ACTIVE
   #   (GET DIAGNOSTICS)
+  # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#statement-information-item-name
   statement_information_items: |-
     (?xi: number | more | command_function | command_function_code | dynamic_function
     | dynamic_function_code | row_count | transactions_committed | transactions_rolled_back
     | transaction_active )
   # <condition information item name> ::= CATALOG_NAME | ... | TRIGGER_SCHEMA
   #   (SIGNAL ... SET, GET DIAGNOSTICS)
+  # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name
   condition_information_items: |-
     (?xi: catalog_name | class_origin | column_name | condition_number | connection_name
     | constraint_catalog
@@ -10210,6 +10274,7 @@ variables:
   additional_insert_statement_end: (?!)
 
   # <object type> ::= TABLE | INDEX | FUNCTION | PROCEDURE | VIEW | ... (ddl_target)
+  # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
   ddl_target: |-
     (?xi: (?: {{ddl_target_other_prefixes}} \s+ )* {{ddl_target_other}}
     | (?: {{ddl_target_function_modifier}} \s+ )? {{ddl_target_function}}
@@ -10314,6 +10379,7 @@ variables:
 
   # <interval qualifier> ::= <start field> TO <end field> | <single datetime field>
   # (the fields end with `\b`, the precisions with a parenthesis)
+  # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-qualifier
   interval_qualifier: |-
     (?xi: (?: year | month | day | hour | minute | second ) \b (?: \s* \( \s* \d+ (?: \s* , \s* \d+ )? \s* \) )?
           (?: \s+ to \s+ (?: month | hour | minute | second ) \b (?: \s* \( \s* \d+ \s* \) )? )? )
