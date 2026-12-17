@@ -3142,45 +3142,6 @@ contexts:
 
 ###[ CONTROL STATEMENTS ]######################################################
 
-  procedural-statement-list-item:
-    # a statement of a function body or of a PL/pgSQL block
-    - meta_prepend: true
-    # <block> ::= [ << <label name> >> ] [ DECLARE <declarations> ]
-    #   BEGIN <statement list> END [ <label name> ] ;
-    # https://www.postgresql.org/docs/current/plpgsql-structure.html
-    - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
-      scope: keyword.control.flow.begin.sql
-      set: pgsql-inside-plpgsql-block
-    # <assignment> ::= <variable name> { := | = } <expression> ;
-    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
-    # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
-    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
-      set:
-        - pgsql-assignment
-        - pgsql-maybe-assignment-operator
-        - pgsql-assignment-target
-    # <trigger record variable> ::= NEW | OLD
-    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
-    - include: transition-variables
-    - match: \b(?i:new|old)\b
-      scope: variable.language.transition.sql
-
-  control-statement:
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
-    # (control statements of PL/pgSQL blocks and function bodies)
-    - meta_prepend: true
-    - include: if-statement
-
-  inside-return-statement:
-    # see <return statement>: RETURN NEXT | RETURN QUERY
-    - meta_prepend: true
-    - match: \b(?i:next)\b
-      scope: keyword.control.flow.return.sql
-      pop: 1
-    - match: \b(?i:query)\b
-      scope: keyword.control.flow.return.sql
-      set: maybe-query-expression-group
-
   control-flow-statements:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
     # <if statement> ::= IF <expression> THEN <statement list>
@@ -3237,6 +3198,46 @@ contexts:
       pop: 1
     - match: '{{simple_identifier}}'
       scope: entity.name.label.psql
+
+  procedural-statement-list-item:
+    # a statement of a function body or of a PL/pgSQL block
+    - meta_prepend: true
+    # <block> ::= [ << <label name> >> ] [ DECLARE <declarations> ]
+    #   BEGIN <statement list> END [ <label name> ] ;
+    # https://www.postgresql.org/docs/current/plpgsql-structure.html
+    - match: \b(?i:begin)\b(?!\s+{{begin_transaction_keywords}}\b)
+      scope: keyword.control.flow.begin.sql
+      set: pgsql-inside-plpgsql-block
+    # <assignment> ::= <variable name> { := | = } <expression> ;
+    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
+    # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
+    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
+      set:
+        - pgsql-assignment
+        - pgsql-maybe-assignment-operator
+        - pgsql-assignment-target
+    # <trigger record variable> ::= NEW | OLD
+    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
+    - include: transition-variables
+    - match: \b(?i:new|old)\b
+      scope: variable.language.transition.sql
+
+  control-statement:
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
+    # (control statements of PL/pgSQL blocks and function bodies)
+    - meta_prepend: true
+    - include: case-statement
+    - include: if-statement
+
+  inside-return-statement:
+    # see <return statement>: RETURN NEXT | RETURN QUERY
+    - meta_prepend: true
+    - match: \b(?i:next)\b
+      scope: keyword.control.flow.return.sql
+      pop: 1
+    - match: \b(?i:query)\b
+      scope: keyword.control.flow.return.sql
+      set: maybe-query-expression-group
 
   pgsql-inside-for-loop-clause:
     - match: \b(?i:in)\b

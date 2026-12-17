@@ -6976,6 +6976,81 @@ END;
 $$ LANGUAGE plpgsql;
 -- ^^^^^^^^ meta.function.sql storage.modifier.sql
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN CASE <search expression> WHEN <expression> , <expression> THEN <statement> ; ELSE CASE WHEN <boolean expression> THEN ... END CASE ; END CASE ; END ; $$ LANGUAGE plpgsql
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  CASE x
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql
+--^^^^ keyword.control.conditional.case.sql
+--     ^ meta.column-name.sql
+    WHEN 1, 2 THEN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql
+--  ^^^^ keyword.control.conditional.when.sql
+--       ^ constant.numeric.value.sql
+--          ^ constant.numeric.value.sql
+--            ^^^^ keyword.control.conditional.then.sql
+      y := 1;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql - meta.statement.assignment
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql - meta.statement.assignment
+--    ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql meta.statement.assignment.sql
+--          ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql - meta.statement.assignment
+--    ^ variable.other.sql
+--      ^^ keyword.operator.assignment.sql
+    ELSE
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql
+--  ^^^^ keyword.control.conditional.else.sql
+      CASE WHEN y > 0 THEN NULL; END CASE;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.case meta.statement.conditional.case
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.case meta.statement.conditional.case
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql meta.statement.conditional.case.sql
+--                                       ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.case meta.statement.conditional.case
+--    ^^^^ keyword.control.conditional.case.sql
+--         ^^^^ keyword.control.conditional.when.sql
+--                    ^^^^ keyword.control.conditional.then.sql
+--                               ^^^^^^^^ keyword.control.conditional.end.sql
+  END CASE;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql keyword.control.conditional.end.sql
+--        ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.conditional
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN CASE WHEN <boolean expression> THEN <statement> ; END CASE ; END ; $$ LANGUAGE plpgsql (END CASE on two lines)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  CASE WHEN a THEN x := 1; END
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql
+--                         ^^^ keyword.control.conditional.end.sql
+  CASE;
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql keyword.control.conditional.end.sql
+--    ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.conditional
+  y := 2;
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.assignment.sql - meta.statement.conditional
+--      ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.assignment
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN CASE WHEN <boolean expression> THEN <statement> ; END ; $$ LANGUAGE plpgsql (missing END CASE)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  CASE WHEN a THEN x := 1;
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
