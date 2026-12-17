@@ -4666,7 +4666,23 @@ contexts:
     # <bulk insert with clause> ::= WITH ( <bulk insert option> [ [ , ] ... ] )
     # see <bulk insert statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
-    - include: tsql-with-group
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-bulk-insert-option-group
+    - include: else-pop
+
+  tsql-inside-bulk-insert-option-group:
+    # <bulk insert option> ::= <option name> [ = <literal> ] | ORDER ( ... )
+    # (a literal value ends its option: the comma between options is optional)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
+    - meta_scope: meta.group.sql
+    - match: '='
+      scope: keyword.operator.assignment.sql
+      push: tsql-maybe-bulk-insert-option-value
+    - include: tsql-inside-with-group
+
+  tsql-maybe-bulk-insert-option-value:
+    - include: literals-and-variables
     - include: else-pop
 
   tsql-maybe-bulk-insert-keyword:

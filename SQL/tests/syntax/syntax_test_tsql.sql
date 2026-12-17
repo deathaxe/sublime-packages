@@ -18688,6 +18688,36 @@ BULK INSERT t FROM 'f.csv' WITH (FIELDTERMINATOR = ',');
 --                                                    ^ punctuation.section.group.end.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
+-- BULK INSERT <table name> FROM '<data file>' WITH ( <bulk insert option> <bulk insert option> ... ) ;
+BULK INSERT t FROM 'f' WITH (FIRSTROW = 2 FIELDTERMINATOR = ',' TABLOCK CODEPAGE = 'ACP' MAXERRORS = 5);
+-- <- meta.statement.bulk-insert.sql keyword.other.verb.dml.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql - meta.clause.with
+--                     ^^^^^ meta.statement.bulk-insert.sql meta.clause.with.sql - meta.group
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql meta.clause.with.sql meta.group.sql
+--                                                                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--                          ^ punctuation.section.group.begin.sql
+--                           ^^^^^^^^ constant.language.with.tsql
+--                                    ^ keyword.operator.assignment.sql
+--                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                        ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                        ^ keyword.operator.assignment.sql
+--                                                          ^^^ meta.string.sql string.quoted.single.sql
+--                                                              ^^^^^^^ constant.language.with.tsql
+--                                                                      ^^^^^^^^ constant.language.with.tsql
+--                                                                               ^ keyword.operator.assignment.sql
+--                                                                                 ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                       ^^^^^^^^^ constant.language.with.tsql
+--                                                                                                 ^ keyword.operator.assignment.sql
+--                                                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                    ^ punctuation.section.group.end.sql
+
+-- BULK INSERT <table name> FROM '<data file>' WITH ; (incomplete)
+BULK INSERT t FROM 'f' WITH;
+-- <- meta.statement.bulk-insert.sql keyword.other.verb.dml.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql - meta.clause.with
+--                     ^^^^ meta.statement.bulk-insert.sql meta.clause.with.sql keyword.other.sql
+--                         ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+
 -- ----------------------------------------------------------------------------
 -- KILL statements
 -- ----------------------------------------------------------------------------
