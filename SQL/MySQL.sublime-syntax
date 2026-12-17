@@ -189,6 +189,8 @@ contexts:
     - include: else-pop
 
   mysql-inside-create-library-language-clause:
+    # <create library language clause> ::= JAVASCRIPT <create javascript library statement>
+    #   | <language name> [ COMMENT <string literal> ] AS <library code>
     - match: \b(?i:javascript)\b
       scope: constant.other.language.sql
       set: mysql-inside-create-javascript-library-statement
@@ -198,6 +200,8 @@ contexts:
         - maybe-function-language-name
 
   mysql-inside-create-javascript-library-statement:
+    # <create javascript library statement> ::= [ COMMENT <string literal> ]
+    #   AS { <javascript routine body> | <library code> }
     - include: mysql-expect-javascript-routine-body
     - include: mysql-inside-create-library-common-statement
 
@@ -297,7 +301,7 @@ contexts:
 
   mysql-create-tablespace:
     # <create tablespace statement> ::= CREATE [ UNDO ] TABLESPACE <tablespace name>
-    #   [ ADD DATAFILE <file name> ] [ USE LOGFILE GROUP <logfile group> ]
+    #   [ ADD DATAFILE <file name> ] [ <tablespace use clause> ]
     #   [ <tablespace option> ... ] [ WAIT ]
     # <tablespace option> ::= AUTOEXTEND_SIZE [ = ] <expression> | FILE_BLOCK_SIZE = <expression>
     #   | ENCRYPTION [ = ] { 'Y' | 'N' } | EXTENT_SIZE [ = ] <expression>
@@ -341,7 +345,8 @@ contexts:
     - include: literals-and-variables
 
   mysql-inside-tablespace-use-clause:
-    # USE LOGFILE GROUP <logfile group>
+    # <tablespace use clause> ::= USE LOGFILE GROUP <logfile group name>
+    # <logfile group name> ::= <other name>
     - match: \b(?i:logfile|group)\b
       scope: keyword.other.sql
     - include: maybe-other-name
@@ -1108,6 +1113,7 @@ contexts:
 ###[ DML INSERT STATEMENTS ]###################################################
 
   inside-insert-clause:
+    # <insert clause> ::= [ LOW_PRIORITY | DELAYED | HIGH_PRIORITY ] [ IGNORE ] [ INTO ]
     # see <insert statement>, <replace statement>
     - meta_prepend: true
     - match: \b{{insert_modifiers}}\b
@@ -1510,6 +1516,7 @@ contexts:
     - include: mysql-into-clauses
 
   mysql-into-clauses:
+    # <into clause> ::= <into option> | <values statement>
     # <into option> ::=
     #     INTO OUTFILE <file name> [ CHARACTER SET <character set name> ] <export options>
     #   | INTO DUMPFILE <file name> | INTO <variable name> [ , ... ]
@@ -1534,8 +1541,8 @@ contexts:
     - include: expect-table-name
 
   mysql-insert-partition-clauses:
-    # [ PARTITION ( <partition name> [ , ... ] ) ] of <insert statement>, <replace statement>
-    # and <table factor>
+    # <insert partition clause> ::= PARTITION ( <partition name> [ , ... ] )
+    # (<insert statement>, <replace statement> and <table factor>)
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
       push: mysql-maybe-partition-name-list
@@ -1597,6 +1604,7 @@ contexts:
 
   inside-other-with-clause:
     - meta_prepend: true
+    # <other with clause> ::= WITH ROLLUP
     # <group by clause> ::= GROUP BY <grouping element> [ , ... ] [ WITH ROLLUP ]
     # https://dev.mysql.com/doc/refman/26.10/en/group-by-modifiers.html
     - match: \b(?i:rollup)\b
@@ -1677,6 +1685,9 @@ contexts:
     - include: mysql-inside-administration-statement
 
   mysql-inside-administration-statement:
+    # <administration statement> ::= <install statement> | <uninstall component statement>
+    #   | <uninstall plugin statement> | <import table statement>
+    # (their operands are scanned as expressions up to the statement end)
     - include: pop-before-statement-end
     - include: expressions
 
@@ -1801,6 +1812,7 @@ contexts:
     - include: else-pop
 
   mysql-inside-type-declaration-index-by-clause:
+    # <type declaration index by clause> ::= INDEX BY <data type>
     - match: (?i:by)\b
       scope: storage.modifier.table.sql
       set: expect-type
@@ -2215,6 +2227,11 @@ contexts:
     - include: mysql-inside-replication-statement
 
   mysql-inside-replication-statement:
+    # <replication statement> ::= <change replication source statement>
+    #   | <change replication filter statement> | <start replica statement>
+    #   | <stop replica statement> | <start group replication statement>
+    #   | <stop group replication statement> | <reset binary logs and gtids statement>
+    #   | <reset replica statement> | <reset persist statement> | <purge binary logs statement>
     - include: mysql-channel-options
     - match: \b{{replication_keywords}}\b
       scope: keyword.other.sql
@@ -3627,6 +3644,7 @@ contexts:
       push: mysql-inside-user-default-role-clause
 
   mysql-inside-user-default-role-clause:
+    # <user default role clause> ::= DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
     - match: \b(?i:role)\b
       scope: keyword.other.sql
       set:
