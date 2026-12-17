@@ -1778,6 +1778,9 @@ contexts:
     - match: \b(?i:repeat)\b(?=\s*\()
       scope: support.function.sql
       push: maybe-function-call-argument-list
+    - include: psm-end-keywords
+    - include: exit-statements
+    - include: if-statements
 
 ###[ DECLARE STATEMENTS ]######################################################
 

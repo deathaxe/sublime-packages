@@ -3187,6 +3187,9 @@ contexts:
       push:
         - pgsql-inside-raise-statement
         - pgsql-maybe-raise-level
+    - include: psm-end-keywords
+    - include: exit-statements
+    - include: if-statements
 
   inside-exit-statement:
     # see <exit statement>, <continue statement>: [ <label name> ] [ WHEN <expression> ]

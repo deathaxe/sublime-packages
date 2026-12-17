@@ -5397,13 +5397,6 @@ contexts:
     - include: operators
     - include: immediately-pop
 
-  # T-SQL has no END IF | WHILE, THEN, ELSEIF or EXIT outside CASE expressions
-  exit-statements: []
-
-  if-statements: []
-
-  psm-end-keywords: []
-
   tsql-end-try-catch-keywords:
     # END TRY | END CATCH without matching BEGIN
     - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)

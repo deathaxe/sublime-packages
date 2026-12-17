@@ -4421,14 +4421,11 @@ contexts:
   control-flow-statements:
     # used by MySQL, PostgreSQL and T-SQL
     # control flow of procedural code outside SQL/PSM routine bodies (dialects include
-    # it in other-statement and extend it)
-    # (END IF etc. before END)
-    - include: psm-end-keywords
-    - include: control-flow-keywords
-    - include: if-statements
+    # it in other-statement and prepend their own statements: MySQL and PostgreSQL
+    # psm-end-keywords, exit-statements and if-statements, END IF etc. before END)
     - include: continue-statements
-    - include: exit-statements
     - include: return-statements
+    - include: control-flow-keywords
 
   continue-statements:
     # CONTINUE of loops (T-SQL, PL/pgSQL) and handlers (MySQL)
