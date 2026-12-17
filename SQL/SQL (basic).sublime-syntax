@@ -8471,15 +8471,15 @@ contexts:
     - include: expressions
 
   inside-json-table-nested-clause:
-    - match: \b(?i:path)\b
-      scope: keyword.other.json.sql
-    - include: strings
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: maybe-other-name
     - match: \b(?i:columns)\b
       scope: keyword.other.json.sql
       set: maybe-json-table-columns-clause
+    - match: \b(?i:path)\b
+      scope: keyword.other.json.sql
+    - include: strings
     - include: else-pop
 
   maybe-json-table-plan-clause:

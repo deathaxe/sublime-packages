@@ -3229,11 +3229,10 @@ contexts:
     # <raise option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
     #   | SCHEMA
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
+    - include: pop-before-terminator
     - match: \b{{raise_options}}\b
       scope: storage.modifier.psql
-    - match: ':?='
-      scope: keyword.operator.assignment.sql
-    - include: pop-before-terminator
+    - include: assignment-operators
     - include: expressions
 
   pgsql-maybe-raise-level:
