@@ -1982,6 +1982,7 @@ contexts:
       set: mysql-inside-flush-tables-for-clause
     - include: comma-separators
     - include: pop-before-statement-end
+    - include: reserved-words
     - include: expect-table-names
 
   mysql-inside-flush-tables-for-clause:
@@ -2045,6 +2046,7 @@ contexts:
     - include: mysql-on-privilege-level
     - include: comma-separators
     - include: user-privileges
+    - include: reserved-words
     - include: role-names
 
   mysql-grant-to-user:
@@ -3105,6 +3107,7 @@ contexts:
     - meta_scope: meta.group.partitions.sql
     - include: group-end
     - include: comma-separators
+    - include: reserved-words
     - include: expect-partition-names
 
   mysql-partition-options:
@@ -3210,6 +3213,7 @@ contexts:
       scope: punctuation.section.sequence.end.sql
       pop: 1
     - include: comma-separators
+    - include: reserved-words
     - include: expect-table-names
 
   mysql-maybe-table-option-keyword:
@@ -3320,12 +3324,12 @@ contexts:
     - include: comma-separators
     - include: mysql-values
     - include: join-clauses
+    - include: reserved-words
     - include: mysql-expect-table-references
 
   mysql-expect-table-references:
     - meta_include_prototype: false
-    - include: reserved-words
-    - match: (?=\S)
+    - match: '{{non_reserved_begin}}(?=\S)'
       push:
         - maybe-join-condition
         - table-or-subquery
@@ -3385,6 +3389,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: comma-separators
+    - include: reserved-words
     - include: expect-index-names
 
   mysql-maybe-next-index-hint:

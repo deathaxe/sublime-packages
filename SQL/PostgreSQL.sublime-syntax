@@ -186,6 +186,7 @@ contexts:
       scope: keyword.operator.sql
     - match: (?=\b(?:{{simple_types}}|{{types_with_optional_number}})\b)
       push: expect-type
+    - include: reserved-words
     - include: other-names
 
   pgsql-with-parameter-group-clauses:
@@ -699,6 +700,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-group
     - include: column-name-lists
+    - include: reserved-words
     - include: table-names
 
   pgsql-publication-object-separators:
@@ -721,6 +723,7 @@ contexts:
     # next publication object, or the next schema
     - include: pgsql-publication-object-separators
     - include: create-with-clauses
+    - include: reserved-words
     - include: database-names
     - include: else-pop
 
@@ -3316,6 +3319,7 @@ contexts:
     - include: comma-separators
     - include: pop-before-reserved-word
     - include: pop-before-statement-end
+    - include: reserved-words
     - include: expect-table-names
 
   pgsql-maybe-lock-mode:

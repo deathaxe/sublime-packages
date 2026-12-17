@@ -3274,6 +3274,7 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
+    - include: reserved-words
     - include: expect-variable-names
 
   inside-descriptor-information:
@@ -3301,6 +3302,7 @@ contexts:
     - include: constraint-check-time
     - include: all-constants
     - include: comma-separators
+    - include: reserved-words
     - include: expect-constraint-names
 
   inside-set-session-clause:
@@ -4159,6 +4161,7 @@ contexts:
         - maybe-column-name-list
         - expect-query-name
     - include: expressions
+    - include: reserved-words
     - include: expect-column-names
 
   inside-cte-search-clause:
@@ -4999,6 +5002,7 @@ contexts:
     #   TO <grantee> [ { , <grantee> }... ] [ WITH ADMIN OPTION ] [ GRANTED BY <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
     - include: grant
+    - include: reserved-words
     - include: other-names
 
 ###[ REVOKE STATEMENTS ]#######################################################
@@ -5039,6 +5043,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-role-statement
     - include: revoke-from-clauses
     - include: grant
+    - include: reserved-words
     - include: other-names
 
   revoke-from-clauses:
@@ -5272,6 +5277,7 @@ contexts:
   expressions-or-column-names:
     - include: wildcard-identifiers
     - include: expressions
+    - include: reserved-words
     - include: expect-column-names
 
   expressions:
@@ -6365,6 +6371,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
+    - include: reserved-words
     - include: expect-table-names
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
@@ -7967,6 +7974,7 @@ contexts:
     - include: dynamic-parameters
     - include: host-parameters
     - include: indicator-parameter-clauses
+    - include: reserved-words
     - include: other-names
     - include: else-pop
 
@@ -8216,6 +8224,7 @@ contexts:
       push: inside-json-table-plan
     - match: \b(?i:outer|inner|union|cross)\b
       scope: keyword.other.json.sql
+    - include: reserved-words
     - include: other-names
 
 ###[ ON CLAUSES ]##############################################################
@@ -8309,6 +8318,7 @@ contexts:
       push: expect-user-defined-type-name
     - match: \b{{general_value_specification_constants}}\b
       scope: constant.language.sql
+    - include: reserved-words
     - include: other-names
     - include: else-pop
 
@@ -8521,8 +8531,7 @@ contexts:
 ###[ OBJECTS ]#################################################################
 
   database-names:
-    - include: reserved-words
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push: [database-name, single-identifier]
 
   database-name:
@@ -8568,8 +8577,7 @@ contexts:
     - include: immediately-pop
 
   expect-column-names:
-    - include: reserved-words
-    - match: (?=\S)
+    - match: '{{non_reserved_begin}}(?=\S)'
       push: [maybe-operator, column-name, single-identifier]
 
   expect-column-name:
@@ -8585,8 +8593,7 @@ contexts:
     - include: immediately-pop
 
   expect-constraint-names:
-    - include: reserved-words
-    - match: (?=\S)
+    - match: '{{non_reserved_begin}}(?=\S)'
       push: [constraint-name, single-identifier]
 
   expect-constraint-name:
@@ -8707,8 +8714,7 @@ contexts:
     - include: immediately-pop
 
   expect-index-names:
-    - include: reserved-words
-    - match: (?=\S)
+    - match: '{{non_reserved_begin}}(?=\S)'
       push: [index-name, single-identifier]
 
   expect-index-name:
@@ -8748,8 +8754,7 @@ contexts:
     - include: immediately-pop
 
   expect-partition-names:
-    - include: reserved-words
-    - match: (?=\S)
+    - match: '{{non_reserved_begin}}(?=\S)'
       push: [partition-name, single-identifier]
 
   expect-partition-name:
@@ -8832,8 +8837,7 @@ contexts:
     - include: immediately-pop
 
   expect-table-names:
-    - include: reserved-words
-    - match: (?=\S)
+    - match: '{{non_reserved_begin}}(?=\S)'
       push: [table-name, single-identifier]
 
   expect-table-name:
@@ -8856,8 +8860,7 @@ contexts:
     - include: immediately-pop
 
   expect-variable-names:
-    - include: reserved-words
-    - match: (?=\S)
+    - match: '{{non_reserved_begin}}(?=\S)'
       push: [variable-name, single-identifier]
 
   expect-variable-name:
@@ -8938,16 +8941,14 @@ contexts:
       push: expect-table-name
 
   other-names:
-    - include: reserved-words
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push:
         - other-name-meta
         - maybe-identifier-accessor
         - identifier-part
 
   role-names:
-    - include: reserved-words
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push: [role-name, user-identifier]
 
   role-name:
@@ -8956,8 +8957,7 @@ contexts:
     - include: immediately-pop
 
   table-names:
-    - include: reserved-words
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push: [table-name, single-identifier]
 
   table-name:
@@ -9710,6 +9710,10 @@ variables:
   string_escape: (?!)
 
   identifier_begin: (?=["\w])
+  # the begin of a token which is no reserved word (a quote, punctuation or another word)
+  non_reserved_begin: (?:(?=\W)|\b(?!{{reserved}}\b))
+  # the begin of a name: reserved words are never names
+  name_begin: '{{non_reserved_begin}}{{identifier_begin}}'
 
   simple_identifier: (?:\w+)
   simple_identifier_begin: (?=\w)

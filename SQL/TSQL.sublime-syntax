@@ -586,6 +586,7 @@ contexts:
       scope: keyword.other.sql
     - match: \b(?i:initiator|target|any)\b
       scope: constant.language.tsql
+    - include: reserved-words
     - include: other-names
 
 ###[ DDL CREATE CREDENTIAL STATEMENTS ]########################################
@@ -910,6 +911,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
+    - include: reserved-words
     - include: other-names
 
   tsql-maybe-event-session-attribute-value:
@@ -1128,6 +1130,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
+    - include: reserved-words
     - include: expect-column-names
 
   tsql-create-fulltext-index:
@@ -1224,6 +1227,7 @@ contexts:
     - match: \b(?i:filegroup)\b
       scope: keyword.other.tsql
       push: tsql-expect-filegroup-name
+    - include: reserved-words
     - include: other-names
 
 ###[ DDL CREATE KEY STATEMENTS ]###############################################
@@ -2276,6 +2280,7 @@ contexts:
       scope: keyword.other.ddl.sql
     - match: \b(?i:contract)\b
       scope: storage.type.tsql
+    - include: reserved-words
     - include: other-names
 
   tsql-inside-service-on-clause:
@@ -5854,6 +5859,7 @@ contexts:
     - include: tsql-trigger-on-clause
     - include: comma-separators
     - include: pop-before-statement-end
+    - include: reserved-words
     - include: other-names
 
 ###[ EXPRESSIONS ]#############################################################
@@ -6563,6 +6569,7 @@ contexts:
     - include: comma-separators
     - include: column-name-list
     - include: literals-and-variables
+    - include: reserved-words
     - include: expect-index-names
 
   tsql-maybe-on-failure-value:

@@ -92,6 +92,7 @@ contexts:
     - match: \b{{index_identifier_functions}}\b
       scope: support.function.scalar.cql
       push: maybe-function-call-argument-list
+    - include: reserved-words
     - include: expect-column-names
 
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
@@ -687,11 +688,13 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.cql
       set: inside-group
+    - include: reserved-words
     - include: expect-column-names
 
   cql-inside-partition-key-group:
     - include: group-end
     - include: comma-separators
+    - include: reserved-words
     - include: expect-column-names
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
