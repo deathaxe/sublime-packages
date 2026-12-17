@@ -47,7 +47,6 @@ contexts:
     - include: pgsql-create-event-trigger
     - include: pgsql-create-extension
     - include: pgsql-create-foreign-data-wrapper
-    - include: create-language
     - include: pgsql-create-operator
     - include: pgsql-create-policy
     - include: pgsql-create-publication
@@ -61,6 +60,7 @@ contexts:
     - include: create-cast
     - include: create-collation
     - include: create-domain
+    - include: create-language
     - include: create-sequence
     - include: create-transform
     - include: create-type
