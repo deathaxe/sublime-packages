@@ -162,7 +162,7 @@ contexts:
     - match: \b(?i:library)\b
       scope: keyword.other.sql
       set:
-        - mysql-library-meta
+        - library-meta
         - mysql-inside-create-library-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -206,11 +206,6 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       set: mysql-maybe-javascript-routine-body
 
-  mysql-library-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.library.sql
-    - include: immediately-pop
-
 ###[ DDL CREATE MASKING POLICY STATEMENTS ]####################################
 
   mysql-create-masking-policy:
@@ -223,7 +218,7 @@ contexts:
     - match: \b(?i:policy)\b
       scope: keyword.other.sql
       set:
-        - mysql-policy-meta
+        - policy-meta
         - inside-create-common-statement
         - mysql-maybe-masking-policy-parameter-list
         - expect-other-creation-name
@@ -241,11 +236,6 @@ contexts:
     - include: group-end
     - match: (?=\S)
       push: expect-parameter-name
-
-  mysql-policy-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.policy.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
@@ -321,7 +311,7 @@ contexts:
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
       set:
-        - mysql-tablespace-meta
+        - tablespace-meta
         - mysql-inside-tablespace-statement
         - expect-other-creation-name
 
@@ -370,11 +360,6 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: else-pop
-
-  mysql-tablespace-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.tablespace.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE USER STATEMENTS ]##############################################
 
@@ -495,7 +480,7 @@ contexts:
     - match: \b(?i:library)\b
       scope: keyword.other.sql
       set:
-        - mysql-library-meta
+        - library-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -508,7 +493,7 @@ contexts:
     - match: \b(?i:policy)\b
       scope: keyword.other.sql
       set:
-        - mysql-policy-meta
+        - policy-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -531,7 +516,7 @@ contexts:
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
       set:
-        - mysql-tablespace-meta
+        - tablespace-meta
         - mysql-inside-tablespace-statement
         - maybe-other-name
 
@@ -603,7 +588,7 @@ contexts:
     - match: \b(?i:library)\b
       scope: keyword.other.sql
       set:
-        - mysql-library-meta
+        - library-meta
         - mysql-inside-alter-library-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -944,7 +929,7 @@ contexts:
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
       set:
-        - mysql-tablespace-meta
+        - tablespace-meta
         - mysql-inside-tablespace-statement
         - maybe-other-name
 

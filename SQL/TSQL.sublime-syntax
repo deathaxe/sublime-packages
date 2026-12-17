@@ -1467,7 +1467,7 @@ contexts:
     - match: \b(?i:language)\b
       scope: keyword.other.sql
       set:
-        - tsql-language-meta
+        - language-meta
         - tsql-inside-create-language-statement
         - expect-other-creation-name
 
@@ -1476,11 +1476,6 @@ contexts:
     - include: tsql-create-from-keywords
     - include: tsql-option-groups
     - include: inside-create-common-statement
-
-  tsql-language-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.language.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE LIBRARY STATEMENTS ]###########################################
 
@@ -1495,7 +1490,7 @@ contexts:
     - match: \b(?i:library)\b
       scope: keyword.other.sql
       set:
-        - tsql-library-meta
+        - library-meta
         - tsql-inside-create-library-statement
         - expect-other-creation-name
 
@@ -1505,11 +1500,6 @@ contexts:
     - include: tsql-option-groups
     - include: tsql-option-list-with-clauses
     - include: inside-create-common-statement
-
-  tsql-library-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.library.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE LOGIN STATEMENTS ]#############################################
 
@@ -1978,15 +1968,10 @@ contexts:
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
       set:
-        - tsql-rule-meta
+        - rule-meta
         - inside-create-common-statement
         - maybe-assignment-as
         - expect-other-creation-name
-
-  tsql-rule-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.rule.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
@@ -2305,7 +2290,7 @@ contexts:
     - match: \b(?i:statistics)\b
       scope: keyword.other.sql
       set:
-        - tsql-statistics-meta
+        - statistics-meta
         - tsql-inside-create-statistics-statement
         - expect-other-creation-name
 
@@ -2314,11 +2299,6 @@ contexts:
     - include: column-name-lists
     - include: create-with-clauses
     - include: inside-create-common-statement
-
-  tsql-statistics-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statistics.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE SYNONYM STATEMENTS ]###########################################
 
@@ -3048,7 +3028,7 @@ contexts:
     - match: \b(?i:language)\b
       scope: keyword.other.sql
       set:
-        - tsql-language-meta
+        - language-meta
         - inside-drop-common-statement
         - maybe-other-name
 
@@ -3061,7 +3041,7 @@ contexts:
     - match: \b(?i:library)\b
       scope: keyword.other.sql
       set:
-        - tsql-library-meta
+        - library-meta
         - tsql-inside-drop-library-statement
         - maybe-other-name
 
@@ -3170,7 +3150,7 @@ contexts:
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
       set:
-        - tsql-rule-meta
+        - rule-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -3245,7 +3225,7 @@ contexts:
     - match: \b(?i:statistics)\b
       scope: keyword.other.sql
       set:
-        - tsql-statistics-meta
+        - statistics-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -3999,7 +3979,7 @@ contexts:
     - match: \b(?i:language)\b
       scope: keyword.other.sql
       set:
-        - tsql-language-meta
+        - language-meta
         - tsql-inside-alter-language-statement
         - maybe-other-name
 
@@ -4035,7 +4015,7 @@ contexts:
     - match: \b(?i:library)\b
       scope: keyword.other.sql
       set:
-        - tsql-library-meta
+        - library-meta
         - tsql-inside-alter-library-statement
         - maybe-other-name
 

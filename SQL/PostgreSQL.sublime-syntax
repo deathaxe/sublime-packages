@@ -413,7 +413,7 @@ contexts:
     - match: \b(?i:language)\b
       scope: keyword.other.sql
       set:
-        - pgsql-language-meta
+        - language-meta
         - pgsql-inside-create-language-statement
         - expect-other-creation-name
 
@@ -422,11 +422,6 @@ contexts:
       scope: keyword.other.ddl.psql
       push: expect-function-name
     - include: inside-create-common-statement
-
-  pgsql-language-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.language.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE OPERATOR STATEMENTS ]##########################################
 
@@ -572,7 +567,7 @@ contexts:
     - match: \b(?i:policy)\b
       scope: keyword.other.sql
       set:
-        - pgsql-policy-meta
+        - policy-meta
         - pgsql-inside-create-policy-statement
         - expect-other-creation-name
 
@@ -612,11 +607,6 @@ contexts:
       scope: keyword.other.sql
       set: maybe-group
     - include: else-pop
-
-  pgsql-policy-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.policy.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE PUBLICATION STATEMENTS ]#######################################
 
@@ -793,7 +783,7 @@ contexts:
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
       set:
-        - pgsql-rule-meta
+        - rule-meta
         - pgsql-inside-create-rule-statement
         - expect-other-creation-name
 
@@ -852,11 +842,6 @@ contexts:
       scope: keyword.other.verb.dml.sql
       pop: 1
     - include: else-pop
-
-  pgsql-rule-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.rule.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
@@ -996,7 +981,7 @@ contexts:
     - match: \b(?i:statistics)\b
       scope: keyword.other.sql
       set:
-        - pgsql-statistics-meta
+        - statistics-meta
         - pgsql-inside-create-statistics-statement
         - pgsql-maybe-statistics-kind-list
         - expect-other-creation-name
@@ -1030,11 +1015,6 @@ contexts:
     - include: comma-separators
     - match: '{{simple_identifier}}'
       scope: storage.modifier.psql
-
-  pgsql-statistics-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statistics.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE SUBSCRIPTION STATEMENTS ]######################################
 
@@ -1217,7 +1197,7 @@ contexts:
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
       set:
-        - pgsql-tablespace-meta
+        - tablespace-meta
         - pgsql-inside-create-tablespace-statement
         - expect-other-creation-name
 
@@ -1229,11 +1209,6 @@ contexts:
       scope: storage.modifier.psql
     - include: create-with-clauses
     - include: inside-create-common-statement
-
-  pgsql-tablespace-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.tablespace.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE TEXT SEARCH STATEMENTS ]#######################################
 
@@ -1590,7 +1565,7 @@ contexts:
     - match: \b(?i:language)\b
       scope: keyword.other.sql
       set:
-        - pgsql-language-meta
+        - language-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -1682,7 +1657,7 @@ contexts:
     - match: \b(?i:policy)\b
       scope: keyword.other.sql
       set:
-        - pgsql-policy-meta
+        - policy-meta
         - maybe-on-table-name-clause
         - maybe-other-name
         - maybe-if-exists-clause
@@ -1710,7 +1685,7 @@ contexts:
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
       set:
-        - pgsql-rule-meta
+        - rule-meta
         - maybe-on-table-name-clause
         - maybe-other-name
         - maybe-if-exists-clause
@@ -1755,7 +1730,7 @@ contexts:
     - match: \b(?i:statistics)\b
       scope: keyword.other.sql
       set:
-        - pgsql-statistics-meta
+        - statistics-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -1790,7 +1765,7 @@ contexts:
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
       set:
-        - pgsql-tablespace-meta
+        - tablespace-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -2254,7 +2229,7 @@ contexts:
     - match: \b(?i:language)\b
       scope: keyword.other.sql
       set:
-        - pgsql-language-meta
+        - language-meta
         - inside-alter-other-statement
         - maybe-other-name
         - maybe-alter-other-if-exists-clause
@@ -2352,7 +2327,7 @@ contexts:
     - match: \b(?i:policy)\b
       scope: keyword.other.sql
       set:
-        - pgsql-policy-meta
+        - policy-meta
         - pgsql-inside-alter-policy-statement
         - maybe-other-name
 
@@ -2444,7 +2419,7 @@ contexts:
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
       set:
-        - pgsql-rule-meta
+        - rule-meta
         - inside-alter-other-statement
         - maybe-on-table-name-clause
         - maybe-other-name
@@ -2494,7 +2469,7 @@ contexts:
     - match: \b(?i:statistics)\b
       scope: keyword.other.sql
       set:
-        - pgsql-statistics-meta
+        - statistics-meta
         - inside-alter-other-statement
         - maybe-other-name
         - maybe-alter-other-if-exists-clause
@@ -2677,7 +2652,7 @@ contexts:
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
       set:
-        - pgsql-tablespace-meta
+        - tablespace-meta
         - inside-alter-other-statement
         - maybe-other-name
         - maybe-alter-other-if-exists-clause

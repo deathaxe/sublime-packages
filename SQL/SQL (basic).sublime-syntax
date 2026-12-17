@@ -433,6 +433,20 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
+
+  language-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.language.sql
+    - include: immediately-pop
+
+###[ DDL CREATE LIBRARY STATEMENTS ]###########################################
+
+  library-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.library.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE ORDERING STATEMENTS ]##########################################
 
   create-ordering:
@@ -496,6 +510,13 @@ contexts:
   inside-create-other-statement:
     # hook for the options of dialect objects
     - include: inside-create-common-statement
+
+###[ DDL CREATE POLICY STATEMENTS ]############################################
+
+  policy-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.policy.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE PROPERTY GRAPH STATEMENTS ]####################################
 
@@ -695,6 +716,13 @@ contexts:
     - meta_scope: meta.role.sql
     - include: immediately-pop
 
+###[ DDL CREATE RULE STATEMENTS ]##############################################
+
+  rule-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.rule.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
   create-schema:
@@ -816,6 +844,13 @@ contexts:
   sequence-meta:
     - meta_include_prototype: false
     - meta_scope: meta.sequence.sql
+    - include: immediately-pop
+
+###[ DDL CREATE STATISTICS STATEMENTS ]########################################
+
+  statistics-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statistics.sql
     - include: immediately-pop
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
@@ -1037,6 +1072,13 @@ contexts:
   table-meta:
     - meta_include_prototype: false
     - meta_scope: meta.table.sql
+    - include: immediately-pop
+
+###[ DDL CREATE TABLESPACE STATEMENTS ]########################################
+
+  tablespace-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.tablespace.sql
     - include: immediately-pop
 
 ###[ DDL CREATE TRANSFORM STATEMENTS ]#########################################
