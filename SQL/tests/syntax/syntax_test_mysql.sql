@@ -4214,6 +4214,12 @@ CREATE EVENT IF NOT EXISTS event_name
 --                  ^^^^^^ support.function.sql
 --                         ^^^^^^^^^^ entity.name.event.sql
 
+-- CREATE EVENT <comment> IF NOT EXISTS <event name> ... (comments before IF)
+CREATE EVENT /* c */ IF NOT EXISTS e ON SCHEDULE AT now() DO SELECT 1;
+--                   ^^ meta.statement.create.sql meta.event.sql keyword.control.conditional.if.sql
+--                      ^^^ meta.statement.create.sql meta.event.sql keyword.operator.logical.sql
+--                                 ^ meta.statement.create.sql meta.event.sql entity.name.event.sql
+
 -- CREATE EVENT <event name> ON SCHEDULE AT <timestamp> + INTERVAL <interval> ...
 CREATE EVENT event_name
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.event

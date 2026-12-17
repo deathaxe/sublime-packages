@@ -4993,6 +4993,12 @@ CREATE EXTENSION IF NOT EXISTS extension_name WITH SCHEMA schema_name VERSION 1.
 --                                                                                ^^^^^^^ storage.modifier.psql
 --                                                                                       ^ punctuation.terminator.statement.sql
 
+-- CREATE EXTENSION <comment> IF NOT EXISTS <extension name> (comments before IF)
+CREATE EXTENSION /* c */ IF NOT EXISTS e;
+--                       ^^ meta.statement.create.sql meta.extension.sql keyword.control.conditional.if.sql
+--                          ^^^ meta.statement.create.sql meta.extension.sql keyword.operator.logical.sql
+--                                     ^ meta.statement.create.sql meta.extension.sql entity.name.namespace.psql
+
 -- CREATE EXTENSION IF NOT EXISTS <extension name> WITH SCHEMA <schema name>
 CREATE EXTENSION IF NOT EXISTS hstore WITH SCHEMA public;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.extension

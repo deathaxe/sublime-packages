@@ -73,7 +73,7 @@ contexts:
         - pgsql-extension-meta
         - pgsql-inside-create-extension-statement
         - pgsql-expect-extension-declaration-name
-        - pgsql-maybe-create-extension-if-exists-clause
+        - maybe-if-exists-clause
 
   pgsql-extension-meta:
     - meta_include_prototype: false
@@ -102,10 +102,6 @@ contexts:
 
   pgsql-create-extension-with-option-list:
     - include: pgsql-create-extension-option-list
-
-  pgsql-maybe-create-extension-if-exists-clause:
-    - meta_include_prototype: false
-    - include: maybe-if-exists-clause
 
   inside-create-with-clause:
     # <with parameter clause> ::= WITH ( <parameter> [ = <value> ] [ , ... ] )

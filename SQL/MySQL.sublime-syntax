@@ -122,7 +122,7 @@ contexts:
         - mysql-event-meta
         - mysql-inside-create-event-statement
         - expect-event-creation-name
-        - mysql-maybe-create-event-if-exists-clause
+        - maybe-if-exists-clause
 
   mysql-event-meta:
     - meta_include_prototype: false
@@ -132,10 +132,6 @@ contexts:
   mysql-inside-create-event-statement:
     - include: mysql-event-option-list
     - include: pop-before-reserved-word
-
-  mysql-maybe-create-event-if-exists-clause:
-    - meta_include_prototype: false
-    - include: maybe-if-exists-clause
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
@@ -399,11 +395,7 @@ contexts:
         - mysql-maybe-create-user-name-list
         - mysql-maybe-user-identification
         - expect-role-name-declaration
-        - mysql-maybe-create-user-if-exists-clause
-
-  mysql-maybe-create-user-if-exists-clause:
-    - meta_include_prototype: false
-    - include: maybe-if-exists-clause
+        - maybe-if-exists-clause
 
   mysql-maybe-create-user-name-list:
     - match: ','
@@ -601,11 +593,7 @@ contexts:
         - mysql-event-meta
         - mysql-inside-create-event-statement
         - expect-event-name
-        - mysql-maybe-alter-event-if-exists-clause
-
-  mysql-maybe-alter-event-if-exists-clause:
-    - meta_include_prototype: false
-    - include: maybe-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER LIBRARY STATEMENTS ]############################################
 
@@ -981,11 +969,7 @@ contexts:
         - mysql-maybe-user-identification-list
         - mysql-maybe-user-identification
         - expect-role-name
-        - mysql-maybe-alter-user-if-exists-clause
-
-  mysql-maybe-alter-user-if-exists-clause:
-    - meta_include_prototype: false
-    - include: maybe-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
