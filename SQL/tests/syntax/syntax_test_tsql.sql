@@ -6068,6 +6068,81 @@ CREATE CERTIFICATE c FROM EXECUTABLE FILE = 'c.dll';
 --                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
+-- CREATE CERTIFICATE <certificate name> FROM FILE = <path> WITH PRIVATE KEY ( FILE = <path> , DECRYPTION BY PASSWORD = <password> ) ;
+CREATE CERTIFICATE c FROM FILE = 'x' WITH PRIVATE KEY (FILE = 'y', DECRYPTION BY PASSWORD = 'p');
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.certificate
+--^^^^^ meta.statement.create.sql - meta.certificate
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql - meta.clause
+--                                   ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql - meta.group
+--                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql meta.group.sql
+--                                                                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.certificate - meta.clause - meta.group
+--                                   ^^^^ keyword.other.sql
+--                                        ^^^^^^^ constant.language.with.tsql
+--                                                ^^^ constant.language.with.tsql
+--                                                    ^ punctuation.section.group.begin.sql
+--                                                     ^^^^ storage.type.tsql
+--                                                          ^ keyword.operator.assignment.sql
+--                                                            ^^^ meta.string.sql string.quoted.single.sql
+--                                                               ^ punctuation.separator.sequence.sql
+--                                                                 ^^^^^^^^^^ keyword.other.tsql
+--                                                                            ^^ keyword.other.sql
+--                                                                               ^^^^^^^^ storage.type.tsql
+--                                                                                        ^ keyword.operator.assignment.sql
+--                                                                                          ^^^ meta.string.sql string.quoted.single.sql
+--                                                                                             ^ punctuation.section.group.end.sql
+
+-- CREATE CERTIFICATE <certificate name> FROM BINARY = <bits> WITH FORMAT = 'PFX' , PRIVATE KEY ( BINARY = <bits> , DECRYPTION BY PASSWORD = <password> , ENCRYPTION BY PASSWORD = <password> ) ;
+CREATE CERTIFICATE c FROM BINARY = 0x01 WITH FORMAT = 'PFX', PRIVATE
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql - meta.group
+--                                           ^^^^^^ constant.language.with.tsql
+--                                                    ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                         ^ punctuation.separator.sequence.sql
+--                                                           ^^^^^^^ constant.language.with.tsql
+KEY
+-- <- meta.statement.create.sql meta.certificate.sql meta.clause.with.sql constant.language.with.tsql - meta.group
+(
+-- <- meta.statement.create.sql meta.certificate.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
+    BINARY = 0x02,
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^ storage.type.tsql
+--         ^ keyword.operator.assignment.sql
+--           ^^^^ meta.number.integer.hexadecimal.tsql
+--               ^ punctuation.separator.sequence.sql
+    DECRYPTION BY PASSWORD = 'p',
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^ keyword.other.tsql
+--             ^^ keyword.other.sql
+--                ^^^^^^^^ storage.type.tsql
+--                         ^ keyword.operator.assignment.sql
+--                           ^^^ meta.string.sql string.quoted.single.sql
+--                              ^ punctuation.separator.sequence.sql
+    ENCRYPTION BY PASSWORD = 'q'
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql meta.group.sql
+--  ^^^^^^^^^^ keyword.other.tsql
+--             ^^ keyword.other.sql
+--                ^^^^^^^^ storage.type.tsql
+--                         ^ keyword.operator.assignment.sql
+--                           ^^^ meta.string.sql string.quoted.single.sql
+);
+-- <- meta.statement.create.sql meta.certificate.sql meta.clause.with.sql meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE CERTIFICATE <certificate name> FROM FILE = <path> WITH PRIVATE KEY ( FILE = <path> (unclosed group)
+CREATE CERTIFICATE c FROM FILE = 'x' WITH PRIVATE KEY (FILE = 'y';
+--                                                    ^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql meta.group.sql
+--                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.certificate - meta.clause - meta.group
+
+-- CREATE CERTIFICATE <certificate name> FROM FILE = <path> WITH PRIVATE (incomplete)
+CREATE CERTIFICATE c FROM FILE = 'x' WITH PRIVATE;
+--                                   ^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql
+--                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.certificate - meta.clause
+--                                        ^^^^^^^ constant.language.with.tsql
+
+-- CREATE CERTIFICATE <certificate name> FROM FILE = <path> WITH PRIVATE KEY (incomplete)
+CREATE CERTIFICATE c FROM FILE = 'x' WITH PRIVATE KEY;
+--                                   ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.certificate.sql meta.clause.with.sql
+--                                                   ^ punctuation.terminator.statement.sql - meta.statement - meta.certificate - meta.clause
+--                                                ^^^ constant.language.with.tsql
+
 -- CREATE CERTIFICATE <certificate name> FROM ASSEMBLY <assembly name> ;
 CREATE CERTIFICATE c FROM ASSEMBLY a;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.certificate

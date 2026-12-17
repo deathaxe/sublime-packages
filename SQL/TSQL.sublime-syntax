@@ -525,6 +525,7 @@ contexts:
     #   [ AUTHORIZATION <user name> ] { FROM <existing keys> | <generate new keys> }
     # <existing keys> ::= ASSEMBLY <assembly name>
     #   | { [ EXECUTABLE ] FILE = <path> | BINARY = <bits> }
+    #   [ WITH [ FORMAT = 'PFX' , ] PRIVATE KEY ( <private key options> ) ]
     # <generate new keys> ::= [ ENCRYPTION BY PASSWORD = <password> ]
     #   WITH SUBJECT = <certificate subject name> [ , <date options> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
@@ -544,7 +545,11 @@ contexts:
     - include: authorization-clauses
     - include: tsql-file-source-from-clauses
     - include: tsql-encryption-clauses
-    - include: create-with-clauses
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-inside-create-certificate-with-clause
     - include: inside-create-common-statement
 
   tsql-file-source-from-clauses:
@@ -571,6 +576,41 @@ contexts:
     - match: \b(?i:assembly)\b
       scope: storage.type.tsql
       set: maybe-other-name
+
+  tsql-inside-create-certificate-with-clause:
+    # <create certificate with clause> ::= WITH { [ FORMAT = 'PFX' , ] PRIVATE KEY
+    #   ( <private key options> ) | SUBJECT = <certificate subject name> [ , ... ] }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
+    # (other options: <create with clause>)
+    - match: \b(?i:private)\b
+      scope: constant.language.with.tsql
+      push: tsql-maybe-private-key-keyword
+    - include: inside-create-with-clause
+
+  tsql-maybe-private-key-keyword:
+    - match: \b(?i:key)\b
+      scope: constant.language.with.tsql
+      set: tsql-maybe-private-key-group
+    - include: else-pop
+
+  tsql-maybe-private-key-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-private-key-group
+    - include: else-pop
+
+  tsql-inside-private-key-group:
+    # <private key options> ::= { FILE | BINARY } = { <path> | <bits> }
+    #   [ , DECRYPTION BY PASSWORD = <password> ] [ , ENCRYPTION BY PASSWORD = <password> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - match: \b(?i:file|binary)\b
+      scope: storage.type.tsql
+      push: tsql-maybe-string-assignment-value
+    - include: tsql-encryption-clauses
+    - include: expressions
 
 ###[ DDL CREATE CONTRACT STATEMENTS ]##########################################
 
