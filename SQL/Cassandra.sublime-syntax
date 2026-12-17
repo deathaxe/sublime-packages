@@ -166,6 +166,8 @@ contexts:
   cql-using-class-clauses:
     # <using class clause> ::= USING <string literal>
     # (the class of an index type or trigger)
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/triggers.html#create-trigger-statement
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: maybe-single-string
@@ -197,6 +199,7 @@ contexts:
   cql-maybe-user-options:
     # see <create user statement>, <alter user statement>
     # <user option> ::= SUPERUSER | NOSUPERUSER
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-user-statement
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -348,6 +351,9 @@ contexts:
   cql-alter-with-clauses:
     # <alter with clause> ::= WITH { <options> | <role options> | <table options> }
     # (ALTER KEYSPACE | ROLE | MATERIALIZED VIEW)
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -547,10 +553,12 @@ contexts:
     # IF NOT EXISTS | IF { EXISTS | <condition> [ AND <condition> ... ] }
     # <condition> ::= <simple selection> <operator> <term>
     # (NOT, EXISTS and the conditions are expressions of the statement)
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
     - include: if-keywords
 
   cql-maybe-update-parameters:
     # <update parameter> ::= { TIMESTAMP | TTL } { <unsigned integer> | <bind marker> }
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
     - match: \b(?i:timestamp|ttl)\b
       scope: storage.modifier.cql
     - include: logical-operators
@@ -774,6 +782,7 @@ contexts:
 
   cql-inside-grant-on-all-functions-clause:
     # <grant on all functions clause> ::= ALL FUNCTIONS [ IN KEYSPACE <keyspace name> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
     - match: \b(?i:in)\b
       scope: keyword.other.sql
     - include: cql-keyspace-resource
