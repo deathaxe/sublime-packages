@@ -1599,7 +1599,7 @@ contexts:
   routine-statement-list-item:
     # a statement of a routine body
     - include: pop-before-routine-statement-end
-    - include: psm-statement-list-item
+    - include: procedural-statement-list-item
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
@@ -4312,10 +4312,11 @@ contexts:
     # a statement of a branch of a CASE statement
     - match: (?=\b(?i:when|else|end)\b)
       pop: 1
-    - include: psm-statement-list-item
+    - include: procedural-statement-list-item
 
-  psm-statement-list-item:
-    # a statement of a <statement list>, nested compound statements included
+  procedural-statement-list-item:
+    # a statement of a <statement list> of procedural code (routine bodies, compound and
+    # control statements), nested compound statements included
     - include: pop-before-terminator
     - include: control-statement
     - include: statement
@@ -4378,7 +4379,7 @@ contexts:
   compound-statement-list-item:
     # a statement of a compound statement (END alone ends the compound statement)
     - include: pop-before-compound-statement-end
-    - include: psm-statement-list-item
+    - include: procedural-statement-list-item
 
   maybe-begin-atomic-keyword:
     # see <compound statement>: [ [ NOT ] ATOMIC ]
@@ -4554,7 +4555,7 @@ contexts:
     # a statement of a loop statement
     - match: (?=\b(?i:until|end)\b)
       pop: 1
-    - include: psm-statement-list-item
+    - include: procedural-statement-list-item
 
   maybe-do-keyword:
     - match: \b(?i:do)\b
@@ -4646,7 +4647,7 @@ contexts:
     # a statement of a branch of an IF statement
     - match: (?=\b(?:{{elseif_keywords}}|(?i:else|end))\b)
       pop: 1
-    - include: psm-statement-list-item
+    - include: procedural-statement-list-item
 
   leave-statement:
     # used by AnsiSQL and MySQL
