@@ -1066,8 +1066,9 @@ contexts:
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   inside-create-table-statement:
-    # <create table statement> ::= CREATE [ <persistence mode> ] TABLE [ IF NOT EXISTS ]
-    #   <table name> { ( [ <table element> [ , ... ] ] ) [ INHERITS ( <table name> [ , ... ] ) ]
+    # <create table statement> ::= CREATE [ <persistence mode> ] TABLE
+    #   [ IF NOT EXISTS ] <table name>
+    #   { ( [ <table element> [ , ... ] ] ) [ INHERITS ( <table name> [ , ... ] ) ]
     #   | PARTITION OF <table name> [ ( ... ) ] { FOR VALUES <partition bound spec> | DEFAULT } }
     #   [ <partition by clause> ] [ USING <table access method> ]
     #   [ WITH ( <storage parameter> [ = <expression> ] [ , ... ] ) | WITHOUT OIDS ]
@@ -1075,8 +1076,8 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html
     - meta_prepend: true
     # <partition by clause> ::= PARTITION BY { RANGE | LIST | HASH }
-    #   ( { <column name>
-    #   | ( <expression> ) } [ COLLATE <collation name> ] [ <opclass> ] [ , ... ] )
+    #   ( { <column name> | ( <expression> ) } [ COLLATE <collation name> ] [ <opclass> ]
+    #   [ , ... ] )
     # <partition of clause> ::= PARTITION OF <table name>
     #   { FOR VALUES <partition bound spec> | DEFAULT }
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-PARTITION-BY
@@ -1467,8 +1468,8 @@ contexts:
 ###[ DDL DROP CONVERSION STATEMENTS ]##########################################
 
   pgsql-drop-conversion:
-    # <drop conversion statement> ::= DROP CONVERSION [ IF EXISTS ] <conversion name> [ CASCADE
-    #   | RESTRICT ]
+    # <drop conversion statement> ::= DROP CONVERSION [ IF EXISTS ] <conversion name>
+    #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropconversion.html
     - match: \b(?i:conversion)\b
       scope: keyword.other.ddl.sql
@@ -1634,8 +1635,8 @@ contexts:
 
   pgsql-drop-owned:
     # <drop owned statement> ::= DROP OWNED BY
-    #   { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [ , ... ] [ CASCADE
-    #   | RESTRICT ]
+    #   { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [ , ... ]
+    #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-drop-owned.html
     - match: \b(?i:owned)\b
       scope: keyword.other.ddl.psql
@@ -1712,8 +1713,8 @@ contexts:
 ###[ DDL DROP SERVER STATEMENTS ]##############################################
 
   pgsql-drop-server:
-    # <drop server statement> ::= DROP SERVER [ IF EXISTS ] <server name> [ , ... ] [ CASCADE
-    #   | RESTRICT ]
+    # <drop server statement> ::= DROP SERVER [ IF EXISTS ] <server name> [ , ... ]
+    #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropserver.html
     - match: \b(?i:server)\b
       scope: keyword.other.sql
@@ -1740,8 +1741,8 @@ contexts:
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
   inside-drop-table-statement:
-    # <drop table statement> ::= DROP TABLE [ IF EXISTS ] <table name> [ , ... ] [ CASCADE
-    #   | RESTRICT ]
+    # <drop table statement> ::= DROP TABLE [ IF EXISTS ] <table name> [ , ... ]
+    #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droptable.html
     - meta_prepend: true
     - include: table-name-separators
@@ -2028,8 +2029,9 @@ contexts:
 ###[ DDL ALTER COLLATION STATEMENTS ]##########################################
 
   pgsql-alter-collation:
-    # <alter collation statement> ::= ALTER COLLATION <collation name> { REFRESH VERSION
-    #   | RENAME TO <collation name> | OWNER TO <role name> | SET SCHEMA <schema name> }
+    # <alter collation statement> ::= ALTER COLLATION <collation name>
+    #   { REFRESH VERSION | RENAME TO <collation name> | OWNER TO <role name>
+    #   | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-altercollation.html
     - match: \b(?i:collation)\b
       scope: keyword.other.sql
@@ -2250,8 +2252,8 @@ contexts:
 ###[ DDL ALTER OPERATOR STATEMENTS ]###########################################
 
   pgsql-alter-operator:
-    # <alter operator statement> ::= ALTER OPERATOR <operator name> ( { <left type>
-    #   | NONE } , <right type> )
+    # <alter operator statement> ::= ALTER OPERATOR <operator name>
+    #   ( { <left type> | NONE } , <right type> )
     #   { OWNER TO <role name> | SET SCHEMA <schema name>
     #   | SET ( { RESTRICT = <function name> | JOIN = <function name> | COMMUTATOR = <com op>
     #   | NEGATOR = <neg op> | HASHES | MERGES } [ , ... ] ) }
@@ -2423,8 +2425,8 @@ contexts:
   inside-alter-schema-statement:
     # <alter database statement> ::= ALTER DATABASE <database name> [ [ WITH ] <option> [ ... ] ]
     #   | RENAME TO <database name> | OWNER TO <role name> | SET TABLESPACE <tablespace name>
-    #   | REFRESH COLLATION VERSION | SET <configuration parameter> { TO | = } { <expression>
-    #   | DEFAULT }
+    #   | REFRESH COLLATION VERSION | SET <configuration parameter> { TO | = }
+    #   { <expression> | DEFAULT }
     #   | SET <configuration parameter> FROM CURRENT | RESET { <configuration parameter> | ALL }
     # <option> ::= ALLOW_CONNECTIONS <allowconn> | CONNECTION LIMIT <connlimit>
     #   | IS_TEMPLATE <istemplate>
@@ -2458,8 +2460,9 @@ contexts:
 ###[ DDL ALTER STATISTICS STATEMENTS ]#########################################
 
   pgsql-alter-statistics:
-    # <alter statistics statement> ::= ALTER STATISTICS <statistics name> { OWNER TO <role name>
-    #   | RENAME TO <statistics name> | SET SCHEMA <schema name> | SET STATISTICS <new target> }
+    # <alter statistics statement> ::= ALTER STATISTICS <statistics name>
+    #   { OWNER TO <role name> | RENAME TO <statistics name> | SET SCHEMA <schema name>
+    #   | SET STATISTICS <new target> }
     # https://www.postgresql.org/docs/current/sql-alterstatistics.html
     - match: \b(?i:statistics)\b
       scope: keyword.other.sql
@@ -3750,8 +3753,8 @@ contexts:
 
   expect-function-characteristic-list:
     # <create function statement> ::= CREATE [ OR REPLACE ] FUNCTION <function name>
-    #   ( [ [ <argmode> ] [ <parameter name> ] <data type> [ { DEFAULT
-    #   | = } <expression> ] [ , ... ] ] )
+    #   ( [ [ <argmode> ] [ <parameter name> ] <data type> [ { DEFAULT | = } <expression> ]
+    #   [ , ... ] ] )
     #   [ RETURNS <rettype> | RETURNS TABLE ( <column name> <data type> [ , ... ] ) ]
     #   { LANGUAGE <language name> | ... | AS <definition> | AS <obj file> , <link symbol>
     #   | <statement list> } ...

@@ -485,8 +485,8 @@ contexts:
   maybe-select-modifiers:
     # <select statement> ::= SELECT [ JSON | DISTINCT ] { <select clause> | * }
     #   FROM <table name> [ WHERE <where clause> ] [ GROUP BY <group by clause> ]
-    #   [ ORDER BY <ordering clause> ] [ PER PARTITION LIMIT { <unsigned integer>
-    #   | <bind marker> } ]
+    #   [ ORDER BY <ordering clause> ]
+    #   [ PER PARTITION LIMIT { <unsigned integer> | <bind marker> } ]
     #   [ LIMIT { <unsigned integer> | <bind marker> } ] [ ALLOW FILTERING ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/json.html#select-json

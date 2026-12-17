@@ -1026,8 +1026,8 @@ contexts:
     # <explain statement> ::=
     #     { EXPLAIN | DESCRIBE | DESC } [ <explain type> ] [ INTO <variable name> ]
     #     { [ <schema spec> ] <explainable statement> | FOR CONNECTION <connection id> }
-    #   | { EXPLAIN | DESCRIBE | DESC } ANALYZE [ FORMAT = { TREE
-    #   | JSON } ] [ INTO <variable name> ]
+    #   | { EXPLAIN | DESCRIBE | DESC } ANALYZE [ FORMAT = { TREE | JSON } ]
+    #   [ INTO <variable name> ]
     #     [ <schema spec> ] <query expression>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:explain|describe)\b
@@ -1562,8 +1562,8 @@ contexts:
     # <joined table> ::=
     #     <table or subquery> { [ INNER | CROSS ] JOIN | STRAIGHT_JOIN } <table factor>
     #     [ <join specification> ]
-    #   | <table or subquery> { LEFT
-    #   | RIGHT } [ OUTER ] JOIN <table or subquery> <join specification>
+    #   | <table or subquery> { LEFT | RIGHT }
+    #   [ OUTER ] JOIN <table or subquery> <join specification>
     #   | <table or subquery> NATURAL [ INNER | { LEFT | RIGHT } [ OUTER ] ] JOIN <table factor>
     # https://dev.mysql.com/doc/refman/26.10/en/join.html
     # https://mariadb.com/kb/en/join-syntax
@@ -2023,8 +2023,9 @@ contexts:
       push:
         - with-clause-meta
         - mysql-inside-grant-with-clause
-    # AS <role name> [ WITH ROLE { DEFAULT | NONE | ALL [ EXCEPT <role name> [ , ... ] ]
-    #   | <role name> [ , ... ] } ]
+    # AS <role name>
+    #   [ WITH ROLE
+    #   { DEFAULT | NONE | ALL [ EXCEPT <role name> [ , ... ] ] | <role name> [ , ... ] } ]
     - include: grant-as-clauses
     - include: else-pop
 

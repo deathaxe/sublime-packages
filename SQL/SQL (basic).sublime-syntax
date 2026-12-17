@@ -7156,8 +7156,9 @@ contexts:
     - include: else-pop
 
   table-or-subquery:
-    # <table or subquery> ::= [ LATERAL ] { <table name> | ONLY ( <table name> )
-    #   | <query expression group> | <table function call> | ... } [ <table alias> ]
+    # <table or subquery> ::= [ LATERAL ]
+    #   { <table name> | ONLY ( <table name> ) | <query expression group> | <table function call>
+    #   | ... } [ <table alias> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
     - meta_include_prototype: false
     - include: comments
@@ -8386,8 +8387,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-formatted-column-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-column-empty-behavior
     # <JSON table exists column definition> ::= <column name> <data type> EXISTS
-    #   [ PATH <JSON table column path specification> ] [ { TRUE | FALSE | UNKNOWN
-    #   | ERROR } ON ERROR ]
+    #   [ PATH <JSON table column path specification> ]
+    #   [ { TRUE | FALSE | UNKNOWN | ERROR } ON ERROR ]
     # (a vendor extension of PostgreSQL, MySQL and Oracle)
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-SQLJSON-TABLE
     - include: pop-before-terminator
@@ -9828,8 +9829,8 @@ contexts:
     - match: \b(?i:overlaps)\b(?=\s*\()
       scope: keyword.operator.comparison.sql
     # <unique predicate> ::= UNIQUE <query expression group>
-    # <match predicate part 2> ::= MATCH [ UNIQUE ] [ SIMPLE | PARTIAL
-    #   | FULL ] <query expression group>
+    # <match predicate part 2> ::= MATCH [ UNIQUE ]
+    #   [ SIMPLE | PARTIAL | FULL ] <query expression group>
     # UNIQUE and MATCH predicates take a table subquery
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2

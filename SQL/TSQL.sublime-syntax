@@ -1427,8 +1427,8 @@ contexts:
     # <create master key statement> ::= CREATE MASTER KEY
     #   [ ENCRYPTION BY PASSWORD = <password> ]
     # <alter master key statement> ::= ALTER MASTER KEY { [ FORCE ] REGENERATE WITH ENCRYPTION BY
-    #   PASSWORD = <password> | { ADD | DROP } ENCRYPTION BY { SERVICE MASTER KEY
-    #   | PASSWORD = <password> } }
+    #   PASSWORD = <password> | { ADD | DROP } ENCRYPTION BY
+    #   { SERVICE MASTER KEY | PASSWORD = <password> } }
     # <drop master key statement> ::= DROP MASTER KEY
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-master-key-transact-sql
@@ -1517,8 +1517,9 @@ contexts:
 
   tsql-create-login:
     # <create login statement> ::= CREATE LOGIN <role name>
-    #   { WITH <option list> | FROM { WINDOWS [ WITH <windows options> [ , ... ] ]
-    #   | EXTERNAL PROVIDER | CERTIFICATE <certificate name>
+    #   { WITH <option list> | FROM
+    #   { WINDOWS [ WITH <windows options> [ , ... ] ] | EXTERNAL PROVIDER
+    #   | CERTIFICATE <certificate name>
     #   | ASYMMETRIC KEY <asymmetric key name> } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-login-transact-sql
     - match: \b(?i:login)\b
@@ -1996,8 +1997,9 @@ contexts:
     #   [ CONTAINMENT = { NONE | PARTIAL } ] [ ON [ PRIMARY ] <filespec> [ , ... ]
     #   [ , <filegroup> [ , ... ] ] [ LOG ON <filespec> [ , ... ] ] ]
     #   [ COLLATE <collation name> ] [ WITH <option> [ , ... ] ]
-    #   | ... ON <filespec> [ , ... ] FOR { ATTACH [ WITH <attach database option> [ , ... ] ]
-    #   | ATTACH_REBUILD_LOG } | ... ON <filespec> [ , ... ] AS SNAPSHOT OF <database name>
+    #   | ... ON <filespec> [ , ... ] FOR
+    #   { ATTACH [ WITH <attach database option> [ , ... ] ] | ATTACH_REBUILD_LOG }
+    #   | ... ON <filespec> [ , ... ] AS SNAPSHOT OF <database name>
     # <create database statement> (Azure SQL Database) ::= CREATE DATABASE <database name>
     #   [ COLLATE <collation name> ] [ ( <edition options> [ , ... ] ) ] [ WITH <with options> ]
     #   | ... AS COPY OF [ <source server name> . ] <database name> ...
@@ -2041,8 +2043,9 @@ contexts:
   tsql-inside-create-database-on-clause:
     # see <create database statement>: ON [ PRIMARY ] <filespec> [ , ... ] [ , <filegroup>
     #   [ , ... ] ]
-    # <filespec> ::= ( NAME = <logical file name> , FILENAME = { <file name>
-    #   | <filestream path> } [ , SIZE = <size> [ KB | MB | GB | TB ] ] [ , MAXSIZE = { <max size>
+    # <filespec> ::=
+    #   ( NAME = <logical file name> , FILENAME = { <file name> | <filestream path> }
+    #   [ , SIZE = <size> [ KB | MB | GB | TB ] ] [ , MAXSIZE = { <max size>
     #   [ KB | MB | GB | TB ] | UNLIMITED } ] [ , FILEGROWTH = <growth increment>
     #   [ KB | MB | GB | TB | % ] ] )
     # <filegroup> ::= FILEGROUP <filegroup name> [ [ CONTAINS FILESTREAM ] [ DEFAULT ]
@@ -2444,8 +2447,8 @@ contexts:
   tsql-create-user:
     # <create user statement> ::= CREATE USER <user name>
     #   [ { FOR | FROM } LOGIN <role name> | WITHOUT LOGIN | FROM EXTERNAL PROVIDER
-    #   | { FOR | FROM } CERTIFICATE <certificate name> | { FOR
-    #   | FROM } ASYMMETRIC KEY <asymmetric key name> ]
+    #   | { FOR | FROM } CERTIFICATE <certificate name>
+    #   | { FOR | FROM } ASYMMETRIC KEY <asymmetric key name> ]
     #   [ WITH <limited options list> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
     - match: \b(?i:user)\b
@@ -3903,8 +3906,8 @@ contexts:
     #   | DROP ( <column name> [ , ... ] ) [ WITH NO POPULATION ]
     #   | START { FULL | INCREMENTAL | UPDATE } POPULATION | { STOP | PAUSE | RESUME } POPULATION
     #   | SET STOPLIST [ = ] { OFF | SYSTEM | <stoplist name> } [ WITH NO POPULATION ]
-    #   | SET SEARCH PROPERTY LIST [ = ] { OFF
-    #   | <search property list name> } [ WITH NO POPULATION ] }
+    #   | SET SEARCH PROPERTY LIST [ = ] { OFF | <search property list name> }
+    #   [ WITH NO POPULATION ] }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-index-transact-sql
     - match: \b(?i:index)\b
       scope: keyword.other.sql
@@ -4438,8 +4441,8 @@ contexts:
     #   [ ON QUEUE [ <schema name> . ] <queue name> ]
     #   [ ( { ADD | DROP } CONTRACT <contract name> [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-transact-sql
-    # <alter service master key statement> ::= ALTER SERVICE MASTER KEY [ [ FORCE ] REGENERATE
-    #   | WITH { OLD_ACCOUNT = <role name> , OLD_PASSWORD = <password>
+    # <alter service master key statement> ::= ALTER SERVICE MASTER KEY
+    #   [ [ FORCE ] REGENERATE | WITH { OLD_ACCOUNT = <role name> , OLD_PASSWORD = <password>
     #   | NEW_ACCOUNT = <role name> , NEW_PASSWORD = <password> } ]
     # (SERVICE MASTER on one line: the master key tree takes MASTER KEY)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-master-key-transact-sql
@@ -5220,8 +5223,9 @@ contexts:
 
   cursor-statement:
     # <open statement> ::= OPEN { [ GLOBAL ] <cursor name> | <variable name> }
-    # <fetch statement> ::= FETCH [ [ NEXT | PRIOR | FIRST | LAST | ABSOLUTE { <n> | <nvar> }
-    #   | RELATIVE { <n> | <nvar> } ] FROM ] { [ GLOBAL ] <cursor name> | <variable name> }
+    # <fetch statement> ::= FETCH
+    #   [ [ NEXT | PRIOR | FIRST | LAST | ABSOLUTE { <n> | <nvar> } | RELATIVE { <n> | <nvar> } ]
+    #   FROM ] { [ GLOBAL ] <cursor name> | <variable name> }
     #   [ INTO <variable name> [ , ... ] ]
     # <close statement> ::= CLOSE { [ GLOBAL ] <cursor name> | <variable name> }
     # <deallocate statement> ::= DEALLOCATE { [ GLOBAL ] <cursor name> | <variable name> }
@@ -5363,8 +5367,8 @@ contexts:
   tsql-expect-execute-module:
     # <execute statement> ::= [ { EXEC | EXECUTE } ] [ <return status> = ]
     #   { <procedure name> [ ; <numeric literal> ] | <module name var> }
-    #   [ [ <parameter name> = ] { <expression> | <variable name> [ OUTPUT ]
-    #   | [ DEFAULT ] } ] [ , ... ]
+    #   [ [ <parameter name> = ] { <expression> | <variable name> [ OUTPUT ] | [ DEFAULT ] } ]
+    #   [ , ... ]
     #   [ WITH <execute option> [ , ... ] ]
     #   | { EXEC | EXECUTE } ( { <string variable> | [ N ] <tsql string> } [ + ... ] )
     #   [ AS { LOGIN | USER } = <role name> ] [ AT <linked server name> ]
