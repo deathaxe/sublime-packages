@@ -3163,17 +3163,9 @@ contexts:
       push:
         - pgsql-maybe-for-loop-in-clause
         - expect-variable-name
-    # <raise statement> ::= RAISE [ <level> ] <format> [ , <expression> [ , ... ] ]
-    #   [ USING <raise option> { = | := } <expression> [ , ... ] ]
-    #   | RAISE [ <level> ] <condition name> [ USING ... ]
-    #   | RAISE [ <level> ] SQLSTATE <sqlstate> [ USING ... ]
-    #   | RAISE [ <level> ] USING <raise option> { = | := } <expression> [ , ... ] | RAISE
-    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
-    - match: \b(?i:raise)\b
-      scope: keyword.control.flow.raise.psql
-      push:
-        - pgsql-inside-raise-statement
-        - pgsql-maybe-raise-level
+    # see <raise statement> (outside function bodies)
+    - match: (?=\b(?i:raise)\b)
+      push: pgsql-raise-statement
     - include: psm-end-keywords
     - include: exit-statements
     - include: if-statements
@@ -3220,6 +3212,7 @@ contexts:
     - include: pgsql-exit-statement
     - include: pgsql-for-statement
     - include: pgsql-foreach-statement
+    - include: pgsql-raise-statement
     - include: while-statement
 
   pgsql-exit-statement:
@@ -3338,15 +3331,18 @@ contexts:
     - include: numbers
     - include: else-pop
 
-  inside-return-statement:
-    # see <return statement>: RETURN NEXT | RETURN QUERY
-    - meta_prepend: true
-    - match: \b(?i:next)\b
-      scope: keyword.control.flow.return.sql
-      pop: 1
-    - match: \b(?i:query)\b
-      scope: keyword.control.flow.return.sql
-      set: maybe-query-expression-group
+  pgsql-raise-statement:
+    # <raise statement> ::= RAISE [ <level> ] <format> [ , <expression> [ , ... ] ]
+    #   [ USING <raise option> { = | := } <expression> [ , ... ] ]
+    #   | RAISE [ <level> ] <condition name> [ USING ... ]
+    #   | RAISE [ <level> ] SQLSTATE <sqlstate> [ USING ... ]
+    #   | RAISE [ <level> ] USING <raise option> { = | := } <expression> [ , ... ] | RAISE
+    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
+    - match: \b(?i:raise)\b
+      scope: keyword.control.flow.raise.psql
+      set:
+        - pgsql-inside-raise-statement
+        - pgsql-maybe-raise-level
 
   pgsql-inside-raise-statement:
     - meta_scope: meta.statement.raise.sql
@@ -3387,6 +3383,16 @@ contexts:
       scope: constant.other.condition.psql
       pop: 1
     - include: else-pop
+
+  inside-return-statement:
+    # see <return statement>: RETURN NEXT | RETURN QUERY
+    - meta_prepend: true
+    - match: \b(?i:next)\b
+      scope: keyword.control.flow.return.sql
+      pop: 1
+    - match: \b(?i:query)\b
+      scope: keyword.control.flow.return.sql
+      set: maybe-query-expression-group
 
 ###[ COPY STATEMENTS ]#########################################################
 
