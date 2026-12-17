@@ -8245,6 +8245,14 @@ EXECUTE INTO INTO DESCRIPTOR what USING ?;
 --                                      ^ constant.other.wildcard.questionmark.sql
 --                                       ^ punctuation.terminator.statement.sql
 
+-- EXECUTE <SQL statement name> INTO <target specification> , <reserved word> (a reserved word stays a keyword)
+EXECUTE s INTO a, JOIN;
+--                ^^^^ meta.statement.execute.sql keyword.other.sql - meta.other-name
+
+-- EXECUTE <SQL statement name> USING <general value specification> , <reserved word> (a reserved word stays a keyword)
+EXECUTE s USING a, JOIN;
+--                 ^^^^ meta.statement.execute.sql keyword.other.sql - meta.other-name
+
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
 --   USING <host parameter name> INDICATOR <host parameter name>
 EXECUTE INTO INTO DESCRIPTOR what USING :host INDICATOR :param;

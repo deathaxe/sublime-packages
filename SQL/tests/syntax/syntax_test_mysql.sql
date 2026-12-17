@@ -7824,6 +7824,11 @@ CREATE TABLE foo (col1, col2)
 ;
 -- <- punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <create definition> ) UNION = ( <table name> , <reserved word> ) (a reserved word stays a keyword)
+CREATE TABLE t (a INT) UNION=(t1, JOIN);
+--                            ^^ meta.sequence.tables.sql meta.table-name.sql
+--                                ^^^^ meta.sequence.tables.sql keyword.other.sql - meta.table-name
+
 -- CREATE TABLE <table name> ( <create definition> , ... ) <partition options>
 CREATE
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
@@ -11576,6 +11581,11 @@ FLUSH TABLES t1, t2 WITH READ LOCK;
 --                       ^^^^ storage.modifier.mysql
 --                            ^^^^ storage.modifier.mysql
 --                                ^ punctuation.terminator.statement.sql
+
+-- FLUSH TABLES <table name> , <reserved word> (a reserved word stays a keyword)
+FLUSH TABLES t, JOIN;
+--           ^ meta.statement.flush.sql meta.table-name.sql
+--              ^^^^ meta.statement.flush.sql keyword.other.sql - meta.table-name
 
 -- FLUSH TABLE <table name> FOR EXPORT
 FLUSH TABLE t1 FOR EXPORT;

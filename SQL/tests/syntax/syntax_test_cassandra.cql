@@ -1089,6 +1089,10 @@ CREATE INDEX rnumbers_idx ON cycling.race_starts (FULL(rnumbers));
 --                                                              ^ punctuation.section.group.end
 --                                                               ^ punctuation.terminator.statement.sql
 
+-- CREATE INDEX <index name> ON <table name> ( <reserved word> ) (a reserved word stays a keyword)
+CREATE INDEX i ON t (JOIN);
+--                   ^^^^ meta.index.sql meta.group.sql keyword.other.sql - meta.column-name
+
 -- CREATE INDEX <index name> ON <table name> ( <column name> )
 CREATE INDEX i ON t (b);
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
@@ -1867,6 +1871,15 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --                                       ^ punctuation.section.group.end.sql
 );
 -- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end
+
+-- CREATE TABLE <table name> ( ... , PRIMARY KEY ( <reserved word> ) ) (a reserved word stays a keyword)
+CREATE TABLE t (a int, PRIMARY KEY (JOIN));
+--                                  ^^^^ meta.group.partition-key.cql keyword.other.sql - meta.column-name
+
+-- CREATE TABLE <table name> ( ... , PRIMARY KEY ( ( <column name> , <reserved word> ) , <column name> ) ) (a reserved word stays a keyword)
+CREATE TABLE t (a int, PRIMARY KEY ((a, JOIN), b));
+--                                   ^ meta.group.partition-key.cql meta.column-name.sql
+--                                      ^^^^ meta.group.partition-key.cql keyword.other.sql - meta.column-name
 
 -- CREATE TABLE IF NOT EXISTS <table name> ( <column name> <cql type> PRIMARY KEY
 --   , <column definition> )

@@ -1710,6 +1710,10 @@ ALTER EVENT SESSION s ON SERVER ADD EVENT a.b (ACTION (a.c;
 --                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session - meta.group
 --                                                     ^^^ meta.other-name.sql
 
+-- ADD EVENT <event name> ( ACTION ( <action name> , <reserved word> ) ) (a reserved word stays a keyword)
+CREATE EVENT SESSION s ON SERVER ADD EVENT sqlserver.x (ACTION (a.b, JOIN));
+--                                                                   ^^^^ meta.event-session.sql meta.group.sql meta.group.sql keyword.other.sql - meta.other-name
+
 -- ALTER EVENT SESSION <event session name> ON SERVER STATE = (incomplete statement)
 ALTER EVENT SESSION s ON SERVER STATE = ;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.event-session
@@ -6352,6 +6356,10 @@ SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create.sql - meta.contract
 --^^^^^^ meta.statement.select.sql - meta.statement.create.sql - meta.contract
 
+-- CREATE CONTRACT <contract name> ( <message type name> SENT BY ANY , <reserved word> ) (a reserved word stays a keyword)
+CREATE CONTRACT c (m SENT BY ANY, JOIN);
+--                                ^^^^ meta.contract.sql meta.group.sql keyword.other.sql - meta.other-name
+
 -- CREATE CONTRACT <contract name> ( <message type name> SENT BY ANY (unclosed)
 CREATE CONTRACT c (m SENT BY ANY;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.contract
@@ -8936,6 +8944,10 @@ CREATE XML INDEX ix2 ON t (x) USING XML INDEX ix FOR (p);
 --                                                    ^ meta.group.sql meta.column-name.sql
 --                                                     ^ meta.group.sql punctuation.section.group.end.sql
 
+-- CREATE XML INDEX <index name> ON <table name> ( <xml column name> ) USING XML INDEX <selective xml index name> FOR ( <reserved word> ) (a reserved word stays a keyword)
+CREATE XML INDEX i ON t (c) USING XML INDEX p FOR (JOIN);
+--                                                 ^^^^ meta.index.sql meta.group.sql keyword.other.sql - meta.column-name
+
 -- CREATE XML INDEX <index name> ON <table name> ( <xml column name> ) USING XML INDEX <xml index name> FOR PATH WITH ( <xml index option> )
 CREATE XML INDEX ix2 ON t (x) USING XML INDEX ix FOR PATH WITH (XML_COMPRESSION = ON);
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
@@ -9121,6 +9133,10 @@ CREATE FULLTEXT INDEX ON t (a TYPE;
 CREATE FULLTEXT INDEX ON t KEY INDEX pk ON (cat;
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                                             ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE FULLTEXT INDEX ON <table name> ( <column name> ) KEY INDEX <index name> ON ( <fulltext catalog name> , <reserved word> ) (a reserved word stays a keyword)
+CREATE FULLTEXT INDEX ON t (c) KEY INDEX i ON (cat, JOIN);
+--                                                  ^^^^ meta.index.sql meta.group.sql keyword.other.sql - meta.other-name
 
 -- CREATE FULLTEXT (incomplete)
 CREATE FULLTEXT;
@@ -11504,6 +11520,10 @@ q (c);
 -- ^ meta.other-name.sql
 --  ^ meta.group.sql punctuation.section.group.end.sql
 --   ^ punctuation.terminator.statement.sql
+
+-- CREATE SERVICE <service name> ON QUEUE <queue name> ( <contract name> , <reserved word> ) (a reserved word stays a keyword)
+CREATE SERVICE s ON QUEUE q (c, JOIN);
+--                              ^^^^ meta.service.sql meta.group.sql keyword.other.sql - meta.other-name
 
 -- CREATE SERVICE <service name> ON (incomplete)
 CREATE SERVICE s ON;
@@ -16064,6 +16084,10 @@ ENABLE TRIGGER tr ON ALL SERVER ;
 --                   ^^^ storage.modifier.tsql
 --                       ^^^^^^ storage.type.tsql
 --                              ^ punctuation.terminator.statement.sql
+
+-- ENABLE TRIGGER <trigger name> , <reserved word> ON <table name> (a reserved word stays a keyword)
+ENABLE TRIGGER t1, JOIN ON t;
+--                 ^^^^ meta.statement.enable.sql keyword.other.sql - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- END statements
@@ -21701,6 +21725,10 @@ WITH (TABLOCK, INDEX(myindex, [anotherindex]))
 --                          ^ punctuation.separator.sequence
 --                            ^^^^^^^^^^^^^^ meta.index-name
 --                                          ^^ punctuation.section.group.end
+
+-- SELECT <select list> FROM <table name> WITH ( INDEX ( <index name> , <reserved word> ) ) (a reserved word stays a keyword)
+SELECT * FROM t WITH (INDEX (i, JOIN));
+--                              ^^^^ meta.clause.with.sql meta.group.sql meta.group.tsql keyword.other.sql - meta.index-name
 
 -- SELECT <select list> FROM <table name> <table alias> WITH ( <table hint> , INDEX (
 --   <index value> ) )

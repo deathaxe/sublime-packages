@@ -4736,6 +4736,10 @@ CREATE COLLATION c (locale = 'x';
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- CREATE COLLATION <collation name> ( LOCALE = <reserved word> ) (a reserved word stays a keyword)
+CREATE COLLATION c (LOCALE = JOIN);
+--                           ^^^^ meta.collation.sql meta.group.sql keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE CONVERSION statements
 -- ----------------------------------------------------------------------------
@@ -7584,6 +7588,16 @@ CREATE PUBLICATION p FOR TABLES IN SCHEMA s;
 --                                 ^^^^^^ keyword.other.sql
 --                                        ^ meta.database-name.sql
 --                                         ^ punctuation.terminator.statement.sql
+
+-- CREATE PUBLICATION <publication name> FOR TABLE <table name> , <reserved word> (a reserved word stays a keyword)
+CREATE PUBLICATION p FOR TABLE t, JOIN;
+--                             ^ meta.publication.sql meta.table-name.sql
+--                                ^^^^ meta.statement.create.sql meta.publication.sql keyword.other.sql - meta.table-name
+
+-- CREATE PUBLICATION <publication name> FOR TABLES IN SCHEMA <schema name> , <reserved word> (a reserved word stays a keyword)
+CREATE PUBLICATION p FOR TABLES IN SCHEMA s, JOIN;
+--                                        ^ meta.publication.sql meta.database-name.sql
+--                                           ^^^^ meta.statement.create.sql meta.publication.sql keyword.other.sql - meta.database-name
 
 -- CREATE PUBLICATION <publication name> FOR ALL TABLES
 CREATE PUBLICATION p FOR ALL TABLES;
