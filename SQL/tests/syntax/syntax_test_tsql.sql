@@ -122,10 +122,10 @@ OUTPUT INSERTED.BusinessEntityID,
 --             ^ meta.column-name.sql constant.language.table.tsql punctuation.accessor.dot.tsql
 --              ^^^^^^^^^^^^ meta.column-name.sql
 INTO @MyTableVar;
--- <- meta.statement.update.sql keyword.other.tsql
+-- <- meta.statement.update.sql keyword.other.sql
 --^^^^^^^^^^^^^^ meta.statement.update.sql
 --              ^ - meta.statement
---^^ keyword.other.tsql
+--^^ keyword.other.sql
 --   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --    ^^^^^^^^^^ variable.other.readwrite.sql
 --              ^ punctuation.terminator.statement.sql
@@ -164,7 +164,7 @@ SELECT TOP 10 percent BusinessEntityID, VacationHours, ModifiedDate
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^ keyword.other.dml.tsql
 --         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---            ^^^^^^^ keyword.other.dml.tsql
+--            ^^^^^^^ keyword.other.dml.sql
 --                    ^^^^^^^^^^^^^^^^ meta.column-name.sql
 --                                    ^ punctuation.separator.sequence.sql
 --                                      ^^^^^^^^^^^^^ meta.column-name.sql
@@ -360,7 +360,7 @@ ALTER APPLICATION ROLE weekly_receipts WITH NAME = receipts_ledger;
 --    ^^^^^^^^^^^ keyword.other.ddl.sql
 --                ^^^^ keyword.other.ddl.sql
 --                     ^^^^^^^^^^^^^^^ meta.role-name.sql
---                                     ^^^^ keyword.other.tsql
+--                                     ^^^^ keyword.other.sql
 --                                          ^^^^ constant.language.with.tsql
 --                                               ^ keyword.operator.assignment.tsql
 --                                                 ^^^^^^^^^^^^^^^ string.unquoted.sql
@@ -378,7 +378,7 @@ ALTER APPLICATION ROLE receipts_ledger
 -- <- meta.statement.alter.sql meta.role.sql - meta.clause.with
 --^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
 --       ^^^^ constant.language.with.tsql
 --            ^ keyword.operator.assignment.tsql
 --              ^^^^^^^^^^^^^ string.unquoted.sql
@@ -410,7 +410,7 @@ ALTER ASSEMBLY a WITH PERMISSION_SET = SAFE;
 --                                         ^ - meta.statement
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^ meta.other-name.sql
---               ^^^^ meta.clause.with.sql keyword.other.tsql
+--               ^^^^ meta.clause.with.sql keyword.other.sql
 --                    ^^^^^^^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
 --                                   ^ meta.clause.with.sql keyword.operator.assignment.tsql
 --                                     ^^^^ meta.clause.with.sql string.unquoted.sql
@@ -487,10 +487,10 @@ ALTER AVAILABILITY GROUP ag MODIFY REPLICA ON 'srv' WITH (SECONDARY_ROLE (ALLOW_
 --                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql
 --                                                                                                 ^ - meta.statement - meta.availability-group - meta.clause
 --                          ^^^^^^ keyword.other.ddl.sql
---                                 ^^^^^^^ keyword.other.ddl.tsql
---                                         ^^ keyword.other.ddl.tsql
+--                                 ^^^^^^^ keyword.other.ddl.sql
+--                                         ^^ keyword.other.ddl.sql
 --                                            ^^^^^ meta.string.sql string.quoted.single.sql
---                                                  ^^^^ keyword.other.tsql
+--                                                  ^^^^ keyword.other.sql
 --                                                        ^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                                                        ^^^^^^^^^^^^^^^^^ meta.group.sql meta.group.sql constant.language.with.tsql
 
@@ -499,25 +499,25 @@ ALTER AVAILABILITY GROUP ag REMOVE REPLICA ON 'srv';
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                                 ^ - meta.statement - meta.availability-group
 --                          ^^^^^^ keyword.other.ddl.sql
---                                 ^^^^^^^ keyword.other.ddl.tsql
---                                         ^^ keyword.other.ddl.tsql
+--                                 ^^^^^^^ keyword.other.ddl.sql
+--                                         ^^ keyword.other.ddl.sql
 --                                            ^^^^^ meta.string.sql string.quoted.single.sql
 
 -- ALTER AVAILABILITY GROUP <group name> JOIN
 ALTER AVAILABILITY GROUP ag JOIN;
 --                 ^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                              ^ - meta.statement - meta.availability-group
---                          ^^^^ keyword.other.ddl.tsql
+--                          ^^^^ keyword.other.ddl.sql
 
 -- ALTER AVAILABILITY GROUP <group name> JOIN AVAILABILITY GROUP ON <ag name> WITH ( <option> [ , ... ] )
 ALTER AVAILABILITY GROUP dag JOIN AVAILABILITY GROUP ON 'ag1' WITH (LISTENER_URL = 'TCP://a:5022');
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause
 --                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql
 --                                                                                                ^ - meta.statement - meta.availability-group - meta.clause
---                           ^^^^ keyword.other.ddl.tsql
+--                           ^^^^ keyword.other.ddl.sql
 --                                ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                                             ^^^^^ keyword.other.ddl.sql
---                                                   ^^ keyword.other.ddl.tsql
+--                                                   ^^ keyword.other.ddl.sql
 --                                                      ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                  ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 
@@ -536,25 +536,25 @@ ALTER AVAILABILITY GROUP dag MODIFY AVAILABILITY GROUP ON 'ag1' WITH (SEEDING_MO
 --                                                                                                                                 ^ - meta.statement - meta.availability-group
 --                                                                                          ^ punctuation.separator.sequence.sql
 --                                                                                            ^^^^^ meta.string.sql string.quoted.single.sql
---                                                                                                  ^^^^ keyword.other.tsql
+--                                                                                                  ^^^^ keyword.other.sql
 
 -- ALTER AVAILABILITY GROUP <group name> FAILOVER
 ALTER AVAILABILITY GROUP ag FAILOVER;
 --                 ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                  ^ - meta.statement - meta.availability-group
---                          ^^^^^^^^ keyword.other.ddl.tsql
+--                          ^^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER AVAILABILITY GROUP <group name> FORCE_FAILOVER_ALLOW_DATA_LOSS
 ALTER AVAILABILITY GROUP ag FORCE_FAILOVER_ALLOW_DATA_LOSS;
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                                        ^ - meta.statement - meta.availability-group
---                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER AVAILABILITY GROUP <group name> OFFLINE
 ALTER AVAILABILITY GROUP ag OFFLINE;
 --                 ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                 ^ - meta.statement - meta.availability-group
---                          ^^^^^^^ keyword.other.ddl.tsql
+--                          ^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER AVAILABILITY GROUP <group name> ADD LISTENER '<dns name>' ( WITH IP ( ( '<ipv4 address>' , '<ipv4 mask>' ) ) , PORT = <listener port> )
 ALTER AVAILABILITY GROUP ag ADD LISTENER 'lsn' (WITH IP (('10.0.0.1', '255.0.0.0')), PORT = 1433);
@@ -613,7 +613,7 @@ ALTER AVAILABILITY GROUP ag MODIFY LISTENER 'lsn' (REMOVE IP ('::1'));
 ALTER AVAILABILITY GROUP ag RESTART LISTENER 'lsn';
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                                ^ - meta.statement - meta.availability-group
---                          ^^^^^^^ keyword.other.ddl.tsql
+--                          ^^^^^^^ keyword.other.ddl.sql
 --                                  ^^^^^^^^ keyword.other.ddl.tsql
 --                                           ^^^^^ meta.string.sql string.quoted.single.sql
 
@@ -666,7 +666,7 @@ ALTER BROKER PRIORITY p FOR CONVERSATION SET (PRIORITY_LEVEL = DEFAULT);
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^^^^^^ keyword.other.ddl.sql
 --                    ^ meta.other-name.sql
---                      ^^^ keyword.other.ddl.tsql
+--                      ^^^ keyword.other.ddl.sql
 --                          ^^^^^^^^^^^^ keyword.other.ddl.tsql
 --                                       ^^^ keyword.other.ddl.sql - meta.statement.set
 --                                           ^ meta.group.sql punctuation.section.group.begin.sql
@@ -688,7 +688,7 @@ ALTER CERTIFICATE c WITH ACTIVE FOR BEGIN_DIALOG = ON;
 --                                                   ^ - meta.statement
 --    ^^^^^^^^^^^ keyword.other.ddl.sql
 --                ^ meta.other-name.sql
---                  ^^^^ meta.clause.with.sql keyword.other.tsql
+--                  ^^^^ meta.clause.with.sql keyword.other.sql
 --                       ^^^^^^ meta.clause.with.sql constant.language.with.tsql
 --                              ^^^ meta.clause.with.sql constant.language.with.tsql
 --                                  ^^^^^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
@@ -715,7 +715,7 @@ ADD VALUE
 -- <- meta.statement.alter.sql meta.key.sql keyword.other.ddl.sql
 --^^^^^^^ meta.statement.alter.sql meta.key.sql
 --^ keyword.other.ddl.sql
---  ^^^^^ keyword.other.ddl.tsql
+--  ^^^^^ keyword.other.ddl.sql
 (
 -- <- meta.statement.alter.sql meta.key.sql meta.group.sql punctuation.section.group.begin.sql
     COLUMN_MASTER_KEY = MyCMK2,
@@ -753,7 +753,7 @@ ALTER COLUMN ENCRYPTION KEY MyCEK DROP VALUE (COLUMN_MASTER_KEY = MyCMK);
 --                      ^^^ keyword.other.ddl.sql
 --                          ^^^^^ meta.other-name.sql
 --                                ^^^^ keyword.other.ddl.sql
---                                     ^^^^^ keyword.other.ddl.tsql
+--                                     ^^^^^ keyword.other.ddl.sql
 --                                           ^ meta.group.sql punctuation.section.group.begin.sql
 --                                            ^^^^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                                              ^ meta.group.sql keyword.operator.assignment.tsql
@@ -806,7 +806,7 @@ CONFIGURATION
 -- <- meta.statement.alter.sql meta.configuration.sql keyword.other.ddl.sql
 --^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
 FOR SECONDARY
--- <- meta.statement.alter.sql meta.configuration.sql keyword.other.ddl.tsql
+-- <- meta.statement.alter.sql meta.configuration.sql keyword.other.ddl.sql
 --^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
 --  ^^^^^^^^^ keyword.other.ddl.tsql
 SET MAXDOP = PRIMARY;
@@ -887,7 +887,7 @@ ALTER DATABASE SCOPED CONFIGURATION FOR;
 --^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
 --                    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.schema
 --                                     ^ - meta.statement - meta.configuration
---                                  ^^^ keyword.other.ddl.tsql
+--                                  ^^^ keyword.other.ddl.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE SCOPED CONFIGURATION CLEAR (incomplete)
@@ -914,7 +914,7 @@ ALTER DATABASE SCOPED CONFIGURATION FOR SECONDARY SET MAXDOP = 1
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.configuration - meta.schema
 --^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration - meta.schema
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
---                                  ^^^ keyword.other.ddl.tsql
+--                                  ^^^ keyword.other.ddl.sql
 --                                      ^^^^^^^^^ keyword.other.ddl.tsql
 --                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 SELECT 1;
@@ -943,7 +943,7 @@ ALTER CREDENTIAL c WITH IDENTITY = 'i';
 --                                    ^ - meta.statement - meta.credential
 --    ^^^^^^^^^^ keyword.other.ddl.sql
 --               ^ meta.other-name.sql
---                 ^^^^ meta.clause.with.sql keyword.other.tsql
+--                 ^^^^ meta.clause.with.sql keyword.other.sql
 --                      ^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
 --                               ^ meta.clause.with.sql keyword.operator.assignment.tsql
 --                                 ^ meta.clause.with.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -961,7 +961,7 @@ ALTER DATABASE SCOPED CREDENTIAL c WITH IDENTITY = 'i';
 --             ^^^^^^ keyword.other.ddl.sql
 --                    ^^^^^^^^^^ keyword.other.ddl.sql
 --                               ^ meta.other-name.sql
---                                 ^^^^ meta.clause.with.sql keyword.other.tsql
+--                                 ^^^^ meta.clause.with.sql keyword.other.sql
 --                                      ^^^^^^^^ meta.clause.with.sql constant.language.with.tsql
 
 -- ----------------------------------------------------------------------------
@@ -977,7 +977,7 @@ ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider DISABLE;
 --    ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^ keyword.other.ddl.sql
 --                           ^^^^^^^^^^^^^^^^ meta.other-name.sql
---                                            ^^^^^^^ keyword.other.ddl.tsql
+--                                            ^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER CRYPTOGRAPHIC PROVIDER <provider name> FROM FILE = <path of dll>
 ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider FROM FILE = 'c:\SecurityProvider\SecurityProvider_v2.dll';
@@ -1011,7 +1011,7 @@ ALTER CRYPTOGRAPHIC
 --       ^^^^ storage.type.tsql
 --            ^ keyword.operator.assignment.tsql
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
---                                                            ^^^^^^ keyword.other.ddl.tsql
+--                                                            ^^^^^^ keyword.other.ddl.sql
 
 -- ALTER CRYPTOGRAPHIC (incomplete)
 ALTER CRYPTOGRAPHIC;
@@ -1025,7 +1025,7 @@ ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider DISABLE
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.cryptographic-provider
 --^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
---                                            ^^^^^^^ keyword.other.ddl.tsql
+--                                            ^^^^^^^ keyword.other.ddl.sql
 ENABLE TRIGGER tr ON t;
 -- <- meta.statement.enable.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.cryptographic-provider
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.enable.sql - meta.statement.alter - meta.cryptographic-provider
@@ -1053,8 +1053,8 @@ ALTER DATABASE d MODIFY NAME = d2;
 --                               ^ - meta.statement - meta.schema
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^ meta.database-name.sql
---               ^^^^^^ keyword.other.ddl.tsql
---                      ^^^^ keyword.other.ddl.tsql
+--               ^^^^^^ keyword.other.ddl.sql
+--                      ^^^^ keyword.other.ddl.sql
 --                           ^ keyword.operator.assignment.tsql
 --                             ^^ entity.name.struct.database.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -1064,9 +1064,9 @@ ALTER DATABASE d MODIFY
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.schema
 --^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
---               ^^^^^^ keyword.other.ddl.tsql
+--               ^^^^^^ keyword.other.ddl.sql
 NAME
--- <- meta.statement.alter.sql meta.schema.sql keyword.other.ddl.tsql
+-- <- meta.statement.alter.sql meta.schema.sql keyword.other.ddl.sql
 --^^ meta.statement.alter.sql meta.schema.sql
 = d2;
 -- <- meta.statement.alter.sql meta.schema.sql keyword.operator.assignment.tsql
@@ -1097,7 +1097,7 @@ ALTER DATABASE d ADD FILE (NAME = a, FILENAME = 'a.ndf'), (NAME = b, FILENAME = 
 --                                                                                      ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
 --                                                                                                      ^ - meta.statement - meta.schema
 --               ^^^ keyword.other.ddl.sql
---                   ^^^^ keyword.other.ddl.tsql
+--                   ^^^^ keyword.other.ddl.sql
 --                        ^ meta.group.sql punctuation.section.group.begin.sql
 --                         ^^^^ constant.language.with.tsql
 --                                ^ string.unquoted.sql
@@ -1107,7 +1107,7 @@ ALTER DATABASE d ADD FILE (NAME = a, FILENAME = 'a.ndf'), (NAME = b, FILENAME = 
 --                                                        ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                                ^ string.unquoted.sql
 --                                                                                     ^ meta.group.sql punctuation.section.group.end.sql
---                                                                                       ^^ keyword.other.tsql
+--                                                                                       ^^ keyword.other.sql
 --                                                                                          ^^^^^^^^^ keyword.other.ddl.tsql
 --                                                                                                    ^^ meta.filegroup-name.tsql
 --                                                                                                      ^ punctuation.terminator.statement.sql
@@ -1119,10 +1119,10 @@ ALTER DATABASE d ADD
 --    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --               ^^^ keyword.other.ddl.sql
 LOG
--- <- meta.statement.alter.sql meta.schema.sql keyword.other.ddl.tsql
+-- <- meta.statement.alter.sql meta.schema.sql keyword.other.ddl.sql
 --^ meta.statement.alter.sql meta.schema.sql
 FILE (NAME = l, FILENAME = 'l.ldf');
--- <- meta.statement.alter.sql meta.schema.sql keyword.other.ddl.tsql - meta.group
+-- <- meta.statement.alter.sql meta.schema.sql keyword.other.ddl.sql - meta.group
 --^^^ meta.statement.alter.sql meta.schema.sql - meta.group
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
 --                                 ^ - meta.statement - meta.schema - meta.group
@@ -1142,7 +1142,7 @@ ALTER DATABASE d ADD FILEGROUP fg CONTAINS MEMORY_OPTIMIZED_DATA;
 --               ^^^ keyword.other.ddl.sql
 --                   ^^^^^^^^^ keyword.other.ddl.tsql
 --                             ^^ meta.filegroup-name.tsql
---                                ^^^^^^^^ keyword.other.ddl.tsql
+--                                ^^^^^^^^ keyword.other.ddl.sql
 --                                         ^^^^^^^^^^^^^^^^^^^^^ constant.language.tsql
 --                                                              ^ punctuation.terminator.statement.sql
 
@@ -1152,8 +1152,8 @@ ALTER DATABASE d REMOVE FILE a;
 --^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                            ^ - meta.statement - meta.schema
---               ^^^^^^ keyword.other.ddl.tsql
---                      ^^^^ keyword.other.ddl.tsql
+--               ^^^^^^ keyword.other.ddl.sql
+--                      ^^^^ keyword.other.ddl.sql
 --                           ^ meta.other-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -1163,7 +1163,7 @@ ALTER DATABASE d REMOVE FILEGROUP fg;
 --^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                                  ^ - meta.statement - meta.schema
---               ^^^^^^ keyword.other.ddl.tsql
+--               ^^^^^^ keyword.other.ddl.sql
 --                      ^^^^^^^^^ keyword.other.ddl.tsql
 --                                ^^ meta.filegroup-name.tsql
 --                                  ^ punctuation.terminator.statement.sql
@@ -1175,8 +1175,8 @@ ALTER DATABASE d MODIFY FILE (NAME = a, SIZE = 20 MB);
 --    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
 --                           ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
 --                                                   ^ - meta.statement - meta.schema - meta.group
---               ^^^^^^ keyword.other.ddl.tsql
---                      ^^^^ keyword.other.ddl.tsql
+--               ^^^^^^ keyword.other.ddl.sql
+--                      ^^^^ keyword.other.ddl.sql
 --                           ^ meta.group.sql punctuation.section.group.begin.sql
 --                            ^^^^ constant.language.with.tsql
 --                                   ^ string.unquoted.sql
@@ -1192,7 +1192,7 @@ ALTER DATABASE d MODIFY FILEGROUP fg READ_ONLY;
 --^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                                            ^ - meta.statement - meta.schema
---               ^^^^^^ keyword.other.ddl.tsql
+--               ^^^^^^ keyword.other.ddl.sql
 --                      ^^^^^^^^^ keyword.other.ddl.tsql
 --                                ^^ meta.filegroup-name.tsql
 --                                   ^^^^^^^^^ constant.language.with.tsql
@@ -1255,7 +1255,7 @@ ALTER DATABASE d SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
 --                                                      ^ - meta.statement - meta.schema - meta.clause.with
 --               ^^^ keyword.other.ddl.sql - keyword.other.verb
 --                   ^^^^^^^^^^^ constant.language.with.tsql
---                               ^^^^ keyword.other.tsql
+--                               ^^^^ keyword.other.sql
 --                                    ^^^^^^^^ constant.language.with.tsql - keyword
 --                                             ^^^^^^^^^ constant.language.with.tsql
 --                                                      ^ punctuation.terminator.statement.sql
@@ -1268,7 +1268,7 @@ ALTER DATABASE d SET OFFLINE WITH ROLLBACK AFTER 30 SECONDS;
 --                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
 --                                                         ^ - meta.statement - meta.schema - meta.clause.with
 --                   ^^^^^^^ constant.language.with.tsql
---                           ^^^^ keyword.other.tsql
+--                           ^^^^ keyword.other.sql
 --                                ^^^^^^^^ constant.language.with.tsql
 --                                         ^^^^^ constant.language.with.tsql
 --                                               ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -1283,7 +1283,7 @@ ALTER DATABASE d SET READ_ONLY WITH NO_WAIT;
 --                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
 --                                         ^ - meta.statement - meta.schema - meta.clause.with
 --                   ^^^^^^^^^ constant.language.with.tsql
---                             ^^^^ keyword.other.tsql
+--                             ^^^^ keyword.other.sql
 --                                  ^^^^^^^ constant.language.with.tsql
 --                                         ^ punctuation.terminator.statement.sql
 
@@ -1377,7 +1377,7 @@ ALTER DATABASE d ADD FILEGROUP fg CONTAINS;
 --^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                                        ^ - meta.statement - meta.schema
---                                ^^^^^^^^ keyword.other.ddl.tsql
+--                                ^^^^^^^^ keyword.other.ddl.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> MODIFY (incomplete)
@@ -1386,7 +1386,7 @@ ALTER DATABASE d MODIFY;
 --^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                     ^ - meta.statement - meta.schema
---               ^^^^^^ keyword.other.ddl.tsql
+--               ^^^^^^ keyword.other.ddl.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> MODIFY NAME (incomplete)
@@ -1395,7 +1395,7 @@ ALTER DATABASE d MODIFY NAME;
 --^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                          ^ - meta.statement - meta.schema
---                      ^^^^ keyword.other.ddl.tsql
+--                      ^^^^ keyword.other.ddl.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> REMOVE (incomplete)
@@ -1404,7 +1404,7 @@ ALTER DATABASE d REMOVE;
 --^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                     ^ - meta.statement - meta.schema
---               ^^^^^^ keyword.other.ddl.tsql
+--               ^^^^^^ keyword.other.ddl.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> SET <option> (a database named encryption)
@@ -1445,7 +1445,7 @@ ALTER DATABASE AUDIT SPECIFICATION HIPAA_Audit_DB_Specification
 --                   ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
 FOR SERVER AUDIT HIPAA_Audit
--- <- meta.statement.alter.sql meta.audit-specification.sql keyword.other.ddl.tsql
+-- <- meta.statement.alter.sql meta.audit-specification.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql
 --  ^^^^^^ storage.type.tsql
 --         ^^^^^ storage.type.tsql
@@ -1474,7 +1474,7 @@ FOR SERVER AUDIT HIPAA_Audit
 --^^ meta.statement.alter.sql meta.audit-specification.sql - meta.clause.with
 --  ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.clause.with.sql
 --                   ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
 
 -- ALTER DATABASE AUDIT SPECIFICATION <audit specification name>
 --   DROP ( <action> , <action> , <action> ON <securable> BY <principal> , <principal> )
@@ -1526,7 +1526,7 @@ ALTER DATABASE ENCRYPTION KEY ENCRYPTION BY SERVER CERTIFICATE MyServerCert;
 --             ^^^^^^^^^^ keyword.other.ddl.sql
 --                        ^^^ keyword.other.ddl.sql
 --                            ^^^^^^^^^^ keyword.other.tsql
---                                       ^^ keyword.other.tsql
+--                                       ^^ keyword.other.sql
 --                                          ^^^^^^ storage.modifier.tsql
 --                                                 ^^^^^^^^^^^ storage.type.tsql
 --                                                             ^^^^^^^^^^^^ meta.other-name.sql
@@ -1560,9 +1560,9 @@ ALTER ENDPOINT ep STATE = STOPPED FOR SERVICE_BROKER (AUTHENTICATION = CERTIFICA
 --                                                                                                                                                     ^ - meta.statement - meta.endpoint
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^ meta.other-name.sql
---                ^^^^^ keyword.other.ddl.tsql
+--                ^^^^^ keyword.other.ddl.sql
 --                        ^^^^^^^ constant.language.tsql
---                                ^^^ keyword.other.ddl.tsql
+--                                ^^^ keyword.other.ddl.sql
 --                                    ^^^^^^^^^^^^^^ constant.language.tsql
 --                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                                                    ^^^^^^^^^^^^^^ constant.language.with.tsql
@@ -1576,7 +1576,7 @@ ALTER ENDPOINT ep STATE = STOPPED FOR SERVICE_BROKER (AUTHENTICATION = CERTIFICA
 ALTER ENDPOINT ep STATE = STARTED FOR TSQL
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.endpoint.sql
 --                        ^^^^^^^ constant.language.tsql
---                                ^^^ keyword.other.ddl.tsql
+--                                ^^^ keyword.other.ddl.sql
 --                                    ^^^^ constant.language.tsql
 WITH q AS (SELECT 1) SELECT * FROM q;
 -- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.alter - meta.endpoint
@@ -1594,9 +1594,9 @@ ALTER EVENT SESSION s ON SERVER STATE = START;
 --    ^^^^^ keyword.other.ddl.sql
 --          ^^^^^^^ keyword.other.ddl.sql
 --                  ^ meta.other-name.sql
---                    ^^ keyword.other.tsql
+--                    ^^ keyword.other.sql
 --                       ^^^^^^ storage.type.tsql
---                              ^^^^^ keyword.other.ddl.tsql
+--                              ^^^^^ keyword.other.ddl.sql
 --                                    ^ keyword.operator.assignment.tsql
 --                                      ^^^^^ constant.language.tsql
 
@@ -1635,7 +1635,7 @@ ADD TARGET package0.ring_buffer
 --  ^^^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
 WITH (STARTUP_STATE = ON);
--- <- meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql keyword.other.tsql - meta.group
+-- <- meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql keyword.other.sql - meta.group
 --^^^ meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql - meta.group
 --   ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql meta.group.sql
 --                       ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session - meta.clause.with
@@ -1716,7 +1716,7 @@ ALTER EVENT SESSION s ON SERVER STATE = ;
 --^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
 --          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
 --                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
---                              ^^^^^ keyword.other.ddl.tsql
+--                              ^^^^^ keyword.other.ddl.sql
 
 -- ALTER EVENT SESSION <event session name> ON SERVER ADD EVENT <event specifier> WHERE
 --   (WHERE outside the event group ends the statement)
@@ -1883,7 +1883,7 @@ ALTER EXTERNAL LANGUAGE Java REMOVE PLATFORM WINDOWS;
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^^ keyword.other.ddl.sql
 --                      ^^^^ meta.other-name.sql
---                           ^^^^^^ keyword.other.ddl.tsql
+--                           ^^^^^^ keyword.other.ddl.sql
 --                                  ^^^^^^^^ keyword.other.ddl.tsql
 --                                           ^^^^^^^ string.unquoted.sql
 --                                                  ^ punctuation.terminator.statement.sql
@@ -1897,7 +1897,7 @@ ALTER EXTERNAL LANGUAGE l REMOVE PLATFORM;
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^^ keyword.other.ddl.sql
 --                      ^ meta.other-name.sql
---                        ^^^^^^ keyword.other.ddl.tsql
+--                        ^^^^^^ keyword.other.ddl.sql
 --                               ^^^^^^^^ keyword.other.ddl.tsql
 --                                       ^ punctuation.terminator.statement.sql
 
@@ -2097,7 +2097,7 @@ ALTER FULLTEXT CATALOG c REBUILD;
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^ keyword.other.ddl.sql
 --                     ^ meta.other-name.sql
---                       ^^^^^^^ keyword.other.ddl.tsql
+--                       ^^^^^^^ keyword.other.ddl.sql
 --                              ^ punctuation.terminator.statement.sql
 
 -- ALTER FULLTEXT CATALOG <catalog name> REBUILD WITH ACCENT_SENSITIVITY = ON
@@ -2111,7 +2111,7 @@ ALTER FULLTEXT CATALOG c REBUILD WITH ACCENT_SENSITIVITY = ON;
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^ keyword.other.ddl.sql
 --                     ^ meta.other-name.sql
---                       ^^^^^^^ keyword.other.ddl.tsql
+--                       ^^^^^^^ keyword.other.ddl.sql
 --                               ^^^^ keyword.other.sql
 --                                    ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                       ^ keyword.operator.assignment.tsql
@@ -2128,7 +2128,7 @@ ALTER FULLTEXT CATALOG c REORGANIZE;
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^ keyword.other.ddl.sql
 --                     ^ meta.other-name.sql
---                       ^^^^^^^^^^ keyword.other.ddl.tsql
+--                       ^^^^^^^^^^ keyword.other.ddl.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER FULLTEXT CATALOG <catalog name> AS DEFAULT
@@ -2159,7 +2159,7 @@ ALTER FULLTEXT STOPLIST sl ADD N'the' LANGUAGE 'English';
 --             ^^^^^^^^ keyword.other.ddl.sql
 --                      ^^ meta.other-name.sql
 --                         ^^^ keyword.other.ddl.sql
---                                    ^^^^^^^^ keyword.other.ddl.tsql
+--                                    ^^^^^^^^ keyword.other.ddl.sql
 --                                             ^^^^^^^^^ string.quoted.single.sql
 
 -- ALTER FULLTEXT STOPLIST <stoplist name> DROP <stopword> LANGUAGE <language term>
@@ -2168,7 +2168,7 @@ ALTER FULLTEXT STOPLIST sl DROP 'the' LANGUAGE 1033;
 --                                                 ^ - meta.statement
 --                         ^^^^ keyword.other.ddl.sql
 --                              ^^^^^ string.quoted.single.sql
---                                    ^^^^^^^^ keyword.other.ddl.tsql
+--                                    ^^^^^^^^ keyword.other.ddl.sql
 --                                             ^^^^ constant.numeric.value.sql
 
 -- ALTER FULLTEXT STOPLIST <stoplist name> DROP ALL LANGUAGE <language term>
@@ -2177,7 +2177,7 @@ ALTER FULLTEXT STOPLIST sl DROP ALL LANGUAGE 1033;
 --                                               ^ - meta.statement
 --                         ^^^^ keyword.other.ddl.sql
 --                              ^^^ constant.language.sql
---                                  ^^^^^^^^ keyword.other.ddl.tsql
+--                                  ^^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER FULLTEXT STOPLIST <stoplist name> DROP ALL
 ALTER FULLTEXT STOPLIST sl DROP ALL
@@ -2205,8 +2205,8 @@ ALTER INDEX ALL ON dbo.t REBUILD WITH (ONLINE = ON);
 --                 ^^^ meta.table-name.sql
 --                    ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                     ^ meta.table-name.sql
---                       ^^^^^^^ keyword.other.ddl.tsql
---                               ^^^^ keyword.other.tsql
+--                       ^^^^^^^ keyword.other.ddl.sql
+--                               ^^^^ keyword.other.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^^^ constant.language.with.tsql
 --                                            ^ keyword.operator.assignment.tsql
@@ -2225,8 +2225,8 @@ ALTER INDEX ix ON t REORGANIZE PARTITION = 2;
 --          ^^ meta.index-name.sql
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
---                  ^^^^^^^^^^ keyword.other.ddl.tsql
---                             ^^^^^^^^^ keyword.other.ddl.tsql
+--                  ^^^^^^^^^^ keyword.other.ddl.sql
+--                             ^^^^^^^^^ keyword.other.ddl.sql
 --                                       ^ keyword.operator.assignment.sql
 --                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.terminator.statement.sql
@@ -2242,8 +2242,8 @@ ALTER INDEX ix ON t REBUILD PARTITION = ALL;
 --          ^^ meta.index-name.sql
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
---                  ^^^^^^^ keyword.other.ddl.tsql
---                          ^^^^^^^^^ keyword.other.ddl.tsql
+--                  ^^^^^^^ keyword.other.ddl.sql
+--                          ^^^^^^^^^ keyword.other.ddl.sql
 --                                    ^ keyword.operator.assignment.sql
 --                                      ^^^ constant.language.sql
 --                                         ^ punctuation.terminator.statement.sql
@@ -2259,7 +2259,7 @@ ALTER INDEX ix ON t SET (ALLOW_PAGE_LOCKS = OFF);
 --          ^^ meta.index-name.sql
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
---                  ^^^ keyword.other.ddl.tsql
+--                  ^^^ keyword.other.ddl.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                        ^ keyword.operator.assignment.tsql
@@ -2282,8 +2282,8 @@ ALTER INDEX ix ON t RESUME WITH (WAIT_AT_LOW_PRIORITY (MAX_DURATION = 10, ABORT_
 --          ^^ meta.index-name.sql
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
---                  ^^^^^^ keyword.other.ddl.tsql
---                         ^^^^ keyword.other.tsql
+--                  ^^^^^^ keyword.other.ddl.sql
+--                         ^^^^ keyword.other.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                    ^ punctuation.section.group.begin.sql
@@ -2311,10 +2311,10 @@ ON t
 --^^ meta.statement.alter.sql meta.index.sql
 -- ^ meta.table-name.sql
 DISABLE;
--- <- meta.statement.alter.sql meta.index.sql keyword.other.ddl.tsql
+-- <- meta.statement.alter.sql meta.index.sql keyword.other.ddl.sql
 --^^^^^ meta.statement.alter.sql meta.index.sql
 --     ^ - meta.statement
---^^^^^ keyword.other.ddl.tsql
+--^^^^^ keyword.other.ddl.sql
 --     ^ punctuation.terminator.statement.sql
 
 -- ALTER FULLTEXT INDEX ON <table name> ENABLE
@@ -2327,12 +2327,12 @@ ALTER FULLTEXT INDEX ON t ENABLE;
 --             ^^^^^ keyword.other.ddl.sql
 --                   ^^ keyword.other.sql
 --                      ^ meta.table-name.sql
---                        ^^^^^^ keyword.other.ddl.tsql
+--                        ^^^^^^ keyword.other.ddl.sql
 
 -- ALTER FULLTEXT INDEX ON <table name> DISABLE
 ALTER FULLTEXT INDEX ON t DISABLE
 --             ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
---                        ^^^^^^^ keyword.other.ddl.tsql
+--                        ^^^^^^^ keyword.other.ddl.sql
 DROP TABLE x;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.index
 --   ^^^^^^^ meta.statement.drop.sql meta.table.sql - meta.statement.alter
@@ -2345,11 +2345,11 @@ ALTER FULLTEXT INDEX ON t ADD (a TYPE COLUMN b LANGUAGE 1033 STATISTICAL_SEMANTI
 --                        ^^^ keyword.other.ddl.sql
 --                            ^ meta.group.sql punctuation.section.group.begin.sql
 --                             ^ meta.group.sql meta.column-name.sql
---                               ^^^^ meta.group.sql keyword.other.ddl.tsql
---                                    ^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                               ^^^^ meta.group.sql keyword.other.ddl.sql
+--                                    ^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                           ^ meta.group.sql meta.column-name.sql
---                                             ^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
---                                                           ^^^^^^^^^^^^^^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                             ^^^^^^^^ meta.group.sql keyword.other.ddl.sql
+--                                                           ^^^^^^^^^^^^^^^^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                                                                ^ meta.group.sql punctuation.section.group.end.sql
 --                                                                                  ^^^^ keyword.other.sql
 --                                                                                       ^^ constant.language.with.tsql
@@ -2363,7 +2363,7 @@ ALTER FULLTEXT INDEX ON t ALTER COLUMN a DROP STATISTICAL_SEMANTICS;
 --                              ^^^^^^ keyword.other.ddl.sql
 --                                     ^ meta.column-name.sql
 --                                       ^^^^ keyword.other.ddl.sql
---                                            ^^^^^^^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+--                                            ^^^^^^^^^^^^^^^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER FULLTEXT INDEX ON <table name> ALTER COLUMN <column name> ADD STATISTICAL_SEMANTICS
 ALTER FULLTEXT INDEX ON t ALTER COLUMN start ADD STATISTICAL_SEMANTICS;
@@ -2382,7 +2382,7 @@ COLUMN a ADD STATISTICAL_SEMANTICS;
 --                                ^ - meta.statement
 --     ^ meta.column-name.sql
 --       ^^^ keyword.other.ddl.sql
---           ^^^^^^^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+--           ^^^^^^^^^^^^^^^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER FULLTEXT INDEX ON <table name> DROP ( <column name> [ , ... ] )
 ALTER FULLTEXT INDEX ON t DROP (a, b);
@@ -2398,16 +2398,16 @@ ALTER FULLTEXT INDEX ON t DROP (a, b);
 ALTER FULLTEXT INDEX ON t START INCREMENTAL POPULATION;
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --                                                    ^ - meta.statement
---                        ^^^^^ keyword.other.ddl.tsql
+--                        ^^^^^ keyword.other.ddl.sql
 --                              ^^^^^^^^^^^ constant.language.tsql
---                                          ^^^^^^^^^^ keyword.other.ddl.tsql
+--                                          ^^^^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER FULLTEXT INDEX ON <table name> STOP POPULATION
 ALTER FULLTEXT INDEX ON t STOP POPULATION;
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --                                       ^ - meta.statement
---                        ^^^^ keyword.other.ddl.tsql
---                             ^^^^^^^^^^ keyword.other.ddl.tsql
+--                        ^^^^ keyword.other.ddl.sql
+--                             ^^^^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER FULLTEXT INDEX ON <table name> SET STOPLIST = SYSTEM WITH NO POPULATION
 ALTER FULLTEXT INDEX ON t SET STOPLIST = SYSTEM WITH NO POPULATION;
@@ -2432,9 +2432,9 @@ ALTER FULLTEXT INDEX ON t SET SEARCH PROPERTY LIST l;
 -- ALTER FULLTEXT INDEX ON <table name> START UPDATE POPULATION
 ALTER FULLTEXT INDEX ON t START UPDATE POPULATION
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
---                        ^^^^^ keyword.other.ddl.tsql
+--                        ^^^^^ keyword.other.ddl.sql
 --                              ^^^^^^ constant.language.tsql
---                                     ^^^^^^^^^^ keyword.other.ddl.tsql
+--                                     ^^^^^^^^^^ keyword.other.ddl.sql
 UPDATE t SET a = 1;
 -- <- meta.statement.update.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.index
 
@@ -2442,13 +2442,13 @@ UPDATE t SET a = 1;
 ALTER INDEX ix ON t FOR (ADD p = '/a' AS XQUERY 'node()', REMOVE q);
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --                                                                 ^ - meta.statement
---                  ^^^ keyword.other.ddl.tsql
+--                  ^^^ keyword.other.ddl.sql
 --                      ^ meta.group.sql punctuation.section.group.begin.sql
 --                       ^^^ meta.group.sql keyword.other.ddl.sql
 --                           ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
 --                                    ^^ keyword.operator.assignment.as.sql
 --                                       ^^^^^^ keyword.other.ddl.tsql
---                                                        ^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                                        ^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                                               ^ meta.group.sql meta.column-name.sql - variable.other.member.declaration
 --                                                                ^ meta.group.sql punctuation.section.group.end.sql
 
@@ -2479,7 +2479,7 @@ ALTER LOGIN l ENABLE;
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^ meta.role-name.sql
---            ^^^^^^ keyword.other.ddl.tsql
+--            ^^^^^^ keyword.other.ddl.sql
 --                  ^ punctuation.terminator.statement.sql
 
 -- ALTER LOGIN <login name> WITH PASSWORD = '<password>' ;
@@ -2492,7 +2492,7 @@ ALTER LOGIN l WITH PASSWORD = 'p';
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^ meta.role-name.sql
---            ^^^^ keyword.other.tsql
+--            ^^^^ keyword.other.sql
 --                 ^^^^^^^^ constant.language.with.tsql
 --                          ^ keyword.operator.assignment.tsql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2513,9 +2513,9 @@ ALTER MASTER KEY ADD ENCRYPTION BY SERVICE MASTER KEY;
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^ keyword.other.ddl.sql
---               ^^^ keyword.other.ddl.tsql
+--               ^^^ keyword.other.ddl.sql
 --                   ^^^^^^^^^^ keyword.other.tsql
---                              ^^ keyword.other.tsql
+--                              ^^ keyword.other.sql
 --                                 ^^^^^^^ storage.modifier.tsql
 --                                         ^^^^^^ storage.modifier.tsql
 --                                                ^^^ storage.type.tsql
@@ -2531,11 +2531,11 @@ ALTER MASTER KEY FORCE REGENERATE WITH ENCRYPTION BY PASSWORD = 'p';
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^ keyword.other.ddl.sql
---               ^^^^^ keyword.other.ddl.tsql
---                     ^^^^^^^^^^ keyword.other.ddl.tsql
---                                ^^^^ keyword.other.tsql
+--               ^^^^^ keyword.other.ddl.sql
+--                     ^^^^^^^^^^ keyword.other.ddl.sql
+--                                ^^^^ keyword.other.sql
 --                                     ^^^^^^^^^^ keyword.other.tsql
---                                                ^^ keyword.other.tsql
+--                                                ^^ keyword.other.sql
 --                                                   ^^^^^^^^ storage.type.tsql
 --                                                            ^ keyword.operator.assignment.tsql
 --                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2575,7 +2575,7 @@ TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION sc;
 --   ^ meta.other-name.sql
 --     ^^^^^^^^^^ keyword.other.ddl.tsql
 --                  ^^^^^^^^^ constant.language.tsql
---                            ^^^^ keyword.other.tsql
+--                            ^^^^ keyword.other.sql
 --                                 ^^^^^^ storage.modifier.tsql
 --                                        ^^^^^^^^^^ storage.type.tsql
 --                                                   ^^ meta.other-name.sql
@@ -2606,8 +2606,8 @@ ALTER PARTITION FUNCTION pf () SPLIT RANGE (500);
 --                       ^^ meta.other-name.sql
 --                          ^ punctuation.section.group.begin.sql
 --                           ^ punctuation.section.group.end.sql
---                             ^^^^^ keyword.other.ddl.tsql
---                                   ^^^^^ keyword.other.ddl.tsql
+--                             ^^^^^ keyword.other.ddl.sql
+--                                   ^^^^^ keyword.other.ddl.sql
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^ punctuation.section.group.end.sql
@@ -2627,7 +2627,7 @@ ALTER PARTITION SCHEME ps NEXT USED fg3;
 --    ^^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^ keyword.other.ddl.sql
 --                     ^^ meta.other-name.sql
---                        ^^^^ keyword.other.ddl.tsql
+--                        ^^^^ keyword.other.ddl.sql
 --                             ^^^^ keyword.other.ddl.tsql
 --                                  ^^^ meta.filegroup-name.tsql
 --                                     ^ punctuation.terminator.statement.sql
@@ -2704,7 +2704,7 @@ ALTER QUEUE q WITH ACTIVATION (DROP);
 --                                  ^ - meta.statement - meta.queue - meta.clause.with.sql
 --                 ^^^^^^^^^^ constant.language.with.tsql
 --                            ^ meta.group.sql punctuation.section.group.begin.sql
---                             ^^^^ keyword.other.ddl.tsql - meta.statement.drop
+--                             ^^^^ keyword.other.ddl.sql - meta.statement.drop
 --                                 ^ meta.group.sql punctuation.section.group.end.sql
 --                                  ^ punctuation.terminator.statement.sql
 
@@ -2716,7 +2716,7 @@ ALTER QUEUE q REBUILD WITH (MAXDOP = 2);
 --                    ^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql - meta.group
 --                         ^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql meta.group.sql
 --                                     ^ - meta.statement - meta.queue - meta.clause.with.sql
---            ^^^^^^^ keyword.other.ddl.tsql
+--            ^^^^^^^ keyword.other.ddl.sql
 --                    ^^^^ keyword.other.sql
 --                         ^ meta.group.sql punctuation.section.group.begin.sql
 --                          ^^^^^^ constant.language.with.tsql
@@ -2733,7 +2733,7 @@ ALTER QUEUE q REORGANIZE WITH (LOB_COMPACTION = ON);
 --                       ^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql - meta.group
 --                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql meta.clause.with.sql meta.group.sql
 --                                                 ^ - meta.statement - meta.queue - meta.clause.with.sql
---            ^^^^^^^^^^ keyword.other.ddl.tsql
+--            ^^^^^^^^^^ keyword.other.ddl.sql
 --                            ^ meta.group.sql punctuation.section.group.begin.sql
 --                             ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                              ^^ constant.language.boolean.true.sql
@@ -2747,7 +2747,7 @@ ALTER QUEUE q MOVE TO fg;
 --    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql
 --                      ^ - meta.statement - meta.queue
 --            ^^^^ keyword.other.ddl.tsql
---                 ^^ keyword.other.tsql
+--                 ^^ keyword.other.sql
 --                    ^^ meta.filegroup-name.tsql
 --                      ^ punctuation.terminator.statement.sql
 
@@ -2758,7 +2758,7 @@ ALTER QUEUE q MOVE TO "default";
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql
 --                             ^ - meta.statement - meta.queue
 --            ^^^^ keyword.other.ddl.tsql
---                 ^^ keyword.other.tsql
+--                 ^^ keyword.other.sql
 --                    ^^^^^^^^^ meta.filegroup-name.tsql
 --                             ^ punctuation.terminator.statement.sql
 
@@ -2767,7 +2767,7 @@ ALTER QUEUE q REORGANIZE
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.queue
 --^^^^ meta.statement.alter.sql - meta.queue
 --    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.queue.sql
---            ^^^^^^^^^^ keyword.other.ddl.tsql
+--            ^^^^^^^^^^ keyword.other.ddl.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter.sql - meta.queue
 --^^^^^^ meta.statement.select.sql - meta.statement.alter.sql - meta.queue
@@ -2846,7 +2846,7 @@ ALTER RESOURCE GOVERNOR DISABLE ;
 --             ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
 --                              ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
 --             ^^^^^^^^ keyword.other.ddl.sql
---                      ^^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER RESOURCE GOVERNOR RESET STATISTICS ;
 ALTER RESOURCE GOVERNOR RESET STATISTICS ;
@@ -2855,8 +2855,8 @@ ALTER RESOURCE GOVERNOR RESET STATISTICS ;
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
 --                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
 --             ^^^^^^^^ keyword.other.ddl.sql
---                      ^^^^^ keyword.other.ddl.tsql
---                            ^^^^^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^ keyword.other.ddl.sql
+--                            ^^^^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER RESOURCE GOVERNOR WITH ( CLASSIFIER_FUNCTION = <schema name> . <function name> ) ;
 ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = dbo.rg_classifier);
@@ -2866,7 +2866,7 @@ ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = dbo.rg_classifier);
 --                      ^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql - meta.group
 --                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql
 --                                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor - meta.clause.with - meta.group
---                      ^^^^ keyword.other.tsql
+--                      ^^^^ keyword.other.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                ^ keyword.operator.assignment.tsql
@@ -2921,12 +2921,12 @@ ALTER
     RESET
 -- <- meta.statement.alter.sql meta.resource-governor.sql
 --^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
---  ^^^^^ keyword.other.ddl.tsql
+--  ^^^^^ keyword.other.ddl.sql
     STATISTICS;
 -- <- meta.statement.alter.sql meta.resource-governor.sql
 --^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
 --            ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
---  ^^^^^^^^^^ keyword.other.ddl.tsql
+--  ^^^^^^^^^^ keyword.other.ddl.sql
 
 -- ALTER RESOURCE GOVERNOR RECONFIGURE (unterminated)
 -- DISABLE TRIGGER <trigger name> ON DATABASE ;
@@ -2949,7 +2949,7 @@ ALTER RESOURCE GOVERNOR DISABLE
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.resource-governor
 --^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
 --             ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
---                      ^^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^^^ keyword.other.ddl.sql
 RECONFIGURE WITH OVERRIDE
 -- <- meta.statement.reconfigure.sql keyword.other.verb.admin.sql - meta.statement.alter - meta.resource-governor
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reconfigure.sql - meta.statement.alter - meta.resource-governor
@@ -2958,8 +2958,8 @@ ALTER RESOURCE GOVERNOR RESET STATISTICS
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.reconfigure - meta.clause.with - meta.resource-governor
 --^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor - meta.statement.reconfigure - meta.clause.with
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
---                      ^^^^^ keyword.other.ddl.tsql
---                            ^^^^^^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^ keyword.other.ddl.sql
+--                            ^^^^^^^^^^ keyword.other.ddl.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter - meta.resource-governor
 --^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.resource-governor
@@ -3006,7 +3006,7 @@ ALTER RESOURCE GOVERNOR RESET;
 --^^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-governor
 --             ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql
 --                           ^ punctuation.terminator.statement.sql - meta.statement - meta.resource-governor
---                      ^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^ keyword.other.ddl.sql
 
 -- ALTER RESOURCE GOVERNOR RECONFIGURE (unterminated)
 -- RECONFIGURE ;
@@ -3087,8 +3087,8 @@ WITH(
 --   ^^^^^^^^ constant.language.with.tsql
 --            ^^^^^^^^^ constant.language.with.tsql
 --                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                           ^^ keyword.other.tsql
---                                     ^^ keyword.other.tsql
+--                           ^^ keyword.other.sql
+--                                     ^^ keyword.other.sql
 --                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.section.group.end.sql
 );
@@ -3138,7 +3138,7 @@ ALTER ROLE buyers WITH NAME = purchasing;
 -- ^^ keyword.other.verb.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^^ meta.role-name.sql
---                ^^^^ keyword.other.tsql
+--                ^^^^ keyword.other.sql
 --                     ^^^^ constant.language.with.tsql
 --                          ^ keyword.operator.assignment.tsql
 --                            ^^^^^^^^^^ string.unquoted.sql
@@ -3153,7 +3153,7 @@ ALTER ROLE r WITH NAME = n
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^ meta.role-name.sql
---           ^^^^ keyword.other.tsql
+--           ^^^^ keyword.other.sql
 --                ^^^^ constant.language.with.tsql
 --                     ^ keyword.operator.assignment.tsql
 --                       ^ string.unquoted.sql
@@ -3332,7 +3332,7 @@ ALTER SEARCH PROPERTY LIST pl ADD 'Title' WITH (PROPERTY_SET_GUID = 'F29F85E0-4F
 --                         ^^ meta.other-name.sql
 --                            ^^^ keyword.other.ddl.sql
 --                                ^^^^^^^ string.quoted.single.sql
---                                        ^^^^ keyword.other.tsql
+--                                        ^^^^ keyword.other.sql
 --                                              ^^^^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                                                                                          ^^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                                                                                                               ^^^^^^^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
@@ -3368,7 +3368,7 @@ ALTER SECURITY POLICY rls.SecPol
 -- <- meta.statement.alter.sql meta.security-policy.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --  ^^^ keyword.other.ddl.sql
---      ^^^^^^ keyword.other.ddl.tsql
+--      ^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^^^ keyword.other.ddl.tsql
 --                       ^^^^^^^^^ meta.function-call.sql variable.function.sql
 --                                ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
@@ -3381,7 +3381,7 @@ ALTER SECURITY POLICY rls.SecPol
 -- <- meta.statement.alter.sql meta.security-policy.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --  ^^^^ keyword.other.ddl.sql
---       ^^^^^^ keyword.other.ddl.tsql
+--       ^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^^^^ keyword.other.ddl.tsql
 --                        ^^ keyword.other.sql
 --                           ^^^^^^ meta.table-name.sql
@@ -3391,7 +3391,7 @@ ALTER SECURITY POLICY rls.SecPol
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --                                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 --  ^^^^^ keyword.other.ddl.sql
---        ^^^^^ keyword.other.ddl.tsql
+--        ^^^^^ keyword.other.ddl.sql
 --              ^^^^^^^^^ keyword.other.ddl.tsql
 --                        ^^^^^^^^^ meta.function-call.sql variable.function.sql
 --                                  ^^^^^^^ meta.function-call.sql meta.group.sql meta.column-name.sql
@@ -3412,14 +3412,14 @@ ALTER SECURITY POLICY pol1 WITH ( STATE = OFF ) NOT FOR REPLICATION;
 --    ^^^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^ keyword.other.ddl.sql
 --                    ^^^^ meta.other-name.sql
---                         ^^^^ keyword.other.tsql
+--                         ^^^^ keyword.other.sql
 --                              ^ meta.group.sql punctuation.section.group.begin.sql
 --                                ^^^^^ meta.group.sql constant.language.with.tsql
 --                                      ^ meta.group.sql keyword.operator.assignment.tsql
 --                                        ^^^ meta.group.sql constant.language.boolean.false.sql
 --                                            ^ meta.group.sql punctuation.section.group.end.sql
 --                                              ^^^ keyword.operator.logical.sql
---                                                  ^^^ keyword.other.ddl.tsql
+--                                                  ^^^ keyword.other.ddl.sql
 --                                                      ^^^^^^^^^^^ storage.modifier.tsql
 
 -- ALTER SECURITY POLICY <security policy name> WITH ( STATE = ON ) (unterminated statements)
@@ -3435,7 +3435,7 @@ ALTER SECURITY POLICY pol2 DROP BLOCK PREDICATE ON dbo.t
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --                    ^^^^ meta.other-name.sql
 --                         ^^^^ keyword.other.ddl.sql
---                              ^^^^^ keyword.other.ddl.tsql
+--                              ^^^^^ keyword.other.ddl.sql
 --                                                 ^^^^^ meta.table-name.sql
 DROP SECURITY POLICY pol3
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.security-policy
@@ -3461,7 +3461,7 @@ ALTER SECURITY POLICY pol1 ADD FILTER;
 --             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --                                   ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 --                         ^^^ keyword.other.ddl.sql
---                             ^^^^^^ keyword.other.ddl.tsql
+--                             ^^^^^^ keyword.other.ddl.sql
 
 -- ALTER SECURITY POLICY <security policy name> DROP FILTER PREDICATE (incomplete)
 ALTER SECURITY POLICY pol1 DROP FILTER PREDICATE;
@@ -3537,7 +3537,7 @@ ALTER SERVER AUDIT HIPAA_Audit WITH (STATE = OFF);
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^^^^^^ meta.other-name.sql
---                             ^^^^ keyword.other.tsql
+--                             ^^^^ keyword.other.sql
 --                                  ^ punctuation.section.group.begin.sql
 --                                   ^^^^^ constant.language.with.tsql
 --                                         ^ keyword.operator.assignment.tsql
@@ -3555,7 +3555,7 @@ ALTER SERVER AUDIT [HIPAA_Audit] TO FILE (
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^^^^^^^^ meta.other-name.sql
---                               ^^ keyword.other.tsql
+--                               ^^ keyword.other.sql
 --                                  ^^^^ constant.language.tsql
     FILEPATH = '\\SQLPROD_1\Audit\',
 -- <- meta.statement.alter.sql meta.audit.sql meta.group.sql
@@ -3577,7 +3577,7 @@ ALTER SERVER AUDIT [HIPAA_Audit] TO FILE (
 )
 -- <- meta.statement.alter.sql meta.audit.sql meta.group.sql punctuation.section.group.end.sql - meta.clause.with
 WITH (
--- <- meta.statement.alter.sql meta.audit.sql meta.clause.with.sql keyword.other.tsql - meta.group
+-- <- meta.statement.alter.sql meta.audit.sql meta.clause.with.sql keyword.other.sql - meta.group
 --^^^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql - meta.group
 --   ^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
     QUEUE_DELAY = 1000,
@@ -3603,7 +3603,7 @@ ALTER SERVER AUDIT HIPAA_Audit TO SECURITY_LOG;
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^^^ keyword.other.ddl.sql
 --                 ^^^^^^^^^^^ meta.other-name.sql
---                             ^^ keyword.other.tsql
+--                             ^^ keyword.other.sql
 --                                ^^^^^^^^^^^^ constant.language.tsql
 
 -- ALTER SERVER AUDIT <audit name> WHERE <event field name> = <number>
@@ -3628,7 +3628,7 @@ ALTER SERVER AUDIT [FilterForSensitiveData] REMOVE WHERE ;
 --           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
 --                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
---                                          ^^^^^^ keyword.other.ddl.tsql
+--                                          ^^^^^^ keyword.other.ddl.sql
 --                                                 ^^^^^ keyword.other.dml.sql
 
 -- ALTER SERVER AUDIT <audit name> MODIFY NAME = <new audit name>
@@ -3638,8 +3638,8 @@ ALTER SERVER AUDIT [FilterForSensitiveData] MODIFY NAME = AuditDataAccess;
 --           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
 --                                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
---                                          ^^^^^^ keyword.other.ddl.tsql
---                                                 ^^^^ keyword.other.ddl.tsql
+--                                          ^^^^^^ keyword.other.ddl.sql
+--                                                 ^^^^ keyword.other.ddl.sql
 --                                                      ^ keyword.operator.assignment.tsql
 --                                                        ^^^^^^^^^^^^^^^ entity.name.struct.other.sql
 
@@ -3648,7 +3648,7 @@ ALTER SERVER AUDIT a REMOVE WHERE
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
 --^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
 --           ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
---                   ^^^^^^ keyword.other.ddl.tsql
+--                   ^^^^^^ keyword.other.ddl.sql
 --                          ^^^^^ keyword.other.dml.sql
 ALTER SERVER AUDIT a WITH (STATE = ON)
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.audit
@@ -3678,7 +3678,7 @@ ALTER SERVER AUDIT a TO ;
 --^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
 --           ^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
 --                      ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
---                   ^^ keyword.other.tsql
+--                   ^^ keyword.other.sql
 
 -- ALTER SERVER AUDIT <audit name> MODIFY (incomplete statement)
 ALTER SERVER AUDIT a MODIFY ;
@@ -3686,7 +3686,7 @@ ALTER SERVER AUDIT a MODIFY ;
 --^^^^^^^^^^^ meta.statement.alter.sql - meta.audit
 --           ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
 --                          ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
---                   ^^^^^^ keyword.other.ddl.tsql
+--                   ^^^^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER SERVER AUDIT SPECIFICATION statements
@@ -3703,7 +3703,7 @@ ALTER SERVER AUDIT SPECIFICATION HIPAA_Audit_Specification
 --                 ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
 FOR SERVER AUDIT HIPAA_Audit
--- <- meta.statement.alter.sql meta.audit-specification.sql keyword.other.ddl.tsql
+-- <- meta.statement.alter.sql meta.audit-specification.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql
 --  ^^^^^^ storage.type.tsql
 --         ^^^^^ storage.type.tsql
@@ -3726,7 +3726,7 @@ FOR SERVER AUDIT HIPAA_Audit
 --^^ meta.statement.alter.sql meta.audit-specification.sql - meta.clause.with
 --  ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit-specification.sql meta.clause.with.sql
 --                 ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
 --        ^^^^^ constant.language.with.tsql
 
 -- ALTER SERVER AUDIT SPECIFICATION <audit specification name> WITH ( STATE = OFF )
@@ -3738,7 +3738,7 @@ ALTER SERVER AUDIT SPECIFICATION s WITH ( STATE = OFF );
 --                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
 --                 ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                               ^ meta.other-name.sql
---                                 ^^^^ keyword.other.tsql
+--                                 ^^^^ keyword.other.sql
 --                                        ^^^^^ constant.language.with.tsql
 --                                                ^^^ constant.language.boolean.false.sql
 
@@ -3834,7 +3834,7 @@ ALTER SERVER ROLE Product WITH NAME = Production;
 --    ^^^^^^ keyword.other.ddl.sql
 --           ^^^^ keyword.other.ddl.sql
 --                ^^^^^^^ meta.role-name.sql
---                        ^^^^ keyword.other.tsql
+--                        ^^^^ keyword.other.sql
 --                             ^^^^ constant.language.with.tsql
 --                                  ^ keyword.operator.assignment.tsql
 --                                    ^^^^^^^^^^ string.unquoted.sql
@@ -3851,7 +3851,7 @@ ALTER SERVICE s ON QUEUE q;
 --                        ^ - meta.statement - meta.service
 --    ^^^^^^^ keyword.other.ddl.sql
 --            ^ meta.other-name.sql
---              ^^ keyword.other.tsql
+--              ^^ keyword.other.sql
 --                 ^^^^^ storage.type.tsql
 --                       ^ meta.other-name.sql
 --                        ^ punctuation.terminator.statement.sql
@@ -3868,7 +3868,7 @@ ALTER SERVICE s
 --^^ meta.statement.alter.sql meta.service.sql - meta.group
 --  ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.service.sql meta.group.sql
 --  ^ meta.group.sql punctuation.section.group.begin.sql
---   ^^^ keyword.other.ddl.tsql
+--   ^^^ keyword.other.ddl.sql
 --       ^^^^^^^^ storage.type.tsql
 --                ^ meta.other-name.sql
 --                 ^ punctuation.separator.sequence.sql
@@ -3876,7 +3876,7 @@ ALTER SERVICE s
 -- <- meta.statement.alter.sql meta.service.sql meta.group.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.service.sql meta.group.sql
 --                   ^ - meta.statement - meta.service - meta.group
---   ^^^^ keyword.other.ddl.tsql - meta.statement.drop
+--   ^^^^ keyword.other.ddl.sql - meta.statement.drop
 --        ^^^^^^^^ storage.type.tsql
 --                 ^ meta.other-name.sql
 --                  ^ meta.group.sql punctuation.section.group.end.sql
@@ -3887,7 +3887,7 @@ ALTER SERVICE s (ADD CONTRACT a)
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.service
 --^^^^ meta.statement.alter.sql - meta.service
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.service.sql
---               ^^^ keyword.other.ddl.tsql
+--               ^^^ keyword.other.ddl.sql
 --                             ^ meta.group.sql punctuation.section.group.end.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.alter.sql - meta.service
@@ -3916,7 +3916,7 @@ ALTER SERVICE MASTER KEY REGENERATE;
 --    ^^^^^^^ keyword.other.ddl.sql
 --            ^^^^^^ keyword.other.ddl.sql
 --                   ^^^ keyword.other.ddl.sql
---                       ^^^^^^^^^^ keyword.other.ddl.tsql
+--                       ^^^^^^^^^^ keyword.other.ddl.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER SERVICE MASTER KEY FORCE REGENERATE
@@ -3925,8 +3925,8 @@ ALTER SERVICE MASTER KEY FORCE REGENERATE;
 --^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.service
 --                   ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.service
 --                                       ^ - meta.statement - meta.key
---                       ^^^^^ keyword.other.ddl.tsql
---                             ^^^^^^^^^^ keyword.other.ddl.tsql
+--                       ^^^^^ keyword.other.ddl.sql
+--                             ^^^^^^^^^^ keyword.other.ddl.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ALTER SERVICE MASTER KEY WITH OLD_ACCOUNT = '<account name>' , OLD_PASSWORD = '<password>'
@@ -3936,7 +3936,7 @@ ALTER SERVICE MASTER KEY WITH OLD_ACCOUNT = 'a', OLD_PASSWORD = 'p';
 --                   ^^^^ meta.statement.alter.sql meta.key.sql - meta.service - meta.clause.with.sql
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql - meta.service
 --                                                                 ^ - meta.statement - meta.key - meta.clause.with.sql
---                       ^^^^ keyword.other.tsql
+--                       ^^^^ keyword.other.sql
 --                            ^^^^^^^^^^^ constant.language.with.tsql
 --                                        ^ keyword.operator.assignment.tsql
 --                                          ^^^ meta.string.sql string.quoted.single.sql
@@ -3984,7 +3984,7 @@ ALTER SYMMETRIC KEY k ADD ENCRYPTION BY PASSWORD = 'p';
 --                  ^ meta.other-name.sql
 --                    ^^^ keyword.other.ddl.sql
 --                        ^^^^^^^^^^ keyword.other.tsql
---                                   ^^ keyword.other.tsql
+--                                   ^^ keyword.other.sql
 --                                      ^^^^^^^^ storage.type.tsql
 --                                               ^ keyword.operator.assignment.tsql
 --                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4097,7 +4097,7 @@ ALTER TABLE a.b WITH CHECK
 --          ^ meta.table-name.sql
 --           ^ meta.table-name.sql punctuation.accessor.dot.sql
 --            ^ meta.table-name.sql
---              ^^^^ keyword.other.tsql
+--              ^^^^ keyword.other.sql
 --                   ^^^^^ constant.language.with.tsql
     ADD CONSTRAINT fk_b_c
 -- <- meta.statement.alter.sql meta.table.sql
@@ -4137,7 +4137,7 @@ ALTER TABLE t WITH NOCHECK ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES u (a);
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^^ keyword.other.ddl.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.tsql
+--            ^^^^ keyword.other.sql
 --                 ^^^^^^^ constant.language.with.tsql
 --                         ^^^ keyword.other.ddl.sql
 --                             ^^^^^^^^^^ keyword.other.ddl.sql
@@ -4179,11 +4179,11 @@ ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80)
 --                                                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
 --                                                                              ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
 --                                                                                           ^ - meta.statement
---                                                        ^^^^ keyword.other.tsql
+--                                                        ^^^^ keyword.other.sql
 --                                                             ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                              ^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                                                             ^ meta.group.sql punctuation.section.group.end.sql
---                                                                               ^^ keyword.other.tsql
+--                                                                               ^^ keyword.other.sql
 --                                                                                  ^ meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
 --                                                                                   ^^^^^^^ meta.filegroup-name.tsql
 --                                                                                          ^ meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
@@ -4385,7 +4385,7 @@ ALTER TRIGGER s.tr ON t WITH ENCRYPTION INSTEAD OF INSERT AS SELECT 1;
 --              ^^ meta.other-name.sql
 --                 ^^ keyword.other.sql
 --                    ^ meta.table-name.sql
---                      ^^^^ keyword.other.tsql
+--                      ^^^^ keyword.other.sql
 --                           ^^^^^^^^^^ constant.language.with.tsql
 --                                      ^^^^^^^ keyword.other.ddl.sql
 --                                              ^^ keyword.other.ddl.sql
@@ -4520,7 +4520,7 @@ ALTER WORKLOAD GROUP [default]
 --                   ^ meta.other-name.sql punctuation.definition.identifier.begin.sql
 --                           ^ meta.other-name.sql punctuation.definition.identifier.end.sql
 WITH (IMPORTANCE = LOW);
--- <- meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql keyword.other.tsql
+-- <- meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql keyword.other.sql
 --^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql - meta.group
 --   ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql
 --                     ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group - meta.clause.with - meta.group
@@ -4536,7 +4536,7 @@ ALTER WORKLOAD GROUP adHoc
 --             ^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql
 --                   ^^^^^ meta.other-name.sql
 USING [default];
--- <- meta.statement.alter.sql meta.workload-group.sql keyword.other.ddl.tsql
+-- <- meta.statement.alter.sql meta.workload-group.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql
 --             ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
 --    ^^^^^^^^^ meta.other-name.sql
@@ -4548,7 +4548,7 @@ ALTER WORKLOAD GROUP wgDataLoads WITH
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.workload-group
 --^^^^^^^^^^^^^ meta.statement.alter.sql - meta.workload-group
 --             ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql - meta.clause.with
---                               ^^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql keyword.other.tsql - meta.group
+--                               ^^^^ meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql keyword.other.sql - meta.group
 --                   ^^^^^^^^^^^ meta.other-name.sql
 ( MIN_PERCENTAGE_RESOURCE = 40
 -- <- meta.statement.alter.sql meta.workload-group.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
@@ -4610,10 +4610,10 @@ BACKUP DATABASE @db TO DISK = 'C:\b.bak';
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
 --                                      ^ - meta.statement
 --^^^^ keyword.other.verb.admin.sql
---     ^^^^^^^^ keyword.other.tsql
+--     ^^^^^^^^ keyword.other.sql
 --              ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --               ^^ meta.database-name.sql variable.other.readwrite.sql
---                  ^^ keyword.other.tsql
+--                  ^^ keyword.other.sql
 --                     ^^^^ keyword.other.tsql
 --                          ^ keyword.operator.assignment.tsql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4628,10 +4628,10 @@ BACKUP DATABASE @db TO DISK = @f, URL = @g;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
 --                                        ^ - meta.statement
 --^^^^ keyword.other.verb.admin.sql
---     ^^^^^^^^ keyword.other.tsql
+--     ^^^^^^^^ keyword.other.sql
 --              ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --               ^^ meta.database-name.sql variable.other.readwrite.sql
---                  ^^ keyword.other.tsql
+--                  ^^ keyword.other.sql
 --                     ^^^^ keyword.other.tsql
 --                          ^ keyword.operator.assignment.tsql
 --                            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -4651,15 +4651,15 @@ BACKUP DATABASE db TO DISK = 'x' WITH DIFFERENTIAL, NAME = 'n';
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql meta.clause.with.sql
 --                                                            ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.admin.sql
---     ^^^^^^^^ keyword.other.tsql
+--     ^^^^^^^^ keyword.other.sql
 --              ^^ meta.database-name.sql
---                 ^^ keyword.other.tsql
+--                 ^^ keyword.other.sql
 --                    ^^^^ keyword.other.tsql
 --                         ^ keyword.operator.assignment.tsql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^ meta.string.sql string.quoted.single.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                               ^^^^ keyword.other.tsql
+--                               ^^^^ keyword.other.sql
 --                                    ^^^^^^^^^^^^ constant.language.with.tsql
 --                                                ^ punctuation.separator.sequence.sql
 --                                                  ^^^^ constant.language.with.tsql
@@ -4674,10 +4674,10 @@ BACKUP LOG @db TO DISK = 'x'
 -- <- meta.statement.backup.sql keyword.other.verb.admin.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
 --^^^^ keyword.other.verb.admin.sql
---     ^^^ keyword.other.tsql
+--     ^^^ keyword.other.sql
 --         ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --          ^^ meta.database-name.sql variable.other.readwrite.sql
---             ^^ keyword.other.tsql
+--             ^^ keyword.other.sql
 --                ^^^^ keyword.other.tsql
 --                     ^ keyword.operator.assignment.tsql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4697,7 +4697,7 @@ BACKUP
     DATABASE
 -- <- meta.statement.backup.sql
 --^^^^^^^^^^ meta.statement.backup.sql
---  ^^^^^^^^ keyword.other.tsql
+--  ^^^^^^^^ keyword.other.sql
     db
 -- <- meta.statement.backup.sql
 --^^^^ meta.statement.backup.sql
@@ -4705,7 +4705,7 @@ BACKUP
     TO DISK = 'x'
 -- <- meta.statement.backup.sql
 --^^^^^^^^^^^^^^^ meta.statement.backup.sql
---  ^^ keyword.other.tsql
+--  ^^ keyword.other.sql
 --     ^^^^ keyword.other.tsql
 --          ^ keyword.operator.assignment.tsql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4715,7 +4715,7 @@ BACKUP
 -- <- meta.statement.backup.sql - meta.clause.with
 --^^ meta.statement.backup.sql - meta.clause.with
 --  ^^^^ meta.statement.backup.sql meta.clause.with.sql
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
     INIT;
 -- <- meta.statement.backup.sql meta.clause.with.sql
 --^^^^^^ meta.statement.backup.sql meta.clause.with.sql
@@ -4729,9 +4729,9 @@ BACKUP
 
 -- <try catch statement> ::= BEGIN TRY <sql statement> END TRY BEGIN CATCH <sql statement> END CATCH
 BEGIN TRY
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.tsql
+--^^^ keyword.control.exception.sql
 --    ^^^ keyword.control.exception.tsql
     -- Generate divide-by-zero error.
     SELECT 1/0;
@@ -4743,14 +4743,14 @@ BEGIN TRY
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.terminator.statement.sql
 END TRY
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^ meta.block.sql - meta.statement
---^ keyword.control.exception.tsql
+--^ keyword.control.exception.sql
 --  ^^^ keyword.control.exception.tsql
 BEGIN CATCH
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.tsql
+--^^^ keyword.control.exception.sql
 --    ^^^^^ keyword.control.exception.tsql
     -- Execute error retrieval routine.
     EXECUTE usp_GetErrorInfo;
@@ -4760,10 +4760,10 @@ BEGIN CATCH
 --          ^^^^^^^^^^^^^^^^ meta.procedure-name.sql
 --                          ^ punctuation.terminator.statement.sql
 END CATCH;
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
 --       ^ - meta.statement - meta.block
---^ keyword.control.exception.tsql
+--^ keyword.control.exception.sql
 --  ^^^^^ keyword.control.exception.tsql
 --       ^ punctuation.terminator.statement.sql
 
@@ -4803,7 +4803,7 @@ BEGIN (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END;
 -- <try catch statement> ::= BEGIN TRY ( <query expression> ) UNION ( <query expression> )
 --   ORDER BY <column name> ; END TRY BEGIN CATCH END CATCH
 BEGIN TRY (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END TRY BEGIN CATCH END CATCH;
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^^ meta.block.sql - meta.statement
 --        ^ meta.block.sql meta.statement.select.sql
 --         ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql meta.statement.select.sql
@@ -4814,7 +4814,7 @@ BEGIN TRY (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END TRY BEGIN CA
 --                                                                     ^ - meta.statement - meta.block
 --                                                                      ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                                                                                           ^ - meta.statement - meta.block
---^^^ keyword.control.exception.tsql
+--^^^ keyword.control.exception.sql
 --    ^^^ keyword.control.exception.tsql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
@@ -4833,33 +4833,33 @@ BEGIN TRY (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END TRY BEGIN CA
 --                                                        ^^ keyword.other.dml.sql
 --                                                           ^ meta.column-name.sql
 --                                                            ^ punctuation.terminator.statement.sql
---                                                              ^^^ keyword.control.exception.tsql
+--                                                              ^^^ keyword.control.exception.sql
 --                                                                  ^^^ keyword.control.exception.tsql
---                                                                      ^^^^^ keyword.control.exception.tsql
+--                                                                      ^^^^^ keyword.control.exception.sql
 --                                                                            ^^^^^ keyword.control.exception.tsql
---                                                                                  ^^^ keyword.control.exception.tsql
+--                                                                                  ^^^ keyword.control.exception.sql
 --                                                                                      ^^^^^ keyword.control.exception.tsql
 --                                                                                           ^ punctuation.terminator.statement.sql
 
 -- <try catch statement> ::= BEGIN TRY <sql statement> END TRY BEGIN CATCH END CATCH (empty CATCH)
 BEGIN TRY SELECT 1; END TRY BEGIN CATCH END CATCH;
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^^ meta.block.sql - meta.statement
 --        ^^^^^^^^ meta.block.sql meta.statement.select.sql
 --                ^^^^^^^^^ meta.block.sql - meta.statement
 --                         ^ - meta.statement - meta.block
 --                          ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                                               ^ - meta.statement - meta.block
---^^^ keyword.control.exception.tsql
+--^^^ keyword.control.exception.sql
 --    ^^^ keyword.control.exception.tsql
 --        ^^^^^^ keyword.other.verb.dml.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^ punctuation.terminator.statement.sql
---                  ^^^ keyword.control.exception.tsql
+--                  ^^^ keyword.control.exception.sql
 --                      ^^^ keyword.control.exception.tsql
---                          ^^^^^ keyword.control.exception.tsql
+--                          ^^^^^ keyword.control.exception.sql
 --                                ^^^^^ keyword.control.exception.tsql
---                                      ^^^ keyword.control.exception.tsql
+--                                      ^^^ keyword.control.exception.sql
 --                                          ^^^^^ keyword.control.exception.tsql
 --                                               ^ punctuation.terminator.statement.sql
 
@@ -4940,7 +4940,7 @@ BEGIN TRANSACTION t WITH MARK 'd';
 --^^^ keyword.other.verb.tcl.sql
 --    ^^^^^^^^^^^ keyword.other.luw.sql
 --                ^ meta.transaction-name.tsql
---                  ^^^^ keyword.other.tsql
+--                  ^^^^ keyword.other.sql
 --                       ^^^^ constant.language.with.tsql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^ meta.string.sql string.quoted.single.sql
@@ -4958,7 +4958,7 @@ BEGIN TRANSACTION t
 -- <- meta.statement.transaction.sql - meta.clause.with
 --^^ meta.statement.transaction.sql - meta.clause.with
 --  ^^^^ meta.statement.transaction.sql meta.clause.with.sql
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
     MARK
 -- <- meta.statement.transaction.sql meta.clause.with.sql
 --^^^^^^ meta.statement.transaction.sql meta.clause.with.sql
@@ -5001,9 +5001,9 @@ BEGIN DISTRIBUTED
 
 -- BEGIN TRY <sql statement> END TRY BEGIN CATCH <sql statement> END CATCH
 BEGIN TRY
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.tsql
+--^^^ keyword.control.exception.sql
 --    ^^^ keyword.control.exception.tsql
     SELECT 1;
 -- <- meta.block.sql - meta.statement
@@ -5014,14 +5014,14 @@ BEGIN TRY
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
 END TRY
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^ meta.block.sql - meta.statement
---^ keyword.control.exception.tsql
+--^ keyword.control.exception.sql
 --  ^^^ keyword.control.exception.tsql
 BEGIN CATCH
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.tsql
+--^^^ keyword.control.exception.sql
 --    ^^^^^ keyword.control.exception.tsql
     SELECT 2;
 -- <- meta.block.sql - meta.statement
@@ -5032,9 +5032,9 @@ BEGIN CATCH
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
 END CATCH
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
---^ keyword.control.exception.tsql
+--^ keyword.control.exception.sql
 --  ^^^^^ keyword.control.exception.tsql
 
 -- <begin end block> ::= BEGIN <sql statement> (missing END, ends before GO)
@@ -5051,9 +5051,9 @@ GO
 
 -- <try catch statement> ::= BEGIN TRY <sql statement> (missing END TRY, ends before GO)
 BEGIN TRY
--- <- meta.block.sql keyword.control.exception.tsql
+-- <- meta.block.sql keyword.control.exception.sql
 --^^^^^^^ meta.block.sql
---^^^ keyword.control.exception.tsql
+--^^^ keyword.control.exception.sql
 --    ^^^ keyword.control.exception.tsql
     SELECT 1;
 -- <- meta.block.sql - meta.statement
@@ -5065,30 +5065,30 @@ GO
 
 -- END TRY (without BEGIN TRY)
 END TRY
--- <- keyword.control.exception.tsql - meta.block
+-- <- keyword.control.exception.sql - meta.block
 --^^^^^ - meta.block
---^ keyword.control.exception.tsql
+--^ keyword.control.exception.sql
 --  ^^^ keyword.control.exception.tsql
 
 -- BEGIN TRY <sql statement> END TRY BEGIN CATCH <sql statement> END CATCH
 -- (statements without terminator before END TRY | CATCH)
 BEGIN TRY RETURN END TRY BEGIN CATCH RETURN END CATCH; SELECT 1;
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                      ^ - meta.statement - meta.block
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                                                   ^^ - meta.statement - meta.block
 --                                                     ^^^^^^^^ meta.statement.select.sql - meta.block
 --                                                             ^ - meta.statement
---^^^ keyword.control.exception.tsql
+--^^^ keyword.control.exception.sql
 --    ^^^ keyword.control.exception.tsql
 --        ^^^^^^ keyword.control.flow.return.sql
---               ^^^ keyword.control.exception.tsql
+--               ^^^ keyword.control.exception.sql
 --                   ^^^ keyword.control.exception.tsql
---                       ^^^^^ keyword.control.exception.tsql
+--                       ^^^^^ keyword.control.exception.sql
 --                             ^^^^^ keyword.control.exception.tsql
 --                                   ^^^^^^ keyword.control.flow.return.sql
---                                          ^^^ keyword.control.exception.tsql
+--                                          ^^^ keyword.control.exception.sql
 --                                              ^^^^^ keyword.control.exception.tsql
 --                                                   ^ punctuation.terminator.statement.sql
 --                                                     ^^^^^^ keyword.other.verb.dml.sql
@@ -5098,9 +5098,9 @@ BEGIN TRY RETURN END TRY BEGIN CATCH RETURN END CATCH; SELECT 1;
 -- BEGIN TRY <sql statement> GO
 -- (GO ends a TRY block missing its END TRY)
 BEGIN TRY RETURN
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^^^^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.tsql
+--^^^ keyword.control.exception.sql
 --    ^^^ keyword.control.exception.tsql
 --        ^^^^^^ keyword.control.flow.return.sql
 GO
@@ -5122,10 +5122,10 @@ BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't';
 --^^^ keyword.other.verb.session.sql
 --    ^^^^^^ keyword.other.tsql
 --           ^^ variable.other.readwrite.sql
---              ^^^^ keyword.other.tsql
+--              ^^^^ keyword.other.sql
 --                   ^^^^^^^ storage.type.tsql
 --                           ^ meta.other-name.sql
---                             ^^ keyword.other.tsql
+--                             ^^ keyword.other.sql
 --                                ^^^^^^^ storage.type.tsql
 --                                        ^^^ meta.string.sql string.quoted.single.sql
 --                                           ^ punctuation.terminator.statement.sql
@@ -5143,7 +5143,7 @@ BEGIN DIALOG CONVERSATION @h FROM SERVICE [//a/s] TO SERVICE '//b/s', 'CURRENT D
 --                                                           ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                  ^ punctuation.separator.sequence.sql
 --                                                                    ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
---                                                                                       ^^ keyword.other.tsql
+--                                                                                       ^^ keyword.other.sql
 --                                                                                          ^^^^^^^^ storage.type.tsql
 --                                                                                                   ^^^^^ meta.other-name.sql
 --                                                                                                        ^ punctuation.terminator.statement.sql
@@ -5156,7 +5156,7 @@ BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't' WITH RELATED_CONVERSATION = @r, LI
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with.sql
 --                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
 --                                                                                                           ^ - meta.statement - meta.clause.with.sql
---                                            ^^^^ keyword.other.tsql
+--                                            ^^^^ keyword.other.sql
 --                                                 ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                      ^ keyword.operator.assignment.tsql
 --                                                                        ^^ variable.other.readwrite.sql
@@ -5186,12 +5186,12 @@ BEGIN DIALOG
     FROM SERVICE [//a/s]
 -- <- meta.statement.conversation.sql
 --  ^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
 --       ^^^^^^^ storage.type.tsql
 --               ^^^^^^^ meta.other-name.sql
     TO
 -- <- meta.statement.conversation.sql
---  ^^ meta.statement.conversation.sql keyword.other.tsql
+--  ^^ meta.statement.conversation.sql keyword.other.sql
     SERVICE '//b/s',
 -- <- meta.statement.conversation.sql
 --  ^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
@@ -5204,13 +5204,13 @@ BEGIN DIALOG
     ON CONTRACT [//c]
 -- <- meta.statement.conversation.sql
 --  ^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
---  ^^ keyword.other.tsql
+--  ^^ keyword.other.sql
 --     ^^^^^^^^ storage.type.tsql
 --              ^^^^^ meta.other-name.sql
     WITH RELATED_CONVERSATION_GROUP = @g
 -- <- meta.statement.conversation.sql - meta.clause.with.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                  ^ keyword.operator.assignment.tsql
 --                                    ^^ variable.other.readwrite.sql
@@ -5316,13 +5316,13 @@ END
 
 -- BEGIN TRY END CONVERSATION <conversation handle> END TRY
 BEGIN TRY
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
   END CONVERSATION @h
 -- <- meta.block.sql - meta.statement
 --^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql
 --^^^ keyword.other.verb.session.sql
 END TRY
--- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+-- <- meta.block.sql keyword.control.exception.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CHECKPOINT statements
@@ -5458,7 +5458,7 @@ COMMIT TRANSACTION t WITH (DELAYED_DURABILITY = ON);
 --^^^^ keyword.other.verb.tcl.sql
 --     ^^^^^^^^^^^ keyword.other.luw.sql
 --                 ^ meta.transaction-name.tsql
---                   ^^^^ keyword.other.tsql
+--                   ^^^^ keyword.other.sql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                            ^ keyword.operator.assignment.tsql
@@ -5473,7 +5473,7 @@ COMMIT WITH (DELAYED_DURABILITY = OFF);
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.clause.with.sql
 --                                    ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.tcl.sql
---     ^^^^ keyword.other.tsql
+--     ^^^^ keyword.other.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                              ^ keyword.operator.assignment.tsql
@@ -5547,7 +5547,7 @@ CREATE AGGREGATE dbo.a (@v int) RETURNS int EXTERNAL NAME asm.cls;
 --                              ^^^^^^^ keyword.other.ddl.sql
 --                                      ^^^ storage.type.sql
 --                                          ^^^^^^^^ keyword.other.tsql
---                                                   ^^^^ keyword.other.tsql
+--                                                   ^^^^ keyword.other.sql
 --                                                        ^^^ meta.other-name.sql
 --                                                           ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                                                            ^^^ meta.other-name.sql
@@ -5588,7 +5588,7 @@ CREATE AGGREGATE a (@v nvarchar(4000), @d nvarchar(4)) RETURNS nvarchar(max) EXT
 --                                                                      ^^^ storage.type.sql constant.language.max.sql
 --                                                                         ^ storage.type.sql punctuation.section.group.end.tsql
 --                                                                           ^^^^^^^^ keyword.other.tsql
---                                                                                    ^^^^ keyword.other.tsql
+--                                                                                    ^^^^ keyword.other.sql
 --                                                                                         ^^^ meta.other-name.sql
 --                                                                                            ^ punctuation.terminator.statement.sql
 
@@ -5746,7 +5746,7 @@ CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk' ENCRYPTION BY PASSWORD = 'p';
 --                                   ^^^^^ meta.string.sql string.quoted.single.sql
 --                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                          ^^^^^^^^^^ keyword.other.tsql
---                                                     ^^ keyword.other.tsql
+--                                                     ^^ keyword.other.sql
 --                                                        ^^^^^^^^ storage.type.tsql
 --                                                                 ^ keyword.operator.assignment.tsql
 --                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -5776,16 +5776,16 @@ CREATE AVAILABILITY GROUP ag WITH (DB_FAILOVER = ON) FOR DATABASE db1, db2 REPLI
 --     ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                  ^^^^^ keyword.other.ddl.sql
 --                        ^^ entity.name.struct.other.sql
---                           ^^^^ keyword.other.tsql
+--                           ^^^^ keyword.other.sql
 --                                 ^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                                 ^ punctuation.section.group.end.sql
---                                                   ^^^ keyword.other.ddl.tsql
+--                                                   ^^^ keyword.other.ddl.sql
 --                                                       ^^^^^^^^ keyword.other.ddl.sql
 --                                                                ^^^ meta.database-name.sql
 --                                                                   ^ punctuation.separator.sequence.sql
 --                                                                     ^^^ meta.database-name.sql
---                                                                         ^^^^^^^ keyword.other.ddl.tsql
---                                                                                 ^^ keyword.other.ddl.tsql
+--                                                                         ^^^^^^^ keyword.other.ddl.sql
+--                                                                                 ^^ keyword.other.ddl.sql
 --                                                                                    ^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                                 ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                                                                                                                   ^^^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
@@ -5811,17 +5811,17 @@ GROUP ag
 --^^^^^^ meta.statement.create.sql meta.availability-group.sql
 --    ^^ entity.name.struct.other.sql
 WITH (CLUSTER_TYPE = NONE)
--- <- meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql keyword.other.tsql
+-- <- meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql
 --    ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 FOR
--- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.sql
 --^ meta.statement.create.sql meta.availability-group.sql - meta.clause
 REPLICA
--- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.sql
 --^^^^^ meta.statement.create.sql meta.availability-group.sql
 ON 'srv1' WITH (PRIMARY_ROLE (READ_ONLY_ROUTING_LIST = ('srv2', 'srv3')))
--- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.availability-group.sql keyword.other.ddl.sql
 --^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause
 --        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql
 -- ^^^^^^ meta.string.sql string.quoted.single.sql
@@ -5838,7 +5838,7 @@ LISTENER
 --                                           ^ meta.statement.create.sql meta.availability-group.sql meta.group.sql - meta.clause
 --     ^^^^ keyword.other.sql
 --          ^^^^ constant.language.with.tsql
---               ^^ keyword.other.ddl.tsql
+--               ^^ keyword.other.ddl.sql
 --                   ^^^^^^^^^^ meta.group.sql meta.group.sql meta.string.sql string.quoted.single.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement - meta.availability-group
@@ -5849,7 +5849,7 @@ CREATE AVAILABILITY GROUP dag WITH (DISTRIBUTED) AVAILABILITY GROUP ON 'ag1' WIT
 --                                  ^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                               ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                            ^^^^^ keyword.other.ddl.sql
---                                                                  ^^ keyword.other.ddl.tsql
+--                                                                  ^^ keyword.other.ddl.sql
 --                                                                     ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                 ^^^^^^^^^^^^ meta.group.sql constant.language.with.tsql
 --                                                                                                                 ^^^^^ meta.string.sql string.quoted.single.sql
@@ -5876,7 +5876,7 @@ CREATE BROKER PRIORITY p FOR CONVERSATION;
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^^^^ keyword.other.ddl.sql
 --                     ^ entity.name.struct.other.sql
---                       ^^^ keyword.other.ddl.tsql
+--                       ^^^ keyword.other.ddl.sql
 --                           ^^^^^^^^^^^^ keyword.other.ddl.tsql
 --                                       ^ punctuation.terminator.statement.sql
 
@@ -5889,7 +5889,7 @@ CREATE BROKER PRIORITY [//a/p] FOR CONVERSATION
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
 --            ^^^^^^^^ keyword.other.ddl.sql
 --                     ^^^^^^^ entity.name.struct.other.sql
---                             ^^^ keyword.other.ddl.tsql
+--                             ^^^ keyword.other.ddl.sql
 --                                 ^^^^^^^^^^^^ keyword.other.ddl.tsql
     SET (CONTRACT_NAME = c, LOCAL_SERVICE_NAME = [//a/s],
 -- <- meta.statement.create.sql meta.broker-priority.sql - meta.group
@@ -5956,8 +5956,8 @@ PRIORITY p
 --^^^^^^ keyword.other.ddl.sql
 --       ^ entity.name.struct.other.sql
 FOR
--- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.ddl.tsql
---^ meta.statement.create.sql meta.broker-priority.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.ddl.sql
+--^ meta.statement.create.sql meta.broker-priority.sql keyword.other.ddl.sql
 CONVERSATION;
 -- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.ddl.tsql
 --^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
@@ -5986,7 +5986,7 @@ CREATE BROKER PRIORITY p FOR;
 --^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
 --            ^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
 --                          ^ - meta.statement - meta.broker-priority - meta.group
---                       ^^^ keyword.other.ddl.tsql
+--                       ^^^ keyword.other.ddl.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION SET (incomplete)
@@ -6022,7 +6022,7 @@ CREATE CERTIFICATE c ENCRYPTION BY PASSWORD = 'p' WITH SUBJECT = 's';
 --     ^^^^^^^^^^^ keyword.other.ddl.sql
 --                 ^ entity.name.struct.other.sql
 --                   ^^^^^^^^^^ keyword.other.tsql
---                              ^^ keyword.other.tsql
+--                              ^^ keyword.other.sql
 --                                 ^^^^^^^^ storage.type.tsql
 --                                          ^ keyword.operator.assignment.tsql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -6294,8 +6294,8 @@ CREATE CONTRACT c (m SENT BY INITIATOR);
 --              ^ entity.name.struct.other.sql
 --                ^ meta.group.sql punctuation.section.group.begin.sql
 --                 ^ meta.other-name.sql
---                   ^^^^ keyword.other.ddl.tsql
---                        ^^ keyword.other.ddl.tsql
+--                   ^^^^ keyword.other.ddl.sql
+--                        ^^ keyword.other.ddl.sql
 --                           ^^^^^^^^^ constant.language.tsql
 --                                    ^ meta.group.sql punctuation.section.group.end.sql
 --                                     ^ punctuation.terminator.statement.sql
@@ -6316,8 +6316,8 @@ CREATE CONTRACT [//a/c] AUTHORIZATION dbo
 --  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql meta.group.sql
 --  ^ meta.group.sql punctuation.section.group.begin.sql
 --   ^^^^^^^ meta.other-name.sql
---           ^^^^ keyword.other.ddl.tsql
---                ^^ keyword.other.ddl.tsql
+--           ^^^^ keyword.other.ddl.sql
+--                ^^ keyword.other.ddl.sql
 --                   ^^^^^^ constant.language.tsql
 --                         ^ punctuation.separator.sequence.sql
      [DEFAULT] SENT BY ANY);
@@ -6325,8 +6325,8 @@ CREATE CONTRACT [//a/c] AUTHORIZATION dbo
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql meta.group.sql
 --                         ^ - meta.statement - meta.contract - meta.group
 --   ^^^^^^^^^ meta.other-name.sql - constant
---             ^^^^ keyword.other.ddl.tsql
---                  ^^ keyword.other.ddl.tsql
+--             ^^^^ keyword.other.ddl.sql
+--                  ^^ keyword.other.ddl.sql
 --                     ^^^ constant.language.tsql
 --                        ^ meta.group.sql punctuation.section.group.end.sql
 --                         ^ punctuation.terminator.statement.sql
@@ -6480,7 +6480,7 @@ CREATE DATABASE d
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^ entity.name.struct.database.sql
 ON PRIMARY
--- <- meta.statement.create.sql meta.schema.sql keyword.other.tsql
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.sql
 --^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
 -- ^^^^^^^ storage.modifier.tsql
     (NAME = n, FILENAME = 'f.mdf', SIZE = 10 MB, MAXSIZE = UNLIMITED, FILEGROWTH = 10%)
@@ -6513,7 +6513,7 @@ LOG
 -- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.tsql
 --^ meta.statement.create.sql meta.schema.sql
 ON (NAME = l, FILENAME = 'l.ldf')
--- <- meta.statement.create.sql meta.schema.sql keyword.other.tsql - meta.group
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.sql - meta.group
 --^ meta.statement.create.sql meta.schema.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
 -- ^ meta.group.sql punctuation.section.group.begin.sql
@@ -6543,7 +6543,7 @@ CREATE DATABASE d ON (NAME = a, FILENAME = 'a'), (NAME = b, FILENAME = 'b'),
 --                                             ^^ meta.statement.create.sql meta.schema.sql - meta.group
 --                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
 --                                                                         ^ meta.statement.create.sql meta.schema.sql - meta.group
---                ^^ keyword.other.tsql
+--                ^^ keyword.other.sql
 --                   ^ meta.group.sql punctuation.section.group.begin.sql
 --                    ^^^^ constant.language.with.tsql
 --                           ^ string.unquoted.sql
@@ -6562,7 +6562,7 @@ FILEGROUP fg CONTAINS FILESTREAM DEFAULT (NAME = c, FILENAME = 'c'),
 --                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
 --                                                                 ^ meta.statement.create.sql meta.schema.sql - meta.group
 --        ^^ meta.filegroup-name.tsql
---           ^^^^^^^^ keyword.other.ddl.tsql
+--           ^^^^^^^^ keyword.other.ddl.sql
 --                    ^^^^^^^^^^ constant.language.tsql
 --                               ^^^^^^^ storage.modifier.tsql
 --                                       ^ meta.group.sql punctuation.section.group.begin.sql
@@ -6574,7 +6574,7 @@ FILEGROUP fg2 CONTAINS
 -- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.tsql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --        ^^^ meta.filegroup-name.tsql
---            ^^^^^^^^ keyword.other.ddl.tsql
+--            ^^^^^^^^ keyword.other.ddl.sql
 MEMORY_OPTIMIZED_DATA (NAME = e, FILENAME = 'e');
 -- <- meta.statement.create.sql meta.schema.sql constant.language.tsql - meta.group
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
@@ -6630,13 +6630,13 @@ CREATE DATABASE d ON (FILENAME = 'f.mdf') FOR ATTACH WITH ENABLE_BROKER;
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.clause.with
 --                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.clause.with.sql
 --                                                                     ^ - meta.statement - meta.schema - meta.clause.with
---                ^^ keyword.other.tsql
+--                ^^ keyword.other.sql
 --                   ^ meta.group.sql punctuation.section.group.begin.sql
 --                    ^^^^^^^^ constant.language.with.tsql
 --                               ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                      ^ meta.group.sql punctuation.section.group.end.sql
---                                        ^^^ keyword.other.ddl.tsql
---                                            ^^^^^^ keyword.other.ddl.tsql
+--                                        ^^^ keyword.other.ddl.sql
+--                                            ^^^^^^ keyword.other.ddl.sql
 --                                                   ^^^^ keyword.other.sql
 --                                                        ^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                     ^ punctuation.terminator.statement.sql
@@ -6647,8 +6647,8 @@ CREATE DATABASE d ON (FILENAME = 'f.mdf') FOR ATTACH_REBUILD_LOG;
 --^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --                                                              ^ - meta.statement - meta.schema
---                                        ^^^ keyword.other.ddl.tsql
---                                            ^^^^^^^^^^^^^^^^^^ keyword.other.ddl.tsql
+--                                        ^^^ keyword.other.ddl.sql
+--                                            ^^^^^^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                                                              ^ punctuation.terminator.statement.sql
 
 -- CREATE DATABASE <database snapshot name> ON <filespec> AS SNAPSHOT OF <source database name>
@@ -6659,8 +6659,8 @@ CREATE DATABASE s ON (NAME = n, FILENAME = 'f.ss') AS SNAPSHOT OF d;
 --                                                                 ^ - meta.statement - meta.schema
 --              ^ entity.name.struct.database.sql
 --                                                 ^^ keyword.operator.assignment.as.sql
---                                                    ^^^^^^^^ keyword.other.ddl.tsql
---                                                             ^^ keyword.other.ddl.tsql
+--                                                    ^^^^^^^^ keyword.other.ddl.sql
+--                                                             ^^ keyword.other.ddl.sql
 --                                                                ^ meta.database-name.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
@@ -6692,10 +6692,10 @@ CREATE DATABASE d AS
 --              ^ entity.name.struct.database.sql
 --                ^^ keyword.operator.assignment.as.sql
 COPY
--- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.sql
 --^^ meta.statement.create.sql meta.schema.sql
 OF srv.db;
--- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.schema.sql keyword.other.ddl.sql
 --^^^^^^^ meta.statement.create.sql meta.schema.sql
 --       ^ - meta.statement - meta.schema
 -- ^^^^^^ meta.database-name.sql
@@ -6706,7 +6706,7 @@ CREATE DATABASE d ON (NAME = n, FILENAME = 'f')
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.schema
 --^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
---                ^^ keyword.other.tsql
+--                ^^ keyword.other.sql
 --                                            ^ meta.group.sql punctuation.section.group.end.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.create - meta.schema
@@ -6727,7 +6727,7 @@ CREATE DATABASE d FOR;
 --^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --                   ^ - meta.statement - meta.schema
---                ^^^ keyword.other.ddl.tsql
+--                ^^^ keyword.other.ddl.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- CREATE DATABASE <database name> AS (incomplete)
@@ -6772,7 +6772,7 @@ CREATE DATABASE AUDIT SPECIFICATION Audit_Pay_Tables
 --                    ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                                  ^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
 FOR SERVER AUDIT Payroll_Security_Audit ADD (
--- <- meta.statement.create.sql meta.audit-specification.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.audit-specification.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.group
 --                                          ^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql punctuation.section.group.begin.sql
 --  ^^^^^^ storage.type.tsql
@@ -6792,7 +6792,7 @@ FOR SERVER AUDIT Payroll_Security_Audit ADD (
 )
 -- <- meta.statement.create.sql meta.audit-specification.sql meta.group.sql punctuation.section.group.end.sql
 WITH (STATE = ON);
--- <- meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql keyword.other.tsql
+-- <- meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql keyword.other.sql
 --^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql
 --               ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
 --    ^^^^^ constant.language.with.tsql
@@ -6806,7 +6806,7 @@ CREATE DATABASE AUDIT SPECIFICATION Audit_Data_Modification_On_All_Sales_Tables
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
 --                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
 FOR SERVER AUDIT DataModification_Security_Audit ADD (
--- <- meta.statement.create.sql meta.audit-specification.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.audit-specification.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.group
 --                                                   ^ meta.statement.create.sql meta.audit-specification.sql meta.group.sql
 --               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
@@ -6848,7 +6848,7 @@ CREATE DATABASE AUDIT SPECIFICATION s FOR SERVER AUDIT a;
 --              ^^^^^ keyword.other.ddl.sql
 --                    ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                                  ^ entity.name.struct.other.sql
---                                    ^^^ keyword.other.ddl.tsql
+--                                    ^^^ keyword.other.ddl.sql
 --                                        ^^^^^^ storage.type.tsql
 --                                               ^^^^^ storage.type.tsql
 --                                                     ^ meta.other-name.sql
@@ -6875,7 +6875,7 @@ ENCRYPTION BY SERVER CERTIFICATE MyServerCert;
 -- <- meta.statement.create.sql meta.key.sql keyword.other.tsql - meta.clause.with
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
 --                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.key
---         ^^ keyword.other.tsql
+--         ^^ keyword.other.sql
 --            ^^^^^^ storage.modifier.tsql
 --                   ^^^^^^^^^^^ storage.type.tsql
 --                               ^^^^^^^^^^^^ meta.other-name.sql
@@ -6897,7 +6897,7 @@ CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = TRIPLE_DES_3KEY ENCRYPTION BY SE
 --                                            ^ keyword.operator.assignment.tsql
 --                                              ^^^^^^^^^^^^^^^ string.unquoted.sql
 --                                                              ^^^^^^^^^^ keyword.other.tsql
---                                                                         ^^ keyword.other.tsql
+--                                                                         ^^ keyword.other.sql
 --                                                                            ^^^^^^ storage.modifier.tsql
 --                                                                                   ^^^^^^^^^^ storage.modifier.tsql
 --                                                                                              ^^^ storage.type.tsql
@@ -6926,7 +6926,7 @@ CREATE ENDPOINT ep AUTHORIZATION l STATE = STARTED AS TCP (LISTENER_PORT = 7022,
 --              ^^ entity.name.struct.other.sql
 --                 ^^^^^^^^^^^^^ storage.modifier.sql
 --                               ^ meta.role-name.sql
---                                 ^^^^^ keyword.other.ddl.tsql
+--                                 ^^^^^ keyword.other.ddl.sql
 --                                       ^ keyword.operator.assignment.tsql
 --                                         ^^^^^^^ constant.language.tsql
 --                                                 ^^ keyword.operator.assignment.as.sql
@@ -6934,7 +6934,7 @@ CREATE ENDPOINT ep AUTHORIZATION l STATE = STARTED AS TCP (LISTENER_PORT = 7022,
 --                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                                                         ^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                               ^^^^^^^^^^^ constant.language.with.tsql
---                                                                                                  ^^^ keyword.other.ddl.tsql
+--                                                                                                  ^^^ keyword.other.ddl.sql
 --                                                                                                      ^^^^^^^^^^^^^^^^^^ constant.language.tsql
 --                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                                                                                                                          ^^^^^^^^^^^^^^ constant.language.with.tsql
@@ -6955,8 +6955,8 @@ TCP (LISTENER_PORT = 1433)
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.endpoint.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 FOR
--- <- meta.statement.create.sql meta.endpoint.sql keyword.other.ddl.tsql
---^ meta.statement.create.sql meta.endpoint.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.endpoint.sql keyword.other.ddl.sql
+--^ meta.statement.create.sql meta.endpoint.sql keyword.other.ddl.sql
 TSQL ()
 -- <- meta.statement.create.sql meta.endpoint.sql constant.language.tsql
 --^^^^^ meta.statement.create.sql meta.endpoint.sql
@@ -6989,11 +6989,11 @@ CREATE EVENT NOTIFICATION n ON DATABASE FOR ALTER_TABLE TO SERVICE 'svc', 'curre
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                        ^ entity.name.struct.other.sql
---                          ^^ keyword.other.tsql
+--                          ^^ keyword.other.sql
 --                             ^^^^^^^^ storage.type.tsql
 --                                      ^^^ keyword.other.ddl.sql
 --                                          ^^^^^^^^^^^ constant.language.event.tsql
---                                                      ^^ keyword.other.tsql
+--                                                      ^^ keyword.other.sql
 --                                                         ^^^^^^^ storage.type.tsql
 --                                                                 ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                      ^ punctuation.separator.sequence.sql
@@ -7014,7 +7014,7 @@ CREATE EVENT NOTIFICATION n
 -- <- meta.statement.create.sql meta.event-notification.sql - meta.clause.with
 --^^ meta.statement.create.sql meta.event-notification.sql - meta.clause.with
 --  ^^^^^^^^^^^ meta.statement.create.sql meta.event-notification.sql meta.clause.with.sql
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
 --       ^^^^^^ constant.language.with.tsql
     FOR QUEUE_ACTIVATION, BROKER_QUEUE_DISABLED
 -- <- meta.statement.create.sql meta.event-notification.sql
@@ -7040,7 +7040,7 @@ CREATE EVENT NOTIFICATION n ON SERVER WITH FOR Object_Created TO ;
 --                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.event-notification
 --                                         ^^^ keyword.other.ddl.sql
 --                                             ^^^^^^^^^^^^^^ constant.language.event.tsql
---                                                            ^^ keyword.other.tsql
+--                                                            ^^ keyword.other.sql
 
 -- CREATE EVENT NOTIFICATION <event notification name> ON SERVER FOR <event group>
 --   TO SERVICE '<broker service>' , 'current database' (unterminated statements)
@@ -7080,7 +7080,7 @@ CREATE EVENT SESSION s ON SERVER ADD EVENT sqlserver.rpc_starting;
 --     ^^^^^ keyword.other.ddl.sql
 --           ^^^^^^^ keyword.other.ddl.sql
 --                   ^ entity.name.struct.other.sql
---                     ^^ keyword.other.tsql
+--                     ^^ keyword.other.sql
 --                        ^^^^^^ storage.type.tsql
 --                               ^^^ keyword.other.ddl.sql
 --                                   ^^^^^ keyword.other.ddl.sql
@@ -7148,7 +7148,7 @@ ADD TARGET package0.event_file (SET filename = N'C:\xe\test.xel', max_file_size 
 --                                                                ^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                                                ^^^ constant.numeric.value.sql
 WITH (MAX_MEMORY = 4 MB, EVENT_RETENTION_MODE = ALLOW_SINGLE_EVENT_LOSS,
--- <- meta.statement.create.sql meta.event-session.sql meta.clause.with.sql keyword.other.tsql - meta.group
+-- <- meta.statement.create.sql meta.event-session.sql meta.clause.with.sql keyword.other.sql - meta.group
 --^^^ meta.statement.create.sql meta.event-session.sql meta.clause.with.sql - meta.group
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.clause.with.sql meta.group.sql
 --    ^^^^^^^^^^ constant.language.with.tsql
@@ -7775,7 +7775,7 @@ CREATE EXTERNAL RESOURCE POOL p WITH (AFFINITY CPU = (0 TO 3, 5));
 --                                                 ^ keyword.operator.assignment.tsql
 --                                                   ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                      ^^ keyword.other.tsql
+--                                                      ^^ keyword.other.sql
 --                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                          ^ punctuation.separator.sequence.sql
 --                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -8112,11 +8112,11 @@ CREATE FULLTEXT CATALOG ftc ON FILEGROUP fg IN PATH 'c:\x' AUTHORIZATION dbo;
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^^ keyword.other.ddl.sql
 --                      ^^^ entity.name.struct.other.sql
---                          ^^ keyword.other.tsql
+--                          ^^ keyword.other.sql
 --                             ^^^^^^^^^ keyword.other.tsql
 --                                       ^^ meta.filegroup-name.tsql
---                                          ^^ keyword.other.tsql
---                                             ^^^^ keyword.other.tsql
+--                                          ^^ keyword.other.sql
+--                                             ^^^^ keyword.other.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                   ^^^^ meta.string.sql string.quoted.single.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -8151,7 +8151,7 @@ CREATE FULLTEXT STOPLIST sl FROM db.src AUTHORIZATION dbo;
 CREATE FULLTEXT STOPLIST sl FROM SYSTEM
 --              ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
 --                          ^^^^ keyword.other.ddl.sql
---                               ^^^^^^ keyword.other.ddl.tsql
+--                               ^^^^^^ keyword.other.ddl.sql
 STOPLIST AUTHORIZATION dbo;
 -- <- meta.statement.create.sql meta.fulltext-stoplist.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
@@ -8529,7 +8529,7 @@ CREATE FUNCTION f () RETURNS @t TABLE (a INT) WITH SCHEMABINDING AS BEGIN RETURN
 --                                     ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                       ^^^ storage.type.sql
 --                                          ^ punctuation.section.group.end.sql
---                                            ^^^^ keyword.other.tsql
+--                                            ^^^^ keyword.other.sql
 --                                                 ^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                               ^^ keyword.operator.assignment.as.sql
 --                                                                  ^^^^^ keyword.control.flow.begin.sql
@@ -8561,7 +8561,7 @@ CREATE FUNCTION f (@a int) RETURNS int AS EXTERNAL NAME a.c.m;
 --                                 ^^^ storage.type.sql
 --                                     ^^ keyword.operator.assignment.as.sql
 --                                        ^^^^^^^^ keyword.other.tsql
---                                                 ^^^^ keyword.other.tsql
+--                                                 ^^^^ keyword.other.sql
 --                                                      ^ meta.other-name.sql
 --                                                       ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                                                        ^ meta.other-name.sql
@@ -8749,7 +8749,7 @@ CREATE UNIQUE CLUSTERED INDEX i ON t (a DESC) WITH (FILLFACTOR = 80, ONLINE = ON
 --                                                                          ^ meta.index.sql keyword.operator.assignment.tsql
 --                                                                            ^^ meta.index.sql constant.language.boolean.true.sql
 --                                                                              ^ meta.index.sql punctuation.section.group.end.sql
---                                                                                ^^ meta.index.sql keyword.other.tsql
+--                                                                                ^^ meta.index.sql keyword.other.sql
 --                                                                                   ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
 --                                                                                    ^^^^^^^ meta.index.sql meta.filegroup-name.tsql
 --                                                                                           ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
@@ -8773,7 +8773,7 @@ CREATE INDEX i ON t (a) WITH
 --          ^ meta.index.sql keyword.operator.assignment.tsql
 --            ^^ meta.index.sql constant.language.boolean.true.sql
 --              ^ meta.index.sql punctuation.section.group.end.sql
---                ^^ meta.index.sql keyword.other.tsql
+--                ^^ meta.index.sql keyword.other.sql
 --                   ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
 --                    ^^^^^^^ meta.index.sql meta.filegroup-name.tsql
 --                           ^ meta.index.sql meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
@@ -8806,7 +8806,7 @@ CREATE INDEX i ON t (a) INCLUDE (b) WITH (ONLINE = ON) ON ps (a);
 --                                               ^ meta.index.sql keyword.operator.assignment.tsql
 --                                                 ^^ meta.index.sql constant.language.boolean.true.sql
 --                                                   ^ meta.index.sql punctuation.section.group.end.sql
---                                                     ^^ meta.index.sql keyword.other.tsql
+--                                                     ^^ meta.index.sql keyword.other.sql
 --                                                        ^^ meta.index.sql meta.filegroup-name.tsql
 --                                                           ^ meta.index.sql punctuation.section.group.begin.sql
 --                                                            ^ meta.index.sql meta.column-name.sql
@@ -8859,7 +8859,7 @@ CREATE SELECTIVE XML INDEX ix ON t (x) FOR (p = '/a/b');
 --                                                     ^ punctuation.terminator.statement.sql - meta.statement
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^ keyword.other.ddl.sql
---                                     ^^^ keyword.other.ddl.tsql
+--                                     ^^^ keyword.other.ddl.sql
 --                                         ^ meta.group.sql punctuation.section.group.begin.sql
 --                                          ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
 --                                            ^ meta.group.sql keyword.operator.assignment.sql
@@ -8878,7 +8878,7 @@ WITH XMLNAMESPACES ('http://x' AS n)
 --                             ^^ keyword.operator.assignment.as.sql
 --                                 ^ meta.group.sql punctuation.section.group.end.sql
 FOR (p = '/n:a' AS XQUERY 'xs:string' MAXLENGTH(20) SINGLETON,
--- <- meta.statement.create.sql meta.index.sql keyword.other.ddl.tsql - meta.clause
+-- <- meta.statement.create.sql meta.index.sql keyword.other.ddl.sql - meta.clause
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause
 --  ^ meta.group.sql punctuation.section.group.begin.sql
 --   ^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
@@ -8901,7 +8901,7 @@ FOR (p = '/n:a' AS XQUERY 'xs:string' MAXLENGTH(20) SINGLETON,
 -- <- meta.statement.create.sql meta.index.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --^ meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
---              ^^^ keyword.other.ddl.tsql
+--              ^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^ storage.type.sql
 --                               ^^^^^^^^^ keyword.other.ddl.tsql
 --                                        ^ meta.group.sql punctuation.section.group.end.sql
@@ -8921,7 +8921,7 @@ CREATE XML INDEX ix2 ON t (x) USING XML INDEX ix FOR (p);
 --                                  ^^^ keyword.other.ddl.sql
 --                                      ^^^^^ keyword.other.ddl.sql
 --                                            ^^ meta.index-name.sql
---                                               ^^^ keyword.other.ddl.tsql
+--                                               ^^^ keyword.other.ddl.sql
 --                                                   ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                    ^ meta.group.sql meta.column-name.sql
 --                                                     ^ meta.group.sql punctuation.section.group.end.sql
@@ -8932,7 +8932,7 @@ CREATE XML INDEX ix2 ON t (x) USING XML INDEX ix FOR PATH WITH (XML_COMPRESSION 
 --                                                                                   ^ - meta.statement
 --                            ^^^^^ keyword.other.ddl.sql
 --                                            ^^ meta.index-name.sql
---                                               ^^^ keyword.other.ddl.tsql
+--                                               ^^^ keyword.other.ddl.sql
 --                                                   ^^^^ constant.language.tsql
 --                                                        ^^^^ meta.clause.with.sql keyword.other.dml.sql
 --                                                              ^^^^^^^^^^^^^^^ constant.language.with.tsql
@@ -8948,7 +8948,7 @@ XML INDEX
 ix FOR
 -- <- meta.statement.create.sql meta.index.sql meta.index-name.sql
 --^^^^ meta.statement.create.sql meta.index.sql
--- ^^^ keyword.other.ddl.tsql
+-- ^^^ keyword.other.ddl.sql
 VALUE;
 -- <- meta.statement.create.sql meta.index.sql constant.language.tsql
 --^^^ meta.statement.create.sql meta.index.sql
@@ -8961,7 +8961,7 @@ CREATE JSON INDEX ix ON t (j) FOR ('$.a', '$.b.c') WITH (OPTIMIZE_FOR_ARRAY_SEAR
 --          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                                                                                            ^ - meta.statement
 --     ^^^^ keyword.other.ddl.sql
---                            ^^^ keyword.other.ddl.tsql
+--                            ^^^ keyword.other.ddl.sql
 --                                ^ meta.group.sql punctuation.section.group.begin.sql
 --                                 ^^^^^ meta.group.sql string.quoted.single.sql
 --                                      ^ meta.group.sql punctuation.separator.sequence.sql
@@ -8969,7 +8969,7 @@ CREATE JSON INDEX ix ON t (j) FOR ('$.a', '$.b.c') WITH (OPTIMIZE_FOR_ARRAY_SEAR
 --                                               ^ meta.group.sql punctuation.section.group.end.sql
 --                                                 ^^^^ meta.clause.with.sql keyword.other.dml.sql
 --                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
---                                                                                       ^^ keyword.other.tsql
+--                                                                                       ^^ keyword.other.sql
 --                                                                                          ^^ meta.filegroup-name.tsql
 
 -- CREATE VECTOR INDEX <index name> ON <table name> ( <vector column name> ) WITH ( METRIC = <metric> , TYPE = <type> , MAXDOP = <max degree of parallelism> )
@@ -8996,7 +8996,7 @@ CREATE FULLTEXT INDEX ON t KEY INDEX pk;
 --              ^^^^^ keyword.other.ddl.sql
 --                    ^^ keyword.other.sql
 --                       ^ meta.table-name.sql
---                         ^^^ keyword.other.ddl.tsql
+--                         ^^^ keyword.other.ddl.sql
 --                             ^^^^^ keyword.other.ddl.sql
 --                                   ^^ meta.index-name.sql
 
@@ -9006,7 +9006,7 @@ CREATE FULLTEXT INDEX ON t (type, language LANGUAGE 1033) KEY INDEX pk;
 --                                                                    ^ - meta.statement
 --                          ^^^^ meta.group.sql meta.column-name.sql
 --                                ^^^^^^^^ meta.group.sql meta.column-name.sql
---                                         ^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                         ^^^^^^^^ meta.group.sql keyword.other.ddl.sql
 
 -- CREATE FULLTEXT INDEX ON <table name> ( <column name> TYPE COLUMN <type column name> LANGUAGE <language term> STATISTICAL_SEMANTICS , <column name> LANGUAGE <language term> ) KEY INDEX <index name> ON ( <fulltext catalog name> , FILEGROUP <filegroup name> ) WITH ( <with option> [ , ... ] )
 CREATE FULLTEXT INDEX ON t (a TYPE COLUMN b LANGUAGE 1033 STATISTICAL_SEMANTICS, c LANGUAGE 'English')
@@ -9014,23 +9014,23 @@ CREATE FULLTEXT INDEX ON t (a TYPE COLUMN b LANGUAGE 1033 STATISTICAL_SEMANTICS,
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                         ^ meta.group.sql punctuation.section.group.begin.sql
 --                          ^ meta.group.sql meta.column-name.sql
---                            ^^^^ meta.group.sql keyword.other.ddl.tsql
---                                 ^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                            ^^^^ meta.group.sql keyword.other.ddl.sql
+--                                 ^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                        ^ meta.group.sql meta.column-name.sql
---                                          ^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                          ^^^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                                   ^^^^ meta.group.sql constant.numeric.value.sql
---                                                        ^^^^^^^^^^^^^^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                                        ^^^^^^^^^^^^^^^^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                                                             ^ meta.group.sql punctuation.separator.sequence.sql
 --                                                                               ^ meta.group.sql meta.column-name.sql
---                                                                                 ^^^^^^^^ meta.group.sql keyword.other.ddl.tsql
+--                                                                                 ^^^^^^^^ meta.group.sql keyword.other.ddl.sql
 --                                                                                          ^^^^^^^^^ meta.group.sql string.quoted.single.sql
 --                                                                                                   ^ meta.group.sql punctuation.section.group.end.sql
 KEY INDEX pk ON (cat, FILEGROUP fg)
--- <- meta.statement.create.sql meta.index.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.index.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --  ^^^^^ keyword.other.ddl.sql
 --        ^^ meta.index-name.sql
---           ^^ keyword.other.tsql
+--           ^^ keyword.other.sql
 --              ^ meta.group.sql punctuation.section.group.begin.sql
 --               ^^^ meta.group.sql meta.other-name.sql
 --                  ^ meta.group.sql punctuation.separator.sequence.sql
@@ -9051,7 +9051,7 @@ CREATE FULLTEXT INDEX ON t (a) KEY INDEX pk ON cat WITH CHANGE_TRACKING AUTO;
 --                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
 --                                                                          ^ - meta.statement
 --                          ^ meta.group.sql meta.column-name.sql
---                                          ^^ keyword.other.tsql
+--                                          ^^ keyword.other.sql
 --                                             ^^^ meta.other-name.sql
 --                                                 ^^^^ keyword.other.sql
 --                                                      ^^^^^^^^^^^^^^^ constant.language.with.tsql
@@ -9218,7 +9218,7 @@ CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'p';
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^ keyword.other.ddl.sql
 --                ^^^^^^^^^^ keyword.other.tsql
---                           ^^ keyword.other.tsql
+--                           ^^ keyword.other.sql
 --                              ^^^^^^^^ storage.type.tsql
 --                                       ^ keyword.operator.assignment.tsql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -9278,7 +9278,7 @@ CREATE MESSAGE TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION dbo.sc;
 --                    ^^^^^^^^^^ keyword.other.ddl.tsql
 --                               ^ keyword.operator.assignment.tsql
 --                                 ^^^^^^^^^ constant.language.tsql
---                                           ^^^^ keyword.other.tsql
+--                                           ^^^^ keyword.other.sql
 --                                                ^^^^^^ storage.modifier.tsql
 --                                                       ^^^^^^^^^^ storage.type.tsql
 --                                                                  ^^^^^^ meta.other-name.sql
@@ -9348,7 +9348,7 @@ CREATE MESSAGE TYPE m VALIDATION = VALID_XML WITH;
 --^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
 --                                               ^ - meta.statement - meta.message-type - meta.group
---                                           ^^^^ keyword.other.tsql
+--                                           ^^^^ keyword.other.sql
 --                                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -9388,10 +9388,10 @@ CREATE PARTITION FUNCTION pf (int) AS RANGE LEFT FOR VALUES (1, 100);
 --                            ^^^ storage.type.sql
 --                               ^ punctuation.section.group.end.sql
 --                                 ^^ keyword.operator.assignment.as.sql
---                                    ^^^^^ keyword.other.ddl.tsql
+--                                    ^^^^^ keyword.other.ddl.sql
 --                                          ^^^^ storage.modifier.tsql
---                                               ^^^ keyword.other.ddl.tsql
---                                                   ^^^^^^ keyword.other.ddl.tsql
+--                                               ^^^ keyword.other.ddl.sql
+--                                                   ^^^^^^ keyword.other.ddl.sql
 --                                                          ^ punctuation.section.group.begin.sql
 --                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                            ^ punctuation.separator.sequence.sql
@@ -9415,9 +9415,9 @@ CREATE PARTITION SCHEME ps AS PARTITION pf TO ([PRIMARY], fg2);
 --               ^^^^^^ keyword.other.ddl.sql
 --                      ^^ entity.name.struct.other.sql
 --                         ^^ keyword.operator.assignment.as.sql
---                            ^^^^^^^^^ keyword.other.ddl.tsql
+--                            ^^^^^^^^^ keyword.other.ddl.sql
 --                                      ^^ meta.other-name.sql
---                                         ^^ keyword.other.ddl.tsql
+--                                         ^^ keyword.other.ddl.sql
 --                                            ^ punctuation.section.group.begin.sql
 --                                             ^ meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
 --                                              ^^^^^^^ meta.filegroup-name.tsql
@@ -9440,14 +9440,14 @@ CREATE PARTITION SCHEME ps
 AS PARTITION pf
 -- <- meta.statement.create.sql meta.partition-scheme.sql keyword.operator.assignment.as.sql
 --^^^^^^^^^^^^^ meta.statement.create.sql meta.partition-scheme.sql
--- ^^^^^^^^^ keyword.other.ddl.tsql
+-- ^^^^^^^^^ keyword.other.ddl.sql
 --           ^^ meta.other-name.sql
 ALL TO ([PRIMARY]);
 -- <- meta.statement.create.sql meta.partition-scheme.sql storage.modifier.tsql
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.partition-scheme.sql
 --                ^ - meta.statement
 --^ storage.modifier.tsql
---  ^^ keyword.other.ddl.tsql
+--  ^^ keyword.other.ddl.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^ meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
 --       ^^^^^^^ meta.filegroup-name.tsql
@@ -9688,7 +9688,7 @@ RAISERROR ('importing file...', 0, 1) WITH NOWAIT
 --                               ^ punctuation.separator.arguments.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.section.arguments.end.sql
---                                    ^^^^ keyword.other.tsql
+--                                    ^^^^ keyword.other.sql
 --                                         ^^^^^^ constant.language.with.tsql
 
 -- BULK INSERT <table or view name> FROM '<data file>' WITH ( <bulk insert option> [ , ... ] )
@@ -9705,9 +9705,9 @@ BULK INSERT
 --        ^^ meta.table-name.sql punctuation.accessor.dot.sql
 --          ^^^^^^ meta.table-name.sql
 FROM
--- <- meta.statement.bulk-insert.sql keyword.other.dml.tsql
+-- <- meta.statement.bulk-insert.sql keyword.other.dml.sql
 --^^ meta.statement.bulk-insert.sql
---^^ keyword.other.dml.tsql
+--^^ keyword.other.dml.sql
     'C:\temp_folder\filename.txt'
 -- <- meta.statement.bulk-insert.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.bulk-insert.sql
@@ -9715,9 +9715,9 @@ FROM
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 WITH (
--- <- meta.statement.bulk-insert.sql meta.clause.with.sql keyword.other.tsql
+-- <- meta.statement.bulk-insert.sql meta.clause.with.sql keyword.other.sql
 --^^^^ meta.statement.bulk-insert.sql meta.clause.with.sql
---^^ keyword.other.tsql
+--^^ keyword.other.sql
 --   ^ punctuation.section.group.begin.sql
     FIRSTROW        = 1,
 -- <- meta.statement.bulk-insert.sql meta.clause.with.sql
@@ -9815,7 +9815,7 @@ RAISERROR ('file imported', 0, 1) WITH NOWAIT
 --                           ^ punctuation.separator.arguments.sql
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.section.arguments.end.sql
---                                ^^^^ keyword.other.tsql
+--                                ^^^^ keyword.other.sql
 --                                     ^^^^^^ constant.language.with.tsql
 
 -- SELECT <select list> FROM <table name> FOR XML RAW , ELEMENTS ;
@@ -9887,7 +9887,7 @@ SELECT [EmpID]
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                     ^ - meta.statement
 --^^^ keyword.other.dml.sql
---    ^^^ keyword.other.dml.tsql
+--    ^^^ keyword.other.dml.sql
 --        ^^^ storage.modifier.tsql
 --           ^ punctuation.separator.sequence.sql
 --             ^^^^^^^^ storage.modifier.tsql
@@ -10015,7 +10015,7 @@ CREATE PROCEDURE p @a INT = 1, @b INT OUT, @c CURSOR VARYING OUTPUT WITH RECOMPI
 --                                            ^^^^^^ support.type.sql
 --                                                   ^^^^^^^ storage.modifier.tsql
 --                                                           ^^^^^^ storage.modifier.tsql
---                                                                  ^^^^ keyword.other.tsql
+--                                                                  ^^^^ keyword.other.sql
 --                                                                       ^^^^^^^^^ constant.language.with.tsql
 --                                                                                 ^^ keyword.operator.assignment.as.sql
 --                                                                                    ^^^^^^ keyword.other.verb.dml.sql
@@ -10048,7 +10048,7 @@ CREATE PROCEDURE p
 -- <- meta.statement.create.sql meta.function.parameters.sql - meta.clause.with
 --^^ meta.statement.create.sql meta.function.parameters.sql - meta.clause.with
 --  ^^^^ meta.statement.create.sql meta.function.sql meta.clause.with.sql - meta.function.parameters
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
     ENCRYPTION, RECOMPILE
 -- <- meta.statement.create.sql meta.function.sql meta.clause.with.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.clause.with.sql
@@ -10080,7 +10080,7 @@ CREATE PROCEDURE p FOR REPLICATION AS SELECT 1;
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.function.sql
---                 ^^^ keyword.other.ddl.tsql
+--                 ^^^ keyword.other.ddl.sql
 --                     ^^^^^^^^^^^ storage.modifier.tsql
 --                                 ^^ keyword.operator.assignment.as.sql
 --                                    ^^^^^^ keyword.other.verb.dml.sql
@@ -10101,7 +10101,7 @@ CREATE PROCEDURE p
     FOR
 -- <- meta.statement.create.sql meta.function.sql
 --^^^^^ meta.statement.create.sql meta.function.sql
---  ^^^ keyword.other.ddl.tsql
+--  ^^^ keyword.other.ddl.sql
     REPLICATION
 -- <- meta.statement.create.sql meta.function.sql
 --^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
@@ -10155,7 +10155,7 @@ CREATE PROCEDURE p WITH EXECUTE AS OWNER AS SELECT 1;
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.function.sql
---                 ^^^^ keyword.other.tsql
+--                 ^^^^ keyword.other.sql
 --                      ^^^^^^^ constant.language.with.tsql
 --                              ^^ keyword.operator.assignment.as.sql
 --                                 ^^^^^ constant.language.tsql
@@ -10180,7 +10180,7 @@ CREATE PROCEDURE p WITH RECOMPILE, EXECUTE AS 'u' AS SELECT 1;
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.function.sql
---                 ^^^^ keyword.other.tsql
+--                 ^^^^ keyword.other.sql
 --                      ^^^^^^^^^ constant.language.with.tsql
 --                               ^ punctuation.separator.sequence.sql
 --                                 ^^^^^^^ constant.language.with.tsql
@@ -10209,7 +10209,7 @@ CREATE PROCEDURE p AS EXTERNAL NAME a.c.m;
 --               ^ entity.name.function.sql
 --                 ^^ keyword.operator.assignment.as.sql
 --                    ^^^^^^^^ keyword.other.tsql
---                             ^^^^ keyword.other.tsql
+--                             ^^^^ keyword.other.sql
 --                                  ^ meta.other-name.sql
 --                                   ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                                    ^ meta.other-name.sql
@@ -10307,7 +10307,7 @@ CREATE QUEUE db.dbo.q
 --^^ meta.statement.create.sql meta.queue.sql meta.clause.with.sql
 --  ^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql - meta.clause.with.sql
 --              ^ - meta.statement - meta.queue
---  ^^ keyword.other.tsql - constant
+--  ^^ keyword.other.sql - constant
 --     ^^^^^^^^^ meta.filegroup-name.tsql
 --              ^ punctuation.terminator.statement.sql
 
@@ -10354,7 +10354,7 @@ CREATE QUEUE q ON fg;
 --     ^^^^^^^^^^^^^ meta.statement.create.sql meta.queue.sql
 --                  ^ - meta.statement - meta.queue
 --           ^ entity.name.struct.other.sql
---             ^^ keyword.other.tsql
+--             ^^ keyword.other.sql
 --                ^^ meta.filegroup-name.tsql
 --                  ^ punctuation.terminator.statement.sql
 
@@ -10394,7 +10394,7 @@ CREATE REMOTE SERVICE BINDING b TO SERVICE '//a/s' WITH USER = u;
 --            ^^^^^^^ keyword.other.ddl.sql
 --                    ^^^^^^^ keyword.other.ddl.sql
 --                            ^ entity.name.struct.other.sql
---                              ^^ keyword.other.tsql
+--                              ^^ keyword.other.sql
 --                                 ^^^^^^^ storage.type.tsql
 --                                         ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                 ^^^^ keyword.other.sql
@@ -10417,7 +10417,7 @@ CREATE REMOTE SERVICE BINDING [//a/b] AUTHORIZATION dbo
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql - meta.clause.with.sql
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql meta.clause.with.sql
 --                                                     ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
---  ^^ keyword.other.tsql
+--  ^^ keyword.other.sql
 --     ^^^^^^^ storage.type.tsql
 --             ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                      ^^^^ keyword.other.sql
@@ -10445,7 +10445,7 @@ BINDING b TO SERVICE 's' WITH USER = u;
 --                                    ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
 --^^^^^ keyword.other.ddl.sql
 --      ^ entity.name.struct.other.sql
---        ^^ keyword.other.tsql
+--        ^^ keyword.other.sql
 --           ^^^^^^^ storage.type.tsql
 --                                   ^ meta.role-name.sql
 --                                    ^ punctuation.terminator.statement.sql
@@ -10465,7 +10465,7 @@ CREATE REMOTE SERVICE BINDING b TO;
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
 --                    ^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql
 --                                ^ - meta.statement - meta.remote-service-binding - meta.group
---                              ^^ keyword.other.tsql
+--                              ^^ keyword.other.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -10540,11 +10540,11 @@ WITH (
 --                      ^ keyword.operator.assignment.tsql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                           ^^ keyword.other.tsql
+--                           ^^ keyword.other.sql
 --                              ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                ^ punctuation.separator.sequence.sql
 --                                  ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                      ^^ keyword.other.tsql
+--                                      ^^ keyword.other.sql
 --                                         ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^ punctuation.section.group.end.sql
      );
@@ -10592,7 +10592,7 @@ CREATE RESOURCE POOL p WITH ( AFFINITY NUMANODE = ( 0, 2 TO 3 ) );
 --                                                ^ punctuation.section.group.begin.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                       ^^ keyword.other.tsql
+--                                                       ^^ keyword.other.sql
 --                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                            ^ punctuation.section.group.end.sql
 --                                                              ^ punctuation.section.group.end.sql
@@ -10836,7 +10836,7 @@ CREATE SECURITY POLICY [FederatedSecurityPolicy]
 ADD FILTER PREDICATE [rls].[fn_securitypredicate]([CustomerId])
 -- <- meta.statement.create.sql meta.security-policy.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
---  ^^^^^^ keyword.other.ddl.tsql
+--  ^^^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^ keyword.other.ddl.tsql
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql variable.function.sql
 --                                                ^^^^^^^^^^^^ meta.function-call.sql meta.group.sql
@@ -10860,7 +10860,7 @@ CREATE SECURITY POLICY rls.SecPol
 -- <- meta.statement.create.sql meta.security-policy.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
 --  ^^^ keyword.other.ddl.sql
---      ^^^^^^ keyword.other.ddl.tsql
+--      ^^^^^^ keyword.other.ddl.sql
 --             ^^^^^^^^^ keyword.other.ddl.tsql
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql variable.function.sql
 --                                                ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
@@ -10873,7 +10873,7 @@ CREATE SECURITY POLICY rls.SecPol
 -- <- meta.statement.create.sql meta.security-policy.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
 --  ^^^ keyword.other.ddl.sql
---      ^^^^^ keyword.other.ddl.tsql
+--      ^^^^^ keyword.other.ddl.sql
 --            ^^^^^^^^^ keyword.other.ddl.tsql
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql variable.function.sql
 --                                                          ^^ keyword.other.sql
@@ -10885,7 +10885,7 @@ CREATE SECURITY POLICY rls.SecPol
 --^^ meta.statement.create.sql meta.security-policy.sql - meta.clause.with
 --  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.clause.with.sql
 --                   ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy - meta.clause
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
 --       ^ meta.group.sql punctuation.section.group.begin.sql
 --        ^^^^^ meta.group.sql constant.language.with.tsql
 --              ^ meta.group.sql keyword.operator.assignment.tsql
@@ -10914,14 +10914,14 @@ CREATE SECURITY POLICY pol ADD PREDICATE dbo.fn(col, 1)
 --     ^ meta.table-name.sql
 --       ^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^ keyword.other.ddl.sql
---                     ^^^^ keyword.other.tsql
+--                     ^^^^ keyword.other.sql
 --                           ^^^^^ constant.language.with.tsql
 --                                   ^^^ constant.language.boolean.false.sql
 --                                      ^ punctuation.separator.sequence.sql
 --                                        ^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                        ^^ constant.language.boolean.true.sql
 --                                                            ^^^ keyword.operator.logical.sql
---                                                                ^^^ keyword.other.ddl.tsql
+--                                                                ^^^ keyword.other.ddl.sql
 --                                                                    ^^^^^^^^^^^ storage.modifier.tsql
 
 -- CREATE SECURITY (incomplete)
@@ -11048,7 +11048,7 @@ CREATE SERVER AUDIT HIPAA_Audit TO FILE ( FILEPATH = 'D:\SQLAudit\' );
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^^^^ entity.name.struct.other.sql
---                              ^^ keyword.other.tsql
+--                              ^^ keyword.other.sql
 --                                 ^^^^ constant.language.tsql
 --                                      ^ punctuation.section.group.begin.sql
 --                                        ^^^^^^^^ constant.language.with.tsql
@@ -11066,7 +11066,7 @@ CREATE SERVER AUDIT a1
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^ entity.name.struct.other.sql
 TO FILE (
--- <- meta.statement.create.sql meta.audit.sql keyword.other.tsql - meta.group
+-- <- meta.statement.create.sql meta.audit.sql keyword.other.sql - meta.group
 --^^^^^^ meta.statement.create.sql meta.audit.sql - meta.group
 --      ^ meta.statement.create.sql meta.audit.sql meta.group.sql punctuation.section.group.begin.sql
 -- ^^^^ constant.language.tsql
@@ -11111,7 +11111,7 @@ CREATE SERVER AUDIT a2 TO FILE ( FILEPATH = 'D:\SQLAudit\',
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^ entity.name.struct.other.sql
---                     ^^ keyword.other.tsql
+--                     ^^ keyword.other.sql
 --                        ^^^^ constant.language.tsql
 --                             ^ punctuation.section.group.begin.sql
 --                               ^^^^^^^^ constant.language.with.tsql
@@ -11141,11 +11141,11 @@ CREATE SERVER AUDIT HIPAA_Audit
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^^^^ entity.name.struct.other.sql
 TO APPLICATION_LOG
--- <- meta.statement.create.sql meta.audit.sql keyword.other.tsql - meta.clause.with
+-- <- meta.statement.create.sql meta.audit.sql keyword.other.sql - meta.clause.with
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.clause.with
 -- ^^^^^^^^^^^^^^^ constant.language.tsql
 WITH (
--- <- meta.statement.create.sql meta.audit.sql meta.clause.with.sql keyword.other.tsql - meta.group
+-- <- meta.statement.create.sql meta.audit.sql meta.clause.with.sql keyword.other.sql - meta.group
 --^^^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql - meta.group
 --   ^ meta.statement.create.sql meta.audit.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql
     QUEUE_DELAY = 1000,
@@ -11175,9 +11175,9 @@ CREATE SERVER AUDIT a3 TO SECURITY_LOG WITH ( ON_FAILURE
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^ entity.name.struct.other.sql
---                     ^^ keyword.other.tsql
+--                     ^^ keyword.other.sql
 --                        ^^^^^^^^^^^^ constant.language.tsql
---                                     ^^^^ keyword.other.tsql
+--                                     ^^^^ keyword.other.sql
 --                                          ^ punctuation.section.group.begin.sql
 --                                            ^^^^^^^^^^ constant.language.with.tsql
     = FAIL_OPERATION, AUDIT_GUID = '0b1c5d2e-0000-4000-8000-000000000001' );
@@ -11203,9 +11203,9 @@ CREATE SERVER AUDIT a4 TO URL WITH ( OPERATOR_AUDIT = ON, RETENTION_DAYS = 30 );
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^ entity.name.struct.other.sql
---                     ^^ keyword.other.tsql
+--                     ^^ keyword.other.sql
 --                        ^^^ constant.language.tsql
---                            ^^^^ keyword.other.tsql
+--                            ^^^^ keyword.other.sql
 --                                   ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                    ^^ constant.language.boolean.true.sql
 --                                                        ^^^^^^^^^^^^^^ constant.language.with.tsql
@@ -11220,7 +11220,7 @@ CREATE SERVER AUDIT a5 TO EXTERNAL_MONITOR;
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^ entity.name.struct.other.sql
---                     ^^ keyword.other.tsql
+--                     ^^ keyword.other.sql
 --                        ^^^^^^^^^^^^^^^^ constant.language.tsql
 
 -- CREATE SERVER AUDIT <audit name> TO FILE ( FILEPATH = '<os file path>' )
@@ -11233,7 +11233,7 @@ CREATE SERVER AUDIT AuditDataAccess TO FILE (FILEPATH = 'C:\SQLAudit\')
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^^^^^^^^^^^^^^ entity.name.struct.other.sql
---                                  ^^ keyword.other.tsql
+--                                  ^^ keyword.other.sql
 --                                     ^^^^ constant.language.tsql
 --                                           ^^^^^^^^ constant.language.with.tsql
     WHERE object_name = 'SensitiveData';
@@ -11254,7 +11254,7 @@ CREATE SERVER AUDIT a6 TO APPLICATION_LOG
 --     ^^^^^^ keyword.other.ddl.sql
 --            ^^^^^ keyword.other.ddl.sql
 --                  ^^ entity.name.struct.other.sql
---                     ^^ keyword.other.tsql
+--                     ^^ keyword.other.sql
 --                        ^^^^^^^^^^^^^^^ constant.language.tsql
 WHERE NOT action_id <> 1 AND class_type >= 2
 -- <- meta.statement.create.sql meta.audit.sql keyword.other.dml.sql
@@ -11333,7 +11333,7 @@ CREATE SERVER AUDIT SPECIFICATION HIPAA_Audit_Specification
 --                  ^^^^^^^^^^^^^ keyword.other.ddl.sql
 --                                ^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
 FOR SERVER AUDIT HIPAA_Audit
--- <- meta.statement.create.sql meta.audit-specification.sql keyword.other.ddl.tsql
+-- <- meta.statement.create.sql meta.audit-specification.sql keyword.other.ddl.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
 --  ^^^^^^ storage.type.tsql
 --         ^^^^^ storage.type.tsql
@@ -11351,7 +11351,7 @@ FOR SERVER AUDIT HIPAA_Audit
 --^^ meta.statement.create.sql meta.audit-specification.sql - meta.clause.with
 --  ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql
 --                 ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification - meta.clause.with
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
 --        ^^^^^ constant.language.with.tsql
 --             ^ keyword.operator.assignment.tsql
 --              ^^ constant.language.boolean.true.sql
@@ -11363,7 +11363,7 @@ CREATE SERVER AUDIT SPECIFICATION s FOR SERVER AUDIT a
 --^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
 --                                ^ entity.name.struct.other.sql
---                                  ^^^ keyword.other.ddl.tsql
+--                                  ^^^ keyword.other.ddl.sql
 --                                      ^^^^^^ storage.type.tsql
 --                                             ^^^^^ storage.type.tsql
 --                                                   ^ meta.other-name.sql
@@ -11388,7 +11388,7 @@ CREATE SERVER AUDIT SPECIFICATION s FOR SERVER AUDIT a ADD ( LOGOUT_GROUP ) WITH
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql - meta.clause.with
 --                                                                          ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql meta.clause.with.sql
 --                                                           ^^^^^^^^^^^^ constant.language.event.tsql
---                                                                          ^^^^ keyword.other.tsql
+--                                                                          ^^^^ keyword.other.sql
 WITH q AS ( SELECT 1 AS c ) SELECT c FROM q;
 -- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.create - meta.audit-specification
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.create - meta.audit-specification
@@ -11401,7 +11401,7 @@ CREATE SERVER AUDIT SPECIFICATION s FOR ;
 --^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.audit-specification
 --                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit-specification.sql
 --                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.audit-specification
---                                  ^^^ keyword.other.ddl.tsql
+--                                  ^^^ keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE SERVER ROLE statements
@@ -11448,7 +11448,7 @@ CREATE SERVICE s ON QUEUE q;
 --                         ^ - meta.statement - meta.service
 --     ^^^^^^^ keyword.other.ddl.sql
 --             ^ entity.name.struct.other.sql
---               ^^ keyword.other.tsql
+--               ^^ keyword.other.sql
 --                  ^^^^^ storage.type.tsql
 --                        ^ meta.other-name.sql
 --                         ^ punctuation.terminator.statement.sql
@@ -11462,7 +11462,7 @@ CREATE SERVICE [//a/s] AUTHORIZATION dbo ON QUEUE dbo.q
 --             ^^^^^^^ entity.name.struct.other.sql
 --                     ^^^^^^^^^^^^^ storage.modifier.sql
 --                                   ^^^ meta.role-name.sql
---                                       ^^ keyword.other.tsql
+--                                       ^^ keyword.other.sql
 --                                          ^^^^^ storage.type.tsql
 --                                                ^^^^^ meta.other-name.sql
     ([//a/c], [DEFAULT]);
@@ -11482,7 +11482,7 @@ CREATE SERVICE s ON
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.service
 --^^^^^ meta.statement.create.sql - meta.service
 --     ^^^^^^^^^^^^ meta.statement.create.sql meta.service.sql
---               ^^ keyword.other.tsql
+--               ^^ keyword.other.sql
 QUEUE
 -- <- meta.statement.create.sql meta.service.sql storage.type.tsql
 --^^^ meta.statement.create.sql meta.service.sql storage.type.tsql
@@ -11501,7 +11501,7 @@ CREATE SERVICE s ON;
 --^^^^^ meta.statement.create.sql - meta.service
 --     ^^^^^^^^^^^^ meta.statement.create.sql meta.service.sql
 --                 ^ - meta.statement - meta.service - meta.group
---               ^^ keyword.other.tsql
+--               ^^ keyword.other.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -11553,7 +11553,7 @@ CREATE SYMMETRIC KEY k WITH ALGORITHM = AES_256 ENCRYPTION BY CERTIFICATE c;
 --                                    ^ keyword.operator.assignment.tsql
 --                                      ^^^^^^^ string.unquoted.sql
 --                                              ^^^^^^^^^^ constant.language.with.tsql
---                                                         ^^ keyword.other.tsql
+--                                                         ^^ keyword.other.sql
 --                                                            ^^^^^^^^^^^ storage.type.tsql
 --                                                                        ^ meta.other-name.sql
 --                                                                         ^ punctuation.terminator.statement.sql
@@ -11818,7 +11818,7 @@ CREATE TABLE Customers (
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
 --                ^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --      ^^^^^^^^^ storage.modifier.tsql
---                ^^^^ keyword.other.tsql
+--                ^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
             COLUMN_ENCRYPTION_KEY = MyCEK,
 -- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
@@ -11858,7 +11858,7 @@ CREATE TABLE Customers (
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
 --                ^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --      ^^^^^^^^^ storage.modifier.tsql
---                ^^^^ keyword.other.tsql
+--                ^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
             COLUMN_ENCRYPTION_KEY = MyCEK,
 -- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
@@ -11981,7 +11981,7 @@ CREATE TABLE dbo.t (id INT IDENTITY(1,1) PRIMARY KEY, n NVARCHAR(50)) ON [PRIMAR
 --                                                               ^^ storage.type.sql constant.numeric.sql
 --                                                                 ^ storage.type.sql punctuation.section.group.end.tsql
 --                                                                  ^ punctuation.section.group.end.sql
---                                                                    ^^ keyword.other.tsql
+--                                                                    ^^ keyword.other.sql
 --                                                                       ^ meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
 --                                                                        ^^^^^^^ meta.filegroup-name.tsql
 --                                                                               ^ meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
@@ -12005,7 +12005,7 @@ CREATE TABLE t (a INT, b INT) ON ps (a);
 --                     ^ meta.column-name.sql variable.other.member.declaration.sql
 --                       ^^^ storage.type.sql
 --                          ^ punctuation.section.group.end.sql
---                            ^^ keyword.other.tsql
+--                            ^^ keyword.other.sql
 --                               ^^ meta.filegroup-name.tsql
 --                                  ^ punctuation.section.group.begin.sql
 --                                   ^ meta.column-name.sql
@@ -12025,7 +12025,7 @@ CREATE TABLE t (a INT) ON "default";
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
 --                   ^ punctuation.section.group.end.sql
---                     ^^ keyword.other.tsql
+--                     ^^ keyword.other.sql
 --                        ^ meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
 --                         ^^^^^^^ meta.filegroup-name.tsql
 --                                ^ meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
@@ -12315,7 +12315,7 @@ CREATE OR ALTER TRIGGER tr ON t WITH ENCRYPTION, EXECUTE AS OWNER INSTEAD OF DEL
 --                      ^^ entity.name.struct.other.sql
 --                         ^^ keyword.other.sql
 --                            ^ meta.table-name.sql
---                              ^^^^ keyword.other.tsql
+--                              ^^^^ keyword.other.sql
 --                                   ^^^^^^^^^^ constant.language.with.tsql
 --                                             ^ punctuation.separator.sequence.sql
 --                                               ^^^^^^^ constant.language.with.tsql
@@ -12491,7 +12491,7 @@ CREATE TRIGGER tr ON t FOR UPDATE WITH APPEND AS SELECT 1;
 --                   ^ meta.table-name.sql
 --                     ^^^ keyword.other.ddl.sql
 --                         ^^^^^^ keyword.other.ddl.sql
---                                ^^^^ keyword.other.tsql
+--                                ^^^^ keyword.other.sql
 --                                     ^^^^^^ constant.language.with.tsql
 --                                            ^^ keyword.operator.assignment.as.sql
 --                                               ^^^^^^ keyword.other.verb.dml.sql
@@ -12515,7 +12515,7 @@ CREATE TRIGGER tr ON t AFTER INSERT AS EXTERNAL NAME a.c.m;
 --                           ^^^^^^ keyword.other.ddl.sql
 --                                  ^^ keyword.operator.assignment.as.sql
 --                                     ^^^^^^^^ keyword.other.tsql
---                                              ^^^^ keyword.other.tsql
+--                                              ^^^^ keyword.other.sql
 --                                                   ^ meta.other-name.sql
 --                                                    ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                                                     ^ meta.other-name.sql
@@ -12541,7 +12541,7 @@ CREATE TRIGGER tr ON ALL SERVER WITH EXECUTE AS 'u' AFTER DDL_DATABASE_LEVEL_EVE
 --                ^^ keyword.other.sql
 --                   ^^^ storage.modifier.tsql
 --                       ^^^^^^ storage.type.tsql
---                              ^^^^ keyword.other.tsql
+--                              ^^^^ keyword.other.sql
 --                                   ^^^^^^^ constant.language.with.tsql
 --                                           ^^ keyword.operator.assignment.as.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -12575,7 +12575,7 @@ CREATE TRIGGER tr ON t WITH NATIVE_COMPILATION, SCHEMABINDING AFTER INSERT AS BE
 --             ^^ entity.name.struct.other.sql
 --                ^^ keyword.other.sql
 --                   ^ meta.table-name.sql
---                     ^^^^ keyword.other.tsql
+--                     ^^^^ keyword.other.sql
 --                          ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^^^^^^^^^^ constant.language.with.tsql
@@ -12584,7 +12584,7 @@ CREATE TRIGGER tr ON t WITH NATIVE_COMPILATION, SCHEMABINDING AFTER INSERT AS BE
 --                                                                         ^^ keyword.operator.assignment.as.sql
 --                                                                            ^^^^^ meta.block.sql keyword.control.flow.begin.sql
 --                                                                                  ^^^^^^ meta.block.sql keyword.control.flow.begin.sql
---                                                                                         ^^^^ meta.block.sql keyword.other.tsql
+--                                                                                         ^^^^ meta.block.sql keyword.other.sql
 --                                                                                              ^ meta.block.sql meta.group.sql punctuation.section.group.begin.sql
 --                                                                                               ^^^^^^^^^^^ meta.block.sql meta.group.sql constant.language.with.tsql
 --                                                                                                           ^^^^^^^^^ meta.block.sql meta.group.sql constant.language.with.tsql
@@ -12703,7 +12703,7 @@ ALTER USER [yourUser] WITH DEFAULT_SCHEMA = myschema;
 -- ^^ keyword.other.verb.ddl.sql
 --    ^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^ meta.role-name.sql
---                    ^^^^ keyword.other.tsql
+--                    ^^^^ keyword.other.sql
 --                         ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                        ^ keyword.operator.assignment.tsql
 --                                          ^^^^^^^^ string.unquoted.sql
@@ -12940,7 +12940,7 @@ CREATE WORKLOAD CLASSIFIER wcELTLoads WITH
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-classifier
 --^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-classifier
 --              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql - meta.clause.with
---                                    ^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql keyword.other.tsql - meta.group
+--                                    ^^^^ meta.statement.create.sql meta.workload-classifier.sql meta.clause.with.sql keyword.other.sql - meta.group
 --     ^^^^^^^^ keyword.other.ddl.sql
 --              ^^^^^^^^^^ keyword.other.ddl.sql
 --                         ^^^^^^^^^^ entity.name.struct.other.sql
@@ -13042,7 +13042,7 @@ CREATE WORKLOAD GROUP newReports
     WITH
 -- <- meta.statement.create.sql meta.workload-group.sql - meta.clause.with
 --^^ meta.statement.create.sql meta.workload-group.sql - meta.clause.with
---  ^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql keyword.other.tsql - meta.group
+--  ^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql keyword.other.sql - meta.group
         (REQUEST_MAX_MEMORY_GRANT_PERCENT = 2.5
 -- <- meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql - meta.group
 --^^^^^^ meta.statement.create.sql meta.workload-group.sql meta.clause.with.sql - meta.group
@@ -13067,7 +13067,7 @@ CREATE WORKLOAD GROUP newReports
 -- <- meta.statement.create.sql meta.workload-group.sql - meta.clause.with
 --^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql - meta.clause.with - meta.group
 --                  ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
---  ^^^^^ keyword.other.ddl.tsql
+--  ^^^^^ keyword.other.ddl.sql
 --        ^^^^^^^^^ meta.other-name.sql
 --        ^ meta.other-name.sql punctuation.definition.identifier.begin.sql
 --                ^ meta.other-name.sql punctuation.definition.identifier.end.sql
@@ -13103,7 +13103,7 @@ CREATE WORKLOAD GROUP g USING p, EXTERNAL ep;
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
 --                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
 --                    ^ entity.name.struct.other.sql
---                      ^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^ keyword.other.ddl.sql
 --                            ^ meta.other-name.sql
 --                             ^ punctuation.separator.sequence.sql
 --                               ^^^^^^^^ storage.type.tsql
@@ -13115,7 +13115,7 @@ CREATE WORKLOAD GROUP g USING "default" EXTERNAL "default";
 --^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
 --                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
---                      ^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^ keyword.other.ddl.sql
 --                            ^^^^^^^^^ meta.other-name.sql
 --                                      ^^^^^^^^ storage.type.tsql
 --                                               ^^^^^^^^^ meta.other-name.sql
@@ -13126,7 +13126,7 @@ CREATE WORKLOAD GROUP g USING EXTERNAL ep;
 --^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
 --                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.workload-group
---                      ^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^ keyword.other.ddl.sql
 --                            ^^^^^^^^ storage.type.tsql
 --                                     ^^ meta.other-name.sql
 
@@ -13151,7 +13151,7 @@ CREATE WORKLOAD
 --  ^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
 --  ^^^^^ keyword.other.ddl.sql
 --        ^ entity.name.struct.other.sql
---          ^^^^^ keyword.other.ddl.tsql
+--          ^^^^^ keyword.other.ddl.sql
     p;
 -- <- meta.statement.create.sql meta.workload-group.sql
 --^^^ meta.statement.create.sql meta.workload-group.sql
@@ -13237,7 +13237,7 @@ CREATE WORKLOAD GROUP g USING
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.workload-group
 --^^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group
 --              ^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
---                      ^^^^^ keyword.other.ddl.tsql
+--                      ^^^^^ keyword.other.ddl.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement.create - meta.workload-group - meta.other-name.sql
 
@@ -13320,7 +13320,7 @@ DBCC CHECKDB (db) WITH NO_INFOMSGS;
 --           ^ punctuation.section.arguments.begin.sql
 --            ^^ meta.column-name.sql
 --              ^ punctuation.section.arguments.end.sql
---                ^^^^ keyword.other.tsql
+--                ^^^^ keyword.other.sql
 --                     ^^^^^^^^^^^ constant.language.with.tsql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -13344,7 +13344,7 @@ DBCC CHECKDB (db) WITH NO_INFOMSGS, ALL_ERRORMSGS
 --           ^ punctuation.section.arguments.begin.sql
 --            ^^ meta.column-name.sql
 --              ^ punctuation.section.arguments.end.sql
---                ^^^^ keyword.other.tsql
+--                ^^^^ keyword.other.sql
 --                     ^^^^^^^^^^^ constant.language.with.tsql
 --                                ^ punctuation.separator.sequence.sql
 --                                  ^^^^^^^^^^^^^ constant.language.with.tsql
@@ -13712,7 +13712,7 @@ SELECT @Data = (
 --                   ^ keyword.operator.comparison.sql
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^^^ keyword.other.dml.sql
---                           ^^^ keyword.other.dml.tsql
+--                           ^^^ keyword.other.dml.sql
 --                               ^^^^ storage.modifier.tsql
 --                                   ^ punctuation.section.group.begin.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -13962,13 +13962,13 @@ WHERE City = @city_name AND PostalCode = @postal_code
 --                                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                        ^^^^^^^^^^^ variable.other.readwrite.sql
 OPTION ( OPTIMIZE FOR (@city_name = 'Seattle', @postal_code UNKNOWN) );
--- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.dml.tsql
+-- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --                                                                    ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
---^^^^ keyword.other.dml.tsql
+--^^^^ keyword.other.dml.sql
 --     ^ punctuation.section.group.begin.sql
---       ^^^^^^^^ keyword.other.tsql
---                ^^^ keyword.other.tsql
+--       ^^^^^^^^ keyword.other.sql
+--                ^^^ keyword.other.sql
 --                    ^ punctuation.section.group.begin.tsql
 --                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                      ^^^^^^^^^ variable.other.readwrite.sql
@@ -13979,7 +13979,7 @@ OPTION ( OPTIMIZE FOR (@city_name = 'Seattle', @postal_code UNKNOWN) );
 --                                           ^ punctuation.separator.sequence.sql
 --                                             ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                              ^^^^^^^^^^^ variable.other.readwrite.sql
---                                                          ^^^^^^^ keyword.other.tsql
+--                                                          ^^^^^^^ keyword.other.sql
 --                                                                 ^ punctuation.section.group.end.tsql
 --                                                                   ^ punctuation.section.group.end.sql
 --                                                                    ^ punctuation.terminator.statement.sql
@@ -14380,7 +14380,7 @@ DELETE t FROM t JOIN u ON t.id = u.id WHERE u.x = 1 OPTION (MAXDOP 1);
 --                                            ^ meta.column-name.sql
 --                                              ^ keyword.operator.comparison.sql
 --                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                  ^^^^^^ keyword.other.dml.tsql
+--                                                  ^^^^^^ keyword.other.dml.sql
 --                                                         ^ punctuation.section.group.begin.sql
 --                                                          ^^^^^^ constant.language.with.tsql
 --                                                                 ^ constant.language.with.tsql
@@ -14434,7 +14434,7 @@ DELETE TOP (10) PERCENT FROM t OUTPUT deleted.a;
 --         ^ punctuation.section.group.begin.sql
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.section.group.end.sql
---              ^^^^^^^ keyword.other.dml.tsql
+--              ^^^^^^^ keyword.other.dml.sql
 --                      ^^^^ keyword.other.dml.sql
 --                           ^ meta.table-name.sql
 --                             ^^^^^^ storage.modifier.output.tsql
@@ -14624,9 +14624,9 @@ DROP ASYMMETRIC KEY k REMOVE PROVIDER KEY;
 --   ^^^^^^^^^^ keyword.other.ddl.sql
 --              ^^^ keyword.other.ddl.sql
 --                  ^ meta.other-name.sql
---                    ^^^^^^ keyword.other.ddl.tsql
---                           ^^^^^^^^ keyword.other.ddl.tsql
---                                    ^^^ keyword.other.ddl.tsql
+--                    ^^^^^^ keyword.other.ddl.sql
+--                           ^^^^^^^^ keyword.other.ddl.sql
+--                                    ^^^ keyword.other.ddl.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -14969,7 +14969,7 @@ DROP EVENT NOTIFICATION n ON DATABASE;
 --   ^^^^^ keyword.other.ddl.sql
 --         ^^^^^^^^^^^^ keyword.other.ddl.sql
 --                      ^ meta.other-name.sql
---                        ^^ keyword.other.tsql
+--                        ^^ keyword.other.sql
 --                           ^^^^^^^^ storage.type.tsql
 
 -- DROP EVENT NOTIFICATION <notification name> , <notification name> ON QUEUE <queue name>
@@ -15007,7 +15007,7 @@ DROP EVENT SESSION s ON SERVER;
 --   ^^^^^ keyword.other.ddl.sql
 --         ^^^^^^^ keyword.other.ddl.sql
 --                 ^ meta.other-name.sql
---                   ^^ keyword.other.tsql
+--                   ^^ keyword.other.sql
 --                      ^^^^^^ storage.type.tsql
 
 -- DROP EVENT SESSION <event session name> ON DATABASE
@@ -16075,7 +16075,7 @@ END CONVERSATION @h WITH ERROR = 1 DESCRIPTION = 'x';
 --^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with.sql
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
 --                                                  ^ - meta.statement - meta.clause.with.sql
---                  ^^^^ keyword.other.tsql
+--                  ^^^^ keyword.other.sql
 --                       ^^^^^ constant.language.with.tsql
 --                             ^ keyword.operator.assignment.tsql
 --                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -16090,7 +16090,7 @@ END CONVERSATION @h WITH CLEANUP;
 --^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with.sql
 --                  ^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
 --                              ^ - meta.statement - meta.clause.with.sql
---                  ^^^^ keyword.other.tsql
+--                  ^^^^ keyword.other.sql
 --                       ^^^^^^^ constant.language.with.tsql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -16289,7 +16289,7 @@ EXEC p WITH RECOMPILE;
 --                   ^ - meta.statement - meta.clause.with
 --^^ keyword.other.verb.dynamic.sql
 --   ^ meta.procedure-name.sql
---     ^^^^ keyword.other.tsql
+--     ^^^^ keyword.other.sql
 --          ^^^^^^^^^ constant.language.with.tsql
 --                   ^ punctuation.terminator.statement.sql
 
@@ -16303,7 +16303,7 @@ EXEC p
 -- <- meta.statement.execute.sql - meta.clause.with
 --^^ meta.statement.execute.sql - meta.clause.with
 --  ^^^^ meta.statement.execute.sql meta.clause.with.sql
---  ^^^^ keyword.other.tsql
+--  ^^^^ keyword.other.sql
     RESULT SETS NONE;
 -- <- meta.statement.execute.sql meta.clause.with.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql meta.clause.with.sql
@@ -16349,7 +16349,7 @@ EXEC (@sql) AS LOGIN = 'l' AT srv;
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                         ^^ keyword.other.tsql
+--                         ^^ keyword.other.sql
 --                            ^^^ meta.other-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -16401,7 +16401,7 @@ EXEC (@sql)
     AT
 -- <- meta.statement.execute.sql
 --^^^^ meta.statement.execute.sql
---  ^^ keyword.other.tsql
+--  ^^ keyword.other.sql
     srv;
 -- <- meta.statement.execute.sql
 --^^^^^ meta.statement.execute.sql
@@ -16417,7 +16417,7 @@ EXEC p WITH RESULT SETS ((a int, b varchar(10)));
 --                                              ^ - meta.statement - meta.clause.with
 --^^ keyword.other.verb.dynamic.sql
 --   ^ meta.procedure-name.sql
---     ^^^^ keyword.other.tsql
+--     ^^^^ keyword.other.sql
 --          ^^^^^^ constant.language.with.tsql
 --                 ^^^^ constant.language.with.tsql
 --                      ^ punctuation.section.group.begin.sql
@@ -16443,7 +16443,7 @@ EXEC p WITH RESULT SETS ((a int), (b int));
 --                                        ^ - meta.statement - meta.clause.with
 --^^ keyword.other.verb.dynamic.sql
 --   ^ meta.procedure-name.sql
---     ^^^^ keyword.other.tsql
+--     ^^^^ keyword.other.sql
 --          ^^^^^^ constant.language.with.tsql
 --                 ^^^^ constant.language.with.tsql
 --                      ^ meta.group.sql punctuation.section.group.begin.sql
@@ -16467,7 +16467,7 @@ EXEC p WITH RESULT SETS NONE;
 --                          ^ - meta.statement - meta.clause.with
 --^^ keyword.other.verb.dynamic.sql
 --   ^ meta.procedure-name.sql
---     ^^^^ keyword.other.tsql
+--     ^^^^ keyword.other.sql
 --          ^^^^^^ constant.language.with.tsql
 --                 ^^^^ constant.language.with.tsql
 --                      ^^^^ constant.language.with.tsql
@@ -16504,7 +16504,7 @@ EXECUTE AS LOGIN = 'l' WITH NO REVERT;
 --                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                  ^ meta.string.sql string.quoted.single.sql
 --                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                     ^^^^ keyword.other.tsql
+--                     ^^^^ keyword.other.sql
 --                          ^^ constant.language.with.tsql
 --                             ^^^^^^ constant.language.with.tsql
 --                                   ^ punctuation.terminator.statement.sql
@@ -18422,7 +18422,7 @@ INSERT INTO t (a) OUTPUT INSERTED.a INTO @log (a) VALUES (DEFAULT);
 --                       ^^^^^^^^ meta.column-name.sql constant.language.table.tsql
 --                               ^ meta.column-name.sql constant.language.table.tsql punctuation.accessor.dot.tsql
 --                                ^ meta.column-name.sql
---                                  ^^^^ keyword.other.tsql
+--                                  ^^^^ keyword.other.sql
 --                                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                        ^^^ variable.other.readwrite.sql
 --                                            ^ punctuation.section.group.begin.sql
@@ -18466,7 +18466,7 @@ INSERT TOP (10) PERCENT INTO t SELECT a FROM u;
 --         ^ punctuation.section.group.begin.sql
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.section.group.end.sql
---              ^^^^^^^ keyword.other.dml.tsql
+--              ^^^^^^^ keyword.other.dml.sql
 --                      ^^^^ keyword.other.dml.sql
 --                           ^ meta.table-name.sql
 --                             ^^^^^^ keyword.other.verb.dml.sql
@@ -18572,11 +18572,11 @@ BULK INSERT t FROM 'f.csv' WITH (FIELDTERMINATOR = ',');
 --^^ keyword.other.verb.dml.sql
 --   ^^^^^^ keyword.other.verb.dml.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.dml.tsql
+--            ^^^^ keyword.other.dml.sql
 --                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                  ^^^^^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                         ^^^^ keyword.other.tsql
+--                         ^^^^ keyword.other.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                               ^ keyword.operator.assignment.tsql
@@ -18598,7 +18598,7 @@ KILL 53 WITH STATUSONLY;
 --                     ^ - meta.statement - meta.clause.with
 --^^ keyword.other.verb.admin.sql
 --   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---      ^^^^ keyword.other.tsql
+--      ^^^^ keyword.other.sql
 --           ^^^^^^^^^^ constant.language.with.tsql
 --                     ^ punctuation.terminator.statement.sql
 
@@ -18610,7 +18610,7 @@ KILL 53 WITH STATUSONLY
 --      ^^^^^^^^^^^^^^^ meta.statement.kill.sql meta.clause.with.sql
 --^^ keyword.other.verb.admin.sql
 --   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---      ^^^^ keyword.other.tsql
+--      ^^^^ keyword.other.sql
 --           ^^^^^^^^^^ constant.language.with.tsql
 DBCC FREEPROCCACHE;
 -- <- meta.statement.dbcc.sql keyword.other.verb.admin.sql - meta.statement.kill - meta.clause.with
@@ -19313,9 +19313,9 @@ output $action, inserted.*
 --                      ^ meta.column-name.sql constant.language.table.tsql punctuation.accessor.dot.tsql
 --                       ^ keyword.operator.arithmetic.sql
 into @inserted
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.sql
 --^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.other.tsql
+--^^ keyword.other.sql
 --   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --    ^^^^^^^^ variable.other.readwrite.sql
 ;
@@ -19438,9 +19438,9 @@ output $action, inserted.*
 --                      ^ meta.column-name.sql constant.language.table.tsql punctuation.accessor.dot.tsql
 --                       ^ keyword.operator.arithmetic.sql
 into @inserted
--- <- meta.statement.merge.sql keyword.other.tsql
+-- <- meta.statement.merge.sql keyword.other.sql
 --^^^^^^^^^^^^ meta.statement.merge.sql
---^^ keyword.other.tsql
+--^^ keyword.other.sql
 --   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --    ^^^^^^^^ variable.other.readwrite.sql
 ;
@@ -19681,7 +19681,7 @@ MERGE INTO t AS tgt USING u AS src ON tgt.a = src.a WHEN MATCHED THEN DELETE OPT
 --                                                       ^^^^^^^ keyword.control.conditional.sql
 --                                                               ^^^^ keyword.control.conditional.sql
 --                                                                    ^^^^^^ keyword.other.dml.sql
---                                                                           ^^^^^^ keyword.other.dml.tsql
+--                                                                           ^^^^^^ keyword.other.dml.sql
 --                                                                                  ^ punctuation.section.group.begin.sql
 --                                                                                   ^^^^^^ constant.language.with.tsql
 --                                                                                          ^ constant.language.with.tsql
@@ -19764,7 +19764,7 @@ MERGE TOP (10) PERCENT INTO t USING u ON t.a = u.a WHEN MATCHED THEN DELETE;
 --        ^ punctuation.section.group.begin.sql
 --         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --           ^ punctuation.section.group.end.sql
---             ^^^^^^^ keyword.other.dml.tsql
+--             ^^^^^^^ keyword.other.dml.sql
 --                     ^^^^ keyword.other.dml.sql
 --                          ^ meta.table-name.sql
 --                            ^^^^^ keyword.other.dml.sql
@@ -19977,7 +19977,7 @@ MOVE CONVERSATION @h TO @g;
 --^^ keyword.other.verb.session.sql
 --   ^^^^^^^^^^^^ keyword.other.tsql
 --                ^^ variable.other.readwrite.sql
---                   ^^ keyword.other.tsql
+--                   ^^ keyword.other.sql
 --                      ^^ variable.other.readwrite.sql
 --                        ^ punctuation.terminator.statement.sql
 
@@ -19993,7 +19993,7 @@ MOVE
 --^^ meta.statement.conversation.sql variable.other.readwrite.sql
   TO
 -- <- meta.statement.conversation.sql
---^^ meta.statement.conversation.sql keyword.other.tsql
+--^^ meta.statement.conversation.sql keyword.other.sql
   @g;
 -- <- meta.statement.conversation.sql
 --^^ meta.statement.conversation.sql variable.other.readwrite.sql
@@ -20060,7 +20060,7 @@ OPEN SYMMETRIC KEY k DECRYPTION BY CERTIFICATE c;
 --             ^^^ storage.type.tsql
 --                 ^ meta.other-name.sql
 --                   ^^^^^^^^^^ keyword.other.tsql
---                              ^^ keyword.other.tsql
+--                              ^^ keyword.other.sql
 --                                 ^^^^^^^^^^^ storage.type.tsql
 --                                             ^ meta.other-name.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -20074,7 +20074,7 @@ OPEN MASTER KEY DECRYPTION BY PASSWORD = 'p';
 --   ^^^^^^ storage.modifier.tsql
 --          ^^^ storage.type.tsql
 --              ^^^^^^^^^^ keyword.other.tsql
---                         ^^ keyword.other.tsql
+--                         ^^ keyword.other.sql
 --                            ^^^^^^^^ storage.type.tsql
 --                                     ^ keyword.operator.assignment.tsql
 --                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -20164,7 +20164,7 @@ RAISERROR ('x', 16, 1) WITH LOG, NOWAIT;
 --                ^ punctuation.separator.arguments.sql
 --                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                   ^ punctuation.section.arguments.end.sql
---                     ^^^^ keyword.other.tsql
+--                     ^^^^ keyword.other.sql
 --                          ^^^ constant.language.with.tsql
 --                             ^ punctuation.separator.sequence.sql
 --                               ^^^^^^ constant.language.with.tsql
@@ -20206,7 +20206,7 @@ RAISERROR (50001, 10, 1, 'abc', 5) WITH SETERROR;
 --                            ^ punctuation.separator.arguments.sql
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^ punctuation.section.arguments.end.sql
---                                 ^^^^ keyword.other.tsql
+--                                 ^^^^ keyword.other.sql
 --                                      ^^^^^^^^ constant.language.with.tsql
 --                                              ^ punctuation.terminator.statement.sql
 
@@ -20365,7 +20365,7 @@ RECONFIGURE WITH OVERRIDE;
 --          ^^^^^^^^^^^^^ meta.statement.reconfigure.sql meta.clause.with.sql
 --                       ^ - meta.statement - meta.clause.with
 --^^^^^^^^^ keyword.other.verb.admin.sql
---          ^^^^ keyword.other.tsql
+--          ^^^^ keyword.other.sql
 --               ^^^^^^^^ constant.language.with.tsql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -20396,7 +20396,7 @@ RECONFIGURE WITH OVERRIDE
 --^^^^^^^^^^ meta.statement.reconfigure.sql - meta.clause.with
 --          ^^^^^^^^^^^^^ meta.statement.reconfigure.sql meta.clause.with.sql
 --^^^^^^^^^ keyword.other.verb.admin.sql
---          ^^^^ keyword.other.tsql
+--          ^^^^ keyword.other.sql
 --               ^^^^^^^^ constant.language.with.tsql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.reconfigure - meta.clause.with
@@ -20417,22 +20417,22 @@ RESTORE DATABASE db FROM DISK = 'x.bak' WITH NORECOVERY, MOVE 'a' TO 'b';
 --                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.restore.sql meta.clause.with.sql
 --                                                                      ^ - meta.statement - meta.clause.with
 --^^^^^ keyword.other.verb.admin.sql
---      ^^^^^^^^ keyword.other.tsql
+--      ^^^^^^^^ keyword.other.sql
 --               ^^ meta.database-name.sql
---                  ^^^^ keyword.other.tsql
+--                  ^^^^ keyword.other.sql
 --                       ^^^^ keyword.other.tsql
 --                            ^ keyword.operator.assignment.tsql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                               ^^^^^ meta.string.sql string.quoted.single.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                      ^^^^ keyword.other.tsql
+--                                      ^^^^ keyword.other.sql
 --                                           ^^^^^^^^^^ constant.language.with.tsql
 --                                                     ^ punctuation.separator.sequence.sql
 --                                                       ^^^^ constant.language.with.tsql
 --                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                             ^ meta.string.sql string.quoted.single.sql
 --                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                ^^ keyword.other.tsql
+--                                                                ^^ keyword.other.sql
 --                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                    ^ meta.string.sql string.quoted.single.sql
 --                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -20445,7 +20445,7 @@ RESTORE HEADERONLY FROM DISK = 'x.bak';
 --                                    ^ - meta.statement
 --^^^^^ keyword.other.verb.admin.sql
 --      ^^^^^^^^^^ keyword.other.tsql
---                 ^^^^ keyword.other.tsql
+--                 ^^^^ keyword.other.sql
 --                      ^^^^ keyword.other.tsql
 --                           ^ keyword.operator.assignment.tsql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -20506,7 +20506,7 @@ REVERT WITH COOKIE = @c;
 --     ^^^^^^^^^^^^^^^^ meta.statement.revert.sql meta.clause.with.sql
 --                     ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.session.sql
---     ^^^^ keyword.other.tsql
+--     ^^^^ keyword.other.sql
 --          ^^^^^^ constant.language.with.tsql
 --                 ^ keyword.operator.assignment.tsql
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -20520,7 +20520,7 @@ REVERT WITH COOKIE = @c
 --^^^^^ meta.statement.revert.sql - meta.clause.with
 --     ^^^^^^^^^^^^^^^^ meta.statement.revert.sql meta.clause.with.sql
 --^^^^ keyword.other.verb.session.sql
---     ^^^^ keyword.other.tsql
+--     ^^^^ keyword.other.sql
 --          ^^^^^^ constant.language.with.tsql
 --                 ^ keyword.operator.assignment.tsql
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -21615,7 +21615,7 @@ SELECT [EmpID]
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^ keyword.other.dml.sql
---    ^^^ keyword.other.dml.tsql
+--    ^^^ keyword.other.dml.sql
 --        ^^^ storage.modifier.tsql
 --           ^ punctuation.section.group.begin.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -21926,7 +21926,7 @@ UNPIVOT (dDate FOR nDate IN (date1, date2, date3, date4)) AS item
 -- ^^^^ keyword.other
 --      ^ punctuation.section.group.begin.sql
 --       ^^^^^ meta.column-name.sql
---             ^^^ keyword.other.tsql
+--             ^^^ keyword.other.sql
 --                 ^^^^^ meta.column-name.sql
 --                       ^^ keyword.operator.comparison.sql
 --                          ^ punctuation.section.group.begin.sql
@@ -22438,7 +22438,7 @@ FROM   OPENXML (@idoc, '/ROOT/Customer/Order/OrderDetail',2)
 -- <- meta.statement.select.sql
 --^^^^^^^ meta.statement.select.sql - meta.clause.with
 --       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---       ^^^^ keyword.other.tsql
+--       ^^^^ keyword.other.sql
 --            ^ punctuation.section.group.begin.sql
 --             ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                           ^^^ storage.type.sql
@@ -22619,14 +22619,14 @@ WHERE City = @city_name AND PostalCode = @postal_code
 --                                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                        ^^^^^^^^^^^ variable.other.readwrite.sql
 OPTION (OPTIMIZE FOR UNKNOWN);
--- <- meta.statement.select.sql keyword.other.dml.tsql
+-- <- meta.statement.select.sql keyword.other.dml.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                           ^ - meta.statement
---^^^^ keyword.other.dml.tsql
+--^^^^ keyword.other.dml.sql
 --     ^ punctuation.section.group.begin.sql
---      ^^^^^^^^ keyword.other.tsql
---               ^^^ keyword.other.tsql
---                   ^^^^^^^ keyword.other.tsql
+--      ^^^^^^^^ keyword.other.sql
+--               ^^^ keyword.other.sql
+--                   ^^^^^^^ keyword.other.sql
 --                          ^ punctuation.section.group.end.sql
 --                           ^ punctuation.terminator.statement.sql
 
@@ -23131,7 +23131,7 @@ SELECT * FROM table FOR SYSTEM_TIME CONTAINED IN (131512, 231) alias
 --                  ^^^ keyword.other.dml.sql
 --                      ^^^^^^^^^^^ keyword.other.dml.sql
 --                                  ^^^^^^^^^ keyword.operator.comparison.tsql
---                                            ^^ keyword.operator.comparison.tsql
+--                                            ^^ keyword.operator.comparison.sql
 --                                               ^ punctuation.section.group.begin.sql
 --                                                ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                      ^ punctuation.separator.sequence.sql
@@ -23310,7 +23310,7 @@ SELECT * FROM t WITH (NOLOCK) JOIN u ON t.id = u.id FOR XML AUTO
 --                                              ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                               ^^ meta.column-name.sql
 --                                                  ^^^ keyword.other.dml.sql
---                                                      ^^^ keyword.other.dml.tsql
+--                                                      ^^^ keyword.other.dml.sql
 --                                                          ^^^^ storage.modifier.tsql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
@@ -23478,7 +23478,7 @@ SELECT * FROM OPENJSON(@json) WITH (id int '$.id') AS j;
 --                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                      ^^^^ variable.other.readwrite.sql
 --                          ^ punctuation.section.arguments.end.sql
---                            ^^^^ keyword.other.tsql
+--                            ^^^^ keyword.other.sql
 --                                 ^ punctuation.section.group.begin.sql
 --                                  ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                     ^^^ storage.type.sql
@@ -23539,7 +23539,7 @@ SELECT TOP (10) PERCENT a FROM t;
 --         ^ punctuation.section.group.begin.sql
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.section.group.end.sql
---              ^^^^^^^ keyword.other.dml.tsql
+--              ^^^^^^^ keyword.other.dml.sql
 --                      ^ meta.column-name.sql
 --                        ^^^^ keyword.other.dml.sql
 --                             ^ meta.table-name.sql
@@ -23555,7 +23555,7 @@ SELECT a FROM t FOR XML PATH;
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.dml.sql
---                  ^^^ keyword.other.dml.tsql
+--                  ^^^ keyword.other.dml.sql
 --                      ^^^^ storage.modifier.tsql
 --                          ^ punctuation.terminator.statement.sql
 
@@ -23944,7 +23944,7 @@ SELECT TOP (10) PERCENT WITH TIES a FROM t ORDER BY a;
 --         ^ punctuation.section.group.begin.sql
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.section.group.end.sql
---              ^^^^^^^ keyword.other.dml.tsql
+--              ^^^^^^^ keyword.other.dml.sql
 --                      ^^^^ keyword.other.dml.sql
 --                           ^^^^ storage.modifier.sql
 --                                ^ meta.column-name.sql
@@ -23973,7 +23973,7 @@ SELECT
     PERCENT
 -- <- meta.statement.select.sql
 --^^^^^^^^^ meta.statement.select.sql
---  ^^^^^^^ keyword.other.dml.tsql
+--  ^^^^^^^ keyword.other.dml.sql
     WITH
 -- <- meta.statement.select.sql - meta.clause.with
 --^^ meta.statement.select.sql - meta.clause.with
@@ -24016,7 +24016,7 @@ SELECT a FROM t FOR JSON PATH, ROOT('r'), INCLUDE_NULL_VALUES, WITHOUT_ARRAY_WRA
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.dml.sql
---                  ^^^^ keyword.other.dml.tsql
+--                  ^^^^ keyword.other.dml.sql
 --                       ^^^^ storage.modifier.tsql
 --                           ^ punctuation.separator.sequence.sql
 --                             ^^^^ storage.modifier.tsql
@@ -24041,7 +24041,7 @@ SELECT a FROM t FOR JSON AUTO;
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.dml.sql
---                  ^^^^ keyword.other.dml.tsql
+--                  ^^^^ keyword.other.dml.sql
 --                       ^^^^ storage.modifier.tsql
 --                           ^ punctuation.terminator.statement.sql
 
@@ -24056,7 +24056,7 @@ SELECT a FROM t FOR XML EXPLICIT, BINARY BASE64, TYPE, XMLDATA, ELEMENTS ABSENT;
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.dml.sql
---                  ^^^ keyword.other.dml.tsql
+--                  ^^^ keyword.other.dml.sql
 --                      ^^^^^^^^ storage.modifier.tsql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^^^^^^ storage.modifier.tsql
@@ -24081,11 +24081,11 @@ SELECT a FROM t
     FOR
 -- <- meta.statement.select.sql
 --^^^^^ meta.statement.select.sql
---  ^^^ keyword.other.tsql
+--  ^^^ keyword.other.sql
     XML
 -- <- meta.statement.select.sql
 --^^^^^ meta.statement.select.sql
---  ^^^ keyword.other.dml.tsql
+--  ^^^ keyword.other.dml.sql
     AUTO;
 -- <- meta.statement.select.sql
 --^^^^^^ meta.statement.select.sql
@@ -24100,9 +24100,9 @@ SELECT a INTO t2 ON [PRIMARY] FROM t;
 --                                  ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
 --     ^ meta.column-name.sql
---       ^^^^ keyword.other.dml.tsql
+--       ^^^^ keyword.other.dml.sql
 --            ^^ meta.table-name.sql
---               ^^ keyword.other.tsql
+--               ^^ keyword.other.sql
 --                  ^ meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
 --                   ^^^^^^^ meta.filegroup-name.tsql
 --                          ^ meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
@@ -24121,7 +24121,7 @@ SELECT a FROM CHANGETABLE(CHANGES t, @v) AS c;
 --       ^^^^ keyword.other.dml.sql
 --            ^^^^^^^^^^^ support.function.tsql
 --                       ^ punctuation.section.arguments.begin.sql
---                        ^^^^^^^ keyword.other.tsql
+--                        ^^^^^^^ keyword.other.sql
 --                                ^ meta.column-name.sql
 --                                 ^ punctuation.separator.arguments.sql
 --                                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -24150,7 +24150,7 @@ SELECT a FROM CONTAINSTABLE(t, a, 'x', LANGUAGE 1033) AS c;
 --                                 ^ meta.string.sql string.quoted.single.sql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                   ^ punctuation.separator.arguments.sql
---                                     ^^^^^^^^ keyword.other.tsql
+--                                     ^^^^^^^^ keyword.other.sql
 --                                              ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.section.arguments.end.sql
 --                                                    ^^ keyword.operator.assignment.as.sql
@@ -24170,18 +24170,18 @@ SELECT a FROM PREDICT(MODEL = @m, DATA = t AS d) WITH (s FLOAT) AS p;
 --       ^^^^ keyword.other.dml.sql
 --            ^^^^^^^ support.function.tsql
 --                   ^ punctuation.section.arguments.begin.sql
---                    ^^^^^ keyword.other.tsql
+--                    ^^^^^ keyword.other.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                             ^ variable.other.readwrite.sql
 --                              ^ punctuation.separator.arguments.sql
---                                ^^^^ keyword.other.tsql
+--                                ^^^^ keyword.other.sql
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^ meta.column-name.sql
 --                                         ^^ keyword.operator.assignment.as.sql
 --                                            ^ meta.alias.column.sql
 --                                             ^ punctuation.section.arguments.end.sql
---                                               ^^^^ keyword.other.tsql
+--                                               ^^^^ keyword.other.sql
 --                                                    ^ punctuation.section.group.begin.sql
 --                                                     ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                       ^^^^^ storage.type.sql
@@ -24205,7 +24205,7 @@ SELECT a FROM OPENJSON(@j) WITH (a INT '$.a', b NVARCHAR(MAX) '$.b' AS JSON);
 --                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                      ^ variable.other.readwrite.sql
 --                       ^ punctuation.section.arguments.end.sql
---                         ^^^^ keyword.other.tsql
+--                         ^^^^ keyword.other.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                 ^^^ storage.type.sql
@@ -24376,7 +24376,7 @@ SELECT a FROM t FOR SYSTEM_TIME
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^ meta.statement.select.sql
 --           ^ - meta.statement
---  ^^ keyword.operator.comparison.tsql
+--  ^^ keyword.operator.comparison.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --       ^ punctuation.separator.sequence.sql
@@ -24478,21 +24478,21 @@ SELECT a FROM t OPTION (
 --     ^ meta.column-name.sql
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
---              ^^^^^^ keyword.other.dml.tsql
+--              ^^^^^^ keyword.other.dml.sql
 --                     ^ punctuation.section.group.begin.sql
     OPTIMIZE
 -- <- meta.statement.select.sql
 --^^^^^^^^^^ meta.statement.select.sql
---  ^^^^^^^^ keyword.other.tsql
+--  ^^^^^^^^ keyword.other.sql
     FOR
 -- <- meta.statement.select.sql
 --^^^^^ meta.statement.select.sql
---  ^^^ keyword.other.tsql
+--  ^^^ keyword.other.sql
     UNKNOWN);
 -- <- meta.statement.select.sql
 --^^^^^^^^^^ meta.statement.select.sql
 --          ^ - meta.statement
---  ^^^^^^^ keyword.other.tsql
+--  ^^^^^^^ keyword.other.sql
 --         ^ punctuation.section.group.end.sql
 --          ^ punctuation.terminator.statement.sql
 
@@ -24505,14 +24505,14 @@ SELECT a FROM t OPTION (OPTIMIZE FOR (@a UNKNOWN));
 --     ^ meta.column-name.sql
 --       ^^^^ keyword.other.dml.sql
 --            ^ meta.table-name.sql
---              ^^^^^^ keyword.other.dml.tsql
+--              ^^^^^^ keyword.other.dml.sql
 --                     ^ punctuation.section.group.begin.sql
---                      ^^^^^^^^ keyword.other.tsql
---                               ^^^ keyword.other.tsql
+--                      ^^^^^^^^ keyword.other.sql
+--                               ^^^ keyword.other.sql
 --                                   ^ punctuation.section.group.begin.tsql
 --                                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                     ^ variable.other.readwrite.sql
---                                       ^^^^^^^ keyword.other.tsql
+--                                       ^^^^^^^ keyword.other.sql
 --                                              ^ punctuation.section.group.end.tsql
 --                                               ^ punctuation.section.group.end.sql
 --                                                ^ punctuation.terminator.statement.sql
@@ -25056,7 +25056,7 @@ SETUSER 'u' WITH NORESET;
 --      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --       ^ meta.string.sql string.quoted.single.sql
 --        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---          ^^^^ keyword.other.tsql
+--          ^^^^ keyword.other.sql
 --               ^^^^^^^ constant.language.with.tsql
 --                      ^ punctuation.terminator.statement.sql
 
@@ -25070,7 +25070,7 @@ SETUSER 'u' WITH NORESET
 --      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --       ^ meta.string.sql string.quoted.single.sql
 --        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---          ^^^^ keyword.other.tsql
+--          ^^^^ keyword.other.sql
 --               ^^^^^^^ constant.language.with.tsql
 WITH q AS (SELECT 1 AS a) SELECT a FROM q;
 -- <- meta.statement.select.sql meta.clause.with.sql keyword.other.dml.sql - meta.statement.setuser
@@ -25099,7 +25099,7 @@ SHUTDOWN WITH NOWAIT;
 --       ^^^^^^^^^^^ meta.statement.shutdown.sql meta.clause.with.sql
 --                  ^ - meta.statement - meta.clause.with
 --^^^^^^ keyword.other.verb.admin.sql
---       ^^^^ keyword.other.tsql
+--       ^^^^ keyword.other.sql
 --            ^^^^^^ constant.language.with.tsql
 --                  ^ punctuation.terminator.statement.sql
 
@@ -25110,7 +25110,7 @@ SHUTDOWN WITH NOWAIT
 --^^^^^^^ meta.statement.shutdown.sql - meta.clause.with
 --       ^^^^^^^^^^^ meta.statement.shutdown.sql meta.clause.with.sql
 --^^^^^^ keyword.other.verb.admin.sql
---       ^^^^ keyword.other.tsql
+--       ^^^^ keyword.other.sql
 --            ^^^^^^ constant.language.with.tsql
 ALTER TABLE t ADD c INT;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.statement.shutdown - meta.clause.with
@@ -25184,7 +25184,7 @@ TRUNCATE TABLE t WITH (PARTITIONS (1, 3 TO 5));
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.separator.sequence.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                      ^^ keyword.other.tsql
+--                                      ^^ keyword.other.sql
 --                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.section.group.end.sql
 --                                           ^ punctuation.section.group.end.sql
@@ -25222,7 +25222,7 @@ UPDATE TOP (10) PERCENT t SET a = 1;
 --         ^ punctuation.section.group.begin.sql
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.section.group.end.sql
---              ^^^^^^^ keyword.other.dml.tsql
+--              ^^^^^^^ keyword.other.dml.sql
 --                      ^ meta.table-name.sql
 --                        ^^^ keyword.other.dml.sql
 --                            ^ meta.column-name.sql
@@ -25241,7 +25241,7 @@ UPDATE t SET a = 1 OPTION (MAXDOP 1);
 --           ^ meta.column-name.sql
 --             ^ keyword.operator.assignment.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                 ^^^^^^ keyword.other.dml.tsql
+--                 ^^^^^^ keyword.other.dml.sql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^^^ constant.language.with.tsql
 --                                ^ constant.language.with.tsql
@@ -25267,7 +25267,7 @@ UPDATE t SET a = 1 OUTPUT INSERTED.a, DELETED.a INTO @log;
 --                                    ^^^^^^^ meta.column-name.sql constant.language.table.tsql
 --                                           ^ meta.column-name.sql constant.language.table.tsql punctuation.accessor.dot.tsql
 --                                            ^ meta.column-name.sql
---                                              ^^^^ keyword.other.tsql
+--                                              ^^^^ keyword.other.sql
 --                                                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                                    ^^^ variable.other.readwrite.sql
 --                                                       ^ punctuation.terminator.statement.sql
@@ -25542,7 +25542,7 @@ UPDATE STATISTICS t;
 --^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --                 ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
---     ^^^^^^^^^^ keyword.other.tsql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^ meta.table-name.sql
 --                 ^ punctuation.terminator.statement.sql
 
@@ -25553,12 +25553,12 @@ UPDATE STATISTICS dbo.t ix WITH FULLSCAN, NORECOMPUTE;
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql
 --                                                   ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.dml.sql
---     ^^^^^^^^^^ keyword.other.tsql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^^^ meta.table-name.sql
 --                   ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                    ^ meta.table-name.sql
 --                      ^^ meta.index-name.sql
---                         ^^^^ keyword.other.tsql
+--                         ^^^^ keyword.other.sql
 --                              ^^^^^^^^ constant.language.with.tsql
 --                                      ^ punctuation.separator.sequence.sql
 --                                        ^^^^^^^^^^^ constant.language.with.tsql
@@ -25569,7 +25569,7 @@ UPDATE STATISTICS t
 -- <- meta.statement.update.sql keyword.other.verb.dml.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --^^^^ keyword.other.verb.dml.sql
---     ^^^^^^^^^^ keyword.other.tsql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^ meta.table-name.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
@@ -25584,7 +25584,7 @@ UPDATE STATISTICS t
 -- <- meta.statement.update.sql keyword.other.verb.dml.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --^^^^ keyword.other.verb.dml.sql
---     ^^^^^^^^^^ keyword.other.tsql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^ meta.table-name.sql
 CLOSE c;
 -- <- meta.statement.update.sql meta.index-name.sql
@@ -25944,10 +25944,10 @@ BEGIN
 --^^^^ meta.block.sql meta.statement.set.sql - meta.statement.backup
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.backup.sql - meta.statement.set
 --    ^^^^^^ keyword.other.verb.admin.sql
---           ^^^^^^^^ keyword.other.tsql
+--           ^^^^^^^^ keyword.other.sql
 --                    ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --                     ^^^^ meta.database-name.sql variable.other.readwrite.sql
---                          ^^ keyword.other.tsql
+--                          ^^ keyword.other.sql
 --                             ^^^^ keyword.other.tsql
 --                                  ^ keyword.operator.assignment.tsql
 --                                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -26898,7 +26898,7 @@ FOR XML RAW ('ns1:Prod'), ELEMENTS;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                ^ - meta.statement
 --^ keyword.other.dml.sql
---  ^^^ keyword.other.dml.tsql
+--  ^^^ keyword.other.dml.sql
 --      ^^^ storage.modifier.tsql
 --          ^ punctuation.section.group.begin.sql
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -26978,7 +26978,7 @@ FOR XML RAW ('ns1:Product'), ROOT('ns2:root'), ELEMENTS;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                     ^ - meta.statement
 --^ keyword.other.dml.sql
---  ^^^ keyword.other.dml.tsql
+--  ^^^ keyword.other.dml.sql
 --      ^^^ storage.modifier.tsql
 --          ^ punctuation.section.group.begin.sql
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql

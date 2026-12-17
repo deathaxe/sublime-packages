@@ -1177,7 +1177,7 @@ contexts:
 
   mysql-maybe-load-target:
     - match: \b(?i:data)\b
-      scope: keyword.other.dml.mysql
+      scope: keyword.other.dml.sql
       set: mysql-dml-load-data
     - include: else-pop
 
@@ -1205,7 +1205,7 @@ contexts:
     - match: \b(?i:rows)\b
       scope: storage.modifier.mysql
     - match: \b(?i:into)\b
-      scope: keyword.other.dml.mysql
+      scope: keyword.other.dml.sql
       push: maybe-table-name-clause
     - match: \b(?i:partition)\b
       scope: keyword.other.ddl.sql
@@ -1242,7 +1242,7 @@ contexts:
 
   mysql-inside-import-export-by-clause:
     - match: \b(?i:by)\b
-      scope: keyword.other.dml.mysql
+      scope: keyword.other.dml.sql
       set: maybe-single-string
     - include: else-pop
 
@@ -1693,10 +1693,10 @@ contexts:
   mysql-inside-clone-statement:
     - meta_scope: meta.statement.clone.sql
     - match: \b(?i:from)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       push: expect-role-name
     - match: \b{{clone_options}}\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
     # <account name> : <port number>
     - match: (:)(\d+)
       captures:
@@ -1738,9 +1738,9 @@ contexts:
 
   mysql-maybe-import-target:
     - match: \b(?i:table)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
     - match: \b(?i:from)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -1958,9 +1958,9 @@ contexts:
     - match: \b(?i:no_write_to_binlog|local)\b
       scope: storage.modifier.mysql
     - match: \b{{flush_options}}\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
     - match: \b(?i:tables?)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       push: mysql-inside-flush-tables-statement
     - include: mysql-channel-options
     - include: comma-separators
@@ -1969,12 +1969,12 @@ contexts:
   mysql-inside-flush-tables-statement:
     # see <tables option>
     - match: \b(?i:with)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       set:
         - with-clause-meta
         - mysql-inside-flush-tables-with-clause
     - match: \b(?i:for)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       set: mysql-inside-flush-tables-for-clause
     - include: comma-separators
     - include: pop-before-statement-end
@@ -2102,10 +2102,10 @@ contexts:
     # <lock instance statement> ::= LOCK INSTANCE FOR BACKUP
     # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
     - match: \b(?i:instance)\b
-      scope: keyword.context.resource.mysql
+      scope: keyword.context.resource.sql
       set: mysql-maybe-instance-for-backup-keyword
     - match: \b(?i:tables?)\b
-      scope: keyword.context.resource.mysql
+      scope: keyword.context.resource.sql
       set: mysql-lock-tables-list
     - include: else-pop
 
@@ -2137,7 +2137,7 @@ contexts:
 
   mysql-maybe-instance-for-backup-keyword:
     - match: \b(?i:for)\b
-      scope: keyword.context.resource.mysql
+      scope: keyword.context.resource.sql
     - match: \b(?i:backup)\b
       scope: storage.modifier.mysql
       pop: 1
@@ -2147,7 +2147,7 @@ contexts:
     # <unlock instance statement> ::= UNLOCK INSTANCE
     # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
     - match: \b(?i:instance|tables?)\b
-      scope: keyword.context.resource.mysql
+      scope: keyword.context.resource.sql
       pop: 1
     - include: else-pop
 
@@ -2247,7 +2247,7 @@ contexts:
   mysql-inside-replication-statement:
     - include: mysql-channel-options
     - match: \b{{replication_keywords}}\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
     - include: pop-before-statement-end
     - include: mysql-replication-option-assignments
     - include: expressions
@@ -2256,7 +2256,7 @@ contexts:
     # <channel option> ::= FOR CHANNEL <channel name>
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
     - match: \b(?i:for)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       push: mysql-inside-channel-for-clause
 
   mysql-inside-channel-for-clause:
@@ -2300,7 +2300,7 @@ contexts:
     # CHANGE REPLICATION { SOURCE TO | FILTER } | { START | STOP } { REPLICA | GROUP_REPLICATION }
     #   | PURGE BINARY LOGS
     - match: \b{{replication_targets}}\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
     - include: else-pop
 
   mysql-maybe-reset-target:
@@ -2312,7 +2312,7 @@ contexts:
         - expect-variable-name
         - maybe-if-exists-clause
     - match: \b(?i:and|gtids)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
     - include: mysql-maybe-replication-target
 
 ###[ REVOKE STATEMENTS ]#######################################################
@@ -2397,19 +2397,19 @@ contexts:
     #   { FROM | IN } <table name> [ { FROM | IN } <database name> ] [ <like or where> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-columns.html
     - match: \b(?i:columns|fields)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       set: mysql-maybe-show-from-table
     # <show index statement> ::= SHOW [ EXTENDED ] { INDEX | INDEXES | KEYS }
     #   { FROM | IN } <table name> [ { FROM | IN } <database name> ] [ WHERE <expression> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-index.html
     - match: \b(?i:index|indexes|keys)\b
-      scope: keyword.other.dml.mysql
+      scope: keyword.other.dml.sql
       set: mysql-maybe-show-from-table
     # <show table status statement> ::= SHOW TABLE STATUS [ { FROM | IN } <database name> ]
     #   [ <like or where> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-table-status.html
     - match: \b(?i:table)\b
-      scope: keyword.other.ddl.mysql
+      scope: keyword.other.ddl.sql
     # <show engine statement> ::= SHOW ENGINE <engine name> { STATUS | MUTEX }
     # https://dev.mysql.com/doc/refman/26.10/en/show-engine.html
     - match: \b(?i:engine)\b
@@ -2418,14 +2418,14 @@ contexts:
     - match: \b{{show_targets}}\b
       scope: constant.language.mysql
     - match: \b(?i:from|in)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       push: mysql-show-database-name
     - include: strings
     - include: else-pop
 
   mysql-maybe-show-from-table:
     - match: \b(?i:from|in)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       set:
         - mysql-maybe-show-from-database
         - expect-table-name
@@ -2433,7 +2433,7 @@ contexts:
 
   mysql-maybe-show-from-database:
     - match: \b(?i:from|in)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       set: mysql-show-database-name
     - include: else-pop
 
@@ -2578,7 +2578,7 @@ contexts:
     # <json table columns clause> ::= COLUMNS ( <json table column> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - match: \b(?i:columns)\b(?=\s*\()
-      scope: keyword.context.block.mysql
+      scope: keyword.context.block.sql
       push: column-declaration-list
 
 ###[ ALGORITHM EXPRESSIONS ]###################################################
@@ -2607,7 +2607,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - include: mysql-json-table-paths
     - match: \b(?i:nested)\b
-      scope: keyword.context.resource.mysql
+      scope: keyword.context.resource.sql
       push:
         - mysql-inside-json-table-nested-clause
         - mysql-maybe-json-path-string
@@ -2628,13 +2628,13 @@ contexts:
   mysql-inside-json-table-nested-clause:
     - include: mysql-json-table-paths
     - match: \b(?i:columns)\b
-      scope: keyword.context.block.mysql
+      scope: keyword.context.block.sql
       set: column-declaration-list
     - include: else-pop
 
   mysql-json-table-paths:
     - match: \b(?i:path)\b
-      scope: keyword.context.resource.mysql
+      scope: keyword.context.resource.sql
       push: mysql-maybe-json-path-string
 
   mysql-maybe-json-path-string:
@@ -2747,10 +2747,10 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - match: \b(?i:in)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       push: mysql-maybe-search-modifier-keyword
     - match: \b(?i:with)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - mysql-inside-against-with-clause
@@ -3424,7 +3424,7 @@ contexts:
   mysql-maybe-lock-privilege-target:
     # LOCK TABLES
     - match: \b(?i:tables)\b
-      scope: keyword.context.resource.mysql
+      scope: keyword.context.resource.sql
     - include: else-pop
 
   mysql-maybe-show-privilege-target:
@@ -3741,7 +3741,7 @@ contexts:
     # <json table column> ::= <column name> FOR ORDINALITY
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - match: \b(?i:for)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.sql
       set: inside-with-ordinality-clause
     - match: \b(?i:enum)\b
       scope: storage.type.sql

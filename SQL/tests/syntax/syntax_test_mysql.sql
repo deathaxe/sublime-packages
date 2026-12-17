@@ -3732,9 +3732,9 @@ CHANGE REPLICATION SOURCE TO SOURCE_HOST = 'h', SOURCE_PORT = 3306 FOR CHANNEL '
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
 --                                                                                ^ - meta.statement
 -- ^^^ keyword.other.verb.admin.sql
---     ^^^^^^^^^^^ keyword.other.mysql
---                 ^^^^^^ keyword.other.mysql
---                        ^^ keyword.other.mysql
+--     ^^^^^^^^^^^ keyword.other.sql
+--                 ^^^^^^ keyword.other.sql
+--                        ^^ keyword.other.sql
 --                           ^^^^^^^^^^^ variable.parameter.replication.mysql
 --                                       ^ keyword.operator.assignment.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -3744,7 +3744,7 @@ CHANGE REPLICATION SOURCE TO SOURCE_HOST = 'h', SOURCE_PORT = 3306 FOR CHANNEL '
 --                                              ^^^^^^^^^^^ variable.parameter.replication.mysql
 --                                                          ^ keyword.operator.assignment.sql
 --                                                            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                 ^^^ keyword.other.mysql
+--                                                                 ^^^ keyword.other.sql
 --                                                                     ^^^^^^^ keyword.other.mysql
 --                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                              ^ meta.string.sql string.quoted.single.sql
@@ -3757,8 +3757,8 @@ CHANGE REPLICATION FILTER REPLICATE_DO_DB = (db1, db2);
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
 --                                                    ^ - meta.statement
 -- ^^^ keyword.other.verb.admin.sql
---     ^^^^^^^^^^^ keyword.other.mysql
---                 ^^^^^^ keyword.other.mysql
+--     ^^^^^^^^^^^ keyword.other.sql
+--                 ^^^^^^ keyword.other.sql
 --                        ^^^^^^^^^^^^^^^ variable.parameter.replication.mysql
 --                                        ^ keyword.operator.assignment.sql
 --                                          ^ punctuation.section.group.begin.sql
@@ -3774,9 +3774,9 @@ CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 1;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
 --                                                   ^ - meta.statement
 -- ^^^ keyword.other.verb.admin.sql
---     ^^^^^^^^^^^ keyword.other.mysql
---                 ^^^^^^ keyword.other.mysql
---                        ^^ keyword.other.mysql
+--     ^^^^^^^^^^^ keyword.other.sql
+--                 ^^^^^^ keyword.other.sql
+--                        ^^ keyword.other.sql
 --                           ^^^^^^^^^^^^^^^^^^^^ variable.parameter.replication.mysql
 --                                                ^ keyword.operator.assignment.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -3788,8 +3788,8 @@ CHANGE REPLICATION FILTER REPLICATE_DO_DB = (), REPLICATE_IGNORE_DB = (db3) FOR 
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
 --                                                                                         ^ - meta.statement
 -- ^^^ keyword.other.verb.admin.sql
---     ^^^^^^^^^^^ keyword.other.mysql
---                 ^^^^^^ keyword.other.mysql
+--     ^^^^^^^^^^^ keyword.other.sql
+--                 ^^^^^^ keyword.other.sql
 --                        ^^^^^^^^^^^^^^^ variable.parameter.replication.mysql
 --                                        ^ keyword.operator.assignment.sql
 --                                          ^ punctuation.section.group.begin.sql
@@ -3800,7 +3800,7 @@ CHANGE REPLICATION FILTER REPLICATE_DO_DB = (), REPLICATE_IGNORE_DB = (db3) FOR 
 --                                                                    ^ punctuation.section.group.begin.sql
 --                                                                     ^^^ meta.column-name.sql
 --                                                                        ^ punctuation.section.group.end.sql
---                                                                          ^^^ keyword.other.mysql
+--                                                                          ^^^ keyword.other.sql
 --                                                                              ^^^^^^^ keyword.other.mysql
 --                                                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                       ^ meta.string.sql string.quoted.single.sql
@@ -3818,8 +3818,8 @@ CLONE INSTANCE FROM 'user'@'host':3306 IDENTIFIED BY 'pw' DATA DIRECTORY = '/clo
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.clone.sql
 --                                                                                 ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^^ keyword.other.mysql
---             ^^^^ keyword.other.mysql
+--    ^^^^^^^^ keyword.other.sql
+--             ^^^^ keyword.other.sql
 --                  ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
 --                   ^^^^ meta.role-name.sql
 --                       ^ meta.role-name.sql punctuation.definition.identifier.end.sql
@@ -3829,13 +3829,13 @@ CLONE INSTANCE FROM 'user'@'host':3306 IDENTIFIED BY 'pw' DATA DIRECTORY = '/clo
 --                              ^ meta.role-name.sql punctuation.definition.identifier.end.sql
 --                               ^ punctuation.separator.port.mysql
 --                                ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                     ^^^^^^^^^^ keyword.other.mysql
---                                                ^^ keyword.other.mysql
+--                                     ^^^^^^^^^^ keyword.other.sql
+--                                                ^^ keyword.other.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                    ^^ meta.string.sql string.quoted.single.sql
 --                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                        ^^^^ keyword.other.mysql
---                                                             ^^^^^^^^^ keyword.other.mysql
+--                                                        ^^^^ keyword.other.sql
+--                                                             ^^^^^^^^^ keyword.other.sql
 --                                                                       ^ keyword.operator.assignment.sql
 --                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                          ^ meta.string.sql string.quoted.single.sql
@@ -3849,9 +3849,9 @@ CLONE LOCAL DATA DIRECTORY = '/var/lib/clone';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.clone.sql
 --                                           ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^ keyword.other.mysql
---          ^^^^ keyword.other.mysql
---               ^^^^^^^^^ keyword.other.mysql
+--    ^^^^^ keyword.other.sql
+--          ^^^^ keyword.other.sql
+--               ^^^^^^^^^ keyword.other.sql
 --                         ^ keyword.operator.assignment.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^ meta.string.sql string.quoted.single.sql
@@ -3869,9 +3869,9 @@ CLONE LOCAL DATA DIRECTORY '/var/lib/clone';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.clone.sql
 --                                         ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^ keyword.other.mysql
---          ^^^^ keyword.other.mysql
---               ^^^^^^^^^ keyword.other.mysql
+--    ^^^^^ keyword.other.sql
+--          ^^^^ keyword.other.sql
+--               ^^^^^^^^^ keyword.other.sql
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                          ^ meta.string.sql string.quoted.single.sql
 --                           ^^^ meta.string.sql string.quoted.single.sql
@@ -3889,27 +3889,27 @@ CLONE INSTANCE FROM u@h:3306 IDENTIFIED BY 'pw' DATA DIRECTORY '/clone' REQUIRE 
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.clone.sql
 --                                                                                    ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^^ keyword.other.mysql
---             ^^^^ keyword.other.mysql
+--    ^^^^^^^^ keyword.other.sql
+--             ^^^^ keyword.other.sql
 --                  ^ meta.role-name.sql
 --                   ^ meta.role-name.sql punctuation.accessor.at.sql
 --                    ^ meta.role-name.sql
 --                     ^ punctuation.separator.port.mysql
 --                      ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                           ^^^^^^^^^^ keyword.other.mysql
---                                      ^^ keyword.other.mysql
+--                           ^^^^^^^^^^ keyword.other.sql
+--                                      ^^ keyword.other.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                          ^^ meta.string.sql string.quoted.single.sql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                              ^^^^ keyword.other.mysql
---                                                   ^^^^^^^^^ keyword.other.mysql
+--                                              ^^^^ keyword.other.sql
+--                                                   ^^^^^^^^^ keyword.other.sql
 --                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                              ^ meta.string.sql string.quoted.single.sql
 --                                                               ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                      ^^^^^^^ keyword.other.mysql
---                                                                              ^^ keyword.other.mysql
---                                                                                 ^^^ keyword.other.mysql
+--                                                                      ^^^^^^^ keyword.other.sql
+--                                                                              ^^ keyword.other.sql
+--                                                                                 ^^^ keyword.other.sql
 --                                                                                    ^ punctuation.terminator.statement.sql
 
 -- CLONE INSTANCE FROM <account name> : <port number> IDENTIFIED BY <string literal> REQUIRE SSL
@@ -3918,8 +3918,8 @@ CLONE INSTANCE FROM 'u'@'h':3306 IDENTIFIED BY 'pw' REQUIRE SSL;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.clone.sql
 --                                                             ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^^ keyword.other.mysql
---             ^^^^ keyword.other.mysql
+--    ^^^^^^^^ keyword.other.sql
+--             ^^^^ keyword.other.sql
 --                  ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
 --                   ^ meta.role-name.sql
 --                    ^ meta.role-name.sql punctuation.definition.identifier.end.sql
@@ -3929,13 +3929,13 @@ CLONE INSTANCE FROM 'u'@'h':3306 IDENTIFIED BY 'pw' REQUIRE SSL;
 --                        ^ meta.role-name.sql punctuation.definition.identifier.end.sql
 --                         ^ punctuation.separator.port.mysql
 --                          ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                               ^^^^^^^^^^ keyword.other.mysql
---                                          ^^ keyword.other.mysql
+--                               ^^^^^^^^^^ keyword.other.sql
+--                                          ^^ keyword.other.sql
 --                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                              ^^ meta.string.sql string.quoted.single.sql
 --                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                  ^^^^^^^ keyword.other.mysql
---                                                          ^^^ keyword.other.mysql
+--                                                  ^^^^^^^ keyword.other.sql
+--                                                          ^^^ keyword.other.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3956,7 +3956,7 @@ UNLOCK TABLES;
 -- ^^^^^^^^^^ meta.statement.lock.sql
 --           ^ - meta.statement
 -- ^^^ keyword.other.verb.tcl.sql
---     ^^^^^^ keyword.context.resource.mysql
+--     ^^^^^^ keyword.context.resource.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- COMMIT WORK
@@ -4040,7 +4040,7 @@ FLUSH TABLES;
 -- ^^^^^^^^^ meta.statement.flush.sql
 --          ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -8406,7 +8406,7 @@ LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
 -- <- meta.statement.load.sql keyword.other.verb.dml.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^ keyword.other.dml.mysql
 --               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                ^ meta.string.sql string.quoted.single.sql
@@ -8414,7 +8414,7 @@ LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
 --                    ^ meta.string.sql string.quoted.single.sql
 --                     ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                ^^^^ keyword.other.dml.mysql
+--                                ^^^^ keyword.other.dml.sql
 --                                     ^^^^^ keyword.other.dml.sql
 --                                           ^^^^^ meta.table-name.sql
   FIELDS TERMINATED BY ''
@@ -8422,7 +8422,7 @@ LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^^^^^ storage.modifier.mysql
 --       ^^^^^^^^^^ keyword.other.dml.mysql
---                  ^^ keyword.other.dml.mysql
+--                  ^^ keyword.other.dml.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
   LINES TERMINATED BY '\n%%\n' (joke);
@@ -8431,7 +8431,7 @@ LOAD DATA INFILE '/tmp/jokes.txt' INTO TABLE jokes
 --                                   ^ - meta.statement
 -- ^^^^ storage.modifier.mysql
 --      ^^^^^^^^^^ keyword.other.dml.mysql
---                 ^^ keyword.other.dml.mysql
+--                 ^^ keyword.other.dml.sql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --                       ^^ meta.string.sql string.quoted.single.sql
@@ -9436,7 +9436,7 @@ FLUSH PRIVILEGES;
 -- ^^^^^^^^^^^^^ meta.statement.flush.sql
 --              ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^^^^ keyword.other.mysql
+--    ^^^^^^^^^^ keyword.other.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- GRANT <privilege> , <reserved word> ON <table name> TO <user>  (a reserved word is no name)
@@ -10422,8 +10422,8 @@ SHOW COLUMNS FROM City;
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --                    ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
---   ^^^^^^^ keyword.other.mysql
---           ^^^^ keyword.other.mysql
+--   ^^^^^^^ keyword.other.sql
+--           ^^^^ keyword.other.sql
 --                ^^^^ meta.table-name.sql
 --                    ^ punctuation.terminator.statement.sql
 
@@ -10434,10 +10434,10 @@ SHOW FULL COLUMNS FROM mytable FROM mydb;
 --                                      ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
 --   ^^^^ storage.modifier.mysql
---        ^^^^^^^ keyword.other.mysql
---                ^^^^ keyword.other.mysql
+--        ^^^^^^^ keyword.other.sql
+--                ^^^^ keyword.other.sql
 --                     ^^^^^^^ meta.table-name.sql
---                             ^^^^ keyword.other.mysql
+--                             ^^^^ keyword.other.sql
 --                                  ^^^^ meta.database-name.sql
 --                                      ^ punctuation.terminator.statement.sql
 
@@ -11485,7 +11485,7 @@ FLUSH PRIVILEGES;
 -- ^^^^^^^^^^^^^ meta.statement.flush.sql
 --              ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^^^^ keyword.other.mysql
+--    ^^^^^^^^^^ keyword.other.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- FLUSH NO_WRITE_TO_BINLOG <flush option> , <flush option> , ...
@@ -11495,20 +11495,20 @@ FLUSH NO_WRITE_TO_BINLOG BINARY LOGS, ENGINE LOGS, ERROR LOGS, GENERAL LOGS, SLO
 --                                                                                    ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
 --    ^^^^^^^^^^^^^^^^^^ storage.modifier.mysql
---                       ^^^^^^ keyword.other.mysql
---                              ^^^^ keyword.other.mysql
+--                       ^^^^^^ keyword.other.sql
+--                              ^^^^ keyword.other.sql
 --                                  ^ punctuation.separator.sequence.sql
---                                    ^^^^^^ keyword.other.mysql
---                                           ^^^^ keyword.other.mysql
+--                                    ^^^^^^ keyword.other.sql
+--                                           ^^^^ keyword.other.sql
 --                                               ^ punctuation.separator.sequence.sql
---                                                 ^^^^^ keyword.other.mysql
---                                                       ^^^^ keyword.other.mysql
+--                                                 ^^^^^ keyword.other.sql
+--                                                       ^^^^ keyword.other.sql
 --                                                           ^ punctuation.separator.sequence.sql
---                                                             ^^^^^^^ keyword.other.mysql
---                                                                     ^^^^ keyword.other.mysql
+--                                                             ^^^^^^^ keyword.other.sql
+--                                                                     ^^^^ keyword.other.sql
 --                                                                         ^ punctuation.separator.sequence.sql
---                                                                           ^^^^ keyword.other.mysql
---                                                                                ^^^^ keyword.other.mysql
+--                                                                           ^^^^ keyword.other.sql
+--                                                                                ^^^^ keyword.other.sql
 --                                                                                    ^ punctuation.terminator.statement.sql
 
 -- FLUSH <flush option> , ...
@@ -11517,13 +11517,13 @@ FLUSH LOGS, OPTIMIZER_COSTS, STATUS, USER_RESOURCES;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.flush.sql
 --                                                 ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^ keyword.other.mysql
+--    ^^^^ keyword.other.sql
 --        ^ punctuation.separator.sequence.sql
---          ^^^^^^^^^^^^^^^ keyword.other.mysql
+--          ^^^^^^^^^^^^^^^ keyword.other.sql
 --                         ^ punctuation.separator.sequence.sql
---                           ^^^^^^ keyword.other.mysql
+--                           ^^^^^^ keyword.other.sql
 --                                 ^ punctuation.separator.sequence.sql
---                                   ^^^^^^^^^^^^^^ keyword.other.mysql
+--                                   ^^^^^^^^^^^^^^ keyword.other.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
 -- FLUSH TABLES
@@ -11532,7 +11532,7 @@ FLUSH TABLES;
 -- ^^^^^^^^^ meta.statement.flush.sql
 --          ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- FLUSH LOCAL RELAY LOGS FOR CHANNEL <channel name>
@@ -11542,9 +11542,9 @@ FLUSH LOCAL RELAY LOGS FOR CHANNEL 'c';
 --                                    ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
 --    ^^^^^ storage.modifier.mysql
---          ^^^^^ keyword.other.mysql
---                ^^^^ keyword.other.mysql
---                     ^^^ keyword.other.mysql
+--          ^^^^^ keyword.other.sql
+--                ^^^^ keyword.other.sql
+--                     ^^^ keyword.other.sql
 --                         ^^^^^^^ keyword.other.mysql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                  ^ meta.string.sql string.quoted.single.sql
@@ -11558,11 +11558,11 @@ FLUSH TABLES t1, t2 WITH READ LOCK;
 --                  ^^^^^^^^^^^^^^ meta.statement.flush.sql meta.clause.with.sql
 --                                ^ - meta.statement - meta.clause.with
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.sql
 --           ^^ meta.table-name.sql
 --             ^ punctuation.separator.sequence.sql
 --               ^^ meta.table-name.sql
---                  ^^^^ keyword.other.mysql
+--                  ^^^^ keyword.other.sql
 --                       ^^^^ storage.modifier.mysql
 --                            ^^^^ storage.modifier.mysql
 --                                ^ punctuation.terminator.statement.sql
@@ -11573,9 +11573,9 @@ FLUSH TABLE t1 FOR EXPORT;
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.flush.sql
 --                       ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^ keyword.other.mysql
+--    ^^^^^ keyword.other.sql
 --          ^^ meta.table-name.sql
---             ^^^ keyword.other.mysql
+--             ^^^ keyword.other.sql
 --                 ^^^^^^ storage.modifier.mysql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -11587,12 +11587,12 @@ FLUSH
   TABLES t1
 -- <- meta.statement.flush.sql
 -- ^^^^^^^^ meta.statement.flush.sql
--- ^^^^^ keyword.other.mysql
+-- ^^^^^ keyword.other.sql
 --       ^^ meta.table-name.sql
   WITH
 -- <- meta.statement.flush.sql - meta.clause.with
 -- ^^^ meta.statement.flush.sql meta.clause.with.sql
--- ^^^ keyword.other.mysql
+-- ^^^ keyword.other.sql
   READ
 -- <- meta.statement.flush.sql meta.clause.with.sql
 -- ^^^ meta.statement.flush.sql meta.clause.with.sql
@@ -11783,7 +11783,7 @@ GRANT LOCK TABLES, SHOW DATABASES, SHOW VIEW, SHUTDOWN ON *.* TO u;
 --                                                                ^ - meta.statement
 -- ^^ keyword.other.verb.dcl.sql
 --    ^^^^ keyword.other.verb.tcl.sql
---         ^^^^^^ keyword.context.resource.mysql
+--         ^^^^^^ keyword.context.resource.sql
 --               ^ punctuation.separator.sequence.sql
 --                 ^^^^ keyword.other.verb.session.sql
 --                      ^^^^^^^^^ constant.language.mysql
@@ -12129,8 +12129,8 @@ IMPORT TABLE FROM '/tmp/t1.sdi';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.import.sql
 --                             ^ - meta.statement
 -- ^^^ keyword.other.verb.admin.sql
---     ^^^^^ keyword.other.mysql
---           ^^^^ keyword.other.mysql
+--     ^^^^^ keyword.other.sql
+--           ^^^^ keyword.other.sql
 --                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                 ^ meta.string.sql string.quoted.single.sql
 --                  ^^^ meta.string.sql string.quoted.single.sql
@@ -12145,8 +12145,8 @@ IMPORT TABLE FROM '/tmp/t1.sdi', '/tmp/t2.sdi';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.import.sql
 --                                            ^ - meta.statement
 -- ^^^ keyword.other.verb.admin.sql
---     ^^^^^ keyword.other.mysql
---           ^^^^ keyword.other.mysql
+--     ^^^^^ keyword.other.sql
+--           ^^^^ keyword.other.sql
 --                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                 ^ meta.string.sql string.quoted.single.sql
 --                  ^^^ meta.string.sql string.quoted.single.sql
@@ -12697,7 +12697,7 @@ LOAD DATA /*LOCAL*/ INFILE "/var/lib/mysql-files/some_pipe_delimited_file.txt"
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^^^^ comment.block.sql
 --        ^^ punctuation.definition.comment.begin.sql
 --               ^^ punctuation.definition.comment.end.sql
@@ -12713,7 +12713,7 @@ IGNORE
     INTO TABLE some_table
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
---  ^^^^ keyword.other.dml.mysql
+--  ^^^^ keyword.other.dml.sql
 --       ^^^^^ keyword.other.dml.sql
 --             ^^^^^^^^^^ meta.table-name.sql
 COLUMNS TERMINATED BY '|'
@@ -12721,7 +12721,7 @@ COLUMNS TERMINATED BY '|'
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^^^^ storage.modifier.mysql
 --      ^^^^^^^^^^ keyword.other.dml.mysql
---                 ^^ keyword.other.dml.mysql
+--                 ^^ keyword.other.dml.sql
 --                    ^^^ meta.string.sql string.quoted.single.sql
 --                    ^ punctuation.definition.string.begin.sql
 --                      ^ punctuation.definition.string.end.sql
@@ -12730,7 +12730,7 @@ OPTIONALLY ENCLOSED BY '"'
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^^^^^^^ storage.modifier.mysql
 --         ^^^^^^^^ keyword.other.dml.mysql
---                  ^^ keyword.other.dml.mysql
+--                  ^^ keyword.other.dml.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -12738,7 +12738,7 @@ ESCAPED BY '"'
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^ meta.statement.load.sql
 -- ^^^^ keyword.other.dml.mysql
---      ^^ keyword.other.dml.mysql
+--      ^^ keyword.other.dml.sql
 --         ^^^ meta.string.sql string.quoted.single.sql
 --         ^ punctuation.definition.string.begin.sql
 --           ^ punctuation.definition.string.end.sql
@@ -12747,7 +12747,7 @@ LINES TERMINATED BY '\n'
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^^ storage.modifier.mysql
 --    ^^^^^^^^^^ keyword.other.dml.mysql
---               ^^ keyword.other.dml.mysql
+--               ^^ keyword.other.dml.sql
 --                  ^^^^ meta.string.sql string.quoted.single.sql
 --                  ^ punctuation.definition.string.begin.sql
 --                   ^^ constant.character.escape.sql
@@ -12766,7 +12766,7 @@ LOAD DATA INFILE 'file.txt'
 -- <- meta.statement.load.sql keyword.other.verb.dml.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^ keyword.other.dml.mysql
 --               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                ^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -12774,7 +12774,7 @@ LOAD DATA INFILE 'file.txt'
   INTO TABLE t1
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^ meta.statement.load.sql
--- ^^^ keyword.other.dml.mysql
+-- ^^^ keyword.other.dml.sql
 --     ^^^^^ keyword.other.dml.sql
 --           ^^ meta.table-name.sql
     (column1, @dummy, column2, @dummy, column3);
@@ -12803,7 +12803,7 @@ LOAD DATA INFILE 'file.txt'
 -- <- meta.statement.load.sql keyword.other.verb.dml.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^ keyword.other.dml.mysql
 --               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                ^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -12811,7 +12811,7 @@ LOAD DATA INFILE 'file.txt'
   INTO TABLE t1
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^ meta.statement.load.sql
--- ^^^ keyword.other.dml.mysql
+-- ^^^ keyword.other.dml.sql
 --     ^^^^^ keyword.other.dml.sql
 --           ^^ meta.table-name.sql
   (column1, @var1)
@@ -12841,7 +12841,7 @@ LOAD DATA INFILE 'file.txt'
 -- <- meta.statement.load.sql keyword.other.verb.dml.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^ keyword.other.dml.mysql
 --               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                ^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -12849,7 +12849,7 @@ LOAD DATA INFILE 'file.txt'
   INTO TABLE t1
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^^^^ meta.statement.load.sql
--- ^^^ keyword.other.dml.mysql
+-- ^^^ keyword.other.dml.sql
 --     ^^^^^ keyword.other.dml.sql
 --           ^^ meta.table-name.sql
   (column1, column2)
@@ -12876,15 +12876,15 @@ LOAD DATA INFILE 'your_file.csv'
 -- <- meta.statement.load.sql keyword.other.verb.dml.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^ keyword.other.dml.mysql
 --               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 INTO TABLE temporary_table
--- <- meta.statement.load.sql keyword.other.dml.mysql
+-- <- meta.statement.load.sql keyword.other.dml.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
--- ^ keyword.other.dml.mysql
+-- ^ keyword.other.dml.sql
 --   ^^^^^ keyword.other.dml.sql
 --         ^^^^^^^^^^^^^^^ meta.table-name.sql
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
@@ -12892,13 +12892,13 @@ FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^^^ storage.modifier.mysql
 --     ^^^^^^^^^^ keyword.other.dml.mysql
---                ^^ keyword.other.dml.mysql
+--                ^^ keyword.other.dml.sql
 --                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                    ^ meta.string.sql string.quoted.single.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                       ^^^^^^^^^^ storage.modifier.mysql
 --                                  ^^^^^^^^ keyword.other.dml.mysql
---                                           ^^ keyword.other.dml.mysql
+--                                           ^^ keyword.other.dml.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^ meta.string.sql string.quoted.single.sql
 --                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -12918,12 +12918,12 @@ LOAD DATA INFILE 'f.txt' INTO TABLE t;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 --                                   ^ - meta.statement
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^ keyword.other.dml.mysql
 --               ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                ^^^^^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                     ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                       ^^^^ keyword.other.dml.mysql
+--                       ^^^^ keyword.other.dml.sql
 --                            ^^^^^ keyword.other.dml.sql
 --                                  ^ meta.table-name.sql
 --                                   ^ punctuation.terminator.statement.sql
@@ -12934,13 +12934,13 @@ LOAD DATA CONCURRENT INFILE 'f.txt' INTO TABLE t;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 --                                              ^ - meta.statement
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^^^^^ storage.modifier.mysql
 --                   ^^^^^^ keyword.other.dml.mysql
 --                          ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                           ^^^^^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                                ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                  ^^^^ keyword.other.dml.mysql
+--                                  ^^^^ keyword.other.dml.sql
 --                                       ^^^^^ keyword.other.dml.sql
 --                                             ^ meta.table-name.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -12951,12 +12951,12 @@ LOAD DATA INFILE 'f.txt' INTO TABLE t PARTITION (p1, p2);
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 --                                                      ^ - meta.statement
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^ keyword.other.dml.mysql
 --               ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                ^^^^^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                     ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                       ^^^^ keyword.other.dml.mysql
+--                       ^^^^ keyword.other.dml.sql
 --                            ^^^^^ keyword.other.dml.sql
 --                                  ^ meta.table-name.sql
 --                                    ^^^^^^^^^ keyword.other.ddl.sql
@@ -12975,7 +12975,7 @@ LOAD DATA LOW_PRIORITY LOCAL INFILE 'f.txt' REPLACE INTO TABLE t
 -- <- meta.statement.load.sql keyword.other.verb.dml.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^^^^^^^ storage.modifier.mysql
 --                     ^^^^^ storage.modifier.mysql
 --                           ^^^^^^ keyword.other.dml.mysql
@@ -12983,19 +12983,19 @@ LOAD DATA LOW_PRIORITY LOCAL INFILE 'f.txt' REPLACE INTO TABLE t
 --                                   ^^^^^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                                        ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                          ^^^^^^^ keyword.other.verb.dml.sql
---                                                  ^^^^ keyword.other.dml.mysql
+--                                                  ^^^^ keyword.other.dml.sql
 --                                                       ^^^^^ keyword.other.dml.sql
 --                                                             ^ meta.table-name.sql
     FIELDS TERMINATED BY ',' ENCLOSED BY '"'
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 --  ^^^^^^ storage.modifier.mysql
 --         ^^^^^^^^^^ keyword.other.dml.mysql
---                    ^^ keyword.other.dml.mysql
+--                    ^^ keyword.other.dml.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                           ^^^^^^^^ keyword.other.dml.mysql
---                                    ^^ keyword.other.dml.mysql
+--                                    ^^ keyword.other.dml.sql
 --                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                        ^ meta.string.sql string.quoted.single.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13003,12 +13003,12 @@ LOAD DATA LOW_PRIORITY LOCAL INFILE 'f.txt' REPLACE INTO TABLE t
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 --  ^^^^^ storage.modifier.mysql
 --        ^^^^^^^^ keyword.other.dml.mysql
---                 ^^ keyword.other.dml.mysql
+--                 ^^ keyword.other.dml.sql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^ meta.string.sql string.quoted.single.sql
 --                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                        ^^^^^^^^^^ keyword.other.dml.mysql
---                                   ^^ keyword.other.dml.mysql
+--                                   ^^ keyword.other.dml.sql
 --                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                       ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13026,12 +13026,12 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 --                                                                              ^ - meta.statement
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^ keyword.other.dml.mysql
 --               ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                 ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                   ^^^^ keyword.other.dml.mysql
+--                   ^^^^ keyword.other.dml.sql
 --                        ^^^^^ keyword.other.dml.sql
 --                              ^ meta.table-name.sql
 --                                ^^^^^^^^^ storage.modifier.mysql
@@ -13039,7 +13039,7 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                                              ^^^^^^^ constant.language.mysql
 --                                                      ^^^^^^ storage.modifier.mysql
 --                                                             ^^^^^^^^^^ keyword.other.dml.mysql
---                                                                        ^^ keyword.other.dml.mysql
+--                                                                        ^^ keyword.other.dml.sql
 --                                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                            ^ meta.string.sql string.quoted.single.sql
 --                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13052,14 +13052,14 @@ LOAD DATA LOCAL INFILE 'f' REPLACE INTO TABLE t PARTITION (p1) FIELDS TERMINATED
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 --                                                                                                                                            ^ - meta.statement
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^ storage.modifier.mysql
 --              ^^^^^^ keyword.other.dml.mysql
 --                     ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                       ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                         ^^^^^^^ keyword.other.verb.dml.sql
---                                 ^^^^ keyword.other.dml.mysql
+--                                 ^^^^ keyword.other.dml.sql
 --                                      ^^^^^ keyword.other.dml.sql
 --                                            ^ meta.table-name.sql
 --                                              ^^^^^^^^^ keyword.other.ddl.sql
@@ -13068,13 +13068,13 @@ LOAD DATA LOCAL INFILE 'f' REPLACE INTO TABLE t PARTITION (p1) FIELDS TERMINATED
 --                                                           ^ punctuation.section.group.end.sql
 --                                                             ^^^^^^ storage.modifier.mysql
 --                                                                    ^^^^^^^^^^ keyword.other.dml.mysql
---                                                                               ^^ keyword.other.dml.mysql
+--                                                                               ^^ keyword.other.dml.sql
 --                                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                   ^ meta.string.sql string.quoted.single.sql
 --                                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                      ^^^^^ storage.modifier.mysql
 --                                                                                            ^^^^^^^^ keyword.other.dml.mysql
---                                                                                                     ^^ keyword.other.dml.mysql
+--                                                                                                     ^^ keyword.other.dml.sql
 --                                                                                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                         ^ meta.string.sql string.quoted.single.sql
 --                                                                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13102,7 +13102,7 @@ LOAD
   DATA
 -- <- meta.statement.load.sql
 -- ^^^ meta.statement.load.sql
--- ^^^ keyword.other.dml.mysql
+-- ^^^ keyword.other.dml.sql
   INFILE 'f'
 -- <- meta.statement.load.sql
 -- ^^^^^^^^^ meta.statement.load.sql
@@ -13113,7 +13113,7 @@ LOAD
   INTO
 -- <- meta.statement.load.sql
 -- ^^^ meta.statement.load.sql
--- ^^^ keyword.other.dml.mysql
+-- ^^^ keyword.other.dml.sql
   TABLE t
 -- <- meta.statement.load.sql
 -- ^^^^^^ meta.statement.load.sql
@@ -13131,7 +13131,7 @@ LOAD
 -- <- meta.statement.load.sql
 -- ^^^^^ meta.statement.load.sql
 --      ^ - meta.statement
--- ^ keyword.other.dml.mysql
+-- ^ keyword.other.dml.sql
 --   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --    ^ meta.string.sql string.quoted.single.sql
 --     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13144,19 +13144,19 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARSET utf8mb4 FIELDS TERMINATED BY ',';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
 --                                                                        ^ - meta.statement
 -- ^ keyword.other.verb.dml.sql
---   ^^^^ keyword.other.dml.mysql
+--   ^^^^ keyword.other.dml.sql
 --        ^^^^^^ keyword.other.dml.mysql
 --               ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql
 --                 ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                   ^^^^ keyword.other.dml.mysql
+--                   ^^^^ keyword.other.dml.sql
 --                        ^^^^^ keyword.other.dml.sql
 --                              ^ meta.table-name.sql
 --                                ^^^^^^^ storage.modifier.mysql
 --                                        ^^^^^^^ constant.language.mysql
 --                                                ^^^^^^ storage.modifier.mysql
 --                                                       ^^^^^^^^^^ keyword.other.dml.mysql
---                                                                  ^^ keyword.other.dml.mysql
+--                                                                  ^^ keyword.other.dml.sql
 --                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                      ^ meta.string.sql string.quoted.single.sql
 --                                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13184,7 +13184,7 @@ LOCK TABLES trans READ, customer WRITE;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
 --                                    ^ - meta.statement
 -- ^ keyword.other.verb.tcl.sql
---   ^^^^^^ keyword.context.resource.mysql
+--   ^^^^^^ keyword.context.resource.sql
 --          ^^^^^ meta.table-name.sql
 --                ^^^^ constant.language.lock-type.mysql
 --                    ^ punctuation.separator.sequence.sql
@@ -13239,7 +13239,7 @@ UNLOCK TABLES;
 -- ^^^^^^^^^^ meta.statement.lock.sql
 --           ^ - meta.statement
 -- ^^^ keyword.other.verb.tcl.sql
---     ^^^^^^ keyword.context.resource.mysql
+--     ^^^^^^ keyword.context.resource.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- LOCK TABLES <table name> WRITE
@@ -13248,7 +13248,7 @@ LOCK TABLES `some_table` WRITE;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
 --                            ^ - meta.statement
 -- ^ keyword.other.verb.tcl.sql
---   ^^^^^^ keyword.context.resource.mysql
+--   ^^^^^^ keyword.context.resource.sql
 --          ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --           ^^^^^^^^^^ meta.table-name.sql
 --                     ^ meta.table-name.sql punctuation.definition.identifier.end.sql
@@ -13263,7 +13263,7 @@ SELECT * FROM t
 LOCK TABLES t READ;
 -- <- meta.statement.lock.sql keyword.other.verb.tcl.sql - meta.statement.select
 -- ^^^^^^^^^^^^^^^ meta.statement.lock.sql - meta.statement.select
---   ^^^^^^ keyword.context.resource.mysql
+--   ^^^^^^ keyword.context.resource.sql
 --                ^ punctuation.terminator.statement.sql - meta.statement
 
 -- LOCK TABLE <table name> READ LOCAL , <table name> WRITE
@@ -13272,7 +13272,7 @@ LOCK TABLE t1 READ LOCAL, t2 WRITE;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
 --                                ^ - meta.statement
 -- ^ keyword.other.verb.tcl.sql
---   ^^^^^ keyword.context.resource.mysql
+--   ^^^^^ keyword.context.resource.sql
 --         ^^ meta.table-name.sql
 --            ^^^^ constant.language.lock-type.mysql
 --                 ^^^^^ storage.modifier.mysql
@@ -13287,7 +13287,7 @@ LOCK TABLES t1 a READ, t2 AS b LOW_PRIORITY WRITE;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
 --                                               ^ - meta.statement
 -- ^ keyword.other.verb.tcl.sql
---   ^^^^^^ keyword.context.resource.mysql
+--   ^^^^^^ keyword.context.resource.sql
 --          ^^ meta.table-name.sql
 --             ^ meta.alias.table.sql
 --               ^^^^ constant.language.lock-type.mysql
@@ -13305,8 +13305,8 @@ LOCK INSTANCE FOR BACKUP;
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
 --                      ^ - meta.statement
 -- ^ keyword.other.verb.tcl.sql
---   ^^^^^^^^ keyword.context.resource.mysql
---            ^^^ keyword.context.resource.mysql
+--   ^^^^^^^^ keyword.context.resource.sql
+--            ^^^ keyword.context.resource.sql
 --                ^^^^^^ storage.modifier.mysql
 --                      ^ punctuation.terminator.statement.sql
 
@@ -13316,7 +13316,7 @@ UNLOCK INSTANCE;
 -- ^^^^^^^^^^^^ meta.statement.lock.sql
 --             ^ - meta.statement
 -- ^^^ keyword.other.verb.tcl.sql
---     ^^^^^^^^ keyword.context.resource.mysql
+--     ^^^^^^^^ keyword.context.resource.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- LOCK TABLES <table name> <alias> READ (split over lines)
@@ -13327,7 +13327,7 @@ LOCK
   TABLES
 -- <- meta.statement.lock.sql
 -- ^^^^^ meta.statement.lock.sql
--- ^^^^^ keyword.context.resource.mysql
+-- ^^^^^ keyword.context.resource.sql
   t1
 -- <- meta.statement.lock.sql
 -- ^ meta.statement.lock.sql
@@ -13371,9 +13371,9 @@ PURGE BINARY LOGS BEFORE '2026-01-01 00:00:00';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.purge.sql
 --                                            ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^ keyword.other.mysql
---           ^^^^ keyword.other.mysql
---                ^^^^^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.sql
+--           ^^^^ keyword.other.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                   ^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -13386,9 +13386,9 @@ PURGE BINARY LOGS TO 'binlog.000010';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.purge.sql
 --                                  ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^ keyword.other.mysql
---           ^^^^ keyword.other.mysql
---                ^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.sql
+--           ^^^^ keyword.other.sql
+--                ^^ keyword.other.sql
 --                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                    ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -13624,11 +13624,11 @@ RESET BINARY LOGS AND GTIDS TO 1234;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reset.sql
 --                                 ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^ keyword.other.mysql
---           ^^^^ keyword.other.mysql
---                ^^^ keyword.other.mysql
---                    ^^^^^ keyword.other.mysql
---                          ^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.sql
+--           ^^^^ keyword.other.sql
+--                ^^^ keyword.other.sql
+--                    ^^^^^ keyword.other.sql
+--                          ^^ keyword.other.sql
 --                             ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -13659,9 +13659,9 @@ RESET REPLICA ALL FOR CHANNEL 'c';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reset.sql
 --                               ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^ keyword.other.mysql
---            ^^^ keyword.other.mysql
---                ^^^ keyword.other.mysql
+--    ^^^^^^^ keyword.other.sql
+--            ^^^ keyword.other.sql
+--                ^^^ keyword.other.sql
 --                    ^^^^^^^ keyword.other.mysql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^ meta.string.sql string.quoted.single.sql
@@ -13674,10 +13674,10 @@ RESET BINARY LOGS AND GTIDS;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reset.sql
 --                         ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^ keyword.other.mysql
---           ^^^^ keyword.other.mysql
---                ^^^ keyword.other.mysql
---                    ^^^^^ keyword.other.mysql
+--    ^^^^^^ keyword.other.sql
+--           ^^^^ keyword.other.sql
+--                ^^^ keyword.other.sql
+--                    ^^^^^ keyword.other.sql
 --                         ^ punctuation.terminator.statement.sql
 
 -- RESET PERSIST <system variable name>
@@ -13696,7 +13696,7 @@ RESET REPLICA;
 -- ^^^^^^^^^^ meta.statement.reset.sql
 --           ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^ keyword.other.mysql
+--    ^^^^^^^ keyword.other.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -14394,13 +14394,13 @@ SELECT a,b,a+b INTO OUTFILE '/tmp/result.txt'
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 -- ^^^^^ storage.modifier.mysql
 --       ^^^^^^^^^^ keyword.other.dml.mysql
---                  ^^ keyword.other.dml.mysql
+--                  ^^ keyword.other.dml.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                         ^^^^^^^^^^ storage.modifier.mysql
 --                                    ^^^^^^^^ keyword.other.dml.mysql
---                                             ^^ keyword.other.dml.mysql
+--                                             ^^ keyword.other.dml.sql
 --                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                 ^ meta.string.sql string.quoted.single.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -14409,7 +14409,7 @@ SELECT a,b,a+b INTO OUTFILE '/tmp/result.txt'
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 -- ^^^^ storage.modifier.mysql
 --      ^^^^^^^^^^ keyword.other.dml.mysql
---                 ^^ keyword.other.dml.mysql
+--                 ^^ keyword.other.dml.sql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -14948,7 +14948,7 @@ from
 --                   ^^^^^^ meta.string.sql string.quoted.single.sql
 --                   ^ punctuation.definition.string.begin.sql
 --                        ^ punctuation.definition.string.end.sql
---                          ^^^^^^^ keyword.context.block.mysql
+--                          ^^^^^^^ keyword.context.block.sql
 --                                  ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
                 id int  PATH '$')
 -- <- meta.statement.select.sql
@@ -14956,7 +14956,7 @@ from
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql meta.group.table-columns.sql
 --              ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                 ^^^ storage.type.sql
---                      ^^^^ keyword.context.resource.mysql
+--                      ^^^^ keyword.context.resource.sql
 --                           ^^^ meta.string
 --                           ^ punctuation.definition.string.begin
 --                            ^ meta.json-accessor.mysql punctuation.accessor.mysql
@@ -15157,7 +15157,7 @@ SELECT * FROM t WHERE MATCH (a, b) AGAINST ('x' IN BOOLEAN MODE);
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                           ^ meta.string.sql string.quoted.single.sql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                              ^^ keyword.other.mysql
+--                                              ^^ keyword.other.sql
 --                                                 ^^^^^^^ storage.modifier.mysql
 --                                                         ^^^^ storage.modifier.mysql
 --                                                             ^ punctuation.section.arguments.end.sql
@@ -15188,11 +15188,11 @@ SELECT MATCH (a) AGAINST ('x' IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION), MA
 --               ^^^^^^^ support.function.sql
 --                       ^ punctuation.section.arguments.begin.sql
 --                        ^^^ meta.string.sql string.quoted.single.sql
---                            ^^ keyword.other.mysql
+--                            ^^ keyword.other.sql
 --                               ^^^^^^^ storage.modifier.mysql
 --                                       ^^^^^^^^ storage.modifier.mysql
 --                                                ^^^^ storage.modifier.mysql
---                                                     ^^^^ keyword.other.mysql
+--                                                     ^^^^ keyword.other.sql
 --                                                          ^^^^^ storage.modifier.mysql
 --                                                                ^^^^^^^^^ storage.modifier.mysql
 --                                                                         ^ punctuation.section.arguments.end.sql
@@ -15204,7 +15204,7 @@ SELECT MATCH (a) AGAINST ('x' IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION), MA
 --                                                                                      ^^^^^^^ support.function.sql
 --                                                                                              ^ punctuation.section.arguments.begin.sql
 --                                                                                               ^^^ meta.string.sql string.quoted.single.sql
---                                                                                                   ^^^^ keyword.other.mysql
+--                                                                                                   ^^^^ keyword.other.sql
 --                                                                                                        ^^^^^ storage.modifier.mysql
 --                                                                                                              ^^^^^^^^^ storage.modifier.mysql
 --                                                                                                                       ^ punctuation.section.arguments.end.sql
@@ -16085,7 +16085,7 @@ SELECT a FROM t INTO OUTFILE '/x' CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                                              ^^^^^^^ constant.language.mysql
 --                                                      ^^^^^^ storage.modifier.mysql
 --                                                             ^^^^^^^^^^ keyword.other.dml.mysql
---                                                                        ^^ keyword.other.dml.mysql
+--                                                                        ^^ keyword.other.dml.sql
 --                                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                            ^ meta.string.sql string.quoted.single.sql
 --                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -16129,7 +16129,7 @@ SELECT a FROM t INTO
 -- <- meta.statement.select.sql
 -- ^^^^^^ meta.statement.select.sql
 --       ^ - meta.statement
--- ^ keyword.other.dml.mysql
+-- ^ keyword.other.dml.sql
 --   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --    ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -16172,14 +16172,14 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (rn FOR ORDINALITY, NESTED PATH '$.b[
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                           ^^^^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                 ^^^^^^^ keyword.context.block.mysql
+--                                 ^^^^^^^ keyword.context.block.sql
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^^ meta.column-name.sql variable.other.member.declaration.sql
---                                             ^^^ keyword.other.mysql
+--                                             ^^^ keyword.other.sql
 --                                                 ^^^^^^^^^^ storage.modifier.sql
 --                                                           ^ punctuation.separator.sequence.sql
---                                                             ^^^^^^ keyword.context.resource.mysql
---                                                                    ^^^^ keyword.context.resource.mysql
+--                                                             ^^^^^^ keyword.context.resource.sql
+--                                                                    ^^^^ keyword.context.resource.sql
 --                                                                         ^ meta.string.mysql punctuation.definition.string.begin.mysql
 --                                                                          ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
 --                                                                           ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
@@ -16188,11 +16188,11 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (rn FOR ORDINALITY, NESTED PATH '$.b[
 --                                                                              ^ meta.string.mysql meta.json-accessor.mysql
 --                                                                               ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
 --                                                                                ^ meta.string.mysql punctuation.definition.string.end.mysql
---                                                                                  ^^^^^^^ keyword.context.block.mysql
+--                                                                                  ^^^^^^^ keyword.context.block.sql
 --                                                                                          ^ punctuation.section.group.begin.sql
 --                                                                                           ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                             ^^^ storage.type.sql
---                                                                                                 ^^^^ keyword.context.resource.mysql
+--                                                                                                 ^^^^ keyword.context.resource.sql
 --                                                                                                      ^ meta.string.mysql punctuation.definition.string.begin.mysql
 --                                                                                                       ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
 --                                                                                                        ^ meta.string.mysql punctuation.definition.string.end.mysql
@@ -16209,7 +16209,7 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED '$.b[*]' COLUMNS (b INT PATH 
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                          ^ - meta.statement
---                                          ^^^^^^ keyword.context.resource.mysql
+--                                          ^^^^^^ keyword.context.resource.sql
 --                                                 ^ meta.string.mysql punctuation.definition.string.begin.mysql
 --                                                  ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
 --                                                   ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
@@ -16217,7 +16217,7 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED '$.b[*]' COLUMNS (b INT PATH 
 --                                                     ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
 --                                                       ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
 --                                                        ^ meta.string.mysql punctuation.definition.string.end.mysql
---                                                          ^^^^^^^ keyword.context.block.mysql
+--                                                          ^^^^^^^ keyword.context.block.sql
 
 -- SELECT * FROM <table name> WHERE MATCH ( <column name> ) AGAINST ( <string literal>
 --   IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION ) (split over lines)
@@ -16238,7 +16238,7 @@ SELECT * FROM t WHERE MATCH (a) AGAINST ('x' IN NATURAL
 --                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                        ^ meta.string.sql string.quoted.single.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                           ^^ keyword.other.mysql
+--                                           ^^ keyword.other.sql
 --                                              ^^^^^^^ storage.modifier.mysql
 LANGUAGE MODE WITH QUERY
 -- <- meta.statement.select.sql storage.modifier.mysql - meta.clause.with
@@ -16246,7 +16246,7 @@ LANGUAGE MODE WITH QUERY
 --            ^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
 -- ^^^^^ storage.modifier.mysql
 --       ^^^^ storage.modifier.mysql
---            ^^^^ keyword.other.mysql
+--            ^^^^ keyword.other.sql
 --                 ^^^^^ storage.modifier.mysql
 EXPANSION);
 -- <- meta.statement.select.sql meta.clause.with.sql storage.modifier.mysql
@@ -16272,16 +16272,16 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED PATH '$.c' COLUMNS
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                           ^^^^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                 ^^^^^^^ keyword.context.block.mysql
+--                                 ^^^^^^^ keyword.context.block.sql
 --                                         ^ punctuation.section.group.begin.sql
---                                          ^^^^^^ keyword.context.resource.mysql
---                                                 ^^^^ keyword.context.resource.mysql
+--                                          ^^^^^^ keyword.context.resource.sql
+--                                                 ^^^^ keyword.context.resource.sql
 --                                                      ^ meta.string.mysql punctuation.definition.string.begin.mysql
 --                                                       ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
 --                                                        ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
 --                                                         ^ meta.string.mysql meta.json-accessor.mysql variable.other.member.mysql
 --                                                          ^ meta.string.mysql punctuation.definition.string.end.mysql
---                                                            ^^^^^^^ keyword.context.block.mysql
+--                                                            ^^^^^^^ keyword.context.block.sql
     (c INT PATH '$'))) AS jt;
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -16290,7 +16290,7 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED PATH '$.c' COLUMNS
 --  ^ punctuation.section.group.begin.sql
 --   ^ meta.column-name.sql variable.other.member.declaration.sql
 --     ^^^ storage.type.sql
---         ^^^^ keyword.context.resource.mysql
+--         ^^^^ keyword.context.resource.sql
 --              ^ meta.string.mysql punctuation.definition.string.begin.mysql
 --               ^ meta.string.mysql meta.json-accessor.mysql punctuation.accessor.mysql
 --                ^ meta.string.mysql punctuation.definition.string.end.mysql
@@ -17045,8 +17045,8 @@ SHOW EXTENDED COLUMNS FROM mydb.mytable;
 --                                     ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
 --   ^^^^^^^^ storage.modifier.mysql
---            ^^^^^^^ keyword.other.mysql
---                    ^^^^ keyword.other.mysql
+--            ^^^^^^^ keyword.other.sql
+--                    ^^^^ keyword.other.sql
 --                         ^^^^ meta.table-name.sql
 --                             ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                              ^^^^^^^ meta.table-name.sql
@@ -17092,8 +17092,8 @@ SHOW INDEX FROM temporary_table;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --                             ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
---   ^^^^^ keyword.other.dml.mysql
---         ^^^^ keyword.other.mysql
+--   ^^^^^ keyword.other.dml.sql
+--         ^^^^ keyword.other.sql
 --              ^^^^^^^^^^^^^^^ meta.table-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
@@ -17134,8 +17134,8 @@ SHOW COLUMNS FROM target_table;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --                            ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
---   ^^^^^^^ keyword.other.mysql
---           ^^^^ keyword.other.mysql
+--   ^^^^^^^ keyword.other.sql
+--           ^^^^ keyword.other.sql
 --                ^^^^^^^^^^^^ meta.table-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -17181,7 +17181,7 @@ show table status where Name = 'another_table';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --                                            ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
---   ^^^^^ keyword.other.ddl.mysql
+--   ^^^^^ keyword.other.ddl.sql
 --         ^^^^^^ constant.language.mysql
 --                ^^^^^ keyword.other.dml.sql
 --                      ^^^^ meta.column-name.sql
@@ -17250,7 +17250,7 @@ SHOW REPLICA STATUS FOR CHANNEL 'c';
 -- ^ keyword.other.verb.session.sql
 --   ^^^^^^^ constant.language.mysql
 --           ^^^^^^ constant.language.mysql
---                  ^^^ keyword.other.mysql
+--                  ^^^ keyword.other.sql
 --                      ^^^^^^^ keyword.other.mysql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                               ^ meta.string.sql string.quoted.single.sql
@@ -17368,8 +17368,8 @@ SHOW COLUMNS IN t;
 -- ^^^^^^^^^^^^^^ meta.statement.show.sql
 --               ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
---   ^^^^^^^ keyword.other.mysql
---           ^^ keyword.other.mysql
+--   ^^^^^^^ keyword.other.sql
+--           ^^ keyword.other.sql
 --              ^ meta.table-name.sql
 --               ^ punctuation.terminator.statement.sql
 
@@ -17379,8 +17379,8 @@ SHOW FIELDS FROM t LIKE 'a%';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --                          ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
---   ^^^^^^ keyword.other.mysql
---          ^^^^ keyword.other.mysql
+--   ^^^^^^ keyword.other.sql
+--          ^^^^ keyword.other.sql
 --               ^ meta.table-name.sql
 --                 ^^^^ keyword.operator.comparison.sql
 --                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -17472,7 +17472,7 @@ SHOW TABLE STATUS;
 -- ^^^^^^^^^^^^^^ meta.statement.show.sql
 --               ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
---   ^^^^^ keyword.other.ddl.mysql
+--   ^^^^^ keyword.other.ddl.sql
 --         ^^^^^^ constant.language.mysql
 --               ^ punctuation.terminator.statement.sql
 
@@ -17524,10 +17524,10 @@ SHOW EXTENDED FULL FIELDS IN t IN db LIKE 'a%';
 -- ^ keyword.other.verb.session.sql
 --   ^^^^^^^^ storage.modifier.mysql
 --            ^^^^ storage.modifier.mysql
---                 ^^^^^^ keyword.other.mysql
---                        ^^ keyword.other.mysql
+--                 ^^^^^^ keyword.other.sql
+--                        ^^ keyword.other.sql
 --                           ^ meta.table-name.sql
---                             ^^ keyword.other.mysql
+--                             ^^ keyword.other.sql
 --                                ^^ meta.database-name.sql
 --                                   ^^^^ keyword.operator.comparison.sql
 --                                        ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -17543,10 +17543,10 @@ SHOW EXTENDED INDEXES IN t IN db WHERE a = 1;
 --                                          ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
 --   ^^^^^^^^ storage.modifier.mysql
---            ^^^^^^^ keyword.other.dml.mysql
---                    ^^ keyword.other.mysql
+--            ^^^^^^^ keyword.other.dml.sql
+--                    ^^ keyword.other.sql
 --                       ^ meta.table-name.sql
---                         ^^ keyword.other.mysql
+--                         ^^ keyword.other.sql
 --                            ^^ meta.database-name.sql
 --                               ^^^^^ keyword.other.dml.sql
 --                                     ^ meta.column-name.sql
@@ -17560,8 +17560,8 @@ SHOW KEYS FROM t;
 -- ^^^^^^^^^^^^^ meta.statement.show.sql
 --              ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
---   ^^^^ keyword.other.dml.mysql
---        ^^^^ keyword.other.mysql
+--   ^^^^ keyword.other.dml.sql
+--        ^^^^ keyword.other.sql
 --             ^ meta.table-name.sql
 --              ^ punctuation.terminator.statement.sql
 
@@ -17573,7 +17573,7 @@ SHOW OPEN TABLES FROM db;
 -- ^ keyword.other.verb.session.sql
 --   ^^^^ constant.language.mysql
 --        ^^^^^^ constant.language.mysql
---               ^^^^ keyword.other.mysql
+--               ^^^^ keyword.other.sql
 --                    ^^ meta.database-name.sql
 --                      ^ punctuation.terminator.statement.sql
 
@@ -17583,9 +17583,9 @@ SHOW TABLE STATUS FROM db;
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --                       ^ - meta.statement
 -- ^ keyword.other.verb.session.sql
---   ^^^^^ keyword.other.ddl.mysql
+--   ^^^^^ keyword.other.ddl.sql
 --         ^^^^^^ constant.language.mysql
---                ^^^^ keyword.other.mysql
+--                ^^^^ keyword.other.sql
 --                     ^^ meta.database-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -17597,7 +17597,7 @@ SHOW FULL TABLES FROM db LIKE 'a%';
 -- ^ keyword.other.verb.session.sql
 --   ^^^^ storage.modifier.mysql
 --        ^^^^^^ constant.language.mysql
---               ^^^^ keyword.other.mysql
+--               ^^^^ keyword.other.sql
 --                    ^^ meta.database-name.sql
 --                       ^^^^ keyword.operator.comparison.sql
 --                            ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -17638,7 +17638,7 @@ SHOW REPLICA STATUS FOR CHANNEL c;
 -- ^ keyword.other.verb.session.sql
 --   ^^^^^^^ constant.language.mysql
 --           ^^^^^^ constant.language.mysql
---                  ^^^ keyword.other.mysql
+--                  ^^^ keyword.other.sql
 --                      ^^^^^^^ keyword.other.mysql
 --                              ^ meta.other-name.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -17651,11 +17651,11 @@ SHOW BINLOG EVENTS IN 'f' FROM 4 LIMIT 2;
 -- ^ keyword.other.verb.session.sql
 --   ^^^^^^ constant.language.mysql
 --          ^^^^^^ constant.language.mysql
---                 ^^ keyword.other.mysql
+--                 ^^ keyword.other.sql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                     ^ meta.string.sql string.quoted.single.sql
 --                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                        ^^^^ keyword.other.mysql
+--                        ^^^^ keyword.other.sql
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^^^^^ keyword.other.dml.sql
 --                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -17673,17 +17673,17 @@ SHOW
   COLUMNS
 -- <- meta.statement.show.sql
 -- ^^^^^^ meta.statement.show.sql
--- ^^^^^^ keyword.other.mysql
+-- ^^^^^^ keyword.other.sql
   FROM t
 -- <- meta.statement.show.sql
 -- ^^^^^ meta.statement.show.sql
--- ^^^ keyword.other.mysql
+-- ^^^ keyword.other.sql
 --     ^ meta.table-name.sql
   FROM db;
 -- <- meta.statement.show.sql
 -- ^^^^^^ meta.statement.show.sql
 --       ^ - meta.statement
--- ^^^ keyword.other.mysql
+-- ^^^ keyword.other.sql
 --     ^^ meta.database-name.sql
 --       ^ punctuation.terminator.statement.sql
 
@@ -17709,9 +17709,9 @@ START REPLICA IO_THREAD FOR CHANNEL 'c';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.start.sql
 --                                     ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^ keyword.other.mysql
---            ^^^^^^^^^ keyword.other.mysql
---                      ^^^ keyword.other.mysql
+--    ^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^ keyword.other.sql
+--                      ^^^ keyword.other.sql
 --                          ^^^^^^^ keyword.other.mysql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                   ^ meta.string.sql string.quoted.single.sql
@@ -17733,7 +17733,7 @@ START REPLICA;
 -- ^^^^^^^^^^ meta.statement.start.sql
 --           ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^ keyword.other.mysql
+--    ^^^^^^^ keyword.other.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- START REPLICA <thread type> , <thread type> <channel option>
@@ -17742,11 +17742,11 @@ START REPLICA SQL_THREAD, IO_THREAD FOR CHANNEL 'c';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.start.sql
 --                                                 ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^ keyword.other.mysql
---            ^^^^^^^^^^ keyword.other.mysql
+--    ^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ keyword.other.sql
 --                      ^ punctuation.separator.sequence.sql
---                        ^^^^^^^^^ keyword.other.mysql
---                                  ^^^ keyword.other.mysql
+--                        ^^^^^^^^^ keyword.other.sql
+--                                  ^^^ keyword.other.sql
 --                                      ^^^^^^^ keyword.other.mysql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^ meta.string.sql string.quoted.single.sql
@@ -17759,7 +17759,7 @@ START GROUP_REPLICATION;
 -- ^^^^^^^^^^^^^^^^^^^^ meta.statement.start.sql
 --                     ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^^^^^^^^^^^ keyword.other.mysql
+--    ^^^^^^^^^^^^^^^^^ keyword.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- START GROUP_REPLICATION USER = <string literal> , PASSWORD = <string literal>
@@ -17769,7 +17769,7 @@ START GROUP_REPLICATION USER = 'rpl', PASSWORD = 'pw', DEFAULT_AUTH = 'caching_s
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.start.sql
 --                                                                                           ^ - meta.statement
 -- ^^ keyword.other.verb.admin.sql
---    ^^^^^^^^^^^^^^^^^ keyword.other.mysql
+--    ^^^^^^^^^^^^^^^^^ keyword.other.sql
 --                      ^^^^ variable.parameter.replication.mysql
 --                           ^ keyword.operator.assignment.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -17845,7 +17845,7 @@ STOP REPLICA;
 -- ^^^^^^^^^ meta.statement.stop.sql
 --          ^ - meta.statement
 -- ^ keyword.other.verb.admin.sql
---   ^^^^^^^ keyword.other.mysql
+--   ^^^^^^^ keyword.other.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- STOP REPLICA <thread type> , <thread type> <channel option>
@@ -17854,11 +17854,11 @@ STOP REPLICA IO_THREAD, SQL_THREAD FOR CHANNEL 'c';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.stop.sql
 --                                                ^ - meta.statement
 -- ^ keyword.other.verb.admin.sql
---   ^^^^^^^ keyword.other.mysql
---           ^^^^^^^^^ keyword.other.mysql
+--   ^^^^^^^ keyword.other.sql
+--           ^^^^^^^^^ keyword.other.sql
 --                    ^ punctuation.separator.sequence.sql
---                      ^^^^^^^^^^ keyword.other.mysql
---                                 ^^^ keyword.other.mysql
+--                      ^^^^^^^^^^ keyword.other.sql
+--                                 ^^^ keyword.other.sql
 --                                     ^^^^^^^ keyword.other.mysql
 --                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                              ^ meta.string.sql string.quoted.single.sql
@@ -17871,7 +17871,7 @@ STOP GROUP_REPLICATION;
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.stop.sql
 --                    ^ - meta.statement
 -- ^ keyword.other.verb.admin.sql
---   ^^^^^^^^^^^^^^^^^ keyword.other.mysql
+--   ^^^^^^^^^^^^^^^^^ keyword.other.sql
 --                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -17908,18 +17908,18 @@ TABLE employees ORDER BY lname LIMIT 1000
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.table.sql
 --  ^^^^^^ storage.modifier.mysql
 --         ^^^^^^^^^^ keyword.other.dml.mysql
---                    ^^ keyword.other.dml.mysql
+--                    ^^ keyword.other.dml.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                           ^^^^^^^^^^ storage.modifier.mysql
 --                                      ^^^^^^^^ keyword.other.dml.mysql
---                                               ^^ keyword.other.dml.mysql
+--                                               ^^ keyword.other.dml.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql
 --                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                      ^^^^^^^ keyword.other.dml.mysql
---                                                              ^^ keyword.other.dml.mysql
+--                                                              ^^ keyword.other.dml.sql
 --                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                  ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -17929,7 +17929,7 @@ TABLE employees ORDER BY lname LIMIT 1000
 --                          ^ - meta.statement
 --  ^^^^^ storage.modifier.mysql
 --        ^^^^^^^^^^ keyword.other.dml.mysql
---                   ^^ keyword.other.dml.mysql
+--                   ^^ keyword.other.dml.sql
 --                      ^^^^ meta.string.sql string.quoted.single.sql
 --                      ^ punctuation.definition.string.begin.sql
 --                       ^^ constant.character.escape.sql

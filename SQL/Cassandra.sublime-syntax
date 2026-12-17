@@ -76,7 +76,7 @@ contexts:
     - include: cql-using-class-clauses
     # see <create index statement>: WITH OPTIONS = <map literal>
     - match: \b(?i:with)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - cql-inside-create-index-with-clause
@@ -163,7 +163,7 @@ contexts:
   cql-using-class-clauses:
     # USING <string> (index type, trigger class)
     - match: \b(?i:using)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
       push: maybe-single-string
 
 ###[ DDL CREATE TYPE STATEMENTS ]##############################################
@@ -194,7 +194,7 @@ contexts:
     # see <create user statement>, <alter user statement>
     # <user option> ::= SUPERUSER | NOSUPERUSER
     - match: \b(?i:with)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - cql-inside-user-options-with-clause
@@ -239,7 +239,7 @@ contexts:
   cql-inside-batch-statement:
     # see <batch statement>; the modification statements are terminated inside
     - match: \b(?i:apply)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.dml.sql
       push: cql-batch-end
     - include: cql-update-parameter-clauses
     - include: statement-terminators
@@ -287,7 +287,7 @@ contexts:
   cql-inside-copy-statement:
     - meta_scope: meta.statement.copy.sql
     - match: \b(?i:with)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - cql-inside-copy-with-clause
@@ -303,7 +303,7 @@ contexts:
   cql-maybe-copy-direction:
     # see <copy statement>: { FROM | TO } <file name>
     - match: \b(?i:from|to)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -346,7 +346,7 @@ contexts:
   cql-alter-with-clauses:
     # WITH <options> | <role options> | <table options> (ALTER KEYSPACE | ROLE | MATERIALIZED VIEW)
     - match: \b(?i:with)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - cql-inside-alter-with-clause
@@ -383,7 +383,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
     - meta_prepend: true
     - match: \b(?i:with)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - cql-inside-alter-table-with-clause
@@ -482,7 +482,7 @@ contexts:
     # see <select statement>: [ PER PARTITION LIMIT { <integer> | <bind marker> } ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#limit-clause
     - match: \b(?i:per)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.dml.sql
       push: cql-maybe-per-partition-keyword
     # see <select statement>: [ ALLOW FILTERING ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#allow-filtering
@@ -524,7 +524,7 @@ contexts:
   cql-maybe-insert-json-default:
     # see <json clause>: [ DEFAULT { NULL | UNSET } ]
     - match: \b(?i:default)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.dml.sql
       set: cql-maybe-insert-json-default-value
     - include: else-pop
 
@@ -536,7 +536,7 @@ contexts:
 
   cql-maybe-per-partition-keyword:
     - match: \b(?i:partition)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.dml.sql
       pop: 1
     - include: else-pop
 
@@ -544,7 +544,7 @@ contexts:
     # USING <update parameter> [ AND <update parameter> ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
     - match: \b(?i:using)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
       push: cql-maybe-update-parameters
     # IF NOT EXISTS | IF { EXISTS | <condition> [ AND <condition> ... ] }
     # <condition> ::= <simple selection> <operator> <term>
@@ -597,7 +597,7 @@ contexts:
     - match: \b{{list_statement_targets}}\b
       scope: keyword.other.cql
     - match: \b(?i:of)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
       push: expect-role-name
     - match: \b(?i:norecursive)\b
       scope: storage.modifier.cql
@@ -858,7 +858,7 @@ contexts:
   cql-maybe-role-access-keyword:
     # ACCESS { TO | FROM } [ ALL ] { DATACENTERS | CIDRS }
     - match: \b(?i:to|from)\b
-      scope: keyword.other.cql
+      scope: keyword.other.sql
     - match: \b(?i:all)\b
       scope: storage.modifier.cql
     - match: \b(?i:datacenters|cidrs)\b
@@ -960,12 +960,12 @@ contexts:
     # <operator> ::= = | < | > | <= | >= | != | IN | CONTAINS | CONTAINS KEY
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#where-clause
     - match: \b(?i:contains)\b
-      scope: keyword.operator.comparison.cql
+      scope: keyword.operator.comparison.sql
       push: cql-maybe-contains-key-keyword
 
   cql-maybe-contains-key-keyword:
     - match: \b(?i:key)\b
-      scope: keyword.operator.comparison.cql
+      scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
 

@@ -188,7 +188,7 @@ contexts:
     # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:to)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: tsql-inside-audit-to-clause
     - include: tsql-with-group-clauses
     - include: where-search-condition-clauses
@@ -236,7 +236,7 @@ contexts:
     # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:for)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-inside-audit-specification-for-clause
     - include: comma-separators
     - include: tsql-with-group-clauses
@@ -317,7 +317,7 @@ contexts:
     # FOR, DATABASE, REPLICA ON, AVAILABILITY GROUP ON, LISTENER and WITH of CREATE | ALTER
     # AVAILABILITY GROUP
     - match: \b(?i:for|replica|on)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:database)\b
       scope: keyword.other.ddl.sql
       push:
@@ -376,7 +376,7 @@ contexts:
     - match: \b(?i:dhcp|ip)\b
       scope: constant.language.with.tsql
     - match: \b(?i:on)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - include: tsql-with-group
     - include: else-pop
 
@@ -409,7 +409,7 @@ contexts:
   tsql-broker-priority-clauses:
     # see <create broker priority statement>: FOR CONVERSATION [ SET ( ... ) ]
     - match: \b(?i:for)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-conversation-keyword
     - match: \b(?i:set)\b
       scope: keyword.other.ddl.sql
@@ -464,10 +464,10 @@ contexts:
 
   tsql-inside-create-catalog-statement:
     - match: \b(?i:on)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: tsql-inside-catalog-on-clause
     - match: \b(?i:in)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: tsql-maybe-path-keyword
     - include: tsql-catalog-as-default-clauses
     - include: authorization-clauses
@@ -496,7 +496,7 @@ contexts:
   tsql-maybe-path-keyword:
     # IN PATH '<rootpath>'
     - match: \b(?i:path)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -583,7 +583,7 @@ contexts:
     - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:sent|by)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:initiator|target|any)\b
       scope: constant.language.tsql
     - include: other-names
@@ -710,7 +710,7 @@ contexts:
   tsql-endpoint-clauses:
     # STATE, AS and FOR of CREATE | ALTER ENDPOINT
     - match: \b(?i:state)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push:
         - tsql-maybe-endpoint-state-value
         - tsql-maybe-assignment-operator
@@ -720,7 +720,7 @@ contexts:
         - tsql-maybe-endpoint-option-group
         - tsql-maybe-endpoint-protocol-value
     - match: \b(?i:for)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push:
         - tsql-maybe-endpoint-option-group
         - tsql-maybe-endpoint-payload-value
@@ -806,12 +806,12 @@ contexts:
       scope: keyword.other.ddl.sql
       push: maybe-trigger-event-list
     - match: \b(?i:to)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: tsql-inside-event-notification-to-clause
     # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-inside-event-notification-with-clause
@@ -821,7 +821,7 @@ contexts:
     # ON { SERVER | DATABASE | QUEUE <queue name> } of CREATE | ALTER | DROP EVENT NOTIFICATION
     # | SESSION
     - match: \b(?i:on)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: tsql-inside-event-on-clause
 
   tsql-inside-event-on-clause:
@@ -1013,7 +1013,7 @@ contexts:
 
   tsql-expect-source-stoplist-value:
     - match: \b(?i:system)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set: tsql-maybe-system-stoplist-keyword
     - include: maybe-other-name
 
@@ -1055,7 +1055,7 @@ contexts:
     # FOR ( <promoted node path list> ) of CREATE SELECTIVE XML INDEX, ALTER INDEX (selective
     # XML indexes), FOR ( <sql json path> [ , ... ] ) of CREATE JSON INDEX
     - match: \b(?i:for)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-index-path-group
 
   tsql-maybe-index-path-group:
@@ -1079,7 +1079,7 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:remove)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: expect-column-name
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -1096,7 +1096,7 @@ contexts:
     - match: \b(?i:xquery)\b
       scope: keyword.other.ddl.tsql
     - match: \b(?i:sql)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set: expect-type
     - include: else-pop
 
@@ -1112,7 +1112,7 @@ contexts:
 
   tsql-maybe-xml-index-for-clause:
     - match: \b(?i:for)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set: tsql-maybe-xml-index-for-value
     - include: else-pop
 
@@ -1151,7 +1151,7 @@ contexts:
         - tsql-maybe-fulltext-index-column-group
         - expect-table-name
     - match: \b(?i:key)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-key-index-keyword
     - include: tsql-option-list-with-clauses
     - include: inside-create-index-statement
@@ -1179,16 +1179,16 @@ contexts:
     # <fulltext column> ::= <column name> [ TYPE COLUMN <type column name> ]
     #   [ LANGUAGE <language term> ] [ STATISTICAL_SEMANTICS ]
     - match: \b(?i:type)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-type-column-keyword
     - match: \b(?i:language|statistical_semantics)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - include: literals-and-variables
     - include: else-pop
 
   tsql-maybe-type-column-keyword:
     - match: \b(?i:column)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set: expect-column-name
     - include: else-pop
 
@@ -1206,7 +1206,7 @@ contexts:
     #   | ( <fulltext catalog name> , FILEGROUP <filegroup name> )
     #   | ( FILEGROUP <filegroup name> , <fulltext catalog name> ) | ( FILEGROUP <filegroup name> )
     - match: \b(?i:on)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set: tsql-expect-fulltext-catalog-value
     - include: else-pop
 
@@ -1291,7 +1291,7 @@ contexts:
 
   tsql-inside-encryption-clause:
     - match: \b(?i:by)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set: tsql-maybe-encrypting-mechanism
     - include: else-pop
 
@@ -1424,9 +1424,9 @@ contexts:
   tsql-inside-master-key-statement:
     - include: tsql-encryption-clauses
     - match: \b(?i:force|regenerate|add|drop)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-inside-master-key-with-clause
@@ -1586,7 +1586,7 @@ contexts:
   tsql-maybe-valid-xml-with-clause:
     # see <create message type statement>: VALID_XML WITH SCHEMA COLLECTION <schema collection name>
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set:
         - with-clause-meta
         - tsql-inside-valid-xml-with-clause
@@ -1669,20 +1669,20 @@ contexts:
       push: tsql-inside-partition-object-group
     - include: assignment-as-operators
     - match: \b(?i:range)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:left|right|all)\b
       scope: storage.modifier.tsql
     - match: \b(?i:for|to)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:values)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:partition)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: maybe-other-name
     - match: \b(?i:split|merge)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:next)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-inside-partition-next-used-clause
     - include: else-pop
 
@@ -1772,7 +1772,7 @@ contexts:
     # see <queue option>: ACTIVATION ( ... ), <alter queue statement>: ACTIVATION ( DROP )
     - meta_scope: meta.group.sql
     - match: \b(?i:drop)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:procedure_name)\b
       scope: constant.language.with.tsql
       push:
@@ -1810,7 +1810,7 @@ contexts:
   tsql-inside-create-remote-service-binding-statement:
     - include: authorization-clauses
     - match: \b(?i:to)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: tsql-inside-remote-service-binding-to-clause
     - include: tsql-remote-service-binding-with-clauses
     - include: inside-create-common-statement
@@ -2003,13 +2003,13 @@ contexts:
       scope: keyword.other.ddl.tsql
       push: tsql-maybe-containment-value
     - match: \b(?i:on)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: tsql-inside-create-database-on-clause
     # LOG ON <filespec> [ , ... ] (ON follows)
     - match: \b(?i:log)\b
       scope: keyword.other.ddl.tsql
     - match: \b(?i:for)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-inside-create-database-for-clause
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -2021,16 +2021,16 @@ contexts:
     # see <create database statement>: AS SNAPSHOT OF <source database name>
     #   | AS COPY OF [ <source server name> . ] <source database name>
     - match: \b(?i:snapshot|copy)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:of)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set: expect-database-name
     - include: else-pop
 
   tsql-inside-create-database-for-clause:
     # see <create database statement>: FOR { ATTACH | ATTACH_REBUILD_LOG }
     - match: \b(?i:attach|attach_rebuild_log)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - include: else-pop
 
   tsql-inside-create-database-on-clause:
@@ -2058,7 +2058,7 @@ contexts:
   tsql-filegroup-contains-clauses:
     # see <filegroup>: CONTAINS { FILESTREAM | MEMORY_OPTIMIZED_DATA }
     - match: \b(?i:contains)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-filegroup-contains-value
 
   tsql-maybe-filegroup-contains-value:
@@ -2179,7 +2179,7 @@ contexts:
 
   tsql-maybe-security-predicate-keyword:
     - match: \b(?i:filter|block)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:predicate)\b
       scope: keyword.other.ddl.tsql
       set:
@@ -2251,7 +2251,7 @@ contexts:
   tsql-service-clauses:
     # ON QUEUE <queue name> and the contract list of CREATE | ALTER SERVICE
     - match: \b(?i:on)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: tsql-inside-service-on-clause
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -2265,7 +2265,7 @@ contexts:
     - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:contract)\b
       scope: storage.type.tsql
     - include: other-names
@@ -2538,7 +2538,7 @@ contexts:
     - include: pop-before-statement-end
     - include: tsql-with-group-clauses
     - match: \b(?i:using)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-inside-workload-group-using-clause
 
   tsql-inside-workload-group-using-clause:
@@ -2641,7 +2641,7 @@ contexts:
 
   tsql-maybe-external-name-keyword:
     - match: \b(?i:name)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set: maybe-other-name
     - include: else-pop
 
@@ -3021,9 +3021,9 @@ contexts:
 
   tsql-maybe-remove-provider-key-keyword:
     - match: \b(?i:remove|provider)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:key)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       pop: 1
     - include: else-pop
 
@@ -3438,12 +3438,12 @@ contexts:
   tsql-rebuild-keywords:
     # REBUILD | REORGANIZE of ALTER FULLTEXT CATALOG | QUEUE
     - match: \b(?i:rebuild|reorganize)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
 
   tsql-status-keywords:
     # <status option> ::= ENABLE | DISABLE of ALTER LOGIN, ALTER CRYPTOGRAPHIC PROVIDER
     - match: \b(?i:enable|disable)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
 
 ###[ DDL ALTER ASSEMBLY STATEMENTS ]###########################################
 
@@ -3492,16 +3492,16 @@ contexts:
     # (REMOVE WHERE: the WHERE of tsql-audit-clauses without a predicate)
     - include: tsql-audit-clauses
     - match: \b(?i:remove)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:modify)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-inside-alter-audit-modify-action
     - include: inside-alter-common-statement
 
   tsql-inside-alter-audit-modify-action:
     # see <alter server audit statement>: MODIFY NAME = <new audit name>
     - match: \b(?i:name)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set:
         - expect-other-creation-name
         - tsql-maybe-assignment-operator
@@ -3551,7 +3551,7 @@ contexts:
     - match: \b(?i:add|modify|remove|set)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:join|failover|force_failover_allow_data_loss|restart|offline)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     # (GRANT | DENY CREATE ANY DATABASE is an action, no statement)
     - match: \b(?i:grant|deny)\b
       scope: keyword.other.dcl.sql
@@ -3641,7 +3641,7 @@ contexts:
 
   tsql-inside-alter-configuration-statement:
     - match: \b(?i:for)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-for-secondary-keyword
     # (SET ends the statement: its options end before the next statement)
     - match: \b(?i:set)\b
@@ -3776,7 +3776,7 @@ contexts:
 
   tsql-inside-alter-event-session-statement:
     - match: \b(?i:state)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push:
         - tsql-maybe-event-session-state-value
         - tsql-maybe-assignment-operator
@@ -3838,7 +3838,7 @@ contexts:
   tsql-inside-alter-fulltext-stoplist-statement:
     - include: tsql-alter-add-drop-keywords
     - match: \b(?i:language)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
@@ -3867,12 +3867,12 @@ contexts:
     - meta_prepend: true
     - include: on-table-name-clauses
     - match: \b{{alter_index_actions}}\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - match: \b(?i:partition)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-alter-index-partition-value
     - match: \b(?i:set)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-with-group
     - include: tsql-with-group-clauses
     - include: tsql-index-for-clauses
@@ -3914,10 +3914,10 @@ contexts:
       scope: keyword.other.ddl.sql
       push: tsql-maybe-alter-column-keyword
     - match: \b(?i:start)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-start-population-value
     - match: \b(?i:stop|pause|resume|population|statistical_semantics)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - include: tsql-alter-set-option-clauses
     - include: tsql-option-list-with-clauses
     - include: inside-alter-index-statement
@@ -3970,7 +3970,7 @@ contexts:
       scope: keyword.other.ddl.sql
     # see <alter column encryption key statement>: { ADD | DROP } VALUE ( <option> [ , ... ] )
     - match: \b(?i:value)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-maybe-with-group
     - include: tsql-encryption-clauses
     - include: inside-alter-common-statement
@@ -3996,7 +3996,7 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:remove)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-inside-alter-language-remove-action
     - include: tsql-option-groups
     - include: inside-alter-common-statement
@@ -4118,7 +4118,7 @@ contexts:
   tsql-inside-alter-queue-move-action:
     # see <alter queue statement>: MOVE TO { <filegroup> | "default" }
     - match: \b(?i:to)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set: tsql-expect-filegroup-name
     - include: else-pop
 
@@ -4188,17 +4188,17 @@ contexts:
       pop: 1
     - include: pop-before-statement-end
     - match: \b(?i:disable)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       pop: 1
     - match: \b(?i:reset)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set: tsql-maybe-reset-statistics-keyword
     - include: tsql-with-group-clause
     - include: inside-alter-common-statement
 
   tsql-maybe-reset-statistics-keyword:
     - match: \b(?i:statistics)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       pop: 1
     - include: else-pop
 
@@ -4282,10 +4282,10 @@ contexts:
       scope: keyword.other.ddl.sql
       push: tsql-inside-alter-database-add-action
     - match: \b(?i:modify)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-inside-alter-database-modify-action
     - match: \b(?i:remove)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-inside-alter-database-remove-action
     - include: collate-clauses
     # (SET ends the statement: its options end before the next statement, e.g. SET NOCOUNT ON)
@@ -4306,7 +4306,7 @@ contexts:
     #   | { AUTOGROW_SINGLE_FILE | AUTOGROW_ALL_FILES } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
     - match: \b(?i:log|file)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
     - include: tsql-filegroup-clauses
     - include: tsql-filegroup-contains-clauses
     - include: tsql-to-keywords
@@ -4319,12 +4319,12 @@ contexts:
     # see <add or modify files>: MODIFY FILE <filespec>
     # see <add or modify filegroups>: MODIFY FILEGROUP <filegroup name> { ... }
     - match: \b(?i:name)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set:
         - expect-database-creation-name
         - tsql-maybe-assignment-operator
     - match: \b(?i:file)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set: tsql-maybe-with-group
     - match: \b(?i:filegroup)\b
       scope: keyword.other.ddl.tsql
@@ -4337,7 +4337,7 @@ contexts:
     # see <add or modify files>: REMOVE FILE <logical file name>
     # see <add or modify filegroups>: REMOVE FILEGROUP <filegroup name>
     - match: \b(?i:file)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       set: maybe-other-name
     - match: \b(?i:filegroup)\b
       scope: keyword.other.ddl.tsql
@@ -4346,7 +4346,7 @@ contexts:
 
   tsql-maybe-alter-database-with-clause:
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set:
         - with-clause-meta
         - tsql-inside-alter-database-with-clause
@@ -4455,7 +4455,7 @@ contexts:
     #   { ALTER COLUMN <column name> ... | [ WITH { CHECK | NOCHECK } ] ADD <table constraint> ...
     #   | ... }
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - tsql-maybe-filegroup
         - with-clause-meta
@@ -4487,10 +4487,10 @@ contexts:
   tsql-inside-bulk-insert-statement:
     - meta_scope: meta.statement.bulk-insert.sql
     - match: \b(?i:from)\b
-      scope: keyword.other.dml.tsql
+      scope: keyword.other.dml.sql
       push: maybe-single-string
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-inside-bulk-insert-with-clause
@@ -4670,7 +4670,7 @@ contexts:
     #   [ <index or statistics name> ] [ WITH <update statistics option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
     - match: \b(?i:statistics)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set:
         - tsql-maybe-update-statistics-with-clause
         - tsql-maybe-statistics-name
@@ -4687,17 +4687,17 @@ contexts:
     # <into clause> ::= INTO <new table> [ ON <filegroup> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-into-clause-transact-sql
     - match: \b(?i:into)\b(?!\s*@)
-      scope: keyword.other.dml.tsql
+      scope: keyword.other.dml.sql
       push:
         - tsql-maybe-filegroup
         - expect-table-name
     # INTO <table variable> (see <insert statement>, <output clause>)
     - match: \b(?i:into)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
     # <option clause> ::= OPTION ( <query hint> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/option-clause-transact-sql
     - match: \b(?i:option)\b
-      scope: keyword.other.dml.tsql
+      scope: keyword.other.dml.sql
       push: tsql-maybe-with-group
     - include: merge-on-conditions
     - include: tsql-top-clauses
@@ -4713,7 +4713,7 @@ contexts:
     - include: groups
     - include: numbers
     - match: \b(?i:percent)\b
-      scope: keyword.other.dml.tsql
+      scope: keyword.other.dml.sql
     - include: maybe-row-limiting-with-clause
 
   set-clause-target-variable:
@@ -4737,12 +4737,12 @@ contexts:
   tsql-for-clauses:
     # see <for clause>, <cursor update clause> (the base rule needs the next word on the line)
     - match: \b(?i:for)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: inside-locking-clause
 
   tsql-maybe-update-statistics-with-clause:
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set:
         - with-clause-meta
         - tsql-inside-update-statistics-with-clause
@@ -4794,7 +4794,7 @@ contexts:
       scope: keyword.other.dml.tsql
       pop: 1
     - match: \b(?i:xml|json)\b
-      scope: keyword.other.dml.tsql
+      scope: keyword.other.dml.sql
       set: tsql-inside-for-xml-json-clause
 
   tsql-inside-for-xml-json-clause:
@@ -4916,7 +4916,7 @@ contexts:
     # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-inside-admin-with-clause
@@ -4991,7 +4991,7 @@ contexts:
       scope: keyword.other.tsql
       push: tsql-maybe-assignment-operator
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-inside-backup-with-clause
@@ -5010,13 +5010,13 @@ contexts:
     - meta_scope: meta.statement.restore.sql
     # see <restore statement>: FROM <backup device> [ , ... ]
     - match: \b(?i:from)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
     - include: tsql-backup-clause-list
 
   tsql-maybe-backup-target:
     # see <backup statement>: BACKUP { DATABASE | LOG } { <database name> | <database name var> }
     - match: \b(?i:database|log)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set: expect-database-name
     - include: else-pop
 
@@ -5036,7 +5036,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
     # (the lookahead tells BEGIN TRY from BEGIN ... END blocks)
     - match: \b(?i:begin)\b(?=\s+(?i:try|catch)\b)
-      scope: keyword.control.exception.tsql
+      scope: keyword.control.exception.sql
       set:
         - tsql-inside-try-catch-block
         - tsql-maybe-try-catch-keyword
@@ -5142,7 +5142,7 @@ contexts:
   tsql-end-try-catch-keywords:
     # END TRY | END CATCH without matching BEGIN
     - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
-      scope: keyword.control.exception.tsql
+      scope: keyword.control.exception.sql
       push: tsql-maybe-try-catch-keyword
 
   tsql-maybe-try-catch-keyword:
@@ -5154,7 +5154,7 @@ contexts:
   tsql-inside-try-catch-block:
     - meta_scope: meta.block.sql
     - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
-      scope: keyword.control.exception.tsql
+      scope: keyword.control.exception.sql
       push: tsql-maybe-try-catch-block-end-keyword
     - include: tsql-pop-before-go
     - include: statement-terminators
@@ -5369,7 +5369,7 @@ contexts:
   tsql-inside-execute-statement:
     - meta_scope: meta.statement.execute.sql
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-inside-execute-with-clause
@@ -5379,7 +5379,7 @@ contexts:
       push: tsql-maybe-execute-as-context-keyword
     # see <execute statement>: AT <linked server name>
     - match: \b(?i:at)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: maybe-other-name
     - include: pop-before-statement-end
     # see <execute statement>: <parameter> = <value>
@@ -5479,7 +5479,7 @@ contexts:
   tsql-inside-raiserror-statement:
     - meta_scope: meta.statement.raiserror.sql
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-maybe-raiserror-option-list
@@ -5583,7 +5583,7 @@ contexts:
   tsql-inside-begin-dialog-statement:
     # see <begin dialog statement>
     - match: \b(?i:from|on)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
     - include: tsql-to-keywords
     - match: \b(?i:service|contract)\b
       scope: storage.type.tsql
@@ -5595,7 +5595,7 @@ contexts:
   tsql-conversation-with-clauses:
     # WITH <option> [ [ , ] ... ] of BEGIN DIALOG, END CONVERSATION
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-conversation-option-list
@@ -5771,7 +5771,7 @@ contexts:
 
   tsql-transaction-with-clause:
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set:
         - with-clause-meta
         - tsql-inside-transaction-with-clause
@@ -6031,7 +6031,7 @@ contexts:
   tsql-for-replication-clauses:
     # FOR REPLICATION of CREATE PROCEDURE, NOT FOR REPLICATION of CREATE | ALTER SECURITY POLICY
     - match: \b(?i:for)\b
-      scope: keyword.other.ddl.tsql
+      scope: keyword.other.ddl.sql
       push: tsql-inside-function-for-clause
 
   tsql-inside-function-for-clause:
@@ -6046,7 +6046,7 @@ contexts:
 
   tsql-routine-with-clauses:
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-inside-function-with-clause
@@ -6102,7 +6102,7 @@ contexts:
 
   tsql-inside-contained-in-clause:
     - match: \b(?i:in)\b
-      scope: keyword.operator.comparison.tsql
+      scope: keyword.operator.comparison.sql
       set: maybe-group
     - include: else-pop
 
@@ -6220,13 +6220,13 @@ contexts:
     # see <predict function>: MODEL = ... , DATA = <object> AS <table alias>
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - match: \b{{table_function_keywords}}\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
     - include: equals-assignment-operators
     - include: inside-function-call-argument-list
 
   tsql-maybe-with-column-definition:
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set:
         - with-clause-meta
         - maybe-column-declaration-list
@@ -6421,7 +6421,7 @@ contexts:
 
   tsql-maybe-encrypted-with:
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set:
         - maybe-table-alias
         - with-clause-meta
@@ -6449,7 +6449,7 @@ contexts:
     #   [ , ... ] ) | OPTIMIZE FOR UNKNOWN | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-query
     - match: \b(?i:optimize)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push: tsql-inside-optimize-for-clause
     # see <table hint>: INDEX ( <index value> [ , ... ] ) | INDEX = ( <index value> )
     #   | FORCESEEK [ ( <index value> ( <index column name> [ , ... ] ) ) ]
@@ -6504,9 +6504,9 @@ contexts:
 
   tsql-inside-optimize-for-clause:
     - match: \b(?i:for)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
     - match: \b(?i:unknown)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       pop: 1
     - match: \(
       scope: meta.group.tsql punctuation.section.group.begin.tsql
@@ -6517,7 +6517,7 @@ contexts:
     - meta_content_scope: meta.group.tsql
     - include: tsql-group-end
     - match: \b(?i:unknown)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
     - include: expressions
 
   tsql-group-end:
@@ -6626,7 +6626,7 @@ contexts:
   tsql-with-group-clauses:
     # WITH ( <option> [ , ... ] ) of ALTER INDEX, CREATE | ALTER SECURITY POLICY
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - tsql-maybe-with-group
@@ -6635,14 +6635,14 @@ contexts:
     # WITH ( <option> [ , ... ] ) ending its host: BEGIN ATOMIC WITH ( ... ), ALTER RESOURCE
     # GOVERNOR WITH ( ... )
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set:
         - with-clause-meta
         - tsql-maybe-with-group
 
   tsql-with-options-clause:
     - match: \b(?i:with)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set:
         - with-clause-meta
         - tsql-with-simple-option-list
@@ -6671,7 +6671,7 @@ contexts:
     #   | "default" }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - match: \b(?i:on)\b(?!\s*{{identifier_for_lookahead}}\s*=)
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
       set: tsql-expect-filegroup-name
 
 ###[ LIKE PREDICATES ]#########################################################
@@ -6945,7 +6945,7 @@ contexts:
   tsql-to-keywords:
     # TO of BACKUP ... TO, MOVE ... TO, <range>
     - match: \b(?i:to)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.sql
 
 ###[ VARIABLES ]###############################################################
 
