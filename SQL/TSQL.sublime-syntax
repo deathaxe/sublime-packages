@@ -4807,13 +4807,6 @@ contexts:
     - include: tsql-alter-add-drop-keywords
     - include: inside-alter-common-statement
 
-###[ DML STATEMENTS ]##########################################################
-
-  maybe-into:
-    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
-    - meta_prepend: true
-    - include: tsql-top-clauses
-
 ###[ DML DELETE STATEMENTS ]###################################################
 
   maybe-delete-from-keyword:
@@ -4937,6 +4930,11 @@ contexts:
       scope: keyword.other.sql
       push: tsql-maybe-with-group
     - include: merge-on-conditions
+    - include: tsql-top-clauses
+
+  maybe-into:
+    # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
+    - meta_prepend: true
     - include: tsql-top-clauses
 
   tsql-top-clauses:

@@ -2911,67 +2911,6 @@ contexts:
         - expect-column-name
     - include: else-pop
 
-###[ DML STATEMENTS ]##########################################################
-
-  all-quantifiers:
-    # <set quantifier> ::= DISTINCT | ALL
-    # (DISTINCT is matched by all statements, ALL followed by a parenthesis is a <quantifier>)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-quantifier
-    - match: \b(?i:all)\b(?!\s*\()
-      scope: keyword.other.sql
-
-  explain-meta:
-    # used by MySQL and PostgreSQL
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.explain.sql
-    - include: immediately-pop
-
-  maybe-into:
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  target-table:
-    # <target table> ::= <table name> | ONLY ( <table name> )
-    # (ONLY without parentheses is PostgreSQL)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-table
-    - match: \b(?i:only)\b
-      scope: storage.modifier.sql
-      set: only-table-name
-    - include: expect-table-name
-
-  only-table-name:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - maybe-inside-only-table-name
-        - expect-table-name
-    - include: expect-table-name
-
-  maybe-inside-only-table-name:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: else-pop
-
-  values-row-groups:
-    # <row value constructor> ::= ( <row value constructor element list> ) | ...
-    # <contextually typed row value constructor element> ::= <expression>
-    #   | <contextually typed value specification>
-    # <contextually typed value specification> ::= <expression>
-    #   | <default specification>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-constructor
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#contextually-typed-row-value-constructor-element
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#contextually-typed-value-specification
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push: inside-values-row-group
-
-  inside-values-row-group:
-    - meta_scope: meta.group.sql
-    - include: default-constants
-    - include: inside-group
-
 ###[ DML DELETE STATEMENTS ]###################################################
 
   delete-statement:
@@ -3856,6 +3795,65 @@ contexts:
     - include: literals-and-variables
     - include: function-calls
     - include: else-pop
+
+  all-quantifiers:
+    # <set quantifier> ::= DISTINCT | ALL
+    # (DISTINCT is matched by all statements, ALL followed by a parenthesis is a <quantifier>)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-quantifier
+    - match: \b(?i:all)\b(?!\s*\()
+      scope: keyword.other.sql
+
+  explain-meta:
+    # used by MySQL and PostgreSQL
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.explain.sql
+    - include: immediately-pop
+
+  maybe-into:
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  target-table:
+    # <target table> ::= <table name> | ONLY ( <table name> )
+    # (ONLY without parentheses is PostgreSQL)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-table
+    - match: \b(?i:only)\b
+      scope: storage.modifier.sql
+      set: only-table-name
+    - include: expect-table-name
+
+  only-table-name:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-inside-only-table-name
+        - expect-table-name
+    - include: expect-table-name
+
+  maybe-inside-only-table-name:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: else-pop
+
+  values-row-groups:
+    # <row value constructor> ::= ( <row value constructor element list> ) | ...
+    # <contextually typed row value constructor element> ::= <expression>
+    #   | <contextually typed value specification>
+    # <contextually typed value specification> ::= <expression>
+    #   | <default specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-constructor
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#contextually-typed-row-value-constructor-element
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#contextually-typed-value-specification
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-values-row-group
+
+  inside-values-row-group:
+    - meta_scope: meta.group.sql
+    - include: default-constants
+    - include: inside-group
 
 ###[ DML JOIN CLAUSES ]########################################################
 
