@@ -21706,7 +21706,7 @@ select A.A
 --                                       ^^^^ keyword.control.conditional.else.sql
 --                                            ^^^^^^^ support.function.sql
 --                                                   ^ punctuation.section.arguments.begin.sql
-    --                                                ^ constant.language.tsql
+--                                                    ^ constant.language.tsql
 --                                                     ^ punctuation.separator.arguments.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^ keyword.operator.arithmetic.sql
