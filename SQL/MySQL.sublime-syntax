@@ -2045,9 +2045,7 @@ contexts:
     - include: mysql-on-privilege-level
     - include: comma-separators
     - include: user-privileges
-    - include: reserved-words
-    - match: '{{identifier_begin}}'
-      push: expect-role-name
+    - include: role-names
 
   mysql-grant-to-user:
     - match: \b(?i:to)\b

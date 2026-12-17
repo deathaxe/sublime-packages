@@ -2145,7 +2145,8 @@ contexts:
     - match: '{{identifier_begin}}'
       set:
         - maybe-rename-column-to
-        - expect-column-name
+        - column-name
+        - single-identifier
     - include: else-pop
 
   maybe-rename-column-to:
@@ -8519,6 +8520,16 @@ contexts:
 
 ###[ OBJECTS ]#################################################################
 
+  database-names:
+    - include: reserved-words
+    - match: '{{identifier_begin}}'
+      push: [database-name, single-identifier]
+
+  database-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.database-name.sql
+    - include: immediately-pop
+
   expect-collation-name:
     # <collation name> ::= <schema qualified name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collation-name
@@ -8622,11 +8633,6 @@ contexts:
     - include: comments
     - match: (?=\S)
       set: [database-name, single-identifier]
-
-  database-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.database-name.sql
-    - include: immediately-pop
 
   expect-event-creation-name:
     # prevent prototypes from inheriting syntaxes
@@ -8837,11 +8843,6 @@ contexts:
     - match: (?=\S)
       set: [table-name, single-identifier]
 
-  table-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.table-name.sql
-    - include: immediately-pop
-
   expect-type-creation-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -8926,11 +8927,6 @@ contexts:
     - match: (?=\S)
       set: [role-name, user-identifier]
 
-  role-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.role-name.sql
-    - include: immediately-pop
-
   maybe-table-name-sequence:
     - include: table-name-separators
     - include: else-pop
@@ -8948,6 +8944,26 @@ contexts:
         - other-name-meta
         - maybe-identifier-accessor
         - identifier-part
+
+  role-names:
+    - include: reserved-words
+    - match: '{{identifier_begin}}'
+      push: [role-name, user-identifier]
+
+  role-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.role-name.sql
+    - include: immediately-pop
+
+  table-names:
+    - include: reserved-words
+    - match: '{{identifier_begin}}'
+      push: [table-name, single-identifier]
+
+  table-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.table-name.sql
+    - include: immediately-pop
 
 ###[ IDENTIFIERS ]#############################################################
 

@@ -699,8 +699,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-group
     - include: column-name-lists
-    - match: '{{identifier_begin}}'
-      push: expect-table-name
+    - include: table-names
 
   pgsql-publication-object-separators:
     - match: ','
@@ -722,8 +721,7 @@ contexts:
     # next publication object, or the next schema
     - include: pgsql-publication-object-separators
     - include: create-with-clauses
-    - match: '{{identifier_begin}}'
-      push: expect-database-name
+    - include: database-names
     - include: else-pop
 
   pgsql-publication-meta:
@@ -3411,7 +3409,8 @@ contexts:
     - match: '{{identifier_begin}}'
       push:
         - maybe-column-name-list
-        - expect-table-name
+        - table-name
+        - single-identifier
     - include: sql-fragments
 
   pgsql-inside-maintenance-using-clause:

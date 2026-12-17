@@ -1699,7 +1699,7 @@ contexts:
     - include: pop-before-terminator
     - include: pop-before-statement-end
     - match: '{{identifier_begin}}'
-      set: tsql-expect-filegroup-name
+      set: [tsql-filegroup-name, single-identifier]
     - include: else-pop
 
   tsql-inside-partition-object-group:

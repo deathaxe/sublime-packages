@@ -7655,6 +7655,18 @@ CREATE PUBLICATION p FOR TABLES IN SCHEMA s, CURRENT_SCHEMA;
 --                                           ^^^^^^^^^^^^^^ constant.language.psql
 --                                                         ^ punctuation.terminator.statement.sql
 
+-- CREATE PUBLICATION <name> FOR TABLE <table name> , <reserved word> (reserved words are no names)
+CREATE PUBLICATION p FOR TABLE t, order;
+--                             ^ meta.table-name.sql
+--                                ^^^^^ keyword.other.sql - meta.table-name
+--                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE PUBLICATION <name> FOR TABLES IN SCHEMA <schema name> , <reserved word>
+CREATE PUBLICATION p FOR TABLES IN SCHEMA s, order;
+--                                        ^ meta.database-name.sql
+--                                           ^^^^^ keyword.other.sql - meta.database-name
+--                                                ^ punctuation.terminator.statement.sql
+
 -- CREATE PUBLICATION <name> FOR TABLE <table name> * , ONLY <table name> , <table name> *
 CREATE PUBLICATION p FOR TABLE t *, ONLY u, v *;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.publication
