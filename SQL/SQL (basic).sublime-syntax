@@ -2261,59 +2261,6 @@ contexts:
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
-  alter-rename-clauses:
-    # used by PostgreSQL and Cassandra
-    # RENAME [ IF EXISTS ] ... (IF EXISTS: vendor extension, not ISO)
-    - match: \b(?i:rename)\b
-      scope: keyword.other.ddl.sql
-      push:
-        - maybe-alter-rename-target
-        - maybe-if-exists-clause
-
-  maybe-alter-rename-target:
-    # used by PostgreSQL
-    # <rename clause> ::= RENAME TO <other name>
-    # <rename column clause> ::= RENAME [ COLUMN | ATTRIBUTE ] <column name> TO <column name>
-    # <rename constraint clause> ::= RENAME CONSTRAINT <constraint name> TO <constraint name>
-    # (vendor extensions, not ISO; each target has its own TO clause)
-    # https://www.postgresql.org/docs/current/sql-altertable.html
-    # https://www.postgresql.org/docs/current/sql-altertype.html
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: expect-other-creation-name
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-rename-constraint-to
-        - expect-constraint-name
-    - match: \b(?i:column|attribute)\b
-      scope: keyword.other.sql
-    - match: '{{identifier_begin}}'
-      set:
-        - maybe-rename-column-to
-        - column-name-meta
-        - single-identifier
-    - include: else-pop
-
-  maybe-rename-column-to:
-    # used by MySQL and Cassandra
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-rename-column-separator
-        - expect-column-declaration-name
-    - include: else-pop
-
-  maybe-rename-column-separator:
-    # hook for dialects renaming several columns in one clause
-    - include: else-pop
-
-  maybe-rename-constraint-to:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: expect-constraint-name
-    - include: else-pop
-
   alter-statement:
     - match: \b(?i:alter)\b
       scope: keyword.other.verb.ddl.sql
@@ -8578,6 +8525,61 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: expect-table-name
+
+###[ RENAME CLAUSES ]##########################################################
+
+  alter-rename-clauses:
+    # used by PostgreSQL and Cassandra
+    # RENAME [ IF EXISTS ] ... (IF EXISTS: vendor extension, not ISO)
+    - match: \b(?i:rename)\b
+      scope: keyword.other.ddl.sql
+      set:
+        - maybe-alter-rename-target
+        - maybe-if-exists-clause
+
+  maybe-alter-rename-target:
+    # used by PostgreSQL
+    # <rename clause> ::= RENAME TO <other name>
+    # <rename column clause> ::= RENAME [ COLUMN | ATTRIBUTE ] <column name> TO <column name>
+    # <rename constraint clause> ::= RENAME CONSTRAINT <constraint name> TO <constraint name>
+    # (vendor extensions, not ISO; each target has its own TO clause)
+    # https://www.postgresql.org/docs/current/sql-altertable.html
+    # https://www.postgresql.org/docs/current/sql-altertype.html
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: expect-other-creation-name
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-rename-constraint-to
+        - expect-constraint-name
+    - match: \b(?i:column|attribute)\b
+      scope: keyword.other.sql
+    - match: '{{identifier_begin}}'
+      set:
+        - maybe-rename-column-to
+        - column-name-meta
+        - single-identifier
+    - include: else-pop
+
+  maybe-rename-column-to:
+    # used by MySQL and Cassandra
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-rename-column-separator
+        - expect-column-declaration-name
+    - include: else-pop
+
+  maybe-rename-column-separator:
+    # hook for dialects renaming several columns in one clause
+    - include: else-pop
+
+  maybe-rename-constraint-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: expect-constraint-name
+    - include: else-pop
 
 ###[ TABLE CLAUSES ]###########################################################
 
