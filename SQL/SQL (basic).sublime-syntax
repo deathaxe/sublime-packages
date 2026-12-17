@@ -2118,9 +2118,12 @@ contexts:
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   alter-rename-clauses:
+    # RENAME [ IF EXISTS ] ... (IF EXISTS: vendor extension, not ISO)
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
-      push: inside-alter-rename-clause
+      push:
+        - inside-alter-rename-clause
+        - maybe-if-exists-clause
 
   inside-alter-rename-clause:
     # hook for the arguments of dialect RENAME clauses

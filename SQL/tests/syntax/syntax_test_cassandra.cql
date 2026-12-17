@@ -292,6 +292,15 @@ ALTER TABLE t RENAME a TO b AND c TO d;
 --                                   ^ meta.column-name.sql
 --                                    ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> RENAME <column name> (incomplete)
+ALTER TABLE t RENAME a;
+--    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--            ^^^^^^ keyword.other.ddl.sql
+--                   ^ meta.column-name.sql
+--                    ^ punctuation.terminator.statement.sql - meta.statement
+SELECT;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+
 -- ALTER TABLE <table name> WITH <option> AND <option>
 ALTER TABLE t WITH comment = 'x' AND gc_grace_seconds = 0;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.clause.with - meta.table
@@ -331,6 +340,19 @@ ALTER TABLE t ADD IF NOT EXISTS c int;
 --                                ^^^ storage.type.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD IF NOT EXISTS <column name> <cql type> STATIC
+ALTER TABLE t ADD IF NOT EXISTS c frozen<list<text>> static;
+--                ^^ keyword.control.conditional.if.sql
+--                   ^^^ keyword.operator.logical.sql
+--                       ^^^^^^ support.function.sql
+--                              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                ^^^^^^ storage.type.cql
+--                                      ^^^^^^^^^^^^ meta.generic.cql
+--                                       ^^^^ storage.type.cql
+--                                            ^^^^ storage.type.sql
+--                                                   ^^^^^^ storage.modifier.cql
+--                                                         ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> DROP IF EXISTS <column name>
 ALTER TABLE t DROP IF EXISTS c;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
@@ -345,6 +367,13 @@ ALTER TABLE t DROP IF EXISTS c;
 --                    ^^^^^^ support.function.sql
 --                           ^ meta.column-name.sql
 --                            ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP IF EXISTS <column name>, named like a type
+ALTER TABLE t DROP IF EXISTS timestamp;
+--                 ^^ keyword.control.conditional.if.sql
+--                    ^^^^^^ support.function.sql
+--                           ^^^^^^^^^ meta.column-name.sql - storage
+--                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements

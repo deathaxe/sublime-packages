@@ -312,13 +312,23 @@ contexts:
   inside-alter-rename-clause:
     - meta_prepend: true
     # RENAME [ IF EXISTS ] <column name> TO <column name> [ AND <column name> TO <column name> ... ]
-    - include: pop-before-reserved-word
-    - include: cql-if-exists-clauses
+    - match: (?=[\w"])
+      set:
+        - cql-maybe-rename-column-and
+        - cql-maybe-rename-column-to
+        - expect-column-name
+
+  cql-maybe-rename-column-and:
     - match: \b(?i:and)\b
       scope: keyword.operator.logical.sql
+      set: inside-alter-rename-clause
+    - include: else-pop
+
+  cql-maybe-rename-column-to:
     - match: \b(?i:to)\b
       scope: keyword.other.sql
-    - include: expect-column-names
+      set: expect-column-name
+    - include: else-pop
 
   maybe-alter-target:
     - meta_prepend: true
@@ -388,16 +398,6 @@ contexts:
         - with-clause-meta
         - cql-inside-alter-table-with-clause
     - include: alter-rename-clauses
-
-  inside-alter-table-add-action:
-    # see <alter table instruction>: ADD [ IF NOT EXISTS ] <column definition>
-    - meta_prepend: true
-    - include: cql-if-exists-clauses
-
-  inside-alter-table-drop-action:
-    # see <alter table instruction>: DROP [ IF EXISTS ] <column name>
-    - meta_prepend: true
-    - include: cql-if-exists-clauses
 
   cql-inside-alter-table-with-clause:
     - include: cql-with-option-list
@@ -548,8 +548,8 @@ contexts:
       push: cql-maybe-update-parameters
     # IF NOT EXISTS | IF { EXISTS | <condition> [ AND <condition> ... ] }
     # <condition> ::= <simple selection> <operator> <term>
-    # (the conditions are expressions of the statement)
-    - include: cql-if-exists-clauses
+    # (NOT, EXISTS and the conditions are expressions of the statement)
+    - include: if-keywords
 
   cql-maybe-update-parameters:
     # <update parameter> ::= { TIMESTAMP | TTL } { <integer> | <bind marker> }
@@ -860,15 +860,6 @@ contexts:
       scope: storage.modifier.cql
       pop: 1
     - include: else-pop
-
-###[ IF EXISTS PREDICATES ]####################################################
-
-  cql-if-exists-clauses:
-    # <if exists clause> ::= IF [ NOT ] EXISTS
-    # (vendor extension of CREATE, ALTER and DROP statements, not ISO)
-    - include: if-keywords
-    - include: not-operators
-    - include: exists-keywords
 
 ###[ TYPES ]###################################################################
 
