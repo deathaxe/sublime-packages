@@ -3188,7 +3188,7 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
     - match: \b(?i:raise)\b
       scope: keyword.control.flow.raise.psql
-      set:
+      push:
         - pgsql-inside-raise-statement
         - pgsql-maybe-raise-level
 
