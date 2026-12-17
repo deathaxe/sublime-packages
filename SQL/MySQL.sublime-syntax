@@ -2521,14 +2521,6 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  character-set-clauses:
-    # <character set clause> ::= { CHARACTER SET | CHARSET } <character set name>
-    # https://dev.mysql.com/doc/refman/26.10/en/charset-column.html
-    - meta_prepend: true
-    - match: \b(?i:charset)\b
-      scope: keyword.other.sql
-      push: expect-character-set-name
-
   expressions:
     - meta_prepend: true
     # trigger bodies: NEW.<column name> / OLD.<column name> (also outside of triggers, where NEW
@@ -3725,6 +3717,30 @@ contexts:
     - meta_prepend: true
     - include: string-escapes
 
+###[ CHARACTER SET CLAUSES ]###################################################
+
+  character-set-clauses:
+    # <character set clause> ::= { CHARACTER SET | CHARSET } <character set name>
+    # https://dev.mysql.com/doc/refman/26.10/en/charset-column.html
+    - meta_prepend: true
+    - match: \b(?i:charset)\b
+      scope: keyword.other.sql
+      push: expect-character-set-name
+
+  mysql-maybe-character-set-value:
+    # [ = ] <character set name>
+    - include: assignment-operators
+    - match: (?=\S)
+      set: expect-character-set-name
+
+###[ COLLATE CLAUSES ]#########################################################
+
+  mysql-maybe-collation-value:
+    # [ = ] <collation name>
+    - include: assignment-operators
+    - match: (?=\S)
+      set: expect-collation-name
+
 ###[ COMMENT CLAUSES ]#########################################################
 
   mysql-comment-keywords:
@@ -3778,18 +3794,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
     - match: \b(?i:interval)\b
       scope: storage.type.interval.sql
-
-  mysql-maybe-character-set-value:
-    # [ = ] <character set name>
-    - include: assignment-operators
-    - match: (?=\S)
-      set: expect-character-set-name
-
-  mysql-maybe-collation-value:
-    # [ = ] <collation name>
-    - include: assignment-operators
-    - match: (?=\S)
-      set: expect-collation-name
 
 ###[ OBJECTS ]#################################################################
 

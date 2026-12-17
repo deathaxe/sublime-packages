@@ -5357,18 +5357,6 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  character-set-clauses:
-    # CHARACTER SET <character set specification>
-    - match: \b(?i:character)\b
-      scope: keyword.other.sql
-      push: maybe-character-set-keyword
-
-  maybe-character-set-keyword:
-    - match: \b(?i:set)\b
-      scope: keyword.other.sql
-      set: expect-character-set-name
-    - include: else-pop
-
   new-specifications:
     # used by ANSI SQL
     # <new specification> ::= NEW <path-resolved user-defined type name> <SQL argument list>
@@ -5487,13 +5475,6 @@ contexts:
       scope: keyword.control.conditional.when.sql
     - include: then-keywords
     - include: else-keywords
-
-  collate-clauses:
-    # <collate clause> ::= COLLATE <collation name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collate-clause
-    - match: \b(?i:collate)\b
-      scope: keyword.other.sql
-      push: expect-collation-name
 
   collection-constructors:
     - match: \b(?i:array|multiset)\b
@@ -8057,6 +8038,29 @@ contexts:
     - include: pop-before-statement-end
     - include: assignment-as-operators
     - include: expect-types
+
+###[ CHARACTER SET CLAUSES ]###################################################
+
+  character-set-clauses:
+    # CHARACTER SET <character set specification>
+    - match: \b(?i:character)\b
+      scope: keyword.other.sql
+      push: maybe-character-set-keyword
+
+  maybe-character-set-keyword:
+    - match: \b(?i:set)\b
+      scope: keyword.other.sql
+      set: expect-character-set-name
+    - include: else-pop
+
+###[ COLLATE CLAUSES ]#########################################################
+
+  collate-clauses:
+    # <collate clause> ::= COLLATE <collation name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collate-clause
+    - match: \b(?i:collate)\b
+      scope: keyword.other.sql
+      push: expect-collation-name
 
 ###[ DESCRIPTOR CLAUSES ]######################################################
 
