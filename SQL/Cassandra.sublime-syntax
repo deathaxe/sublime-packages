@@ -98,8 +98,9 @@ contexts:
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
   inside-create-role-with-clause:
+    # <create role with clause> ::= WITH <role options>
     # <create role statement> ::= CREATE ROLE [ IF NOT EXISTS ] <role name>
-    #   [ WITH <role options> ]
+    #   [ <create role with clause> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
     - meta_prepend: true
     - include: cql-with-option-list
@@ -163,7 +164,8 @@ contexts:
     - include: cql-using-class-clauses
 
   cql-using-class-clauses:
-    # USING <string literal> (index type, trigger class)
+    # <using class clause> ::= USING <string literal>
+    # (the class of an index type or trigger)
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: maybe-single-string
@@ -275,7 +277,7 @@ contexts:
 
   cql-copy-statement:
     # <copy statement> ::= COPY <table name> [ ( <column name> [ , <column name> ... ] ) ]
-    #   { FROM | TO } <file name> [ WITH <copy option> = <expression> [ AND ... ] ]
+    #   { FROM | TO } <file name> [ <copy with clause> ]
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
     - match: \b(?i:copy)\b
@@ -297,7 +299,7 @@ contexts:
     - include: sql-fragments
 
   cql-inside-copy-with-clause:
-    # see <copy statement>: WITH <copy option> = <expression> [ AND ... ]
+    # <copy with clause> ::= WITH <copy option> = <expression> [ AND ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
     - include: cql-with-option-list
     - include: else-pop
@@ -344,7 +346,8 @@ contexts:
     - include: inside-alter-common-statement
 
   cql-alter-with-clauses:
-    # WITH <options> | <role options> | <table options> (ALTER KEYSPACE | ROLE | MATERIALIZED VIEW)
+    # <alter with clause> ::= WITH { <options> | <role options> | <table options> }
+    # (ALTER KEYSPACE | ROLE | MATERIALIZED VIEW)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -352,6 +355,7 @@ contexts:
         - cql-inside-alter-with-clause
 
   cql-inside-alter-with-clause:
+    # see <alter with clause>
     - include: cql-with-option-list
     - include: else-pop
 
@@ -736,7 +740,7 @@ contexts:
     # <grant permission statement> ::= GRANT <permissions> ON <resource> TO <role name>
     # <revoke permission statement> ::= REVOKE <permissions> ON <resource> FROM <role name>
     # <resource> ::= ALL KEYSPACES | KEYSPACE <keyspace name> | [ TABLE ] <table name>
-    #   | ALL ROLES | ROLE <role name> | ALL FUNCTIONS [ IN KEYSPACE <keyspace name> ]
+    #   | ALL ROLES | ROLE <role name> | <grant on all functions clause>
     #   | FUNCTION <function name> ( [ <data type> [ , <data type> ... ] ] )
     #   | ALL MBEANS | { MBEAN | MBEANS } <string literal>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
@@ -769,7 +773,7 @@ contexts:
     - include: else-pop
 
   cql-inside-grant-on-all-functions-clause:
-    # [ IN KEYSPACE <keyspace name> ]
+    # <grant on all functions clause> ::= ALL FUNCTIONS [ IN KEYSPACE <keyspace name> ]
     - match: \b(?i:in)\b
       scope: keyword.other.sql
     - include: cql-keyspace-resource
