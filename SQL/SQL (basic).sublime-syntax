@@ -4687,73 +4687,6 @@ contexts:
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
     - include: statement-labels
     - include: psm-end-keywords
-    # <signal statement> ::= SIGNAL <signal value> [ <set signal information> ]
-    # <resignal statement> ::= RESIGNAL [ <signal value> ] [ <set signal information> ]
-    # <signal value> ::= <condition name> | <sqlstate value>
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-statement
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#resignal-statement
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-value
-    - match: \b(?i:signal|resignal)\b
-      scope: keyword.control.flow.signal.sql
-      push:
-        - maybe-set-signal-information
-        - condition-value
-
-  condition-value:
-    # <condition value> ::= <sqlstate value> | <condition name> | SQLEXCEPTION | SQLWARNING
-    #   | NOT FOUND
-    # <sqlstate value> ::= SQLSTATE [ VALUE ] <character string literal>
-    # (the <condition name> of RESIGNAL is optional)
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#sqlstate-value
-    - match: \b(?i:sqlstate)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-single-string
-        - maybe-sqlstate-value-keyword
-    - match: \b{{psm_condition_values}}\b
-      scope: constant.language.condition.sql
-      pop: 1
-    - match: \b(?i:not)\b
-      scope: constant.language.condition.sql
-      set: maybe-not-found-keyword
-    - include: expect-variable-name
-
-  maybe-not-found-keyword:
-    - match: \b(?i:found)\b
-      scope: constant.language.condition.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-sqlstate-value-keyword:
-    - match: \b(?i:value)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-set-signal-information:
-    # <set signal information> ::= SET <signal information item list>
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#set-signal-information
-    - match: \b(?i:set)\b
-      scope: keyword.other.sql
-      set: maybe-signal-information-item-list
-    - include: else-pop
-
-  maybe-signal-information-item-list:
-    # <signal information item list> ::=
-    #   <signal information item> [ { , <signal information item> }... ]
-    # <signal information item> ::=
-    #   <condition information item name> = <simple value specification>
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item-list
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name
-    - match: \b(?:{{condition_information_items}}|{{additional_condition_information_items}})\b
-      scope: variable.language.diagnostics.sql
-      push:
-        - set-clause-value
-        - maybe-set-clause-operator
-    - include: comma-separators
-    - include: else-pop
 
   psm-end-keywords:
     # see <if statement>, <loop statement>, <while statement>, <repeat statement>,
@@ -4793,6 +4726,82 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.loop.repeat.sql
     - include: immediately-pop
+
+  signal-statement:
+    # used by AnsiSQL and MySQL
+    # <signal statement> ::= SIGNAL <signal value> [ <set signal information> ]
+    # <resignal statement> ::= RESIGNAL [ <signal value> ] [ <set signal information> ]
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-statement
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#resignal-statement
+    - match: \b(?i:signal|resignal)\b
+      scope: keyword.control.flow.signal.sql
+      set:
+        - maybe-set-signal-information
+        - maybe-signal-value
+
+  maybe-set-signal-information:
+    # <set signal information> ::= SET <signal information item list>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#set-signal-information
+    - match: \b(?i:set)\b
+      scope: keyword.other.sql
+      set: maybe-signal-information-item-list
+    - include: else-pop
+
+  maybe-signal-information-item-list:
+    # <signal information item list> ::=
+    #   <signal information item> [ { , <signal information item> }... ]
+    # <signal information item> ::=
+    #   <condition information item name> = <simple value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item-list
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-information-item
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name
+    - match: \b(?:{{condition_information_items}}|{{additional_condition_information_items}})\b
+      scope: variable.language.diagnostics.sql
+      push:
+        - set-clause-value
+        - maybe-set-clause-operator
+    - include: comma-separators
+    - include: else-pop
+
+  maybe-signal-value:
+    # <signal value> ::= <condition name> | <sqlstate value>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-value
+    # (optional after RESIGNAL, missing before END, no reserved word in every dialect; the
+    # condition name pops before reserved words like SET)
+    - include: pop-before-end
+    - include: condition-value
+
+  condition-value:
+    # <condition value> ::= <sqlstate value> | <condition name> | SQLEXCEPTION | SQLWARNING
+    #   | NOT FOUND
+    # <sqlstate value> ::= SQLSTATE [ VALUE ] <character string literal>
+    # (the <condition name> of RESIGNAL is optional)
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#sqlstate-value
+    - match: \b(?i:sqlstate)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-single-string
+        - maybe-sqlstate-value-keyword
+    - match: \b{{psm_condition_values}}\b
+      scope: constant.language.condition.sql
+      pop: 1
+    - match: \b(?i:not)\b
+      scope: constant.language.condition.sql
+      set: maybe-not-found-keyword
+    - include: expect-variable-name
+
+  maybe-not-found-keyword:
+    - match: \b(?i:found)\b
+      scope: constant.language.condition.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-sqlstate-value-keyword:
+    - match: \b(?i:value)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   then-keywords:
     # THEN of CASE expressions and IF statements

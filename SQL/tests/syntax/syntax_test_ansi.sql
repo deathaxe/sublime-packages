@@ -5420,6 +5420,42 @@ CREATE PROCEDURE p() BEGIN
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
 
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN IF <search condition> THEN SIGNAL <condition name> ; END IF ; IF <search condition> THEN RESIGNAL END IF ; SIGNAL <sqlstate value> <set signal information> ; RESIGNAL <set signal information> ; END (signal value on the next line or missing)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  IF a THEN SIGNAL
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
+--          ^^^^^^ keyword.control.flow.signal.sql
+    c; END IF;
+--^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
+--           ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
+--  ^ variable.other.sql
+--     ^^^^^^ keyword.control.conditional.endif.sql
+  IF b THEN RESIGNAL
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
+--          ^^^^^^^^ keyword.control.flow.signal.sql
+  END IF;
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql keyword.control.conditional.endif.sql
+--      ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
+  SIGNAL SQLSTATE '45000'
+--^^^^^^ keyword.control.flow.signal.sql
+--       ^^^^^^^^ keyword.other.sql
+--                ^^^^^^^ meta.string.sql string.quoted.single.sql
+    SET MESSAGE_TEXT = 'x';
+--  ^^^ keyword.other.sql
+--      ^^^^^^^^^^^^ variable.language.diagnostics.sql
+--                   ^ keyword.operator.assignment.sql
+  RESIGNAL SET MESSAGE_TEXT = 'y';
+--^^^^^^^^ keyword.control.flow.signal.sql
+--         ^^^ keyword.other.sql
+--             ^^^^^^^^^^^^ variable.language.diagnostics.sql
+  SIGNAL
+--^^^^^^ keyword.control.flow.signal.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------

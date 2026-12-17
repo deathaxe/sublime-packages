@@ -1789,6 +1789,7 @@ contexts:
     - include: leave-statement
     - include: loop-statement
     - include: repeat-statement
+    - include: signal-statement
     - include: while-statement
     - include: psm-statements
 
