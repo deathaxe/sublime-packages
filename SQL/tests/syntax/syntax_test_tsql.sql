@@ -26397,7 +26397,7 @@ BEGIN
 
 -- SET <local variable> = <expression>
       SET @fileName = @path + @name + '_' + @fileDate + '.BAK'
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.set.sql
 --    ^^^ keyword.other.verb.session.sql
 --        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --         ^^^^^^^^ variable.other.readwrite.sql
@@ -26421,9 +26421,9 @@ BEGIN
 
 -- BACKUP DATABASE <database name var> TO DISK = <physical device name var>
       BACKUP DATABASE @name TO DISK = @fileName
--- <- meta.block.sql meta.statement.set.sql - meta.statement.backup
---^^^^ meta.block.sql meta.statement.set.sql - meta.statement.backup
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.backup.sql - meta.statement.set
+-- <- meta.statement.loop.while.sql meta.block.sql meta.statement.set.sql - meta.statement.backup
+--^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.set.sql - meta.statement.backup
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.backup.sql - meta.statement.set
 --    ^^^^^^ keyword.other.verb.admin.sql
 --           ^^^^^^^^ keyword.other.sql
 --                    ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -26436,9 +26436,9 @@ BEGIN
 
 -- FETCH NEXT FROM <cursor name> INTO <variable name>
       FETCH NEXT FROM db_cursor INTO @name
--- <- meta.block.sql meta.statement.backup.sql - meta.statement.cursor
---^^^^ meta.block.sql meta.statement.backup.sql - meta.statement.cursor
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.cursor.sql - meta.statement.backup
+-- <- meta.statement.loop.while.sql meta.block.sql meta.statement.backup.sql - meta.statement.cursor
+--^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.backup.sql - meta.statement.cursor
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.cursor.sql - meta.statement.backup
 --    ^^^^^ keyword.other.verb.dml.sql
 --          ^^^^ keyword.other.sql
 --               ^^^^ keyword.other.sql
@@ -26463,10 +26463,10 @@ END
 
 -- WHILE <boolean expression> <sql statement>
 WHILE @i < 10 SET @i += 1;
--- <-  keyword.control.loop.sql - meta.statement
---^^^^^^^^^^^^ - meta.statement
---            ^^^^^^^^^^^ meta.statement.set.sql
---                       ^ - meta.statement
+-- <-  keyword.control.loop.sql - meta.statement.select
+--^^^^^^^^^^^^ - meta.statement.select
+--            ^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.set.sql
+--                       ^ - meta.statement.select
 --^^^ keyword.control.loop.sql
 --    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --     ^ variable.other.readwrite.sql
@@ -26481,16 +26481,16 @@ WHILE @i < 10 SET @i += 1;
 
 -- WHILE <boolean expression> BEGIN IF <boolean expression> BREAK ; <sql statement> CONTINUE ; END
 WHILE @i < 10
--- <-  keyword.control.loop.sql - meta.statement
---^^^^^^^^^^^ - meta.statement
+-- <-  keyword.control.loop.sql - meta.statement.select
+--^^^^^^^^^^^ - meta.statement.select
 --^^^ keyword.control.loop.sql
 --    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --     ^ variable.other.readwrite.sql
 --       ^ keyword.operator.comparison.sql
 --         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
---^^^ meta.block.sql - meta.statement
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement.select
+--^^^ meta.block.sql - meta.statement.select
 --^^^ keyword.control.flow.begin.sql
     IF @i = 5 BREAK;
 --  ^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement.select
@@ -26502,8 +26502,8 @@ BEGIN
 --            ^^^^^ keyword.control.flow.break.tsql
 --                 ^ punctuation.terminator.statement.sql
     SET @i += 1;
---  ^^^^^^^^^^^ meta.block.sql meta.statement.set.sql
---             ^ meta.block.sql - meta.statement
+--  ^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.set.sql
+--             ^ meta.block.sql - meta.statement.select
 --  ^^^ keyword.other.verb.session.sql
 --      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --       ^ variable.other.readwrite.sql
@@ -26511,16 +26511,16 @@ BEGIN
 --            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --             ^ punctuation.terminator.statement.sql
     CONTINUE;
---  ^^^^^^^^^ meta.block.sql - meta.statement
+--  ^^^^^^^^^ meta.block.sql - meta.statement.select
 --  ^^^^^^^^ keyword.control.flow.continue.sql
 --          ^ punctuation.terminator.statement.sql
 END
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
---^ meta.block.sql - meta.statement
+-- <- meta.block.sql keyword.control.flow.end.sql - meta.statement.select
+--^ meta.block.sql - meta.statement.select
 --^ keyword.control.flow.end.sql
 
 -- END WHILE (no T-SQL keyword)
-END WHILE
+END WHILE;
 -- <- keyword.control.flow.end.sql - keyword.control.loop.end
 --^ keyword.control.flow.end.sql
 --  ^^^^^ keyword.control.loop.sql
@@ -26532,10 +26532,10 @@ EXIT
 
 -- WHILE ( <query expression> ) > <value> <sql statement>
 WHILE (SELECT a FROM t) > 0 BREAK;
--- <- keyword.control.loop.sql - meta.statement
---^^^^^ - meta.statement
---     ^^^^^^^^^^^^^^^ meta.statement.select.sql
---                    ^^^^^^^^^^^^ - meta.statement
+-- <- keyword.control.loop.sql - meta.statement.select
+--^^^^^ - meta.statement.select
+--     ^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.select.sql
+--                    ^^^^^^^^^^^^ - meta.statement.select
 --^^^ keyword.control.loop.sql
 --    ^ punctuation.section.group.begin.sql
 --     ^^^^^^ keyword.other.verb.dml.sql
@@ -26550,11 +26550,53 @@ WHILE (SELECT a FROM t) > 0 BREAK;
 
 -- WHILE <variable> < <value> ( <query expression> ) UNION ( <query expression> )
 WHILE @i < 10 (SELECT 1) UNION (SELECT 2);
--- <- keyword.control.loop.sql - meta.statement
---^^^^^^^^^^^ - meta.statement
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- keyword.control.loop.sql - meta.statement.select
+--^^^^^^^^^^^ - meta.statement.select
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.select.sql
 --            ^ meta.group.sql punctuation.section.group.begin.sql
 --                       ^^^^^ keyword.other.sql
+
+-- WHILE <boolean expression> BEGIN <sql statement> ... END ; (the block and its terminator belong to the loop)
+WHILE @i < 10
+-- <- meta.statement.loop.while.sql keyword.control.loop.sql
+--^^^^^^^^^^^ meta.statement.loop.while.sql
+--    ^^ variable.other.readwrite.sql
+BEGIN
+-- <- meta.statement.loop.while.sql meta.block.sql keyword.control.flow.begin.sql
+    SET @i += 1;
+-- <- meta.statement.loop.while.sql meta.block.sql
+--^^ meta.statement.loop.while.sql meta.block.sql - meta.statement.set
+--  ^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.set.sql
+--             ^ meta.statement.loop.while.sql meta.block.sql - meta.statement.set
+    IF @i = 5 BREAK;
+-- <- meta.statement.loop.while.sql meta.block.sql - meta.statement.conditional.if.sql
+--  ^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.conditional.if.sql
+--            ^^^^^ keyword.control.flow.break.tsql
+END;
+-- <- meta.statement.loop.while.sql meta.block.sql keyword.control.flow.end.sql
+-- ^ meta.statement.loop.while.sql punctuation.terminator.statement.sql - meta.block
+SELECT 1;
+-- <- meta.statement.select.sql - meta.statement.loop
+
+-- WHILE <boolean expression> IF <boolean expression> BREAK ELSE <sql statement> ;
+WHILE @i < 10 IF @i = 5 BREAK ELSE SET @i += 1;
+-- <- meta.statement.loop.while.sql - meta.statement.conditional.if.sql keyword.control.loop.sql
+--^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.conditional.if.sql
+--            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.conditional.if.sql - meta.statement.set
+--                                 ^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.conditional.if.sql meta.statement.set.sql
+--                                            ^ meta.statement.loop.while.sql meta.statement.conditional.if.sql - meta.statement.set
+--            ^^ keyword.control.conditional.if.sql
+--                      ^^^^^ keyword.control.flow.break.tsql
+--                            ^^^^ keyword.control.conditional.else.sql
+SELECT 1;
+-- <- meta.statement.select.sql - meta.statement.loop - meta.statement.conditional
+
+-- WHILE <boolean expression> GO (missing statement: the batch ends)
+WHILE @i < 10
+-- <- meta.statement.loop.while.sql keyword.control.loop.sql
+--^^^^^^^^^^^ meta.statement.loop.while.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement.loop
 
 -- ----------------------------------------------------------------------------
 -- WITH statements
