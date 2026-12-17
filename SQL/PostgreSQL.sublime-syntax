@@ -141,6 +141,8 @@ contexts:
     - include: pop-before-next-item
     - include: pop-before-terminator
     - include: expressions-or-column-names
+    # <reserved keyword> (def_arg of the PostgreSQL grammar)
+    - include: reserved-words
 
   pgsql-inside-create-definition-statement:
     # rest of CREATE AGGREGATE | OPERATOR | TEXT SEARCH ... statements: see <definition>
@@ -186,6 +188,7 @@ contexts:
       scope: keyword.operator.sql
     - match: (?=\b(?:{{simple_types}}|{{types_with_optional_number}})\b)
       push: expect-type
+    # <reserved keyword> (def_arg of the PostgreSQL grammar)
     - include: reserved-words
     - include: other-names
 
@@ -1344,6 +1347,7 @@ contexts:
       scope: storage.modifier.psql
     - include: equals-assignment-operators
     - include: expressions-or-column-names
+    - include: reserved-words
 
   pgsql-maybe-type-option-value:
     - match: '='
@@ -3042,6 +3046,7 @@ contexts:
     - match: \b(?i:where)\b
       scope: keyword.other.sql
     - include: pop-before-terminator
+    - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
   pgsql-inside-conflict-on-clause:
@@ -3149,6 +3154,7 @@ contexts:
     - match: (?=\b{{for_loop_body_begin}}\b)
       pop: 1
     - include: pop-before-terminator
+    - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
   pgsql-inside-raise-statement:
@@ -3762,6 +3768,7 @@ contexts:
   pgsql-assignment-subscript:
     - include: brackets-end
     - include: pop-before-terminator
+    - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################

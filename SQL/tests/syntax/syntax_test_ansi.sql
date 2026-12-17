@@ -14569,6 +14569,53 @@ SELECT * FROM TABLE(f(TABLE (t, JOIN)));
 --                           ^ meta.table-name.sql
 --                              ^^^^ keyword.other.sql - meta.table-name
 
+-- <window specification> ::= ( [ <window partition clause> ] ... <reserved word> ) (a reserved word stays a keyword)
+SELECT RANK() OVER (PARTITION BY a JOIN) FROM t;
+--                                 ^^^^ meta.statement.select.sql meta.group.sql keyword.other.sql - meta.column-name
+
+-- <array value constructor> ::= ARRAY [ <array element> , <reserved word> ] (a reserved word stays a keyword)
+SELECT ARRAY[1, JOIN], ARRAY??(1, JOIN??);
+--              ^^^^ meta.statement.select.sql meta.brackets.sql keyword.other.sql
+--                                ^^^^ meta.statement.select.sql meta.brackets.sql keyword.other.sql
+
+-- <within group specification> ::= WITHIN GROUP ( <reserved word> ) (a reserved word stays a keyword)
+SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (JOIN) FROM t;
+--                                        ^^^^ meta.statement.select.sql meta.group.sql keyword.other.sql
+
+-- <filter clause> ::= FILTER ( WHERE <search condition> <reserved word> ) (a reserved word stays a keyword)
+SELECT COUNT(*) FILTER (WHERE a JOIN) FROM t;
+--                              ^^^^ meta.aggregate-filter.sql meta.group.sql keyword.other.sql
+
+-- <function call> ( <argument> , <reserved word> ) (a reserved word stays a keyword)
+SELECT LISTAGG(a, JOIN), EXTRACT(JOIN), JSON_OBJECT(JOIN), NORMALIZE(JOIN), SUBSTRING_REGEX(JOIN), TRIM(JOIN), TRANSLATE(a USING JOIN);
+--                ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                               ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                                                  ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                                                                   ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                                                                                          ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                                                                                                      ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                                                                                                                               ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+
+-- TABLE ( <routine name> ( TABLE <table name> <reserved word> ) ) (a reserved word ends the table argument)
+SELECT * FROM TABLE(f(TABLE t JOIN));
+--                            ^^^^ meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql keyword.other.sql - meta.table-name
+
+-- GRAPH_TABLE ( <graph name> MATCH <path pattern> COLUMNS ( <column> , <reserved word> ) ) (a reserved word stays a keyword)
+SELECT * FROM GRAPH_TABLE (g MATCH (a) COLUMNS (a.b, JOIN));
+--                                                   ^^^^ meta.function-call.sql meta.group.sql meta.group.sql keyword.other.sql
+
+-- MATCH_RECOGNIZE ( <reserved word> ) (a reserved word stays a keyword)
+SELECT * FROM t MATCH_RECOGNIZE (JOIN);
+--                               ^^^^ meta.statement.select.sql meta.group.match-recognize.sql keyword.other.sql
+
+-- INSERT INTO <table name> ( <column name> , <reserved word> ) VALUES ... (a reserved word is no column name)
+INSERT INTO t (a, JOIN) VALUES (1, 2);
+--                ^^^^ meta.statement.insert.sql meta.group.table-columns.sql keyword.other.sql - meta.column-name
+
+-- CREATE PROPERTY GRAPH <graph name> VERTEX TABLES ( <table name> PROPERTIES ( <column name> , <reserved word> ) ) (a reserved word stays a keyword)
+CREATE PROPERTY GRAPH g VERTEX TABLES (t PROPERTIES (a, JOIN));
+--                                                      ^^^^ meta.graph.sql meta.group.sql meta.group.sql keyword.other.sql - meta.column-name
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

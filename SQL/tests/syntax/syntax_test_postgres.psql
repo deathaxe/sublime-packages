@@ -6994,6 +6994,11 @@ CREATE INDEX i ON t USING hash ((lower(a))) WITH (fillfactor = 70) TABLESPACE fa
 --                                                                            ^^^^ meta.index.sql meta.other-name.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
+-- WITH ( <storage parameter> = <reserved word> ) (def_arg: a reserved keyword is a value)
+CREATE TABLE t (a int) WITH (fillfactor = JOIN);
+--                           ^^^^^^^^^^ meta.clause.with.sql meta.group.sql variable.parameter.psql
+--                                        ^^^^ meta.clause.with.sql meta.group.sql keyword.other.sql - meta.column-name
+
 -- CREATE INDEX <index name> ON <table name> ( <column name> DESC NULLS LAST ) NULLS DISTINCT
 CREATE INDEX i ON t (a DESC NULLS LAST) NULLS DISTINCT;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
@@ -10478,6 +10483,10 @@ CREATE TYPE r AS RANGE (SUBTYPE = float8, SUBTYPE_DIFF = float8mi);
 --                                                               ^ punctuation.section.group.end.sql
 --                                                                ^ punctuation.terminator.statement.sql
 
+-- CREATE TYPE <type name> AS RANGE ( SUBTYPE = <subtype> , <reserved word> ) (a reserved word stays a keyword)
+CREATE TYPE r AS RANGE (SUBTYPE = float8, JOIN);
+--                                        ^^^^ meta.type.sql meta.group.sql keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE USER MAPPING statements
 -- ----------------------------------------------------------------------------
@@ -10853,6 +10862,14 @@ DO $$ BEGIN RAISE NOTICE 'x'; END $$;
 --                            ^^^ keyword.control.flow.end.sql
 --                                ^^ punctuation.section.block.end.psql
 --                                  ^ punctuation.terminator.statement.sql - meta.block
+
+-- FOR <variable name> IN <expression> .. <expression> <reserved word> LOOP (a reserved word ends the range)
+DO $$ BEGIN FOR i IN 1..10 JOIN LOOP END LOOP; END $$;
+--                         ^^^^ meta.block.psql meta.block.sql keyword.other.sql
+
+-- <variable name> [ <subscript> <reserved word> ] := <expression> (a reserved word ends the subscript)
+DO $$ BEGIN a[1 JOIN] := 1; END $$;
+--              ^^^^ meta.block.sql meta.statement.assignment.sql keyword.other.sql
 
 -- DO LANGUAGE <language name> <dollar-quoted string constant>
 -- <block> ::= BEGIN <perform statement> END
@@ -13270,6 +13287,10 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b RETURN
 --                                                                        ^^^^^^^^^ keyword.other.dml.sql
 --                                                                                  ^^ meta.column-name.sql
 --                                                                                    ^ punctuation.terminator.statement.sql
+
+-- INSERT ... ON CONFLICT ( <index column name> ) WHERE <index predicate> <reserved word> DO NOTHING (a reserved word ends the predicate)
+INSERT INTO t VALUES (1) ON CONFLICT (a) WHERE b JOIN DO NOTHING;
+--                                               ^^^^ meta.statement.insert.sql keyword.other.sql
 
 -- INSERT INTO <table name> VALUES ( <expression> )
 --   ON CONFLICT ON CONSTRAINT <constraint name> DO NOTHING

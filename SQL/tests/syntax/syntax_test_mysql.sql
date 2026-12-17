@@ -1247,6 +1247,10 @@ ALTER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_id': id) FROM custome
 --                                                                       ^^^^^^^^^ meta.table-name.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
+-- JSON_DUALITY_OBJECT ( <reserved word> ) (a reserved word stays a keyword)
+SELECT JSON_DUALITY_OBJECT(JOIN);
+--                         ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+
 -- ALTER <sql security clause> JSON DUALITY VIEW <view name> AS <json duality select statement>
 ALTER SQL SECURITY DEFINER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_id': id) FROM t;
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.view
@@ -15182,6 +15186,10 @@ SELECT * FROM t WHERE MATCH (a, b) AGAINST ('x' IN BOOLEAN MODE);
 --                                                         ^^^^ storage.modifier.mysql
 --                                                             ^ punctuation.section.arguments.end.sql
 --                                                              ^ punctuation.terminator.statement.sql
+
+-- MATCH ( <column name> ) AGAINST ( <expression> <reserved word> ) (a reserved word stays a keyword)
+SELECT * FROM t WHERE MATCH (a) AGAINST ('x' JOIN);
+--                                           ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
 
 -- <full-text search expression> ::= MATCH ( <column name> ) AGAINST ( <expression>
 --   IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION | WITH QUERY EXPANSION )

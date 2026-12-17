@@ -5335,6 +5335,7 @@ contexts:
   tsql-declare-variable-value:
     - include: pop-before-comma
     - include: pop-before-statement-end
+    - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
   tsql-maybe-next-declaration:
@@ -5903,13 +5904,6 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       push: tsql-maybe-json-type
 
-  inside-generated-as-clause:
-    # see <generated always clause>: AS { ROW | TRANSACTION_ID | SEQUENCE_NUMBER } { START | END }
-    - meta_prepend: true
-    - match: \b(?i:transaction_id|sequence_number)\b
-      scope: storage.modifier.tsql
-      set: maybe-row-start-end-keyword
-
   maybe-column-modifier:
     - meta_prepend: true
     - include: collate-clauses
@@ -5923,6 +5917,13 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - match: \b(?i:hidden)\b
       scope: keyword.other.tsql
+
+  inside-generated-as-clause:
+    # see <generated always clause>: AS { ROW | TRANSACTION_ID | SEQUENCE_NUMBER } { START | END }
+    - meta_prepend: true
+    - match: \b(?i:transaction_id|sequence_number)\b
+      scope: storage.modifier.tsql
+      set: maybe-row-start-end-keyword
 
   tsql-maybe-json-type:
     - match: \b(?i:json)\b
@@ -5976,6 +5977,7 @@ contexts:
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: expressions-or-column-names
+    - include: reserved-words
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
@@ -6789,6 +6791,7 @@ contexts:
     # see <computed column definition>: [ PERSISTED [ NOT NULL ] ]
     - match: \b(?i:persisted)\b
       scope: storage.modifier.tsql
+    - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
   maybe-default-value:

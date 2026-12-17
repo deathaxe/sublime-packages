@@ -2759,6 +2759,7 @@ contexts:
         - with-clause-meta
         - mysql-inside-against-with-clause
     - include: expressions-or-column-names
+    - include: reserved-words
 
   mysql-inside-against-with-clause:
     - match: \b(?i:query)\b
@@ -2814,6 +2815,7 @@ contexts:
         - mysql-maybe-json-duality-annotation-list
     - include: key-value-separators
     - include: expressions-or-column-names
+    - include: reserved-words
 
   mysql-maybe-json-duality-annotation-list:
     - match: \(

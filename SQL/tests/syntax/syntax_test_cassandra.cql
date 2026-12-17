@@ -2609,6 +2609,10 @@ DELETE b, m['k'] FROM t USING TIMESTAMP 123 WHERE a = 1 IF EXISTS;
 --                                                         ^^^^^^ support.function.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
+-- DELETE <selection> <reserved word> FROM <table name> WHERE ... (a reserved word stays a keyword)
+DELETE a JOIN FROM t WHERE k = 1;
+--       ^^^^ meta.statement.delete.sql keyword.other.sql - meta.column-name
+
 -- DELETE FROM <table name> WHERE <where clause> IF <condition> AND <condition>
 DELETE FROM t WHERE a = 1 IF b = 2 AND c > 3;
 -- <- meta.statement.delete.sql keyword.other.verb.dml.sql

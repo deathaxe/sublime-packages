@@ -11813,6 +11813,10 @@ CREATE TABLE dbo.T1
 );
 -- <- meta.statement.create.sql meta.table.sql meta.group.table-columns punctuation.section.group.end
 
+-- CREATE TABLE <table name> ( <column name> AS <expression> <reserved word> ) (a reserved word ends the expression)
+CREATE TABLE t (a AS b JOIN);
+--                     ^^^^ meta.group.table-columns.sql keyword.other.sql - meta.computed-column-definition
+
 -- INSERT INTO <object> DEFAULT VALUES ;
 INSERT INTO T1 DEFAULT VALUES;
 -- <- meta.statement.insert.sql
@@ -13420,6 +13424,10 @@ DECLARE @Example INT = 5
 --               ^^^ storage.type
 --                   ^ keyword.operator
 --                     ^ constant.numeric
+
+-- DECLARE <local variable> <data type> = <value> <reserved word> (a reserved word ends the statement)
+DECLARE @a int = 1 JOIN;
+--                 ^^^^ keyword.other.sql - meta.statement
 
 -- DECLARE <local variable> <data type>
 DECLARE @name SYSNAME -- database name
@@ -21026,6 +21034,10 @@ SELECT @fileDate = CONVERT(VARCHAR(20),GETDATE(),112)
 --                                               ^^^ meta.number.integer.decimal constant.numeric.value
 --                                                  ^ punctuation.section.arguments.end
 --                                                   ^ - meta.function-call - meta.group
+
+-- CONVERT ( <data type> , <reserved word> ) (a reserved word stays a keyword)
+SELECT CONVERT(int, JOIN);
+--                  ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
 
 -- SELECT COALESCE ( <expression> , ... ) AS <column alias> , ISNULL ( <expression> , <expression>
 --   ) AS ...

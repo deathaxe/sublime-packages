@@ -32,6 +32,7 @@ contexts:
     # the remaining words of statements and SQL fragments
     # (statement list items take it after their statements, which own the WITH clauses)
     - include: expressions-or-column-names
+    - include: reserved-words
 
   statement:
     - include: declare-statement
@@ -615,6 +616,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: expressions-or-column-names
+    - include: reserved-words
 
   maybe-default-label-keyword:
     - match: \b(?i:label)\b
@@ -3986,6 +3988,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-window-frame-exclusion-keyword
     - include: expressions-or-column-names
+    - include: reserved-words
 
   maybe-current-row-keyword:
     - match: \b(?i:row)\b
@@ -4907,6 +4910,7 @@ contexts:
     - include: into-clauses
     - include: host-parameters
     - include: expressions
+    - include: reserved-words
 
   maybe-sql-statement-name:
     # <execute immediate statement> ::= EXECUTE IMMEDIATE <SQL statement variable>
@@ -5274,7 +5278,6 @@ contexts:
   expressions-or-column-names:
     - include: wildcard-identifiers
     - include: expressions
-    - include: reserved-words
     - include: column-names
 
   expressions:
@@ -5372,6 +5375,7 @@ contexts:
     - meta_scope: meta.brackets.sql
     - include: brackets-end
     - include: expressions-or-column-names
+    - include: reserved-words
 
   inside-collection-element-list-trigraph:
     - meta_scope: meta.brackets.sql
@@ -5379,6 +5383,7 @@ contexts:
       scope: punctuation.section.brackets.end.sql
       pop: 1
     - include: expressions-or-column-names
+    - include: reserved-words
 
   column-alias-clauses:
     # <as clause> ::= [ AS ] <column name>
@@ -5438,6 +5443,7 @@ contexts:
     - include: group-end
     - include: sort-order-keywords
     - include: expressions-or-column-names
+    - include: reserved-words
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -5458,6 +5464,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: expressions-or-column-names
+    - include: reserved-words
 
   expect-column-declaration:
     - include: column-declaration-list
@@ -5821,6 +5828,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: expressions-or-column-names
+    - include: reserved-words
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
@@ -5890,6 +5898,7 @@ contexts:
     - include: distinct-quantifiers
     - include: all-quantifiers
     - include: expressions-or-column-names
+    - include: reserved-words
 
   function-call-argument-list-end:
     - match: \)
@@ -5927,6 +5936,7 @@ contexts:
     - include: distinct-quantifiers
     - include: all-quantifiers
     - include: expressions-or-column-names
+    - include: reserved-words
 
   maybe-listagg-overflow-keyword:
     - match: \b(?i:overflow)\b
@@ -6118,6 +6128,7 @@ contexts:
     - include: function-call-argument-list-end
     - include: as-data-type-clauses
     - include: expressions-or-column-names
+    - include: reserved-words
 
   maybe-extract-argument-list:
     # <extract field> ::= <primary datetime field> | <time zone field>
@@ -6136,6 +6147,7 @@ contexts:
     - match: \b(?i:from)\b
       scope: keyword.other.sql
     - include: expressions-or-column-names
+    - include: reserved-words
 
   maybe-from-first-or-last:
     # (FROM FIRST | LAST is no FROM clause: FIRST and LAST are reserved)
@@ -6173,6 +6185,7 @@ contexts:
     - include: sort-order-keywords
     - include: json-clauses
     - include: expressions-or-column-names
+    - include: reserved-words
 
   maybe-normalize-argument-list:
     - meta_scope: meta.function-call.sql
@@ -6188,6 +6201,7 @@ contexts:
       scope: punctuation.separator.arguments.sql
       push: maybe-normal-form
     - include: expressions-or-column-names
+    - include: reserved-words
 
   maybe-normal-form:
     - match: \b{{normal_forms}}\b
@@ -6212,6 +6226,7 @@ contexts:
       scope: keyword.other.sql
     - include: char-length-units-clauses
     - include: expressions-or-column-names
+    - include: reserved-words
 
   char-length-units-clauses:
     # USING <char length units>
@@ -6250,6 +6265,7 @@ contexts:
       scope: keyword.other.sql
     - include: char-length-units-clauses
     - include: expressions-or-column-names
+    - include: reserved-words
 
   maybe-transcoding-argument-list:
     - meta_scope: meta.function-call.sql
@@ -6266,6 +6282,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-other-name
     - include: expressions-or-column-names
+    - include: reserved-words
 
   built-in-user-function-calls:
     - match: \b{{builtin_user_functions}}\b
@@ -6347,6 +6364,7 @@ contexts:
       scope: keyword.other.dml.sql
       push: maybe-when-empty-keyword
     - include: sort-order-keywords
+    - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
   maybe-when-empty-keyword:
@@ -6864,6 +6882,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: expressions-or-column-names
+    - include: reserved-words
 
 ###[ GROUPS EXPRESSIONS ]######################################################
 
@@ -7071,6 +7090,7 @@ contexts:
         2: keyword.operator.assignment.as.sql
     - include: sort-order-keywords
     - include: expressions-or-column-names
+    - include: reserved-words
 
   inside-match-recognize-with-clause:
     # see <row pattern rows per match>: ALL ROWS PER MATCH WITH UNMATCHED ROWS
@@ -7972,7 +7992,6 @@ contexts:
     - include: dynamic-parameters
     - include: host-parameters
     - include: indicator-parameter-clauses
-    - include: reserved-words
     - include: other-names
     - include: else-pop
 
@@ -8316,7 +8335,6 @@ contexts:
       push: expect-user-defined-type-name
     - match: \b{{general_value_specification_constants}}\b
       scope: constant.language.sql
-    - include: reserved-words
     - include: other-names
     - include: else-pop
 
@@ -8378,7 +8396,8 @@ contexts:
 
   reserved-words:
     # reserved words are never names: one that no rule of its context takes stays a keyword
-    # (name collections start at name_begin, which excludes reserved words)
+    # (name collections start at name_begin, which excludes reserved words);
+    # the fallback of groups and statement bodies, never of collections, names or values
     - match: \b{{reserved}}\b
       scope: keyword.other.sql
 
