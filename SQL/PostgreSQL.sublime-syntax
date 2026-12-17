@@ -3147,15 +3147,11 @@ contexts:
     # <if statement> ::= IF <expression> THEN <statement list>
     #   [ ELSIF <expression> THEN <statement list> ... ] [ ELSE <statement list> ] END IF
     # <loop statement> ::= [ << <label name> >> ] LOOP <statement list> END LOOP [ <label name> ]
-    # <continue statement> ::= CONTINUE [ <label name> ] [ WHEN <expression> ]
-    # <exit statement> ::= EXIT [ <label name> ] [ WHEN <expression> ]
     # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
     #   | RETURN QUERY <query expression>
     #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
     # (keywords: base rules; labels and WHEN: inside-exit-statement; RETURN NEXT | QUERY:
     # inside-return-statement)
@@ -3221,9 +3217,34 @@ contexts:
     - include: case-statement
     - include: if-statement
     - include: loop-statement
+    - include: pgsql-exit-statement
     - include: pgsql-for-statement
     - include: pgsql-foreach-statement
     - include: while-statement
+
+  pgsql-exit-statement:
+    # <exit statement> ::= EXIT [ <label name> ] [ WHEN <expression> ]
+    # <continue statement> ::= CONTINUE [ <label name> ] [ WHEN <expression> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE
+    - match: \b(?i:exit)\b
+      scope: keyword.control.flow.exit.sql
+      set: [pgsql-maybe-exit-when-keyword, pgsql-maybe-exit-label-name]
+    - match: \b(?i:continue)\b
+      scope: keyword.control.flow.continue.sql
+      set: [pgsql-maybe-exit-when-keyword, pgsql-maybe-exit-label-name]
+
+  pgsql-maybe-exit-label-name:
+    - include: pop-before-when
+    - match: (?=\S)
+      set: expect-label-name
+
+  pgsql-maybe-exit-when-keyword:
+    # (the statement list goes on with the condition, an expression)
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.when.sql
+      pop: 1
+    - include: else-pop
 
   pgsql-for-statement:
     # <integer for loop> ::= [ << <label name> >> ] FOR <variable name> IN [ REVERSE ] <expression>

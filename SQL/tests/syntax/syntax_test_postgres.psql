@@ -7343,6 +7343,87 @@ END;
 $$ LANGUAGE plpgsql;
 -- ^^^^^^^^ meta.function.sql storage.modifier.sql
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN LOOP EXIT ; EXIT <label name> ; EXIT <label name> WHEN <expression> ; CONTINUE WHEN <expression> ; CONTINUE <label name> ; END LOOP ; END ; $$ LANGUAGE plpgsql
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  LOOP
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql keyword.control.loop.sql
+    EXIT;
+--^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--  ^^^^ keyword.control.flow.exit.sql
+--      ^ punctuation.terminator.statement.sql
+    EXIT l1;
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--  ^^^^ keyword.control.flow.exit.sql
+--       ^^ meta.label-name.sql
+--         ^ punctuation.terminator.statement.sql
+    EXIT l1 WHEN x > 1
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--  ^^^^ keyword.control.flow.exit.sql
+--       ^^ meta.label-name.sql
+--          ^^^^ keyword.control.conditional.when.sql
+--               ^ meta.column-name.sql
+--                 ^ keyword.operator.comparison.sql
+      AND y;
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--    ^^^ keyword.operator.logical.sql
+--        ^ meta.column-name.sql
+--         ^ punctuation.terminator.statement.sql
+    CONTINUE WHEN x < 1;
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--  ^^^^^^^^ keyword.control.flow.continue.sql
+--           ^^^^ keyword.control.conditional.when.sql
+--                ^ meta.column-name.sql
+--                     ^ punctuation.terminator.statement.sql
+    CONTINUE l2;
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--  ^^^^^^^^ keyword.control.flow.continue.sql
+--           ^^ meta.label-name.sql
+--             ^ punctuation.terminator.statement.sql
+  END LOOP;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql keyword.control.loop.end.sql
+--        ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN LOOP EXIT WHEN <expression> END LOOP ; END ; $$ LANGUAGE plpgsql (missing terminator)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  LOOP EXIT WHEN x END LOOP;
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--                         ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+--     ^^^^ keyword.control.flow.exit.sql
+--          ^^^^ keyword.control.conditional.when.sql
+--               ^ meta.column-name.sql
+--                 ^^^^^^^^ keyword.control.loop.end.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN LOOP EXIT WHEN <expression> END LOOP ; END ; $$ LANGUAGE plpgsql (missing terminator)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  LOOP EXIT WHEN x END LOOP;
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--                         ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+--     ^^^^ keyword.control.flow.exit.sql
+--          ^^^^ keyword.control.conditional.when.sql
+--               ^ meta.column-name.sql
+--                 ^^^^^^^^ keyword.control.loop.end.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
