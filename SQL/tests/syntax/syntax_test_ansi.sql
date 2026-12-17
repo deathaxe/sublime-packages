@@ -2818,21 +2818,22 @@ CREATE FUNCTION f (x INTEGER) RETURNS INTEGER BEGIN ATOMIC
 --                                            ^^^^^ keyword.control.flow.begin.sql
 --                                                  ^^^^^^ keyword.control.flow.begin.sql
     CASE x
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.case
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.case
+--  ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
 --  ^^^^ keyword.control.conditional.case.sql
 --       ^ meta.column-name.sql
         WHEN 1 THEN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
 --      ^^^^ keyword.control.conditional.when.sql
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --             ^^^^ keyword.control.conditional.then.sql
             IF x > 0 THEN RETURN 1; END IF;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.if
---^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.if
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
---                                        ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.if
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.if
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.if
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.conditional.if.sql
+--                                        ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.if
 --          ^^ keyword.control.conditional.if.sql
 --             ^ meta.column-name.sql
 --               ^ keyword.operator.comparison.sql
@@ -2845,18 +2846,19 @@ CREATE FUNCTION f (x INTEGER) RETURNS INTEGER BEGIN ATOMIC
 --                                      ^^ keyword.control.conditional.endif.sql
 --                                        ^ punctuation.terminator.statement.sql
         ELSE
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
 --      ^^^^ keyword.control.conditional.else.sql
             RETURN 0;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
 --          ^^^^^^ keyword.control.flow.return.sql
 --                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                  ^ punctuation.terminator.statement.sql
     END CASE;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.case
 --  ^^^ keyword.control.conditional.end.sql
 --      ^^^^ keyword.control.conditional.end.sql
 --          ^ punctuation.terminator.statement.sql
@@ -3351,7 +3353,7 @@ BEGIN ATOMIC
 --                                                                                                                   ^^^^^^ keyword.control.conditional.endif.sql
 --                                                                                                                         ^ punctuation.terminator.statement.sql
 
--- ELSIF <search condition> THEN (PL/pgSQL, no SQL/PSM keyword)
+-- ELSIF <search condition> THEN (PL/pgSQL, no SQL/PSM keyword; THEN without IF statement)
         ELSIF i > 8 THEN LEAVE lbl;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -3359,7 +3361,7 @@ BEGIN ATOMIC
 --            ^ meta.column-name.sql
 --              ^ keyword.operator.comparison.sql
 --                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                  ^^^^ keyword.control.conditional.then.sql
+--                  ^^^^ - keyword.control
 --                       ^^^^^ keyword.control.flow.sql
 --                             ^^^ meta.label-name.sql
 --                                ^ punctuation.terminator.statement.sql
@@ -3423,12 +3425,14 @@ BEGIN ATOMIC
 -- CASE <case operand> WHEN <when operand list> THEN <SQL statement list>
 --   ELSE <SQL statement list> END CASE
     CASE i WHEN 0 THEN SET i = 1; ELSE SET i = 2; END CASE;
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.set
---                     ^^^^^^^^^ meta.statement.create.sql meta.statement.set.sql
---                              ^^^^^^^ meta.statement.create.sql - meta.statement.set
---                                     ^^^^^^^^^ meta.statement.create.sql meta.statement.set.sql
---                                              ^^^^^^^^^^^ meta.statement.create.sql - meta.statement.set
+-- <- meta.statement.create.sql - meta.statement.conditional.case
+--^^ meta.statement.create.sql - meta.statement.set - meta.statement.conditional.case
+--  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql - meta.statement.set
+--                     ^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql meta.statement.set.sql
+--                              ^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql - meta.statement.set
+--                                     ^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql meta.statement.set.sql
+--                                              ^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.case.sql - meta.statement.set
+--                                                        ^ meta.statement.create.sql - meta.statement.set - meta.statement.conditional.case
 --  ^^^^ keyword.control.conditional.case.sql
 --       ^ meta.column-name.sql
 --         ^^^^ keyword.control.conditional.when.sql
@@ -3766,11 +3770,12 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 
 -- CASE WHEN <search condition> THEN <SQL statement list> ... END CASE
     CASE WHEN a > b THEN SET a = b; WHEN a < b THEN SET b = a; END CASE;
---  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---                       ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.set.sql
---                                ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---                                                  ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.set.sql
---                                                           ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--                       ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.set.sql
+--                                ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--                                                  ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.set.sql
+--                                                           ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--                                                                     ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.case
 --  ^^^^ keyword.control.conditional.case.sql
 --       ^^^^ keyword.control.conditional.when.sql
 --            ^ meta.column-name.sql
@@ -4535,16 +4540,17 @@ CREATE PROCEDURE r() BEGIN
 --                 ^ punctuation.section.group.end.sql
 --                   ^^^^^ keyword.control.flow.begin.sql
     CASE WHEN (SELECT a FROM t) > 0 THEN (SELECT 1) UNION (SELECT 2);
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                            ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---                                       ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                                                ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                                                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                                                                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                                                                  ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.conditional.case
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.conditional.case
+--  ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
+--             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql
+--                            ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
+--                                       ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql
+--                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql meta.statement.select.sql
+--                                                ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql
+--                                                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql meta.statement.select.sql
+--                                                                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql
+--                                                                  ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
 --  ^^^^ keyword.control.conditional.case.sql
 --       ^^^^ keyword.control.conditional.when.sql
 --            ^ punctuation.section.group.begin.sql
@@ -4567,14 +4573,15 @@ CREATE PROCEDURE r() BEGIN
 --                                                                 ^ punctuation.section.group.end.sql
 --                                                                  ^ punctuation.terminator.statement.sql
     ELSE (SELECT 3) UNION (SELECT 4); END CASE;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---       ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                                  ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
+--^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
+--       ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql
+--        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql meta.statement.select.sql
+--                ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql
+--                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql meta.statement.select.sql
+--                                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql
+--                                  ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
+--                                            ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.conditional.case
 --  ^^^^ keyword.control.conditional.else.sql
 --       ^ punctuation.section.group.begin.sql
 --        ^^^^^^ keyword.other.verb.dml.sql
@@ -4657,8 +4664,8 @@ CREATE PROCEDURE p() BEGIN
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql - meta.statement.conditional.case
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql meta.statement.conditional.case.sql
 --                                ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql - meta.statement.conditional.case - meta.statement.select
---                                          ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql
---                                                  ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql - meta.statement.select
+--                                          ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql - meta.statement.conditional.case
+--                                                  ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql - meta.statement.select - meta.statement.conditional.case
 --                                                          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
 --^^ keyword.control.conditional.if.sql
 --   ^^^^ keyword.control.conditional.case.sql
@@ -4761,6 +4768,150 @@ END
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
 SELECT 2;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN CASE WHEN <search condition> THEN <statement> ; END CASE ; END
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  CASE WHEN CASE WHEN a THEN 1 ELSE 0 END = 1 THEN SELECT 1; END CASE;
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.case meta.statement.conditional.case
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.conditional.case.sql
+--                                       ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.case meta.statement.conditional.case - meta.statement.select
+--                                                 ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql
+--                                                         ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
+--                                                                   ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
+--^^^^ keyword.control.conditional.case.sql
+--     ^^^^ keyword.control.conditional.when.sql
+--          ^^^^ keyword.control.conditional.case.sql
+--               ^^^^ keyword.control.conditional.when.sql
+--                      ^^^^ keyword.control.conditional.then.sql
+--                             ^^^^ keyword.control.conditional.else.sql
+--                                    ^^^ keyword.control.conditional.end.sql
+--                                            ^^^^ keyword.control.conditional.then.sql
+--                                                 ^^^^^^ keyword.other.verb.dml.sql
+--                                                           ^^^^^^^^ keyword.control.conditional.end.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN CASE WHEN <search condition> THEN <statement> ; END CASE ; END
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  CASE WHEN a THEN SELECT 1; END
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^ keyword.control.conditional.case.sql
+--                           ^^^ keyword.control.conditional.end.sql
+  CASE;
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql keyword.control.conditional.end.sql
+--    ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
+  SELECT 2;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.statement.conditional
+--^^^^^^ keyword.other.verb.dml.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+SELECT 3;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN CASE <case operand> WHEN <when operand list> THEN CASE ... END CASE ; ELSE ... END CASE ; END
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  CASE x
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^ keyword.control.conditional.case.sql
+--     ^ meta.column-name.sql
+    WHEN 1, 2 THEN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--  ^^^^ keyword.control.conditional.when.sql
+--       ^ constant.numeric.value.sql
+--          ^ constant.numeric.value.sql
+--            ^^^^ keyword.control.conditional.then.sql
+      CASE y WHEN 3 THEN SELECT 1; END CASE;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.case meta.statement.conditional.case
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.case meta.statement.conditional.case
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.conditional.case.sql
+--                                         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.case meta.statement.conditional.case
+--    ^^^^ keyword.control.conditional.case.sql
+--           ^^^^ keyword.control.conditional.when.sql
+--                  ^^^^ keyword.control.conditional.then.sql
+--                                 ^^^^^^^^ keyword.control.conditional.end.sql
+    ELSE SELECT 2;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--  ^^^^ keyword.control.conditional.else.sql
+--       ^^^^^^ keyword.other.verb.dml.sql
+  END CASE;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql keyword.control.conditional.end.sql
+--        ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN CASE WHEN <search condition> THEN <statement> ; END (missing END CASE)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  CASE WHEN a THEN SELECT 1;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^ keyword.control.conditional.case.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN CASE WHEN <search condition> THEN <statement> ; END (missing END CASE, END ends the line)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  CASE WHEN a THEN SELECT 1;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--^^^^ keyword.control.conditional.case.sql
+END
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN CASE WHEN <search condition> THEN <expression> ... END CASE ; END (fragments without terminator)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  CASE WHEN a THEN foo WHEN b THEN bar ELSE baz END CASE;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql
+--                                                      ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
+--     ^^^^ keyword.control.conditional.when.sql
+--                     ^^^^ keyword.control.conditional.when.sql
+--                            ^^^^ keyword.control.conditional.then.sql
+--                                     ^^^^ keyword.control.conditional.else.sql
+--                                              ^^^^^^^^ keyword.control.conditional.end.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN CASE <case operand> <statement> ; END CASE ; END (missing WHEN)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  CASE x SELECT 1; END CASE;
+--^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
+--               ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
+--                         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
+--     ^ meta.column-name.sql
+--       ^^^^^^ keyword.other.verb.dml.sql
+--                 ^^^^^^^^ keyword.control.conditional.end.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN CASE ( <query expression> ) WHEN <when operand list> THEN <statement> ; END CASE ; END
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  CASE (SELECT a FROM t) WHEN 1 THEN SELECT 1; END CASE;
+--^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.group - meta.statement.select
+--     ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select
+--      ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.group.sql meta.statement.select.sql
+--                     ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.group.sql - meta.statement.select
+--                      ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.group - meta.statement.select
+--                                   ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql meta.statement.select.sql - meta.group
+--                                           ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.case.sql - meta.statement.select
+--                                                     ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
+--                     ^ punctuation.section.group.end.sql
+--                       ^^^^ keyword.control.conditional.when.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
@@ -10373,14 +10524,14 @@ SELECT * FROM t JOIN (SELECT id FROM u) AS s ON s.id = t.id;
 
 -- SELECT <searched case> FROM <table name>
 SELECT CASE WHEN a > (SELECT 1) THEN (SELECT 2) ELSE 0 END FROM t;
--- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.select meta.statement.select
---^^^^^ meta.statement.select.sql - meta.statement.conditional - meta.statement.select meta.statement.select
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.select meta.statement.select - meta.statement.conditional.case
+--^^^^^ meta.statement.select.sql - meta.statement.conditional - meta.statement.select meta.statement.select - meta.statement.conditional.case
 --     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.statement.select
 --                    ^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.statement.select meta.statement.select
 --                            ^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.statement.select
 --                                    ^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.statement.select meta.statement.select
 --                                            ^^^^^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.statement.select
---                                                        ^^^^^^^ meta.statement.select.sql - meta.statement.conditional - meta.statement.select meta.statement.select
+--                                                        ^^^^^^^ meta.statement.select.sql - meta.statement.conditional - meta.statement.select meta.statement.select - meta.statement.conditional.case
 --                                                               ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.control.conditional.case.sql
@@ -12250,10 +12401,10 @@ SELECT * FROM t WHERE a IS FALSE OR NOT b;
 
 -- <simple case> ::= CASE <case operand> WHEN <when operand list> THEN <result> ELSE <result> END
 SELECT CASE a WHEN 1 THEN 'one' WHEN 2 THEN 'two' ELSE 'many' END FROM t;
--- <- meta.statement.select.sql keyword.other.verb.dml.sql
---^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.statement.conditional.case
+--^^^^^ meta.statement.select.sql - meta.statement.conditional.case
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql
---                                                               ^^^^^^^ meta.statement.select.sql
+--                                                               ^^^^^^^ meta.statement.select.sql - meta.statement.conditional.case
 --                                                                      ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.control.conditional.case.sql

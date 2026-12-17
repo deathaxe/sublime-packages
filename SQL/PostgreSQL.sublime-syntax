@@ -3143,6 +3143,16 @@ contexts:
 
 ###[ CONTROL STATEMENTS ]######################################################
 
+  inside-return-statement:
+    # see <return statement>: RETURN NEXT | RETURN QUERY
+    - meta_prepend: true
+    - match: \b(?i:next)\b
+      scope: keyword.control.flow.return.sql
+      pop: 1
+    - match: \b(?i:query)\b
+      scope: keyword.control.flow.return.sql
+      set: maybe-query-expression-group
+
   control-flow-statements:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
     # <if statement> ::= IF <expression> THEN <statement list>
@@ -3199,16 +3209,6 @@ contexts:
       pop: 1
     - match: '{{simple_identifier}}'
       scope: entity.name.label.psql
-
-  inside-return-statement:
-    # see <return statement>: RETURN NEXT | RETURN QUERY
-    - meta_prepend: true
-    - match: \b(?i:next)\b
-      scope: keyword.control.flow.return.sql
-      pop: 1
-    - match: \b(?i:query)\b
-      scope: keyword.control.flow.return.sql
-      set: maybe-query-expression-group
 
   pgsql-inside-for-loop-clause:
     - match: \b(?i:in)\b
