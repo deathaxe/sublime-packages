@@ -5357,6 +5357,14 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
+  character-set-clauses:
+    # CHARACTER SET <character set specification>
+    - match: \b((?i:character))\s+((?i:set))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      push: expect-character-set-name
+
   new-specifications:
     # used by ANSI SQL
     # <new specification> ::= NEW <path-resolved user-defined type name> <SQL argument list>
@@ -8584,7 +8592,12 @@ contexts:
         - maybe-type-length-group
 
   maybe-after-type:
+    # <predefined type> ::= <character string type>
+    #   [ CHARACTER SET <character set specification> ] [ <collate clause> ] | ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
     # hook: dialects prepend type suffixes (PostgreSQL array bounds)
+    - include: character-set-clauses
+    - include: collate-clauses
     - include: else-pop
 
   maybe-interval-type-qualifier:
@@ -8727,6 +8740,19 @@ contexts:
   database-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.database-name.sql
+    - include: immediately-pop
+
+  expect-character-set-name:
+    # <character set specification> ::= <character set name> | ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-specification
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [character-set-name-meta, single-identifier]
+
+  character-set-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: support.constant.sql
     - include: immediately-pop
 
   expect-collation-name:

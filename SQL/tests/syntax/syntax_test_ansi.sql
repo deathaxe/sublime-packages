@@ -4990,6 +4990,27 @@ CREATE TABLE t (a JOIN, b int);
 --                      ^ meta.group.table-columns.sql meta.column-name.sql variable.other.member.declaration.sql
 --                        ^^^ storage.type.sql
 
+-- <character string type> [ CHARACTER SET <character set specification> ] [ <collate clause> ]
+CREATE TABLE t (a varchar(1) CHARACTER SET s.utf8 COLLATE c, b int);
+--                           ^^^^^^^^^ meta.group.table-columns.sql keyword.other.sql
+--                                    ^ - keyword
+--                                     ^^^ meta.group.table-columns.sql keyword.other.sql
+--                                         ^^^^^^ meta.group.table-columns.sql support.constant.sql
+--                                                ^^^^^^^ meta.group.table-columns.sql keyword.other.sql
+--                                                        ^ meta.group.table-columns.sql support.constant.sql
+--                                                           ^ meta.column-name.sql variable.other.member.declaration.sql
+SELECT CAST(a AS character varying(1) CHARACTER SET utf8 COLLATE "c");
+--                                                  ^^^^ meta.function-call.sql meta.group.sql support.constant.sql - meta.column-name
+--                                                                ^ meta.function-call.sql meta.group.sql support.constant.sql
+
+-- <SQL parameter declaration> ::= <parameter name> <data type> (with CHARACTER SET and COLLATE)
+CREATE FUNCTION f (a varchar(1) CHARACTER SET /* x */ utf8 COLLATE c, b int) RETURNS int RETURN 1;
+--                                            ^^ meta.function.parameters.sql comment.block.sql
+--                                                    ^^^^ meta.function.parameters.sql support.constant.sql
+--                                                         ^^^^^^^ meta.function.parameters.sql keyword.other.sql
+--                                                                 ^ meta.function.parameters.sql support.constant.sql
+--                                                                    ^ meta.function.parameters.sql variable.parameter.sql
+
 -- CREATE TABLE <table name> ( <column name> <data type> ( <length> [ , <scale> ] ) , ... )
 --   (spaces around the length)
 CREATE TABLE t (a VARCHAR ( 10 ), b DECIMAL ( 10 , 2 ), c CHAR (5));
