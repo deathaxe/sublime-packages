@@ -1126,7 +1126,7 @@ contexts:
     - include: mysql-on-duplicate-key-clauses
 
   mysql-on-duplicate-key-clauses:
-    # <on duplicate key update clause> ::= ON DUPLICATE KEY UPDATE <assignment list>
+    # <on duplicate key clause> ::= ON DUPLICATE KEY UPDATE <assignment list>
     # https://dev.mysql.com/doc/refman/26.10/en/insert-on-duplicate.html
     - match: \b(?i:on)\b
       scope: keyword.other.sql
@@ -1541,6 +1541,7 @@ contexts:
       push: mysql-maybe-partition-name-list
 
   mysql-insert-set-clauses:
+    # <insert set clause> ::= SET <assignment list>
     # SET <assignment list> of <insert statement> and <replace statement>
     # <assignment list> ::= <column name> = <expression> [ , ... ]
     - match: \b(?i:set)\b
@@ -1561,7 +1562,7 @@ contexts:
 ###[ DML JOIN CLAUSES ]########################################################
 
   join-clauses:
-    # <joined table> ::=
+    # <join clause> ::=
     #     <table or subquery> { [ INNER | CROSS ] JOIN | STRAIGHT_JOIN } <table factor>
     #     [ <join specification> ]
     #   | <table or subquery> { LEFT | RIGHT }
@@ -2664,6 +2665,7 @@ contexts:
         - maybe-to
 
   mysql-inside-event-schedule-clause:
+    # <event schedule clause> ::= ON SCHEDULE <schedule>
     # <schedule> ::= AT <timestamp> [ + INTERVAL <interval> ] ...
     #   | EVERY <interval> [ STARTS <timestamp> [ + INTERVAL <interval> ] ... ]
     #     [ ENDS <timestamp> [ + INTERVAL <interval> ] ... ]
@@ -3485,6 +3487,8 @@ contexts:
     - include: else-pop
 
   mysql-inside-user-auth-clause:
+    # <user auth clause> ::= IDENTIFIED { WITH | VIA } <authentication rule>
+    #   [ OR <authentication rule> ] ... | ...
     # <authentication rule> ::= <authentication plugin>
     #   [ { USING | AS } { <string literal> | PASSWORD ( <string literal> ) } ]
     - match: (?=,|\b{{user_auth_end}}\b)

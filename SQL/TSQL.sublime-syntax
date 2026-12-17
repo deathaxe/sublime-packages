@@ -195,7 +195,8 @@ contexts:
     - include: where-search-condition-clauses
 
   tsql-inside-audit-to-clause:
-    # TO { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL
+    # <audit to clause> ::= TO
+    #   { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL
     #   | EXTERNAL_MONITOR }
     # <file option> ::= FILEPATH = <os file path>
     #   | MAXSIZE = { <max size> { MB | GB | TB } | UNLIMITED }
@@ -2041,6 +2042,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-database-on-clause:
+    # <create database on clause> ::= ON [ PRIMARY ] <filespec> [ , ... ]
+    #   [ , <filegroup> [ , ... ] ]
     # see <create database statement>: ON [ PRIMARY ] <filespec> [ , ... ] [ , <filegroup>
     #   [ , ... ] ]
     # <filespec> ::=
@@ -2396,7 +2399,7 @@ contexts:
       push: maybe-trigger-event-list
     # see <create trigger statement>: NOT FOR REPLICATION
     - include: not-operators
-    # see <create trigger statement>: AS { <statement> [ ; ] [ ... ] | <method specifier> }
+    # see <create trigger statement>: AS { <statement> [ ; ] [ ... ] | <external name clause> }
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: routine-statement
@@ -2538,7 +2541,8 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-workload-group-clauses:
-    # [ WITH ( <workload group option> [ , ... ] ) ] [ USING <pool clause> ]
+    # <workload group clause> ::= [ WITH ( <workload group option> [ , ... ] ) ]
+    #   [ USING <pool clause> ]
     # <workload group option> ::= IMPORTANCE = { LOW | MEDIUM | HIGH }
     #   | REQUEST_MAX_MEMORY_GRANT_PERCENT = <expression> | REQUEST_MAX_CPU_TIME_SEC = <expression>
     #   | REQUEST_MEMORY_GRANT_TIMEOUT_SEC = <expression> | MAX_DOP = <expression>
@@ -2559,6 +2563,7 @@ contexts:
       push: tsql-inside-workload-group-using-clause
 
   tsql-inside-workload-group-using-clause:
+    # <workload group using clause> ::= USING <pool clause>
     # <pool clause> ::= { <pool name> | "default" }
     #   [ [ , ] EXTERNAL { <pool name> | "default" } ]
     #   | EXTERNAL { <pool name> | "default" }
@@ -2645,12 +2650,12 @@ contexts:
     - include: tsql-with-group-clause
 
   routine-statement:
-    # (AS <method specifier> of CLR procedures, functions and triggers)
+    # (AS <external name clause> of CLR procedures, functions and triggers)
     - meta_prepend: true
     - include: tsql-external-name-clauses
 
   tsql-external-name-clauses:
-    # <method specifier> ::= EXTERNAL NAME <assembly name> . <class name> . <method name>
+    # <external name clause> ::= EXTERNAL NAME <assembly name> . <class name> . <method name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     - match: \b(?i:external)\b
       scope: keyword.other.tsql
@@ -4308,6 +4313,7 @@ contexts:
         - tsql-database-option-list
 
   tsql-inside-alter-database-add-action:
+    # <alter database add action> ::= <add or modify files> | <add or modify filegroups>
     # <add or modify files> ::= ADD FILE <filespec> [ , ... ] [ TO FILEGROUP <filegroup name> ]
     #   | ADD LOG FILE <filespec> [ , ... ] | REMOVE FILE <logical file name>
     #   | MODIFY FILE <filespec>
@@ -4365,6 +4371,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-database-with-clause:
+    # <alter database with clause> ::= WITH <termination>
     # <termination> ::= ROLLBACK AFTER <numeric literal> [ SECONDS ] | ROLLBACK IMMEDIATE | NO_WAIT
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
     - match: \b(?i:rollback|after|seconds|immediate|no_wait)\b
@@ -4475,7 +4482,7 @@ contexts:
         - tsql-inside-alter-table-with-clause
 
   tsql-inside-alter-table-with-clause:
-    # <alter table with option> ::= WITH { CHECK | NOCHECK } | WITH ( <rebuild option> [ , ... ] )
+    # <alter table with clause> ::= WITH { CHECK | NOCHECK } | WITH ( <rebuild option> [ , ... ] )
     #   | WITH ( <index option> [ , ... ] ) [ ON <filegroup> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:(?:no)?check)\b
@@ -4780,7 +4787,7 @@ contexts:
 ###[ DML JOIN CLAUSES ]########################################################
 
   join-clauses:
-    # <joined table> ::= ... | <left table source> { CROSS | OUTER } APPLY <right table source>
+    # <join clause> ::= ... | <left table source> { CROSS | OUTER } APPLY <right table source>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - meta_append: true
     # (CROSS and OUTER are matched by the base rules)
@@ -5404,8 +5411,9 @@ contexts:
     - include: sql-fragments
 
   tsql-inside-execute-with-clause:
+    # <execute with clause> ::= WITH <execute option> [ , ... ]
     # <execute option> ::= RECOMPILE
-    #   | { RESULT SETS { UNDEFINED | NONE | ( <result sets definition> ) } }
+    #   | { RESULT SETS { UNDEFINED | NONE | ( <result sets clause> ) } }
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - match: \b(?i:result)\b
       scope: constant.language.with.tsql
@@ -5418,7 +5426,7 @@ contexts:
     - include: tsql-with-simple-option-list
 
   tsql-inside-result-sets-clause:
-    # <result sets definition> ::= { ( { <column name> <data type> [ COLLATE <collation name> ]
+    # <result sets clause> ::= { ( { <column name> <data type> [ COLLATE <collation name> ]
     #   [ NULL | NOT NULL ] } [ , ... ] )
     #   | AS OBJECT <other name> | AS TYPE <user-defined type name>
     #   | AS FOR XML }
@@ -6114,6 +6122,7 @@ contexts:
       pop: 1
 
   inside-table-timespec-clause:
+    # <table timespec clause> ::= FOR SYSTEM_TIME <system time>
     # <system time> ::= AS OF <date time> | FROM <start date time> TO <end date time>
     #   | BETWEEN <start date time> AND <end date time>
     #   | CONTAINED IN ( <start date time> , <end date time> ) | ALL

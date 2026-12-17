@@ -399,7 +399,7 @@ contexts:
 
   create-index:
     # <create index statement> ::= CREATE [ UNIQUE ] INDEX [ <index name> ] ON <table name>
-    #   ( <index element> [ , ... ] ) [ <index predicate> ]
+    #   ( <index element> [ , ... ] ) [ <where search condition clause> ]
     # (not part of ISO SQL, but supported by all dialects)
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - match: \b(?i:index)\b
@@ -421,7 +421,7 @@ contexts:
     - include: inside-create-common-statement
 
   where-search-condition-clauses:
-    # <index predicate> ::= WHERE <search condition>
+    # <where search condition clause> ::= WHERE <search condition>
     # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL), T-SQL server audit predicate
     - match: \b(?i:where)\b
       scope: keyword.other.sql
@@ -493,6 +493,7 @@ contexts:
         - maybe-for-keyword
 
   inside-create-ordering-statement:
+    # <create ordering statement> ::= CREATE ORDERING FOR <user-defined type name> <ordering form>
     # <ordering form> ::= <equals ordering form> | <full ordering form>
     # <equals ordering form> ::= EQUALS ONLY BY <ordering category>
     # <full ordering form> ::= ORDER FULL BY <ordering category>
@@ -573,6 +574,7 @@ contexts:
     - include: inside-create-common-statement
 
   graph-element-tables-clauses:
+    # <graph element tables clause> ::= <vertex tables clause> [ <edge tables clause> ]
     # SQL/PGQ (ISO/IEC 9075-16:2023, no public grammar; Oracle implements it):
     # <property graph definition> ::= CREATE PROPERTY GRAPH <property graph name>
     #   <vertex tables clause> [ <edge tables clause> ]
@@ -612,6 +614,8 @@ contexts:
         - expect-table-name
 
   inside-graph-element-table-clause:
+    # <graph element table clause> ::= <element table key clause> | <source vertex table>
+    #   | <destination vertex table> | ...
     # <element table key clause> ::= KEY ( <column name list> )
     - match: \b(?i:key)\b
       scope: storage.modifier.sql
@@ -965,6 +969,7 @@ contexts:
     - include: else-pop
 
   inside-create-query-with-clause:
+    # <create query with clause> ::= WITH [ <levels clause> ] CHECK OPTION | <with or without data>
     # <levels clause> ::= CASCADED | LOCAL
     # <with or without data> ::= WITH NO DATA | WITH DATA
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#levels-clause
@@ -1256,6 +1261,7 @@ contexts:
       push: inside-create-trigger-for-clause
 
   inside-create-trigger-for-clause:
+    # <create trigger for clause> ::= FOR EACH { ROW | STATEMENT }
     # <triggered action> ::= [ FOR EACH { ROW | STATEMENT } ] [ WHEN ( <search condition> ) ]
     #   <triggered SQL statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-action
@@ -1411,6 +1417,7 @@ contexts:
     - include: inside-create-common-statement
 
   inside-create-type-as-clause:
+    # <create type as clause> ::= AS { <representation> | TABLE ( <column definition> [ , ... ] ) }
     # <representation> ::= <predefined type> | <collection type> | <member list>
     # <table type definition> ::= CREATE TYPE <user-defined type name> AS TABLE (
     #   <column definition> [ , ... ] )
@@ -2450,6 +2457,8 @@ contexts:
     - include: else-pop
 
   inside-alter-graph-element-action:
+    # <alter graph element action> ::= ALTER { VERTEX | EDGE } TABLE <table alias>
+    #   <alter element table definition> | ...
     # SQL/PGQ: <alter property graph statement> ::= ALTER PROPERTY GRAPH <property graph name>
     #   { ADD <vertex tables clause> | ADD <edge tables clause>
     #   | DROP { VERTEX | NODE | EDGE | RELATIONSHIP } TABLES ( <element table alias> [ , ... ] )
@@ -2743,6 +2752,8 @@ contexts:
       set: expect-constraint-name
 
   inside-alter-table-drop-action:
+    # <alter table drop action> ::= <drop column definition> | <drop table constraint definition>
+    #   | <drop table period definition> | <drop system versioning clause>
     # <drop table period definition> ::= DROP <system or application time period specification>
     #   <drop behavior>
     # <drop system versioning clause> ::= DROP SYSTEM VERSIONING <drop behavior>
@@ -2871,6 +2882,8 @@ contexts:
     - include: inside-alter-common-statement
 
   inside-alter-type-add-action:
+    # <alter type add action> ::= ADD ATTRIBUTE <attribute name> <data type>
+    #   | <add original method specification> | <add overriding method specification>
     # <add original method specification> ::= ADD <original method specification>
     # <add overriding method specification> ::= ADD <overriding method specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-original-method-specification
@@ -2885,6 +2898,8 @@ contexts:
     - include: else-pop
 
   inside-alter-type-drop-action:
+    # <alter type drop action> ::= DROP ATTRIBUTE <attribute name> RESTRICT
+    #   | <drop method specification>
     # <drop method specification> ::= DROP <specific method specification designator> RESTRICT
     # <specific method specification designator> ::= [ INSTANCE | STATIC | CONSTRUCTOR ]
     #   METHOD <method name> <data type list>
@@ -3039,6 +3054,8 @@ contexts:
     - include: immediately-pop
 
   inside-locator-statement:
+    # <locator statement> ::= { FREE | HOLD } LOCATOR <locator reference>
+    #   [ { , <locator reference> }... ]
     # <locator reference> ::= <host parameter name> | <embedded variable name>
     #   | <dynamic parameter specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#locator-reference
@@ -3603,6 +3620,8 @@ contexts:
     - include: else-pop
 
   dml-clauses:
+    # <dml clause> ::= <from clause> | <where clause> | <group by clause> | <having clause>
+    #   | <window clause> | <order by clause> | <row limiting clause> | ...
     # <query expression body> ::= <query term>
     #   | <query expression body> { UNION | EXCEPT } [ ALL | DISTINCT ] <query term>
     # <query term> ::= <query primary>
@@ -3827,6 +3846,8 @@ contexts:
     - include: else-pop
 
   inside-for-portion-of-clause:
+    # <for portion of clause> ::= FOR PORTION OF <period name> FROM <point in time> TO
+    #   <point in time>
     - match: \b(?i:from|to)\b
       scope: keyword.operator.comparison.sql
     # <point in time> ::= <expression> (the correlation name follows)
@@ -3841,7 +3862,7 @@ contexts:
 ###[ DML JOIN CLAUSES ]########################################################
 
   join-clauses:
-    # <joined table> ::= <cross join> | <qualified join> | <natural join>
+    # <join clause> ::= <cross join> | <qualified join> | <natural join>
     # <cross join> ::= <table or subquery> CROSS JOIN <table factor>
     # <qualified join> ::= { <table or subquery> | <partitioned join table> } [ <join type> ] JOIN
     #   { <table or subquery> | <partitioned join table> } <join specification>
@@ -3921,6 +3942,7 @@ contexts:
     - include: else-pop
 
   row-limiting-clauses:
+    # <row limiting clause> ::= <limit clause> | <result offset clause>
     # <limit clause> ::= LIMIT { <row count> | ALL }
     # (not ISO, but supported by most dialects)
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-LIMIT
@@ -4166,6 +4188,7 @@ contexts:
     - include: else-pop
 
   window-function-clauses:
+    # <window function clause> ::= [ <null treatment> ] OVER <window name or specification>
     # <null treatment> ::= RESPECT NULLS | IGNORE NULLS
     # (after LEAD, LAG, FIRST_VALUE, LAST_VALUE and NTH_VALUE)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-treatment
@@ -4295,6 +4318,7 @@ contexts:
     - include: column-names
 
   inside-cte-search-clause:
+    # <cte search clause> ::= SEARCH <recursive search order> SET <column name>
     # <recursive search order> ::= DEPTH FIRST BY <column name list>
     #   | BREADTH FIRST BY <column name list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#recursive-search-order
@@ -5035,7 +5059,7 @@ contexts:
     # <execute statement> ::=
     #   EXECUTE <statement name> [ <result using clause> ] [ <parameter using clause> ]
     # <result using clause> ::= <output using clause>
-    # <parameter using clause> ::= <input using clause>
+    # <parameter using clause> ::= <using clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#_20_13_execute_statement
     - match: \b(?i:execute)\b
       scope: keyword.other.verb.dynamic.sql
@@ -5537,7 +5561,7 @@ contexts:
     - include: reserved-words
 
   column-alias-clauses:
-    # <as clause> ::= [ AS ] <column name>
+    # <column alias clause> ::= [ AS ] <column name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-clause
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -5817,6 +5841,8 @@ contexts:
     - include: else-pop
 
   inside-generated-as-clause:
+    # <generated as clause> ::= GENERATED { ALWAYS | BY DEFAULT } AS { IDENTITY
+    #   [ ( <common sequence generator options> ) ] | <generation expression> | ROW { START | END } }
     # <generation expression> ::= ( <expression> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generation-expression
     - include: group
@@ -5961,7 +5987,7 @@ contexts:
 ###[ FILTER EXPRESSIONS ]######################################################
 
   aggregate-filter-clauses:
-    # <filter clause> ::= FILTER ( WHERE <search condition> )
+    # <aggregate filter clause> ::= FILTER ( WHERE <search condition> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#filter-clause
     - match: \b(?i:filter)\b(?=\s*\(\s*(?i:where)\b)
       scope: keyword.other.sql
@@ -5991,8 +6017,8 @@ contexts:
     - include: user-defined-function-calls
 
   built-in-aggregate-function-calls:
-    # <aggregate function> ::= COUNT ( * ) [ <filter clause> ]
-    #   | <general set function> [ <filter clause> ] | ...
+    # <aggregate function> ::= COUNT ( * ) [ <aggregate filter clause> ]
+    #   | <general set function> [ <aggregate filter clause> ] | ...
     # <general set function> ::= <set function type> ( [ <set quantifier> ] <expression> )
     # <computational operation> ::= AVG | MAX | MIN | SUM | EVERY | ANY | SOME | COUNT
     #   | STDDEV_POP | STDDEV_SAMP | VAR_SAMP | VAR_POP | COLLECT | FUSION | INTERSECTION
@@ -6381,6 +6407,7 @@ contexts:
     - include: reserved-words
 
   char-length-units-clauses:
+    # <char length units clause> ::= USING <char length units>
     # USING <char length units>
     # <char length units> ::= CHARACTERS | OCTETS
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#char-length-units
@@ -7475,6 +7502,7 @@ contexts:
       push: inside-grant-on-clause
 
   inside-grant-on-clause:
+    # <grant on clause> ::= ON <object name>
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
     #   | <routine type> <member name> [ FOR <user-defined type name> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
@@ -7667,6 +7695,8 @@ contexts:
       push: inside-is-predicate
 
   inside-is-predicate:
+    # <is predicate> ::= <null predicate> | <boolean test> | <distinct predicate>
+    #   | <set predicate part 2> | <type predicate part 2> | ...
     # <null predicate> ::= <expression> IS [ NOT ] NULL
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-predicate
     # <boolean test> ::= <expression> [ IS [ NOT ] <truth value> ]
@@ -8009,6 +8039,7 @@ contexts:
         - inside-cast-with-clause
 
   inside-cast-with-clause:
+    # <cast with clause> ::= WITH <cast function> | <cast function clause>
     # <cast function> ::= <specific routine designator>
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
     #   | <routine type> <member name> [ FOR <user-defined type name> ]
@@ -8133,6 +8164,7 @@ contexts:
 ###[ FOR CLAUSES ]#############################################################
 
   for-type-clauses:
+    # <for type clause> ::= FOR <user-defined type name>
     # <method specification designator> ::= SPECIFIC METHOD <specific name>
     #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name>
     #   <SQL parameter declaration list> [ <returns clause> ]
@@ -8482,7 +8514,7 @@ contexts:
 ###[ USING CLAUSES ]###########################################################
 
   using-clauses:
-    # <input using clause> ::= <using arguments> | <using input descriptor>
+    # <using clause> ::= <using arguments> | <using input descriptor>
     #   <using arguments> ::= USING <using argument>  [ { ,  <using argument>  }... ]
     #   <using argument> ::= <general value specification>
     #   <using input descriptor> ::= <using descriptor>
@@ -8505,12 +8537,13 @@ contexts:
       set: inside-using-arguments-clause
 
   inside-using-arguments-clause:
+    # <using arguments clause> ::= USING <general value specification> [ , ... ]
     # <general value specification> ::=
     #     <host parameter specification>
     #   | <SQL parameter reference>
     #   | <dynamic parameter specification>
     #   | <embedded variable specification>
-    #   | <current collation specification>
+    #   | <collation for clause>
     #   | CURRENT_CATALOG
     #   | CURRENT_DEFAULT_TRANSFORM_GROUP
     #   | CURRENT_PATH
@@ -8537,7 +8570,7 @@ contexts:
     - include: else-pop
 
   collation-for-clauses:
-    # <current collation specification> ::=
+    # <collation for clause> ::=
     #   COLLATION FOR ( <expression> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#current-collation-specification
     - match: \b(?i:collation)\b
@@ -8547,6 +8580,7 @@ contexts:
         - maybe-for-keyword
 
   indicator-parameter-clauses:
+    # <indicator parameter clause> ::= <indicator parameter> | <indicator variable>
     # <indicator parameter> ::= [ INDICATOR ] <host parameter name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-parameter
     # <indicator variable> ::= [ INDICATOR ] <embedded variable name>

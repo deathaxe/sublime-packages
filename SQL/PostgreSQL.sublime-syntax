@@ -802,6 +802,7 @@ contexts:
     - include: conditional-expression
 
   pgsql-inside-rule-action:
+    # <rule action> ::= [ ALSO | INSTEAD ] { NOTHING | <command> | ( <command> ; <command> ... ) }
     - match: \b(?i:also|instead)\b
       scope: storage.modifier.psql
     - match: \b(?i:nothing)\b
@@ -1113,7 +1114,7 @@ contexts:
       pop: 1
 
   inside-create-table-with-clause:
-    # <table storage clause> ::= WITH ( <storage parameter> [ = <expression> ] [ , ... ] )
+    # <create table with clause> ::= WITH ( <storage parameter> [ = <expression> ] [ , ... ] )
     #   | { WITH | WITHOUT } OIDS
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-WITH
     - meta_prepend: true
@@ -1926,6 +1927,7 @@ contexts:
     - include: pgsql-expect-setting-name
 
   pgsql-inside-alter-set-action:
+    # <alter set action> ::= <set schema clause> | <alter table action> | <set configuration clause>
     # <set schema clause> ::= SET SCHEMA <schema name>
     # <alter table action> ::= SET TABLESPACE <tablespace name> | SET { LOGGED | UNLOGGED }
     #   | SET ACCESS METHOD { <new access method> | DEFAULT }
@@ -2604,7 +2606,7 @@ contexts:
     - include: else-pop
 
   pgsql-inside-alter-table-rename-action:
-    # <rename table clause> ::= RENAME TO <table name>
+    # <alter table rename action> ::= RENAME TO <table name>
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set: expect-table-creation-name
@@ -3009,7 +3011,7 @@ contexts:
 
   pgsql-conflict-target:
     # <conflict target> ::= ( { <column name> | ( <expression> ) }
-    #   [ COLLATE <collation name> ] [ <opclass> ] [ , ... ] ) [ WHERE <index predicate> ]
+    #   [ COLLATE <collation name> ] [ <opclass> ] [ , ... ] ) [ <where search condition clause> ]
     #   | ON CONSTRAINT <constraint name>
     - match: \b(?i:do)\b
       scope: keyword.other.sql
@@ -3357,6 +3359,8 @@ contexts:
         - pgsql-maybe-discard-target-keyword
 
   pgsql-inside-maintenance-statement:
+    # <maintenance statement> ::= <cluster statement> | <repack statement> | <reindex statement>
+    #   | ...
     - meta_scope: meta.statement.maintenance.sql
     - include: pop-before-statement-end
     # <cluster using clause> ::= USING <index name> (CLUSTER)
@@ -3895,6 +3899,7 @@ contexts:
       scope: keyword.other.verb.session.sql
 
   inside-grant-on-clause:
+    # <grant on clause> ::= ON { <grant object> | <abbreviated grant object> }
     # <grant object> ::= [ TABLE ] <table name> [ , ... ]
     #   | ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES } IN SCHEMA <schema name>
     #   | { DATABASE | DOMAIN | FOREIGN DATA WRAPPER | FOREIGN SERVER | FUNCTION | PROCEDURE

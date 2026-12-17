@@ -138,6 +138,7 @@ contexts:
     - include: cql-with-option-list
 
   inside-create-table-with-clause:
+    # <create table with clause> ::= WITH <table options>
     # <table options> ::= COMPACT STORAGE [ AND <table options> ]
     #   | CLUSTERING ORDER BY ( <clustering order> ) [ AND <table options> ]
     #   | <options>
@@ -534,7 +535,7 @@ contexts:
     - include: else-pop
 
   cql-update-parameter-clauses:
-    # USING <update parameter> [ AND <update parameter> ... ]
+    # <update parameter clause> ::= USING <update parameter> [ AND <update parameter> ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
     - match: \b(?i:using)\b
       scope: keyword.other.sql
@@ -731,6 +732,7 @@ contexts:
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
   inside-grant-on-clause:
+    # <grant on clause> ::= ON <resource>
     # <grant permission statement> ::= GRANT <permissions> ON <resource> TO <role name>
     # <revoke permission statement> ::= REVOKE <permissions> ON <resource> FROM <role name>
     # <resource> ::= ALL KEYSPACES | KEYSPACE <keyspace name> | [ TABLE ] <table name>
