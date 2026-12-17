@@ -4608,7 +4608,7 @@ contexts:
     # <insert statement> ::= [ WITH <common table expression> [ , ... ] ]
     #   INSERT [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
     #   { <table name> | <rowset function limited> }
-    #   [ WITH ( <table hint limited> [ ... ] ) ] [ ( <column list> ) ] [ <output clause> ]
+    #   [ WITH ( <table hint limited> [ ... ] ) ] [ ( <column name list> ) ] [ <output clause> ]
     #   { VALUES ( { DEFAULT | NULL | <expression> } [ , ... ] ) [ , ... ] | <derived table>
     #   | <execute statement> | <dml table source> | DEFAULT VALUES }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/insert-transact-sql
@@ -4769,8 +4769,8 @@ contexts:
     # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
     # <unpivoted table> ::= <table source> UNPIVOT <unpivot clause> [ [ AS ] <table alias> ]
     # <pivot clause> ::= ( <aggregate function> ( <expression> [ [ , ] ... ] )
-    #   FOR <pivot column> IN ( <column list> ) )
-    # <unpivot clause> ::= ( <expression> FOR <pivot column> IN ( <column list> ) )
+    #   FOR <pivot column> IN ( <column name list> ) )
+    # <unpivot clause> ::= ( <expression> FOR <pivot column> IN ( <column name list> ) )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot
     - match: \b(?i:pivot|unpivot)\b
@@ -5875,7 +5875,7 @@ contexts:
     - meta_prepend: true
     - include: tsql-with-table-options
     # <output clause> ::= OUTPUT <dml select list> [ INTO { <variable name> | <output table> }
-    #   [ ( <column list> ) ] ] (also the OUTPUT parameter modifier, see <execute statement>)
+    #   [ ( <column name list> ) ] ] (also the OUTPUT parameter modifier, see <execute statement>)
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
     - match: \b(?i:output)\b
       scope: storage.modifier.output.tsql
@@ -6206,10 +6206,10 @@ contexts:
     # <changetable function> ::= CHANGETABLE ( { CHANGES <table name> , <last sync version>
     #   | VERSION <table name> , <primary key values> } [ , FORCESEEK ] )
     # <containstable function> ::= CONTAINSTABLE ( <table name>
-    #   , { <column name> | ( <column list> ) | * }
+    #   , { <column name> | ( <column name list> ) | * }
     #   , <contains search condition> [ , LANGUAGE <language term> ] [ , <top n by rank> ] )
     # <freetexttable function> ::= FREETEXTTABLE ( <table name>
-    #   , { <column name> | ( <column list> ) | * }
+    #   , { <column name> | ( <column name list> ) | * }
     #   , <freetext string> [ , LANGUAGE <language term> ] [ , <top n by rank> ] )
     # <predict function> ::= PREDICT ( MODEL = { <model variable> | <model literal> }
     #   , DATA = <table name> AS <table alias> ) WITH ( <result set definition> )

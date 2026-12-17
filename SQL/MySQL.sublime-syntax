@@ -1228,7 +1228,7 @@ contexts:
   mysql-inside-replace-statement:
     # <replace statement> ::= REPLACE [ LOW_PRIORITY | DELAYED ] [ INTO ] <table name>
     #   [ PARTITION ( <partition name> [ , ... ] ) ] [ ( <column name> [ , ... ] ) ]
-    #   { { VALUES | VALUE } ( <value list> ) [ , ... ] | VALUES <row constructor list>
+    #   { { VALUES | VALUE } ( <expression> [ , ... ] ) [ , ... ] | VALUES <row constructor list>
     #   | SET <assignment list> | <query expression> | TABLE <table name> }
     # https://dev.mysql.com/doc/refman/26.10/en/replace.html
     - meta_scope: meta.statement.replace.sql
@@ -1487,7 +1487,8 @@ contexts:
   mysql-values:
     # <values statement> ::= VALUES <row constructor list> [ ORDER BY <column designator> ]
     #   [ LIMIT <unsigned integer> ]
-    # <row constructor list> ::= ROW ( <value list> ) [ , ROW ( <value list> ) ] ...
+    # <row constructor list> ::= ROW ( <expression> [ , ... ] )
+    #   [ , ROW ( <expression> [ , ... ] ) ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/values.html
     - match: \b(?i:values|row)\b
       scope: keyword.other.sql
@@ -1501,7 +1502,7 @@ contexts:
     # <insert statement> ::= INSERT [ LOW_PRIORITY | DELAYED | HIGH_PRIORITY ] [ IGNORE ]
     #   [ INTO ] <table name> [ PARTITION ( <partition name> [ , ... ] ) ]
     #   [ ( <column name> [ , ... ] ) ]
-    #   { { VALUES | VALUE } ( <value list> ) [ , ... ] | VALUES <row constructor list>
+    #   { { VALUES | VALUE } ( <expression> [ , ... ] ) [ , ... ] | VALUES <row constructor list>
     #   | SET <assignment list> | <query expression> | TABLE <table name> }
     #   [ AS <row alias> [ ( <column alias> [ , ... ] ) ] ]
     #   [ ON DUPLICATE KEY UPDATE <assignment list> ]
@@ -1541,6 +1542,7 @@ contexts:
 
   mysql-insert-set-clauses:
     # SET <assignment list> of <insert statement> and <replace statement>
+    # <assignment list> ::= <column name> = <expression> [ , ... ]
     - match: \b(?i:set)\b
       scope: keyword.other.sql
       push: mysql-insert-set-clause-list
@@ -3006,8 +3008,8 @@ contexts:
 
   mysql-inside-partition-declaration-list:
     # <partition definition> ::= PARTITION <partition name>
-    #   [ VALUES { LESS THAN { ( <expression> | <value list> ) | MAXVALUE }
-    #     | IN ( <value list> ) } ]
+    #   [ VALUES { LESS THAN { ( <expression> [ , ... ] ) | MAXVALUE }
+    #     | IN ( <expression> [ , ... ] ) } ]
     #   [ [ STORAGE ] ENGINE [ = ] <engine name> ] [ COMMENT [ = ] <string literal> ]
     #   [ DATA DIRECTORY [ = ] <string literal> ] [ INDEX DIRECTORY [ = ] <string literal> ]
     #   [ MAX_ROWS [ = ] <unsigned integer> ] [ MIN_ROWS [ = ] <unsigned integer> ]

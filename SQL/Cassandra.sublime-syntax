@@ -916,7 +916,7 @@ contexts:
 
   numbers:
     - meta_prepend: true
-    # <uuid> ::= <hex>{8} - <hex>{4} - <hex>{4} - <hex>{4} - <hex>{12}
+    # <uuid> ::= <hexit>{8} - <hexit>{4} - <hexit>{4} - <hexit>{4} - <hexit>{12}
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
     - match: \h{8}(?:-\h{4}){3}-\h{12}
       scope: constant.numeric.uuid.cql
@@ -973,7 +973,7 @@ variables:
   identifier_begin: (?=["`\w])
   # numeric literals: 0x blobs, no octal/binary integers, no underscores
   # <unsigned integer> ::= <digit>...
-  # <blob> ::= 0 { x | X } <hex>...
+  # <blob> ::= 0 { x | X } <hexit>...
   # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
   decimal_digits: \d+
   hex_digits: \h+

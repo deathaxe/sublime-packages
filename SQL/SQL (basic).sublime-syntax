@@ -13,7 +13,8 @@ contexts:
     - include: comments
 
   main:
-    # <statement list> of a file or an embedded fragment
+    # <statement list> ::= <statement> [ { ; <statement> }... ] [ ; ]
+    # (a file or an embedded fragment)
     - include: statement-terminators
     - match: (?=\()
       push: maybe-query-expression-group
@@ -3076,7 +3077,7 @@ contexts:
     - include: insert-statement-end
     - include: override-clauses
     # <insert columns and source> ::= <from subquery> | <from constructor> | <from default>
-    # <from constructor> ::= [ ( <insert column list> ) ] [ <override clause> ]
+    # <from constructor> ::= [ ( <column name list> ) ] [ <override clause> ]
     #   <contextually typed table value constructor>
     # <from default> ::= DEFAULT VALUES
     # (VALUE instead of VALUES is a MySQL extension)
@@ -3092,7 +3093,7 @@ contexts:
     - match: \b(?i:values?)\b
       scope: keyword.other.sql
       set: inside-insert-columns-and-source
-    # <from subquery> ::= [ ( <insert column list> ) ] [ <override clause> ] <query expression>
+    # <from subquery> ::= [ ( <column name list> ) ] [ <override clause> ] <query expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-subquery
     - include: select-statements
     - include: table-name-clause
@@ -3186,7 +3187,7 @@ contexts:
     #   | <merge delete specification> | <merge insert specification>
     # <merge update specification> ::= UPDATE SET <set clause list>
     # <merge delete specification> ::= DELETE
-    # <merge insert specification> ::= INSERT [ ( <insert column list> ) ] [ <override clause> ]
+    # <merge insert specification> ::= INSERT [ ( <column name list> ) ] [ <override clause> ]
     #   VALUES <merge insert value list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-operation-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-update-specification
@@ -3926,7 +3927,7 @@ contexts:
     - match: \b(?i:limit)\b
       scope: keyword.other.sql
       push: maybe-limit-value
-    # <result offset clause> ::= OFFSET <offset row count> { ROW | ROWS }
+    # <result offset clause> ::= OFFSET <row count> { ROW | ROWS }
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#result-offset-clause
     - match: \b(?i:offset)\b
       scope: keyword.other.dml.sql
@@ -7545,9 +7546,9 @@ contexts:
 
   user-privileges:
     # <object privileges> ::= ALL PRIVILEGES | <action> [ { , <action> }... ]
-    # <action> ::= SELECT | SELECT ( <privilege column list> )
-    #   | SELECT ( <privilege method list> ) | DELETE | INSERT [ ( <privilege column list> ) ]
-    #   | UPDATE [ ( <privilege column list> ) ] | REFERENCES [ ( <privilege column list> ) ]
+    # <action> ::= SELECT | SELECT ( <column name list> )
+    #   | SELECT ( <privilege method list> ) | DELETE | INSERT [ ( <column name list> ) ]
+    #   | UPDATE [ ( <column name list> ) ] | REFERENCES [ ( <column name list> ) ]
     #   | USAGE | TRIGGER | UNDER | EXECUTE
     # (ALL without PRIVILEGES, TRUNCATE and ALTER | CREATE | DROP ... are vendor extensions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-privileges
@@ -9376,6 +9377,8 @@ contexts:
     - include: strings
 
   constants:
+    # <constant> ::= <boolean literal> | <null specification> | <default specification>
+    #   | ALL | NONE
     - include: all-constants
     - include: boolean-constants
     - include: default-constants
@@ -9449,6 +9452,12 @@ contexts:
 
   numbers:
     # <numeric literal> ::= [ + | - ] { <exact numeric literal> | <approximate numeric literal> }
+    # <digit> ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+    # <hexit> ::= <digit> | A | B | C | D | E | F | a | b | c | d | e | f
+    # <count>, <increment>, <length>, <max size>, <n>, <precision> ::= <unsigned integer>
+    # <row count>, <scale>, <size>, <start>, <step>, <string length> ::= <unsigned integer>
+    # <start position> ::= <unsigned integer>
+    # <minvalue>, <maxvalue> ::= <numeric literal>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#signed-numeric-literal
     # <exact numeric literal> ::= <unsigned integer> [ . [ <unsigned integer> ] ]
     #   | . <unsigned integer>
@@ -9590,6 +9599,12 @@ contexts:
   strings:
     # <string literal> ::= <character string literal> | <national character string literal>
     #   | <binary string literal> | <Unicode character string literal> | ...
+    # <character> ::= any character
+    # <character representation> ::= <character> other than ' | ''
+    # <Unicode representation> ::= <character representation> | \ <hexit>...
+    # <introducer> ::= _
+    # <space> ::= a space character
+    # <separator> ::= white space or comments
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-literal
     - include: single-quoted-national-strings
     - include: single-quoted-charset-strings
