@@ -2042,7 +2042,7 @@ contexts:
     - include: comma-separators
     - include: user-privileges
     - include: reserved-words
-    - match: (?=[\w`'"])
+    - match: '{{identifier_begin}}'
       push: expect-role-name
 
   mysql-grant-to-user:

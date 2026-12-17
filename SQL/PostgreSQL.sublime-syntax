@@ -699,7 +699,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-group
     - include: column-name-lists
-    - match: (?=[\w"])
+    - match: '{{identifier_begin}}'
       push: expect-table-name
 
   pgsql-publication-object-separators:
@@ -722,7 +722,7 @@ contexts:
     # next publication object, or the next schema
     - include: pgsql-publication-object-separators
     - include: create-with-clauses
-    - match: (?=[\w"])
+    - match: '{{identifier_begin}}'
       push: expect-database-name
     - include: else-pop
 
@@ -3408,7 +3408,7 @@ contexts:
     # <table and columns> ::= [ ONLY ] <table name> [ * ] [ ( <column name> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-vacuum.html
     - include: pgsql-only-modifiers
-    - match: (?=[\w"])
+    - match: '{{identifier_begin}}'
       push:
         - maybe-column-name-list
         - expect-table-name

@@ -1698,7 +1698,7 @@ contexts:
   tsql-maybe-filegroup-name:
     - include: pop-before-terminator
     - include: pop-before-statement-end
-    - match: (?=[\w\["])
+    - match: '{{identifier_begin}}'
       set: tsql-expect-filegroup-name
     - include: else-pop
 
