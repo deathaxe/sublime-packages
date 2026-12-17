@@ -177,6 +177,7 @@ contexts:
   pgsql-inside-definition-value:
     # <definition value> ::= <data type> | <other name> | <operator> | <numeric literal>
     #   | <string literal> | NONE
+    # https://www.postgresql.org/docs/current/sql-createoperator.html
     - include: pop-before-next-item
     - include: pop-before-terminator
     - include: constants
@@ -670,6 +671,7 @@ contexts:
 
   pgsql-maybe-publication-except-group:
     # <except table object> ::= TABLE <table object> [ , ... ]
+    # https://www.postgresql.org/docs/current/sql-createpublication.html
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: pgsql-inside-publication-except-group
@@ -686,6 +688,7 @@ contexts:
     # <publication table> ::= <table object> [ ( <column name> [ , ... ] ) ]
     #   [ WHERE ( <expression> ) ]
     # <table object> ::= [ ONLY ] <table name> [ * ]
+    # https://www.postgresql.org/docs/current/sql-createpublication.html
     - match: \b(?i:table)\b
       scope: keyword.other.sql
     - include: pgsql-only-modifiers
@@ -786,8 +789,7 @@ contexts:
 
   pgsql-create-rule:
     # <create rule statement> ::= CREATE [ OR REPLACE ] RULE <rule name> AS ON <event>
-    #   TO <table name> [ WHERE <expression> ] DO [ ALSO | INSTEAD ]
-    #   { NOTHING | <command> | ( <command> ; <command> ... ) }
+    #   TO <table name> [ WHERE <expression> ] DO <rule action>
     # https://www.postgresql.org/docs/current/sql-createrule.html
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
@@ -821,6 +823,7 @@ contexts:
 
   pgsql-inside-rule-action:
     # <rule action> ::= [ ALSO | INSTEAD ] { NOTHING | <command> | ( <command> ; <command> ... ) }
+    # https://www.postgresql.org/docs/current/sql-createrule.html
     - match: \b(?i:also|instead)\b
       scope: storage.modifier.psql
     - match: \b(?i:nothing)\b
@@ -829,7 +832,9 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: pgsql-inside-rule-action-group
-    # <command> ::= SELECT | INSERT | UPDATE | DELETE | NOTIFY
+    # <command> ::= <select statement> | <insert statement> | <update statement>
+    #   | <delete statement> | <notify statement>
+    # https://www.postgresql.org/docs/current/sql-createrule.html
     - include: dml-statement
     - include: pgsql-notify-statement
     - include: else-pop
@@ -1897,6 +1902,7 @@ contexts:
     - meta_prepend: true
     - include: alter-rename-clauses
     # <owner to clause> ::= OWNER TO { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
+    # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-OWNER-TO
     - match: \b(?i:owner)\b
       scope: keyword.other.ddl.psql
       push: pgsql-inside-alter-owner-clause
@@ -1904,15 +1910,20 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-inside-alter-set-action
     # <validate constraint clause> ::= VALIDATE CONSTRAINT <constraint name>
+    # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-VALIDATE-CONSTRAINT
     - match: \b(?i:validate)\b
       scope: keyword.other.ddl.psql
       push: pgsql-inside-alter-validate-action
     # <not valid clause> ::= NOT VALID (ADD <table constraint> NOT VALID)
+    # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-ADD-TABLE-CONSTRAINT
     - match: \b(?i:valid)\b
       scope: storage.modifier.psql
     # <enable clause> ::= { ENABLE | DISABLE } [ REPLICA | ALWAYS ] { TRIGGER | RULE } ...
     #   | { ENABLE | DISABLE | FORCE | NO FORCE } ROW LEVEL SECURITY
     #   | ENABLE | DISABLE (ALTER SUBSCRIPTION, EVENT TRIGGER)
+    # https://www.postgresql.org/docs/current/sql-altertable.html
+    # https://www.postgresql.org/docs/current/sql-altersubscription.html
+    # https://www.postgresql.org/docs/current/sql-altereventtrigger.html
     - match: \b{{enable_disable_actions}}\b
       scope: keyword.other.sql
       push: pgsql-inside-alter-enable-action
@@ -2416,6 +2427,7 @@ contexts:
   expect-alter-role-name:
     # <role specification> ::= <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER
     #   (or ALL)
+    # https://www.postgresql.org/docs/current/sql-alterrole.html
     - meta_prepend: true
     - include: all-constant
 
@@ -2566,9 +2578,10 @@ contexts:
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
       push: pgsql-inside-alter-table-rename-action
-    # <alter table action> ::= { ATTACH | DETACH } PARTITION ... | [ NO ] INHERIT <table name>
-    #   | CLUSTER ON <index name> | NO FORCE ROW LEVEL SECURITY
-    #   | REPLICA IDENTITY { DEFAULT | USING INDEX <index name> | FULL | NOTHING } | ...
+    # <alter table action> ::= [ NO ] INHERIT <table name> | CLUSTER ON <index name>
+    #   | NO FORCE ROW LEVEL SECURITY | <replica identity clause> | ...
+    # (ATTACH and DETACH PARTITION: see <alter table statement>)
+    # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:attach)\b
       scope: keyword.other.ddl.sql
       push: pgsql-inside-alter-table-attach-action
@@ -2655,7 +2668,9 @@ contexts:
     - include: else-pop
 
   pgsql-inside-alter-table-rename-action:
-    # <alter table rename action> ::= RENAME TO <table name>
+    # <alter table rename action> ::= RENAME TO <table name> | <rename column clause>
+    #   | <rename constraint clause>
+    # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-RENAME
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set: expect-table-creation-name
@@ -3071,6 +3086,7 @@ contexts:
     # <conflict target> ::= ( { <column name> | ( <expression> ) }
     #   [ COLLATE <collation name> ] [ <opclass> ] [ , ... ] ) [ <where search condition clause> ]
     #   | ON CONSTRAINT <constraint name>
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
     - match: \b(?i:do)\b
       scope: keyword.other.sql
       set: pgsql-maybe-conflict-action
@@ -3093,6 +3109,7 @@ contexts:
     # <conflict action> ::= DO NOTHING
     #   | DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE <expression> ]
     #   | DO UPDATE SET <set clause list> [ WHERE <expression> ]
+    # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
     - match: \b(?i:nothing)\b
       scope: keyword.other.dml.psql
       pop: 1
@@ -3203,6 +3220,7 @@ contexts:
   pgsql-raise-using-option-list:
     # <raise option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
     #   | SCHEMA
+    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
     - match: \b{{raise_options}}\b
       scope: storage.modifier.psql
     - match: ':?='
@@ -3417,8 +3435,13 @@ contexts:
         - pgsql-maybe-discard-target-keyword
 
   pgsql-inside-maintenance-statement:
-    # <maintenance statement> ::= <cluster statement> | <repack statement> | <reindex statement>
-    #   | ...
+    # <maintenance statement> ::= <vacuum statement> | <analyze statement> | <cluster statement>
+    #   | <reindex statement> | <repack statement>
+    # https://www.postgresql.org/docs/current/sql-vacuum.html
+    # https://www.postgresql.org/docs/current/sql-analyze.html
+    # https://www.postgresql.org/docs/current/sql-cluster.html
+    # https://www.postgresql.org/docs/current/sql-reindex.html
+    # https://www.postgresql.org/docs/current/sql-repack.html
     - meta_scope: meta.statement.maintenance.sql
     - include: pop-before-statement-end
     # <cluster using clause> ::= USING <index name> (CLUSTER)
@@ -3832,6 +3855,7 @@ contexts:
     #   | STRICT | PARALLEL { UNSAFE | RESTRICTED | SAFE }
     #   | [ EXTERNAL ] SECURITY { INVOKER | DEFINER } | COST <execution cost>
     #   | ROWS <result rows> | SUPPORT <function name>
+    # https://www.postgresql.org/docs/current/sql-createfunction.html
     - include: pgsql-function-attributes
 
   pgsql-expect-function-body-definition:
