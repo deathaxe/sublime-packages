@@ -5293,6 +5293,7 @@ contexts:
 
   control-flow-statements:
     - meta_prepend: true
+    - include: tsql-if-statement
     # <try catch statement> ::= BEGIN TRY { <statement> | <statement list> } END TRY
     #   BEGIN CATCH [ { <statement> | <statement list> } ] END CATCH
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
@@ -5340,17 +5341,11 @@ contexts:
 
   control-flow-keywords:
     - meta_prepend: true
-    # <if statement> ::= IF <expression> { <statement> | <statement list> }
-    #   [ ELSE { <statement> | <statement list> } ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
     # <while statement> ::= WHILE <expression>
     #   { <statement> | <statement list> | BREAK | CONTINUE }
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
     # (the statement follows the condition without a keyword: a bracket after a complete
     # condition starts it)
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.sql
-      push: tsql-expect-condition-operand
     - match: \b{{loop_condition_keywords}}\b
       scope: keyword.control.loop.sql
       push: tsql-expect-condition-operand
@@ -5404,6 +5399,48 @@ contexts:
     - match: \b(?i:try|catch)\b
       scope: keyword.control.exception.tsql
       pop: 1
+    - include: else-pop
+
+  tsql-if-statement:
+    # <if statement> ::= IF <expression> { <statement> | <statement list> }
+    #   [ ELSE { <statement> | <statement list> } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
+    # (a branch is one statement or a BEGIN ... END block; ELSE binds to the nearest IF)
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
+      set:
+        - if-statement-meta
+        - tsql-maybe-else-clause
+        - tsql-control-statement-body
+        - tsql-expect-condition-operand
+
+  tsql-control-statement-body:
+    # the statement of an IF branch or a WHILE loop, with its terminator
+    - match: (?=\S)
+      set:
+        - tsql-maybe-statement-terminator
+        - tsql-control-statement-list-item
+        - maybe-query-expression-group
+
+  tsql-control-statement-list-item:
+    # (a missing statement ends before ELSE, the END of a block or GO)
+    - match: (?=\b(?i:else)\b)
+      pop: 1
+    - include: pop-before-compound-statement-end
+    - include: tsql-pop-before-go
+    - include: procedural-statement-list-item
+
+  tsql-maybe-statement-terminator:
+    - match: ;
+      scope: punctuation.terminator.statement.sql
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-else-clause:
+    # see <if statement>
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+      set: tsql-control-statement-body
     - include: else-pop
 
   tsql-inside-try-catch-block:

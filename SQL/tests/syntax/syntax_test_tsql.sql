@@ -9735,8 +9735,8 @@ AS
 
 -- IF <boolean expression> <sql statement>
 IF OBJECT_ID('tempdb..import') IS NOT NULL
--- <- meta.statement.create.sql keyword.control.conditional.if.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql
 -- ^^^^^^^^^ support.function.sql
 --          ^ punctuation.section.arguments.begin.sql
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -9747,10 +9747,10 @@ IF OBJECT_ID('tempdb..import') IS NOT NULL
 --                                ^^^ keyword.operator.logical.sql
 --                                    ^^^^ constant.language.null.sql
     DROP TABLE tempdb..import
--- <- meta.statement.create.sql - meta.table
---^^ meta.statement.create.sql - meta.statement.drop - meta.table
---  ^^^^^ meta.statement.create.sql meta.statement.drop.sql - meta.table
---       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.drop.sql meta.table.sql
+-- <- meta.statement.create.sql meta.statement.conditional.if.sql - meta.table
+--^^ meta.statement.create.sql meta.statement.conditional.if.sql - meta.statement.drop - meta.table
+--  ^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql meta.statement.drop.sql - meta.table
+--       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql meta.statement.drop.sql meta.table.sql
 --  ^^^^ keyword.other.verb.ddl.sql
 --       ^^^^^ keyword.other.sql
     --         ^^^^^^^^^^^^^^ meta.table-name
@@ -9880,7 +9880,7 @@ IF @@ERROR != 0
 --         ^^ keyword.operator.comparison
 --            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     UPDATE tempdb..continue_script SET proceed = 0
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.update.sql
 --  ^^^^^^ keyword.other.verb.dml.sql
 --         ^^^^^^ meta.table-name.sql
 --               ^^ meta.table-name.sql punctuation.accessor.dot.sql
@@ -9894,10 +9894,10 @@ GO
 
 -- IF EXISTS ( <query> ) RETURN
 IF EXISTS (SELECT proceed FROM tempdb..continue_script WHERE proceed = 0)
---^^^^^^^^^ - meta.statement
---         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                                                      ^ - meta.statement
--- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^^^ - meta.statement.select
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                                                                      ^ - meta.statement.select
+-- <- keyword.control.conditional.if.sql - meta.statement.select
 -- ^^^^^^ support.function.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
@@ -9912,11 +9912,13 @@ IF EXISTS (SELECT proceed FROM tempdb..continue_script WHERE proceed = 0)
 --                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                      ^ punctuation.section.group.end.sql
     RETURN
+-- <- meta.statement.conditional.if.sql
+--^^^^^^^^ meta.statement.conditional.if.sql
 --  ^^^^^^ keyword.control.flow.return.sql
 
 -- RAISERROR ( <msg str> , <severity> , <state> ) WITH NOWAIT
 RAISERROR ('file imported', 0, 1) WITH NOWAIT
--- <- meta.statement.raiserror.sql support.function.sql
+-- <- meta.statement.raiserror.sql support.function.sql - meta.statement.conditional
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql - meta.clause.with
 --                                ^^^^^^^^^^^ meta.statement.raiserror.sql meta.clause.with.sql
 --^^^^^^^ support.function.sql
@@ -16272,7 +16274,7 @@ BEGIN
 
 -- RAISERROR ( <msg str> , <severity> , <state> , <argument> )
     RAISERROR ('File "%s" does not exist', 16, -1, @FromFile)
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.raiserror.sql
 --  ^^^^^^^^^ support.function.sql
 --            ^ punctuation.section.arguments.begin.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -16294,9 +16296,9 @@ BEGIN
 
 -- RETURN <integer expression>
     RETURN -1
--- <- meta.statement.raiserror.sql
---^^ meta.statement.raiserror.sql
---  ^^^^^^^^^ - meta.statement
+-- <- meta.statement.conditional.if.sql meta.statement.raiserror.sql
+--^^ meta.statement.conditional.if.sql meta.statement.raiserror.sql
+--  ^^^^^^^^^ - meta.statement.select
     -- ^^^ keyword.control.flow.return
     --     ^ keyword.operator.arithmetic
     --      ^ meta.number.integer.decimal constant.numeric.value
@@ -16826,10 +16828,10 @@ FETCH c INTO @a;
 
 -- IF ( <search condition> ) FETCH NEXT FROM <cursor name> INTO <variable name>
 IF (@a > 0) FETCH NEXT FROM c INTO @a;
--- <- keyword.control.conditional.if.sql - meta.statement
---^^^^^^^^^^ - meta.statement
---          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
---                                   ^ - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^^ - meta.statement.select
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.cursor.sql
+--                                   ^ - meta.statement.select
 -- ^ punctuation.section.group.begin.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^ variable.other.readwrite.sql
@@ -18017,8 +18019,8 @@ IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                        ^ punctuation.section.group.end.sql
        SELECT 'Weekend';
---     ^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                     ^ - meta.statement
+--     ^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                     ^ - meta.statement.select
 --     ^^^^^^ keyword.other.verb.dml.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -18027,8 +18029,8 @@ IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
 ELSE
 -- <- keyword.control.conditional
        SELECT 'Weekday';
---     ^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                     ^ - meta.statement
+--     ^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                     ^ - meta.statement.select
 --     ^^^^^^ keyword.other.verb.dml.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -18055,22 +18057,22 @@ IF @a = 1 BEGIN SELECT 1; END IF @b = 2 SELECT 2;
 --                        ^^^ meta.block.sql keyword.control.flow.end.sql
 --                           ^ - meta.block
 --                            ^^ keyword.control.conditional.if.sql - meta.block
-END IF
+END IF;
 -- <- keyword.control.flow.end.sql - keyword.control.conditional.endif
 --^ keyword.control.flow.end.sql
 --  ^^ keyword.control.conditional.if.sql
 
 -- IF <boolean expression> BEGIN <sql statement> END ELSE BEGIN <sql statement> END
 IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
--- <-  keyword.control.conditional.if.sql - meta.statement
---^^^^^^^^ - meta.statement
---        ^^^^^^ meta.block.sql - meta.statement
---              ^^^^^^^^ meta.block.sql meta.statement.select.sql
---                      ^^^^^ meta.block.sql - meta.statement
---                           ^^^^^^ - meta.statement
---                                 ^^^^^^ meta.block.sql - meta.statement
---                                       ^^^^^^^^ meta.block.sql meta.statement.select.sql
---                                               ^^^^^ meta.block.sql - meta.statement
+-- <-  keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^ - meta.statement.select
+--        ^^^^^^ meta.block.sql - meta.statement.select
+--              ^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.select.sql
+--                      ^^^^^ meta.block.sql - meta.statement.select
+--                           ^^^^^^ - meta.statement.select
+--                                 ^^^^^^ meta.block.sql - meta.statement.select
+--                                       ^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.select.sql
+--                                               ^^^^^ meta.block.sql - meta.statement.select
 -- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --  ^ variable.other.readwrite.sql
 --    ^ keyword.operator.comparison.sql
@@ -18089,11 +18091,11 @@ IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
 
 -- IF EXISTS ( <query> ) <print statement>
 IF EXISTS (SELECT 1 FROM t) PRINT 'x'
---^^^^^^^^^ - meta.statement
---         ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
---                        ^^ - meta.statement
---                          ^^^^^^^^^ meta.statement.print.sql - meta.statement.select
--- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^^^ - meta.statement.select
+--         ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql - meta.statement.select meta.statement.select
+--                        ^^ - meta.statement.select
+--                          ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.print.sql - meta.statement.select
+-- <- keyword.control.conditional.if.sql - meta.statement.select
 -- ^^^^^^ support.function.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
@@ -18108,11 +18110,11 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 
 -- IF NOT EXISTS ( <query> ) <print statement>
 IF NOT EXISTS (SELECT 1 FROM t) PRINT 'x'
---^^^^^^^^^^^^^ - meta.statement
---             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
---                            ^^ - meta.statement
---                              ^^^^^^^^^ meta.statement.print.sql - meta.statement.select
--- <- keyword.control.conditional.if.sql - meta.statement
+--^^^^^^^^^^^^^ - meta.statement.select
+--             ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql - meta.statement.select meta.statement.select
+--                            ^^ - meta.statement.select
+--                              ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.print.sql - meta.statement.select
+-- <- keyword.control.conditional.if.sql - meta.statement.select
 -- ^^^ keyword.operator.logical.sql
 --     ^^^^^^ support.function.sql
 --            ^ punctuation.section.group.begin.sql
@@ -18122,12 +18124,12 @@ IF NOT EXISTS (SELECT 1 FROM t) PRINT 'x'
 
 -- IF ( <query expression> ) > <value> <sql statement>
 IF (SELECT a FROM t) > 0 PRINT 'x';
--- <- keyword.control.conditional.if.sql - meta.statement
---^^ - meta.statement
---  ^^^^^^^^^^^^^^^ meta.statement.select.sql
---                 ^^^^^^ - meta.statement
---                       ^^^^^^^^^ meta.statement.print.sql
---                                ^ - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^ - meta.statement.select
+--  ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                 ^^^^^^ - meta.statement.select
+--                       ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.print.sql
+--                                ^ - meta.statement.select
 -- ^ punctuation.section.group.begin.sql
 --  ^^^^^^ keyword.other.verb.dml.sql
 --         ^ meta.column-name.sql
@@ -18144,11 +18146,11 @@ IF (SELECT a FROM t) > 0 PRINT 'x';
 
 -- IF NOT ( <query expression> ) > <value> <sql statement>
 IF NOT (SELECT a FROM t) > 0 PRINT 'x';
--- <- keyword.control.conditional.if.sql - meta.statement
---^^^^^^ - meta.statement
---      ^^^^^^^^^^^^^^^ meta.statement.select.sql
---                     ^^^^^^ - meta.statement
---                           ^^^^^^^^^ meta.statement.print.sql
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^ - meta.statement.select
+--      ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                     ^^^^^^ - meta.statement.select
+--                           ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.print.sql
 -- ^^^ keyword.operator.logical.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^^^^^ keyword.other.verb.dml.sql
@@ -18158,16 +18160,16 @@ IF NOT (SELECT a FROM t) > 0 PRINT 'x';
 
 -- IF <boolean expression> <sql statement> ELSE ( <query expression> ) UNION ( <query expression> )
 IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
--- <- keyword.control.conditional.if.sql - meta.statement
---^^^^^^^^ - meta.statement
---        ^^^^^^^^^ meta.statement.select.sql
---                 ^^^^^ - meta.statement
---                      ^ meta.statement.select.sql
---                       ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
---                               ^^^^^^^^^ meta.statement.select.sql
---                                        ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql
---                                                ^ meta.statement.select.sql
---                                                 ^ - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^ - meta.statement.select
+--        ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                 ^^^^^ - meta.statement.select
+--                      ^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                       ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.statement.select.sql
+--                               ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                                        ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.statement.select.sql
+--                                                ^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                                                 ^ - meta.statement.select
 -- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --  ^ variable.other.readwrite.sql
 --    ^ keyword.operator.comparison.sql
@@ -18188,85 +18190,170 @@ IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
 
 -- IF <variable> > <value> ( <query expression> ) UNION ( <query expression> )
 IF @a > 0 (SELECT 1) UNION (SELECT 2);
--- <- keyword.control.conditional.if.sql - meta.statement
---^^^^^^^ - meta.statement
---        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                   ^ - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^ - meta.statement.select
+--        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                                   ^ - meta.statement.select
 --        ^ meta.group.sql punctuation.section.group.begin.sql
 --                   ^^^^^ keyword.other.sql
 
 -- IF EXISTS ( <query expression> ) ( <query expression> ) ORDER BY <column>
 IF EXISTS (SELECT 1 FROM t) (SELECT 1) ORDER BY 1;
--- <- keyword.control.conditional.if.sql - meta.statement
---^^^^^^^ - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^ - meta.statement.select
 --        ^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group
---                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
 -- ^^^^^^ support.function.sql
---                                     ^^^^^ meta.statement.select.sql keyword.other.sql
+--                                     ^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql keyword.other.sql
 
 -- IF <variable> IN ( <query expression> ) ( <query expression> )
 IF @a IN (SELECT a FROM t) (SELECT 1);
--- <- keyword.control.conditional.if.sql - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement.select
 --       ^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group
---                         ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                         ^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
 --    ^^ keyword.operator.comparison.sql
 
 -- IF <variable> IS NOT NULL ( <query expression> )
 IF @a IS NOT NULL (SELECT 1);
--- <- keyword.control.conditional.if.sql - meta.statement
---^^^^^^^^^^^^^^^ - meta.statement
---                ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^^^^^^^ - meta.statement.select
+--                ^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
 --           ^^^^ constant.language.null.sql
 
 -- IF <function> ( <argument> ) = <value> AND <variable> BETWEEN <value> AND <value>
 --   AND <variable> LIKE <pattern> ( <query expression> )
 IF OBJECT_ID('t') = 1 AND @b BETWEEN 1 AND 2 AND @c LIKE 'x%' (SELECT 1);
--- <- keyword.control.conditional.if.sql - meta.statement
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
---                                                            ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement.select
+--                                                            ^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
 -- ^^^^^^^^^ meta.function-call.sql support.function.sql
 
 -- IF ( ( <query expression> ) EXCEPT ( <query expression> ) ) IS NULL ( <query expression> )
 IF ((SELECT a FROM t) EXCEPT (SELECT b FROM u)) IS NULL (SELECT 1);
--- <- keyword.control.conditional.if.sql - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement.select
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group meta.statement.select meta.group
---  ^^^^^^^^^^^^^^^^^ meta.group.sql meta.statement.select.sql meta.group.sql
---                                                      ^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.statement.select meta.group
---                    ^^^^^^ meta.group.sql meta.statement.select.sql keyword.other.sql
+--  ^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql meta.group.sql
+--                                                      ^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql - meta.group meta.statement.select meta.group
+--                    ^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql keyword.other.sql
 
 -- IF - <value> > <value> ( <query expression> )
 IF - 1 > 0 (SELECT 1);
--- <- keyword.control.conditional.if.sql - meta.statement
---^^^^^^^^ - meta.statement
---         ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^ - meta.statement.select
+--         ^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
 -- ^ keyword.operator.arithmetic.sql
 
 -- IF <variable> = <qualified name> <select statement>
 IF @a = t.c SELECT 1;
--- <- keyword.control.conditional.if.sql - meta.statement
---^^^^^^^^^ - meta.statement
---          ^^^^^^^^ meta.statement.select.sql
+-- <- keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^ - meta.statement.select
+--          ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
 --          ^^^^^^ keyword.other.verb.dml.sql
 
 -- IF <condition> END CONVERSATION <conversation handle> WITH ERROR = <failure code>
 --   DESCRIPTION = '<failure text>' ; ELSE END CONVERSATION <conversation handle> ;
 IF @e <> 0
--- <- keyword.control.conditional.if.sql - meta.statement
+-- <- keyword.control.conditional.if.sql - meta.statement.select
   END CONVERSATION @h WITH ERROR = @e DESCRIPTION = @d;
--- <- - meta.statement
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
---                                                    ^ - meta.statement
+-- <- - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conversation.sql
+--                                                    ^ - meta.statement.select
 --^^^ keyword.other.verb.session.sql
 --                         ^^^^^ constant.language.with.tsql
 --                                    ^^^^^^^^^^^ constant.language.with.tsql
 --                                                  ^^ variable.other.readwrite.sql
 ELSE
--- <- keyword.control.conditional.else.sql - meta.statement
+-- <- keyword.control.conditional.else.sql - meta.statement.select
   END CONVERSATION @h;
--- <- - meta.statement
---^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
---                   ^ - meta.statement
+-- <- - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conversation.sql
+--                   ^ - meta.statement.select
 --^^^ keyword.other.verb.session.sql
+
+-- IF <boolean expression> <sql statement> ; ELSE IF <boolean expression> <sql statement> ; ELSE <sql statement> ; (ELSE binds to the nearest IF, the terminators belong to the branches)
+IF @a = 1
+-- <- meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql
+-- ^^ variable.other.readwrite.sql
+    SELECT 1;
+-- <- meta.statement.conditional.if.sql - meta.statement.select
+--^^ meta.statement.conditional.if.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--          ^ meta.statement.conditional.if.sql punctuation.terminator.statement.sql - meta.statement.select
+ELSE IF @b = 2
+-- <- meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql keyword.control.conditional.else.sql
+--^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql
+--   ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql
+--   ^^ keyword.control.conditional.if.sql
+    SELECT 2;
+-- <- meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+--^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--          ^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+ELSE
+-- <- meta.statement.conditional.if.sql meta.statement.conditional.if.sql keyword.control.conditional.else.sql
+--^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql
+    SELECT 3;
+-- <- meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+--^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--          ^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+SELECT 4;
+-- <- meta.statement.select.sql - meta.statement.conditional
+--^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--      ^ - meta.statement
+
+-- IF <boolean expression> BEGIN <sql statement> END ; ELSE BEGIN <sql statement> END
+IF (@a > 0)
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^ meta.statement.conditional.if.sql
+BEGIN
+-- <- meta.statement.conditional.if.sql meta.block.sql keyword.control.flow.begin.sql
+    PRINT 'x';
+-- <- meta.statement.conditional.if.sql meta.block.sql
+END;
+-- <- meta.statement.conditional.if.sql meta.block.sql keyword.control.flow.end.sql
+-- ^ meta.statement.conditional.if.sql punctuation.terminator.statement.sql - meta.block
+ELSE BEGIN PRINT 'y'; END
+-- <- meta.statement.conditional.if.sql - meta.block keyword.control.conditional.else.sql
+--^^^ meta.statement.conditional.if.sql - meta.block
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql
+--   ^^^^^ keyword.control.flow.begin.sql
+--                    ^^^ keyword.control.flow.end.sql
+SELECT 1;
+-- <- meta.statement.select.sql - meta.statement.conditional
+
+-- BEGIN IF <boolean expression> END (missing statement: the block ends)
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql
+    IF @a = 1
+-- <- meta.block.sql - meta.statement.conditional
+--^^ meta.block.sql - meta.statement.conditional
+--  ^^^^^^^^^ meta.block.sql meta.statement.conditional.if.sql
+--  ^^ keyword.control.conditional.if.sql
+END
+-- <- meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+--^ meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+
+-- IF <boolean expression> IF <boolean expression> ELSE <sql statement> ; ELSE <sql statement> ; (missing statement: ELSE ends it)
+IF @a = 1 IF @b = 2 ELSE SELECT 1; ELSE SELECT 2;
+-- <- meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql
+--        ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+--                       ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--                               ^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+--                                ^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+--                                      ^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--                                              ^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+--                  ^^^^ keyword.control.conditional.else.sql
+--                                 ^^^^ keyword.control.conditional.else.sql
+
+-- IF <boolean expression> GO (missing statement: the batch ends)
+IF @a = 1
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^ meta.statement.conditional.if.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement.conditional
 
 -- ----------------------------------------------------------------------------
 -- INSERT statements
@@ -19402,10 +19489,10 @@ GO
 
 -- IF EXISTS ( <query> ) BEGIN DROP FUNCTION <function name> END
 IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmployeeOfADepartment]') AND type IN (N'IF'))
--- <-  keyword.control.conditional.if.sql - meta.statement
---^^^^^^^^^ - meta.statement
---         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                                                                                                       ^ - meta.statement
+-- <-  keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^ - meta.statement.select
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                                                                                                                       ^ - meta.statement.select
 -- ^^^^^^ support.function.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
@@ -19438,7 +19525,7 @@ BEGIN
 -- <- meta.block.sql keyword.control.flow.begin.sql
 --^^^ keyword.control.flow.begin.sql
    DROP FUNCTION dbo.fn_GetAllEmployeeOfADepartment -- TODO: scope this correctly
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.drop.sql
 -- ^^^^ keyword.other.verb.ddl.sql
 --      ^^^^^^^^ keyword.other.sql
 --               ^^^ meta.procedure-name.sql
@@ -21444,8 +21531,8 @@ IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 
 -- EXEC <return status> = <module name> <parameter> = <value> , <parameter> = <value>
 EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'(local)'
--- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+-- <- meta.statement.conditional.if.sql meta.statement.execute.sql keyword.other.verb.dynamic.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.execute.sql
 --^^ keyword.other.verb.dynamic.sql
 --   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --    ^^^^^^^^^^ variable.other.readwrite.sql
@@ -21488,8 +21575,8 @@ IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 
 -- COMMIT TRANSACTION
 COMMIT TRANSACTION
--- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql
---^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.statement.conditional.if.sql meta.statement.transaction.sql keyword.other.verb.tcl.sql
+--^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.transaction.sql
 --^^^^ keyword.other.verb.tcl.sql
 --     ^^^^^^^^^^^ keyword.other.luw.sql
 
@@ -21509,8 +21596,8 @@ QuitWithRollback:
 
 -- IF ( <boolean expression> ) ROLLBACK TRANSACTION
     IF (@@TRANCOUNT > 0) ROLLBACK TRANSACTION
---  ^^^^^^^^^^^^^^^^^^^^^ - meta.statement
---                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--  ^^^^^^^^^^^^^^^^^^^^^ - meta.statement.select
+--                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.transaction.sql
 --  ^^ keyword.control.conditional.if.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^ support.variable.global.sql punctuation.definition.variable.sql
@@ -26364,7 +26451,7 @@ BEGIN
 --^^^ meta.block.sql - meta.statement
 --^^^ keyword.control.flow.begin.sql
     IF @i = 5 BREAK;
---  ^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--  ^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement.select
 --  ^^ keyword.control.conditional.if.sql
 --     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --      ^ variable.other.readwrite.sql
