@@ -1085,7 +1085,7 @@ contexts:
     - include: groups
     - include: strings
     - match: (?={{identifier_for_lookahead}})
-      push: expect-column-name-declaration
+      push: expect-column-declaration-name
 
   tsql-maybe-index-path-type:
     - match: \b(?i:xquery)\b

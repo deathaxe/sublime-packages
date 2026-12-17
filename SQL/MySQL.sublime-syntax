@@ -800,7 +800,7 @@ contexts:
         - mysql-maybe-column-position
         - maybe-column-modifier
         - expect-type
-        - expect-column-name-declaration
+        - expect-column-declaration-name
         - expect-column-name
         - maybe-if-exists-clause
         - maybe-column
@@ -870,7 +870,7 @@ contexts:
         - mysql-maybe-column-position
         - maybe-column-modifier
         - expect-type
-        - expect-column-name-declaration
+        - expect-column-declaration-name
         - maybe-if-exists-clause
         - maybe-column
 

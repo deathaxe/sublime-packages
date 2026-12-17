@@ -1050,7 +1050,7 @@ contexts:
       scope: keyword.other.ddl.sql
       push:
         - maybe-reference-generation
-        - expect-column-name-declaration
+        - expect-column-declaration-name
         - maybe-ref-is-keyword
     - include: column-modifiers
     - include: pop-before-terminator
@@ -2262,7 +2262,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - maybe-rename-column-separator
-        - expect-column-name-declaration
+        - expect-column-declaration-name
     - include: else-pop
 
   maybe-rename-column-separator:
@@ -2608,7 +2608,7 @@ contexts:
       set:
         - maybe-column-modifier
         - expect-type
-        - expect-column-name-declaration
+        - expect-column-declaration-name
         - maybe-if-exists-clause
 
   add-constraint-clause:
@@ -2873,7 +2873,7 @@ contexts:
       set:
         - maybe-column-modifier
         - expect-type
-        - expect-column-name-declaration
+        - expect-column-declaration-name
     - include: else-pop
 
   inside-alter-type-drop-action:
@@ -5604,7 +5604,7 @@ contexts:
       set:
         - maybe-column-modifier
         - expect-type
-        - column-name-declaration
+        - column-declaration-name-meta
         - single-identifier
 
   column-declaration-list:
@@ -5649,7 +5649,7 @@ contexts:
       push:
         - maybe-column-modifier
         - expect-type
-        - column-name-declaration
+        - column-declaration-name-meta
         - single-identifier
 
   maybe-column-modifier:
@@ -6819,7 +6819,7 @@ contexts:
       push:
         - maybe-type-modifier
         - expect-type
-        - expect-column-name-declaration
+        - expect-column-declaration-name
 
   maybe-result-cast:
     # <result cast> ::= CAST FROM <data type> [ <locator indication> ]
@@ -8337,7 +8337,7 @@ contexts:
         - inside-json-table-column-definition
         - maybe-type-modifier
         - expect-json-table-column-type
-        - expect-column-name-declaration
+        - expect-column-declaration-name
 
   expect-json-table-column-type:
     - include: pop-before-for
@@ -8788,24 +8788,24 @@ contexts:
     - meta_content_scope: meta.alias.column.sql
     - include: immediately-pop
 
+  expect-column-declaration-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [column-declaration-name-meta, single-identifier]
+
+  column-declaration-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.column-name.sql variable.other.member.declaration.sql
+    - include: immediately-pop
+
   expect-column-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
       set: [column-name-meta, single-identifier]
-
-  expect-column-name-declaration:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [column-name-declaration, single-identifier]
-
-  column-name-declaration:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.column-name.sql variable.other.member.declaration.sql
-    - include: immediately-pop
 
   expect-constraint-name:
     # prevent prototypes from inheriting syntaxes

@@ -404,7 +404,7 @@ contexts:
       scope: keyword.other.ddl.sql
       push:
         - expect-type
-        - expect-column-name-declaration
+        - expect-column-declaration-name
         - maybe-if-exists-clause
     - include: alter-rename-clauses
 
