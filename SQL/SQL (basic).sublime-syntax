@@ -27,6 +27,8 @@ contexts:
     # (clauses of SQL fragments follow the statements: FETCH is a cursor statement here)
     - include: pop-before-terminator
     - include: statement
+    - include: control-statement
+    - include: control-keywords
     - include: dml-clauses
     - include: sql-fragments
 
@@ -4328,6 +4330,8 @@ contexts:
     # their scopes, starting nothing (dialects with SQL/PSM keywords prepend
     # psm-control-keywords)
     - include: else-keywords
+    - match: \b(?i:end)\b
+      scope: keyword.control.flow.end.sql
 
   else-keywords:
     # ELSE of CASE expressions and IF statements

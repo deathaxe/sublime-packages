@@ -663,6 +663,8 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 
 -- <if statement> ::= IF <search condition> THEN
     IF @var = TRUE THEN
+-- ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
 --  ^^ keyword.control.conditional.if.sql
 --     ^^^^ variable.other.sql
 --          ^ keyword.operator.comparison.sql
@@ -671,6 +673,7 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 
 -- <if statement> ::= ... ELSEIF <search condition> THEN
     ELSEIF @var = FALSE THEN
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
 --  ^^^^^^ keyword.control.conditional.elseif.sql
 --         ^^^^ variable.other.sql
 --              ^ keyword.operator.comparison.sql
@@ -679,7 +682,8 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 
 -- ELSIF <search condition> THEN (PL/pgSQL, no MySQL keyword)
     ELSIF @var = FALSE THEN
---  ^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+-- <- meta.statement.conditional.if.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
 --  ^^^^^ meta.column-name.sql - keyword.control
 --        ^ variable.other.sql punctuation.definition.variable.sql
 --         ^^^ variable.other.sql
@@ -689,35 +693,47 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 
 -- <if statement> ::= ... ELSE
     ELSE
+-- ^^^^^ meta.statement.conditional.if.sql
 --  ^^^^ keyword.control.conditional.else.sql
 
 -- <if statement> ::= ... END IF
     END IF
+-- ^^^^^^^ meta.statement.conditional.if.sql
+--        ^ - meta.statement
 --  ^^^^^^ keyword.control.conditional.endif.sql
 
 -- <loop statement> ::= LOOP
     LOOP
+-- ^ - meta.statement
+--  ^^^^ meta.statement.loop.sql
 --  ^^^^ keyword.control.loop.sql
 
 -- <loop statement> ::= ... END LOOP
     END LOOP
+-- ^^^^^^^^^ meta.statement.loop.sql
 --  ^^^^^^^^ keyword.control.loop.end.sql
 
 -- <repeat statement> ::= REPEAT
     REPEAT
+-- ^ - meta.statement
+--  ^^^^^^ meta.statement.loop.repeat.sql
 --  ^^^^^^ keyword.control.loop.sql
 
 -- <repeat statement> ::= ... END REPEAT
     END REPEAT
+-- ^^^^^^^^^^^ meta.statement.loop.repeat.sql
 --  ^^^^^^^^^^ keyword.control.loop.end.sql
 
 -- <while statement> ::= WHILE <search condition>
     WHILE TRUE
+-- ^ - meta.statement
+--  ^^^^^^^^^^ meta.statement.loop.while.sql
 --  ^^^^^ keyword.control.loop.sql
 --        ^^^^ constant.language.boolean.true.sql
 
 -- <while statement> ::= ... END WHILE
     END WHILE
+-- ^^^^^^^^^^ meta.statement.loop.while.sql
 --  ^^^^^^^^^ keyword.control.loop.end.sql
 
 -- END FOR (no MySQL keyword: MySQL has no FOR loop)
@@ -725,13 +741,13 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 --  ^^^ keyword.control.flow.end.sql
 --  ^^^^^^^ - keyword.control.loop.end
 
--- <handler type> ::= CONTINUE
+-- CONTINUE (a <handler type> of DECLARE ... HANDLER, no MySQL statement: ITERATE continues loops)
     CONTINUE
---  ^^^^^^^^ keyword.control.flow.continue.sql
+--  ^^^^^^^^ keyword.other.sql - keyword.control
 
--- <handler type> ::= EXIT
+-- EXIT (a <handler type> of DECLARE ... HANDLER, no MySQL statement: LEAVE exits loops)
     EXIT
---  ^^^^ keyword.control.flow.exit.sql
+--  ^^^^ keyword.other.sql - keyword.control
 
 -- <return statement> ::= RETURN
     RETURN

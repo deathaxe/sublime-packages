@@ -18,7 +18,6 @@ contexts:
 
   other-statement:
     - meta_prepend: true
-    - include: control-flow-statements
     - include: mysql-administration-statement
     - include: mysql-delimiter-statement
     - include: mysql-explain-statement
@@ -1751,7 +1750,11 @@ contexts:
 
 ###[ CONTROL STATEMENTS ]######################################################
 
-  control-flow-statements:
+  control-keywords:
+    - meta_prepend: true
+    - include: psm-control-keywords
+
+  control-statement:
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-statements.html
     # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
     # <if statement> ::= IF <search condition> THEN <statement list>
@@ -1767,26 +1770,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/while.html
     # <compound statement> ::= [ <label name> : ] BEGIN [ <statement list> ] END [ <label name> ]
     # https://dev.mysql.com/doc/refman/26.10/en/begin-end.html
-    - meta_prepend: true
-    # <if function> ::= IF ( <expression> , <expression> , <expression> )
-    # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_if
-    - match: \b(?i:if)\b(?={{if_function_args}})
-      scope: support.function.sql
-      push: maybe-function-call-argument-list
-    # <repeat function> ::= REPEAT ( <expression> , <count> )
-    # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_repeat
-    - match: \b(?i:repeat)\b(?=\s*\()
-      scope: support.function.sql
-      push: maybe-function-call-argument-list
-    - include: psm-end-keywords
-    - include: exit-statements
-    - include: if-statements
-
-  control-keywords:
-    - meta_prepend: true
-    - include: psm-control-keywords
-
-  control-statement:
     - meta_prepend: true
     - include: case-statement
     - include: if-statement
