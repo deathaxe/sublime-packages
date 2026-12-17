@@ -3004,7 +3004,7 @@ contexts:
   inside-merge-statement:
     - meta_scope: meta.statement.merge.sql
     - include: pop-before-terminator
-    - match: (?=\b{{merge_statement_end}}\b)
+    - match: (?=\b{{schema_statement_begin}}\b)
       pop: 1
     - match: \b(?i:using)\b
       scope: keyword.other.sql
@@ -9766,8 +9766,10 @@ variables:
     (?:{{statement_begin}}|{{additional_statement_begin}}|{{clause_begin}}|{{additional_clause_begin}})
   # reserved words starting a statement
   statement_begin: |-
-    (?xi: alter | create | delete | drop | grant | insert | merge | revoke | select | set
-    | truncate | update )
+    (?xi: {{schema_statement_begin}} | delete | insert | merge | select | set | truncate
+    | update )
+  # SQL-schema statements (ISO: schema definition and manipulation, GRANT and REVOKE)
+  schema_statement_begin: (?xi:alter|create|drop|grant|revoke)
   additional_statement_begin: (?!)
   # reserved words starting a clause, a join or a set operation
   clause_begin: |-
@@ -9872,7 +9874,7 @@ variables:
   # END of a compound statement (not of a control flow statement)
   compound_statement_end_exclusions: (?i:if|loop|while|repeat|case|for)
   # a single statement routine body ends with the statement or before the next DDL statement
-  routine_statement_end: ;|\b(?i:create|alter|drop|grant|revoke|rename)\b
+  routine_statement_end: ;|\b(?:{{schema_statement_begin}}|(?i:rename))\b
 
   general_value_specification_constants: |-
     (?x: CURRENT_CATALOG | CURRENT_DEFAULT_TRANSFORM_GROUP | CURRENT_PATH
@@ -9987,7 +9989,6 @@ variables:
   psm_end_loop_keywords: (?i:loop|while|repeat|for)
   psm_condition_values: (?i:sqlexception|sqlwarning)
   alter_column_action_targets: (?i:default|expression|identity|scope)
-  merge_statement_end: (?i:create|alter|drop|grant|revoke)
   set_clause_list_end: (?i:returning|output|option|when)
   cte_cycle_keywords: (?i:cycle|set|to|default|using)
   window_frame_units: (?i:rows|range|groups)
