@@ -13349,12 +13349,24 @@ EXPLAIN CREATE MATERIALIZED VIEW v AS SELECT * FROM t;
 -- FOR statements
 -- ----------------------------------------------------------------------------
 
+-- ( FOR ) , ( RAISE ) (no FOR or RAISE statement in a group: control statements are statements of statement lists)
+SELECT (FOR), (RAISE) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^ meta.statement.select.sql - meta.group
+--     ^^^^^ meta.statement.select.sql meta.group.sql - meta.statement.loop
+--          ^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^ meta.statement.select.sql meta.group.sql - meta.statement.raise
+--                   ^^^^^^^ meta.statement.select.sql - meta.group
+--                          ^ - meta.statement
+--      ^^^ meta.column-name.sql - keyword.control
+--             ^^^^^ meta.column-name.sql - keyword.control
+
 -- <query for loop> ::= FOR <target> IN <query expression> LOOP <statements> END LOOP
 FOR r IN SELECT * FROM t LOOP
---^^^^^^^ - meta.statement
+--^^^^^^^ meta.statement.loop.for.sql
 --       ^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                       ^^^^ - meta.statement
--- <- keyword.control.loop.sql - meta.statement
+--                       ^^^^ meta.statement.loop.for.sql
+-- <- meta.statement.loop.for.sql keyword.control.loop.sql
 --^ keyword.control.loop.sql
 --  ^ variable.other.sql
 --    ^^ keyword.operator.comparison.sql
@@ -13364,16 +13376,17 @@ FOR r IN SELECT * FROM t LOOP
 --                     ^ meta.table-name.sql
 --                       ^^^^ keyword.control.loop.sql
 END LOOP;
---^^^^^^^ - meta.statement
--- <- keyword.control.loop.end.sql - meta.statement
+--^^^^^^ meta.statement.loop.for.sql
+--      ^ - meta.statement
+-- <- meta.statement.loop.for.sql keyword.control.loop.end.sql
 --^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- <integer for loop> ::= FOR <variable name> IN <expression> .. <expression>
 --   LOOP <statements> END LOOP
 FOR i IN 1..10 LOOP
--- <- keyword.control.loop.sql - meta.statement
---^^^^^^^^^^^^^^^^^ - meta.statement
+-- <- meta.statement.loop.for.sql keyword.control.loop.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.loop.for.sql
 --^ keyword.control.loop.sql
 --  ^ variable.other.sql
 --    ^^ keyword.operator.comparison.sql
@@ -13382,16 +13395,17 @@ FOR i IN 1..10 LOOP
 --          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --             ^^^^ keyword.control.loop.sql
 END LOOP;
--- <-  keyword.control.loop.end.sql - meta.statement
---^^^^^^^ - meta.statement
+-- <- meta.statement.loop.for.sql keyword.control.loop.end.sql
+--^^^^^^ meta.statement.loop.for.sql
+--      ^ - meta.statement
 --^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- FOR <variable name> IN REVERSE <expression> .. <expression> BY <expression> LOOP
 --   <statements> END LOOP
 FOR i IN REVERSE 10..1 BY 2 LOOP
--- <-  keyword.control.loop.sql - meta.statement
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+-- <- meta.statement.loop.for.sql keyword.control.loop.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.for.sql
 --^ keyword.control.loop.sql
 --  ^ variable.other.sql
 --    ^^ keyword.operator.comparison.sql
@@ -13403,8 +13417,9 @@ FOR i IN REVERSE 10..1 BY 2 LOOP
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^^^^ keyword.control.loop.sql
 END LOOP;
--- <-  keyword.control.loop.end.sql - meta.statement
---^^^^^^^ - meta.statement
+-- <- meta.statement.loop.for.sql keyword.control.loop.end.sql
+--^^^^^^ meta.statement.loop.for.sql
+--      ^ - meta.statement
 --^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
@@ -13759,39 +13774,40 @@ FETCH NEXT c;
 -- <if statement> ::= IF <boolean expression> THEN <statements>
 --   ELSIF <boolean expression> THEN <statements> ELSE <statements> END IF
 IF a > 0 THEN
--- <-  keyword.control.conditional.if.sql - meta.statement
---^^^^^^^^^^^ - meta.statement
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^ meta.statement.conditional.if.sql
 -- ^ meta.column-name.sql
 --   ^ keyword.operator.comparison.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --       ^^^^ keyword.control.conditional.then.sql
     NULL;
---  ^^^^^ - meta.statement
+--  ^^^^^ meta.statement.conditional.if.sql
 --  ^^^^ constant.language.null.sql
 --      ^ punctuation.terminator.statement.sql
 ELSIF a < 0 THEN
--- <-  keyword.control.conditional.elseif.sql - meta.statement
---^^^^^^^^^^^^^^ - meta.statement
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.elseif.sql
+--^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
 --^^^ keyword.control.conditional.elseif.sql
 --    ^ meta.column-name.sql
 --      ^ keyword.operator.comparison.sql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^^^^ keyword.control.conditional.then.sql
     NULL;
---  ^^^^^ - meta.statement
+--  ^^^^^ meta.statement.conditional.if.sql
 --  ^^^^ constant.language.null.sql
 --      ^ punctuation.terminator.statement.sql
 ELSE
--- <-  keyword.control.conditional.else.sql - meta.statement
---^^ - meta.statement
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.else.sql
+--^^ meta.statement.conditional.if.sql
 --^^ keyword.control.conditional.else.sql
     NULL;
---  ^^^^^ - meta.statement
+--  ^^^^^ meta.statement.conditional.if.sql
 --  ^^^^ constant.language.null.sql
 --      ^ punctuation.terminator.statement.sql
 END IF;
--- <-  keyword.control.conditional.endif.sql - meta.statement
---^^^^^ - meta.statement
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.endif.sql
+--^^^^ meta.statement.conditional.if.sql
+--    ^ - meta.statement
 --^^^^ keyword.control.conditional.endif.sql
 --    ^ punctuation.terminator.statement.sql
 
@@ -14525,27 +14541,28 @@ LOCK t IN ACCESS
 -- <loop statement> ::= LOOP <statements> END LOOP
 -- <exit statement> ::= EXIT
 LOOP
--- <-  keyword.control.loop.sql - meta.statement
---^^ - meta.statement
+-- <- meta.statement.loop.sql keyword.control.loop.sql
+--^^ meta.statement.loop.sql
 --^^ keyword.control.loop.sql
     EXIT;
---  ^^^^^ - meta.statement
+--  ^^^^^ meta.statement.loop.sql
 --  ^^^^ keyword.control.flow.exit.sql
 --      ^ punctuation.terminator.statement.sql
 END LOOP;
--- <-  keyword.control.loop.end.sql - meta.statement
---^^^^^^^ - meta.statement
+-- <- meta.statement.loop.sql keyword.control.loop.end.sql
+--^^^^^^ meta.statement.loop.sql
+--      ^ - meta.statement
 --^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- <exit statement> ::= EXIT WHEN <boolean expression>
 -- <continue statement> ::= CONTINUE <label> WHEN <boolean expression>
 LOOP
--- <-  keyword.control.loop.sql - meta.statement
---^^ - meta.statement
+-- <- meta.statement.loop.sql keyword.control.loop.sql
+--^^ meta.statement.loop.sql
 --^^ keyword.control.loop.sql
     EXIT WHEN a > 10;
---  ^^^^^^^^^^^^^^^^^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^ meta.statement.loop.sql
 --  ^^^^ keyword.control.flow.exit.sql
 --       ^^^^ keyword.control.conditional.when.sql
 --            ^ meta.column-name.sql
@@ -14553,17 +14570,18 @@ LOOP
 --                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                  ^ punctuation.terminator.statement.sql
     CONTINUE lbl WHEN a < 5;
---  ^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.sql
 --  ^^^^^^^^ keyword.control.flow.continue.sql
---           ^^^ entity.name.label.psql
+--           ^^^ meta.label-name.sql
 --               ^^^^ keyword.control.conditional.when.sql
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.terminator.statement.sql
 END LOOP;
--- <-  keyword.control.loop.end.sql - meta.statement
---^^^^^^^ - meta.statement
+-- <- meta.statement.loop.sql keyword.control.loop.end.sql
+--^^^^^^ meta.statement.loop.sql
+--      ^ - meta.statement
 --^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
 
@@ -16861,23 +16879,25 @@ WAIT FOR
 
 -- <while statement> ::= WHILE <boolean expression> LOOP <statements> END LOOP
 WHILE a < 10 LOOP
--- <-  keyword.control.loop.sql - meta.statement
---^^^^^^^^^^^^^^^ - meta.statement
+-- <- meta.statement.loop.while.sql keyword.control.loop.sql
+--^^^^^^^^^^^^^^^ meta.statement.loop.while.sql
 --^^^ keyword.control.loop.sql
 --    ^ meta.column-name.sql
 --      ^ keyword.operator.comparison.sql
 --        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --           ^^^^ keyword.control.loop.sql
     a := a + 1;
---  ^^^^^^^^^^^ - meta.statement
---  ^ meta.column-name.sql
+--  ^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.assignment.sql
+--            ^ meta.statement.loop.while.sql
+--  ^ variable.other.sql
 --    ^^ keyword.operator.assignment.sql
 --       ^ meta.column-name.sql
 --         ^ keyword.operator.arithmetic.sql
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.terminator.statement.sql
 END LOOP;
--- <-  keyword.control.loop.end.sql - meta.statement
---^^^^^^^ - meta.statement
+-- <- meta.statement.loop.while.sql keyword.control.loop.end.sql
+--^^^^^^ meta.statement.loop.while.sql
+--      ^ - meta.statement
 --^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql

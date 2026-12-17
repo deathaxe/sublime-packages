@@ -4237,7 +4237,7 @@ contexts:
 ###[ CONTROL STATEMENTS ]######################################################
 
   case-statement:
-    # used by AnsiSQL and MySQL
+    # used by AnsiSQL, MySQL and PostgreSQL
     # <case statement> ::= <simple case statement> | <searched case statement>
     # <simple case statement> ::= CASE <case operand> <simple case statement when clause> ...
     #   [ <case statement else clause> ] END CASE
@@ -4453,24 +4453,11 @@ contexts:
       push: maybe-query-expression-group
 
   control-flow-statements:
-    # used by MySQL, PostgreSQL and T-SQL
-    # control flow of procedural code outside SQL/PSM routine bodies (dialects include
-    # it in other-statement and prepend their own statements: MySQL and PostgreSQL
-    # psm-end-keywords, exit-statements and if-statements, END IF etc. before END)
-    - include: continue-statements
+    # used by T-SQL
+    # control flow of procedural code outside SQL/PSM routine bodies (T-SQL includes it in
+    # other-statement and prepends its own statements)
     - include: return-statement
     - include: control-flow-keywords
-
-  continue-statements:
-    # see <handler type>
-    # CONTINUE of PostgreSQL and T-SQL loops, MySQL handler type
-    - match: \b(?i:continue)\b
-      scope: keyword.control.flow.continue.sql
-      push: inside-exit-statement
-
-  inside-exit-statement:
-    # hook for the arguments of CONTINUE and EXIT (PostgreSQL label and condition)
-    - include: else-pop
 
   control-flow-keywords:
     # see <if statement>, <loop statement>, <while statement>, <repeat statement>
@@ -4492,13 +4479,6 @@ contexts:
     # used by Cassandra
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.sql
-
-  exit-statements:
-    # see <handler type>
-    # EXIT of PostgreSQL loops, MySQL handler type
-    - match: \b(?i:exit)\b
-      scope: keyword.control.flow.exit.sql
-      push: inside-exit-statement
 
   for-statement:
     # used by AnsiSQL
@@ -4595,16 +4575,8 @@ contexts:
         - expect-variable-name
     - include: else-pop
 
-  if-statements:
-    # see <if statement>: IF (not the IF() function of MySQL), THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
-    - match: \b(?i:if)\b(?!{{if_function_args}})
-      scope: keyword.control.conditional.if.sql
-    - include: elseif-keywords
-    - include: then-statements
-    - include: else-statements
-
   if-statement:
-    # used by AnsiSQL and MySQL
+    # used by AnsiSQL, MySQL and PostgreSQL
     # <if statement> ::= IF <search condition> <if statement then clause>
     #   [ <if statement elseif clause> ... ] [ <if statement else clause> ] END IF
     # <if statement then clause> ::= THEN <statement list>
@@ -4671,10 +4643,6 @@ contexts:
       pop: 1
     - include: procedural-statement-list-item
 
-  elseif-keywords:
-    - match: \b{{elseif_keywords}}\b
-      scope: keyword.control.conditional.elseif.sql
-
   leave-statement:
     # used by AnsiSQL and MySQL
     # <leave statement> ::= LEAVE <statement label>
@@ -4693,7 +4661,7 @@ contexts:
       set: expect-label-name
 
   loop-statement:
-    # used by AnsiSQL and MySQL
+    # used by AnsiSQL, MySQL and PostgreSQL
     # <loop statement> ::= [ <beginning label> : ] LOOP <statement list>
     #   END LOOP [ <label name> ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#loop-statement
@@ -4718,6 +4686,10 @@ contexts:
     - include: elseif-keywords
     - match: \b(?i:until)\b
       scope: keyword.control.loop.sql
+
+  elseif-keywords:
+    - match: \b{{elseif_keywords}}\b
+      scope: keyword.control.conditional.elseif.sql
 
   psm-end-keywords:
     # see <if statement>, <loop statement>, <while statement>, <repeat statement>,
@@ -4840,7 +4812,7 @@ contexts:
         2: punctuation.separator.label.sql
 
   while-statement:
-    # used by AnsiSQL and MySQL
+    # used by AnsiSQL, MySQL and PostgreSQL
     # <while statement> ::= [ <beginning label> : ] WHILE <search condition> DO
     #   <statement list> END WHILE [ <label name> ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#while-statement

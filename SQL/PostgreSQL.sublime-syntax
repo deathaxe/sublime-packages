@@ -16,7 +16,6 @@ contexts:
 
   other-statement:
     - meta_prepend: true
-    - include: control-flow-statements
     - include: pgsql-comment-statement
     - include: pgsql-copy-statement
     - include: pgsql-do-statement
@@ -3142,42 +3141,21 @@ contexts:
 
 ###[ CONTROL STATEMENTS ]######################################################
 
-  control-flow-statements:
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
-    # <if statement> ::= IF <expression> THEN <statement list>
-    #   [ ELSIF <expression> THEN <statement list> ... ] [ ELSE <statement list> ] END IF
-    # <loop statement> ::= [ << <label name> >> ] LOOP <statement list> END LOOP [ <label name> ]
+  inside-return-statement:
     # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
     #   | RETURN QUERY <query expression>
     #   | RETURN QUERY EXECUTE <command string> [ USING <expression> [ , ... ] ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING
-    # (keywords: base rules; labels and WHEN: inside-exit-statement; RETURN NEXT | QUERY:
-    # inside-return-statement)
-    # TODO: prioritize variables over columns when not in a select statement etc.
     - meta_prepend: true
-    # see <integer for loop>, <query for loop> (outside function bodies)
-    - match: \b(?i:for)\b(?!\s+{{for_non_loop_keywords}}\b)
-      scope: keyword.control.loop.sql
-      push:
-        - pgsql-maybe-for-loop-in-clause
-        - expect-variable-name
-    # see <raise statement> (outside function bodies)
-    - match: (?=\b(?i:raise)\b)
-      push: pgsql-raise-statement
-    - include: psm-end-keywords
-    - include: exit-statements
-    - include: if-statements
-
-  inside-exit-statement:
-    # see <exit statement>, <continue statement>: [ <label name> ] [ WHEN <expression> ]
-    - meta_prepend: true
-    - match: \b(?i:when)\b
-      scope: keyword.control.conditional.when.sql
-      pop: 1
-    - match: '{{simple_identifier}}'
-      scope: entity.name.label.psql
+    - match: \b(?i:next)\b
+      scope: keyword.control.flow.return.sql
+    - match: \b(?i:query)\b
+      scope: keyword.control.flow.return.sql
+      set: maybe-query-expression-group
+    # <trigger record variable> ::= NEW | OLD
+    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
+    - match: \b(?i:new|old)\b
+      scope: variable.language.transition.sql
 
   procedural-statement-list-item:
     # a statement of a function body or of a PL/pgSQL block
@@ -3204,7 +3182,12 @@ contexts:
 
   control-statement:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
-    # (control statements of PL/pgSQL blocks and function bodies)
+    # <if statement> ::= IF <expression> THEN <statement list>
+    #   [ ELSIF <expression> THEN <statement list> ... ] [ ELSE <statement list> ] END IF
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONDITIONALS
+    # <loop statement> ::= [ << <label name> >> ] LOOP <statement list> END LOOP [ <label name> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
+    # (control statements of PL/pgSQL blocks and function bodies, also taken outside of them)
     - meta_prepend: true
     - include: case-statement
     - include: if-statement
@@ -3383,19 +3366,6 @@ contexts:
       scope: constant.other.condition.psql
       pop: 1
     - include: else-pop
-
-  inside-return-statement:
-    # see <return statement>: RETURN NEXT | RETURN QUERY
-    - meta_prepend: true
-    - match: \b(?i:next)\b
-      scope: keyword.control.flow.return.sql
-    - match: \b(?i:query)\b
-      scope: keyword.control.flow.return.sql
-      set: maybe-query-expression-group
-    # <trigger record variable> ::= NEW | OLD
-    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
-    - match: \b(?i:new|old)\b
-      scope: variable.language.transition.sql
 
   pgsql-statement-labels:
     # see <block>, <loop statement>: << <label name> >>
@@ -4601,7 +4571,6 @@ variables:
     (?xi: database | domain | function | procedure | routine | language | parameter | schema
     | sequence | tablespace | type )
   grant_object_kinds_psql: (?i:tables|sequences|functions|procedures|routines)
-  for_non_loop_keywords: (?i:update|share|no\s+key|key\s+share|each|values)
   fdw_function_kinds: (?i:handler|validator|connection)
   maintenance_commands: (?i:vacuum|analy[sz]e|cluster|reindex|repack)
   copy_sources: (?i:stdin|stdout|program)
