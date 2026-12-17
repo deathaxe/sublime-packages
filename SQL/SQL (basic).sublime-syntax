@@ -4556,13 +4556,69 @@ contexts:
       pop: 1
     - include: psm-statement-list-item
 
+  loop-statement:
+    # used by AnsiSQL and MySQL
+    # <loop statement> ::= [ <beginning label> : ] LOOP <statement list>
+    #   END LOOP [ <label name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#loop-statement
+    # (statement-labels consumes the beginning label)
+    - match: \b(?i:loop)\b
+      scope: keyword.control.loop.sql
+      set:
+        - loop-statement-meta
+        - inside-loop-statement
+
+  inside-loop-statement:
+    # the statement list of a loop statement up to END LOOP [ <label name> ]
+    - include: loop-statement-end
+    - include: statement-terminators
+    - match: (?=\S)
+      push: [loop-statement-list-item, maybe-query-expression-group]
+
+  loop-statement-end:
+    # END LOOP; END at the end of a line followed by LOOP on another one, or the END of an
+    # enclosing statement, which ends a loop statement lacking END LOOP
+    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
+      scope: keyword.control.loop.end.sql
+      set: maybe-label-name
+    - match: (?=\b(?i:end)\b\s*$)
+      branch_point: loop-statement-end
+      branch:
+        - loop-statement-split-end
+        - immediately-pop-2
+    - match: (?=\b(?i:end)\b)
+      pop: 1
+
+  loop-statement-split-end:
+    - match: \b(?i:end)\b
+      scope: keyword.control.loop.end.sql
+      set: loop-statement-split-end-keyword
+
+  loop-statement-split-end-keyword:
+    # pops the loop statement's statement list as well
+    - match: \b{{psm_end_loop_keywords}}\b
+      scope: keyword.control.loop.end.sql
+      pop: 2
+      push: maybe-label-name
+    - match: (?=\S)
+      fail: loop-statement-end
+
+  loop-statement-list-item:
+    # a statement of a loop statement
+    - match: (?=\b(?i:end)\b)
+      pop: 1
+    - include: psm-statement-list-item
+
+  loop-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.loop.sql
+    - include: immediately-pop
+
   psm-statements:
     # used by AnsiSQL and MySQL
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
     - include: statement-labels
     - include: psm-end-keywords
-    # <loop statement> ::= [ <beginning label> : ] LOOP <statement list>
-    #   END LOOP [ <label name> ]
     # <while statement> ::= [ <beginning label> : ] WHILE <search condition> DO
     #   <statement list> END WHILE [ <label name> ]
     # <repeat statement> ::= [ <beginning label> : ] REPEAT <statement list>
@@ -4570,13 +4626,12 @@ contexts:
     # <for statement> ::= [ <beginning label> : ] FOR [ <variable name> AS ]
     #   [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
     #   DO <statement list> END FOR [ <label name> ]
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#loop-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#while-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#repeat-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-statement
-    # (LOOP, REPEAT and DO start a statement list; REPEAT before a bracket not holding a
-    # query is the REPEAT() function of MySQL and PostgreSQL)
-    - match: \b(?i:loop)\b|\b(?i:repeat)\b(?!{{repeat_function_args}})
+    # (REPEAT and DO start a statement list; REPEAT before a bracket not holding a query is
+    # the REPEAT() function of MySQL and PostgreSQL)
+    - match: \b(?i:repeat)\b(?!{{repeat_function_args}})
       scope: keyword.control.loop.sql
       push: maybe-query-expression-group
     - match: \b(?i:while|until)\b
