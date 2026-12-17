@@ -475,7 +475,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0) NOT VALID;
 --                                           ^ keyword.operator.comparison.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^ punctuation.section.group.end.sql
---                                                ^^^ keyword.operator.logical.sql
+--                                                ^^^ storage.modifier.psql
 --                                                    ^^^^^ storage.modifier.psql
 --                                                         ^ punctuation.terminator.statement.sql
 
@@ -1077,7 +1077,7 @@ ALTER FUNCTION f (int)
     NOT LEAKPROOF
 -- <- meta.statement.alter.sql meta.function.sql
 --^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql
---  ^^^ keyword.operator.logical.sql
+--  ^^^ storage.modifier.psql
 --      ^^^^^^^^^ storage.modifier.psql
     RETURNS NULL ON NULL INPUT;
 -- <- meta.statement.alter.sql meta.function.sql
@@ -2086,6 +2086,18 @@ ALTER TABLE mytable ADD CONSTRAINT verify_code CHECK (code IN ('A', 'AG', 'AL', 
 --                                                                                                       ^ punctuation.section.group.end.sql
 --                                                                                                        ^ punctuation.section.group.end.sql
 --                                                                                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CHECK ( <expression> ) NOT VALID
+ALTER TABLE t ADD CONSTRAINT c CHECK (a > 0) NOT VALID;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement
+--            ^^^ keyword.other.ddl.sql
+--                ^^^^^^^^^^ keyword.other.sql
+--                           ^ meta.constraint-name.sql
+--                                           ^^^ storage.modifier.psql
+--                                               ^^^^^ storage.modifier.psql
 
 -- ALTER TABLE <table name> ADD <column name> <data type> CHECK ( <expression> )
 --   DEFAULT <expression>
@@ -6565,6 +6577,39 @@ CREATE FUNCTION f() RETURNS int AS 'SELECT 1' LANGUAGE sql STRICT;
 --                                                     ^^^ constant.other.language.sql
 --                                                         ^^^^^^ storage.modifier.psql
 --                                                               ^ punctuation.terminator.statement.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS '<definition>' NOT LEAKPROOF STRICT
+CREATE FUNCTION f() RETURNS int AS 'x' NOT LEAKPROOF STRICT;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^^ meta.statement.create.sql meta.function.parameters.sql
+--                 ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                 ^^^^ meta.statement.create.sql meta.function.body.sql
+--                                     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                                         ^ punctuation.terminator.statement.sql - meta.statement
+--                                     ^^^ storage.modifier.psql
+--                                         ^^^^^^^^^ storage.modifier.psql
+--                                                   ^^^^^^ storage.modifier.psql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> NOT LEAKPROOF AS '<definition>'
+--   (split over lines)
+CREATE FUNCTION f() RETURNS int NOT
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^^ meta.statement.create.sql meta.function.parameters.sql
+--                 ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                              ^^^ storage.modifier.psql
+    LEAKPROOF AS 'x';
+-- <- meta.statement.create.sql meta.function.sql
+--^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^^^ meta.statement.create.sql meta.function.body.sql
+--                  ^ - meta.statement
+--  ^^^^^^^^^ storage.modifier.psql
+--            ^^ keyword.operator.assignment.as.sql
 
 -- CREATE PROCEDURE <procedure name> ( <argname> <argtype> ) LANGUAGE <language name>
 --   AS <dollar-quoted string constant>

@@ -1930,10 +1930,6 @@ contexts:
     - match: \b(?i:validate)\b
       scope: keyword.other.ddl.psql
       push: pgsql-inside-alter-validate-action
-    # <not valid clause> ::= NOT VALID (ADD <table constraint> NOT VALID)
-    # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-ADD-TABLE-CONSTRAINT
-    - match: \b(?i:valid)\b
-      scope: storage.modifier.psql
     # <enable clause> ::= { ENABLE | DISABLE } [ REPLICA | ALWAYS ] { TRIGGER | RULE } ...
     #   | { ENABLE | DISABLE | FORCE | NO FORCE } ROW LEVEL SECURITY
     #   | ENABLE | DISABLE (ALTER SUBSCRIPTION, EVENT TRIGGER)
@@ -3742,6 +3738,15 @@ contexts:
       scope: storage.modifier.psql
       push: pgsql-maybe-column-compression-method
 
+  constraint-characteristics:
+    # <not valid clause> ::= NOT VALID (ADD <table constraint> NOT VALID)
+    # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-ADD-TABLE-CONSTRAINT
+    - meta_prepend: true
+    - match: \b(?i:(?:(not)\s+)?(valid)\b)
+      captures:
+        1: storage.modifier.psql
+        2: storage.modifier.psql
+
   pgsql-maybe-column-compression-method:
     - match: '{{simple_identifier}}'
       scope: constant.other.compression.psql
@@ -3902,6 +3907,8 @@ contexts:
   pgsql-function-attributes:
     # see <function attribute>
     - match: \b{{function_attributes}}\b
+      scope: storage.modifier.psql
+    - match: \b(?i:not)\b
       scope: storage.modifier.psql
     - match: \b(?i:security|parallel)\b
       scope: storage.modifier.psql
