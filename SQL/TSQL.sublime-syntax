@@ -5440,7 +5440,7 @@ contexts:
         - pop-before-next-token
         - expect-cursor-name
     # <open symmetric key statement> ::= OPEN SYMMETRIC KEY <symmetric key name>
-    #   DECRYPTION BY <decryption mechanism>
+    #   DECRYPTION BY <encrypting mechanism> [ <open key with clause> ]
     # <close symmetric key statement> ::= CLOSE { SYMMETRIC KEY <symmetric key name>
     #   | ALL SYMMETRIC KEYS }
     # <open master key statement> ::= OPEN MASTER KEY DECRYPTION BY PASSWORD = <password>
@@ -5484,6 +5484,20 @@ contexts:
     - match: \b(?i:keys?)\b
       scope: storage.type.tsql
     - include: tsql-encryption-clauses
+    - include: pop-before-query
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - tsql-inside-open-key-with-clause
+    - include: else-pop
+
+  tsql-inside-open-key-with-clause:
+    # <open key with clause> ::= WITH PASSWORD = <password>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
+    - match: \b(?i:password)\b
+      scope: constant.language.with.tsql
+      set: tsql-maybe-string-assignment-value
     - include: else-pop
 
   tsql-open-meta:

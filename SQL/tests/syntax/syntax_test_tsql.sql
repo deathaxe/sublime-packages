@@ -20197,6 +20197,49 @@ OPEN SYMMETRIC KEY k DECRYPTION BY CERTIFICATE c;
 --                                             ^ meta.other-name.sql
 --                                              ^ punctuation.terminator.statement.sql
 
+-- OPEN SYMMETRIC KEY <symmetric key name> DECRYPTION BY CERTIFICATE <certificate name> WITH PASSWORD = '<password>' ;
+OPEN SYMMETRIC KEY k DECRYPTION BY CERTIFICATE c WITH PASSWORD = 'p';
+-- <- meta.statement.open.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.open.sql - meta.clause
+--                                               ^^^^^^^^^^^^^^^^^^^ meta.statement.open.sql meta.clause.with.sql
+--                                                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.clause
+--^^ keyword.other.verb.session.sql
+--   ^^^^^^^^^ storage.modifier.tsql
+--             ^^^ storage.type.tsql
+--                 ^ meta.other-name.sql
+--                   ^^^^^^^^^^ keyword.other.tsql
+--                              ^^ keyword.other.sql
+--                                 ^^^^^^^^^^^ storage.type.tsql
+--                                             ^ meta.other-name.sql
+--                                               ^^^^ keyword.other.sql
+--                                                    ^^^^^^^^ constant.language.with.tsql
+--                                                             ^ keyword.operator.assignment.sql
+--                                                               ^^^ meta.string.sql string.quoted.single.sql
+
+-- OPEN SYMMETRIC KEY <symmetric key name> DECRYPTION BY ASYMMETRIC KEY <asymmetric key name> WITH PASSWORD = '<password>' ;
+OPEN SYMMETRIC KEY k DECRYPTION BY ASYMMETRIC KEY a WITH
+-- <- meta.statement.open.sql keyword.other.verb.session.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.open.sql - meta.clause
+--                                                  ^^^^ meta.statement.open.sql meta.clause.with.sql keyword.other.sql
+--                                 ^^^^^^^^^^ storage.modifier.tsql
+--                                            ^^^ storage.type.tsql
+--                                                ^ meta.other-name.sql
+PASSWORD
+-- <- meta.statement.open.sql meta.clause.with.sql constant.language.with.tsql
+= 'p';
+-- <- meta.statement.open.sql meta.clause.with.sql keyword.operator.assignment.sql
+--^^^ meta.statement.open.sql meta.clause.with.sql meta.string.sql string.quoted.single.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement - meta.clause
+
+-- OPEN SYMMETRIC KEY <symmetric key name> DECRYPTION BY CERTIFICATE <certificate name> (without terminator, followed by a WITH query)
+OPEN SYMMETRIC KEY k DECRYPTION BY CERTIFICATE c
+-- <- meta.statement.open.sql keyword.other.verb.session.sql
+--                                             ^ meta.other-name.sql
+WITH q AS (SELECT 1) SELECT * FROM q;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql - meta.statement.open
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.open
+--                                  ^ punctuation.terminator.statement.sql - meta.statement
+
 -- OPEN MASTER KEY DECRYPTION BY PASSWORD = '<password>' ;
 OPEN MASTER KEY DECRYPTION BY PASSWORD = 'p';
 -- <- meta.statement.open.sql keyword.other.verb.session.sql
