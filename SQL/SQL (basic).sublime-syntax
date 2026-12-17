@@ -4414,8 +4414,10 @@ contexts:
 
   search-condition:
     # see <search condition>
-    # (the condition of a control statement ends before THEN, not at calls like LEFT ( ... ))
+    # (the condition of a control statement ends before THEN or DO, not at calls like
+    # LEFT ( ... ))
     - include: pop-before-then
+    - include: pop-before-do
     - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
@@ -4569,7 +4571,7 @@ contexts:
         - inside-loop-statement
 
   inside-loop-statement:
-    # the statement list of a loop statement up to END LOOP [ <label name> ]
+    # the statement list of a loop statement up to END { LOOP | WHILE } [ <label name> ]
     - include: loop-statement-end
     - include: statement-terminators
     - match: (?=\S)
@@ -4619,14 +4621,11 @@ contexts:
     # control statements of SQL routine bodies (SQL/PSM, ISO/IEC 9075-4)
     - include: statement-labels
     - include: psm-end-keywords
-    # <while statement> ::= [ <beginning label> : ] WHILE <search condition> DO
-    #   <statement list> END WHILE [ <label name> ]
     # <repeat statement> ::= [ <beginning label> : ] REPEAT <statement list>
     #   UNTIL <search condition> END REPEAT [ <label name> ]
     # <for statement> ::= [ <beginning label> : ] FOR [ <variable name> AS ]
     #   [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
     #   DO <statement list> END FOR [ <label name> ]
-    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#while-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#repeat-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-statement
     # (REPEAT and DO start a statement list; REPEAT before a bracket not holding a query is
@@ -4634,7 +4633,7 @@ contexts:
     - match: \b(?i:repeat)\b(?!{{repeat_function_args}})
       scope: keyword.control.loop.sql
       push: maybe-query-expression-group
-    - match: \b(?i:while|until)\b
+    - match: \b(?i:until)\b
       scope: keyword.control.loop.sql
     - match: \b(?i:for)\b(?=\s+{{simple_identifier}}\s+(?i:as)\b)
       scope: keyword.control.loop.sql
@@ -4760,6 +4759,30 @@ contexts:
     # THEN of CASE expressions and IF statements
     - match: \b(?i:then)\b
       scope: keyword.control.conditional.then.sql
+
+  while-statement:
+    # used by AnsiSQL and MySQL
+    # <while statement> ::= [ <beginning label> : ] WHILE <search condition> DO
+    #   <statement list> END WHILE [ <label name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#while-statement
+    - match: \b(?i:while)\b
+      scope: keyword.control.loop.sql
+      set:
+        - while-statement-meta
+        - inside-loop-statement
+        - maybe-do-keyword
+        - search-condition
+
+  maybe-do-keyword:
+    - match: \b(?i:do)\b
+      scope: keyword.control.loop.sql
+      pop: 1
+    - include: else-pop
+
+  while-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.loop.while.sql
+    - include: immediately-pop
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
@@ -10287,6 +10310,10 @@ contexts:
   pop-before-compound-statement-end:
     # END alone ends a compound statement (END IF | LOOP | ... ends other statements)
     - match: (?=\b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b))
+      pop: 1
+
+  pop-before-do:
+    - match: (?=\b(?i:do)\b)
       pop: 1
 
   pop-before-for:

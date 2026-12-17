@@ -3289,8 +3289,9 @@ BEGIN ATOMIC
 
 -- <beginning label> : WHILE <search condition> DO <SQL statement list> END WHILE <ending label>
     lbl: WHILE i < n DO
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql - meta.statement.loop.while
+--^^^^^^^ meta.statement.create.sql - meta.statement.loop.while
+--       ^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.loop.while.sql
 --  ^^^ entity.name.label.sql
 --     ^ punctuation.separator.label.sql
 --       ^^^^^ keyword.control.loop.sql
@@ -3301,10 +3302,10 @@ BEGIN ATOMIC
 
 -- SET <assignment target> = <assignment source>
         SET i = i + 1;
--- <- meta.statement.create.sql
---^^^^^^ meta.statement.create.sql - meta.statement.set
---      ^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.set.sql
---                   ^ meta.statement.create.sql - meta.statement.set
+-- <- meta.statement.create.sql meta.statement.loop.while.sql
+--^^^^^^ meta.statement.create.sql meta.statement.loop.while.sql - meta.statement.set
+--      ^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.loop.while.sql meta.statement.set.sql
+--                   ^ meta.statement.create.sql meta.statement.loop.while.sql - meta.statement.set
 --      ^^^ keyword.other.verb.session.sql
 --          ^ variable.other.sql
 --            ^ keyword.operator.assignment.sql
@@ -3317,10 +3318,10 @@ BEGIN ATOMIC
 --   ELSEIF <search condition> THEN LEAVE <statement label> ;
 --   ELSE SIGNAL SQLSTATE <character string literal> SET MESSAGE_TEXT = <simple value> ; END IF
         IF i = 5 THEN ITERATE lbl; ELSEIF i > 8 THEN LEAVE lbl; ELSE SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'x'; END IF;
--- <- meta.statement.create.sql - meta.statement.conditional.if
---^^^^^^ meta.statement.create.sql - meta.statement.conditional.if
---      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql
---                                                                                                                         ^ meta.statement.create.sql - meta.statement.conditional.if
+-- <- meta.statement.create.sql meta.statement.loop.while.sql - meta.statement.conditional.if
+--^^^^^^ meta.statement.create.sql meta.statement.loop.while.sql - meta.statement.conditional.if
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.loop.while.sql meta.statement.conditional.if.sql
+--                                                                                                                         ^ meta.statement.create.sql meta.statement.loop.while.sql - meta.statement.conditional.if
 --      ^^ keyword.control.conditional.if.sql
 --         ^ meta.column-name.sql
 --           ^ keyword.operator.comparison.sql
@@ -3355,8 +3356,8 @@ BEGIN ATOMIC
 
 -- ELSIF <search condition> THEN (PL/pgSQL, no SQL/PSM keyword; THEN without IF statement)
         ELSIF i > 8 THEN LEAVE lbl;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
 --      ^^^^^ meta.column-name.sql - keyword.control
 --            ^ meta.column-name.sql
 --              ^ keyword.operator.comparison.sql
@@ -3366,8 +3367,9 @@ BEGIN ATOMIC
 --                             ^^^ meta.label-name.sql
 --                                ^ punctuation.terminator.statement.sql
     END WHILE lbl;
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.statement.loop.while.sql
+--^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.loop.while.sql
+--               ^ meta.statement.create.sql - meta.statement.loop.while
 --  ^^^^^^^^^ keyword.control.loop.end.sql
 --            ^^^ meta.label-name.sql
 --               ^ punctuation.terminator.statement.sql
@@ -3872,9 +3874,10 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 
 -- WHILE <search condition> DO <SQL statement list> END WHILE
     WHILE x > 0 DO SET x = x - 1; END WHILE;
---  ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.set.sql
---                              ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--  ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
+--                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.set.sql
+--                              ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
+--                                         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop.while
 --  ^^^^^ keyword.control.loop.sql
 --        ^ meta.column-name.sql
 --          ^ keyword.operator.comparison.sql
@@ -4329,12 +4332,14 @@ CREATE PROCEDURE p() BEGIN
 --                 ^ punctuation.section.group.end.sql
 --                   ^^^^^ keyword.control.flow.begin.sql
     WHILE (SELECT a FROM t) > 0 DO SET x = 1; END WHILE;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---         ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                        ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.set
---                                 ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.set.sql
---                                          ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop.while
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop.while
+--  ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--         ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql
+--                        ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select - meta.statement.set
+--                                 ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.set.sql
+--                                          ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.set
+--                                                     ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set - meta.statement.loop.while
 --  ^^^^^ keyword.control.loop.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
@@ -4473,14 +4478,16 @@ CREATE PROCEDURE q() BEGIN
 --                                        ^^^^ keyword.control.loop.end.sql
 --                                            ^ punctuation.terminator.statement.sql
     WHILE a DO (SELECT 7) UNION (SELECT 8); END WHILE;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
---             ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---              ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                      ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                               ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                                       ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---                                        ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop.while
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop.while
+--  ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--             ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql
+--              ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql meta.statement.select.sql
+--                      ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql
+--                               ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql meta.statement.select.sql
+--                                       ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql
+--                                        ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--                                                   ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop.while
 --  ^^^^^ keyword.control.loop.sql
 --        ^ meta.column-name.sql
 --          ^^ keyword.control.loop.sql
@@ -5046,6 +5053,99 @@ CREATE PROCEDURE p() BEGIN
 --         ^^^^^^^^ keyword.control.loop.end.sql
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional - meta.statement.loop
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN <beginning label> : WHILE <search condition> DO WHILE <search condition> DO <statement> ; END WHILE ; END WHILE <ending label> ; END
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  w1: WHILE CASE WHEN a THEN 1 ELSE 0 END = 1 DO
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--    ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.conditional
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.conditional.case.sql
+--                                       ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.conditional
+--^^ entity.name.label.sql
+--    ^^^^^ keyword.control.loop.sql
+--          ^^^^ keyword.control.conditional.case.sql
+--                                    ^^^ keyword.control.conditional.end.sql
+--                                        ^ keyword.operator.comparison.sql
+--                                            ^^ keyword.control.loop.sql
+    WHILE b DO SELECT 1; END WHILE;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.loop.while meta.statement.loop.while - meta.statement.select
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.loop.while meta.statement.loop.while - meta.statement.select
+--  ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.loop.while.sql - meta.statement.select
+--             ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.loop.while.sql meta.statement.select.sql
+--                     ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.loop.while.sql - meta.statement.select
+--                                ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.loop.while meta.statement.loop.while - meta.statement.select
+--  ^^^^^ keyword.control.loop.sql
+--        ^ meta.column-name.sql
+--          ^^ keyword.control.loop.sql
+--                       ^^^^^^^^^ keyword.control.loop.end.sql
+  END WHILE w1;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
+--^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
+--            ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--^^^^^^^^^ keyword.control.loop.end.sql
+--          ^^ meta.label-name.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN WHILE <search condition> DO <statement> ; END WHILE ; END (condition and END WHILE over several lines)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  WHILE a
+--^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
+--^^^^^ keyword.control.loop.sql
+--      ^ meta.column-name.sql
+    AND b
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
+--^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
+--  ^^^ keyword.operator.logical.sql
+--      ^ meta.column-name.sql
+  DO
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql keyword.control.loop.sql
+    SELECT 1;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql
+--          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--  ^^^^^^ keyword.other.verb.dml.sql
+  END
+--^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql keyword.control.loop.end.sql
+  WHILE;
+--^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql keyword.control.loop.end.sql
+--     ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN WHILE <search condition> <statement> ; END WHILE ; END (missing DO)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  WHILE a SELECT 1; END WHILE;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql
+--                ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--                           ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--      ^ meta.column-name.sql
+--        ^^^^^^ keyword.other.verb.dml.sql
+--                  ^^^^^^^^^ keyword.control.loop.end.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+
+-- CREATE PROCEDURE <procedure name> ( ) BEGIN WHILE <search condition> DO <statement> ; END (missing END WHILE)
+CREATE PROCEDURE p() BEGIN
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+  WHILE a DO SELECT 1;
+--^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--           ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql meta.statement.select.sql
+--                   ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql - meta.statement.select
+--^^^^^ keyword.control.loop.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements

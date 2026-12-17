@@ -829,8 +829,7 @@ contexts:
     # <create rule where clause> ::= WHERE <search condition>
     # (up to DO, which is no reserved word)
     # https://www.postgresql.org/docs/current/sql-createrule.html
-    - match: (?=\b(?i:do)\b)
-      pop: 1
+    - include: pop-before-do
     - include: conditional-expression
 
   pgsql-inside-rule-action:
