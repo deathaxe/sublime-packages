@@ -3588,7 +3588,7 @@ contexts:
     # <refresh materialized view statement> ::= REFRESH MATERIALIZED VIEW [ CONCURRENTLY ]
     #   <view name> [ WITH [ NO ] DATA ]
     # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
-    - match: \b(?i:refresh)\b(?=\s+(?i:materialized)\b)
+    - match: \b(?i:refresh)\b
       scope: keyword.other.verb.ddl.sql
       set:
         - pgsql-inside-refresh-statement
@@ -3677,7 +3677,7 @@ contexts:
     # <wait option> ::= MODE <mode> | TIMEOUT <timeout> | NO_THROW
     # https://www.postgresql.org/docs/current/sql-wait.html
     # (statements are reachable from expressions: the lookaheads keep column names)
-    - match: \b(?i:wait)\b(?=\s+(?i:for)\b)
+    - match: \b(?i:wait)\b
       scope: keyword.other.verb.admin.sql
       set:
         - pgsql-inside-wait-statement
