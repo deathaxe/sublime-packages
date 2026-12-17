@@ -1909,7 +1909,7 @@ contexts:
     - include: expressions
     - match: (?=\S)
       push:
-        - variable-name
+        - variable-name-meta
         - maybe-identifier-accessor
         - identifier-part
 
@@ -2128,7 +2128,7 @@ contexts:
       pop: 1
     - include: assignment-as-operators
     - match: (?=\S)
-      set: [table-alias-name, single-identifier]
+      set: [table-alias-name-meta, single-identifier]
 
   mysql-maybe-lock-type:
     # <lock type> ::= READ [ LOCAL ] | [ LOW_PRIORITY ] WRITE

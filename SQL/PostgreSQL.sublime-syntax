@@ -1990,7 +1990,7 @@ contexts:
     #   (ALTER DATABASE | ROLE | SYSTEM)
     # https://www.postgresql.org/docs/current/sql-alterdatabase.html
     - match: (?={{simple_identifier}}(?:\.{{simple_identifier}})?\s*(?:=|\b(?i:to|from)\b))
-      set: [pgsql-alter-set-value, variable-name, single-identifier]
+      set: [pgsql-alter-set-value, variable-name-meta, single-identifier]
     # SET DEFAULT | SET NOT NULL (ALTER DOMAIN)
     - include: inside-alter-column-action
 
@@ -2959,7 +2959,7 @@ contexts:
       scope: storage.modifier.psql
       push: inside-set-session-clause
     - match: (?={{simple_identifier}}(?:\.{{simple_identifier}})?\s+(?i:to)\b)
-      set: [pgsql-set-value, variable-name, single-identifier]
+      set: [pgsql-set-value, variable-name-meta, single-identifier]
 
   inside-set-session-clause:
     # <set session authorization statement> ::= SET [ SESSION | LOCAL ]
@@ -2983,7 +2983,7 @@ contexts:
     - include: comma-separators
     - include: literals-and-variables
     - match: (?=\S)
-      push: [column-name, single-identifier]
+      push: [column-name-meta, single-identifier]
 
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
@@ -3413,7 +3413,7 @@ contexts:
     - match: '{{identifier_begin}}'
       push:
         - maybe-column-name-list
-        - table-name
+        - table-name-meta
         - single-identifier
     - include: sql-fragments
 
@@ -4056,9 +4056,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [pgsql-extension-declaration-name, single-identifier]
+      set: [pgsql-extension-declaration-name-meta, single-identifier]
 
-  pgsql-extension-declaration-name:
+  pgsql-extension-declaration-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.namespace.psql
     - include: immediately-pop
@@ -4068,9 +4068,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [pgsql-extension-name, single-identifier]
+      set: [pgsql-extension-name-meta, single-identifier]
 
-  pgsql-extension-name:
+  pgsql-extension-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.extension-name.psql
     - include: immediately-pop
@@ -4080,9 +4080,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [pgsql-member-name, single-identifier]
+      set: [pgsql-member-name-meta, single-identifier]
 
-  pgsql-member-name:
+  pgsql-member-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.member-name.psql
     - include: immediately-pop

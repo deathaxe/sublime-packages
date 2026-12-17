@@ -1504,9 +1504,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [label-name, single-identifier]
+      set: [label-name-meta, single-identifier]
 
-  label-name:
+  label-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.label-name.sql
     - include: immediately-pop
@@ -2145,7 +2145,7 @@ contexts:
     - match: '{{identifier_begin}}'
       set:
         - maybe-rename-column-to
-        - column-name
+        - column-name-meta
         - single-identifier
     - include: else-pop
 
@@ -5111,9 +5111,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [savepoint-name, single-identifier]
+      set: [savepoint-name-meta, single-identifier]
 
-  savepoint-name:
+  savepoint-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.savepoint-name.sql
     - include: immediately-pop
@@ -6294,10 +6294,10 @@ contexts:
     - match: (?={{identifier_for_lookahead}}\s*\()
       push:
         - maybe-function-call-argument-list
-        - function-call-name
+        - function-call-name-meta
         - single-identifier
 
-  function-call-name:
+  function-call-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: variable.function.sql
     - include: immediately-pop
@@ -7227,7 +7227,7 @@ contexts:
         - maybe-after-table-name
         - maybe-table-alias
         - maybe-table-name-fail-if-function-call
-        - table-name
+        - table-name-meta
         - single-identifier
 
   maybe-table-name-fail-if-function-call:
@@ -7242,10 +7242,10 @@ contexts:
       set:
         - maybe-table-alias
         - maybe-function-call-argument-list
-        - table-valued-function-name
+        - table-valued-function-name-meta
         - single-identifier
 
-  table-valued-function-name:
+  table-valued-function-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: support.function.sql
     - include: immediately-pop
@@ -8532,31 +8532,31 @@ contexts:
 
   column-names:
     - match: '{{name_begin}}'
-      push: [maybe-operator, column-name, single-identifier]
+      push: [maybe-operator, column-name-meta, single-identifier]
     # <field reference> ::= <value expression primary> . <field name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#field-reference
     - match: (?=\.)
-      push: [maybe-operator, column-name, maybe-identifier-accessor]
+      push: [maybe-operator, column-name-meta, maybe-identifier-accessor]
 
-  column-name:
+  column-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.column-name.sql
     - include: immediately-pop
 
   constraint-names:
     - match: '{{name_begin}}'
-      push: [constraint-name, single-identifier]
+      push: [constraint-name-meta, single-identifier]
 
-  constraint-name:
+  constraint-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.constraint-name.sql
     - include: immediately-pop
 
   database-names:
     - match: '{{name_begin}}'
-      push: [database-name, single-identifier]
+      push: [database-name-meta, single-identifier]
 
-  database-name:
+  database-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.database-name.sql
     - include: immediately-pop
@@ -8567,9 +8567,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [collation-name, single-identifier]
+      set: [collation-name-meta, single-identifier]
 
-  collation-name:
+  collation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: support.constant.sql
     - include: immediately-pop
@@ -8579,9 +8579,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [column-alias-name, single-identifier]
+      set: [column-alias-name-meta, single-identifier]
 
-  column-alias-name:
+  column-alias-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.alias.column.sql
     - include: immediately-pop
@@ -8591,7 +8591,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [column-name, single-identifier]
+      set: [column-name-meta, single-identifier]
 
   expect-column-name-declaration:
     # prevent prototypes from inheriting syntaxes
@@ -8612,16 +8612,16 @@ contexts:
       pop: 1
     - include: comments
     - match: (?=\S)
-      set: [constraint-name, single-identifier]
+      set: [constraint-name-meta, single-identifier]
 
   expect-cursor-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [cursor-name, single-identifier]
+      set: [cursor-name-meta, single-identifier]
 
-  cursor-name:
+  cursor-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.cursor-name.sql
     - include: immediately-pop
@@ -8631,9 +8631,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [database-creation-name, single-identifier]
+      set: [database-creation-name-meta, single-identifier]
 
-  database-creation-name:
+  database-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.database.sql
     - include: immediately-pop
@@ -8643,16 +8643,16 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [database-name, single-identifier]
+      set: [database-name-meta, single-identifier]
 
   expect-event-creation-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [event-creation-name, single-identifier]
+      set: [event-creation-name-meta, single-identifier]
 
-  event-creation-name:
+  event-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.event.sql
     - include: immediately-pop
@@ -8662,9 +8662,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [event-name, single-identifier]
+      set: [event-name-meta, single-identifier]
 
-  event-name:
+  event-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.event-name.sql
     - include: immediately-pop
@@ -8674,9 +8674,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [function-identifier-meta, function-creation-name, single-identifier]
+      set: [function-identifier-meta, function-creation-name-meta, single-identifier]
 
-  function-creation-name:
+  function-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.function.sql
     - include: immediately-pop
@@ -8686,9 +8686,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [function-name, single-identifier]
+      set: [function-name-meta, single-identifier]
 
-  function-name:
+  function-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.procedure-name.sql
     - include: immediately-pop
@@ -8698,9 +8698,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [group-name, single-identifier]
+      set: [group-name-meta, single-identifier]
 
-  group-name:
+  group-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.group-name.sql
     - include: immediately-pop
@@ -8710,9 +8710,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [index-creation-name, single-identifier]
+      set: [index-creation-name-meta, single-identifier]
 
-  index-creation-name:
+  index-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.index.sql
     - include: immediately-pop
@@ -8722,9 +8722,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [other-creation-name, single-identifier]
+      set: [other-creation-name-meta, single-identifier]
 
-  other-creation-name:
+  other-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.other.sql
     - include: immediately-pop
@@ -8734,9 +8734,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [partition-creation-name, single-identifier]
+      set: [partition-creation-name-meta, single-identifier]
 
-  partition-creation-name:
+  partition-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.partition.sql
     - include: immediately-pop
@@ -8746,16 +8746,21 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [partition-name, single-identifier]
+      set: [partition-name-meta, single-identifier]
+
+  partition-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.partition-name.sql
+    - include: immediately-pop
 
   expect-query-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [query-name, single-identifier]
+      set: [query-name-meta, single-identifier]
 
-  query-name:
+  query-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.cte-table-name.sql
     - include: immediately-pop
@@ -8789,7 +8794,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [maybe-after-table-alias-name, table-alias-name, single-identifier]
+      set: [maybe-after-table-alias-name, table-alias-name-meta, single-identifier]
 
   maybe-after-table-alias-name:
     # <table factor> ::= <table primary> [ <sample clause> ]
@@ -8798,7 +8803,7 @@ contexts:
     - include: sample-clauses
     - include: else-pop
 
-  table-alias-name:
+  table-alias-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.alias.table.sql
     - include: immediately-pop
@@ -8808,9 +8813,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [table-creation-name, single-identifier]
+      set: [table-creation-name-meta, single-identifier]
 
-  table-creation-name:
+  table-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.table.sql
     - include: immediately-pop
@@ -8820,9 +8825,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [type-creation-name, single-identifier]
+      set: [type-creation-name-meta, single-identifier]
 
-  type-creation-name:
+  type-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.type.sql
     - include: immediately-pop
@@ -8832,16 +8837,21 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [variable-name, single-identifier]
+      set: [variable-name-meta, single-identifier]
+
+  variable-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: variable.other.sql
+    - include: immediately-pop
 
   expect-window-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [window-name, single-identifier]
+      set: [window-name-meta, single-identifier]
 
-  window-name:
+  window-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.window-name.sql
     - include: immediately-pop
@@ -8857,16 +8867,16 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [index-name, single-identifier]
+      set: [index-name-meta, single-identifier]
 
-  index-names:
-    - match: '{{name_begin}}'
-      push: [index-name, single-identifier]
-
-  index-name:
+  index-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.index-name.sql
     - include: immediately-pop
+
+  index-names:
+    - match: '{{name_begin}}'
+      push: [index-name-meta, single-identifier]
 
   maybe-other-name-list:
     - include: other-name-separators
@@ -8903,7 +8913,12 @@ contexts:
     - include: comments
     - include: built-in-user-function-call
     - match: (?=\S)
-      set: [role-name, user-identifier]
+      set: [role-name-meta, user-identifier]
+
+  role-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.role-name.sql
+    - include: immediately-pop
 
   maybe-table-name-sequence:
     - include: table-name-separators
@@ -8920,7 +8935,12 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [table-name, single-identifier]
+      set: [table-name-meta, single-identifier]
+
+  table-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.table-name.sql
+    - include: immediately-pop
 
   other-names:
     - match: '{{name_begin}}'
@@ -8931,39 +8951,19 @@ contexts:
 
   partition-names:
     - match: '{{name_begin}}'
-      push: [partition-name, single-identifier]
-
-  partition-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.partition-name.sql
-    - include: immediately-pop
+      push: [partition-name-meta, single-identifier]
 
   role-names:
     - match: '{{name_begin}}'
-      push: [role-name, user-identifier]
-
-  role-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.role-name.sql
-    - include: immediately-pop
+      push: [role-name-meta, user-identifier]
 
   table-names:
     - match: '{{name_begin}}'
-      push: [table-name, single-identifier]
-
-  table-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.table-name.sql
-    - include: immediately-pop
+      push: [table-name-meta, single-identifier]
 
   variable-names:
     - match: '{{name_begin}}'
-      push: [variable-name, single-identifier]
-
-  variable-name:
-    - meta_include_prototype: false
-    - meta_scope: variable.other.sql
-    - include: immediately-pop
+      push: [variable-name-meta, single-identifier]
 
 ###[ IDENTIFIERS ]#############################################################
 

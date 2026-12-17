@@ -1703,7 +1703,7 @@ contexts:
     - include: pop-before-terminator
     - include: pop-before-statement-end
     - match: '{{identifier_begin}}'
-      set: [tsql-filegroup-name, single-identifier]
+      set: [tsql-filegroup-name-meta, single-identifier]
     - include: else-pop
 
   tsql-inside-partition-object-group:
@@ -5323,7 +5323,7 @@ contexts:
     - match: (?=\w|\[)
       set:
         - variable-declaration-type
-        - cursor-name
+        - cursor-name-meta
         - single-identifier
 
   tsql-maybe-declare-variable-value:
@@ -5769,11 +5769,11 @@ contexts:
       pop: 1
     - match: (?=[\w@\[])
       set:
-        - tsql-transaction-name
+        - tsql-transaction-name-meta
         - single-identifier
     - include: else-pop
 
-  tsql-transaction-name:
+  tsql-transaction-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.transaction-name.tsql
     - include: immediately-pop
@@ -6250,6 +6250,16 @@ contexts:
     - meta_prepend: true
     - include: tsql-legacy-table-hints
 
+  tsql-temporary-table-name:
+    - match: \#{1,2}
+      scope: punctuation.definition.variable.tsql
+      set: tsql-inside-temporary-table-name
+
+  tsql-inside-temporary-table-name:
+    - meta_include_prototype: false
+    - meta_scope: meta.table-name.sql
+    - include: inside-unquoted-identifier-part
+
   table-subquery:
     - meta_append: true
     - match: \b(?i:openrowset)(?=\s*\()
@@ -6287,16 +6297,6 @@ contexts:
     - meta_scope: entity.name.struct.table.sql
     - include: inside-unquoted-identifier-part
 
-  tsql-temporary-table-name:
-    - match: \#{1,2}
-      scope: punctuation.definition.variable.tsql
-      set: tsql-inside-temporary-table-name
-
-  tsql-inside-temporary-table-name:
-    - meta_include_prototype: false
-    - meta_scope: meta.table-name.sql
-    - include: inside-unquoted-identifier-part
-
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
   grant:
@@ -6322,14 +6322,14 @@ contexts:
         1: keyword.other.sql
         2: punctuation.accessor.double-colon.tsql
       set:
-        - database-name
+        - database-name-meta
         - single-identifier
     - match: \b(?i:({{principal_types}}))(::)
       captures:
         1: keyword.other.sql
         2: punctuation.accessor.double-colon.tsql
       set:
-        - role-name
+        - role-name-meta
         - single-identifier
     - match: \b(?i:(object))(::)
       captures:
@@ -6615,15 +6615,15 @@ contexts:
     - include: expressions
     - match: (?=")
       set:
-        - tsql-generic-identifier-name
+        - tsql-generic-identifier-name-meta
         - single-identifier
     - include: unquoted-string
     - match: (?=\[)
       set:
-        - tsql-generic-identifier-name
+        - tsql-generic-identifier-name-meta
         - single-identifier
 
-  tsql-generic-identifier-name:
+  tsql-generic-identifier-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: string.quoted.tsql
     - include: immediately-pop
@@ -6843,9 +6843,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [tsql-filegroup-name, single-identifier]
+      set: [tsql-filegroup-name-meta, single-identifier]
 
-  tsql-filegroup-name:
+  tsql-filegroup-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.filegroup-name.tsql
     - include: immediately-pop
@@ -6984,7 +6984,7 @@ contexts:
       scope: punctuation.accessor.dot.tsql
     # <udt variable> . <property> (SET @g.STSrid = 4326)
     - match: (?=\s*\.)
-      set: [column-name, maybe-identifier-accessor]
+      set: [column-name-meta, maybe-identifier-accessor]
     - include: immediately-pop
 
 ###[ PROTOTYPES ]##############################################################
