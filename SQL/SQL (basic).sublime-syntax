@@ -6922,8 +6922,8 @@ contexts:
   inside-table-function-column-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: comma-separators
     - include: pop-before-terminator
+    - include: comma-separators
     - match: (?=\S)
       push:
         - maybe-type-modifier
@@ -8480,8 +8480,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-regular-column-definition
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: comma-separators
     - include: pop-before-terminator
+    - include: comma-separators
     # see <JSON table nested columns>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-nested-columns
     - match: \b(?i:nested)\b
