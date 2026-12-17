@@ -5549,8 +5549,8 @@ BEGIN
 --^^^ keyword.control.flow.begin.sql
 
   IF "isAuth"("@ValidAccess") = 1 THEN
--- <- meta.statement.create.sql meta.block.psql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.block.psql - meta.statement.conditional.if
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^ keyword.control.conditional.if.sql
 --   ^ variable.function.sql punctuation.definition.identifier.begin.sql
@@ -5565,8 +5565,8 @@ BEGIN
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                ^^^^ keyword.control.conditional.then.sql
     "@sBatchTy" = left("@sBatchTy", 1);
--- <- meta.statement.create.sql meta.block.psql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^^^^ meta.column-name.sql
@@ -5582,8 +5582,8 @@ BEGIN
 --                                   ^ punctuation.section.arguments.end.sql
 --                                    ^ punctuation.terminator.statement.sql
     "@lBatchNum" = left("@lBatchNum", 10);
--- <- meta.statement.create.sql meta.block.psql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --   ^^^^^^^^^^ meta.column-name.sql
@@ -5600,10 +5600,10 @@ BEGIN
 --                                       ^ punctuation.terminator.statement.sql
 
     CREATE TEMPORARY TABLE "#ProcParms" (
--- <- meta.statement.create.sql meta.block.psql - meta.table
---^^ meta.statement.create.sql - meta.table
---  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql - comment - meta.table
---                   ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql - comment
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql - meta.table
+--^^ meta.statement.create.sql meta.statement.conditional.if.sql - meta.table
+--  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql - comment - meta.table
+--                   ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql - comment
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^ keyword.other.verb.ddl.sql
 --         ^^^^^^^^^^ - meta.table
@@ -5615,8 +5615,8 @@ BEGIN
 --                                    ^ punctuation.definition.identifier.end.sql
 --                                      ^ meta.group.table-columns.sql punctuation.section.group.begin.sql
          "MySPID" VARCHAR(15)
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --       ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
 --        ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
@@ -5626,8 +5626,8 @@ BEGIN
 --                        ^^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^ storage.type.sql punctuation.definition.parens.end.sql
         ,"lBatchNum" INT
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --      ^ punctuation.separator.sequence.sql
 --       ^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql - string
@@ -5636,8 +5636,8 @@ BEGIN
 --                   ^^^ storage.type.sql
 
         ,"bLog" SMALLINT
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --      ^ punctuation.separator.sequence.sql
 --       ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
@@ -5645,8 +5645,8 @@ BEGIN
 --            ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
 --              ^^^^^^^^ storage.type.sql
         ,"bCPU" SMALLINT
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --      ^ punctuation.separator.sequence.sql
 --       ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
@@ -5654,9 +5654,9 @@ BEGIN
 --            ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
 --              ^^^^^^^^ storage.type.sql
         ,"dtEff" TIMESTAMP WITHOUT TIME ZONE
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql - meta.clause.without
---                         ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.clause.without.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql - meta.clause.without
+--                         ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.clause.without.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --      ^ punctuation.separator.sequence.sql
 --       ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
@@ -5667,9 +5667,9 @@ BEGIN
 --                                 ^^^^ storage.modifier.sql
 --                                      ^^^^ storage.modifier.sql
     )ON COMMIT DROP;
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
---^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
---                 ^ meta.statement.create.sql - meta.table
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
+--                 ^ meta.statement.create.sql meta.statement.conditional.if.sql - meta.table
 --^^^^^^^^^^^^^^^^^^ meta.block.psql
 --^^^ meta.group.table-columns.sql
 --  ^ punctuation.section.group.end.sql
@@ -5679,10 +5679,10 @@ BEGIN
 --                 ^ punctuation.terminator.statement.sql
 
     CREATE TEMPORARY TABLE "#Order" ON COMMIT DROP AS
--- <- meta.statement.create.sql meta.block.psql - meta.table
---^^ meta.statement.create.sql - meta.table
---  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql - meta.table
---                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql - meta.table
+--^^ meta.statement.create.sql meta.statement.conditional.if.sql - meta.table
+--  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql - meta.table
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^ keyword.other.verb.ddl.sql
 --         ^^^^^^^^^^ - meta.table
@@ -5697,9 +5697,9 @@ BEGIN
 --                                            ^^^^ keyword.other.verb.ddl.sql
 --                                                 ^^ keyword.operator.assignment.as.sql
     SELECT convert_int( 0) AS "lSeqNum", "lBatchNum", "lRefNum", "sCliID", "sTSID", "sCustID", "sCliAcctNum", "sOrdEmpID", "dtCrdOrder", "cCrdOrdAmt", "bLnRqst", "dtShip", "sCliTrmCd", '   ' AS "sOffID", "sStsCd"
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql
---^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql - meta.statement.select
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql
+--^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql - meta.statement.select
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^ keyword.other.verb.dml.sql
 --         ^^^^^^^^^^^ support.function.sql
@@ -5770,32 +5770,32 @@ BEGIN
 --                                                                                                                                                                                                           ^^^^^^ meta.column-name.sql
 --                                                                                                                                                                                                                 ^ meta.column-name.sql punctuation.definition.identifier.end.sql
     FROM "CrdOrdMnl"
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^ keyword.other.sql
 --       ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --        ^^^^^^^^^ meta.table-name.sql
 --                 ^ meta.table-name.sql punctuation.definition.identifier.end.sql
     WHERE  1 = 2
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.statement.select.sql
---^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^ keyword.other.sql
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --           ^ keyword.operator.comparison.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     ;
--- <- meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.statement.select.sql
---^^ meta.statement.create.sql meta.block.psql meta.statement.create.sql meta.table.sql meta.statement.select.sql
---  ^ meta.statement.create.sql - meta.statement.select - meta.table
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql
+--^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.create.sql meta.table.sql meta.statement.select.sql
+--  ^ meta.statement.create.sql meta.statement.conditional.if.sql - meta.statement.select - meta.table
 --^^^ meta.block.psql
 --  ^ punctuation.terminator.statement.sql
 
     SELECT convert_int( "@lBatchNum"), 'MYID' || convert_varchar( 6, "@@SPID"()), coalesce( A."iValue1", 0), coalesce( A."lValue1", 0), D."dtValue1"
--- <- meta.statement.create.sql meta.block.psql
---^^ meta.statement.create.sql - meta.statement.select
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql
+--^^ meta.statement.create.sql meta.statement.conditional.if.sql - meta.statement.select
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^ keyword.other.verb.dml.sql
 --         ^^^^^^^^^^^ support.function.sql
@@ -5848,8 +5848,8 @@ BEGIN
 --                                                                                                                                         ^^^^^^^^ meta.column-name.sql
 --                                                                                                                                                 ^ meta.column-name.sql punctuation.definition.identifier.end.sql
     INTO "@@lBatchNum", "@@MySPID", "@@bLog", "@@bCPU", "@@dtEff"
--- <- meta.statement.create.sql meta.block.psql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^ meta.column-name.sql
 --       ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
@@ -5872,8 +5872,8 @@ BEGIN
 --                                                       ^^^^^^^ meta.column-name.sql
 --                                                              ^ meta.column-name.sql punctuation.definition.identifier.end.sql
     FROM "RunControl" AS D
--- <- meta.statement.create.sql meta.block.psql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^ keyword.other.sql
 --       ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
@@ -5882,8 +5882,8 @@ BEGIN
 --                    ^^ keyword.operator.assignment.as.sql
 --                       ^ meta.alias.table.sql
     , "RunControl" AS A
--- <- meta.statement.create.sql meta.block.psql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^ punctuation.separator.sequence.sql
 --    ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
@@ -5892,8 +5892,8 @@ BEGIN
 --                 ^^ keyword.operator.assignment.as.sql
 --                    ^ meta.alias.table.sql
     WHERE  D."sKey" = 'dtEff'
--- <- meta.statement.create.sql meta.block.psql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^^^ keyword.other.sql
 --         ^ meta.column-name.sql
@@ -5906,8 +5906,8 @@ BEGIN
 --                     ^^^^^ meta.string.sql string.quoted.single.sql
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
     AND A."sKey" = 'AutApprBLog'
--- <- meta.statement.create.sql meta.block.psql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^ keyword.operator.logical.sql
 --      ^ meta.column-name.sql
@@ -5920,14 +5920,15 @@ BEGIN
 --                  ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
     ;
--- <- meta.statement.create.sql meta.block.psql meta.statement.select.sql
---^^ meta.statement.create.sql meta.block.psql meta.statement.select.sql
---  ^ meta.statement.create.sql - meta.statement.select
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
+--^^ meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql meta.statement.select.sql
+--  ^ meta.statement.create.sql meta.statement.conditional.if.sql - meta.statement.select
 --^^^ meta.block.psql
 --  ^ punctuation.terminator.statement.sql
   END IF;
--- <- meta.statement.create.sql meta.block.psql
---^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.conditional.if.sql
+--^^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql
+--      ^ meta.statement.create.sql - meta.statement.conditional.if
 --^^^^^^^ meta.block.psql
 --^^^^^^ keyword.control.conditional.endif.sql
 --      ^ punctuation.terminator.statement.sql
@@ -6676,7 +6677,7 @@ BEGIN
 --           ^ meta.block.psql meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ meta.block.psql punctuation.terminator.statement.sql
     IF NEW.b IS NULL THEN
---  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
 --  ^^ meta.block.psql keyword.control.conditional.if.sql
 --     ^^^ meta.block.psql variable.language.transition.sql
 --        ^ meta.block.psql punctuation.accessor.dot.sql - meta.column-name
@@ -6685,8 +6686,10 @@ BEGIN
 --              ^^^^ meta.block.psql constant.language.null.sql
 --                   ^^^^ meta.block.psql keyword.control.conditional.then.sql
         RAISE EXCEPTION 'b is null';
---      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.raise.sql
---                                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql meta.statement.raise.sql
+--                                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
 --      ^^^^^ meta.block.psql keyword.control.flow.raise.psql
 --            ^^^^^^^^^ meta.block.psql constant.language.psql
 --                      ^ meta.block.psql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -6696,7 +6699,9 @@ BEGIN
 --                                ^ meta.block.psql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                 ^ meta.block.psql punctuation.terminator.statement.sql
     END IF;
---  ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.conditional.if.sql
+--        ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional.if
 --  ^^^^^^ meta.block.psql keyword.control.conditional.endif.sql
 --        ^ meta.block.psql punctuation.terminator.statement.sql
     RETURN NEW;
@@ -6889,6 +6894,85 @@ BEGIN
 --^^^^^^ keyword.control.flow.return.sql
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN IF <expression> THEN <statement> ; ELSIF <expression> THEN IF ... END IF ; ELSE <statement> ; END IF ; END ; $$ LANGUAGE plpgsql
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  IF CASE WHEN a THEN 1 ELSE 0 END = 1 THEN
+--^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.conditional.case
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.conditional.case.sql
+--                                ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.conditional.case
+--^^ keyword.control.conditional.if.sql
+--   ^^^^ keyword.control.conditional.case.sql
+--                             ^^^ keyword.control.conditional.end.sql
+--                                     ^^^^ keyword.control.conditional.then.sql
+    x := 1;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.assignment
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.assignment
+--  ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.assignment.sql
+--        ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.assignment
+--  ^ variable.other.sql
+--    ^^ keyword.operator.assignment.sql
+  ELSIF (b > 0) THEN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql
+--^^^^^ keyword.control.conditional.elseif.sql
+--      ^ punctuation.section.group.begin.sql
+--              ^^^^ keyword.control.conditional.then.sql
+    IF c THEN NULL; END IF;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.conditional.if meta.statement.conditional.if
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.conditional.if meta.statement.conditional.if
+--  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.conditional.if.sql
+--                        ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.conditional.if meta.statement.conditional.if
+--  ^^ keyword.control.conditional.if.sql
+--                  ^^^^^^ keyword.control.conditional.endif.sql
+  ELSE
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql keyword.control.conditional.else.sql
+    RAISE NOTICE 'x';
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql
+--  ^^^^^ keyword.control.flow.raise.psql
+  END IF;
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql keyword.control.conditional.endif.sql
+--      ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.conditional
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN IF <expression> THEN <statement> ; END IF ; END ; $$ LANGUAGE plpgsql (END IF on two lines)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  IF a THEN x := 1; END
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql
+--^^ keyword.control.conditional.if.sql
+--                  ^^^ keyword.control.conditional.endif.sql
+  IF;
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql keyword.control.conditional.endif.sql
+--  ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.conditional
+  y := 2;
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.assignment.sql - meta.statement.conditional
+--      ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.assignment
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN IF <expression> THEN <statement> ; END ; $$ LANGUAGE plpgsql (missing END IF)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  IF a THEN x := 1;
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
 $$ LANGUAGE plpgsql;
 -- ^^^^^^^^ meta.function.sql storage.modifier.sql
 
@@ -11315,10 +11399,12 @@ BEGIN
 --^^^ meta.statement.do.sql meta.block.psql meta.block.sql
 --^^^ keyword.control.flow.begin.sql
     IF (SELECT a FROM t) > 0 THEN NULL; END IF;
--- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
---^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
---      ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.conditional.if
+--^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.conditional.if
+--  ^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.select
+--      ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.select
+--                                            ^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.conditional.if
 --  ^^ keyword.control.conditional.if.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^^^^^ keyword.other.verb.dml.sql
@@ -11389,20 +11475,22 @@ BEGIN
 --^^^ meta.statement.do.sql meta.block.psql meta.block.sql
 --^^^ keyword.control.flow.begin.sql
     IF a THEN (SELECT 1) UNION (SELECT 2); ELSE (SELECT 3) UNION (SELECT 4); END IF;
--- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
---^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
---            ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---             ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                     ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---                              ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                                      ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---                                       ^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
---                                              ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---                                               ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                                                       ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---                                                                ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                                                                        ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---                                                                         ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.conditional.if
+--^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.conditional.if
+--  ^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.select
+--            ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--             ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql meta.statement.select.sql
+--                     ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--                              ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql meta.statement.select.sql
+--                                      ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--                                       ^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.select
+--                                              ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--                                               ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql meta.statement.select.sql
+--                                                       ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--                                                                ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql meta.statement.select.sql
+--                                                                        ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql meta.statement.select.sql
+--                                                                         ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql - meta.statement.select
+--                                                                                 ^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.conditional.if
 --  ^^ keyword.control.conditional.if.sql
 --     ^ meta.column-name.sql
 --       ^^^^ keyword.control.conditional.then.sql

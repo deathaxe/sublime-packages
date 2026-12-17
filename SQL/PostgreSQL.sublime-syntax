@@ -3165,6 +3165,12 @@ contexts:
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.sql
 
+  control-statement:
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
+    # (control statements of PL/pgSQL blocks and function bodies)
+    - meta_prepend: true
+    - include: if-statement
+
   inside-return-statement:
     # see <return statement>: RETURN NEXT | RETURN QUERY
     - meta_prepend: true
