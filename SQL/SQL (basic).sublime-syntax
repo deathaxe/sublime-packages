@@ -35,6 +35,9 @@ contexts:
     - include: reserved-words
 
   statement:
+    # <statement> ::= <declare statement> | <ddl statement> | <dml statement>
+    #   | <other statement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-procedure-statement
     - include: declare-statement
     - include: ddl-statement
     - include: dml-statement
@@ -1580,6 +1583,7 @@ contexts:
     - include: else-pop
 
   expect-label-name:
+    # <label name> ::= <identifier>
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -5241,6 +5245,8 @@ contexts:
         - maybe-savepoint-keyword
 
   expect-savepoint-name:
+    # <savepoint name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#savepoint-name
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -5419,6 +5425,12 @@ contexts:
     - include: column-names
 
   expressions:
+    # <expression> ::= <literal> | <column name> | <variable name> | <function call>
+    #   | <case expression> | <query expression group> | ( <expression> [ , ... ] )
+    #   | <unary operator> <expression> | <expression> <binary operator> <expression>
+    #   | <predicate> | ...
+    # (one context for value, boolean and row value expressions)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#value-expression
     - include: groups
     - include: comma-separators
     - include: operators
@@ -6572,6 +6584,8 @@ contexts:
         - maybe-parameter-modifier
 
   expect-parameter-name:
+    # <parameter name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-name
     - match: (?=\S)
       set:
         - variable-parameter
@@ -7070,6 +7084,8 @@ contexts:
 ###[ QUERY EXPRESSION GROUPS ]#################################################
 
   maybe-query-expression-group:
+    # <query expression group> ::= ( <query expression> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subquery
     - include: query-or-expression-group
     - include: else-pop
 
@@ -7131,6 +7147,9 @@ contexts:
     - include: else-pop
 
   table-or-subquery:
+    # <table or subquery> ::= [ LATERAL ] { <table name> | ONLY ( <table name> )
+    #   | <query expression group> | <table function call> | ... } [ <table alias> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
     - meta_include_prototype: false
     - include: comments
     # <lateral derived table> ::= LATERAL <table subquery>
@@ -8664,6 +8683,9 @@ contexts:
       push: expect-type
 
   expect-type:
+    # <data type> ::= <predefined type> | <user-defined type name> | <row type>
+    #   | <interval type> | <array type> | <multiset type>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-type
     - meta_include_prototype: false
     - include: comments
     - include: built-in-type
@@ -8676,7 +8698,7 @@ contexts:
     - include: else-pop
 
   inside-user-defined-type:
-    # <user-defined type name> ::= [ <schema name> <period> ] <qualified identifier>
+    # <user-defined type name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-name
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
@@ -8719,6 +8741,8 @@ contexts:
 ###[ OBJECTS ]#################################################################
 
   column-names:
+    # <column name> ::= <identifier chain>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-name
     - match: '{{name_begin}}'
       push: [maybe-operator, column-name-meta, single-identifier]
     # <field reference> ::= <value expression primary> . <field name>
@@ -8732,6 +8756,8 @@ contexts:
     - include: immediately-pop
 
   constraint-names:
+    # <constraint name> ::= <identifier chain>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name
     - match: '{{name_begin}}'
       push: [constraint-name-meta, single-identifier]
 
@@ -8742,6 +8768,8 @@ contexts:
 
   database-names:
     # used by PostgreSQL
+    # <database name>, <schema name>, <catalog name> ::= <identifier chain>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name
     - match: '{{name_begin}}'
       push: [database-name-meta, single-identifier]
 
@@ -8751,8 +8779,8 @@ contexts:
     - include: immediately-pop
 
   expect-character-set-name:
-    # <character set specification> ::= <character set name> | ...
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-specification
+    # <character set name> ::= <identifier chain>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-name
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
@@ -8764,7 +8792,7 @@ contexts:
     - include: immediately-pop
 
   expect-collation-name:
-    # <collation name> ::= <schema qualified name>
+    # <collation name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collation-name
     - meta_include_prototype: false
     - include: comments
@@ -8777,6 +8805,7 @@ contexts:
     - include: immediately-pop
 
   expect-column-alias-name:
+    # <column alias> ::= <identifier>
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8817,6 +8846,8 @@ contexts:
       set: [constraint-name-meta, single-identifier]
 
   expect-cursor-name:
+    # <cursor name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-name
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8855,6 +8886,7 @@ contexts:
 
   expect-event-name:
     # used by MySQL
+    # <event name> ::= <identifier chain>
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8879,6 +8911,8 @@ contexts:
     - include: immediately-pop
 
   expect-function-name:
+    # <function name>, <procedure name> ::= <identifier chain>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-qualified-routine-name
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8891,6 +8925,7 @@ contexts:
     - include: immediately-pop
 
   expect-group-name:
+    # <group name> ::= <identifier chain>
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8953,6 +8988,8 @@ contexts:
     - include: immediately-pop
 
   expect-query-name:
+    # <query name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-name
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -8989,6 +9026,8 @@ contexts:
     - include: maybe-identifier-accessor
 
   expect-table-alias-name:
+    # <table alias> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-name
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -9045,6 +9084,8 @@ contexts:
     - include: immediately-pop
 
   expect-window-name:
+    # <window name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-name
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -9077,6 +9118,7 @@ contexts:
 
   index-names:
     # used by MySQL and T-SQL
+    # <index name> ::= <identifier chain>
     - match: '{{name_begin}}'
       push: [index-name-meta, single-identifier]
 
@@ -9160,6 +9202,9 @@ contexts:
     - include: immediately-pop
 
   other-names:
+    # <other name> ::= <identifier chain>
+    # (the names of objects without a name context of their own, written `<x name>`
+    # per object: `<sequence name>`, `<tablespace name>`, …)
     - match: '{{name_begin}}'
       push:
         - other-name-meta
@@ -9168,20 +9213,26 @@ contexts:
 
   partition-names:
     # used by MySQL
+    # <partition name> ::= <identifier chain>
     - match: '{{name_begin}}'
       push: [partition-name-meta, single-identifier]
 
   role-names:
     # used by MySQL
+    # <role name>, <user name> ::= <identifier chain>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-name
     - match: '{{name_begin}}'
       push: [role-name-meta, user-identifier]
 
   table-names:
     # used by MySQL and PostgreSQL
+    # <table name> ::= <identifier chain>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-name
     - match: '{{name_begin}}'
       push: [table-name-meta, single-identifier]
 
   variable-names:
+    # <variable name> ::= <identifier chain>
     - match: '{{name_begin}}'
       push: [variable-name-meta, single-identifier]
 
@@ -9237,6 +9288,8 @@ contexts:
     - include: identifier-prototype
 
   single-identifier:
+    # <identifier chain> ::= <identifier> [ { . <identifier> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identifier-chain
     - meta_include_prototype: false
     - include: pop-before-reserved-word
     - match: ''
@@ -9245,6 +9298,9 @@ contexts:
         - identifier-part
 
   identifier-part:
+    # <identifier> ::= <regular identifier> | <delimited identifier>
+    #   | <Unicode delimited identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identifier
     # <regular identifier> ::= <identifier body>
     # <delimited identifier> ::= <double quote> <delimited identifier body> <double quote>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-identifier
@@ -9287,6 +9343,8 @@ contexts:
 ###[ LITERALS ]################################################################
 
   literals-and-variables:
+    # <literal> ::= <constant> | <numeric literal> | <string literal>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#literal
     - include: built-in-types
     - include: constants
     - include: numbers
@@ -9365,6 +9423,8 @@ contexts:
 ###[ LITERAL NUMBERS ]#########################################################
 
   numbers:
+    # <numeric literal> ::= [ + | - ] { <exact numeric literal> | <approximate numeric literal> }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#signed-numeric-literal
     # <exact numeric literal> ::= <unsigned integer> [ . [ <unsigned integer> ] ]
     #   | . <unsigned integer>
     # <approximate numeric literal> ::= <mantissa> E <exponent>
@@ -9503,6 +9563,9 @@ contexts:
     - include: else-pop
 
   strings:
+    # <string literal> ::= <character string literal> | <national character string literal>
+    #   | <binary string literal> | <Unicode character string literal> | ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-literal
     - include: single-quoted-national-strings
     - include: single-quoted-charset-strings
     - include: single-quoted-hex-strings
