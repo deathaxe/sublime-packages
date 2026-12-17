@@ -4493,7 +4493,7 @@ contexts:
       set:
         - for-statement-meta
         - inside-loop-statement
-        - maybe-do-keyword
+        - maybe-loop-body-keyword
         - maybe-query-statement
         - for-cursor-declaration
         - maybe-for-loop-variable-name
@@ -4557,12 +4557,6 @@ contexts:
       pop: 1
     - include: procedural-statement-list-item
 
-  maybe-do-keyword:
-    - match: \b(?i:do)\b
-      scope: keyword.control.loop.sql
-      pop: 1
-    - include: else-pop
-
   maybe-for-loop-variable-name:
     # <for loop variable name> ::= <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-loop-variable-name
@@ -4570,6 +4564,13 @@ contexts:
       set:
         - maybe-assignment-as
         - expect-variable-name
+    - include: else-pop
+
+  maybe-loop-body-keyword:
+    # DO of WHILE and FOR statements, which starts their statement list
+    - match: \b(?i:do)\b
+      scope: keyword.control.loop.sql
+      pop: 1
     - include: else-pop
 
   if-statements:
@@ -4819,7 +4820,7 @@ contexts:
       set:
         - while-statement-meta
         - inside-loop-statement
-        - maybe-do-keyword
+        - maybe-loop-body-keyword
         - search-condition
 
   while-statement-meta:
