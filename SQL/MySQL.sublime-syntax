@@ -1787,6 +1787,7 @@ contexts:
     - include: case-statement
     - include: if-statement
     - include: loop-statement
+    - include: repeat-statement
     - include: while-statement
     - include: psm-statements
 
