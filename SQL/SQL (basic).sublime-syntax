@@ -2237,7 +2237,7 @@ contexts:
 
   maybe-alter-rename-target:
     # used by PostgreSQL
-    # <rename clause> ::= RENAME TO <new name>
+    # <rename clause> ::= RENAME TO <other name>
     # <rename column clause> ::= RENAME [ COLUMN | ATTRIBUTE ] <column name> TO <new column name>
     # <rename constraint clause> ::= RENAME CONSTRAINT <constraint name> TO <new constraint name>
     # (vendor extensions, not ISO; each target has its own TO clause)
@@ -7436,7 +7436,7 @@ contexts:
   grant:
     - include: comma-separators
     - include: grant-to-clauses
-    # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <name> | ...
+    # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name> | ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
     - include: grant-on-clauses
     # <grantor> ::= CURRENT_USER | CURRENT_ROLE

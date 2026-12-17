@@ -121,7 +121,7 @@ contexts:
 
   tsql-create-assembly:
     # <create assembly statement> ::= CREATE ASSEMBLY <assembly name>
-    #   [ AUTHORIZATION <owner name> ]
+    #   [ AUTHORIZATION <role name> ]
     #   FROM { <client assembly specifier> | <assembly bits> } [ , ... ]
     #   [ WITH PERMISSION_SET = { SAFE | EXTERNAL_ACCESS | UNSAFE } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-assembly-transact-sql
@@ -441,7 +441,7 @@ contexts:
   tsql-create-catalog:
     # <create fulltext catalog statement> ::= CREATE FULLTEXT CATALOG <catalog name>
     #   [ ON FILEGROUP <filegroup> ] [ IN PATH '<rootpath>' ] [ WITH <catalog option> ]
-    #   [ AS DEFAULT ] [ AUTHORIZATION <owner name> ]
+    #   [ AS DEFAULT ] [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-catalog-transact-sql
     - match: \b(?i:catalog)\b
       scope: keyword.other.sql
@@ -547,7 +547,7 @@ contexts:
 ###[ DDL CREATE CONTRACT STATEMENTS ]##########################################
 
   tsql-create-contract:
-    # <create contract statement> ::= CREATE CONTRACT <contract name> [ AUTHORIZATION <owner name> ]
+    # <create contract statement> ::= CREATE CONTRACT <contract name> [ AUTHORIZATION <role name> ]
     #   ( { <message type name> | [DEFAULT] } SENT BY { INITIATOR | TARGET | ANY } [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-contract-transact-sql
     - match: \b(?i:contract)\b
@@ -985,7 +985,7 @@ contexts:
   tsql-create-fulltext-stoplist:
     # <create fulltext stoplist statement> ::= CREATE FULLTEXT STOPLIST <stoplist name>
     #   [ FROM { [ <database name> . ] <source stoplist name> | SYSTEM STOPLIST } ]
-    #   [ AUTHORIZATION <owner name> ]
+    #   [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-stoplist-transact-sql
     - match: \b(?i:stoplist)\b
       scope: keyword.other.sql
@@ -1251,7 +1251,7 @@ contexts:
     # <asym key source> ::= FILE = '<path>' | EXECUTABLE FILE = '<path>'
     #   | ASSEMBLY <assembly name> | PROVIDER <provider name>
     # <create symmetric key statement> ::= CREATE SYMMETRIC KEY <key name>
-    #   [ AUTHORIZATION <owner name> ] [ FROM PROVIDER <provider name> ]
+    #   [ AUTHORIZATION <role name> ] [ FROM PROVIDER <provider name> ]
     #   WITH { <key option> | ENCRYPTION BY <encrypting mechanism> } [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-asymmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
@@ -1451,7 +1451,7 @@ contexts:
 
   inside-create-language-statement:
     # <create external language statement> ::= CREATE EXTERNAL LANGUAGE <language name>
-    #   [ AUTHORIZATION <owner name> ] FROM <file spec> [ , ... ]
+    #   [ AUTHORIZATION <role name> ] FROM <file spec> [ , ... ]
     # <file spec> ::= ( CONTENT = { '<path>' | <content bits> } , FILE_NAME = '<file name>'
     #   [ , PLATFORM = { WINDOWS | LINUX } ] [ , PARAMETERS = '<parameters>' ]
     #   [ , ENVIRONMENT_VARIABLES = '<environment variables>' ] )
@@ -1466,7 +1466,7 @@ contexts:
 
   tsql-create-library:
     # <create external library statement> ::= CREATE EXTERNAL LIBRARY <library name>
-    #   [ AUTHORIZATION <owner name> ] FROM <file spec> [ , ... ] WITH ( LANGUAGE = <language> )
+    #   [ AUTHORIZATION <role name> ] FROM <file spec> [ , ... ] WITH ( LANGUAGE = <language> )
     # <file spec> ::= ( CONTENT = { '<path>' | <library bits> }
     #   [ , PLATFORM = { WINDOWS | LINUX } ] )
     # <language> ::= 'R' | 'Python' | <external language name>
@@ -1525,7 +1525,7 @@ contexts:
 
   tsql-create-message-type:
     # <create message type statement> ::= CREATE MESSAGE TYPE <message type name>
-    #   [ AUTHORIZATION <owner name> ] [ VALIDATION = { NONE | EMPTY | WELL_FORMED_XML
+    #   [ AUTHORIZATION <role name> ] [ VALIDATION = { NONE | EMPTY | WELL_FORMED_XML
     #   | VALID_XML WITH SCHEMA COLLECTION <schema collection name> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-message-type-transact-sql
     - match: \b(?i:message)\b
@@ -1588,7 +1588,7 @@ contexts:
 
   tsql-create-model:
     # <create external model statement> ::= CREATE EXTERNAL MODEL <model name>
-    #   [ AUTHORIZATION <owner name> ] WITH ( LOCATION = '<url>' , API_FORMAT = '<api format>' ,
+    #   [ AUTHORIZATION <role name> ] WITH ( LOCATION = '<url>' , API_FORMAT = '<api format>' ,
     #   MODEL_TYPE = EMBEDDINGS , MODEL = '<model>' [ , CREDENTIAL = <credential name> ]
     #   [ , PARAMETERS = '<json>' ] [ , LOCAL_RUNTIME_PATH = '<path>' ] )
     # (options: generic option list)
@@ -1769,7 +1769,7 @@ contexts:
 
   tsql-create-remote-service-binding:
     # <create remote service binding statement> ::= CREATE REMOTE SERVICE BINDING <binding name>
-    #   [ AUTHORIZATION <owner name> ] TO SERVICE '<service name>'
+    #   [ AUTHORIZATION <role name> ] TO SERVICE '<service name>'
     #   WITH USER = <user name> [ , ANONYMOUS = { ON | OFF } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-remote-service-binding-transact-sql
     - match: \b(?i:remote)\b
@@ -1907,7 +1907,7 @@ contexts:
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
   inside-create-role-statement:
-    # <create role statement> ::= CREATE ROLE <role name> [ AUTHORIZATION <owner name> ]
+    # <create role statement> ::= CREATE ROLE <role name> [ AUTHORIZATION <role name> ]
     # <create server role statement> ::= CREATE SERVER ROLE <role name>
     #   [ AUTHORIZATION <server principal> ]
     # <create application role statement> ::= CREATE APPLICATION ROLE <application role name>
@@ -1923,7 +1923,7 @@ contexts:
 ###[ DDL CREATE ROUTE STATEMENTS ]#############################################
 
   tsql-create-route:
-    # <create route statement> ::= CREATE ROUTE <route name> [ AUTHORIZATION <owner name> ]
+    # <create route statement> ::= CREATE ROUTE <route name> [ AUTHORIZATION <role name> ]
     #   WITH [ SERVICE_NAME = '<service name>' , ] [ BROKER_INSTANCE = '<broker instance>' , ]
     #   [ LIFETIME = <route lifetime> , ] ADDRESS = '<next hop address>'
     #   [ , MIRROR_ADDRESS = '<next hop mirror address>' ]
@@ -2086,7 +2086,7 @@ contexts:
 
   tsql-create-search-property-list:
     # <create search property list statement> ::= CREATE SEARCH PROPERTY LIST <new list name>
-    #   [ FROM [ <database name> . ] <source list name> ] [ AUTHORIZATION <owner name> ]
+    #   [ FROM [ <database name> . ] <source list name> ] [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.sql
@@ -2215,7 +2215,7 @@ contexts:
 ###[ DDL CREATE SERVICE STATEMENTS ]###########################################
 
   tsql-create-service:
-    # <create service statement> ::= CREATE SERVICE <service name> [ AUTHORIZATION <owner name> ]
+    # <create service statement> ::= CREATE SERVICE <service name> [ AUTHORIZATION <role name> ]
     #   ON QUEUE [ <schema name> . ] <queue name> [ ( { <contract name> | [DEFAULT] } [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-service-transact-sql
     - match: \b(?i:service)\b
@@ -2460,7 +2460,7 @@ contexts:
 
   tsql-create-workload:
     # <create workload classifier statement> ::= CREATE WORKLOAD CLASSIFIER <classifier name>
-    #   WITH ( WORKLOAD_GROUP = '<name>' , MEMBERNAME = '<security account>'
+    #   WITH ( WORKLOAD_GROUP = '<workload group name>' , MEMBERNAME = '<security account>'
     #   [ [ , ] WLM_LABEL = '<label>' ] [ [ , ] WLM_CONTEXT = '<context>' ]
     #   [ [ , ] START_TIME = '<HH:MM>' ] [ [ , ] END_TIME = '<HH:MM>' ]
     #   [ [ , ] IMPORTANCE = { LOW | BELOW_NORMAL | NORMAL | ABOVE_NORMAL | HIGH } ] )
@@ -3021,7 +3021,7 @@ contexts:
 
   tsql-drop-library:
     # <drop external library statement> ::= DROP EXTERNAL LIBRARY <library name>
-    #   [ AUTHORIZATION <owner name> ]
+    #   [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-library-transact-sql
     - match: \b(?i:library)\b
       scope: keyword.other.sql
@@ -3374,7 +3374,7 @@ contexts:
   alter-common:
     # <alter role statement> ::= ALTER ROLE <role name>
     #   { ADD MEMBER <database principal> | DROP MEMBER <database principal>
-    #   | WITH NAME = <new name> }
+    #   | WITH NAME = <role name> }
     # (WITH NAME = <new name> also applies to ALTER USER, ALTER LOGIN, ...)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
     - meta_prepend: true
@@ -3944,7 +3944,7 @@ contexts:
 
   tsql-alter-language:
     # <alter external language statement> ::= ALTER EXTERNAL LANGUAGE <language name>
-    #   [ AUTHORIZATION <owner name> ] { SET <file spec> | ADD <file spec>
+    #   [ AUTHORIZATION <role name> ] { SET <file spec> | ADD <file spec>
     #   | REMOVE PLATFORM { WINDOWS | LINUX } }
     # (<file spec> as in CREATE EXTERNAL LANGUAGE)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-language-transact-sql
@@ -3980,7 +3980,7 @@ contexts:
 
   tsql-alter-library:
     # <alter external library statement> ::= ALTER EXTERNAL LIBRARY <library name>
-    #   [ AUTHORIZATION <owner name> ] SET <file spec> WITH ( LANGUAGE = <language> )
+    #   [ AUTHORIZATION <role name> ] SET <file spec> WITH ( LANGUAGE = <language> )
     # <file spec> ::= ( CONTENT = { '<path>' | <library bits> | NONE }
     #   [ , PLATFORM = { WINDOWS | LINUX } ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-library-transact-sql
@@ -5320,10 +5320,10 @@ contexts:
     #   [ [ <parameter> = ] { <value> | <variable> [ OUTPUT ] | [ DEFAULT ] } ] [ , ... ]
     #   [ WITH <execute option> [ , ... ] ]
     #   | { EXEC | EXECUTE } ( { <string variable> | [ N ] '<tsql string>' } [ + ... ] )
-    #   [ AS { LOGIN | USER } = '<name>' ] [ AT <linked server name> ]
+    #   [ AS { LOGIN | USER } = '<role name>' ] [ AT <linked server name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - include: pop-before-reserved-word
-    # <execute as statement> ::= { EXEC | EXECUTE } AS { LOGIN | USER } = '<name>'
+    # <execute as statement> ::= { EXEC | EXECUTE } AS { LOGIN | USER } = '<role name>'
     #   [ WITH { NO REVERT | COOKIE INTO @<varbinary variable> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/execute-as-transact-sql
     - include: pop-before-as

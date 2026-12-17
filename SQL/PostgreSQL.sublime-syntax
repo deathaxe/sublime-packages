@@ -146,7 +146,7 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-definition-lists:
-    # <definition> ::= ( <name> [ = <value> ] [ , ... ] )
+    # <definition> ::= ( <option name> [ = <value> ] [ , ... ] )
     #   (CREATE AGGREGATE | COLLATION | OPERATOR | TEXT SEARCH ...)
     # https://www.postgresql.org/docs/current/sql-createaggregate.html
     - match: \(
@@ -174,7 +174,7 @@ contexts:
     - include: else-pop
 
   pgsql-inside-definition-value:
-    # <value> ::= <type> | <name> | <operator> | <numeric literal> | <string literal> | NONE
+    # <value> ::= <type> | <other name> | <operator> | <numeric literal> | <string literal> | NONE
     - include: pop-before-next-item
     - include: pop-before-terminator
     - include: constants
@@ -204,7 +204,7 @@ contexts:
 ###[ DDL CREATE ACCESS METHOD STATEMENTS ]#####################################
 
   pgsql-create-access-method:
-    # <create access method statement> ::= CREATE ACCESS METHOD <name>
+    # <create access method statement> ::= CREATE ACCESS METHOD <access method name>
     #   TYPE { TABLE | INDEX } HANDLER <handler function>
     # https://www.postgresql.org/docs/current/sql-create-access-method.html
     - match: \b(?i:access)\b
@@ -241,7 +241,7 @@ contexts:
 ###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
 
   pgsql-create-aggregate:
-    # <create aggregate statement> ::= CREATE [ OR REPLACE ] AGGREGATE <name>
+    # <create aggregate statement> ::= CREATE [ OR REPLACE ] AGGREGATE <aggregate name>
     #   ( <aggregate signature> ) ( SFUNC = <state function> , STYPE = <state data type>
     #   [ , <option> = <value> ] ... )
     # https://www.postgresql.org/docs/current/sql-createaggregate.html
@@ -256,7 +256,7 @@ contexts:
 ###[ DDL CREATE COLLATION STATEMENTS ]#########################################
 
   inside-create-collation-statement:
-    # <create collation statement> ::= CREATE COLLATION [ IF NOT EXISTS ] <name>
+    # <create collation statement> ::= CREATE COLLATION [ IF NOT EXISTS ] <collation name>
     #   { ( [ LOCALE = <locale> , ] ... [ VERSION = <version> ] ) | FROM <existing collation> }
     # https://www.postgresql.org/docs/current/sql-createcollation.html
     - meta_prepend: true
@@ -265,7 +265,7 @@ contexts:
 ###[ DDL CREATE CONVERSION STATEMENTS ]########################################
 
   pgsql-create-conversion:
-    # <create conversion statement> ::= CREATE [ DEFAULT ] CONVERSION <name>
+    # <create conversion statement> ::= CREATE [ DEFAULT ] CONVERSION <conversion name>
     #   FOR '<source encoding>' TO '<dest encoding>' FROM <function name>
     # https://www.postgresql.org/docs/current/sql-createconversion.html
     - match: \b(?i:conversion)\b
@@ -291,7 +291,7 @@ contexts:
 ###[ DDL CREATE EVENT TRIGGER STATEMENTS ]#####################################
 
   pgsql-create-event-trigger:
-    # <create event trigger statement> ::= CREATE [ OR REPLACE ] EVENT TRIGGER <name>
+    # <create event trigger statement> ::= CREATE [ OR REPLACE ] EVENT TRIGGER <event trigger name>
     #   ON <event> [ WHEN TAG IN ( <filter value> [ , ... ] ) [ AND ... ] ]
     #   EXECUTE { FUNCTION | PROCEDURE } <function name> ( )
     # https://www.postgresql.org/docs/current/sql-createeventtrigger.html
@@ -407,7 +407,7 @@ contexts:
 
   inside-create-language-statement:
     # <create language statement> ::= CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ]
-    #   LANGUAGE <name> [ HANDLER <call handler> [ INLINE <inline handler> ]
+    #   LANGUAGE <language name> [ HANDLER <call handler> [ INLINE <inline handler> ]
     #   [ VALIDATOR <validator function> ] ]
     # https://www.postgresql.org/docs/current/sql-createlanguage.html
     - meta_prepend: true
@@ -418,17 +418,17 @@ contexts:
 ###[ DDL CREATE OPERATOR STATEMENTS ]##########################################
 
   pgsql-create-operator:
-    # <create operator statement> ::= CREATE OPERATOR <name> ( { FUNCTION | PROCEDURE } =
+    # <create operator statement> ::= CREATE OPERATOR <operator name> ( { FUNCTION | PROCEDURE } =
     #   <function name> [ , LEFTARG = <left type> ] [ , RIGHTARG = <right type> ]
     #   [ , COMMUTATOR = <operator> ] [ , NEGATOR = <operator> ] [ , RESTRICT = <function> ]
     #   [ , JOIN = <function> ] [ , HASHES ] [ , MERGES ] )
-    # <create operator class statement> ::= CREATE OPERATOR CLASS <name> [ DEFAULT ]
+    # <create operator class statement> ::= CREATE OPERATOR CLASS <operator class name> [ DEFAULT ]
     #   FOR TYPE <data type> USING <index method> [ FAMILY <family name> ] AS
     #   { OPERATOR <strategy number> <operator name> [ ( <op type> , <op type> ) ]
     #   [ FOR SEARCH | FOR ORDER BY <sort family name> ]
     #   | FUNCTION <support number> [ ( <op type> [ , <op type> ] ) ] <function name>
     #   ( <argument type> [ , ... ] ) | STORAGE <storage type> } [ , ... ]
-    # <create operator family statement> ::= CREATE OPERATOR FAMILY <name>
+    # <create operator family statement> ::= CREATE OPERATOR FAMILY <operator family name>
     #   USING <index method>
     # https://www.postgresql.org/docs/current/sql-createoperator.html
     # https://www.postgresql.org/docs/current/sql-createopclass.html
@@ -551,7 +551,7 @@ contexts:
 ###[ DDL CREATE POLICY STATEMENTS ]############################################
 
   pgsql-create-policy:
-    # <create policy statement> ::= CREATE POLICY <name> ON <table name>
+    # <create policy statement> ::= CREATE POLICY <policy name> ON <table name>
     #   [ AS { PERMISSIVE | RESTRICTIVE } ] [ FOR { ALL | SELECT | INSERT | UPDATE | DELETE } ]
     #   [ TO { <role name> | PUBLIC | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [ , ... ] ]
     #   [ USING ( <using expression> ) ] [ WITH CHECK ( <check expression> ) ]
@@ -720,8 +720,8 @@ contexts:
     #   | VALID UNTIL '<timestamp>' | IN ROLE <role name> [ , ... ] | ROLE <role name> [ , ... ]
     #   | ADMIN <role name> [ , ... ] | SYSID <uid>
     # https://www.postgresql.org/docs/current/sql-createrole.html
-    # <create user statement> ::= CREATE USER <name> [ [ WITH ] <option> [ ... ] ]
-    # <create group statement> ::= CREATE GROUP <name> [ [ WITH ] <option> [ ... ] ]
+    # <create user statement> ::= CREATE USER <user name> [ [ WITH ] <option> [ ... ] ]
+    # <create group statement> ::= CREATE GROUP <group name> [ [ WITH ] <option> [ ... ] ]
     # https://www.postgresql.org/docs/current/sql-createuser.html
     # https://www.postgresql.org/docs/current/sql-creategroup.html
     - meta_prepend: true
@@ -768,7 +768,7 @@ contexts:
 ###[ DDL CREATE RULE STATEMENTS ]##############################################
 
   pgsql-create-rule:
-    # <create rule statement> ::= CREATE [ OR REPLACE ] RULE <name> AS ON <event>
+    # <create rule statement> ::= CREATE [ OR REPLACE ] RULE <rule name> AS ON <event>
     #   TO <table name> [ WHERE <condition> ] DO [ ALSO | INSTEAD ]
     #   { NOTHING | <command> | ( <command> ; <command> ... ) }
     # https://www.postgresql.org/docs/current/sql-createrule.html
@@ -966,7 +966,7 @@ contexts:
 ###[ DDL CREATE STATISTICS STATEMENTS ]########################################
 
   pgsql-create-statistics:
-    # <create statistics statement> ::= CREATE STATISTICS [ [ IF NOT EXISTS ] <name> ]
+    # <create statistics statement> ::= CREATE STATISTICS [ [ IF NOT EXISTS ] <statistics name> ]
     #   [ ( <statistics kind> [ , ... ] ) ] ON { <column name> | ( <expression> ) } , ...
     #   FROM <table name>
     # https://www.postgresql.org/docs/current/sql-createstatistics.html
@@ -1183,7 +1183,7 @@ contexts:
 
   pgsql-create-tablespace:
     # <create tablespace statement> ::= CREATE TABLESPACE <tablespace name>
-    #   [ OWNER { <new owner> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } ]
+    #   [ OWNER { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } ]
     #   LOCATION '<directory>' [ WITH ( <tablespace option> = <value> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createtablespace.html
     - match: \b(?i:tablespace)\b
@@ -1206,7 +1206,7 @@ contexts:
 
   pgsql-create-text-search:
     # <create text search statement> ::= CREATE TEXT SEARCH
-    #   { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE } <name> ( <definition> )
+    #   { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE } <text search name> ( <definition> )
     # https://www.postgresql.org/docs/current/sql-createtsconfig.html
     # https://www.postgresql.org/docs/current/sql-createtsdictionary.html
     # https://www.postgresql.org/docs/current/sql-createtsparser.html
@@ -1242,7 +1242,7 @@ contexts:
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
 
   inside-create-trigger-statement:
-    # <create constraint trigger statement> ::= CREATE CONSTRAINT TRIGGER <name> AFTER <event> ...
+    # <create constraint trigger statement> ::= CREATE CONSTRAINT TRIGGER <trigger name> AFTER <event> ...
     #   ON <table name> [ FROM <referenced table name> ]
     #   [ NOT DEFERRABLE | [ DEFERRABLE ] [ INITIALLY IMMEDIATE | INITIALLY DEFERRED ] ]
     #   [ ENFORCED ] ...
@@ -1288,7 +1288,7 @@ contexts:
       set: pgsql-maybe-create-type-range-group
 
   pgsql-maybe-create-type-range-group:
-    # <range type definition> ::= CREATE TYPE <name> AS RANGE ( SUBTYPE = <subtype>
+    # <range type definition> ::= CREATE TYPE <user-defined type name> AS RANGE ( SUBTYPE = <subtype>
     #   [ , SUBTYPE_OPCLASS = <subtype operator class> ] [ , COLLATION = <collation> ]
     #   [ , CANONICAL = <canonical function> ] [ , SUBTYPE_DIFF = <subtype diff function> ]
     #   [ , MULTIRANGE_TYPE_NAME = <multirange type name> ] )
@@ -1358,7 +1358,7 @@ contexts:
 
   inside-create-view-statement:
     # <create view statement> ::= CREATE [ OR REPLACE ] [ TEMP | TEMPORARY ] [ RECURSIVE ] VIEW
-    #   <name> [ ( <column name> [ , ... ] ) ]
+    #   <view name> [ ( <column name> [ , ... ] ) ]
     #   [ WITH ( <view option name> [ = <value> ] [ , ... ] ) ]
     #   AS <query> [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
     # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
@@ -1409,7 +1409,7 @@ contexts:
 ###[ DDL DROP ACCESS METHOD STATEMENTS ]#######################################
 
   pgsql-drop-access-method:
-    # <drop access method statement> ::= DROP ACCESS METHOD [ IF EXISTS ] <name>
+    # <drop access method statement> ::= DROP ACCESS METHOD [ IF EXISTS ] <access method name>
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-drop-access-method.html
     - match: \b(?i:access)\b
@@ -1430,7 +1430,7 @@ contexts:
 
   pgsql-drop-aggregate:
     # <drop aggregate statement> ::= DROP AGGREGATE [ IF EXISTS ]
-    #   <name> ( <aggregate signature> ) [ , ... ] [ CASCADE | RESTRICT ]
+    #   <aggregate name> ( <aggregate signature> ) [ , ... ] [ CASCADE | RESTRICT ]
     # <aggregate signature> ::= * | [ <argmode> ] [ <argname> ] <argtype> [ , ... ]
     #   | [ [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ]
     #   ORDER BY [ <argmode> ] [ <argname> ] <argtype> [ , ... ]
@@ -1461,7 +1461,7 @@ contexts:
 ###[ DDL DROP CONVERSION STATEMENTS ]##########################################
 
   pgsql-drop-conversion:
-    # <drop conversion statement> ::= DROP CONVERSION [ IF EXISTS ] <name> [ CASCADE | RESTRICT ]
+    # <drop conversion statement> ::= DROP CONVERSION [ IF EXISTS ] <conversion name> [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropconversion.html
     - match: \b(?i:conversion)\b
       scope: keyword.other.ddl.sql
@@ -1497,7 +1497,7 @@ contexts:
 
   pgsql-drop-foreign-data-wrapper:
     # <drop foreign data wrapper statement> ::= DROP FOREIGN DATA WRAPPER [ IF EXISTS ]
-    #   <name> [ , ... ] [ CASCADE | RESTRICT ]
+    #   <foreign data wrapper name> [ , ... ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropforeigndatawrapper.html
     - match: \b(?i:wrapper)\b
       scope: keyword.other.sql
@@ -1511,7 +1511,7 @@ contexts:
 
   inside-drop-function-statement:
     # <drop function statement> ::= DROP { FUNCTION | PROCEDURE | ROUTINE } [ IF EXISTS ]
-    #   <name> [ ( [ [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ] ) ] [ , ... ]
+    #   <function name> [ ( [ [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ] ) ] [ , ... ]
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropfunction.html
     - meta_prepend: true
@@ -1542,7 +1542,7 @@ contexts:
 ###[ DDL DROP INDEX STATEMENTS ]###############################################
 
   inside-drop-index-statement:
-    # <drop index statement> ::= DROP INDEX [ CONCURRENTLY ] [ IF EXISTS ] <name> [ , ... ]
+    # <drop index statement> ::= DROP INDEX [ CONCURRENTLY ] [ IF EXISTS ] <index name> [ , ... ]
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropindex.html
     - meta_prepend: true
@@ -1551,7 +1551,7 @@ contexts:
 ###[ DDL DROP LANGUAGE STATEMENTS ]############################################
 
   pgsql-drop-language:
-    # <drop language statement> ::= DROP [ PROCEDURAL ] LANGUAGE [ IF EXISTS ] <name>
+    # <drop language statement> ::= DROP [ PROCEDURAL ] LANGUAGE [ IF EXISTS ] <language name>
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droplanguage.html
     - match: \b(?i:language)\b
@@ -1566,9 +1566,9 @@ contexts:
 
   pgsql-drop-operator:
     # <drop operator statement> ::= DROP OPERATOR [ IF EXISTS ]
-    #   <name> ( { <left type> | NONE } , <right type> ) [ , ... ] [ CASCADE | RESTRICT ]
+    #   <operator name> ( { <left type> | NONE } , <right type> ) [ , ... ] [ CASCADE | RESTRICT ]
     # <drop operator class statement> ::= DROP OPERATOR { CLASS | FAMILY } [ IF EXISTS ]
-    #   <name> USING <index method> [ CASCADE | RESTRICT ]
+    #   <operator class name> USING <index method> [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropoperator.html
     # https://www.postgresql.org/docs/current/sql-dropopclass.html
     # https://www.postgresql.org/docs/current/sql-dropopfamily.html
@@ -1626,7 +1626,7 @@ contexts:
 
   pgsql-drop-owned:
     # <drop owned statement> ::= DROP OWNED BY
-    #   { <name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [ , ... ] [ CASCADE | RESTRICT ]
+    #   { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [ , ... ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-drop-owned.html
     - match: \b(?i:owned)\b
       scope: keyword.other.ddl.psql
@@ -1643,7 +1643,7 @@ contexts:
 ###[ DDL DROP POLICY STATEMENTS ]##############################################
 
   pgsql-drop-policy:
-    # <drop policy statement> ::= DROP POLICY [ IF EXISTS ] <name> ON <table name>
+    # <drop policy statement> ::= DROP POLICY [ IF EXISTS ] <policy name> ON <table name>
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droppolicy.html
     - match: \b(?i:policy)\b
@@ -1657,7 +1657,7 @@ contexts:
 ###[ DDL DROP PUBLICATION STATEMENTS ]#########################################
 
   pgsql-drop-publication:
-    # <drop publication statement> ::= DROP PUBLICATION [ IF EXISTS ] <name> [ , ... ]
+    # <drop publication statement> ::= DROP PUBLICATION [ IF EXISTS ] <publication name> [ , ... ]
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droppublication.html
     - match: \b(?i:publication)\b
@@ -1671,7 +1671,7 @@ contexts:
 ###[ DDL DROP RULE STATEMENTS ]################################################
 
   pgsql-drop-rule:
-    # <drop rule statement> ::= DROP RULE [ IF EXISTS ] <name> ON <table name>
+    # <drop rule statement> ::= DROP RULE [ IF EXISTS ] <rule name> ON <table name>
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droprule.html
     - match: \b(?i:rule)\b
@@ -1685,7 +1685,7 @@ contexts:
 ###[ DDL DROP SCHEMA STATEMENTS ]##############################################
 
   inside-drop-schema-statement:
-    # <drop database statement> ::= DROP DATABASE [ IF EXISTS ] <name>
+    # <drop database statement> ::= DROP DATABASE [ IF EXISTS ] <database name>
     #   [ [ WITH ] ( <option> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-dropdatabase.html
     - meta_prepend: true
@@ -1703,7 +1703,7 @@ contexts:
 ###[ DDL DROP SERVER STATEMENTS ]##############################################
 
   pgsql-drop-server:
-    # <drop server statement> ::= DROP SERVER [ IF EXISTS ] <name> [ , ... ] [ CASCADE | RESTRICT ]
+    # <drop server statement> ::= DROP SERVER [ IF EXISTS ] <server name> [ , ... ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropserver.html
     - match: \b(?i:server)\b
       scope: keyword.other.sql
@@ -1716,7 +1716,7 @@ contexts:
 ###[ DDL DROP SUBSCRIPTION STATEMENTS ]########################################
 
   pgsql-drop-subscription:
-    # <drop subscription statement> ::= DROP SUBSCRIPTION [ IF EXISTS ] <name>
+    # <drop subscription statement> ::= DROP SUBSCRIPTION [ IF EXISTS ] <subscription name>
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropsubscription.html
     - match: \b(?i:subscription)\b
@@ -1730,7 +1730,7 @@ contexts:
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
   inside-drop-table-statement:
-    # <drop table statement> ::= DROP TABLE [ IF EXISTS ] <name> [ , ... ] [ CASCADE | RESTRICT ]
+    # <drop table statement> ::= DROP TABLE [ IF EXISTS ] <table name> [ , ... ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droptable.html
     - meta_prepend: true
     - include: table-name-separators
@@ -1738,7 +1738,7 @@ contexts:
 ###[ DDL DROP TABLESPACE STATEMENTS ]##########################################
 
   pgsql-drop-tablespace:
-    # <drop tablespace statement> ::= DROP TABLESPACE [ IF EXISTS ] <name>
+    # <drop tablespace statement> ::= DROP TABLESPACE [ IF EXISTS ] <tablespace name>
     # https://www.postgresql.org/docs/current/sql-droptablespace.html
     - match: \b(?i:tablespace)\b
       scope: keyword.other.ddl.sql
@@ -1752,7 +1752,7 @@ contexts:
 
   pgsql-drop-text-search:
     # <drop text search statement> ::= DROP TEXT SEARCH
-    #   { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE } [ IF EXISTS ] <name>
+    #   { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE } [ IF EXISTS ] <text search name>
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droptsconfig.html
     # https://www.postgresql.org/docs/current/sql-droptsdictionary.html
@@ -1839,13 +1839,13 @@ contexts:
     #   | DROP CONSTRAINT [ IF EXISTS ] <constraint name> [ RESTRICT | CASCADE ]
     #   | RENAME CONSTRAINT <constraint name> TO <new constraint name>
     #   | VALIDATE CONSTRAINT <constraint name> | OWNER TO <role specification>
-    #   | RENAME TO <new name> | SET SCHEMA <new schema> }
+    #   | RENAME TO <domain name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alterdomain.html
     # (RENAME, OWNER TO, SET SCHEMA and ENABLE | DISABLE also apply to ALTER INDEX,
     # SEQUENCE, VIEW, TYPE, SUBSCRIPTION, ...)
     - meta_prepend: true
     - include: alter-rename-clauses
-    # <owner to clause> ::= OWNER TO { <new owner> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
+    # <owner to clause> ::= OWNER TO { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
     - match: \b(?i:owner)\b
       scope: keyword.other.ddl.psql
       push: pgsql-inside-alter-owner-clause
@@ -1914,7 +1914,7 @@ contexts:
     - include: pgsql-expect-setting-name
 
   pgsql-inside-alter-set-action:
-    # <set schema clause> ::= SET SCHEMA <new schema>
+    # <set schema clause> ::= SET SCHEMA <schema name>
     # <alter table action> ::= SET TABLESPACE <new tablespace> | SET { LOGGED | UNLOGGED }
     #   | SET ACCESS METHOD { <new access method> | DEFAULT }
     #   | SET WITHOUT { OIDS | CLUSTER } | ...
@@ -2003,8 +2003,8 @@ contexts:
 ###[ DDL ALTER AGGREGATE STATEMENTS ]##########################################
 
   pgsql-alter-aggregate:
-    # <alter aggregate statement> ::= ALTER AGGREGATE <name> ( <aggregate signature> )
-    #   { RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # <alter aggregate statement> ::= ALTER AGGREGATE <aggregate name> ( <aggregate signature> )
+    #   { RENAME TO <aggregate name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alteraggregate.html
     - match: \b(?i:aggregate)\b
       scope: keyword.other.ddl.sql
@@ -2017,8 +2017,8 @@ contexts:
 ###[ DDL ALTER COLLATION STATEMENTS ]##########################################
 
   pgsql-alter-collation:
-    # <alter collation statement> ::= ALTER COLLATION <name> { REFRESH VERSION
-    #   | RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # <alter collation statement> ::= ALTER COLLATION <collation name> { REFRESH VERSION
+    #   | RENAME TO <collation name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-altercollation.html
     - match: \b(?i:collation)\b
       scope: keyword.other.sql
@@ -2034,8 +2034,8 @@ contexts:
 ###[ DDL ALTER CONVERSION STATEMENTS ]#########################################
 
   pgsql-alter-conversion:
-    # <alter conversion statement> ::= ALTER CONVERSION <name>
-    #   { RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # <alter conversion statement> ::= ALTER CONVERSION <conversion name>
+    #   { RENAME TO <conversion name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alterconversion.html
     - match: \b(?i:conversion)\b
       scope: keyword.other.ddl.sql
@@ -2093,7 +2093,7 @@ contexts:
 
   pgsql-alter-extension:
     # <alter extension statement> ::= ALTER EXTENSION <extension name>
-    #   { UPDATE [ TO <new version> ] | SET SCHEMA <new schema>
+    #   { UPDATE [ TO <new version> ] | SET SCHEMA <schema name>
     #   | { ADD | DROP } <member object> }
     # <member object> ::= ACCESS METHOD <object name>
     #   | AGGREGATE <aggregate name> ( <aggregate signature> )
@@ -2132,10 +2132,10 @@ contexts:
 ###[ DDL ALTER FOREIGN DATA WRAPPER STATEMENTS ]###############################
 
   pgsql-alter-foreign-data-wrapper:
-    # <alter foreign data wrapper statement> ::= ALTER FOREIGN DATA WRAPPER <name>
+    # <alter foreign data wrapper statement> ::= ALTER FOREIGN DATA WRAPPER <foreign data wrapper name>
     #   [ HANDLER <handler function> | NO HANDLER ] [ VALIDATOR <validator function>
     #   | NO VALIDATOR ] [ OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] ) ]
-    #   | OWNER TO <new owner> | RENAME TO <new name>
+    #   | OWNER TO <role name> | RENAME TO <foreign data wrapper name>
     # https://www.postgresql.org/docs/current/sql-alterforeigndatawrapper.html
     - match: \b(?i:wrapper)\b
       scope: keyword.other.sql
@@ -2152,10 +2152,10 @@ contexts:
 ###[ DDL ALTER FUNCTION STATEMENTS ]###########################################
 
   inside-alter-function-statement:
-    # <alter function statement> ::= ALTER { FUNCTION | PROCEDURE | ROUTINE } <name>
+    # <alter function statement> ::= ALTER { FUNCTION | PROCEDURE | ROUTINE } <function name>
     #   [ ( [ [ <argmode> ] [ <argname> ] <argtype> [ , ... ] ] ) ]
-    #   { <action> [ ... ] [ RESTRICT ] | RENAME TO <new name> | OWNER TO <new owner>
-    #   | SET SCHEMA <new schema> | [ NO ] DEPENDS ON EXTENSION <extension name> }
+    #   { <action> [ ... ] [ RESTRICT ] | RENAME TO <function name> | OWNER TO <role name>
+    #   | SET SCHEMA <schema name> | [ NO ] DEPENDS ON EXTENSION <extension name> }
     # <action> ::= CALLED ON NULL INPUT | RETURNS NULL ON NULL INPUT | STRICT | IMMUTABLE
     #   | STABLE | VOLATILE | [ NOT ] LEAKPROOF | [ EXTERNAL ] SECURITY { INVOKER | DEFINER }
     #   | PARALLEL { UNSAFE | RESTRICTED | SAFE } | COST <execution cost> | ROWS <result rows>
@@ -2170,7 +2170,7 @@ contexts:
 
   inside-alter-index-statement:
     # <alter index statement> ::= ALTER INDEX [ IF EXISTS ] <index name>
-    #   { RENAME TO <new name> | SET TABLESPACE <tablespace name>
+    #   { RENAME TO <index name> | SET TABLESPACE <tablespace name>
     #   | ATTACH PARTITION <index name> | [ NO ] DEPENDS ON EXTENSION <extension name>
     #   | SET ( <storage parameter> [ = <value> ] [ , ... ] )
     #   | RESET ( <storage parameter> [ , ... ] )
@@ -2201,8 +2201,8 @@ contexts:
 ###[ DDL ALTER LANGUAGE STATEMENTS ]###########################################
 
   pgsql-alter-language:
-    # <alter language statement> ::= ALTER [ PROCEDURAL ] LANGUAGE <name>
-    #   { RENAME TO <new name> | OWNER TO <new owner> }
+    # <alter language statement> ::= ALTER [ PROCEDURAL ] LANGUAGE <language name>
+    #   { RENAME TO <language name> | OWNER TO <role name> }
     # https://www.postgresql.org/docs/current/sql-alterlanguage.html
     - match: \b(?i:language)\b
       scope: keyword.other.sql
@@ -2216,7 +2216,7 @@ contexts:
 
   pgsql-alter-large-object:
     # <alter large object statement> ::= ALTER LARGE OBJECT <large object oid>
-    #   OWNER TO <new owner>
+    #   OWNER TO <role name>
     # https://www.postgresql.org/docs/current/sql-alterlargeobject.html
     - match: \b(?i:large)\b
       scope: keyword.other.psql
@@ -2238,8 +2238,8 @@ contexts:
 ###[ DDL ALTER OPERATOR STATEMENTS ]###########################################
 
   pgsql-alter-operator:
-    # <alter operator statement> ::= ALTER OPERATOR <name> ( { <left type> | NONE } , <right type> )
-    #   { OWNER TO <new owner> | SET SCHEMA <new schema>
+    # <alter operator statement> ::= ALTER OPERATOR <operator name> ( { <left type> | NONE } , <right type> )
+    #   { OWNER TO <role name> | SET SCHEMA <schema name>
     #   | SET ( { RESTRICT = <res proc> | JOIN = <join proc> | COMMUTATOR = <com op>
     #   | NEGATOR = <neg op> | HASHES | MERGES } [ , ... ] ) }
     # https://www.postgresql.org/docs/current/sql-alteroperator.html
@@ -2248,15 +2248,15 @@ contexts:
       set: pgsql-maybe-alter-operator-class-keyword
 
   pgsql-maybe-alter-operator-class-keyword:
-    # <alter operator class statement> ::= ALTER OPERATOR CLASS <name> USING <index method>
-    #   { RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    # <alter operator class statement> ::= ALTER OPERATOR CLASS <operator class name> USING <index method>
+    #   { RENAME TO <operator class name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alteropclass.html
-    # <alter operator family statement> ::= ALTER OPERATOR FAMILY <name> USING <index method>
+    # <alter operator family statement> ::= ALTER OPERATOR FAMILY <operator family name> USING <index method>
     #   { ADD { OPERATOR <strategy number> <operator name> ( <op type> , <op type> )
     #   [ FOR SEARCH | FOR ORDER BY <sort family name> ] | FUNCTION <support number>
     #   [ ( <op type> [ , <op type> ] ) ] <function name> ( <argument type> [ , ... ] ) } [ , ... ]
     #   | DROP { OPERATOR | FUNCTION } <number> ( <op type> [ , <op type> ] ) [ , ... ]
-    #   | RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
+    #   | RENAME TO <operator family name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alteropfamily.html
     - match: \b(?i:class)\b
       scope: keyword.other.ddl.sql
@@ -2298,8 +2298,8 @@ contexts:
 ###[ DDL ALTER POLICY STATEMENTS ]#############################################
 
   pgsql-alter-policy:
-    # <alter policy statement> ::= ALTER POLICY <name> ON <table name> RENAME TO <new name>
-    #   | ALTER POLICY <name> ON <table name> [ TO <role specification> [ , ... ] ]
+    # <alter policy statement> ::= ALTER POLICY <policy name> ON <table name> RENAME TO <policy name>
+    #   | ALTER POLICY <policy name> ON <table name> [ TO <role specification> [ , ... ] ]
     #   [ USING ( <using expression> ) ] [ WITH CHECK ( <check expression> ) ]
     # https://www.postgresql.org/docs/current/sql-alterpolicy.html
     - match: \b(?i:policy)\b
@@ -2317,10 +2317,10 @@ contexts:
 ###[ DDL ALTER PUBLICATION STATEMENTS ]########################################
 
   pgsql-alter-publication:
-    # <alter publication statement> ::= ALTER PUBLICATION <name>
+    # <alter publication statement> ::= ALTER PUBLICATION <publication name>
     #   { ADD | SET | DROP } <publication object> [ , ... ]
     #   | SET ( <publication parameter> [ = <value> ] [ , ... ] )
-    #   | OWNER TO <new owner> | RENAME TO <new name>
+    #   | OWNER TO <role name> | RENAME TO <publication name>
     # https://www.postgresql.org/docs/current/sql-alterpublication.html
     - match: \b(?i:publication)\b
       scope: keyword.other.ddl.sql
@@ -2353,7 +2353,7 @@ contexts:
 
   inside-alter-role-statement:
     # <alter role statement> ::= ALTER ROLE <role specification> [ WITH ] <option> [ ... ]
-    #   | ALTER ROLE <name> RENAME TO <new name>
+    #   | ALTER ROLE <role name> RENAME TO <role name>
     #   | ALTER ROLE { <role specification> | ALL } [ IN DATABASE <database name> ]
     #   { SET <configuration parameter> { TO | = } { <value> | DEFAULT }
     #   | SET <configuration parameter> FROM CURRENT | RESET { <configuration parameter> | ALL } }
@@ -2392,7 +2392,7 @@ contexts:
 ###[ DDL ALTER RULE STATEMENTS ]###############################################
 
   pgsql-alter-rule:
-    # <alter rule statement> ::= ALTER RULE <name> ON <table name> RENAME TO <new name>
+    # <alter rule statement> ::= ALTER RULE <rule name> ON <table name> RENAME TO <rule name>
     # https://www.postgresql.org/docs/current/sql-alterrule.html
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
@@ -2405,8 +2405,8 @@ contexts:
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
   inside-alter-schema-statement:
-    # <alter database statement> ::= ALTER DATABASE <name> [ [ WITH ] <option> [ ... ] ]
-    #   | RENAME TO <new name> | OWNER TO <new owner> | SET TABLESPACE <new tablespace>
+    # <alter database statement> ::= ALTER DATABASE <database name> [ [ WITH ] <option> [ ... ] ]
+    #   | RENAME TO <database name> | OWNER TO <role name> | SET TABLESPACE <new tablespace>
     #   | REFRESH COLLATION VERSION | SET <configuration parameter> { TO | = } { <value> | DEFAULT }
     #   | SET <configuration parameter> FROM CURRENT | RESET { <configuration parameter> | ALL }
     # <option> ::= ALLOW_CONNECTIONS <allowconn> | CONNECTION LIMIT <connlimit>
@@ -2421,9 +2421,9 @@ contexts:
 ###[ DDL ALTER SERVER STATEMENTS ]#############################################
 
   pgsql-alter-server:
-    # <alter server statement> ::= ALTER SERVER <name> [ VERSION '<new version>' ]
+    # <alter server statement> ::= ALTER SERVER <server name> [ VERSION '<new version>' ]
     #   [ OPTIONS ( [ ADD | SET | DROP ] <option> [ '<value>' ] [ , ... ] ) ]
-    #   | OWNER TO <new owner> | RENAME TO <new name>
+    #   | OWNER TO <role name> | RENAME TO <server name>
     # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:server)\b
       scope: keyword.other.sql
@@ -2441,8 +2441,8 @@ contexts:
 ###[ DDL ALTER STATISTICS STATEMENTS ]#########################################
 
   pgsql-alter-statistics:
-    # <alter statistics statement> ::= ALTER STATISTICS <name> { OWNER TO <new owner>
-    #   | RENAME TO <new name> | SET SCHEMA <new schema> | SET STATISTICS <new target> }
+    # <alter statistics statement> ::= ALTER STATISTICS <statistics name> { OWNER TO <role name>
+    #   | RENAME TO <statistics name> | SET SCHEMA <schema name> | SET STATISTICS <new target> }
     # https://www.postgresql.org/docs/current/sql-alterstatistics.html
     - match: \b(?i:statistics)\b
       scope: keyword.other.sql
@@ -2486,7 +2486,7 @@ contexts:
   inside-alter-table-statement:
     # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] [ ONLY ] <table name> [ * ]
     #   { <alter table action> [ , ... ] | <rename column clause> | <rename constraint clause> }
-    #   | ALTER TABLE [ IF EXISTS ] <table name> { RENAME TO <new name> | SET SCHEMA <new schema>
+    #   | ALTER TABLE [ IF EXISTS ] <table name> { RENAME TO <table name> | SET SCHEMA <schema name>
     #   | ATTACH PARTITION <partition name> { FOR VALUES <partition bound spec> | DEFAULT }
     #   | DETACH PARTITION <partition name> [ CONCURRENTLY | FINALIZE ] }
     # https://www.postgresql.org/docs/current/sql-altertable.html
@@ -2583,7 +2583,7 @@ contexts:
     - include: else-pop
 
   pgsql-inside-alter-table-rename-action:
-    # <rename table clause> ::= RENAME TO <new name>
+    # <rename table clause> ::= RENAME TO <table name>
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set: expect-table-creation-name
@@ -2623,8 +2623,8 @@ contexts:
 ###[ DDL ALTER TABLESPACE STATEMENTS ]#########################################
 
   pgsql-alter-tablespace:
-    # <alter tablespace statement> ::= ALTER TABLESPACE <name> { RENAME TO <new name>
-    #   | OWNER TO <new owner> | SET ( <option> = <value> [ , ... ] )
+    # <alter tablespace statement> ::= ALTER TABLESPACE <tablespace name> { RENAME TO <tablespace name>
+    #   | OWNER TO <role name> | SET ( <option> = <value> [ , ... ] )
     #   | RESET ( <option> [ , ... ] ) }
     # https://www.postgresql.org/docs/current/sql-altertablespace.html
     - match: \b(?i:tablespace)\b
@@ -2638,12 +2638,12 @@ contexts:
 ###[ DDL ALTER TEXT SEARCH STATEMENTS ]########################################
 
   pgsql-alter-text-search:
-    # <alter text search configuration statement> ::= ALTER TEXT SEARCH CONFIGURATION <name>
+    # <alter text search configuration statement> ::= ALTER TEXT SEARCH CONFIGURATION <text search configuration name>
     #   { { ADD | ALTER } MAPPING FOR <token type> [ , ... ] WITH <dictionary name> [ , ... ]
     #   | ALTER MAPPING [ FOR <token type> [ , ... ] ] REPLACE <old dictionary>
     #   WITH <new dictionary> | DROP MAPPING [ IF EXISTS ] FOR <token type> [ , ... ]
-    #   | RENAME TO <new name> | OWNER TO <new owner> | SET SCHEMA <new schema> }
-    # <alter text search dictionary statement> ::= ALTER TEXT SEARCH DICTIONARY <name>
+    #   | RENAME TO <text search configuration name> | OWNER TO <role name> | SET SCHEMA <schema name> }
+    # <alter text search dictionary statement> ::= ALTER TEXT SEARCH DICTIONARY <text search dictionary name>
     #   ( <option> [ = <value> ] [ , ... ] ) | RENAME TO ... | OWNER TO ... | SET SCHEMA ...
     # https://www.postgresql.org/docs/current/sql-altertsconfig.html
     # https://www.postgresql.org/docs/current/sql-altertsdictionary.html
@@ -2684,8 +2684,8 @@ contexts:
 ###[ DDL ALTER TRIGGER STATEMENTS ]############################################
 
   pgsql-alter-trigger:
-    # <alter trigger statement> ::= ALTER TRIGGER <name> ON <table name> RENAME TO <new name>
-    #   | ALTER TRIGGER <name> ON <table name> [ NO ] DEPENDS ON EXTENSION <extension name>
+    # <alter trigger statement> ::= ALTER TRIGGER <trigger name> ON <table name> RENAME TO <trigger name>
+    #   | ALTER TRIGGER <trigger name> ON <table name> [ NO ] DEPENDS ON EXTENSION <extension name>
     # https://www.postgresql.org/docs/current/sql-altertrigger.html
     # (also ALTER EVENT TRIGGER <name> { ENABLE | DISABLE | OWNER TO | RENAME TO })
     - match: \b(?i:trigger)\b
@@ -2739,10 +2739,10 @@ contexts:
 ###[ DDL ALTER VIEW STATEMENTS ]##############################################
 
   pgsql-alter-view:
-    # <alter view statement> ::= ALTER [ MATERIALIZED ] VIEW [ IF EXISTS ] <name>
+    # <alter view statement> ::= ALTER [ MATERIALIZED ] VIEW [ IF EXISTS ] <view name>
     #   { ALTER [ COLUMN ] <column name> { SET DEFAULT <expression> | DROP DEFAULT }
-    #   | OWNER TO <new owner> | RENAME [ [ COLUMN ] <column name> ] TO <new name>
-    #   | SET SCHEMA <new schema> | SET ( <view option name> [ = <value> ] [ , ... ] )
+    #   | OWNER TO <role name> | RENAME [ [ COLUMN ] <column name> ] TO <view name>
+    #   | SET SCHEMA <schema name> | SET ( <view option name> [ = <value> ] [ , ... ] )
     #   | RESET ( <view option name> [ , ... ] ) | ... }
     # https://www.postgresql.org/docs/current/sql-alterview.html
     # https://www.postgresql.org/docs/current/sql-altermaterializedview.html
@@ -3228,7 +3228,7 @@ contexts:
 
   inside-deallocate-statement:
     - meta_prepend: true
-    # <deallocate statement> ::= DEALLOCATE [ PREPARE ] { <name> | ALL }
+    # <deallocate statement> ::= DEALLOCATE [ PREPARE ] { <SQL statement name> | ALL }
     # https://www.postgresql.org/docs/current/sql-deallocate.html
     - match: \b(?i:all)\b
       scope: keyword.other.sql
@@ -3236,7 +3236,7 @@ contexts:
 
   inside-prepare-statement:
     - meta_prepend: true
-    # <prepare statement> ::= PREPARE <name> [ ( <data type> [ , ... ] ) ] AS <statement>
+    # <prepare statement> ::= PREPARE <SQL statement name> [ ( <data type> [ , ... ] ) ] AS <statement>
     # https://www.postgresql.org/docs/current/sql-prepare.html
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -3297,7 +3297,7 @@ contexts:
     # <cluster statement> ::= CLUSTER [ ( <option> [ , ... ] ) ]
     #   [ <table name> [ USING <index name> ] ]
     # <reindex statement> ::= REINDEX [ ( <option> [ , ... ] ) ]
-    #   { INDEX | TABLE | SCHEMA | DATABASE | SYSTEM } [ CONCURRENTLY ] [ <name> ]
+    #   { INDEX | TABLE | SCHEMA | DATABASE | SYSTEM } [ CONCURRENTLY ] [ <other name> ]
     # <repack statement> ::= REPACK [ ( <option> [ , ... ] ) ]
     #   [ <table and columns> [ USING INDEX [ <index name> ] ] ]
     # https://www.postgresql.org/docs/current/sql-vacuum.html
@@ -3820,7 +3820,7 @@ contexts:
     # <xmltable> ::= XMLTABLE (
     #   [ XMLNAMESPACES ( <namespace uri> AS <namespace name> [ , ... ] ) , ]
     #   <row expression> PASSING [ BY { REF | VALUE } ] <document expression> [ BY { REF | VALUE } ]
-    #   COLUMNS <name> { <type> [ PATH <column expression> ] [ DEFAULT <default expression> ]
+    #   COLUMNS <column name> { <type> [ PATH <column expression> ] [ DEFAULT <default expression> ]
     #   [ NOT NULL | NULL ] | FOR ORDINALITY } [ , ... ] )
     # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-PROCESSING-XMLTABLE
     - match: \b(?i:xmltable)(?=\s*\()
