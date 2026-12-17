@@ -655,7 +655,7 @@ contexts:
 
   inside-column-declaration-list:
     - meta_prepend: true
-    # <create table statement> ::= ... [ , PRIMARY KEY ( <primary key> ) ] ) ...
+    # see <create table statement>
     # <primary key> ::= <partition key> [ , <clustering columns> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#primary-key
     # (PRIMARY is a column modifier)
@@ -813,7 +813,7 @@ contexts:
     - match: \b(?i:access)\b
       scope: storage.modifier.cql
       push: cql-maybe-role-access-keyword
-    # <table options> ::= COMPACT STORAGE [ AND <table options> ] | ...
+    # see <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
     - match: \b(?i:compact)\b
       scope: storage.modifier.cql
@@ -823,7 +823,7 @@ contexts:
       captures:
         1: string.unquoted.cql
         2: keyword.operator.assignment.sql
-    # <table options> ::= ... | CLUSTERING ORDER BY ( <clustering order> ) [ AND <table options> ]
+    # see <table options>
     # <clustering order> ::= <column name> { ASC | DESC } [ , <column name> { ASC | DESC } ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-order
     - match: \b(?i:clustering)\b

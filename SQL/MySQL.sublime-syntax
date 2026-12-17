@@ -2156,7 +2156,7 @@ contexts:
     #   <replication source option> [ , ... ] [ <channel option> ]
     # <change replication filter statement> ::= CHANGE REPLICATION FILTER
     #   <replication filter> [ , ... ] [ <channel option> ]
-    # <channel option> ::= FOR CHANNEL <channel name>
+    # see <channel option>
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
     - match: \b(?i:change)\b
@@ -2695,8 +2695,7 @@ contexts:
     - match: \b(?i:against)(?=\s*\()
       scope: support.function.sql
       push: mysql-maybe-against-argument-list
-    # <current role or user in> ::= CURRENT_ROLE_IN ( <role name> [ , ... ] )
-    #   | CURRENT_USER_IN ( <role name> [ , ... ] )
+    # see <current role or user in>
     # https://dev.mysql.com/doc/refman/26.10/en/create-masking-policy.html
     - match: \b(?i:current_role_in|current_user_in)(?=\s*\()
       scope: support.function.sql
@@ -3130,7 +3129,7 @@ contexts:
     # <table option> ::= AUTOEXTEND_SIZE [ = ] <expression> | AUTO_INCREMENT [ = ] <expression>
     #   | [ DEFAULT ] CHARACTER SET [ = ] <character set name>
     #   | [ DEFAULT ] COLLATE [ = ] <collation name> | COMMENT [ = ] <string literal>
-    #   | ENGINE [ = ] <engine name> | ROW_FORMAT [ = ] <row format> | <tablespace option>
+    #   | ENGINE [ = ] <engine name> | ROW_FORMAT [ = ] <row format> | <tablespace clause>
     #   | UNION [ = ] ( <table name> [ , ... ] ) | <insert method option> | ...
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - include: equals-assignment-operators
@@ -3229,7 +3228,7 @@ contexts:
       push: mysql-maybe-table-option-keyword
 
   mysql-tablespaces:
-    # <tablespace option> ::= TABLESPACE [ = ] <tablespace name> [ STORAGE { DISK | MEMORY } ]
+    # <tablespace clause> ::= TABLESPACE [ = ] <tablespace name> [ STORAGE { DISK | MEMORY } ]
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - match: \b(?i:tablespace)\b
       scope: variable.parameter.sql
@@ -3782,7 +3781,7 @@ contexts:
 
   built-in-type:
     - meta_prepend: true
-    # <json table column> ::= <column name> FOR ORDINALITY
+    # see <json table column>
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - match: \b(?i:for)\b
       scope: keyword.other.sql
@@ -3923,8 +3922,7 @@ contexts:
       push: mysql-inside-double-quoted-string
 
   mysql-double-quoted-string:
-    # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
-    #   (unless ANSI_QUOTES SQL mode is enabled)
+    # see <double quoted string>
     # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
     - match: \"
       scope: punctuation.definition.string.begin.sql
@@ -3952,7 +3950,7 @@ contexts:
       push: mysql-inside-single-quoted-bit-string
 
   mysql-single-quoted-bit-string:
-    # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
+    # see <bit value literal>
     # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
     - match: \b(?i:b)\'
       scope: punctuation.definition.string.begin.sql

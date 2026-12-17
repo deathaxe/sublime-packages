@@ -878,8 +878,7 @@ contexts:
   tsql-inside-event-session-object-group:
     # ( [ SET { <attribute name> = <expression> [ , ... ] } ] [ ACTION ( <action name> [ , ... ] ) ]
     #   [ WHERE <predicate expression> ] )
-    # <predicate expression> ::= [ NOT ] <predicate factor> [ { AND | OR } [ NOT ]
-    #   <predicate factor> ] [ , ... ]
+    # see <predicate expression>
     # <predicate leaf> ::= <predicate source declaration> { = | <> | != | > | >= | <
     #   | <= } <expression>
     #   | <predicate compare name> ( <predicate source declaration> , <expression> )
@@ -1495,10 +1494,9 @@ contexts:
 
   tsql-create-library:
     # <create external library statement> ::= CREATE EXTERNAL LIBRARY <library name>
-    #   [ AUTHORIZATION <role name> ] FROM <file specification>
+    #   [ AUTHORIZATION <role name> ] FROM <library file specification>
     #   [ , ... ] WITH ( LANGUAGE = <language> )
-    # <file specification> ::= ( CONTENT = { <path> | <library bits> }
-    #   [ , PLATFORM = { WINDOWS | LINUX } ] )
+    # see <library file specification>
     # <language> ::= 'R' | 'Python' | <language name>
     # (file specs: generic option groups)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-library-transact-sql
@@ -1909,7 +1907,7 @@ contexts:
     #   | MIN_IOPS_PER_VOLUME = <expression> | MAX_IOPS_PER_VOLUME = <expression>
     #   | MAX_PROCESSES = <expression>
     #   | AFFINITY { CPU | SCHEDULER | NUMANODE } = { AUTO | ( <range> [ , ... ] ) }
-    # <range> ::= <id> | <id> TO <id>
+    # see <range>
     # (the 2017 syntax block nests NUMANODE in CPU = { ... }; its argument text and CREATE
     # RESOURCE POOL have AFFINITY NUMANODE = ( ... ); other options: generic)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-resource-pool-transact-sql
@@ -2646,7 +2644,7 @@ contexts:
   psm-statements: []
 
   maybe-after-atomic-keyword:
-    # <atomic block> ::= BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] )
+    # see <atomic block>
     # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
     - meta_prepend: true
     - include: tsql-with-group-clause
@@ -4034,8 +4032,9 @@ contexts:
 
   tsql-alter-library:
     # <alter external library statement> ::= ALTER EXTERNAL LIBRARY <library name>
-    #   [ AUTHORIZATION <role name> ] SET <file specification> WITH ( LANGUAGE = <language> )
-    # <file specification> ::= ( CONTENT = { <path> | <library bits> | NONE }
+    #   [ AUTHORIZATION <role name> ] SET <library file specification>
+    #   WITH ( LANGUAGE = <language> )
+    # <library file specification> ::= ( CONTENT = { <path> | <library bits> | NONE }
     #   [ , PLATFORM = { WINDOWS | LINUX } ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-library-transact-sql
     - match: \b(?i:library)\b
@@ -4055,7 +4054,7 @@ contexts:
   tsql-alter-login:
     # <alter login statement> ::= ALTER LOGIN <role name> { <status option> | WITH <set option>
     #   [ , ... ] | <cryptographic credential option> }
-    # <status option> ::= ENABLE | DISABLE
+    # see <status option>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-login-transact-sql
     - match: \b(?i:login)\b
       scope: keyword.other.sql
@@ -6487,8 +6486,7 @@ contexts:
     - match: \b(?i:index|forceseek)\b
       scope: constant.language.with.tsql
       push: tsql-maybe-index-hint-value
-    # <governor action> ::= ... | WITH ( [ CLASSIFIER_FUNCTION = { <schema name> . <function name>
-    #   | NULL } ] ... )
+    # see <governor action>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-governor-transact-sql
     - match: \b(?i:classifier_function)\b
       scope: constant.language.with.tsql
@@ -6514,7 +6512,7 @@ contexts:
       push: tsql-maybe-history-table-value
     # <truncate table statement> ::= TRUNCATE TABLE <table name>
     #   [ WITH ( PARTITIONS ( { <expression> | <range> } [ , ... ] ) ) ]
-    # <range> ::= <expression> TO <expression>
+    # <range> ::= <expression> [ TO <expression> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/truncate-table-transact-sql
     - match: \b(?i:partitions)\b
       scope: constant.language.with.tsql

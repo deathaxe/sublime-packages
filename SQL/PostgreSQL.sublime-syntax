@@ -35,7 +35,7 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
-    # <create constraint trigger statement> ::= CREATE [ OR REPLACE ] [ CONSTRAINT ] TRIGGER ...
+    # see <create constraint trigger statement>
     # https://www.postgresql.org/docs/current/sql-createtrigger.html
     # (CONSTRAINT is an object type of ALTER | DROP ... CONSTRAINT, but a modifier here)
     - meta_prepend: true
@@ -190,8 +190,7 @@ contexts:
     - include: other-names
 
   pgsql-with-parameter-group-clauses:
-    # <with parameter clause> ::= WITH ( <parameter name> [ = <expression> ] [ , ... ] )
-    #   (CREATE INDEX, COPY, WAIT)
+    # see <with parameter clause> (CREATE INDEX, COPY, WAIT)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -642,7 +641,7 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-publication-objects:
-    # <publication object> ::= TABLE <table and columns> [ , ... ]
+    # <publication object> ::= TABLE <publication table> [ , ... ]
     #   | TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA } [ , ... ]
     # <publication all object> ::= ALL TABLES [ EXCEPT ( <except table object> [ , ... ] ) ]
     #   | ALL SEQUENCES
@@ -671,7 +670,7 @@ contexts:
     - include: comma-separators
 
   pgsql-publication-tables:
-    # <table and columns> ::= <table object> [ ( <column name> [ , ... ] ) ]
+    # <publication table> ::= <table object> [ ( <column name> [ , ... ] ) ]
     #   [ WHERE ( <expression> ) ]
     # <table object> ::= [ ONLY ] <table name> [ * ]
     - match: \b(?i:table)\b
@@ -890,7 +889,7 @@ contexts:
     - include: maybe-other-name
 
   pgsql-database-with-clauses:
-    # [ WITH ] <option> [ ... ] (CREATE | ALTER DATABASE)
+    # [ WITH ] <database option> [ ... ] (CREATE | ALTER DATABASE)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -1928,9 +1927,10 @@ contexts:
     - include: pgsql-expect-setting-name
 
   pgsql-inside-alter-set-action:
-    # <alter set action> ::= <set schema clause> | <alter table action> | <set configuration clause>
+    # <alter set action> ::= <set schema clause> | <alter table set action>
+    #   | <set configuration clause>
     # <set schema clause> ::= SET SCHEMA <schema name>
-    # <alter table action> ::= SET TABLESPACE <tablespace name> | SET { LOGGED | UNLOGGED }
+    # <alter table set action> ::= SET TABLESPACE <tablespace name> | SET { LOGGED | UNLOGGED }
     #   | SET ACCESS METHOD { <new access method> | DEFAULT }
     #   | SET WITHOUT { OIDS | CLUSTER } | ...
     # https://www.postgresql.org/docs/current/sql-altertable.html
@@ -2426,17 +2426,18 @@ contexts:
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
   inside-alter-schema-statement:
-    # <alter database statement> ::= ALTER DATABASE <database name> [ [ WITH ] <option> [ ... ] ]
+    # <alter database statement> ::= ALTER DATABASE <database name>
+    #   [ [ WITH ] <database option> [ ... ] ]
     #   | RENAME TO <database name> | OWNER TO <role name> | SET TABLESPACE <tablespace name>
     #   | REFRESH COLLATION VERSION | SET <configuration parameter> { TO | = }
     #   { <expression> | DEFAULT }
     #   | SET <configuration parameter> FROM CURRENT | RESET { <configuration parameter> | ALL }
-    # <option> ::= ALLOW_CONNECTIONS <allowconn> | CONNECTION LIMIT <connlimit>
+    # <database option> ::= ALLOW_CONNECTIONS <allowconn> | CONNECTION LIMIT <connlimit>
     #   | IS_TEMPLATE <istemplate>
     # https://www.postgresql.org/docs/current/sql-alterdatabase.html
     - meta_prepend: true
     - include: pgsql-refresh-version-clauses
-    # [ WITH ] <option> [ ... ] (as CREATE DATABASE, OWNER and TABLESPACE are actions)
+    # [ WITH ] <database option> [ ... ] (as CREATE DATABASE, OWNER and TABLESPACE are actions)
     - include: pgsql-database-with-clauses
     - include: pgsql-alter-database-options
 
@@ -3095,10 +3096,10 @@ contexts:
         - pgsql-inside-for-loop-clause
         - expect-variable-name
     # <raise statement> ::= RAISE [ <level> ] <format> [ , <expression> [ , ... ] ]
-    #   [ USING <option> { = | := } <expression> [ , ... ] ]
+    #   [ USING <raise option> { = | := } <expression> [ , ... ] ]
     #   | RAISE [ <level> ] <condition name> [ USING ... ]
     #   | RAISE [ <level> ] SQLSTATE <sqlstate> [ USING ... ]
-    #   | RAISE [ <level> ] USING <option> { = | := } <expression> [ , ... ] | RAISE
+    #   | RAISE [ <level> ] USING <raise option> { = | := } <expression> [ , ... ] | RAISE
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
     - match: \b(?i:raise)\b
       scope: keyword.control.flow.raise.psql
@@ -3137,14 +3138,14 @@ contexts:
   pgsql-inside-raise-statement:
     - meta_scope: meta.statement.raise.sql
     - include: pop-before-statement-end
-    # see <raise statement>: USING <option> { = | := } <expression> [ , ... ]
+    # see <raise statement>: USING <raise option> { = | := } <expression> [ , ... ]
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: pgsql-raise-using-option-list
     - include: sql-fragments
 
   pgsql-raise-using-option-list:
-    # <option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
+    # <raise option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
     #   | SCHEMA
     - match: \b{{raise_options}}\b
       scope: storage.modifier.psql
@@ -4120,7 +4121,7 @@ contexts:
     - meta_prepend: true
     # see <dollar-quoted string constant>
     - include: dollar-quoted-string
-    # <unicode escape string constant> ::= U& ' <character> ... ' [ UESCAPE <escape character> ]
+    # see <unicode escape string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-UESCAPE
     - include: single-quoted-unicode-string
     - include: pgsql-single-quoted-bit-string
@@ -4137,7 +4138,7 @@ contexts:
 
   pgsql-single-quoted-bit-string:
     # B'1001'
-    # <bit-string constant> ::= B ' [ { 0 | 1 } ... ] ' | X ' [ <hexit> ... ] '
+    # see <bit-string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
     - match: \b(?i:B)\'
       scope: punctuation.definition.string.begin.sql
@@ -4159,7 +4160,7 @@ contexts:
       push: pgsql-inside-single-quoted-bytea-string
 
   pgsql-single-quoted-bytea-string:
-    # <bytea hex constant> ::= ' \x [ <hexit> <hexit> ... ] ' :: BYTEA
+    # see <bytea hex constant>
     # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
     - match: \'(?=[^']+'::bytea\b)
       scope: punctuation.definition.string.begin.sql
@@ -4187,7 +4188,7 @@ contexts:
       push: pgsql-inside-single-quoted-escape-string
 
   pgsql-single-quoted-escape-string:
-    # <escape string constant> ::= E ' [ <character> | <backslash escape sequence> ] ... '
+    # see <escape string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
     - match: (?i:E)\'
       scope: punctuation.definition.string.begin.sql
