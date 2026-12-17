@@ -7267,6 +7267,82 @@ END;
 $$ LANGUAGE plpgsql;
 -- ^^^^^^^^ meta.function.sql storage.modifier.sql
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN FOREACH <target> [ SLICE <number> ] IN ARRAY <expression> LOOP <statement list> END LOOP ; END ; $$ LANGUAGE plpgsql
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  FOREACH x SLICE 1 IN ARRAY arr LOOP
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql
+--^^^^^^^ keyword.control.loop.sql
+--        ^ variable.other.sql
+--          ^^^^^ storage.modifier.psql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                  ^^ keyword.operator.comparison.sql
+--                     ^^^^^ keyword.other.sql
+--                           ^^^ meta.column-name.sql
+--                               ^^^^ keyword.control.loop.sql
+    NULL;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql
+--^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql
+  END LOOP;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql keyword.control.loop.end.sql
+--        ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+  FOREACH a, b IN ARRAY ARRAY[1, 2]
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql
+--^^^^^^^ keyword.control.loop.sql
+--        ^ variable.other.sql
+--         ^ punctuation.separator.sequence.sql
+--           ^ variable.other.sql
+--             ^^ keyword.operator.comparison.sql
+--                ^^^^^ keyword.other.sql
+--                      ^^^^^ keyword.declaration.sql
+  LOOP NULL; END LOOP;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql
+--                   ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+--^^^^ keyword.control.loop.sql
+--           ^^^^^^^^ keyword.control.loop.end.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN FOREACH <target> IN ARRAY <expression> LOOP <statement> ; END ; $$ LANGUAGE plpgsql (missing END LOOP)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  FOREACH x IN ARRAY arr LOOP y := x;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN FOREACH <target> LOOP ... END LOOP ; FOREACH <target> IN LOOP ... END LOOP ; END ; $$ LANGUAGE plpgsql (incomplete IN ARRAY clause)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  FOREACH x LOOP NULL; END LOOP;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql
+--                             ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+--          ^^^^ keyword.control.loop.sql
+--               ^^^^ constant.language.null.sql
+--                     ^^^^^^^^ keyword.control.loop.end.sql
+  FOREACH x IN LOOP NULL; END LOOP;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.foreach.sql
+--                                ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+--          ^^ keyword.operator.comparison.sql
+--             ^^^^ keyword.control.loop.sql
+--                  ^^^^ constant.language.null.sql
+--                        ^^^^^^^^ keyword.control.loop.end.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------

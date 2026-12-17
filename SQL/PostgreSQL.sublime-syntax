@@ -3222,6 +3222,7 @@ contexts:
     - include: if-statement
     - include: loop-statement
     - include: pgsql-for-statement
+    - include: pgsql-foreach-statement
     - include: while-statement
 
   pgsql-for-statement:
@@ -3277,6 +3278,44 @@ contexts:
     - include: pop-before-terminator
     - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
+
+  pgsql-foreach-statement:
+    # <foreach statement> ::= [ << <label name> >> ] FOREACH <variable name> [ , ... ]
+    #   [ SLICE <number> ] IN ARRAY <expression> LOOP <statement list> END LOOP [ <label name> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-FOREACH-ARRAY
+    - match: \b(?i:foreach)\b
+      scope: keyword.control.loop.sql
+      set:
+        - pgsql-foreach-statement-meta
+        - inside-loop-statement
+        - maybe-loop-body-keyword
+        - pgsql-maybe-foreach-in-array-clause
+        - pgsql-maybe-foreach-slice-clause
+        - fetch-target-list
+
+  pgsql-foreach-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.loop.foreach.sql
+    - include: immediately-pop
+
+  pgsql-maybe-foreach-in-array-clause:
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
+      set: pgsql-maybe-foreach-array-keyword
+    - include: else-pop
+
+  pgsql-maybe-foreach-array-keyword:
+    - match: \b(?i:array)\b
+      scope: keyword.other.sql
+      set: search-condition
+    - include: else-pop
+
+  pgsql-maybe-foreach-slice-clause:
+    # (SLICE takes an integer constant)
+    - match: \b(?i:slice)\b
+      scope: storage.modifier.psql
+    - include: numbers
+    - include: else-pop
 
   inside-return-statement:
     # see <return statement>: RETURN NEXT | RETURN QUERY
