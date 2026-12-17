@@ -1782,6 +1782,10 @@ contexts:
     - include: exit-statements
     - include: if-statements
 
+  control-keywords:
+    - meta_prepend: true
+    - include: psm-control-keywords
+
   control-statement:
     - meta_prepend: true
     - include: case-statement

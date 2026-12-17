@@ -18050,6 +18050,18 @@ THEN
 -- <- meta.column-name.sql - meta.statement - keyword.control
 --^^ meta.column-name.sql - meta.statement - keyword.control
 
+-- BEGIN THEN ELSEIF UNTIL END (no T-SQL keywords in blocks either)
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql
+  THEN
+--^^^^ meta.column-name.sql - keyword.control
+  ELSEIF
+--^^^^^^ meta.column-name.sql - keyword.control
+  UNTIL
+--^^^^^ meta.column-name.sql - keyword.control
+END
+-- <- meta.block.sql keyword.control.flow.end.sql
+
 -- IF <boolean expression> BEGIN <sql statement> END IF <boolean expression> <sql statement>
 -- (END IF is no T-SQL keyword: END ends the block, IF starts the next statement)
 IF @a = 1 BEGIN SELECT 1; END IF @b = 2 SELECT 2;

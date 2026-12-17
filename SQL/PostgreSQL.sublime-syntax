@@ -3198,6 +3198,10 @@ contexts:
         - pgsql-maybe-assignment-operator
         - pgsql-assignment-target
 
+  control-keywords:
+    - meta_prepend: true
+    - include: psm-control-keywords
+
   control-statement:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html
     # (control statements of PL/pgSQL blocks and function bodies)
