@@ -2837,7 +2837,6 @@ contexts:
     - include: tsql-drop-rule
     - include: tsql-drop-security-policy
     - include: tsql-drop-service
-    - include: drop-statistics
     - include: tsql-drop-synonym
     - include: tsql-drop-workload
     - include: tsql-drop-xml-schema-collection
@@ -2845,6 +2844,7 @@ contexts:
     - include: tsql-database-encryption-key
     - include: tsql-master-key
     - include: drop-sequence
+    - include: drop-statistics
     - include: drop-type
 
   inside-drop-common-statement:

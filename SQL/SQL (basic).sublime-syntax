@@ -39,10 +39,8 @@ contexts:
     - include: reserved-words
 
   statement:
-    # <statement> ::= <declare statement> | <ddl statement> | <dml statement>
-    #   | <other statement>
+    # <statement> ::= <ddl statement> | <dml statement> | <other statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-procedure-statement
-    - include: declare-statement
     - include: ddl-statement
     - include: dml-statement
     - include: other-statement
@@ -67,13 +65,14 @@ contexts:
   other-statement:
     - include: call-statement
     - include: cursor-statement
+    - include: declare-statement
     - include: execute-statement
     - include: grant-statement
     - include: revoke-statement
     - include: transaction-statement
 
   maybe-query-statement:
-    - include: table-name-clause
+    - include: table-clause
     - include: values-clause
     - include: with-clause
     - include: select-statement
