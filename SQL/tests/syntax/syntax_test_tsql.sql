@@ -16093,9 +16093,9 @@ ENABLE TRIGGER tr ON ALL SERVER ;
 --                       ^^^^^^ storage.type.tsql
 --                              ^ punctuation.terminator.statement.sql
 
--- ENABLE TRIGGER <trigger name> , <reserved word> ON <table name> (a reserved word stays a keyword)
+-- ENABLE TRIGGER <trigger name> , <reserved word> ON <table name> (a reserved word ends the statement)
 ENABLE TRIGGER t1, JOIN ON t;
---                 ^^^^ meta.statement.enable.sql keyword.other.sql - meta.other-name
+--                 ^^^^ keyword.other.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- END statements

@@ -703,7 +703,6 @@ contexts:
       scope: keyword.other.sql
       push: maybe-group
     - include: column-name-lists
-    - include: reserved-words
     - include: table-names
 
   pgsql-publication-object-separators:
@@ -726,7 +725,6 @@ contexts:
     # next publication object, or the next schema
     - include: pgsql-publication-object-separators
     - include: create-with-clauses
-    - include: reserved-words
     - include: database-names
     - include: else-pop
 

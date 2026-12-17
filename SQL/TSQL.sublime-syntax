@@ -5860,7 +5860,7 @@ contexts:
     - include: tsql-trigger-on-clause
     - include: comma-separators
     - include: pop-before-statement-end
-    - include: reserved-words
+    - include: pop-before-reserved-word
     - include: other-names
 
 ###[ EXPRESSIONS ]#############################################################
