@@ -16501,6 +16501,66 @@ EXEC p WITH RESULT SETS ((a int), (b int));
 --                                       ^ meta.group.sql punctuation.section.group.end.sql
 --                                        ^ punctuation.terminator.statement.sql
 
+-- EXEC <module name> WITH RESULT SETS ( AS OBJECT <table name> , AS TYPE <data type>
+--   , AS FOR XML ) ;
+EXEC p WITH RESULT SETS (AS OBJECT d.dbo.rs, AS TYPE s.tt, AS FOR XML);
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql - meta.clause.with
+--^^^^^ meta.statement.execute.sql - meta.clause.with
+--     ^^^^^^^^^^^^^^^^^ meta.statement.execute.sql meta.clause.with.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql meta.clause.with.sql meta.group.sql
+--                                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^ keyword.operator.assignment.as.sql
+--                          ^^^^^^ keyword.other.sql
+--                                 ^^^^^^^^ meta.table-name.sql
+--                                         ^ punctuation.separator.sequence.sql
+--                                           ^^ keyword.operator.assignment.as.sql
+--                                              ^^^^ keyword.other.sql
+--                                                   ^^^^ support.type.sql
+--                                                       ^ punctuation.separator.sequence.sql
+--                                                         ^^ keyword.operator.assignment.as.sql
+--                                                            ^^^ keyword.other.sql
+--                                                                ^^^ keyword.other.sql
+--                                                                   ^ punctuation.section.group.end.sql
+
+-- EXEC <module name> WITH RESULT SETS ( AS TYPE <data type> , AS FOR XML )
+--   (split over lines)
+EXEC p WITH RESULT SETS (AS
+--     ^^^^^^^^^^^^^^^^^ meta.statement.execute.sql meta.clause.with.sql - meta.group
+--                      ^^^ meta.statement.execute.sql meta.clause.with.sql meta.group.sql
+--                       ^^ keyword.operator.assignment.as.sql
+    TYPE tt, AS FOR
+-- <- meta.statement.execute.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.execute.sql meta.clause.with.sql meta.group.sql
+--  ^^^^ keyword.other.sql
+--       ^^ support.type.sql
+--           ^^ keyword.operator.assignment.as.sql
+--              ^^^ keyword.other.sql
+    XML);
+-- <- meta.statement.execute.sql meta.clause.with.sql meta.group.sql
+--^^^^^^ meta.statement.execute.sql meta.clause.with.sql meta.group.sql
+--      ^ - meta.statement - meta.clause.with
+--  ^^^ keyword.other.sql
+--     ^ punctuation.section.group.end.sql
+
+-- EXEC <module name> WITH RESULT SETS ( AS , AS FOR , AS FOR XML XML ) (incomplete)
+EXEC p WITH RESULT SETS (AS, AS FOR, AS FOR XML XML);
+-- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql - meta.clause.with
+--^^^^^ meta.statement.execute.sql - meta.clause.with
+--     ^^^^^^^^^^^^^^^^^ meta.statement.execute.sql meta.clause.with.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql meta.clause.with.sql meta.group.sql
+--                                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--                       ^^ keyword.operator.assignment.as.sql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^ keyword.operator.assignment.as.sql
+--                              ^^^ keyword.other.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^ keyword.operator.assignment.as.sql
+--                                      ^^^ keyword.other.sql
+--                                          ^^^ keyword.other.sql
+--                                              ^^^ - keyword
+--                                                 ^ punctuation.section.group.end.sql
+
 -- EXEC <module name> WITH RESULT SETS NONE ;
 EXEC p WITH RESULT SETS NONE;
 -- <- meta.statement.execute.sql keyword.other.verb.dynamic.sql - meta.clause.with

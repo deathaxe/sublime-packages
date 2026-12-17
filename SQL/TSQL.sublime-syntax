@@ -5593,7 +5593,7 @@ contexts:
     #   { UNDEFINED | NONE | ( <result sets definition> [ , ... ] ) }
     # <result sets definition> ::= ( { <column name> <data type> [ COLLATE <collation name> ]
     #   [ NULL | NOT NULL ] } [ , ... ] )
-    #   | ...
+    #   | AS OBJECT <table name> | AS TYPE <data type> | AS FOR XML
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - match: \b(?i:sets)\b
       scope: constant.language.with.tsql
@@ -5610,6 +5610,27 @@ contexts:
     # (column-declaration-list sets its own contexts)
     - match: (?=\()
       push: maybe-column-declaration-list
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: tsql-maybe-result-sets-as-keyword
+
+  tsql-maybe-result-sets-as-keyword:
+    - match: \b(?i:object)\b
+      scope: keyword.other.sql
+      set: expect-table-name
+    - match: \b(?i:type)\b
+      scope: keyword.other.sql
+      set: expect-type
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: tsql-maybe-result-sets-xml-keyword
+    - include: else-pop
+
+  tsql-maybe-result-sets-xml-keyword:
+    - match: \b(?i:xml)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   tsql-maybe-no-revert-keyword:
     - match: \b(?i:revert)\b
