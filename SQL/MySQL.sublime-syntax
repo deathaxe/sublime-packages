@@ -1983,7 +1983,7 @@ contexts:
     - include: comma-separators
     - include: pop-before-statement-end
     - include: reserved-words
-    - include: expect-table-names
+    - include: table-names
 
   mysql-inside-flush-tables-for-clause:
     - match: \b(?i:export)\b
@@ -3108,7 +3108,7 @@ contexts:
     - include: group-end
     - include: comma-separators
     - include: reserved-words
-    - include: expect-partition-names
+    - include: partition-names
 
   mysql-partition-options:
     # <partition options> ::= PARTITION BY
@@ -3214,7 +3214,7 @@ contexts:
       pop: 1
     - include: comma-separators
     - include: reserved-words
-    - include: expect-table-names
+    - include: table-names
 
   mysql-maybe-table-option-keyword:
     - match: \b(?i:engine|directory|set)\b
@@ -3390,7 +3390,7 @@ contexts:
     - include: group-end
     - include: comma-separators
     - include: reserved-words
-    - include: expect-index-names
+    - include: index-names
 
   mysql-maybe-next-index-hint:
     # see <index hint list>

@@ -1131,7 +1131,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: reserved-words
-    - include: expect-column-names
+    - include: column-names
 
   tsql-create-fulltext-index:
     # <create fulltext index statement> ::= CREATE FULLTEXT INDEX ON <table name>
@@ -6287,11 +6287,6 @@ contexts:
     - meta_scope: entity.name.struct.table.sql
     - include: inside-unquoted-identifier-part
 
-  tsql-temporary-table-names:
-    - match: \#{1,2}
-      scope: punctuation.definition.variable.tsql
-      push: tsql-inside-temporary-table-name
-
   tsql-temporary-table-name:
     - match: \#{1,2}
       scope: punctuation.definition.variable.tsql
@@ -6570,7 +6565,7 @@ contexts:
     - include: column-name-list
     - include: literals-and-variables
     - include: reserved-words
-    - include: expect-index-names
+    - include: index-names
 
   tsql-maybe-on-failure-value:
     - match: \b(?i:continue|shutdown|fail_operation)\b
@@ -6839,10 +6834,6 @@ contexts:
     - meta_prepend: true
     - include: tsql-temporary-table-creation-name
 
-  expect-table-names:
-    - meta_prepend: true
-    - include: tsql-temporary-table-names
-
   expect-table-name:
     - meta_prepend: true
     - include: tsql-temporary-table-name
@@ -6966,7 +6957,7 @@ contexts:
       scope: variable.other.readwrite.sql
       captures:
         1: punctuation.definition.variable.sql
-      push: tsql-maybe-variable-scoped-function-call
+      push: tsql-maybe-variable-member
     # see <output clause>
     - match: (\$)action\b # has to be lowercase
       scope: variable.language.tsql
@@ -6984,13 +6975,16 @@ contexts:
       scope: variable.language.tsql
       captures:
         1: punctuation.definition.variable.sql
-      push: tsql-maybe-variable-scoped-function-call
+      push: tsql-maybe-variable-member
     - include: default-constants
 
-  tsql-maybe-variable-scoped-function-call:
+  tsql-maybe-variable-member:
     # see <table source>: <local variable> . <function call> ( <expression> [ , ... ] )
     - match: \s*\.(?=\s*\w+\s*\()
       scope: punctuation.accessor.dot.tsql
+    # <udt variable> . <property> (SET @g.STSrid = 4326)
+    - match: (?=\s*\.)
+      set: [column-name, maybe-identifier-accessor]
     - include: immediately-pop
 
 ###[ PROTOTYPES ]##############################################################

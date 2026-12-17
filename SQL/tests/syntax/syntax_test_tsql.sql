@@ -24980,7 +24980,7 @@ SET @g.STSrid = 4326;
 --   ^ variable.other.readwrite.sql
 --    ^ meta.column-name.sql punctuation.accessor.dot.sql
 --     ^^^^^^ meta.column-name.sql
---            ^ keyword.operator.comparison.sql
+--            ^ keyword.operator.assignment.sql
 --              ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                  ^ punctuation.terminator.statement.sql
 

@@ -3320,7 +3320,7 @@ contexts:
     - include: pop-before-reserved-word
     - include: pop-before-statement-end
     - include: reserved-words
-    - include: expect-table-names
+    - include: table-names
 
   pgsql-maybe-lock-mode:
     - match: \b{{lock_mode_words}}\b

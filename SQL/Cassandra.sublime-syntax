@@ -93,7 +93,7 @@ contexts:
       scope: support.function.scalar.cql
       push: maybe-function-call-argument-list
     - include: reserved-words
-    - include: expect-column-names
+    - include: column-names
 
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
@@ -689,13 +689,13 @@ contexts:
       scope: punctuation.separator.sequence.cql
       set: inside-group
     - include: reserved-words
-    - include: expect-column-names
+    - include: column-names
 
   cql-inside-partition-key-group:
     - include: group-end
     - include: comma-separators
     - include: reserved-words
-    - include: expect-column-names
+    - include: column-names
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 

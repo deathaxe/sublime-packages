@@ -47,3 +47,7 @@ contexts:
     # include leading whitespace, so the template's end rule can consume it
     - match: (?=\s*`)
       pop: 1
+
+variables:
+  # backticks of quoted identifiers are escaped in template strings
+  identifier_begin: (?=['"\w]|\\`)

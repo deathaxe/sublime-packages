@@ -3275,7 +3275,7 @@ contexts:
     - include: pop-before-statement-end
     - include: comma-separators
     - include: reserved-words
-    - include: expect-variable-names
+    - include: variable-names
 
   inside-descriptor-information:
     # <get descriptor information> ::= <get header information> [ { , <get header information> }... ]
@@ -3303,7 +3303,7 @@ contexts:
     - include: all-constants
     - include: comma-separators
     - include: reserved-words
-    - include: expect-constraint-names
+    - include: constraint-names
 
   inside-set-session-clause:
     # see <set session characteristics statement>, <set session user identifier statement>
@@ -4162,7 +4162,7 @@ contexts:
         - expect-query-name
     - include: expressions
     - include: reserved-words
-    - include: expect-column-names
+    - include: column-names
 
   inside-cte-search-clause:
     # <recursive search order> ::= DEPTH FIRST BY <column name list>
@@ -5278,7 +5278,7 @@ contexts:
     - include: wildcard-identifiers
     - include: expressions
     - include: reserved-words
-    - include: expect-column-names
+    - include: column-names
 
   expressions:
     - include: groups
@@ -6372,7 +6372,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: reserved-words
-    - include: expect-table-names
+    - include: table-names
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
@@ -8530,6 +8530,28 @@ contexts:
 
 ###[ OBJECTS ]#################################################################
 
+  column-names:
+    - match: '{{name_begin}}'
+      push: [maybe-operator, column-name, single-identifier]
+    # <field reference> ::= <value expression primary> . <field name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#field-reference
+    - match: (?=\.)
+      push: [maybe-operator, column-name, maybe-identifier-accessor]
+
+  column-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.column-name.sql
+    - include: immediately-pop
+
+  constraint-names:
+    - match: '{{name_begin}}'
+      push: [constraint-name, single-identifier]
+
+  constraint-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.constraint-name.sql
+    - include: immediately-pop
+
   database-names:
     - match: '{{name_begin}}'
       push: [database-name, single-identifier]
@@ -8564,6 +8586,13 @@ contexts:
     - meta_content_scope: meta.alias.column.sql
     - include: immediately-pop
 
+  expect-column-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [column-name, single-identifier]
+
   expect-column-name-declaration:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -8576,26 +8605,6 @@ contexts:
     - meta_content_scope: meta.column-name.sql variable.other.member.declaration.sql
     - include: immediately-pop
 
-  expect-column-names:
-    - match: '{{non_reserved_begin}}(?=\S)'
-      push: [maybe-operator, column-name, single-identifier]
-
-  expect-column-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [column-name, single-identifier]
-
-  column-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.column-name.sql
-    - include: immediately-pop
-
-  expect-constraint-names:
-    - match: '{{non_reserved_begin}}(?=\S)'
-      push: [constraint-name, single-identifier]
-
   expect-constraint-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -8604,11 +8613,6 @@ contexts:
     - include: comments
     - match: (?=\S)
       set: [constraint-name, single-identifier]
-
-  constraint-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.constraint-name.sql
-    - include: immediately-pop
 
   expect-cursor-name:
     # prevent prototypes from inheriting syntaxes
@@ -8713,22 +8717,6 @@ contexts:
     - meta_content_scope: entity.name.struct.index.sql
     - include: immediately-pop
 
-  expect-index-names:
-    - match: '{{non_reserved_begin}}(?=\S)'
-      push: [index-name, single-identifier]
-
-  expect-index-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [index-name, single-identifier]
-
-  index-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.index-name.sql
-    - include: immediately-pop
-
   expect-other-creation-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -8753,21 +8741,12 @@ contexts:
     - meta_content_scope: entity.name.struct.partition.sql
     - include: immediately-pop
 
-  expect-partition-names:
-    - match: '{{non_reserved_begin}}(?=\S)'
-      push: [partition-name, single-identifier]
-
   expect-partition-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
       set: [partition-name, single-identifier]
-
-  partition-name:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.partition-name.sql
-    - include: immediately-pop
 
   expect-query-name:
     # prevent prototypes from inheriting syntaxes
@@ -8836,17 +8815,6 @@ contexts:
     - meta_content_scope: entity.name.struct.table.sql
     - include: immediately-pop
 
-  expect-table-names:
-    - match: '{{non_reserved_begin}}(?=\S)'
-      push: [table-name, single-identifier]
-
-  expect-table-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [table-name, single-identifier]
-
   expect-type-creation-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -8859,21 +8827,12 @@ contexts:
     - meta_content_scope: entity.name.type.sql
     - include: immediately-pop
 
-  expect-variable-names:
-    - match: '{{non_reserved_begin}}(?=\S)'
-      push: [variable-name, single-identifier]
-
   expect-variable-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
       set: [variable-name, single-identifier]
-
-  variable-name:
-    - meta_include_prototype: false
-    - meta_scope: variable.other.sql
-    - include: immediately-pop
 
   expect-window-name:
     # prevent prototypes from inheriting syntaxes
@@ -8892,6 +8851,22 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-index-name
+
+  expect-index-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [index-name, single-identifier]
+
+  index-names:
+    - match: '{{name_begin}}'
+      push: [index-name, single-identifier]
+
+  index-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.index-name.sql
+    - include: immediately-pop
 
   maybe-other-name-list:
     - include: other-name-separators
@@ -8940,12 +8915,28 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: expect-table-name
 
+  expect-table-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [table-name, single-identifier]
+
   other-names:
     - match: '{{name_begin}}'
       push:
         - other-name-meta
         - maybe-identifier-accessor
         - identifier-part
+
+  partition-names:
+    - match: '{{name_begin}}'
+      push: [partition-name, single-identifier]
+
+  partition-name:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.partition-name.sql
+    - include: immediately-pop
 
   role-names:
     - match: '{{name_begin}}'
@@ -8963,6 +8954,15 @@ contexts:
   table-name:
     - meta_include_prototype: false
     - meta_content_scope: meta.table-name.sql
+    - include: immediately-pop
+
+  variable-names:
+    - match: '{{name_begin}}'
+      push: [variable-name, single-identifier]
+
+  variable-name:
+    - meta_include_prototype: false
+    - meta_scope: variable.other.sql
     - include: immediately-pop
 
 ###[ IDENTIFIERS ]#############################################################
