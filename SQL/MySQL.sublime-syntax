@@ -115,7 +115,7 @@ contexts:
     #   [ ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE } ] [ COMMENT <string literal> ]
     #   DO <event body>
     # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
-    # https://mariadb.com/kb/en/create-event
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-event
     - match: \b(?i:event)\b
       scope: keyword.other.sql
       set:
@@ -141,7 +141,7 @@ contexts:
     #   [ <index algorithm option> | <index lock option> ] ...
     # <key part> ::= { <column name> [ ( <length> ) ] | ( <expression> ) } [ ASC | DESC ]
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
-    # https://mariadb.com/kb/en/create-index
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-index
     - meta_prepend: true
     - include: mysql-comment-keywords
     - include: mysql-index-algorithm-options
@@ -191,6 +191,7 @@ contexts:
   mysql-inside-create-library-language-clause:
     # <create library language clause> ::= JAVASCRIPT <create javascript library statement>
     #   | <language name> [ COMMENT <string literal> ] AS <library code>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
     - match: \b(?i:javascript)\b
       scope: constant.other.language.sql
       set: mysql-inside-create-javascript-library-statement
@@ -202,6 +203,7 @@ contexts:
   mysql-inside-create-javascript-library-statement:
     # <create javascript library statement> ::= [ COMMENT <string literal> ]
     #   AS { <javascript routine body> | <library code> }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
     - include: mysql-expect-javascript-routine-body
     - include: mysql-inside-create-library-common-statement
 
@@ -249,7 +251,7 @@ contexts:
     # <create database option> ::= [ DEFAULT ] { CHARACTER SET [ = ] <character set name>
     #   | COLLATE [ = ] <collation name> | ENCRYPTION [ = ] { 'Y' | 'N' } }
     # https://dev.mysql.com/doc/refman/26.10/en/create-database.html
-    # https://mariadb.com/kb/en/create-database
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-database
     - meta_prepend: true
     - include: mysql-schema-options
 
@@ -284,7 +286,7 @@ contexts:
     #     [ [ IGNORE | REPLACE ] [ AS ] <query expression> ]
     #   | LIKE <table name> | ( LIKE <table name> ) }
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
-    # https://mariadb.com/kb/en/create-table
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
     - meta_prepend: true
     # <create table select statement> ::= CREATE TABLE <table name>
     #   [ ( <create definition> [ , ... ] ) ] [ IGNORE | REPLACE ] [ AS ] <query expression>
@@ -347,6 +349,7 @@ contexts:
   mysql-inside-tablespace-use-clause:
     # <tablespace use clause> ::= USE LOGFILE GROUP <logfile group name>
     # <logfile group name> ::= <other name>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-tablespace.html
     - match: \b(?i:logfile|group)\b
       scope: keyword.other.sql
     - include: maybe-other-name
@@ -375,7 +378,7 @@ contexts:
     #   [ <password option> | <account lock option> ] ...
     #   [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    # https://mariadb.com/kb/en/create-user
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user
     - match: \b(?i:user)\b
       scope: keyword.other.sql
       set:
@@ -453,7 +456,7 @@ contexts:
   mysql-drop-event:
     # <drop event statement> ::= DROP EVENT [ IF EXISTS ] <event name>
     # https://dev.mysql.com/doc/refman/26.10/en/drop-event.html
-    # https://mariadb.com/kb/en/drop-event
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/drop/drop-event
     - match: \b(?i:event)\b
       scope: keyword.other.sql
       set:
@@ -575,7 +578,7 @@ contexts:
     #   [ ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE } ] [ COMMENT <string literal> ]
     #   [ DO <event body> ]
     # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
-    # https://mariadb.com/kb/en/alter-event
+    # https://mariadb.com/docs/server/server-usage/triggers-events/event-scheduler/alter-event
     - match: \b(?i:event)\b
       scope: keyword.other.sql
       set:
@@ -616,7 +619,7 @@ contexts:
     #   | [ DEFAULT ] COLLATE [ = ] <collation name> | [ DEFAULT ] ENCRYPTION [ = ] { 'Y' | 'N' }
     #   | READ ONLY [ = ] { DEFAULT | 0 | 1 }
     # https://dev.mysql.com/doc/refman/26.10/en/alter-database.html
-    # https://mariadb.com/kb/en/alter-database
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-database
     - meta_prepend: true
     - match: \b(?i:upgrade)\b
       scope: keyword.other.ddl.sql
@@ -674,12 +677,14 @@ contexts:
       push: mysql-alter-table-rename-target
     # drop args
     # <drop behavior> ::= CASCADE | RESTRICT
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
     - match: \b(?i:cascade|restrict)\b
       scope: keyword.other.sql
     # partition commands
     # <partition option> ::= ... | CHECK PARTITION { <partition name> [ , ... ] | ALL }
     #   | { ANALYZE | OPTIMIZE | REBUILD | REPAIR | ... } PARTITION ... | REMOVE PARTITIONING
     #   | { DISCARD | IMPORT } [ PARTITION ... ] TABLESPACE
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - match: \b{{partition_commands}}\b
       scope: keyword.other.sql
       push: mysql-inside-alter-table-partition-action
@@ -697,7 +702,7 @@ contexts:
 
   mysql-alter-table-add-target:
     # <system versioning clause> ::= { ADD | DROP } SYSTEM VERSIONING
-    # https://mariadb.com/kb/en/system-versioned-tables/
+    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
     - include: add-system-versioning-clause
     # see <alter option>: ADD [ CONSTRAINT [ <symbol> ] ] CHECK ( <expression> )
     # (the statement scopes CHECK and its condition)
@@ -785,7 +790,7 @@ contexts:
 
   mysql-alter-table-add-period:
     # <period definition> ::= PERIOD FOR SYSTEM_TIME ( <column name> , <column name> )
-    # https://mariadb.com/kb/en/system-versioned-tables/
+    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
     - match: \b(?i:period)\b
       scope: keyword.other.ddl.sql
       set:
@@ -949,7 +954,7 @@ contexts:
     #   | ALTER USER [ IF EXISTS ] <role name>
     #     DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
     # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
-    # https://mariadb.com/kb/en/alter-user
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/alter-user
     - match: \b(?i:user)\b
       scope: keyword.other.sql
       set:
@@ -1115,6 +1120,8 @@ contexts:
   inside-insert-clause:
     # <insert clause> ::= [ LOW_PRIORITY | DELAYED | HIGH_PRIORITY ] [ IGNORE ] [ INTO ]
     # see <insert statement>, <replace statement>
+    # https://dev.mysql.com/doc/refman/26.10/en/insert.html
+    # https://dev.mysql.com/doc/refman/26.10/en/replace.html
     - meta_prepend: true
     - match: \b{{insert_modifiers}}\b
       scope: storage.modifier.mysql
@@ -1315,6 +1322,7 @@ contexts:
 
   mysql-set-other-value:
     # <set variable value> ::= <expression> | DEFAULT
+    # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
     - include: pop-before-comma
     - include: pop-before-reserved-word
     - include: default-constants
@@ -1364,7 +1372,7 @@ contexts:
     #   [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
     # <set password option> ::= = <string literal> | TO RANDOM
     # https://dev.mysql.com/doc/refman/26.10/en/set-password.html
-    # https://mariadb.com/kb/en/set-password
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-password
     - match: \b(?i:password)\b
       scope: keyword.other.sql
       set:
@@ -1400,7 +1408,7 @@ contexts:
     # <set role statement> ::= SET ROLE { DEFAULT | NONE | ALL | ALL EXCEPT <role name> [ , ... ]
     #   | <role name> [ , ... ] }
     # https://dev.mysql.com/doc/refman/26.10/en/set-role.html
-    # https://mariadb.com/kb/en/set-role
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-role
     - match: \b(?i:role)\b
       scope: keyword.other.sql
       set:
@@ -1410,7 +1418,7 @@ contexts:
     #     SET DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] } TO <role name> [ , ... ]
     #   | SET DEFAULT ROLE { NONE | <role name> } [ FOR <role name> ]
     # https://dev.mysql.com/doc/refman/26.10/en/set-default-role.html
-    # https://mariadb.com/kb/en/set-default-role
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-default-role
     - match: \b(?i:default)\b
       scope: keyword.other.sql
       set: mysql-inside-set-default-role-clause
@@ -1543,6 +1551,7 @@ contexts:
   mysql-insert-partition-clauses:
     # <insert partition clause> ::= PARTITION ( <partition name> [ , ... ] )
     # (<insert statement>, <replace statement> and <table factor>)
+    # https://dev.mysql.com/doc/refman/26.10/en/partitioning-selection.html
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
       push: mysql-maybe-partition-name-list
@@ -1551,6 +1560,7 @@ contexts:
     # <insert set clause> ::= SET <assignment list>
     # SET <assignment list> of <insert statement> and <replace statement>
     # <assignment list> ::= <column name> = <expression> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/insert.html
     - match: \b(?i:set)\b
       scope: keyword.other.sql
       push: mysql-insert-set-clause-list
@@ -1576,7 +1586,7 @@ contexts:
     #   [ OUTER ] JOIN <table or subquery> <join specification>
     #   | <table or subquery> NATURAL [ INNER | { LEFT | RIGHT } [ OUTER ] ] JOIN <table factor>
     # https://dev.mysql.com/doc/refman/26.10/en/join.html
-    # https://mariadb.com/kb/en/join-syntax
+    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
     - meta_prepend: true
     - match: \b(?i:straight_join)\b
       scope: keyword.other.dml.sql
@@ -1688,11 +1698,19 @@ contexts:
     # <administration statement> ::= <install statement> | <uninstall component statement>
     #   | <uninstall plugin statement> | <import table statement>
     # (their operands are scanned as expressions up to the statement end)
+    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
+    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-plugin.html
+    # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
     - include: pop-before-statement-end
     - include: expressions
 
   mysql-inside-install-statement:
     # <install statement> ::= <install component statement> | <install plugin statement>
+    #   | <install soname statement>
+    # <install soname statement> ::= INSTALL SONAME <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/install-component.html
+    # https://dev.mysql.com/doc/refman/26.10/en/install-plugin.html
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/install-soname
     - meta_scope: meta.statement.install.sql
     # see <install component statement>
     - match: \b(?i:set)\b
@@ -1769,7 +1787,9 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/declare-local-variable.html
     - meta_prepend: true
     # <type declaration> ::= TYPE <user-defined type name> IS
-    #   { RECORD ( <column definition> [ , ... ] ) | TABLE OF <data type> [ INDEX BY <data type> ] }
+    #   { RECORD ( <column definition> [ , ... ] ) | TABLE OF <data type> INDEX BY <data type>
+    #   | ... }
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-type
     - match: (?i:type)\b
       scope: keyword.declaration.type.sql
       push:
@@ -1813,6 +1833,7 @@ contexts:
 
   mysql-inside-type-declaration-index-by-clause:
     # <type declaration index by clause> ::= INDEX BY <data type>
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-type#associative-arrays
     - match: (?i:by)\b
       scope: storage.modifier.table.sql
       set: expect-type
@@ -1826,8 +1847,9 @@ contexts:
     - match: (?i:handler)\b
       scope: storage.type.handler.sql
       set: mysql-maybe-handler-declaration-value
-    # <anchored data type> ::= [ ROW ] TYPE OF <column name>
+    # <anchored data type> ::= TYPE OF <column name> | ROW TYPE OF { <table name> | <cursor name> }
     # (ROW is a data type otherwise)
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-variable#type-of-row-type-of
     - match: (?i:row)\b(?=\s+(?i:type)\b)
       scope: keyword.other.sql
     - match: (?i:type)\b
@@ -1947,8 +1969,9 @@ contexts:
     - include: reserved-words
 
   mysql-inside-flush-tables-statement:
-    # <flush tables statement> ::= FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ] TABLES <tables option>
+    # <flush tables statement> ::= FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ] <tables option>
     # see <tables option>
+    # https://dev.mysql.com/doc/refman/26.10/en/flush.html
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       set:
@@ -1986,7 +2009,7 @@ contexts:
     #   | GRANT PROXY ON <role name> TO <role name> [ , ... ] [ WITH GRANT OPTION ]
     #   | GRANT <role name> [ , ... ] TO <role name> [ , ... ] [ WITH ADMIN OPTION ]
     # https://dev.mysql.com/doc/refman/26.10/en/grant.html
-    # https://mariadb.com/kb/en/grant
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
     - meta_prepend: true
     - match: \b(?i:grant)\b
       scope: keyword.other.verb.dcl.sql
@@ -2034,7 +2057,7 @@ contexts:
   mysql-maybe-grant-options:
     # <grant with clause> ::= WITH <with option> ...
     # <with option> ::= GRANT OPTION | ADMIN OPTION | <resource option>
-    # https://mariadb.com/kb/en/grant
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -2139,7 +2162,7 @@ contexts:
     # <rename user statement> ::= RENAME USER <role name> TO <role name>
     #   [ , <role name> TO <role name> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/rename-user.html
-    # https://mariadb.com/kb/en/rename-user
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/rename-user
     - match: \b(?i:rename)\b
       scope: keyword.other.verb.ddl.sql
       set:
@@ -2232,6 +2255,7 @@ contexts:
     #   | <stop replica statement> | <start group replication statement>
     #   | <stop group replication statement> | <reset binary logs and gtids statement>
     #   | <reset replica statement> | <reset persist statement> | <purge binary logs statement>
+    # https://dev.mysql.com/doc/refman/26.10/en/sql-replication-statements.html
     - include: mysql-channel-options
     - match: \b{{replication_keywords}}\b
       scope: keyword.other.sql
@@ -2313,7 +2337,7 @@ contexts:
     #   | REVOKE [ IF EXISTS ] PROXY ON <role name> FROM <role name> [ , ... ]
     #   | REVOKE [ IF EXISTS ] <role name> [ , ... ] FROM <role name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/revoke.html
-    # https://mariadb.com/kb/en/revoke
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/revoke
     - meta_prepend: true
     - match: \b(?i:revoke)\b
       scope: keyword.other.verb.dcl.sql
@@ -2455,7 +2479,7 @@ contexts:
   mysql-show-create-event:
     # <show create event statement> ::= SHOW CREATE EVENT <event name>
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-event.html
-    # https://mariadb.com/kb/en/show-create-event
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-create-event
     - match: \b(?i:event)\b
       scope: keyword.other.sql
       set: expect-event-name
@@ -2472,7 +2496,7 @@ contexts:
   mysql-show-create-user:
     # <show create user statement> ::= SHOW CREATE USER <role name>
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-user.html
-    # https://mariadb.com/kb/en/show-create-user
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-create-user
     - match: \b(?i:user)\b
       scope: keyword.other.sql
       set: expect-role-name
@@ -2481,7 +2505,7 @@ contexts:
     # <show grants statement> ::= SHOW GRANTS
     #   [ FOR <role name> [ USING <role name> [ , ... ] ] ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-grants.html
-    # https://mariadb.com/kb/en/show-grants
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-grants
     - match: \b(?i:grants)\b
       scope: keyword.other.dml.sql
       set:
@@ -2822,7 +2846,7 @@ contexts:
 
   maybe-parameter-modifier:
     # <parameter mode> ::= IN | OUT | INOUT | IN OUT
-    # https://mariadb.com/kb/en/create-procedure
+    # https://mariadb.com/docs/server/server-usage/stored-routines/stored-procedures/create-procedure
     - meta_prepend: true
     - match: \b(?i:in)\b
       scope: storage.modifier.sql
@@ -2839,11 +2863,12 @@ contexts:
     #   | [ NOT ] DETERMINISTIC | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
     #   | SQL SECURITY { DEFINER | INVOKER }
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    # https://mariadb.com/kb/en/create-function
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-function
     - meta_prepend: true
     # <routine body> ::= <statement> | AS <javascript routine body>
     #   (a single statement, a parenthesized query expression or a BEGIN ... END
     #   compound statement)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     - match: |-
         (?x)(?=
           \b{{routine_body_start_keywords}}\b
@@ -3012,6 +3037,7 @@ contexts:
 
   mysql-index-wait-options:
     # <wait option> ::= WAIT <unsigned integer> | NOWAIT
+    # https://mariadb.com/docs/server/reference/sql-statements/transactions/wait-and-nowait
     - match: \b(?i:nowait|wait)\b
       scope: keyword.other.sql
 
@@ -3295,7 +3321,7 @@ contexts:
   table-subquery:
     # <escaped table reference> ::= <table or subquery> | { OJ <table or subquery> }
     # https://dev.mysql.com/doc/refman/26.10/en/join.html
-    # https://mariadb.com/kb/en/join-syntax
+    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
     - meta_prepend: true
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -3436,6 +3462,7 @@ contexts:
     - match: \b(?i:shutdown)\b
       scope: keyword.other.verb.admin.sql
     # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
     - match: \b(?i:\w+_admin)\b
       scope: constant.language.sql
     - include: mysql-user-grant-privileges
@@ -3509,6 +3536,7 @@ contexts:
     #   [ OR <authentication rule> ] ... | ...
     # <authentication rule> ::= <authentication plugin>
     #   [ { USING | AS } { <string literal> | PASSWORD ( <string literal> ) } ]
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user#authentication-options
     - match: (?=,|\b{{user_auth_end}}\b)
       pop: 1
     - include: assignment-as-operators
@@ -3645,6 +3673,8 @@ contexts:
 
   mysql-inside-user-default-role-clause:
     # <user default role clause> ::= DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     - match: \b(?i:role)\b
       scope: keyword.other.sql
       set:
@@ -3810,7 +3840,7 @@ contexts:
       scope: storage.type.sql
       set: maybe-group
     # <row type> ::= ROW ( <field name> <data type> [ , ... ] )
-    # https://mariadb.com/kb/en/row
+    # https://mariadb.com/docs/server/reference/data-types/string-data-types/row
     - match: \b(?i:row)\b
       scope: storage.type.sql
       set: maybe-column-declaration-list
@@ -3830,7 +3860,7 @@ contexts:
     # <role name> ::= <identifier> [ @ <host name> ]
     # <host name> ::= <identifier> | %
     # https://dev.mysql.com/doc/refman/26.10/en/account-names.html
-    # https://mariadb.com/kb/en/grant/#account-names
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant#account-names
     - meta_prepend: true
     - match: \s*(@)
       captures:
@@ -3916,6 +3946,7 @@ contexts:
       pop: 1
     - include: string-prototype
     # <key name> ::= <ECMAScript identifier> | " <character> ... "
+    # https://dev.mysql.com/doc/refman/26.10/en/json.html
     - match: \"[^"']*\"
       scope: variable.other.member.mysql
     - match: '[$.\[\]]'
@@ -4043,8 +4074,10 @@ contexts:
 
   mysql-variables:
     # <named parameter marker> ::= : <parameter name>
+    # https://mariadb.com/docs/server/editions-and-compatibility/comparisons-with-other-databases/sql_modeoracle#prepared-statements
     - include: host-parameters
     # <system variable> ::= @@ [ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . ] <variable name>
+    # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
     - match: (@@){{simple_identifier}}\b
       scope: variable.language.sql
       captures:
@@ -4143,7 +4176,7 @@ variables:
   table_row_formats: |-
     (?xi: dynamic | fixed | compressed | redundant | compact | page )
 
-  # https://mariadb.com/kb/en/data-types
+  # https://mariadb.com/docs/server/reference/data-types
   simple_types: |-
     (?xi: boolean | bool | uuid | year )
 
