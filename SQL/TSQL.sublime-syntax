@@ -39,9 +39,9 @@ contexts:
 
   maybe-create-target:
     # <create index statement> ::= CREATE [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ] INDEX <index name>
-    #   ON <object> ( <column name> [ ASC | DESC ] [ , ... ] )
+    #   ON <other name> ( <column name> [ ASC | DESC ] [ , ... ] )
     #   [ INCLUDE ( <column name> [ , ... ] ) ]
-    #   [ WHERE <filter predicate> ] [ WITH ( <relational index option> [ , ... ] ) ] [ ON ... ] ...
+    #   [ WHERE <expression> ] [ WITH ( <relational index option> [ , ... ] ) ] [ ON ... ] ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-index-transact-sql
     - meta_prepend: true
     # modifiers
@@ -101,7 +101,7 @@ contexts:
 
   tsql-create-aggregate:
     # <create aggregate statement> ::= CREATE AGGREGATE <aggregate name>
-    #   ( @<param name> <input type> [ , ... ] ) RETURNS <return type>
+    #   ( @<parameter name> <data type> [ , ... ] ) RETURNS <data type>
     #   EXTERNAL NAME <assembly name> [ . <class name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-aggregate-transact-sql
     - match: \b(?i:aggregate)\b
@@ -184,7 +184,7 @@ contexts:
     # <predicate expression> ::= [ NOT ] <predicate factor>
     #   [ { AND | OR } [ NOT ] <predicate factor> ] [ , ... ]
     # <predicate factor> ::= <event field name> { = | <> | != | > | >= | < | <= | LIKE }
-    #   { <number> | '<string>' }
+    #   { <numeric literal> | '<string literal>' }
     # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:to)\b
@@ -198,7 +198,7 @@ contexts:
     #   | EXTERNAL_MONITOR }
     # <file option> ::= FILEPATH = '<os file path>'
     #   | MAXSIZE = { <max size> { MB | GB | TB } | UNLIMITED }
-    #   | MAX_ROLLOVER_FILES = { <integer> | UNLIMITED } | MAX_FILES = <integer>
+    #   | MAX_ROLLOVER_FILES = { <unsigned integer> | UNLIMITED } | MAX_FILES = <unsigned integer>
     #   | RESERVE_DISK_SPACE = { ON | OFF }
     - match: \b(?i:file)\b
       scope: constant.language.tsql
@@ -229,7 +229,7 @@ contexts:
   tsql-audit-specification-clauses:
     # FOR SERVER AUDIT, { ADD | DROP } ( ... ) [ , ... ] and WITH ( STATE = { ON | OFF } ) of
     # CREATE | ALTER { SERVER | DATABASE } AUDIT SPECIFICATION
-    # (only DROP ( is an action: DROP <object> starts the next statement)
+    # (only DROP ( is an action: DROP <other name> starts the next statement)
     - match: \b(?i:add|drop(?=\s*\())\b
       scope: keyword.other.ddl.sql
       push: tsql-maybe-audit-action-group
@@ -258,8 +258,8 @@ contexts:
 
   tsql-inside-audit-action-group:
     # ( { <audit action specification> | <audit action group name> } [ , ... ] )
-    # <audit action specification> ::= <action> [ , ... ] ON [ <class> :: ] <securable>
-    #   BY <principal> [ , ... ]
+    # <audit action specification> ::= <action> [ , ... ] ON [ <class> :: ] <other name>
+    #   BY <role name> [ , ... ]
     # <action> ::= SELECT | UPDATE | INSERT | DELETE | EXECUTE | RECEIVE | REFERENCES
     # <audit action group name> ::= FAILED_LOGIN_GROUP | SCHEMA_OBJECT_ACCESS_GROUP | ...
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions
@@ -288,7 +288,7 @@ contexts:
     #   | AVAILABILITY GROUP ON <add availability group spec> [ , ... ] }
     #   [ LISTENER '<dns name>' ( <listener option> ) ]
     # <add replica spec> ::= <server instance> WITH ( <add replica option> [ , ... ] )
-    # <add availability group spec> ::= <ag name> WITH ( <option> [ , ... ] )
+    # <add availability group spec> ::= <availability group name> WITH ( <option> [ , ... ] )
     #   (options: generic option lists)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-availability-group-transact-sql
     - match: \b(?i:availability)\b
@@ -753,10 +753,10 @@ contexts:
     #   ON { SERVER | DATABASE } <event definition> [ , ... ]
     #   [ <event target definition> [ , ... ] ] [ WITH ( <event session options> [ , ... ] ) ]
     # <event definition> ::= ADD EVENT <event specifier> [ ( [ SET
-    #   { <event customizable attribute> = <value> [ , ... ] } ]
+    #   { <event customizable attribute> = <expression> [ , ... ] } ]
     #   [ ACTION ( <action name> [ , ... ] ) ] [ WHERE <predicate expression> ] ) ]
     # <event target definition> ::= ADD TARGET <event target specifier>
-    #   [ ( SET { <target parameter name> = <value> [ , ... ] } ) ]
+    #   [ ( SET { <target parameter name> = <expression> [ , ... ] } ) ]
     # <event session options> ::= MAX_MEMORY = <size> [ KB | MB ]
     #   | EVENT_RETENTION_MODE = { ALLOW_SINGLE_EVENT_LOSS | ALLOW_MULTIPLE_EVENT_LOSS
     #   | NO_EVENT_LOSS } | MAX_DISPATCH_LATENCY = { <seconds> SECONDS | INFINITE }
@@ -872,12 +872,13 @@ contexts:
     - include: else-pop
 
   tsql-inside-event-session-object-group:
-    # ( [ SET { <attribute name> = <value> [ , ... ] } ] [ ACTION ( <action name> [ , ... ] ) ]
+    # ( [ SET { <attribute name> = <expression> [ , ... ] } ] [ ACTION ( <action name> [ , ... ] ) ]
     #   [ WHERE <predicate expression> ] )
     # <predicate expression> ::= [ NOT ] <predicate factor> [ { AND | OR } [ NOT ]
     #   <predicate factor> ] [ , ... ]
-    # <predicate leaf> ::= <predicate source declaration> { = | <> | != | > | >= | < | <= } <value>
-    #   | <predicate compare name> ( <predicate source declaration> , <value> )
+    # <predicate leaf> ::= <predicate source declaration> { = | <> | != | > | >= | <
+    #   | <= } <expression>
+    #   | <predicate compare name> ( <predicate source declaration> , <expression> )
     - meta_scope: meta.group.sql
     - include: group-end
     - match: \b(?i:set)\b
@@ -908,7 +909,7 @@ contexts:
     - include: other-names
 
   tsql-maybe-event-session-attribute-value:
-    # <value> ::= <number> | '<string>'
+    # <event session attribute value> ::= <numeric literal> | <string literal>
     - include: literals-and-variables
     - include: else-pop
 
@@ -1021,25 +1022,25 @@ contexts:
 
   inside-create-index-statement:
     # <create selective xml index statement> ::= CREATE SELECTIVE XML INDEX <index name>
-    #   ON <table object> ( <xml column name> ) [ WITH XMLNAMESPACES ( <xmlnamespace list> ) ]
+    #   ON <table object> ( <column name> ) [ WITH XMLNAMESPACES ( <xmlnamespace list> ) ]
     #   FOR ( <promoted node path list> ) [ WITH ( <index options> ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-selective-xml-index-transact-sql
     # <create json index statement> ::= CREATE JSON INDEX <index name> ON <table name>
-    #   ( <json column name> ) [ FOR ( <sql json path> [ , ... ] ) ]
+    #   ( <column name> ) [ FOR ( <sql json path> [ , ... ] ) ]
     #   [ WITH ( <json index option> [ , ... ] ) ] [ ON { <filegroup name> | "default" } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-json-index-transact-sql
-    # <create vector index statement> ::= CREATE VECTOR INDEX <index name> ON <object>
+    # <create vector index statement> ::= CREATE VECTOR INDEX <index name> ON <other name>
     #   ( <vector column> ) [ WITH ( [ , ] METRIC = <metric> [ [ , ] TYPE = 'DiskANN' ]
     #   [ [ , ] MAXDOP = <max degree of parallelism> ] ) ] [ ON { <filegroup name> | "default" } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-vector-index-transact-sql
     - meta_prepend: true
     - include: tsql-index-for-clauses
     # <create xml index statement> ::= CREATE [ PRIMARY ] XML INDEX <index name>
-    #   ON <object> ( <xml column name> ) [ USING XML INDEX <xml index name>
+    #   ON <other name> ( <column name> ) [ USING XML INDEX <xml index name>
     #   [ FOR { VALUE | PATH | PROPERTY } ] ] [ WITH ( <xml index option> [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-xml-index-transact-sql
     # <create secondary selective xml index statement> ::= CREATE XML INDEX <index name>
-    #   ON <table object> ( <xml column name> ) USING XML INDEX <sxi index name>
+    #   ON <table object> ( <column name> ) USING XML INDEX <sxi index name>
     #   FOR ( <xquery or sql values path> ) [ WITH ( <index options> ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-xml-index-selective-xml-indexes
     - match: \b(?i:using)\b
@@ -1062,7 +1063,7 @@ contexts:
   tsql-inside-index-path-group:
     # <named promoted node path item> ::= <path name> = <node path>
     #   [ AS XQUERY <xsd type or node hint> ] [ SINGLETON ] | <path name> = <node path>
-    #   AS SQL <sql type> [ SINGLETON ]
+    #   AS SQL <data type> [ SINGLETON ]
     # <xsd type or node hint> ::= [ <xsd type> ] [ MAXLENGTH ( <x> ) ] | node()
     # <promoted node path action item> ::= ADD <path name> = <promoted node path item>
     #   | REMOVE <path name>
@@ -1132,7 +1133,7 @@ contexts:
     #   [ ON <catalog filegroup option> ] [ WITH [ ( ] <with option> [ , ... ] [ ) ] ]
     # <with option> ::= CHANGE_TRACKING [ = ] { MANUAL | AUTO | OFF [ , NO POPULATION ] }
     #   | STOPLIST [ = ] { OFF | SYSTEM | <stoplist name> }
-    #   | SEARCH PROPERTY LIST [ = ] <property list name>
+    #   | SEARCH PROPERTY LIST [ = ] <search property list name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-index-transact-sql
     - match: \b(?i:index)\b
       scope: keyword.other.sql
@@ -1172,7 +1173,7 @@ contexts:
         - expect-column-name
 
   tsql-maybe-fulltext-column-options:
-    # <fulltext column> ::= <column name> [ TYPE COLUMN <type column name> ]
+    # <fulltext column> ::= <column name> [ TYPE COLUMN <column name> ]
     #   [ LANGUAGE <language term> ] [ STATISTICAL_SEMANTICS ]
     - match: \b(?i:type)\b
       scope: keyword.other.sql
@@ -1245,8 +1246,8 @@ contexts:
     - include: else-pop
 
   tsql-create-key:
-    # <create asymmetric key statement> ::= CREATE ASYMMETRIC KEY <asym key name>
-    #   [ AUTHORIZATION <database principal name> ] [ FROM <asym key source> ]
+    # <create asymmetric key statement> ::= CREATE ASYMMETRIC KEY <asymmetric key name>
+    #   [ AUTHORIZATION <role name> ] [ FROM <asym key source> ]
     #   [ WITH <key option> ] [ ENCRYPTION BY PASSWORD = '<password>' ]
     # <asym key source> ::= FILE = '<path>' | EXECUTABLE FILE = '<path>'
     #   | ASSEMBLY <assembly name> | PROVIDER <provider name>
@@ -1277,7 +1278,8 @@ contexts:
 
   tsql-encryption-clauses:
     # <encryption clause> ::= { ENCRYPTION | DECRYPTION } BY <encrypting mechanism> [ , ... ]
-    # <encrypting mechanism> ::= CERTIFICATE <certificate name> | ASYMMETRIC KEY <asym key name>
+    # <encrypting mechanism> ::= CERTIFICATE <certificate name>
+    #   | ASYMMETRIC KEY <asymmetric key name>
     #   | SYMMETRIC KEY <symmetric key name> | PASSWORD = '<password>' | SERVICE MASTER KEY
     #   | SERVER CERTIFICATE <encryptor name> | SERVER ASYMMETRIC KEY <encryptor name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
@@ -1320,7 +1322,7 @@ contexts:
     - include: else-pop
 
   tsql-maybe-string-assignment-value:
-    # = '<string>'
+    # = '<string literal>'
     - match: =
       scope: keyword.operator.assignment.sql
       set: maybe-single-string
@@ -1433,7 +1435,7 @@ contexts:
   tsql-inside-master-key-with-clause:
     # see <alter master key statement>: REGENERATE WITH ENCRYPTION BY PASSWORD = '<password>'
     - include: tsql-encryption-clauses
-    # see <alter service master key statement>: WITH { OLD | NEW }_ACCOUNT = '<account name>' ,
+    # see <alter service master key statement>: WITH { OLD | NEW }_ACCOUNT = '<role name>' ,
     #   { OLD | NEW }_PASSWORD = '<password>'
     - match: \b(?i:(?:old|new)_(?:account|password))\b
       scope: constant.language.with.tsql
@@ -1489,9 +1491,10 @@ contexts:
 ###[ DDL CREATE LOGIN STATEMENTS ]#############################################
 
   tsql-create-login:
-    # <create login statement> ::= CREATE LOGIN <login name>
+    # <create login statement> ::= CREATE LOGIN <role name>
     #   { WITH <option list> | FROM { WINDOWS [ WITH <windows options> [ , ... ] ]
-    #   | EXTERNAL PROVIDER | CERTIFICATE <certificate name> | ASYMMETRIC KEY <asym key name> } }
+    #   | EXTERNAL PROVIDER | CERTIFICATE <certificate name>
+    #   | ASYMMETRIC KEY <asymmetric key name> } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-login-transact-sql
     - match: \b(?i:login)\b
       scope: keyword.other.sql
@@ -1515,7 +1518,7 @@ contexts:
     - include: else-pop
 
   tsql-principal-sources:
-    # CERTIFICATE <cert name> | ASYMMETRIC KEY <asym key name> | EXTERNAL PROVIDER
+    # CERTIFICATE <certificate name> | ASYMMETRIC KEY <asymmetric key name> | EXTERNAL PROVIDER
     - include: tsql-certificate-or-key
     - match: \b(?i:external)\b
       scope: storage.modifier.tsql
@@ -1614,10 +1617,10 @@ contexts:
 
   tsql-create-partition-object:
     # <create partition function statement> ::= CREATE PARTITION FUNCTION <partition function name>
-    #   ( <input parameter type> ) AS RANGE [ LEFT | RIGHT ]
-    #   FOR VALUES ( [ <boundary value> [ , ... ] ] )
+    #   ( <data type> ) AS RANGE [ LEFT | RIGHT ]
+    #   FOR VALUES ( [ <expression> [ , ... ] ] )
     # <create partition scheme statement> ::= CREATE PARTITION SCHEME <partition scheme name>
-    #   AS PARTITION <partition function name> [ ALL ] TO ( { <file group name> | [ PRIMARY ] }
+    #   AS PARTITION <partition function name> [ ALL ] TO ( { <filegroup name> | [ PRIMARY ] }
     #   [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-partition-function-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-partition-scheme-transact-sql
@@ -1870,9 +1873,11 @@ contexts:
     - include: else-pop
 
   tsql-inside-resource-pool-option-group:
-    # <resource pool option> ::= MIN_CPU_PERCENT = <value> | MAX_CPU_PERCENT = <value>
-    #   | CAP_CPU_PERCENT = <value> | MIN_MEMORY_PERCENT = <value> | MAX_MEMORY_PERCENT = <value>
-    #   | MIN_IOPS_PER_VOLUME = <value> | MAX_IOPS_PER_VOLUME = <value> | MAX_PROCESSES = <value>
+    # <resource pool option> ::= MIN_CPU_PERCENT = <expression> | MAX_CPU_PERCENT = <expression>
+    #   | CAP_CPU_PERCENT = <expression> | MIN_MEMORY_PERCENT = <expression>
+    #   | MAX_MEMORY_PERCENT = <expression>
+    #   | MIN_IOPS_PER_VOLUME = <expression> | MAX_IOPS_PER_VOLUME = <expression>
+    #   | MAX_PROCESSES = <expression>
     #   | AFFINITY { CPU | SCHEDULER | NUMANODE } = { AUTO | ( <range> [ , ... ] ) }
     # <range> ::= <id> | <id> TO <id>
     # (the 2017 syntax block nests NUMANODE in CPU = { ... }; its argument text and CREATE
@@ -1909,8 +1914,8 @@ contexts:
   inside-create-role-statement:
     # <create role statement> ::= CREATE ROLE <role name> [ AUTHORIZATION <role name> ]
     # <create server role statement> ::= CREATE SERVER ROLE <role name>
-    #   [ AUTHORIZATION <server principal> ]
-    # <create application role statement> ::= CREATE APPLICATION ROLE <application role name>
+    #   [ AUTHORIZATION <role name> ]
+    # <create application role statement> ::= CREATE APPLICATION ROLE <role name>
     #   WITH PASSWORD = '<password>' [ , DEFAULT_SCHEMA = <schema name> ]
     # (APPLICATION, SERVER: ddl_target_other_prefixes)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-role-transact-sql
@@ -1948,7 +1953,7 @@ contexts:
 ###[ DDL CREATE RULE STATEMENTS ]##############################################
 
   tsql-create-rule:
-    # <create rule statement> ::= CREATE RULE <rule name> AS <condition expression>
+    # <create rule statement> ::= CREATE RULE <rule name> AS <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-rule-transact-sql
     - match: \b(?i:rule)\b
       scope: keyword.other.ddl.sql
@@ -1966,10 +1971,10 @@ contexts:
     #   [ , <filegroup> [ , ... ] ] [ LOG ON <filespec> [ , ... ] ] ]
     #   [ COLLATE <collation name> ] [ WITH <option> [ , ... ] ]
     #   | ... ON <filespec> [ , ... ] FOR { ATTACH [ WITH <attach database option> [ , ... ] ]
-    #   | ATTACH_REBUILD_LOG } | ... ON <filespec> [ , ... ] AS SNAPSHOT OF <source database name>
+    #   | ATTACH_REBUILD_LOG } | ... ON <filespec> [ , ... ] AS SNAPSHOT OF <database name>
     # <create database statement> (Azure SQL Database) ::= CREATE DATABASE <database name>
     #   [ COLLATE <collation name> ] [ ( <edition options> [ , ... ] ) ] [ WITH <with options> ]
-    #   | ... AS COPY OF [ <source server name> . ] <source database name> ...
+    #   | ... AS COPY OF [ <source server name> . ] <database name> ...
     # (DATABASE and SCHEMA share the tree: SCHEMA accepts the DATABASE options)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql
     - meta_prepend: true
@@ -1992,8 +1997,8 @@ contexts:
     - include: tsql-option-groups
 
   tsql-inside-create-database-as-clause:
-    # see <create database statement>: AS SNAPSHOT OF <source database name>
-    #   | AS COPY OF [ <source server name> . ] <source database name>
+    # see <create database statement>: AS SNAPSHOT OF <database name>
+    #   | AS COPY OF [ <source server name> . ] <database name>
     - match: \b(?i:snapshot|copy)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:of)\b
@@ -2008,7 +2013,8 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-database-on-clause:
-    # see <create database statement>: ON [ PRIMARY ] <filespec> [ , ... ] [ , <filegroup> [ , ... ] ]
+    # see <create database statement>: ON [ PRIMARY ] <filespec> [ , ... ] [ , <filegroup>
+    #   [ , ... ] ]
     # <filespec> ::= ( NAME = <logical file name> , FILENAME = { '<os file name>'
     #   | '<filestream path>' } [ , SIZE = <size> [ KB | MB | GB | TB ] ] [ , MAXSIZE = { <max size>
     #   [ KB | MB | GB | TB ] | UNLIMITED } ] [ , FILEGROWTH = <growth increment>
@@ -2066,7 +2072,7 @@ contexts:
         - tsql-database-option-list
 
   tsql-database-option-list:
-    # <option> ::= <option name> [ = ] <value> | <option name> [ = ON ] ( <option> [ , ... ] )
+    # <option> ::= <option name> [ = ] <expression> | <option name> [ = ON ] ( <option> [ , ... ] )
     #   (generic: option names and bare values are option constants)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
     # (inline: WITH <termination> of ALTER DATABASE ... SET follows the options)
@@ -2085,8 +2091,9 @@ contexts:
 ###[ DDL CREATE SEARCH PROPERTY LIST STATEMENTS ]##############################
 
   tsql-create-search-property-list:
-    # <create search property list statement> ::= CREATE SEARCH PROPERTY LIST <new list name>
-    #   [ FROM [ <database name> . ] <source list name> ] [ AUTHORIZATION <role name> ]
+    # <create search property list statement> ::= CREATE SEARCH PROPERTY LIST <search property list
+    #   name>
+    #   [ FROM [ <database name> . ] <search property list name> ] [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.sql
@@ -2124,7 +2131,7 @@ contexts:
     #   [ WITH ( STATE = { ON | OFF } [ , ] [ SCHEMABINDING = { ON | OFF } ] ) ]
     #   [ NOT FOR REPLICATION ]
     # <security predicate clause> ::= ADD [ FILTER | BLOCK ] PREDICATE
-    #   <predicate function name> ( { <column name> | <expression> } [ , ... ] )
+    #   <function name> ( { <column name> | <expression> } [ , ... ] )
     #   ON <table name> [ <block dml operation> ]
     # <block dml operation> ::= AFTER { INSERT | UPDATE } | BEFORE { UPDATE | DELETE }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-security-policy-transact-sql
@@ -2184,7 +2191,7 @@ contexts:
     - include: else-pop
 
   tsql-maybe-security-predicate-function:
-    # <predicate function name> ( { <column name> | <expression> } [ , ... ] )
+    # <function name> ( { <column name> | <expression> } [ , ... ] )
     # (DROP [ FILTER | BLOCK ] PREDICATE ON <table name> names none)
     - include: user-defined-function-calls
     - include: else-pop
@@ -2269,7 +2276,7 @@ contexts:
 
   tsql-create-statistics:
     # <create statistics statement> ::= CREATE STATISTICS <statistics name>
-    #   ON <table or indexed view name> ( <column> [ , ... ] ) [ WHERE <filter predicate> ]
+    #   ON <table name> ( <column name> [ , ... ] ) [ WHERE <expression> ]
     #   [ WITH <statistics option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-statistics-transact-sql
     - match: \b(?i:statistics)\b
@@ -2340,13 +2347,13 @@ contexts:
     # <create trigger statement> ::= CREATE [ OR ALTER ] TRIGGER [ <schema name> . ] <trigger name>
     #   ON { <table name> | <view name> } [ WITH <trigger option> [ , ... ] ]
     #   { FOR | AFTER | INSTEAD OF } { [ INSERT ] [ , ] [ UPDATE ] [ , ] [ DELETE ] }
-    #   [ WITH APPEND ] [ NOT FOR REPLICATION ] AS <sql statement> [ ; ] [ ... ]
+    #   [ WITH APPEND ] [ NOT FOR REPLICATION ] AS <statement> [ ; ] [ ... ]
     # <create ddl trigger statement> ::= CREATE [ OR ALTER ] TRIGGER <trigger name>
     #   ON { ALL SERVER | DATABASE } [ WITH <trigger option> [ , ... ] ]
-    #   { FOR | AFTER } { <event type> | <event group> } [ , ... ] AS <sql statement> [ ; ] [ ... ]
+    #   { FOR | AFTER } { <event type> | <event group> } [ , ... ] AS <statement> [ ; ] [ ... ]
     # <create logon trigger statement> ::= CREATE [ OR ALTER ] TRIGGER <trigger name>
     #   ON ALL SERVER [ WITH <trigger option> [ , ... ] ] { FOR | AFTER } LOGON
-    #   AS <sql statement> [ ; ] [ ... ]
+    #   AS <statement> [ ; ] [ ... ]
     # <trigger option> ::= ENCRYPTION | NATIVE_COMPILATION | SCHEMABINDING | <execute as clause>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-trigger-transact-sql
     - meta_prepend: true
@@ -2359,7 +2366,7 @@ contexts:
       push: maybe-trigger-event-list
     # see <create trigger statement>: NOT FOR REPLICATION
     - include: not-operators
-    # see <create trigger statement>: AS { <sql statement> [ ; ] [ ... ] | <method specifier> }
+    # see <create trigger statement>: AS { <statement> [ ; ] [ ... ] | <method specifier> }
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: routine-statement
@@ -2398,7 +2405,7 @@ contexts:
 ###[ DDL CREATE TYPE STATEMENTS ]##############################################
 
   inside-create-type-statement:
-    # <create type statement> ::= CREATE TYPE [ <schema name> . ] <type name>
+    # <create type statement> ::= CREATE TYPE [ <schema name> . ] <user-defined type name>
     #   { FROM <base type> [ ( <precision> [ , <scale> ] ) ] [ NULL | NOT NULL ]
     #   | AS TABLE ( { <column definition> | <computed column definition> } [ , ... ] ) }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
@@ -2409,8 +2416,9 @@ contexts:
 
   tsql-create-user:
     # <create user statement> ::= CREATE USER <user name>
-    #   [ { FOR | FROM } LOGIN <login name> | WITHOUT LOGIN | FROM EXTERNAL PROVIDER
-    #   | { FOR | FROM } CERTIFICATE <cert name> | { FOR | FROM } ASYMMETRIC KEY <asym key name> ]
+    #   [ { FOR | FROM } LOGIN <role name> | WITHOUT LOGIN | FROM EXTERNAL PROVIDER
+    #   | { FOR | FROM } CERTIFICATE <certificate name> | { FOR
+    #   | FROM } ASYMMETRIC KEY <asymmetric key name> ]
     #   [ WITH <limited options list> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
     - match: \b(?i:user)\b
@@ -2449,7 +2457,7 @@ contexts:
 
   inside-create-view-statement:
     # <create view statement> ::= CREATE [ OR ALTER ] VIEW [ <schema name> . ] <view name>
-    #   [ ( <column> [ , ... ] ) ] [ WITH <view attribute> [ , ... ] ] AS <select statement>
+    #   [ ( <column name> [ , ... ] ) ] [ WITH <view attribute> [ , ... ] ] AS <select statement>
     #   [ WITH CHECK OPTION ]
     # <view attribute> ::= ENCRYPTION | SCHEMABINDING | VIEW_METADATA
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql
@@ -2461,7 +2469,7 @@ contexts:
   tsql-create-workload:
     # <create workload classifier statement> ::= CREATE WORKLOAD CLASSIFIER <classifier name>
     #   WITH ( WORKLOAD_GROUP = '<workload group name>' , MEMBERNAME = '<security account>'
-    #   [ [ , ] WLM_LABEL = '<label>' ] [ [ , ] WLM_CONTEXT = '<context>' ]
+    #   [ [ , ] WLM_LABEL = '<label name>' ] [ [ , ] WLM_CONTEXT = '<context>' ]
     #   [ [ , ] START_TIME = '<HH:MM>' ] [ [ , ] END_TIME = '<HH:MM>' ]
     #   [ [ , ] IMPORTANCE = { LOW | BELOW_NORMAL | NORMAL | ABOVE_NORMAL | HIGH } ] )
     # <create workload group statement> ::= CREATE WORKLOAD GROUP <group name>
@@ -2502,15 +2510,16 @@ contexts:
   tsql-workload-group-clauses:
     # [ WITH ( <workload group option> [ , ... ] ) ] [ USING <pool clause> ]
     # <workload group option> ::= IMPORTANCE = { LOW | MEDIUM | HIGH }
-    #   | REQUEST_MAX_MEMORY_GRANT_PERCENT = <value> | REQUEST_MAX_CPU_TIME_SEC = <value>
-    #   | REQUEST_MEMORY_GRANT_TIMEOUT_SEC = <value> | MAX_DOP = <value>
-    #   | GROUP_MAX_REQUESTS = <value> | GROUP_MAX_TEMPDB_DATA_MB = { <value> | NULL }
-    #   | GROUP_MAX_TEMPDB_DATA_PERCENT = { <value> | NULL }
-    # Azure Synapse Analytics: MIN_PERCENTAGE_RESOURCE = <value> | CAP_PERCENTAGE_RESOURCE = <value>
-    #   | REQUEST_MIN_RESOURCE_GRANT_PERCENT = <value>
-    #   | REQUEST_MAX_RESOURCE_GRANT_PERCENT = <value>
+    #   | REQUEST_MAX_MEMORY_GRANT_PERCENT = <expression> | REQUEST_MAX_CPU_TIME_SEC = <expression>
+    #   | REQUEST_MEMORY_GRANT_TIMEOUT_SEC = <expression> | MAX_DOP = <expression>
+    #   | GROUP_MAX_REQUESTS = <expression> | GROUP_MAX_TEMPDB_DATA_MB = { <expression> | NULL }
+    #   | GROUP_MAX_TEMPDB_DATA_PERCENT = { <expression> | NULL }
+    # Azure Synapse Analytics: MIN_PERCENTAGE_RESOURCE = <expression>
+    #   | CAP_PERCENTAGE_RESOURCE = <expression>
+    #   | REQUEST_MIN_RESOURCE_GRANT_PERCENT = <expression>
+    #   | REQUEST_MAX_RESOURCE_GRANT_PERCENT = <expression>
     #   | IMPORTANCE = { LOW | BELOW_NORMAL | NORMAL | ABOVE_NORMAL | HIGH }
-    #   | QUERY_EXECUTION_TIMEOUT_SEC = <value>
+    #   | QUERY_EXECUTION_TIMEOUT_SEC = <expression>
     # (options generic; WITH <query name> AS ( starts the next statement)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-workload-group-transact-sql
     - include: pop-before-statement-end
@@ -3153,7 +3162,8 @@ contexts:
 ###[ DDL DROP SEARCH PROPERTY LIST STATEMENTS ]################################
 
   tsql-drop-search-property-list:
-    # <drop search property list statement> ::= DROP SEARCH PROPERTY LIST <property list name>
+    # <drop search property list statement> ::= DROP SEARCH PROPERTY LIST <search property list
+    #   name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.sql
@@ -3322,8 +3332,8 @@ contexts:
     - include: alter-sequence
 
   tsql-alter-authorization:
-    # <alter authorization statement> ::= ALTER AUTHORIZATION ON [ <class type> :: ] <entity name>
-    #   TO { <principal name> | SCHEMA OWNER }
+    # <alter authorization statement> ::= ALTER AUTHORIZATION ON [ <class type> :: ] <other name>
+    #   TO { <role name> | SCHEMA OWNER }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-authorization-transact-sql
     - match: \b(?i:authorization)\b
       scope: keyword.other.sql
@@ -3334,7 +3344,7 @@ contexts:
     #   ON { <table name> | <view name> | ALL SERVER | DATABASE }
     #   [ WITH <trigger option> [ , ... ] ]
     #   { FOR | AFTER | INSTEAD OF } <event> [ , ... ] [ NOT FOR REPLICATION ]
-    #   AS <sql statement> [ ; ] [ ... ]
+    #   AS <statement> [ ; ] [ ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-trigger-transact-sql
     - match: \b(?i:trigger)\b
       scope: keyword.other.sql
@@ -3346,7 +3356,7 @@ contexts:
   tsql-partition-object:
     # <alter partition function statement> ::=
     #   ALTER PARTITION FUNCTION <partition function name> ( )
-    #   { SPLIT RANGE ( <boundary value> ) | MERGE RANGE ( <boundary value> ) }
+    #   { SPLIT RANGE ( <expression> ) | MERGE RANGE ( <expression> ) }
     # <drop partition function statement> ::= DROP PARTITION FUNCTION <partition function name>
     # <drop partition scheme statement> ::= DROP PARTITION SCHEME <partition scheme name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-partition-function-transact-sql
@@ -3373,7 +3383,7 @@ contexts:
 
   alter-common:
     # <alter role statement> ::= ALTER ROLE <role name>
-    #   { ADD MEMBER <database principal> | DROP MEMBER <database principal>
+    #   { ADD MEMBER <role name> | DROP MEMBER <role name>
     #   | WITH NAME = <role name> }
     # (WITH NAME = <new name> also applies to ALTER USER, ALTER LOGIN, ...)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-role-transact-sql
@@ -3431,7 +3441,7 @@ contexts:
     # <alter server audit statement> ::= ALTER SERVER AUDIT <audit name>
     #   { [ TO { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL } ]
     #   [ WITH ( <audit option> [ , ... ] ) ] [ WHERE <predicate expression> ]
-    #   | REMOVE WHERE | MODIFY NAME = <new audit name> }
+    #   | REMOVE WHERE | MODIFY NAME = <audit name> }
     # <alter server audit specification statement> ::= ALTER SERVER AUDIT SPECIFICATION
     #   <audit specification name> [ FOR SERVER AUDIT <audit name> ]
     #   [ { { ADD | DROP } ( <audit action group name> ) } [ , ... ] ]
@@ -3464,7 +3474,7 @@ contexts:
     - include: inside-alter-common-statement
 
   tsql-inside-alter-audit-modify-action:
-    # see <alter server audit statement>: MODIFY NAME = <new audit name>
+    # see <alter server audit statement>: MODIFY NAME = <audit name>
     - match: \b(?i:name)\b
       scope: keyword.other.ddl.sql
       set:
@@ -3590,7 +3600,7 @@ contexts:
   tsql-alter-configuration:
     # <alter database scoped configuration statement> ::= ALTER DATABASE SCOPED CONFIGURATION
     #   { [ FOR SECONDARY ] SET <set options> | CLEAR PROCEDURE_CACHE [ <plan handle> ] }
-    # <set options> ::= <option name> = { ON | OFF | PRIMARY | <value> | ... }
+    # <set options> ::= <option name> = { ON | OFF | PRIMARY | <expression> | ... }
     # (DATABASE SCOPED: ddl_target_other_prefixes; no CREATE | DROP statement)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-configuration-transact-sql
     - match: \b(?i:configuration)\b
@@ -3723,7 +3733,7 @@ contexts:
     #   | [ STATE = { START | STOP } ] }
     # <add drop event> ::= ADD EVENT <event specifier> [ ( ... ) ] | DROP EVENT <event specifier>
     # <add drop event target> ::= ADD TARGET <event target specifier>
-    #   [ ( SET { <target parameter name> = <value> [ , ... ] } ) ]
+    #   [ ( SET { <target parameter name> = <expression> [ , ... ] } ) ]
     #   | DROP TARGET <event target specifier>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-event-session-transact-sql
     - match: \b(?i:event)\b
@@ -3810,7 +3820,7 @@ contexts:
 
   maybe-alter-function-signature:
     # <alter procedure statement> ::= ALTER { PROC | PROCEDURE } [ <schema name> . ]
-    #   <procedure name> [ ; <number> ] [ <procedure parameter> [ , ... ] ] ...
+    #   <procedure name> [ ; <numeric literal> ] [ <procedure parameter> [ , ... ] ] ...
     # <alter function statement> ::= ALTER FUNCTION [ <schema name> . ] <function name>
     #   ( [ <function parameter> [ , ... ] ] ) RETURNS ...
     # (ALTER redefines the routine: parameter declarations, no data type list)
@@ -3823,7 +3833,7 @@ contexts:
 ###[ DDL ALTER INDEX STATEMENTS ]##############################################
 
   inside-alter-index-statement:
-    # <alter index statement> ::= ALTER INDEX { <index name> | ALL } ON <object>
+    # <alter index statement> ::= ALTER INDEX { <index name> | ALL } ON <other name>
     #   { REBUILD [ PARTITION = { ALL | <partition number> } ] [ WITH ( <rebuild index option>
     #   [ , ... ] ) ] | DISABLE | REORGANIZE [ PARTITION = <partition number> ]
     #   [ WITH ( <reorganize option> ) ] | SET ( <set index option> [ , ... ] )
@@ -3862,7 +3872,8 @@ contexts:
     #   | DROP ( <column name> [ , ... ] ) [ WITH NO POPULATION ]
     #   | START { FULL | INCREMENTAL | UPDATE } POPULATION | { STOP | PAUSE | RESUME } POPULATION
     #   | SET STOPLIST [ = ] { OFF | SYSTEM | <stoplist name> } [ WITH NO POPULATION ]
-    #   | SET SEARCH PROPERTY LIST [ = ] { OFF | <property list name> } [ WITH NO POPULATION ] }
+    #   | SET SEARCH PROPERTY LIST [ = ] { OFF
+    #   | <search property list name> } [ WITH NO POPULATION ] }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-index-transact-sql
     - match: \b(?i:index)\b
       scope: keyword.other.sql
@@ -3919,7 +3930,7 @@ contexts:
   tsql-alter-key:
     # <alter symmetric key statement> ::= ALTER SYMMETRIC KEY <key name>
     #   { ADD | DROP } ENCRYPTION BY <encrypting mechanism> [ , ... ]
-    # <alter asymmetric key statement> ::= ALTER ASYMMETRIC KEY <asym key name>
+    # <alter asymmetric key statement> ::= ALTER ASYMMETRIC KEY <asymmetric key name>
     #   { <rebuild private key> | <regenerate private key> | REMOVE PRIVATE KEY }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-symmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-asymmetric-key-transact-sql
@@ -3999,7 +4010,7 @@ contexts:
 ###[ DDL ALTER LOGIN STATEMENTS ]##############################################
 
   tsql-alter-login:
-    # <alter login statement> ::= ALTER LOGIN <login name> { <status option> | WITH <set option>
+    # <alter login statement> ::= ALTER LOGIN <role name> { <status option> | WITH <set option>
     #   [ , ... ] | <cryptographic credential option> }
     # <status option> ::= ENABLE | DISABLE
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-login-transact-sql
@@ -4145,7 +4156,7 @@ contexts:
   tsql-inside-alter-resource-governor-statement:
     # <governor action> ::= RECONFIGURE | DISABLE | RESET STATISTICS
     #   | WITH ( [ CLASSIFIER_FUNCTION = { <schema name> . <function name> | NULL } ]
-    #   [ [ , ] MAX_OUTSTANDING_IO_PER_VOLUME = <value> ] )
+    #   [ [ , ] MAX_OUTSTANDING_IO_PER_VOLUME = <expression> ] )
     # (RECONFIGURE before the bailout: it starts a statement of its own)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-governor-transact-sql
     - match: \b(?i:reconfigure)\b
@@ -4180,12 +4191,12 @@ contexts:
 
   inside-alter-role-statement:
     # see <alter role statement>
-    # <alter server role statement> ::= ALTER SERVER ROLE <server role name>
-    #   { ADD MEMBER <server principal> | DROP MEMBER <server principal>
-    #   | WITH NAME = <new server role name> }
-    # <alter application role statement> ::= ALTER APPLICATION ROLE <application role name>
+    # <alter server role statement> ::= ALTER SERVER ROLE <role name>
+    #   { ADD MEMBER <role name> | DROP MEMBER <role name>
+    #   | WITH NAME = <role name> }
+    # <alter application role statement> ::= ALTER APPLICATION ROLE <role name>
     #   WITH <set item> [ , ... ]
-    # <set item> ::= NAME = <new application role name> | PASSWORD = '<password>'
+    # <set item> ::= NAME = <role name> | PASSWORD = '<password>'
     #   | DEFAULT_SCHEMA = <schema name>
     # (WITH: alter-common)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-role-transact-sql
@@ -4231,10 +4242,10 @@ contexts:
 
   inside-alter-schema-statement:
     # <alter schema statement> ::= ALTER SCHEMA <schema name>
-    #   TRANSFER [ <entity type> :: ] <securable name>
+    #   TRANSFER [ <entity type> :: ] <other name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-schema-transact-sql
     # <alter database statement> ::= ALTER DATABASE { <database name> | CURRENT }
-    #   { MODIFY NAME = <new database name> | COLLATE <collation name>
+    #   { MODIFY NAME = <database name> | COLLATE <collation name>
     #   | <add or modify files> | <add or modify filegroups>
     #   | SET <option spec> [ , ... ] [ WITH <termination> ] }
     # (DATABASE and SCHEMA share the tree: SCHEMA accepts the DATABASE actions)
@@ -4267,7 +4278,7 @@ contexts:
     # <add or modify filegroups> ::= ADD FILEGROUP <filegroup name>
     #   [ CONTAINS FILESTREAM | CONTAINS MEMORY_OPTIMIZED_DATA ]
     #   | REMOVE FILEGROUP <filegroup name> | MODIFY FILEGROUP <filegroup name>
-    #   { <filegroup updatability option> | DEFAULT | NAME = <new filegroup name>
+    #   { <filegroup updatability option> | DEFAULT | NAME = <filegroup name>
     #   | { AUTOGROW_SINGLE_FILE | AUTOGROW_ALL_FILES } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
     - match: \b(?i:log|file)\b
@@ -4280,7 +4291,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-database-modify-action:
-    # see <alter database statement>: MODIFY NAME = <new database name>
+    # see <alter database statement>: MODIFY NAME = <database name>
     # see <add or modify files>: MODIFY FILE <filespec>
     # see <add or modify filegroups>: MODIFY FILEGROUP <filegroup name> { ... }
     - match: \b(?i:name)\b
@@ -4318,7 +4329,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-database-with-clause:
-    # <termination> ::= ROLLBACK AFTER <number> [ SECONDS ] | ROLLBACK IMMEDIATE | NO_WAIT
+    # <termination> ::= ROLLBACK AFTER <numeric literal> [ SECONDS ] | ROLLBACK IMMEDIATE | NO_WAIT
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
     - match: \b(?i:rollback|after|seconds|immediate|no_wait)\b
       scope: constant.language.with.tsql
@@ -4328,7 +4339,8 @@ contexts:
 ###[ DDL ALTER SEARCH PROPERTY LIST STATEMENTS ]###############################
 
   tsql-alter-search-property-list:
-    # <alter search property list statement> ::= ALTER SEARCH PROPERTY LIST <list name>
+    # <alter search property list statement> ::= ALTER SEARCH PROPERTY LIST <search property list
+    #   name>
     #   { ADD '<property name>' WITH ( PROPERTY_SET_GUID = '<property set guid>'
     #   , PROPERTY_INT_ID = <property int id> [ , PROPERTY_DESCRIPTION = '<description>' ] )
     #   | DROP '<property name>' }
@@ -4358,10 +4370,10 @@ contexts:
   tsql-alter-security-policy:
     # <alter security policy statement> ::= ALTER SECURITY POLICY
     #   [ <schema name> . ] <security policy name>
-    #   [ { ADD [ FILTER | BLOCK ] PREDICATE <predicate function name>
+    #   [ { ADD [ FILTER | BLOCK ] PREDICATE <function name>
     #   ( { <column name> | <expression> } [ , ... ] ) ON <table name>
     #   [ <block dml operation> ] }
-    #   | { ALTER [ FILTER | BLOCK ] PREDICATE <predicate function name>
+    #   | { ALTER [ FILTER | BLOCK ] PREDICATE <function name>
     #   ( { <column name> | <expression> } [ , ... ] ) ON <table name>
     #   [ <block dml operation> ] }
     #   | { DROP [ FILTER | BLOCK ] PREDICATE ON <table name> } ] [ , ... ]
@@ -4394,8 +4406,8 @@ contexts:
     #   [ ( { ADD | DROP } CONTRACT <contract name> [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-transact-sql
     # <alter service master key statement> ::= ALTER SERVICE MASTER KEY [ [ FORCE ] REGENERATE
-    #   | WITH { OLD_ACCOUNT = '<account name>' , OLD_PASSWORD = '<password>'
-    #   | NEW_ACCOUNT = '<account name>' , NEW_PASSWORD = '<password>' } ]
+    #   | WITH { OLD_ACCOUNT = '<role name>' , OLD_PASSWORD = '<password>'
+    #   | NEW_ACCOUNT = '<role name>' , NEW_PASSWORD = '<password>' } ]
     # (SERVICE MASTER on one line: the master key tree takes MASTER KEY)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-master-key-transact-sql
     - match: \b(?i:service)\b(?=\s+(?i:master)\b)
@@ -4439,7 +4451,7 @@ contexts:
 ###[ DML BULK INSERT STATEMENTS ]##############################################
 
   tsql-bulk-insert-statement:
-    # <bulk insert statement> ::= BULK INSERT <table or view name> FROM '<data file>'
+    # <bulk insert statement> ::= BULK INSERT <table name> FROM '<data file>'
     #   [ WITH ( <bulk insert option> [ [ , ] ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql
     - match: \b(?i:bulk)\b
@@ -4546,7 +4558,7 @@ contexts:
 
   maybe-delete-from-keyword:
     # <delete statement> ::= [ WITH <common table expression> [ , ... ] ]
-    #   DELETE [ TOP ( <expression> ) [ PERCENT ] ] [ FROM ] <table or view name>
+    #   DELETE [ TOP ( <expression> ) [ PERCENT ] ] [ FROM ] <table name>
     #   [ <output clause> ] [ FROM <table source> [ , ... ] ]
     #   [ WHERE { <search condition> | CURRENT OF <cursor name> } ]
     #   [ OPTION ( <query hint> [ , ... ] ) ]
@@ -4559,7 +4571,7 @@ contexts:
   inside-insert-statement:
     # <insert statement> ::= [ WITH <common table expression> [ , ... ] ]
     #   INSERT [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
-    #   { <object> | <rowset function limited> }
+    #   { <other name> | <rowset function limited> }
     #   [ WITH ( <table hint limited> [ ... ] ) ] [ ( <column list> ) ] [ <output clause> ]
     #   { VALUES ( { DEFAULT | NULL | <expression> } [ , ... ] ) [ , ... ] | <derived table>
     #   | <execute statement> | <dml table source> | DEFAULT VALUES }
@@ -4573,11 +4585,11 @@ contexts:
     # <merge statement> ::= [ WITH <common table expression> [ , ... ] ]
     #   MERGE [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ] <target table> [ WITH ( <merge hint> ) ]
     #   [ [ AS ] <table alias> ] USING <table source> [ [ AS ] <table alias> ]
-    #   ON <merge search condition>
-    #   [ WHEN MATCHED [ AND <clause search condition> ] THEN <merge matched> ] [ ... ]
-    #   [ WHEN NOT MATCHED [ BY TARGET ] [ AND <clause search condition> ]
+    #   ON <search condition>
+    #   [ WHEN MATCHED [ AND <search condition> ] THEN <merge matched> ] [ ... ]
+    #   [ WHEN NOT MATCHED [ BY TARGET ] [ AND <search condition> ]
     #   THEN <merge not matched> ]
-    #   [ WHEN NOT MATCHED BY SOURCE [ AND <clause search condition> ]
+    #   [ WHEN NOT MATCHED BY SOURCE [ AND <search condition> ]
     #   THEN <merge matched> ] [ ... ]
     #   [ <output clause> ] [ OPTION ( <query hint> [ , ... ] ) ] ;
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql
@@ -4624,14 +4636,14 @@ contexts:
 
   dml-update:
     # <update statement> ::= [ WITH <common table expression> [ , ... ] ]
-    #   UPDATE [ TOP ( <expression> ) [ PERCENT ] ] <table or view name> SET <set clause> [ , ... ]
+    #   UPDATE [ TOP ( <expression> ) [ PERCENT ] ] <table name> SET <set clause> [ , ... ]
     #   [ <output clause> ] [ FROM <table source> [ , ... ] ]
     #   [ WHERE { <search condition> | CURRENT OF <cursor name> } ]
     #   [ OPTION ( <query hint> [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/update-transact-sql
     - meta_prepend: true
     - include: tsql-top-clauses
-    # <update statistics statement> ::= UPDATE STATISTICS <table or indexed view name>
+    # <update statistics statement> ::= UPDATE STATISTICS <table name>
     #   [ <index or statistics name> ] [ WITH <update statistics option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
     - match: \b(?i:statistics)\b
@@ -4656,7 +4668,7 @@ contexts:
       push:
         - tsql-maybe-filegroup
         - expect-table-name
-    # INTO <table variable> (see <insert statement>, <output clause>)
+    # INTO <variable name> (see <insert statement>, <output clause>)
     - match: \b(?i:into)\b
       scope: keyword.other.sql
     # <option clause> ::= OPTION ( <query hint> [ , ... ] )
@@ -4720,9 +4732,9 @@ contexts:
   tsql-pivot-clauses:
     # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
     # <unpivoted table> ::= <table source> UNPIVOT <unpivot clause> [ [ AS ] <table alias> ]
-    # <pivot clause> ::= ( <aggregate function> ( <value column> [ [ , ] ... ] )
+    # <pivot clause> ::= ( <aggregate function> ( <expression> [ [ , ] ... ] )
     #   FOR <pivot column> IN ( <column list> ) )
-    # <unpivot clause> ::= ( <value column> FOR <pivot column> IN ( <column list> ) )
+    # <unpivot clause> ::= ( <expression> FOR <pivot column> IN ( <column list> ) )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot
     - match: \b(?i:pivot|unpivot)\b
@@ -4996,8 +5008,8 @@ contexts:
 
   control-flow-statements:
     - meta_prepend: true
-    # <try catch statement> ::= BEGIN TRY { <sql statement> | <statement block> } END TRY
-    #   BEGIN CATCH [ { <sql statement> | <statement block> } ] END CATCH
+    # <try catch statement> ::= BEGIN TRY { <statement> | <statement list> } END TRY
+    #   BEGIN CATCH [ { <statement> | <statement list> } ] END CATCH
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
     # (the lookahead tells BEGIN TRY from BEGIN ... END blocks)
     - match: \b(?i:begin)\b(?=\s+(?i:try|catch)\b)
@@ -5006,10 +5018,10 @@ contexts:
         - tsql-inside-try-catch-block
         - tsql-maybe-try-catch-keyword
     - include: tsql-end-try-catch-keywords
-    # <begin end block> ::= BEGIN { <sql statement> | <statement block> } END
+    # <begin end block> ::= BEGIN { <statement> | <statement list> } END
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-end-transact-sql
     # <atomic block> ::= BEGIN ATOMIC WITH ( <atomic block option> [ , ... ] )
-    #   <sql statement> ... END
+    #   <statement> ... END
     # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures
     - include: compound-statement
     # <break statement> ::= BREAK
@@ -5024,12 +5036,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go
     - match: \b(?i:go)\b
       scope: keyword.control.flow.go.tsql
-    # <goto statement> ::= GOTO <label>
+    # <goto statement> ::= GOTO <label name>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
     - match: \b(?i:goto)\b
       scope: keyword.control.flow.goto.tsql
       push: expect-label-name
-    # <return statement> ::= RETURN [ <integer expression> ]
+    # <return statement> ::= RETURN [ <expression> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/return-transact-sql
     # <throw statement> ::= THROW [ { <error number> | <local variable> }
     #   , { <message> | <local variable> } , { <state> | <local variable> } ]
@@ -5043,11 +5055,11 @@ contexts:
 
   control-flow-keywords:
     - meta_prepend: true
-    # <if statement> ::= IF <boolean expression> { <sql statement> | <statement block> }
-    #   [ ELSE { <sql statement> | <statement block> } ]
+    # <if statement> ::= IF <expression> { <statement> | <statement list> }
+    #   [ ELSE { <statement> | <statement list> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
-    # <while statement> ::= WHILE <boolean expression>
-    #   { <sql statement> | <statement block> | BREAK | CONTINUE }
+    # <while statement> ::= WHILE <expression>
+    #   { <statement> | <statement list> | BREAK | CONTINUE }
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
     # (the statement follows the condition without a keyword: a bracket after a complete
     # condition starts it)
@@ -5059,7 +5071,7 @@ contexts:
       push: tsql-expect-condition-operand
 
   tsql-expect-condition-operand:
-    # an operand of the <boolean expression> of IF | WHILE
+    # an operand of the <expression> of IF | WHILE
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
@@ -5164,7 +5176,7 @@ contexts:
     - include: else-pop
 
   tsql-label-definitions:
-    # <label definition> ::= <label> :
+    # <label definition> ::= <label name> :
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
     - match: \b(\w+)(:)
       captures:
@@ -5174,12 +5186,12 @@ contexts:
 ###[ CURSOR STATEMENTS ]#######################################################
 
   cursor-statement:
-    # <open statement> ::= OPEN { [ GLOBAL ] <cursor name> | <cursor variable name> }
+    # <open statement> ::= OPEN { [ GLOBAL ] <cursor name> | <variable name> }
     # <fetch statement> ::= FETCH [ [ NEXT | PRIOR | FIRST | LAST | ABSOLUTE { <n> | <nvar> }
-    #   | RELATIVE { <n> | <nvar> } ] FROM ] { [ GLOBAL ] <cursor name> | <cursor variable name> }
+    #   | RELATIVE { <n> | <nvar> } ] FROM ] { [ GLOBAL ] <cursor name> | <variable name> }
     #   [ INTO <variable name> [ , ... ] ]
-    # <close statement> ::= CLOSE { [ GLOBAL ] <cursor name> | <cursor variable name> }
-    # <deallocate statement> ::= DEALLOCATE { [ GLOBAL ] <cursor name> | <cursor variable name> }
+    # <close statement> ::= CLOSE { [ GLOBAL ] <cursor name> | <variable name> }
+    # <deallocate statement> ::= DEALLOCATE { [ GLOBAL ] <cursor name> | <variable name> }
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/open-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/fetch-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/close-transact-sql
@@ -5243,8 +5255,8 @@ contexts:
 
   declare-statement:
     # <declare local variable statement> ::= DECLARE
-    #   { <local variable> [ AS ] <data type> [ = <value> ] | <cursor variable name> CURSOR
-    #   | <table variable name> [ AS ] <table type definition> }
+    #   { <local variable> [ AS ] <data type> [ = <expression> ] | <variable name> CURSOR
+    #   | <variable name> [ AS ] <table type definition> }
     #   [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
     - meta_prepend: true
@@ -5256,7 +5268,7 @@ contexts:
 
   inside-declaration:
     - meta_prepend: true
-    # <local variable declaration> ::= <local variable> [ AS ] <data type> [ = <value> ]
+    # <local variable declaration> ::= <local variable> [ AS ] <data type> [ = <expression> ]
     - match: (@){{simple_identifier}}
       scope: variable.other.readwrite.declaration.tsql
       captures:
@@ -5316,8 +5328,9 @@ contexts:
 
   tsql-expect-execute-module:
     # <execute statement> ::= [ { EXEC | EXECUTE } ] [ <return status> = ]
-    #   { <module name> [ ; <number> ] | <module name var> }
-    #   [ [ <parameter> = ] { <value> | <variable> [ OUTPUT ] | [ DEFAULT ] } ] [ , ... ]
+    #   { <module name> [ ; <numeric literal> ] | <module name var> }
+    #   [ [ <parameter name> = ] { <expression> | <variable name> [ OUTPUT ]
+    #   | [ DEFAULT ] } ] [ , ... ]
     #   [ WITH <execute option> [ , ... ] ]
     #   | { EXEC | EXECUTE } ( { <string variable> | [ N ] '<tsql string>' } [ + ... ] )
     #   [ AS { LOGIN | USER } = '<role name>' ] [ AT <linked server name> ]
@@ -5348,7 +5361,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-other-name
     - include: pop-before-statement-end
-    # see <execute statement>: <parameter> = <value>
+    # see <execute statement>: <parameter name> = <expression>
     - include: assignment-operators
     - include: sql-fragments
 
@@ -5401,8 +5414,8 @@ contexts:
 ###[ GRANT STATEMENTS ]########################################################
 
   grant-statement:
-    # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <securable> ]
-    #   TO <principal> [ , ... ] [ CASCADE ] [ AS <principal> ]
+    # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
+    #   TO <role name> [ , ... ] [ CASCADE ] [ AS <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/deny-transact-sql
     - meta_prepend: true
     - match: \b(?i:deny)\b
@@ -5419,7 +5432,7 @@ contexts:
 ###[ PRINT STATEMENTS ]########################################################
 
   tsql-print-statement:
-    # <print statement> ::= PRINT <msg str> | <local variable> | <string expr>
+    # <print statement> ::= PRINT <msg str> | <local variable> | <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/print-transact-sql
     - match: \b(?i:print)\b
       scope: support.function.tsql
@@ -5463,7 +5476,7 @@ contexts:
   tsql-service-broker-statement:
     # <send statement> ::= SEND ON CONVERSATION { <conversation handle>
     #   | ( <conversation handle> [ , ... ] ) } [ MESSAGE TYPE <message type name> ]
-    #   [ ( <message body expression> ) ]
+    #   [ ( <expression> ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/send-transact-sql
     - match: \b(?i:send)\b
       scope: keyword.other.verb.dml.sql
@@ -5471,7 +5484,7 @@ contexts:
         - tsql-send-meta
         - tsql-inside-send-statement
     # <receive statement> ::= [ WAITFOR ( ] RECEIVE [ TOP ( <n> ) ] <column specifier> [ , ... ]
-    #   FROM <queue name> [ INTO <table variable> ] [ WHERE { CONVERSATION_HANDLE
+    #   FROM <queue name> [ INTO <variable name> ] [ WHERE { CONVERSATION_HANDLE
     #   = <conversation handle> | CONVERSATION_GROUP_ID = <conversation group id> } ]
     #   [ ) ] [ , TIMEOUT <timeout> ]
     # <column specifier> ::= * | { <column name> | [ ] <expression> } [ [ AS ] <column alias> ]
@@ -5568,7 +5581,7 @@ contexts:
 
   tsql-maybe-conversation-option-list:
     # see <begin dialog statement>: RELATED_CONVERSATION | RELATED_CONVERSATION_GROUP | LIFETIME
-    #   | ENCRYPTION = <value>
+    #   | ENCRYPTION = <expression>
     # see <end conversation statement>: ERROR = <failure code> DESCRIPTION = '<failure text>'
     #   | CLEANUP
     # (options follow each other without a comma)
@@ -5820,7 +5833,7 @@ contexts:
   expressions:
     - meta_prepend: true
     - include: tsql-with-table-options
-    # <output clause> ::= OUTPUT <dml select list> [ INTO { <table variable> | <output table> }
+    # <output clause> ::= OUTPUT <dml select list> [ INTO { <variable name> | <output table> }
     #   [ ( <column list> ) ] ] (also the OUTPUT parameter modifier, see <execute statement>)
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
     - match: \b(?i:output)\b
@@ -5851,7 +5864,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - match: \b{{tsql_column_modifiers}}\b
       scope: storage.modifier.tsql
-    # see <openjson with clause>: <column name> <type> [ <column path> ] [ AS JSON ]
+    # see <openjson with clause>: <column name> <data type> [ <column path> ] [ AS JSON ]
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: tsql-maybe-json-type
@@ -5935,9 +5948,10 @@ contexts:
 
   maybe-function-parameter-list:
     # <create procedure statement> ::= CREATE [ OR ALTER ] { PROC | PROCEDURE }
-    #   [ <schema name> . ] <procedure name> [ ; <number> ] [ <procedure parameter> [ , ... ] ]
+    #   [ <schema name> . ] <procedure name> [ ; <numeric literal> ] [ <procedure parameter>
+    #   [ , ... ] ]
     #   [ WITH <procedure option> [ , ... ] ] [ FOR REPLICATION ]
-    #   AS { [ BEGIN ] <sql statement> [ ; ] [ ... ] [ END ] }
+    #   AS { [ BEGIN ] <statement> [ ; ] [ ... ] [ END ] }
     # (parameters without parentheses)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     - meta_prepend: true
@@ -5949,9 +5963,9 @@ contexts:
       set: tsql-maybe-unparenthesized-function-parameter-list
 
   expect-parameter-name:
-    # <procedure parameter> ::= <parameter name> [ <type schema name> . ] <data type>
+    # <procedure parameter> ::= <parameter name> [ <database name> . ] <data type>
     #   [ VARYING ] [ NULL ] [ = <default> ] [ OUT | OUTPUT | READONLY ]
-    # <function parameter> ::= <parameter name> [ AS ] [ <type schema name> . ] <data type>
+    # <function parameter> ::= <parameter name> [ AS ] [ <database name> . ] <data type>
     #   [ NULL ] [ = <default> ] [ READONLY ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
@@ -5986,7 +6000,7 @@ contexts:
     - include: tsql-for-replication-clauses
 
   expect-returns-type:
-    # <function return> ::= RETURNS <return data type> | RETURNS TABLE
+    # <function return> ::= RETURNS <data type> | RETURNS TABLE
     #   | RETURNS @<return variable> TABLE <table type definition>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
     - meta_prepend: true
@@ -6133,9 +6147,9 @@ contexts:
     - meta_prepend: true
     # <openxml function> ::= OPENXML ( <idoc> , <rowpattern> [ , <flags> ] )
     #   [ WITH ( <schema declaration> | <table name> ) ]
-    # <openjson function> ::= OPENJSON ( <json expression> [ , <path> ] ) [ <openjson with clause> ]
+    # <openjson function> ::= OPENJSON ( <expression> [ , <path> ] ) [ <openjson with clause> ]
     # <openjson with clause> ::= WITH
-    #   ( { <column name> <type> [ <column path> ] [ AS JSON ] } [ , ... ] )
+    #   ( { <column name> <data type> [ <column path> ] [ AS JSON ] } [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openxml-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openjson-transact-sql
     - match: \b(?i:openxml|openjson|predict)(?=\s*\()
@@ -6145,18 +6159,19 @@ contexts:
         - tsql-maybe-with-column-definition
         - tsql-maybe-table-function-argument-list
     # <openquery function> ::= OPENQUERY ( <linked server> , '<query>' )
-    # <string split function> ::= STRING_SPLIT ( <string> , <separator> [ , <enable ordinal> ] )
+    # <string split function> ::= STRING_SPLIT ( <string literal> , <separator>
+    #   [ , <enable ordinal> ] )
     # <generate series function> ::= GENERATE_SERIES ( <start> , <stop> [ , <step> ] )
     # <changetable function> ::= CHANGETABLE ( { CHANGES <table name> , <last sync version>
     #   | VERSION <table name> , <primary key values> } [ , FORCESEEK ] )
-    # <containstable function> ::= CONTAINSTABLE ( <table>
+    # <containstable function> ::= CONTAINSTABLE ( <table name>
     #   , { <column name> | ( <column list> ) | * }
     #   , '<contains search condition>' [ , LANGUAGE <language term> ] [ , <top n by rank> ] )
-    # <freetexttable function> ::= FREETEXTTABLE ( <table>
+    # <freetexttable function> ::= FREETEXTTABLE ( <table name>
     #   , { <column name> | ( <column list> ) | * }
     #   , '<freetext string>' [ , LANGUAGE <language term> ] [ , <top n by rank> ] )
     # <predict function> ::= PREDICT ( MODEL = { <model variable> | <model literal> }
-    #   , DATA = <object> AS <table alias> ) WITH ( <result set definition> )
+    #   , DATA = <other name> AS <table alias> ) WITH ( <result set definition> )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openquery-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/string-split-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/generate-series-transact-sql
@@ -6181,7 +6196,7 @@ contexts:
   tsql-inside-table-function-argument-list:
     # see <changetable function>: CHANGES | VERSION ... FORCESEEK
     # see <containstable function>: LANGUAGE <language term>
-    # see <predict function>: MODEL = ... , DATA = <object> AS <table alias>
+    # see <predict function>: MODEL = ... , DATA = <other name> AS <table alias>
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - match: \b{{table_function_keywords}}\b
       scope: keyword.other.sql
@@ -6231,7 +6246,7 @@ contexts:
   tsql-inside-openrowset-call:
     # <openrowset function> ::= OPENROWSET ( '<provider name>'
     #   , { '<datasource>' ; '<user id>' ; '<password>' | '<provider string>' }
-    #   , { [ <catalog> . ] [ <schema> . ] <object> | '<query>' } )
+    #   , { [ <catalog> . ] [ <schema> . ] <other name> | '<query>' } )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-transact-sql
     - meta_content_scope: meta.group.sql
     - match: \)
@@ -6254,15 +6269,15 @@ contexts:
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
   grant:
-    # <grant statement> ::= GRANT <permission> [ , ... ] [ ON [ <class type> :: ] <securable> ]
-    #   TO <principal> [ , ... ] [ WITH GRANT OPTION ] [ AS <principal> ]
+    # <grant statement> ::= GRANT <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
+    #   TO <role name> [ , ... ] [ WITH GRANT OPTION ] [ AS <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
     - meta_prepend: true
     - include: tsql-securable-on-clauses
     - include: grant-as-clauses
 
   tsql-securable-on-clauses:
-    # ON [ <class type> :: ] <securable> of GRANT | DENY | REVOKE, ALTER AUTHORIZATION and
+    # ON [ <class type> :: ] <other name> of GRANT | DENY | REVOKE, ALTER AUTHORIZATION and
     # <audit action specification>
     - match: \b(?i:on)\b
       scope: keyword.other.sql
@@ -6334,7 +6349,7 @@ contexts:
   user-privileges:
     - meta_append: true
     # <permission> ::= ALTER | CONTROL | EXECUTE EXTERNAL SCRIPT | IMPERSONATE | RECEIVE | SEND
-    #   | SHOWPLAN | TAKE OWNERSHIP | VIEW DEFINITION | VIEW SERVER STATE | ALTER ANY <securable>
+    #   | SHOWPLAN | TAKE OWNERSHIP | VIEW DEFINITION | VIEW SERVER STATE | ALTER ANY <other name>
     #   | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
@@ -6414,8 +6429,8 @@ contexts:
     - match: \b(?i:optimize)\b
       scope: keyword.other.sql
       push: tsql-inside-optimize-for-clause
-    # see <table hint>: INDEX ( <index value> [ , ... ] ) | INDEX = ( <index value> )
-    #   | FORCESEEK [ ( <index value> ( <index column name> [ , ... ] ) ) ]
+    # see <table hint>: INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
+    #   | FORCESEEK [ ( <expression> ( <column name> [ , ... ] ) ) ]
     - match: \b(?i:index|forceseek)\b
       scope: constant.language.with.tsql
       push: tsql-maybe-index-hint-value
@@ -6428,7 +6443,7 @@ contexts:
         - tsql-expect-classifier-function-value
         - tsql-maybe-assignment-operator
     # <system versioning option> ::= SYSTEM_VERSIONING = ON [ ( HISTORY_TABLE = <schema name> .
-    #   <history table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
+    #   <table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     # <audit option> ::= ... | ON_FAILURE = { CONTINUE | SHUTDOWN | FAIL_OPERATION } | ...
     # (CONTINUE and SHUTDOWN would start statements)
@@ -6445,8 +6460,8 @@ contexts:
       scope: constant.language.with.tsql
       push: tsql-maybe-history-table-value
     # <truncate table statement> ::= TRUNCATE TABLE <table name>
-    #   [ WITH ( PARTITIONS ( { <partition number expression> | <range> } [ , ... ] ) ) ]
-    # <range> ::= <partition number expression> TO <partition number expression>
+    #   [ WITH ( PARTITIONS ( { <expression> | <range> } [ , ... ] ) ) ]
+    # <range> ::= <expression> TO <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/truncate-table-transact-sql
     - match: \b(?i:partitions)\b
       scope: constant.language.with.tsql
@@ -6613,7 +6628,7 @@ contexts:
 
   tsql-with-table-options:
     # <table hint clause> ::= WITH ( <table hint> [ [ , ] ... ] )
-    # <table hint> ::= NOEXPAND | INDEX ( <index value> [ , ... ] ) | INDEX = ( <index value> )
+    # <table hint> ::= NOEXPAND | INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
     #   | FORCESEEK [ ... ] | FORCESCAN | HOLDLOCK | NOLOCK | NOWAIT | PAGLOCK | READCOMMITTED
     #   | READPAST | READUNCOMMITTED | REPEATABLEREAD | ROWLOCK | SERIALIZABLE | SNAPSHOT
     #   | TABLOCK | TABLOCKX | UPDLOCK | XLOCK | ...
@@ -6633,9 +6648,9 @@ contexts:
 ###[ LIKE PREDICATES ]#########################################################
 
   inside-like-single-quoted-string:
-    # <like wildcard> ::= <percent> | <underscore> | <left bracket> <character set> <right bracket>
-    #   | <left bracket> <circumflex> <character set> <right bracket>
-    # <character set> ::= { <character> | <character> <minus sign> <character> } ...
+    # <like wildcard> ::= <percent> | _ | [ <character set> ]
+    #   | [ <circumflex> <character set> ]
+    # <character set> ::= { <character> | <character> - <character> } ...
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql
     - meta_append: true
     - match: |-
@@ -6654,7 +6669,7 @@ contexts:
 ###[ TYPES ]###################################################################
 
   built-in-type:
-    # <data type> ::= [ <type schema name> . ] <type name>
+    # <data type> ::= [ <database name> . ] <user-defined type name>
     #   [ ( <precision> [ , <scale> ] | MAX ) ] (optionally enclosed in brackets)
     # https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-types-transact-sql
     - meta_prepend: true
@@ -6708,7 +6723,7 @@ contexts:
     - include: else-pop
 
   expect-type:
-    # <computed column definition> ::= <column name> AS <computed column expression>
+    # <computed column definition> ::= <column name> AS <expression>
     #   [ PERSISTED [ NOT NULL ] ] ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - meta_prepend: true
@@ -6778,7 +6793,7 @@ contexts:
       scope: storage.modifier.tsql
 
   maybe-after-table-alias-name:
-    # <table source> ::= <table or view name> [ FOR SYSTEM_TIME <system time> ]
+    # <table source> ::= <table name> [ FOR SYSTEM_TIME <system time> ]
     #   [ [ AS ] <table alias> ] [ <tablesample clause> ] [ WITH ( <table hint> [ [ , ] ... ] ) ]
     #   | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
@@ -6809,7 +6824,7 @@ contexts:
 
   identifier-part:
     - meta_prepend: true
-    # <column name> ::= { DELETED | INSERTED | <from table name> } . { * | <column name> } | $action
+    # <column name> ::= { DELETED | INSERTED | <table name> } . { * | <column name> } | $action
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
     - match: \b(?i:inserted|deleted)(\.)
       scope: constant.language.table.tsql
@@ -6819,8 +6834,8 @@ contexts:
     - include: single-quoted-identifier-part
 
   tsql-square-bracketed-identifier-part:
-    # <delimited identifier> ::= <left bracket> <identifier> <right bracket>
-    #   | <double quote> <identifier> <double quote>
+    # <delimited identifier> ::= [ <identifier> ]
+    #   | " <identifier> "
     # https://learn.microsoft.com/en-us/sql/relational-databases/databases/database-identifiers
     - match: \[
       scope: punctuation.definition.identifier.begin.sql

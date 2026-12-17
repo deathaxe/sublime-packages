@@ -98,7 +98,7 @@ contexts:
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   maybe-after-group:
-    # <interval value expression> ::= ( <datetime value expression> - <datetime term> )
+    # <interval value expression> ::= ( <expression> - <datetime term> )
     #   <interval qualifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-value-expression
     - meta_prepend: true
@@ -123,8 +123,8 @@ contexts:
 ###[ OPERATORS ]###############################################################
 
   maybe-operator:
-    # <array element reference> ::= <array value expression>
-    #   <left bracket or trigraph> <numeric value expression> <right bracket or trigraph>
+    # <array element reference> ::= <expression>
+    #   [ <numeric value expression> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-element-reference
     - meta_prepend: true
     - include: collection-constructor-begin

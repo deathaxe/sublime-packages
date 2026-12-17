@@ -13,7 +13,7 @@ contexts:
     - include: comments
 
   main:
-    # <SQL statement list> of a file or an embedded fragment
+    # <statement list> of a file or an embedded fragment
     - include: statement-terminators
     - match: (?=\()
       push: maybe-query-expression-group
@@ -282,7 +282,7 @@ contexts:
     # used by ANSI SQL
     # <character set definition> ::= CREATE CHARACTER SET <character set name> [ AS ]
     #   <character set source> [ <collate clause> ]
-    # <character set source> ::= GET <character set specification>
+    # <character set source> ::= GET <character set name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-source
     - match: \b(?i:set)\b
@@ -310,7 +310,7 @@ contexts:
   create-collation:
     # used by ANSI SQL and PostgreSQL
     # <collation definition> ::= CREATE COLLATION <collation name>
-    #   FOR <character set specification> FROM <existing collation name> [ <pad characteristic> ]
+    #   FOR <character set name> FROM <collation name> [ <pad characteristic> ]
     # <pad characteristic> ::= NO PAD | PAD SPACE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collation-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pad-characteristic
@@ -370,11 +370,11 @@ contexts:
     # <schema routine> ::= <schema procedure> | <schema function>
     # <schema procedure> ::= CREATE <SQL-invoked procedure>
     # <schema function> ::= CREATE <SQL-invoked function>
-    # <SQL-invoked procedure> ::= PROCEDURE <schema qualified routine name>
+    # <SQL-invoked procedure> ::= PROCEDURE <function name>
     #   <SQL parameter declaration list> <routine characteristics> <routine body>
     # <SQL-invoked function> ::=
     #   { <function specification> | <method specification designator> } <routine body>
-    # <function specification> ::= FUNCTION <schema qualified routine name>
+    # <function specification> ::= FUNCTION <function name>
     #   <SQL parameter declaration list> <returns clause> <routine characteristics>
     #   [ <dispatch clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-routine
@@ -431,7 +431,7 @@ contexts:
 
   index-methods:
     # used by MySQL and PostgreSQL
-    # <index method clause> ::= USING <index method>
+    # <index method clause> ::= USING <index method name>
     # (not ISO; dialects define index_methods)
     # https://www.postgresql.org/docs/current/sql-createindex.html
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
@@ -480,7 +480,7 @@ contexts:
   create-ordering:
     # used by ANSI SQL
     # <user-defined ordering definition> ::= CREATE ORDERING FOR
-    #   <schema-resolved user-defined type name> <ordering form>
+    #   <user-defined type name> <ordering form>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-ordering-definition
     - match: \b(?i:ordering)\b
       scope: keyword.other.ddl.sql
@@ -664,7 +664,7 @@ contexts:
     - include: else-pop
 
   inside-graph-properties-list:
-    # <derived property> ::= <value expression> [ AS <property name> ]
+    # <derived property> ::= <expression> [ AS <property name> ]
     - meta_scope: meta.group.sql
     - include: group-end
     - include: expressions-or-column-names
@@ -800,7 +800,7 @@ contexts:
   create-sequence:
     # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
     # <sequence generator definition> ::=
-    #   CREATE SEQUENCE <sequence generator name> [ <sequence generator options> ]
+    #   CREATE SEQUENCE <sequence name> [ <sequence generator options> ]
     # <sequence generator option> ::= <sequence generator data type option>
     #   | <common sequence generator options>
     # <sequence generator data type option> ::= AS <data type>
@@ -935,7 +935,8 @@ contexts:
     #   CREATE [ RECURSIVE ] VIEW <table name> <view specification> AS <query expression>
     #   [ WITH [ <levels clause> ] CHECK OPTION ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
-    # <as subquery clause> ::= [ ( <column name list> ) ] AS <table subquery> <with or without data>
+    # <as subquery clause> ::=
+    #   [ ( <column name list> ) ] AS <query expression group> <with or without data>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-subquery-clause
     - include: with-clause
     - match: \b(?i:select)\b
@@ -1005,9 +1006,9 @@ contexts:
     - include: maybe-if-exists-clause
 
   maybe-typed-table-clause:
-    # <typed table clause> ::= OF <path-resolved user-defined type name> [ <subtable clause> ]
+    # <typed table clause> ::= OF <user-defined type name> [ <subtable clause> ]
     #   [ <typed table element list> ]
-    # <referenceable view specification> ::= OF <path-resolved user-defined type name>
+    # <referenceable view specification> ::= OF <user-defined type name>
     #   [ <subview clause> ] [ <view element list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#typed-table-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referenceable-view-specification
@@ -1020,7 +1021,7 @@ contexts:
     - include: else-pop
 
   maybe-subtable-clause:
-    # <subtable clause> ::= UNDER <supertable name>
+    # <subtable clause> ::= UNDER <table name>
     # <subview clause> ::= UNDER <table name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subtable-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subview-clause
@@ -1121,7 +1122,7 @@ contexts:
   create-transform:
     # used by ANSI SQL and PostgreSQL
     # <transform definition> ::= CREATE { TRANSFORM | TRANSFORMS } FOR
-    #   <schema-resolved user-defined type name> <transform group> ...
+    #   <user-defined type name> <transform group> ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-definition
     - match: \b(?i:transforms?)\b
       scope: keyword.other.ddl.sql
@@ -1174,7 +1175,7 @@ contexts:
   create-translation:
     # used by ANSI SQL
     # <transliteration definition> ::= CREATE TRANSLATION <transliteration name>
-    #   FOR <source character set specification> TO <target character set specification>
+    #   FOR <character set name> TO <character set name>
     #   FROM <transliteration source>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transliteration-definition
     - match: \b(?i:translation)\b
@@ -1265,8 +1266,8 @@ contexts:
 
   triggered-action:
     # <triggered when clause> ::= WHEN ( <search condition> )
-    # <triggered SQL statement> ::= <SQL procedure statement>
-    #   | BEGIN ATOMIC { <SQL procedure statement> ; }... END
+    # <triggered SQL statement> ::= <statement>
+    #   | BEGIN ATOMIC { <statement> ; }... END
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-when-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#triggered-SQL-statement
     - match: \b(?i:when)\b
@@ -1345,7 +1346,7 @@ contexts:
   create-type:
     # used by ANSI SQL, PostgreSQL, T-SQL and Cassandra
     # <user-defined type definition> ::= CREATE TYPE <user-defined type body>
-    # <user-defined type body> ::= <schema-resolved user-defined type name> [ <subtype clause> ]
+    # <user-defined type body> ::= <user-defined type name> [ <subtype clause> ]
     #   [ AS <representation> ] [ <user-defined type option list> ]
     #   [ <method specification list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-definition
@@ -1409,7 +1410,8 @@ contexts:
 
   inside-create-type-as-clause:
     # <representation> ::= <predefined type> | <collection type> | <member list>
-    # <table type definition> ::= CREATE TYPE <type name> AS TABLE ( <column definition> [ , ... ] )
+    # <table type definition> ::= CREATE TYPE <user-defined type name> AS TABLE ( <column
+    #   definition> [ , ... ] )
     # (AS TABLE is T-SQL, not ISO)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#representation
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
@@ -1552,7 +1554,7 @@ contexts:
   compound-statement:
     # <compound statement> ::= [ <beginning label> : ] BEGIN [ [ NOT ] ATOMIC ]
     #   [ <local declaration list> ] [ <local cursor declaration list> ]
-    #   [ <local handler declaration list> ] [ <SQL statement list> ] END [ <ending label> ]
+    #   [ <local handler declaration list> ] [ <statement list> ] END [ <label name> ]
     # (<compound statement> is SQL/PSM, ISO/IEC 9075-4)
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#compound-statement
     - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
@@ -1569,7 +1571,7 @@ contexts:
       push: [compound-statement-list-item, maybe-query-expression-group]
 
   compound-statement-end:
-    # END [ <ending label> ]
+    # END [ <label name> ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#ending-label
     - match: \b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b)
       scope: keyword.control.flow.end.sql
@@ -1601,7 +1603,7 @@ contexts:
     - include: psm-statement-list-item
 
   psm-statement-list-item:
-    # a statement of an <SQL statement list>, nested compound statements included
+    # a statement of a <statement list>, nested compound statements included
     - include: pop-before-terminator
     - include: compound-statement
     - include: psm-statements
@@ -1614,9 +1616,9 @@ contexts:
     - include: statement-labels
     # <if statement> ::= IF <search condition> <if statement then clause>
     #   [ <if statement elseif clause> ... ] [ <if statement else clause> ] END IF
-    # <if statement then clause> ::= THEN <SQL statement list>
-    # <if statement elseif clause> ::= ELSEIF <search condition> THEN <SQL statement list>
-    # <if statement else clause> ::= ELSE <SQL statement list>
+    # <if statement then clause> ::= THEN <statement list>
+    # <if statement elseif clause> ::= ELSEIF <search condition> THEN <statement list>
+    # <if statement else clause> ::= ELSE <statement list>
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-then-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-elseif-clause
@@ -1634,15 +1636,15 @@ contexts:
     - match: \b(?i:case)\b
       scope: keyword.control.conditional.case.sql
       push: [psm-inside-case-statement, psm-case-statement-list-item]
-    # <loop statement> ::= [ <beginning label> : ] LOOP <SQL statement list>
-    #   END LOOP [ <ending label> ]
+    # <loop statement> ::= [ <beginning label> : ] LOOP <statement list>
+    #   END LOOP [ <label name> ]
     # <while statement> ::= [ <beginning label> : ] WHILE <search condition> DO
-    #   <SQL statement list> END WHILE [ <ending label> ]
-    # <repeat statement> ::= [ <beginning label> : ] REPEAT <SQL statement list>
-    #   UNTIL <search condition> END REPEAT [ <ending label> ]
+    #   <statement list> END WHILE [ <label name> ]
+    # <repeat statement> ::= [ <beginning label> : ] REPEAT <statement list>
+    #   UNTIL <search condition> END REPEAT [ <label name> ]
     # <for statement> ::= [ <beginning label> : ] FOR [ <for loop variable name> AS ]
     #   [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
-    #   DO <SQL statement list> END FOR [ <ending label> ]
+    #   DO <statement list> END FOR [ <label name> ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#loop-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#while-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#repeat-statement
@@ -1760,10 +1762,10 @@ contexts:
     - include: psm-statement-list-item
 
   psm-inside-case-statement:
-    # <simple case statement when clause> ::= WHEN <when operand list> THEN <SQL statement list>
+    # <simple case statement when clause> ::= WHEN <when operand list> THEN <statement list>
     # <searched case statement when clause> ::= WHEN <search condition>
-    #   THEN <SQL statement list>
-    # <case statement else clause> ::= ELSE <SQL statement list>
+    #   THEN <statement list>
+    # <case statement else clause> ::= ELSE <statement list>
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#simple-case-statement-when-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#searched-case-statement-when-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#case-statement-else-clause
@@ -1806,7 +1808,7 @@ contexts:
     - include: else-pop
 
   routine-statement:
-    # <SQL routine body> ::= <SQL procedure statement>
+    # <SQL routine body> ::= <statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-routine-body
     - include: pop-before-routine-statement-end
     - include: statement-terminators
@@ -1938,7 +1940,7 @@ contexts:
   drop-function:
     # <drop routine statement> ::= DROP <specific routine designator> <drop behavior>
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
-    #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
+    #   | <routine type> <member name> [ FOR <user-defined type name> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-routine-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
     - match: \b{{ddl_target_routine}}\b
@@ -2017,7 +2019,7 @@ contexts:
   drop-ordering:
     # used by ANSI SQL
     # <drop user-defined ordering statement> ::= DROP ORDERING FOR
-    #   <schema-resolved user-defined type name> <drop behavior>
+    #   <user-defined type name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-user-defined-ordering-statement
     - match: \b(?i:ordering)\b
       scope: keyword.other.ddl.sql
@@ -2096,7 +2098,7 @@ contexts:
   drop-sequence:
     # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
     # <drop sequence generator statement> ::=
-    #   DROP SEQUENCE <sequence generator name> <drop behavior>
+    #   DROP SEQUENCE <sequence name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-sequence-generator-statement
     - match: \b(?i:sequence)\b
       scope: keyword.other.sql
@@ -2141,7 +2143,7 @@ contexts:
   drop-transform:
     # used by ANSI SQL and PostgreSQL
     # <drop transform statement> ::= DROP { TRANSFORM | TRANSFORMS } <transforms to be dropped>
-    #   FOR <schema-resolved user-defined type name> <drop behavior>
+    #   FOR <user-defined type name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transform-statement
     - match: \b(?i:transforms?)\b
       scope: keyword.other.ddl.sql
@@ -2201,7 +2203,7 @@ contexts:
   drop-type:
     # used by ANSI SQL, PostgreSQL, T-SQL and Cassandra
     # <drop data type statement> ::=
-    #   DROP TYPE <schema-resolved user-defined type name> <drop behavior>
+    #   DROP TYPE <user-defined type name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-data-type-statement
     - match: \b(?i:type)\b
       scope: keyword.other.sql
@@ -2238,8 +2240,8 @@ contexts:
   maybe-alter-rename-target:
     # used by PostgreSQL
     # <rename clause> ::= RENAME TO <other name>
-    # <rename column clause> ::= RENAME [ COLUMN | ATTRIBUTE ] <column name> TO <new column name>
-    # <rename constraint clause> ::= RENAME CONSTRAINT <constraint name> TO <new constraint name>
+    # <rename column clause> ::= RENAME [ COLUMN | ATTRIBUTE ] <column name> TO <column name>
+    # <rename constraint clause> ::= RENAME CONSTRAINT <constraint name> TO <constraint name>
     # (vendor extensions, not ISO; each target has its own TO clause)
     # https://www.postgresql.org/docs/current/sql-altertable.html
     # https://www.postgresql.org/docs/current/sql-altertype.html
@@ -2334,7 +2336,7 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
       push: inside-alter-domain-add-action
-    # (DROP <object> starts a new statement)
+    # (DROP <other name> starts a new statement)
     - match: \b(?i:set|drop{{alter_clause_lookahead}})\b
       scope: keyword.other.sql
       push: inside-alter-domain-set-action
@@ -2435,7 +2437,7 @@ contexts:
 
   inside-alter-property-graph-statement:
     - include: graph-element-labels-and-properties
-    # (ALTER | DROP <object> start a new statement)
+    # (ALTER | DROP <other name> start a new statement)
     - match: \b(?i:add|alter{{alter_clause_lookahead}}|drop{{alter_clause_lookahead}})\b
       scope: keyword.other.ddl.sql
       push: inside-alter-property-graph-action
@@ -2530,7 +2532,7 @@ contexts:
   alter-sequence:
     # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
     # <alter sequence generator statement> ::=
-    #   ALTER SEQUENCE <sequence generator name> <alter sequence generator options>
+    #   ALTER SEQUENCE <sequence name> <alter sequence generator options>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-sequence-generator-statement
     - match: \b(?i:sequence)\b
       scope: keyword.other.sql
@@ -2580,7 +2582,7 @@ contexts:
     # <alter table constraint definition> ::=
     #   ALTER CONSTRAINT <constraint name> <constraint enforcement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-table-constraint-definition
-    # (ALTER TABLE and DROP <object> start new statements)
+    # (ALTER TABLE and DROP <other name> start new statements)
     - match: \b(?i:alter)\b(?!\s+(?i:table)\b)
       scope: keyword.other.ddl.sql
       push: inside-alter-table-alter-action
@@ -2785,7 +2787,7 @@ contexts:
   alter-transform:
     # used by ANSI SQL
     # <alter transform statement> ::= ALTER { TRANSFORM | TRANSFORMS } FOR
-    #   <schema-resolved user-defined type name> <alter group> ...
+    #   <user-defined type name> <alter group> ...
     # <alter group> ::= <group name> ( <alter transform action list> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-transform-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-group
@@ -2842,7 +2844,7 @@ contexts:
   alter-type:
     # used by ANSI SQL, PostgreSQL and Cassandra
     # <alter type statement> ::=
-    #   ALTER TYPE <schema-resolved user-defined type name> <alter type action>
+    #   ALTER TYPE <user-defined type name> <alter type action>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-type-statement
     - match: \b(?i:type)\b
       scope: keyword.other.sql
@@ -2860,7 +2862,7 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
       push: inside-alter-type-add-action
-    # (DROP <object> starts a new statement)
+    # (DROP <other name> starts a new statement)
     - match: \b(?i:drop{{alter_clause_lookahead}})\b
       scope: keyword.other.ddl.sql
       push: inside-alter-type-drop-action
@@ -2946,9 +2948,9 @@ contexts:
 
   values-row-groups:
     # <row value constructor> ::= ( <row value constructor element list> ) | ...
-    # <contextually typed row value constructor element> ::= <value expression>
+    # <contextually typed row value constructor element> ::= <expression>
     #   | <contextually typed value specification>
-    # <contextually typed value specification> ::= <implicitly typed value specification>
+    # <contextually typed value specification> ::= <expression>
     #   | <default specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-constructor
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#contextually-typed-row-value-constructor-element
@@ -2967,7 +2969,7 @@ contexts:
   delete-statement:
     # <delete statement: searched> ::= DELETE FROM <target table>
     #   [ FOR PORTION OF <application time period name> FROM <point in time 1>
-    #     TO <point in time 2> ] [ [ AS ] <correlation name> ] [ WHERE <search condition> ]
+    #     TO <point in time 2> ] [ [ AS ] <table alias> ] [ WHERE <search condition> ]
     # <target table> ::= <table name> | ONLY ( <table name> )
     # (DELETE without FROM is a vendor extension)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delete-statement:-searched
@@ -3112,8 +3114,8 @@ contexts:
 ###[ DML MERGE STATEMENTS ]####################################################
 
   merge-statement:
-    # <merge statement> ::= MERGE INTO <target table> [ [ AS ] <merge correlation name> ]
-    #   USING <table reference> ON <search condition> <merge operation specification>
+    # <merge statement> ::= MERGE INTO <target table> [ [ AS ] <table alias> ]
+    #   USING <table or subquery> ON <search condition> <merge operation specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-statement
     - match: \b(?i:merge)\b
       scope: keyword.other.verb.dml.sql
@@ -3315,7 +3317,7 @@ contexts:
       set: inside-set-time-zone-clause
     # <set role statement> ::= SET ROLE <role specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-role-statement
-    # <role specification> ::= <value specification> | NONE
+    # <role specification> ::= <expression> | NONE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-specification
     - match: \b(?i:role)\b
       scope: keyword.other.sql
@@ -3329,14 +3331,14 @@ contexts:
       scope: keyword.other.sql
       set: inside-set-constraints-statement
     # <set schema statement> ::= SET <schema name characteristic>
-    # <schema name characteristic> ::= SCHEMA <value specification>
+    # <schema name characteristic> ::= SCHEMA <expression>
     # <set catalog statement> ::= SET <catalog name characteristic>
-    # <catalog name characteristic> ::= CATALOG <value specification>
+    # <catalog name characteristic> ::= CATALOG <expression>
     # <set names statement> ::= SET <character set name characteristic>
-    # <character set name characteristic> ::= NAMES <value specification>
+    # <character set name characteristic> ::= NAMES <expression>
     # <set path statement> ::= SET <SQL-path characteristic>
-    # <SQL-path characteristic> ::= PATH <value specification>
-    # <set session user identifier statement> ::= SET SESSION AUTHORIZATION <value specification>
+    # <SQL-path characteristic> ::= PATH <expression>
+    # <set session user identifier statement> ::= SET SESSION AUTHORIZATION <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-schema-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-characteristic
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-catalog-statement
@@ -3350,8 +3352,8 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     # <set transform group statement> ::= SET <transform group characteristic>
-    # <transform group characteristic> ::= DEFAULT TRANSFORM GROUP <value specification>
-    #   | TRANSFORM GROUP FOR TYPE <path-resolved user-defined type name> <value specification>
+    # <transform group characteristic> ::= DEFAULT TRANSFORM GROUP <expression>
+    #   | TRANSFORM GROUP FOR TYPE <user-defined type name> <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transform-group-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group-characteristic
     - match: \b(?i:default)\b
@@ -3402,14 +3404,16 @@ contexts:
     - include: variable-names
 
   inside-descriptor-information:
-    # <get descriptor information> ::= <get header information> [ { , <get header information> }... ]
+    # <get descriptor information> ::= <get header information>
+    #   [ { , <get header information> }... ]
     #   | VALUE <item number> <get item information> [ { , <get item information> }... ]
     # <get header information> ::= <simple target specification 1> = <header item name>
     # <get item information> ::= <simple target specification 2> = <descriptor item name>
-    # <set descriptor information> ::= <set header information> [ { , <set header information> }... ]
+    # <set descriptor information> ::= <set header information>
+    #   [ { , <set header information> }... ]
     #   | VALUE <item number> <set item information> [ { , <set item information> }... ]
-    # <set header information> ::= <header item name> = <simple value specification 1>
-    # <set item information> ::= <descriptor item name> = <simple value specification 2>
+    # <set header information> ::= <header item name> = <expression>
+    # <set item information> ::= <descriptor item name> = <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-information
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-information
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#header-item-name
@@ -3464,7 +3468,7 @@ contexts:
     - include: else-pop
 
   maybe-set-time-zone-value:
-    # <set time zone value> ::= <interval value expression> | LOCAL
+    # <set time zone value> ::= <expression> | LOCAL
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-time-zone-value
     - match: \b(?i:local)\b
       scope: constant.language.sql
@@ -3472,8 +3476,8 @@ contexts:
     - include: else-pop
 
   maybe-character-set-for-clause:
-    # <character set specification list> ::= <character set specification>
-    #   [ { , <character set specification> }... ]
+    # <character set specification list> ::= <character set name>
+    #   [ { , <character set name> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-specification-list
     - match: \b(?i:for)\b
       scope: keyword.other.sql
@@ -3553,7 +3557,7 @@ contexts:
   update-statement:
     # <update statement: searched> ::= UPDATE <target table>
     #   [ FOR PORTION OF <application time period name> FROM <point in time 1>
-    #     TO <point in time 2> ] [ [ AS ] <correlation name> ] SET <set clause list>
+    #     TO <point in time 2> ] [ [ AS ] <table alias> ] SET <set clause list>
     #   [ WHERE <search condition> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
     - match: \b(?i:update)\b
@@ -3581,9 +3585,9 @@ contexts:
 
   current-of-clauses:
     # <delete statement: positioned> ::= DELETE FROM <target table>
-    #   [ [ AS ] <correlation name> ] WHERE CURRENT OF <cursor name>
+    #   [ [ AS ] <table alias> ] WHERE CURRENT OF <cursor name>
     # <update statement: positioned> ::= UPDATE <target table>
-    #   [ [ AS ] <correlation name> ] SET <set clause list> WHERE CURRENT OF <cursor name>
+    #   [ [ AS ] <table alias> ] SET <set clause list> WHERE CURRENT OF <cursor name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delete-statement:-positioned
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-positioned
     - match: \b(?i:current)\b
@@ -3645,7 +3649,7 @@ contexts:
     - include: window-clauses
     - include: row-limiting-clauses
     - include: locking-clauses
-    # <returning clause> ::= RETURNING { * | <output expression> [ [ AS ] <output name> ] }
+    # <returning clause> ::= RETURNING { * | <expression> [ [ AS ] <output name> ] }
     #   [ , ... ]
     # (vendor extension: PostgreSQL, SQLite, MariaDB; not ISO)
     # https://www.postgresql.org/docs/current/dml-returning.html
@@ -3686,7 +3690,7 @@ contexts:
     - include: else-pop
 
   maybe-table-reference-list:
-    # <table reference list> ::= <table reference> [ { <comma> <table reference> }... ]
+    # <table reference list> ::= <table or subquery> [ { , <table or subquery> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -3742,7 +3746,7 @@ contexts:
 
   set-clause-list:
     # <set clause list> ::= <set clause> [ { , <set clause> }... ]
-    # <set clause> ::= <set target> <equals operator> <update source>
+    # <set clause> ::= <set target> = <update source>
     #   | <multiple column assignment>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-clause-list
     - include: set-clause-list-end
@@ -3781,7 +3785,7 @@ contexts:
   set-clause-target-variable: []
 
   set-clause-value:
-    # <update source> ::= <value expression> | <contextually typed value specification>
+    # <update source> ::= <expression> | <contextually typed value specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-source
     - include: pop-before-terminator
     - include: pop-before-comma
@@ -3790,7 +3794,7 @@ contexts:
     - include: expressions-or-column-names
 
   target-table-clause:
-    # <target table> [ FOR PORTION OF ... ] [ [ AS ] <correlation name> ]
+    # <target table> [ FOR PORTION OF ... ] [ [ AS ] <table alias> ]
     # of DELETE and UPDATE statements
     - match: (?=\S)
       set:
@@ -3823,7 +3827,7 @@ contexts:
   inside-for-portion-of-clause:
     - match: \b(?i:from|to)\b
       scope: keyword.operator.comparison.sql
-    # <point in time> ::= <value expression> (the correlation name follows)
+    # <point in time> ::= <expression> (the correlation name follows)
     - include: pop-before-reserved-word
     - include: groups
     - include: operators
@@ -3836,10 +3840,10 @@ contexts:
 
   join-clauses:
     # <joined table> ::= <cross join> | <qualified join> | <natural join>
-    # <cross join> ::= <table reference> CROSS JOIN <table factor>
-    # <qualified join> ::= { <table reference> | <partitioned join table> } [ <join type> ] JOIN
-    #   { <table reference> | <partitioned join table> } <join specification>
-    # <natural join> ::= { <table reference> | <partitioned join table> }
+    # <cross join> ::= <table or subquery> CROSS JOIN <table factor>
+    # <qualified join> ::= { <table or subquery> | <partitioned join table> } [ <join type> ] JOIN
+    #   { <table or subquery> | <partitioned join table> } <join specification>
+    # <natural join> ::= { <table or subquery> | <partitioned join table> }
     #   NATURAL [ <join type> ] JOIN { <table factor> | <partitioned join table> }
     # <join type> ::= INNER | <outer join type> [ OUTER ]
     # <outer join type> ::= LEFT | RIGHT | FULL
@@ -3864,7 +3868,7 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.control.conditional.sql
       set: conditional-expression
-    # <named columns join> ::= USING ( <join column list> ) [ AS <join correlation name> ]
+    # <named columns join> ::= USING ( <join column list> ) [ AS <table alias> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#named-columns-join
     - match: \b(?i:using)\b
       scope: keyword.other.sql
@@ -4018,8 +4022,8 @@ contexts:
 
   values-clause:
     # <table value constructor> ::= VALUES <row value expression list>
-    # <row value expression list> ::= <table row value expression>
-    #   [ { , <table row value expression> }... ]
+    # <row value expression list> ::= <expression>
+    #   [ { , <expression> }... ]
     # (a <query expression body> like a SELECT statement)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-expression-list
@@ -4036,7 +4040,7 @@ contexts:
   window-clauses:
     # <window clause> ::= WINDOW <window definition list>
     # <window definition list> ::= <window definition> [ { , <window definition> }... ]
-    # <window definition> ::= <new window name> AS <window specification>
+    # <window definition> ::= <window name> AS <window specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-definition-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-definition
@@ -4263,7 +4267,7 @@ contexts:
     - include: else-pop
 
   with-list-element:
-    # <with list element> ::= <query name> [ ( <column list> ) ] AS <table subquery>
+    # <with list element> ::= <query name> [ ( <column list> ) ] AS <query expression group>
     #   [ <search or cycle clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list-element
     - include: assignment-as-operators
@@ -4450,7 +4454,7 @@ contexts:
     - include: else-statement-list-keywords
 
   psm-end-keywords:
-    # END IF, END { LOOP | WHILE | REPEAT | FOR } [ <ending label> ]
+    # END IF, END { LOOP | WHILE | REPEAT | FOR } [ <label name> ]
     # (END alone ends a compound statement, so these are one keyword each)
     - match: \b(?i:end\s+if)\b
       scope: keyword.control.conditional.endif.sql
@@ -4459,7 +4463,7 @@ contexts:
       push: maybe-label-name
 
   return-keywords:
-    # <return statement> ::= RETURN <return value>
+    # <return statement> ::= RETURN <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
     - match: \b(?i:return)\b
       scope: keyword.control.flow.return.sql
@@ -4606,13 +4610,13 @@ contexts:
     #
     # <host parameter specification> ::= <host parameter name> [ <indicator parameter> ]
     #
-    # <dynamic parameter specification> ::= <question mark>
+    # <dynamic parameter specification> ::= ?
     #
     # <embedded variable specification> ::= <embedded variable name> [ <indicator variable> ]
     #
     # <target array element specification> ::=
     #   <target array reference>
-    #       <left bracket or trigraph> <simple value specification> <right bracket or trigraph>
+    #       [ <simple value specification> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#_6_4_value_specification_and_target_specification
     - match: (?=\S)
       set: [maybe-variable-declaration-separator, expect-variable-name]
@@ -4658,7 +4662,7 @@ contexts:
     # <handler declaration> ::=
     #   DECLARE <handler type> HANDLER FOR <condition value list> <handler action>
     # <handler type> ::= CONTINUE | EXIT | UNDO
-    # <handler action> ::= <SQL procedure statement>
+    # <handler action> ::= <statement>
     # (SQL/PSM, ISO/IEC 9075-4)
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#handler-declaration
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#handler-type
@@ -4806,7 +4810,8 @@ contexts:
   inside-get-diagnostics-statement:
     # <SQL diagnostics information> ::= <statement information> | <condition information>
     #   | <all information>
-    # <statement information item> ::= <simple target specification> = <statement information item name>
+    # <statement information item> ::= <simple target specification> = <statement information item
+    #   name>
     # <condition information> ::= CONDITION <condition number> <condition information item>
     #   [ { , <condition information item> }... ]
     # <condition information item> ::= <simple target specification> =
@@ -4889,7 +4894,7 @@ contexts:
     #   COPY <source descriptor name>  TO <target descriptor name>
     # <copy item descriptor statement> ::=
     #   COPY <source descriptor name>  VALUE <item number 1>
-    #       <left paren>  <copy descriptor options>  <right paren>
+    #       (  <copy descriptor options>  )
     #       TO <target descriptor name>  VALUE <item number 2>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#copy-descriptor-statement
     - match: \b(?i:copy)\b
@@ -5365,7 +5370,7 @@ contexts:
 
   new-specifications:
     # used by ANSI SQL
-    # <new specification> ::= NEW <path-resolved user-defined type name> <SQL argument list>
+    # <new specification> ::= NEW <user-defined type name> <SQL argument list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#new-specification
     - match: \b(?i:new)\b
       scope: keyword.other.new.sql
@@ -5375,7 +5380,7 @@ contexts:
 
   static-method-invocations:
     # used by ANSI SQL and T-SQL
-    # <static method invocation> ::= <path-resolved user-defined type name> :: <method name>
+    # <static method invocation> ::= <user-defined type name> :: <method name>
     #   [ <SQL argument list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#static-method-invocation
     - match: \b{{simple_identifier}}(?=\s*::)
@@ -5396,7 +5401,7 @@ contexts:
 
   table-value-constructors:
     # used by ANSI SQL
-    # <table value constructor by query> ::= TABLE <table subquery>
+    # <table value constructor by query> ::= TABLE <query expression group>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor-by-query
     # (the subquery is a group of the enclosing expression)
     - match: \b(?i:table)\b
@@ -5495,18 +5500,19 @@ contexts:
 
   maybe-collection-value-constructor:
     # <array value constructor by enumeration> ::=
-    #   ARRAY <left bracket or trigraph> <array element list> <right bracket or trigraph>
+    #   ARRAY [ <array element list> ]
     # <multiset value constructor by enumeration> ::=
-    #   MULTISET <left bracket or trigraph> <multiset element list> <right bracket or trigraph>
+    #   MULTISET [ <multiset element list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-value-constructor-by-enumeration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-constructor-by-enumeration
-    # (ARRAY | MULTISET <table subquery>: the subquery is a group of the enclosing expression,
+    # (ARRAY | MULTISET <query expression group>: the subquery is a group of the enclosing
+    #   expression,
     # a following alias names a column)
     - include: collection-constructor-begin
     - include: else-pop
 
   collection-constructor-begin:
-    # <left bracket or trigraph> ... <right bracket or trigraph>
+    # [ ... ]
     - match: \[
       scope: punctuation.section.brackets.begin.sql
       set: inside-collection-element-list
@@ -5546,7 +5552,7 @@ contexts:
       push: expect-constraint-name
 
   next-value-expressions:
-    # <next value expression> ::= NEXT VALUE FOR <sequence generator name>
+    # <next value expression> ::= NEXT VALUE FOR <sequence name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#next-value-expression
     # (the lookahead tells the expression from columns named next)
     - match: \b(?i:(next)\s+(value))\b
@@ -5651,7 +5657,7 @@ contexts:
     - include: column-declarations
 
   column-declarations:
-    # <column definition> ::= <column name> [ <data type or domain name> ]
+    # <column definition> ::= <column name> [ <data type> ]
     #   [ <default clause> | <identity column specification> | <generation clause>
     #   | <system time period start column specification>
     #   | <system time period end column specification> ]
@@ -5809,7 +5815,7 @@ contexts:
     - include: else-pop
 
   inside-generated-as-clause:
-    # <generation expression> ::= ( <value expression> )
+    # <generation expression> ::= ( <expression> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generation-expression
     - include: group
     - match: \b(?i:identity)\b
@@ -5985,7 +5991,7 @@ contexts:
   built-in-aggregate-function-calls:
     # <aggregate function> ::= COUNT ( * ) [ <filter clause> ]
     #   | <general set function> [ <filter clause> ] | ...
-    # <general set function> ::= <set function type> ( [ <set quantifier> ] <value expression> )
+    # <general set function> ::= <set function type> ( [ <set quantifier> ] <expression> )
     # <computational operation> ::= AVG | MAX | MIN | SUM | EVERY | ANY | SOME | COUNT
     #   | STDDEV_POP | STDDEV_SAMP | VAR_SAMP | VAR_POP | COLLECT | FUSION | INTERSECTION
     # <binary set function type> ::= COVAR_POP | COVAR_SAMP | CORR | REGR_SLOPE
@@ -6003,7 +6009,7 @@ contexts:
     - match: \b{{aggregate_functions}}(?=\s*\()
       scope: support.function.aggregate.sql
       push: maybe-function-call-argument-list
-    # <listagg set function> ::= LISTAGG ( [ <set quantifier> ] <character value expression> ,
+    # <listagg set function> ::= LISTAGG ( [ <set quantifier> ] <expression> ,
     #   <listagg separator> [ <listagg overflow clause> ] ) <within group specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#listagg-set-function
     - match: \b(?i:listagg)(?=\s*\()
@@ -6036,7 +6042,7 @@ contexts:
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     # <array aggregate function> ::=
-    #   ARRAY_AGG ( <value expression> [ ORDER BY <sort specification list> ] )
+    #   ARRAY_AGG ( <expression> [ ORDER BY <sort specification list> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-aggregate-function
     - include: sort-order-keywords
     - include: distinct-quantifiers
@@ -6133,7 +6139,7 @@ contexts:
     #   | <current time value function> | <current timestamp value function>
     #   | <current local time value function> | <current local timestamp value function>
     # (CURRENT_CATALOG, CURRENT_SCHEMA, CURRENT_PATH, CURRENT_DEFAULT_TRANSFORM_GROUP and
-    # CURRENT_TRANSFORM_GROUP_FOR_TYPE <path-resolved user-defined type name> are
+    # CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name> are
     # <general value specification>s)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#datetime-value-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
@@ -6171,7 +6177,7 @@ contexts:
     #   JSON_EXISTS ( <JSON API common syntax> [ <JSON exists error behavior> ON ERROR ] )
     # <JSON API common syntax> ::= <JSON context item> , <JSON path specification>
     #   [ AS <JSON table path name> ] [ <JSON passing clause> ]
-    # SQL:2023 (T801, T802): <JSON function> ::= JSON ( <string value expression>
+    # SQL:2023 (T801, T802): <JSON function> ::= JSON ( <expression>
     #   [ FORMAT JSON ] [ { WITH | WITHOUT } UNIQUE [ KEYS ] ] )
     # (JSON_SERIALIZE and JSON_SCALAR are SQL:2023 as well)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-function
@@ -6184,20 +6190,20 @@ contexts:
     - match: \b(?i:json(?:_(?:objectagg|object|arrayagg|array|value|query|exists|table|serialize|scalar))?)(?=\s*\()
       scope: support.function.sql
       push: maybe-json-function-argument-list
-    # <character position expression> ::= POSITION ( <character value expression 1> IN
-    #   <character value expression 2> [ USING <char length units> ] )
-    # <character substring function> ::= SUBSTRING ( <character value expression>
+    # <character position expression> ::= POSITION ( <expression> IN
+    #   <expression> [ USING <char length units> ] )
+    # <character substring function> ::= SUBSTRING ( <expression>
     #   FROM <start position> [ FOR <string length> ] [ USING <char length units> ] )
-    # <regular expression substring function> ::= SUBSTRING ( <character value expression>
-    #   SIMILAR <character value expression> ESCAPE <escape character> )
+    # <regular expression substring function> ::= SUBSTRING ( <expression>
+    #   SIMILAR <expression> ESCAPE <escape character> )
     # <trim function> ::= TRIM ( <trim operands> )
     # <trim operands> ::= [ [ <trim specification> ] [ <trim character> ] FROM ] <trim source>
     # <trim specification> ::= LEADING | TRAILING | BOTH
-    # <character overlay function> ::= OVERLAY ( <character value expression>
-    #   PLACING <character value expression> FROM <start position> [ FOR <string length> ]
+    # <character overlay function> ::= OVERLAY ( <expression>
+    #   PLACING <expression> FROM <start position> [ FOR <string length> ]
     #   [ USING <char length units> ] )
     # <char length expression> ::= { CHAR_LENGTH | CHARACTER_LENGTH }
-    #   ( <character value expression> [ USING <char length units> ] )
+    #   ( <expression> [ USING <char length units> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#char-length-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#position-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-position-expression
@@ -6211,17 +6217,17 @@ contexts:
       scope: support.function.sql
       push: maybe-special-function-argument-list
     # <character transliteration> ::=
-    #   TRANSLATE ( <character value expression> USING <transliteration name> )
-    # <transcoding> ::= CONVERT ( <character value expression> USING <transcoding name> )
+    #   TRANSLATE ( <expression> USING <transliteration name> )
+    # <transcoding> ::= CONVERT ( <expression> USING <transcoding name> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-transliteration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transcoding
     - match: \b(?i:translate|convert)(?=\s*\()
       scope: support.function.sql
       push: maybe-transcoding-argument-list
-    # <normalize function> ::= NORMALIZE ( <character value expression>
+    # <normalize function> ::= NORMALIZE ( <expression>
     #   [ , <normal form> [ , <normalize function result length> ] ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normalize-function
-    # <nth value function> ::= NTH_VALUE ( <value expression> , <nth row> )
+    # <nth value function> ::= NTH_VALUE ( <expression> , <nth row> )
     #   [ <from first or last> ] [ <null treatment> ]
     # <from first or last> ::= FROM FIRST | FROM LAST
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nth-value-function
@@ -6258,7 +6264,7 @@ contexts:
   maybe-cast-argument-list:
     # <cast specification> ::=
     #   CAST ( <cast operand> AS <cast target> [ FORMAT <cast template> ] )
-    # <cast operand> ::= <value expression> | <implicitly typed value specification>
+    # <cast operand> ::= <expression> | <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-operand
     - meta_scope: meta.function-call.sql
@@ -6321,7 +6327,7 @@ contexts:
     #   [ <JSON input clause> ] [ <JSON output clause> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
     - include: select-statements
-    # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <JSON value expression>
+    # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <expression>
     #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
     #   [ <JSON output clause> ] )
     # <JSON array aggregate order by clause> ::= ORDER BY <sort specification list>
@@ -6442,7 +6448,7 @@ contexts:
     # <routine invocation> ::= <routine name> <SQL argument list>
     # <routine name> ::= [ <schema name> <period> ] <qualified identifier>
     # <direct invocation> ::=
-    #   <value expression primary> <period> <method name> [ <SQL argument list> ]
+    #   <expression> <period> <method name> [ <SQL argument list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-name
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#direct-invocation
@@ -6474,9 +6480,9 @@ contexts:
   table-arguments:
     # used by ANSI SQL
     # <table argument> ::= <table argument proper>
-    #   [ [ AS ] <table argument correlation name> [ <parenthesized derived column list> ] ]
+    #   [ [ AS ] <table alias> [ <parenthesized derived column list> ] ]
     #   [ <table argument partitioning> ] [ <table argument pruning> ] [ <table argument ordering> ]
-    # <table argument proper> ::= TABLE ( <table or query name> ) | TABLE <table subquery>
+    # <table argument proper> ::= TABLE ( <table name> ) | TABLE <query expression group>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-proper
     - match: \b(?i:table)\b
@@ -6553,7 +6559,7 @@ contexts:
   maybe-function-parameter-list:
     # <SQL parameter declaration list> ::=
     #   ( [ <SQL parameter declaration> [ { , <SQL parameter declaration> }... ] ] )
-    # <SQL parameter declaration> ::= [ <parameter mode> ] [ <SQL parameter name> ]
+    # <SQL parameter declaration> ::= [ <parameter mode> ] [ <parameter name> ]
     #   <parameter type> [ RESULT ] [ DEFAULT <parameter default> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
@@ -6568,7 +6574,7 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
-    # <SQL parameter declaration> ::= [ <parameter mode> ] [ <SQL parameter name> ]
+    # <SQL parameter declaration> ::= [ <parameter mode> ] [ <parameter name> ]
     #   <parameter type> [ RESULT ] [ DEFAULT <parameter default> ]
     # <parameter type> ::= <data type> [ <locator indication> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
@@ -6637,7 +6643,7 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: expect-locator-or-function-body
-    # <SQL routine body> ::= <SQL procedure statement> (a single statement or a labeled
+    # <SQL routine body> ::= <statement> (a single statement or a labeled
     # compound statement)
     - match: |-
         (?x)(?=
@@ -6767,7 +6773,7 @@ contexts:
     - include: else-pop
 
   maybe-group-specification-for-type:
-    # <group specification> ::= <group name> FOR TYPE <path-resolved user-defined type name>
+    # <group specification> ::= <group name> FOR TYPE <user-defined type name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#group-specification
     - match: \b(?i:for)\b
       scope: keyword.other.sql
@@ -7152,11 +7158,11 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
     - meta_include_prototype: false
     - include: comments
-    # <lateral derived table> ::= LATERAL <table subquery>
+    # <lateral derived table> ::= LATERAL <query expression group>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#lateral-derived-table
     - match: \b(?i:lateral)\b
       scope: keyword.other.dml.sql
-    # <only spec> ::= ONLY ( <table or query name> )
+    # <only spec> ::= ONLY ( <table name> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#only-spec
     - match: (?=\b(?i:only)\b)
       set:
@@ -7174,11 +7180,9 @@ contexts:
     - include: else-pop
 
   maybe-table-alias:
-    # <correlation or recognition> ::= [ AS ] <correlation name>
+    # <correlation or recognition> ::= [ AS ] <table alias>
     #   [ <parenthesized derived column list> ] | <row pattern recognition clause and name>
-    # <correlation name> ::= <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-or-recognition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-name
     - include: pop-before-reserved-word
     - include: sample-clauses
     - include: with-ordinality-clauses
@@ -7229,7 +7233,7 @@ contexts:
     # <row pattern subset item> ::=
     #   <row pattern subset item variable name> = ( <row pattern subset rhs> )
     # <row pattern definition> ::=
-    #   <row pattern definition variable name> AS <row pattern definition search condition>
+    #   <row pattern definition variable name> AS <search condition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-subset-item
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-definition
     - match: \b({{simple_identifier}})\s*(=)(?=\s*\()
@@ -7266,8 +7270,8 @@ contexts:
   inside-row-pattern:
     # <row pattern> ::= <row pattern term> | <row pattern alternation>
     # <row pattern quantifier> ::= * [ ? ] | + [ ? ] | ? [ ? ]
-    #   | <left brace> [ <unsigned integer> ] , [ <unsigned integer> ] <right brace> [ ? ]
-    #   | <left brace> <unsigned integer> <right brace>
+    #   | { [ <unsigned integer> ] , [ <unsigned integer> ] } [ ? ]
+    #   | { <unsigned integer> }
     # row pattern variables and quantifiers, e.g. ( a b+ c* | d{2,3} )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-quantifier
@@ -7422,7 +7426,7 @@ contexts:
     - include: immediately-pop
 
   table-subquery:
-    # <derived table> ::= <table subquery>
+    # <derived table> ::= <query expression group>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-table
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -7436,7 +7440,8 @@ contexts:
   grant:
     - include: comma-separators
     - include: grant-to-clauses
-    # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name> | ...
+    # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name>
+    #   | ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
     - include: grant-on-clauses
     # <grantor> ::= CURRENT_USER | CURRENT_ROLE
@@ -7465,7 +7470,7 @@ contexts:
 
   inside-grant-on-clause:
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
-    #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
+    #   | <routine type> <member name> [ FOR <user-defined type name> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
     - match: \b{{routine_type_modifiers}}\b
       scope: storage.modifier.sql
@@ -7612,7 +7617,7 @@ contexts:
       pop: 1
 
   maybe-sign:
-    # <sign> ::= <plus sign> | <minus sign>
+    # <sign> ::= + | -
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sign
     - match: '[-+]'
       scope: keyword.operator.arithmetic.sql
@@ -7656,13 +7661,13 @@ contexts:
       push: inside-is-predicate
 
   inside-is-predicate:
-    # <null predicate> ::= <row value predicand> IS [ NOT ] NULL
+    # <null predicate> ::= <expression> IS [ NOT ] NULL
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-predicate
-    # <boolean test> ::= <boolean primary> [ IS [ NOT ] <truth value> ]
+    # <boolean test> ::= <expression> [ IS [ NOT ] <truth value> ]
     # NULL and the truth values are matched as constants by the enclosing context
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-test
     - include: not-operators
-    # <distinct predicate> ::= <row value predicand> IS [ NOT ] DISTINCT FROM <row value predicand>
+    # <distinct predicate> ::= <expression> IS [ NOT ] DISTINCT FROM <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#distinct-predicate
     - match: \b(?i:distinct)\b
       scope: keyword.operator.comparison.sql
@@ -7686,7 +7691,7 @@ contexts:
     - match: \b(?i:labeled)\b
       scope: keyword.operator.comparison.sql
       set: maybe-graph-label-expression
-    # <JSON predicate> ::= <string value expression> [ <JSON input clause> ] IS [ NOT ] JSON
+    # <JSON predicate> ::= <expression> [ <JSON input clause> ] IS [ NOT ] JSON
     #   [ <JSON predicate type constraint> ] [ <JSON key uniqueness constraint> ]
     # <JSON predicate type constraint> ::= VALUE | ARRAY | OBJECT | SCALAR
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-predicate
@@ -7696,7 +7701,7 @@ contexts:
       set:
         - maybe-json-key-uniqueness-constraint
         - maybe-json-predicate-type
-    # <normalized predicate> ::= <row value predicand> IS [ NOT ] [ <normal form> ] NORMALIZED
+    # <normalized predicate> ::= <expression> IS [ NOT ] [ <normal form> ] NORMALIZED
     # <normal form> ::= NFC | NFD | NFKC | NFKD
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normalized-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#normal-form
@@ -7751,9 +7756,10 @@ contexts:
     - include: else-pop
 
   inside-user-defined-type-name-list:
-    # <type list> ::= <user-defined type specification> [ { , <user-defined type specification> }... ]
-    # <user-defined type specification> ::= <path-resolved user-defined type name>
-    #   | ONLY <path-resolved user-defined type name>
+    # <type list> ::= <user-defined type specification>
+    #   [ { , <user-defined type specification> }... ]
+    # <user-defined type specification> ::= <user-defined type name>
+    #   | ONLY <user-defined type name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#type-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exclusive-user-defined-type-specification
     - meta_scope: meta.group.sql
@@ -7777,9 +7783,9 @@ contexts:
       push:
         - maybe-xquery-option-flag-keyword
         - maybe-single-string
-    # <like predicate> ::= <row value predicand> [ NOT ] LIKE <pattern>
+    # <like predicate> ::= <expression> [ NOT ] LIKE <pattern>
     #   [ ESCAPE <escape character> ]
-    # <similar predicate> ::= <row value predicand> [ NOT ] SIMILAR TO <pattern>
+    # <similar predicate> ::= <expression> [ NOT ] SIMILAR TO <pattern>
     #   [ ESCAPE <escape character> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#similar-predicate
@@ -7998,7 +8004,7 @@ contexts:
   inside-cast-with-clause:
     # <cast function> ::= <specific routine designator>
     # <specific routine designator> ::= SPECIFIC <routine type> <specific name>
-    #   | <routine type> <member name> [ FOR <schema-resolved user-defined type name> ]
+    #   | <routine type> <member name> [ FOR <user-defined type name> ]
     # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE
     #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
     # <cast function clause> ::= WITH FUNCTION <function name> [ ( <data type> [ , ... ] ) ]
@@ -8061,7 +8067,7 @@ contexts:
 ###[ CHARACTER SET CLAUSES ]###################################################
 
   character-set-clauses:
-    # CHARACTER SET <character set specification>
+    # CHARACTER SET <character set name>
     - match: \b(?i:character)\b
       scope: keyword.other.sql
       push: maybe-character-set-keyword
@@ -8123,7 +8129,7 @@ contexts:
     # <method specification designator> ::= SPECIFIC METHOD <specific method name>
     #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD <method name>
     #   <SQL parameter declaration list> [ <returns clause> ]
-    #   FOR <schema-resolved user-defined type name>
+    #   FOR <user-defined type name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#method-specification-designator
     - match: \b(?i:for)\b
       scope: keyword.other.sql
@@ -8139,7 +8145,7 @@ contexts:
 
   into-clauses:
     # <output using clause> ::= <into arguments> | <into descriptor>
-    #   <into arguments> ::= INTO <into argument>  [ { <comma>  <into argument>  }... ]
+    #   <into arguments> ::= INTO <into argument>  [ { ,  <into argument>  }... ]
     #   <into argument> ::= <target specification>
     #   <into descriptor> ::= INTO [ SQL ] DESCRIPTOR <descriptor name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#output-using-clause
@@ -8227,7 +8233,7 @@ contexts:
       scope: keyword.other.json.sql
       push: maybe-json-table-plan-clause
     # <JSON constructor null clause> ::= NULL ON NULL | ABSENT ON NULL
-    # <JSON value empty behavior> ::= ERROR | NULL | DEFAULT <value expression> ON EMPTY
+    # <JSON value empty behavior> ::= ERROR | NULL | DEFAULT <expression> ON EMPTY
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-constructor-null-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-empty-behavior
     - match: \b(?i:default)\b(?=\s+\S+\s+(?i:on\s+(?:empty|error))\b)
@@ -8251,8 +8257,8 @@ contexts:
       push:
         - without-clause-meta
         - inside-json-with-clause
-    # <JSON name and value> ::= [ KEY ] <JSON name> VALUE <JSON value expression>
-    #   | <JSON name> : <JSON value expression>
+    # <JSON name and value> ::= [ KEY ] <JSON name> VALUE <expression>
+    #   | <JSON name> : <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-name-and-value
     - include: key-value-separators
 
@@ -8363,16 +8369,19 @@ contexts:
     - include: expect-type
 
   inside-json-table-column-definition:
-    # <JSON table formatted column definition> ::= <column name> <data type> FORMAT <JSON representation>
-    #   [ PATH <JSON table column path specification> ] [ <JSON table formatted column wrapper behavior>
+    # <JSON table formatted column definition> ::= <column name> <data type> FORMAT <JSON
+    #   representation>
+    #   [ PATH <JSON table column path specification> ]
+    #   [ <JSON table formatted column wrapper behavior>
     #   WRAPPER ] [ <JSON table formatted column quotes behavior> QUOTES [ ON SCALAR STRING ] ]
     #   [ <JSON table formatted column empty behavior> ON EMPTY ]
     #   [ <JSON table formatted column error behavior> ON ERROR ]
-    # <JSON table column empty behavior> ::= ERROR | NULL | DEFAULT <value expression>
+    # <JSON table column empty behavior> ::= ERROR | NULL | DEFAULT <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-formatted-column-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-column-empty-behavior
     # <JSON table exists column definition> ::= <column name> <data type> EXISTS
-    #   [ PATH <JSON table column path specification> ] [ { TRUE | FALSE | UNKNOWN | ERROR } ON ERROR ]
+    #   [ PATH <JSON table column path specification> ] [ { TRUE | FALSE | UNKNOWN
+    #   | ERROR } ON ERROR ]
     # (a vendor extension of PostgreSQL, MySQL and Oracle)
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-SQLJSON-TABLE
     - include: pop-before-terminator
@@ -8456,7 +8465,7 @@ contexts:
     - include: else-pop
 
   table-name-clause:
-    # <explicit table> ::= TABLE <table or query name>
+    # <explicit table> ::= TABLE <table name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
     - match: \b(?i:table)\b
       scope: keyword.other.sql
@@ -8466,7 +8475,7 @@ contexts:
 
   using-clauses:
     # <input using clause> ::= <using arguments> | <using input descriptor>
-    #   <using arguments> ::= USING <using argument>  [ { <comma>  <using argument>  }... ]
+    #   <using arguments> ::= USING <using argument>  [ { ,  <using argument>  }... ]
     #   <using argument> ::= <general value specification>
     #   <using input descriptor> ::= <using descriptor>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#input-using-clause
@@ -8499,7 +8508,7 @@ contexts:
     #   | CURRENT_PATH
     #   | CURRENT_ROLE
     #   | CURRENT_SCHEMA
-    #   | CURRENT_TRANSFORM_GROUP_FOR_TYPE <path-resolved user-defined type name>
+    #   | CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name>
     #   | CURRENT_USER
     #   | SESSION_USER
     #   | SYSTEM_USER
@@ -8521,7 +8530,7 @@ contexts:
 
   collation-for-clauses:
     # <current collation specification> ::=
-    #   COLLATION FOR <left paren> <string value expression> <right paren>
+    #   COLLATION FOR ( <expression> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#current-collation-specification
     - match: \b(?i:collation)\b
       scope: keyword.other.sql
@@ -8620,7 +8629,7 @@ contexts:
 
   maybe-after-type:
     # <predefined type> ::= <character string type>
-    #   [ CHARACTER SET <character set specification> ] [ <collate clause> ] | ...
+    #   [ CHARACTER SET <character set name> ] [ <collate clause> ] | ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
     # hook: dialects prepend type suffixes (PostgreSQL array bounds)
     - include: character-set-clauses
@@ -8710,7 +8719,7 @@ contexts:
   maybe-type-modifier:
     - include: type-modifier-keywords
     # <array type> ::= <data type> ARRAY
-    #   [ <left bracket or trigraph> <maximum cardinality> <right bracket or trigraph> ]
+    #   [ [ <maximum cardinality> ] ]
     # <multiset type> ::= <data type> MULTISET
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-type
@@ -8745,7 +8754,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-name
     - match: '{{name_begin}}'
       push: [maybe-operator, column-name-meta, single-identifier]
-    # <field reference> ::= <value expression primary> . <field name>
+    # <field reference> ::= <expression> . <field name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#field-reference
     - match: (?=\.)
       push: [maybe-operator, column-name-meta, maybe-identifier-accessor]
@@ -9035,8 +9044,8 @@ contexts:
       set: [maybe-after-table-alias-name, table-alias-name-meta, single-identifier]
 
   maybe-after-table-alias-name:
-    # <table factor> ::= <table primary> [ <sample clause> ]
-    # (the <table primary> includes the correlation name)
+    # <table factor> ::= <table or subquery> [ <sample clause> ]
+    # (the <table or subquery> includes the correlation name)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-factor
     - include: sample-clauses
     - include: else-pop
@@ -9270,8 +9279,8 @@ contexts:
 
   unicode-delimited-identifier-part:
     # used by ANSI SQL and PostgreSQL
-    # <Unicode delimited identifier> ::= U <ampersand> <double quote> <Unicode delimiter body>
-    #   <double quote> <Unicode escape specifier>
+    # <Unicode delimited identifier> ::= U & " <Unicode delimiter body>
+    #   " <Unicode escape specifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-delimited-identifier
     - match: (?i:U&)\"
       scope: punctuation.definition.identifier.begin.sql
@@ -9302,7 +9311,7 @@ contexts:
     #   | <Unicode delimited identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identifier
     # <regular identifier> ::= <identifier body>
-    # <delimited identifier> ::= <double quote> <delimited identifier body> <double quote>
+    # <delimited identifier> ::= " <delimited identifier body> "
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-identifier
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#delimited-identifier
     # ANSI only knows double-quoted "delimited identifiers".
@@ -9433,8 +9442,8 @@ contexts:
     # SQL:2023 (T661, T662; ISO/IEC 9075-2:2023 5.3 <literal>, no public grammar):
     # <unsigned integer> ::= <decimal integer> | <hexadecimal integer>
     #   | <octal integer> | <binary integer>
-    # <hexadecimal integer> ::= 0X [ <underscore> ] <hexit> [ { [ <underscore> ] <hexit> }... ]
-    # <digits> ::= <digit> [ { [ <underscore> ] <digit> }... ]
+    # <hexadecimal integer> ::= 0X [ _ ] <hexit> [ { [ _ ] <hexit> }... ]
+    # <digits> ::= <digit> [ { [ _ ] <digit> }... ]
     # same rules in PostgreSQL:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-CONSTANTS-NUMERIC
     - match: \b({{hex_integer_prefix}})({{hex_digits}})\b
@@ -9501,9 +9510,9 @@ contexts:
 
   single-quoted-unicode-strings:
     # used by ANSI SQL and PostgreSQL
-    # <Unicode character string literal> ::= [ <introducer> <character set specification> ]
-    #   U <ampersand> <quote> [ <Unicode representation> ... ] <quote>
-    #   [ { <separator> <quote> [ <Unicode representation> ... ] <quote> }... ]
+    # <Unicode character string literal> ::= [ <introducer> <character set name> ]
+    #   U & ' [ <Unicode representation> ... ] '
+    #   [ { <separator> ' [ <Unicode representation> ... ] ' }... ]
     #   <Unicode escape specifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
     - match: \b(?i:U&)\'
@@ -9514,9 +9523,9 @@ contexts:
 
   single-quoted-unicode-string:
     # used by ANSI SQL and PostgreSQL
-    # <Unicode character string literal> ::= [ <introducer> <character set specification> ]
-    #   U <ampersand> <quote> [ <Unicode representation> ... ] <quote>
-    #   [ { <separator> <quote> [ <Unicode representation> ... ] <quote> }... ]
+    # <Unicode character string literal> ::= [ <introducer> <character set name> ]
+    #   U & ' [ <Unicode representation> ... ] '
+    #   [ { <separator> ' [ <Unicode representation> ... ] ' }... ]
     #   <Unicode escape specifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
     - match: \b(?i:U&)\'
@@ -9539,7 +9548,7 @@ contexts:
       pop: 1
 
   single-quoted-string-escapes:
-    # <quote symbol> ::= <quote> <quote>
+    # <quote symbol> ::= ' '
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quote-symbol
     - match: \'\'
       scope: constant.character.escape.sql
@@ -9551,7 +9560,7 @@ contexts:
   string-prototype: []
 
   maybe-unicode-escape-specifier:
-    # <Unicode escape specifier> ::= [ UESCAPE <quote> <Unicode escape character> <quote> ]
+    # <Unicode escape specifier> ::= [ UESCAPE ' <Unicode escape character> ' ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-escape-specifier
     - match: \b(?i:uescape)\b
       scope: keyword.other.sql
@@ -9578,8 +9587,8 @@ contexts:
     - include: single-quoted-string
 
   single-quoted-charset-strings:
-    # <character string literal> ::= [ <introducer> <character set specification> ]
-    #   <quote> [ <character representation> ... ] <quote> [ ... ]
+    # <character string literal> ::= [ <introducer> <character set name> ]
+    #   ' [ <character representation> ... ] ' [ ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
     - match: \b(_\w+)(\')
       captures:
@@ -9588,8 +9597,8 @@ contexts:
       push: inside-single-quoted-string
 
   single-quoted-charset-string:
-    # <character string literal> ::= [ <introducer> <character set specification> ]
-    #   <quote> [ <character representation> ... ] <quote> [ ... ]
+    # <character string literal> ::= [ <introducer> <character set name> ]
+    #   ' [ <character representation> ... ] ' [ ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
     - match: \b(_\w+)(\')
       captures:
@@ -9598,16 +9607,16 @@ contexts:
       set: inside-single-quoted-string
 
   single-quoted-hex-strings:
-    # <binary string literal> ::= X <quote> [ <space> ... ]
-    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] <quote> [ ... ]
+    # <binary string literal> ::= X ' [ <space> ... ]
+    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] ' [ ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
     - match: \b(?i:X)\'
       scope: punctuation.definition.string.begin.sql
       push: inside-single-quoted-hex-string
 
   single-quoted-hex-string:
-    # <binary string literal> ::= X <quote> [ <space> ... ]
-    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] <quote> [ ... ]
+    # <binary string literal> ::= X ' [ <space> ... ]
+    #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] ' [ ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
     - match: \b(?i:X)\'
       scope: punctuation.definition.string.begin.sql
@@ -9622,7 +9631,7 @@ contexts:
 
   single-quoted-national-strings:
     # <national character string literal> ::=
-    #   N <quote> [ <character representation> ... ] <quote> [ ... ]
+    #   N ' [ <character representation> ... ] ' [ ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
     - match: \b(?i:N)\'
       scope: punctuation.definition.string.begin.sql
@@ -9630,7 +9639,7 @@ contexts:
 
   single-quoted-national-string:
     # <national character string literal> ::=
-    #   N <quote> [ <character representation> ... ] <quote> [ ... ]
+    #   N ' [ <character representation> ... ] ' [ ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
     - match: \b(?i:N)\'
       scope: punctuation.definition.string.begin.sql
@@ -9676,7 +9685,7 @@ contexts:
 
   dereference-operators:
     # used by ANSI SQL
-    # <dereference operation> ::= <reference value expression> -> <attribute name>
+    # <dereference operation> ::= <expression> -> <attribute name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dereference-operation
     - match: '->'
       scope: punctuation.accessor.arrow.sql
@@ -9693,7 +9702,7 @@ contexts:
     - include: comments
     # (other operators and predicates are left to the enclosing expression; these precede
     # the assignment operators)
-    # <named argument specification> ::= <SQL parameter name> => <named argument SQL argument>
+    # <named argument specification> ::= <parameter name> => <named argument SQL argument>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#named-argument-specification
     - match: '=>'
       scope: keyword.operator.assignment.sql
@@ -9718,7 +9727,7 @@ contexts:
       scope: keyword.operator.assignment.sql
 
   maybe-quantifier:
-    # <quantified comparison predicate part 2> ::= <comp op> <quantifier> <table subquery>
+    # <quantified comparison predicate part 2> ::= <comp op> <quantifier> <query expression group>
     # <quantifier> ::= <all> | <some>
     # <all> ::= ALL
     # <some> ::= SOME | ANY
@@ -9775,7 +9784,7 @@ contexts:
 
   operators:
     # <comp op> ::= = | <> | < | > | <= | >=
-    # <concatenation> ::= <character value expression> || <character factor>
+    # <concatenation> ::= <expression> || <character factor>
     # <numeric value expression> ::= <term> | <numeric value expression> + <term>
     #   | <numeric value expression> - <term>
     # <term> ::= <factor> | <term> * <factor> | <term> / <factor>
@@ -9795,16 +9804,17 @@ contexts:
 
   logical-operators:
     - include: is-predicates
-    # <in predicate> ::= <row value predicand> [ NOT ] IN <in predicate value>
+    # <in predicate> ::= <expression> [ NOT ] IN <in predicate value>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
     - match: \b(?i:in)\b
       scope: keyword.operator.comparison.sql
-    # <overlaps predicate part 2> ::= OVERLAPS <row value predicand 2>
+    # <overlaps predicate part 2> ::= OVERLAPS <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
     - match: \b(?i:overlaps)\b(?=\s*\()
       scope: keyword.operator.comparison.sql
-    # <unique predicate> ::= UNIQUE <table subquery>
-    # <match predicate part 2> ::= MATCH [ UNIQUE ] [ SIMPLE | PARTIAL | FULL ] <table subquery>
+    # <unique predicate> ::= UNIQUE <query expression group>
+    # <match predicate part 2> ::= MATCH [ UNIQUE ] [ SIMPLE | PARTIAL
+    #   | FULL ] <query expression group>
     # UNIQUE and MATCH predicates take a table subquery
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2
@@ -9816,11 +9826,11 @@ contexts:
         (?= \s+ (?i: unique | simple | partial | full ) \b | \s* \( \s* {{subquery_start}} \b )
       scope: keyword.operator.comparison.sql
       push: maybe-match-predicate-keyword
-    # <exists predicate> ::= EXISTS <table subquery>
+    # <exists predicate> ::= EXISTS <query expression group>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
     - include: exists-keywords
     # <between predicate part 2> ::= [ NOT ] BETWEEN [ ASYMMETRIC | SYMMETRIC ]
-    #   <row value predicand> AND <row value predicand>
+    #   <expression> AND <expression>
     # <boolean value expression> ::= <boolean term> | <boolean value expression> OR <boolean term>
     # <boolean term> ::= <boolean factor> | <boolean term> AND <boolean factor>
     # <boolean factor> ::= [ NOT ] <boolean test>
@@ -9855,7 +9865,8 @@ contexts:
     # used by ANSI SQL
     # <period predicate> ::= <period predicand 1> { OVERLAPS | EQUALS | CONTAINS | PRECEDES
     #   | SUCCEEDS | IMMEDIATELY PRECEDES | IMMEDIATELY SUCCEEDS } <period predicand 2>
-    # <period predicand> ::= <period reference> | PERIOD ( <period start value> , <period end value> )
+    # <period predicand> ::= <period reference>
+    #   | PERIOD ( <period start value> , <period end value> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicand
     - match: \b(?i:overlaps|equals|contains|immediately|precedes|succeeds)\b
@@ -9868,15 +9879,15 @@ contexts:
 ###[ VARIABLES ]###############################################################
 
   dynamic-parameters:
-    # <dynamic parameter specification> ::= <question mark>
+    # <dynamic parameter specification> ::= ?
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dynamic-parameter-specification
     - match: \?
       scope: constant.other.wildcard.questionmark.sql
 
   host-parameters:
-    # <embedded variable name> ::= <colon> <host identifier>
+    # <embedded variable name> ::= : <host identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#embedded-variable-name
-    # <host parameter name> ::= <colon> <identifier>
+    # <host parameter name> ::= : <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#host-parameter-name
     - match: ':{{simple_identifier_begin}}'
       scope: punctuation.definition.variable.sql
@@ -10032,7 +10043,7 @@ variables:
   # loop body, keywords followed by a loop condition
   loop_keywords: (?!)
   loop_condition_keywords: (?!)
-  # USING <index method> (index-methods)
+  # USING <index method name> (index-methods)
   index_methods: (?!)
 
   # object types of roles: users are roles (PostgreSQL adds GROUP)
@@ -10108,7 +10119,7 @@ variables:
     (?xi: procedure | function | routine )
   # routine types of CREATE | ALTER | DROP (ISO SQL adds METHOD)
   ddl_target_routine: '{{ddl_target_function}}'
-  # ANSI/ISO SQL schema objects: ALTER | DROP <object> ends ALTER statements,
+  # ANSI/ISO SQL schema objects: ALTER | DROP <other name> ends ALTER statements,
   # <object type> of privileges
   ddl_target_other: |-
     (?xi: assertion | collation | domain | graph | role | schema
@@ -10128,7 +10139,7 @@ variables:
   graph_path_prefixes: (?i:walk|trail|simple|acyclic|any|all|shortest|paths?|groups?)
   graph_pattern_end: (?i:columns|one)
 
-  # ALTER and DROP clauses of ALTER statements (ALTER | DROP <object> start a new statement)
+  # ALTER and DROP clauses of ALTER statements (ALTER | DROP <other name> start a new statement)
   alter_clause_lookahead: |-
     (?x)(?! \s+ {{ddl_target}} \b )
 
@@ -10228,7 +10239,7 @@ variables:
   elseif_keywords: (?i:elseif)
   # IF ( ... ) without THEN: the IF() function of MySQL, no IF statement
   if_function_args: \s*\((?![^;]*\b(?i:then)\b)
-  # REPEAT ( <string expression> , <count> ): a bracket not starting a query
+  # REPEAT ( <expression> , <count> ): a bracket not starting a query
   repeat_function_args: \s*\((?!\s*{{subquery_start}}\b)
   dollar_quote_tag: \w*
   flow_keywords: |-
