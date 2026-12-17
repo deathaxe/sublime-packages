@@ -3730,16 +3730,14 @@ contexts:
   mysql-maybe-character-set-value:
     # [ = ] <character set name>
     - include: assignment-operators
-    - match: (?=\S)
-      set: expect-character-set-name
+    - include: expect-character-set-name
 
 ###[ COLLATE CLAUSES ]#########################################################
 
   mysql-maybe-collation-value:
     # [ = ] <collation name>
     - include: assignment-operators
-    - match: (?=\S)
-      set: expect-collation-name
+    - include: expect-collation-name
 
 ###[ COMMENT CLAUSES ]#########################################################
 
