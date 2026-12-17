@@ -3609,12 +3609,12 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
     - match: \b(?i:excluded)(?=\s*\.)
       scope: variable.language.psql
-    # <array constructor> ::= ARRAY [ <expression> [ , ... ] ] | ARRAY ( <query expression> )
+    # <array constructor> ::= ARRAY '[' <expression> [ , ... ] ']' | ARRAY ( <query expression> )
     # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-ARRAY-CONSTRUCTORS
     - match: \b(?i:array)\b
       scope: keyword.declaration.sql
-    # <subscript> ::= <expression> [ <expression> ]
-    #   | <expression> [ <lower subscript> : <upper subscript> ]
+    # <subscript> ::= <expression> '[' <expression> ']'
+    #   | <expression> '[' <lower subscript> : <upper subscript> ']'
     # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-SUBSCRIPTS
     - match: \[
       scope: punctuation.section.brackets.begin.psql
@@ -4000,7 +4000,8 @@ contexts:
 ###[ TYPES ]###################################################################
 
   maybe-after-type:
-    # <array type> ::= <data type> [ [ <size> ] ] [ ... ] | <data type> ARRAY [ [ <size> ] ]
+    # <array type> ::= <data type> { '[' [ <size> ] ']' }...
+    #   | <data type> ARRAY [ '[' [ <size> ] ']' ]
     # https://www.postgresql.org/docs/current/arrays.html#ARRAYS-DECLARATION
     - meta_prepend: true
     - match: \[
@@ -4216,7 +4217,7 @@ contexts:
       push: expect-type
     # see <assignment>
     - include: colon-equals-assignment-operators
-    # array slice: <expression> [ <lower subscript> : <upper subscript> ] (see <subscript>)
+    # array slice: <expression> '[' <lower subscript> : <upper subscript> ']' (see <subscript>)
     - match: ':(?!:)'
       scope: keyword.operator.range.psql
     - include: pgsql-regex-operators

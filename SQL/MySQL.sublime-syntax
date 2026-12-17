@@ -3880,7 +3880,7 @@ contexts:
 ###[ LITERAL STRINGS ]#########################################################
 
   mysql-inside-json-accessor-string:
-    # <json path> ::= ' $ [ { . <key name> | [ <array index> ] } ... ] '
+    # <json path> ::= $ [ { . <key name> | '[' <array index> ']' } ... ] (string content)
     # https://dev.mysql.com/doc/refman/26.10/en/json.html
     - meta_include_prototype: false
     - meta_content_scope: meta.string.mysql meta.json-accessor.mysql

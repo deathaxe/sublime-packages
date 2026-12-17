@@ -548,7 +548,7 @@ contexts:
 
   tsql-create-contract:
     # <create contract statement> ::= CREATE CONTRACT <contract name> [ AUTHORIZATION <role name> ]
-    #   ( { <message type name> | [DEFAULT] } SENT BY { INITIATOR | TARGET | ANY } [ , ... ] )
+    #   ( { <message type name> | '[DEFAULT]' } SENT BY { INITIATOR | TARGET | ANY } [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-contract-transact-sql
     - match: \b(?i:contract)\b
       scope: keyword.other.sql
@@ -1708,7 +1708,7 @@ contexts:
 
   tsql-create-queue:
     # <create queue statement> ::= CREATE QUEUE <queue name> [ WITH <queue option> [ , ... ] ]
-    #   [ ON { <filegroup> | [DEFAULT] } ]
+    #   [ ON { <filegroup> | '[DEFAULT]' } ]
     # <queue option> ::= STATUS = { ON | OFF } | RETENTION = { ON | OFF }
     #   | ACTIVATION ( [ STATUS = { ON | OFF } , ] PROCEDURE_NAME = <procedure name> ,
     #   MAX_QUEUE_READERS = <max readers> , EXECUTE AS { SELF | '<user name>' | OWNER } )
@@ -2223,7 +2223,8 @@ contexts:
 
   tsql-create-service:
     # <create service statement> ::= CREATE SERVICE <service name> [ AUTHORIZATION <role name> ]
-    #   ON QUEUE [ <schema name> . ] <queue name> [ ( { <contract name> | [DEFAULT] } [ , ... ] ) ]
+    #   ON QUEUE [ <schema name> . ] <queue name>
+    #   [ ( { <contract name> | '[DEFAULT]' } [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-service-transact-sql
     - match: \b(?i:service)\b
       scope: keyword.other.sql
@@ -2247,7 +2248,7 @@ contexts:
       push: tsql-inside-service-contract-group
 
   tsql-inside-service-contract-group:
-    # see <create service statement>: ( { <contract name> | [DEFAULT] } [ , ... ] )
+    # see <create service statement>: ( { <contract name> | '[DEFAULT]' } [ , ... ] )
     # see <alter service statement>: ( { ADD | DROP } CONTRACT <contract name> [ , ... ] )
     - meta_scope: meta.group.sql
     - include: group-end
@@ -5487,7 +5488,8 @@ contexts:
     #   FROM <queue name> [ INTO <variable name> ] [ WHERE { CONVERSATION_HANDLE
     #   = <conversation handle> | CONVERSATION_GROUP_ID = <conversation group id> } ]
     #   [ ) ] [ , TIMEOUT <timeout> ]
-    # <column specifier> ::= * | { <column name> | [ ] <expression> } [ [ AS ] <column alias> ]
+    # <column specifier> ::= * | <expression> [ [ AS ] <column alias> ]
+    #   | <column alias> = <expression>
     # (WAITFOR ( ... ) is a <waitfor statement> holding the statement)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/receive-transact-sql
     - match: \b(?i:receive)\b
@@ -6648,8 +6650,8 @@ contexts:
 ###[ LIKE PREDICATES ]#########################################################
 
   inside-like-single-quoted-string:
-    # <like wildcard> ::= <percent> | _ | [ <character set> ]
-    #   | [ <circumflex> <character set> ]
+    # <like wildcard> ::= % | _ | '[' <character set> ']'
+    #   | '[' ^ <character set> ']'
     # <character set> ::= { <character> | <character> - <character> } ...
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql
     - meta_append: true
@@ -6834,7 +6836,7 @@ contexts:
     - include: single-quoted-identifier-part
 
   tsql-square-bracketed-identifier-part:
-    # <delimited identifier> ::= [ <identifier> ]
+    # <delimited identifier> ::= '[' <identifier> ']'
     #   | " <identifier> "
     # https://learn.microsoft.com/en-us/sql/relational-databases/databases/database-identifiers
     - match: \[

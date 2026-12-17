@@ -4616,7 +4616,7 @@ contexts:
     #
     # <target array element specification> ::=
     #   <target array reference>
-    #       [ <simple value specification> ]
+    #       '[' <simple value specification> ']'
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#_6_4_value_specification_and_target_specification
     - match: (?=\S)
       set: [maybe-variable-declaration-separator, expect-variable-name]
@@ -5500,9 +5500,9 @@ contexts:
 
   maybe-collection-value-constructor:
     # <array value constructor by enumeration> ::=
-    #   ARRAY [ <array element list> ]
+    #   ARRAY '[' <array element list> ']'
     # <multiset value constructor by enumeration> ::=
-    #   MULTISET [ <multiset element list> ]
+    #   MULTISET '[' <multiset element list> ']'
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-value-constructor-by-enumeration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-constructor-by-enumeration
     # (ARRAY | MULTISET <query expression group>: the subquery is a group of the enclosing
@@ -5512,7 +5512,7 @@ contexts:
     - include: else-pop
 
   collection-constructor-begin:
-    # [ ... ]
+    # '[' ... ']'
     - match: \[
       scope: punctuation.section.brackets.begin.sql
       set: inside-collection-element-list
@@ -6927,8 +6927,8 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: inside-graph-vertex
-    # <full edge pattern> ::= <-[ … ]- | ~[ … ]~ | -[ … ]-> | <~[ … ]~ | ~[ … ]~>
-    #   | <-[ … ]-> | -[ … ]-
+    # <full edge pattern> ::= '<-[' … ']-' | '~[' … ']~' | '-[' … ']->' | '<~[' … ']~'
+    #   | '~[' … ']~>' | '<-[' … ']->' | '-[' … ']-'
     - match: (<?[-~])(\[)
       captures:
         1: keyword.operator.edge.sql
@@ -6937,7 +6937,8 @@ contexts:
     # <abbreviated edge pattern> ::= <- | ~ | -> | <~ | ~> | <-> | -
     - match: <->|<-|->|<~|~>|-|~
       scope: keyword.operator.edge.sql
-    # <graph pattern quantifier> ::= * | + | ? | { [ <lower bound> ] , [ <upper bound> ] } | { n }
+    # <graph pattern quantifier> ::= * | + | ? | '{' [ <lower bound> ] , [ <upper bound> ] '}'
+    #   | '{' <unsigned integer> '}'
     - match: \{\s*\d*\s*(?:,\s*\d*\s*)?\}|[*+?]
       scope: keyword.operator.quantifier.sql
     - include: graph-pattern-where-clauses
@@ -7270,8 +7271,8 @@ contexts:
   inside-row-pattern:
     # <row pattern> ::= <row pattern term> | <row pattern alternation>
     # <row pattern quantifier> ::= * [ ? ] | + [ ? ] | ? [ ? ]
-    #   | { [ <unsigned integer> ] , [ <unsigned integer> ] } [ ? ]
-    #   | { <unsigned integer> }
+    #   | '{' [ <unsigned integer> ] , [ <unsigned integer> ] '}' [ ? ]
+    #   | '{' <unsigned integer> '}'
     # row pattern variables and quantifiers, e.g. ( a b+ c* | d{2,3} )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-quantifier
@@ -8719,7 +8720,7 @@ contexts:
   maybe-type-modifier:
     - include: type-modifier-keywords
     # <array type> ::= <data type> ARRAY
-    #   [ [ <maximum cardinality> ] ]
+    #   [ '[' <maximum cardinality> ']' ]
     # <multiset type> ::= <data type> MULTISET
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-type

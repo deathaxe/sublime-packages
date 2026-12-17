@@ -124,7 +124,7 @@ contexts:
 
   maybe-operator:
     # <array element reference> ::= <expression>
-    #   [ <numeric value expression> ]
+    #   '[' <numeric value expression> ']'
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-element-reference
     - meta_prepend: true
     - include: collection-constructor-begin

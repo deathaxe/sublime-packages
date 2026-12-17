@@ -621,7 +621,7 @@ contexts:
     - include: cql-dicts-or-sets
 
   cql-arrays:
-    # <list literal> ::= [ [ <term> [ , <term> ... ] ] ]
+    # <list literal> ::= '[' [ <term> [ , <term> ... ] ] ']'
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     - match: \[
       scope: punctuation.section.brackets.begin.sql
@@ -633,10 +633,9 @@ contexts:
     - include: expressions
 
   cql-dicts-or-sets:
-    # <map literal> ::= { [ <term> : <term> [ , <term> : <term> ... ] ] }
-    # <set literal> ::= { [ <term> [ , <term> ... ] ] }
-    # <udt literal> ::= { <identifier> : <term> [ , <identifier> : <term> ... ]
-    #   }
+    # <map literal> ::= '{' [ <term> : <term> [ , <term> : <term> ... ] ] '}'
+    # <set literal> ::= '{' [ <term> [ , <term> ... ] ] '}'
+    # <udt literal> ::= '{' <identifier> : <term> [ , <identifier> : <term> ... ] '}'
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#udt-literals
     - match: \{
