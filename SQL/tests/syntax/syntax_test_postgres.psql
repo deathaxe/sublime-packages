@@ -14319,6 +14319,17 @@ RETURN NEXT r;
 --          ^ meta.column-name.sql
 --           ^ punctuation.terminator.statement.sql
 
+-- RETURN NEXT <expression>
+RETURN
+-- <-  keyword.control.flow.return.sql - meta.statement
+--^^^^ - meta.statement
+--^^^^ keyword.control.flow.return.sql
+    NEXT r;
+--  ^^^^^^^ - meta.statement
+--  ^^^^ keyword.control.flow.return.sql
+--       ^ meta.column-name.sql
+--        ^ punctuation.terminator.statement.sql
+
 -- RETURN QUERY <query expression>
 RETURN QUERY SELECT 1;
 -- <-  keyword.control.flow.return.sql - meta.statement
@@ -14331,16 +14342,39 @@ RETURN QUERY SELECT 1;
 --                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                   ^ punctuation.terminator.statement.sql
 
--- RETURN NEXT <expression>
-RETURN
--- <-  keyword.control.flow.return.sql - meta.statement
---^^^^ - meta.statement
+-- RETURN QUERY EXECUTE <command-string> [ USING <expression> [, <expression> ] ];
+RETURN QUERY EXECUTE 'command-string' USING a + 10;
+-- <- keyword.control.flow.return.sql
 --^^^^ keyword.control.flow.return.sql
-    NEXT r;
---  ^^^^^^^ - meta.statement
---  ^^^^ keyword.control.flow.return.sql
---       ^ meta.column-name.sql
---        ^ punctuation.terminator.statement.sql
+--     ^^^^^ keyword.control.flow.return.sql
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--           ^^^^^^^ keyword.other.verb.dynamic.sql
+--                   ^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                   ^ punctuation.definition.string.begin.sql
+--                                  ^ punctuation.definition.string.end.sql
+--                                    ^^^^^ keyword.other.sql
+--                                          ^ meta.other-name.sql
+--                                            ^ keyword.operator.arithmetic.sql
+--                                              ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                ^ punctuation.terminator.statement.sql
+
+-- RETURN QUERY EXECUTE <command-string> [ USING <expression> [, <expression> ] ];
+RETURN
+-- <- keyword.control.flow.return.sql
+--^^^^ keyword.control.flow.return.sql
+    QUERY
+--  ^^^^^ keyword.control.flow.return.sql
+    EXECUTE 'command-string' USING a + 10;
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--  ^^^^^^^ keyword.other.verb.dynamic.sql
+--          ^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--          ^ punctuation.definition.string.begin.sql
+--                         ^ punctuation.definition.string.end.sql
+--                           ^^^^^ keyword.other.sql
+--                                 ^ meta.other-name.sql
+--                                   ^ keyword.operator.arithmetic.sql
+--                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- REVOKE statements
