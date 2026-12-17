@@ -428,11 +428,11 @@ contexts:
     - match: \b(?i:contract_name|local_service_name|remote_service_name)\b
       scope: constant.language.with.tsql
       push:
-        - tsql-expect-broker-priority-criterion-value
+        - tsql-maybe-broker-priority-criterion-value
         - tsql-maybe-assignment-operator
     - include: tsql-inside-with-group
 
-  tsql-expect-broker-priority-criterion-value:
+  tsql-maybe-broker-priority-criterion-value:
     - match: \b(?i:any)\b
       scope: constant.language.tsql
     - include: strings
@@ -1007,11 +1007,11 @@ contexts:
   tsql-inside-create-fulltext-stoplist-statement:
     - match: \b(?i:from)\b
       scope: keyword.other.sql
-      push: tsql-expect-source-stoplist-value
+      push: tsql-maybe-source-stoplist-value
     - include: authorization-clauses
     - include: inside-create-common-statement
 
-  tsql-expect-source-stoplist-value:
+  tsql-maybe-source-stoplist-value:
     - match: \b(?i:system)\b
       scope: keyword.other.sql
       set: tsql-maybe-system-stoplist-keyword
@@ -1207,10 +1207,10 @@ contexts:
     #   | ( FILEGROUP <filegroup name> , <fulltext catalog name> ) | ( FILEGROUP <filegroup name> )
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      set: tsql-expect-fulltext-catalog-value
+      set: tsql-maybe-fulltext-catalog-value
     - include: else-pop
 
-  tsql-expect-fulltext-catalog-value:
+  tsql-maybe-fulltext-catalog-value:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: tsql-inside-fulltext-catalog-group
@@ -2108,9 +2108,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.sql
-      set: tsql-maybe-create-property-list-keywords
+      set: tsql-maybe-create-property-list-keyword
 
-  tsql-maybe-create-property-list-keywords:
+  tsql-maybe-create-property-list-keyword:
     - match: \b(?i:property)\b
       scope: keyword.other.sql
     - match: \b(?i:list)\b
@@ -3179,9 +3179,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.sql
-      set: tsql-maybe-drop-property-list-keywords
+      set: tsql-maybe-drop-property-list-keyword
 
-  tsql-maybe-drop-property-list-keywords:
+  tsql-maybe-drop-property-list-keyword:
     - match: \b(?i:property)\b
       scope: keyword.other.sql
     - match: \b(?i:list)\b
@@ -3302,9 +3302,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-xml-schema-collection-transact-sql
     - match: \b(?i:xml)\b
       scope: keyword.other.sql
-      set: tsql-maybe-drop-schema-collection-keywords
+      set: tsql-maybe-drop-schema-collection-keyword
 
-  tsql-maybe-drop-schema-collection-keywords:
+  tsql-maybe-drop-schema-collection-keyword:
     - match: \b(?i:schema)\b
       scope: keyword.other.sql
     - match: \b(?i:collection)\b
@@ -4370,9 +4370,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.sql
-      set: tsql-maybe-alter-property-list-keywords
+      set: tsql-maybe-alter-property-list-keyword
 
-  tsql-maybe-alter-property-list-keywords:
+  tsql-maybe-alter-property-list-keyword:
     - match: \b(?i:property)\b
       scope: keyword.other.sql
     - match: \b(?i:list)\b
@@ -4553,9 +4553,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-xml-schema-collection-transact-sql
     - match: \b(?i:xml)\b
       scope: keyword.other.sql
-      set: tsql-maybe-alter-schema-collection-keywords
+      set: tsql-maybe-alter-schema-collection-keyword
 
-  tsql-maybe-alter-schema-collection-keywords:
+  tsql-maybe-alter-schema-collection-keyword:
     - match: \b(?i:schema)\b
       scope: keyword.other.sql
     - match: \b(?i:collection)\b
@@ -5587,7 +5587,7 @@ contexts:
     - include: tsql-to-keywords
     - match: \b(?i:service|contract)\b
       scope: storage.type.tsql
-      push: tsql-expect-broker-service-name
+      push: tsql-maybe-broker-service-name
     - include: tsql-conversation-with-clauses
     - include: pop-before-statement-end
     - include: sql-fragments
@@ -5598,9 +5598,9 @@ contexts:
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - tsql-conversation-option-list
+        - tsql-maybe-conversation-option-list
 
-  tsql-conversation-option-list:
+  tsql-maybe-conversation-option-list:
     # see <begin dialog statement>: RELATED_CONVERSATION | RELATED_CONVERSATION_GROUP | LIFETIME
     #   | ENCRYPTION = <value>
     # see <end conversation statement>: ERROR = <failure code> DESCRIPTION = '<failure text>'
@@ -5615,7 +5615,7 @@ contexts:
     - include: expressions
     - include: else-pop
 
-  tsql-expect-broker-service-name:
+  tsql-maybe-broker-service-name:
     # a service or contract name (TO SERVICE takes a string)
     - match: (?=(?:\b(?i:N))?')
       pop: 1

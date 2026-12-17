@@ -1110,10 +1110,10 @@ contexts:
       push: maybe-other-name
     - match: \b(?i:from)\b
       scope: keyword.other.sql
-      push: expect-transliteration-source
+      push: maybe-transliteration-source
     - include: inside-create-common-statement
 
-  expect-transliteration-source:
+  maybe-transliteration-source:
     # <transliteration source> ::= <existing transliteration name> | <transliteration routine>
     # <transliteration routine> ::= <specific routine designator>
     # see <specific routine designator>
@@ -3196,7 +3196,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - maybe-character-set-for-clause
-        - expect-simple-value
+        - maybe-simple-value
     - match: \b(?i:no)\b
       scope: keyword.other.sql
       set: maybe-no-collation-keyword
@@ -3204,7 +3204,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-connection-statement
     - match: \b(?i:connection)\b
       scope: keyword.other.sql
-      set: expect-connection-object
+      set: maybe-connection-object
     # <set descriptor statement> ::= SET [ SQL ] DESCRIPTOR <descriptor name>
     #   <set descriptor information>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-statement
@@ -3215,7 +3215,7 @@ contexts:
         2: keyword.other.sql
       set:
         - inside-descriptor-information
-        - expect-descriptor-name
+        - maybe-descriptor-name
     - include: else-pop
 
   expect-set-role-value:
@@ -4317,19 +4317,13 @@ contexts:
         - pop-before-next-token
         - maybe-connection-user-clause
         - maybe-connection-name-clause
-        - expect-connection-object
+        - maybe-connection-object
         - maybe-connect-to-keyword
 
   connect-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.connect.sql
     - include: immediately-pop
-
-  expect-connection-object:
-    # <connection object> ::= DEFAULT | <connection name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connection-object
-    - include: default-constant
-    - include: expect-simple-value
 
   maybe-connect-to-keyword:
     - match: \b(?i:to)\b
@@ -4340,13 +4334,19 @@ contexts:
   maybe-connection-name-clause:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: expect-simple-value
+      set: maybe-simple-value
     - include: else-pop
+
+  maybe-connection-object:
+    # <connection object> ::= DEFAULT | <connection name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connection-object
+    - include: default-constant
+    - include: maybe-simple-value
 
   maybe-connection-user-clause:
     - match: \b(?i:user)\b
       scope: keyword.other.sql
-      set: expect-simple-value
+      set: maybe-simple-value
     - include: else-pop
 
   disconnect-statement:
@@ -4359,18 +4359,18 @@ contexts:
       set:
         - disconnect-meta
         - pop-before-next-token
-        - expect-disconnect-object
+        - maybe-disconnect-object
 
   disconnect-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.disconnect.sql
     - include: immediately-pop
 
-  expect-disconnect-object:
+  maybe-disconnect-object:
     - match: \b(?i:all|current)\b
       scope: keyword.other.sql
       pop: 1
-    - include: expect-connection-object
+    - include: maybe-connection-object
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
@@ -4715,7 +4715,7 @@ contexts:
         - maybe-copy-value
         - maybe-copy-to
         - maybe-copy-value
-        - expect-descriptor-name
+        - maybe-descriptor-name
 
   copy-meta:
     - meta_include_prototype: false
@@ -4725,7 +4725,7 @@ contexts:
   maybe-copy-to:
     - match: \b(?i:to)\b
       scope: keyword.other.dynamic.sql
-      set: expect-descriptor-name
+      set: maybe-descriptor-name
     - include: else-pop
 
   maybe-copy-value:
@@ -4733,7 +4733,7 @@ contexts:
       scope: keyword.other.dynamic.sql
       set:
         - maybe-copy-descriptor-option-list
-        - expect-simple-value
+        - maybe-simple-value
     - include: else-pop
 
   maybe-copy-descriptor-option-list:
@@ -4785,29 +4785,13 @@ contexts:
       set:
         - describe-meta
         - inside-describe-statement
-        - expect-described-object
+        - maybe-described-object
         - maybe-describe-direction-keyword
 
   describe-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.describe.sql
     - include: immediately-pop
-
-  expect-described-object:
-    # <described object> ::= <SQL statement name> | CURSOR <cursor name> STRUCTURE
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#described-object
-    - match: \b(?i:cursor)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-structure-keyword
-        - expect-cursor-name
-    - include: maybe-other-name
-
-  maybe-structure-keyword:
-    - match: \b(?i:structure)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
 
   inside-describe-statement:
     # <nesting option> ::= WITH NESTING | WITHOUT NESTING
@@ -4838,6 +4822,22 @@ contexts:
       pop: 1
     - include: else-pop
 
+  maybe-described-object:
+    # <described object> ::= <SQL statement name> | CURSOR <cursor name> STRUCTURE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#described-object
+    - match: \b(?i:cursor)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-structure-keyword
+        - expect-cursor-name
+    - include: maybe-other-name
+
+  maybe-structure-keyword:
+    - match: \b(?i:structure)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
   execute-statement:
     # <execute statement> ::=
     #   EXECUTE <SQL statement name> [ <result using clause> ] [ <parameter using clause> ]
@@ -4848,15 +4848,7 @@ contexts:
       scope: keyword.other.verb.dynamic.sql
       set:
         - inside-execute-statement
-        - expect-sql-statement-name
-
-  expect-sql-statement-name:
-    # <execute immediate statement> ::= EXECUTE IMMEDIATE <SQL statement variable>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#execute-immediate-statement
-    - match: \b(?i:immediate)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: maybe-other-name
+        - maybe-sql-statement-name
 
   inside-execute-statement:
     # (the arguments: the <SQL statement variable> of EXECUTE IMMEDIATE, vendor parameter lists)
@@ -4866,6 +4858,14 @@ contexts:
     - include: into-clauses
     - include: host-parameters
     - include: expressions
+
+  maybe-sql-statement-name:
+    # <execute immediate statement> ::= EXECUTE IMMEDIATE <SQL statement variable>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#execute-immediate-statement
+    - match: \b(?i:immediate)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: maybe-other-name
 
   get-descriptor-statement:
     # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
@@ -7847,9 +7847,9 @@ contexts:
       captures:
         1: keyword.other.sql
         2: keyword.other.sql
-      set: expect-descriptor-name
+      set: maybe-descriptor-name
 
-  expect-descriptor-name:
+  maybe-descriptor-name:
     # <conventional descriptor name> ::= <non-extended descriptor name> | <extended descriptor name>
     # <extended descriptor name> ::= [ <scope option> ] <simple value specification>
     # <PTF descriptor name> ::= PTF <simple value specification>
@@ -7860,9 +7860,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-option
     - match: \b(?i:global|local|ptf)\b
       scope: storage.modifier.sql
-    - include: expect-simple-value
+    - include: maybe-simple-value
 
-  expect-simple-value:
+  maybe-simple-value:
     # <simple value specification> ::= <literal> | <host parameter name>
     #   | <SQL parameter reference> | <embedded variable name>
     # (a string literal, a host parameter or a name)

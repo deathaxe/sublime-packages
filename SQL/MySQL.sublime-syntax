@@ -1682,7 +1682,7 @@ contexts:
     - match: \b(?i:restart)\b(?=\s*(?:;|$))
       scope: keyword.other.verb.admin.sql
       set:
-        - mysql-inside-restart-statement
+        - mysql-restart-statement-meta
         - pop-before-next-token
     - match: \b(?i:shutdown)\b(?=\s*(?:;|$))
       scope: keyword.other.verb.admin.sql
@@ -1727,11 +1727,6 @@ contexts:
     # the variable assignments of a SET statement
     - include: inside-set-statement
 
-  mysql-inside-restart-statement:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.restart.sql
-    - include: immediately-pop
-
   mysql-inside-uninstall-statement:
     - meta_scope: meta.statement.uninstall.sql
     - include: mysql-inside-administration-statement
@@ -1752,6 +1747,11 @@ contexts:
       scope: keyword.other.mysql
       set: maybe-other-name
     - include: else-pop
+
+  mysql-restart-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.restart.sql
+    - include: immediately-pop
 
 ###[ CONDITIONAL STATEMENTS ]##################################################
 
@@ -2262,10 +2262,10 @@ contexts:
   mysql-inside-channel-for-clause:
     - match: \b(?i:channel)\b
       scope: keyword.other.mysql
-      set: mysql-expect-channel-name
+      set: mysql-maybe-channel-name
     - include: else-pop
 
-  mysql-expect-channel-name:
+  mysql-maybe-channel-name:
     - match: (?=['"])
       pop: 1
     - include: maybe-other-name
@@ -2375,8 +2375,15 @@ contexts:
     - match: \b(?i:show)\b
       scope: keyword.other.verb.session.sql
       set:
-        - mysql-show-meta
+        - mysql-inside-show-statement
         - mysql-maybe-show-target
+
+  mysql-inside-show-statement:
+    - meta_scope: meta.statement.show.sql
+    - include: mysql-channel-options
+    - include: pop-before-statement-end
+    - include: dml-clauses
+    - include: sql-fragments
 
   mysql-maybe-show-target:
     # <show target> ::= [ FULL ] PROCESSLIST | ENGINE <engine name> { STATUS | MUTEX }
@@ -2501,13 +2508,6 @@ contexts:
         - maybe-role-name-list
         - expect-role-name
     - include: else-pop
-
-  mysql-show-meta:
-    - meta_scope: meta.statement.show.sql
-    - include: mysql-channel-options
-    - include: pop-before-statement-end
-    - include: dml-clauses
-    - include: sql-fragments
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
@@ -3564,9 +3564,9 @@ contexts:
   mysql-on-privilege-level:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      set: mysql-privilege-level
+      set: mysql-maybe-privilege-level
 
-  mysql-privilege-level:
+  mysql-maybe-privilege-level:
     # <object type> ::= TABLE | EVENT | FUNCTION | LIBRARY | PROCEDURE
     # <privilege level> ::= * | *.* | <database name> .* | <database name> . <table name>
     #   | <table name> | <database name> . <routine name>
@@ -3607,7 +3607,7 @@ contexts:
     # [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
     - match: \b(?i:attribute)\b
       scope: variable.parameter.sql
-      push: mysql-comment-value
+      push: mysql-maybe-comment-value
 
   mysql-user-default-role-options:
     # DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
@@ -3728,9 +3728,9 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - match: \b(?i:comment)\b
       scope: variable.parameter.sql
-      push: mysql-comment-value
+      push: mysql-maybe-comment-value
 
-  mysql-comment-value:
+  mysql-maybe-comment-value:
     - include: equals-assignment-operators
     - include: maybe-single-string
 

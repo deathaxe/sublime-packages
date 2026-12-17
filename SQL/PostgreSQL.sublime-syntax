@@ -906,9 +906,9 @@ contexts:
     # TABLESPACE [ = ] <tablespace name> (CREATE DATABASE, CREATE MATERIALIZED VIEW)
     - match: \b(?i:tablespace)\b
       scope: storage.modifier.psql
-      push: pgsql-option-other-name
+      push: pgsql-maybe-option-other-name
 
-  pgsql-option-other-name:
+  pgsql-maybe-option-other-name:
     - include: equals-assignment-operators
     - include: maybe-other-name
 
@@ -2022,10 +2022,10 @@ contexts:
   pgsql-inside-alter-access-method-clause:
     - match: \b(?i:method)\b
       scope: keyword.other.sql
-      set: pgsql-alter-access-method-name
+      set: pgsql-maybe-alter-access-method-name
     - include: else-pop
 
-  pgsql-alter-access-method-name:
+  pgsql-maybe-alter-access-method-name:
     - include: pgsql-default-value-lookahead
     - include: maybe-other-name
 
@@ -2851,11 +2851,11 @@ contexts:
     - match: \b(?i:comment)\b
       scope: keyword.other.verb.ddl.sql
       set:
-        - pgsql-comment-meta
+        - pgsql-inside-comment-statement
         - pgsql-maybe-comment-target
         - pgsql-maybe-comment-on-keyword
 
-  pgsql-comment-meta:
+  pgsql-inside-comment-statement:
     - meta_scope: meta.statement.comment.sql
     - include: pop-before-statement-end
     - include: sql-fragments
@@ -2949,10 +2949,10 @@ contexts:
       scope: keyword.other.verb.admin.sql
       set:
         - explain-meta
-        - pgsql-explain-target
+        - pgsql-maybe-explain-target
         - pgsql-maybe-maintenance-option-list
 
-  pgsql-explain-target:
+  pgsql-maybe-explain-target:
     # Any SELECT, INSERT, UPDATE, DELETE, MERGE, VALUES, EXECUTE, DECLARE,
     # CREATE TABLE AS, or CREATE MATERIALIZED VIEW AS statement, whose
     # execution plan you wish to see.
