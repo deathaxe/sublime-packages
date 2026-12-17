@@ -1208,8 +1208,22 @@ ALTER DATABASE d MODIFY FILEGROUP fg NAME = fg2;
 --                                ^^ meta.filegroup-name.tsql
 --                                   ^^^^ constant.language.with.tsql
 --                                        ^ keyword.operator.assignment.sql
---                                          ^^^ string.unquoted.sql
+--                                          ^^^ meta.filegroup-name.tsql - string
 --                                             ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> MODIFY FILEGROUP <filegroup name> NAME = <filegroup name> ;
+ALTER DATABASE d MODIFY FILEGROUP [fg 1]
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                      ^^^^^^^^^ keyword.other.ddl.tsql
+--                                ^^^^^^ meta.filegroup-name.tsql
+    NAME
+--^^^^^^ meta.statement.alter.sql meta.schema.sql
+--  ^^^^ constant.language.with.tsql
+    = [fg 2];
+--^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.schema
+--  ^ keyword.operator.assignment.sql
+--    ^^^^^^ meta.filegroup-name.tsql - string
 
 -- ALTER DATABASE <database name> SET RECOVERY { FULL | BULK_LOGGED | SIMPLE }
 ALTER DATABASE d SET RECOVERY SIMPLE;

@@ -4516,7 +4516,7 @@ contexts:
 
   tsql-inside-alter-database-modify-action:
     # <alter database modify action> ::= MODIFY NAME = <database name> | MODIFY FILE <filespec>
-    #   | MODIFY FILEGROUP <filegroup name> { ... }
+    #   | MODIFY FILEGROUP <filegroup name> <modify filegroup option>
     # see <alter database statement>, <add or modify files>, <add or modify filegroups>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
@@ -4531,9 +4531,21 @@ contexts:
     - match: \b(?i:filegroup)\b
       scope: keyword.other.ddl.tsql
       set:
-        - tsql-database-option-list
+        - tsql-maybe-modify-filegroup-option
         - tsql-expect-filegroup-name
     - include: else-pop
+
+  tsql-maybe-modify-filegroup-option:
+    # <modify filegroup option> ::= <filegroup updatability option> | DEFAULT
+    #   | NAME = <filegroup name> | AUTOGROW_SINGLE_FILE | AUTOGROW_ALL_FILES
+    # <filegroup updatability option> ::= READONLY | READWRITE | READ_ONLY | READ_WRITE
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
+    - match: \b(?i:name)\b
+      scope: constant.language.with.tsql
+      set:
+        - tsql-expect-filegroup-name
+        - tsql-maybe-assignment-operator
+    - include: tsql-database-option-list
 
   tsql-inside-alter-database-remove-action:
     # <alter database remove action> ::= REMOVE FILE <logical file name>
