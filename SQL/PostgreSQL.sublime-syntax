@@ -2085,7 +2085,7 @@ contexts:
     - match: \b(?i:schema)\b
       scope: keyword.other.sql
       set:
-        - pgsql-maybe-schema-name-sequence
+        - maybe-database-name-list
         - expect-database-name
     - include: else-pop
 
@@ -3893,14 +3893,8 @@ contexts:
     - match: \b(?i:schema)\b
       scope: keyword.other.sql
       set:
-        - pgsql-maybe-schema-name-sequence
+        - maybe-database-name-list
         - expect-database-name
-    - include: else-pop
-
-  pgsql-maybe-schema-name-sequence:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-database-name
     - include: else-pop
 
   pgsql-inside-grant-on-foreign-clause:

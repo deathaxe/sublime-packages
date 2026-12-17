@@ -8806,13 +8806,6 @@ contexts:
     - meta_content_scope: entity.name.struct.database.sql
     - include: immediately-pop
 
-  expect-database-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [database-name-meta, single-identifier]
-
   expect-event-creation-name:
     # used by MySQL
     # prevent prototypes from inheriting syntaxes
@@ -9052,6 +9045,21 @@ contexts:
     # used by MySQL and T-SQL
     - match: '{{name_begin}}'
       push: [index-name-meta, single-identifier]
+
+  maybe-database-name-list:
+    # used by PostgreSQL and T-SQL
+    # <database name> [ , ... ] (after the first name)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-database-name
+    - include: else-pop
+
+  expect-database-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [database-name-meta, single-identifier]
 
   maybe-other-name-list:
     - include: other-name-separators

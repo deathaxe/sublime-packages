@@ -321,7 +321,7 @@ contexts:
     - match: \b(?i:database)\b
       scope: keyword.other.sql
       push:
-        - tsql-maybe-database-name-list
+        - maybe-database-name-list
         - expect-database-name
     - match: \b(?i:availability)\b
       scope: keyword.other.sql
@@ -338,13 +338,6 @@ contexts:
     # GROUP of AVAILABILITY GROUP
     - match: \b(?i:group)\b
       scope: keyword.other.sql
-    - include: else-pop
-
-  tsql-maybe-database-name-list:
-    # see <create availability group statement>: DATABASE <database name> [ , ... ]
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-database-name
     - include: else-pop
 
   tsql-maybe-listener-option-group:
