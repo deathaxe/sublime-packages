@@ -894,7 +894,7 @@ contexts:
     - include: where-search-condition-clauses
     # (a value ends at the next word: ACTION, WHERE)
     - match: =
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
       push: tsql-maybe-event-session-attribute-value
     - include: tsql-with-simple-option-list
 
@@ -1325,7 +1325,7 @@ contexts:
   tsql-maybe-string-assignment-value:
     # = '<string>'
     - match: =
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
       set: maybe-single-string
     - include: else-pop
 
@@ -2069,7 +2069,7 @@ contexts:
   tsql-maybe-containment-value:
     # see <create database statement>: CONTAINMENT = { NONE | PARTIAL }
     - match: =
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
     - match: \b(?i:none|partial)\b
       scope: constant.language.tsql
     - include: else-pop
@@ -2094,7 +2094,7 @@ contexts:
     - include: onoff-constants
     - include: tsql-option-groups
     - match: =
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
       push:
         - tsql-with-other-assignment
         - tsql-maybe-with-group-assignment
@@ -2352,7 +2352,7 @@ contexts:
 
   inside-system-versioning-clause:
     - match: =
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
       set: tsql-maybe-with-group-assignment
     - include: else-pop
 
@@ -6527,14 +6527,14 @@ contexts:
 
   tsql-maybe-history-table-value:
     - match: =
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
       set: expect-table-name
     - include: else-pop
 
   tsql-maybe-index-hint-value:
     - include: tsql-index-names-group
     - match: =
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
       set: tsql-index-hint-value
     - include: else-pop
 
@@ -6591,7 +6591,7 @@ contexts:
     - match: '{{simple_identifier}}'
       scope: constant.language.with.tsql
     - match: '='
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
       push: tsql-with-other-assignment
     - include: comma-separators
 
@@ -6934,11 +6934,11 @@ contexts:
     # <compound assignment operator> ::= += | -= | *= | /= | %= | &= | ^= | |=
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/compound-operators-transact-sql
     - match: '[-+/*%&^|]='
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
 
   tsql-maybe-assignment-operator:
     - match: =
-      scope: keyword.operator.assignment.tsql
+      scope: keyword.operator.assignment.sql
       pop: 1
     - include: else-pop
 

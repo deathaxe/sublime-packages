@@ -183,7 +183,7 @@ contexts:
     - include: numbers
     - include: strings
     - match: '{{operator_chars}}'
-      scope: keyword.operator.psql
+      scope: keyword.operator.sql
     - match: (?=\b(?:{{simple_types}}|{{types_with_optional_number}})\b)
       push: expect-type
     - include: other-names
@@ -1346,7 +1346,7 @@ contexts:
 
   pgsql-maybe-type-option-value:
     - match: '='
-      scope: keyword.operator.assignment.psql
+      scope: keyword.operator.assignment.sql
       set: expect-type
     - include: else-pop
 
@@ -1644,7 +1644,7 @@ contexts:
       scope: meta.other-name.sql
       captures:
         2: punctuation.accessor.dot.sql
-        3: keyword.operator.psql
+        3: keyword.operator.sql
       pop: 1
     - include: else-pop
 
@@ -3206,7 +3206,7 @@ contexts:
     - match: \b{{raise_options}}\b
       scope: storage.modifier.psql
     - match: ':?='
-      scope: keyword.operator.assignment.psql
+      scope: keyword.operator.assignment.sql
     - include: pop-before-terminator
     - include: expressions
 
@@ -3794,7 +3794,7 @@ contexts:
       scope: punctuation.section.brackets.begin.sql
       push: pgsql-assignment-subscript
     - match: ':='
-      scope: keyword.operator.assignment.psql
+      scope: keyword.operator.assignment.sql
       pop: 1
     - include: else-pop
 
@@ -4079,7 +4079,7 @@ contexts:
     - include: not-operators
     - include: null-constants
     - match: ':='
-      scope: keyword.operator.assignment.psql
+      scope: keyword.operator.assignment.sql
       set: maybe-inside-default-value
     - match: '='
       scope: keyword.operator.assignment.sql
@@ -4303,13 +4303,13 @@ contexts:
       # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
       # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSONB-OP-TABLE
     - match: '->>|->|@>|<@|\?\||\?&|\?'
-      scope: keyword.operator.psql
+      scope: keyword.operator.sql
 
   pgsql-regex-operators:
     # <posix regex match> ::= <string> { ~ | ~* | !~ | !~* } <pattern>
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - match: '!?~\*?'
-      scope: keyword.operator.comparison.psql
+      scope: keyword.operator.comparison.sql
       push: pgsql-maybe-regexp
 
   pgsql-maybe-regexp:
