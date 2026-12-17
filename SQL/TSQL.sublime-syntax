@@ -5400,7 +5400,7 @@ contexts:
   # T-SQL has no END IF | WHILE, THEN, ELSEIF or EXIT outside CASE expressions
   exit-statements: []
 
-  if-statement-keywords: []
+  if-statements: []
 
   psm-end-keywords: []
 

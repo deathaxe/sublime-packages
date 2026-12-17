@@ -1644,7 +1644,7 @@ contexts:
     - include: pop-before-terminator
     - include: compound-statement
     - include: psm-statements
-    - include: return-keywords
+    - include: return-statements
     - include: statement
     - include: sql-fragments
 
@@ -1660,7 +1660,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-then-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-elseif-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-else-clause
-    - include: if-statement-keywords
+    - include: if-statements
     - include: psm-end-keywords
     # <case statement> ::= <simple case statement> | <searched case statement>
     # <simple case statement> ::= CASE <case operand> <simple case statement when clause> ...
@@ -4425,10 +4425,10 @@ contexts:
     # (END IF etc. before END)
     - include: psm-end-keywords
     - include: control-flow-keywords
-    - include: if-statement-keywords
+    - include: if-statements
     - include: continue-statements
     - include: exit-statements
-    - include: return-keywords
+    - include: return-statements
 
   continue-statements:
     # CONTINUE of loops (T-SQL, PL/pgSQL) and handlers (MySQL)
@@ -4449,7 +4449,7 @@ contexts:
     # control-flow-statements adds THEN and ELSEIF)
     # (ELSE and the keywords opening a loop body start a statement list)
     - include: if-keywords
-    - include: else-statement-list-keywords
+    - include: else-statements
     - match: \b{{loop_keywords}}\b
       scope: keyword.control.loop.sql
       push: maybe-query-expression-group
@@ -4458,16 +4458,11 @@ contexts:
     - match: \b(?i:end)\b
       scope: keyword.control.flow.end.sql
 
-  else-statement-list-keywords:
+  else-statements:
     # ELSE of IF statements and procedural code (starts a statement list)
     - match: \b(?i:else)\b
       scope: keyword.control.conditional.else.sql
       push: maybe-query-expression-group
-
-  if-keywords:
-    # used by Cassandra
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.sql
 
   exit-statements:
     # EXIT of loops (PL/pgSQL) and handlers (MySQL)
@@ -4475,7 +4470,7 @@ contexts:
       scope: keyword.control.flow.exit.sql
       push: inside-exit-statement
 
-  if-statement-keywords:
+  if-statements:
     # see <if statement>: IF (not the IF() function of MySQL), THEN, ELSEIF (PL/pgSQL ELSIF), ELSE
     - match: \b(?i:if)\b(?!{{if_function_args}})
       scope: keyword.control.conditional.if.sql
@@ -4485,7 +4480,7 @@ contexts:
     - match: \b(?i:then)\b
       scope: keyword.control.conditional.then.sql
       push: maybe-query-expression-group
-    - include: else-statement-list-keywords
+    - include: else-statements
 
   psm-end-keywords:
     # END IF, END { LOOP | WHILE | REPEAT | FOR } [ <label name> ]
@@ -4496,7 +4491,7 @@ contexts:
       scope: keyword.control.loop.end.sql
       push: maybe-label-name
 
-  return-keywords:
+  return-statements:
     # <return statement> ::= RETURN <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
     - match: \b(?i:return)\b
@@ -4511,6 +4506,11 @@ contexts:
     # ELSE of CASE expressions and IF statements
     - match: \b(?i:else)\b
       scope: keyword.control.conditional.else.sql
+
+  if-keywords:
+    # used by Cassandra
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
 
   then-keywords:
     # THEN of CASE expressions and IF statements
