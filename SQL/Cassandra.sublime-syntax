@@ -974,9 +974,9 @@ variables:
 
   # reserved words starting statements, which end unterminated statements
   # (APPLY BATCH ends the last statement of a batch)
-  additional_toplevel_reserved: (?i:apply|begin|use)
+  additional_statement_begin: (?i:apply|begin|use)
   # CREATE MATERIALIZED VIEW ... AS SELECT ... PRIMARY KEY (...)
-  additional_select_statement_end: (?:{{additional_toplevel_reserved}}|(?i:primary))(?!\s*\()
+  additional_select_statement_end: (?:{{additional_statement_begin}}|(?i:primary))(?!\s*\()
 
   ddl_target_function: |-
     (?xi: function | aggregate )

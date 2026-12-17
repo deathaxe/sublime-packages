@@ -4314,9 +4314,9 @@ variables:
   elseif_keywords: (?i:elseif|elsif)
 
   additional_select_statement_end: |-
-    (?xi: (?: {{additional_toplevel_reserved}} ) (?!\s*\() | comment \s+ on | on \s+ conflict )
+    (?xi: (?: {{additional_statement_begin}} ) (?!\s*\() | comment \s+ on | on \s+ conflict )
 
-  additional_toplevel_reserved: |-
+  additional_statement_begin: |-
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
     | begin | declare | end )
 

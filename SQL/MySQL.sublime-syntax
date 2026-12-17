@@ -1898,7 +1898,7 @@ contexts:
     #   | <condition name> | SQLWARNING | NOT FOUND | SQLEXCEPTION
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
     - include: pop-before-terminator
-    - match: (?=\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}}|{{handler_action_keywords}})\b)
+    - match: (?=\b(?:{{reserved}}|{{handler_action_keywords}})\b)
       set: routine-body
     - include: mysql-sqlstate-keywords
     - match: \b(?i:sql(?:exception|warning))\b
@@ -4074,14 +4074,14 @@ variables:
   type_modifiers: |-
     (?xi: signed | unsigned | zerofill )
 
-  additional_toplevel_reserved: |-
+  additional_statement_begin: |-
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
     | begin | declare | describe | end | lock | rename | show )
   # TABLE <table name> is a query expression (TABLE statement)
   subquery_start: (?i:select|with|values|table)
   # LOCK IN SHARE MODE is a locking clause of SELECT, not a LOCK statement
   additional_select_statement_end: |-
-    (?:(?!(?i:lock\s+in)\b){{additional_toplevel_reserved}})(?!\s*\()
+    (?:(?!(?i:lock\s+in)\b){{additional_statement_begin}})(?!\s*\()
 
   conditional_keywords: |-
     (?xi: if | else(?:if)? | then )
@@ -4197,7 +4197,7 @@ variables:
   desc_statement_lookahead: |-
     (?x)(?=\s+(?:
       {{explainable_statements}}\b | (?i:analyze|format)\b
-    | (?!(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}}|(?i:nulls))\b)[\w`]
+    | (?!(?:{{reserved}}|(?i:nulls))\b)[\w`]
     ))
   view_algorithms: (?i:merge|temptable|undefined)
   labeled_routine_statements: |-

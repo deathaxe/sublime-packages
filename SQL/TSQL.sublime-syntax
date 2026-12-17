@@ -7040,20 +7040,19 @@ variables:
   ddl_target_index_modifier: |-
     (?xi: clustered | fulltext | spatial | unique )
 
-  additional_toplevel_reserved: |-
+  additional_statement_begin: |-
     (?xi: backup | begin | break | bulk | checkpoint | commit | continue | dbcc | declare | deny
-    | else | end | exec(?:ute)? | for | go | goto | if | insert | kill | merge | on | option
-    | print | raiserror | reconfigure | restore | return | revert | rollback | save | setuser
-    | shutdown | throw | use | waitfor | when | while | with )
+    | else | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | reconfigure
+    | restore | return | revert | rollback | save | setuser | shutdown | throw | use | waitfor
+    | while )
+  additional_clause_begin: |-
+    (?xi: for | option | when | with )
 
   # statements are rarely terminated in T-SQL scripts
   additional_insert_statement_end: (?i:set)
 
   additional_select_statement_end: |-
-    (?xi: backup | begin | break | bulk | checkpoint | commit | continue | dbcc | declare | deny
-    | else | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | reconfigure
-    | restore | return | revert | rollback | save | setuser | shutdown | throw | use | waitfor
-    | while
+    (?xi: {{additional_statement_begin}}
     # ENABLE | DISABLE TRIGGER (not columns named enable or disable)
     | (?: enable | disable ) \s+ trigger \b
     # common table expressions (not table hints `WITH ( ... )`)

@@ -8371,7 +8371,7 @@ contexts:
   reserved-words:
     # reserved words are never names: one that no rule of its context takes stays a keyword
     # (name lists push a name at any token, which pops before a reserved word)
-    - match: \b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b
+    - match: \b{{reserved}}\b
       scope: keyword.other.sql
 
 ###[ TYPES ]###################################################################
@@ -9662,12 +9662,12 @@ contexts:
       pop: 1
 
   pop-before-reserved-word:
-    - match: (?=[;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b)
+    - match: (?=[;)}]|\b{{reserved}}\b)
       pop: 1
 
   pop-before-reserved-word-except-call:
     # (contexts with a meta scope or a closing word must not end at functions like LEFT ( ... ))
-    - match: (?=[;)}]|\b(?:{{toplevel_reserved}}|{{additional_toplevel_reserved}})\b(?!\s*\())
+    - match: (?=[;)}]|\b{{reserved}}\b(?!\s*\())
       pop: 1
 
   pop-before-routine-statement-end:
@@ -9737,12 +9737,20 @@ variables:
   # object types of roles: users are roles (PostgreSQL adds GROUP)
   role_object_types: (?i:role|user)
   schema_object_types: (?i:schema)
-  toplevel_reserved: |-
-    (?xi: alter | create | cross | delete | drop | except | fetch | from | full | grant | group
-    | inner | insert | intersect | join | left | limit | merge | natural | offset | on | order | outer
-    | returning | revoke | right | select | set | truncate | union | update | where
-    | window )
-  additional_toplevel_reserved: (?!)
+  # reserved words start statements or clauses, so they are never names
+  # (dialects extend the additional_* variables)
+  reserved: |-
+    (?:{{statement_begin}}|{{additional_statement_begin}}|{{clause_begin}}|{{additional_clause_begin}})
+  # reserved words starting a statement
+  statement_begin: |-
+    (?xi: alter | create | delete | drop | grant | insert | merge | revoke | select | set
+    | truncate | update )
+  additional_statement_begin: (?!)
+  # reserved words starting a clause, a join or a set operation
+  clause_begin: |-
+    (?xi: cross | except | fetch | from | full | group | inner | intersect | join | left | limit
+    | natural | offset | on | order | outer | returning | right | union | where | window )
+  additional_clause_begin: (?!)
   # <condition information item name> (SIGNAL ... SET, GET DIAGNOSTICS)
   # <header item name>, <descriptor item name> (GET | SET DESCRIPTOR)
   descriptor_header_items: |-
@@ -9776,16 +9784,15 @@ variables:
   # (SET ( ... ) is the multiset <set function> there: SQL/PSM multiple variable assignments
   # are terminated statements of their bodies)
   select_statement_end: |-
-    (?xi: alter | create | delete | drop | grant | insert | merge | revoke | truncate
-    | set (?!\s*\() | update (?!\s+{{simple_identifier}}\s*=)
+    (?xi: (?! select\b | set\s*\( | update\s+{{simple_identifier}}\s*= ) {{statement_begin}}
     # FOR <name> AS <query> DO ... (SQL/PSM), ON CONFLICT ... DO
     | do (?!\s*\() | explain )
-  additional_select_statement_end: (?:{{additional_toplevel_reserved}})(?!\s*\()
+  additional_select_statement_end: (?:{{additional_statement_begin}})(?!\s*\()
 
   # keywords starting a new statement, which terminate INSERT, UPDATE and DELETE statements
   dml_statement_end: |-
-    (?xi: alter | create | delete | drop | explain | grant | insert | merge | revoke | truncate
-    | update (?!\s+{{simple_identifier}}\s*=) | when \s+ (?: not \s+ )? matched )
+    (?xi: (?! select\b | set\b | update\s+{{simple_identifier}}\s*= ) {{statement_begin}}
+    | explain | when \s+ (?: not \s+ )? matched )
   # dialects without mandatory statement terminators add keywords here
   additional_insert_statement_end: (?!)
 
