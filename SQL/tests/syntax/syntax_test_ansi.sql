@@ -3223,7 +3223,7 @@ BEGIN ATOMIC
 --  ^^^^^^ keyword.other.verb.dml.sql
 --         ^^^^ keyword.other.sql
 --              ^ meta.table-name.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
@@ -3406,7 +3406,7 @@ BEGIN ATOMIC
 --                              ^^^^^^ keyword.other.verb.dml.sql
 --                                     ^^^^ keyword.other.sql
 --                                          ^ meta.table-name.sql
---                                            ^^^^^^ keyword.other.dml.II.sql
+--                                            ^^^^^^ keyword.other.sql
 --                                                   ^ punctuation.section.group.begin.sql
 --                                                    ^ meta.column-name.sql
 --                                                     ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -6386,7 +6386,7 @@ BEGIN ATOMIC INSERT INTO u VALUES (1); END;
 --           ^^^^^^ keyword.other.verb.dml.sql
 --                  ^^^^ keyword.other.sql
 --                       ^ meta.table-name.sql
---                         ^^^^^^ keyword.other.dml.II.sql
+--                         ^^^^^^ keyword.other.sql
 --                                ^ punctuation.section.group.begin.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.section.group.end.sql
@@ -6586,7 +6586,7 @@ CREATE TRIGGER s.tr AFTER UPDATE OF a, b ON s.t REFERENCING OLD ROW AS o NEW ROW
 --                                                                                                                   ^^^^^^ keyword.other.verb.dml.sql
 --                                                                                                                          ^^^^ keyword.other.sql
 --                                                                                                                               ^^^ meta.table-name.sql
---                                                                                                                                   ^^^^^^ keyword.other.dml.II.sql
+--                                                                                                                                   ^^^^^^ keyword.other.sql
 --                                                                                                                                          ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                                                                                                           ^ meta.group.sql meta.column-name.sql
 --                                                                                                                                            ^ meta.group.sql meta.column-name.sql punctuation.accessor.dot.sql
@@ -8869,7 +8869,7 @@ INSERT INTO t VALUES (1, 'a'), (2, 'b');
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^^ keyword.other.dml.II.sql
+--            ^^^^^^ keyword.other.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.separator.sequence.sql
@@ -8895,8 +8895,8 @@ INSERT INTO t DEFAULT VALUES;
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^^^ keyword.other.dml.II.sql
---                    ^^^^^^ keyword.other.dml.II.sql
+--            ^^^^^^^ keyword.other.sql
+--                    ^^^^^^ keyword.other.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <insertion target> ( <insert column list> ) <query expression>
@@ -8930,7 +8930,7 @@ INSERT INTO t (a, b) VALUES (1, DEFAULT);
 --              ^ punctuation.separator.sequence.sql
 --                ^ meta.column-name.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^^^^^ keyword.other.dml.II.sql
+--                   ^^^^^^ keyword.other.sql
 --                          ^ punctuation.section.group.begin.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                            ^ punctuation.separator.sequence.sql
@@ -8952,7 +8952,7 @@ INSERT INTO t (id) OVERRIDING SYSTEM VALUE VALUES (1);
 --                 ^^^^^^^^^^ keyword.other.sql
 --                            ^^^^^^ storage.modifier.sql
 --                                   ^^^^^ storage.modifier.sql
---                                         ^^^^^^ keyword.other.dml.II.sql
+--                                         ^^^^^^ keyword.other.sql
 --                                                ^ punctuation.section.group.begin.sql
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.section.group.end.sql
@@ -8999,7 +8999,7 @@ INSERT INTO t (id) OVERRIDING
 --^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --                  ^ - meta.statement
 --  ^^^^^ storage.modifier.sql
---        ^^^^^^ keyword.other.dml.II.sql
+--        ^^^^^^ keyword.other.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                 ^ punctuation.section.group.end.sql
@@ -9016,7 +9016,7 @@ insert /*+ SET_VAR(foreign_key_checks=OFF) */ into t2 values(2);
 --                                         ^^ punctuation.definition.comment.end.sql
 --                                            ^^^^ keyword.other.sql
 --                                                 ^^ meta.table-name.sql
---                                                    ^^^^^^ keyword.other.dml.II.sql
+--                                                    ^^^^^^ keyword.other.sql
 --                                                          ^ punctuation.section.group.begin.sql
 --                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                            ^ punctuation.section.group.end.sql
@@ -9033,7 +9033,7 @@ INTO t2 VALUES(2);
 --               ^ - meta.statement
 --^^ keyword.other.sql
 --   ^^ meta.table-name.sql
---      ^^^^^^ keyword.other.dml.II.sql
+--      ^^^^^^ keyword.other.sql
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --              ^ punctuation.section.group.end.sql
@@ -9046,12 +9046,12 @@ INSERT INTO t DEFAULT
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^^^ keyword.other.dml.II.sql
+--            ^^^^^^^ keyword.other.sql
 VALUES;
--- <- meta.statement.insert.sql keyword.other.dml.II.sql
+-- <- meta.statement.insert.sql keyword.other.sql
 --^^^^ meta.statement.insert.sql
 --    ^ - meta.statement
---^^^^ keyword.other.dml.II.sql
+--^^^^ keyword.other.sql
 --    ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> VALUES ( <value> ) (unterminated) WITH <query name> AS ( <query expression> ) <query expression>
@@ -9133,7 +9133,7 @@ MERGE INTO t AS tgt USING s ON tgt.id = s.id WHEN MATCHED AND s.x > 0 THEN UPDAT
 --                                                                                                                            ^ punctuation.separator.sequence.sql
 --                                                                                                                              ^ meta.column-name.sql
 --                                                                                                                               ^ punctuation.section.group.end.sql
---                                                                                                                                 ^^^^^^ keyword.other.dml.II.sql
+--                                                                                                                                 ^^^^^^ keyword.other.sql
 --                                                                                                                                        ^ punctuation.section.group.begin.sql
 --                                                                                                                                         ^ meta.column-name.sql
 --                                                                                                                                          ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -9201,7 +9201,7 @@ MERGE INTO t x USING s ON x.id = s.id WHEN NOT MATCHED AND s.a > 0 THEN INSERT V
 --                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                 ^^^^ keyword.control.conditional.sql
 --                                                                      ^^^^^^ keyword.other.sql
---                                                                             ^^^^^^ keyword.other.dml.II.sql
+--                                                                             ^^^^^^ keyword.other.sql
 --                                                                                    ^ punctuation.section.group.begin.sql
 --                                                                                     ^ meta.column-name.sql
 --                                                                                      ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -9242,7 +9242,7 @@ MATCHED THEN INSERT VALUES (1);
 --^^^^^ keyword.control.conditional.sql
 --      ^^^^ keyword.control.conditional.sql
 --           ^^^^^^ keyword.other.sql
---                  ^^^^^^ keyword.other.dml.II.sql
+--                  ^^^^^^ keyword.other.sql
 --                         ^ punctuation.section.group.begin.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^ punctuation.section.group.end.sql
@@ -9320,7 +9320,7 @@ WHEN NOT MATCHED THEN INSERT (a, b) OVERRIDING SYSTEM VALUE VALUES (s.a, DEFAULT
 --                                  ^^^^^^^^^^ keyword.other.sql
 --                                             ^^^^^^ storage.modifier.sql
 --                                                    ^^^^^ storage.modifier.sql
---                                                          ^^^^^^ keyword.other.dml.II.sql
+--                                                          ^^^^^^ keyword.other.sql
 --                                                                 ^ punctuation.section.group.begin.sql
 --                                                                  ^ meta.column-name.sql
 --                                                                   ^ meta.column-name.sql punctuation.accessor.dot.sql

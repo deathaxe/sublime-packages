@@ -487,7 +487,7 @@ BEGIN BATCH
 --                ^ punctuation.separator.sequence.sql
 --                  ^ meta.column-name.sql
 --                   ^ punctuation.section.group.end.sql
---                     ^^^^^^ keyword.other.dml.II.sql
+--                     ^^^^^^ keyword.other.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.separator.sequence.sql
@@ -536,7 +536,7 @@ BEGIN UNLOGGED BATCH USING TIMESTAMP 1 INSERT INTO t (a) VALUES (1); APPLY BATCH
 --                                                   ^ punctuation.section.group.begin.sql
 --                                                    ^ meta.column-name.sql
 --                                                     ^ punctuation.section.group.end.sql
---                                                       ^^^^^^ keyword.other.dml.II.sql
+--                                                       ^^^^^^ keyword.other.sql
 --                                                              ^ punctuation.section.group.begin.sql
 --                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                ^ punctuation.section.group.end.sql
@@ -631,7 +631,7 @@ BEGIN BATCH INSERT INTO t (a) VALUES (1); APPLY;
 --                        ^ punctuation.section.group.begin.sql
 --                         ^ meta.column-name.sql
 --                          ^ punctuation.section.group.end.sql
---                            ^^^^^^ keyword.other.dml.II.sql
+--                            ^^^^^^ keyword.other.sql
 --                                   ^ punctuation.section.group.begin.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.section.group.end.sql
@@ -3133,7 +3133,7 @@ insert into something_by_countrycode (someid, countrycode) values (:someid, :cou
 --                                          ^ punctuation.separator.sequence
 --                                            ^^^^^^^^^^^ meta.column-name
 --                                                       ^ punctuation.section.group.end
---                                                         ^^^^^^ keyword.other.dml.II
+--                                                         ^^^^^^ keyword.other.sql
 --                                                                ^^^^^^^^^^^^^^^^^^^^^^^ meta.group
 --                                                                ^ punctuation.section.group.begin
 --                                                                 ^^^^^^^ variable.other.constant
@@ -3159,9 +3159,9 @@ INSERT INTO something_by_someid (someid, somebool, somemap)
 --                                                 ^^^^^^^ meta.column-name.sql
 --                                                        ^ punctuation.section.group.end.sql
 VALUES (
--- <- meta.statement.insert.sql keyword.other.dml.II.sql
+-- <- meta.statement.insert.sql keyword.other.sql
 --^^^^^^ meta.statement.insert.sql
---^^^^ keyword.other.dml.II.sql
+--^^^^ keyword.other.sql
 --     ^ punctuation.section.group.begin.sql
     583395ca-0845-4517-b0f7-97bb0ea86b53,
 -- <- meta.statement.insert.sql
@@ -3211,10 +3211,10 @@ INSERT INTO something_by_someid (someid, someset)
 --                                       ^^^^^^^ meta.column-name.sql
 --                                              ^ punctuation.section.group.end.sql
 VALUES (22f7244c-c6d7-4bd7-aeac-a886c4242cd8,{'item1','item2','item3'});
--- <- meta.statement.insert.sql keyword.other.dml.II.sql
+-- <- meta.statement.insert.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --                                                                     ^ - meta.statement
---^^^^ keyword.other.dml.II.sql
+--^^^^ keyword.other.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.numeric.uuid.cql
 --                                          ^ punctuation.separator.sequence.sql
@@ -3248,9 +3248,9 @@ INSERT INTO cycling.calendar (race_id, race_name, race_start_date, race_end_date
 --                                                                 ^^^^^^^^^^^^^ meta.column-name.sql
 --                                                                              ^ punctuation.section.group.end.sql
 VALUES (200, 'placeholder', '2015-05-27', '2015-05-27')
--- <- meta.statement.insert.sql keyword.other.dml.II.sql
+-- <- meta.statement.insert.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
---^^^^ keyword.other.dml.II.sql
+--^^^^ keyword.other.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --         ^ punctuation.separator.sequence.sql
@@ -3285,7 +3285,7 @@ INSERT INTO t (a) VALUES (1) USING TTL 86400;
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
@@ -3363,7 +3363,7 @@ INSERT INTO t (a, b) VALUES (1, 2) IF NOT EXISTS USING TTL 86400 AND TIMESTAMP 1
 --              ^ punctuation.separator.sequence.sql
 --                ^ meta.column-name.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^^^^^ keyword.other.dml.II.sql
+--                   ^^^^^^ keyword.other.sql
 --                          ^ punctuation.section.group.begin.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                            ^ punctuation.separator.sequence.sql
@@ -3391,7 +3391,7 @@ INSERT INTO t (a) VALUES (?) USING TIMESTAMP ?;
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ variable.other.constant.cql
 --                         ^ punctuation.section.group.end.sql

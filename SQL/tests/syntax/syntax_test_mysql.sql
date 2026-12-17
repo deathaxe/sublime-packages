@@ -6454,7 +6454,7 @@ CREATE PROCEDURE p() REPLACE INTO t VALUES (1);
 --                   ^^^^^^^ keyword.other.verb.dml.sql
 --                           ^^^^ keyword.other.sql
 --                                ^ meta.table-name.sql
---                                  ^^^^^^ keyword.other.dml.II.sql
+--                                  ^^^^^^ keyword.other.sql
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                           ^ punctuation.section.group.end.sql
@@ -9242,7 +9242,7 @@ CREATE TRIGGER tr AFTER UPDATE ON t FOR EACH ROW PRECEDES s.tr2 INSERT INTO log 
 --                                                              ^^^^^^ keyword.other.verb.dml.sql
 --                                                                     ^^^^ keyword.other.sql
 --                                                                          ^^^ meta.table-name.sql
---                                                                              ^^^^^^ keyword.other.dml.II.sql
+--                                                                              ^^^^^^ keyword.other.sql
 --                                                                                     ^ meta.group.sql punctuation.section.group.begin.sql
 --                                                                                      ^^^ meta.group.sql variable.language.transition.sql
 --                                                                                         ^ meta.group.sql punctuation.accessor.dot.sql
@@ -9360,7 +9360,7 @@ CREATE DEFINER = CURRENT_USER TRIGGER s.tr
 --  ^^^^^^ keyword.other.verb.dml.sql
 --         ^^^^ keyword.other.sql
 --              ^ meta.table-name.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ meta.group.sql punctuation.section.group.begin.sql
 --                        ^^^ meta.group.sql variable.language.transition.sql
 --                           ^ meta.group.sql punctuation.accessor.dot.sql
@@ -11359,7 +11359,7 @@ EXPLAIN INSERT INTO t VALUES (1);
 --      ^^^^^^ keyword.other.verb.dml.sql
 --             ^^^^ keyword.other.sql
 --                  ^ meta.table-name.sql
---                    ^^^^^^ keyword.other.dml.II.sql
+--                    ^^^^^^ keyword.other.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.section.group.end.sql
@@ -11425,7 +11425,7 @@ EXPLAIN REPLACE INTO t VALUES (1);
 --      ^^^^^^^ keyword.other.verb.dml.sql
 --              ^^^^ keyword.other.sql
 --                   ^ meta.table-name.sql
---                     ^^^^^^ keyword.other.dml.II.sql
+--                     ^^^^^^ keyword.other.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.section.group.end.sql
@@ -12191,7 +12191,7 @@ INSERT INTO some_table (id, `from`, `to`, a, b)
 --                                           ^ meta.column-name.sql
 --                                            ^ punctuation.section.group.end.sql
 VALUES (
--- <- meta.statement.insert.sql keyword.other.dml.II.sql
+-- <- meta.statement.insert.sql keyword.other.sql
 -- ^^^^^ meta.statement.insert.sql
 --     ^ punctuation.section.group.begin.sql
     :id,
@@ -12284,7 +12284,7 @@ INSERT IGNORE users_partners (uid,pid) VALUES (1,1);
 --                               ^ punctuation.separator.sequence.sql
 --                                ^^^ meta.column-name.sql
 --                                   ^ punctuation.section.group.end.sql
---                                     ^^^^^^ keyword.other.dml.II.sql
+--                                     ^^^^^^ keyword.other.sql
 --                                            ^ punctuation.section.group.begin.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^ punctuation.separator.sequence.sql
@@ -12323,7 +12323,7 @@ INSERT INTO t VALUES ROW(1, 2), ROW(3, 4);
 -- ^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^^ keyword.other.dml.II.sql
+--            ^^^^^^ keyword.other.sql
 --                   ^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -12365,7 +12365,7 @@ INSERT INTO t (a, b) VALUES (1, 2) AS new (x, y) ON DUPLICATE KEY UPDATE a = x;
 --              ^ punctuation.separator.sequence.sql
 --                ^ meta.column-name.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^^^^^ keyword.other.dml.II.sql
+--                   ^^^^^^ keyword.other.sql
 --                          ^ punctuation.section.group.begin.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                            ^ punctuation.separator.sequence.sql
@@ -12396,7 +12396,7 @@ INSERT INTO t VALUES (1, 2) AS new ON DUPLICATE KEY UPDATE a = new.a;
 -- ^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^^ keyword.other.dml.II.sql
+--            ^^^^^^ keyword.other.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.separator.sequence.sql
@@ -12502,7 +12502,7 @@ INSERT LOW_PRIORITY IGNORE INTO t (a) VALUES (1);
 --                                ^ punctuation.section.group.begin.sql
 --                                 ^ meta.column-name.sql
 --                                  ^ punctuation.section.group.end.sql
---                                    ^^^^^^ keyword.other.dml.II.sql
+--                                    ^^^^^^ keyword.other.sql
 --                                           ^ punctuation.section.group.begin.sql
 --                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^ punctuation.section.group.end.sql
@@ -12516,7 +12516,7 @@ INSERT DELAYED t VALUES (1);
 -- ^^^ keyword.other.verb.dml.sql
 --     ^^^^^^^ storage.modifier.mysql
 --             ^ meta.table-name.sql
---               ^^^^^^ keyword.other.dml.II.sql
+--               ^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                        ^ punctuation.section.group.end.sql
@@ -12530,7 +12530,7 @@ INSERT HIGH_PRIORITY t VALUES (1);
 -- ^^^ keyword.other.verb.dml.sql
 --     ^^^^^^^^^^^^^ storage.modifier.mysql
 --                   ^ meta.table-name.sql
---                     ^^^^^^ keyword.other.dml.II.sql
+--                     ^^^^^^ keyword.other.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.section.group.end.sql
@@ -12553,7 +12553,7 @@ INSERT INTO t PARTITION (p1, p2) (a) VALUES (1);
 --                               ^ punctuation.section.group.begin.sql
 --                                ^ meta.column-name.sql
 --                                 ^ punctuation.section.group.end.sql
---                                   ^^^^^^ keyword.other.dml.II.sql
+--                                   ^^^^^^ keyword.other.sql
 --                                          ^ punctuation.section.group.begin.sql
 --                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^ punctuation.section.group.end.sql
@@ -13545,7 +13545,7 @@ REPLACE INTO t VALUES ROW(1, 2);
 -- ^^^^ keyword.other.verb.dml.sql
 --      ^^^^ keyword.other.sql
 --           ^ meta.table-name.sql
---             ^^^^^^ keyword.other.dml.II.sql
+--             ^^^^^^ keyword.other.sql
 --                    ^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -13581,7 +13581,7 @@ REPLACE DELAYED t PARTITION (p1) VALUES (DEFAULT);
 --                          ^ punctuation.section.group.begin.sql
 --                           ^^ meta.partition-name.sql
 --                             ^ punctuation.section.group.end.sql
---                               ^^^^^^ keyword.other.dml.II.sql
+--                               ^^^^^^ keyword.other.sql
 --                                      ^ punctuation.section.group.begin.sql
 --                                       ^^^^^^^ constant.language.default.sql
 --                                              ^ punctuation.section.group.end.sql

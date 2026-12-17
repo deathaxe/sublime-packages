@@ -8005,7 +8005,7 @@ CREATE RULE r AS ON DELETE TO t DO INSERT INTO log VALUES (1);
 --                                 ^^^^^^ keyword.other.verb.dml.sql
 --                                        ^^^^ keyword.other.sql
 --                                             ^^^ meta.table-name.sql
---                                                 ^^^^^^ keyword.other.dml.II.sql
+--                                                 ^^^^^^ keyword.other.sql
 --                                                        ^ punctuation.section.group.begin.sql
 --                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                          ^ punctuation.section.group.end.sql
@@ -8036,7 +8036,7 @@ CREATE RULE r AS ON UPDATE TO t DO ALSO (INSERT INTO log VALUES (1); DELETE FROM
 --                                       ^^^^^^ keyword.other.verb.dml.sql
 --                                              ^^^^ keyword.other.sql
 --                                                   ^^^ meta.table-name.sql
---                                                       ^^^^^^ keyword.other.dml.II.sql
+--                                                       ^^^^^^ keyword.other.sql
 --                                                              ^ punctuation.section.group.begin.sql
 --                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                ^ punctuation.section.group.end.sql
@@ -8526,7 +8526,7 @@ INSERT INTO test2 VALUES ('ok');
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^^^ meta.table-name.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^ meta.string.sql string.quoted.single.sql
@@ -8542,7 +8542,7 @@ INSERT INTO test2 VALUES ('good      ');
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^^^ meta.table-name.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^^^ meta.string.sql string.quoted.single.sql
@@ -8558,7 +8558,7 @@ INSERT INTO test2 VALUES ('too long');
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^^^ meta.table-name.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^^ meta.string.sql string.quoted.single.sql
@@ -8589,7 +8589,7 @@ INSERT INTO test2 VALUES ('too long'::varchar(5)); -- explicit truncation
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^^^ meta.table-name.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^^^^^^^^^^ string.quoted.single
 --                                  ^^ keyword.operator.cast
@@ -8763,7 +8763,7 @@ INSERT INTO test VALUES (B'101', B'00');
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^^ meta.table-name.sql
---               ^^^^^^ keyword.other.dml.II.sql
+--               ^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^^ meta.string.sql string.quoted.single.sql
@@ -8783,7 +8783,7 @@ INSERT INTO test VALUES (B'10', B'101');
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^^ meta.table-name.sql
---               ^^^^^^ keyword.other.dml.II.sql
+--               ^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^ meta.string.sql string.quoted.single.sql
@@ -8803,7 +8803,7 @@ INSERT INTO test VALUES (B'10'::bit(3), B'101');
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^^ meta.table-name.sql
---               ^^^^^^ keyword.other.dml.II.sql
+--               ^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^ meta.string.sql string.quoted.single.sql
@@ -10296,7 +10296,7 @@ INSERT INTO person VALUES ('Moe', 'happy');
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^^^^ meta.table-name.sql
---                 ^^^^^^ keyword.other.dml.II.sql
+--                 ^^^^^^ keyword.other.sql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                          ^^^ meta.string.sql string.quoted.single.sql
@@ -12386,7 +12386,7 @@ EXPLAIN (COSTS false, BUFFERS on, FORMAT yaml) INSERT INTO t VALUES (1);
 --                                             ^^^^^^ keyword.other.verb.dml.sql
 --                                                    ^^^^ keyword.other.sql
 --                                                         ^ meta.table-name.sql
---                                                           ^^^^^^ keyword.other.dml.II.sql
+--                                                           ^^^^^^ keyword.other.sql
 --                                                                  ^ punctuation.section.group.begin.sql
 --                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                    ^ punctuation.section.group.end.sql
@@ -12946,7 +12946,7 @@ INSERT INTO test1 VALUES ('ok');
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^^^ meta.table-name.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^ meta.string.sql string.quoted.single.sql
@@ -12981,7 +12981,7 @@ INSERT INTO sal_emp
     VALUES ('Bill',
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
---  ^^^^^^ keyword.other.dml.II.sql
+--  ^^^^^^ keyword.other.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --           ^^^^ meta.string.sql string.quoted.single.sql
@@ -13020,7 +13020,7 @@ INSERT INTO sal_emp
     VALUES ('Carol',
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
---  ^^^^^^ keyword.other.dml.II.sql
+--  ^^^^^^ keyword.other.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --           ^^^^^ meta.string.sql string.quoted.single.sql
@@ -13060,7 +13060,7 @@ INSERT INTO sal_emp
     VALUES ('Bill',
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
---  ^^^^^^ keyword.other.dml.II.sql
+--  ^^^^^^ keyword.other.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --           ^^^^ meta.string.sql string.quoted.single.sql
@@ -13116,7 +13116,7 @@ INSERT INTO sal_emp
     VALUES ('Carol',
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
---  ^^^^^^ keyword.other.dml.II.sql
+--  ^^^^^^ keyword.other.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --           ^^^^^ meta.string.sql string.quoted.single.sql
@@ -13178,7 +13178,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b RETURN
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
@@ -13208,7 +13208,7 @@ INSERT INTO t VALUES (1) ON CONFLICT ON CONSTRAINT pk DO NOTHING;
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^^ keyword.other.dml.II.sql
+--            ^^^^^^ keyword.other.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.section.group.end.sql
@@ -13233,7 +13233,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO SELECT FOR UPDATE WHERE t.b > 0 
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
@@ -13267,7 +13267,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT DO NOTHING;
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
@@ -13290,7 +13290,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) WHERE a > 0 DO UPDATE SET b = 1 WHE
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
@@ -13329,7 +13329,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO SELECT;
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
@@ -13354,7 +13354,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) DO SELECT FOR KEY SHARE;
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
@@ -13382,7 +13382,7 @@ INSERT INTO t (a) VALUES (1) ON CONFLICT (a) WHERE a > 0 DO NOTHING;
 --            ^ punctuation.section.group.begin.sql
 --             ^ meta.column-name.sql
 --              ^ punctuation.section.group.end.sql
---                ^^^^^^ keyword.other.dml.II.sql
+--                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
@@ -13407,7 +13407,7 @@ INSERT INTO t VALUES (1) ON
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^^ keyword.other.dml.II.sql
+--            ^^^^^^ keyword.other.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.section.group.end.sql

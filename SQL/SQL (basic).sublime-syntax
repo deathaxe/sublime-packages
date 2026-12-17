@@ -2911,12 +2911,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-constructor
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-default
     - match: \b(?i:default)\b
-      scope: keyword.other.dml.II.sql
+      scope: keyword.other.sql
       set:
         - inside-insert-columns-and-source
         - maybe-default-values-keyword
     - match: \b(?i:values?)\b
-      scope: keyword.other.dml.II.sql
+      scope: keyword.other.sql
       set: inside-insert-columns-and-source
     # <from subquery> ::= [ ( <insert column list> ) ] [ <override clause> ] <query expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-subquery
@@ -3033,7 +3033,7 @@ contexts:
     # [ <override clause> ] VALUES <merge insert value list> (a clause, not a statement)
     - include: override-clauses
     - match: \b(?i:default)\b
-      scope: keyword.other.dml.II.sql
+      scope: keyword.other.sql
     - include: maybe-default-values-keyword
 
   maybe-set-clause-list:
@@ -3551,7 +3551,7 @@ contexts:
 
   maybe-default-values-keyword:
     - match: \b(?i:values)\b
-      scope: keyword.other.dml.II.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 

@@ -1272,7 +1272,7 @@ contexts:
     - include: mysql-insert-partition-clauses
     - include: mysql-insert-set-clauses
     - match: \b(?i:values?)\b
-      scope: keyword.other.dml.II.sql
+      scope: keyword.other.sql
       set: mysql-replace-columns-and-source
     - match: (?=\b{{subquery_start}}\b)
       push: maybe-statement

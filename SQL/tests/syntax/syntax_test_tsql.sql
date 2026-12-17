@@ -11621,7 +11621,7 @@ INSERT T1 VALUES ('Row #1');
 --                         ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
 --     ^^ meta.table-name
---        ^^^^^^ keyword.other.dml.II
+--        ^^^^^^ keyword.other.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                 ^^^ meta.string.sql string.quoted.single.sql
@@ -11640,7 +11640,7 @@ INSERT T1 (column_2) VALUES ('Row #2');
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^^^ meta.column-name.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^^^^^ keyword.other.dml.II.sql
+--                   ^^^^^^ keyword.other.sql
 --                          ^ punctuation.section.group.begin.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^^^ meta.string.sql string.quoted.single.sql
@@ -11679,7 +11679,7 @@ INSERT INTO T1 (column_1,column_2)
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --                                         ^ - meta.statement
---  ^^^^^^ keyword.other.dml.II.sql
+--  ^^^^^^ keyword.other.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^ keyword.operator.arithmetic.sql
 --           ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -11791,8 +11791,8 @@ INSERT INTO T1 DEFAULT VALUES;
 -- ^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^ meta.table-name
---             ^^^^^^^ keyword.other.dml.II
---                     ^^^^^^ keyword.other.dml.II
+--             ^^^^^^^ keyword.other.sql
+--                     ^^^^^^ keyword.other.sql
 --                           ^ punctuation.terminator.statement
 
 -- CREATE TABLE <table name> ( <column definition> <encrypted with clause> ,
@@ -18109,7 +18109,7 @@ INSERT INTO my_table (foo, bar)
 VALUES (2, 'two'),
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^ meta.statement.insert.sql
--- ^^^ keyword.other.dml.II
+-- ^^^ keyword.other.sql
 --     ^ punctuation.section.group.begin
 --      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --       ^ punctuation.separator.sequence.sql
@@ -18139,7 +18139,7 @@ INSERT INTO #my_table
 VALUES (2, 'two'),
 -- <- meta.statement.insert.sql
 --^^^^^^^^^^^^^^^^ meta.statement.insert.sql
--- ^^^ keyword.other.dml.II
+-- ^^^ keyword.other.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --       ^ punctuation.separator.sequence.sql
@@ -18167,7 +18167,7 @@ insert into @foo values
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --           ^^^ meta.table-name.sql variable.other.readwrite.sql
---               ^^^^^^ keyword.other.dml.II.sql
+--               ^^^^^^ keyword.other.sql
     (1,2),
 -- <- meta.statement.insert.sql
 --^^^^^^^^ meta.statement.insert.sql
@@ -18194,7 +18194,7 @@ insert into @bar values
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --           ^^^ meta.table-name.sql variable.other.readwrite.sql
---               ^^^^^^ keyword.other.dml.II.sql
+--               ^^^^^^ keyword.other.sql
     (1,22),
 -- <- meta.statement.insert.sql
 --^^^^^^^^^ meta.statement.insert.sql
@@ -18309,7 +18309,7 @@ INSERT INTO #SampleTempTable VALUES (null, 'hello');
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql punctuation.definition.variable.tsql
 --           ^^^^^^^^^^^^^^^ meta.table-name.sql - punctuation
---                           ^^^^^^ keyword.other.dml.II.sql
+--                           ^^^^^^ keyword.other.sql
 --                                  ^ punctuation.section.group.begin.sql
 --                                   ^^^^ constant.language.null.sql
 --                                       ^ punctuation.separator.sequence.sql
@@ -18328,7 +18328,7 @@ INSERT INTO #SampleTempTable VALUES (10, null);
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql punctuation.definition.variable.tsql
 --           ^^^^^^^^^^^^^^^ meta.table-name.sql
---                           ^^^^^^ keyword.other.dml.II.sql
+--                           ^^^^^^ keyword.other.sql
 --                                  ^ punctuation.section.group.begin.sql
 --                                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.separator.sequence.sql
@@ -18345,7 +18345,7 @@ INSERT INTO #SampleTempTable VALUES (17, 'abc');
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql punctuation.definition.variable.tsql
 --           ^^^^^^^^^^^^^^^ meta.table-name.sql
---                           ^^^^^^ keyword.other.dml.II.sql
+--                           ^^^^^^ keyword.other.sql
 --                                  ^ punctuation.section.group.begin.sql
 --                                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.separator.sequence.sql
@@ -18364,7 +18364,7 @@ INSERT INTO #SampleTempTable VALUES (17, 'yes');
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql punctuation.definition.variable.tsql
 --           ^^^^^^^^^^^^^^^ meta.table-name.sql
---                           ^^^^^^ keyword.other.dml.II.sql
+--                           ^^^^^^ keyword.other.sql
 --                                  ^ punctuation.section.group.begin.sql
 --                                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.separator.sequence.sql
@@ -18383,7 +18383,7 @@ INSERT INTO #SampleTempTable VALUES (null, null);
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql punctuation.definition.variable.tsql
 --           ^^^^^^^^^^^^^^^ meta.table-name.sql
---                           ^^^^^^ keyword.other.dml.II.sql
+--                           ^^^^^^ keyword.other.sql
 --                                  ^ punctuation.section.group.begin.sql
 --                                   ^^^^ constant.language.null.sql
 --                                       ^ punctuation.separator.sequence.sql
@@ -18400,7 +18400,7 @@ INSERT t VALUES (NULL);
 --                    ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
 --     ^ meta.table-name.sql
---       ^^^^^^ keyword.other.dml.II.sql
+--       ^^^^^^ keyword.other.sql
 --              ^ punctuation.section.group.begin.sql
 --               ^^^^ constant.language.null.sql
 --                   ^ punctuation.section.group.end.sql
@@ -18428,7 +18428,7 @@ INSERT INTO t (a) OUTPUT INSERTED.a INTO @log (a) VALUES (DEFAULT);
 --                                            ^ punctuation.section.group.begin.sql
 --                                             ^ meta.column-name.sql
 --                                              ^ punctuation.section.group.end.sql
---                                                ^^^^^^ keyword.other.dml.II.sql
+--                                                ^^^^^^ keyword.other.sql
 --                                                       ^ punctuation.section.group.begin.sql
 --                                                        ^^^^^^^ constant.language.default.sql
 --                                                               ^ punctuation.section.group.end.sql
@@ -18449,7 +18449,7 @@ INSERT INTO t (a) OUTPUT INSERTED.a VALUES (1);
 --                       ^^^^^^^^ meta.column-name.sql constant.language.table.tsql
 --                               ^ meta.column-name.sql constant.language.table.tsql punctuation.accessor.dot.tsql
 --                                ^ meta.column-name.sql
---                                  ^^^^^^ keyword.other.dml.II.sql
+--                                  ^^^^^^ keyword.other.sql
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                           ^ punctuation.section.group.end.sql
@@ -18485,7 +18485,7 @@ INSERT t (a) VALUES (1);
 --       ^ punctuation.section.group.begin.sql
 --        ^ meta.column-name.sql
 --         ^ punctuation.section.group.end.sql
---           ^^^^^^ keyword.other.dml.II.sql
+--           ^^^^^^ keyword.other.sql
 --                  ^ punctuation.section.group.begin.sql
 --                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                    ^ punctuation.section.group.end.sql
@@ -18713,7 +18713,7 @@ WHEN NOT MATCHED BY TARGET
          VALUES (s.category_id, s.category_name, s.amount)
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
---       ^^^^^^ keyword.other.dml.II
+--       ^^^^^^ keyword.other.sql
 --              ^ punctuation.section.group.begin
 --               ^^^^^^^^^^^^^ meta.column-name
 --                            ^ punctuation.separator.sequence
@@ -19293,7 +19293,7 @@ when not matched then
 --           ^ punctuation.separator.sequence.sql
 --            ^ meta.column-name.sql
 --             ^ punctuation.section.group.end.sql
---               ^^^^^^ keyword.other.dml.II.sql
+--               ^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^ meta.column-name.sql
 --                          ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -19417,7 +19417,7 @@ when not matched then
 --           ^ punctuation.separator.sequence.sql
 --            ^ meta.column-name.sql
 --             ^ punctuation.section.group.end.sql
---               ^^^^^^ keyword.other.dml.II.sql
+--               ^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^ meta.column-name.sql
 --                          ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -19520,7 +19520,7 @@ when not matched then
 --             ^ punctuation.separator.sequence.sql
 --              ^ meta.column-name.sql
 --               ^ punctuation.section.group.end.sql
---                 ^^^^^^ keyword.other.dml.II.sql
+--                 ^^^^^^ keyword.other.sql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^^^ meta.column-name.sql
 --                               ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -19641,7 +19641,7 @@ WHEN NOT MATCHED AND @insert_if_missing = 1 THEN
 -- <- meta.statement.merge.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --                                ^ - meta.statement
---  ^^^^^^ keyword.other.dml
+--  ^^^^^^ keyword.other.sql
 --         ^ meta.group.sql punctuation.section.group.begin.sql
 --          ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --           ^^^^ variable.other.readwrite.sql
@@ -19724,8 +19724,8 @@ WHEN NOT MATCHED BY TARGET AND (u.b > 0) THEN INSERT DEFAULT VALUES
 --                                     ^ punctuation.section.group.end.sql
 --                                       ^^^^ keyword.control.conditional.sql
 --                                            ^^^^^^ keyword.other.sql
---                                                   ^^^^^^^ keyword.other.dml.II.sql
---                                                           ^^^^^^ keyword.other.dml.II.sql
+--                                                   ^^^^^^^ keyword.other.sql
+--                                                           ^^^^^^ keyword.other.sql
 WHEN NOT MATCHED BY SOURCE AND (t.b > 0) THEN UPDATE SET t.b = 0;
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -19853,7 +19853,7 @@ MERGE t USING u ON t.a = u.a WHEN MATCHED AND u.b > 0 THEN DELETE WHEN NOT MATCH
 --                                                                                                                   ^ punctuation.section.group.begin.sql
 --                                                                                                                    ^ meta.column-name.sql
 --                                                                                                                     ^ punctuation.section.group.end.sql
---                                                                                                                       ^^^^^^ keyword.other.dml.II.sql
+--                                                                                                                       ^^^^^^ keyword.other.sql
 --                                                                                                                              ^ punctuation.section.group.begin.sql
 --                                                                                                                               ^ meta.column-name.sql
 --                                                                                                                                ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -21994,7 +21994,7 @@ INSERT INTO pvt VALUES (1,4,3,5,4,4);
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^ meta.table-name.sql
---              ^^^^^^ keyword.other.dml.II.sql
+--              ^^^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ punctuation.separator.sequence.sql
@@ -22018,7 +22018,7 @@ INSERT INTO pvt VALUES (2,4,1,5,5,5);
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^ meta.table-name.sql
---              ^^^^^^ keyword.other.dml.II.sql
+--              ^^^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ punctuation.separator.sequence.sql
@@ -22042,7 +22042,7 @@ INSERT INTO pvt VALUES (3,4,3,5,4,4);
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^ meta.table-name.sql
---              ^^^^^^ keyword.other.dml.II.sql
+--              ^^^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ punctuation.separator.sequence.sql
@@ -22066,7 +22066,7 @@ INSERT INTO pvt VALUES (4,4,2,5,5,4);
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^ meta.table-name.sql
---              ^^^^^^ keyword.other.dml.II.sql
+--              ^^^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ punctuation.separator.sequence.sql
@@ -22090,7 +22090,7 @@ INSERT INTO pvt VALUES (5,5,1,5,5,5);
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ keyword.other.sql
 --          ^^^ meta.table-name.sql
---              ^^^^^^ keyword.other.dml.II.sql
+--              ^^^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ punctuation.separator.sequence.sql
