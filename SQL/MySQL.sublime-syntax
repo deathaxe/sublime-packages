@@ -1025,10 +1025,10 @@ contexts:
     # <describe statement> ::= { EXPLAIN | DESCRIBE | DESC } <table name> [ <column name> | <wild> ]
     # <explain statement> ::=
     #     { EXPLAIN | DESCRIBE | DESC } [ <explain type> ] [ INTO <variable name> ]
-    #     { [ <schema spec> ] <explainable statement> | FOR CONNECTION <connection id> }
+    #     { [ <schema specification> ] <explainable statement> | FOR CONNECTION <connection id> }
     #   | { EXPLAIN | DESCRIBE | DESC } ANALYZE [ FORMAT = { TREE | JSON } ]
     #   [ INTO <variable name> ]
-    #     [ <schema spec> ] <query expression>
+    #     [ <schema specification> ] <query expression>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:explain|describe)\b
       scope: keyword.other.verb.admin.sql
@@ -1078,7 +1078,7 @@ contexts:
   mysql-maybe-explain-options:
     # <explain type> ::= FORMAT = <format name>
     # <format name> ::= TRADITIONAL | JSON | TREE
-    # <schema spec> ::= FOR { SCHEMA | DATABASE } <schema name>
+    # <schema specification> ::= FOR { SCHEMA | DATABASE } <schema name>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:analyze)\b
       scope: keyword.other.sql

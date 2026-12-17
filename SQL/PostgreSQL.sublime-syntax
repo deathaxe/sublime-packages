@@ -1070,7 +1070,8 @@ contexts:
     # <create table statement> ::= CREATE [ <persistence mode> ] TABLE
     #   [ IF NOT EXISTS ] <table name>
     #   { ( [ <table element> [ , ... ] ] ) [ INHERITS ( <table name> [ , ... ] ) ]
-    #   | PARTITION OF <table name> [ ( ... ) ] { FOR VALUES <partition bound spec> | DEFAULT } }
+    #   | PARTITION OF <table name> [ ( ... ) ]
+    #   { FOR VALUES <partition bound specification> | DEFAULT } }
     #   [ <partition by clause> ] [ USING <table access method> ]
     #   [ WITH ( <storage parameter> [ = <expression> ] [ , ... ] ) | WITHOUT OIDS ]
     #   [ ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP } ] [ TABLESPACE <tablespace name> ]
@@ -1080,7 +1081,7 @@ contexts:
     #   ( { <column name> | ( <expression> ) } [ COLLATE <collation name> ] [ <opclass> ]
     #   [ , ... ] )
     # <partition of clause> ::= PARTITION OF <table name>
-    #   { FOR VALUES <partition bound spec> | DEFAULT }
+    #   { FOR VALUES <partition bound specification> | DEFAULT }
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-PARTITION-BY
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARTITION
     # https://www.postgresql.org/docs/current/ddl-partitioning.html#DDL-PARTITIONING-DECLARATIVE
@@ -1136,7 +1137,7 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-partition-bound-spec:
-    # <partition bound spec> ::= IN ( <expression> [ , ... ] )
+    # <partition bound specification> ::= IN ( <expression> [ , ... ] )
     #   | FROM ( { <expression> | MINVALUE | MAXVALUE } [ , ... ] )
     #     TO ( { <expression> | MINVALUE | MAXVALUE } [ , ... ] )
     #   | WITH ( MODULUS <numeric literal> , REMAINDER <numeric literal> )
@@ -2510,7 +2511,7 @@ contexts:
     # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] [ ONLY ] <table name> [ * ]
     #   { <alter table action> [ , ... ] | <rename column clause> | <rename constraint clause> }
     #   | ALTER TABLE [ IF EXISTS ] <table name> { RENAME TO <table name> | SET SCHEMA <schema name>
-    #   | ATTACH PARTITION <partition name> { FOR VALUES <partition bound spec> | DEFAULT }
+    #   | ATTACH PARTITION <partition name> { FOR VALUES <partition bound specification> | DEFAULT }
     #   | DETACH PARTITION <partition name> [ CONCURRENTLY | FINALIZE ] }
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true

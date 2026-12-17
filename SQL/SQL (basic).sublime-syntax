@@ -1551,8 +1551,8 @@ contexts:
       set: routine-body
 
   routine-body:
-    # <routine body> ::= <SQL routine spec> | <external body reference>
-    # <SQL routine spec> ::= [ <rights clause> ] <SQL routine body>
+    # <routine body> ::= <SQL routine specification> | <external body reference>
+    # <SQL routine specification> ::= [ <rights clause> ] <SQL routine body>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-body
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-routine-spec
     - include: statement-labels
@@ -3683,7 +3683,7 @@ contexts:
       scope: keyword.other.sql
 
   maybe-corresponding-spec:
-    # <corresponding spec> ::= CORRESPONDING [ BY ( <corresponding column list> ) ]
+    # <corresponding specification> ::= CORRESPONDING [ BY ( <corresponding column list> ) ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#corresponding-spec
     - match: \b(?i:corresponding)\b
       scope: keyword.other.dml.sql
@@ -5842,7 +5842,8 @@ contexts:
 
   inside-generated-as-clause:
     # <generated as clause> ::= GENERATED { ALWAYS | BY DEFAULT } AS { IDENTITY
-    #   [ ( <common sequence generator options> ) ] | <generation expression> | ROW { START | END } }
+    #   [ ( <common sequence generator options> ) ] | <generation expression>
+    #   | ROW { START | END } }
     # <generation expression> ::= ( <expression> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generation-expression
     - include: group
@@ -7194,7 +7195,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#lateral-derived-table
     - match: \b(?i:lateral)\b
       scope: keyword.other.dml.sql
-    # <only spec> ::= ONLY ( <table name> )
+    # <only specification> ::= ONLY ( <table name> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#only-spec
     - match: (?=\b(?i:only)\b)
       set:

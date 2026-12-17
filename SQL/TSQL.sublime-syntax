@@ -285,12 +285,13 @@ contexts:
 
   tsql-create-availability-group:
     # <create availability group statement> ::= CREATE AVAILABILITY GROUP <group name>
-    #   WITH ( <with option spec> [ , ... ] ) FOR [ DATABASE <database name> [ , ... ] ]
-    #   { REPLICA ON <add replica spec> [ , ... ]
-    #   | AVAILABILITY GROUP ON <add availability group spec> [ , ... ] }
+    #   WITH ( <with option specification> [ , ... ] ) FOR [ DATABASE <database name> [ , ... ] ]
+    #   { REPLICA ON <add replica specification> [ , ... ]
+    #   | AVAILABILITY GROUP ON <add availability group specification> [ , ... ] }
     #   [ LISTENER <dns name> ( <listener option> ) ]
-    # <add replica spec> ::= <server instance> WITH ( <add replica option> [ , ... ] )
-    # <add availability group spec> ::= <availability group name> WITH ( <option> [ , ... ] )
+    # <add replica specification> ::= <server instance> WITH ( <add replica option> [ , ... ] )
+    # <add availability group specification> ::= <availability group name> WITH
+    #   ( <option> [ , ... ] )
     #   (options: generic option lists)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-availability-group-transact-sql
     - match: \b(?i:availability)\b
@@ -1479,8 +1480,8 @@ contexts:
 
   inside-create-language-statement:
     # <create external language statement> ::= CREATE EXTERNAL LANGUAGE <language name>
-    #   [ AUTHORIZATION <role name> ] FROM <file spec> [ , ... ]
-    # <file spec> ::= ( CONTENT = { <path> | <content bits> } , FILE_NAME = <file name>
+    #   [ AUTHORIZATION <role name> ] FROM <file specification> [ , ... ]
+    # <file specification> ::= ( CONTENT = { <path> | <content bits> } , FILE_NAME = <file name>
     #   [ , PLATFORM = { WINDOWS | LINUX } ] [ , PARAMETERS = <parameters> ]
     #   [ , ENVIRONMENT_VARIABLES = <environment variables> ] )
     # (file specs: generic option groups)
@@ -1494,8 +1495,9 @@ contexts:
 
   tsql-create-library:
     # <create external library statement> ::= CREATE EXTERNAL LIBRARY <library name>
-    #   [ AUTHORIZATION <role name> ] FROM <file spec> [ , ... ] WITH ( LANGUAGE = <language> )
-    # <file spec> ::= ( CONTENT = { <path> | <library bits> }
+    #   [ AUTHORIZATION <role name> ] FROM <file specification>
+    #   [ , ... ] WITH ( LANGUAGE = <language> )
+    # <file specification> ::= ( CONTENT = { <path> | <library bits> }
     #   [ , PLATFORM = { WINDOWS | LINUX } ] )
     # <language> ::= 'R' | 'Python' | <language name>
     # (file specs: generic option groups)
@@ -3537,11 +3539,12 @@ contexts:
 
   tsql-alter-availability-group:
     # <alter availability group statement> ::= ALTER AVAILABILITY GROUP <group name>
-    #   { SET ( <set option spec> ) | { ADD | REMOVE } DATABASE <database name>
-    #   | ADD REPLICA ON <add replica spec> | MODIFY REPLICA ON <modify replica spec>
+    #   { SET ( <set option specification> ) | { ADD | REMOVE } DATABASE <database name>
+    #   | ADD REPLICA ON <add replica specification>
+    #   | MODIFY REPLICA ON <modify replica specification>
     #   | REMOVE REPLICA ON <server instance> | JOIN
-    #   | JOIN AVAILABILITY GROUP ON <add availability group spec> [ , ... ]
-    #   | MODIFY AVAILABILITY GROUP ON <modify availability group spec> [ , ... ]
+    #   | JOIN AVAILABILITY GROUP ON <add availability group specification> [ , ... ]
+    #   | MODIFY AVAILABILITY GROUP ON <modify availability group specification> [ , ... ]
     #   | { GRANT | DENY } CREATE ANY DATABASE | FAILOVER | FORCE_FAILOVER_ALLOW_DATA_LOSS
     #   | ADD LISTENER <dns name> ( <add listener option> )
     #   | MODIFY LISTENER <dns name> ( <modify listener option> )
@@ -3570,7 +3573,7 @@ contexts:
       scope: keyword.other.sql
       push: tsql-maybe-create-any-database-privilege
     - include: tsql-availability-group-clauses
-    # SET ( <set option spec> [ , ... ] )
+    # SET ( <set option specification> [ , ... ] )
     - include: tsql-option-groups
     - include: inside-alter-common-statement
 
@@ -3622,7 +3625,7 @@ contexts:
 
   tsql-alter-certificate:
     # <alter certificate statement> ::= ALTER CERTIFICATE <certificate name>
-    #   { REMOVE PRIVATE KEY | WITH PRIVATE KEY ( <private key spec> )
+    #   { REMOVE PRIVATE KEY | WITH PRIVATE KEY ( <private key specification> )
     #   | WITH ACTIVE FOR BEGIN_DIALOG = { ON | OFF } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-certificate-transact-sql
     - match: \b(?i:certificate)\b
@@ -3995,9 +3998,9 @@ contexts:
 
   tsql-alter-language:
     # <alter external language statement> ::= ALTER EXTERNAL LANGUAGE <language name>
-    #   [ AUTHORIZATION <role name> ] { SET <file spec> | ADD <file spec>
+    #   [ AUTHORIZATION <role name> ] { SET <file specification> | ADD <file specification>
     #   | REMOVE PLATFORM { WINDOWS | LINUX } }
-    # (<file spec> as in CREATE EXTERNAL LANGUAGE)
+    # (<file specification> as in CREATE EXTERNAL LANGUAGE)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-language-transact-sql
     - match: \b(?i:language)\b
       scope: keyword.other.sql
@@ -4021,7 +4024,7 @@ contexts:
     # see <alter external language statement>: REMOVE PLATFORM { WINDOWS | LINUX }
     - match: \b(?i:platform)\b
       scope: keyword.other.ddl.tsql
-    # (the platform as in <file spec>: PLATFORM = WINDOWS, a generic option value)
+    # (the platform as in <file specification>: PLATFORM = WINDOWS, a generic option value)
     - match: \b(?i:windows|linux)\b
       scope: string.unquoted.sql
       pop: 1
@@ -4031,8 +4034,8 @@ contexts:
 
   tsql-alter-library:
     # <alter external library statement> ::= ALTER EXTERNAL LIBRARY <library name>
-    #   [ AUTHORIZATION <role name> ] SET <file spec> WITH ( LANGUAGE = <language> )
-    # <file spec> ::= ( CONTENT = { <path> | <library bits> | NONE }
+    #   [ AUTHORIZATION <role name> ] SET <file specification> WITH ( LANGUAGE = <language> )
+    # <file specification> ::= ( CONTENT = { <path> | <library bits> | NONE }
     #   [ , PLATFORM = { WINDOWS | LINUX } ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-library-transact-sql
     - match: \b(?i:library)\b
@@ -4288,7 +4291,7 @@ contexts:
     # <alter database statement> ::= ALTER DATABASE { <database name> | CURRENT }
     #   { MODIFY NAME = <database name> | COLLATE <collation name>
     #   | <add or modify files> | <add or modify filegroups>
-    #   | SET <option spec> [ , ... ] [ WITH <termination> ] }
+    #   | SET <option specification> [ , ... ] [ WITH <termination> ] }
     # (DATABASE and SCHEMA share the tree: SCHEMA accepts the DATABASE actions)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql
     - meta_prepend: true
