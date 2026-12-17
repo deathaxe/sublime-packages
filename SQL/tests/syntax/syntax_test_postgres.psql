@@ -5179,8 +5179,9 @@ BEGIN
 --^^^ meta.block.psql
 -- ^^ keyword.control.flow.begin
     FOR I IN array_lower(vals, 1)..array_upper(vals, 1) LOOP
--- <- meta.statement.create.sql meta.block.psql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.block.psql - meta.statement.loop
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.loop
+--                                                      ^^^^ meta.statement.create.sql meta.statement.loop.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --  ^^^ keyword.control.loop
 --      ^ variable.other
@@ -5200,10 +5201,10 @@ BEGIN
 --                                                    ^ punctuation.section.arguments.end.sql
 --                                                      ^^^^ keyword.control.loop
         output[I] := compute_result(vals[I], something, something_else);
--- <- meta.statement.create.sql meta.block.psql
---^^^^^^ meta.statement.create.sql - meta.statement.assignment
---      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.assignment.sql
---                                                                     ^ meta.statement.create.sql - meta.statement.assignment
+-- <- meta.statement.create.sql meta.block.psql meta.statement.loop.sql
+--^^^^^^ meta.statement.create.sql meta.statement.loop.sql - meta.statement.assignment
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.block.psql meta.statement.loop.sql meta.statement.assignment.sql
+--                                                                     ^ meta.statement.create.sql meta.statement.loop.sql - meta.statement.assignment
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --      ^^^^^^ variable.other.sql
 --            ^ punctuation.section.brackets.begin.sql
@@ -5223,8 +5224,9 @@ BEGIN
 --                                                                    ^ punctuation.section.arguments.end.sql
 --                                                                     ^ punctuation.terminator.statement.sql
     END LOOP;
--- <- meta.statement.create.sql meta.block.psql
---^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.block.psql meta.statement.loop.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.statement.loop.sql
+--          ^ meta.statement.create.sql - meta.statement.loop
 --^^^^^^^^^^^ meta.block.psql
 --  ^^^^^^^^ keyword.control.loop.end.sql
 --          ^ punctuation.terminator.statement.sql
@@ -7048,6 +7050,71 @@ BEGIN
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.conditional
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN LOOP <statement> ; LOOP EXIT ; END LOOP ; EXIT WHEN <boolean expression> ; END LOOP ; END ; $$ LANGUAGE plpgsql
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  LOOP
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql keyword.control.loop.sql
+    x := x + 1;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.assignment
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.assignment
+--  ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql meta.statement.assignment.sql
+--            ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.assignment
+--  ^ variable.other.sql
+    LOOP EXIT; END LOOP;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.loop meta.statement.loop
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.loop meta.statement.loop
+--  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql meta.statement.loop.sql
+--                     ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.loop meta.statement.loop
+--  ^^^^ keyword.control.loop.sql
+--       ^^^^ keyword.control.flow.exit.sql
+--             ^^^^^^^^ keyword.control.loop.end.sql
+    EXIT WHEN x > 10;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--  ^^^^ keyword.control.flow.exit.sql
+--       ^^^^ keyword.control.conditional.when.sql
+  END LOOP;
+--^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql keyword.control.loop.end.sql
+--        ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN LOOP <statement> ; END LOOP ; END ; $$ LANGUAGE plpgsql (END LOOP on two lines)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  LOOP x := 1; END
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--             ^^^ keyword.control.loop.end.sql
+  LOOP;
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql keyword.control.loop.end.sql
+--    ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
+  y := 2;
+--^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.assignment.sql - meta.statement.loop
+--      ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.assignment
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
+$$ LANGUAGE plpgsql;
+-- ^^^^^^^^ meta.function.sql storage.modifier.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS <rettype> AS $$ BEGIN LOOP <statement> ; END ; $$ LANGUAGE plpgsql (missing END LOOP)
+CREATE FUNCTION f() RETURNS void AS $$
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.begin.sql
+  LOOP x := 1;
+--^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+END;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql - meta.statement.loop
 $$ LANGUAGE plpgsql;
 -- ^^^^^^^^ meta.function.sql storage.modifier.sql
 
@@ -11324,15 +11391,18 @@ BEGIN
 --^^^ meta.statement.do.sql meta.block.sql
 --^^^ meta.block.psql keyword.control.flow.begin.sql
     WHILE i < 10 LOOP
---  ^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.sql
+--  ^^^^^^^^^^^^^ meta.statement.do.sql meta.block.sql - meta.statement.loop
+--               ^^^^ meta.statement.do.sql meta.block.sql meta.statement.loop.sql
 --  ^^^^^ meta.block.psql keyword.control.loop.sql
 --        ^ meta.block.psql meta.column-name.sql
 --          ^ meta.block.psql keyword.operator.comparison.sql
 --            ^^ meta.block.psql meta.number.integer.decimal.sql constant.numeric.value.sql
 --               ^^^^ meta.block.psql keyword.control.loop.sql
         i := i + 1;
---      ^^^^^^^^^^ meta.statement.do.sql meta.block.sql meta.statement.assignment.sql
---                ^ meta.statement.do.sql meta.block.sql
+-- <- meta.statement.do.sql meta.block.sql meta.statement.loop.sql
+--^^^^^^ meta.statement.do.sql meta.block.sql meta.statement.loop.sql
+--      ^^^^^^^^^^ meta.statement.do.sql meta.block.sql meta.statement.loop.sql meta.statement.assignment.sql
+--                ^ meta.statement.do.sql meta.block.sql meta.statement.loop.sql
 --      ^ meta.block.psql variable.other.sql
 --        ^^ meta.block.psql keyword.operator.assignment.sql
 --           ^ meta.block.psql meta.column-name.sql
@@ -11340,18 +11410,23 @@ BEGIN
 --               ^ meta.block.psql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^ meta.block.psql punctuation.terminator.statement.sql
     END LOOP;
---  ^^^^^^^^^ meta.statement.do.sql meta.block.sql
+-- <- meta.statement.do.sql meta.block.sql meta.statement.loop.sql
+--^^^^^^^^^^ meta.statement.do.sql meta.block.sql meta.statement.loop.sql
+--          ^ meta.statement.do.sql meta.block.sql - meta.statement.loop
 --  ^^^^^^^^ meta.block.psql keyword.control.loop.end.sql
 --          ^ meta.block.psql punctuation.terminator.statement.sql
     LOOP
---  ^^^^ meta.statement.do.sql meta.block.sql
+--  ^^^^ meta.statement.do.sql meta.block.sql meta.statement.loop.sql
 --  ^^^^ meta.block.psql keyword.control.loop.sql
         EXIT;
---      ^^^^^ meta.statement.do.sql meta.block.sql
+-- <- meta.statement.do.sql meta.block.sql meta.statement.loop.sql
+--^^^^^^^^^^^ meta.statement.do.sql meta.block.sql meta.statement.loop.sql
 --      ^^^^ meta.block.psql keyword.control.flow.exit.sql
 --          ^ meta.block.psql punctuation.terminator.statement.sql
     END LOOP;
---  ^^^^^^^^^ meta.statement.do.sql meta.block.sql
+-- <- meta.statement.do.sql meta.block.sql meta.statement.loop.sql
+--^^^^^^^^^^ meta.statement.do.sql meta.block.sql meta.statement.loop.sql
+--          ^ meta.statement.do.sql meta.block.sql - meta.statement.loop
 --  ^^^^^^^^ meta.block.psql keyword.control.loop.end.sql
 --          ^ meta.block.psql punctuation.terminator.statement.sql
     RETURN;
@@ -11496,10 +11571,12 @@ BEGIN
 --                                          ^^ keyword.control.conditional.endif.sql
 --                                            ^ punctuation.terminator.statement.sql
     WHILE (SELECT a FROM t) > 0 LOOP EXIT; END LOOP;
--- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
---^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
---         ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.loop
+--^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.loop
+--         ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql - meta.statement.loop
+--                        ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.loop
+--                              ^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.select
+--                                                 ^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.loop
 --  ^^^^^ keyword.control.loop.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
@@ -11594,14 +11671,16 @@ BEGIN
 --                                                                               ^^ keyword.control.conditional.endif.sql
 --                                                                                 ^ punctuation.terminator.statement.sql
     LOOP (SELECT 5) UNION (SELECT 6); END LOOP;
--- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
---^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
---       ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---        ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---                         ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql meta.statement.select.sql
---                                 ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.select.sql
---                                  ^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.loop
+--^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.loop
+--  ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.select
+--       ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql meta.statement.select.sql
+--        ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql meta.statement.select.sql meta.statement.select.sql
+--                ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql meta.statement.select.sql
+--                         ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql meta.statement.select.sql meta.statement.select.sql
+--                                 ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql meta.statement.select.sql
+--                                  ^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql - meta.statement.select
+--                                            ^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.loop
 --  ^^^^ keyword.control.loop.sql
 --       ^ punctuation.section.group.begin.sql
 --        ^^^^^^ keyword.other.verb.dml.sql

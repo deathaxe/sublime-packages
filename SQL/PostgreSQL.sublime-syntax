@@ -3228,6 +3228,7 @@ contexts:
     - meta_prepend: true
     - include: case-statement
     - include: if-statement
+    - include: loop-statement
 
   inside-return-statement:
     # see <return statement>: RETURN NEXT | RETURN QUERY
