@@ -1939,6 +1939,7 @@ contexts:
     - include: mysql-channel-options
     - include: comma-separators
     - include: strings
+    - include: reserved-words
 
   mysql-inside-flush-tables-statement:
     # see <tables option>
@@ -1952,7 +1953,7 @@ contexts:
       set: mysql-inside-flush-tables-for-clause
     - include: comma-separators
     - include: pop-before-statement-end
-    - include: reserved-words
+    - include: pop-before-reserved-word
     - include: table-names
 
   mysql-inside-flush-tables-for-clause:
