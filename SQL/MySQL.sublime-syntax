@@ -117,7 +117,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
     # https://mariadb.com/kb/en/create-event
     - match: \b(?i:event)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-event-meta
         - mysql-inside-create-event-statement
@@ -164,7 +164,7 @@ contexts:
     #   [ COMMENT <string literal> ] AS <library code>
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
     - match: \b(?i:library)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-library-meta
         - mysql-inside-create-library-statement
@@ -225,7 +225,7 @@ contexts:
     #   | CURRENT_USER_IN ( <account name> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/create-masking-policy.html
     - match: \b(?i:policy)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-policy-meta
         - inside-create-common-statement
@@ -303,7 +303,7 @@ contexts:
     #   [ ( <create definition> [ , ... ] ) ] [ IGNORE | REPLACE ] [ AS ] <query expression>
     # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
     - match: \b(?i:ignore|replace)\b(?=\s+(?:(?i:as)\s+)?(?i:select)\b)
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: (?=\b(?i:select)\b)
       set: create-query-expression
     - include: mysql-partition-declaration-lists
@@ -341,10 +341,10 @@ contexts:
         - maybe-other-name
         - maybe-to
     - match: \b(?i:set)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-maybe-tablespace-state
     - match: \b(?i:use)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-inside-tablespace-use-clause
     - match: \b(?i:wait)\b
       scope: storage.modifier.sql
@@ -358,7 +358,7 @@ contexts:
   mysql-inside-tablespace-use-clause:
     # USE LOGFILE GROUP <logfile group>
     - match: \b(?i:logfile|group)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - include: maybe-other-name
 
   mysql-maybe-datafile-keyword:
@@ -392,7 +392,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     # https://mariadb.com/kb/en/create-user
     - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - role-meta
         - mysql-user-option-list
@@ -474,7 +474,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/drop-event.html
     # https://mariadb.com/kb/en/drop-event
     - match: \b(?i:event)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-event-meta
         - expect-event-name
@@ -501,7 +501,7 @@ contexts:
     # <drop library statement> ::= DROP LIBRARY [ IF EXISTS ] <library name>
     # https://dev.mysql.com/doc/refman/26.10/en/drop-library.html
     - match: \b(?i:library)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-library-meta
         - inside-drop-common-statement
@@ -514,7 +514,7 @@ contexts:
     # <drop masking policy statement> ::= DROP MASKING POLICY [ IF EXISTS ] <policy name>
     # https://dev.mysql.com/doc/refman/26.10/en/drop-masking-policy.html
     - match: \b(?i:policy)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-policy-meta
         - inside-drop-common-statement
@@ -596,7 +596,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
     # https://mariadb.com/kb/en/alter-event
     - match: \b(?i:event)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-event-meta
         - mysql-inside-create-event-statement
@@ -613,7 +613,7 @@ contexts:
     # <alter library statement> ::= ALTER LIBRARY <library name> COMMENT <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-library.html
     - match: \b(?i:library)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-library-meta
         - mysql-inside-alter-library-statement
@@ -648,7 +648,7 @@ contexts:
 
   mysql-maybe-upgrade-data-directory-name-keyword:
     - match: \b(?i:data|directory)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:name)\b
       scope: keyword.other.ddl.sql
       pop: 1
@@ -662,7 +662,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - meta_prepend: true
     - match: \b(?i:online|ignore)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
 
   inside-alter-table-statement:
     # <alter option> ::= <table options>
@@ -690,7 +690,7 @@ contexts:
       scope: keyword.other.ddl.sql
       push: mysql-alter-table-drop-target
     - match: \b(?i:modify)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-alter-table-modify-target
     - match: \b(?i:rename)\b
       scope: keyword.other.ddl.sql
@@ -698,7 +698,7 @@ contexts:
     # drop args
     # <drop behavior> ::= CASCADE | RESTRICT
     - match: \b(?i:cascade|restrict)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     # partition commands
     # <partition option> ::= ... | CHECK PARTITION { <partition name> [ , ... ] | ALL }
     #   | { ANALYZE | OPTIMIZE | REBUILD | REPAIR | ... } PARTITION ... | REMOVE PARTITIONING
@@ -753,7 +753,7 @@ contexts:
 
   mysql-alter-table-add-index:
     - match: \b(?i:constraint)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: expect-constraint-name
     - match: \b(?i:primary)\b
       scope: keyword.other.ddl.sql
@@ -764,12 +764,12 @@ contexts:
     # see <alter option>: ADD [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ]
     #   [ <index name> ] [ <index type> ] ( <key part> [ , ... ] ) [ <index option> ... ]
     - match: \b{{index_kinds}}\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: mysql-alter-table-add-index-kind
 
   mysql-alter-table-add-index-key:
     - match: \b(?i:index|key)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-inside-alter-table-add-index-action
         - expect-index-name
@@ -795,13 +795,13 @@ contexts:
   mysql-maybe-primary-key-keyword:
     # KEY of PRIMARY KEY
     - match: \b(?i:key)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
   mysql-alter-table-add-partition:
     - match: \b(?i:partition)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-maybe-partition-declaration-list
         - maybe-if-exists-clause
@@ -817,7 +817,7 @@ contexts:
 
   mysql-maybe-period-for-system-time-keyword:
     - match: \b(?i:for|system_time)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - include: else-pop
 
   mysql-alter-table-change-target:
@@ -852,7 +852,7 @@ contexts:
 
   mysql-alter-table-drop-constraint:
     - match: \b(?i:check|constraint)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - expect-constraint-name
         - maybe-if-exists-clause
@@ -862,16 +862,16 @@ contexts:
       scope: keyword.other.ddl.sql
       set: mysql-maybe-primary-key-keyword
     - match: \b(?i:foreign)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:index|key)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - expect-index-name
         - maybe-if-exists-clause
 
   mysql-alter-table-drop-partition:
     - match: \b(?i:partition)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-alter-partition-name-list
         - maybe-if-exists-clause
@@ -911,7 +911,7 @@ contexts:
 
   mysql-alter-table-rename-column:
     - match: \b(?i:column)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - expect-column-name
         - maybe-to
@@ -919,7 +919,7 @@ contexts:
 
   mysql-alter-table-rename-index:
     - match: \b(?i:index|key)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - expect-index-name
         - maybe-to
@@ -934,7 +934,7 @@ contexts:
 
   mysql-inside-alter-table-partition-action:
     - match: \b(?i:partition)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: mysql-alter-partition-name-list
     - match: \b(?i:partitioning|tablespace)\b
       scope: keyword.other.ddl.sql
@@ -970,7 +970,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     # https://mariadb.com/kb/en/alter-user
     - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - role-meta
         - mysql-user-option-list
@@ -1009,7 +1009,7 @@ contexts:
   mysql-alter-view:
     # see <alter view statement>, <alter json duality view statement>
     - match: \b(?i:view)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - view-meta
         - mysql-inside-alter-view-statement
@@ -1033,7 +1033,7 @@ contexts:
     - meta_prepend: true
     - include: mysql-multiple-table-targets
     - match: \b(?i:from|using)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push:
         - maybe-table-reference-list
         - table-or-subquery
@@ -1108,23 +1108,23 @@ contexts:
     # <schema spec> ::= FOR { SCHEMA | DATABASE } <schema name>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:analyze)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
     - match: \b(?i:format)\b
       scope: variable.parameter.explain.sql
     - include: mysql-assignment-operators-constants
     - include: mysql-into-clauses
     - match: \b(?i:for)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: mysql-inside-explain-for-clause
     - include: mysql-variables
     - include: else-pop
 
   mysql-inside-explain-for-clause:
     - match: \b(?i:schema|database)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: expect-database-name
     - match: \b(?i:connection)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: mysql-maybe-explain-connection-id
     - include: else-pop
 
@@ -1156,7 +1156,7 @@ contexts:
     # <on duplicate key update clause> ::= ON DUPLICATE KEY UPDATE <assignment list>
     # https://dev.mysql.com/doc/refman/26.10/en/insert-on-duplicate.html
     - match: \b(?i:on)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: mysql-inside-on-duplicate-key-clause
 
 ###[ DML LOAD STATEMENTS ]#####################################################
@@ -1177,7 +1177,7 @@ contexts:
 
   mysql-maybe-load-target:
     - match: \b(?i:data)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: mysql-dml-load-data
     - include: else-pop
 
@@ -1205,10 +1205,10 @@ contexts:
     - match: \b(?i:rows)\b
       scope: storage.modifier.mysql
     - match: \b(?i:into)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: maybe-table-name-clause
     - match: \b(?i:partition)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-maybe-partition-name-list
     - include: column-name-lists
     - include: set-clause
@@ -1242,7 +1242,7 @@ contexts:
 
   mysql-inside-import-export-by-clause:
     - match: \b(?i:by)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: maybe-single-string
     - include: else-pop
 
@@ -1399,7 +1399,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/set-password.html
     # https://mariadb.com/kb/en/set-password
     - match: \b(?i:password)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set:
         - mysql-maybe-set-password-options
         - mysql-maybe-set-password-value
@@ -1407,10 +1407,10 @@ contexts:
 
   mysql-maybe-set-password-options:
     - match: \b(?i:replace)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: maybe-single-string
     - match: \b(?i:retain)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: mysql-maybe-retain-current-password-keyword
     - include: else-pop
 
@@ -1419,7 +1419,7 @@ contexts:
       scope: keyword.operator.assignment.sql
       set: maybe-single-string
     - match: \b(?i:to)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: mysql-maybe-password-to-random-keyword
     - include: else-pop
 
@@ -1435,7 +1435,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/set-role.html
     # https://mariadb.com/kb/en/set-role
     - match: \b(?i:role)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set:
         - mysql-set-role-list
         - maybe-default-constant
@@ -1445,12 +1445,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/set-default-role.html
     # https://mariadb.com/kb/en/set-default-role
     - match: \b(?i:default)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: mysql-inside-set-default-role-clause
 
   mysql-inside-set-default-role-clause:
     - match: \b(?i:role)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set:
         - mysql-maybe-set-default-role-to
         - maybe-role-name-list
@@ -1459,7 +1459,7 @@ contexts:
 
   mysql-maybe-set-default-role-to:
     - match: \b(?i:to)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set:
         - maybe-role-name-list
         - expect-role-name
@@ -1480,7 +1480,7 @@ contexts:
 
   mysql-maybe-set-role-except:
     - match: \b(?i:except)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set:
         - maybe-role-name-list
         - expect-role-name
@@ -1529,7 +1529,7 @@ contexts:
     # <row constructor list> ::= ROW ( <value list> ) [ , ROW ( <value list> ) ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/values.html
     - match: \b(?i:values|row)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: maybe-group
 
 ###[ DML CLAUSES ]#############################################################
@@ -1553,7 +1553,7 @@ contexts:
     #   | INTO DUMPFILE <file name> | INTO <variable name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
     - match: \b(?i:into)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: mysql-into-target
     - include: mysql-values
 
@@ -1575,13 +1575,13 @@ contexts:
     # [ PARTITION ( <partition name> [ , ... ] ) ] of <insert statement>, <replace statement>
     # and <table factor>
     - match: \b(?i:partition)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: mysql-maybe-partition-name-list
 
   mysql-insert-set-clauses:
     # SET <assignment list> of <insert statement> and <replace statement>
     - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: mysql-insert-set-clause-list
 
   mysql-insert-set-clause-list:
@@ -1589,9 +1589,9 @@ contexts:
 
   mysql-inside-on-duplicate-key-clause:
     - match: \b(?i:duplicate|key)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
     - match: \b(?i:update)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: mysql-insert-set-clause-list
     - include: else-pop
 
@@ -1620,12 +1620,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/innodb-locking-reads.html
     # (the lookahead tells the clause from a LOCK TABLES statement)
     - match: \b(?i:lock)\b(?=\s+(?i:in)\b)
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: mysql-maybe-in-share-mode-keyword
 
   mysql-maybe-in-share-mode-keyword:
     - match: \b(?i:in|share|mode)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
     - include: else-pop
 
 ###[ DML WITH CLAUSES ]########################################################
@@ -1718,7 +1718,7 @@ contexts:
     - meta_scope: meta.statement.install.sql
     # see <install component statement>
     - match: \b(?i:set)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: mysql-inside-install-set-clause
     - include: mysql-soname-keywords
     - include: mysql-inside-administration-statement
@@ -2025,7 +2025,7 @@ contexts:
 
   mysql-grant-on-user:
     - match: \b(?i:on)\b
-      scope: keyword.other.dcl.sql
+      scope: keyword.other.sql
     - include: expect-role-name
 
   mysql-grant-operation-list:
@@ -2047,7 +2047,7 @@ contexts:
 
   mysql-grant-to-user:
     - match: \b(?i:to)\b
-      scope: keyword.other.dcl.sql
+      scope: keyword.other.sql
     - include: mysql-expect-user-identification-list
 
   mysql-maybe-grant-options:
@@ -2055,7 +2055,7 @@ contexts:
     # <with option> ::= GRANT OPTION | ADMIN OPTION | <resource option>
     # https://mariadb.com/kb/en/grant
     - match: \b(?i:with)\b
-      scope: keyword.other.dcl.sql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - mysql-inside-grant-with-clause
@@ -2066,7 +2066,7 @@ contexts:
 
   mysql-inside-grant-with-clause:
     - match: \b(?i:role)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-set-role-list
         - maybe-default-constant
@@ -2102,10 +2102,10 @@ contexts:
     # <lock instance statement> ::= LOCK INSTANCE FOR BACKUP
     # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
     - match: \b(?i:instance)\b
-      scope: keyword.context.resource.sql
+      scope: keyword.other.sql
       set: mysql-maybe-instance-for-backup-keyword
     - match: \b(?i:tables?)\b
-      scope: keyword.context.resource.sql
+      scope: keyword.other.sql
       set: mysql-lock-tables-list
     - include: else-pop
 
@@ -2137,7 +2137,7 @@ contexts:
 
   mysql-maybe-instance-for-backup-keyword:
     - match: \b(?i:for)\b
-      scope: keyword.context.resource.sql
+      scope: keyword.other.sql
     - match: \b(?i:backup)\b
       scope: storage.modifier.mysql
       pop: 1
@@ -2147,7 +2147,7 @@ contexts:
     # <unlock instance statement> ::= UNLOCK INSTANCE
     # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
     - match: \b(?i:instance|tables?)\b
-      scope: keyword.context.resource.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -2338,21 +2338,21 @@ contexts:
 
   mysql-maybe-revoke-options:
     - match: \b(?i:for|from)\b
-      scope: keyword.other.dcl.sql
+      scope: keyword.other.sql
       push:
         - maybe-role-name-list
         - expect-role-name
     # IGNORE UNKNOWN USER
     - match: \b(?i:ignore)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-maybe-ignore-unknown-user-keyword
     - include: else-pop
 
   mysql-maybe-ignore-unknown-user-keyword:
     - match: \b(?i:unknown)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -2403,20 +2403,20 @@ contexts:
     #   { FROM | IN } <table name> [ { FROM | IN } <database name> ] [ WHERE <expression> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-index.html
     - match: \b(?i:index|indexes|keys)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: mysql-maybe-show-from-table
     # <show table status statement> ::= SHOW TABLE STATUS [ { FROM | IN } <database name> ]
     #   [ <like or where> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-table-status.html
     - match: \b(?i:table)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     # <show engine statement> ::= SHOW ENGINE <engine name> { STATUS | MUTEX }
     # https://dev.mysql.com/doc/refman/26.10/en/show-engine.html
     - match: \b(?i:engine)\b
-      scope: constant.language.mysql
+      scope: keyword.other.sql
       push: mysql-maybe-charset
     - match: \b{{show_targets}}\b
-      scope: constant.language.mysql
+      scope: keyword.other.sql
     - match: \b(?i:from|in)\b
       scope: keyword.other.sql
       push: mysql-show-database-name
@@ -2463,14 +2463,14 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-event.html
     # https://mariadb.com/kb/en/show-create-event
     - match: \b(?i:event)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: expect-event-name
 
   mysql-show-create-other:
     # <show create masking policy statement> ::= SHOW CREATE MASKING POLICY <policy name>
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-masking-policy.html
     - match: \b(?i:masking)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: '{{simple_identifier}}'
       scope: keyword.other.ddl.sql
       set: maybe-other-name
@@ -2480,7 +2480,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-user.html
     # https://mariadb.com/kb/en/show-create-user
     - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: expect-role-name
 
   mysql-show-grants-target:
@@ -2496,7 +2496,7 @@ contexts:
 
   mysql-maybe-show-grants-using:
     - match: \b(?i:using)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set:
         - maybe-role-name-list
         - expect-role-name
@@ -2574,11 +2574,11 @@ contexts:
     - match: \b{{string_functions}}\b
       scope: support.function.string.sql
     - match: \b(?i:using)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
     # <json table columns clause> ::= COLUMNS ( <json table column> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - match: \b(?i:columns)\b(?=\s*\()
-      scope: keyword.context.block.sql
+      scope: keyword.other.sql
       push: column-declaration-list
 
 ###[ ALGORITHM EXPRESSIONS ]###################################################
@@ -2607,7 +2607,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - include: mysql-json-table-paths
     - match: \b(?i:nested)\b
-      scope: keyword.context.resource.sql
+      scope: keyword.other.sql
       push:
         - mysql-inside-json-table-nested-clause
         - mysql-maybe-json-path-string
@@ -2628,13 +2628,13 @@ contexts:
   mysql-inside-json-table-nested-clause:
     - include: mysql-json-table-paths
     - match: \b(?i:columns)\b
-      scope: keyword.context.block.sql
+      scope: keyword.other.sql
       set: column-declaration-list
     - include: else-pop
 
   mysql-json-table-paths:
     - match: \b(?i:path)\b
-      scope: keyword.context.resource.sql
+      scope: keyword.other.sql
       push: mysql-maybe-json-path-string
 
   mysql-maybe-json-path-string:
@@ -2647,7 +2647,7 @@ contexts:
 
   mysql-event-option-list:
     - match: \b(?i:do)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: routine-body
     - include: mysql-comment-keywords
     - include: mysql-event-enable-options
@@ -2659,7 +2659,7 @@ contexts:
     # <event completion clause> ::= ON COMPLETION [ NOT ] PRESERVE
     # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
     - match: \b(?i:on)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-maybe-event-on-keyword
     - match: \b(?i:preserve)\b
       scope: constant.language.sql
@@ -2682,9 +2682,9 @@ contexts:
 
   mysql-maybe-disable-on-replica-keyword:
     - match: \b(?i:on)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:replica|slave)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -2705,7 +2705,7 @@ contexts:
     - match: \b(?i:starts|ends)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:at)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:every)\b
       scope: keyword.other.ddl.sql
     - include: expressions
@@ -2881,7 +2881,7 @@ contexts:
     #   [ USING ( <library reference> [ , ... ] ) ] AS <javascript routine body>
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     - match: \b(?i:using)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-maybe-library-reference-list
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -2967,7 +2967,7 @@ contexts:
     # see <install plugin statement>
     # https://dev.mysql.com/doc/refman/26.10/en/create-function-loadable.html
     - match: \b(?i:soname)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
 
   maybe-routine-characteristic-keyword:
     # see <sql security clause>
@@ -2992,7 +2992,7 @@ contexts:
     # <index lock option> ::= LOCK [ = ] { DEFAULT | NONE | SHARED | EXCLUSIVE }
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b(?i:lock)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
 
   mysql-index-other-options:
     # <index option> ::= KEY_BLOCK_SIZE [ = ] <value> | <index type> | WITH PARSER <parser name>
@@ -3009,7 +3009,7 @@ contexts:
   mysql-index-parser-options:
     # see <index option>
     - match: \b(?i:with)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - mysql-inside-index-parser-with-clause
@@ -3023,7 +3023,7 @@ contexts:
   mysql-index-wait-options:
     # <wait option> ::= WAIT <unsigned integer> | NOWAIT
     - match: \b(?i:nowait|wait)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
 
 ###[ PARTITION EXPRESSIONS ]###################################################
 
@@ -3079,7 +3079,7 @@ contexts:
 
   mysql-maybe-partition:
     - match: \b(?i:(?:sub)?partition)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - include: else-pop
 
   mysql-partition-declaration-lists:
@@ -3295,7 +3295,7 @@ contexts:
 
   mysql-maybe-on-table:
     - match: \b(?i:on)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: table-or-subquery
     - include: else-pop
 
@@ -3347,7 +3347,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
     # (the lookahead leaves e.g. CREATE TABLE ... IGNORE SELECT alone)
     - match: \b(?i:force|ignore|use)\b(?=\s+(?i:index|key)\b)
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push:
         - mysql-maybe-next-index-hint
         - mysql-maybe-index-name-list
@@ -3356,19 +3356,19 @@ contexts:
 
   mysql-maybe-index-hint-keyword:
     - match: \b(?i:index|key)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
   mysql-maybe-index-hint-target:
     - match: \b(?i:for)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: mysql-maybe-index-hint-for-keyword
     - include: else-pop
 
   mysql-maybe-index-hint-for-keyword:
     - match: \b(?i:join)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       pop: 1
     - include: order-by-keywords
     - include: else-pop
@@ -3419,26 +3419,26 @@ contexts:
     # CREATE TEMPORARY TABLES
     - meta_prepend: true
     - match: \b(?i:tables)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
 
   mysql-maybe-lock-privilege-target:
     # LOCK TABLES
     - match: \b(?i:tables)\b
-      scope: keyword.context.resource.sql
+      scope: keyword.other.sql
     - include: else-pop
 
   mysql-maybe-show-privilege-target:
     # SHOW DATABASES | SHOW VIEW
     - match: \b(?i:databases)\b
-      scope: constant.language.mysql
+      scope: keyword.other.sql
     - match: \b(?i:view)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - include: else-pop
 
   mysql-user-grant-privileges:
     # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
     - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
-      scope: keyword.other.dcl.sql
+      scope: keyword.other.sql
       push: inside-grant-with-option-clause
 
   mysql-expect-user-identification-list:
@@ -3459,20 +3459,20 @@ contexts:
     #   | IDENTIFIED VIA <authentication rule> [ OR <authentication rule> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:identified)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: mysql-inside-user-identified-clause
     - include: else-pop
 
   mysql-inside-user-identified-clause:
     - include: mysql-user-auth-by
     - match: \b(?i:with)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-maybe-user-auth-plugin-string
         - with-clause-meta
         - maybe-other-name
     - match: \b(?i:via)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - mysql-maybe-user-auth-list
         - mysql-inside-user-auth-clause
@@ -3486,7 +3486,7 @@ contexts:
       pop: 1
     - include: assignment-as-operators
     - match: \b(?i:using)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:password)
       scope: support.function.sql
       push: maybe-function-call-argument-list
@@ -3532,7 +3532,7 @@ contexts:
 
   mysql-user-auth-by:
     - match: \b(?i:by)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: mysql-maybe-user-auth-string
 
   mysql-maybe-user-identification-list:
@@ -3551,7 +3551,7 @@ contexts:
 
   mysql-maybe-for-user:
     - match: \b(?i:for)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: expect-role-name
     - include: else-pop
 
@@ -3563,7 +3563,7 @@ contexts:
 
   mysql-on-privilege-level:
     - match: \b(?i:on)\b
-      scope: keyword.other.dcl.sql
+      scope: keyword.other.sql
       set: mysql-privilege-level
 
   mysql-privilege-level:
@@ -3573,7 +3573,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/grant.html
     # object type
     - match: \b{{privilege_object_types}}\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     # wildcard privilege level
     - match: (\*)\s*(?:(\.)\s*(\*))?
       scope: meta.other-name.sql
@@ -3613,12 +3613,12 @@ contexts:
     # DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
     # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     - match: \b(?i:default)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-inside-user-default-role-clause
 
   mysql-inside-user-default-role-clause:
     - match: \b(?i:role)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - maybe-role-name-list
         - mysql-expect-role-name-or-all
@@ -3638,7 +3638,7 @@ contexts:
     #   | PASSWORD_LOCK_TIME { <unsigned integer> | UNBOUNDED }
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:password)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-inside-user-password-clause
     - match: \b(?i:failed_login_attempts|password_lock_time)\b
       scope: keyword.other.ddl.sql
@@ -3647,14 +3647,14 @@ contexts:
     # <alter user statement> ... [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
     # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     - match: \b(?i:replace)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:retain)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: mysql-maybe-retain-current-password-keyword
 
   mysql-inside-user-password-clause:
     - match: \b(?i:expire|history|reuse|require)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: mysql-maybe-user-password-option-value
     - include: else-pop
 
@@ -3662,7 +3662,7 @@ contexts:
     # PASSWORD REUSE INTERVAL and PASSWORD REQUIRE CURRENT precede the value
     - include: mysql-intervals
     - match: \b(?i:current)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:never|optional)\b
       scope: constant.language.sql
       pop: 1
@@ -3684,7 +3684,7 @@ contexts:
     #   | MAX_STATEMENT_TIME <time>
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:with)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push:
         - with-clause-meta
         - mysql-inside-user-resource-with-clause
@@ -3704,7 +3704,7 @@ contexts:
     #   | SUBJECT <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:require)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:and)\b
       scope: keyword.operator.logical.sql
     - match: \b{{user_tls_options}}\b

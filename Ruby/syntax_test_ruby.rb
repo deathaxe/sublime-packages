@@ -1798,7 +1798,7 @@ _query = <<-SQL
   INSERT INTO table
 #^^^^^^^^^^^^^^^^^^ meta.string.heredoc.ruby source.sql.embedded.ruby
 # ^^^^^^ keyword.other.verb.dml.sql
-#        ^^^^ keyword.other.dml.sql
+#        ^^^^ keyword.other.sql
 #             ^^^^^ meta.table-name.sql
   VALUES (1, 2, 3)
 SQL

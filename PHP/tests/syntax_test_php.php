@@ -5377,7 +5377,7 @@ $sql = "
     SELECT * FROM users WHERE first_name = 'Eric'
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php source.sql.embedded.php - string.quoted.double.php
 //  ^ keyword.other.verb.dml.sql
-//                      ^^^^^ keyword.other.dml.sql
+//                      ^^^^^ keyword.other.sql
 //                                         ^^^^^^ string.quoted.single.sql
 ";
 // <- meta.string.php string.quoted.double.php punctuation.definition.string.end.php - meta.interpolation - string string
@@ -5387,7 +5387,7 @@ $sql = "SELECT `$col` FROM 'my$table--name'";
 //             ^ punctuation.definition.identifier.begin.sql
 //              ^^^^ meta.interpolation.php variable.other.php
 //                  ^ punctuation.definition.identifier.end.sql
-//                    ^^^^ keyword.other.dml.sql
+//                    ^^^^ keyword.other.sql
 //                         ^^^^^^^^^^^^^^^^ meta.table-name.sql
 //                         ^ punctuation.definition.identifier.begin.sql
 //                            ^^^^^^ meta.interpolation.php variable.other.php
@@ -5454,7 +5454,7 @@ $sql = "SELECT a WHERE id = $id -- id: $id";
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.sql.embedded.php
 //      ^^^^^^ keyword.other.verb.dml.sql
 //             ^ meta.column-name.sql
-//               ^^^^^ keyword.other.dml.sql
+//               ^^^^^ keyword.other.sql
 //                     ^^ meta.column-name.sql
 //                        ^ keyword.operator.comparison.sql
 //                          ^^^ meta.interpolation.php variable.other.php

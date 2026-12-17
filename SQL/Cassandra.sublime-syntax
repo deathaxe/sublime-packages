@@ -183,7 +183,7 @@ contexts:
     #   [ WITH [ HASHED ] PASSWORD <string> ] [ <user option> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-user-statement
     - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - role-meta
         - cql-maybe-user-options
@@ -317,7 +317,7 @@ contexts:
     - match: \b(?i:and)\b
       scope: keyword.operator.logical.sql
     - match: \b(?i:to)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - include: expect-column-names
 
   maybe-alter-target:
@@ -332,7 +332,7 @@ contexts:
     #   [ WITH [ HASHED ] PASSWORD <string> ] [ <user option> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-user-statement
     - match: \b(?i:user)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - role-meta
         - cql-maybe-user-options
@@ -426,7 +426,7 @@ contexts:
     #   WITH <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
     - match: \b(?i:view)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - view-meta
         - cql-inside-alter-with-options-statement
@@ -524,7 +524,7 @@ contexts:
   cql-maybe-insert-json-default:
     # see <json clause>: [ DEFAULT { NULL | UNSET } ]
     - match: \b(?i:default)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       set: cql-maybe-insert-json-default-value
     - include: else-pop
 
@@ -536,7 +536,7 @@ contexts:
 
   cql-maybe-per-partition-keyword:
     - match: \b(?i:partition)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -753,14 +753,14 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#cql-permissions
     - meta_prepend: true
     - match: \b(?i:all)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: cql-inside-grant-on-all-clause
     - include: cql-keyspace-resource
     - match: \b(?i:role)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: expect-role-name
     - match: \b(?i:function)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - maybe-data-type-list
         - expect-function-name
@@ -770,7 +770,7 @@ contexts:
 
   cql-inside-grant-on-all-clause:
     - match: \b(?i:keyspaces|roles|mbeans)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       pop: 1
     - match: \b(?i:functions)\b
       scope: keyword.other.ddl.sql
@@ -780,13 +780,13 @@ contexts:
   cql-inside-grant-on-all-functions-clause:
     # [ IN KEYSPACE <keyspace name> ]
     - match: \b(?i:in)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - include: cql-keyspace-resource
     - include: else-pop
 
   cql-keyspace-resource:
     - match: \b(?i:keyspace)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: maybe-other-name
 
   user-privileges:

@@ -334,7 +334,7 @@ SELECT  *,
 /*           ^^ keyword.operator.assignment.as.sql */
 FROM    foo
 WHERE   f.a IS NULL
-/* ^^ keyword.other.dml.sql */
+/* ^^ keyword.other.sql */
 /*          ^^ keyword.operator.comparison.sql */
 /*             ^^^^ constant.language.null.sql */
         AND f.b IS NOT NULL
@@ -356,7 +356,7 @@ var sql = sql`SELECT * FROM \`foo\` WHERE \`foo\` IS "any" GROUP BY \`${foo}\`;`
 /*                          ^^^^^^^ meta.table-name.sql */
 /*                          ^^ punctuation.definition.identifier.begin.sql */
 /*                               ^^ punctuation.definition.identifier.end.sql */
-/*                                  ^^^^^ keyword.other.dml.sql */
+/*                                  ^^^^^ keyword.other.sql */
 /*                                        ^^^^^^^ meta.column-name.sql */
 /*                                        ^^ punctuation.definition.identifier.begin.sql */
 /*                                             ^^ punctuation.definition.identifier.end.sql */

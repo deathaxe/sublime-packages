@@ -485,7 +485,7 @@ var query = @"
     WHERE   SQLi='{0}'";
 ///^^^^^^^^^^^^^^^^^^^ meta.string.cs source.sql.embedded.cs - meta.string.interpolated - string.quoted.double.verbatim
 ///                   ^ meta.string.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
-/// ^^^^^ keyword.other.dml.sql
+/// ^^^^^ keyword.other.sql
 ///         ^^^^ meta.column-name.sql
 ///             ^ keyword.operator.comparison.sql
 ///              ^^^^^ meta.string.sql string.quoted.single.sql
@@ -506,11 +506,11 @@ var query = @"SELECT * from ""{table}"" WHERE foo LIKE ""{value}"" AND bar LIKE 
 ///                                                                                                             ^ meta.string.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
 ///           ^^^^^^ keyword.other.verb.dml.sql
 ///                  ^ constant.other.wildcard.asterisk.sql
-///                    ^^^^ keyword.other.dml.sql
+///                    ^^^^ keyword.other.sql
 ///                         ^^^^^^^^^^^ meta.table-name.sql
 ///                         ^^ punctuation.definition.identifier.begin.sql
 ///                                  ^^ punctuation.definition.identifier.end.sql
-///                                     ^^^^^ keyword.other.dml.sql
+///                                     ^^^^^ keyword.other.sql
 ///                                           ^^^ meta.column-name.sql
 ///                                               ^^^^ keyword.operator.comparison.sql
 ///                                                    ^^^^^^^^^^^ meta.column-name.sql
@@ -522,8 +522,8 @@ var query = @"SELECT * from ""{table}"" WHERE foo LIKE ""{value}"" AND bar LIKE 
 ///                                                                             ^^^^^^^^^^^ meta.column-name.sql
 ///                                                                             ^^ punctuation.definition.identifier.begin.sql
 ///                                                                                      ^^ punctuation.definition.identifier.end.sql
-///                                                                                         ^^^^^ keyword.other.dml.sql
-///                                                                                               ^^ keyword.other.dml.sql
+///                                                                                         ^^^^^ keyword.other.sql
+///                                                                                               ^^ keyword.other.sql
 ///                                                                                                  ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 ///                                                                                                  ^ punctuation.definition.string.begin.sql
 ///                                                                                                            ^ punctuation.definition.string.end.sql
@@ -558,7 +558,7 @@ var query = $@"
     WHERE   SQLi='{bar}'";
 ///^^^^^^^^^^^^^^^^^^^^^ meta.string.interpolated.cs source.sql.embedded.cs - meta.string.cs - string-quoted.double.verbatim
 ///                     ^ meta.string.interpolated.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
-/// ^^^^^ keyword.other.dml.sql
+/// ^^^^^ keyword.other.sql
 ///         ^^^^ meta.column-name.sql
 ///             ^ keyword.operator.comparison.sql
 ///              ^^^^^^^ meta.string.sql
@@ -579,12 +579,12 @@ var query = @$"SELECT * from '{table}' WHERE foo LIKE ""{value}"" AND bar LIKE "
 ///                                                                                                            ^ meta.string.interpolated.cs string.quoted.double.verbatim.cs punctuation.definition.string.end.cs
 ///            ^^^^^^ keyword.other.verb.dml.sql
 ///                   ^ constant.other.wildcard.asterisk.sql
-///                     ^^^^ keyword.other.dml.sql
+///                     ^^^^ keyword.other.sql
 ///                          ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 ///                           ^^^^^^^ meta.interpolation.cs
 ///                            ^^^^^ source.cs variable.other.cs
 ///                                  ^ meta.table-name.sql punctuation.definition.identifier.end.sql
-///                                    ^^^^^ keyword.other.dml.sql
+///                                    ^^^^^ keyword.other.sql
 ///                                          ^^^ meta.column-name.sql
 ///                                              ^^^^ keyword.operator.comparison.sql
 ///                                                   ^^^^^^^^^^^ meta.column-name.sql
@@ -600,8 +600,8 @@ var query = @$"SELECT * from '{table}' WHERE foo LIKE ""{value}"" AND bar LIKE "
 ///                                                                              ^^^^^^^ meta.interpolation.cs
 ///                                                                               ^^^^^ source.cs variable.language.cs
 ///                                                                                     ^^ punctuation.definition.identifier.end.sql
-///                                                                                        ^^^^^ keyword.other.dml.sql
-///                                                                                              ^^ keyword.other.dml.sql
+///                                                                                        ^^^^^ keyword.other.sql
+///                                                                                              ^^ keyword.other.sql
 ///                                                                                                 ^^^^^^^^^^^ meta.string.sql
 ///                                                                                                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 ///                                                                                                  ^^^^^^^^^ meta.interpolation.cs - string
@@ -619,7 +619,7 @@ var query = @$"SELECT * from '{table}' WHERE foo LIKE ""{value}"" AND bar LIKE "
 """
     SELECT *
     FROM some_table
-/// ^^^^ meta.string.cs source.sql keyword.other.dml.sql
+/// ^^^^ meta.string.cs source.sql keyword.other.sql
 """;
 /// <- meta.string.cs string.quoted.double.block.cs punctuation.definition.string.end.cs
 
