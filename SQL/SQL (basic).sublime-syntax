@@ -4391,14 +4391,15 @@ contexts:
 
   psm-compound-statement-end:
     # used by AnsiSQL, MySQL and PostgreSQL
-    # END at the end of a line followed by IF or CASE on the next one ends an IF or CASE
-    # statement, any other one the compound statement (a line break, not the end of an embedded
-    # region like $$)
+    # END at the end of a line followed by IF, CASE, LOOP, WHILE, REPEAT or FOR on the next one
+    # ends a control statement, any other one the compound statement (a line break, not the end
+    # of an embedded region like $$)
     - match: (?=\b(?i:end)\b\s*\n)
       branch_point: compound-statement-split-end
       branch:
         - if-statement-split-end
         - case-statement-split-end
+        - loop-statement-split-end
         - compound-statement-split-end
 
   case-statement-split-end:
@@ -4430,6 +4431,19 @@ contexts:
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.endif.sql
       pop: 1
+    - match: (?=\S)
+      fail: compound-statement-split-end
+
+  loop-statement-split-end:
+    # END at the end of a line followed by LOOP, WHILE, REPEAT or FOR on the next one
+    - match: \b(?i:end)\b
+      scope: keyword.control.loop.end.sql
+      set: loop-statement-split-end-keyword
+
+  loop-statement-split-end-keyword:
+    - match: \b{{psm_end_loop_keywords}}\b
+      scope: keyword.control.loop.end.sql
+      set: maybe-label-name
     - match: (?=\S)
       fail: compound-statement-split-end
 
@@ -4483,8 +4497,12 @@ contexts:
         - when-statement-meta
         - maybe-then-keyword
         - search-condition
+    # see <repeat statement>: UNTIL <search condition>
     - match: \b(?i:until)\b
       scope: keyword.control.loop.sql
+      set:
+        - until-statement-meta
+        - search-condition
 
   elseif-statement-meta:
     - meta_include_prototype: false
@@ -4504,7 +4522,19 @@ contexts:
       pop: 1
     - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
       scope: keyword.control.loop.end.sql
-      push: maybe-label-name
+      set: maybe-label-name
+
+  maybe-label-name:
+    # the label follows on the same line
+    - match: (?=\b{{simple_identifier}}\s*{{ending_label_end}})
+      set: expect-label-name
+    - include: pop-at-end-of-line
+    - include: else-pop
+
+  until-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.loop.until.sql
+    - include: immediately-pop
 
   when-statement-meta:
     - meta_include_prototype: false
@@ -4535,8 +4565,7 @@ contexts:
       scope: keyword.control.loop.sql
       set:
         - for-statement-meta
-        - inside-loop-statement
-        - loop-body-keyword
+        - maybe-loop-body-keyword
         - maybe-query-statement
         - for-cursor-declaration
         - maybe-for-loop-variable-name
@@ -4554,58 +4583,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.loop.for.sql
     - include: immediately-pop
-
-  inside-loop-statement:
-    # the statement list of a loop statement up to END { LOOP | WHILE | REPEAT | FOR }
-    # [ <label name> ]
-    # (UNTIL <search condition> of a repeat statement included)
-    - include: loop-statement-end
-    - match: \b(?i:until)\b
-      scope: keyword.control.loop.sql
-      push: search-condition
-    - include: statement-terminators
-    - match: (?=\S)
-      push: [loop-statement-list-item, maybe-query-expression-group]
-
-  loop-statement-end:
-    # END LOOP; END at the end of a line followed by LOOP on another one, or the END of an
-    # enclosing statement, which ends a loop statement lacking END LOOP
-    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
-      scope: keyword.control.loop.end.sql
-      set: maybe-label-name
-    - match: (?=\b(?i:end)\b\s*$)
-      branch_point: loop-statement-end
-      branch:
-        - loop-statement-split-end
-        - immediately-pop-2
-    - include: pop-before-compound-statement-end
-
-  loop-statement-split-end:
-    - match: \b(?i:end)\b
-      scope: keyword.control.loop.end.sql
-      set: loop-statement-split-end-keyword
-
-  loop-statement-split-end-keyword:
-    # pops the loop statement's statement list as well
-    - match: \b{{psm_end_loop_keywords}}\b
-      scope: keyword.control.loop.end.sql
-      pop: 2
-      push: maybe-label-name
-    - match: (?=\S)
-      fail: loop-statement-end
-
-  maybe-label-name:
-    # the label follows on the same line
-    - match: (?=\b{{simple_identifier}}\s*{{ending_label_end}})
-      set: expect-label-name
-    - include: pop-at-end-of-line
-    - include: else-pop
-
-  loop-statement-list-item:
-    # a statement of a loop statement
-    - match: (?=\b(?i:until|end)\b)
-      pop: 1
-    - include: procedural-statement-list-item
 
   maybe-for-loop-variable-name:
     # <for loop variable name> ::= <identifier>
@@ -4682,12 +4659,11 @@ contexts:
     # <loop statement> ::= [ <beginning label> : ] LOOP <statement list>
     #   END LOOP [ <label name> ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#loop-statement
-    # (statement-labels consumes the beginning label)
+    # (statement-labels consumes the beginning label; the meta scope covers LOOP, the statement
+    # list and END LOOP follow as items of the enclosing statement list)
     - match: \b(?i:loop)\b
       scope: keyword.control.loop.sql
-      set:
-        - loop-statement-meta
-        - inside-loop-statement
+      set: loop-statement-meta
 
   loop-statement-meta:
     - meta_include_prototype: false
@@ -4703,9 +4679,7 @@ contexts:
     # PostgreSQL)
     - match: \b(?i:repeat)\b(?!{{repeat_function_args}})
       scope: keyword.control.loop.sql
-      set:
-        - repeat-statement-meta
-        - inside-loop-statement
+      set: repeat-statement-meta
 
   repeat-statement-meta:
     - meta_include_prototype: false
@@ -4838,19 +4812,17 @@ contexts:
       scope: keyword.control.loop.sql
       set:
         - while-statement-meta
-        - inside-loop-statement
-        - loop-body-keyword
+        - maybe-loop-body-keyword
         - search-condition
 
-  loop-body-keyword:
-    # DO of WHILE and FOR statements, which starts their statement list
+  maybe-loop-body-keyword:
+    # DO ending the header of WHILE and FOR statements (the meta scope covers
+    # WHILE <search condition> DO, the statement list and END WHILE follow as items of the
+    # enclosing statement list)
     - match: \b(?i:do)\b
       scope: keyword.control.loop.sql
       pop: 1
-    # without it the statement ends before the statement list: a broken header, or a FOR or
-    # WHILE of another statement, starts no statement list running up to the next END
-    - match: (?=\S)
-      pop: 2
+    - include: else-pop
 
   search-condition:
     # see <search condition>
@@ -10808,10 +10780,6 @@ contexts:
   immediately-pop:
     - match: ''
       pop: 1
-
-  immediately-pop-2:
-    - match: ''
-      pop: 2
 
   pop-at-end-of-line:
     - match: $\n?

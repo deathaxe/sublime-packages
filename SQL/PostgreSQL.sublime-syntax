@@ -3271,8 +3271,7 @@ contexts:
       scope: keyword.control.loop.sql
       set:
         - for-statement-meta
-        - inside-loop-statement
-        - loop-body-keyword
+        - maybe-loop-body-keyword
         - pgsql-maybe-for-loop-in-clause
         - fetch-target-list
 
@@ -3310,8 +3309,7 @@ contexts:
       scope: keyword.control.loop.sql
       set:
         - pgsql-foreach-statement-meta
-        - inside-loop-statement
-        - loop-body-keyword
+        - maybe-loop-body-keyword
         - pgsql-maybe-foreach-in-array-clause
         - pgsql-maybe-foreach-slice-clause
         - fetch-target-list
@@ -3414,11 +3412,11 @@ contexts:
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.sql
 
-  loop-body-keyword:
+  maybe-loop-body-keyword:
     # <while statement> ::= [ << <label name> >> ] WHILE <expression>
     #   LOOP <statement list> END LOOP [ <label name> ]
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-WHILE
-    # (LOOP starts the statement list of PL/pgSQL WHILE, FOR and FOREACH loops)
+    # (LOOP ends the header of PL/pgSQL WHILE, FOR and FOREACH loops)
     - meta_prepend: true
     - match: \b(?i:loop)\b
       scope: keyword.control.loop.sql
