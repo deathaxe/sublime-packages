@@ -4358,22 +4358,26 @@ contexts:
     # B'1001'
     # <bit-string constant> ::= B ' [ { 0 | 1 } ... ] ' | X ' [ <hexit> ... ] '
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
-    - match: \b(?i:B)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: \b((?i:B))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       push: pgsql-inside-single-quoted-bit-string
 
   pgsql-single-quoted-bit-string:
     # B'1001'
     # see <bit-string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
-    - match: \b(?i:B)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: \b((?i:B))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set: pgsql-inside-single-quoted-bit-string
 
   pgsql-inside-single-quoted-bit-string:
     # B'1001' (see <bit-string constant>)
     - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
     - match: '[^01\s'']+'
       scope: invalid.illegal.not-a-bit.psql
@@ -4382,20 +4386,20 @@ contexts:
     # <bytea hex constant> ::= ' \x [ <hexit> <hexit> ... ] ' :: BYTEA
     # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
     - match: \'(?=[^']+'::bytea\b)
-      scope: punctuation.definition.string.begin.sql
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       push: pgsql-inside-single-quoted-bytea-string
 
   pgsql-single-quoted-bytea-string:
     # see <bytea hex constant>
     # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
     - match: \'(?=[^']+'::bytea\b)
-      scope: punctuation.definition.string.begin.sql
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set: pgsql-inside-single-quoted-bytea-string
 
   pgsql-inside-single-quoted-bytea-string:
     # '\xDEADBEEF'::bytea (see <bytea hex constant>)
     - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
     - include: string-prototype
     - include: pgsql-octal-escapes
@@ -4405,15 +4409,19 @@ contexts:
   pgsql-single-quoted-escape-strings:
     # <escape string constant> ::= E ' [ <character> | <backslash escape sequence> ] ... '
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
-    - match: (?i:E)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: ((?i:E))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       push: pgsql-inside-single-quoted-escape-string
 
   pgsql-single-quoted-escape-string:
     # see <escape string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
-    - match: (?i:E)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: ((?i:E))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set: pgsql-inside-single-quoted-escape-string
 
   pgsql-inside-single-quoted-escape-string:
@@ -4423,7 +4431,7 @@ contexts:
     # <octal digit> ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-BACKSLASH-TABLE
     - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-escapes
     - include: single-quoted-string-end
     - include: string-prototype
@@ -4500,7 +4508,7 @@ contexts:
   pgsql-inside-regexp-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.regexp.psql
-    - include: single-quoted-string-end
+    - include: single-quoted-pattern-end
     - match: ''
       embed: scope:source.regexp
       escape: (?=\')

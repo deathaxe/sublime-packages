@@ -35,8 +35,10 @@ value := ts_headline(value, query, E'HighlightAll=TRUE, StartSel="\002", StopSel
 --                        ^ punctuation.separator.arguments.sql
 --                          ^^^^^ meta.column-name.sql
 --                               ^ punctuation.separator.arguments.sql
---                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string string.quoted.single
---                                 ^^ punctuation.definition.string.begin
+--                                 ^ meta.string.sql storage.type.string.sql - string
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string string.quoted.single
+--                                 ^ storage.type.string.sql
+--                                  ^ punctuation.definition.string.begin
 --                                                                ^^^^ constant.character.escape
 --                                                                                ^^^^ constant.character.escape
 --                                                                                     ^ punctuation.definition.string.end
@@ -48,7 +50,8 @@ value := E'\u1234 \U9876A001'
 -- <- meta.column-name.sql
 --^^^ meta.column-name.sql
 --    ^^ keyword.operator.assignment
---       ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--       ^ meta.string.sql storage.type.string.sql - string
+--        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --         ^^^^^^ constant.character.escape
 --               ^ - constant
 --                ^^^^^^^^^^ constant.character.escape
@@ -4366,6 +4369,18 @@ ON TABLE t IS 'x';
 --             ^ meta.string.sql string.quoted.single.sql
 --              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --               ^ punctuation.terminator.statement.sql
+
+-- COMMENT ON TABLE <table name> IS <bytea hex constant>
+COMMENT ON TABLE t IS '\xDEADBEEF'::bytea;
+-- <- meta.statement.comment.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql
+--                                       ^ - meta.statement
+--                    ^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                     ^^^^^^^^^^ constant.character.escape.sql
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                ^^ keyword.operator.cast.psql - meta.string
+--                                  ^^^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
@@ -9590,11 +9605,13 @@ INSERT INTO test VALUES (B'101', B'00');
 --          ^^^^ meta.table-name.sql
 --               ^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
---                       ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                       ^ meta.string.sql storage.type.string.sql - string
+--                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^^ meta.string.sql string.quoted.single.sql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                             ^ punctuation.separator.sequence.sql
---                               ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                               ^ meta.string.sql storage.type.string.sql - string
+--                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                 ^^ meta.string.sql string.quoted.single.sql
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                    ^ punctuation.section.group.end.sql
@@ -9610,11 +9627,13 @@ INSERT INTO test VALUES (B'10', B'101');
 --          ^^^^ meta.table-name.sql
 --               ^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
---                       ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                       ^ meta.string.sql storage.type.string.sql - string
+--                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^ meta.string.sql string.quoted.single.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                            ^ punctuation.separator.sequence.sql
---                              ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                              ^ meta.string.sql storage.type.string.sql - string
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                ^^^ meta.string.sql string.quoted.single.sql
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                    ^ punctuation.section.group.end.sql
@@ -9630,7 +9649,8 @@ INSERT INTO test VALUES (B'10'::bit(3), B'101');
 --          ^^^^ meta.table-name.sql
 --               ^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
---                       ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                       ^ meta.string.sql storage.type.string.sql - string
+--                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^ meta.string.sql string.quoted.single.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                            ^^ keyword.operator.cast.psql
@@ -9639,7 +9659,8 @@ INSERT INTO test VALUES (B'10'::bit(3), B'101');
 --                                  ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                   ^ storage.type.sql punctuation.definition.parens.end.sql
 --                                    ^ punctuation.separator.sequence.sql
---                                      ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                      ^ meta.string.sql storage.type.string.sql - string
+--                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                        ^^^ meta.string.sql string.quoted.single.sql
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^ punctuation.section.group.end.sql
@@ -15819,7 +15840,8 @@ SELECT $tag$ it's $tag$, $$x$$, U&'d\0061t', B'102', 'a' SIMILAR TO 'b', a ISNUL
 --                                 ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                         ^ punctuation.separator.sequence.sql
---                                           ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                           ^ meta.string.sql storage.type.string.sql - string
+--                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                             ^^ meta.string.sql string.quoted.single.sql
 --                                               ^ invalid.illegal.not-a-bit.psql
 --                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -16341,11 +16363,32 @@ SELECT E'\x41\101';
 --^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
---     ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--     ^ meta.string.sql storage.type.string.sql - string
+--      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --       ^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --           ^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- INTERVAL { <escape string constant> | <bit-string constant> } <interval qualifier>
+SELECT INTERVAL E'1\t' DAY, INTERVAL B'1' DAY;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                           ^ - meta.statement
+--     ^^^^^^^^ storage.type.sql
+--              ^ meta.string.sql storage.type.string.sql - string
+--               ^^^^^ meta.string.sql string.quoted.single.sql
+--               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                 ^^ constant.character.escape.sql
+--                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                     ^^^ keyword.other.unit.sql
+--                          ^^^^^^^^ storage.type.sql
+--                                   ^ meta.string.sql storage.type.string.sql - string
+--                                    ^^^ meta.string.sql string.quoted.single.sql
+--                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                     ^ - invalid
+--                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                        ^^^ keyword.other.unit.sql
 
 -- <bit-string constant> ::= X ' <hexit> ... '
 SELECT X'1F';
@@ -16353,7 +16396,8 @@ SELECT X'1F';
 --^^^^^^^^^^ meta.statement.select.sql
 --          ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
---     ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--     ^ meta.string.sql storage.type.string.sql - string
+--      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --       ^^ meta.string.sql string.quoted.single.sql
 --         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --          ^ punctuation.terminator.statement.sql
@@ -16383,7 +16427,8 @@ SELECT E'\x41\n\101\\';
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                    ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
---     ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--     ^ meta.string.sql storage.type.string.sql - string
+--      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --       ^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --           ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --             ^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
@@ -16397,7 +16442,8 @@ SELECT E'it''s';
 --^^^^^^^^^^^^^ meta.statement.select.sql
 --             ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
---     ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--     ^ meta.string.sql storage.type.string.sql - string
+--      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --       ^^ meta.string.sql string.quoted.single.sql
 --         ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
 --           ^ meta.string.sql string.quoted.single.sql

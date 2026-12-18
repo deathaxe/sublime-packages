@@ -760,11 +760,13 @@ SELECT B'01', b'1';
 -- ^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                ^ - meta.statement
 -- ^^^ keyword.other.verb.dml.sql
---     ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--     ^ meta.string.sql storage.type.string.sql - string
+--      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --       ^^ meta.string.sql string.quoted.single.sql
 --         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --          ^ punctuation.separator.sequence.sql
---            ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--            ^ meta.string.sql storage.type.string.sql - string
+--             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --              ^ meta.string.sql string.quoted.single.sql
 --               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                ^ punctuation.terminator.statement.sql
@@ -808,7 +810,8 @@ SELECT b'0102';
 -- ^^^^^^^^^^^ meta.statement.select.sql
 --            ^ - meta.statement
 -- ^^^ keyword.other.verb.dml.sql
---     ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--     ^ meta.string.sql storage.type.string.sql - string
+--      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --       ^^^ meta.string.sql string.quoted.single.sql
 --          ^ meta.string.sql string.quoted.single.sql invalid.illegal.not-a-bit.sql
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -5789,7 +5792,8 @@ CREATE LIBRARY wasmlib.lib2 LANGUAGE WASM AS X'0061';
 --                          ^^^^^^^^ storage.modifier.sql
 --                                   ^^^^ constant.other.language.sql
 --                                        ^^ keyword.operator.assignment.as.sql
---                                           ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                           ^ meta.string.sql storage.type.string.sql - string
+--                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                             ^^^^ meta.string.sql string.quoted.single.sql
 --                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                  ^ punctuation.terminator.statement.sql
@@ -18196,6 +18200,17 @@ SET PASSWORD = 'new' REPLACE 'old' RETAIN CURRENT PASSWORD;
 --                                        ^^^^^^^ storage.modifier.mysql
 --                                                ^^^^^^^^ storage.modifier.mysql
 --                                                        ^ punctuation.terminator.statement.sql
+
+-- SET PASSWORD = <auth string> REPLACE <bit value literal>
+SET PASSWORD = 'new' REPLACE b'01';
+-- <- meta.statement.set.sql keyword.other.verb.session.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                ^ - meta.statement
+--                           ^ meta.string.sql storage.type.string.sql - string
+--                            ^^^^ meta.string.sql string.quoted.single.sql
+--                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^^ - invalid
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
 -- ----------------------------------------------------------------------------
 -- SHOW statements

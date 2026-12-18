@@ -8423,11 +8423,18 @@ contexts:
   inside-like-single-quoted-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - include: single-quoted-string-end
+    - include: single-quoted-pattern-end
     - include: string-prototype
     - include: percent-wildcards
     - match: '_'
       scope: constant.other.wildcard.underscore.sql
+
+  single-quoted-pattern-end:
+    # closing quote of pattern strings (LIKE, regexp) scoped by their own
+    # meta_scope; literal strings end with single-quoted-string-end
+    - match: \'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
 
   maybe-like-escape-fail:
     - match: (?=\b(?i:escape)\b)
@@ -10210,8 +10217,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
     - match: \b(_\w+)(\')
       captures:
-        1: storage.modifier.charset.sql
-        2: punctuation.definition.string.begin.sql
+        1: meta.string.sql storage.modifier.charset.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
 
   single-quoted-charset-string:
@@ -10219,28 +10226,32 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
     - match: \b(_\w+)(\')
       captures:
-        1: storage.modifier.charset.sql
-        2: punctuation.definition.string.begin.sql
+        1: meta.string.sql storage.modifier.charset.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set: inside-single-quoted-string
 
   single-quoted-hex-strings:
     # <binary string literal> ::= X ' [ <space> ... ]
     #   [ { <hexit> [ <space> ... ] <hexit> [ <space> ... ] }... ] ' [ ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
-    - match: \b(?i:X)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: \b((?i:X))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       push: inside-single-quoted-hex-string
 
   single-quoted-hex-string:
     # see <binary string literal>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-string-literal
-    - match: \b(?i:X)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: \b((?i:X))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set: inside-single-quoted-hex-string
 
   inside-single-quoted-hex-string:
     - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
     - match: '[^\h\s'']+'
       scope: invalid.illegal.not-a-hex-digit.sql
@@ -10249,25 +10260,29 @@ contexts:
     # <national character string literal> ::=
     #   N ' [ <character representation> ... ] ' [ ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
-    - match: \b(?i:N)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: \b((?i:N))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
 
   single-quoted-national-string:
     # see <national character string literal>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#national-character-string-literal
-    - match: \b(?i:N)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: \b((?i:N))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set: inside-single-quoted-string
 
   single-quoted-strings:
     - match: \'
-      scope: punctuation.definition.string.begin.sql
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       push: inside-single-quoted-string
 
   single-quoted-string:
     - match: \'
-      scope: punctuation.definition.string.begin.sql
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set: inside-single-quoted-string
 
   single-quoted-unicode-strings:
@@ -10298,14 +10313,14 @@ contexts:
   unicode-character-string-literal-with-backslash-escape:
     - meta_include_prototype: false
     - match: \'
-      scope: punctuation.definition.string.begin.sql
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set:
         - maybe-unicode-character-string-literal-uescape-backslash
         - inside-single-quoted-unicode-string-backslash-escape
 
   inside-single-quoted-unicode-string-backslash-escape:
     - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: unicode-backslash-escapes
     - include: inside-single-quoted-string
 
@@ -10342,7 +10357,7 @@ contexts:
   unicode-character-string-literal-with-exclamation-escape:
     - meta_include_prototype: false
     - match: \'
-      scope: punctuation.definition.string.begin.sql
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set:
         - unicode-character-string-literal-uescape-exclamation
         - maybe-unicode-uescape-keyword
@@ -10350,7 +10365,7 @@ contexts:
 
   inside-single-quoted-unicode-string-exclamation-escape:
     - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: unicode-exclamation-escapes
     - include: inside-single-quoted-string
 
@@ -10375,7 +10390,7 @@ contexts:
   unicode-character-string-literal-with-hash-escape:
     - meta_include_prototype: false
     - match: \'
-      scope: punctuation.definition.string.begin.sql
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set:
         - unicode-character-string-literal-uescape-hash
         - maybe-unicode-uescape-keyword
@@ -10383,7 +10398,7 @@ contexts:
 
   inside-single-quoted-unicode-string-hash-escape:
     - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: unicode-hash-escapes
     - include: inside-single-quoted-string
 
@@ -10418,14 +10433,14 @@ contexts:
   unicode-character-string-literal-with-unknown-escape:
     - meta_include_prototype: false
     - match: \'
-      scope: punctuation.definition.string.begin.sql
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set:
         - maybe-unicode-escape-specifier
         - inside-single-quoted-string
 
   inside-single-quoted-string:
     - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-escapes
     - include: single-quoted-string-end
     - include: string-prototype
@@ -10433,7 +10448,7 @@ contexts:
 
   single-quoted-string-end:
     - match: \'
-      scope: punctuation.definition.string.end.sql
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
       pop: 1
 
   single-quoted-string-escapes:

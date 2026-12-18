@@ -10618,18 +10618,26 @@ SELECT N'national', U&'unicode', X'0aFf', X'0g';
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                             ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
---     ^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
---     ^^ punctuation.definition.string.begin.sql
+--     ^ meta.string.sql storage.type.string.sql - string
+--      ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--     ^ storage.type.string.sql - string - punctuation
+--      ^ punctuation.definition.string.begin.sql
 --                ^ punctuation.separator.sequence.sql
 --                  ^^ meta.string.sql storage.type.string.sql - string
 --                    ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                  ^^ storage.type.string.sql - string - punctuation
 --                    ^ punctuation.definition.string.begin.sql
 --                             ^ punctuation.separator.sequence.sql
---                               ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                               ^ meta.string.sql storage.type.string.sql - string
+--                                ^^^^^^ meta.string.sql string.quoted.single.sql
+--                               ^ storage.type.string.sql - string - punctuation
+--                                ^ punctuation.definition.string.begin.sql
 --                                 ^^^^ - invalid
 --                                      ^ punctuation.separator.sequence.sql
---                                        ^^^^^ meta.string.sql string.quoted.single.sql
+--                                        ^ meta.string.sql storage.type.string.sql - string
+--                                         ^^^^ meta.string.sql string.quoted.single.sql
+--                                        ^ storage.type.string.sql - string - punctuation
+--                                         ^ punctuation.definition.string.begin.sql
 --                                           ^ invalid.illegal.not-a-hex-digit.sql
 --                                             ^ punctuation.terminator.statement.sql
 
@@ -11864,7 +11872,7 @@ SELECT NULLIF(a, b), COALESCE(a, b), _utf8'x' FROM t;
 --                               ^ meta.column-name.sql
 --                                ^ punctuation.section.arguments.end.sql
 --                                 ^ punctuation.separator.sequence.sql
---                                   ^^^^^ meta.string.sql string.quoted.single.sql storage.modifier.charset.sql
+--                                   ^^^^^ meta.string.sql storage.modifier.charset.sql - string
 --                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                         ^ meta.string.sql string.quoted.single.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -15483,6 +15491,25 @@ SELECT a LIKE_REGEX U&'\0061' FROM t ;
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                            ^^^^ keyword.other.sql - meta.string
 --                                   ^ punctuation.terminator.statement.sql
+
+-- SELECT <column name> LIKE_REGEX { <national character string literal> | <character string literal> | <binary string literal> } ...
+SELECT a LIKE_REGEX N'^a', a LIKE_REGEX _utf8'b', a LIKE_REGEX X'0a';
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                  ^ - meta.statement
+--                  ^ meta.string.sql storage.type.string.sql - string
+--                   ^^^^ meta.string.sql string.quoted.single.sql
+--                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                      ^^^^^ meta.string.sql storage.modifier.charset.sql - string
+--                                           ^^^ meta.string.sql string.quoted.single.sql
+--                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                             ^ meta.string.sql storage.type.string.sql - string
+--                                                              ^^^^ meta.string.sql string.quoted.single.sql
+--                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                               ^^ - invalid
+--                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
 -- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( <JSON table exists column definition> ,
 --     <JSON table regular column definition> , <JSON table nested columns> ) ) AS <correlation name>

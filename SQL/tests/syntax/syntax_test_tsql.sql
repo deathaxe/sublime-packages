@@ -6017,7 +6017,8 @@ CREATE BROKER PRIORITY [//a/p] FOR CONVERSATION
 --                                                          ^ - meta.statement - meta.broker-priority - meta.group
 --       ^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                           ^ keyword.operator.assignment.sql
---                             ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                             ^ meta.string.sql storage.type.string.sql - string
+--                              ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                     ^ punctuation.separator.sequence.sql
 --                                       ^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                                      ^ keyword.operator.assignment.sql
@@ -6422,14 +6423,16 @@ CREATE COLUMN MASTER
 --                 ^ punctuation.section.group.begin.sql
 --                  ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
 --                                          ^ keyword.operator.assignment.sql
---                                            ^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                            ^ meta.string.sql storage.type.string.sql - string
+--                                             ^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                              ^ punctuation.separator.sequence.sql
     KEY_PATH = N'https://myvault.vault.azure.net:443/keys/MyCMK/4c05f1a41b12488f9cba2ea964b6a700',
 -- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
 --  ^^^^^^^^ constant.language.with.tsql
 --           ^ keyword.operator.assignment.sql
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--             ^ meta.string.sql storage.type.string.sql - string
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                               ^ punctuation.separator.sequence.sql
     ENCLAVE_COMPUTATIONS(SIGNATURE = 0xA80F5B123F5E092F));
 -- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
@@ -7629,7 +7632,8 @@ CREATE EXTERNAL LANGUAGE Java FROM (CONTENT = N'C:\java.zip', FILE_NAME = 'java.
 --                                 ^ meta.group.sql punctuation.section.group.begin.sql
 --                                  ^^^^^^^ constant.language.with.tsql
 --                                          ^ keyword.operator.assignment.sql
---                                            ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                            ^ meta.string.sql storage.type.string.sql - string
+--                                             ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                          ^ punctuation.separator.sequence.sql
 --                                                            ^^^^^^^^^ constant.language.with.tsql
 --                                                                      ^ keyword.operator.assignment.sql
@@ -8114,7 +8118,8 @@ CREATE EXTERNAL TABLE t (a int) WITH (DATA_SOURCE = ds, SCHEMA_NAME = N'dbo',
 --                                                    ^ punctuation.separator.sequence.sql
 --                                                      ^^^^^^^^^^^ constant.language.with.tsql
 --                                                                  ^ keyword.operator.assignment.sql
---                                                                    ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                    ^ meta.string.sql storage.type.string.sql - string
+--                                                                     ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                          ^ punctuation.separator.sequence.sql
     OBJECT_NAME = N't', DISTRIBUTION = REPLICATED);
 -- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql
@@ -8122,7 +8127,8 @@ CREATE EXTERNAL TABLE t (a int) WITH (DATA_SOURCE = ds, SCHEMA_NAME = N'dbo',
 --                                                ^ - meta.statement - meta.table - meta.clause.with
 --  ^^^^^^^^^^^ constant.language.with.tsql
 --              ^ keyword.operator.assignment.sql
---                ^^^^ meta.string.sql string.quoted.single.sql
+--                ^ meta.string.sql storage.type.string.sql - string
+--                 ^^^ meta.string.sql string.quoted.single.sql
 --                    ^ punctuation.separator.sequence.sql
 --                      ^^^^^^^^^^^^ constant.language.with.tsql
 --                                   ^ keyword.operator.assignment.sql
@@ -10614,7 +10620,8 @@ CREATE REMOTE SERVICE BINDING [//a/b] AUTHORIZATION dbo
 --                                                     ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
 --  ^^ keyword.other.sql
 --     ^^^^^^^ storage.type.tsql
---             ^^^^^^^^ meta.string.sql string.quoted.single.sql
+--             ^ meta.string.sql storage.type.string.sql - string
+--              ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                      ^^^^ keyword.other.sql
 --                           ^^^^ constant.language.with.tsql
 --                                  ^^^ meta.role-name.sql
@@ -12870,7 +12877,8 @@ CREATE TRIGGER tr ON t WITH NATIVE_COMPILATION, SCHEMABINDING AFTER INSERT AS BE
 --                                                                                                                                     ^ meta.block.sql meta.group.sql punctuation.separator.sequence.sql
 --                                                                                                                                       ^^^^^^^^ meta.block.sql meta.group.sql constant.language.with.tsql
 --                                                                                                                                                ^ meta.block.sql meta.group.sql keyword.operator.assignment.sql
---                                                                                                                                                  ^^ meta.block.sql meta.group.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                                                                  ^ meta.block.sql meta.group.sql meta.string.sql storage.type.string.sql - string
+--                                                                                                                                                   ^ meta.block.sql meta.group.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                                                                    ^^^^^^^^^^ meta.block.sql meta.group.sql meta.string.sql string.quoted.single.sql
 --                                                                                                                                                              ^ meta.block.sql meta.group.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                                                                               ^ meta.block.sql meta.group.sql punctuation.section.group.end.sql
@@ -14444,7 +14452,8 @@ SET @deadlock_var = N'LOW';
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^^^^^^^^^ variable.other.readwrite.sql
 --                ^ keyword.operator.assignment.sql
---                  ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                  ^ meta.string.sql storage.type.string.sql - string
+--                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                    ^^^ meta.string.sql string.quoted.single.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                        ^ punctuation.terminator.statement.sql
@@ -16574,7 +16583,8 @@ EXEC sp_executesql N'SELECT 1';
 --                            ^ - meta.statement
 --^^ keyword.other.verb.dynamic.sql
 --   ^^^^^^^^^^^^^ meta.procedure-name.sql
---                 ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                 ^ meta.string.sql storage.type.string.sql - string
+--                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^^^^ meta.string.sql string.quoted.single.sql
 --                          ^ meta.string.sql string.quoted.single.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -18202,11 +18212,13 @@ IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
 --                              ^^ keyword.operator.comparison
 --                                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group
 --                                 ^ punctuation.section.group.begin.sql
---                                  ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^ meta.string.sql storage.type.string.sql - string
+--                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                    ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                             ^ punctuation.separator.sequence.sql
---                                               ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                               ^ meta.string.sql storage.type.string.sql - string
+--                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                 ^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                        ^ punctuation.section.group.end.sql
@@ -19825,7 +19837,8 @@ IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmp
 --                                                   ^ keyword.operator.comparison.sql
 --                                                     ^^^^^^^^^ support.function.sql
 --                                                              ^ punctuation.section.arguments.begin.sql
---                                                               ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                               ^ meta.string.sql storage.type.string.sql - string
+--                                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                 ^ meta.string.sql string.quoted.single.sql
 --                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -19834,7 +19847,8 @@ IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmp
 --                                                                                                        ^^^^ meta.column-name.sql
 --                                                                                                             ^^ keyword.operator.comparison.sql
 --                                                                                                                ^ punctuation.section.group.begin.sql
---                                                                                                                 ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                                 ^ meta.string.sql storage.type.string.sql - string
+--                                                                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                                                   ^^ meta.string.sql string.quoted.single.sql
 --                                                                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                                      ^ punctuation.section.group.end.sql
@@ -20788,7 +20802,8 @@ PRINT N'x';
 --^^^^^^^^ meta.statement.print.sql
 --        ^ - meta.statement
 --^^^ support.function.tsql
---    ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--    ^ meta.string.sql storage.type.string.sql - string
+--     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --      ^ meta.string.sql string.quoted.single.sql
 --       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --        ^ punctuation.terminator.statement.sql
@@ -20893,7 +20908,8 @@ RAISERROR (50001, 16, 1, N'abc');
 --                  ^ punctuation.separator.arguments.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.separator.arguments.sql
---                       ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                       ^ meta.string.sql storage.type.string.sql - string
+--                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^^^ meta.string.sql string.quoted.single.sql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                             ^ punctuation.section.arguments.end.sql
@@ -21758,7 +21774,8 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobschedule @job_id=@jobId, @name=N'every 10 
 --                                                             ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                                              ^^^^ variable.other.readwrite.sql
 --                                                                  ^ keyword.operator.assignment.sql
---                                                                   ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                   ^ meta.string.sql storage.type.string.sql - string
+--                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                     ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                           ^^ meta.string.sql string.quoted.single.sql
 --                                                                              ^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -21858,7 +21875,8 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobschedule @job_id=@jobId, @name=N'every 10 
 --      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --       ^^^^^^^^^^^^ variable.other.readwrite.sql
 --                   ^ keyword.operator.assignment.sql
---                    ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                    ^ meta.string.sql storage.type.string.sql - string
+--                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
@@ -21903,7 +21921,8 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'
 --                                                             ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                                              ^^^^^^^^^^^ variable.other.readwrite.sql
 --                                                                          ^ keyword.operator.assignment.sql
---                                                                            ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                            ^ meta.string.sql storage.type.string.sql - string
+--                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                              ^ meta.string.sql string.quoted.single.sql
 --                                                                               ^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql

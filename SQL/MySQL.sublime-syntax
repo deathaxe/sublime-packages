@@ -4122,20 +4122,24 @@ contexts:
   mysql-single-quoted-bit-strings:
     # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
     # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
-    - match: \b(?i:b)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: \b((?i:b))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       push: mysql-inside-single-quoted-bit-string
 
   mysql-single-quoted-bit-string:
     # see <bit value literal>
     # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
-    - match: \b(?i:b)\'
-      scope: punctuation.definition.string.begin.sql
+    - match: \b((?i:b))(\')
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set: mysql-inside-single-quoted-bit-string
 
   mysql-inside-single-quoted-bit-string:
     - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.quoted.single.sql
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
     - match: '[^01'']+'
       scope: invalid.illegal.not-a-bit.sql
