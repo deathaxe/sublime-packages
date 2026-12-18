@@ -1379,18 +1379,14 @@ contexts:
 
   pgsql-create-user-mapping:
     # (CREATE USER without MAPPING is a role: see create-role)
-    - match: \b(?i:user)\b(?=\s+(?i:mapping)\b)
-      scope: keyword.other.sql
-      set: pgsql-maybe-create-user-mapping
-
-  pgsql-maybe-create-user-mapping:
-    - match: \b(?i:mapping)\b
-      scope: keyword.other.ddl.sql
+    - match: \b(?i:(user)\s+(mapping))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.ddl.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
         - maybe-if-exists-clause
-    - include: else-pop
 
   pgsql-inside-create-user-mapping-statement:
     # <create user mapping statement> ::= CREATE USER MAPPING [ IF NOT EXISTS ]
@@ -1848,18 +1844,14 @@ contexts:
     #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | PUBLIC } SERVER <server name>
     # https://www.postgresql.org/docs/current/sql-dropusermapping.html
     # (DROP USER without MAPPING is a role: see drop-role)
-    - match: \b(?i:user)\b(?=\s+(?i:mapping)\b)
-      scope: keyword.other.sql
-      set: pgsql-maybe-drop-user-mapping
-
-  pgsql-maybe-drop-user-mapping:
-    - match: \b(?i:mapping)\b
-      scope: keyword.other.ddl.sql
+    - match: \b(?i:(user)\s+(mapping))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.ddl.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-drop-user-mapping-statement
         - maybe-if-exists-clause
-    - include: else-pop
 
   pgsql-inside-drop-user-mapping-statement:
     - include: pgsql-user-mapping-for-clauses
@@ -2825,22 +2817,18 @@ contexts:
 
   pgsql-alter-user-mapping:
     # (ALTER USER without MAPPING is a role: see alter-role)
-    - match: \b(?i:user)\b(?=\s+(?i:mapping)\b)
-      scope: keyword.other.sql
-      set: pgsql-maybe-alter-user-mapping
-
-  pgsql-maybe-alter-user-mapping:
     # <alter user mapping statement> ::= ALTER USER MAPPING
     #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | SESSION_USER | PUBLIC }
     #   SERVER <server name>
     #   OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] )
     # https://www.postgresql.org/docs/current/sql-alterusermapping.html
-    - match: \b(?i:mapping)\b
-      scope: keyword.other.ddl.sql
+    - match: \b(?i:(user)\s+(mapping))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.ddl.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
-    - include: else-pop
 
 ###[ DDL ALTER VIEW STATEMENTS ]##############################################
 
@@ -3542,12 +3530,13 @@ contexts:
         - pgsql-maybe-maintenance-option-list
     # <discard statement> ::= DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
     # https://www.postgresql.org/docs/current/sql-discard.html
-    - match: \b(?i:discard)\b(?=\s+{{discard_targets}}\b)
-      scope: keyword.other.verb.session.sql
+    - match: \b(?i:(discard)\s+({{discard_targets}}))\b
+      captures:
+        1: keyword.other.verb.session.sql
+        2: keyword.other.sql
       set:
         - pgsql-maintenance-meta
         - pop-before-next-token
-        - pgsql-maybe-discard-target-keyword
 
   pgsql-inside-maintenance-statement:
     # <maintenance statement> ::= <vacuum statement> | <analyze statement> | <cluster statement>
@@ -3614,12 +3603,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.maintenance.sql
     - include: immediately-pop
-
-  pgsql-maybe-discard-target-keyword:
-    - match: \b{{discard_targets}}\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
 
   pgsql-maybe-maintenance-option-list:
     # <maintenance options> ::= ( <option> [ <expression> ] [ , ... ] )

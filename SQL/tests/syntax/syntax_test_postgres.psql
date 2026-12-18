@@ -3206,8 +3206,8 @@ ALTER TYPE t RENAME TO u;
 -- ALTER USER MAPPING FOR <user name> SERVER <server name> OPTIONS ( SET <option> '<value>' )
 ALTER USER MAPPING FOR bob SERVER foo OPTIONS (SET password 'public');
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.user-mapping
---^^^^^^^^^ meta.statement.alter.sql - meta.user-mapping
---         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql
+--^^^^ meta.statement.alter.sql - meta.user-mapping
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.user-mapping.sql
 --                                                                   ^ - meta.statement
 --^^^ keyword.other.verb.ddl.sql
 --    ^^^^ keyword.other.sql
@@ -11212,8 +11212,8 @@ CREATE TYPE r AS RANGE (SUBTYPE = float8, JOIN);
 -- CREATE USER MAPPING FOR <user name> SERVER <server name> OPTIONS ( <option> '<value>' )
 CREATE USER MAPPING FOR bob SERVER s OPTIONS (user 'bob');
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.user-mapping
---^^^^^^^^^^ meta.statement.create.sql - meta.user-mapping
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql
+--^^^^^ meta.statement.create.sql - meta.user-mapping
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql
 --                                                       ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^ keyword.other.sql
@@ -11234,8 +11234,8 @@ CREATE USER MAPPING FOR bob SERVER s OPTIONS (user 'bob');
 -- CREATE USER MAPPING IF NOT EXISTS FOR PUBLIC SERVER <server name>
 CREATE USER MAPPING IF NOT EXISTS FOR PUBLIC SERVER s;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.user-mapping
---^^^^^^^^^^ meta.statement.create.sql - meta.user-mapping
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql
+--^^^^^ meta.statement.create.sql - meta.user-mapping
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql
 --                                                   ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^ keyword.other.sql
@@ -11252,8 +11252,8 @@ CREATE USER MAPPING IF NOT EXISTS FOR PUBLIC SERVER s;
 -- CREATE USER MAPPING FOR CURRENT_USER SERVER <server name>
 CREATE USER MAPPING FOR CURRENT_USER SERVER s;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.user-mapping
---^^^^^^^^^^ meta.statement.create.sql - meta.user-mapping
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql
+--^^^^^ meta.statement.create.sql - meta.user-mapping
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql
 --                                           ^ - meta.statement
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^ keyword.other.sql
@@ -13116,8 +13116,8 @@ DROP TYPE IF EXISTS t CASCADE;
 -- DROP USER MAPPING IF EXISTS FOR <user name> SERVER <server name>
 DROP USER MAPPING IF EXISTS FOR bob SERVER s;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.user-mapping
---^^^^^^^^ meta.statement.drop.sql - meta.user-mapping
---        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql
+--^^^ meta.statement.drop.sql - meta.user-mapping
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql
 --                                          ^ - meta.statement
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^ keyword.other.sql
@@ -13133,8 +13133,8 @@ DROP USER MAPPING IF EXISTS FOR bob SERVER s;
 -- DROP USER MAPPING FOR PUBLIC SERVER <server name>
 DROP USER MAPPING FOR PUBLIC SERVER s;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.user-mapping
---^^^^^^^^ meta.statement.drop.sql - meta.user-mapping
---        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql
+--^^^ meta.statement.drop.sql - meta.user-mapping
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql
 --                                   ^ - meta.statement
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^ keyword.other.sql
