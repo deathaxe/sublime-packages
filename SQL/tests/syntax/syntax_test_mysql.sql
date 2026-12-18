@@ -2599,6 +2599,31 @@ ALTER TABLE t ADD UNIQUE (a);
 --                         ^ punctuation.section.group.end.sql
 --                          ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD FULLTEXT <index name> ( <key part> ) ,
+--   ADD UNIQUE <index name> ( <key part> ) , ADD SPATIAL <index name> ( <key part> )
+ALTER TABLE t ADD FULLTEXT f (a), ADD UNIQUE u (a), ADD SPATIAL s (a);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                           ^^^ meta.statement.alter.sql meta.table.sql meta.group.table-columns.sql
+--                              ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                             ^^^ meta.statement.alter.sql meta.table.sql meta.group.table-columns.sql
+--                                                ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                ^^^ meta.statement.alter.sql meta.table.sql meta.group.table-columns.sql
+--                                                                   ^ - meta.statement
+--            ^^^ keyword.other.ddl.sql
+--                ^^^^^^^^ keyword.other.sql
+--                         ^ meta.index-name.sql
+--                            ^ meta.column-name.sql
+--                                ^^^ keyword.other.ddl.sql
+--                                    ^^^^^^ keyword.other.sql
+--                                           ^ meta.index-name.sql
+--                                              ^ meta.column-name.sql
+--                                                  ^^^ keyword.other.ddl.sql
+--                                                      ^^^^^^^ keyword.other.sql
+--                                                              ^ meta.index-name.sql
+--                                                                 ^ meta.column-name.sql
+
 -- ALTER TABLE <table name> MODIFY COLUMN <column name> <column definition> AFTER <column name> ,
 --   ADD SYSTEM VERSIONING
 ALTER TABLE t MODIFY COLUMN a INT UNSIGNED NOT NULL COMMENT 'x' AFTER b, ADD SYSTEM VERSIONING;
@@ -8051,10 +8076,10 @@ create table IF NOT EXISTS `testing123` (
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^ storage.modifier.sql
---         ^^^ storage.modifier.sql
---             ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
---              ^^^^^^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
---                               ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
+--         ^^^ keyword.other.sql
+--             ^ meta.index-name.sql punctuation.definition.identifier.begin.sql - variable
+--              ^^^^^^^^^^^^^^^^^ meta.index-name.sql - variable
+--                               ^ meta.index-name.sql punctuation.definition.identifier.end.sql - variable
 --                                 ^ punctuation.section.group.begin.sql
 --                                  ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --                                   ^^^ meta.column-name.sql
@@ -8068,10 +8093,10 @@ create table IF NOT EXISTS `testing123` (
     KEY `testing123_col` (`col`),
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^ storage.modifier.sql
---      ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
---       ^^^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
---                     ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
+--  ^^^ keyword.other.sql
+--      ^ meta.index-name.sql punctuation.definition.identifier.begin.sql - variable
+--       ^^^^^^^^^^^^^^ meta.index-name.sql - variable
+--                     ^ meta.index-name.sql punctuation.definition.identifier.end.sql - variable
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --                         ^^^ meta.column-name.sql
@@ -8082,10 +8107,10 @@ create table IF NOT EXISTS `testing123` (
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^^^ storage.modifier.sql
---           ^^^ storage.modifier.sql
---               ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.begin.sql
---                ^^^^^^^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
---                                  ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
+--           ^^^ keyword.other.sql
+--               ^ meta.index-name.sql punctuation.definition.identifier.begin.sql - variable
+--                ^^^^^^^^^^^^^^^^^^ meta.index-name.sql - variable
+--                                  ^ meta.index-name.sql punctuation.definition.identifier.end.sql - variable
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --                                      ^^^^^^^ meta.column-name.sql
@@ -9524,6 +9549,134 @@ CREATE TABLE t (a INT UNIQUE KEY, b INT KEY, c INT DEFAULT (a + 1));
 --                                                               ^ punctuation.section.group.end.sql
 --                                                                ^ punctuation.section.group.end.sql
 --                                                                 ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( INDEX <index name> ( <key part> ) , <column name> <data type> ,
+--   KEY ( <key part> ) )
+CREATE TABLE t (INDEX ix (a), a int, KEY (a));
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                       ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                          ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                       ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                          ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                           ^ punctuation.terminator.statement.sql - meta.statement
+--              ^^^^^ keyword.other.sql
+--                    ^^ meta.index-name.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^ meta.column-name.sql - variable
+--                         ^ punctuation.section.group.end.sql
+--                          ^ punctuation.separator.sequence.sql
+--                            ^ meta.column-name.sql variable.other.member.declaration.sql
+--                              ^^^ storage.type.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^ keyword.other.sql
+--                                        ^ meta.column-name.sql - variable
+
+-- CREATE TABLE <table name> ( <column name> <data type> , KEY <index name> <index type>
+--   ( <key part> ) <index option> ... , <column name> <data type> )
+CREATE TABLE t (a int, KEY k USING BTREE (a) COMMENT 'c' INVISIBLE, b int);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                       ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                                        ^ - meta.statement
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                     ^^^ keyword.other.sql
+--                         ^ meta.index-name.sql
+--                           ^^^^^ keyword.other.sql
+--                                 ^^^^^ constant.language.sql
+--                                        ^ meta.column-name.sql - variable
+--                                           ^^^^^^^ variable.parameter.sql
+--                                                   ^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^^^^^^^^^ storage.modifier.sql
+--                                                                ^ punctuation.separator.sequence.sql
+--                                                                  ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                    ^^^ storage.type.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> , UNIQUE INDEX <index name> ( <key part> ) ,
+--   UNIQUE <index name> ( <key part> ) , CONSTRAINT <constraint name> UNIQUE KEY <index name>
+--   ( <key part> ) )
+CREATE TABLE t (a int, UNIQUE INDEX u (a), UNIQUE v (a), CONSTRAINT c UNIQUE KEY w (a));
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                    ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                       ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                  ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                                                 ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                                                                    ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                                                     ^ - meta.statement
+--                     ^^^^^^ storage.modifier.sql
+--                            ^^^^^ keyword.other.sql
+--                                  ^ meta.index-name.sql
+--                                     ^ meta.column-name.sql - variable
+--                                         ^^^^^^ storage.modifier.sql
+--                                                ^ meta.index-name.sql
+--                                                   ^ meta.column-name.sql - variable
+--                                                       ^^^^^^^^^^ storage.modifier.sql
+--                                                                  ^ meta.constraint-name.sql
+--                                                                    ^^^^^^ storage.modifier.sql
+--                                                                           ^^^ keyword.other.sql
+--                                                                               ^ meta.index-name.sql
+--                                                                                  ^ meta.column-name.sql - variable
+
+-- CREATE TABLE <table name> ( <column name> <data type> , FULLTEXT <index name> ( <key part> ) ,
+--   FULLTEXT KEY <index name> ( <key part> ) , SPATIAL INDEX <index name> ( <key part> ) )
+CREATE TABLE t (a text, FULLTEXT f (a), FULLTEXT KEY g (a), SPATIAL INDEX s (a));
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                 ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                    ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                     ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                                        ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                                          ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                                                             ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                                              ^ - meta.statement
+--                      ^^^^^^^^ storage.modifier.sql
+--                               ^ meta.index-name.sql
+--                                  ^ meta.column-name.sql - variable
+--                                      ^^^^^^^^ storage.modifier.sql
+--                                               ^^^ keyword.other.sql
+--                                                   ^ meta.index-name.sql
+--                                                      ^ meta.column-name.sql - variable
+--                                                          ^^^^^^^ storage.modifier.sql
+--                                                                  ^^^^^ keyword.other.sql
+--                                                                        ^ meta.index-name.sql
+--                                                                           ^ meta.column-name.sql - variable
+
+-- CREATE TABLE <table name> ( <column name> <data type> , FULLTEXT INDEX <index name>
+--   ( <key part> ) ) (split over lines)
+CREATE TABLE t (a text,
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+    FULLTEXT
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--  ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql storage.modifier.sql
+    INDEX
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--  ^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql keyword.other.sql
+    f
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--  ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.index-name.sql
+    (a));
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--  ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--     ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--      ^ - meta.statement
+--  ^ punctuation.section.group.begin.sql
+--   ^ meta.column-name.sql - variable
+--    ^ punctuation.section.group.end.sql
+--      ^ punctuation.terminator.statement.sql
 
 -- CREATE TABLE <table name> ( LIKE <table name> )
 CREATE TABLE t (LIKE u);

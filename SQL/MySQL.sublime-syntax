@@ -777,7 +777,9 @@ contexts:
   mysql-alter-table-add-index-kind:
     - include: mysql-alter-table-add-index-key
     - match: (?=\S)
-      set: mysql-inside-alter-table-add-index-action
+      set:
+        - mysql-inside-alter-table-add-index-action
+        - expect-index-name
 
   mysql-maybe-primary-key-keyword:
     # KEY of PRIMARY KEY
@@ -2681,6 +2683,21 @@ contexts:
     - match: \b(?i:fulltext|invisible|stored|virtual|visible)\b
       scope: storage.modifier.sql
     - include: mysql-comment-keywords
+
+  maybe-table-element:
+    - meta_prepend: true
+    # <index definition> ::= { INDEX | KEY } [ <index name> ] [ <index method clause> ]
+    #     ( <key part> [ , ... ] ) [ <index option> ... ]
+    #   | { FULLTEXT | SPATIAL } [ INDEX | KEY ] [ <index name> ] ( <key part> [ , ... ] )
+    #     [ <index option> ... ]
+    #   | [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ] [ <index name> ]
+    #     [ <index method clause> ] ( <key part> [ , ... ] ) [ <index option> ... ]
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
+    - include: constraint-clauses
+    - include: mysql-alter-table-add-index-key
+    - match: \b(?i:fulltext|spatial|unique)\b
+      scope: storage.modifier.sql
+      set: mysql-alter-table-add-index-kind
 
   mysql-inside-json-table-nested-clause:
     - include: mysql-json-table-paths

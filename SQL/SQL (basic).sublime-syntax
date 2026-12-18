@@ -5966,11 +5966,15 @@ contexts:
       set:
         - maybe-after-column-declaration-list
         - inside-column-declaration-list
+        - maybe-table-element
 
   inside-column-declaration-list:
     - meta_scope: meta.group.table-columns.sql
     - include: group-end
     - include: pop-before-terminator
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-table-element
     # <table period definition> ::= <system or application time period specification>
     #   ( <column name> , <column name> )
     # <system time period specification> ::= PERIOD FOR SYSTEM_TIME
@@ -6257,6 +6261,11 @@ contexts:
       scope: keyword.other.ddl.sql
     - match: \b{{like_options}}\b
       scope: keyword.other.ddl.sql
+    - include: else-pop
+
+  maybe-table-element:
+    # used by MySQL
+    # see <table element>: elements starting with a keyword (MySQL index definitions)
     - include: else-pop
 
   table-period-definition:
