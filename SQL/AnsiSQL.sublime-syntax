@@ -159,9 +159,7 @@ variables:
 
 ###[ OBJECT TYPES ]############################################################
 
-  # [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD of CREATE | ALTER | DROP
-  # (<method specification designator>, <specific routine designator>)
-  ddl_target_function_modifiers: '{{routine_type_modifiers}}'
+  # routine types of CREATE | ALTER | DROP with METHOD
   ddl_target_routine: '{{routine_types}}'
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
@@ -169,3 +167,13 @@ variables:
   # SET ( <assignment target list> ) = <assigned row> (SQL/PSM <multiple variable assignment>)
   # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
   set_statement_lookahead: ''
+
+###[ ROUTINES AND CONTROL FLOW ]###############################################
+
+  # SPECIFIC, [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
+  # (<method specification designator>, <specific routine designator>)
+  # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
+  routine_type_modifiers: (?i:constructor|instance|specific|static)
+  # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
+  # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-type
+  routine_types: (?i:function|method|procedure|routine)

@@ -13572,6 +13572,26 @@ GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON t TO bob;
 --                                                                          ^^^ meta.role-name.sql
 --                                                                             ^ punctuation.terminator.statement.sql
 
+-- GRANT <privilege> ON <table name> TO <role specification> (SPECIFIC is no keyword)
+GRANT SELECT ON specific TO bob;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                             ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.dcl.sql
+--           ^^ keyword.other.sql
+--              ^^^^^^^^ meta.table-name.sql
+--                       ^^ keyword.other.sql
+--                          ^^^ meta.role-name.sql
+
+-- GRANT <privilege> ON <table name> TO <role methodation> (METHOD is no keyword)
+GRANT SELECT ON method TO bob;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.dcl.sql
+--           ^^ keyword.other.sql
+--              ^^^^^^ meta.table-name.sql
+--                     ^^ keyword.other.sql
+--                        ^^^ meta.role-name.sql
+
 -- GRANT EXECUTE ON FUNCTION <object name> TO <role specification>
 GRANT EXECUTE ON FUNCTION f TO bob;
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql

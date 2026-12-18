@@ -4373,7 +4373,7 @@ variables:
 ###[ OBJECT TYPES ]############################################################
 
   # (AGGREGATE FUNCTION: loadable functions)
-  ddl_target_function_modifiers: (?i:aggregate|specific)
+  ddl_target_function_modifiers: (?i:aggregate)
   ddl_target_index_modifiers: |-
     (?xi: fulltext | spatial | unique )
   # names of other objects:

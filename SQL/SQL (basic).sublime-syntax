@@ -11035,8 +11035,9 @@ variables:
     | (?: {{ddl_target_table_modifiers}} \s+ )* table )
   ddl_target_function: |-
     (?xi: procedure | function | routine )
-  # (SPECIFIC: see <specific routine designator>)
-  ddl_target_function_modifiers: (?i:specific)
+  # modifiers of CREATE | ALTER | DROP <routine type> (dialects add their own,
+  # e.g. MySQL AGGREGATE FUNCTION)
+  ddl_target_function_modifiers: '{{routine_type_modifiers}}'
   ddl_target_index_modifiers: |-
     (?xi: unique )
   # ANSI/ISO SQL schema objects: ALTER | DROP <object type> ends ALTER statements,
@@ -11154,10 +11155,11 @@ variables:
     | new | old | sql )
   # a single statement routine body ends with the statement or before the next DDL statement
   routine_statement_end: ;|\b(?:{{schema_statement_begin}}|(?i:rename))\b
-  # SPECIFIC, [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD (see <specific routine designator>)
-  routine_type_modifiers: (?i:specific|instance|static|constructor)
-  # see <routine type>
-  routine_types: (?i:routine|function|procedure|method)
+  # SPECIFIC, [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD (see <specific routine designator>):
+  # ISO SQL only, opt-in (AnsiSQL)
+  routine_type_modifiers: (?!)
+  # see <routine type> (ISO SQL adds METHOD)
+  routine_types: (?i:function|procedure|routine)
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 
