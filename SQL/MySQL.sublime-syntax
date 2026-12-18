@@ -265,10 +265,10 @@ contexts:
       scope: variable.parameter.database.sql
     - match: \b(?i:charset|set)\b
       scope: variable.parameter.database.sql
-      push: mysql-maybe-character-set-value
+      push: mysql-character-set-value
     - match: \b(?i:collate)\b
       scope: variable.parameter.database.sql
-      push: mysql-maybe-collation-value
+      push: mysql-collation-value
     - match: \b(?i:only)\b
       scope: variable.parameter.database.sql
       push: mysql-maybe-database-read-only-value
@@ -3272,10 +3272,10 @@ contexts:
     - include: mysql-engine-options
     - match: \b(?i:charset)\b
       scope: variable.parameter.sql
-      push: mysql-maybe-character-set-value
+      push: mysql-character-set-value
     - match: \b(?i:collate)\b
       scope: variable.parameter.sql
-      push: mysql-maybe-collation-value
+      push: mysql-collation-value
     - match: \b{{table_parameters}}\b
       scope: variable.parameter.sql
     - include: mysql-table-option-prefixes
@@ -3332,7 +3332,7 @@ contexts:
       set: mysql-maybe-engine-name
     - match: \b(?i:set)\b
       scope: variable.parameter.sql
-      set: mysql-maybe-character-set-value
+      set: mysql-character-set-value
     - match: \b(?i:directory)\b
       scope: variable.parameter.sql
       pop: 1
@@ -3866,14 +3866,14 @@ contexts:
       scope: keyword.other.sql
       push: expect-character-set-name
 
-  mysql-maybe-character-set-value:
+  mysql-character-set-value:
     # [ = ] <character set name>
     - include: assignment-operators
     - include: expect-character-set-name
 
 ###[ COLLATE CLAUSES ]#########################################################
 
-  mysql-maybe-collation-value:
+  mysql-collation-value:
     # [ = ] <collation name>
     - include: assignment-operators
     - include: expect-collation-name

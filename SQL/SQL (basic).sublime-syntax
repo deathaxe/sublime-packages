@@ -3764,17 +3764,10 @@ contexts:
       scope: keyword.other.dml.sql
       set:
         - maybe-fetch-first-row-keyword
-        - maybe-fetch-first-quantity
+        - inside-fetch-first-clause
         - maybe-fetch-first-orientation-keyword
 
-  maybe-fetch-first-orientation-keyword:
-    # FIRST | NEXT
-    - match: \b(?i:first|next)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-fetch-first-quantity:
+  inside-fetch-first-clause:
     # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
     # <fetch first row count> ::= <simple value specification>
     # <fetch first percentage> ::= <simple value specification> PERCENT
@@ -3788,6 +3781,13 @@ contexts:
       pop: 1
     - include: pop-before-reserved-word
     - include: expressions-or-column-names
+
+  maybe-fetch-first-orientation-keyword:
+    # FIRST | NEXT
+    - match: \b(?i:first|next)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   maybe-fetch-first-row-keyword:
     # ROW | ROWS

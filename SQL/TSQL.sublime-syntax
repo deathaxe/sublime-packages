@@ -4555,11 +4555,11 @@ contexts:
     - match: \b(?i:filegroup)\b
       scope: keyword.other.ddl.tsql
       set:
-        - tsql-maybe-modify-filegroup-option
+        - tsql-modify-filegroup-option-list
         - tsql-expect-filegroup-name
     - include: else-pop
 
-  tsql-maybe-modify-filegroup-option:
+  tsql-modify-filegroup-option-list:
     # <modify filegroup option> ::= <filegroup updatability option> | DEFAULT
     #   | NAME = <filegroup name> | AUTOGROW_SINGLE_FILE | AUTOGROW_ALL_FILES
     # <filegroup updatability option> ::= READONLY | READWRITE | READ_ONLY | READ_WRITE
@@ -6281,7 +6281,7 @@ contexts:
       set:
         - tsql-enable-meta
         - pop-before-next-token
-        - tsql-maybe-trigger-name-list
+        - tsql-trigger-name-list
     - match: \b(?i:(disable)\s+(trigger))\b
       captures:
         1: keyword.other.verb.ddl.sql
@@ -6289,7 +6289,7 @@ contexts:
       set:
         - tsql-disable-meta
         - pop-before-next-token
-        - tsql-maybe-trigger-name-list
+        - tsql-trigger-name-list
 
   tsql-disable-meta:
     - meta_include_prototype: false
@@ -6301,7 +6301,7 @@ contexts:
     - meta_scope: meta.statement.enable.sql
     - include: immediately-pop
 
-  tsql-maybe-trigger-name-list:
+  tsql-trigger-name-list:
     # see <enable trigger statement>: { <trigger name> [ , ... ] | ALL }
     #   ON { <object name> | DATABASE | ALL SERVER }
     - include: all-constants
