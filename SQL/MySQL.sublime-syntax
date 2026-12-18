@@ -3506,55 +3506,6 @@ contexts:
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
-  user-privileges:
-    # <privilege type> ::= ALTER | ALTER ROUTINE | CREATE ROUTINE | CREATE TABLESPACE
-    #   | CREATE TEMPORARY TABLES | EVENT | FILE | INDEX | LOCK TABLES | PROCESS | RELOAD
-    #   | REPLICATION CLIENT | REPLICATION SLAVE | SHOW DATABASES | SHOW VIEW | SHUTDOWN | SUPER
-    #   | <dynamic privilege> | ...
-    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
-    - meta_append: true
-    # (the object words take the scopes of the LOCK TABLES and SHOW statements)
-    - match: \b(?i:lock)\b
-      scope: keyword.other.verb.tcl.sql
-      push: mysql-maybe-lock-privilege-target
-    - match: \b(?i:show)\b
-      scope: keyword.other.verb.session.sql
-      push: mysql-maybe-show-privilege-target
-    - match: \b(?i:shutdown)\b
-      scope: keyword.other.verb.admin.sql
-    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | FLUSH_TABLES
-    #   | SET_ANY_DEFINER | SYSTEM_USER | ...
-    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
-    - match: \b{{dynamic_privileges}}\b
-      scope: constant.language.sql
-    - include: mysql-user-grant-privileges
-
-  maybe-privilege-target-keyword:
-    # CREATE TEMPORARY TABLES
-    - meta_prepend: true
-    - match: \b(?i:tables)\b
-      scope: keyword.other.sql
-
-  mysql-maybe-lock-privilege-target:
-    # LOCK TABLES
-    - match: \b(?i:tables)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
-  mysql-maybe-show-privilege-target:
-    # SHOW DATABASES | SHOW VIEW
-    - match: \b(?i:databases)\b
-      scope: keyword.other.sql
-    - match: \b(?i:view)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
-  mysql-user-grant-privileges:
-    # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
-    - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
-      scope: keyword.other.sql
-      push: inside-grant-with-option-clause
-
   mysql-expect-user-identification-list:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -3829,6 +3780,55 @@ contexts:
     - match: \b{{user_tls_options}}\b
       scope: constant.language.sql
     - include: none-constants
+
+  user-privileges:
+    # <privilege type> ::= ALTER | ALTER ROUTINE | CREATE ROUTINE | CREATE TABLESPACE
+    #   | CREATE TEMPORARY TABLES | EVENT | FILE | INDEX | LOCK TABLES | PROCESS | RELOAD
+    #   | REPLICATION CLIENT | REPLICATION SLAVE | SHOW DATABASES | SHOW VIEW | SHUTDOWN | SUPER
+    #   | <dynamic privilege> | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
+    - meta_append: true
+    # (the object words take the scopes of the LOCK TABLES and SHOW statements)
+    - match: \b(?i:lock)\b
+      scope: keyword.other.verb.tcl.sql
+      push: mysql-maybe-lock-privilege-target
+    - match: \b(?i:show)\b
+      scope: keyword.other.verb.session.sql
+      push: mysql-maybe-show-privilege-target
+    - match: \b(?i:shutdown)\b
+      scope: keyword.other.verb.admin.sql
+    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | FLUSH_TABLES
+    #   | SET_ANY_DEFINER | SYSTEM_USER | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
+    - match: \b{{dynamic_privileges}}\b
+      scope: constant.language.sql
+    - include: mysql-user-grant-privileges
+
+  maybe-privilege-target-keyword:
+    # CREATE TEMPORARY TABLES
+    - meta_prepend: true
+    - match: \b(?i:tables)\b
+      scope: keyword.other.sql
+
+  mysql-maybe-lock-privilege-target:
+    # LOCK TABLES
+    - match: \b(?i:tables)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+  mysql-maybe-show-privilege-target:
+    # SHOW DATABASES | SHOW VIEW
+    - match: \b(?i:databases)\b
+      scope: keyword.other.sql
+    - match: \b(?i:view)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+  mysql-user-grant-privileges:
+    # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
+    - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
+      scope: keyword.other.sql
+      push: inside-grant-with-option-clause
 
 ###[ LIKE PREDICATES ]#########################################################
 

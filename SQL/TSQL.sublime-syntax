@@ -7325,6 +7325,11 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
+  inside-double-quoted-identifier-part:
+    - meta_prepend: true
+    - match: \"\"
+      scope: constant.character.escape.tsql
+
   identifier-part:
     - meta_prepend: true
     # <column name> ::= { DELETED | INSERTED | <table name> } . { * | <column name> } | $action
@@ -7335,11 +7340,6 @@ contexts:
         1: punctuation.accessor.dot.tsql
     - include: tsql-square-bracketed-identifier-part
     - include: single-quoted-identifier-part
-
-  inside-double-quoted-identifier-part:
-    - meta_prepend: true
-    - match: \"\"
-      scope: constant.character.escape.tsql
 
   tsql-square-bracketed-identifier-part:
     # <delimited identifier> ::= '[' <identifier> ']'

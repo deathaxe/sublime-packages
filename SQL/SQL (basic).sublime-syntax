@@ -5483,6 +5483,21 @@ contexts:
         - inside-revoke-statement
         - maybe-revoke-option-extension
 
+  inside-revoke-statement:
+    # <revoke privilege statement> ::= REVOKE [ <revoke option extension> ] <privileges>
+    #   FROM <grantee> [ { , <grantee> }... ] [ GRANTED BY <grantor> ] <drop behavior>
+    # <revoke role statement> ::= REVOKE [ ADMIN OPTION FOR ] <role name>
+    #   [ { , <role name> }... ] FROM <grantee> [ { , <grantee> }... ]
+    #   [ GRANTED BY <grantor> ] <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-privilege-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-role-statement
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-grantee-list
+        - expect-grantee
+    - include: user-management-expressions
+
   maybe-revoke-option-extension:
     # <revoke option extension> ::= GRANT OPTION FOR | HIERARCHY OPTION FOR
     # (ADMIN OPTION FOR belongs to <revoke role statement>)
@@ -5498,21 +5513,6 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
     - include: else-pop
-
-  inside-revoke-statement:
-    # <revoke privilege statement> ::= REVOKE [ <revoke option extension> ] <privileges>
-    #   FROM <grantee> [ { , <grantee> }... ] [ GRANTED BY <grantor> ] <drop behavior>
-    # <revoke role statement> ::= REVOKE [ ADMIN OPTION FOR ] <role name>
-    #   [ { , <role name> }... ] FROM <grantee> [ { , <grantee> }... ]
-    #   [ GRANTED BY <grantor> ] <drop behavior>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-privilege-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-role-statement
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-grantee-list
-        - expect-grantee
-    - include: user-management-expressions
 
   revoke-meta:
     - meta_include_prototype: false
@@ -7897,6 +7897,39 @@ contexts:
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
+  grant-as-clauses:
+    # used by MySQL and T-SQL
+    # <grant as clause> ::= AS <role name>
+    # (the grantor of GRANT, not ISO: MySQL, T-SQL)
+    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#as-principal
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-role-name
+
+  to-user-clauses:
+    # used by MySQL and PostgreSQL
+    # TO <grantee> of other statements (PostgreSQL CREATE POLICY, MySQL RENAME USER)
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-grantee-list
+        - expect-grantee
+
+  expect-grantee:
+    # <grantee> ::= PUBLIC | <role name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantee
+    - match: \b(?i:public)\b
+      scope: constant.language.public.sql
+      pop: 1
+    - include: expect-role-name
+
+  maybe-grantee-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-grantee
+    - include: else-pop
+
   user-management-expressions:
     - include: comma-separators
     - include: grant-on-clauses
@@ -7957,20 +7990,6 @@ contexts:
       set:
         - maybe-table-name-sequence
         - expect-table-name
-
-  expect-grantee:
-    # <grantee> ::= PUBLIC | <role name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantee
-    - match: \b(?i:public)\b
-      scope: constant.language.public.sql
-      pop: 1
-    - include: expect-role-name
-
-  maybe-grantee-list:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-grantee
-    - include: else-pop
 
   inside-grant-with-clause:
     # WITH { GRANT | HIERARCHY | ADMIN } OPTION
@@ -8034,25 +8053,6 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
-
-  grant-as-clauses:
-    # used by MySQL and T-SQL
-    # <grant as clause> ::= AS <role name>
-    # (the grantor of GRANT, not ISO: MySQL, T-SQL)
-    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#as-principal
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: expect-role-name
-
-  to-user-clauses:
-    # used by MySQL and PostgreSQL
-    # TO <grantee> of other statements (PostgreSQL CREATE POLICY, MySQL RENAME USER)
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-grantee-list
-        - expect-grantee
 
 ###[ IF EXISTS PREDICATES ]####################################################
 
@@ -9177,12 +9177,6 @@ contexts:
     - match: \b{{type_modifiers}}\b
       scope: storage.modifier.sql
 
-  maybe-time-zone:
-    - match: \b(?i:time)\b
-      scope: storage.modifier.sql
-      set: maybe-time-zone-keyword
-    - include: else-pop
-
   maybe-time-zone-keyword:
     - match: \b(?i:zone)\b
       scope: storage.modifier.sql
@@ -9248,6 +9242,12 @@ contexts:
       pop: 1
     - include: pop-before-reserved-word
     - include: expressions
+    - include: else-pop
+
+  maybe-time-zone:
+    - match: \b(?i:time)\b
+      scope: storage.modifier.sql
+      set: maybe-time-zone-keyword
     - include: else-pop
 
 ###[ OBJECTS ]#################################################################
@@ -9801,6 +9801,14 @@ contexts:
         - maybe-unicode-escape-specifier
         - inside-double-quoted-identifier-part
 
+  inside-double-quoted-identifier-part:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - match: \"
+      scope: punctuation.definition.identifier.end.sql
+      pop: 1
+    - include: identifier-prototype
+
   single-identifier:
     # <identifier chain> ::= <identifier> [ { . <identifier> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identifier-chain
@@ -9833,14 +9841,6 @@ contexts:
     - match: \"
       scope: punctuation.definition.identifier.begin.sql
       set: inside-double-quoted-identifier-part
-
-  inside-double-quoted-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - match: \"
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
 
   unquoted-identifier-part:
     - match: (?=\S)
