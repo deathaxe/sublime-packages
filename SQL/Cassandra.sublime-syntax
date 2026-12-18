@@ -1084,7 +1084,7 @@ variables:
 
   # token lists extracted from context patterns
   parameterized_types: (?i:frozen|list|map|set|tuple|vector)
-  cql_scalar_functions: (?:token|uuid|now|toJson|TTL|WRITETIME)
+  cql_scalar_functions: (?i:now|tojson|token|ttl|uuid|writetime)
   index_identifier_functions: (?i:keys|values|entries|full)
   cql_permissions: (?i:modify|authorize|unmask|select_masked|permissions?)
   additional_privilege_keywords: '{{cql_permissions}}'

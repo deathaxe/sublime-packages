@@ -4034,6 +4034,15 @@ WHERE race_id=200;
 --            ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --               ^ punctuation.terminator.statement.sql
 
+-- SELECT { TTL | WRITETIME | TOJSON | TOKEN | UUID | NOW } ( ... ) FROM <table name>
+SELECT ttl(a), WriteTime(b), tojson(c), Token(d), UUID(), Now() FROM t;
+--     ^^^ support.function.scalar.cql
+--             ^^^^^^^^^ support.function.scalar.cql
+--                           ^^^^^^ support.function.scalar.cql
+--                                      ^^^^^ support.function.scalar.cql
+--                                                ^^^^ support.function.scalar.cql
+--                                                        ^^^ support.function.scalar.cql
+
 -- SELECT JSON <selector> [ , <selector> ... ] FROM <table name>
 -- https://docs.datastax.com/en/cql-oss/3.x/cql/cql_using/useQueryJSON.html
 select json name, checkin_id, timestamp from checkin;
