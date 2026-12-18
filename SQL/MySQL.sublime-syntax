@@ -3300,10 +3300,12 @@ contexts:
       push: mysql-maybe-engine-name
 
   mysql-maybe-engine-name:
-    # <engine name> ::= <identifier> (reserved words included: ENGINE = MERGE)
+    # <engine name> ::= <identifier> | <string literal> (reserved words
+    #   included: ENGINE = MERGE)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
     - include: equals-assignment-operators
-    - match: (?={{identifier_begin}})
-      set: [mysql-engine-name-meta, identifier-part]
+    - match: (?=['"`\w])
+      set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
     - include: else-pop
 
   mysql-engine-name-meta:
@@ -3933,6 +3935,26 @@ contexts:
 
 ###[ OBJECTS ]#################################################################
 
+  expect-character-set-name:
+    - meta_prepend: true
+    - match: (?=')
+      set: [character-set-name-meta, single-quoted-identifier-part]
+
+  expect-collation-name:
+    - meta_prepend: true
+    - match: (?=')
+      set: [collation-name-meta, single-quoted-identifier-part]
+
+  expect-column-alias-name:
+    - meta_prepend: true
+    - match: (?=')
+      set: [column-alias-name-meta, single-quoted-identifier-part]
+
+  user-identifier:
+    - meta_prepend: true
+    - match: (?=')
+      set: [user-identifier-accessor, single-quoted-identifier-part]
+
   user-identifier-accessor:
     # <role name> ::= <identifier> [ @ <host name> ]
     # <host name> ::= <identifier> | %
@@ -3943,6 +3965,11 @@ contexts:
       captures:
         1: punctuation.accessor.at.sql
       set: mysql-identifier-host-part
+
+  role-names:
+    - meta_prepend: true
+    - match: (?=')
+      push: [role-name-meta, user-identifier]
 
 ###[ IDENTIFIERS ]#############################################################
 
@@ -3969,6 +3996,14 @@ contexts:
         2: constant.other.wildcard.percent.sql
         3: punctuation.definition.identifier.end.sql
       pop: 1
+    - include: mysql-identifier-or-string-part
+
+  mysql-identifier-or-string-part:
+    # names quoted as identifiers or strings: account names, column aliases,
+    # character set, collation and engine names, user variables
+    # https://dev.mysql.com/doc/refman/26.10/en/identifiers.html
+    # https://dev.mysql.com/doc/refman/26.10/en/account-names.html
+    - include: single-quoted-identifier-part
     - include: identifier-part
 
   identifier-part:
@@ -3976,7 +4011,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/identifiers.html
     - meta_prepend: true
     - include: backtick-quoted-identifier-part
-    - include: single-quoted-identifier-part
+
+  inside-single-quoted-identifier-part:
+    # a string-quoted name takes the escapes of string literals
+    - meta_prepend: true
+    - match: '{{string_escape}}'
+      scope: constant.character.escape.sql
 
 ###[ LITERALS ]################################################################
 
@@ -4169,10 +4209,11 @@ contexts:
         - inside-unquoted-identifier-part
     # <user variable> ::= @ <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
-    - match: (@){{identifier_begin}}
+    # (string-quoted names allowed)
+    - match: (@)(?=['"`\w])
       captures:
         1: punctuation.definition.variable.sql
-      push: [variable-name-meta, identifier-part]
+      push: [variable-name-meta, mysql-identifier-or-string-part]
 
   mysql-system-variable-name-meta:
     - meta_include_prototype: false
@@ -4183,7 +4224,7 @@ contexts:
 
 variables:
 
-  identifier_begin: (?=['"`\w])
+  identifier_begin: (?=["`\w])
   identifier_part_for_lookahead: |-
     (?x: \b\w+ | `(?:[^`]|``)*` | "(?:[^"]|"")*" )
 

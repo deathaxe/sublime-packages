@@ -5388,10 +5388,11 @@ $sql = "SELECT `$col` FROM 'my$table--name'";
 //              ^^^^ meta.interpolation.php variable.other.php
 //                  ^ punctuation.definition.identifier.end.sql
 //                    ^^^^ keyword.other.sql
-//                         ^^^^^^^^^^^^^^^^ meta.table-name.sql
-//                         ^ punctuation.definition.identifier.begin.sql
+//                         ^^^ meta.string.sql string.quoted.single.sql
+//                                  ^^^^^^^ meta.string.sql string.quoted.single.sql
+//                         ^ punctuation.definition.string.begin.sql
 //                            ^^^^^^ meta.interpolation.php variable.other.php
-//                                        ^ punctuation.definition.identifier.end.sql
+//                                        ^ punctuation.definition.string.end.sql
 
 $sql = "SELECT * FROM users where first_name = $user_name";
 //     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.php - meta.interpolation

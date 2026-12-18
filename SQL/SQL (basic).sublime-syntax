@@ -9824,6 +9824,8 @@ contexts:
   inside-backtick-quoted-identifier-part:
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
+    - match: \`\`
+      scope: constant.character.escape.sql
     - match: \`
       scope: punctuation.definition.identifier.end.sql
       pop: 1

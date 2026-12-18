@@ -13215,6 +13215,14 @@ GRANT SELECT ON db.* TO u
 --       ^^ meta.role-name.sql
 --         ^ punctuation.terminator.statement.sql
 
+-- GRANT <role name> @ <host name> , <role name> TO <user name>
+GRANT 'r1'@'%', r2 TO u;
+--    ^^^^^^^^ meta.role-name.sql
+--    ^ punctuation.definition.identifier.begin.sql
+--        ^ punctuation.accessor.at.sql
+--          ^ constant.other.wildcard.percent.sql
+--              ^^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- IMPORT statements
 -- ----------------------------------------------------------------------------
@@ -17445,6 +17453,18 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED PATH '$.c' COLUMNS
 SELECT `db`.`f`(1);
 --     ^^^^^^^^ meta.function-call.sql variable.function.sql
 --             ^ meta.function-call.sql punctuation.section.arguments.begin.sql
+
+-- SELECT <quoted identifier> AS <string quoted column alias> FROM <string literal>
+SELECT `a``b` AS 'x\'y''z' FROM 't';
+--     ^^^^^^ meta.column-name.sql
+--       ^^ constant.character.escape.sql
+--          ^ punctuation.definition.identifier.end.sql
+--               ^^^^^^^^^ meta.alias.column.sql
+--               ^ punctuation.definition.identifier.begin.sql
+--                 ^^ constant.character.escape.sql
+--                    ^^ constant.character.escape.sql
+--                       ^ punctuation.definition.identifier.end.sql
+--                              ^^^ string.quoted.single.sql - meta.table-name - punctuation.definition.identifier
 
 -- ----------------------------------------------------------------------------
 -- SET statements
