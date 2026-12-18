@@ -9868,6 +9868,7 @@ contexts:
       pop: 1
 
   unicode-delimited-identifier-with-backslash-escape:
+    - meta_include_prototype: false
     - match: (?i:U&)\"
       scope: punctuation.definition.identifier.begin.sql
       set:
@@ -9907,6 +9908,7 @@ contexts:
       fail: unicode-delimited-identifier
 
   unicode-delimited-identifier-with-exclamation-escape:
+    - meta_include_prototype: false
     - match: (?i:U&)\"
       scope: punctuation.definition.identifier.begin.sql
       set:
@@ -9924,6 +9926,7 @@ contexts:
     - include: unicode-delimited-identifier-else-fail
 
   unicode-delimited-identifier-with-hash-escape:
+    - meta_include_prototype: false
     - match: (?i:U&)\"
       scope: punctuation.definition.identifier.begin.sql
       set:
@@ -9941,6 +9944,7 @@ contexts:
     - include: unicode-delimited-identifier-else-fail
 
   unicode-delimited-identifier-with-unknown-escape:
+    - meta_include_prototype: false
     - match: (?i:U&)\"
       scope: punctuation.definition.identifier.begin.sql
       set:
@@ -10191,7 +10195,9 @@ contexts:
     # Unicode literals take the escape character of their UESCAPE clause:
     # branches per escape character, like LIKE predicates (see
     # <Unicode escape specifier>)
-    - match: (?=(?i:U&)\')
+    # U & (the prefix, like those of Python strings)
+    - match: (?i:U&)(?=\')
+      scope: meta.string.sql storage.type.string.sql
       branch_point: unicode-character-string-literal
       branch:
         - unicode-character-string-literal-with-backslash-escape
@@ -10201,7 +10207,8 @@ contexts:
       pop: 1
 
   unicode-character-string-literal-with-backslash-escape:
-    - match: (?i:U&)\'
+    - meta_include_prototype: false
+    - match: \'
       scope: punctuation.definition.string.begin.sql
       set:
         - maybe-unicode-character-string-literal-uescape-backslash
@@ -10255,12 +10262,6 @@ contexts:
       set: unicode-character-string-literal-uescape-backslash
     - include: else-pop
 
-  maybe-unicode-uescape-keyword:
-    - match: \b(?i:uescape)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
   unicode-character-string-literal-uescape-backslash:
     - include: unicode-uescape-backslash
     - include: unicode-character-string-literal-else-fail
@@ -10279,7 +10280,8 @@ contexts:
       pop: 1
 
   unicode-character-string-literal-with-exclamation-escape:
-    - match: (?i:U&)\'
+    - meta_include_prototype: false
+    - match: \'
       scope: punctuation.definition.string.begin.sql
       set:
         - unicode-character-string-literal-uescape-exclamation
@@ -10297,6 +10299,12 @@ contexts:
     - match: '!(?:\h{4}|\+\h{6}|!)'
       scope: constant.character.escape.sql
 
+  maybe-unicode-uescape-keyword:
+    - match: \b(?i:uescape)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
   unicode-character-string-literal-uescape-exclamation:
     - include: unicode-uescape-exclamation
     - include: unicode-character-string-literal-else-fail
@@ -10311,7 +10319,8 @@ contexts:
       pop: 1
 
   unicode-character-string-literal-with-hash-escape:
-    - match: (?i:U&)\'
+    - meta_include_prototype: false
+    - match: \'
       scope: punctuation.definition.string.begin.sql
       set:
         - unicode-character-string-literal-uescape-hash
@@ -10343,7 +10352,8 @@ contexts:
       pop: 1
 
   unicode-character-string-literal-with-unknown-escape:
-    - match: (?i:U&)\'
+    - meta_include_prototype: false
+    - match: \'
       scope: punctuation.definition.string.begin.sql
       set:
         - maybe-unicode-escape-specifier
