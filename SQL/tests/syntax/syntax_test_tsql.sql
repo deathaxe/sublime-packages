@@ -320,6 +320,16 @@ EXEC sp_xml_preparedocument @idoc OUTPUT, @doc;
 --                            ^^^^^^^^^^^ support.function.user.sql
 --                                        ^^^^ support.function.user.sql
 
+SELECT [Col[]]umn], "Col""umn"
+--     ^^^^^^^^^^^ meta.column-name.sql
+--     ^ punctuation.definition.identifier.begin.sql
+--          ^^ constant.character.escape.tsql
+--               ^ punctuation.definition.identifier.end.sql
+--                  ^^^^^^^^^^ meta.column-name.sql
+--                  ^ punctuation.definition.identifier.begin.sql
+--                      ^^ constant.character.escape.tsql
+--                           ^ punctuation.definition.identifier.end.sql
+
 -- ----------------------------------------------------------------------------
 -- ALLOCATE statements
 -- ----------------------------------------------------------------------------

@@ -7336,6 +7336,11 @@ contexts:
     - include: tsql-square-bracketed-identifier-part
     - include: single-quoted-identifier-part
 
+  inside-double-quoted-identifier-part:
+    - meta_prepend: true
+    - match: \"\"
+      scope: constant.character.escape.tsql
+
   tsql-square-bracketed-identifier-part:
     # <delimited identifier> ::= '[' <identifier> ']'
     #   | " <identifier> "
@@ -7347,6 +7352,8 @@ contexts:
   tsql-inside-square-bracketed-identifier-part:
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
+    - match: \]\]
+      scope: constant.character.escape.tsql
     - match: \]
       scope: punctuation.definition.identifier.end.sql
       pop: 1

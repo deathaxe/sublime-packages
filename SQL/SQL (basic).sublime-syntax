@@ -9812,14 +9812,6 @@ contexts:
         - maybe-unicode-escape-specifier
         - inside-double-quoted-identifier-part
 
-  inside-double-quoted-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - match: \"
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
-
   single-identifier:
     # <identifier chain> ::= <identifier> [ { . <identifier> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identifier-chain
@@ -9852,6 +9844,14 @@ contexts:
     - match: \"
       scope: punctuation.definition.identifier.begin.sql
       set: inside-double-quoted-identifier-part
+
+  inside-double-quoted-identifier-part:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - match: \"
+      scope: punctuation.definition.identifier.end.sql
+      pop: 1
+    - include: identifier-prototype
 
   unquoted-identifier-part:
     - match: (?=\S)
