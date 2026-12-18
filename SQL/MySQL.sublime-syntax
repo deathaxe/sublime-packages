@@ -1877,9 +1877,14 @@ contexts:
     # <anchored data type> ::= TYPE OF <column name> | ROW TYPE OF { <table name> | <cursor name> }
     # (ROW is a data type otherwise)
     # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-variable#type-of-row-type-of
-    - match: (?i:row)\b(?=\s+(?i:type)\b)
-      scope: keyword.other.sql
-      set: mysql-maybe-row-type-keyword
+    - match: (?i:(row)\s+(type))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      set:
+        - maybe-default-value
+        - expect-table-name
+        - mysql-maybe-type-of-keyword
     - match: (?i:type)\b
       scope: keyword.other.sql
       set:
@@ -1936,16 +1941,6 @@ contexts:
         - variable-name-meta
         - maybe-identifier-accessor
         - identifier-part
-
-  mysql-maybe-row-type-keyword:
-    # see <anchored data type>
-    - match: (?i:type)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-default-value
-        - expect-table-name
-        - mysql-maybe-type-of-keyword
-    - include: else-pop
 
   mysql-maybe-type-of-keyword:
     - match: (?i:of)\b
@@ -3433,19 +3428,14 @@ contexts:
     #     ( <index name> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
     # (the lookahead leaves e.g. CREATE TABLE ... IGNORE SELECT alone)
-    - match: \b(?i:force|ignore|use)\b(?=\s+(?i:index|key)\b)
-      scope: keyword.other.sql
+    - match: \b(?i:(force|ignore|use)\s+(index|key))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
       push:
         - mysql-maybe-next-index-hint
         - mysql-maybe-index-name-list
         - mysql-maybe-index-hint-target
-        - mysql-maybe-index-hint-keyword
-
-  mysql-maybe-index-hint-keyword:
-    - match: \b(?i:index|key)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
 
   mysql-maybe-index-hint-target:
     - match: \b(?i:for)\b
@@ -3869,9 +3859,11 @@ contexts:
     - meta_prepend: true
     # see <json table column>
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      set: inside-with-ordinality-clause
+    - match: \b(?i:(for)\s+(ordinality))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+      pop: 1
     - match: \b(?i:enum)\b
       scope: storage.type.sql
       set: maybe-group
