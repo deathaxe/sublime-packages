@@ -132,6 +132,12 @@ contexts:
     - meta_prepend: true
     - include: interval-qualifiers
 
+###[ TABLE NAMES OR SUBQUERIES ]###############################################
+
+  table-or-subquery:
+    - meta_prepend: true
+    - include: json-table-function
+
 ###[ IDENTIFIERS ]#############################################################
 
   identifier-part:

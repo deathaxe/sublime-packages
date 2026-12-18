@@ -4066,6 +4066,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
     - meta_prepend: true
+    - include: json-table-function
     # COPY ... FROM STDIN
     - match: \b(?i:stdin|program)\b
       scope: support.constant.psql

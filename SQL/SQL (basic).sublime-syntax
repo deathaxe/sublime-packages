@@ -7643,7 +7643,6 @@ contexts:
         - maybe-after-table-name
         - maybe-table-alias
         - target-table
-    - include: json-table-function
     - include: graph-table-function
     - include: table-function
     - include: table-subquery

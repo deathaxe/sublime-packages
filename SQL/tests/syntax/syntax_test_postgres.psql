@@ -16714,6 +16714,17 @@ INNER JOIN b ON a.x = b.x;
 --         ^ meta.table-name.sql
 --           ^^ keyword.control.conditional.sql
 
+-- SELECT * FROM JSON_TABLE ( <context item> , <path expression> COLUMNS ( <json table column> [ , ... ] ) ) AS <alias>
+SELECT * FROM JSON_TABLE(d, '$' COLUMNS (a int PATH '$.a')) AS j;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                              ^ - meta.statement
+--            ^^^^^^^^^^ meta.function-call.sql support.function.sql
+--                              ^^^^^^^ meta.function-call.sql meta.group.sql keyword.other.json.sql
+--                                         ^^^ meta.function-call.sql meta.group.sql meta.group.sql storage.type.sql
+--                                             ^^^^ meta.function-call.sql meta.group.sql meta.group.sql keyword.other.json.sql
+--                                                             ^ meta.alias.table.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

@@ -25359,6 +25359,16 @@ SELECT * FROM a JOIN b ON a.x = b.x, c;
 --                                 ^ punctuation.separator.sequence.sql
 --                                   ^ meta.table-name.sql
 
+-- SELECT * FROM <table-valued function> (T-SQL has no ISO JSON_TABLE; see OPENJSON)
+SELECT * FROM JSON_TABLE(d, '$' COLUMNS (a int PATH '$.a')) AS j;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                              ^ - meta.statement
+--            ^^^^^^^^^^ meta.function-call.sql
+--                              ^^^^^^^ meta.function-call.sql meta.group.sql meta.function-call.sql - keyword
+--                                             ^^^^ - keyword
+--                                                             ^ meta.alias.table.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
