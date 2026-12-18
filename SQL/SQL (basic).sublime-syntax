@@ -4421,8 +4421,11 @@ contexts:
     - include: inside-expression-statement
 
   inside-expression-statement:
+    # <expression statement> ::= <expression> [ , ... ]
     # the expressions of a statement of a keyword and expressions (RETURN, T-SQL THROW):
     # up to the end of the statement, of a branch or body, or a reserved word
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#return-statement
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/throw-transact-sql
     - include: pop-before-statement-end
     - include: pop-before-statement-list-end
     - include: pop-before-reserved-word-except-call
