@@ -4535,7 +4535,7 @@ ALTER TRIGGER tr ON dbo.t AFTER INSERT AS SELECT 1;
 --                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- ALTER TRIGGER <schema name> . <trigger name> ON <table name> WITH ENCRYPTION
 --   INSTEAD OF INSERT AS <sql statement> ;
@@ -8829,7 +8829,7 @@ CREATE FUNCTION dbo.f (@a INT) RETURNS INT AS BEGIN RETURN @a END
 --                                                          ^ variable.other.readwrite.sql
 --                                                            ^^^ keyword.control.flow.end.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE OR ALTER FUNCTION <function name> ( ) RETURNS <data type> AS BEGIN RETURN <expression> END
 CREATE OR ALTER FUNCTION f () RETURNS INT AS BEGIN RETURN 1 END
@@ -8858,7 +8858,7 @@ CREATE OR ALTER FUNCTION f () RETURNS INT AS BEGIN RETURN 1 END
 --                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                          ^^^ keyword.control.flow.end.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE FUNCTION <function name> ( <parameter name> <data type> = <default>
 --   , <parameter name> <data type> NULL
@@ -8906,7 +8906,7 @@ CREATE FUNCTION f (@a INT = 0, @b INT NULL, @c AS dbo.tt READONLY) RETURNS INT A
 --                                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                               ^^^ keyword.control.flow.end.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE FUNCTION <function name> ( ) RETURNS <return variable> TABLE ( <column definition> )
 --   WITH SCHEMABINDING AS BEGIN RETURN END
@@ -8944,7 +8944,7 @@ CREATE FUNCTION f () RETURNS @t TABLE (a INT) WITH SCHEMABINDING AS BEGIN RETURN
 --                                                                        ^^^^^^ keyword.control.flow.return.sql
 --                                                                               ^^^ keyword.control.flow.end.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE FUNCTION <function name> ( <parameter> ) RETURNS <data type>
 --   AS EXTERNAL NAME <assembly name> . <class name> . <method name> ;
@@ -10139,8 +10139,8 @@ IF OBJECT_ID('tempdb..import') IS NOT NULL
     DROP TABLE tempdb..import
 -- <- meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql - meta.table - meta.statement.drop
 --^^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql - meta.table - meta.statement.drop
---  ^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql meta.statement.drop.sql - meta.table
---       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql meta.statement.drop.sql meta.table.sql
+--  ^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.drop.sql - meta.table - meta.statement.conditional
+--       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.drop.sql meta.table.sql - meta.statement.conditional
 --  ^^^^ keyword.other.verb.ddl.sql
 --       ^^^^^ keyword.other.sql
     --         ^^^^^^^^^^^^^^ meta.table-name
@@ -10265,12 +10265,15 @@ WITH (
 
 -- IF <boolean expression> <update statement>
 IF @@ERROR != 0
--- <- keyword.control.conditional
+-- <- meta.statement.conditional.if.sql keyword.control.conditional
+--^^^^^^^^^^^^^ meta.statement.conditional.if.sql
 -- ^^^^^^^ support.variable.global
 --         ^^ keyword.operator.comparison
 --            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     UPDATE tempdb..continue_script SET proceed = 0
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.update.sql
+-- <- meta.statement.conditional.if.sql - meta.statement.update
+--^^ meta.statement.conditional.if.sql - meta.statement.update
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.statement.conditional
 --  ^^^^^^ keyword.other.verb.dml.sql
 --         ^^^^^^ meta.table-name.sql
 --               ^^ meta.table-name.sql punctuation.accessor.dot.sql
@@ -10284,10 +10287,10 @@ GO
 
 -- IF EXISTS ( <query> ) RETURN
 IF EXISTS (SELECT proceed FROM tempdb..continue_script WHERE proceed = 0)
---^^^^^^^^^ - meta.statement.select
+--^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
---                                                                      ^ - meta.statement.select
--- <- keyword.control.conditional.if.sql - meta.statement.select
+--                                                                      ^ meta.statement.conditional.if.sql - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
 -- ^^^^^^ support.function.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
@@ -10303,7 +10306,8 @@ IF EXISTS (SELECT proceed FROM tempdb..continue_script WHERE proceed = 0)
 --                                                                      ^ punctuation.section.group.end.sql
     RETURN
 -- <- meta.statement.conditional.if.sql
---^^^^^^^^ meta.statement.conditional.if.sql
+--^^ meta.statement.conditional.if.sql
+--  ^^^^^^ - meta.statement
 --  ^^^^^^ keyword.control.flow.return.sql
 
 -- RAISERROR ( <msg str> , <severity> , <state> ) WITH NOWAIT
@@ -10485,7 +10489,7 @@ CREATE PROCEDURE p AS SELECT 1
 --                    ^^^^^^ keyword.other.verb.dml.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE PROCEDURE <procedure name> <parameter name> <data type> = <default>
 --   , <parameter name> <data type> OUT
@@ -10527,7 +10531,7 @@ CREATE PROCEDURE p @a INT = 1, @b INT OUT, @c CURSOR VARYING OUTPUT WITH RECOMPI
 --                                                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                            ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE PROCEDURE <procedure name> <parameter name> <data type> = <default> OUTPUT
 --   WITH ENCRYPTION , RECOMPILE AS <sql statement> ;
@@ -10571,7 +10575,7 @@ CREATE PROCEDURE p
 --            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --             ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE PROCEDURE <procedure name> FOR REPLICATION AS <sql statement> ;
 CREATE PROCEDURE p FOR REPLICATION AS SELECT 1;
@@ -10592,7 +10596,7 @@ CREATE PROCEDURE p FOR REPLICATION AS SELECT 1;
 --                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE PROCEDURE <procedure name> FOR REPLICATION AS <sql statement> ;
 CREATE PROCEDURE p
@@ -10621,7 +10625,7 @@ CREATE PROCEDURE p
 --            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --             ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE PROC <schema name> . <procedure name> ; <number> AS <sql statement> ;
 CREATE PROC dbo.p;1 AS SELECT 1;
@@ -10644,7 +10648,7 @@ CREATE PROC dbo.p;1 AS SELECT 1;
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE PROCEDURE <procedure name> WITH EXECUTE AS OWNER AS <sql statement> ;
 CREATE PROCEDURE p WITH EXECUTE AS OWNER AS SELECT 1;
@@ -10669,7 +10673,7 @@ CREATE PROCEDURE p WITH EXECUTE AS OWNER AS SELECT 1;
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE PROCEDURE <procedure name> WITH RECOMPILE , EXECUTE AS '<user name>' AS <sql statement> ;
 CREATE PROCEDURE p WITH RECOMPILE, EXECUTE AS 'u' AS SELECT 1;
@@ -10698,7 +10702,7 @@ CREATE PROCEDURE p WITH RECOMPILE, EXECUTE AS 'u' AS SELECT 1;
 --                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                           ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE PROCEDURE <procedure name>
 --   AS EXTERNAL NAME <assembly name> . <class name> . <method name> ;
@@ -12932,7 +12936,7 @@ CREATE TRIGGER dbo.tr ON dbo.t AFTER INSERT, UPDATE AS SELECT 1;
 --                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                             ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE OR ALTER TRIGGER <trigger name> ON <table name> WITH ENCRYPTION , EXECUTE AS OWNER
 --   INSTEAD OF DELETE NOT FOR REPLICATION AS BEGIN <sql statement> END
@@ -12970,7 +12974,7 @@ CREATE OR ALTER TRIGGER tr ON t WITH ENCRYPTION, EXECUTE AS OWNER INSTEAD OF DEL
 --                                                                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                        ^^^ keyword.control.flow.end.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE TRIGGER <trigger name> ON <table name> FOR INSERT AS <sql statement> ;
 CREATE TRIGGER tr
@@ -13002,7 +13006,7 @@ SELECT 1;
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE TRIGGER <trigger name> ON DATABASE FOR <event type> , <event type> AS <sql statement> ;
 CREATE TRIGGER tr ON DATABASE FOR DROP_TABLE, ALTER_TABLE AS PRINT 1;
@@ -13025,7 +13029,7 @@ CREATE TRIGGER tr ON DATABASE FOR DROP_TABLE, ALTER_TABLE AS PRINT 1;
 --                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                  ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE TRIGGER <trigger name> ON ALL SERVER FOR LOGON AS <sql statement> ;
 CREATE TRIGGER tr ON ALL SERVER FOR LOGON AS PRINT 1;
@@ -13047,7 +13051,7 @@ CREATE TRIGGER tr ON ALL SERVER FOR LOGON AS PRINT 1;
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.terminator.statement.sql
 GO
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 
 -- CREATE TRIGGER <trigger name> ON <view name> INSTEAD OF DELETE AS <sql statement> ;
 CREATE TRIGGER tr ON v INSTEAD OF DELETE AS DELETE FROM t WHERE a IN (SELECT a FROM deleted);
@@ -16865,7 +16869,8 @@ SET NOCOUNT OFF
 
 -- IF <boolean expression> BEGIN <sql statement> ... END
 IF @FileExists = 0
--- <- keyword.control.conditional.if.sql
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
 -- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --  ^^^^^^^^^^ variable.other.readwrite.sql
 --             ^ keyword.operator.comparison.sql
@@ -16877,7 +16882,7 @@ BEGIN
 
 -- RAISERROR ( <msg str> , <severity> , <state> , <argument> )
     RAISERROR ('File "%s" does not exist', 16, -1, @FromFile)
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.raiserror.sql
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql
 --  ^^^^^^^^^ support.function.sql
 --            ^ punctuation.section.arguments.begin.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -16899,8 +16904,8 @@ BEGIN
 
 -- RETURN <integer expression>
     RETURN -1
--- <- meta.statement.conditional.if.sql meta.statement.raiserror.sql
---^^ meta.statement.conditional.if.sql meta.statement.raiserror.sql
+-- <- meta.statement.raiserror.sql
+--^^ meta.statement.raiserror.sql
 --  ^^^^^^^^^ - meta.statement.select
     -- ^^^ keyword.control.flow.return
     --     ^ keyword.operator.arithmetic
@@ -17437,10 +17442,10 @@ FETCH c INTO @a;
 
 -- IF ( <search condition> ) FETCH NEXT FROM <cursor name> INTO <variable name>
 IF (@a > 0) FETCH NEXT FROM c INTO @a;
--- <- keyword.control.conditional.if.sql - meta.statement.select
---^^^^^^^^^^ - meta.statement.select
---          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.cursor.sql
---                                   ^ - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.cursor - meta.statement.select
+--^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.cursor
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.conditional
+--                                   ^ - meta.statement
 -- ^ punctuation.section.group.begin.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^ variable.other.readwrite.sql
@@ -17524,7 +17529,7 @@ SELECT 1;
 
 -- GO <count>
 GO 5
--- <-  keyword.control.flow.go.tsql - meta.statement
+-- <- keyword.control.flow.go.tsql - meta.statement
 --^^ - meta.statement
 -- ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
@@ -17535,13 +17540,13 @@ GO 5
 -- GOTO <label> ;
 -- <label definition> ::= <label> :
 GOTO lbl;
--- <-  keyword.control.flow.goto.tsql - meta.statement
+-- <- keyword.control.flow.goto.tsql - meta.statement
 --^^^^^^^ - meta.statement
 --^^ keyword.control.flow.goto.tsql
 --   ^^^ meta.label-name.sql
 --      ^ punctuation.terminator.statement.sql
 lbl:
--- <-  entity.name.label.tsql - meta.statement
+-- <- entity.name.label.tsql - meta.statement
 --^^ - meta.statement
 --^ entity.name.label.tsql
 -- ^ punctuation.definition.label.tsql
@@ -18611,14 +18616,15 @@ GRANT SELECT (master, encryption, policy, security), UPDATE (column) ON t TO u;
 -- IF <boolean expression> <sql statement> ELSE <sql statement>
 IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.function-call
---^ meta.statement.conditional.if.sql - meta.function-call
--- ^^^^^^^^ meta.statement.conditional.if.sql meta.function-call.sql - meta.group
---         ^^^^^^^^^^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql
---                   ^^^^^^^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql meta.function-call.sql
---                          ^^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                            ^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql
---                             ^^^^ meta.statement.conditional.if.sql - meta.function-call - meta.group
---                                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--^ - meta.function-call
+-- ^^^^^^^^ meta.function-call.sql - meta.group
+--         ^^^^^^^^^^ meta.function-call.sql meta.group.sql
+--                   ^^^^^^^ meta.function-call.sql meta.group.sql meta.function-call.sql
+--                          ^^ meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                            ^ meta.function-call.sql meta.group.sql
+--                             ^^^^ - meta.function-call - meta.group
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 -- ^^^^^^^^ support.function
 --         ^ punctuation.section.arguments.begin.sql
 --          ^^^^^^^ meta.column-name.sql
@@ -18640,17 +18646,20 @@ IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                        ^ punctuation.section.group.end.sql
        SELECT 'Weekend';
---     ^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
---                     ^ - meta.statement.select
+-- <- meta.statement.conditional.if.sql - meta.statement.select
+--^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--     ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                     ^ - meta.statement
 --     ^^^^^^ keyword.other.verb.dml.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                     ^ punctuation.terminator.statement.sql
 ELSE
--- <- keyword.control.conditional
+-- <- meta.statement.conditional.else.sql keyword.control.conditional
+--^^ meta.statement.conditional.else.sql
        SELECT 'Weekday';
---     ^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--     ^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                     ^ - meta.statement.select
 --     ^^^^^^ keyword.other.verb.dml.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -18686,33 +18695,39 @@ END
 -- IF <boolean expression> BEGIN <sql statement> END IF <boolean expression> <sql statement>
 -- (END IF is no T-SQL keyword: END ends the block, IF starts the next statement)
 IF @a = 1 BEGIN SELECT 1; END IF @b = 2 SELECT 2;
--- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.block
---^^^^^^^^ meta.statement.conditional.if.sql - meta.block
---        ^^^^^^ meta.statement.conditional.if.sql meta.block.sql - meta.statement.select
---              ^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.select.sql
---                      ^^^^^ meta.statement.conditional.if.sql meta.block.sql - meta.statement.select
---                           ^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.block - meta.statement.select
---                                      ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql - meta.block
---                                              ^ meta.statement.conditional.if.sql - meta.block - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.block - meta.statement.select
+--^^^^^^^^ meta.statement.conditional.if.sql - meta.block - meta.statement.select
+--        ^^^^^^ meta.block.sql - meta.statement
+--              ^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.statement.conditional
+--                      ^^^^^ meta.block.sql - meta.statement
+--                           ^ - meta.block - meta.statement
+--                            ^^^^^^^^^^ meta.statement.conditional.if.sql - meta.block - meta.statement.select
+--                                      ^^^^^^^^ meta.statement.select.sql - meta.block - meta.statement.conditional
+--                                              ^ - meta.block - meta.statement
 --                        ^^^^^^ - keyword.control.conditional.endif
 --                        ^^^ keyword.control.flow.end.sql
 --                            ^^ keyword.control.conditional.if.sql - meta.block
 END IF;
--- <- keyword.control.flow.end.sql - keyword.control.conditional.endif
+-- <- - meta.statement keyword.control.flow.end.sql - keyword.control.conditional.endif
+--^^ - meta.statement
+--  ^^ meta.statement.conditional.if.sql
+--    ^ - meta.statement
 --^ keyword.control.flow.end.sql
 --  ^^ keyword.control.conditional.if.sql
 
 -- IF <boolean expression> BEGIN <sql statement> END ELSE BEGIN <sql statement> END
 IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
--- <-  keyword.control.conditional.if.sql - meta.statement.select
---^^^^^^^^ - meta.statement.select
---        ^^^^^^ meta.block.sql - meta.statement.select
---              ^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.select.sql
---                      ^^^^^ meta.block.sql - meta.statement.select
---                           ^^^^^^ - meta.statement.select
---                                 ^^^^^^ meta.block.sql - meta.statement.select
---                                       ^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.select.sql
---                                               ^^^^^ meta.block.sql - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.block - meta.statement.conditional.else - meta.statement.select
+--^^^^^^^^ meta.statement.conditional.if.sql - meta.block - meta.statement.conditional.else - meta.statement.select
+--        ^^^^^^ meta.block.sql - meta.statement
+--              ^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.statement.conditional
+--                      ^^^^^ meta.block.sql - meta.statement
+--                           ^ - meta.block - meta.statement
+--                            ^^^^ meta.statement.conditional.else.sql - meta.block - meta.statement.conditional.if - meta.statement.select
+--                                ^ - meta.block - meta.statement
+--                                 ^^^^^^ meta.block.sql - meta.statement
+--                                       ^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.statement.conditional
+--                                               ^^^^^ meta.block.sql - meta.statement
 -- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --  ^ variable.other.readwrite.sql
 --    ^ keyword.operator.comparison.sql
@@ -18731,11 +18746,11 @@ IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
 
 -- IF EXISTS ( <query> ) <print statement>
 IF EXISTS (SELECT 1 FROM t) PRINT 'x'
---^^^^^^^^^ - meta.statement.select
+--^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
 --         ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql - meta.statement.select meta.statement.select
---                        ^^ - meta.statement.select
---                          ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.print.sql - meta.statement.select
--- <- keyword.control.conditional.if.sql - meta.statement.select
+--                        ^^ meta.statement.conditional.if.sql - meta.statement.select
+--                          ^^^^^^^^^ meta.statement.print.sql - meta.statement.select - meta.statement.conditional
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
 -- ^^^^^^ support.function.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
@@ -18750,11 +18765,11 @@ IF EXISTS (SELECT 1 FROM t) PRINT 'x'
 
 -- IF NOT EXISTS ( <query> ) <print statement>
 IF NOT EXISTS (SELECT 1 FROM t) PRINT 'x'
---^^^^^^^^^^^^^ - meta.statement.select
+--^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
 --             ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql - meta.statement.select meta.statement.select
---                            ^^ - meta.statement.select
---                              ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.print.sql - meta.statement.select
--- <- keyword.control.conditional.if.sql - meta.statement.select
+--                            ^^ meta.statement.conditional.if.sql - meta.statement.select
+--                              ^^^^^^^^^ meta.statement.print.sql - meta.statement.select - meta.statement.conditional
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
 -- ^^^ keyword.operator.logical.sql
 --     ^^^^^^ support.function.sql
 --            ^ punctuation.section.group.begin.sql
@@ -18764,12 +18779,12 @@ IF NOT EXISTS (SELECT 1 FROM t) PRINT 'x'
 
 -- IF ( <query expression> ) > <value> <sql statement>
 IF (SELECT a FROM t) > 0 PRINT 'x';
--- <- keyword.control.conditional.if.sql - meta.statement.select
---^^ - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
+--^^ meta.statement.conditional.if.sql - meta.statement.select
 --  ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
---                 ^^^^^^ - meta.statement.select
---                       ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.print.sql
---                                ^ - meta.statement.select
+--                 ^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--                       ^^^^^^^^^ meta.statement.print.sql - meta.statement.conditional
+--                                ^ - meta.statement.select - meta.statement.conditional - meta.statement.loop
 -- ^ punctuation.section.group.begin.sql
 --  ^^^^^^ keyword.other.verb.dml.sql
 --         ^ meta.column-name.sql
@@ -18786,11 +18801,11 @@ IF (SELECT a FROM t) > 0 PRINT 'x';
 
 -- IF NOT ( <query expression> ) > <value> <sql statement>
 IF NOT (SELECT a FROM t) > 0 PRINT 'x';
--- <- keyword.control.conditional.if.sql - meta.statement.select
---^^^^^^ - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
 --      ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
---                     ^^^^^^ - meta.statement.select
---                           ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.print.sql
+--                     ^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--                           ^^^^^^^^^ meta.statement.print.sql - meta.statement.conditional
 -- ^^^ keyword.operator.logical.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^^^^^ keyword.other.verb.dml.sql
@@ -18800,16 +18815,17 @@ IF NOT (SELECT a FROM t) > 0 PRINT 'x';
 
 -- IF <boolean expression> <sql statement> ELSE ( <query expression> ) UNION ( <query expression> )
 IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
--- <- keyword.control.conditional.if.sql - meta.statement.select
---^^^^^^^^ - meta.statement.select
---        ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
---                 ^^^^^ - meta.statement.select
---                      ^ meta.statement.conditional.if.sql meta.statement.select.sql
---                       ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.statement.select.sql
---                               ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
---                                        ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.statement.select.sql
---                                                ^ meta.statement.conditional.if.sql meta.statement.select.sql
---                                                 ^ - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.conditional.else - meta.statement.select
+--^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.else - meta.statement.select
+--        ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                 ^^^^ meta.statement.conditional.else.sql - meta.statement.conditional.if - meta.statement.select
+--                     ^ - meta.statement
+--                      ^ meta.statement.select.sql - meta.statement.conditional
+--                       ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
+--                               ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                                        ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
+--                                                ^ meta.statement.select.sql - meta.statement.conditional
+--                                                 ^ - meta.statement
 -- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --  ^ variable.other.readwrite.sql
 --    ^ keyword.operator.comparison.sql
@@ -18831,54 +18847,81 @@ IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
 -- IF <variable> > <value> ( <query expression> ) UNION ( <query expression> )
 IF @a > 0 (SELECT 1) UNION (SELECT 2);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select - meta.group
---^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select - meta.group
---        ^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
---         ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                 ^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
---                  ^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql - meta.group
---                         ^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
---                          ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                                  ^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
---                                   ^ meta.statement.conditional.if.sql - meta.statement.select - meta.group
+--^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--        ^ meta.statement.select.sql - meta.statement.conditional
+--         ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
+--                 ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                          ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
+--                                  ^ meta.statement.select.sql - meta.statement.conditional
+--                                   ^ - meta.statement
+--^^^^^^^^ - meta.statement.select - meta.group
+--        ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--         ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
+--                 ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--                  ^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.conditional
+--                         ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--                          ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
+--                                  ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--                                   ^ - meta.statement.select - meta.group
 --        ^ punctuation.section.group.begin.sql
 --                   ^^^^^ keyword.other.sql
 
 -- IF EXISTS ( <query expression> ) ( <query expression> ) ORDER BY <column>
 IF EXISTS (SELECT 1 FROM t) (SELECT 1) ORDER BY 1;
--- <- keyword.control.conditional.if.sql - meta.statement.select
---^^^^^^^ - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--         ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                        ^^ meta.statement.conditional.if.sql - meta.statement.select
+--                          ^ meta.statement.select.sql - meta.statement.conditional
+--                           ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
+--                                   ^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                                               ^ - meta.statement
 --        ^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group
---                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
 -- ^^^^^^ support.function.sql
 --                                     ^^^^^ keyword.other.sql
 
 -- IF <variable> IN ( <query expression> ) ( <query expression> )
 IF @a IN (SELECT a FROM t) (SELECT 1);
--- <- keyword.control.conditional.if.sql - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--        ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+--                       ^^ meta.statement.conditional.if.sql - meta.statement.select
+--                         ^ meta.statement.select.sql - meta.statement.conditional
+--                          ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
+--                                  ^ meta.statement.select.sql - meta.statement.conditional
+--                                   ^ - meta.statement
 --       ^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group
---                         ^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
+--                         ^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
 --    ^^ keyword.operator.comparison.sql
 
 -- IF <variable> IS NOT NULL ( <query expression> )
 IF @a IS NOT NULL (SELECT 1);
--- <- keyword.control.conditional.if.sql - meta.statement.select
---^^^^^^^^^^^^^^^ - meta.statement.select
---                ^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--                ^ meta.statement.select.sql - meta.statement.conditional
+--                 ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
+--                         ^ meta.statement.select.sql - meta.statement.conditional
+--                          ^ - meta.statement
+--                ^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
 --           ^^^^ constant.language.null.sql
 
 -- IF <function> ( <argument> ) = <value> AND <variable> BETWEEN <value> AND <value>
 --   AND <variable> LIKE <pattern> ( <query expression> )
 IF OBJECT_ID('t') = 1 AND @b BETWEEN 1 AND 2 AND @c LIKE 'x%' (SELECT 1);
--- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.function-call - meta.statement.select
---^ meta.statement.conditional.if.sql - meta.function-call
--- ^^^^^^^^^ meta.statement.conditional.if.sql meta.function-call.sql - meta.group
---          ^^^^^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql
---               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select - meta.function-call - meta.group
---                                                            ^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
---                                                             ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                                                                     ^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
---                                                                      ^ meta.statement.conditional.if.sql - meta.statement.select - meta.group
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--                                                            ^ meta.statement.select.sql - meta.statement.conditional
+--                                                             ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
+--                                                                     ^ meta.statement.select.sql - meta.statement.conditional
+--                                                                      ^ - meta.statement
+--^ - meta.function-call
+-- ^^^^^^^^^ meta.function-call.sql - meta.group
+--          ^^^^^ meta.function-call.sql meta.group.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement.select - meta.function-call - meta.group
+--                                                            ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--                                                             ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
+--                                                                     ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--                                                                      ^ - meta.statement.select - meta.group
 -- ^^^^^^^^^ support.function.sql
 
 -- IF ( ( <query expression> ) EXCEPT ( <query expression> ) ) IS NULL ( <query expression> )
@@ -18895,75 +18938,83 @@ IF ((SELECT a FROM t) EXCEPT (SELECT b FROM u)) IS NULL (SELECT 1);
 --                                           ^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.group meta.statement.select meta.group
 --                                            ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select - meta.statement.select meta.group meta.statement.select meta.group
 --                                             ^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select - meta.group
---                                                      ^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql - meta.group meta.statement.select meta.group
---                                                       ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.group meta.statement.select meta.group
---                                                               ^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql - meta.group meta.statement.select meta.group
---                                                                ^ meta.statement.conditional.if.sql - meta.statement.select - meta.group
+--                                                      ^ meta.statement.select.sql meta.group.sql - meta.group meta.statement.select meta.group - meta.statement.conditional
+--                                                       ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.group meta.statement.select meta.group - meta.statement.conditional
+--                                                               ^ meta.statement.select.sql meta.group.sql - meta.group meta.statement.select meta.group - meta.statement.conditional
+--                                                                ^ - meta.statement.select - meta.group - meta.statement.conditional - meta.statement.loop
 --                    ^^^^^^ keyword.other.sql
 
 -- IF - <value> > <value> ( <query expression> )
 IF - 1 > 0 (SELECT 1);
--- <- keyword.control.conditional.if.sql - meta.statement.select
---^^^^^^^^ - meta.statement.select
---         ^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql meta.group.sql
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--         ^ meta.statement.select.sql - meta.statement.conditional
+--          ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
+--                  ^ meta.statement.select.sql - meta.statement.conditional
+--                   ^ - meta.statement
+--         ^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
 -- ^ keyword.operator.arithmetic.sql
 
 -- IF <variable> = <qualified name> <select statement>
 IF @a = t.c SELECT 1;
--- <- keyword.control.conditional.if.sql - meta.statement.select
---^^^^^^^^^ - meta.statement.select
---          ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--          ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                  ^ - meta.statement
 --          ^^^^^^ keyword.other.verb.dml.sql
 
 -- IF <condition> END CONVERSATION <conversation handle> WITH ERROR = <failure code>
 --   DESCRIPTION = '<failure text>' ; ELSE END CONVERSATION <conversation handle> ;
 IF @e <> 0
--- <- keyword.control.conditional.if.sql - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^ meta.statement.conditional.if.sql
   END CONVERSATION @h WITH ERROR = @e DESCRIPTION = @d;
--- <- - meta.statement.select
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conversation.sql
---                                                    ^ - meta.statement.select
+-- <- meta.statement.conditional.if.sql - meta.statement.conversation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.statement.conditional
+--                                                    ^ - meta.statement
 --^^^ keyword.other.verb.session.sql
 --                         ^^^^^ constant.language.with.tsql
 --                                    ^^^^^^^^^^^ constant.language.with.tsql
 --                                                  ^^ variable.other.readwrite.sql
 ELSE
--- <- keyword.control.conditional.else.sql - meta.statement.select
+-- <- meta.statement.conditional.else.sql keyword.control.conditional.else.sql - meta.statement.select
+--^^ meta.statement.conditional.else.sql
   END CONVERSATION @h;
 -- <- - meta.statement.select
---^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conversation.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
 --                   ^ - meta.statement.select
 --^^^ keyword.other.verb.session.sql
 
--- IF <boolean expression> <sql statement> ; ELSE IF <boolean expression> <sql statement> ; ELSE <sql statement> ; (ELSE binds to the nearest IF, the terminators belong to the branches)
+-- IF <boolean expression> <sql statement> ; ELSE IF <boolean expression> <sql statement> ; ELSE <sql statement> ; (the meta scope covers the IF and ELSE headers, the branches are statements of the list)
 IF @a = 1
--- <- meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql keyword.control.conditional.if.sql
---^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql
+-- <- meta.statement.conditional.if.sql
+--^^^^^^^ meta.statement.conditional.if.sql
 -- ^^ variable.other.readwrite.sql
     SELECT 1;
 -- <- meta.statement.conditional.if.sql - meta.statement.select
 --^^ meta.statement.conditional.if.sql - meta.statement.select
---  ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
---          ^ meta.statement.conditional.if.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--          ^ - meta.statement
 --          ^ punctuation.terminator.statement.sql - meta.statement.select
 ELSE IF @b = 2
--- <- meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql keyword.control.conditional.else.sql
---^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql
---   ^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql
+-- <- meta.statement.conditional.else.sql - meta.statement.conditional.if
+--^^ meta.statement.conditional.else.sql - meta.statement.conditional.if
+--  ^ - meta.statement
+--   ^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.else
 --   ^^ keyword.control.conditional.if.sql
     SELECT 2;
--- <- meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
---^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
---  ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql meta.statement.select.sql
---          ^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+-- <- meta.statement.conditional.if.sql - meta.statement.select
+--^^ meta.statement.conditional.if.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--          ^ - meta.statement
 ELSE
--- <- meta.statement.conditional.if.sql meta.statement.conditional.if.sql keyword.control.conditional.else.sql
---^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql
+-- <- meta.statement.conditional.else.sql keyword.control.conditional.else.sql
+--^^ meta.statement.conditional.else.sql
     SELECT 3;
--- <- meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
---^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
---  ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql meta.statement.select.sql
---          ^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+-- <- - meta.statement.select
+--^^ - meta.statement.select
+--  ^^^^^^^^ meta.statement.select.sql
+--          ^ - meta.statement.select
 SELECT 4;
 -- <- meta.statement.select.sql - meta.statement.conditional
 --^^^^^^ meta.statement.select.sql - meta.statement.conditional
@@ -18974,18 +19025,21 @@ IF (@a > 0)
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
 --^^^^^^^^^ meta.statement.conditional.if.sql
 BEGIN
--- <- meta.statement.conditional.if.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.block.sql keyword.control.flow.begin.sql
     PRINT 'x';
--- <- meta.statement.conditional.if.sql meta.block.sql
+-- <- meta.block.sql
 END;
--- <- meta.statement.conditional.if.sql meta.block.sql keyword.control.flow.end.sql
---^ meta.statement.conditional.if.sql meta.block.sql
--- ^ meta.statement.conditional.if.sql - meta.block
+-- <- meta.block.sql keyword.control.flow.end.sql
+--^ meta.block.sql
+-- ^ - meta.block
 -- ^ punctuation.terminator.statement.sql - meta.block
 ELSE BEGIN PRINT 'y'; END
--- <- meta.statement.conditional.if.sql - meta.block keyword.control.conditional.else.sql
---^^^ meta.statement.conditional.if.sql - meta.block
---   ^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql
+-- <- meta.statement.conditional.else.sql - meta.block keyword.control.conditional.else.sql - meta.block - meta.statement.print
+--^^ meta.statement.conditional.else.sql - meta.block - meta.statement.print
+--  ^ - meta.block - meta.statement
+--   ^^^^^^ meta.block.sql - meta.statement
+--         ^^^^^^^^^ meta.block.sql meta.statement.print.sql - meta.statement.conditional
+--                  ^^^^^ meta.block.sql - meta.statement
 --   ^^^^^ keyword.control.flow.begin.sql
 --                    ^^^ keyword.control.flow.end.sql
 SELECT 1;
@@ -18995,8 +19049,8 @@ SELECT 1;
 BEGIN
 -- <- meta.block.sql keyword.control.flow.begin.sql
     IF @a = 1
--- <- meta.block.sql - meta.statement.conditional
---^^ meta.block.sql - meta.statement.conditional
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
 --  ^^^^^^^^^ meta.block.sql meta.statement.conditional.if.sql
 --  ^^ keyword.control.conditional.if.sql
 END
@@ -19004,16 +19058,18 @@ END
 --^ meta.block.sql - meta.statement
 --^ keyword.control.flow.end.sql - meta.statement.conditional
 
--- IF <boolean expression> IF <boolean expression> ELSE <sql statement> ; ELSE <sql statement> ; (missing statement: ELSE ends it)
+-- IF <boolean expression> IF <boolean expression> ELSE <sql statement> ; ELSE <sql statement> ; (missing statement: ELSE ends the IF header)
 IF @a = 1 IF @b = 2 ELSE SELECT 1; ELSE SELECT 2;
--- <- meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql keyword.control.conditional.if.sql
---^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql
---        ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
---                       ^^^^^^^^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql meta.statement.select.sql
---                               ^ meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
---                                ^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
---                                      ^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql meta.statement.select.sql
---                                              ^ meta.statement.conditional.if.sql - meta.statement.conditional.if.sql meta.statement.conditional.if.sql - meta.statement.select
+-- <- meta.statement.conditional.if.sql - meta.statement.conditional.else - meta.statement.select
+--^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.else - meta.statement.select
+--                  ^^^^ meta.statement.conditional.else.sql - meta.statement.conditional.if - meta.statement.select
+--                      ^ - meta.statement
+--                       ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                               ^^ - meta.statement
+--                                 ^^^^ meta.statement.conditional.else.sql - meta.statement.conditional.if - meta.statement.select
+--                                     ^ - meta.statement
+--                                      ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                                              ^ - meta.statement
 --                  ^^^^ keyword.control.conditional.else.sql
 --                                 ^^^^ keyword.control.conditional.else.sql
 
@@ -19027,7 +19083,8 @@ GO
 -- IF <boolean expression> { GOTO <label> | BREAK | CONTINUE | THROW <error number> , <message> , <state> | WAITFOR DELAY <time> } <sql statement> (the statement after an unterminated branch statement follows the IF)
 IF @a = 1 GOTO lbl
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
---^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^^^^^ - meta.statement
 --        ^^^^ keyword.control.flow.goto.tsql
 --             ^^^ meta.label-name.sql
 SELECT 1
@@ -19035,21 +19092,24 @@ SELECT 1
 --^^^^^^ meta.statement.select.sql - meta.statement.conditional
 IF @a = 1 BREAK
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
---^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^^ - meta.statement
 --        ^^^^^ keyword.control.flow.break.tsql
 SELECT 2
 -- <- meta.statement.select.sql - meta.statement.conditional
 --^^^^^^ meta.statement.select.sql - meta.statement.conditional
 IF @a = 1 CONTINUE
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
---^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^^^^^ - meta.statement
 --        ^^^^^^^^ keyword.control.flow.continue.sql
 SELECT 3
 -- <- meta.statement.select.sql - meta.statement.conditional
 --^^^^^^ meta.statement.select.sql - meta.statement.conditional
 IF @a = 1 THROW 50000, 'x', 1
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^^^^^^^^^^^^^^^^ - meta.statement
 --        ^^^^^ keyword.control.flow.throw.tsql
 --              ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                   ^ punctuation.separator.sequence.sql
@@ -19059,7 +19119,8 @@ SELECT 4
 --^^^^^^ meta.statement.select.sql - meta.statement.conditional
 IF @a = 1 WAITFOR DELAY '00:00:01'
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--^^^^^^^^ meta.statement.conditional.if.sql
+--        ^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --        ^^^^^^^ keyword.control.flow.waitfor.tsql
 --                ^^^^^ storage.type.tsql
 SELECT 5
@@ -19075,8 +19136,12 @@ SELECT (BREAK) FROM t;
 --      ^^^^^ keyword.control.flow.break.tsql
 --           ^ invalid.illegal.stray.sql
 SELECT (WHILE) FROM t;
+-- <- meta.statement.select.sql - meta.statement.loop
+--^^^^^^ meta.statement.select.sql - meta.statement.loop
+--      ^^^^^^^ meta.statement.loop.while.sql - meta.statement.select
+--             ^^^^^^^ - meta.statement
 --     ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
---      ^^^^^ meta.statement.loop.while.sql - meta.statement.select - meta.group
+--      ^^^^^ - meta.statement.select - meta.group
 --      ^^^^^ keyword.control.loop.sql
 
 -- ----------------------------------------------------------------------------
@@ -20298,10 +20363,10 @@ GO
 
 -- IF EXISTS ( <query> ) BEGIN DROP FUNCTION <function name> END
 IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmployeeOfADepartment]') AND type IN (N'IF'))
--- <-  keyword.control.conditional.if.sql - meta.statement.select
---^^^^^^^^^ - meta.statement.select
+-- <- meta.statement.conditional.if.sql  keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
---                                                                                                                       ^ - meta.statement.select
+--                                                                                                                       ^ meta.statement.conditional.if.sql - meta.statement.select
 -- ^^^^^^ support.function.sql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.dml.sql
@@ -20336,12 +20401,12 @@ BEGIN
 -- <- meta.block.sql keyword.control.flow.begin.sql
 --^^^ keyword.control.flow.begin.sql
    DROP FUNCTION dbo.fn_GetAllEmployeeOfADepartment -- TODO: scope this correctly
--- <- meta.statement.conditional.if.sql meta.block.sql - meta.function - meta.statement.drop
---^ meta.statement.conditional.if.sql meta.block.sql - meta.function - meta.statement.drop
--- ^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.drop.sql - meta.function
---      ^^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.drop.sql meta.function.sql
---               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.drop.sql meta.function.identifier.sql
---                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.drop.sql meta.function.sql
+-- <- meta.block.sql - meta.function - meta.statement.drop
+--^ meta.block.sql - meta.function - meta.statement.drop
+-- ^^^^^ meta.block.sql meta.statement.drop.sql - meta.function
+--      ^^^^^^^^^ meta.block.sql meta.statement.drop.sql meta.function.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.drop.sql meta.function.identifier.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.drop.sql meta.function.sql
 -- ^^^^ keyword.other.verb.ddl.sql
 --      ^^^^^^^^ keyword.other.sql
 --               ^^^ meta.procedure-name.sql
@@ -21686,14 +21751,14 @@ RESTORE DATABASE d PAGE = '1:57, 1:202', READ_WRITE_FILEGROUPS FROM DISK = 'x';
 
 -- RETURN ;
 RETURN;
--- <-  keyword.control.flow.return.sql - meta.statement
+-- <- keyword.control.flow.return.sql - meta.statement
 --^^^^^ - meta.statement
 --^^^^ keyword.control.flow.return.sql
 --    ^ punctuation.terminator.statement.sql
 
 -- RETURN <integer expression> ;
 RETURN 1;
--- <-  keyword.control.flow.return.sql - meta.statement
+-- <- keyword.control.flow.return.sql - meta.statement
 --^^^^^^^ - meta.statement
 --^^^^ keyword.control.flow.return.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -22406,7 +22471,9 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobschedule @job_id=@jobId, @name=N'every 10 
 
 -- IF ( <boolean expression> ) GOTO <label>
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
--- <- keyword.control.conditional
+-- <- meta.statement.conditional.if.sql keyword.control.conditional
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- ^ punctuation.section.group.begin.sql
 --  ^^ support.variable.global.sql punctuation.definition.variable.sql
 --    ^^^^^ support.variable.global.sql
@@ -22453,7 +22520,9 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'
 
 -- IF ( <boolean expression> ) GOTO <label>
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
--- <- keyword.control.conditional.if.sql
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- ^ punctuation.section.group.begin.sql
 --  ^^ support.variable.global.sql punctuation.definition.variable.sql
 --    ^^^^^ support.variable.global.sql
@@ -22477,22 +22546,24 @@ COMMIT TRANSACTION
 
 -- GOTO <label>
 GOTO EndSave
--- <-  keyword.control.flow.goto.tsql - meta.statement
+-- <- keyword.control.flow.goto.tsql - meta.statement
 --^^^^^^^^^^ - meta.statement
 --^^ keyword.control.flow.goto.tsql
 --   ^^^^^^^ meta.label-name.sql
 
 -- <label definition> ::= <label> :
 QuitWithRollback:
--- <-  entity.name.label.tsql - meta.statement
+-- <- entity.name.label.tsql - meta.statement
 --^^^^^^^^^^^^^^^ - meta.statement
 --^^^^^^^^^^^^^^ entity.name.label.tsql
 --              ^ punctuation.definition.label.tsql
 
 -- IF ( <boolean expression> ) ROLLBACK TRANSACTION
     IF (@@TRANCOUNT > 0) ROLLBACK TRANSACTION
---  ^^^^^^^^^^^^^^^^^^^^^ - meta.statement.select
---                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.transaction.sql
+-- <- - meta.statement
+--^^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.transaction
+--                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.statement.conditional
 --  ^^ keyword.control.conditional.if.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^ support.variable.global.sql punctuation.definition.variable.sql
@@ -22505,7 +22576,7 @@ QuitWithRollback:
 
 -- <label definition> ::= <label> :
 EndSave:
--- <-  entity.name.label.tsql - meta.statement
+-- <- entity.name.label.tsql - meta.statement
 --^^^^^^ - meta.statement
 --^^^^^ entity.name.label.tsql
 --     ^ punctuation.definition.label.tsql
@@ -26504,14 +26575,14 @@ ALTER TABLE t ADD c INT;
 
 -- THROW ;
 THROW;
--- <-  keyword.control.flow.throw.tsql - meta.statement
+-- <- keyword.control.flow.throw.tsql - meta.statement
 --^^^^ - meta.statement
 --^^^ keyword.control.flow.throw.tsql
 --   ^ punctuation.terminator.statement.sql
 
 -- THROW <error number> , <message> , <state> ;
 THROW 51000, 'msg', 1;
--- <-  keyword.control.flow.throw.tsql - meta.statement
+-- <- keyword.control.flow.throw.tsql - meta.statement
 --^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --^^^ keyword.control.flow.throw.tsql
 --    ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -26525,7 +26596,7 @@ THROW 51000, 'msg', 1;
 
 -- THROW <local variable> , <local variable> , <local variable> ;
 THROW @n, @m, @s;
--- <-  keyword.control.flow.throw.tsql - meta.statement
+-- <- keyword.control.flow.throw.tsql - meta.statement
 --^^^^^^^^^^^^^^^ - meta.statement
 --^^^ keyword.control.flow.throw.tsql
 --    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -27295,7 +27366,7 @@ WITH (INDEX = [AK_Product_Name]) ON PR.ProductID = PP.ProductID
 
 -- WAITFOR DELAY '<time to pass>' ;
 WAITFOR DELAY '00:00:01';
--- <-  keyword.control.flow.waitfor.tsql - meta.statement
+-- <- keyword.control.flow.waitfor.tsql - meta.statement
 --^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --^^^^^ keyword.control.flow.waitfor.tsql
 --      ^^^^^ storage.type.tsql
@@ -27306,7 +27377,7 @@ WAITFOR DELAY '00:00:01';
 
 -- WAITFOR TIME <local variable> ;
 WAITFOR TIME @t;
--- <-  keyword.control.flow.waitfor.tsql - meta.statement
+-- <- keyword.control.flow.waitfor.tsql - meta.statement
 --^^^^^^^^^^^^^^ - meta.statement
 --^^^^^ keyword.control.flow.waitfor.tsql
 --      ^^^^ storage.type.tsql
@@ -27397,6 +27468,8 @@ WAITFOR;
 
 -- WHILE <boolean expression> BEGIN <sql statement> ... END
 WHILE @@FETCH_STATUS = 0
+-- <- meta.statement.loop.while.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql
 -- ^^ keyword.control.loop
 --    ^^^^^^^^^^^^^^ support.variable.global
 --    ^^ support.variable.global
@@ -27409,7 +27482,7 @@ BEGIN
 
 -- SET <local variable> = <expression>
       SET @fileName = @path + @name + '_' + @fileDate + '.BAK'
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.set.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --    ^^^ keyword.other.verb.session.sql
 --        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --         ^^^^^^^^ variable.other.readwrite.sql
@@ -27433,9 +27506,9 @@ BEGIN
 
 -- BACKUP DATABASE <database name var> TO DISK = <physical device name var>
       BACKUP DATABASE @name TO DISK = @fileName
--- <- meta.statement.loop.while.sql meta.block.sql meta.statement.set.sql - meta.statement.backup
---^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.set.sql - meta.statement.backup
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.backup.sql - meta.statement.set
+-- <- meta.block.sql meta.statement.set.sql - meta.statement.backup
+--^^^^ meta.block.sql meta.statement.set.sql - meta.statement.backup
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.backup.sql - meta.statement.set
 --    ^^^^^^ keyword.other.verb.admin.sql
 --           ^^^^^^^^ keyword.other.sql
 --                    ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -27448,9 +27521,9 @@ BEGIN
 
 -- FETCH NEXT FROM <cursor name> INTO <variable name>
       FETCH NEXT FROM db_cursor INTO @name
--- <- meta.statement.loop.while.sql meta.block.sql meta.statement.backup.sql - meta.statement.cursor
---^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.backup.sql - meta.statement.cursor
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.cursor.sql - meta.statement.backup
+-- <- meta.block.sql meta.statement.backup.sql - meta.statement.cursor
+--^^^^ meta.block.sql meta.statement.backup.sql - meta.statement.cursor
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.cursor.sql - meta.statement.backup
 --    ^^^^^ keyword.other.verb.dml.sql
 --          ^^^^ keyword.other.sql
 --               ^^^^ keyword.other.sql
@@ -27464,9 +27537,13 @@ END
 
 -- WHILE <boolean expression> BREAK CONTINUE END
 WHILE TRUE
--- <- keyword.control.loop
+-- <- meta.statement.loop.while.sql keyword.control.loop
+--^^^^^^^^ meta.statement.loop.while.sql
 --    ^^^^ constant.language.boolean.true.sql
     BREAK
+-- <- meta.statement.loop.while.sql
+--^^ meta.statement.loop.while.sql
+--  ^^^^^ - meta.statement
 --  ^^^^^ keyword.control.flow.break
     CONTINUE
 --  ^^^^^^^^ keyword.control.flow.continue
@@ -27475,10 +27552,10 @@ END
 
 -- WHILE <boolean expression> <sql statement>
 WHILE @i < 10 SET @i += 1;
--- <-  keyword.control.loop.sql - meta.statement.select
---^^^^^^^^^^^^ - meta.statement.select
---            ^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.set.sql
---                       ^ - meta.statement.select
+-- <- meta.statement.loop.while.sql keyword.control.loop.sql - meta.statement.set - meta.statement.select
+--^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.set
+--            ^^^^^^^^^^^ meta.statement.set.sql - meta.statement.loop
+--                       ^ - meta.statement
 --^^^ keyword.control.loop.sql
 --    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --     ^ variable.other.readwrite.sql
@@ -27493,8 +27570,8 @@ WHILE @i < 10 SET @i += 1;
 
 -- WHILE <boolean expression> BEGIN IF <boolean expression> BREAK ; <sql statement> CONTINUE ; END
 WHILE @i < 10
--- <-  keyword.control.loop.sql - meta.statement.select
---^^^^^^^^^^^ - meta.statement.select
+-- <- meta.statement.loop.while.sql keyword.control.loop.sql - meta.statement.select
+--^^^^^^^^^^^ meta.statement.loop.while.sql
 --^^^ keyword.control.loop.sql
 --    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --     ^ variable.other.readwrite.sql
@@ -27505,7 +27582,10 @@ BEGIN
 --^^^ meta.block.sql - meta.statement.select
 --^^^ keyword.control.flow.begin.sql
     IF @i = 5 BREAK;
---  ^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement.select
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^^^^^^^ meta.block.sql meta.statement.conditional.if.sql
+--            ^^^^^^ meta.block.sql - meta.statement
 --  ^^ keyword.control.conditional.if.sql
 --     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --      ^ variable.other.readwrite.sql
@@ -27514,7 +27594,7 @@ BEGIN
 --            ^^^^^ keyword.control.flow.break.tsql
 --                 ^ punctuation.terminator.statement.sql
     SET @i += 1;
---  ^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.set.sql
+--  ^^^^^^^^^^^ meta.block.sql meta.statement.set.sql
 --             ^ meta.block.sql - meta.statement.select
 --  ^^^ keyword.other.verb.session.sql
 --      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -27533,7 +27613,10 @@ END
 
 -- END WHILE (no T-SQL keyword)
 END WHILE;
--- <- keyword.control.flow.end.sql - keyword.control.loop.end
+-- <- - meta.statement keyword.control.flow.end.sql - keyword.control.loop.end
+--^^ - meta.statement
+--  ^^^^^ meta.statement.loop.while.sql
+--       ^ - meta.statement
 --^ keyword.control.flow.end.sql
 --  ^^^^^ keyword.control.loop.sql
 
@@ -27544,10 +27627,11 @@ EXIT
 
 -- WHILE ( <query expression> ) > <value> <sql statement>
 WHILE (SELECT a FROM t) > 0 BREAK;
--- <- keyword.control.loop.sql - meta.statement.select
---^^^^^ - meta.statement.select
+-- <- meta.statement.loop.while.sql keyword.control.loop.sql - meta.statement.select
+--^^^^^ meta.statement.loop.while.sql - meta.statement.select
 --     ^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.select.sql
---                    ^^^^^^^^^^^^ - meta.statement.select
+--                    ^^^^^^ meta.statement.loop.while.sql - meta.statement.select
+--                          ^^^^^^ - meta.statement.select - meta.statement.conditional - meta.statement.loop
 --^^^ keyword.control.loop.sql
 --    ^ punctuation.section.group.begin.sql
 --     ^^^^^^ keyword.other.verb.dml.sql
@@ -27563,54 +27647,66 @@ WHILE (SELECT a FROM t) > 0 BREAK;
 -- WHILE <variable> < <value> ( <query expression> ) UNION ( <query expression> )
 WHILE @i < 10 (SELECT 1) UNION (SELECT 2);
 -- <- meta.statement.loop.while.sql keyword.control.loop.sql - meta.statement.select - meta.group
---^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.select - meta.group
---            ^ meta.statement.loop.while.sql meta.statement.select.sql meta.group.sql
---             ^^^^^^^^ meta.statement.loop.while.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                     ^ meta.statement.loop.while.sql meta.statement.select.sql meta.group.sql
---                      ^^^^^^^ meta.statement.loop.while.sql meta.statement.select.sql - meta.group
---                             ^ meta.statement.loop.while.sql meta.statement.select.sql meta.group.sql
---                              ^^^^^^^^ meta.statement.loop.while.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                                      ^ meta.statement.loop.while.sql meta.statement.select.sql meta.group.sql
---                                       ^ meta.statement.loop.while.sql - meta.statement.select - meta.group
+--^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.select
+--            ^ meta.statement.select.sql - meta.statement.loop
+--             ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.loop
+--                     ^^^^^^^^^ meta.statement.select.sql - meta.statement.loop
+--                              ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.loop
+--                                      ^ meta.statement.select.sql - meta.statement.loop
+--                                       ^ - meta.statement
+--^^^^^^^^^^^^ - meta.statement.select - meta.group
+--            ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
+--             ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.loop
+--                     ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
+--                      ^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.loop
+--                             ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
+--                              ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.loop
+--                                      ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
+--                                       ^ - meta.statement.select - meta.group
 --            ^ punctuation.section.group.begin.sql
 --                       ^^^^^ keyword.other.sql
 
--- WHILE <boolean expression> BEGIN <sql statement> ... END ; (the block and its terminator belong to the loop)
+-- WHILE <boolean expression> BEGIN <sql statement> ... END ; (the block follows the loop header)
 WHILE @i < 10
 -- <- meta.statement.loop.while.sql keyword.control.loop.sql
 --^^^^^^^^^^^ meta.statement.loop.while.sql
 --    ^^ variable.other.readwrite.sql
 BEGIN
--- <- meta.statement.loop.while.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.block.sql keyword.control.flow.begin.sql
     SET @i += 1;
--- <- meta.statement.loop.while.sql meta.block.sql
---^^ meta.statement.loop.while.sql meta.block.sql - meta.statement.set
---  ^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.set.sql
---             ^ meta.statement.loop.while.sql meta.block.sql - meta.statement.set
+-- <- meta.block.sql
+--^^ meta.block.sql - meta.statement.set
+--  ^^^^^^^^^^^ meta.block.sql meta.statement.set.sql
+--             ^ meta.block.sql - meta.statement.set
     IF @i = 5 BREAK;
--- <- meta.statement.loop.while.sql meta.block.sql - meta.statement.conditional.if.sql
---  ^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.block.sql meta.statement.conditional.if.sql
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^^^^^^^ meta.block.sql meta.statement.conditional.if.sql
+--            ^^^^^^ meta.block.sql - meta.statement
 --            ^^^^^ keyword.control.flow.break.tsql
 END;
--- <- meta.statement.loop.while.sql meta.block.sql keyword.control.flow.end.sql
---^ meta.statement.loop.while.sql meta.block.sql
--- ^ meta.statement.loop.while.sql - meta.block
+-- <- meta.block.sql keyword.control.flow.end.sql
+--^ meta.block.sql
+-- ^ - meta.block
 -- ^ punctuation.terminator.statement.sql - meta.block
 SELECT 1;
 -- <- meta.statement.select.sql - meta.statement.loop
 
 -- WHILE <boolean expression> IF <boolean expression> BREAK ELSE <sql statement> ;
 WHILE @i < 10 IF @i = 5 BREAK ELSE SET @i += 1;
--- <- meta.statement.loop.while.sql - meta.statement.conditional.if.sql keyword.control.loop.sql
---^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.conditional.if.sql
---            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.conditional.if.sql - meta.statement.set
---                                 ^^^^^^^^^^^ meta.statement.loop.while.sql meta.statement.conditional.if.sql meta.statement.set.sql
---                                            ^ meta.statement.loop.while.sql meta.statement.conditional.if.sql - meta.statement.set
+-- <- meta.statement.loop.while.sql - meta.statement.set - meta.statement.conditional
+--^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.set - meta.statement.conditional
+--            ^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.else - meta.statement.set - meta.statement.loop
+--                      ^^^^^^ - meta.statement
+--                            ^^^^ meta.statement.conditional.else.sql - meta.statement.conditional.if - meta.statement.set - meta.statement.loop
+--                                ^ - meta.statement
+--                                 ^^^^^^^^^^^ meta.statement.set.sql - meta.statement.conditional - meta.statement.loop
+--                                            ^ - meta.statement
 --            ^^ keyword.control.conditional.if.sql
 --                      ^^^^^ keyword.control.flow.break.tsql
 --                            ^^^^ keyword.control.conditional.else.sql
 SELECT 1;
--- <- meta.statement.select.sql - meta.statement.loop - meta.statement.conditional
+-- <- meta.statement.select.sql - meta.statement.conditional - meta.statement.loop
 
 -- WHILE <boolean expression> GO (missing statement: the batch ends)
 WHILE @i < 10
@@ -28277,7 +28373,7 @@ SELECT cte_table.* FROM cte_table
             END AS Universe,
 -- <- meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql
 --^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql
---             ^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
+--             ^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
 --          ^^^ keyword.control.conditional.end.sql
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^^^ meta.alias.column.sql

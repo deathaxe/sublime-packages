@@ -5457,21 +5457,13 @@ contexts:
     # <if statement> ::= IF <expression> { <statement> | <statement list> }
     #   [ ELSE { <statement> | <statement list> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
-    # (a branch is one statement or a BEGIN ... END block; ELSE binds to the nearest IF)
+    # (a branch is one statement or a BEGIN ... END block; the meta scope covers
+    # IF <expression>, the branches and ELSE follow as items of the enclosing statement list)
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.sql
       set:
         - if-statement-meta
-        - tsql-maybe-else-clause
-        - tsql-control-statement-body
         - tsql-expect-condition-operand
-
-  tsql-maybe-else-clause:
-    # see <if statement>
-    - match: \b(?i:else)\b
-      scope: keyword.control.conditional.else.sql
-      set: tsql-control-statement-body
-    - include: else-pop
 
   tsql-inside-try-catch-block:
     - meta_scope: meta.block.sql
@@ -5520,35 +5512,13 @@ contexts:
     # <while statement> ::= WHILE <expression>
     #   { <statement> | <statement list> | BREAK | CONTINUE }
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
-    # (the body is one statement or a BEGIN ... END block)
+    # (the body is one statement or a BEGIN ... END block; the meta scope covers
+    # WHILE <expression>, the body follows as an item of the enclosing statement list)
     - match: \b(?i:while)\b
       scope: keyword.control.loop.sql
       set:
         - while-statement-meta
-        - tsql-control-statement-body
         - tsql-expect-condition-operand
-
-  tsql-control-statement-body:
-    # the statement of an IF branch or a WHILE loop, with its terminator
-    - match: (?=\S)
-      set:
-        - tsql-maybe-statement-terminator
-        - tsql-control-statement-list-item
-        - maybe-query-expression-group
-
-  tsql-control-statement-list-item:
-    # (a missing statement ends before ELSE, the END of a block or GO)
-    - match: (?=\b(?i:else)\b)
-      pop: 1
-    - include: pop-before-compound-statement-end
-    - include: tsql-pop-before-go
-    - include: procedural-statement-list-item
-
-  tsql-maybe-statement-terminator:
-    - match: ;
-      scope: punctuation.terminator.statement.sql
-      pop: 1
-    - include: else-pop
 
   tsql-expect-condition-operand:
     # an operand of the <expression> of IF | WHILE
