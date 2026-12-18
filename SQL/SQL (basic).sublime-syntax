@@ -6560,14 +6560,10 @@ contexts:
 
   maybe-from-first-or-last:
     # (FROM FIRST | LAST is no FROM clause: FIRST and LAST are reserved)
-    - match: \b(?i:from)\b(?=\s+(?i:first|last)\b)
-      scope: keyword.other.sql
-      set: maybe-first-or-last-keyword
-    - include: else-pop
-
-  maybe-first-or-last-keyword:
-    - match: \b(?i:first|last)\b
-      scope: keyword.other.sql
+    - match: \b(?i:(from)\s+(first|last))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -7639,15 +7635,11 @@ contexts:
     # (CONTAINED IN, ALL and TIMESTAMP | TRANSACTION are T-SQL and MariaDB extensions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
     # (the lookahead leaves FOR UPDATE | SHARE to the locking clause)
-    - match: \b(?i:for)\b(?=\s+(?i:system_time)\b)
-      scope: keyword.other.sql
-      push: inside-table-timespec-for-clause
-
-  inside-table-timespec-for-clause:
-    - match: \b(?i:system_time)\b
-      scope: keyword.other.sql
-      set: inside-table-timespec-clause
-    - include: else-pop
+    - match: \b(?i:(for)\s+(system_time))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      push: inside-table-timespec-clause
 
   inside-table-timespec-clause:
     # <table timespec clause> ::= <query system time period specification>
@@ -7679,17 +7671,11 @@ contexts:
     # <with ordinality clause> ::= WITH ORDINALITY
     # see <collection derived table>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collection-derived-table
-    - match: \b(?i:with)\b(?=\s+(?i:ordinality)\b)
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-with-ordinality-clause
-
-  inside-with-ordinality-clause:
-    - match: \b(?i:ordinality)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
+    - match: \b(?i:(with)\s+(ordinality))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+      push: with-clause-meta
 
   # built-in table-valued functions in FROM (dialects prepend their own; UNNEST ( ... ) and
   # TABLE ( ... ) are calls of `table-name-or-function-call`)
@@ -9046,16 +9032,20 @@ contexts:
   type-modifier-keywords:
     # <with or without time zone> ::= WITH TIME ZONE | WITHOUT TIME ZONE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-time-zone
-    - match: \b(?i:with)\b(?=\s+(?i:time)\b)
-      scope: keyword.other.sql
+    - match: \b(?i:(with)\s+(time))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
       push:
         - with-clause-meta
-        - maybe-time-zone
-    - match: \b(?i:without)\b(?=\s+(?i:time)\b)
-      scope: keyword.other.sql
+        - maybe-time-zone-keyword
+    - match: \b(?i:(without)\s+(time))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
       push:
         - without-clause-meta
-        - maybe-time-zone
+        - maybe-time-zone-keyword
     - match: \b{{type_modifiers}}\b
       scope: storage.modifier.sql
 
@@ -10156,10 +10146,12 @@ contexts:
     #   | <multiset term> MULTISET INTERSECT [ ALL | DISTINCT ] <multiset primary>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-term
-    # (the lookahead tells the operator from multiset value constructors)
-    - match: \b(?i:multiset)\b(?=\s+(?i:union|except|intersect)\b)
-      scope: keyword.operator.set.sql
-      push: maybe-multiset-set-operator-keyword
+    # (the keyword pair tells the operator from multiset value constructors)
+    - match: \b(?i:(multiset)\s+(union|except|intersect))\b
+      captures:
+        1: keyword.operator.set.sql
+        2: keyword.operator.set.sql
+      push: maybe-multiset-set-quantifier
     # <member predicate part 2> ::= [ NOT ] MEMBER [ OF ] <multiset value expression>
     # <submultiset predicate part 2> ::= [ NOT ] SUBMULTISET [ OF ] <multiset value expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#member-predicate-part-2
@@ -10167,12 +10159,6 @@ contexts:
     - match: \b(?i:member|submultiset)\b
       scope: keyword.operator.comparison.sql
       push: maybe-predicate-of-keyword
-
-  maybe-multiset-set-operator-keyword:
-    - match: \b(?i:union|except|intersect)\b
-      scope: keyword.operator.set.sql
-      set: maybe-multiset-set-quantifier
-    - include: else-pop
 
   maybe-multiset-set-quantifier:
     - match: \b(?i:all|distinct)\b
