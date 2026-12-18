@@ -2931,11 +2931,7 @@ contexts:
     #   (a single statement, a parenthesized query expression or a BEGIN ... END
     #   compound statement)
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    - match: |-
-        (?x)(?=
-          \b{{routine_body_start_keywords}}\b
-        | \(
-        )
+    - match: (?=\()
       set: expect-function-body
     - include: mysql-soname-keywords
     - match: \b(?i:language)\b
@@ -3418,8 +3414,6 @@ contexts:
   maybe-table-alias:
     # see <table factor>
     - meta_prepend: true
-    - match: (?={{table_alias_end}}\b)
-      pop: 1
     - include: mysql-insert-partition-clauses
 
   mysql-maybe-on-table:
@@ -4414,10 +4408,11 @@ variables:
     | (?!(?:{{reserved}}|(?i:nulls))\b)[\w`]
     ))
   view_algorithms: (?i:merge|temptable|undefined)
-  routine_body_start_keywords: |-
-    (?i: begin | select | insert | update | delete | replace | set | declare | with
-      | if | case | loop | repeat | while | return | call | leave | iterate
-      | open | fetch | close | signal | resignal )
+  # (MERGE: base)
+  routine_body_begin: |-
+    (?xi: begin | call | case | close | declare | delete | fetch | if | insert | iterate | leave
+    | loop | merge | open | repeat | replace | resignal | return | select | set | signal
+    | update | while | with )
   index_methods: (?i:btree|hash|rtree)
   partition_types: (?i:hash|range|list)
   insert_methods: (?i:no|first|last)
@@ -4430,4 +4425,7 @@ variables:
   # static privileges which are no statements
   additional_privilege_keywords: |-
     (?xi: client | event | file | index | process | reload | replication | slave | super )
-  table_alias_end: (?i:force|ignore|into|on|straight_join|use|using)
+  # (DO, MATCH_RECOGNIZE, NATURAL, OUTPUT, TABLESAMPLE, WITH: base)
+  table_alias_stop: |-
+    (?xi: do | force | ignore | into | match_recognize | natural | on | output | straight_join
+    | tablesample | use | using | with )
