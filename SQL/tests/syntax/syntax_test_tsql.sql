@@ -2518,6 +2518,44 @@ ALTER LOGIN l WITH PASSWORD = 'p';
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- ALTER LOGIN <login name> ADD CREDENTIAL <credential name> ;
+ALTER LOGIN l ADD CREDENTIAL c;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                            ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.ddl.sql
+--    ^^^^^ keyword.other.sql
+--          ^ meta.role-name.sql
+--            ^^^ keyword.other.ddl.sql
+--                ^^^^^^^^^^ keyword.other.sql
+--                           ^ meta.other-name.sql
+
+-- ALTER LOGIN <login name> DROP CREDENTIAL <credential name> ;
+ALTER LOGIN l DROP CREDENTIAL c;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.credential
+--                             ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.ddl.sql
+--    ^^^^^ keyword.other.sql
+--          ^ meta.role-name.sql
+--            ^^^^ keyword.other.ddl.sql - keyword.other.verb
+--                 ^^^^^^^^^^ keyword.other.sql
+--                            ^ meta.other-name.sql
+
+-- ALTER LOGIN <login name> ENABLE <drop credential statement> (unterminated: DROP starts a statement)
+ALTER LOGIN l ENABLE
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.role
+--^^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--            ^^^^^^ keyword.other.ddl.sql
+DROP CREDENTIAL c;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.statement.alter - meta.role
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.statement.alter - meta.role
+--               ^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.ddl.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER MASTER KEY statements
 -- ----------------------------------------------------------------------------

@@ -4244,7 +4244,7 @@ contexts:
 
   tsql-alter-login:
     # <alter login statement> ::= ALTER LOGIN <role name>
-    #   { <status option> | WITH <option> [ , ... ] }
+    #   { <status option> | WITH <option> [ , ... ] | <cryptographic credential option> }
     # see <status option>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-login-transact-sql
     - match: \b(?i:login)\b
@@ -4252,11 +4252,23 @@ contexts:
       set:
         - role-meta
         - tsql-inside-alter-login-statement
+        - tsql-maybe-cryptographic-credential-option
         - expect-role-name
 
   tsql-inside-alter-login-statement:
     - include: tsql-status-keywords
     - include: inside-alter-common-statement
+
+  tsql-maybe-cryptographic-credential-option:
+    # <cryptographic credential option> ::= { ADD | DROP } CREDENTIAL <credential name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-login-transact-sql
+    # (one pattern: DROP CREDENTIAL alone starts a DROP statement)
+    - match: \b(?i:(add|drop)\s+(credential))\b
+      captures:
+        1: keyword.other.ddl.sql
+        2: keyword.other.sql
+      set: maybe-other-name
+    - include: else-pop
 
 ###[ DDL ALTER MESSAGE TYPE STATEMENTS ]#######################################
 
