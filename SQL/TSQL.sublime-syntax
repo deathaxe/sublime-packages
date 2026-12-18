@@ -143,7 +143,7 @@ contexts:
     - include: create-with-clauses
     - include: inside-create-common-statement
 
-###[ DDL CREATE AUDIT STATEMENTS ]##############################################
+###[ DDL CREATE AUDIT STATEMENTS ]#############################################
 
   tsql-create-audit:
     # <create server audit statement> ::= CREATE SERVER AUDIT <audit name>
@@ -686,7 +686,7 @@ contexts:
     - include: create-with-clauses
     - include: inside-create-common-statement
 
-###[ DDL CREATE CRYPTOGRAPHIC PROVIDER STATEMENTS ]#############################
+###[ DDL CREATE CRYPTOGRAPHIC PROVIDER STATEMENTS ]############################
 
   tsql-create-cryptographic-provider:
     # <create cryptographic provider statement> ::= CREATE CRYPTOGRAPHIC PROVIDER
@@ -820,7 +820,7 @@ contexts:
       scope: constant.language.tsql
     - include: else-pop
 
-###[ DDL CREATE EVENT STATEMENTS ]##############################################
+###[ DDL CREATE EVENT STATEMENTS ]#############################################
 
   tsql-create-event:
     # <create event notification statement> ::= CREATE EVENT NOTIFICATION
@@ -2916,7 +2916,7 @@ contexts:
         - tsql-with-simple-option-list
     - include: else-pop
 
-###[ DDL DROP AUDIT STATEMENTS ]################################################
+###[ DDL DROP AUDIT STATEMENTS ]###############################################
 
   tsql-drop-audit:
     # <drop server audit statement> ::= DROP SERVER AUDIT <audit name>
@@ -3027,7 +3027,7 @@ contexts:
         - inside-drop-common-statement
         - maybe-other-name
 
-###[ DDL DROP CRYPTOGRAPHIC PROVIDER STATEMENTS ]###############################
+###[ DDL DROP CRYPTOGRAPHIC PROVIDER STATEMENTS ]##############################
 
   tsql-drop-cryptographic-provider:
     # <drop cryptographic provider statement> ::= DROP CRYPTOGRAPHIC PROVIDER
@@ -3076,7 +3076,7 @@ contexts:
         - inside-drop-common-statement
         - maybe-other-name
 
-###[ DDL DROP EVENT STATEMENTS ]################################################
+###[ DDL DROP EVENT STATEMENTS ]###############################################
 
   tsql-drop-event:
     # <drop event notification statement> ::= DROP EVENT NOTIFICATION <event notification name>
@@ -3651,7 +3651,7 @@ contexts:
         - maybe-other-name
         - maybe-alter-other-if-exists-clause
 
-###[ DDL ALTER AUDIT STATEMENTS ]###############################################
+###[ DDL ALTER AUDIT STATEMENTS ]##############################################
 
   tsql-alter-audit:
     # <alter server audit statement> ::= ALTER SERVER AUDIT <audit name>
@@ -3880,7 +3880,7 @@ contexts:
         - inside-alter-other-statement
         - maybe-other-name
 
-###[ DDL ALTER CRYPTOGRAPHIC PROVIDER STATEMENTS ]##############################
+###[ DDL ALTER CRYPTOGRAPHIC PROVIDER STATEMENTS ]#############################
 
   tsql-alter-cryptographic-provider:
     # <alter cryptographic provider statement> ::= ALTER CRYPTOGRAPHIC PROVIDER
@@ -3952,7 +3952,7 @@ contexts:
     - include: pop-before-statement-end
     - include: inside-alter-common-statement
 
-###[ DDL ALTER EVENT STATEMENTS ]###############################################
+###[ DDL ALTER EVENT STATEMENTS ]##############################################
 
   tsql-alter-event:
     # <alter event session statement> ::= ALTER EVENT SESSION <event session name>
@@ -4774,7 +4774,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ DDL ALTER VIEW STATEMENTS ]##############################################
+###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
   tsql-alter-view:
     # <alter view statement> ::= ALTER VIEW [ <schema name> . ] <view name>

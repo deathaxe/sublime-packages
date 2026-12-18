@@ -2727,7 +2727,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ DML FREE LOCATOR STATEMENTS ]##############################################
+###[ DML FREE LOCATOR STATEMENTS ]#############################################
 
   free-statement:
     # used by ANSI SQL

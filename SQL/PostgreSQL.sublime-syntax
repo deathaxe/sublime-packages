@@ -1312,7 +1312,7 @@ contexts:
     - meta_scope: meta.text-search.sql
     - include: immediately-pop
 
-###[ DDL CREATE TRANSFORM STATEMENTS ]########################################
+###[ DDL CREATE TRANSFORM STATEMENTS ]#########################################
 
   expect-transform-group-name:
     # <create transform statement> ::= CREATE [ OR REPLACE ] TRANSFORM FOR <user-defined type name>
@@ -1878,7 +1878,7 @@ contexts:
     - meta_prepend: true
     - include: pgsql-transform-language-clause
 
-###[ DDL DROP USER MAPPING STATEMENTS ]#########################################
+###[ DDL DROP USER MAPPING STATEMENTS ]########################################
 
   pgsql-drop-user-mapping:
     # <drop user mapping statement> ::= DROP USER MAPPING [ IF EXISTS ]
@@ -2877,7 +2877,7 @@ contexts:
         - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
 
-###[ DDL ALTER VIEW STATEMENTS ]##############################################
+###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
   pgsql-alter-view:
     # <alter view statement> ::= ALTER [ MATERIALIZED ] VIEW [ IF EXISTS ] <view name>
