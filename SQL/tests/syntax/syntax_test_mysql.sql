@@ -7583,6 +7583,12 @@ END;
 SELECT 2;
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function - meta.block
 
+-- CREATE PROCEDURE <procedure name> ( ) <label> : BEGIN END
+CREATE PROCEDURE p() lbl: BEGIN END;
+--                   ^^^ meta.function.body.sql entity.name.label.sql
+--                      ^ meta.function.body.sql punctuation.separator.label.sql
+--                        ^^^^^ meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -17862,6 +17868,19 @@ SET @a = 1, @b := 2;
 --             ^^ keyword.operator.assignment.sql
 --                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- SET @ <quoted name> = <expression> [ , ... ]
+SET @'my-var' = 1, @`b` = 2, @"c" = 3;
+--  ^^^^^^^^^ variable.other.sql
+--  ^ punctuation.definition.variable.sql
+--   ^ punctuation.definition.identifier.begin.sql
+--          ^ punctuation.definition.identifier.end.sql
+--            ^ keyword.operator.assignment.sql
+--                 ^^^^ variable.other.sql
+--                  ^ punctuation.definition.identifier.begin.sql
+--                      ^ keyword.operator.assignment.sql
+--                           ^^^^ variable.other.sql
+--                                ^ keyword.operator.assignment.sql
 
 -- SET @@GLOBAL. <system variable name> = DEFAULT
 SET @@GLOBAL.max_connections = DEFAULT;

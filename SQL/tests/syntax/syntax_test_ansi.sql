@@ -2997,6 +2997,12 @@ CREATE FUNCTION f ( ) RETURNS INT NO SQL OLD SAVEPOINT LEVEL RETURN 1 ;
 --                                                     ^^^^^ storage.modifier.sql
 --                                                           ^^^^^^ meta.function.body.sql keyword.control.flow.return.sql
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <data type> LANGUAGE <delimited name> RETURN 1
+CREATE FUNCTION f() RETURNS INT LANGUAGE "SQL" RETURN 1;
+--                                       ^^^^^ constant.other.language.sql
+--                                       ^ punctuation.definition.identifier.begin.sql
+--                                             ^^^^^^ keyword.control.flow.return.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
@@ -5517,6 +5523,12 @@ END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
 -- ^ - meta.block
 
+-- CREATE PROCEDURE <procedure name> ( ) <delimited label> : BEGIN END
+CREATE PROCEDURE p() "lbl": BEGIN END;
+--                   ^^^^^ meta.function.body.sql entity.name.label.sql
+--                        ^ punctuation.separator.label.sql
+--                          ^^^^^ keyword.control.flow.begin.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -7103,6 +7115,12 @@ CREATE TABLE t OF person ( CHECK ( a > 0 ) , FOREIGN KEY ( a ) REFERENCES u ( b 
 --                                                   ^^^ storage.modifier.sql
 --                                                             ^^^^^^^^^^ storage.modifier.sql
 --                                                                        ^ meta.table-name.sql
+
+-- CREATE TABLE <table name> ( <column definition> , ... , PERIOD FOR <delimited name> ( a , b ) )
+CREATE TABLE t (a DATE, b DATE, PERIOD FOR "p" (a, b));
+--                                         ^^^ entity.name.period.sql
+--                                         ^ punctuation.definition.identifier.begin.sql
+--                                           ^ punctuation.definition.identifier.end.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
@@ -10749,6 +10767,13 @@ WINDOW w AS (ORDER BY a);
 --                    ^ meta.column-name.sql
 --                     ^ punctuation.section.group.end.sql
 --                      ^ punctuation.terminator.statement.sql
+
+-- SELECT <column name> FROM <table name> WINDOW <delimited name> AS ( ORDER BY <column name> )
+SELECT x FROM t WINDOW "w" AS (ORDER BY a);
+--                     ^^^ entity.name.window.sql
+--                     ^ punctuation.definition.identifier.begin.sql
+--                       ^ punctuation.definition.identifier.end.sql
+--                         ^^ keyword.operator.assignment.as.sql
 
 -- <aggregate function> ::= COUNT ( * ) <filter clause>
 SELECT COUNT(*) FILTER (WHERE a > 1) FROM t;
@@ -15118,6 +15143,13 @@ SELECT * FROM GRAPH_TABLE (g MATCH (a IS "Person") COLUMNS (a.id));
 --                                              ^ punctuation.definition.identifier.end.sql
 --                                                                ^ punctuation.terminator.statement.sql - meta.statement
 
+-- SELECT * FROM GRAPH_TABLE ( g MATCH <delimited name> = ( <delimited name> ) ... )
+SELECT * FROM GRAPH_TABLE (g MATCH "p" = ("a") COLUMNS (1));
+--                                 ^^^ variable.other.graph.sql
+--                                 ^ punctuation.definition.identifier.begin.sql
+--                                     ^ keyword.operator.assignment.sql
+--                                        ^^^ meta.graph.vertex.sql variable.other.graph.sql
+
 -- <row pattern recognition clause> ::= MATCH_RECOGNIZE ( ORDER BY <sort specification list>
 --   ALL ROWS PER MATCH WITH UNMATCHED ROWS PATTERN ( ( <row pattern> {- <row pattern> -} ) +
 --   | PERMUTE ( <row pattern> , <row pattern> ) ) DEFINE <row pattern definition> )
@@ -15561,6 +15593,12 @@ INSERT INTO t (a, JOIN) VALUES (1, 2);
 -- CREATE PROPERTY GRAPH <graph name> VERTEX TABLES ( <table name> PROPERTIES ( <column name> , <reserved word> ) ) (a reserved word stays a keyword)
 CREATE PROPERTY GRAPH g VERTEX TABLES (t PROPERTIES (a, JOIN));
 --                                                      ^^^^ meta.graph.sql meta.group.sql meta.group.sql keyword.other.sql - meta.column-name
+
+-- SELECT * FROM t MATCH_RECOGNIZE ( PATTERN ( <delimited name> ) DEFINE <delimited name> AS ... )
+SELECT * FROM t MATCH_RECOGNIZE (PATTERN ("A") DEFINE "A" AS x > 1);
+--                                        ^^^ variable.other.pattern.sql
+--                                                    ^^^ variable.other.pattern.sql
+--                                                        ^^ keyword.operator.assignment.as.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

@@ -2948,7 +2948,6 @@ contexts:
     - match: |-
         (?x)(?=
           \b{{routine_body_start_keywords}}\b
-        | {{simple_identifier}} \s* : \s* {{labeled_routine_statements}}\b
         | \(
         )
       set: expect-function-body
@@ -3046,8 +3045,8 @@ contexts:
     - include: mysql-maybe-library-alias
 
   mysql-maybe-library-alias:
-    - match: '{{simple_identifier_begin}}'
-      set: [mysql-library-alias-meta, inside-unquoted-identifier-part]
+    - match: '{{identifier_begin}}'
+      set: [mysql-library-alias-meta, single-identifier]
     - include: else-pop
 
   mysql-library-alias-meta:
@@ -4170,10 +4169,10 @@ contexts:
         - inside-unquoted-identifier-part
     # <user variable> ::= @ <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
-    - match: (@){{simple_identifier_begin}}
+    - match: (@){{identifier_begin}}
       captures:
         1: punctuation.definition.variable.sql
-      push: [variable-name-meta, inside-unquoted-identifier-part]
+      push: [variable-name-meta, identifier-part]
 
   mysql-system-variable-name-meta:
     - meta_include_prototype: false
@@ -4362,8 +4361,6 @@ variables:
     | (?!(?:{{reserved}}|(?i:nulls))\b)[\w`]
     ))
   view_algorithms: (?i:merge|temptable|undefined)
-  labeled_routine_statements: |-
-    (?i: begin | loop | repeat | while )
   routine_body_start_keywords: |-
     (?i: begin | select | insert | update | delete | replace | set | declare | with
       | if | case | loop | repeat | while | return | call | leave | iterate

@@ -3874,8 +3874,8 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: maybe-window-specification
-    - match: '{{simple_identifier_begin}}'
-      push: [window-definition-name-meta, inside-unquoted-identifier-part]
+    - match: '{{identifier_begin}}'
+      push: [window-definition-name-meta, single-identifier]
     - include: else-pop
 
   maybe-window-specification:
@@ -4860,11 +4860,11 @@ contexts:
     # labels precede BEGIN, LOOP, WHILE, REPEAT and FOR statements
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#beginning-label
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#statement-label
-    - match: '{{simple_identifier_begin}}(?={{simple_identifier}}\s*:\s*{{psm_labeled_statements}}\b)'
+    - match: '(?={{identifier_for_lookahead}}\s*:\s*{{psm_labeled_statements}}\b)'
       push:
         - label-separator
         - label-definition-name-meta
-        - inside-unquoted-identifier-part
+        - single-identifier
 
   label-separator:
     - match: ':'
@@ -6296,8 +6296,8 @@ contexts:
         - maybe-table-period-keyword
 
   maybe-period-name-declaration:
-    - match: '{{simple_identifier_begin}}'
-      set: [period-definition-name-meta, inside-unquoted-identifier-part]
+    - match: '{{identifier_begin}}'
+      set: [period-definition-name-meta, single-identifier]
     - include: else-pop
 
   period-definition-name-meta:
@@ -7044,7 +7044,7 @@ contexts:
     - match: |-
         (?x)(?=
           \b{{routine_body_begin}}\b
-        | {{simple_identifier}} \s* : \s* {{psm_labeled_statements}}\b
+        | {{identifier_for_lookahead}} \s* : \s* {{psm_labeled_statements}}\b
         )
       set: expect-function-body
     - include: routine-characteristics
@@ -7132,8 +7132,8 @@ contexts:
 
   maybe-function-language-name:
     # <language name> ::= <identifier>
-    - match: '{{simple_identifier_begin}}'
-      set: [language-name-meta, inside-unquoted-identifier-part]
+    - match: '{{identifier_begin}}'
+      set: [language-name-meta, single-identifier]
     - include: else-pop
 
   language-name-meta:
@@ -7322,11 +7322,11 @@ contexts:
     #   | <abbreviated edge pattern> | <parenthesized path pattern expression> }
     #   [ <graph pattern quantifier> ] ...
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
-    - match: '{{simple_identifier_begin}}(?={{simple_identifier}}\s*=)'
+    - match: '(?={{identifier_for_lookahead}}\s*=)'
       push:
         - equals-assignment-operator
         - graph-variable-meta
-        - inside-unquoted-identifier-part
+        - single-identifier
     # <path pattern prefix> ::= <path mode prefix>
     #   | ALL [ <path mode> ] | ANY [ <number of paths> ] | ALL SHORTEST | ANY SHORTEST
     #   | SHORTEST <number of paths> [ PATH | PATHS ] [ GROUP | GROUPS ]
@@ -7412,8 +7412,8 @@ contexts:
     - include: graph-variables
 
   graph-variables:
-    - match: '{{simple_identifier_begin}}'
-      push: [graph-variable-meta, inside-unquoted-identifier-part]
+    - match: '{{identifier_begin}}'
+      push: [graph-variable-meta, single-identifier]
 
   maybe-graph-label-expression:
     - match: (?=\b(?i:where)\b)
@@ -7705,17 +7705,17 @@ contexts:
     #   <row pattern variable name> AS <search condition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-subset-item
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-definition
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=\s*\()
+    - match: '(?={{identifier_for_lookahead}}\s*=\s*\()'
       push:
         - maybe-row-pattern-variable-list
         - equals-assignment-operator
         - row-pattern-variable-meta
-        - inside-unquoted-identifier-part
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s+(?i:as)\b)
+        - single-identifier
+    - match: '(?={{identifier_for_lookahead}}\s+(?i:as)\b)'
       push:
         - maybe-assignment-as
         - row-pattern-variable-meta
-        - inside-unquoted-identifier-part
+        - single-identifier
     - include: sort-order-keywords
     - include: expressions-or-column-names
     - include: reserved-words
@@ -7775,8 +7775,8 @@ contexts:
 
   row-pattern-variables:
     # <row pattern variable name> ::= <identifier>
-    - match: '{{simple_identifier_begin}}'
-      push: [row-pattern-variable-meta, inside-unquoted-identifier-part]
+    - match: '{{identifier_begin}}'
+      push: [row-pattern-variable-meta, single-identifier]
 
   row-pattern-variable-meta:
     - meta_include_prototype: false
