@@ -2540,12 +2540,6 @@ contexts:
     - meta_prepend: true
     - include: tsql-with-group
 
-  inside-system-versioning-clause:
-    - match: =
-      scope: keyword.operator.assignment.sql
-      set: tsql-maybe-with-group-assignment
-    - include: else-pop
-
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
 
   inside-create-trigger-statement:
@@ -6953,11 +6947,6 @@ contexts:
         - tsql-maybe-with-group
     - include: else-pop
 
-  tsql-maybe-with-group-assignment:
-    - include: tsql-with-group
-    - include: onoff-constants
-    - include: else-pop
-
   tsql-with-group-clauses:
     # WITH ( <option> [ , ... ] ) of ALTER INDEX, CREATE | ALTER SECURITY POLICY
     - match: \b(?i:with)\b
@@ -7037,9 +7026,6 @@ contexts:
       push:
         - tsql-expect-classifier-function-value
         - tsql-maybe-assignment-operator
-    # <system versioning option> ::= SYSTEM_VERSIONING = ON [ ( HISTORY_TABLE = <schema name> .
-    #   <table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     # <audit option> ::= ... | ON_FAILURE = { CONTINUE | SHUTDOWN | FAIL_OPERATION } | ...
     # (CONTINUE and SHUTDOWN would start statements)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
@@ -7048,9 +7034,14 @@ contexts:
       push:
         - tsql-maybe-on-failure-value
         - tsql-maybe-assignment-operator
+    # <system versioning option> ::= SYSTEM_VERSIONING = ON [ ( HISTORY_TABLE = <schema name> .
+    #   <table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - match: \b(?i:system_versioning)\b
       scope: constant.language.with.tsql
-      push: inside-system-versioning-clause
+      push:
+        - tsql-maybe-with-group-assignment
+        - tsql-maybe-assignment-operator
     - match: \b(?i:history_table)\b
       scope: constant.language.with.tsql
       push: tsql-maybe-history-table-value
@@ -7150,6 +7141,11 @@ contexts:
     - include: group-end
     - include: tsql-to-keywords
     - include: expressions
+
+  tsql-maybe-with-group-assignment:
+    - include: tsql-with-group
+    - include: onoff-constants
+    - include: else-pop
 
   tsql-option-groups:
     # ( <option> [ , ... ] ) of <filespec>, <edition options>, option values and
