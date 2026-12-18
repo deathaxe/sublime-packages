@@ -25300,6 +25300,22 @@ SELECT endpoint, availability, listener, replica FROM t;
 --                             ^^^^^^^^ meta.column-name.sql
 --                                       ^^^^^^^ meta.column-name.sql
 
+-- SELECT <schema> . <delimited function> ( 1 ) , <delimited schema> . <delimited function> ( 2 ) FROM t
+SELECT dbo.[f]]x](1), "s"."g"(2) FROM t;
+--     ^^^^^^^^^^ meta.function-call.sql variable.function.sql
+--           ^^ constant.character.escape.tsql
+--               ^ meta.function-call.sql punctuation.section.arguments.begin.sql
+--                    ^^^^^^^ meta.function-call.sql variable.function.sql
+--                           ^ meta.function-call.sql punctuation.section.arguments.begin.sql
+
+-- SELECT <expression> AS <single quoted column alias>
+SELECT 1 AS 'e''f';
+--          ^^^^^^ meta.alias.column.sql
+--          ^ punctuation.definition.identifier.begin.sql
+--            ^^ constant.character.escape.tsql
+--               ^ punctuation.definition.identifier.end.sql
+--                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------

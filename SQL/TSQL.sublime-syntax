@@ -7383,6 +7383,11 @@ contexts:
     - include: tsql-square-bracketed-identifier-part
     - include: single-quoted-identifier-part
 
+  inside-single-quoted-identifier-part:
+    - meta_prepend: true
+    - match: \'\'
+      scope: constant.character.escape.tsql
+
   tsql-square-bracketed-identifier-part:
     # <delimited identifier> ::= '[' <identifier> ']'
     #   | " <identifier> "
@@ -7615,9 +7620,11 @@ variables:
 
   identifier_for_lookahead: |-
     (?x:
-      (?:(?:\b\w+|\[[^]]+\])\.)*
-      (?:\b\w+|\[[^]]+\])
+      (?: {{identifier_part_for_lookahead}} \s* \. \s* )*
+      {{identifier_part_for_lookahead}}
     )
+  identifier_part_for_lookahead: |-
+    (?x: \b\w+ | "(?:[^"]|"")*" | \[(?:[^]]|\]\])*\] )
 
   ddl_target_function: |-
     (?xi: proc(?:edure)? | func(?:tion)? )
