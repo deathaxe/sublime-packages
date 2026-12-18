@@ -814,6 +814,27 @@ SELECT b'0102';
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --            ^ punctuation.terminator.statement.sql
 
+-- <select statement> <loop statement> (LOOP is reserved: it starts a statement after one missing its terminator)
+SELECT a FROM t
+-- ^^^^^^^^^^^^ meta.statement.select.sql
+--     ^ meta.column-name.sql
+--            ^ meta.table-name.sql
+LOOP SELECT 1; END LOOP;
+-- <- meta.statement.loop.sql keyword.control.loop.sql - meta.statement.select
+--  ^^^^^^^^^ meta.statement.loop.sql
+--           ^ meta.statement.loop.sql - meta.statement.select
+--             ^^^^^^^^ keyword.control.loop.end.sql
+
+-- <select statement> <repeat statement> (REPEAT is reserved: it starts a statement after one missing its terminator)
+SELECT a FROM t
+-- ^^^^^^^^^^^^ meta.statement.select.sql
+--     ^ meta.column-name.sql
+--            ^ meta.table-name.sql
+REPEAT SELECT 1; UNTIL TRUE END REPEAT;
+-- <- meta.statement.loop.repeat.sql keyword.control.loop.sql - meta.statement.select
+--               ^^^^^ meta.statement.loop.repeat.sql keyword.control.loop.sql
+--                          ^^^^^^^^^^ meta.statement.loop.repeat.sql keyword.control.loop.end.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE statements
 -- ----------------------------------------------------------------------------
