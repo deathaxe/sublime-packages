@@ -1808,10 +1808,6 @@ contexts:
     - include: while-statement
     - include: statement-labels
 
-  compound-statement-end:
-    - meta_prepend: true
-    - include: psm-compound-statement-end
-
   control-keywords:
     - meta_prepend: true
     - include: psm-control-keywords

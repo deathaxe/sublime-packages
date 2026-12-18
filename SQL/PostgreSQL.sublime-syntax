@@ -3196,10 +3196,6 @@ contexts:
     - include: pgsql-raise-statement
     - include: while-statement
 
-  compound-statement-end:
-    - meta_prepend: true
-    - include: psm-compound-statement-end
-
   procedural-statement-list-item:
     # a statement of a function body or of a PL/pgSQL block
     - meta_prepend: true
