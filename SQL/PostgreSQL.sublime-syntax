@@ -3196,6 +3196,10 @@ contexts:
     - include: pgsql-raise-statement
     - include: while-statement
 
+  compound-statement-end:
+    - meta_prepend: true
+    - include: psm-compound-statement-end
+
   procedural-statement-list-item:
     # a statement of a function body or of a PL/pgSQL block
     - meta_prepend: true
@@ -3227,10 +3231,6 @@ contexts:
       scope: punctuation.definition.label.end.psql
       pop: 1
     - include: identifier-prototype
-
-  compound-statement-end:
-    - meta_prepend: true
-    - include: psm-compound-statement-end
 
   pgsql-exit-statement:
     # <exit statement> ::= EXIT [ <label name> ] [ WHEN <expression> ]

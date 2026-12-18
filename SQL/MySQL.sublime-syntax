@@ -1808,13 +1808,13 @@ contexts:
     - include: while-statement
     - include: statement-labels
 
-  control-keywords:
-    - meta_prepend: true
-    - include: psm-control-keywords
-
   compound-statement-end:
     - meta_prepend: true
     - include: psm-compound-statement-end
+
+  control-keywords:
+    - meta_prepend: true
+    - include: psm-control-keywords
 
 ###[ DECLARE STATEMENTS ]######################################################
 
