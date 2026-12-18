@@ -4333,9 +4333,8 @@ variables:
     (?xi: all | maxvalue
     # index algorithm/lock values
     | inplace | copy | nocopy | instant | exclusive | shared )
-  expression_keywords: |-
-    (?xi: close | cursor | deallocate | delimiter | execute | fetch
-    | for | found | open | prepare | with )
+  # reserved words in expressions (other keywords may be names)
+  expression_keywords: (?i:cursor|for|with)
   fulltext_search_modes: (?i:natural|language|boolean)
   time_units: |-
     (?xi: year(?: _month )? | day(?: _hour | _minute | _second | _microsecond )?

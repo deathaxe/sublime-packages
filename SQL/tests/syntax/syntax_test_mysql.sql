@@ -814,6 +814,29 @@ SELECT b'0102';
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --            ^ punctuation.terminator.statement.sql
 
+-- SELECT <column name> [ , ... ] FROM <table name> (CLOSE, DEALLOCATE, EXECUTE, FOUND, OPEN, PREPARE: no reserved words; DELIMITER: a client command)
+SELECT close, deallocate, delimiter, execute, found, open, prepare FROM t;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                       ^ - meta.statement
+--     ^^^^^ meta.column-name.sql - keyword
+--            ^^^^^^^^^^ meta.column-name.sql - keyword
+--                        ^^^^^^^^^ meta.column-name.sql - keyword
+--                                   ^^^^^^^ meta.column-name.sql - keyword
+--                                            ^^^^^ meta.column-name.sql - keyword
+--                                                   ^^^^ meta.column-name.sql - keyword
+--                                                         ^^^^^^^ meta.column-name.sql - keyword
+--                                                                 ^^^^ keyword.other.sql
+--                                                                      ^ meta.table-name.sql
+
+-- SELECT ... (CURSOR, FOR and WITH are reserved words, no column names)
+SELECT cursor, for, with FROM t;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                             ^ - meta.statement
+--     ^^^^^^ keyword.other.sql - meta.column-name
+--             ^^^ keyword.other.sql - meta.column-name
+--                  ^^^^ keyword.other.sql - meta.column-name
+--                       ^^^^ keyword.other.sql
+
 -- <select statement> <loop statement> (LOOP is reserved: it starts a statement after one missing its terminator)
 SELECT a FROM t
 -- ^^^^^^^^^^^^ meta.statement.select.sql
