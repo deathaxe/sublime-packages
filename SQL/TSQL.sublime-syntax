@@ -2518,8 +2518,8 @@ contexts:
 
   create-query-expression:
     # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
-    #   ( { <column definition> | <computed column definition> | <table constraint> } [ , ... ]
-    #   [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
+    #   ( { <column definition> | <computed column definition> | <table constraint>
+    #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
     #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
     #   [ WITH ( <option> [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
@@ -2608,7 +2608,8 @@ contexts:
   inside-create-type-statement:
     # <create type statement> ::= CREATE TYPE [ <schema name> . ] <user-defined type name>
     #   { FROM <data type> [ ( <precision> [ , <scale> ] ) ] [ NULL | NOT NULL ]
-    #   | AS TABLE ( { <column definition> | <computed column definition> } [ , ... ] ) }
+    #   | AS TABLE ( { <column definition> | <computed column definition> | <table index> }
+    #   [ , ... ] ) }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
     - meta_prepend: true
     - include: tsql-create-from-keywords
@@ -6266,12 +6267,24 @@ contexts:
   inside-column-declaration-list:
     - meta_prepend: true
     # <column definition> ::= <column name> <data type> ... [ ROWGUIDCOL ]
-    #   [ <column constraint> ... ]
+    #   [ <column constraint> ... ] [ <column index> ]
     # <column constraint> ::= [ CONSTRAINT <constraint name> ] { PRIMARY KEY | UNIQUE }
     #   [ CLUSTERED | NONCLUSTERED ] ... | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - match: \b{{tsql_column_modifiers}}\b
       scope: storage.modifier.tsql
+    # <table index> ::= INDEX <index name> [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ]
+    #   { ( <column name> [ ASC | DESC ] [ , ... ] ) | COLUMNSTORE [ ( <column name> [ , ... ] ) ] }
+    #   [ INCLUDE ( <column name> [ , ... ] ) ] [ <where search condition clause> ]
+    #   [ WITH ( <option> [ , ... ] ) ] [ <on filegroup clause> ] ...
+    # <column index> ::= INDEX <index name> [ CLUSTERED | NONCLUSTERED ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - match: \b(?i:index)\b
+      scope: keyword.other.sql
+      push:
+        - tsql-maybe-table-index-modifier
+        - expect-index-name
+    - include: where-search-condition-clauses
     # see <openjson with clause>: <column name> <data type> [ <column path> ] [ AS JSON ]
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -6303,6 +6316,12 @@ contexts:
     - match: \b(?i:json)\b
       scope: support.type.json.sql
       pop: 1
+    - include: else-pop
+
+  tsql-maybe-table-index-modifier:
+    # see <table index>: [ CLUSTERED | NONCLUSTERED ] COLUMNSTORE
+    - match: \b(?i:clustered|nonclustered|columnstore)\b
+      scope: storage.modifier.tsql
     - include: else-pop
 
   maybe-after-column-declaration-list:
@@ -7122,7 +7141,8 @@ contexts:
         {{enclosed_type_end}}
       scope: storage.type.sql
       set: tsql-maybe-number-after-type
-    # <table type definition> ::= TABLE ( { <column definition> | <table constraint> } [ , ... ] )
+    # <table type definition> ::= TABLE ( { <column definition> | <table constraint>
+    #   | <table index> } [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
     - match: |-
         (?xi)

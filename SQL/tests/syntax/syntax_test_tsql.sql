@@ -11735,6 +11735,79 @@ CREATE TABLE dbo.T1 ( column_1 int IDENTITY, column_2 VARCHAR(30));
 GO
 -- <- keyword.control.flow.go.tsql
 
+-- CREATE TABLE <table name> ( <column definition> , INDEX <index name> UNIQUE NONCLUSTERED
+--   ( <column name> DESC ) INCLUDE ( <column name> ) WHERE <search condition>
+--   WITH ( <index option> ) ON <filegroup name> ) ;
+CREATE TABLE t (a int,
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^ storage.type.sql
+--                   ^ punctuation.separator.sequence.sql
+  INDEX ix UNIQUE NONCLUSTERED (a DESC) INCLUDE (b) WHERE a > 1 WITH (FILLFACTOR = 80) ON fg);
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.sql
+--                             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.sql
+--                                     ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.sql
+--                                              ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.sql
+--                                                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.sql - meta.clause
+--                                                              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql
+--                                                                                    ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause - meta.group.sql
+--                                                                                           ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^^ keyword.other.sql
+--      ^^ meta.index-name.sql - variable - support
+--         ^^^^^^ storage.modifier.sql
+--                ^^^^^^^^^^^^ storage.modifier.tsql
+--                             ^ punctuation.section.group.begin.sql
+--                              ^ meta.column-name.sql - variable
+--                                ^^^^ keyword.other.order.sql
+--                                    ^ punctuation.section.group.end.sql
+--                                      ^^^^^^^ keyword.other.sql
+--                                               ^ meta.column-name.sql - variable
+--                                                  ^^^^^ keyword.other.sql
+--                                                        ^ meta.column-name.sql - variable
+--                                                          ^ keyword.operator.comparison.sql
+--                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                              ^^^^ keyword.other.sql
+--                                                                    ^^^^^^^^^^ constant.language.with.tsql
+--                                                                                     ^^ keyword.other.sql
+--                                                                                        ^^ meta.filegroup-name.tsql
+--                                                                                          ^ punctuation.section.group.end.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> INDEX <index name> NONCLUSTERED ,
+--   INDEX <index name> CLUSTERED COLUMNSTORE , INDEX <index name> NONCLUSTERED COLUMNSTORE
+--   ( <column name> ) ) ;
+CREATE TABLE t (a int INDEX ix1 NONCLUSTERED, INDEX ix2 CLUSTERED COLUMNSTORE,
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^ storage.type.sql
+--                    ^^^^^ keyword.other.sql
+--                          ^^^ meta.index-name.sql - variable - support
+--                              ^^^^^^^^^^^^ storage.modifier.tsql
+--                                          ^ punctuation.separator.sequence.sql
+--                                            ^^^^^ keyword.other.sql
+--                                                  ^^^ meta.index-name.sql - variable - support
+--                                                      ^^^^^^^^^ storage.modifier.tsql
+--                                                                ^^^^^^^^^^^ storage.modifier.tsql
+--                                                                           ^ punctuation.separator.sequence.sql
+  INDEX ix3 NONCLUSTERED COLUMNSTORE (a));
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.sql
+--                                   ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.sql
+--                                      ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql punctuation.section.group.end.sql - meta.group.sql
+--                                       ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^^ keyword.other.sql
+--      ^^^ meta.index-name.sql - variable - support
+--          ^^^^^^^^^^^^ storage.modifier.tsql
+--                       ^^^^^^^^^^^ storage.modifier.tsql
+--                                    ^ meta.column-name.sql - variable
+
 -- INSERT <object> VALUES ( <expression> ) ;
 INSERT T1 VALUES ('Row #1');
 -- <- meta.statement.insert.sql
@@ -12763,6 +12836,26 @@ CREATE TYPE some_type AS TABLE (
 --                      ^ storage.type.sql punctuation.section.group.end.tsql
 );
 -- <- meta.statement.create.sql meta.type.sql punctuation.section.group.end.sql
+
+-- CREATE TYPE <type name> AS TABLE ( <column definition> , INDEX <index name> NONCLUSTERED
+--   ( <column name> ) ) ;
+CREATE TYPE tt AS TABLE (a int, INDEX ix NONCLUSTERED (a));
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.group.table-columns.sql - meta.group.sql
+--                                                    ^^^ meta.statement.create.sql meta.type.sql meta.group.table-columns.sql meta.group.sql
+--                                                       ^ meta.statement.create.sql meta.type.sql meta.group.table-columns.sql punctuation.section.group.end.sql - meta.group.sql
+--                                                        ^ punctuation.terminator.statement.sql - meta.statement
+--                       ^ meta.column-name.sql variable.other.member.declaration.sql
+--                         ^^^ storage.type.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^^^^^ keyword.other.sql
+--                                    ^^ meta.index-name.sql - variable - support
+--                                       ^^^^^^^^^^^^ storage.modifier.tsql
+--                                                    ^ punctuation.section.group.begin.sql
+--                                                     ^ meta.column-name.sql - variable
+--                                                      ^ punctuation.section.group.end.sql
 
 -- CREATE TYPE <type name> FROM <base type>
 CREATE TYPE class FROM int;
@@ -14227,6 +14320,27 @@ declare @inserted table (action nvarchar(10), a int, b int)
 --                                                 ^ punctuation.separator.sequence.sql
 --                                                   ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                     ^^^ storage.type.sql
+--                                                        ^ punctuation.section.group.end.sql
+
+-- DECLARE <table variable name> TABLE ( <column name> <data type> INDEX <index name> ,
+--   INDEX <index name> CLUSTERED ( <column name> ) ) ;
+DECLARE @t TABLE (a int INDEX ix1, INDEX ix2 CLUSTERED (a));
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                                                         ^ punctuation.terminator.statement.sql - meta.statement
+--         ^^^^^ storage.type.sql
+--               ^ punctuation.section.group.begin.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^ storage.type.sql
+--                      ^^^^^ keyword.other.sql
+--                            ^^^ meta.index-name.sql - variable - support
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^^^^^ keyword.other.sql
+--                                       ^^^ meta.index-name.sql - variable - support
+--                                           ^^^^^^^^^ storage.modifier.tsql
+--                                                     ^ punctuation.section.group.begin.sql
+--                                                      ^ meta.column-name.sql - variable
+--                                                       ^ punctuation.section.group.end.sql
 --                                                        ^ punctuation.section.group.end.sql
 
 -- DECLARE <local variable> <data type> ( <length> ) ;
