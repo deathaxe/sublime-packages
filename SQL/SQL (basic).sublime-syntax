@@ -3874,8 +3874,8 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: maybe-window-specification
-    - match: '{{simple_identifier}}'
-      scope: entity.name.window.sql
+    - match: '{{simple_identifier_begin}}'
+      push: [window-definition-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
 
   maybe-window-specification:
@@ -3978,6 +3978,11 @@ contexts:
     - match: (?=\)|\b(?:(?i:partition|order)|{{window_frame_units}})\b)
       pop: 1
     - include: expect-window-name
+
+  window-definition-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: entity.name.window.sql
+    - include: immediately-pop
 
   maybe-window-definition-list:
     - match: ','
@@ -4209,12 +4214,23 @@ contexts:
 
   maybe-call-routine-name:
     # see <routine invocation>: <routine name> (MySQL also without <SQL argument list>)
-    - match: (?:({{simple_identifier}})\s*(\.)\s*)?({{simple_identifier}})
-      captures:
-        2: punctuation.accessor.dot.sql
-        3: support.function.sql
-      set: maybe-function-call-argument-list
+    - match: '{{simple_identifier_begin}}'
+      set: [maybe-function-call-argument-list, inside-call-routine-name]
     - include: else-pop
+
+  inside-call-routine-name:
+    - match: '{{simple_identifier_begin}}(?={{simple_identifier}}\s*\.)'
+      push: inside-unquoted-identifier-part
+    - match: \.
+      scope: punctuation.accessor.dot.sql
+    - match: '{{simple_identifier_begin}}'
+      set: [routine-name-meta, inside-unquoted-identifier-part]
+    - include: else-pop
+
+  routine-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: support.function.sql
+    - include: immediately-pop
 
 ###[ CONNECTION STATEMENTS ]###################################################
 
@@ -4844,10 +4860,16 @@ contexts:
     # labels precede BEGIN, LOOP, WHILE, REPEAT and FOR statements
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#beginning-label
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#statement-label
-    - match: ({{simple_identifier}})\s*(:)(?=\s*{{psm_labeled_statements}}\b)
-      captures:
-        1: entity.name.label.sql
-        2: punctuation.separator.label.sql
+    - match: '{{simple_identifier_begin}}(?={{simple_identifier}}\s*:\s*{{psm_labeled_statements}}\b)'
+      push:
+        - label-separator
+        - label-definition-name-meta
+        - inside-unquoted-identifier-part
+
+  label-separator:
+    - match: ':'
+      scope: punctuation.separator.label.sql
+      pop: 1
 
   while-statement:
     # used by AnsiSQL, MySQL and PostgreSQL
@@ -5702,9 +5724,8 @@ contexts:
     # <static method invocation> ::= <user-defined type name> :: <method name>
     #   [ <SQL argument list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#static-method-invocation
-    - match: \b{{simple_identifier}}(?=\s*::)
-      scope: support.type.sql
-      push: inside-static-method-invocation
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*::)
+      push: [inside-static-method-invocation, inside-user-defined-type]
 
   inside-static-method-invocation:
     - match: '::'
@@ -5713,9 +5734,8 @@ contexts:
     - include: else-pop
 
   maybe-static-method-name:
-    - match: \b{{simple_identifier}}
-      scope: support.function.sql
-      set: maybe-function-call-argument-list
+    - match: \b{{simple_identifier_begin}}
+      set: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
 
   table-value-constructors:
@@ -6276,10 +6296,14 @@ contexts:
         - maybe-table-period-keyword
 
   maybe-period-name-declaration:
-    - match: '{{simple_identifier}}'
-      scope: entity.name.period.sql
-      pop: 1
+    - match: '{{simple_identifier_begin}}'
+      set: [period-definition-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
+
+  period-definition-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: entity.name.period.sql
+    - include: immediately-pop
 
   maybe-table-period-keyword:
     # PERIOD FOR
@@ -6821,9 +6845,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-name
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#direct-invocation
-    - match: \b{{simple_identifier}}(?=\s*\()
-      scope: support.function.sql
-      push: maybe-function-call-argument-list
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*\()
+      push: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
     # (qualified routine names and methods look alike)
     - match: (?={{identifier_for_lookahead}}\s*\()
       push:
@@ -7109,10 +7132,14 @@ contexts:
 
   maybe-function-language-name:
     # <language name> ::= <identifier>
-    - match: '{{simple_identifier}}'
-      scope: constant.other.language.sql
-      pop: 1
+    - match: '{{simple_identifier_begin}}'
+      set: [language-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
+
+  language-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: constant.other.language.sql
+    - include: immediately-pop
 
   maybe-external-body-keyword:
     # <external routine name> ::= <identifier> | <character string literal>
@@ -7295,10 +7322,11 @@ contexts:
     #   | <abbreviated edge pattern> | <parenthesized path pattern expression> }
     #   [ <graph pattern quantifier> ] ...
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
-    - match: ({{simple_identifier}})\s*(=)
-      captures:
-        1: variable.other.graph.sql
-        2: keyword.operator.assignment.sql
+    - match: '{{simple_identifier_begin}}(?={{simple_identifier}}\s*=)'
+      push:
+        - equals-assignment-operator
+        - graph-variable-meta
+        - inside-unquoted-identifier-part
     # <path pattern prefix> ::= <path mode prefix>
     #   | ALL [ <path mode> ] | ANY [ <number of paths> ] | ALL SHORTEST | ANY SHORTEST
     #   | SHORTEST <number of paths> [ PATH | PATHS ] [ GROUP | GROUPS ]
@@ -7354,6 +7382,11 @@ contexts:
       pop: 1
     - include: conditional-expression
 
+  graph-variable-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.other.graph.sql
+    - include: immediately-pop
+
   inside-graph-edge:
     - meta_scope: meta.graph.edge.sql
     - match: (\])([-~]>?)
@@ -7376,8 +7409,11 @@ contexts:
       scope: punctuation.separator.label.sql
       push: maybe-graph-label-expression
     - include: graph-pattern-where-clauses
-    - match: '{{simple_identifier}}'
-      scope: variable.other.graph.sql
+    - include: graph-variables
+
+  graph-variables:
+    - match: '{{simple_identifier_begin}}'
+      push: [graph-variable-meta, inside-unquoted-identifier-part]
 
   maybe-graph-label-expression:
     - match: (?=\b(?i:where)\b)
@@ -7397,8 +7433,13 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: inside-graph-label-group
-    - match: '"[^"]*"|{{simple_identifier}}'
-      scope: storage.type.label.sql
+    - match: '{{identifier_begin}}'
+      push: [graph-label-meta, single-identifier]
+
+  graph-label-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: storage.type.label.sql
+    - include: immediately-pop
 
   inside-graph-label-group:
     - meta_scope: meta.group.sql
@@ -7445,8 +7486,7 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
-    - match: '{{simple_identifier}}'
-      scope: variable.other.graph.sql
+    - include: graph-variables
 
   maybe-graph-table-column-list:
     - match: \(
@@ -7665,15 +7705,17 @@ contexts:
     #   <row pattern variable name> AS <search condition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-subset-item
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-definition
-    - match: \b({{simple_identifier}})\s*(=)(?=\s*\()
-      captures:
-        1: variable.other.pattern.sql
-        2: keyword.operator.assignment.sql
-      push: maybe-row-pattern-variable-list
-    - match: \b({{simple_identifier}})\s+((?i:as))\b
-      captures:
-        1: variable.other.pattern.sql
-        2: keyword.operator.assignment.as.sql
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=\s*\()
+      push:
+        - maybe-row-pattern-variable-list
+        - equals-assignment-operator
+        - row-pattern-variable-meta
+        - inside-unquoted-identifier-part
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s+(?i:as)\b)
+      push:
+        - maybe-assignment-as
+        - row-pattern-variable-meta
+        - inside-unquoted-identifier-part
     - include: sort-order-keywords
     - include: expressions-or-column-names
     - include: reserved-words
@@ -7733,8 +7775,13 @@ contexts:
 
   row-pattern-variables:
     # <row pattern variable name> ::= <identifier>
-    - match: '{{simple_identifier}}'
-      scope: variable.other.pattern.sql
+    - match: '{{simple_identifier_begin}}'
+      push: [row-pattern-variable-meta, inside-unquoted-identifier-part]
+
+  row-pattern-variable-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.other.pattern.sql
+    - include: immediately-pop
 
   maybe-row-pattern-variable-list:
     - match: \(
@@ -10258,6 +10305,11 @@ contexts:
   equals-assignment-operators:
     - match: '='
       scope: keyword.operator.assignment.sql
+
+  equals-assignment-operator:
+    - match: '='
+      scope: keyword.operator.assignment.sql
+      pop: 1
 
   maybe-quantifier:
     # <quantified comparison predicate part 2> ::= <comp op> <quantifier> <query expression group>

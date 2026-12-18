@@ -1998,6 +1998,13 @@ WITH x AS (SELECT 1) SELECT * FROM x;
 --  ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.call
 --                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.call
 
+-- CALL <schema name> . ; (incomplete)
+CALL s.;
+-- <- meta.statement.call.sql keyword.other.verb.control.sql
+--^^^^^ meta.statement.call.sql
+--    ^ punctuation.accessor.dot.sql
+--     ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CLOSE statements
 -- ----------------------------------------------------------------------------
@@ -15101,6 +15108,15 @@ SELECT * FROM GRAPH_TABLE (g MATCH (a IS (person|company)&!blocked) COLUMNS (a.i
 --                                                                                  ^^ keyword.operator.assignment.as.sql
 --                                                                                     ^^ meta.alias.table.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM GRAPH_TABLE ( ... MATCH ( <element variable> IS <delimited identifier> ) ... )
+SELECT * FROM GRAPH_TABLE (g MATCH (a IS "Person") COLUMNS (a.id));
+--                                  ^ meta.graph.vertex.sql variable.other.graph.sql
+--                                    ^^ meta.graph.vertex.sql keyword.operator.comparison.sql
+--                                       ^^^^^^^^ meta.graph.vertex.sql storage.type.label.sql
+--                                       ^ punctuation.definition.identifier.begin.sql
+--                                              ^ punctuation.definition.identifier.end.sql
+--                                                                ^ punctuation.terminator.statement.sql - meta.statement
 
 -- <row pattern recognition clause> ::= MATCH_RECOGNIZE ( ORDER BY <sort specification list>
 --   ALL ROWS PER MATCH WITH UNMATCHED ROWS PATTERN ( ( <row pattern> {- <row pattern> -} ) +
