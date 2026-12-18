@@ -662,8 +662,23 @@ contexts:
     - include: braces-end
     - include: key-value-separators
     - include: expressions
-    - match: '{{simple_identifier}}'
-      scope: meta.mapping.key.cql string.unquoted.cql
+    # <udt literal> field names are identifiers
+    - match: '{{simple_identifier_begin}}'
+      push: cql-inside-unquoted-mapping-key
+    - match: (?=")
+      push: [cql-mapping-key-meta, identifier-part]
+
+  cql-inside-unquoted-mapping-key:
+    - meta_include_prototype: false
+    - meta_scope: meta.mapping.key.cql string.unquoted.cql
+    - match: '{{simple_identifier_break}}'
+      pop: 1
+    - include: string-prototype
+
+  cql-mapping-key-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.mapping.key.cql
+    - include: immediately-pop
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -869,10 +884,8 @@ contexts:
       scope: storage.modifier.cql
       push: cql-maybe-compact-storage-keyword
     # (the assignment decides whether an identifier is an option name)
-    - match: \b({{simple_identifier}})\s*(=)(?!=)
-      captures:
-        1: string.unquoted.cql
-        2: keyword.operator.assignment.sql
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=(?!=))
+      push: [equals-assignment-operator, cql-inside-unquoted-option-name]
     # see <table options>
     # <clustering order> ::= <column name> { ASC | DESC } [ , <column name> { ASC | DESC } ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-order
@@ -950,6 +963,18 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
+  cql-bind-marker-meta:
+    - meta_include_prototype: false
+    - meta_scope: variable.other.constant.cql
+    - include: immediately-pop
+
+  cql-inside-unquoted-option-name:
+    - meta_include_prototype: false
+    - meta_scope: string.unquoted.cql
+    - match: '{{simple_identifier_break}}'
+      pop: 1
+    - include: string-prototype
+
   identifier-part:
     - meta_prepend: true
     - include: backtick-quoted-identifier-part
@@ -1004,10 +1029,10 @@ contexts:
   cql-variables:
     # <bind marker> ::= ? | : <identifier>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#terms
-    - match: (:){{simple_identifier}}
-      scope: variable.other.constant.cql
+    - match: (:){{identifier_begin}}
       captures:
         1: punctuation.definition.variable.cql
+      push: [cql-bind-marker-meta, identifier-part]
     - match: \?
       scope: variable.other.constant.cql
 

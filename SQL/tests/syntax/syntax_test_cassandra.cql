@@ -3530,6 +3530,14 @@ INSERT INTO t (a) VALUES (?) USING TIMESTAMP ?;
 --                                           ^ variable.other.constant.cql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- INSERT INTO <table> ( <column> ) VALUES ( { <identifier> : <term> , <quoted identifier> : <term> } )
+INSERT INTO t (u) VALUES ({name: 'x', "Age": 3});
+--                         ^^^^ meta.mapping.key.cql string.unquoted.cql
+--                                    ^^^^^ meta.mapping.key.cql - string
+--                                    ^ punctuation.definition.identifier.begin.sql
+--                                        ^ punctuation.definition.identifier.end.sql
+--                                         ^ punctuation.separator.key-value
+
 -- ----------------------------------------------------------------------------
 -- LIST statements
 -- ----------------------------------------------------------------------------
@@ -4238,6 +4246,15 @@ SELECT list FROM t;
 --          ^^^^ keyword.other.sql
 --               ^ meta.table-name.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM <table name> WHERE <column> = : <quoted identifier> AND <column> = : <identifier>
+SELECT * FROM t WHERE k = :"Key" AND c = :c;
+--                        ^^^^^^ variable.other.constant.cql
+--                        ^ punctuation.definition.variable.cql
+--                         ^ punctuation.definition.identifier.begin.sql
+--                             ^ punctuation.definition.identifier.end.sql
+--                               ^^^ keyword.operator.logical.sql
+--                                       ^^ variable.other.constant.cql
 
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
