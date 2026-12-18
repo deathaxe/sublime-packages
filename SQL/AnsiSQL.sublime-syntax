@@ -74,6 +74,16 @@ contexts:
     - include: alter-transform
     - include: alter-type
 
+###[ DML CLAUSES ]#############################################################
+
+  dml-clauses:
+    - meta_prepend: true
+    - include: join-clauses
+
+  maybe-table-reference-list:
+    - meta_prepend: true
+    - include: join-clauses
+
 ###[ CONTROL STATEMENTS ]######################################################
 
   control-statement:

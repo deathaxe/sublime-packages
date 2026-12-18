@@ -25346,6 +25346,19 @@ SELECT [geography]::Point(1, 2, 4326);
 --                ^^ punctuation.accessor.double-colon.sql
 --                  ^^^^^ meta.function-call.sql support.function.sql
 
+-- SELECT * FROM <qualified join> , <table name> (the list continues after a join)
+SELECT * FROM a JOIN b ON a.x = b.x, c;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^^ keyword.control.conditional.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------

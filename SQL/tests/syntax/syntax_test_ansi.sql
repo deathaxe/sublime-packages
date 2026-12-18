@@ -15801,6 +15801,13 @@ SELECT "a""b" FROM "t""""u";
 --                        ^ punctuation.definition.identifier.end.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- <joined table> outside of a FROM clause (fragment)
+INNER JOIN b ON a.x = b.x;
+--^^^ keyword.other.sql
+--    ^^^^ keyword.other.sql
+--         ^ meta.table-name.sql
+--           ^^ keyword.control.conditional.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

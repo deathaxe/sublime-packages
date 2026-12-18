@@ -17528,6 +17528,19 @@ SELECT a AS "x\"y""z", b FROM t;
 --                  ^ punctuation.definition.identifier.end.sql
 --                     ^ meta.column-name.sql - meta.alias - string
 
+-- SELECT * FROM <qualified join> , <table name> (the list continues after a join)
+SELECT * FROM a JOIN b ON a.x = b.x, c;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^^ keyword.control.conditional.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

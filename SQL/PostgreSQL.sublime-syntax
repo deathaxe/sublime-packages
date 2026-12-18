@@ -3095,6 +3095,7 @@ contexts:
 
   dml-clauses:
     - meta_prepend: true
+    - include: join-clauses
     # <delete using clause> ::= USING <from item> [ , ... ]
     # https://www.postgresql.org/docs/current/sql-delete.html
     - match: \b(?i:using)\b(?!\s*\()
@@ -3116,6 +3117,10 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
+
+  maybe-table-reference-list:
+    - meta_prepend: true
+    - include: join-clauses
 
   pgsql-inside-on-conflict-clause:
     - match: \b(?i:conflict)\b

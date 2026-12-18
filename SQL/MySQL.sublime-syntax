@@ -1526,6 +1526,7 @@ contexts:
 
   dml-clauses:
     - meta_append: true
+    - include: join-clauses
     - include: mysql-index-hint-lists
     # <insert statement> ::= INSERT [ LOW_PRIORITY | DELAYED | HIGH_PRIORITY ] [ IGNORE ]
     #   [ INTO ] <table name> [ PARTITION ( <partition name> [ , ... ] ) ]
@@ -1536,6 +1537,10 @@ contexts:
     #   [ ON DUPLICATE KEY UPDATE <assignment list> ]
     # https://dev.mysql.com/doc/refman/26.10/en/insert.html
     - include: mysql-into-clauses
+
+  maybe-table-reference-list:
+    - meta_prepend: true
+    - include: join-clauses
 
   mysql-into-clauses:
     # <into clause> ::= <into option> | <values statement>

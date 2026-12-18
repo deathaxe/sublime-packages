@@ -3340,7 +3340,6 @@ contexts:
         - maybe-corresponding-spec
         - maybe-set-quantifier-keyword
     - include: distinct-quantifiers
-    - include: join-clauses
     # <where clause> ::= WHERE <search condition>
     # <group by clause> ::= GROUP BY [ <set quantifier> ] <grouping element list>
     # <grouping element list> ::= <grouping element> [ , ... ]
@@ -3429,7 +3428,6 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: table-or-subquery
-    - include: join-clauses
     - include: else-pop
 
   order-by-keywords:
