@@ -6235,7 +6235,7 @@ BEGIN
 --          ^^^^^^^^ entity.name.handler.sql
 --                   ^^^^^^^ storage.type.handler.sql
 --                           ^^^ keyword.other.sql
---                               ^^^ constant.language.condition.sql
+--                               ^^^ keyword.operator.logical.sql
 --                                   ^^^^^ constant.language.condition.sql
 --                                         ^^^ keyword.other.verb.session.sql
 --                                             ^^^^ variable.other.sql
@@ -10895,7 +10895,7 @@ DEALLOCATE PREPARE stmt ;
 --          ^^^^ entity.name.handler.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
---                           ^^^ constant.language.condition.sql
+--                           ^^^ keyword.operator.logical.sql
 --                               ^^^^^ constant.language.condition.sql
 --                                    ^ punctuation.terminator.statement.sql
 

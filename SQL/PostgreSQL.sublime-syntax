@@ -3135,7 +3135,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-WITH
     - meta_prepend: true
     - match: \b(?i:not)\b(?=\s+(?i:materialized)\b)
-      scope: storage.modifier.psql
+      scope: keyword.operator.logical.sql
     - match: \b(?i:materialized)\b
       scope: storage.modifier.psql
 
@@ -3850,7 +3850,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:(?:(not)\s+)?(valid)\b)
       captures:
-        1: storage.modifier.psql
+        1: keyword.operator.logical.sql
         2: storage.modifier.psql
 
   pgsql-maybe-column-compression-method:
@@ -3973,7 +3973,7 @@ contexts:
     - match: \b{{function_attributes}}\b
       scope: storage.modifier.psql
     - match: \b(?i:not)\b
-      scope: storage.modifier.psql
+      scope: keyword.operator.logical.sql
     - match: \b(?i:security|parallel)\b
       scope: storage.modifier.psql
       push: pgsql-maybe-function-attribute-keyword

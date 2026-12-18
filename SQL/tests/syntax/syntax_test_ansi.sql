@@ -1244,7 +1244,7 @@ ALTER TABLE t ADD CONSTRAINT c UNIQUE NULLS NOT DISTINCT (a);
 --                           ^ meta.constraint-name.sql
 --                             ^^^^^^ storage.modifier.sql
 --                                    ^^^^^ storage.modifier.sql
---                                          ^^^ storage.modifier.sql
+--                                          ^^^ keyword.operator.logical.sql
 --                                              ^^^^^^^^ storage.modifier.sql
 --                                                       ^ punctuation.section.group.begin.sql
 --                                                        ^ meta.column-name.sql
@@ -3655,7 +3655,7 @@ CREATE PROCEDURE p () BEGIN NOT ATOMIC DELETE FROM t; END;
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 --                    ^^^^^ keyword.control.flow.begin.sql
---                          ^^^ keyword.control.flow.begin.sql
+--                          ^^^ keyword.operator.logical.sql
 --                              ^^^^^^ keyword.control.flow.begin.sql
 --                                     ^^^^^^ keyword.other.verb.dml.sql
 --                                            ^^^^ keyword.other.sql
@@ -3711,7 +3711,7 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                           ^^^ keyword.other.sql
 --                               ^^^^^^^^^^ constant.language.condition.sql
 --                                         ^ punctuation.separator.sequence.sql
---                                           ^^^ constant.language.condition.sql
+--                                           ^^^ keyword.operator.logical.sql
 --                                               ^^^^^ constant.language.condition.sql
 --                                                     ^^^ keyword.other.verb.session.sql
 --                                                         ^ variable.other.sql
@@ -4246,7 +4246,7 @@ CREATE PROCEDURE p () BEGIN NOT ATOMIC
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 --                    ^^^^^ keyword.control.flow.begin.sql
---                          ^^^ keyword.control.flow.begin.sql
+--                          ^^^ keyword.operator.logical.sql
 --                              ^^^^^^ keyword.control.flow.begin.sql
     BEGIN ATOMIC
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -6217,7 +6217,7 @@ CREATE TABLE t (a VARCHAR, b INT UNIQUE NULLS NOT DISTINCT, UNIQUE NULLS DISTINC
 --                           ^^^ storage.type.sql
 --                               ^^^^^^ storage.modifier.sql
 --                                      ^^^^^ storage.modifier.sql
---                                            ^^^ storage.modifier.sql
+--                                            ^^^ keyword.operator.logical.sql
 --                                                ^^^^^^^^ storage.modifier.sql
 --                                                        ^ punctuation.separator.sequence.sql
 --                                                          ^^^^^^ storage.modifier.sql
@@ -10033,7 +10033,7 @@ MERGE INTO t AS tgt USING s ON tgt.id = s.id WHEN MATCHED AND s.x > 0 THEN UPDAT
 --                                                                                         ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                                          ^ meta.column-name.sql
 --                                                                                            ^^^^ keyword.control.conditional.sql
---                                                                                                 ^^^ keyword.control.conditional.sql
+--                                                                                                 ^^^ keyword.operator.logical.sql
 --                                                                                                     ^^^^^^^ keyword.control.conditional.sql
 --                                                                                                             ^^^^ keyword.control.conditional.sql
 --                                                                                                                  ^^^^^^ keyword.other.sql
@@ -10100,7 +10100,7 @@ MERGE INTO t x USING s ON x.id = s.id WHEN NOT MATCHED AND s.a > 0 THEN INSERT V
 --                                ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                 ^^ meta.column-name.sql
 --                                    ^^^^ keyword.control.conditional.sql
---                                         ^^^ keyword.control.conditional.sql
+--                                         ^^^ keyword.operator.logical.sql
 --                                             ^^^^^^^ keyword.control.conditional.sql
 --                                                     ^^^ keyword.operator.logical.sql
 --                                                         ^ meta.column-name.sql
@@ -10141,9 +10141,9 @@ INTO t USING s ON t.a = s.a WHEN
 --                        ^ meta.column-name.sql
 --                          ^^^^ keyword.control.conditional.sql
 NOT
--- <- meta.statement.merge.sql keyword.control.conditional.sql
+-- <- meta.statement.merge.sql keyword.operator.logical.sql
 --^ meta.statement.merge.sql
---^ keyword.control.conditional.sql
+--^ keyword.operator.logical.sql
 MATCHED THEN INSERT VALUES (1);
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -10217,7 +10217,7 @@ WHEN NOT MATCHED THEN INSERT (a, b) OVERRIDING SYSTEM VALUE VALUES (s.a, DEFAULT
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --                                                                               ^ - meta.statement
 --^^ keyword.control.conditional.sql
---   ^^^ keyword.control.conditional.sql
+--   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^^^ keyword.control.conditional.sql
 --                    ^^^^^^ keyword.other.sql

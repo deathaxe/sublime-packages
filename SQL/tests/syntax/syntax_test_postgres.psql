@@ -475,7 +475,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0) NOT VALID;
 --                                           ^ keyword.operator.comparison.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^ punctuation.section.group.end.sql
---                                                ^^^ storage.modifier.psql
+--                                                ^^^ keyword.operator.logical.sql
 --                                                    ^^^^^ storage.modifier.psql
 --                                                         ^ punctuation.terminator.statement.sql
 
@@ -1077,7 +1077,7 @@ ALTER FUNCTION f (int)
     NOT LEAKPROOF
 -- <- meta.statement.alter.sql meta.function.sql
 --^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql
---  ^^^ storage.modifier.psql
+--  ^^^ keyword.operator.logical.sql
 --      ^^^^^^^^^ storage.modifier.psql
     RETURNS NULL ON NULL INPUT;
 -- <- meta.statement.alter.sql meta.function.sql
@@ -2096,7 +2096,7 @@ ALTER TABLE t ADD CONSTRAINT c CHECK (a > 0) NOT VALID;
 --            ^^^ keyword.other.ddl.sql
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^ meta.constraint-name.sql
---                                           ^^^ storage.modifier.psql
+--                                           ^^^ keyword.operator.logical.sql
 --                                               ^^^^^ storage.modifier.psql
 
 -- ALTER TABLE <table name> ADD <column name> <data type> CHECK ( <expression> )
@@ -6592,7 +6592,7 @@ CREATE FUNCTION f() RETURNS int AS 'x' NOT LEAKPROOF STRICT;
 --                                 ^^^^ meta.statement.create.sql meta.function.body.sql
 --                                     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --                                                         ^ punctuation.terminator.statement.sql - meta.statement
---                                     ^^^ storage.modifier.psql
+--                                     ^^^ keyword.operator.logical.sql
 --                                         ^^^^^^^^^ storage.modifier.psql
 --                                                   ^^^^^^ storage.modifier.psql
 
@@ -6605,7 +6605,7 @@ CREATE FUNCTION f() RETURNS int NOT
 --              ^ meta.statement.create.sql meta.function.identifier.sql
 --               ^^ meta.statement.create.sql meta.function.parameters.sql
 --                 ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---                              ^^^ storage.modifier.psql
+--                              ^^^ keyword.operator.logical.sql
     LEAKPROOF AS 'x';
 -- <- meta.statement.create.sql meta.function.sql
 --^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
@@ -7592,7 +7592,7 @@ CREATE INDEX i ON t USING btree (a) INCLUDE (b) NULLS NOT DISTINCT;
 --                                           ^ meta.column-name.sql
 --                                            ^ punctuation.section.group.end.sql
 --                                              ^^^^^ storage.modifier.sql
---                                                    ^^^ storage.modifier.sql
+--                                                    ^^^ keyword.operator.logical.sql
 --                                                        ^^^^^^^^ storage.modifier.sql
 --                                                                ^ punctuation.terminator.statement.sql
 
@@ -16377,7 +16377,7 @@ WITH c AS MATERIALIZED (SELECT 1), d AS NOT MATERIALIZED (SELECT 2) SELECT * FRO
 --                               ^ punctuation.separator.sequence.cte.sql
 --                                 ^ meta.cte-table-name.sql
 --                                   ^^ keyword.operator.assignment.as.sql
---                                      ^^^ storage.modifier.psql
+--                                      ^^^ keyword.operator.logical.sql
 --                                          ^^^^^^^^^^^^ storage.modifier.psql
 --                                                        ^^^^^^ keyword.other.verb.dml.sql
 --                                                                  ^^^^^^ keyword.other.verb.dml.sql

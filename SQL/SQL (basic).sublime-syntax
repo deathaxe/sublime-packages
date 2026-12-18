@@ -2857,7 +2857,7 @@ contexts:
   maybe-merge-when-matched-keyword:
     # see <merge when clause>: [ NOT ] MATCHED [ BY { SOURCE | TARGET } ]
     - match: \b(?i:not)\b
-      scope: keyword.control.conditional.sql
+      scope: keyword.operator.logical.sql
     - match: \b(?i:matched)\b
       scope: keyword.control.conditional.sql
       set: maybe-merge-matched-by-keyword
@@ -4399,7 +4399,7 @@ contexts:
   maybe-begin-atomic-keyword:
     # see <compound statement>: [ [ NOT ] ATOMIC ]
     - match: \b(?i:not)\b
-      scope: keyword.control.flow.begin.sql
+      scope: keyword.operator.logical.sql
     - match: \b(?i:atomic)\b
       scope: keyword.control.flow.begin.sql
       set: maybe-after-atomic-keyword
@@ -4763,7 +4763,7 @@ contexts:
       scope: constant.language.condition.sql
       pop: 1
     - match: \b(?i:not)\b
-      scope: constant.language.condition.sql
+      scope: keyword.operator.logical.sql
       set: maybe-not-found-keyword
     - include: expect-variable-name
 
@@ -6155,7 +6155,7 @@ contexts:
 
   maybe-nulls-distinct-keyword:
     - match: \b(?i:not)\b
-      scope: storage.modifier.sql
+      scope: keyword.operator.logical.sql
     - match: \b(?i:distinct)\b
       scope: storage.modifier.sql
       pop: 1

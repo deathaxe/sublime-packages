@@ -19068,7 +19068,7 @@ WHEN NOT MATCHED BY TARGET
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --^^ keyword.control.conditional.sql
---   ^^^ keyword.control.conditional.sql
+--   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^ keyword.control.conditional.sql
 --                  ^^^^^^ keyword.control.conditional.sql
@@ -19100,7 +19100,7 @@ WHEN NOT MATCHED BY SOURCE
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --^^ keyword.control.conditional.sql
---   ^^^ keyword.control.conditional.sql
+--   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^ keyword.control.conditional.sql
 --                  ^^^^^^ keyword.control.conditional.sql
@@ -19656,7 +19656,7 @@ when not matched then
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --^^ keyword.control.conditional.sql
---   ^^^ keyword.control.conditional.sql
+--   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^^^ keyword.control.conditional.sql
     insert (a,b) values (bar.a, bar.b)
@@ -19780,7 +19780,7 @@ when not matched then
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --^^ keyword.control.conditional.sql
---   ^^^ keyword.control.conditional.sql
+--   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^^^ keyword.control.conditional.sql
     insert (a,b) values (bar.a, bar.b)
@@ -19880,7 +19880,7 @@ when not matched then
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --^^ keyword.control.conditional.sql
---   ^^^ keyword.control.conditional.sql
+--   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^^^ keyword.control.conditional.sql
     insert (a,b,c) values (source.a, source.b, default);
@@ -19992,7 +19992,7 @@ WHEN NOT MATCHED AND @insert_if_missing = 1 THEN
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --^^ keyword.control.conditional.sql
---   ^^^ keyword.control.conditional.sql
+--   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^^ keyword.operator.logical.sql
 --                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -20085,7 +20085,7 @@ WHEN NOT MATCHED BY TARGET AND (u.b > 0) THEN INSERT DEFAULT VALUES
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --^^ keyword.control.conditional.sql
---   ^^^ keyword.control.conditional.sql
+--   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^ keyword.control.conditional.sql
 --                  ^^^^^^ keyword.control.conditional.sql
@@ -20106,7 +20106,7 @@ WHEN NOT MATCHED BY SOURCE AND (t.b > 0) THEN UPDATE SET t.b = 0;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --                                                              ^ - meta.statement
 --^^ keyword.control.conditional.sql
---   ^^^ keyword.control.conditional.sql
+--   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^ keyword.control.conditional.sql
 --                  ^^^^^^ keyword.control.conditional.sql
@@ -20213,7 +20213,7 @@ MERGE t USING u ON t.a = u.a WHEN MATCHED AND u.b > 0 THEN DELETE WHEN NOT MATCH
 --                                                    ^^^^ keyword.control.conditional.sql
 --                                                         ^^^^^^ keyword.other.sql
 --                                                                ^^^^ keyword.control.conditional.sql
---                                                                     ^^^ keyword.control.conditional.sql
+--                                                                     ^^^ keyword.operator.logical.sql
 --                                                                         ^^^^^^^ keyword.control.conditional.sql
 --                                                                                 ^^ keyword.control.conditional.sql
 --                                                                                    ^^^^^^ keyword.control.conditional.sql
@@ -20260,7 +20260,7 @@ WHEN
     NOT
 -- <- meta.statement.merge.sql
 --^^^^^ meta.statement.merge.sql
---  ^^^ keyword.control.conditional.sql
+--  ^^^ keyword.operator.logical.sql
     MATCHED
 -- <- meta.statement.merge.sql
 --^^^^^^^^^ meta.statement.merge.sql

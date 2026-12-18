@@ -1928,7 +1928,7 @@ contexts:
     - match: \b(?i:sql(?:exception|warning))\b
       scope: constant.language.condition.sql
     - match: \b(?i:not)\b
-      scope: constant.language.condition.sql
+      scope: keyword.operator.logical.sql
       push: maybe-not-found-keyword
     - include: expressions
     - match: (?=\S)
