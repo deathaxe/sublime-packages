@@ -682,7 +682,7 @@ contexts:
     # drop args
     # <drop behavior> ::= CASCADE | RESTRICT
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
-    - match: \b(?i:cascade|restrict)\b
+    - match: \b{{behaviors}}\b
       scope: keyword.other.sql
     # partition commands
     # <partition option> ::= ... | CHECK PARTITION { <partition name> [ , ... ] | ALL }
@@ -2724,7 +2724,7 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
     - include: constraint-clauses
     - include: mysql-alter-table-add-index-key
-    - match: \b(?i:fulltext|spatial|unique)\b
+    - match: \b{{ddl_target_index_modifier}}\b
       scope: storage.modifier.sql
       set: mysql-alter-table-add-index-kind
 

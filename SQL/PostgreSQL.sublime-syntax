@@ -1300,7 +1300,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtsdictionary.html
     # https://www.postgresql.org/docs/current/sql-createtsparser.html
     # https://www.postgresql.org/docs/current/sql-createtstemplate.html
-    - match: \b(?i:configuration|dictionary|parser|template)\b
+    - match: \b{{text_search_object_types}}\b
       scope: keyword.other.sql
       set:
         - pgsql-text-search-meta
@@ -1861,7 +1861,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-droptsdictionary.html
     # https://www.postgresql.org/docs/current/sql-droptsparser.html
     # https://www.postgresql.org/docs/current/sql-droptstemplate.html
-    - match: \b(?i:configuration|dictionary|parser|template)\b
+    - match: \b{{text_search_object_types}}\b
       scope: keyword.other.sql
       set:
         - pgsql-text-search-meta
@@ -2788,7 +2788,7 @@ contexts:
     #   | SET SCHEMA ...
     # https://www.postgresql.org/docs/current/sql-altertsconfig.html
     # https://www.postgresql.org/docs/current/sql-altertsdictionary.html
-    - match: \b(?i:configuration|dictionary|parser|template)\b
+    - match: \b{{text_search_object_types}}\b
       scope: keyword.other.sql
       set:
         - pgsql-text-search-meta
@@ -2952,7 +2952,7 @@ contexts:
     - match: \b(?i:constraint)\b
       scope: keyword.other.sql
       push: expect-constraint-name
-    - match: \b{{routine_kinds}}\b
+    - match: \b{{ddl_target_routine}}\b
       scope: keyword.other.sql
       push:
         - function-meta
@@ -4571,6 +4571,8 @@ variables:
     | dictionary | domain | group | language | method | operator | parser | policy
     | publication | role | rule | schema | sequence | server | statistics | subscription
     | tablespace | template | transform | trigger | type | user | view | wrapper )
+  # TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
+  text_search_object_types: (?i:configuration|dictionary|parser|template)
   # ACCESS METHOD, EVENT TRIGGER, FOREIGN DATA WRAPPER, PROCEDURAL LANGUAGE,
   # MATERIALIZED VIEW, TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
   ddl_target_other_prefixes: (?i:access|data|event|foreign|materialized|procedural|search|text)
@@ -4629,7 +4631,6 @@ variables:
   discard_targets: (?i:all|plans|sequences|temp(?:orary)?)
   lock_mode_words: (?i:access|row|share|update|exclusive)
   additional_privilege_keywords: (?i:connect|temp(?:orary)?|maintain)
-  routine_kinds: (?i:function|procedure|routine)
   role_options: |-
     (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
     | encrypted | password | sysid )

@@ -6835,7 +6835,7 @@ contexts:
       set:
         - database-name-meta
         - single-identifier
-    - match: \b(?i:({{principal_types}}))(::)
+    - match: \b(?i:({{role_object_types}}))(::)
       captures:
         1: keyword.other.sql
         2: punctuation.accessor.double-colon.tsql
@@ -7641,7 +7641,6 @@ variables:
     (?xi: openquery | string_split | generate_series | changetable | containstable
     | freetexttable )
   table_function_keywords: (?i:changes|data|forceseek|language|model|version)
-  principal_types: (?:login|role|user)
   # logins and users are roles (base create-role, drop-role, alter-role)
   role_object_types: (?i:login|role|user)
   parameter_modifiers: (?i:out(?:put)?|readonly|varying)
