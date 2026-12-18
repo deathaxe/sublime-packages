@@ -17471,6 +17471,15 @@ SELECT `a``b` AS 'x\'y''z' FROM 't';
 --                       ^ punctuation.definition.identifier.end.sql
 --                              ^^^ string.quoted.single.sql - meta.table-name - punctuation.definition.identifier
 
+-- SELECT <column name> AS <double quoted column alias> , <column name> FROM <table name>  (string escapes)
+SELECT a AS "x\"y""z", b FROM t;
+--          ^^^^^^^^^ meta.alias.column.sql
+--          ^ punctuation.definition.identifier.begin.sql
+--            ^^ constant.character.escape.sql
+--               ^^ constant.character.escape.sql
+--                  ^ punctuation.definition.identifier.end.sql
+--                     ^ meta.column-name.sql - meta.alias - string
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

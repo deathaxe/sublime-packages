@@ -4017,11 +4017,17 @@ contexts:
     - meta_prepend: true
     - include: backtick-quoted-identifier-part
 
+  inside-double-quoted-identifier-part:
+    # a double-quoted name is a string unless ANSI_QUOTES is enabled (the
+    # default): it takes the escapes of string literals
+    # https://dev.mysql.com/doc/refman/26.10/en/identifiers.html
+    - meta_prepend: true
+    - include: string-escapes
+
   inside-single-quoted-identifier-part:
     # a string-quoted name takes the escapes of string literals
     - meta_prepend: true
-    - match: '{{string_escape}}'
-      scope: constant.character.escape.sql
+    - include: string-escapes
 
 ###[ LITERALS ]################################################################
 
