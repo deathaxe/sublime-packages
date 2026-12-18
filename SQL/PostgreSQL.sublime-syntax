@@ -347,7 +347,7 @@ contexts:
       scope: keyword.control.conditional.when.sql
     - match: \b(?i:tag)\b
       scope: variable.language.psql
-    - include: pgsql-triggered-execute-clauses
+    - include: pgsql-triggered-execute-clause
     - include: inside-create-common-statement
 
   pgsql-maybe-event-name:
@@ -1349,9 +1349,9 @@ contexts:
     #   EXECUTE { FUNCTION | PROCEDURE } <function name> ( <arguments> )
     # https://www.postgresql.org/docs/current/sql-createtrigger.html
     - meta_prepend: true
-    - include: pgsql-triggered-execute-clauses
+    - include: pgsql-triggered-execute-clause
 
-  pgsql-triggered-execute-clauses:
+  pgsql-triggered-execute-clause:
     # <triggered execute clause> ::= EXECUTE { FUNCTION | PROCEDURE } <function name>
     #   ( [ <string literal> [ , ... ] ] )
     # (CREATE [ EVENT ] TRIGGER)
@@ -1943,7 +1943,7 @@ contexts:
     # (RENAME, OWNER TO, SET SCHEMA and ENABLE | DISABLE also apply to ALTER INDEX,
     # SEQUENCE, VIEW, TYPE, SUBSCRIPTION, ...)
     - meta_prepend: true
-    - include: alter-rename-clauses
+    - include: alter-rename-clause
     # <owner to clause> ::= OWNER TO { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
     # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-OWNER-TO
     - match: \b(?i:owner)\b

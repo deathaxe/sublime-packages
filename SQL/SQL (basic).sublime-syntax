@@ -7949,10 +7949,10 @@ contexts:
         - maybe-sign
 
   maybe-interval-literal-qualifier:
-    - include: interval-qualifiers
+    - include: interval-qualifier
     - include: else-pop
 
-  interval-qualifiers:
+  interval-qualifier:
     - match: \b{{interval_qualifier}}
       scope: keyword.other.unit.sql
       pop: 1
@@ -8960,7 +8960,7 @@ contexts:
 
 ###[ RENAME CLAUSES ]##########################################################
 
-  alter-rename-clauses:
+  alter-rename-clause:
     # used by PostgreSQL and Cassandra
     # RENAME [ IF EXISTS ] ... (IF EXISTS: vendor extension, not ISO)
     - match: \b(?i:rename)\b
@@ -10687,7 +10687,7 @@ contexts:
       scope: keyword.operator.assignment.sql
       pop: 1
 
-  dereference-operators:
+  dereference-operator:
     # used by ANSI SQL
     # <dereference operation> ::= <expression> -> <attribute name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dereference-operation

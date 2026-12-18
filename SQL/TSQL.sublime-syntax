@@ -176,10 +176,10 @@ contexts:
     - include: immediately-pop
 
   tsql-inside-create-audit-statement:
-    - include: tsql-audit-clauses
+    - include: tsql-inside-audit-statement
     - include: inside-create-common-statement
 
-  tsql-audit-clauses:
+  tsql-inside-audit-statement:
     # <audit clause> ::= <audit to clause> | WITH ( <audit option> [ , ... ] )
     #   | WHERE <predicate expression>
     # (of CREATE | ALTER SERVER AUDIT)
@@ -234,10 +234,10 @@ contexts:
     #   | <create database audit specification statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-specification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-audit-specification-transact-sql
-    - include: tsql-audit-specification-clauses
+    - include: tsql-inside-audit-specification-statement
     - include: inside-create-common-statement
 
-  tsql-audit-specification-clauses:
+  tsql-inside-audit-specification-statement:
     # <audit specification clause> ::= <audit specification for clause>
     #   | { ADD | DROP } ( { <audit action specification> | <audit action group name> } [ , ... ] )
     #   | WITH ( STATE = { ON | OFF } )
@@ -333,10 +333,10 @@ contexts:
     - include: immediately-pop
 
   tsql-inside-create-availability-group-statement:
-    - include: tsql-availability-group-clauses
+    - include: tsql-inside-availability-group-statement
     - include: inside-create-common-statement
 
-  tsql-availability-group-clauses:
+  tsql-inside-availability-group-statement:
     # FOR, DATABASE, REPLICA ON, AVAILABILITY GROUP ON, LISTENER and WITH of CREATE | ALTER
     # AVAILABILITY GROUP
     - match: \b(?i:for|replica|on)\b
@@ -572,10 +572,10 @@ contexts:
 
   tsql-inside-file-source-from-clause:
     # see <file source from clause>
-    - include: tsql-assembly-or-file-sources
+    - include: tsql-assembly-or-file-source
     - include: else-pop
 
-  tsql-assembly-or-file-sources:
+  tsql-assembly-or-file-source:
     # ASSEMBLY <assembly name> | [ EXECUTABLE ] FILE = <path> | BINARY = <bits>
     - match: \b(?i:executable)\b
       scope: storage.modifier.tsql
@@ -911,10 +911,10 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-event-session-statement:
-    - include: tsql-event-session-clauses
+    - include: tsql-inside-event-session-statement
     - include: inside-create-common-statement
 
-  tsql-event-session-clauses:
+  tsql-inside-event-session-statement:
     # ON, { ADD | DROP } { EVENT | TARGET } and WITH ( <event session options> [ , ... ] ) of
     # CREATE | ALTER EVENT SESSION
     # (only DROP EVENT | TARGET <specifier> is an action: DROP EVENT SESSION | NOTIFICATION starts
@@ -1396,7 +1396,7 @@ contexts:
     - match: \b(?i:provider)\b
       scope: storage.type.tsql
       set: maybe-other-name
-    - include: tsql-assembly-or-file-sources
+    - include: tsql-assembly-or-file-source
     - include: else-pop
 
   tsql-inside-create-key-with-clause:
@@ -1671,10 +1671,10 @@ contexts:
     - match: \b(?i:windows)\b
       scope: storage.type.tsql
       pop: 1
-    - include: tsql-principal-sources
+    - include: tsql-principal-source
     - include: else-pop
 
-  tsql-principal-sources:
+  tsql-principal-source:
     # CERTIFICATE <certificate name> | ASYMMETRIC KEY <asymmetric key name> | EXTERNAL PROVIDER
     - include: tsql-certificate-or-key
     - match: \b(?i:external)\b
@@ -2029,10 +2029,10 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-resource-pool-statement:
-    - include: tsql-resource-pool-with-clauses
+    - include: tsql-resource-pool-with-clause
     - include: inside-create-common-statement
 
-  tsql-resource-pool-with-clauses:
+  tsql-resource-pool-with-clause:
     # <resource pool with clause> ::= WITH ( <resource pool option> [ , ... ] )
     # (of CREATE | ALTER [ EXTERNAL ] RESOURCE POOL)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-resource-pool-transact-sql
@@ -2344,10 +2344,10 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-security-policy-statement:
-    - include: tsql-security-policy-clauses
+    - include: tsql-inside-security-policy-statement
     - include: inside-create-common-statement
 
-  tsql-security-policy-clauses:
+  tsql-inside-security-policy-statement:
     # <security policy clause> ::= { ADD | ALTER | DROP } [ FILTER | BLOCK ] PREDICATE ...
     #   | WITH ( STATE = { ON | OFF } [ , ] [ SCHEMABINDING = { ON | OFF } ] )
     #   | NOT <for replication clause>
@@ -2582,7 +2582,7 @@ contexts:
     - match: \b(?i:logon|[a-z]+(?:_[a-z]+)+)\b
       scope: constant.language.event.tsql
     - include: comma-separators
-    - include: tsql-replication-modifiers
+    - include: tsql-replication-modifier
 
   tsql-trigger-on-clause:
     - match: \b(?i:on)\b
@@ -2649,7 +2649,7 @@ contexts:
     - match: \b(?i:login)\b
       scope: storage.type.tsql
       set: expect-role-name
-    - include: tsql-principal-sources
+    - include: tsql-principal-source
     - include: else-pop
 
   tsql-inside-create-user-without-clause:
@@ -2712,10 +2712,10 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-inside-create-workload-group-statement:
-    - include: tsql-workload-group-clauses
+    - include: tsql-inside-workload-group-statement
     - include: inside-create-common-statement
 
-  tsql-workload-group-clauses:
+  tsql-inside-workload-group-statement:
     # <workload group clause> ::= [ WITH ( <workload group option> [ , ... ] ) ]
     #   [ USING <pool clause> ]
     # <workload group option> ::= IMPORTANCE = { LOW | MEDIUM | HIGH }
@@ -3603,7 +3603,7 @@ contexts:
     - match: \b(?i:add|drop{{alter_clause_lookahead}})\b
       scope: keyword.other.ddl.sql
 
-  tsql-alter-set-option-clauses:
+  tsql-alter-set-option-clause:
     # SET <option> [ , ... ] | SET ( <option> [ , ... ] ) [ WITH ( <option> [ , ... ] ) ]
     #   of ALTER EXTERNAL DATA SOURCE | LANGUAGE | LIBRARY | MODEL
     # (SET ends the statement: its options end before the next statement, e.g. SET NOCOUNT ON)
@@ -3674,8 +3674,8 @@ contexts:
         - maybe-other-name
 
   tsql-inside-alter-audit-statement:
-    # (REMOVE WHERE: the WHERE of tsql-audit-clauses without a predicate)
-    - include: tsql-audit-clauses
+    # (REMOVE WHERE: the WHERE of tsql-inside-audit-statement without a predicate)
+    - include: tsql-inside-audit-statement
     - match: \b(?i:remove)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:modify)\b
@@ -3708,7 +3708,7 @@ contexts:
     #   | <alter database audit specification statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-specification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-audit-specification-transact-sql
-    - include: tsql-audit-specification-clauses
+    - include: tsql-inside-audit-specification-statement
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER AVAILABILITY GROUP STATEMENTS ]#################################
@@ -3748,7 +3748,7 @@ contexts:
     - match: \b(?i:grant|deny)\b
       scope: keyword.other.sql
       push: tsql-maybe-create-any-database-privilege
-    - include: tsql-availability-group-clauses
+    - include: tsql-inside-availability-group-statement
     # SET ( <set option specification> [ , ... ] )
     - include: tsql-option-groups
     - include: inside-alter-common-statement
@@ -3923,7 +3923,7 @@ contexts:
 
   tsql-inside-alter-data-source-statement:
     # <alter data source statement> ::= <alter external data source statement>
-    - include: tsql-alter-set-option-clauses
+    - include: tsql-alter-set-option-clause
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER ENDPOINT STATEMENTS ]###########################################
@@ -3977,7 +3977,7 @@ contexts:
       push:
         - tsql-maybe-event-session-state-value
         - tsql-maybe-assignment-operator
-    - include: tsql-event-session-clauses
+    - include: tsql-inside-event-session-statement
     - include: inside-alter-common-statement
 
   tsql-maybe-event-session-state-value:
@@ -4116,7 +4116,7 @@ contexts:
       push: tsql-maybe-start-population-value
     - match: \b(?i:stop|pause|resume|population|statistical_semantics)\b
       scope: keyword.other.ddl.sql
-    - include: tsql-alter-set-option-clauses
+    - include: tsql-alter-set-option-clause
     - include: tsql-option-list-with-clauses
     - include: inside-alter-index-statement
 
@@ -4197,7 +4197,7 @@ contexts:
 
   tsql-inside-alter-language-statement:
     - include: authorization-clauses
-    - include: tsql-alter-set-option-clauses
+    - include: tsql-alter-set-option-clause
     - match: \b(?i:add)\b
       scope: keyword.other.ddl.sql
     - match: \b(?i:remove)\b
@@ -4236,7 +4236,7 @@ contexts:
 
   tsql-inside-alter-library-statement:
     - include: authorization-clauses
-    - include: tsql-alter-set-option-clauses
+    - include: tsql-alter-set-option-clause
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER LOGIN STATEMENTS ]##############################################
@@ -4308,7 +4308,7 @@ contexts:
         - maybe-other-name
 
   tsql-inside-alter-model-statement:
-    - include: tsql-alter-set-option-clauses
+    - include: tsql-alter-set-option-clause
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER QUEUE STATEMENTS ]##############################################
@@ -4426,7 +4426,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-resource-pool-statement:
-    - include: tsql-resource-pool-with-clauses
+    - include: tsql-resource-pool-with-clause
     - include: inside-alter-common-statement
 
   tsql-resource-governor-meta:
@@ -4661,7 +4661,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-security-policy-statement:
-    - include: tsql-security-policy-clauses
+    - include: tsql-inside-security-policy-statement
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER SERVICE STATEMENTS ]############################################
@@ -4803,7 +4803,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-workload-group-statement:
-    - include: tsql-workload-group-clauses
+    - include: tsql-inside-workload-group-statement
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER XML SCHEMA COLLECTION STATEMENTS ]##############################
@@ -6490,10 +6490,10 @@ contexts:
   tsql-inside-function-for-clause:
     # <function for clause> ::= FOR REPLICATION
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
-    - include: tsql-replication-modifiers
+    - include: tsql-replication-modifier
     - include: else-pop
 
-  tsql-replication-modifiers:
+  tsql-replication-modifier:
     # FOR REPLICATION (of NOT FOR REPLICATION)
     - match: \b(?i:replication)\b
       scope: storage.modifier.tsql

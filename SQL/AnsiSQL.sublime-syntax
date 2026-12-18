@@ -130,7 +130,7 @@ contexts:
     #   <interval qualifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-value-expression
     - meta_prepend: true
-    - include: interval-qualifiers
+    - include: interval-qualifier
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
@@ -167,7 +167,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-element-reference
     - meta_prepend: true
     - include: collection-constructor-begin
-    - include: dereference-operators
+    - include: dereference-operator
 
 ###############################################################################
 

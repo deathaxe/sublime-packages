@@ -391,7 +391,7 @@ contexts:
       push:
         - with-clause-meta
         - cql-inside-alter-table-with-clause
-    - include: alter-rename-clauses
+    - include: alter-rename-clause
 
   alter-column-action:
     # <alter column action> ::= <column mask> | DROP MASKED
@@ -418,7 +418,7 @@ contexts:
         - expect-type
         - expect-column-declaration-name
         - maybe-if-exists-clause
-    - include: alter-rename-clauses
+    - include: alter-rename-clause
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
