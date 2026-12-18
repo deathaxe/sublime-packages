@@ -19176,6 +19176,66 @@ DBCC FREEPROCCACHE;
 --^^ keyword.other.verb.admin.sql
 --   ^^^^^^^^^^^^^ support.function.dbcc.tsql
 
+-- KILL <unit of work id> WITH COMMIT ;
+KILL 'D5499C66-E398-45CA-BF7E-DC9C194B48CF' WITH COMMIT;
+-- <- meta.statement.kill.sql keyword.other.verb.admin.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.kill.sql - meta.clause.with
+--                                          ^^^^^^^^^^^ meta.statement.kill.sql meta.clause.with.sql - meta.statement.transaction
+--                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                          ^^^^ keyword.other.sql
+--                                               ^^^^^^ constant.language.with.tsql
+
+-- KILL <unit of work id> WITH ROLLBACK ;
+KILL 'D5499C66-E398-45CA-BF7E-DC9C194B48CF' WITH
+-- <- meta.statement.kill.sql keyword.other.verb.admin.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.kill.sql - meta.clause.with
+--                                          ^^^^ meta.statement.kill.sql meta.clause.with.sql keyword.other.sql
+ROLLBACK;
+-- <- meta.statement.kill.sql meta.clause.with.sql constant.language.with.tsql - meta.statement.transaction
+--^^^^^^ meta.statement.kill.sql meta.clause.with.sql - meta.statement.transaction
+--      ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+
+-- KILL <session id> (unterminated)
+-- COMMIT ;
+KILL 54
+-- <- meta.statement.kill.sql keyword.other.verb.admin.sql
+--^^^^^ meta.statement.kill.sql
+--   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+COMMIT;
+-- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql - meta.statement.kill
+--^^^^ meta.statement.transaction.sql - meta.statement.kill
+--    ^ - meta.statement
+
+-- KILL <session id> WITH ; (incomplete)
+KILL 54 WITH;
+-- <- meta.statement.kill.sql keyword.other.verb.admin.sql - meta.clause.with
+--^^^^^^ meta.statement.kill.sql - meta.clause.with
+--      ^^^^ meta.statement.kill.sql meta.clause.with.sql keyword.other.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
+
+-- KILL <session id> (unterminated)
+-- WITH <common table expression> <select statement> ;
+KILL 54
+-- <- meta.statement.kill.sql keyword.other.verb.admin.sql
+--^^^^^ meta.statement.kill.sql
+WITH c AS (SELECT 1 AS a) SELECT a FROM c;
+-- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql - meta.statement.kill
+--   ^ meta.statement.select.sql meta.clause.with.sql meta.cte-table-name.sql - meta.statement.kill
+
+-- KILL <unit of work id> WITH STATUSONLY (unterminated)
+-- ROLLBACK ;
+KILL 'D5499C66-E398-45CA-BF7E-DC9C194B48CF' WITH STATUSONLY
+-- <- meta.statement.kill.sql keyword.other.verb.admin.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.kill.sql - meta.clause.with
+--                                          ^^^^^^^^^^^^^^^ meta.statement.kill.sql meta.clause.with.sql
+--                                          ^^^^ keyword.other.sql
+--                                               ^^^^^^^^^^ constant.language.with.tsql
+ROLLBACK;
+-- <- meta.statement.transaction.sql keyword.other.verb.tcl.sql - meta.statement.kill - meta.clause.with
+--^^^^^^ meta.statement.transaction.sql - meta.statement.kill - meta.clause.with
+--      ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- MERGE statements
 -- ----------------------------------------------------------------------------

@@ -5159,7 +5159,7 @@ contexts:
         - tsql-inside-admin-statement
         - tsql-maybe-dbcc-command
     # <kill statement> ::= KILL { <session id> | <unit of work id> }
-    #   [ WITH STATUSONLY ]
+    #   [ <kill with clause> ]
     # <session id> ::= <unsigned integer>
     # <unit of work id> ::= <string literal>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/kill-transact-sql
@@ -5167,7 +5167,7 @@ contexts:
       scope: keyword.other.verb.admin.sql
       set:
         - tsql-kill-meta
-        - tsql-inside-admin-statement
+        - tsql-inside-kill-statement
     # <reconfigure statement> ::= RECONFIGURE [ WITH OVERRIDE ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/reconfigure-transact-sql
     - match: \b(?i:reconfigure)\b
@@ -5224,6 +5224,26 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/database-console-commands/dbcc-transact-sql
     - include: pop-before-statement-end
     - include: tsql-with-simple-option-list
+
+  tsql-inside-kill-statement:
+    # [ <argument> ] [ WITH <option> [ , ... ] ]
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-inside-kill-with-clause
+    - include: expressions
+
+  tsql-inside-kill-with-clause:
+    # <kill with clause> ::= WITH { STATUSONLY | COMMIT | ROLLBACK }
+    # (one option: a COMMIT | ROLLBACK after it starts the next statement)
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/kill-transact-sql
+    - match: \b(?i:commit|rollback|statusonly)\b
+      scope: constant.language.with.tsql
+      pop: 1
+    - include: tsql-inside-admin-with-clause
 
   tsql-kill-meta:
     - meta_include_prototype: false
