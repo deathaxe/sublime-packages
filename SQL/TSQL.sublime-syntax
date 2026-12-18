@@ -7330,6 +7330,13 @@ contexts:
 
 ###[ OBJECTS ]#################################################################
 
+  expect-column-alias-name:
+    # <column alias> ::= <identifier> | ' <column alias> '
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql
+    - meta_prepend: true
+    - match: (?=')
+      set: [column-alias-name-meta, single-quoted-identifier-part]
+
   expect-cursor-name:
     # see <open statement>: [ GLOBAL ] <cursor name>
     - meta_prepend: true
@@ -7376,12 +7383,6 @@ contexts:
       captures:
         1: punctuation.accessor.dot.tsql
     - include: tsql-square-bracketed-identifier-part
-    - include: single-quoted-identifier-part
-
-  inside-single-quoted-identifier-part:
-    - meta_prepend: true
-    - match: \'\'
-      scope: constant.character.escape.tsql
 
   tsql-square-bracketed-identifier-part:
     # <delimited identifier> ::= '[' <identifier> ']'
@@ -7532,7 +7533,7 @@ contexts:
 
 variables:
 
-  identifier_begin: (?=['"\[\w])
+  identifier_begin: (?=["\[\w])
 
   # numeric literals: no octal/binary integers, no underscores (0x binary constants
   # have their own rule)

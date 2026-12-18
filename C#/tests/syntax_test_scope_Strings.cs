@@ -580,10 +580,10 @@ var query = @$"SELECT * from '{table}' WHERE foo LIKE ""{value}"" AND bar LIKE "
 ///            ^^^^^^ keyword.other.verb.dml.sql
 ///                   ^ constant.other.wildcard.asterisk.sql
 ///                     ^^^^ keyword.other.sql
-///                          ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
+///                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 ///                           ^^^^^^^ meta.interpolation.cs
 ///                            ^^^^^ source.cs variable.other.cs
-///                                  ^ meta.table-name.sql punctuation.definition.identifier.end.sql
+///                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 ///                                    ^^^^^ keyword.other.sql
 ///                                          ^^^ meta.column-name.sql
 ///                                              ^^^^ keyword.operator.comparison.sql

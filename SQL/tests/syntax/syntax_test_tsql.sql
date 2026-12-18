@@ -25312,9 +25312,13 @@ SELECT dbo.[f]]x](1), "s"."g"(2) FROM t;
 SELECT 1 AS 'e''f';
 --          ^^^^^^ meta.alias.column.sql
 --          ^ punctuation.definition.identifier.begin.sql
---            ^^ constant.character.escape.tsql
+--            ^^ constant.character.escape.sql
 --               ^ punctuation.definition.identifier.end.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- SELECT <column name> FROM <string literal>  (single quotes delimit only column aliases)
+SELECT a FROM 'x';
+--            ^^^ string.quoted.single.sql - meta.table-name - punctuation.definition.identifier
 
 -- SELECT <delimited type name> :: <method name> ( <expression> [ , ... ] )
 SELECT [geography]::Point(1, 2, 4326);
