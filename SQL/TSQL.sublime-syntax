@@ -4937,7 +4937,9 @@ contexts:
 
   tsql-maybe-statistics-name:
     - include: pop-before-statement-end
-    - include: expect-index-name
+    - match: '{{identifier_begin}}'
+      set: [index-name-meta, single-identifier]
+    - include: else-pop
 
 ###[ DML CLAUSES ]#############################################################
 

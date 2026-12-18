@@ -5722,6 +5722,13 @@ CREATE SCHEMA AUTHORIZATION u;
 --                          ^ meta.role-name.sql
 --                           ^ punctuation.terminator.statement.sql
 
+-- CREATE SCHEMA (incomplete: the schema name is missing)
+CREATE SCHEMA ;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^^^ meta.statement.create.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^ meta.schema.sql keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE SEQUENCE statements
 -- ----------------------------------------------------------------------------
@@ -8988,6 +8995,13 @@ DROP TRANSFORMS g FOR t1 RESTRICT;
 --                    ^^ support.type.sql
 --                       ^^^^^^^^ keyword.other.sql
 --                               ^ punctuation.terminator.statement.sql
+
+-- DROP TRANSFORM (incomplete: the transforms to be dropped are missing)
+DROP TRANSFORM ;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql
+--^^^^^^^^^^^^^ meta.statement.drop.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^^^^ meta.transform.sql keyword.other.ddl.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSLATION statements

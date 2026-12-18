@@ -26454,6 +26454,16 @@ CLOSE c;
 --    ^ meta.column-name.sql
 --     ^ punctuation.terminator.statement.sql
 
+-- UPDATE STATISTICS <table name> ( <statistics name> [ , ... ] ) WITH <update statistics option>
+UPDATE STATISTICS t (s, i) WITH FULLSCAN;
+-- <- meta.statement.update.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                      ^ - meta.statement
+--                ^ meta.table-name.sql
+--                  ^ meta.group.sql punctuation.section.group.begin.sql
+--                       ^ meta.group.sql punctuation.section.group.end.sql
+--                         ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- USE statements
 -- ----------------------------------------------------------------------------

@@ -3252,8 +3252,9 @@ contexts:
 
   pgsql-maybe-exit-label-name:
     - include: pop-before-when
-    - match: (?=\S)
-      set: expect-label-name
+    - match: '{{identifier_begin}}'
+      set: [label-name-meta, single-identifier]
+    - include: else-pop
 
   pgsql-maybe-exit-when-keyword:
     # (the statement list goes on with the condition, an expression)

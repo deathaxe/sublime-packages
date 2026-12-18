@@ -834,7 +834,9 @@ contexts:
   maybe-schema-creation-name:
     - match: (?=\b(?i:authorization)\b)
       pop: 1
-    - include: expect-database-creation-name
+    - match: '{{identifier_begin}}'
+      set: [database-creation-name-meta, single-identifier]
+    - include: else-pop
 
   schema-meta:
     - meta_include_prototype: false
@@ -1980,8 +1982,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transforms-to-be-dropped
     - include: all-constant
     - include: pop-before-for
-    - match: (?=\S)
-      set: expect-group-name
+    - match: '{{identifier_begin}}'
+      set: [group-name-meta, single-identifier]
+    - include: else-pop
 
 ###[ DDL DROP TRANSLATION STATEMENTS ]#########################################
 
@@ -4007,9 +4010,11 @@ contexts:
   maybe-existing-window-name:
     # <existing window name> ::= <window name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#existing-window-name
-    - match: (?=\)|\b(?:(?i:partition|order)|{{window_frame_units}})\b)
+    - match: (?=\b(?:(?i:partition|order)|{{window_frame_units}})\b)
       pop: 1
-    - include: expect-window-name
+    - match: '{{identifier_begin}}'
+      set: [window-name-meta, single-identifier]
+    - include: else-pop
 
 ###[ DML WITH CLAUSES ]########################################################
 
@@ -4813,7 +4818,9 @@ contexts:
     - match: \b(?i:not)\b
       scope: keyword.operator.logical.sql
       set: maybe-not-found-keyword
-    - include: expect-variable-name
+    - match: '{{identifier_begin}}'
+      set: [variable-name-meta, single-identifier]
+    - include: else-pop
 
   maybe-not-found-keyword:
     - match: \b(?i:found)\b
@@ -7718,7 +7725,9 @@ contexts:
       pop: 1
     - include: table-timespecs
     - include: as-table-name-clause
-    - include: expect-table-alias-name
+    - match: '{{identifier_begin}}'
+      set: [maybe-after-table-alias-name, table-alias-name-meta, single-identifier]
+    - include: else-pop
 
   row-pattern-recognition-clauses:
     # <row pattern recognition clause> ::= MATCH_RECOGNIZE ( [ PARTITION BY ... ] [ ORDER BY ... ]
