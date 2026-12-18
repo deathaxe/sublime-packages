@@ -1654,6 +1654,8 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/uninstall-plugin.html
     # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/install-plugin
     # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/uninstall-plugin
+    # <uninstall soname statement> ::= UNINSTALL SONAME [ IF EXISTS ] <string literal>
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/uninstall-soname
     # <import table statement> ::= IMPORT TABLE FROM <sdi file> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
     - match: \b(?i:import)\b
@@ -1698,10 +1700,11 @@ contexts:
 
   mysql-inside-administration-statement:
     # <administration statement> ::= <install statement> | <uninstall component statement>
-    #   | <uninstall plugin statement> | <import table statement>
+    #   | <uninstall plugin statement> | <uninstall soname statement> | <import table statement>
     # (their operands are scanned as expressions up to the statement end)
     # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
     # https://dev.mysql.com/doc/refman/26.10/en/uninstall-plugin.html
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/uninstall-soname
     # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
     - include: pop-before-statement-end
     - include: expressions
@@ -1746,6 +1749,9 @@ contexts:
       set:
         - maybe-other-name
         - maybe-if-exists-clause
+    - match: \b(?i:soname)\b
+      scope: keyword.other.sql
+      set: maybe-if-exists-clause
     - include: else-pop
 
   mysql-restart-statement-meta:
