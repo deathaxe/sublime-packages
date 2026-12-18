@@ -35,7 +35,8 @@ contexts:
     #   ON <table name> ( <index identifier> )
     #   [ USING <index type> [ WITH OPTIONS = <map literal> ] ]
     # <create function statement> ::= CREATE [ OR REPLACE ] FUNCTION [ IF NOT EXISTS ]
-    #   <function name> ( <arguments declaration> ) { CALLED | RETURNS NULL } ON NULL INPUT
+    #   <function name> ( <parameter name> <data type> [ , ... ] )
+    #   { CALLED | RETURNS NULL } ON NULL INPUT
     #   RETURNS <data type> LANGUAGE <identifier> AS <string literal>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
@@ -49,7 +50,7 @@ contexts:
 
   cql-create-aggregate:
     # <create aggregate statement> ::= CREATE [ OR REPLACE ] AGGREGATE [ IF NOT EXISTS ]
-    #   <function name> ( <arguments signature> ) SFUNC <function name> STYPE <data type>
+    #   <function name> ( <data type> [ , ... ] ) SFUNC <function name> STYPE <data type>
     #   [ FINALFUNC <function name> ] [ INITCOND <term> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-aggregate-statement
     - match: \b(?i:aggregate)\b
@@ -229,6 +230,7 @@ contexts:
     # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
     #   [ USING <update parameter> [ AND <update parameter> ... ] ]
     #   <modification statement> [ ; <modification statement> ... ] APPLY BATCH
+    # <modification statement> ::= <insert statement> | <update statement> | <delete statement>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
     - match: \b(?i:begin)\b
       scope: keyword.other.verb.dml.sql
@@ -302,7 +304,7 @@ contexts:
     - include: sql-fragments
 
   cql-inside-copy-with-clause:
-    # <copy with clause> ::= WITH <copy option> = <expression> [ AND ... ]
+    # <copy with clause> ::= WITH <option name> = <expression> [ AND ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
     - include: cql-with-option-list
     - include: else-pop
@@ -452,7 +454,8 @@ contexts:
 ###[ DML INSERT STATEMENTS ]###################################################
 
   inside-insert-statement:
-    # <insert statement> ::= INSERT INTO <table name> { <names values> | <json clause> }
+    # <insert statement> ::= INSERT INTO <table name>
+    #   { <insert columns and source> | <json clause> }
     #   [ IF NOT EXISTS ] [ USING <update parameter> [ AND <update parameter> ... ] ]
     # <json clause> ::= JSON <string literal> [ DEFAULT { NULL | UNSET } ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#insert-statement
@@ -485,9 +488,10 @@ contexts:
       push: cql-maybe-allow-filtering-keyword
 
   maybe-select-modifiers:
-    # <select statement> ::= SELECT [ JSON | DISTINCT ] { <select clause> | * }
+    # <select statement> ::= SELECT [ JSON | DISTINCT ]
+    #   { <expression> [ AS <column alias> ] [ , ... ] | * }
     #   FROM <table name> [ WHERE <where clause> ] [ GROUP BY <group by clause> ]
-    #   [ ORDER BY <ordering clause> ]
+    #   [ ORDER BY <column name> [ <ordering specification> ] [ , ... ] ]
     #   [ PER PARTITION LIMIT { <unsigned integer> | <bind marker> } ]
     #   [ LIMIT { <unsigned integer> | <bind marker> } ] [ ALLOW FILTERING ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
@@ -668,8 +672,7 @@ contexts:
 
   column-modifiers:
     - meta_prepend: true
-    # <column definition> ::= <column name> <data type> [ STATIC ] [ <column mask> ]
-    #   [ PRIMARY KEY ]
+    # <column definition> ::= <column name> <data type> [ STATIC ] [ PRIMARY KEY ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#static-column
     - match: \b(?i:static)\b
       scope: storage.modifier.cql
@@ -876,15 +879,11 @@ contexts:
 
   built-in-type:
     - meta_prepend: true
-    # <collection type> ::= MAP <less than operator> <data type> , <data type>
-    #   <greater than operator>
-    #   | SET <less than operator> <data type> <greater than operator>
-    #   | LIST <less than operator> <data type> <greater than operator>
-    # <tuple type> ::= TUPLE <less than operator> <data type> [ , <data type> ... ]
-    #   <greater than operator>
-    # <vector type> ::= VECTOR <less than operator> <data type> , <unsigned integer>
-    #   <greater than operator>
-    # FROZEN <less than operator> <data type> <greater than operator>
+    # <collection type> ::= MAP '<' <data type> , <data type> '>' | SET '<' <data type> '>'
+    #   | LIST '<' <data type> '>'
+    # <tuple type> ::= TUPLE '<' <data type> [ , <data type> ... ] '>'
+    # <vector type> ::= VECTOR '<' <data type> , <unsigned integer> '>'
+    # FROZEN '<' <data type> '>'
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#tuples
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#vectors
@@ -942,7 +941,7 @@ contexts:
 
   strings:
     - meta_prepend: true
-    # <string literal> ::= ' ... ' | $$ <any character other than $$> $$
+    # <string literal> ::= ' ... ' | $$ [ <character> ... ] $$ (no $$ inside)
     # <fully qualified class name> ::= <string literal>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
     - include: dollar-quoted-strings
@@ -956,7 +955,7 @@ contexts:
 
   logical-operators:
     - meta_append: true
-    # <operator> ::= = | < | > | <= | >= | != | IN | CONTAINS | CONTAINS KEY
+    # <operator> ::= = | != | '<' | '>' | '<=' | '>=' | IN | CONTAINS | CONTAINS KEY
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#where-clause
     - match: \b(?i:contains)\b
       scope: keyword.operator.comparison.sql
