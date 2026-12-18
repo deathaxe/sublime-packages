@@ -7513,7 +7513,7 @@ contexts:
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   braces-end:
-    # used by MySQL and Cassandra
+    # used by MySQL
     - match: \}
       scope: punctuation.section.braces.end.sql
       pop: 1
@@ -8978,7 +8978,7 @@ contexts:
     - include: else-pop
 
   maybe-rename-column-to:
-    # used by MySQL and Cassandra
+    # used by MySQL
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set:
@@ -9816,7 +9816,7 @@ contexts:
 ###[ IDENTIFIERS ]#############################################################
 
   backtick-quoted-identifier-part:
-    # used by MySQL and Cassandra
+    # used by MySQL
     - match: \`
       scope: punctuation.definition.identifier.begin.sql
       set: inside-backtick-quoted-identifier-part

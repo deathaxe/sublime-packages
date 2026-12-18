@@ -1130,7 +1130,7 @@ CREATE INDEX rnumbers_idx ON cycling.race_starts (FULL(rnumbers));
 --                                                               ^ punctuation.terminator.statement.sql
 
 -- CREATE INDEX <index name> ON <table name> ( <quoted column name> )
-CREATE INDEX i ON t (`c`);
+CREATE INDEX i ON t ("c");
 --                   ^^^ meta.index.sql meta.group.sql meta.column-name.sql
 --                   ^ punctuation.definition.identifier.begin.sql
 --                     ^ punctuation.definition.identifier.end.sql
@@ -1949,7 +1949,7 @@ CREATE TABLE IF NOT EXISTS date_by_userid (
 --              ^^^^^^^ storage.modifier
 --                      ^^^ storage.modifier
 --                         ^ punctuation.separator.sequence
-    `date` timestamp
+    "date" timestamp
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^ meta.column-name

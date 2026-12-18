@@ -975,10 +975,6 @@ contexts:
       pop: 1
     - include: string-prototype
 
-  identifier-part:
-    - meta_prepend: true
-    - include: backtick-quoted-identifier-part
-
 ###[ LITERALS ]################################################################
 
   literals-and-variables:
@@ -1042,10 +1038,6 @@ variables:
 
   # $$ strings have no tag
   dollar_quote_tag: ''
-  # identifiers may be quoted with backticks (see identifier-part)
-  identifier_begin: (?=["`\w])
-  identifier_part_for_lookahead: |-
-    (?x: \b\w+ | `(?:[^`]|``)*` | "(?:[^"]|"")*" )
   # numeric literals: 0x blobs, no octal/binary integers, no underscores
   # <unsigned integer> ::= <digit>...
   # <blob> ::= 0 { x | X } <hexit>...
