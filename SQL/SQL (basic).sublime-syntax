@@ -7996,7 +7996,7 @@ contexts:
     # see <specific routine designator>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
     - match: \b{{routine_type_modifiers}}\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
     - match: \b{{routine_types}}\b
       scope: keyword.other.sql
       set:
@@ -8504,7 +8504,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-type
     # https://www.postgresql.org/docs/current/sql-createcast.html
     - match: \b{{routine_type_modifiers}}\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
     - match: \b{{routine_types}}\b
       scope: keyword.other.sql
       set:

@@ -2303,7 +2303,7 @@ CREATE CAST (t1 AS t2) WITH SPECIFIC FUNCTION sf AS ASSIGNMENT;
 --                 ^^ support.type.sql
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^ keyword.other.sql
---                          ^^^^^^^^ storage.modifier.sql
+--                          ^^^^^^^^ keyword.other.sql
 --                                   ^^^^^^^^ keyword.other.sql
 --                                            ^^ meta.procedure-name.sql
 --                                               ^^ keyword.operator.assignment.as.sql
@@ -2325,7 +2325,7 @@ CREATE CAST (t1 AS t2) WITH CONSTRUCTOR METHOD meth AS ASSIGNMENT;
 --                 ^^ support.type.sql
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^ keyword.other.sql
---                          ^^^^^^^^^^^ storage.modifier.sql
+--                          ^^^^^^^^^^^ keyword.other.sql
 --                                      ^^^^^^ keyword.other.sql
 --                                             ^^^^ meta.procedure-name.sql
 --                                                  ^^ keyword.operator.assignment.as.sql
@@ -2347,7 +2347,7 @@ CREATE CAST (t1 AS t2) WITH INSTANCE METHOD meth AS ASSIGNMENT;
 --                 ^^ support.type.sql
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^ keyword.other.sql
---                          ^^^^^^^^ storage.modifier.sql
+--                          ^^^^^^^^ keyword.other.sql
 --                                   ^^^^^^ keyword.other.sql
 --                                          ^^^^ meta.procedure-name.sql
 --                                               ^^ keyword.operator.assignment.as.sql
@@ -2369,7 +2369,7 @@ CREATE CAST (t1 AS t2) WITH STATIC METHOD meth FOR me AS ASSIGNMENT;
 --                 ^^ support.type.sql
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^ keyword.other.sql
---                          ^^^^^^ storage.modifier.sql
+--                          ^^^^^^ keyword.other.sql
 --                                 ^^^^^^ keyword.other.sql
 --                                        ^^^^ meta.procedure-name.sql
 --                                             ^^^ keyword.other.sql
@@ -3178,7 +3178,7 @@ CREATE ORDERING FOR t ORDER FULL BY MAP WITH SPECIFIC FUNCTION sf ;
 --                                                                ^ - meta.statement - meta.ordering
 --                                  ^^^ keyword.other.sql
 --                                      ^^^^ keyword.other.sql
---                                           ^^^^^^^^ storage.modifier.sql
+--                                           ^^^^^^^^ keyword.other.sql
 --                                                    ^^^^^^^^ keyword.other.sql
 --                                                             ^^ meta.procedure-name.sql
 
@@ -9547,7 +9547,7 @@ GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 --^^^ keyword.other.verb.dcl.sql
 --    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.other.sql
---               ^^^^^^^^ storage.modifier.sql
+--               ^^^^^^^^ keyword.other.sql
 --                        ^^^^^^^^ keyword.other.sql
 --                                 ^^ meta.procedure-name.sql
 --                                    ^^ keyword.other.sql
@@ -9734,7 +9734,7 @@ GRANT EXECUTE ON INSTANCE METHOD m ( INT ) FOR p TO u ;
 --                                 ^^^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql
 --                                        ^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
 --                                                    ^ - meta.statement
---               ^^^^^^^^ storage.modifier.sql
+--               ^^^^^^^^ keyword.other.sql
 --                        ^^^^^^ keyword.other.sql
 --                               ^ meta.procedure-name.sql
 --                                   ^^^ storage.type.sql
