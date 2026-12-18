@@ -261,7 +261,7 @@ contexts:
 
   mysql-schema-options:
     # see <create database statement>
-    - match: \b{{database_option_words}}\b
+    - match: \b{{database_option_keywords}}\b
       scope: variable.parameter.database.sql
     - match: \b(?i:charset|set)\b
       scope: variable.parameter.database.sql
@@ -613,7 +613,7 @@ contexts:
   expect-alter-schema-name:
     # the database name is optional
     - meta_prepend: true
-    - match: (?=\b(?:{{database_option_words}}|(?i:charset|collate|upgrade))\b)
+    - match: (?=\b(?:{{database_option_keywords}}|(?i:charset|collate|upgrade))\b)
       pop: 1
 
   inside-alter-schema-statement:
@@ -682,7 +682,7 @@ contexts:
     # drop args
     # <drop behavior> ::= CASCADE | RESTRICT
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
-    - match: \b{{behaviors}}\b
+    - match: \b{{drop_behaviors}}\b
       scope: keyword.other.sql
     # partition commands
     # <partition option> ::= ... | CHECK PARTITION { <partition name> [ , ... ] | ALL }
@@ -1260,7 +1260,7 @@ contexts:
     - match: \b(?i:values?)\b
       scope: keyword.other.sql
       set: mysql-replace-columns-and-source
-    - match: (?=\b{{subquery_start}}\b)
+    - match: (?=\b{{subquery_begin}}\b)
       push: maybe-statement
     - include: dml-clauses
     - include: sql-fragments
@@ -2637,7 +2637,7 @@ contexts:
     - include: transition-variables
     # see <temporal interval>
     - include: mysql-intervals
-    - match: \b{{other_keywords}}\b
+    - match: \b{{expression_keywords}}\b
       scope: keyword.other.sql
     - match: \b{{string_functions}}\b
       scope: support.function.string.sql
@@ -2724,7 +2724,7 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
     - include: constraint-clauses
     - include: mysql-alter-table-add-index-key
-    - match: \b{{ddl_target_index_modifier}}\b
+    - match: \b{{ddl_target_index_modifiers}}\b
       scope: storage.modifier.sql
       set: mysql-alter-table-add-index-kind
 
@@ -4266,9 +4266,9 @@ variables:
   ddl_target_other_prefixes: (?i:json|relational|duality|masking|undo)
   # [ UNDO ] TABLESPACE, LIBRARY, MASKING POLICY
   # (AGGREGATE FUNCTION: loadable functions)
-  ddl_target_function_modifier: (?i:aggregate|specific)
+  ddl_target_function_modifiers: (?i:aggregate|specific)
 
-  ddl_target_index_modifier: |-
+  ddl_target_index_modifiers: |-
     (?xi: fulltext | spatial | unique )
 
   type_modifiers: |-
@@ -4278,7 +4278,7 @@ variables:
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
     | begin | declare | describe | end | lock | rename | show )
   # TABLE <table name> is a query expression (TABLE statement)
-  subquery_start: (?i:select|with|values|table)
+  subquery_begin: (?i:select|with|values|table)
   # LOCK IN SHARE MODE is a locking clause of SELECT, not a LOCK statement
   additional_select_statement_end: |-
     (?:(?!(?i:lock\s+in)\b){{additional_statement_begin}})(?!\s*\()
@@ -4291,11 +4291,11 @@ variables:
   # no FOR loop
   psm_end_loop_keywords: (?i:loop|repeat|while)
 
-  other_keywords: |-
+  expression_keywords: |-
     (?xi: close | cursor | deallocate | delimiter | execute | fetch
     | for | found | open | prepare | with )
 
-  database_option_words: (?i:character|default|encryption|read)
+  database_option_keywords: (?i:character|default|encryption|read)
 
   partition_parameters: (?i:max_rows|min_rows|nodegroup)
 
@@ -4426,6 +4426,6 @@ variables:
   additional_privilege_keywords: |-
     (?xi: client | event | file | index | process | reload | replication | slave | super )
   # (DO, MATCH_RECOGNIZE, NATURAL, OUTPUT, TABLESAMPLE, WITH: base)
-  table_alias_stop: |-
+  table_alias_end: |-
     (?xi: do | force | ignore | into | match_recognize | natural | on | output | straight_join
     | tablesample | use | using | with )

@@ -213,7 +213,7 @@ contexts:
     - include: create-view
     - include: create-other
     # see <create view statement>
-    - match: \b{{ddl_target_other_modifier}}\b
+    - match: \b{{ddl_target_other_modifiers}}\b
       scope: storage.modifier.sql
     - include: else-pop
 
@@ -221,8 +221,8 @@ contexts:
     # modifiers and first words of multi-word object types
     # (GLOBAL TEMPORARY TABLE, UNIQUE INDEX, SPECIFIC FUNCTION, CHARACTER SET, ...)
     - match: |-
-        (?x)\b(?: {{ddl_target_table_modifier}} | {{ddl_target_index_modifier}}
-                | {{ddl_target_function_modifier}} | {{ddl_target_other_prefixes}} )\b
+        (?x)\b(?: {{ddl_target_table_modifiers}} | {{ddl_target_index_modifiers}}
+                | {{ddl_target_function_modifiers}} | {{ddl_target_other_prefixes}} )\b
       scope: keyword.other.ddl.sql
 
   create-with-clauses:
@@ -1654,7 +1654,7 @@ contexts:
   maybe-drop-behavior:
     # <drop behavior> ::= CASCADE | RESTRICT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
-    - match: \b{{behaviors}}\b
+    - match: \b{{drop_behaviors}}\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
@@ -2990,7 +2990,7 @@ contexts:
     - match: |-
         (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
                | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b
-               | \b{{with_query_start}} )
+               | \b{{with_query_begin}} )
       pop: 1
     - include: dml-clauses
     - include: other-with-clauses
@@ -3562,7 +3562,7 @@ contexts:
   set-clause-list-end:
     - include: pop-before-reserved-word
     # (a WITH query starts the next statement, like a SELECT)
-    - match: (?=\b(?:{{set_clause_list_end}}\b|{{with_query_start}}))
+    - match: (?=\b(?:{{set_clause_list_end}}\b|{{with_query_begin}}))
       pop: 1
 
   target-table-clause:
@@ -3711,7 +3711,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#updatability-clause
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE
     # (the lookahead tells the clause from other FOR clauses)
-    - match: \b(?i:for)\b(?=\s+{{locking_clause_words}}\b)
+    - match: \b(?i:for)\b(?=\s+{{locking_clause_keywords}}\b)
       scope: keyword.other.sql
       push: inside-locking-clause
     - match: \b(?i:nowait)\b
@@ -3722,7 +3722,7 @@ contexts:
 
   inside-locking-clause:
     # { READ ONLY | UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } [ OF <column name list> ]
-    - match: \b{{locking_clause_words}}\b
+    - match: \b{{locking_clause_keywords}}\b
       scope: keyword.other.sql
     - match: \b(?i:of)\b
       scope: keyword.other.sql
@@ -4512,7 +4512,7 @@ contexts:
 
   for-cursor-declaration:
     # [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] (the cursor specification follows)
-    - match: (?=\(|\b{{subquery_start}}\b)
+    - match: (?=\(|\b{{subquery_begin}}\b)
       pop: 1
     - match: (?=\S)
       set:
@@ -7258,7 +7258,7 @@ contexts:
   maybe-parameter-modifier:
     # <parameter mode> ::= IN | OUT | INOUT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-mode
-    - match: \b{{function_parameter_modifier}}\b
+    - match: \b{{parameter_modes}}\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
@@ -7596,7 +7596,7 @@ contexts:
   inside-query-expression-group-start:
     # a query or a bracket holding one (the query continues after the bracket)
     - meta_scope: meta.statement.select.sql meta.group.sql
-    - match: (?=\b{{subquery_start}}\b)
+    - match: (?=\b{{subquery_begin}}\b)
       set:
         - maybe-query-expression-tail
         - inside-group
@@ -7715,9 +7715,9 @@ contexts:
     - include: sample-clauses
     - include: with-ordinality-clauses
     - include: row-pattern-recognition-clauses
-    - match: (?=\b{{table_alias_stop}}\b)
+    - match: (?=\b{{table_alias_end}}\b)
       pop: 1
-    - match: (?=\b(?i:for)\s+{{locking_clause_words}}\b)
+    - match: (?=\b(?i:for)\s+{{locking_clause_keywords}}\b)
       pop: 1
     - include: table-timespecs
     - include: as-table-name-clause
@@ -7964,7 +7964,7 @@ contexts:
       push: inside-granted-by-clause
     # see <drop behavior> (of REVOKE)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
-    - match: \b{{behaviors}}\b
+    - match: \b{{drop_behaviors}}\b
       scope: keyword.other.sql
     # see <grant privilege statement>, <grant role statement>
     - match: \b(?i:with)\b
@@ -8275,7 +8275,7 @@ contexts:
     #   [ ESCAPE <escape character> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#similar-predicate
-    - match: \b{{like_keyword}}\b
+    - match: \b{{like_keywords}}\b
       scope: keyword.operator.comparison.sql
       branch_point: like-predicates
       branch:
@@ -9103,7 +9103,7 @@ contexts:
 
   behaviors:
     # a <drop behavior> | <alter routine behavior> in a list of options
-    - match: \b{{behaviors}}\b
+    - match: \b{{drop_behaviors}}\b
       scope: keyword.other.sql
 
   maybe-column:
@@ -9150,7 +9150,7 @@ contexts:
   built-in-types:
     # see <predefined type>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
-    - match: \b{{built_in_type_names}}\b(?={{type_length_args}}|(?!\s*\())
+    - match: \b{{builtin_type_names}}\b(?={{type_length_args}}|(?!\s*\())
       scope: storage.type.sql
       push: maybe-type-length-group
     - include: type-modifier-keywords
@@ -9173,7 +9173,7 @@ contexts:
       set:
         - maybe-after-type
         - maybe-interval-type-qualifier
-    - match: \b{{built_in_type_names}}\b(?={{type_length_args}}|(?!\s*\())
+    - match: \b{{builtin_type_names}}\b(?={{type_length_args}}|(?!\s*\())
       scope: storage.type.sql
       set:
         - maybe-after-type
@@ -10514,11 +10514,11 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2
     # (the lookaheads leave MySQL MATCH ... AGAINST and UNIQUE constraints alone)
-    - match: \b(?i:unique)\b(?=\s*\(\s*{{subquery_start}}\b)
+    - match: \b(?i:unique)\b(?=\s*\(\s*{{subquery_begin}}\b)
       scope: support.function.sql
     - match: |-
         (?x)\b(?i:match)\b
-        (?= \s+ (?i: unique | simple | partial | full ) \b | \s* \( \s* {{subquery_start}} \b )
+        (?= \s+ (?i: unique | simple | partial | full ) \b | \s* \( \s* {{subquery_begin}} \b )
       scope: keyword.operator.comparison.sql
       push: maybe-match-predicate-keyword
     # <exists predicate> ::= EXISTS <query expression group>
@@ -10841,7 +10841,7 @@ contexts:
   pop-before-query:
     # subqueries are parenthesized, so a query (SELECT, WITH <query name> AS) at this level
     # starts a new statement
-    - match: (?=\b(?:(?i:select)\b|{{with_query_start}}))
+    - match: (?=\b(?:(?i:select)\b|{{with_query_begin}}))
       pop: 1
 
   pop-before-statement-list-end:
@@ -10976,9 +10976,9 @@ variables:
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
   ddl_target: |-
     (?xi: (?: {{ddl_target_other_prefixes}} \s+ )* {{ddl_target_other}}
-    | (?: {{ddl_target_function_modifier}} \s+ )? {{ddl_target_function}}
-    | (?: {{ddl_target_index_modifier}} \s+ )? index
-    | (?: {{ddl_target_table_modifier}} \s+ )* table )
+    | (?: {{ddl_target_function_modifiers}} \s+ )? {{ddl_target_function}}
+    | (?: {{ddl_target_index_modifiers}} \s+ )? index
+    | (?: {{ddl_target_table_modifiers}} \s+ )* table )
   ddl_target_function: |-
     (?xi: procedure | function | routine )
   # routine types of CREATE | ALTER | DROP (ISO SQL adds METHOD)
@@ -10991,7 +10991,7 @@ variables:
   # first words of multi-word object types (CHARACTER SET, PROPERTY GRAPH)
   ddl_target_other_prefixes: (?i:character|property)
 
-  ddl_target_other_modifier: (?i:recursive)
+  ddl_target_other_modifiers: (?i:recursive)
   # object types of the generic CREATE | ALTER | DROP statements, i.e. without a tree of
   # their own, per verb (ISO SQL: none)
   create_other_object_types: (?!)
@@ -11008,10 +11008,10 @@ variables:
     (?x)(?! \s+ {{ddl_target}} \b )
 
   # (SPECIFIC: see <specific routine designator>)
-  ddl_target_function_modifier: (?i:specific)
-  ddl_target_index_modifier: |-
+  ddl_target_function_modifiers: (?i:specific)
+  ddl_target_index_modifiers: |-
     (?xi: unique )
-  ddl_target_table_modifier: (?i:global|local|temp(?:orary)?)
+  ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?)
 
   # start of a -- comment
   double_dash_comment_begin: --
@@ -11039,7 +11039,7 @@ variables:
   # ESCAPE '\' (a backslash in a string literal)
   like_escape_backslash: \\
 
-  function_parameter_modifier: |-
+  parameter_modes: |-
     (?xi: inout | in | out )
 
   simple_types: |-
@@ -11059,7 +11059,7 @@ variables:
   # <multiplier> ::= K | M | G | T | P
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#large-object-length
   large_object_length_multiplier: (?i:[kmgtp]\b)?
-  built_in_type_names: (?:{{simple_types}}|{{types_with_optional_number}})
+  builtin_type_names: (?:{{simple_types}}|{{types_with_optional_number}})
   # ( <length> [ , <scale> ] ) after a built-in type name (any other bracket makes the name a
   # function call, e.g. MySQL DATE ( <expression> ))
   type_length_args: \s*\(\s*\d+{{large_object_length_multiplier}}\s*(?:,\s*\d+\s*)?\)
@@ -11074,7 +11074,7 @@ variables:
   builtin_user_functions: |-
     (?xi: (?: current | session | system )_user | current_role )
 
-  like_keyword: (?i:like|similar)
+  like_keywords: (?i:like|similar)
   # <like option> of a <like clause>
   like_options: (?i:identity|defaults|generation)
 
@@ -11088,12 +11088,12 @@ variables:
           (?: \s+ to \s+ (?: month | hour | minute | second ) \b (?: \s* \( \s* \d+ \s* \) )? )? )
 
   # <updatability clause>, <locking clause>
-  locking_clause_words: (?i:update|share|no|key|read|only)
+  locking_clause_keywords: (?i:update|share|no|key|read|only)
   # <join type>, NATURAL and CROSS
   join_type_keywords: (?i:cross|inner|natural|full|left|right|outer)
 
   # keywords which can't be table aliases
-  table_alias_stop: |-
+  table_alias_end: |-
     (?xi: natural | using | tablesample | match_recognize
     # WITH is reserved and starts a clause, e.g. WITH CHECK OPTION
     | with
@@ -11109,12 +11109,12 @@ variables:
   # IF ( ... ) without THEN: the IF() function of MySQL, no IF statement
   if_function_args: \s*\((?![^;]*\b(?i:then)\b)
   # REPEAT ( <expression> , <count> ): a bracket not starting a query
-  repeat_function_args: \s*\((?!\s*{{subquery_start}}\b)
+  repeat_function_args: \s*\((?!\s*{{subquery_begin}}\b)
   dollar_quote_tag: \w*
   flow_keywords: |-
     (?xi: continue | exit | return )
   fetch_orientations: (?i:next|prior|first|last|absolute|relative)
-  behaviors: (?i:cascade|restrict)
+  drop_behaviors: (?i:cascade|restrict)
   column_constraint_begin: (?i:check|constraint|references|unique|primary|collate|generated)
   table_constraint_begin: (?i:check|primary|foreign|unique)
   # (the lookaheads decide whether PERIOD and SYSTEM are column names)
@@ -11181,8 +11181,8 @@ variables:
   normal_forms: (?i:nfc|nfd|nfkc|nfkd)
   json_predicate_types: (?i:value|array|object|scalar)
   quantifiers: (?i:any|some|all)
-  subquery_start: (?i:select|with|values)
+  subquery_begin: (?i:select|with|values)
   # see <with clause> (a query starting a statement)
-  with_query_start: |-
+  with_query_begin: |-
     (?xi: with \s+ (?: recursive \s+ )? {{simple_identifier}} \s* (?: \( [^()]* \) \s* )?
           as \s* (?: (?: not \s+ )? materialized \s* )? (?: \( | $ ) )

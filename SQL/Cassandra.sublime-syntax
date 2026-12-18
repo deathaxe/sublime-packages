@@ -761,7 +761,7 @@ contexts:
     # <function call> ::= <identifier> ( [ <term> [ , <term> ... ] ] )
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
-    - match: \b{{cql_scalar_functions}}(?=\s*\()
+    - match: \b{{native_scalar_functions}}(?=\s*\()
       scope: support.function.scalar.cql
       push: maybe-function-call-argument-list
 
@@ -1059,7 +1059,7 @@ variables:
   ddl_target_function: |-
     (?xi: function | aggregate )
 
-  ddl_target_index_modifier: (?i:custom)
+  ddl_target_index_modifiers: (?i:custom)
 
   ddl_target_other: |-
     (?xi: keyspace | role | trigger | type | user | view )
@@ -1080,11 +1080,11 @@ variables:
   types_with_optional_number: (?!)
 
   # CQL has no correlation names: words following a table name in a SELECT statement
-  table_alias_stop: (?i:using|per|allow)
+  table_alias_end: (?i:using|per|allow)
 
   # token lists extracted from context patterns
   parameterized_types: (?i:frozen|list|map|set|tuple|vector)
-  cql_scalar_functions: (?i:now|tojson|token|ttl|uuid|writetime)
+  native_scalar_functions: (?i:now|tojson|token|ttl|uuid|writetime)
   index_identifier_functions: (?i:keys|values|entries|full)
   additional_privilege_keywords: (?i:modify|authorize|unmask|select_masked|permissions?)
   list_statement_targets: (?i:roles|users)

@@ -1629,7 +1629,7 @@ contexts:
     - match: \b(?i:order|by)\b
       scope: keyword.other.sql
       pop: 1
-    - match: (?=\b{{function_parameter_modifier}}\b|{{simple_identifier}}\s+[^\s,)])
+    - match: (?=\b{{parameter_modes}}\b|{{simple_identifier}}\s+[^\s,)])
       set:
         - maybe-type-modifier
         - expect-type
@@ -3548,7 +3548,7 @@ contexts:
     - include: table-names
 
   pgsql-maybe-lock-mode:
-    - match: \b{{lock_mode_words}}\b
+    - match: \b{{lock_mode_keywords}}\b
       scope: keyword.other.sql
     - match: \b(?i:mode)\b
       scope: keyword.other.sql
@@ -4138,7 +4138,7 @@ contexts:
       set: pgsql-inside-grant-on-all-clause
     # <abbreviated grant object> ::= TABLES | SEQUENCES | FUNCTIONS | ROUTINES | TYPES | SCHEMAS
     # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
-    - match: \b(?:{{grant_object_kinds_psql}}|(?i:types|schemas))\b
+    - match: \b(?:{{plural_object_types}}|(?i:types|schemas))\b
       scope: keyword.other.sql
       pop: 1
     - match: \b(?i:foreign)\b
@@ -4151,7 +4151,7 @@ contexts:
   pgsql-inside-grant-on-all-clause:
     # ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES }
     #   IN SCHEMA <schema name> [ , ... ]
-    - match: \b{{grant_object_kinds_psql}}\b
+    - match: \b{{plural_object_types}}\b
       scope: keyword.other.sql
     - match: \b(?i:in)\b
       scope: keyword.other.sql
@@ -4553,7 +4553,7 @@ variables:
   # all PL/pgSQL loops end with END LOOP
   psm_end_loop_keywords: (?i:loop)
 
-  like_keyword: |-
+  like_keywords: |-
     (?xi: ilike | like | similar )
   # LIKE <source table> [ { INCLUDING | EXCLUDING } <like option> ... ]
   # https://www.postgresql.org/docs/current/sql-createtable.html
@@ -4581,9 +4581,9 @@ variables:
   operator_chars: '[-+*/<>=~!@#%^&|`?]+'
 
   # CREATE RECURSIVE VIEW, CREATE DEFAULT CONVERSION, CREATE TRUSTED LANGUAGE
-  ddl_target_other_modifier: (?i:recursive|default|trusted)
+  ddl_target_other_modifiers: (?i:recursive|default|trusted)
 
-  ddl_target_table_modifier: (?i:global|local|temp(?:orary)?|unlogged|foreign)
+  ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?|unlogged|foreign)
 
   simple_types: |-
     (?xi: smallint | int(?:eger)? | bigint | real | double\s+precision
@@ -4620,7 +4620,7 @@ variables:
   grant_object_types: |-
     (?xi: database | domain | function | procedure | routine | language | parameter | schema
     | sequence | tablespace | type )
-  grant_object_kinds_psql: (?i:tables|sequences|functions|procedures|routines)
+  plural_object_types: (?i:tables|sequences|functions|procedures|routines)
   fdw_function_kinds: (?i:handler|validator|connection)
   maintenance_commands: (?i:vacuum|analy[sz]e|cluster|reindex|repack)
   copy_sources: (?i:stdin|stdout|program)
@@ -4629,7 +4629,7 @@ variables:
   raise_options: (?i:message|detail|hint|errcode|column|constraint|datatype|table|schema)
   maintenance_options: (?i:analy[sz]e|verbose|full|freeze)
   discard_targets: (?i:all|plans|sequences|temp(?:orary)?)
-  lock_mode_words: (?i:access|row|share|update|exclusive)
+  lock_mode_keywords: (?i:access|row|share|update|exclusive)
   additional_privilege_keywords: (?i:connect|temp(?:orary)?|maintain)
   role_options: |-
     (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
@@ -4651,7 +4651,7 @@ variables:
     (?xi: immutable | stable | volatile | leakproof | strict | window | external | cost | rows )
   # <argmode> ::= IN | OUT | INOUT | VARIADIC
   # https://www.postgresql.org/docs/current/sql-createfunction.html
-  function_parameter_modifier: (?i:inout|in|out|variadic)
+  parameter_modes: (?i:inout|in|out|variadic)
   function_attribute_values: (?i:invoker|definer|unsafe|restricted|safe)
   # the terminator, or the end of the line: the last END of a PL/pgSQL block needs no
   # semicolon (the escape of the dollar-quoted body hides its closing tag)
