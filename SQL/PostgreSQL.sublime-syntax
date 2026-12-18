@@ -3134,7 +3134,7 @@ contexts:
     #   AS [ [ NOT ] MATERIALIZED ] ( <query> ) [ <search clause> ] [ <cycle clause> ]
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-WITH
     - meta_prepend: true
-    - match: \b(?i:not)\b(?=\s+(?i:materialized)\b)
+    - match: \b(?i:not)\b
       scope: keyword.operator.logical.sql
     - match: \b(?i:materialized)\b
       scope: storage.modifier.psql
