@@ -4382,7 +4382,7 @@ contexts:
       branch:
         - case-statement-split-end
         - immediately-pop-2
-    - include: pop-before-end
+    - include: pop-before-compound-statement-end
 
   case-statement-split-end:
     - match: \b(?i:end)\b
@@ -4413,31 +4413,41 @@ contexts:
     - include: sql-fragments
 
   control-keywords:
-    # keywords of control statements without their statement (partial or broken code) keep
-    # their scopes, starting nothing (dialects with SQL/PSM keywords prepend
-    # psm-control-keywords)
-    - include: else-keywords
-    - match: \b(?i:end)\b
-      scope: keyword.control.flow.end.sql
-
-  else-keywords:
-    # ELSE of CASE expressions and IF statements
+    # keywords of control statements forming a statement list item of their own: ELSE of IF
+    # statements, END without its statement (partial or broken code); dialects with SQL/PSM
+    # keywords prepend psm-control-keywords
     - match: \b(?i:else)\b
       scope: keyword.control.conditional.else.sql
+      set: else-statement-meta
+    - match: \b(?i:end)\b
+      scope: keyword.control.flow.end.sql
+      pop: 1
+
+  else-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.conditional.else.sql
+    - include: immediately-pop
 
   psm-control-keywords:
     # used by AnsiSQL, MySQL and PostgreSQL
     # see <if statement>, <loop statement>, <while statement>, <repeat statement>,
     # <for statement>
+    # (each one ends its statement list item)
     - include: psm-end-keywords
-    - include: then-keywords
-    - include: elseif-keywords
+    - include: then-keyword
+    - match: \b{{elseif_keywords}}\b
+      scope: keyword.control.conditional.elseif.sql
+      set:
+        - elseif-statement-meta
+        - maybe-then-keyword
+        - search-condition
     - match: \b(?i:until)\b
       scope: keyword.control.loop.sql
 
-  elseif-keywords:
-    - match: \b{{elseif_keywords}}\b
-      scope: keyword.control.conditional.elseif.sql
+  elseif-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.conditional.elseif.sql
+    - include: immediately-pop
 
   psm-end-keywords:
     # see <if statement>, <loop statement>, <while statement>, <repeat statement>,
@@ -4445,14 +4455,23 @@ contexts:
     # (END alone ends a compound statement, so these are one keyword each)
     - match: \b(?i:end\s+if)\b
       scope: keyword.control.conditional.endif.sql
+      pop: 1
     - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
       scope: keyword.control.loop.end.sql
       push: maybe-label-name
 
-  then-keywords:
-    # THEN of CASE expressions and IF statements
+  else-statements:
+    # see <case statement>: ELSE <statement list>
+    # ELSE of CASE statements (starts a statement list)
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+      push: maybe-query-expression-group
+
+  then-statements:
+    # THEN of CASE statements (starts a statement list)
     - match: \b(?i:then)\b
       scope: keyword.control.conditional.then.sql
+      push: maybe-query-expression-group
 
   compound-statement:
     # <compound statement> ::= [ <beginning label> : ] BEGIN [ [ NOT ] ATOMIC ]
@@ -4482,6 +4501,35 @@ contexts:
     - match: \b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b)
       scope: keyword.control.flow.end.sql
       set: maybe-label-name
+
+  psm-compound-statement-end:
+    # used by AnsiSQL, MySQL and PostgreSQL
+    # END at the end of a line followed by IF on the next one ends an IF statement, any other
+    # one the compound statement (a line break, not the end of an embedded region like $$)
+    - match: (?=\b(?i:end)\b\s*\n)
+      branch_point: compound-statement-split-end
+      branch:
+        - if-statement-split-end
+        - compound-statement-split-end
+
+  compound-statement-split-end:
+    # the END of a compound statement ending a line
+    - match: \b(?i:end)\b
+      scope: keyword.control.flow.end.sql
+      pop: 2
+
+  if-statement-split-end:
+    # END at the end of a line followed by IF on the next one
+    - match: \b(?i:end)\b
+      scope: keyword.control.conditional.endif.sql
+      set: if-statement-split-end-keyword
+
+  if-statement-split-end-keyword:
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.endif.sql
+      pop: 1
+    - match: (?=\S)
+      fail: compound-statement-split-end
 
   compound-statement-list-item:
     # a statement of a compound statement (END alone ends the compound statement)
@@ -4555,7 +4603,7 @@ contexts:
       branch:
         - loop-statement-split-end
         - immediately-pop-2
-    - include: pop-before-end
+    - include: pop-before-compound-statement-end
 
   loop-statement-split-end:
     - match: \b(?i:end)\b
@@ -4604,12 +4652,14 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-then-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-elseif-clause
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#if-statement-else-clause
-    # (IF before a bracket without THEN is the IF() function of MySQL)
+    # (IF before a bracket without THEN is the IF() function of MySQL; the meta scope covers
+    # IF <search condition> THEN, the statement list, ELSEIF, ELSE and END IF follow as items of
+    # the enclosing statement list)
     - match: \b(?i:if)\b(?!{{if_function_args}})
       scope: keyword.control.conditional.if.sql
       set:
         - if-statement-meta
-        - inside-if-statement
+        - maybe-then-keyword
         - search-condition
 
   if-statement-meta:
@@ -4617,62 +4667,10 @@ contexts:
     - meta_scope: meta.statement.conditional.if.sql
     - include: immediately-pop
 
-  inside-if-statement:
-    # see <if statement>: the clauses up to END IF
-    - include: if-statement-end
-    - match: \b{{elseif_keywords}}\b
-      scope: keyword.control.conditional.elseif.sql
-      push: search-condition
-    - include: then-statements
-    - include: else-statements
-    - include: statement-terminators
-    - match: (?=\S)
-      push: [if-statement-list-item, maybe-query-expression-group]
-
-  else-statements:
-    # see <if statement>: ELSE <statement list>
-    # ELSE of IF statements and procedural code (starts a statement list)
-    - match: \b(?i:else)\b
-      scope: keyword.control.conditional.else.sql
-      push: maybe-query-expression-group
-
-  if-statement-end:
-    # END IF; END at the end of a line followed by IF on another one, or the END of an
-    # enclosing statement, which ends an IF statement lacking END IF
-    - match: \b(?i:end\s+if)\b
-      scope: keyword.control.conditional.endif.sql
-      pop: 1
-    - match: (?=\b(?i:end)\b\s*$)
-      branch_point: if-statement-end
-      branch:
-        - if-statement-split-end
-        - immediately-pop-2
-    - include: pop-before-end
-
-  if-statement-split-end:
-    - match: \b(?i:end)\b
-      scope: keyword.control.conditional.endif.sql
-      set: if-statement-split-end-keyword
-
-  if-statement-split-end-keyword:
-    # pops the IF statement as well
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.endif.sql
-      pop: 2
-    - match: (?=\S)
-      fail: if-statement-end
-
-  if-statement-list-item:
-    # a statement of a branch of an IF statement
-    - match: (?=\b(?:{{elseif_keywords}}|(?i:else|end))\b)
-      pop: 1
-    - include: procedural-statement-list-item
-
-  then-statements:
-    # THEN of IF statements and procedural code (starts a statement list)
-    - match: \b(?i:then)\b
-      scope: keyword.control.conditional.then.sql
-      push: maybe-query-expression-group
+  maybe-then-keyword:
+    # THEN ending the condition of IF and ELSEIF (missing in broken code)
+    - include: then-keyword
+    - include: else-pop
 
   leave-statement:
     # used by AnsiSQL and MySQL
@@ -4894,10 +4892,25 @@ contexts:
     - meta_scope: meta.statement.loop.while.sql
     - include: immediately-pop
 
+  else-keywords:
+    # ELSE of CASE expressions
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+
   if-keywords:
     # used by Cassandra
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.sql
+
+  then-keywords:
+    # THEN of CASE expressions
+    - match: \b(?i:then)\b
+      scope: keyword.control.conditional.then.sql
+
+  then-keyword:
+    - match: \b(?i:then)\b
+      scope: keyword.control.conditional.then.sql
+      pop: 1
 
 ###[ CURSOR STATEMENTS ]#######################################################
 

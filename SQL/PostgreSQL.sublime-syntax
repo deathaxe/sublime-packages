@@ -3228,6 +3228,10 @@ contexts:
       pop: 1
     - include: identifier-prototype
 
+  compound-statement-end:
+    - meta_prepend: true
+    - include: psm-compound-statement-end
+
   pgsql-exit-statement:
     # <exit statement> ::= EXIT [ <label name> ] [ WHEN <expression> ]
     # <continue statement> ::= CONTINUE [ <label name> ] [ WHEN <expression> ]

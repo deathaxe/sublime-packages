@@ -1812,6 +1812,10 @@ contexts:
     - meta_prepend: true
     - include: psm-control-keywords
 
+  compound-statement-end:
+    - meta_prepend: true
+    - include: psm-compound-statement-end
+
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:
