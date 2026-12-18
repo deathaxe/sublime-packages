@@ -4015,8 +4015,9 @@ contexts:
     - include: mysql-single-quoted-bit-string
 
   mysql-double-quoted-strings:
-    # <double quoted string> ::= " [ <character> | "" ] ... "
+    # <double quoted string> ::= " [ <character> | "" | <escape sequence> ] ... "
     #   (unless ANSI_QUOTES SQL mode is enabled)
+    # <escape sequence> ::= \ <character>
     # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
     - match: \"
       scope: punctuation.definition.string.begin.sql
@@ -4037,6 +4038,7 @@ contexts:
       scope: punctuation.definition.string.end.sql
       pop: 1
     - include: string-prototype
+    - include: string-escapes
 
   mysql-double-quoted-string-escapes:
     # " " inside a double-quoted string

@@ -15070,6 +15070,25 @@ SELECT "My /* Crazy Column Name" FROM my_table;
 --                                    ^^^^^^^^ meta.table-name.sql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- SELECT <double quoted string> , <string literal> , <double quoted string> (with \ escapes)
+SELECT "a\"b", 'a\'b', "c\\";
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement - string
+--     ^^^^^^ meta.string.sql string.quoted.double.sql
+--     ^ punctuation.definition.string.begin.sql
+--       ^^ constant.character.escape.sql
+--         ^ - constant
+--          ^ punctuation.definition.string.end.sql
+--           ^ punctuation.separator.sequence.sql - string
+--             ^^^^^^ meta.string.sql string.quoted.single.sql
+--               ^^ constant.character.escape.sql
+--                  ^ punctuation.definition.string.end.sql
+--                   ^ punctuation.separator.sequence.sql - string
+--                     ^^^^^ meta.string.sql string.quoted.double.sql
+--                       ^^ constant.character.escape.sql
+--                         ^ punctuation.definition.string.end.sql
+
 -- SELECT * FROM <table name> WHERE EXISTS ( <query expression> )
 select *
 -- <- meta.statement.select.sql keyword.other.verb.dml.sql
