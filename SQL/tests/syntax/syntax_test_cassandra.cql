@@ -383,6 +383,46 @@ ALTER TABLE t DROP IF EXISTS timestamp;
 --                           ^^^^^^^^^ meta.column-name.sql - storage
 --                                    ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD <column name> <data type> MASKED WITH DEFAULT ;
+ALTER TABLE t ADD v text MASKED WITH DEFAULT;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause
+--                              ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
+--                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.clause
+--            ^^^ keyword.other.ddl.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^^ storage.type.sql
+--                       ^^^^^^ storage.modifier.cql - meta.column-name
+--                              ^^^^ keyword.other.sql
+--                                   ^^^^^^^ constant.language.default.sql
+
+-- ALTER TABLE <table name> ALTER <column name> MASKED WITH <function name> ( ) ;
+ALTER TABLE t ALTER v MASKED WITH mask_default();
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause
+--                           ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.function-call
+--                                ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.function-call.sql
+--                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.clause
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^ meta.column-name.sql
+--                    ^^^^^^ storage.modifier.cql
+--                           ^^^^ keyword.other.sql
+--                                            ^ punctuation.section.arguments.begin.sql
+--                                             ^ punctuation.section.arguments.end.sql
+
+-- ALTER TABLE <table name> ALTER <column name> DROP MASKED ;
+ALTER TABLE t ALTER v DROP MASKED;
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--            ^^^^^ keyword.other.ddl.sql
+--                  ^ meta.column-name.sql
+--                    ^^^^ keyword.other.sql
+--                         ^^^^^^ storage.modifier.cql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -2320,6 +2360,36 @@ CREATE TABLE t (a int, PRIMARY
 --       ^ - meta.statement - meta.clause.with - meta.table
 --^^^^^^^ storage.modifier.cql
 --       ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> PRIMARY KEY ,
+--   <column name> <data type> STATIC MASKED WITH <function name> ( <term> , <term> ) ,
+--   <column name> <data type> MASKED WITH DEFAULT ) ;
+CREATE TABLE t (k int PRIMARY KEY, v text STATIC MASKED WITH mask_inner(1, null),
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause
+--                                                      ^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql - meta.function-call
+--                                                           ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql meta.function-call.sql
+--                                                                              ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql punctuation.separator.sequence.sql - meta.clause
+--                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                   ^^^^ storage.type.sql
+--                                        ^^^^^^ storage.modifier.cql
+--                                               ^^^^^^ storage.modifier.cql - meta.column-name
+--                                                      ^^^^ keyword.other.sql - support
+--                                                           ^^^^^^^^^^ - meta.column-name
+--                                                                         ^^^^ constant.language.null.sql
+  w date MASKED WITH DEFAULT);
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause
+--              ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql
+--                          ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql punctuation.section.group.end.sql - meta.clause
+--                           ^ punctuation.terminator.statement.sql - meta.statement
+--^ meta.column-name.sql variable.other.member.declaration.sql
+--  ^^^^ storage.type.sql
+--       ^^^^^^ storage.modifier.cql - meta.column-name
+--              ^^^^ keyword.other.sql - support
+--                   ^^^^^^^ constant.language.default.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements

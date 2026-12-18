@@ -382,6 +382,7 @@ contexts:
     #   | DROP [ IF EXISTS ] <column name> [ , ... ]
     #   | RENAME [ IF EXISTS ] <column name> TO <column name>
     #     [ AND <column name> TO <column name> ... ]
+    #   | ALTER <column name> <alter column action>
     #   | WITH <options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
     - meta_prepend: true
@@ -391,6 +392,12 @@ contexts:
         - with-clause-meta
         - cql-inside-alter-table-with-clause
     - include: alter-rename-clauses
+
+  alter-column-action:
+    # <alter column action> ::= <column mask> | DROP MASKED
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
+    - meta_prepend: true
+    - include: cql-column-masks
 
   cql-inside-alter-table-with-clause:
     - include: cql-with-option-list
@@ -672,10 +679,35 @@ contexts:
 
   column-modifiers:
     - meta_prepend: true
-    # <column definition> ::= <column name> <data type> [ STATIC ] [ PRIMARY KEY ]
+    # <column definition> ::= <column name> <data type> [ STATIC ] [ <column mask> ]
+    #   [ PRIMARY KEY ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#static-column
     - match: \b(?i:static)\b
       scope: storage.modifier.cql
+    - include: cql-column-masks
+
+  cql-column-masks:
+    # <column mask> ::= MASKED <column mask with clause>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#column-definition
+    - match: \b(?i:masked)\b
+      scope: storage.modifier.cql
+      push: cql-maybe-column-mask-with-clause
+
+  cql-maybe-column-mask-with-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - cql-inside-column-mask-with-clause
+    - include: else-pop
+
+  cql-inside-column-mask-with-clause:
+    # <column mask with clause> ::= WITH { DEFAULT | <function name> ( [ <term> [ , ... ] ] ) }
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#column-definition
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dynamic-data-masking.html
+    - include: default-constant
+    - include: function-calls
+    - include: else-pop
 
   cql-maybe-partition-key:
     - match: \(
