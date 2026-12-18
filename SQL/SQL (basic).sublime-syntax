@@ -1763,17 +1763,15 @@ contexts:
       scope: keyword.other.sql
       set:
         - maybe-for-type-clause
-        - function-meta
         - inside-drop-function-statement
+        - function-meta
         - maybe-function-signature
-        - expect-function-name
+        - expect-function-signature-name
         - maybe-if-exists-clause
 
   inside-drop-function-statement:
     # hook for lists of routines in dialect DROP FUNCTION | PROCEDURE statements
-    # (inline: the function scope ends with the last name, not with the whitespace after it)
-    - match: (?=\s*[^\s,])
-      pop: 1
+    - include: else-pop
 
   function-name-separators:
     # used by PostgreSQL and T-SQL
@@ -1781,9 +1779,15 @@ contexts:
     # e.g. DROP FUNCTION f ( int ), g in PostgreSQL, T-SQL)
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push:
+      push: expect-function-signature
+
+  expect-function-signature:
+    # (own context: the separator stays outside meta.function)
+    - match: (?=\S)
+      set:
+        - function-meta
         - maybe-function-signature
-        - expect-function-name
+        - expect-function-signature-name
 
   maybe-function-signature:
     # <member name> ::= <member name alternatives> [ <data type list> ]
@@ -1794,8 +1798,9 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-function-signature
-    # (inline: the function scope ends with the name, not with the whitespace after it)
-    - match: (?=\s*[^\s(])
+    # (inline: the function scope of a routine designator ends with the name, not with the
+    # whitespace after it; comments may precede the data type list)
+    - match: (?=\s*[^\s(/#-])
       pop: 1
 
   inside-function-signature:
@@ -2135,7 +2140,7 @@ contexts:
         - function-meta
         - inside-alter-function-statement
         - maybe-alter-function-signature
-        - expect-function-name
+        - expect-function-signature-name
         - maybe-alter-function-if-exists-clause
 
   inside-alter-function-statement:
@@ -2686,7 +2691,7 @@ contexts:
         - maybe-drop-behavior
         - function-meta
         - maybe-function-signature
-        - expect-function-name
+        - expect-function-signature-name
     - match: \b(?i:attribute)\b
       scope: keyword.other.ddl.sql
       set:
@@ -7132,12 +7137,19 @@ contexts:
     # <returns type> ::= <returns data type> [ <result cast> ] | <returns table type>
     # <returns data type> ::= <data type> [ <locator indication> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-data-type
-    - match: \b(?i:returns)\b
-      scope: keyword.other.ddl.sql
+    # (lookahead: the scope clearing of the meta does not apply to `RETURNS`)
+    - match: (?=\b(?i:returns)\b)
       push:
+        - function-return-value-meta
         - maybe-result-cast
         - maybe-type-modifier
         - expect-returns-type
+        - expect-returns-keyword
+
+  expect-returns-keyword:
+    - match: \b(?i:returns)\b
+      scope: keyword.other.ddl.sql
+      pop: 1
 
   expect-returns-type:
     # see <null-call clause>
@@ -7171,6 +7183,12 @@ contexts:
         - expect-type
         - expect-column-declaration-name
 
+  function-return-value-meta:
+    - meta_include_prototype: false
+    - clear_scopes: 1
+    - meta_scope: meta.function.return-value.sql
+    - include: immediately-pop
+
   maybe-result-cast:
     # <result cast> ::= CAST FROM <data type> [ <locator indication> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#result-cast
@@ -7187,15 +7205,10 @@ contexts:
         - expect-type
     - include: else-pop
 
-  function-identifier-meta:
-    - meta_include_prototype: false
-    - clear_scopes: 1
-    - meta_scope: meta.function.identifier.sql
-    - include: immediately-pop
-
   function-meta:
-    # <SQL-invoked routine> from FUNCTION | PROCEDURE to the end of the body;
-    # name, parameters and body replace this scope by their own
+    # <SQL-invoked routine> from FUNCTION | PROCEDURE to the end of its definition (body) or, in
+    # routine designators (DROP, GRANT), of its signature; name, parameters, returns clause and
+    # body replace this scope by their own
     - meta_include_prototype: false
     - meta_scope: meta.function.sql
     - include: immediately-pop
@@ -7211,7 +7224,9 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-function-parameter-list
-    - include: else-pop
+    # (inline: comments may precede the parameters)
+    - match: (?=[^\s/#-])
+      pop: 1
 
   inside-function-parameter-list:
     - clear_scopes: 1
@@ -8009,7 +8024,7 @@ contexts:
         - maybe-for-type-clause
         - function-meta
         - maybe-function-signature
-        - expect-function-name
+        - expect-function-signature-name
     # (lists of objects: PostgreSQL)
     - match: \b(?i:character|property)\b
       scope: keyword.other.sql
@@ -9483,10 +9498,13 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [function-identifier-meta, function-creation-name-meta, single-identifier]
+      set: [function-creation-name-meta, single-identifier]
 
   function-creation-name-meta:
+    # replaces meta.function (function-meta) by its own scope
     - meta_include_prototype: false
+    - clear_scopes: 1
+    - meta_scope: meta.function.identifier.sql
     - meta_content_scope: entity.name.function.sql
     - include: immediately-pop
 
@@ -9501,6 +9519,22 @@ contexts:
 
   function-name-meta:
     - meta_include_prototype: false
+    - meta_content_scope: meta.procedure-name.sql
+    - include: immediately-pop
+
+  expect-function-signature-name:
+    # see <member name>
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [function-signature-name-meta, single-identifier]
+
+  function-signature-name-meta:
+    # replaces meta.function (function-meta) by its own scope
+    - meta_include_prototype: false
+    - clear_scopes: 1
+    - meta_scope: meta.function.identifier.sql
     - meta_content_scope: meta.procedure-name.sql
     - include: immediately-pop
 

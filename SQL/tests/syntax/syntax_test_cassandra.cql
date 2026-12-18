@@ -126,6 +126,9 @@ ALTER MATERIALIZED VIEW mv WITH comment = 'x';
 
 -- ALTER PROPERTY GRAPH <property graph name> ADD VERTEX TABLES ( <table name> ) (no Cassandra statement)
 ALTER PROPERTY GRAPH g ADD VERTEX TABLES (t);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--^^^^ meta.statement.alter.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --             ^^^^^ - keyword.other.ddl - meta.graph
 --                   ^ - meta.graph - entity.name - meta.other-name
 
@@ -429,6 +432,9 @@ ALTER TABLE t ALTER v DROP MASKED;
 
 -- ALTER TRANSFORM FOR <type name> <group name> ( DROP ( <transform kind> ) ) (no Cassandra statement)
 ALTER TRANSFORM FOR t g (DROP (TO SQL));
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--^^^^ meta.statement.alter.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --    ^^^^^^^^^ - keyword.other.ddl - meta.transform
 --                  ^ - meta.transform - entity.name - meta.other-name
 
@@ -835,11 +841,11 @@ TO 'f.csv';
 CREATE AGGREGATE a (int) SFUNC s STYPE int;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
---                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                      ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters
+--                ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                      ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
 --                                        ^ - meta.statement - meta.function
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
@@ -858,10 +864,10 @@ CREATE AGGREGATE a (int) SFUNC s STYPE int;
 CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
---                ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--                ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --                                        ^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql
---                                                  ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
---                                                   ^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                                                  ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                                   ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
 --        ^^^^^^^ keyword.other.verb.ddl.sql
@@ -876,9 +882,10 @@ CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 --                                                    ^^^ storage.type.sql
 --                                                       ^ punctuation.section.group.end.sql
     SFUNC avg_state STYPE tuple<int, bigint> FINALFUNC avg_final INITCOND (0, 0);
--- <- meta.statement.create.sql meta.function.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---                                                                              ^ - meta.statement - meta.function
+-- <- meta.statement.create.sql meta.function.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group
+--                                                                        ^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
+--                                                                              ^ - meta.statement - meta.function - meta.group
 --  ^^^^^ keyword.other.ddl.cql
 --        ^^^^^^^^^ meta.procedure-name.sql
 --                  ^^^^^ keyword.other.ddl.cql
@@ -904,6 +911,11 @@ CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 
 -- CREATE CAST ( <source data type> AS <target data type> ) WITH FUNCTION <function name> ( <data type> ) (no Cassandra statement)
 CREATE CAST (int AS text) WITH FUNCTION f (int);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.clause.with
+--                        ^^^^^ meta.clause.with.sql - meta.statement
+--                             ^^^^^^^^^^^^^^^^^ - meta.statement - meta.clause.with
 --     ^^^^ - keyword.other.ddl - meta.cast
 
 -- ----------------------------------------------------------------------------
@@ -942,11 +954,13 @@ CREATE DOMAIN d AS int;
 CREATE FUNCTION f (a int) CALLED ON NULL INPUT RETURNS int LANGUAGE java AS 'return a;';
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --              ^ meta.statement.create.sql meta.function.identifier.sql
---               ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
---                ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body - meta.function.parameters
+--               ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                             ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                                         ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
 --                                                                          ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                                                                                     ^ - meta.statement - meta.function.body
 --^^^^ keyword.other.verb.ddl.sql
@@ -976,10 +990,10 @@ CREATE FUNCTION f (a int) CALLED ON NULL INPUT RETURNS int LANGUAGE java AS 'ret
 CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
---                ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--                ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --                                       ^^^^ meta.statement.create.sql meta.function.identifier.sql
---                                           ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
---                                            ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                                           ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                            ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
 --        ^^^^^^^ keyword.other.verb.ddl.sql
@@ -998,8 +1012,12 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --                                                      ^^^^ storage.type.sql
 --                                                          ^ punctuation.section.group.end.sql
     RETURNS NULL ON NULL INPUT RETURNS text LANGUAGE java AS $$ return b; $$;
--- <- meta.statement.create.sql meta.function.sql - meta.function.body
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
+-- <- meta.statement.create.sql meta.function.sql
+--^^ meta.statement.create.sql meta.function.sql
+--  ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--               ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                             ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                          ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
 --                                                           ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                                                                          ^ - meta.statement - meta.function.body
 --  ^^^^^^^ keyword.other.ddl.sql
@@ -1035,6 +1053,8 @@ SELECT $x$ a $x$ FROM t;
 -- CREATE METHOD <method name> ( ) FOR <type name> (ISO SQL only)
 CREATE METHOD m ( ) FOR p ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --     ^^^^^^ - keyword.other.ddl - meta.function
 
 -- ----------------------------------------------------------------------------
@@ -1568,6 +1588,9 @@ CREATE ORDERING FOR t EQUALS ONLY BY STATE ;
 
 -- CREATE PROPERTY GRAPH <property graph name> VERTEX TABLES ( <table name> ) (no Cassandra statement)
 CREATE PROPERTY GRAPH g VERTEX TABLES (t);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --              ^^^^^ - keyword.other.ddl - meta.graph
 --                    ^ - meta.graph - entity.name - meta.other-name
 
@@ -2397,6 +2420,9 @@ CREATE TABLE t (k int PRIMARY KEY, v text STATIC MASKED WITH mask_inner(1, null)
 
 -- CREATE TRANSFORM FOR <type name> <group name> ( <to sql> ) (no Cassandra statement)
 CREATE TRANSFORM FOR t g (TO SQL WITH FUNCTION f);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --     ^^^^^^^^^ - keyword.other.ddl - meta.transform
 --                   ^ - meta.transform - entity.name - meta.other-name
 
@@ -2730,8 +2756,9 @@ FROM t WHERE a = 1;
 DROP AGGREGATE IF EXISTS ks.average;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
 --^^^ meta.statement.drop.sql - meta.function
---   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
---                                 ^ - meta.statement - meta.function
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                       ^^^^^^^^^^ meta.statement.drop.sql meta.function.identifier.sql
+--                                 ^ - meta.statement - meta.function.identifier
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.sql
 --             ^^ keyword.control.conditional.if.sql
@@ -2745,9 +2772,11 @@ DROP AGGREGATE IF EXISTS ks.average;
 DROP AGGREGATE IF EXISTS ks.average (int);
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
 --^^^ meta.statement.drop.sql - meta.function
---   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.parameters
---                                  ^^^^^ meta.statement.drop.sql meta.function.parameters.sql
---                                       ^ - meta.statement - meta.function.parameters
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                       ^^^^^^^^^^ meta.statement.drop.sql meta.function.identifier.sql
+--                                 ^ meta.statement.drop.sql meta.function.sql - meta.function.parameters - meta.group
+--                                  ^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
+--                                       ^ - meta.statement - meta.function.parameters - meta.group
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.sql
 --             ^^ keyword.control.conditional.if.sql
@@ -2766,6 +2795,9 @@ DROP AGGREGATE IF EXISTS ks.average (int);
 
 -- DROP CAST ( <source data type> AS <target data type> ) (no Cassandra statement)
 DROP CAST (int AS text);
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql
+--^^^ meta.statement.drop.sql
+--   ^^^^^^^^^^^^^^^^^^^ - meta.statement
 --   ^^^^ - keyword.other.ddl - meta.cast
 
 -- ----------------------------------------------------------------------------
@@ -2802,9 +2834,11 @@ DROP DOMAIN d;
 DROP FUNCTION f (int, text);
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
 --^^^ meta.statement.drop.sql - meta.function
---   ^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.parameters
---              ^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql
---                         ^ - meta.statement - meta.function.parameters
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--            ^ meta.statement.drop.sql meta.function.identifier.sql
+--             ^ meta.statement.drop.sql meta.function.sql - meta.function.parameters - meta.group
+--              ^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
+--                         ^ - meta.statement - meta.function.parameters - meta.group
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^ keyword.other.sql
 --            ^ meta.procedure-name.sql
@@ -2819,14 +2853,15 @@ DROP FUNCTION f (int, text);
 DROP FUNCTION f
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
 --^^^ meta.statement.drop.sql - meta.function
---   ^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--            ^ meta.statement.drop.sql meta.function.identifier.sql
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^ keyword.other.sql
 --            ^ meta.procedure-name.sql
   (int);
--- <- meta.statement.drop.sql meta.function.sql - meta.function.parameters
---^^^^^ meta.statement.drop.sql meta.function.parameters.sql
---     ^ - meta.statement - meta.function.parameters
+-- <- meta.statement.drop.sql meta.function.sql - meta.function.parameters - meta.group
+--^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
+--     ^ - meta.statement - meta.function.parameters - meta.group
 --^ punctuation.section.group.begin.sql
 -- ^^^ storage.type.sql
 --    ^ punctuation.section.group.end.sql
@@ -4036,6 +4071,9 @@ WHERE race_id=200;
 
 -- SELECT { TTL | WRITETIME | TOJSON | TOKEN | UUID | NOW } ( ... ) FROM <table name>
 SELECT ttl(a), WriteTime(b), tojson(c), Token(d), UUID(), Now() FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                    ^ - meta.statement
 --     ^^^ support.function.scalar.cql
 --             ^^^^^^^^^ support.function.scalar.cql
 --                           ^^^^^^ support.function.scalar.cql

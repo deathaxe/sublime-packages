@@ -315,6 +315,7 @@ EXEC sp_xml_preparedocument @idoc OUTPUT, @doc;
 
 -- <niladic user function> ::= CURRENT_USER | SESSION_USER | SYSTEM_USER | USER
     CURRENT_USER SESSION_USER SYSTEM_USER USER
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --  ^^^^^^^^^^^^ support.function.user.sql
 --               ^^^^^^^^^^^^ support.function.user.sql
 --                            ^^^^^^^^^^^ support.function.user.sql
@@ -2095,7 +2096,7 @@ WITH q AS (SELECT 1 AS a) SELECT a FROM q;
 --                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.group
 --                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
 --   ^ meta.cte-table-name.sql
---         ^^^^^^ meta.statement.select.sql keyword.other.verb.dml.sql
+--         ^^^^^^ keyword.other.verb.dml.sql
 --                        ^^^^^^ keyword.other.verb.dml.sql
 --                                      ^ meta.table-name.sql
 
@@ -2705,8 +2706,10 @@ ALTER PARTITION SCHEME ps NEXT USED fg3;
 -- ALTER PROC <procedure name> <procedure parameter> , <procedure parameter> OUTPUT
 --   AS BEGIN END
 ALTER PROC CreateOrAlterDemo
--- <- meta.statement.alter.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^ meta.statement.alter.sql meta.function.sql
+--         ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.identifier.sql
 -- ^^ keyword.other.verb.ddl.sql
 --    ^^^^ keyword.other.sql
 --         ^^^^^^^^^^^^^^^^^ meta.procedure-name
@@ -2722,15 +2725,15 @@ ALTER PROC CreateOrAlterDemo
 --      ^^^ storage.type.sql
 --          ^^^^^^ storage.modifier.tsql
 AS
--- <- meta.statement.alter.sql keyword.operator.assignment.as.sql
+-- <- meta.statement.alter.sql meta.function.sql keyword.operator.assignment.as.sql
 BEGIN
+-- <- meta.statement.alter.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+--^^^ meta.statement.alter.sql meta.function.body.sql meta.block.sql
 --^^^ meta.block.sql
--- <- meta.statement.alter.sql meta.block.sql keyword.control.flow.begin
---^^^ meta.statement.alter.sql
 END
+-- <- meta.statement.alter.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+--^ meta.statement.alter.sql meta.function.body.sql meta.block.sql
 --^ meta.block.sql
--- <- meta.statement.alter.sql meta.block.sql keyword.control.flow.end
---^ meta.statement.alter.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER PROPERTY GRAPH statements
@@ -2738,6 +2741,9 @@ END
 
 -- ALTER PROPERTY GRAPH <property graph name> ADD VERTEX TABLES ( <table name> ) (no T-SQL statement)
 ALTER PROPERTY GRAPH g ADD VERTEX TABLES (t);
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--^^^^ meta.statement.alter.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --             ^^^^^ - keyword.other.ddl - meta.graph
 --                   ^ - meta.graph - entity.name - meta.other-name
 
@@ -4414,6 +4420,9 @@ ALTER TABLE t DROP resource;
 
 -- ALTER TRANSFORM FOR <type name> <group name> ( DROP ( <transform kind> ) ) (no T-SQL statement)
 ALTER TRANSFORM FOR t g (DROP (TO SQL));
+-- <- meta.statement.alter.sql keyword.other.verb.ddl.sql
+--^^^^ meta.statement.alter.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --    ^^^^^^^^^ - keyword.other.ddl - meta.transform
 --                  ^ - meta.transform - entity.name - meta.other-name
 
@@ -5636,20 +5645,22 @@ CREATE AGGREGATE dbo.a (@v int) RETURNS int EXTERNAL NAME asm.cls;
 --^^^^^ meta.statement.create.sql - meta.function
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^^^^^ meta.statement.create.sql meta.function.identifier.sql
---                    ^ meta.statement.create.sql meta.function.sql
---                     ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---                                                               ^ - meta.statement
+--                    ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                     ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                             ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                              ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                                               ^ - meta.statement - meta.function
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^^^ entity.name.function.sql
 --                  ^ entity.name.function.sql punctuation.accessor.dot.sql
 --                   ^ entity.name.function.sql
---                     ^ meta.group.sql punctuation.section.group.begin.sql
---                      ^ meta.group.sql variable.parameter.sql punctuation.definition.variable.tsql
---                       ^ meta.group.sql variable.parameter.sql
---                         ^^^ meta.group.sql storage.type.sql
---                            ^ meta.group.sql punctuation.section.group.end.sql
+--                     ^ punctuation.section.group.begin.sql
+--                      ^ variable.parameter.sql punctuation.definition.variable.tsql
+--                       ^ variable.parameter.sql
+--                         ^^^ storage.type.sql
+--                            ^ punctuation.section.group.end.sql
 --                              ^^^^^^^ keyword.other.ddl.sql
 --                                      ^^^ storage.type.sql
 --                                          ^^^^^^^^ keyword.other.tsql
@@ -5666,28 +5677,30 @@ CREATE AGGREGATE a (@v nvarchar(4000), @d nvarchar(4)) RETURNS nvarchar(max) EXT
 --^^^^^ meta.statement.create.sql - meta.function
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^ meta.statement.create.sql meta.function.sql
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---                                                                                            ^ - meta.statement
+--                ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                                    ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                                     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                                                           ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                                                                            ^ - meta.statement - meta.function
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.ddl.sql
 --               ^ entity.name.function.sql
---                 ^ meta.group.sql punctuation.section.group.begin.sql
---                  ^ meta.group.sql variable.parameter.sql punctuation.definition.variable.tsql
---                   ^ meta.group.sql variable.parameter.sql
---                     ^^^^^^^^ meta.group.sql storage.type.sql
---                             ^ meta.group.sql storage.type.sql punctuation.section.group.begin.tsql
---                              ^^^^ meta.group.sql storage.type.sql constant.numeric.sql
---                                  ^ meta.group.sql storage.type.sql punctuation.section.group.end.tsql
---                                   ^ meta.group.sql punctuation.separator.sequence.sql
---                                     ^ meta.group.sql variable.parameter.sql punctuation.definition.variable.tsql
---                                      ^ meta.group.sql variable.parameter.sql
---                                        ^^^^^^^^ meta.group.sql storage.type.sql
---                                                ^ meta.group.sql storage.type.sql punctuation.section.group.begin.tsql
---                                                 ^ meta.group.sql storage.type.sql constant.numeric.sql
---                                                  ^ meta.group.sql storage.type.sql punctuation.section.group.end.tsql
---                                                   ^ meta.group.sql punctuation.section.group.end.sql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^ variable.parameter.sql punctuation.definition.variable.tsql
+--                   ^ variable.parameter.sql
+--                     ^^^^^^^^ storage.type.sql
+--                             ^ storage.type.sql punctuation.section.group.begin.tsql
+--                              ^^^^ storage.type.sql constant.numeric.sql
+--                                  ^ storage.type.sql punctuation.section.group.end.tsql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^ variable.parameter.sql punctuation.definition.variable.tsql
+--                                      ^ variable.parameter.sql
+--                                        ^^^^^^^^ storage.type.sql
+--                                                ^ storage.type.sql punctuation.section.group.begin.tsql
+--                                                 ^ storage.type.sql constant.numeric.sql
+--                                                  ^ storage.type.sql punctuation.section.group.end.tsql
+--                                                   ^ punctuation.section.group.end.sql
 --                                                     ^^^^^^^ keyword.other.ddl.sql
 --                                                             ^^^^^^^^ storage.type.sql
 --                                                                     ^ storage.type.sql punctuation.section.group.begin.tsql
@@ -5793,6 +5806,9 @@ CREATE ASSEMBLY a FROM 0x4D5A, 'b.dll' WITH PERMISSION_SET = SAFE;
 
 -- CREATE ASSERTION <constraint name> CHECK ( <search condition> ) (no T-SQL statement)
 CREATE ASSERTION a CHECK (1 = 1);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --     ^^^^^^^^^ - keyword.other.ddl
 --               ^ - entity.name
 
@@ -6111,6 +6127,11 @@ CREATE BROKER PRIORITY p FOR CONVERSATION SET;
 
 -- CREATE CAST ( <source data type> AS <target data type> ) WITH FUNCTION <function name> ( <data type> ) (no T-SQL statement)
 CREATE CAST (int AS text) WITH FUNCTION f (int);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.clause.with
+--                        ^^^^^ meta.clause.with.sql - meta.statement
+--                             ^^^^^^^^^^^^^^^^^ - meta.statement - meta.clause.with
 --     ^^^^ - keyword.other.ddl - meta.cast
 
 -- ----------------------------------------------------------------------------
@@ -8068,7 +8089,7 @@ CREATE EXTERNAL TABLE dbo.t (a varchar(10) COLLATE Latin1_General_BIN2 NOT NULL,
 --  ^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql - meta.group
 --       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql
 --  ^^^^ keyword.other.sql
---       ^ meta.group.sql punctuation.section.group.begin.sql
+--       ^ punctuation.section.group.begin.sql
 --        ^^^^^^^^ constant.language.with.tsql
 --                 ^ keyword.operator.assignment.sql
 --                   ^^^^^ meta.string.sql string.quoted.single.sql
@@ -8092,7 +8113,7 @@ CREATE EXTERNAL TABLE dbo.t (a varchar(10) COLLATE Latin1_General_BIN2 NOT NULL,
 --                       ^^^^^^^^^^^^ constant.language.with.tsql
 --                                    ^ keyword.operator.assignment.sql
 --                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                       ^ meta.group.sql punctuation.section.group.end.sql
+--                                       ^ punctuation.section.group.end.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- CREATE EXTERNAL TABLE <table name> ( <column name> <data type> ) WITH (
@@ -8133,7 +8154,7 @@ CREATE EXTERNAL TABLE t (a int) WITH (DATA_SOURCE = ds, SCHEMA_NAME = N'dbo',
 --                      ^^^^^^^^^^^^ constant.language.with.tsql
 --                                   ^ keyword.operator.assignment.sql
 --                                     ^^^^^^^^^^ string.unquoted.sql
---                                               ^ meta.group.sql punctuation.section.group.end.sql
+--                                               ^ punctuation.section.group.end.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- CREATE EXTERNAL TABLE <table name> WITH ( LOCATION = '<path>' ,
@@ -8361,8 +8382,10 @@ CREATE FULLTEXT STOPLIST sl FROM SYSTEM;
 -- CREATE FUNCTION <schema name> . <function name> ( <function parameter> AS <data type> )
 --   RETURNS TABLE AS RETURN ( <select statement> )
 CREATE FUNCTION dbo.fn_GetAllEmployeeOfADepartment(@DeptID AS INT)
--- <- meta.statement.create.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.group
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
 --                                                ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.sql
@@ -8375,32 +8398,33 @@ CREATE FUNCTION dbo.fn_GetAllEmployeeOfADepartment(@DeptID AS INT)
 --                                                            ^^^ storage.type.sql
 --                                                               ^ punctuation.section.group.end.sql
 RETURNS TABLE
--- <- meta.statement.create.sql meta.function.sql keyword.other.ddl.sql
---^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+-- <- meta.statement.create.sql meta.function.return-value.sql keyword.other.ddl.sql
+--^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --^^^^^ keyword.other.ddl.sql
 --      ^^^^^ storage.type.sql
 AS
--- <- meta.statement.create.sql keyword.operator.assignment.as.sql
+-- <- meta.statement.create.sql meta.function.sql keyword.operator.assignment.as.sql
 RETURN
--- <- meta.statement.create.sql
---^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.function.body.sql keyword.control.flow.return.sql
+--^^^^ meta.statement.create.sql meta.function.body.sql
 -- ^^^ keyword.control.flow.return
    (
--- <- meta.statement.create.sql
---^^ meta.statement.create.sql
+-- <- meta.statement.create.sql meta.function.body.sql - meta.group
+--^ meta.statement.create.sql meta.function.body.sql - meta.group
+-- ^ meta.statement.create.sql meta.function.body.sql meta.group.sql
 -- ^ punctuation.section.group.begin.sql
    SELECT * FROM Employee E
--- <- meta.statement.create.sql
---^ meta.statement.create.sql - meta.statement.select
--- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
 -- ^^^^^^ keyword.other.verb.dml.sql
 --        ^ constant.other.wildcard.asterisk.sql
 --          ^^^^ keyword.other.sql
 --               ^^^^^^^^ meta.table-name.sql
 --                        ^ meta.alias.table.sql
    WHERE E.DepartmentID = @DeptID
--- <- meta.statement.create.sql meta.group.sql meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
 -- ^^^^^ keyword.other.sql
 --       ^ meta.column-name.sql
 --        ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -8409,9 +8433,9 @@ RETURN
 --                        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                         ^^^^^^ variable.other.readwrite.sql
    )
--- <- meta.statement.create.sql meta.group.sql meta.statement.select.sql
---^ meta.statement.create.sql meta.group.sql meta.statement.select.sql
--- ^ meta.statement.create.sql - meta.statement.select
+-- <- meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
+--^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
+-- ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
 -- ^ punctuation.section.group.end.sql
 GO
 -- <- keyword.control.flow.go.tsql
@@ -8420,10 +8444,11 @@ GO
 CREATE FUNCTION foo() RETURNS @MyType
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
---              ^^^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters
---                 ^^ meta.statement.create.sql meta.function.parameters.sql - meta.function.identifier
---                   ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--              ^^^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--                 ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                   ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                    ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^ entity.name.function.sql
@@ -8435,8 +8460,13 @@ CREATE FUNCTION foo() RETURNS @MyType
 
 -- CREATE FUNCTION <function name> ( ) RETURNS <data type> (invalid name with @)
 CREATE FUNCTION foo() RETURNS My@TypeName
--- <- meta.statement.create.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--              ^^^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--                 ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                   ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                    ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^ entity.name.function.sql
@@ -8452,11 +8482,12 @@ CREATE FUNCTION foo() RETURNS My@TypeName
 CREATE FUNCTION dbo.select_something (@input some_type READONLY) RETURNS TABLE
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --              ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql
---                                  ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
---                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                                                              ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters
+--                                  ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                                              ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                                               ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^ entity.name.function.sql
@@ -8471,8 +8502,8 @@ CREATE FUNCTION dbo.select_something (@input some_type READONLY) RETURNS TABLE
 --                                                               ^^^^^^^ keyword.other.ddl.sql
 --                                                                       ^^^^^ storage.type.sql
     RETURN SELECT * FROM @input
--- <- meta.statement.create.sql meta.function.sql - meta.function.body
---^^ meta.statement.create.sql meta.function.sql - meta.function.body
+-- <- meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
 --  ^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
 --         ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --  ^^^^^^ keyword.control.flow.return.sql
@@ -8482,18 +8513,19 @@ CREATE FUNCTION dbo.select_something (@input some_type READONLY) RETURNS TABLE
 --                       ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --                        ^^^^^ meta.table-name.sql variable.other.readwrite.sql
 ;
--- <- meta.statement.create.sql punctuation.terminator.statement.sql
+-- <- meta.statement.create.sql meta.function.body.sql punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION <schema name> . <function name> ( <function parameter> , <function parameter> )
 --   RETURNS TABLE RETURN <select statement>
 CREATE FUNCTION dbo.select_something_else (@input int, @another_input char(2)) RETURNS TABLE
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql
---                                       ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
---                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                                                                            ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters
+--                                       ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                                                            ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                                                             ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^ entity.name.function.sql
@@ -8514,8 +8546,8 @@ CREATE FUNCTION dbo.select_something_else (@input int, @another_input char(2)) R
 --                                                                             ^^^^^^^ keyword.other.ddl.sql
 --                                                                                     ^^^^^ storage.type.sql
     RETURN SELECT @input, @another_input
--- <- meta.statement.create.sql meta.function.sql - meta.function.body
---^^ meta.statement.create.sql meta.function.sql - meta.function.body
+-- <- meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
 --  ^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --  ^^^^^^ keyword.control.flow.return.sql
@@ -8526,20 +8558,23 @@ CREATE FUNCTION dbo.select_something_else (@input int, @another_input char(2)) R
 --                        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                         ^^^^^^^^^^^^^ variable.other.readwrite.sql
 ;
--- <- meta.statement.create.sql punctuation.terminator.statement.sql
+-- <- meta.statement.create.sql meta.function.body.sql punctuation.terminator.statement.sql
 
 -- SELECT * FROM <table name> <table alias> CROSS APPLY <function call> AS <table alias>
 SELECT * FROM Department D
--- <- meta.statement.create.sql meta.statement.select.sql keyword.other.verb.dml.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --^^^^ keyword.other.verb.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
 --            ^^^^^^^^^^ meta.table-name.sql
 --                       ^ meta.alias.table.sql
 CROSS APPLY dbo.fn_GetAllEmployeeOfADepartment(D.DepartmentID) AS func_call_results_table
--- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.sql - meta.function-call
+--^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.function-call
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.function-call.sql - meta.group
+--                                            ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.function-call - meta.group
 --^^^ keyword.other.sql
 --    ^^^^^ keyword.other.dml.sql
 --          ^^^ support.function.sql
@@ -8559,14 +8594,17 @@ GO
 CREATE FUNCTION f (@x INT) RETURNS TABLE AS RETURN (SELECT @x AS x)
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --              ^ meta.statement.create.sql meta.function.identifier.sql
---               ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
---                ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                        ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body - meta.function.parameters
---                                          ^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
---                                                  ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
---                                                                ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--               ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                        ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                         ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                       ^^^ meta.statement.create.sql meta.function.sql - meta.function.body
+--                                          ^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.group
+--                                                 ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--                                                  ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
+--                                                                ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.function.sql
@@ -8596,9 +8634,11 @@ CREATE FUNCTION dbo.f (@a INT) RETURNS INT AS BEGIN RETURN @a END
 --^^^^^ meta.statement.create.sql - meta.function - meta.block
 --     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block
 --              ^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.block
---                   ^ meta.statement.create.sql meta.function.sql - meta.block
---                    ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql - meta.block
---                            ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block
+--                   ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                    ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.block
+--                            ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                             ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.block
+--                                         ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
 --                                            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.sql
@@ -8627,9 +8667,11 @@ CREATE OR ALTER FUNCTION f () RETURNS INT AS BEGIN RETURN 1 END
 --^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.block
 --              ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block
 --                       ^ meta.statement.create.sql meta.function.identifier.sql - meta.block
---                        ^ meta.statement.create.sql meta.function.sql - meta.block
---                         ^^ meta.statement.create.sql meta.function.parameters.sql - meta.block
---                           ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block
+--                        ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                         ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.block
+--                           ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.block
+--                                        ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
 --                                           ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl.sql
@@ -8655,11 +8697,13 @@ GO
 CREATE FUNCTION f (@a INT = 0, @b INT NULL, @c AS dbo.tt READONLY) RETURNS INT AS BEGIN RETURN 1 END
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function - meta.block
 --^^^^^ meta.statement.create.sql - meta.function - meta.block
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block
 --              ^ meta.statement.create.sql meta.function.identifier.sql - meta.block
---               ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier - meta.function.parameters
---                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql - meta.block
---                                                                ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body - meta.function.parameters
+--               ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.block
+--                                                                ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                                                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.block
+--                                                                             ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
 --                                                                                ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.sql
@@ -8699,11 +8743,14 @@ GO
 CREATE FUNCTION f () RETURNS @t TABLE (a INT) WITH SCHEMABINDING AS BEGIN RETURN END
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function - meta.block
 --^^^^^ meta.statement.create.sql - meta.function - meta.block
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block
 --              ^ meta.statement.create.sql meta.function.identifier.sql - meta.block
---               ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.identifier - meta.function.parameters
---                ^^ meta.statement.create.sql meta.function.parameters.sql - meta.block
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.clause.with - meta.function.parameters
+--               ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.block
+--                  ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                   ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.block - meta.group.table-columns
+--                                    ^^^^^^^ meta.statement.create.sql meta.function.return-value.sql meta.group.table-columns.sql - meta.block
+--                                           ^ meta.statement.create.sql meta.function.return-value.sql - meta.block - meta.clause.with - meta.group.table-columns
 --                                            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.clause.with.sql - meta.block
 --                                                               ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.clause.with - meta.function.body
 --                                                                  ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -8736,18 +8783,20 @@ CREATE FUNCTION f (@a int) RETURNS int AS EXTERNAL NAME a.c.m;
 --^^^^^ meta.statement.create.sql - meta.function
 --     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --              ^ meta.statement.create.sql meta.function.identifier.sql
---               ^ meta.statement.create.sql meta.function.sql
---                ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                        ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                        ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                         ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                     ^^^ meta.statement.create.sql meta.function.sql - meta.function.body
 --                                        ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.function.sql
---                ^ meta.group.sql punctuation.section.group.begin.sql
---                 ^ meta.group.sql variable.parameter.sql punctuation.definition.variable.tsql
---                  ^ meta.group.sql variable.parameter.sql
---                    ^^^ meta.group.sql storage.type.sql
---                       ^ meta.group.sql punctuation.section.group.end.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^ variable.parameter.sql punctuation.definition.variable.tsql
+--                  ^ variable.parameter.sql
+--                    ^^^ storage.type.sql
+--                       ^ punctuation.section.group.end.sql
 --                         ^^^^^^^ keyword.other.ddl.sql
 --                                 ^^^ storage.type.sql
 --                                     ^^ keyword.operator.assignment.as.sql
@@ -8765,6 +8814,8 @@ GO
 -- CREATE METHOD <method name> ( ) FOR <type name> (ISO SQL only)
 CREATE METHOD m ( ) FOR p ;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --     ^^^^^^ - keyword.other.ddl - meta.function
 
 -- ----------------------------------------------------------------------------
@@ -9663,14 +9714,17 @@ ALL TO ([PRIMARY]);
 CREATE PROCEDURE p AS (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.function.identifier
---                    ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
---                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.statement.select.sql
---                                    ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
---                                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.statement.select.sql
---                                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                ^^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.group
+--                    ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
+--                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                                    ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
+--                                     ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.group
+--                                            ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
+--                                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                                                            ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
+--                                                             ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.group
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.sql
 --               ^ entity.name.function.sql
@@ -9697,8 +9751,10 @@ GO
 -- CREATE OR ALTER PROC <procedure name> <procedure parameter> , <procedure parameter> OUTPUT
 --   AS BEGIN <sql statement> END
 CREATE OR ALTER PROC CreateOrAlterDemo
--- <- meta.statement.create.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
+--              ^^^^^ meta.statement.create.sql meta.function.sql
+--                   ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^ keyword.other.ddl
 --        ^^^^^ keyword.other.verb.ddl.sql
@@ -9716,15 +9772,17 @@ CREATE OR ALTER PROC CreateOrAlterDemo
 --      ^^^ storage.type.sql
 --          ^^^^^^ storage.modifier.tsql
 AS
--- <- meta.statement.create.sql keyword.operator.assignment.as.sql
+-- <- meta.statement.create.sql meta.function.sql keyword.operator.assignment.as.sql
 BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+--^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^ meta.block.sql
--- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin
---^^^ meta.statement.create.sql
    SELECT TOP (@Count) * FROM [dbo].[CountryInfoNew]
--- <- meta.statement.create.sql
---^ meta.statement.create.sql - meta.statement.select
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+-- ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.group
+--            ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.group.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.group
 -- ^^^^^^ keyword.other.verb.dml.sql
 --        ^^^ keyword.other.dml
 --            ^ meta.group punctuation.section.group.begin
@@ -9741,17 +9799,19 @@ BEGIN
 --                                                 ^ punctuation.definition.identifier.end
 
 END
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+--^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^ meta.block.sql
--- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end
---^ meta.statement.create.sql
 GO
 -- <- keyword.control.flow.go
 
 -- CREATE PROCEDURE <schema name> . <procedure name> <procedure parameter> , <procedure parameter>
 --   AS <with clause> <update statement>
 CREATE PROCEDURE [blah].[test]
--- <- meta.statement.create.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.sql
 --               ^ entity.name.function.sql punctuation.definition.identifier.begin.sql
@@ -9780,13 +9840,15 @@ CREATE PROCEDURE [blah].[test]
 --                     ^^^ storage.type.sql constant.language.max.sql
 --                         ^ storage.type.sql punctuation.section.group.end.tsql
 AS
--- <- meta.statement.create.sql keyword.operator.assignment.as.sql
+-- <- meta.statement.create.sql meta.function.sql keyword.operator.assignment.as.sql
 ;WITH CTE AS (SELECT @input1 AS Input1) UPDATE Blah SET X = CTE.Input1 FROM CTE JOIN X ON X.Nonsense = 12.6
--- <- meta.statement.create.sql punctuation.terminator.statement
---^^^^^^^^^^^^ meta.statement.create.sql meta.statement.update.sql meta.clause.with.sql - meta.statement.select
---            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.update.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                                    ^^ meta.statement.create.sql meta.statement.update.sql meta.clause.with.sql - meta.statement.select - meta.statement.update meta.statement.update
---                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.update.sql - meta.clause.with
+-- <- meta.statement.create.sql meta.function.body.sql punctuation.terminator.statement.sql - meta.statement.update - meta.clause.with
+--^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.update.sql meta.clause.with.sql - meta.group
+--           ^ meta.statement.create.sql meta.function.body.sql meta.statement.update.sql meta.clause.with.sql meta.group.sql - meta.statement.select
+--            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.update.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                                    ^ meta.statement.create.sql meta.function.body.sql meta.statement.update.sql meta.clause.with.sql meta.group.sql - meta.statement.select
+--                                     ^ meta.statement.create.sql meta.function.body.sql meta.statement.update.sql meta.clause.with.sql - meta.group
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.update.sql - meta.clause.with
 --^^^ keyword.other.sql
 --    ^^^ meta.cte-table-name
 --        ^^ keyword.operator.assignment.as
@@ -9819,8 +9881,11 @@ AS
 
 -- IF <boolean expression> <sql statement>
 IF OBJECT_ID('tempdb..import') IS NOT NULL
--- <- meta.statement.create.sql meta.statement.conditional.if.sql keyword.control.conditional.if.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.function-call
+--^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql - meta.function-call
+-- ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql meta.function-call.sql - meta.group
+--          ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql
+--                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql - meta.function-call - meta.group
 -- ^^^^^^^^^ support.function.sql
 --          ^ punctuation.section.arguments.begin.sql
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -9831,10 +9896,10 @@ IF OBJECT_ID('tempdb..import') IS NOT NULL
 --                                ^^^ keyword.operator.logical.sql
 --                                    ^^^^ constant.language.null.sql
     DROP TABLE tempdb..import
--- <- meta.statement.create.sql meta.statement.conditional.if.sql - meta.table
---^^ meta.statement.create.sql meta.statement.conditional.if.sql - meta.statement.drop - meta.table
---  ^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql meta.statement.drop.sql - meta.table
---       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.conditional.if.sql meta.statement.drop.sql meta.table.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql - meta.table - meta.statement.drop
+--^^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql - meta.table - meta.statement.drop
+--  ^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql meta.statement.drop.sql - meta.table
+--       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.conditional.if.sql meta.statement.drop.sql meta.table.sql
 --  ^^^^ keyword.other.verb.ddl.sql
 --       ^^^^^ keyword.other.sql
     --         ^^^^^^^^^^^^^^ meta.table-name
@@ -10098,9 +10163,9 @@ SELECT [EmpID]
 CREATE PROCEDURE p @x INT
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
+--                ^ meta.statement.create.sql meta.function.sql - meta.function.parameters
 --                 ^^^^^^ meta.statement.create.sql meta.function.parameters.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.sql
@@ -10109,25 +10174,25 @@ CREATE PROCEDURE p @x INT
 --                  ^ variable.parameter.sql
 --                    ^^^ storage.type.sql
 AS
--- <- meta.statement.create.sql keyword.operator.assignment.as.sql
+-- <- meta.statement.create.sql meta.function.sql keyword.operator.assignment.as.sql
 BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+--^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^ meta.block.sql
--- <- meta.statement.create.sql meta.block.sql keyword.control.flow.begin.sql
---^^^ meta.statement.create.sql
 --^^^ keyword.control.flow.begin.sql
     SELECT @x;
--- <- meta.statement.create.sql
---^^ meta.statement.create.sql - meta.statement.select
---  ^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
---           ^ meta.statement.create.sql - meta.statement.select
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--  ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--           ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
 --  ^^^^^^ keyword.other.verb.dml.sql
 --         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --          ^ variable.other.readwrite.sql
 --           ^ punctuation.terminator.statement.sql
 END
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+--^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^ meta.block.sql
--- <- meta.statement.create.sql meta.block.sql keyword.control.flow.end.sql
---^ meta.statement.create.sql
 --^ keyword.control.flow.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
@@ -10137,9 +10202,9 @@ GO
 CREATE PROCEDURE dbo.p @a INT, @b INT AS SELECT @a + @b
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^^^^^ meta.statement.create.sql meta.function.identifier.sql
---                    ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
+--                    ^ meta.statement.create.sql meta.function.sql - meta.function.parameters
 --                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
 --                                    ^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.function.parameters
 --                                       ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
@@ -10172,7 +10237,7 @@ CREATE PROCEDURE p AS SELECT 1
 --^^^^^ meta.statement.create.sql - meta.function
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^^^^ meta.statement.create.sql meta.function.sql
+--                ^^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body
 --                    ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.sql
@@ -10189,9 +10254,9 @@ GO
 CREATE PROCEDURE p @a INT = 1, @b INT OUT, @c CURSOR VARYING OUTPUT WITH RECOMPILE AS SELECT 1;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
+--                ^ meta.statement.create.sql meta.function.sql - meta.function.parameters
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql - meta.clause.with
 --                                                                  ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.clause.with.sql - meta.function.parameters
 --                                                                                 ^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.clause.with - meta.function.body
@@ -10230,7 +10295,7 @@ GO
 CREATE PROCEDURE p
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.sql
@@ -10273,9 +10338,9 @@ GO
 CREATE PROCEDURE p FOR REPLICATION AS SELECT 1;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.function.identifier
+--                ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body
 --                                    ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --                                            ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
 --^^^^ keyword.other.verb.ddl.sql
@@ -10294,7 +10359,7 @@ GO
 CREATE PROCEDURE p
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.sql
@@ -10323,9 +10388,9 @@ GO
 CREATE PROC dbo.p;1 AS SELECT 1;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^ meta.statement.create.sql meta.function.sql
 --          ^^^^^ meta.statement.create.sql meta.function.identifier.sql
---               ^^^^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.function.identifier
+--               ^^^^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body
 --                     ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --                             ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
 --^^^^ keyword.other.verb.ddl.sql
@@ -10346,9 +10411,9 @@ GO
 CREATE PROCEDURE p WITH EXECUTE AS OWNER AS SELECT 1;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^ meta.statement.create.sql meta.function.sql - meta.clause.with - meta.function.identifier
+--                ^ meta.statement.create.sql meta.function.sql - meta.clause.with
 --                 ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.clause.with.sql
 --                                       ^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.clause.with - meta.function.body
 --                                          ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
@@ -10371,9 +10436,9 @@ GO
 CREATE PROCEDURE p WITH RECOMPILE, EXECUTE AS 'u' AS SELECT 1;
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^ meta.statement.create.sql meta.function.sql - meta.clause.with - meta.function.identifier
+--                ^ meta.statement.create.sql meta.function.sql - meta.clause.with
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.clause.with.sql
 --                                                ^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.clause.with - meta.function.body
 --                                                   ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
@@ -10403,7 +10468,7 @@ CREATE PROCEDURE p AS EXTERNAL NAME a.c.m;
 --^^^^^ meta.statement.create.sql - meta.function
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^^^^ meta.statement.create.sql meta.function.sql
+--                ^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
 --                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.sql
@@ -10420,12 +10485,32 @@ CREATE PROCEDURE p AS EXTERNAL NAME a.c.m;
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
+-- CREATE PROCEDURE <procedure name> [ ; <numeric literal> ] <procedure parameter> (comments)
+CREATE PROCEDURE p ;1 /*a*/ @a int AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters
+--                          ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                                 ^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.function.parameters
+--                                    ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                                            ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--                 ^ punctuation.separator.sequence.tsql
+--                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                    ^^^^^ comment.block.sql
+GO
+-- <- keyword.control.flow.go.tsql
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
 
 -- CREATE PROPERTY GRAPH <property graph name> VERTEX TABLES ( <table name> ) (no T-SQL statement)
 CREATE PROPERTY GRAPH g VERTEX TABLES (t);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --              ^^^^^ - keyword.other.ddl - meta.graph
 --                    ^ - meta.graph - entity.name - meta.other-name
 
@@ -10860,7 +10945,7 @@ WITH q AS (SELECT 1 AS a) SELECT a FROM q;
 --                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
 --   ^ meta.cte-table-name.sql
 --     ^^ keyword.operator.assignment.as.sql
---         ^^^^^^ meta.statement.select.sql keyword.other.verb.dml.sql
+--         ^^^^^^ keyword.other.verb.dml.sql
 --                        ^^^^^^ keyword.other.verb.dml.sql
 --                                 ^^^^ keyword.other.sql
 --                                      ^ meta.table-name.sql
@@ -12536,6 +12621,11 @@ CREATE TABLESPACE x;
 
 -- CREATE TRANSFORM FOR <type name> <group name> ( <to sql> ) (no T-SQL statement)
 CREATE TRANSFORM FOR t g (TO SQL WITH FUNCTION f);
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.clause.with
+--                               ^^^^^ meta.clause.with.sql - meta.statement
+--                                    ^^^^^^^^^^^^ - meta.statement - meta.clause.with
 --     ^^^^^^^^^ - keyword.other.ddl - meta.transform
 --                   ^ - meta.transform - entity.name - meta.other-name
 
@@ -14218,8 +14308,10 @@ set @test |= 2
 --   AS <select statement> OPTION ( OPTIMIZE FOR ( <local variable> = <literal constant> ,
 --   <local variable> UNKNOWN ) ) ;
 CREATE PROCEDURE dbo.RetrievePersonAddress
--- <- meta.statement.create.sql keyword.other.verb.ddl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^^^^ keyword.other.sql
 --               ^^^ entity.name.function.sql
@@ -14246,10 +14338,10 @@ CREATE PROCEDURE dbo.RetrievePersonAddress
 --                        ^^ storage.type.sql constant.numeric.sql
 --                          ^ storage.type.sql punctuation.section.group.end.tsql
 AS
--- <- meta.statement.create.sql keyword.operator.assignment.as.sql
+-- <- meta.statement.create.sql meta.function.sql keyword.operator.assignment.as.sql
 SELECT * FROM Person.Address
--- <- meta.statement.create.sql meta.statement.select.sql keyword.other.verb.dml.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --^^^^ keyword.other.verb.dml.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
@@ -14257,8 +14349,8 @@ SELECT * FROM Person.Address
 --                  ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                   ^^^^^^^ meta.table-name.sql
 WHERE City = @city_name AND PostalCode = @postal_code
--- <- meta.statement.create.sql meta.statement.select.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --^^^ keyword.other.sql
 --    ^^^^ meta.column-name.sql
 --         ^ keyword.operator.comparison.sql
@@ -14270,9 +14362,12 @@ WHERE City = @city_name AND PostalCode = @postal_code
 --                                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                        ^^^^^^^^^^^ variable.other.readwrite.sql
 OPTION ( OPTIMIZE FOR (@city_name = 'Seattle', @postal_code UNKNOWN) );
--- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
---                                                                    ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+-- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.sql - meta.group
+--^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.group
+--     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql meta.group.tsql
+--                                                                  ^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
+--                                                                    ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select - meta.group
 --^^^^ keyword.other.sql
 --     ^ punctuation.section.group.begin.sql
 --       ^^^^^^^^ keyword.other.sql
@@ -14622,6 +14717,9 @@ DECLARE @a AS INT;
 
 -- DECLARE LOCAL TEMPORARY TABLE <table name> ( ... ) (ISO SQL only)
 DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ;
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --      ^^^^^^^^^^^^^^^^^^^^^ - meta.table
 --                            ^^^ - entity.name.struct.table
 
@@ -14892,8 +14990,9 @@ DISABLE TRIGGER ALL ON DATABASE ;
 DROP AGGREGATE IF EXISTS dbo.a;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
 --^^^ meta.statement.drop.sql - meta.function
---   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
---                            ^ - meta.statement
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                       ^^^^^ meta.statement.drop.sql meta.function.identifier.sql
+--                            ^ - meta.statement - meta.function.identifier
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.ddl.sql
 --             ^^ keyword.control.conditional.if.sql
@@ -15005,6 +15104,9 @@ DROP BROKER PRIORITY p;
 
 -- DROP CAST ( <source data type> AS <target data type> ) (no T-SQL statement)
 DROP CAST (int AS text);
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql
+--^^^ meta.statement.drop.sql
+--   ^^^^^^^^^^^^^^^^^^^ - meta.statement
 --   ^^^^ - keyword.other.ddl - meta.cast
 
 -- ----------------------------------------------------------------------------
@@ -15557,8 +15659,11 @@ DROP FULLTEXT STOPLIST sl ;
 DROP FUNCTION IF EXISTS f1, f2;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
 --^^^ meta.statement.drop.sql - meta.function
---   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
---                            ^ - meta.statement
+--   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                      ^^ meta.statement.drop.sql meta.function.identifier.sql
+--                        ^^ meta.statement.drop.sql - meta.function
+--                          ^^ meta.statement.drop.sql meta.function.identifier.sql
+--                            ^ - meta.statement - meta.function.identifier
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^ keyword.other.sql
 --            ^^ keyword.control.conditional.if.sql
@@ -15721,8 +15826,11 @@ DROP PARTITION SCHEME ps;
 DROP PROCEDURE p1, s.p2;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
 --^^^ meta.statement.drop.sql - meta.function
---   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
---                     ^ - meta.statement
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--             ^^ meta.statement.drop.sql meta.function.identifier.sql
+--               ^^ meta.statement.drop.sql - meta.function
+--                 ^^^^ meta.statement.drop.sql meta.function.identifier.sql
+--                     ^ - meta.statement - meta.function.identifier
 --^^ keyword.other.verb.ddl.sql
 --   ^^^^^^^^^ keyword.other.sql
 --             ^^ meta.procedure-name.sql
@@ -15731,6 +15839,18 @@ DROP PROCEDURE p1, s.p2;
 --                  ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                   ^^ meta.procedure-name.sql
 --                     ^ punctuation.terminator.statement.sql
+
+-- DROP PROCEDURE <procedure name> [ , ... ] (one signature each)
+DROP PROCEDURE p, /*a*/ q;
+-- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--             ^ meta.statement.drop.sql meta.function.identifier.sql
+--              ^^^^^^^^ meta.statement.drop.sql - meta.function
+--                      ^ meta.statement.drop.sql meta.function.identifier.sql
+--                       ^ - meta.statement - meta.function.identifier
+--              ^ punctuation.separator.sequence.sql
+--                ^^^^^ comment.block.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP PROPERTY GRAPH statements
@@ -18200,6 +18320,7 @@ GRANT SELECT (master, encryption, policy, security), UPDATE (column) ON t TO u;
 -- IF <boolean expression> <sql statement> ELSE <sql statement>
 IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
 -- <- keyword.control.conditional
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
 -- ^^^^^^^^ meta.function-call support.function
 --         ^^^^^^^^^^^^^^^^^^^^ meta.function-call meta.group
 --         ^ punctuation.section.arguments.begin.sql
@@ -18420,7 +18541,7 @@ IF EXISTS (SELECT 1 FROM t) (SELECT 1) ORDER BY 1;
 --        ^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement.select meta.group
 --                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql
 -- ^^^^^^ support.function.sql
---                                     ^^^^^ meta.statement.conditional.if.sql meta.statement.select.sql keyword.other.sql
+--                                     ^^^^^ keyword.other.sql
 
 -- IF <variable> IN ( <query expression> ) ( <query expression> )
 IF @a IN (SELECT a FROM t) (SELECT 1);
@@ -18835,7 +18956,7 @@ CREATE TABLE #SampleTempTable (id INT, message nvarchar(50));
 --                                                          ^ - meta.statement
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^^ keyword.other.sql
---           ^^^^^^^^^^^^^^^^ meta.table.sql entity.name.struct.table.sql
+--           ^^^^^^^^^^^^^^^^ entity.name.struct.table.sql
 --           ^ punctuation.definition.variable.tsql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^ meta.column-name.sql variable.other.member.declaration.sql
@@ -19858,7 +19979,12 @@ BEGIN
 -- <- meta.block.sql keyword.control.flow.begin.sql
 --^^^ keyword.control.flow.begin.sql
    DROP FUNCTION dbo.fn_GetAllEmployeeOfADepartment -- TODO: scope this correctly
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.statement.drop.sql
+-- <- meta.statement.conditional.if.sql meta.block.sql - meta.function - meta.statement.drop
+--^ meta.statement.conditional.if.sql meta.block.sql - meta.function - meta.statement.drop
+-- ^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.drop.sql - meta.function
+--      ^^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.drop.sql meta.function.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.drop.sql meta.function.identifier.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.block.sql meta.statement.drop.sql meta.function.sql
 -- ^^^^ keyword.other.verb.ddl.sql
 --      ^^^^^^^^ keyword.other.sql
 --               ^^^ meta.procedure-name.sql
@@ -21714,6 +21840,9 @@ SELECT @fileDate = CONVERT(VARCHAR(20),GETDATE(),112)
 
 -- CONVERT ( <data type> , <reserved word> ) (a reserved word stays a keyword)
 SELECT CONVERT(int, JOIN);
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                       ^ - meta.statement
 --                  ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
 
 -- SELECT COALESCE ( <expression> , ... ) AS <column alias> , ISNULL ( <expression> , <expression>
@@ -25321,6 +25450,9 @@ SELECT endpoint, availability, listener, replica FROM t;
 
 -- SELECT <schema> . <delimited function> ( 1 ) , <delimited schema> . <delimited function> ( 2 ) FROM t
 SELECT dbo.[f]]x](1), "s"."g"(2) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                     ^ - meta.statement
 --     ^^^^^^^^^^ meta.function-call.sql variable.function.sql
 --           ^^ constant.character.escape.tsql
 --               ^ meta.function-call.sql punctuation.section.arguments.begin.sql
@@ -25341,6 +25473,9 @@ SELECT a FROM 'x';
 
 -- SELECT <delimited type name> :: <method name> ( <expression> [ , ... ] )
 SELECT [geography]::Point(1, 2, 4326);
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                   ^ - meta.statement
 --     ^^^^^^^^^^^ support.type.sql
 --     ^ punctuation.definition.identifier.begin.sql
 --                ^^ punctuation.accessor.double-colon.sql
@@ -25862,7 +25997,7 @@ WITH q AS (SELECT 1 AS a) SELECT a FROM q;
 --   ^ meta.cte-table-name.sql
 --     ^^ keyword.operator.assignment.as.sql
 --        ^ punctuation.section.group.begin.sql
---         ^^^^^^ meta.statement.select.sql keyword.other.verb.dml.sql
+--         ^^^^^^ keyword.other.verb.dml.sql
 --                      ^ punctuation.section.group.end.sql
 --                        ^^^^^^ keyword.other.verb.dml.sql
 --                                 ^^^^ keyword.other.sql

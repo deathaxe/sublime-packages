@@ -2884,7 +2884,7 @@ contexts:
       scope: keyword.other.ddl.sql
       set:
         - function-meta
-        - expect-function-name
+        - expect-function-signature-name
         - maybe-if-exists-clause
 
 ###[ DDL DROP ASSEMBLY STATEMENTS ]############################################

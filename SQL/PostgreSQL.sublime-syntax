@@ -1536,22 +1536,12 @@ contexts:
         - pgsql-maybe-aggregate-signature-list
         - function-meta
         - maybe-function-signature
-        - expect-function-name
+        - expect-function-signature-name
         - maybe-if-exists-clause
 
   pgsql-maybe-aggregate-signature-list:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: pgsql-expect-aggregate-signature
+    - include: function-name-separators
     - include: else-pop
-
-  pgsql-expect-aggregate-signature:
-    # (own context: the separator stays outside meta.function)
-    - match: (?=\S)
-      set:
-        - function-meta
-        - maybe-function-signature
-        - expect-function-name
 
 ###[ DDL DROP CONVERSION STATEMENTS ]##########################################
 
@@ -2119,7 +2109,7 @@ contexts:
         - inside-alter-other-statement
         - function-meta
         - maybe-function-signature
-        - expect-function-name
+        - expect-function-signature-name
 
 ###[ DDL ALTER COLLATION STATEMENTS ]##########################################
 
@@ -2957,7 +2947,7 @@ contexts:
       push:
         - function-meta
         - maybe-function-signature
-        - expect-function-name
+        - expect-function-signature-name
     - match: \b(?i:operator)\b
       scope: keyword.other.ddl.psql
       push: pgsql-inside-comment-operator-clause
