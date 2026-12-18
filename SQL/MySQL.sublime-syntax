@@ -3533,9 +3533,7 @@ contexts:
   mysql-maybe-user-identification:
     # <authentication option> ::= IDENTIFIED BY <string literal> | IDENTIFIED BY RANDOM PASSWORD
     #   | IDENTIFIED BY PASSWORD <string literal>
-    #   | IDENTIFIED WITH <authentication plugin>
-    #     [ { BY | AS } <string literal> | BY RANDOM PASSWORD ]
-    #   | IDENTIFIED VIA <authentication rule> [ OR <authentication rule> ] ...
+    #   | IDENTIFIED { WITH | VIA } <authentication rule> [ OR <authentication rule> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:identified)\b
       scope: keyword.other.sql
@@ -3547,55 +3545,43 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       set:
-        - mysql-maybe-user-auth-plugin-string
+        - mysql-maybe-user-auth-or-list
+        - mysql-maybe-authentication-rule
         - with-clause-meta
         - maybe-other-name
     - match: \b(?i:via)\b
       scope: keyword.other.sql
       set:
         - mysql-maybe-user-auth-list
-        - mysql-inside-user-auth-clause
+        - mysql-maybe-authentication-rule
         - maybe-other-name
     - include: else-pop
 
-  mysql-inside-user-auth-clause:
-    # <user auth clause> ::= IDENTIFIED { WITH | VIA } <authentication rule>
-    #   [ OR <authentication rule> ] ... | ...
+  mysql-maybe-authentication-rule:
     # <authentication rule> ::= <authentication plugin>
-    #   [ { USING | AS } { <string literal> | PASSWORD ( <string literal> ) } ]
+    #   [ { USING | AS } { <string literal> | PASSWORD ( <string literal> ) }
+    #   | BY <string literal> | BY RANDOM PASSWORD ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user#authentication-options
-    - match: (?=,|\b{{user_auth_end}}\b)
-      pop: 1
-    - include: assignment-as-operators
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-    - match: \b(?i:password)
-      scope: support.function.sql
-      push: maybe-function-call-argument-list
-    - include: strings
-    - include: pop-before-reserved-word
-
-  mysql-maybe-user-auth-list:
-    # used by CREATE/ALTER user
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - mysql-inside-user-auth-clause
-        - maybe-other-name
-    # used by GRANT statements
-    - match: \b(?i:or)\b
-      scope: keyword.operator.logical.sql
-      push:
-        - mysql-inside-user-auth-clause
-        - maybe-other-name
-    - include: else-pop
-
-  mysql-maybe-user-auth-plugin-string:
     - include: mysql-user-auth-by
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: mysql-maybe-user-auth-string
+      set: mysql-maybe-authentication-rule-value
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-authentication-rule-value
     - include: else-pop
+
+  mysql-maybe-authentication-rule-value:
+    - match: \b(?i:password)\b
+      scope: support.function.sql
+      set: maybe-function-call-argument-list
+    - include: maybe-single-string
+
+  mysql-user-auth-by:
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-user-auth-string
 
   mysql-maybe-user-auth-string:
     # <string literal> | RANDOM PASSWORD | PASSWORD <string literal>
@@ -3612,10 +3598,22 @@ contexts:
       pop: 1
     - include: else-pop
 
-  mysql-user-auth-by:
-    - match: \b(?i:by)\b
-      scope: keyword.other.sql
-      set: mysql-maybe-user-auth-string
+  mysql-maybe-user-auth-list:
+    # used by CREATE/ALTER user
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: mysql-maybe-user-auth-or-list
+
+  mysql-maybe-user-auth-or-list:
+    - match: \b(?i:or)\b
+      scope: keyword.operator.logical.sql
+      push:
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: else-pop
 
   mysql-maybe-user-identification-list:
     - match: ','
@@ -4310,7 +4308,6 @@ variables:
   index_methods: (?i:btree|hash|rtree)
   partition_types: (?i:hash|range|list)
   insert_methods: (?i:no|first|last)
-  user_auth_end: (?i:account|on|or|require|with)
   user_resource_options: |-
     (?xi: max_queries_per_hour | max_updates_per_hour
     | max_connections_per_hour | max_user_connections

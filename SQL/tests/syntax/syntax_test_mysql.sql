@@ -10308,6 +10308,44 @@ CREATE USER u IDENTIFIED WITH plugin AS 'hash' DEFAULT ROLE r1, r2;
 --                                                              ^^ meta.role.sql meta.role-name.sql
 --                                                                ^ punctuation.terminator.statement.sql
 
+-- CREATE USER <account name> IDENTIFIED WITH <authentication rule> OR <authentication rule>
+CREATE USER u IDENTIFIED WITH ed25519 USING PASSWORD('x') OR pam USING 'svc';
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.role
+-- ^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                       ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                                   ^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                                          ^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.function-call.sql
+--                                                       ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.function-call
+--                                                                          ^ punctuation.terminator.statement.sql - meta.statement
+--            ^^^^^^^^^^ keyword.other.sql
+--                       ^^^^ keyword.other.sql
+--                            ^^^^^^^ meta.other-name.sql
+--                                    ^^^^^ keyword.other.sql
+--                                          ^^^^^^^^ support.function.sql
+--                                                  ^ punctuation.section.arguments.begin.sql
+--                                                   ^^^ meta.string.sql string.quoted.single.sql
+--                                                      ^ punctuation.section.arguments.end.sql
+--                                                        ^^ keyword.operator.logical.sql
+--                                                           ^^^ meta.other-name.sql
+--                                                               ^^^^^ keyword.other.sql
+--                                                                     ^^^^^ meta.string.sql string.quoted.single.sql
+
+-- CREATE USER <account name> IDENTIFIED WITH <authentication plugin> BY <string literal> ,
+--   <account name> IDENTIFIED WITH <authentication rule>
+CREATE USER u IDENTIFIED WITH p BY 'x', v IDENTIFIED WITH p AS PASSWORD('y');
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.role
+-- ^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                                                                          ^ punctuation.terminator.statement.sql - meta.statement
+--                              ^^ keyword.other.sql
+--                                    ^ punctuation.separator.sequence.sql
+--                                      ^ entity.name.role.sql
+--                                        ^^^^^^^^^^ keyword.other.sql
+--                                                        ^ meta.other-name.sql
+--                                                          ^^ keyword.operator.assignment.as.sql
+--                                                             ^^^^^^^^ meta.function-call.sql support.function.sql
+
 -- CREATE USER <account name> IDENTIFIED BY RANDOM PASSWORD COMMENT <string literal>
 CREATE USER u IDENTIFIED BY RANDOM PASSWORD COMMENT 'x';
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.role
