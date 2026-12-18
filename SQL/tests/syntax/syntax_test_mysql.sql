@@ -12666,6 +12666,56 @@ GRANT REPLICATION CLIENT, REPLICATION SLAVE, BACKUP_ADMIN ON *.* TO u;
 --                                    ^^^^^ keyword.other.sql
 --                                           ^^^^^^^^^^^^ constant.language.sql
 
+-- GRANT <dynamic privilege> , ... ON <privilege level> TO <role name>
+GRANT ALLOW_NONEXISTENT_DEFINER, AUDIT_ABORT_EXEMPT, CREATE_SPATIAL_REFERENCE_SYSTEM,
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                               ^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+      FIREWALL_EXEMPT, FIREWALL_USER, FLUSH_OPTIMIZER_COSTS, FLUSH_PRIVILEGES,
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                     ^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                    ^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                                           ^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+      FLUSH_STATUS, FLUSH_TABLES, FLUSH_USER_RESOURCES, GROUP_REPLICATION_STREAM,
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                  ^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                ^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                                      ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+      INNODB_REDO_LOG_ARCHIVE, INNODB_REDO_LOG_ENABLE, MANAGE_DATA_MASKING_POLICY,
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                             ^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+      NDB_STORED_USER, OPTIMIZE_LOCAL_TABLE, OPTION_TRACKER_OBSERVER,
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                     ^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+      OPTION_TRACKER_UPDATER, REPLICATION_APPLIER, RESOURCE_GROUP_USER,
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                            ^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                                 ^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+      SENSITIVE_VARIABLES_OBSERVER, SET_ANY_DEFINER, SHOW_ROUTINE,
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                  ^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                                   ^^^^^^^^^^^^ constant.language.sql - meta.role-name
+      SKIP_QUERY_REWRITE, system_user, TRANSACTION_GTID_TAG
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--    ^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                        ^^^^^^^^^^^ constant.language.sql - meta.role-name
+--                                     ^^^^^^^^^^^^^^^^^^^^ constant.language.sql - meta.role-name
+    ON *.* TO u;
+-- ^^^^^^^^^^^^ meta.statement.grant.sql
+--             ^ - meta.statement
+--  ^^ keyword.other.sql
+--            ^ meta.role-name.sql
+
 -- GRANT <privilege type> ON PACKAGE *.* TO <account name>
 --   IDENTIFIED VIA <authentication rule> OR <authentication rule>
 GRANT EXECUTE ON PACKAGE *.* TO "user1" IDENTIFIED VIA auth1 or auth2 ;

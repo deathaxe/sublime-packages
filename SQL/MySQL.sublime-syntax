@@ -3487,9 +3487,10 @@ contexts:
       push: mysql-maybe-show-privilege-target
     - match: \b(?i:shutdown)\b
       scope: keyword.other.verb.admin.sql
-    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | ...
+    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | FLUSH_TABLES
+    #   | SET_ANY_DEFINER | SYSTEM_USER | ...
     # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
-    - match: \b(?i:\w+_admin)\b
+    - match: \b{{dynamic_privileges}}\b
       scope: constant.language.sql
     - include: mysql-user-grant-privileges
 
@@ -4269,6 +4270,16 @@ variables:
   load_data_separator_keywords: (?i:terminated|enclosed|escaped|starting)
   variable_scope_modifiers: (?i:global|session|local|persist|persist_only)
   grant_operations_end: (?i:grant|to|with)
+  # all *_ADMIN privileges and those without the suffix
+  dynamic_privileges: |-
+    (?xi: \w+_admin | allow_nonexistent_definer | audit_abort_exempt
+    | create_spatial_reference_system | firewall_(?:exempt|user)
+    | flush_(?:optimizer_costs|privileges|status|tables|user_resources)
+    | group_replication_stream | innodb_redo_log_(?:archive|enable)
+    | manage_data_masking_policy | ndb_stored_user | optimize_local_table
+    | option_tracker_(?:observer|updater) | replication_applier | resource_group_user
+    | sensitive_variables_observer | set_any_definer | show_routine | skip_query_rewrite
+    | system_user | transaction_gtid_tag )
   show_modifiers: (?i:extended|full|global|session)
   show_targets: |-
     (?xi: binary | binlog | character | charset | collation | databases | engines | errors
