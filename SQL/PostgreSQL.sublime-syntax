@@ -4209,17 +4209,13 @@ contexts:
 
 ###[ IF EXISTS PREDICATES ]####################################################
 
-  maybe-if-exists-keyword:
-    - match: \b(?i:exists)\b
-      scope: support.function.sql
-      set: pgsql-maybe-if-exists-only-keyword
-    - include: pgsql-maybe-if-exists-only-keyword
-
-  pgsql-maybe-if-exists-only-keyword:
+  maybe-after-if-exists-clause:
+    # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] [ ONLY ] <table name> [ * ] ...
+    # https://www.postgresql.org/docs/current/sql-altertable.html
+    - meta_prepend: true
     - match: \b(?i:only)\b
       scope: storage.modifier.psql
       pop: 1
-    - include: else-pop
 
 ###[ CAST CLAUSES ]############################################################
 

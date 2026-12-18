@@ -8128,7 +8128,11 @@ contexts:
   maybe-if-exists-keyword:
     - match: \b(?i:exists)\b
       scope: support.function.sql
-      pop: 1
+      set: maybe-after-if-exists-clause
+    - include: maybe-after-if-exists-clause
+
+  maybe-after-if-exists-clause:
+    # hook for dialect modifiers following an optional IF [ NOT ] EXISTS
     - include: else-pop
 
 ###[ IS PREDICATES ]###########################################################
