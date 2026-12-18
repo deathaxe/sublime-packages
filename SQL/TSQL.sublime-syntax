@@ -292,8 +292,13 @@ contexts:
     - include: user-privileges
     # (after the actions: SELECT, INSERT, ... are no statements here)
     - include: pop-before-statement-end
-    - match: '{{simple_identifier}}'
-      scope: constant.language.event.tsql
+    - match: '{{simple_identifier_begin}}'
+      push: [tsql-audit-action-name-meta, inside-unquoted-identifier-part]
+
+  tsql-audit-action-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.language.event.tsql
+    - include: immediately-pop
 
 ###[ DDL CREATE AVAILABILITY GROUP STATEMENTS ]################################
 
@@ -5131,10 +5136,14 @@ contexts:
     - include: strings
 
   tsql-maybe-xml-namespace-prefix:
-    - match: '{{simple_identifier}}'
-      scope: entity.name.namespace.tsql
-      pop: 1
+    - match: '{{simple_identifier_begin}}'
+      set: [tsql-xml-namespace-prefix-meta, inside-unquoted-identifier-part]
     - include: else-pop
+
+  tsql-xml-namespace-prefix-meta:
+    - meta_include_prototype: false
+    - meta_scope: entity.name.namespace.tsql
+    - include: immediately-pop
 
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
@@ -5251,10 +5260,17 @@ contexts:
     - include: immediately-pop
 
   tsql-maybe-dbcc-command:
-    - match: '{{simple_identifier}}'
-      scope: support.function.dbcc.tsql
-      set: maybe-function-call-argument-list
+    - match: '{{simple_identifier_begin}}'
+      set:
+        - maybe-function-call-argument-list
+        - tsql-dbcc-command-name-meta
+        - inside-unquoted-identifier-part
     - include: else-pop
+
+  tsql-dbcc-command-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: support.function.dbcc.tsql
+    - include: immediately-pop
 
   tsql-reconfigure-meta:
     - meta_include_prototype: false
@@ -5572,10 +5588,21 @@ contexts:
   tsql-label-definitions:
     # <label definition> ::= <label name> :
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
-    - match: \b(\w+)(:)
-      captures:
-        1: entity.name.label.tsql
-        2: punctuation.definition.label.tsql
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}:)
+      push:
+        - tsql-label-separator
+        - tsql-label-definition-name-meta
+        - inside-unquoted-identifier-part
+
+  tsql-label-definition-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: entity.name.label.tsql
+    - include: immediately-pop
+
+  tsql-label-separator:
+    - match: ':'
+      scope: punctuation.definition.label.tsql
+      pop: 1
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
@@ -5683,8 +5710,7 @@ contexts:
     - meta_prepend: true
     # <local variable declaration> ::= <local variable> [ AS ] <data type> [ = <expression> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
-    - match: (@){{simple_identifier}}
-      scope: variable.other.readwrite.declaration.tsql
+    - match: (@){{simple_identifier_begin}}
       captures:
         1: punctuation.definition.variable.tsql
       set:
@@ -5692,6 +5718,8 @@ contexts:
         - tsql-maybe-declare-variable-value
         - expect-type
         - maybe-assignment-as
+        - tsql-variable-declaration-name-meta
+        - inside-unquoted-identifier-part
     # <declare cursor statement> ::= DECLARE <cursor name> [ INSENSITIVE ] [ SCROLL ] CURSOR
     #   FOR <select statement> [ FOR { READ_ONLY | UPDATE [ OF <column name> [ , ... ] ] } ]
     #   | DECLARE <cursor name> CURSOR [ <cursor option> ... ] FOR <select statement>
@@ -6447,11 +6475,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
     - meta_prepend: true
-    - match: (@){{simple_identifier}}
+    - match: (@){{simple_identifier_begin}}
       captures:
-        0: variable.parameter.sql
         1: punctuation.definition.variable.tsql
-      set: maybe-assignment-as
+      set:
+        - maybe-assignment-as
+        - tsql-parameter-name-meta
+        - inside-unquoted-identifier-part
+
+  tsql-parameter-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: variable.parameter.sql
+    - include: immediately-pop
 
   tsql-maybe-unparenthesized-function-parameter-list:
     - clear_scopes: 1
@@ -6481,11 +6516,18 @@ contexts:
     #   | RETURNS <local variable> TABLE <table type definition>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
     - meta_prepend: true
-    - match: (@){{simple_identifier}}
-      scope: variable.other.readwrite.declaration.tsql
+    - match: (@){{simple_identifier_begin}}
       captures:
         1: punctuation.definition.variable.tsql
-      set: tsql-maybe-built-in-type
+      set:
+        - tsql-maybe-built-in-type
+        - tsql-variable-declaration-name-meta
+        - inside-unquoted-identifier-part
+
+  tsql-variable-declaration-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: variable.other.readwrite.declaration.tsql
+    - include: immediately-pop
 
   tsql-for-replication-clauses:
     # <for replication clause> ::= <function for clause>
@@ -7068,8 +7110,8 @@ contexts:
     - include: pop-before-terminator
     - match: (?=\b(?i:go|end)\b)
       pop: 1
-    - match: '{{simple_identifier}}'
-      scope: constant.language.with.tsql
+    - match: '{{simple_identifier_begin}}'
+      push: [tsql-with-option-name-meta, inside-unquoted-identifier-part]
     - match: '='
       scope: keyword.operator.assignment.sql
       push: tsql-with-other-assignment
@@ -7434,11 +7476,13 @@ contexts:
         1: punctuation.definition.variable.sql
     # <local variable> ::= @ <identifier>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/variables-transact-sql
-    - match: (@){{simple_identifier}}
-      scope: variable.other.readwrite.sql
+    - match: (@){{simple_identifier_begin}}
       captures:
         1: punctuation.definition.variable.sql
-      push: tsql-maybe-variable-member
+      push:
+        - tsql-maybe-variable-member
+        - tsql-variable-name-meta
+        - inside-unquoted-identifier-part
     # see <output clause>
     - match: (\$)action\b # has to be lowercase
       scope: variable.language.tsql
@@ -7466,6 +7510,16 @@ contexts:
     # <udt variable> . <property> (SET @g.STSrid = 4326)
     - match: (?=\s*\.)
       set: [column-name-meta, maybe-identifier-accessor]
+    - include: immediately-pop
+
+  tsql-variable-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: variable.other.readwrite.sql
+    - include: immediately-pop
+
+  tsql-with-option-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.language.with.tsql
     - include: immediately-pop
 
 ###[ PROTOTYPES ]##############################################################
