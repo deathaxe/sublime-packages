@@ -678,16 +678,16 @@ contexts:
       set: pgsql-inside-publication-tables-in-clause
     - match: \b(?i:table)\b
       scope: keyword.other.sql
-      set: pgsql-maybe-publication-objects
+      set: pgsql-maybe-publication-object-list
     - include: else-pop
 
   pgsql-inside-publication-all-clause:
     - match: \b(?i:tables|sequences)\b
       scope: keyword.other.sql
-      set: pgsql-maybe-publication-objects
+      set: pgsql-maybe-publication-object-list
     - include: else-pop
 
-  pgsql-maybe-publication-objects:
+  pgsql-maybe-publication-object-list:
     # <publication object> ::= TABLE <publication table> [ , ... ]
     #   | TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA } [ , ... ]
     # <publication all object> ::= ALL TABLES [ EXCEPT ( <except table object> [ , ... ] ) ]
@@ -1232,10 +1232,10 @@ contexts:
   pgsql-inside-partition-bound-for-clause:
     - match: \b(?i:values)\b
       scope: keyword.other.sql
-      set: pgsql-maybe-partition-bound-values
+      set: pgsql-maybe-partition-bound-value-list
     - include: else-pop
 
-  pgsql-maybe-partition-bound-values:
+  pgsql-maybe-partition-bound-value-list:
     - match: \b{{partition_bound_keywords}}\b
       scope: keyword.other.sql
       push: pgsql-maybe-partition-bound-group
@@ -3766,7 +3766,7 @@ contexts:
     - match: \b(?i:view)\b
       scope: keyword.other.sql
       set:
-        - maybe-create-query-options
+        - maybe-create-query-option-list
         - expect-table-name
         - pgsql-maybe-concurrently-keyword
     - include: else-pop

@@ -1265,7 +1265,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       set:
         - tsql-inside-fulltext-index-column-group
-        - tsql-maybe-fulltext-column-options
+        - tsql-maybe-fulltext-column-option-list
         - expect-column-name
     - include: else-pop
 
@@ -1276,10 +1276,10 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push:
-        - tsql-maybe-fulltext-column-options
+        - tsql-maybe-fulltext-column-option-list
         - expect-column-name
 
-  tsql-maybe-fulltext-column-options:
+  tsql-maybe-fulltext-column-option-list:
     # <fulltext column> ::= <column name> [ TYPE COLUMN <column name> ]
     #   [ LANGUAGE <language term> ] [ STATISTICAL_SEMANTICS ]
     # <language term> ::= <literal>

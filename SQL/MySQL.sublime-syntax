@@ -1054,7 +1054,7 @@ contexts:
       set:
         - explain-meta
         - mysql-explain-target
-        - mysql-maybe-explain-options
+        - mysql-maybe-explain-option-list
     # DESC is also a sort order: it starts a statement only if a statement or a table name follows
     - match: \b(?i:desc)\b{{desc_statement_lookahead}}
       scope: keyword.other.verb.admin.sql
@@ -1062,7 +1062,7 @@ contexts:
         - explain-meta
         - pop-before-next-token
         - mysql-explain-target
-        - mysql-maybe-explain-options
+        - mysql-maybe-explain-option-list
 
   mysql-explain-target:
     # <explainable statement> ::= <select statement> | TABLE ... | DELETE ... | INSERT ...
@@ -1094,7 +1094,7 @@ contexts:
     - include: string
     - include: expect-column-name
 
-  mysql-maybe-explain-options:
+  mysql-maybe-explain-option-list:
     # <explain type> ::= FORMAT = <format name>
     # <format name> ::= TRADITIONAL | JSON | TREE
     # <schema specification> ::= FOR { SCHEMA | DATABASE } <schema name>
@@ -1390,11 +1390,11 @@ contexts:
     - match: \b(?i:password)\b
       scope: keyword.other.sql
       set:
-        - mysql-maybe-set-password-options
+        - mysql-maybe-set-password-option-list
         - mysql-maybe-set-password-value
         - mysql-maybe-for-user
 
-  mysql-maybe-set-password-options:
+  mysql-maybe-set-password-option-list:
     - match: \b(?i:replace)\b
       scope: keyword.other.sql
       push: maybe-single-string
@@ -2069,7 +2069,7 @@ contexts:
       scope: keyword.other.verb.dcl.sql
       set:
         - grant-meta
-        - mysql-maybe-grant-options
+        - mysql-maybe-grant-option-list
         - mysql-grant-to-user
         - mysql-grant-target
 
@@ -2108,7 +2108,7 @@ contexts:
       scope: keyword.other.sql
     - include: mysql-expect-user-identification-list
 
-  mysql-maybe-grant-options:
+  mysql-maybe-grant-option-list:
     # <grant with clause> ::= WITH <with option> ...
     # <with option> ::= GRANT OPTION | ADMIN OPTION | <resource option>
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
@@ -2405,11 +2405,11 @@ contexts:
       scope: keyword.other.verb.dcl.sql
       set:
         - revoke-meta
-        - mysql-maybe-revoke-options
+        - mysql-maybe-revoke-option-list
         - mysql-revoke-privilege-list
         - maybe-if-exists-clause
 
-  mysql-maybe-revoke-options:
+  mysql-maybe-revoke-option-list:
     - match: \b(?i:for|from)\b
       scope: keyword.other.sql
       push:

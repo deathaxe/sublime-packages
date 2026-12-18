@@ -125,7 +125,7 @@ contexts:
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
-  maybe-create-query-options:
+  maybe-create-query-option-list:
     # <create materialized view statement> ::= CREATE MATERIALIZED VIEW [ IF NOT EXISTS ]
     #   <view name> AS <select statement> PRIMARY KEY ( <primary key> ) WITH <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#create-materialized-view-statement
@@ -193,11 +193,11 @@ contexts:
       scope: keyword.other.sql
       set:
         - role-meta
-        - cql-maybe-user-options
+        - cql-maybe-user-option-list
         - expect-role-name-declaration
         - maybe-if-exists-clause
 
-  cql-maybe-user-options:
+  cql-maybe-user-option-list:
     # see <create user statement>, <alter user statement>
     # <user option> ::= SUPERUSER | NOSUPERUSER
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-user-statement
@@ -333,7 +333,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - role-meta
-        - cql-maybe-user-options
+        - cql-maybe-user-option-list
         - expect-role-name
         - maybe-if-exists-clause
 
@@ -494,7 +494,7 @@ contexts:
       scope: keyword.other.dml.cql
       push: cql-maybe-allow-filtering-keyword
 
-  maybe-select-modifiers:
+  maybe-select-modifier-list:
     # <select statement> ::= SELECT [ JSON | DISTINCT ]
     #   { <expression> [ AS <column alias> ] [ , ... ] | * }
     #   FROM <table name> [ WHERE <where clause> ] [ GROUP BY <group by clause> ]
@@ -551,14 +551,14 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
     - match: \b(?i:using)\b
       scope: keyword.other.sql
-      push: cql-maybe-update-parameters
+      push: cql-maybe-update-parameter-list
     # IF NOT EXISTS | IF { EXISTS | <condition> [ AND <condition> ... ] }
     # <condition> ::= <simple selection> <operator> <term>
     # (NOT, EXISTS and the conditions are expressions of the statement)
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
     - include: if-keywords
 
-  cql-maybe-update-parameters:
+  cql-maybe-update-parameter-list:
     # <update parameter> ::= { TIMESTAMP | TTL } { <unsigned integer> | <bind marker> }
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
     - match: \b(?i:timestamp|ttl)\b

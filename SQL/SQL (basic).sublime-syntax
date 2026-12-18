@@ -997,19 +997,19 @@ contexts:
     - match: \b(?i:select)\b
       scope: keyword.other.verb.dml.sql
       set:
-        - maybe-create-query-options
+        - maybe-create-query-option-list
         - inside-select-statement
-        - maybe-select-modifiers
+        - maybe-select-modifier-list
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
-        - maybe-create-query-options
+        - maybe-create-query-option-list
         - inside-group
         - maybe-statement
     - match: (?=\S)
       set: inside-create-common-statement
 
-  maybe-create-query-options:
+  maybe-create-query-option-list:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -2961,14 +2961,14 @@ contexts:
       scope: keyword.other.verb.dml.sql
       push:
         - inside-select-statement
-        - maybe-select-modifiers
+        - maybe-select-modifier-list
 
   select-statement:
     - match: \b(?i:select)\b
       scope: keyword.other.verb.dml.sql
       set:
         - inside-select-statement
-        - maybe-select-modifiers
+        - maybe-select-modifier-list
 
   inside-select-statement:
     # <select statement> ::=
@@ -2999,7 +2999,7 @@ contexts:
     - include: other-with-clauses
     - include: sql-fragments
 
-  maybe-select-modifiers:
+  maybe-select-modifier-list:
     # the modifiers right after SELECT (dialects prepend theirs)
     - include: else-pop
 
@@ -6283,10 +6283,10 @@ contexts:
     - match: \b(?i:like)\b
       scope: keyword.other.ddl.sql
       push:
-        - maybe-like-options
+        - maybe-like-option-list
         - expect-table-name
 
-  maybe-like-options:
+  maybe-like-option-list:
     # <like options> ::= <like option>...
     # <like option> ::= { INCLUDING | EXCLUDING } { IDENTITY | DEFAULTS | GENERATION }
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-options
