@@ -13587,6 +13587,19 @@ INSTALL PLUGIN audit_log SONAME 'audit_log.so';
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- INSTALL PLUGIN IF NOT EXISTS <plugin name> SONAME <string literal>
+INSTALL PLUGIN IF NOT EXISTS example SONAME 'ha_example';
+-- <- meta.statement.install.sql keyword.other.verb.admin.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.install.sql
+--                                                      ^ punctuation.terminator.statement.sql - meta.statement
+--      ^^^^^^ keyword.other.mysql
+--             ^^ keyword.control.conditional.if.sql
+--                ^^^ keyword.operator.logical.sql
+--                    ^^^^^^ support.function.sql
+--                           ^^^^^^^ meta.other-name.sql
+--                                   ^^^^^^ keyword.other.sql
+--                                          ^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
 -- INSTALL COMPONENT <component name> SET GLOBAL <variable> = <expression> , PERSIST <variable> = <expression>
 INSTALL COMPONENT 'a' SET GLOBAL a.x = 1, PERSIST b.y = 'z';
 -- <- meta.statement.install.sql keyword.other.verb.admin.sql
@@ -18985,6 +18998,16 @@ UNINSTALL PLUGIN audit_log;
 --        ^^^^^^ keyword.other.mysql
 --               ^^^^^^^^^ meta.other-name.sql
 --                        ^ punctuation.terminator.statement.sql
+
+-- UNINSTALL PLUGIN IF EXISTS <plugin name>
+UNINSTALL PLUGIN IF EXISTS example;
+-- <- meta.statement.uninstall.sql keyword.other.verb.admin.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.uninstall.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement
+--        ^^^^^^ keyword.other.mysql
+--               ^^ keyword.control.conditional.if.sql
+--                  ^^^^^^ support.function.sql
+--                         ^^^^^^^ meta.other-name.sql
 
 -- UNINSTALL COMPONENT <component name> , <component name>
 UNINSTALL COMPONENT 'file://a', 'file://b';

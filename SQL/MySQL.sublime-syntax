@@ -1647,10 +1647,13 @@ contexts:
       set:
         - mysql-inside-uninstall-statement
         - mysql-maybe-install-target
-    # <install plugin statement> ::= INSTALL PLUGIN <plugin name> SONAME <string literal>
-    # <uninstall plugin statement> ::= UNINSTALL PLUGIN <plugin name>
+    # <install plugin statement> ::= INSTALL PLUGIN [ IF NOT EXISTS ] <plugin name>
+    #   SONAME <string literal>
+    # <uninstall plugin statement> ::= UNINSTALL PLUGIN [ IF EXISTS ] <plugin name>
     # https://dev.mysql.com/doc/refman/26.10/en/install-plugin.html
     # https://dev.mysql.com/doc/refman/26.10/en/uninstall-plugin.html
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/install-plugin
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/uninstall-plugin
     # <import table statement> ::= IMPORT TABLE FROM <sdi file> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
     - match: \b(?i:import)\b
@@ -1740,7 +1743,9 @@ contexts:
       pop: 1
     - match: \b(?i:plugin)\b
       scope: keyword.other.mysql
-      set: maybe-other-name
+      set:
+        - maybe-other-name
+        - maybe-if-exists-clause
     - include: else-pop
 
   mysql-restart-statement-meta:
