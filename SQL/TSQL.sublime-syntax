@@ -7533,26 +7533,74 @@ contexts:
 
 variables:
 
+###[ ACCESS CONTROL ]##########################################################
+
+  # permissions which are no statements
+  additional_privilege_keywords: |-
+    (?xi: authenticate | connect | control | definition | impersonate | notifications
+    | ownership | query | server | showplan | state | subscribe | take | view )
+
+###[ DATA DEFINITION ]#########################################################
+
+  alter_index_actions: (?i:rebuild|reorganize|disable|resume|pause|abort)
+  column_modifiers: (?i:clustered|filestream|nonclustered|rowguidcol|sparse)
+
+###[ DATA TYPES ]##############################################################
+
+  enclosed_type_begin: \[
+  enclosed_type_end: \]
+  simple_types: |-
+    (?xi: bigint | bit | float | int | real | smallint | tinyint
+    | date | datetime | datetime2 | datetimeoffset | smalldatetime | time
+    | geometry | hierarchyid | image | n?text | rowversion | sql_variant
+    | sysname | uniqueidentifier | xml )
+  types_with_optional_number: |-
+    (?xi: n?(?:var)?char | binary | varbinary | decimal | money | numeric )
+
+###[ EXPRESSIONS ]#############################################################
+
+  builtin_variables: |-
+    (?xi: cursor_rows | connections | cpu_busy | datefirst | dbts | error
+    | fetch_status | identity | idle | io_busy | langid | language
+    | lock_timeout | max_connections | max_precision | nestlevel | options
+    | packet_errors | pack_received | pack_sent | procid | remserver
+    | rowcount | servername | servicename | spid | textsize | timeticks
+    | total_errors | total_read | total_write | trancount | version )
+
+###[ FUNCTIONS ]###############################################################
+
+  builtin_user_functions: |-
+    (?xi: (?: current_ | session_ | system_ )? user )
+  datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)
+  datepart_names: (?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)
+  table_function_keywords: (?i:changes|data|forceseek|language|model|version)
+  table_valued_functions: |-
+    (?xi: openquery | string_split | generate_series | changetable | containstable
+    | freetexttable )
+
+###[ IDENTIFIERS ]#############################################################
+
   identifier_begin: (?=["\[\w])
+  identifier_part_for_lookahead: |-
+    (?x: \b\w+ | "(?:[^"]|"")*" | \[(?:[^]]|\]\])*\] )
+  simple_identifier_break: (?![\w#@])
+
+###[ LITERALS ]################################################################
 
   # numeric literals: no octal/binary integers, no underscores (0x binary constants
   # have their own rule)
+  binary_integer_prefix: (?!)
   decimal_digits: \d+
   octal_integer_prefix: (?!)
-  binary_integer_prefix: (?!)
+  string_escape: (?:'')
 
-  schema_object_types: (?i:database|schema)
+###[ OBJECT TYPES ]############################################################
 
   create_or_command: (?i:alter)
-  routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
-  compound_statement_end_exclusions: (?i:try|catch|conversation)
-  routine_statement_end: |-
-    (?x) ^\s*(?i:go)\b
-    | \b(?i:(?:create|alter)(?:\s+or\s+alter)?\s+(?:proc(?:edure)?|function|trigger|view))\b
-
-  string_escape: (?:'')
-  simple_identifier_break: (?![\w#@])
-
+  ddl_target_function: |-
+    (?xi: proc(?:edure)? | func(?:tion)? )
+  ddl_target_index_modifiers: |-
+    (?xi: clustered | fulltext | spatial | unique )
   # (without CONFIGURATION: ALTER TABLE ... DROP configuration drops a constraint;
   # privilege targets take it in maybe-privilege-target-keyword)
   # names of other objects:
@@ -7586,23 +7634,34 @@ variables:
   ddl_target_other_prefixes: |-
     (?xi: application | asymmetric | symmetric | database(?=\s+(?:scoped|audit\s+specification)\b)
     | scoped | broker | server(?=\s+(?:role|audit)\b) )
-  # AGGREGATE, ASSEMBLY, CERTIFICATE, CREDENTIAL, FULLTEXT CATALOG, LOGIN, RULE, STATISTICS,
-  # SYNONYM
+  index_modifiers: |-
+    (?xi: unique | clustered | nonclustered | columnstore | primary | selective | json | vector )
+  # logins and users are roles (base create-role, drop-role, alter-role)
+  role_object_types: (?i:login|role|user)
+  schema_object_types: (?i:database|schema)
 
-  ddl_target_index_modifiers: |-
-    (?xi: clustered | fulltext | spatial | unique )
+###[ OTHER STATEMENTS ]########################################################
 
-  additional_statement_begin: |-
-    (?xi: backup | begin | break | bulk | checkpoint | commit | continue | dbcc | declare | deny
-    | else | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | reconfigure
-    | restore | return | revert | rollback | save | setuser | shutdown | throw | use | waitfor
-    | while )
+  backup_devices: (?i:disk|tape|url)
+
+###[ QUERIES ]#################################################################
+
+  for_xml_json_directives: |-
+    (?xi: absent | auto | base64 | binary | elements | explicit | include_null_values | path
+    | raw | root | type | without_array_wrapper | xmldata | xmlschema | xsinil )
+  legacy_table_hints: |-
+    (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
+    | readcommitted | tablock | tablockx | paglock | rowlock | nowait
+    | readpast | xlock | snapshot | noexpand )
+  # <updatability clause> words of cursor declarations
+  locking_clause_keywords: (?i:update|read_only|browse|xml|json)
+
+###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
+
   additional_clause_begin: |-
     (?xi: for | option | when | with )
-
   # statements are rarely terminated in T-SQL scripts
   additional_insert_statement_end: (?i:set)
-
   additional_select_statement_end: |-
     (?xi: {{additional_statement_begin}}
     # ENABLE | DISABLE TRIGGER (not columns named enable or disable)
@@ -7613,71 +7672,29 @@ variables:
     # not columns named open/close)
     | fetch
     | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
+  additional_statement_begin: |-
+    (?xi: backup | begin | break | bulk | checkpoint | commit | continue | dbcc | declare | deny
+    | else | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | reconfigure
+    | restore | return | revert | rollback | save | setuser | shutdown | throw | use | waitfor
+    | while )
 
-  identifier_part_for_lookahead: |-
-    (?x: \b\w+ | "(?:[^"]|"")*" | \[(?:[^]]|\]\])*\] )
+###[ ROUTINES AND CONTROL FLOW ]###############################################
 
-  ddl_target_function: |-
-    (?xi: proc(?:edure)? | func(?:tion)? )
-
-  # types
-
-  enclosed_type_begin: \[
-  enclosed_type_end: \]
-
-  simple_types: |-
-    (?xi: bigint | bit | float | int | real | smallint | tinyint
-    | date | datetime | datetime2 | datetimeoffset | smalldatetime | time
-    | geometry | hierarchyid | image | n?text | rowversion | sql_variant
-    | sysname | uniqueidentifier | xml )
-  types_with_optional_number: |-
-    (?xi: n?(?:var)?char | binary | varbinary | decimal | money | numeric )
-
-  builtin_user_functions: |-
-    (?xi: (?: current_ | session_ | system_ )? user )
-
-  # token lists extracted from context patterns
-  table_valued_functions: |-
-    (?xi: openquery | string_split | generate_series | changetable | containstable
-    | freetexttable )
-  table_function_keywords: (?i:changes|data|forceseek|language|model|version)
-  # logins and users are roles (base create-role, drop-role, alter-role)
-  role_object_types: (?i:login|role|user)
-  parameter_modifiers: (?i:out(?:put)?|readonly|varying)
-  # (APPEND: <create trigger statement> WITH APPEND)
-  routine_options: |-
-    (?xi: append | encryption | native_compilation | recompile | schemabinding | view_metadata )
-  # permissions which are no statements
-  additional_privilege_keywords: |-
-    (?xi: authenticate | connect | control | definition | impersonate | notifications
-    | ownership | query | server | showplan | state | subscribe | take | view )
-  legacy_table_hints: |-
-    (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
-    | readcommitted | tablock | tablockx | paglock | rowlock | nowait
-    | readpast | xlock | snapshot | noexpand )
-  index_modifiers: |-
-    (?xi: unique | clustered | nonclustered | columnstore | primary | selective | json | vector )
-  alter_index_actions: (?i:rebuild|reorganize|disable|resume|pause|abort)
-  set_switches: (?i:nocount|ansi_nulls|quoted_identifier|xact_abort|ansi_warnings|noexec|showplan_(?:all|text|xml))
-  deadlock_priorities: (?i:low|normal|high)
-  backup_devices: (?i:disk|tape|url)
-  raiserror_options: (?i:nowait|log|seterror)
+  compound_statement_end_exclusions: (?i:try|catch|conversation)
   cursor_options: |-
     (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | GLOBAL | KEYSET | LOCAL | OPTIMISTIC
     | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
-  # <updatability clause> words of cursor declarations
-  locking_clause_keywords: (?i:update|read_only|browse|xml|json)
-  for_xml_json_directives: |-
-    (?xi: absent | auto | base64 | binary | elements | explicit | include_null_values | path
-    | raw | root | type | without_array_wrapper | xmldata | xmlschema | xsinil )
-  column_modifiers: (?i:clustered|filestream|nonclustered|rowguidcol|sparse)
-  datepart_names: (?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)
-  datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)
+  parameter_modifiers: (?i:out(?:put)?|readonly|varying)
+  raiserror_options: (?i:nowait|log|seterror)
+  routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
+  # (APPEND: <create trigger statement> WITH APPEND)
+  routine_options: |-
+    (?xi: append | encryption | native_compilation | recompile | schemabinding | view_metadata )
+  routine_statement_end: |-
+    (?x) ^\s*(?i:go)\b
+    | \b(?i:(?:create|alter)(?:\s+or\s+alter)?\s+(?:proc(?:edure)?|function|trigger|view))\b
 
-  builtin_variables: |-
-    (?xi: cursor_rows | connections | cpu_busy | datefirst | dbts | error
-    | fetch_status | identity | idle | io_busy | langid | language
-    | lock_timeout | max_connections | max_precision | nestlevel | options
-    | packet_errors | pack_received | pack_sent | procid | remserver
-    | rowcount | servername | servicename | spid | textsize | timeticks
-    | total_errors | total_read | total_write | trancount | version )
+###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
+
+  deadlock_priorities: (?i:low|normal|high)
+  set_switches: (?i:nocount|ansi_nulls|quoted_identifier|xact_abort|ansi_warnings|noexec|showplan_(?:all|text|xml))

@@ -4527,63 +4527,45 @@ contexts:
 ###############################################################################
 
 variables:
-  # PL/pgSQL GET DIAGNOSTICS items
-  # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-DIAGNOSTICS
-  # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-EXCEPTION-DIAGNOSTICS
-  additional_condition_information_items: |-
-    (?xi: pg_context | pg_routine_oid | pg_datatype_name | pg_exception_detail
-    | pg_exception_hint | pg_exception_context )
 
-  schema_object_types: (?i:database|schema)
+###[ ACCESS CONTROL ]##########################################################
 
-  elseif_keywords: (?i:elseif|elsif)
+  additional_privilege_keywords: (?i:connect|temp(?:orary)?|maintain)
+  grant_object_types: |-
+    (?xi: database | domain | function | procedure | routine | language | parameter | schema
+    | sequence | tablespace | type )
+  # WITH { ADMIN | INHERIT | SET } OPTION, REVOKE { GRANT | ADMIN | INHERIT | SET } OPTION FOR
+  grant_option_kinds: (?i:grant|admin|inherit|set)
+  role_options: |-
+    (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
+    | encrypted | password | sysid )
 
-  additional_select_statement_end: |-
-    (?xi: (?: {{additional_statement_begin}} ) (?!\s*\() | comment \s+ on | on \s+ conflict )
+###[ DATA DEFINITION ]#########################################################
 
-  additional_statement_begin: |-
-    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
-    | begin | declare | end )
-
-  conditional_keywords: |-
-    (?xi: if | els(?:e|if|eif) | then )
-
-  loop_keywords: (?i:loop)
-  loop_condition_keywords: (?i:while)
-  # all PL/pgSQL loops end with END LOOP
-  psm_end_loop_keywords: (?i:loop)
-
-  like_keywords: |-
-    (?xi: ilike | like | similar )
+  column_storage_modes: (?i:plain|external|extended|main)
+  database_options: |-
+    (?xi: template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
+    | icu_locale | icu_rules | collation_version | allow_connections | is_template | oid )
+  enable_disable_actions: (?i:enable|disable|force)
+  extension_options: (?i:cascade|restrict|version)
+  fdw_function_kinds: (?i:handler|validator|connection)
+  index_methods: (?i:btree|hash|gist|spgist|gin|brin)
   # LIKE <source table> [ { INCLUDING | EXCLUDING } <like option> ... ]
   # https://www.postgresql.org/docs/current/sql-createtable.html
   like_options: |-
     (?xi: all | comments | compression | constraints | defaults | generated | identity | indexes
     | statistics | storage )
+  partition_bound_keywords: (?i:in|from|to)
+  partition_strategies: (?i:range|list|hash)
+  publication_list_actions: (?i:add|drop|set)
+  range_type_options: |-
+    (?xi: subtype_opclass | collation | canonical | subtype_diff | multirange_type_name )
 
-  # names of other objects:
-  # <access method name>, <conversion name>, <dictionary name> ::= <other name>
-  # <event trigger name>, <foreign data wrapper name>, <operator class name> ::= <other name>
-  # <operator family name>, <publication name>, <subscription name> ::= <other name>
-  # <text search name> ::= <other name>
-  ddl_target_other: |-
-    (?xi: aggregate | collation | configuration | conversion | database
-    | dictionary | domain | group | language | method | operator | parser | policy
-    | publication | role | rule | schema | sequence | server | statistics | subscription
-    | tablespace | template | transform | trigger | type | user | view | wrapper )
-  # TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
-  text_search_object_types: (?i:configuration|dictionary|parser|template)
-  # ACCESS METHOD, EVENT TRIGGER, FOREIGN DATA WRAPPER, PROCEDURAL LANGUAGE,
-  # MATERIALIZED VIEW, TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
-  ddl_target_other_prefixes: (?i:access|data|event|foreign|materialized|procedural|search|text)
+###[ DATA MANIPULATION ]#######################################################
 
-  # characters of operator names (CREATE | DROP OPERATOR)
-  operator_chars: '[-+*/<>=~!@#%^&|`?]+'
+  copy_sources: (?i:stdin|stdout|program)
 
-  # CREATE RECURSIVE VIEW, CREATE DEFAULT CONVERSION, CREATE TRUSTED LANGUAGE
-  ddl_target_other_modifiers: (?i:recursive|default|trusted)
-
-  ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?|unlogged|foreign)
+###[ DATA TYPES ]##############################################################
 
   simple_types: |-
     (?xi: smallint | int(?:eger)? | bigint | real | double\s+precision
@@ -4598,62 +4580,101 @@ variables:
     | tsvector | tsquery
     | uuid
     | text | xml | jsonb? )
-
   types_with_optional_number: |-
     (?xi: (?: bit | character ) (?:\s+varying)? | char | decimal | numeric | varchar )
 
-  comment_target_prefixes: |-
-    (?xi: access | event | foreign | data | large | materialized | procedural | text | search
-    | transform )
-  other_comment_target_types: |-
-    (?xi: method | aggregate | collation | conversion | database | domain | trigger | wrapper
-    | table | index | object | view | policy | language | publication | role | rule | schema
-    | sequence | server | statistics | subscription | tablespace | configuration | dictionary
-    | parser | template | type )
+###[ EXPRESSIONS ]#############################################################
 
-  # token lists extracted from context patterns
+  like_keywords: |-
+    (?xi: ilike | like | similar )
+
+###[ FUNCTIONS ]###############################################################
+
   set_returning_functions: |-
     (?xi: generate_series | generate_subscripts | regexp_matches | regexp_split_to_table
     | string_to_table | jsonb?_each(?:_text)? | jsonb?_array_elements(?:_text)?
     | jsonb?_to_record(?:set)? | jsonb?_populate_record(?:set)? | jsonb?_object_keys
     | jsonb_path_query | pg_options_to_table | pg_get_keywords | pg_ls_dir )
-  grant_object_types: |-
-    (?xi: database | domain | function | procedure | routine | language | parameter | schema
-    | sequence | tablespace | type )
+
+###[ IDENTIFIERS ]#############################################################
+
+  # characters of operator names (CREATE | DROP OPERATOR)
+  operator_chars: '[-+*/<>=~!@#%^&|`?]+'
+
+###[ OBJECT TYPES ]############################################################
+
+  comment_target_prefixes: |-
+    (?xi: access | event | foreign | data | large | materialized | procedural | text | search
+    | transform )
+  # names of other objects:
+  # <access method name>, <conversion name>, <dictionary name> ::= <other name>
+  # <event trigger name>, <foreign data wrapper name>, <operator class name> ::= <other name>
+  # <operator family name>, <publication name>, <subscription name> ::= <other name>
+  # <text search name> ::= <other name>
+  ddl_target_other: |-
+    (?xi: aggregate | collation | configuration | conversion | database
+    | dictionary | domain | group | language | method | operator | parser | policy
+    | publication | role | rule | schema | sequence | server | statistics | subscription
+    | tablespace | template | transform | trigger | type | user | view | wrapper )
+  # CREATE RECURSIVE VIEW, CREATE DEFAULT CONVERSION, CREATE TRUSTED LANGUAGE
+  ddl_target_other_modifiers: (?i:recursive|default|trusted)
+  # ACCESS METHOD, EVENT TRIGGER, FOREIGN DATA WRAPPER, PROCEDURAL LANGUAGE,
+  # MATERIALIZED VIEW, TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
+  ddl_target_other_prefixes: (?i:access|data|event|foreign|materialized|procedural|search|text)
+  ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?|unlogged|foreign)
+  other_comment_target_types: |-
+    (?xi: method | aggregate | collation | conversion | database | domain | trigger | wrapper
+    | table | index | object | view | policy | language | publication | role | rule | schema
+    | sequence | server | statistics | subscription | tablespace | configuration | dictionary
+    | parser | template | type )
   plural_object_types: (?i:tables|sequences|functions|procedures|routines)
-  fdw_function_kinds: (?i:handler|validator|connection)
-  maintenance_commands: (?i:vacuum|analy[sz]e|cluster|reindex|repack)
-  copy_sources: (?i:stdin|stdout|program)
-  notification_commands: (?i:listen|unlisten|notify)
-  raise_levels: (?i:debug|log|info|notice|warning|exception)
-  raise_options: (?i:message|detail|hint|errcode|column|constraint|datatype|table|schema)
-  maintenance_options: (?i:analy[sz]e|verbose|full|freeze)
-  discard_targets: (?i:all|plans|sequences|temp(?:orary)?)
-  lock_mode_keywords: (?i:access|row|share|update|exclusive)
-  additional_privilege_keywords: (?i:connect|temp(?:orary)?|maintain)
-  role_options: |-
-    (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
-    | encrypted | password | sysid )
-  database_options: |-
-    (?xi: template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
-    | icu_locale | icu_rules | collation_version | allow_connections | is_template | oid )
-  range_type_options: |-
-    (?xi: subtype_opclass | collation | canonical | subtype_diff | multirange_type_name )
-  partition_bound_keywords: (?i:in|from|to)
-  partition_strategies: (?i:range|list|hash)
-  enable_disable_actions: (?i:enable|disable|force)
-  grant_option_kinds: (?i:grant|admin|inherit|set)
   role_object_types: (?i:group|role|user)
-  publication_list_actions: (?i:add|drop|set)
-  column_storage_modes: (?i:plain|external|extended|main)
-  extension_options: (?i:cascade|restrict|version)
+  schema_object_types: (?i:database|schema)
+  # TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
+  text_search_object_types: (?i:configuration|dictionary|parser|template)
+
+###[ OTHER STATEMENTS ]########################################################
+
+  maintenance_commands: (?i:vacuum|analy[sz]e|cluster|reindex|repack)
+  maintenance_options: (?i:analy[sz]e|verbose|full|freeze)
+
+###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
+
+  additional_select_statement_end: |-
+    (?xi: (?: {{additional_statement_begin}} ) (?!\s*\() | comment \s+ on | on \s+ conflict )
+  additional_statement_begin: |-
+    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
+    | begin | declare | end )
+  conditional_keywords: |-
+    (?xi: if | els(?:e|if|eif) | then )
+  loop_condition_keywords: (?i:while)
+  loop_keywords: (?i:loop)
+
+###[ ROUTINES AND CONTROL FLOW ]###############################################
+
+  elseif_keywords: (?i:elseif|elsif)
+  # the terminator, or the end of the line: the last END of a PL/pgSQL block needs no
+  # semicolon (the escape of the dollar-quoted body hides its closing tag)
+  ending_label_end: (?:;|$)
+  function_attribute_values: (?i:invoker|definer|unsafe|restricted|safe)
   function_attributes: |-
     (?xi: immutable | stable | volatile | leakproof | strict | window | external | cost | rows )
   # <argmode> ::= IN | OUT | INOUT | VARIADIC
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   parameter_modes: (?i:inout|in|out|variadic)
-  function_attribute_values: (?i:invoker|definer|unsafe|restricted|safe)
-  # the terminator, or the end of the line: the last END of a PL/pgSQL block needs no
-  # semicolon (the escape of the dollar-quoted body hides its closing tag)
-  ending_label_end: (?:;|$)
-  index_methods: (?i:btree|hash|gist|spgist|gin|brin)
+  # all PL/pgSQL loops end with END LOOP
+  psm_end_loop_keywords: (?i:loop)
+  raise_levels: (?i:debug|log|info|notice|warning|exception)
+  raise_options: (?i:message|detail|hint|errcode|column|constraint|datatype|table|schema)
+
+###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
+
+  # PL/pgSQL GET DIAGNOSTICS items
+  # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-DIAGNOSTICS
+  # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-EXCEPTION-DIAGNOSTICS
+  additional_condition_information_items: |-
+    (?xi: pg_context | pg_routine_oid | pg_datatype_name | pg_exception_detail
+    | pg_exception_hint | pg_exception_context )
+  discard_targets: (?i:all|plans|sequences|temp(?:orary)?)
+  lock_mode_keywords: (?i:access|row|share|update|exclusive)
+  notification_commands: (?i:listen|unlisten|notify)

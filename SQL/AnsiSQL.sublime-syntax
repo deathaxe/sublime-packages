@@ -156,10 +156,16 @@ contexts:
 ###############################################################################
 
 variables:
+
+###[ OBJECT TYPES ]############################################################
+
   # [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD of CREATE | ALTER | DROP
   # (<method specification designator>, <specific routine designator>)
   ddl_target_function_modifiers: '{{routine_type_modifiers}}'
   ddl_target_routine: '{{routine_types}}'
+
+###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
+
   # SET ( <assignment target list> ) = <assigned row> (SQL/PSM <multiple variable assignment>)
   # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
   set_statement_lookahead: ''
