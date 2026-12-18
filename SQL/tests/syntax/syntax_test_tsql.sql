@@ -4789,6 +4789,36 @@ BACKUP
 --  ^^^^ constant.language.with.tsql
 --      ^ punctuation.terminator.statement.sql
 
+-- BACKUP DATABASE <database name> FILE = <string literal> , FILEGROUP = <local variable> ,
+--   READ_WRITE_FILEGROUPS TO DISK = <file name> MIRROR TO DISK = <file name> , URL = <file name> ;
+BACKUP DATABASE d FILE = 'f', FILEGROUP = @g, READ_WRITE_FILEGROUPS
+-- <- meta.statement.backup.sql keyword.other.verb.admin.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--     ^^^^^^^^ keyword.other.sql
+--              ^ meta.database-name.sql
+--                ^^^^ keyword.other.tsql - meta.column-name
+--                     ^ keyword.operator.assignment.sql
+--                       ^^^ meta.string.sql string.quoted.single.sql
+--                          ^ punctuation.separator.sequence.sql
+--                            ^^^^^^^^^ keyword.other.tsql - meta.column-name
+--                                      ^ keyword.operator.assignment.sql
+--                                        ^^ variable.other.readwrite.sql
+--                                          ^ punctuation.separator.sequence.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^ keyword.other.tsql - meta.column-name
+  TO DISK = 'x' MIRROR TO DISK = 'y', URL = 'z';
+-- <- meta.statement.backup.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--                                             ^ punctuation.terminator.statement.sql - meta.statement
+--^^ keyword.other.sql
+--   ^^^^ keyword.other.tsql
+--              ^^^^^^ keyword.other.tsql - meta.column-name
+--                     ^^ keyword.other.sql
+--                        ^^^^ keyword.other.tsql
+--                             ^ keyword.operator.assignment.sql
+--                               ^^^ meta.string.sql string.quoted.single.sql
+--                                  ^ punctuation.separator.sequence.sql
+--                                    ^^^ keyword.other.tsql
+
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
 -- ----------------------------------------------------------------------------
@@ -21022,6 +21052,39 @@ RESTORE HEADERONLY FROM DISK = 'x.bak';
 --                              ^^^^^ meta.string.sql string.quoted.single.sql
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                    ^ punctuation.terminator.statement.sql
+
+-- RESTORE DATABASE <database name> FILE = <string literal> , FILEGROUP = <string literal>
+--   FROM DISK = <file name> WITH NORECOVERY ;
+RESTORE DATABASE d FILE = 'f', FILEGROUP = 'g' FROM DISK = 'x' WITH NORECOVERY;
+-- <- meta.statement.restore.sql keyword.other.verb.admin.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.restore.sql - meta.clause
+--                                                             ^^^^^^^^^^^^^^^ meta.statement.restore.sql meta.clause.with.sql
+--                                                                            ^ - meta.statement - meta.clause
+--      ^^^^^^^^ keyword.other.sql
+--               ^ meta.database-name.sql
+--                 ^^^^ keyword.other.tsql - meta.column-name
+--                      ^ keyword.operator.assignment.sql
+--                        ^^^ meta.string.sql string.quoted.single.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^^^^^^^^^ keyword.other.tsql - meta.column-name
+--                                       ^ keyword.operator.assignment.sql
+--                                         ^^^ meta.string.sql string.quoted.single.sql
+--                                             ^^^^ keyword.other.sql
+--                                                  ^^^^ keyword.other.tsql
+--                                                                  ^^^^^^^^^^ constant.language.with.tsql
+
+-- RESTORE DATABASE <database name> PAGE = <string literal> , READ_WRITE_FILEGROUPS
+--   FROM DISK = <file name> ;
+RESTORE DATABASE d PAGE = '1:57, 1:202', READ_WRITE_FILEGROUPS FROM DISK = 'x';
+-- <- meta.statement.restore.sql keyword.other.verb.admin.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.restore.sql
+--                                                                            ^ punctuation.terminator.statement.sql - meta.statement
+--                 ^^^^ keyword.other.tsql - meta.column-name
+--                      ^ keyword.operator.assignment.sql
+--                        ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^^^^^^^^^^^^^^^^^^^^^ keyword.other.tsql - meta.column-name
+--                                                             ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- RETURN statements

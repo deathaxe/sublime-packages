@@ -5255,7 +5255,8 @@ contexts:
 
   tsql-backup-statement:
     # <backup statement> ::= BACKUP DATABASE { <database name> | <local variable> }
-    #   TO <backup device> [ , ... ] [ WITH { DIFFERENTIAL | <option> [ , ... ] } ]
+    #   [ <file or filegroup> [ , ... ] ] TO <backup device> [ , ... ] [ <mirror to clause> ... ]
+    #   [ WITH { DIFFERENTIAL | <option> [ , ... ] } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     - match: \b(?i:backup)\b
       scope: keyword.other.verb.admin.sql
@@ -5263,7 +5264,7 @@ contexts:
         - tsql-inside-backup-statement
         - tsql-maybe-backup-target
     # <restore statement> ::= RESTORE { DATABASE | LOG } { <database name> | <local variable> }
-    #   [ FROM <backup device> [ , ... ] ]
+    #   [ <file or filegroup> [ , ... ] ] [ FROM <backup device> [ , ... ] ]
     #   [ WITH { RECOVERY | NORECOVERY | STANDBY = <file name> } [ , ... ]
     #   [ , <option> [ , ... ] ] ]
     # <restore information statement> ::= RESTORE { FILELISTONLY | HEADERONLY | LABELONLY
@@ -5277,6 +5278,10 @@ contexts:
 
   tsql-inside-backup-statement:
     - meta_scope: meta.statement.backup.sql
+    # <mirror to clause> ::= MIRROR TO <backup device> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
+    - match: \b(?i:mirror)\b
+      scope: keyword.other.tsql
     - include: tsql-backup-clause-list
 
   tsql-backup-clause-list:
@@ -5288,6 +5293,16 @@ contexts:
     - match: \b{{backup_devices}}\b
       scope: keyword.other.tsql
       push: tsql-maybe-assignment-operator
+    # <file or filegroup> ::= FILE = { <string literal> | <local variable> }
+    #   | FILEGROUP = { <string literal> | <local variable> } | READ_WRITE_FILEGROUPS
+    #   | PAGE = <string literal> (RESTORE only)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
+    - match: \b(?i:file|filegroup|page)\b
+      scope: keyword.other.tsql
+      push: tsql-maybe-assignment-operator
+    - match: \b(?i:read_write_filegroups)\b
+      scope: keyword.other.tsql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
