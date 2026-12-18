@@ -11031,7 +11031,7 @@ variables:
   routine_statement_end: ;|\b(?:{{schema_statement_begin}}|(?i:rename))\b
 
   general_value_specification_constants: |-
-    (?x: CURRENT_CATALOG | CURRENT_DEFAULT_TRANSFORM_GROUP | CURRENT_PATH
+    (?xi: CURRENT_CATALOG | CURRENT_DEFAULT_TRANSFORM_GROUP | CURRENT_PATH
     | CURRENT_ROLE | CURRENT_SCHEMA | CURRENT_USER | SESSION_USER | SYSTEM_USER
     | USER | VALUE )
 

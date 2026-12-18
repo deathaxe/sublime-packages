@@ -9147,6 +9147,17 @@ EXECUTE INTO INTO DESCRIPTOR what USING CURRENT_CATALOG;
 --                                      ^^^^^^^^^^^^^^^ constant.language.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
+-- EXECUTE <SQL statement name> USING <general value specification> [ , ... ]
+EXECUTE what USING value, session_user;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                                    ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^^ keyword.other.verb.dynamic.sql
+--      ^^^^ meta.other-name.sql
+--           ^^^^^ keyword.other.sql
+--                 ^^^^^ constant.language.sql
+--                      ^ punctuation.separator.sequence.sql
+--                        ^^^^^^^^^^^^ constant.language.sql
+
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
 --   USING <current collation specification>
 EXECUTE INTO INTO DESCRIPTOR what USING COLLATION FOR ('values');
