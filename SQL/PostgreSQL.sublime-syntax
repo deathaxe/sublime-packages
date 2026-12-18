@@ -476,9 +476,9 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createopfamily.html
     - match: \b(?i:operator)\b
       scope: keyword.other.ddl.sql
-      set: pgsql-maybe-create-operator-class-keyword
+      set: pgsql-expect-create-operator-target
 
-  pgsql-maybe-create-operator-class-keyword:
+  pgsql-expect-create-operator-target:
     - match: \b(?i:class)\b
       scope: keyword.other.ddl.sql
       set:
@@ -1671,9 +1671,9 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-dropopfamily.html
     - match: \b(?i:operator)\b
       scope: keyword.other.ddl.sql
-      set: pgsql-maybe-drop-operator-class-keyword
+      set: pgsql-expect-drop-operator-target
 
-  pgsql-maybe-drop-operator-class-keyword:
+  pgsql-expect-drop-operator-target:
     - match: \b(?i:class)\b
       scope: keyword.other.ddl.sql
       set:
@@ -2359,9 +2359,9 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alteroperator.html
     - match: \b(?i:operator)\b
       scope: keyword.other.ddl.sql
-      set: pgsql-maybe-alter-operator-class-keyword
+      set: pgsql-expect-alter-operator-target
 
-  pgsql-maybe-alter-operator-class-keyword:
+  pgsql-expect-alter-operator-target:
     # <alter operator class statement> ::= ALTER OPERATOR CLASS <operator class name> USING
     #   <index method name>
     #   { RENAME TO <operator class name> | OWNER TO <role name> | SET SCHEMA <schema name> }
