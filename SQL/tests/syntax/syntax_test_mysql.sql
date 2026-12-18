@@ -9928,6 +9928,16 @@ SET = utf8mb4;
 --  ^ keyword.operator.assignment.sql
 --           ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <column definition> ) ENGINE = <engine name> <comment> CHARACTER SET <charset name> <comment>
+CREATE TABLE t (a int) ENGINE = InnoDB/*c*/ CHARACTER SET utf8mb4/*d*/;
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                                    ^ - meta.statement
+--                              ^^^^^^ support.constant.sql
+--                                    ^^^^^ comment.block.sql - support
+--                                                        ^^^^^^^ support.constant.sql
+--                                                               ^^^^^ comment.block.sql - support
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

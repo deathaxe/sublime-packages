@@ -15808,6 +15808,16 @@ INNER JOIN b ON a.x = b.x;
 --         ^ meta.table-name.sql
 --           ^^ keyword.control.conditional.sql
 
+-- SELECT CAST ( <column name> AS CHAR CHARACTER SET <character set name> <comment> ) FROM <table name> <comment>
+SELECT CAST(a AS CHAR CHARACTER SET utf8/*d*/) FROM t/*c*/;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                        ^ - meta.statement
+--                                  ^^^^ meta.function-call.sql meta.group.sql support.constant.sql
+--                                      ^^^^^ meta.function-call.sql meta.group.sql comment.block.sql - support
+--                                                  ^ meta.table-name.sql
+--                                                   ^^^^^ comment.block.sql - meta.table-name
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
