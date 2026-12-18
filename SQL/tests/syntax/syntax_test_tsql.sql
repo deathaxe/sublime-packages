@@ -25316,6 +25316,13 @@ SELECT 1 AS 'e''f';
 --               ^ punctuation.definition.identifier.end.sql
 --                ^ punctuation.terminator.statement.sql
 
+-- SELECT <delimited type name> :: <method name> ( <expression> [ , ... ] )
+SELECT [geography]::Point(1, 2, 4326);
+--     ^^^^^^^^^^^ support.type.sql
+--     ^ punctuation.definition.identifier.begin.sql
+--                ^^ punctuation.accessor.double-colon.sql
+--                  ^^^^^ meta.function-call.sql support.function.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------

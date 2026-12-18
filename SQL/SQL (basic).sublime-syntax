@@ -4214,17 +4214,17 @@ contexts:
 
   maybe-call-routine-name:
     # see <routine invocation>: <routine name> (MySQL also without <SQL argument list>)
-    - match: '{{simple_identifier_begin}}'
+    - match: '{{identifier_begin}}'
       set: [maybe-function-call-argument-list, inside-call-routine-name]
     - include: else-pop
 
   inside-call-routine-name:
-    - match: '{{simple_identifier_begin}}(?={{simple_identifier}}\s*\.)'
-      push: inside-unquoted-identifier-part
+    - match: '(?={{identifier_part_for_lookahead}}\s*\.)'
+      push: identifier-part
     - match: \.
       scope: punctuation.accessor.dot.sql
-    - match: '{{simple_identifier_begin}}'
-      set: [routine-name-meta, inside-unquoted-identifier-part]
+    - match: '{{identifier_begin}}'
+      set: [routine-name-meta, identifier-part]
     - include: else-pop
 
   routine-name-meta:
@@ -5724,8 +5724,12 @@ contexts:
     # <static method invocation> ::= <user-defined type name> :: <method name>
     #   [ <SQL argument list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#static-method-invocation
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*::)
-      push: [inside-static-method-invocation, inside-user-defined-type]
+    - match: (?={{identifier_for_lookahead}}\s*::)
+      push:
+        - inside-static-method-invocation
+        - user-defined-type-name-meta
+        - maybe-identifier-accessor
+        - identifier-part
 
   inside-static-method-invocation:
     - match: '::'
@@ -5734,9 +5738,14 @@ contexts:
     - include: else-pop
 
   maybe-static-method-name:
-    - match: \b{{simple_identifier_begin}}
-      set: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
+    - match: '{{identifier_begin}}'
+      set: [maybe-function-call-argument-list, routine-name-meta, identifier-part]
     - include: else-pop
+
+  user-defined-type-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: support.type.sql
+    - include: immediately-pop
 
   table-value-constructors:
     # used by ANSI SQL
@@ -10656,7 +10665,10 @@ variables:
 
   # a possibly qualified name, ahead of a function call
   identifier_for_lookahead: |-
-    (?x: (?: (?: \b\w+ | "[^"]*" ) \s* \. \s* )* (?: \b\w+ | "[^"]*" ) )
+    (?x: (?: {{identifier_part_for_lookahead}} \s* \. \s* )* {{identifier_part_for_lookahead}} )
+  # one part of it: dialects add their delimiters
+  identifier_part_for_lookahead: |-
+    (?x: \b\w+ | "(?:[^"]|"")*" )
   # numeric literals (SQL:2023 non-decimal integers, underscores between digits)
   decimal_digits: \d+(?:_\d+)*
   hex_integer_prefix: 0[xX]

@@ -3778,6 +3778,13 @@ CALL p # c
 --   ^ punctuation.section.arguments.end.sql
 --    ^ punctuation.terminator.statement.sql - meta.statement
 
+-- CALL <quoted database name> . <quoted procedure name> ( 1 )
+CALL `db`.`p`(1);
+--   ^^^^ meta.function-call.sql - support.function
+--       ^ punctuation.accessor.dot.sql
+--        ^^^ support.function.sql
+--           ^ meta.function-call.sql punctuation.section.arguments.begin.sql
+
 -- ----------------------------------------------------------------------------
 -- CHANGE statements
 -- ----------------------------------------------------------------------------
@@ -17433,6 +17440,11 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED PATH '$.c' COLUMNS
 --                     ^^ keyword.operator.assignment.as.sql
 --                        ^^ meta.alias.column.sql
 --                          ^ punctuation.terminator.statement.sql
+
+-- SELECT <quoted database name> . <quoted function name> ( 1 )
+SELECT `db`.`f`(1);
+--     ^^^^^^^^ meta.function-call.sql variable.function.sql
+--             ^ meta.function-call.sql punctuation.section.arguments.begin.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

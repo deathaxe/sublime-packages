@@ -1044,6 +1044,8 @@ variables:
   dollar_quote_tag: ''
   # identifiers may be quoted with backticks (see identifier-part)
   identifier_begin: (?=["`\w])
+  identifier_part_for_lookahead: |-
+    (?x: \b\w+ | `(?:[^`]|``)*` | "(?:[^"]|"")*" )
   # numeric literals: 0x blobs, no octal/binary integers, no underscores
   # <unsigned integer> ::= <digit>...
   # <blob> ::= 0 { x | X } <hexit>...

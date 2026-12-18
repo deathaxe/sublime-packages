@@ -2005,6 +2005,15 @@ CALL s.;
 --    ^ punctuation.accessor.dot.sql
 --     ^ punctuation.terminator.statement.sql - meta.statement
 
+-- CALL <delimited schema name> . <delimited procedure name> ( 1 )
+CALL "s"."p"(1);
+--   ^^^^^^^ meta.function-call.sql
+--   ^^^ - support.function
+--      ^ punctuation.accessor.dot.sql
+--       ^^^ support.function.sql
+--       ^ punctuation.definition.identifier.begin.sql
+--          ^ meta.function-call.sql punctuation.section.arguments.begin.sql
+
 -- ----------------------------------------------------------------------------
 -- CLOSE statements
 -- ----------------------------------------------------------------------------
@@ -15599,6 +15608,21 @@ SELECT * FROM t MATCH_RECOGNIZE (PATTERN ("A") DEFINE "A" AS x > 1);
 --                                        ^^^ variable.other.pattern.sql
 --                                                    ^^^ variable.other.pattern.sql
 --                                                        ^^ keyword.operator.assignment.as.sql
+
+-- SELECT <delimited type name> :: <delimited method name> ( 1 ) FROM <table name>
+SELECT "T"::"m"(1) FROM t;
+--     ^^^ support.type.sql
+--     ^ punctuation.definition.identifier.begin.sql
+--        ^^ punctuation.accessor.double-colon.sql
+--          ^^^ meta.function-call.sql support.function.sql
+--             ^ meta.function-call.sql punctuation.section.arguments.begin.sql
+
+-- SELECT <schema name> . <delimited type name> :: <method name> ( 1 ) FROM <table name>
+SELECT s."T"::m(1) FROM t;
+--     ^^^^^ support.type.sql
+--      ^ punctuation.accessor.dot.sql
+--          ^^ punctuation.accessor.double-colon.sql
+--            ^ meta.function-call.sql support.function.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

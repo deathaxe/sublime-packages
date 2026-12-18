@@ -7618,11 +7618,6 @@ variables:
     | fetch
     | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
 
-  identifier_for_lookahead: |-
-    (?x:
-      (?: {{identifier_part_for_lookahead}} \s* \. \s* )*
-      {{identifier_part_for_lookahead}}
-    )
   identifier_part_for_lookahead: |-
     (?x: \b\w+ | "(?:[^"]|"")*" | \[(?:[^]]|\]\])*\] )
 
