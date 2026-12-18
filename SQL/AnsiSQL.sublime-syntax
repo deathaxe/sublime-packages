@@ -116,7 +116,7 @@ contexts:
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   maybe-after-group:
-    # <interval value expression> ::= ( <expression> - <datetime term> )
+    # <interval value expression> ::= ( <expression> - <expression> )
     #   <interval qualifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-value-expression
     - meta_prepend: true
