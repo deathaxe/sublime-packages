@@ -7886,19 +7886,6 @@ contexts:
       scope: keyword.other.unit.sql
       pop: 1
 
-  maybe-sign:
-    # <sign> ::= + | -
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sign
-    - match: '[-+]'
-      scope: keyword.operator.arithmetic.sql
-      pop: 1
-    - include: else-pop
-
-  sign-operators:
-    # see <sign>
-    - match: '[-+]'
-      scope: keyword.operator.arithmetic.sql
-
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
   user-management-expressions:
@@ -10276,6 +10263,14 @@ contexts:
       pop: 1
     - include: else-pop
 
+  maybe-sign:
+    # <sign> ::= + | -
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sign
+    - match: '[-+]'
+      scope: keyword.operator.arithmetic.sql
+      pop: 1
+    - include: else-pop
+
   modulo-operators:
     # used by MySQL and T-SQL
     # % (MySQL, T-SQL)
@@ -10411,6 +10406,11 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicand
     - match: \b(?i:overlaps|equals|contains|immediately|precedes|succeeds)\b
       scope: keyword.operator.comparison.sql
+
+  sign-operators:
+    # see <sign>
+    - match: '[-+]'
+      scope: keyword.operator.arithmetic.sql
 
   statement-terminators:
     - match: ';'
