@@ -16447,7 +16447,8 @@ SELECT U&"d\0061t" UESCAPE '!' , U&'x' UESCAPE '#' FROM U&"t" ;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                            ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
---     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--     ^^ meta.column-name.sql storage.type.identifier.sql - punctuation
+--       ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --        ^^^^^^^ meta.column-name.sql
 --               ^ meta.column-name.sql punctuation.definition.identifier.end.sql
 --                 ^^^^^^^ meta.column-name.sql keyword.other.sql
@@ -16457,12 +16458,14 @@ SELECT U&"d\0061t" UESCAPE '!' , U&'x' UESCAPE '#' FROM U&"t" ;
 --                                     ^^^^^^^ keyword.other.sql - meta.column-name
 --                                             ^^^ meta.string.sql string.quoted.single.sql
 --                                                 ^^^^ keyword.other.sql
---                                                      ^^^ meta.table-name.sql punctuation.definition.identifier.begin.sql
+--                                                      ^^ meta.table-name.sql storage.type.identifier.sql - punctuation
+--                                                        ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --                                                         ^ meta.table-name.sql
 
 -- SELECT <Unicode delimited identifier> , <Unicode character string literal>  (escape character \)
 SELECT U&"d\0061--\+000061\\" , U&'d\0061--\+000061\\' ;
---     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--     ^^ meta.column-name.sql storage.type.identifier.sql - punctuation
+--       ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --         ^^^^^ meta.column-name.sql constant.character.escape.sql
 --              ^^ meta.column-name.sql - comment
 --                ^^^^^^^^ meta.column-name.sql constant.character.escape.sql
@@ -16479,7 +16482,8 @@ SELECT U&"d\0061--\+000061\\" , U&'d\0061--\+000061\\' ;
 
 -- SELECT <Unicode delimited identifier> UESCAPE '\' , <Unicode character string literal> UESCAPE '\'
 SELECT U&"\0061" UESCAPE '\' , U&'\0061' UESCAPE '\' ;
---     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--     ^^ meta.column-name.sql storage.type.identifier.sql - punctuation
+--       ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --        ^^^^^ meta.column-name.sql constant.character.escape.sql
 --             ^ meta.column-name.sql punctuation.definition.identifier.end.sql
 --               ^^^^^^^ meta.column-name.sql keyword.other.sql
@@ -16498,7 +16502,8 @@ SELECT U&"\0061" UESCAPE '\' , U&'\0061' UESCAPE '\' ;
 
 -- SELECT <Unicode delimited identifier> UESCAPE '!' , <Unicode character string literal> UESCAPE '#'
 SELECT U&"d!0061--!+000061!!\0061" UESCAPE '!' , U&'d#0061--#+000061##\0061' UESCAPE '#' ;
---     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--     ^^ meta.column-name.sql storage.type.identifier.sql - punctuation
+--       ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --         ^^^^^ meta.column-name.sql constant.character.escape.sql
 --              ^^ meta.column-name.sql - comment
 --                ^^^^^^^^ meta.column-name.sql constant.character.escape.sql
@@ -16525,7 +16530,8 @@ SELECT U&"d!0061--!+000061!!\0061" UESCAPE '!' , U&'d#0061--#+000061##\0061' UES
 
 -- SELECT <Unicode delimited identifier> UESCAPE '#' , <Unicode character string literal> UESCAPE '!'
 SELECT U&"d#0061--#+000061##\0061" UESCAPE '#' , U&'d!0061--!+000061!!\0061' UESCAPE '!' ;
---     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--     ^^ meta.column-name.sql storage.type.identifier.sql - punctuation
+--       ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --         ^^^^^ meta.column-name.sql constant.character.escape.sql
 --              ^^ meta.column-name.sql - comment
 --                ^^^^^^^^ meta.column-name.sql constant.character.escape.sql
@@ -16552,7 +16558,8 @@ SELECT U&"d#0061--#+000061##\0061" UESCAPE '#' , U&'d!0061--!+000061!!\0061' UES
 
 -- SELECT <Unicode delimited identifier> UESCAPE '$' , <Unicode character string literal> UESCAPE '$'  (other escape characters)
 SELECT U&"d$0061!0061#0061\0061--" UESCAPE '$' , U&'d$0061!0061#0061\0061--' UESCAPE '$' ;
---     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--     ^^ meta.column-name.sql storage.type.identifier.sql - punctuation
+--       ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --        ^^^^^^^^^^^^^^^^^^^^^^^ meta.column-name.sql - constant.character.escape - comment
 --                               ^ meta.column-name.sql punctuation.definition.identifier.end.sql
 --                                 ^^^^^^^ meta.column-name.sql keyword.other.sql

@@ -9858,7 +9858,9 @@ contexts:
     # Unicode literals take the escape character of their UESCAPE clause:
     # branches per escape character, like LIKE predicates (see
     # <Unicode escape specifier>)
-    - match: (?=(?i:U&)\")
+    # U & (the prefix, see <Unicode character string literal>)
+    - match: (?i:U&)(?=\")
+      scope: storage.type.identifier.sql
       branch_point: unicode-delimited-identifier
       branch:
         - unicode-delimited-identifier-with-backslash-escape
@@ -9869,7 +9871,7 @@ contexts:
 
   unicode-delimited-identifier-with-backslash-escape:
     - meta_include_prototype: false
-    - match: (?i:U&)\"
+    - match: \"
       scope: punctuation.definition.identifier.begin.sql
       set:
         - maybe-unicode-delimited-identifier-uescape-backslash
@@ -9909,7 +9911,7 @@ contexts:
 
   unicode-delimited-identifier-with-exclamation-escape:
     - meta_include_prototype: false
-    - match: (?i:U&)\"
+    - match: \"
       scope: punctuation.definition.identifier.begin.sql
       set:
         - unicode-delimited-identifier-uescape-exclamation
@@ -9927,7 +9929,7 @@ contexts:
 
   unicode-delimited-identifier-with-hash-escape:
     - meta_include_prototype: false
-    - match: (?i:U&)\"
+    - match: \"
       scope: punctuation.definition.identifier.begin.sql
       set:
         - unicode-delimited-identifier-uescape-hash
@@ -9945,7 +9947,7 @@ contexts:
 
   unicode-delimited-identifier-with-unknown-escape:
     - meta_include_prototype: false
-    - match: (?i:U&)\"
+    - match: \"
       scope: punctuation.definition.identifier.begin.sql
       set:
         - maybe-unicode-escape-specifier
