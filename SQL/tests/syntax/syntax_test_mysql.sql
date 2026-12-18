@@ -16111,7 +16111,7 @@ from
 -- ^^^^^^^ meta.statement.select.sql
 -- ^^^ meta.function-call.sql meta.group.sql
 --   ^ punctuation.section.arguments.end.sql
---     ^^^ meta.column-name.sql
+--     ^^^ meta.alias.table.sql - meta.column-name
 left join another_table.id = ids.id;
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -17348,7 +17348,7 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (rn FOR ORDINALITY, NESTED PATH '$.b[
 --                                                                                                          ^ punctuation.section.group.end.sql
 --                                                                                                           ^ punctuation.section.arguments.end.sql
 --                                                                                                             ^^ keyword.operator.assignment.as.sql
---                                                                                                                ^^ meta.alias.column.sql
+--                                                                                                                ^^ meta.alias.table.sql - meta.alias.column
 --                                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM JSON_TABLE ( <expression> , <json path> COLUMNS (
@@ -17446,8 +17446,13 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED PATH '$.c' COLUMNS
 --                  ^ punctuation.section.group.end.sql
 --                   ^ punctuation.section.arguments.end.sql
 --                     ^^ keyword.operator.assignment.as.sql
---                        ^^ meta.alias.column.sql
+--                        ^^ meta.alias.table.sql - meta.alias.column
 --                          ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM JSON_TABLE ( <expression> , <json path> <json table columns clause> ) AS <string literal>  (no table alias)
+SELECT * FROM JSON_TABLE(j, '$' COLUMNS (a INT PATH '$')) AS 'jt';
+--                                                        ^^ keyword.operator.assignment.as.sql
+--                                                           ^^^^ meta.string.sql string.quoted.single.sql - meta.alias - punctuation.definition.identifier
 
 -- SELECT <quoted database name> . <quoted function name> ( 1 )
 SELECT `db`.`f`(1);

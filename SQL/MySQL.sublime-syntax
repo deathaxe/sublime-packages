@@ -3413,9 +3413,14 @@ contexts:
       set:
         - mysql-table-braced-subquery-body
         - mysql-maybe-on-table
+    # <json table> ::= JSON_TABLE ( <expression> , <json path> <json table columns clause> )
+    #   [ AS ] <table alias>
+    # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - match: \b(?i:json_table)\b
       scope: support.function.mysql
-      set: maybe-function-call-argument-list
+      set:
+        - maybe-table-alias
+        - maybe-function-call-argument-list
 
   mysql-maybe-on-table:
     - match: \b(?i:on)\b
