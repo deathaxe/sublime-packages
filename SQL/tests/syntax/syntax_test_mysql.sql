@@ -10963,6 +10963,45 @@ DEALLOCATE PREPARE stmt ;
 --                                                                        ^ punctuation.section.group.end.sql
 --                                                                         ^ punctuation.terminator.statement.sql
 
+-- <type declaration> ::= DECLARE TYPE <type name> IS REF CURSOR
+    DECLARE TYPE rc IS REF CURSOR;
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^^ keyword.declaration.sql
+--          ^^^^ keyword.declaration.type.sql
+--               ^^ entity.name.type.sql
+--                  ^^ keyword.other.is.sql
+--                     ^^^ storage.modifier.sql
+--                         ^^^^^^ storage.type.cursor.sql
+
+-- <type declaration> ::= DECLARE TYPE <type name> IS REF CURSOR RETURN <data type>
+    DECLARE TYPE rc IS REF
+--  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--  ^^^^^^^ keyword.declaration.sql
+--          ^^^^ keyword.declaration.type.sql
+--               ^^ entity.name.type.sql
+--                  ^^ keyword.other.is.sql
+--                     ^^^ storage.modifier.sql
+    CURSOR RETURN
+--  ^^^^^^^^^^^^^ meta.statement.declare.sql
+--  ^^^^^^ storage.type.cursor.sql
+--         ^^^^^^ keyword.other.sql
+    rec_t;
+--  ^^^^^ meta.statement.declare.sql support.type.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement
+
+-- <type declaration> ::= DECLARE TYPE <type name> IS REF (incomplete)
+    DECLARE TYPE rc IS REF;
+--  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                        ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^ storage.modifier.sql
+
+-- <type declaration> ::= DECLARE TYPE <type name> IS (incomplete)
+    DECLARE TYPE rc IS;
+--  ^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                    ^ punctuation.terminator.statement.sql - meta.statement
+--                  ^^ keyword.other.is.sql
+
 -- <local variable declaration> ::= DECLARE <variable name> <data type> <character set clause>
 --   DEFAULT <value>
     DECLARE varchar VARCHAR(20) CHARSET UTF8 DEFAULT 'varchar';

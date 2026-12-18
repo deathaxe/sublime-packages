@@ -1789,7 +1789,7 @@ contexts:
     - meta_prepend: true
     # <type declaration> ::= TYPE <user-defined type name> IS
     #   { RECORD ( <column definition> [ , ... ] ) | TABLE OF <data type> INDEX BY <data type>
-    #   | ... }
+    #   | REF CURSOR [ RETURN <data type> ] }
     # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-type
     - match: (?i:type)\b
       scope: keyword.declaration.type.sql
@@ -1818,6 +1818,21 @@ contexts:
         - maybe-type-modifier
         - expect-type
         - mysql-maybe-table-of-keyword
+    - match: (?i:ref)\b
+      scope: storage.modifier.sql
+      set: mysql-maybe-ref-cursor-keyword
+    - include: else-pop
+
+  mysql-maybe-ref-cursor-keyword:
+    - match: (?i:cursor)\b
+      scope: storage.type.cursor.sql
+      set: mysql-maybe-type-declaration-return
+    - include: else-pop
+
+  mysql-maybe-type-declaration-return:
+    - match: (?i:return)\b
+      scope: keyword.other.sql
+      set: expect-type
     - include: else-pop
 
   mysql-maybe-table-of-keyword:
