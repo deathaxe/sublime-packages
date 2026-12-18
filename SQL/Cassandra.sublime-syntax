@@ -945,13 +945,6 @@ contexts:
         - cql-expect-generic-type
     - include: else-pop
 
-  cql-expect-generic-type:
-    # the dimension of a <vector type>
-    - match: '{{decimal_digits}}'
-      scope: meta.number.integer.decimal.sql constant.numeric.value.sql
-      pop: 1
-    - include: expect-type
-
   cql-inside-generic:
     - meta_scope: meta.generic.cql
     - match: \>
@@ -960,6 +953,13 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.cql
       push: cql-expect-generic-type
+
+  cql-expect-generic-type:
+    # the dimension of a <vector type>
+    - match: '{{decimal_digits}}'
+      scope: meta.number.integer.decimal.sql constant.numeric.value.sql
+      pop: 1
+    - include: expect-type
 
 ###[ IDENTIFIERS ]#############################################################
 

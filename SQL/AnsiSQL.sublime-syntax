@@ -76,10 +76,6 @@ contexts:
 
 ###[ CONTROL STATEMENTS ]######################################################
 
-  control-keywords:
-    - meta_prepend: true
-    - include: psm-control-keywords
-
   control-statement:
     - meta_prepend: true
     - include: case-statement
@@ -91,6 +87,10 @@ contexts:
     - include: signal-statement
     - include: while-statement
     - include: statement-labels
+
+  control-keywords:
+    - meta_prepend: true
+    - include: psm-control-keywords
 
 ###[ DECLARE STATEMENTS ]######################################################
 
@@ -140,6 +140,11 @@ contexts:
 
 ###[ OPERATORS ]###############################################################
 
+  operators:
+    - meta_prepend: true
+    - include: multiset-operators
+    - include: period-predicates
+
   maybe-operator:
     # <array element reference> ::= <expression>
     #   '[' <numeric value expression> ']'
@@ -147,11 +152,6 @@ contexts:
     - meta_prepend: true
     - include: collection-constructor-begin
     - include: dereference-operators
-
-  operators:
-    - meta_prepend: true
-    - include: multiset-operators
-    - include: period-predicates
 
 ###############################################################################
 

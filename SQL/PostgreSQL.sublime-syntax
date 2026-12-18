@@ -92,6 +92,9 @@ contexts:
     - include: pgsql-create-extension-option-list
     - include: pop-before-statement-end
 
+  pgsql-create-extension-with-option-list:
+    - include: pgsql-create-extension-option-list
+
   pgsql-create-extension-option-list:
     - match: \b(?i:schema)\b
       scope: storage.modifier.psql
@@ -100,9 +103,6 @@ contexts:
     - include: pop-before-terminator
     - include: expressions
 
-  pgsql-create-extension-with-option-list:
-    - include: pgsql-create-extension-option-list
-
   inside-create-with-clause:
     # <create with clause> ::= <with parameter clause>
     # <with parameter clause> ::= WITH ( <parameter name> [ = <expression> ] [ , ... ] )
@@ -110,42 +110,6 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtablespace.html
     - meta_prepend: true
     - include: pgsql-parameter-group
-
-  pgsql-parameter-group:
-    # ( <parameter name> [ = <expression> ] [ , ... ] )
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: pgsql-inside-parameter-group
-
-  pgsql-inside-parameter-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-terminator
-    # OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] )
-    #   (ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
-    # https://www.postgresql.org/docs/current/sql-alterserver.html
-    - match: \b(?i:add|set|drop)\b
-      scope: keyword.other.sql
-    - match: '{{identifier_begin}}'
-      push:
-        - pgsql-inside-parameter-value
-        - pgsql-parameter-name-meta
-        - maybe-identifier-accessor
-        - identifier-part
-    - include: expressions-or-column-names
-
-  pgsql-inside-parameter-value:
-    # [ = ] <expression> of a parameter
-    - include: pop-before-next-item
-    - include: pop-before-terminator
-    - include: expressions-or-column-names
-    # <reserved keyword> (def_arg of the PostgreSQL grammar)
-    - include: reserved-words
-
-  pgsql-parameter-name-meta:
-    - meta_include_prototype: false
-    - meta_scope: variable.parameter.psql
-    - include: immediately-pop
 
   pgsql-inside-create-definition-statement:
     # rest of CREATE AGGREGATE | OPERATOR | TEXT SEARCH ... statements: see <definition>
@@ -227,6 +191,42 @@ contexts:
   pgsql-maybe-parameter-group:
     - include: pgsql-parameter-group
     - include: else-pop
+
+  pgsql-parameter-group:
+    # ( <parameter name> [ = <expression> ] [ , ... ] )
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-parameter-group
+
+  pgsql-inside-parameter-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    # OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] )
+    #   (ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
+    # https://www.postgresql.org/docs/current/sql-alterserver.html
+    - match: \b(?i:add|set|drop)\b
+      scope: keyword.other.sql
+    - match: '{{identifier_begin}}'
+      push:
+        - pgsql-inside-parameter-value
+        - pgsql-parameter-name-meta
+        - maybe-identifier-accessor
+        - identifier-part
+    - include: expressions-or-column-names
+
+  pgsql-inside-parameter-value:
+    # [ = ] <expression> of a parameter
+    - include: pop-before-next-item
+    - include: pop-before-terminator
+    - include: expressions-or-column-names
+    # <reserved keyword> (def_arg of the PostgreSQL grammar)
+    - include: reserved-words
+
+  pgsql-parameter-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: variable.parameter.psql
+    - include: immediately-pop
 
 ###[ DDL CREATE ACCESS METHOD STATEMENTS ]#####################################
 
@@ -717,6 +717,11 @@ contexts:
     - include: pgsql-publication-tables
     - include: comma-separators
 
+  pgsql-publication-object-separators:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: pgsql-inside-create-publication-for-clause
+
   pgsql-publication-tables:
     # <publication table> ::= <table object> [ ( <column name> [ , ... ] ) ]
     #   [ WHERE ( <expression> ) ]
@@ -731,11 +736,6 @@ contexts:
       push: maybe-group
     - include: column-name-lists
     - include: table-names
-
-  pgsql-publication-object-separators:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: pgsql-inside-create-publication-for-clause
 
   pgsql-inside-publication-tables-in-clause:
     # <publication tables in clause> ::= TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA }
@@ -909,6 +909,20 @@ contexts:
     - include: pgsql-database-with-clauses
     - include: pgsql-create-database-options
 
+  pgsql-database-with-clauses:
+    # <database with clause> ::= WITH <database option> [ ... ]
+    # (CREATE | ALTER DATABASE)
+    # https://www.postgresql.org/docs/current/sql-createdatabase.html
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - pgsql-create-database-option-list
+
+  pgsql-create-database-option-list:
+    - include: pgsql-create-database-options
+    - include: inside-create-common-statement
+
   pgsql-create-database-options:
     - match: \b(?i:owner)\b
       scope: storage.modifier.psql
@@ -951,20 +965,6 @@ contexts:
   pgsql-maybe-option-other-name:
     - include: equals-assignment-operators
     - include: maybe-other-name
-
-  pgsql-database-with-clauses:
-    # <database with clause> ::= WITH <database option> [ ... ]
-    # (CREATE | ALTER DATABASE)
-    # https://www.postgresql.org/docs/current/sql-createdatabase.html
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - pgsql-create-database-option-list
-
-  pgsql-create-database-option-list:
-    - include: pgsql-create-database-options
-    - include: inside-create-common-statement
 
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
@@ -1700,6 +1700,14 @@ contexts:
     - include: pgsql-access-method-clauses
     - include: else-pop
 
+  pgsql-maybe-operator-signature-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - maybe-data-type-list
+        - pgsql-maybe-operator-name
+    - include: else-pop
+
   pgsql-maybe-operator-name:
     # <operator name> ::= [ <schema name> . ] <operator characters>
     # <operator characters> ::= <operator character> ...
@@ -1712,14 +1720,6 @@ contexts:
         2: punctuation.accessor.dot.sql
         3: keyword.operator.sql
       pop: 1
-    - include: else-pop
-
-  pgsql-maybe-operator-signature-list:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - maybe-data-type-list
-        - pgsql-maybe-operator-name
     - include: else-pop
 
 ###[ DDL DROP OWNED STATEMENTS ]###############################################
@@ -3179,23 +3179,6 @@ contexts:
 
 ###[ CONTROL STATEMENTS ]######################################################
 
-  procedural-statement-list-item:
-    # a statement of a function body or of a PL/pgSQL block
-    - meta_prepend: true
-    - include: pgsql-statement-labels
-    # <assignment> ::= <variable name> { := | = } <expression> ;
-    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
-    # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
-    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
-      set:
-        - pgsql-assignment
-        - pgsql-maybe-assignment-operator
-        - pgsql-assignment-target
-
-  control-keywords:
-    - meta_prepend: true
-    - include: psm-control-keywords
-
   control-statement:
     # <block> ::= [ << <label name> >> ] [ DECLARE <variable declaration> ... ]
     #   BEGIN <statement list> END [ <label name> ] ;
@@ -3217,6 +3200,38 @@ contexts:
     - include: pgsql-foreach-statement
     - include: pgsql-raise-statement
     - include: while-statement
+
+  procedural-statement-list-item:
+    # a statement of a function body or of a PL/pgSQL block
+    - meta_prepend: true
+    - include: pgsql-statement-labels
+    # <assignment> ::= <variable name> { := | = } <expression> ;
+    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
+    # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
+    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
+      set:
+        - pgsql-assignment
+        - pgsql-maybe-assignment-operator
+        - pgsql-assignment-target
+
+  control-keywords:
+    - meta_prepend: true
+    - include: psm-control-keywords
+
+  pgsql-statement-labels:
+    # see <block>, <loop statement>: << <label name> >>
+    # (labels precede blocks and loops, which they name)
+    - match: <<
+      scope: punctuation.definition.label.begin.psql
+      push: pgsql-inside-statement-label
+
+  pgsql-inside-statement-label:
+    - meta_include_prototype: false
+    - meta_scope: entity.name.label.sql
+    - match: '>>'
+      scope: punctuation.definition.label.end.psql
+      pop: 1
+    - include: identifier-prototype
 
   pgsql-exit-statement:
     # <exit statement> ::= EXIT [ <label name> ] [ WHEN <expression> ]
@@ -3260,16 +3275,6 @@ contexts:
         - loop-body-keyword
         - pgsql-maybe-for-loop-in-clause
         - fetch-target-list
-
-  loop-body-keyword:
-    # <while statement> ::= [ << <label name> >> ] WHILE <expression>
-    #   LOOP <statement list> END LOOP [ <label name> ]
-    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-WHILE
-    # (LOOP starts the statement list of PL/pgSQL WHILE, FOR and FOREACH loops)
-    - meta_prepend: true
-    - match: \b(?i:loop)\b
-      scope: keyword.control.loop.sql
-      pop: 1
 
   pgsql-maybe-for-loop-in-clause:
     - match: \b(?i:in)\b
@@ -3409,20 +3414,15 @@ contexts:
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.sql
 
-  pgsql-statement-labels:
-    # see <block>, <loop statement>: << <label name> >>
-    # (labels precede blocks and loops, which they name)
-    - match: <<
-      scope: punctuation.definition.label.begin.psql
-      push: pgsql-inside-statement-label
-
-  pgsql-inside-statement-label:
-    - meta_include_prototype: false
-    - meta_scope: entity.name.label.sql
-    - match: '>>'
-      scope: punctuation.definition.label.end.psql
+  loop-body-keyword:
+    # <while statement> ::= [ << <label name> >> ] WHILE <expression>
+    #   LOOP <statement list> END LOOP [ <label name> ]
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-WHILE
+    # (LOOP starts the statement list of PL/pgSQL WHILE, FOR and FOREACH loops)
+    - meta_prepend: true
+    - match: \b(?i:loop)\b
+      scope: keyword.control.loop.sql
       pop: 1
-    - include: identifier-prototype
 
 ###[ COPY STATEMENTS ]#########################################################
 
@@ -4010,6 +4010,14 @@ contexts:
     - include: comma-separators
     - include: else-pop
 
+  pgsql-maybe-dollar-quoted-body:
+    # <dollar-quoted string constant> [ LANGUAGE <language name> ] [ <function attribute> ... ]
+    # https://www.postgresql.org/docs/current/sql-do.html
+    - include: pgsql-dollar-quoted-blocks
+    - include: language-clauses
+    - include: pgsql-function-attributes
+    - include: else-pop
+
   pgsql-dollar-quoted-blocks:
     # Function bodies and DO blocks are highlighted as code.
     # <dollar-quoted string constant> ::= $ [ <tag> ] $ <string content> $ [ <tag> ] $
@@ -4041,14 +4049,6 @@ contexts:
     - match: \b{{function_attribute_values}}\b
       scope: storage.modifier.psql
       pop: 1
-    - include: else-pop
-
-  pgsql-maybe-dollar-quoted-body:
-    # <dollar-quoted string constant> [ LANGUAGE <language name> ] [ <function attribute> ... ]
-    # https://www.postgresql.org/docs/current/sql-do.html
-    - include: pgsql-dollar-quoted-blocks
-    - include: language-clauses
-    - include: pgsql-function-attributes
     - include: else-pop
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
@@ -4402,10 +4402,6 @@ contexts:
     - match: \\x\h{8}
       scope: constant.character.escape.sql
 
-  pgsql-octal-escapes:
-    - match: \\[0-7]{1,3}
-      scope: constant.character.escape.sql
-
   pgsql-single-quoted-escape-strings:
     # <escape string constant> ::= E ' [ <character> | <backslash escape sequence> ] ... '
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
@@ -4442,15 +4438,11 @@ contexts:
     - match: \\[^0-7xuU]
       scope: constant.character.escape.sql
 
-###[ OPERATORS ]###############################################################
+  pgsql-octal-escapes:
+    - match: \\[0-7]{1,3}
+      scope: constant.character.escape.sql
 
-  maybe-operator:
-    # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
-    - meta_prepend: true
-    # leave PostgreSQL specific operators to `operators`
-    - match: (?=->|@>|<@|::|[#?~]|!~)
-      pop: 1
+###[ OPERATORS ]###############################################################
 
   operators:
     - meta_prepend: true
@@ -4512,6 +4504,14 @@ contexts:
     - match: ''
       embed: scope:source.regexp
       escape: (?=\')
+
+  maybe-operator:
+    # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
+    - meta_prepend: true
+    # leave PostgreSQL specific operators to `operators`
+    - match: (?=->|@>|<@|::|[#?~]|!~)
+      pop: 1
 
 ###[ VARIABLES ]###############################################################
 

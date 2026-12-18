@@ -175,23 +175,6 @@ contexts:
       set: mysql-inside-create-library-language-clause
     - include: mysql-inside-create-library-common-statement
 
-  mysql-inside-create-library-common-statement:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: mysql-maybe-library-code
-    - include: mysql-comment-keywords
-    - include: else-pop
-
-  mysql-maybe-library-code:
-    # <library code> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $ | <string literal>
-    #   | <binary string literal> (libraries of other languages)
-    # <tag> ::= <identifier>
-    # <code> ::= <character> ...
-    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
-    - include: dollar-quoted-strings
-    - include: strings
-    - include: else-pop
-
   mysql-inside-create-library-language-clause:
     # <create library language clause> ::= JAVASCRIPT <create javascript library statement>
     #   | <language name> [ COMMENT <string literal> ] AS <library code>
@@ -215,6 +198,23 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: mysql-maybe-javascript-routine-body
+
+  mysql-inside-create-library-common-statement:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: mysql-maybe-library-code
+    - include: mysql-comment-keywords
+    - include: else-pop
+
+  mysql-maybe-library-code:
+    # <library code> ::= $ [ <tag> ] $ <code> $ [ <tag> ] $ | <string literal>
+    #   | <binary string literal> (libraries of other languages)
+    # <tag> ::= <identifier>
+    # <code> ::= <character> ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
+    - include: dollar-quoted-strings
+    - include: strings
+    - include: else-pop
 
 ###[ DDL CREATE MASKING POLICY STATEMENTS ]####################################
 
@@ -403,6 +403,19 @@ contexts:
 
 ###[ DDL CREATE VIEW STATEMENTS ]##############################################
 
+  inside-create-view-statement:
+    - meta_prepend: true
+    - include: mysql-view-column-lists
+
+  mysql-view-column-lists:
+    # <view column list> ::= ( <column name> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - maybe-after-column-declaration-list
+        - inside-column-declaration-list
+
   mysql-maybe-create-view-definer:
     - match: \b(?i:definer)\b
       scope: variable.parameter.definer.sql
@@ -425,19 +438,6 @@ contexts:
     - include: ddl-target-modifiers
     - include: create-view
     - include: else-pop
-
-  inside-create-view-statement:
-    - meta_prepend: true
-    - include: mysql-view-column-lists
-
-  mysql-view-column-lists:
-    # <view column list> ::= ( <column name> [ , ... ] )
-    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push:
-        - maybe-after-column-declaration-list
-        - inside-column-declaration-list
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
@@ -726,17 +726,6 @@ contexts:
         - maybe-if-exists-clause
         - maybe-column
 
-  mysql-maybe-column-position:
-    # <column position> ::= FIRST | AFTER <column name>
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
-    - match: \b(?i:after)\b
-      scope: keyword.other.position.sql
-      set: expect-column-name
-    - match: \b(?i:first)\b
-      scope: keyword.other.position.sql
-      pop: 1
-    - include: else-pop
-
   mysql-alter-table-add-index:
     - match: \b(?i:constraint)\b
       scope: keyword.other.sql
@@ -753,6 +742,13 @@ contexts:
     - match: \b{{index_kinds}}\b
       scope: keyword.other.sql
       set: mysql-alter-table-add-index-kind
+
+  mysql-alter-table-add-index-kind:
+    - include: mysql-alter-table-add-index-key
+    - match: (?=\S)
+      set:
+        - mysql-inside-alter-table-add-index-action
+        - expect-index-name
 
   mysql-alter-table-add-index-key:
     - match: \b(?i:index|key)\b
@@ -772,20 +768,6 @@ contexts:
     - include: mysql-index-other-options
     - include: literals-and-variables
     - include: operators
-    - include: else-pop
-
-  mysql-alter-table-add-index-kind:
-    - include: mysql-alter-table-add-index-key
-    - match: (?=\S)
-      set:
-        - mysql-inside-alter-table-add-index-action
-        - expect-index-name
-
-  mysql-maybe-primary-key-keyword:
-    # KEY of PRIMARY KEY
-    - match: \b(?i:key)\b
-      scope: keyword.other.sql
-      pop: 1
     - include: else-pop
 
   mysql-alter-table-add-partition:
@@ -858,26 +840,19 @@ contexts:
         - expect-index-name
         - maybe-if-exists-clause
 
+  mysql-maybe-primary-key-keyword:
+    # KEY of PRIMARY KEY
+    - match: \b(?i:key)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
   mysql-alter-table-drop-partition:
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
       set:
         - mysql-alter-partition-name-list
         - maybe-if-exists-clause
-
-  mysql-alter-partition-name-list:
-    # { <partition name> [ , ... ] | ALL }
-    - include: all-constant
-    - match: (?=\S)
-      set:
-        - mysql-maybe-partition-name-list-rest
-        - expect-partition-name
-
-  mysql-maybe-partition-name-list-rest:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-partition-name
-    - include: else-pop
 
   mysql-alter-table-modify-target:
     - include: mysql-alter-table-modify-column
@@ -891,6 +866,17 @@ contexts:
         - expect-column-declaration-name
         - maybe-if-exists-clause
         - maybe-column
+
+  mysql-maybe-column-position:
+    # <column position> ::= FIRST | AFTER <column name>
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
+    - match: \b(?i:after)\b
+      scope: keyword.other.position.sql
+      set: expect-column-name
+    - match: \b(?i:first)\b
+      scope: keyword.other.position.sql
+      pop: 1
+    - include: else-pop
 
   mysql-alter-table-rename-target:
     - include: mysql-alter-table-rename-column
@@ -932,6 +918,20 @@ contexts:
     - match: \b(?i:partitioning|tablespace)\b
       scope: keyword.other.ddl.sql
       pop: 1
+    - include: else-pop
+
+  mysql-alter-partition-name-list:
+    # { <partition name> [ , ... ] | ALL }
+    - include: all-constant
+    - match: (?=\S)
+      set:
+        - mysql-maybe-partition-name-list-rest
+        - expect-partition-name
+
+  mysql-maybe-partition-name-list-rest:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-partition-name
     - include: else-pop
 
 ###[ DDL ALTER TABLESPACE STATEMENTS ]#########################################
@@ -1286,11 +1286,6 @@ contexts:
       set: [mysql-variable-member, maybe-identifier-accessor]
     - include: immediately-pop
 
-  mysql-variable-member:
-    - meta_include_prototype: false
-    - meta_content_scope: variable.other.member.sql
-    - include: immediately-pop
-
   inside-set-statement:
     # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
     - meta_prepend: true
@@ -1317,6 +1312,14 @@ contexts:
         2: punctuation.definition.variable.mysql
         3: punctuation.accessor.dot.mysql
       set: mysql-maybe-set-other-assignment
+
+  mysql-maybe-set-scope-target:
+    # SET { GLOBAL | SESSION | LOCAL } TRANSACTION <transaction characteristic> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/set-transaction.html
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.luw.sql
+      push: maybe-transaction-characteristics
+    - include: mysql-maybe-set-other-assignment
 
   mysql-maybe-set-other-assignment:
     # <set variable statement> ::= SET <variable> = <expression> [ , <variable> = <expression> ] ...
@@ -1347,13 +1350,10 @@ contexts:
     - include: default-constants
     - include: expressions
 
-  mysql-maybe-set-scope-target:
-    # SET { GLOBAL | SESSION | LOCAL } TRANSACTION <transaction characteristic> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/set-transaction.html
-    - match: \b(?i:transaction)\b
-      scope: keyword.other.luw.sql
-      push: maybe-transaction-characteristics
-    - include: mysql-maybe-set-other-assignment
+  mysql-variable-member:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.other.member.sql
+    - include: immediately-pop
 
   mysql-set-names-target:
     # <set names statement> ::= SET NAMES { <character set name> [ COLLATE <collation name> ]
@@ -1579,9 +1579,6 @@ contexts:
       scope: keyword.other.sql
       push: mysql-insert-set-clause-list
 
-  mysql-insert-set-clause-list:
-    - include: set-clause-list
-
   mysql-inside-on-duplicate-key-clause:
     - match: \b(?i:duplicate|key)\b
       scope: keyword.other.sql
@@ -1589,6 +1586,9 @@ contexts:
       scope: keyword.other.sql
       set: mysql-insert-set-clause-list
     - include: else-pop
+
+  mysql-insert-set-clause-list:
+    - include: set-clause-list
 
 ###[ DML JOIN CLAUSES ]########################################################
 
@@ -1714,17 +1714,6 @@ contexts:
     - meta_scope: meta.statement.import.sql
     - include: mysql-inside-administration-statement
 
-  mysql-inside-administration-statement:
-    # <administration statement> ::= <install statement> | <uninstall component statement>
-    #   | <uninstall plugin statement> | <uninstall soname statement> | <import table statement>
-    # (their operands are scanned as expressions up to the statement end)
-    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
-    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-plugin.html
-    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/uninstall-soname
-    # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
-    - include: pop-before-statement-end
-    - include: expressions
-
   mysql-inside-install-statement:
     # <install statement> ::= <install component statement> | <install plugin statement>
     #   | <install soname statement>
@@ -1747,6 +1736,17 @@ contexts:
   mysql-inside-uninstall-statement:
     - meta_scope: meta.statement.uninstall.sql
     - include: mysql-inside-administration-statement
+
+  mysql-inside-administration-statement:
+    # <administration statement> ::= <install statement> | <uninstall component statement>
+    #   | <uninstall plugin statement> | <uninstall soname statement> | <import table statement>
+    # (their operands are scanned as expressions up to the statement end)
+    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-component.html
+    # https://dev.mysql.com/doc/refman/26.10/en/uninstall-plugin.html
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/uninstall-soname
+    # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
+    - include: pop-before-statement-end
+    - include: expressions
 
   mysql-maybe-import-target:
     - match: \b(?i:table)\b
@@ -1777,10 +1777,6 @@ contexts:
 
 ###[ CONTROL STATEMENTS ]######################################################
 
-  control-keywords:
-    - meta_prepend: true
-    - include: psm-control-keywords
-
   control-statement:
     # https://dev.mysql.com/doc/refman/26.10/en/flow-control-statements.html
     # IF(expr, a, b) and REPEAT(str, n) are functions, IF (cond) THEN is a statement
@@ -1806,6 +1802,10 @@ contexts:
     - include: signal-statement
     - include: while-statement
     - include: statement-labels
+
+  control-keywords:
+    - meta_prepend: true
+    - include: psm-control-keywords
 
 ###[ DECLARE STATEMENTS ]######################################################
 
@@ -1923,13 +1923,6 @@ contexts:
     - include: mysql-sqlstate-keywords
     - include: expressions
 
-  mysql-sqlstate-keywords:
-    # see <condition value>
-    # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
-    - match: \b(?i:sqlstate)\b
-      scope: storage.modifier.sql
-      push: maybe-value
-
   mysql-maybe-handler-declaration-value:
     # <handler declaration> ::= DECLARE <handler type> HANDLER
     #   FOR <condition value> [ , ... ] <handler action>
@@ -1958,6 +1951,13 @@ contexts:
         - variable-name-meta
         - maybe-identifier-accessor
         - identifier-part
+
+  mysql-sqlstate-keywords:
+    # see <condition value>
+    # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
+    - match: \b(?i:sqlstate)\b
+      scope: storage.modifier.sql
+      push: maybe-value
 
   mysql-maybe-type-of-keyword:
     - match: (?i:of)\b
@@ -2301,6 +2301,22 @@ contexts:
     - meta_scope: meta.statement.change.sql
     - include: mysql-inside-replication-statement
 
+  mysql-inside-purge-statement:
+    - meta_scope: meta.statement.purge.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-reset-statement:
+    - meta_scope: meta.statement.reset.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-start-statement:
+    - meta_scope: meta.statement.start.sql
+    - include: mysql-inside-replication-statement
+
+  mysql-inside-stop-statement:
+    - meta_scope: meta.statement.stop.sql
+    - include: mysql-inside-replication-statement
+
   mysql-inside-replication-statement:
     # <replication statement> ::= <change replication source statement>
     #   | <change replication filter statement> | <start replica statement>
@@ -2349,29 +2365,6 @@ contexts:
     - meta_content_scope: variable.parameter.replication.mysql
     - include: immediately-pop
 
-  mysql-inside-purge-statement:
-    - meta_scope: meta.statement.purge.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-inside-reset-statement:
-    - meta_scope: meta.statement.reset.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-inside-start-statement:
-    - meta_scope: meta.statement.start.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-inside-stop-statement:
-    - meta_scope: meta.statement.stop.sql
-    - include: mysql-inside-replication-statement
-
-  mysql-maybe-replication-target:
-    # CHANGE REPLICATION { SOURCE TO | FILTER } | { START | STOP } { REPLICA | GROUP_REPLICATION }
-    #   | PURGE BINARY LOGS
-    - match: \b{{replication_targets}}\b
-      scope: keyword.other.sql
-    - include: else-pop
-
   mysql-maybe-reset-target:
     # RESET PERSIST [ [ IF EXISTS ] <variable name> ] | RESET BINARY LOGS AND GTIDS
     #   | RESET REPLICA
@@ -2383,6 +2376,13 @@ contexts:
     - match: \b(?i:and|gtids)\b
       scope: keyword.other.sql
     - include: mysql-maybe-replication-target
+
+  mysql-maybe-replication-target:
+    # CHANGE REPLICATION { SOURCE TO | FILTER } | { START | STOP } { REPLICA | GROUP_REPLICATION }
+    #   | PURGE BINARY LOGS
+    - match: \b{{replication_targets}}\b
+      scope: keyword.other.sql
+    - include: else-pop
 
 ###[ REVOKE STATEMENTS ]#######################################################
 
@@ -2512,13 +2512,6 @@ contexts:
       set: mysql-show-database-name
     - include: else-pop
 
-  mysql-show-database-name:
-    # SHOW { BINLOG | RELAYLOG } EVENTS [ IN <log name> ] [ FROM <position> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/show-binlog-events.html
-    - match: (?=['"\d])
-      pop: 1
-    - include: expect-database-name
-
   mysql-show-create:
     # <show create statement> ::= SHOW CREATE { DATABASE | EVENT | FUNCTION | PROCEDURE | TABLE
     #   | TRIGGER | USER | VIEW | MASKING POLICY | ... } <object name>
@@ -2557,6 +2550,13 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.sql
       set: expect-role-name
+
+  mysql-show-database-name:
+    # SHOW { BINLOG | RELAYLOG } EVENTS [ IN <log name> ] [ FROM <position> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/show-binlog-events.html
+    - match: (?=['"\d])
+      pop: 1
+    - include: expect-database-name
 
   mysql-show-grants-target:
     # <show grants statement> ::= SHOW GRANTS
@@ -2695,21 +2695,6 @@ contexts:
       scope: storage.modifier.sql
     - include: mysql-comment-keywords
 
-  maybe-table-element:
-    - meta_prepend: true
-    # <index definition> ::= { INDEX | KEY } [ <index name> ] [ <index method clause> ]
-    #     ( <key part> [ , ... ] ) [ <index option> ... ]
-    #   | { FULLTEXT | SPATIAL } [ INDEX | KEY ] [ <index name> ] ( <key part> [ , ... ] )
-    #     [ <index option> ... ]
-    #   | [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ] [ <index name> ]
-    #     [ <index method clause> ] ( <key part> [ , ... ] ) [ <index option> ... ]
-    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
-    - include: constraint-clauses
-    - include: mysql-alter-table-add-index-key
-    - match: \b(?i:fulltext|spatial|unique)\b
-      scope: storage.modifier.sql
-      set: mysql-alter-table-add-index-kind
-
   mysql-inside-json-table-nested-clause:
     - include: mysql-json-table-paths
     - match: \b(?i:columns)\b
@@ -2727,6 +2712,21 @@ contexts:
       scope: meta.string.mysql punctuation.definition.string.begin.mysql
       set: mysql-inside-json-accessor-string
     - include: else-pop
+
+  maybe-table-element:
+    - meta_prepend: true
+    # <index definition> ::= { INDEX | KEY } [ <index name> ] [ <index method clause> ]
+    #     ( <key part> [ , ... ] ) [ <index option> ... ]
+    #   | { FULLTEXT | SPATIAL } [ INDEX | KEY ] [ <index name> ] ( <key part> [ , ... ] )
+    #     [ <index option> ... ]
+    #   | [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ] [ <index name> ]
+    #     [ <index method clause> ] ( <key part> [ , ... ] ) [ <index option> ... ]
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
+    - include: constraint-clauses
+    - include: mysql-alter-table-add-index-key
+    - match: \b(?i:fulltext|spatial|unique)\b
+      scope: storage.modifier.sql
+      set: mysql-alter-table-add-index-kind
 
 ###[ EVENT EXPRESSIONS ]#######################################################
 
@@ -2920,20 +2920,6 @@ contexts:
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
-  maybe-parameter-modifier:
-    # <parameter mode> ::= IN | OUT | INOUT | IN OUT
-    # https://mariadb.com/docs/server/server-usage/stored-routines/stored-procedures/create-procedure
-    - meta_prepend: true
-    - match: \b(?i:in)\b
-      scope: storage.modifier.sql
-      set: mysql-maybe-in-out-keyword
-
-  mysql-maybe-in-out-keyword:
-    - match: \b(?i:out)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
   expect-function-characteristic-list:
     # <characteristic> ::= COMMENT <string literal> | LANGUAGE { SQL | JAVASCRIPT }
     #   | [ NOT ] DETERMINISTIC | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
@@ -3068,6 +3054,20 @@ contexts:
     - match: \b(?i:definer|invoker)\b
       scope: constant.language.user.sql
 
+  maybe-parameter-modifier:
+    # <parameter mode> ::= IN | OUT | INOUT | IN OUT
+    # https://mariadb.com/docs/server/server-usage/stored-routines/stored-procedures/create-procedure
+    - meta_prepend: true
+    - match: \b(?i:in)\b
+      scope: storage.modifier.sql
+      set: mysql-maybe-in-out-keyword
+
+  mysql-maybe-in-out-keyword:
+    - match: \b(?i:out)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
 ###[ INDEX EXPRESSIONS ]#######################################################
 
   mysql-index-algorithm-options:
@@ -3173,11 +3173,6 @@ contexts:
       set: maybe-group
     - include: else-pop
 
-  mysql-maybe-partition:
-    - match: \b(?i:(?:sub)?partition)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
   mysql-partition-declaration-lists:
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -3185,6 +3180,11 @@ contexts:
         - mysql-inside-partition-declaration-list
         - expect-partition-creation-name
         - mysql-maybe-partition
+
+  mysql-maybe-partition:
+    - match: \b(?i:(?:sub)?partition)\b
+      scope: keyword.other.sql
+    - include: else-pop
 
   mysql-maybe-partition-name-list:
     - include: mysql-partition-name-list
@@ -3299,20 +3299,6 @@ contexts:
       scope: variable.parameter.sql
       push: mysql-maybe-engine-name
 
-  mysql-maybe-engine-name:
-    # <engine name> ::= <identifier> | <string literal> (reserved words
-    #   included: ENGINE = MERGE)
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
-    - include: equals-assignment-operators
-    - match: (?=['"`\w])
-      set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
-    - include: else-pop
-
-  mysql-engine-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: support.constant.sql
-    - include: immediately-pop
-
   mysql-maybe-insert-method-value:
     - include: equals-assignment-operators
     - match: \b{{insert_methods}}\b
@@ -3336,6 +3322,12 @@ contexts:
     - include: reserved-words
     - include: table-names
 
+  mysql-table-option-prefixes:
+    # STORAGE ENGINE, DATA DIRECTORY, INDEX DIRECTORY
+    - match: \b(?i:storage|data|index)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-table-option-keyword
+
   mysql-maybe-table-option-keyword:
     - match: \b(?i:engine)\b
       scope: variable.parameter.sql
@@ -3348,11 +3340,19 @@ contexts:
       pop: 1
     - include: else-pop
 
-  mysql-table-option-prefixes:
-    # STORAGE ENGINE, DATA DIRECTORY, INDEX DIRECTORY
-    - match: \b(?i:storage|data|index)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-table-option-keyword
+  mysql-maybe-engine-name:
+    # <engine name> ::= <identifier> | <string literal> (reserved words
+    #   included: ENGINE = MERGE)
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
+    - include: equals-assignment-operators
+    - match: (?=['"`\w])
+      set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
+    - include: else-pop
+
+  mysql-engine-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: support.constant.sql
+    - include: immediately-pop
 
   mysql-tablespaces:
     # <tablespace clause> ::= TABLESPACE [ = ] <tablespace name> [ STORAGE { DISK | MEMORY } ]
@@ -3393,13 +3393,6 @@ contexts:
     - meta_prepend: true
     - include: mysql-index-hint-lists
 
-  maybe-table-alias:
-    # see <table factor>
-    - meta_prepend: true
-    - match: (?={{table_alias_end}}\b)
-      pop: 1
-    - include: mysql-insert-partition-clauses
-
   table-subquery:
     # <escaped table reference> ::= <table or subquery> | { OJ <table or subquery> }
     # https://dev.mysql.com/doc/refman/26.10/en/join.html
@@ -3421,6 +3414,13 @@ contexts:
       set:
         - maybe-table-alias
         - maybe-function-call-argument-list
+
+  maybe-table-alias:
+    # see <table factor>
+    - meta_prepend: true
+    - match: (?={{table_alias_end}}\b)
+      pop: 1
+    - include: mysql-insert-partition-clauses
 
   mysql-maybe-on-table:
     - match: \b(?i:on)\b
@@ -3527,6 +3527,55 @@ contexts:
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
+  user-privileges:
+    # <privilege type> ::= ALTER | ALTER ROUTINE | CREATE ROUTINE | CREATE TABLESPACE
+    #   | CREATE TEMPORARY TABLES | EVENT | FILE | INDEX | LOCK TABLES | PROCESS | RELOAD
+    #   | REPLICATION CLIENT | REPLICATION SLAVE | SHOW DATABASES | SHOW VIEW | SHUTDOWN | SUPER
+    #   | <dynamic privilege> | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
+    - meta_append: true
+    # (the object words take the scopes of the LOCK TABLES and SHOW statements)
+    - match: \b(?i:lock)\b
+      scope: keyword.other.verb.tcl.sql
+      push: mysql-maybe-lock-privilege-target
+    - match: \b(?i:show)\b
+      scope: keyword.other.verb.session.sql
+      push: mysql-maybe-show-privilege-target
+    - match: \b(?i:shutdown)\b
+      scope: keyword.other.verb.admin.sql
+    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | FLUSH_TABLES
+    #   | SET_ANY_DEFINER | SYSTEM_USER | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
+    - match: \b{{dynamic_privileges}}\b
+      scope: constant.language.sql
+    - include: mysql-user-grant-privileges
+
+  maybe-privilege-target-keyword:
+    # CREATE TEMPORARY TABLES
+    - meta_prepend: true
+    - match: \b(?i:tables)\b
+      scope: keyword.other.sql
+
+  mysql-maybe-lock-privilege-target:
+    # LOCK TABLES
+    - match: \b(?i:tables)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+  mysql-maybe-show-privilege-target:
+    # SHOW DATABASES | SHOW VIEW
+    - match: \b(?i:databases)\b
+      scope: keyword.other.sql
+    - match: \b(?i:view)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+  mysql-user-grant-privileges:
+    # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
+    - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
+      scope: keyword.other.sql
+      push: inside-grant-with-option-clause
+
   mysql-expect-user-identification-list:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -3536,6 +3585,14 @@ contexts:
         - mysql-maybe-user-identification-list
         - mysql-maybe-user-identification
         - expect-role-name
+
+  mysql-maybe-user-identification-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - mysql-maybe-user-identification
+        - expect-role-name
+    - include: else-pop
 
   mysql-maybe-user-identification:
     # <authentication option> ::= IDENTIFIED BY <string literal> | IDENTIFIED BY RANDOM PASSWORD
@@ -3560,6 +3617,23 @@ contexts:
       scope: keyword.other.sql
       set:
         - mysql-maybe-user-auth-list
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: else-pop
+
+  mysql-maybe-user-auth-list:
+    # used by CREATE/ALTER user
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: mysql-maybe-user-auth-or-list
+
+  mysql-maybe-user-auth-or-list:
+    - match: \b(?i:or)\b
+      scope: keyword.operator.logical.sql
+      push:
         - mysql-maybe-authentication-rule
         - maybe-other-name
     - include: else-pop
@@ -3603,31 +3677,6 @@ contexts:
     - match: \b(?i:password)\b
       scope: storage.modifier.sql
       pop: 1
-    - include: else-pop
-
-  mysql-maybe-user-auth-list:
-    # used by CREATE/ALTER user
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - mysql-maybe-authentication-rule
-        - maybe-other-name
-    - include: mysql-maybe-user-auth-or-list
-
-  mysql-maybe-user-auth-or-list:
-    - match: \b(?i:or)\b
-      scope: keyword.operator.logical.sql
-      push:
-        - mysql-maybe-authentication-rule
-        - maybe-other-name
-    - include: else-pop
-
-  mysql-maybe-user-identification-list:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - mysql-maybe-user-identification
-        - expect-role-name
     - include: else-pop
 
   mysql-maybe-admin:
@@ -3802,55 +3851,6 @@ contexts:
       scope: constant.language.sql
     - include: none-constants
 
-  user-privileges:
-    # <privilege type> ::= ALTER | ALTER ROUTINE | CREATE ROUTINE | CREATE TABLESPACE
-    #   | CREATE TEMPORARY TABLES | EVENT | FILE | INDEX | LOCK TABLES | PROCESS | RELOAD
-    #   | REPLICATION CLIENT | REPLICATION SLAVE | SHOW DATABASES | SHOW VIEW | SHUTDOWN | SUPER
-    #   | <dynamic privilege> | ...
-    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
-    - meta_append: true
-    # (the object words take the scopes of the LOCK TABLES and SHOW statements)
-    - match: \b(?i:lock)\b
-      scope: keyword.other.verb.tcl.sql
-      push: mysql-maybe-lock-privilege-target
-    - match: \b(?i:show)\b
-      scope: keyword.other.verb.session.sql
-      push: mysql-maybe-show-privilege-target
-    - match: \b(?i:shutdown)\b
-      scope: keyword.other.verb.admin.sql
-    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | FLUSH_TABLES
-    #   | SET_ANY_DEFINER | SYSTEM_USER | ...
-    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
-    - match: \b{{dynamic_privileges}}\b
-      scope: constant.language.sql
-    - include: mysql-user-grant-privileges
-
-  maybe-privilege-target-keyword:
-    # CREATE TEMPORARY TABLES
-    - meta_prepend: true
-    - match: \b(?i:tables)\b
-      scope: keyword.other.sql
-
-  mysql-maybe-lock-privilege-target:
-    # LOCK TABLES
-    - match: \b(?i:tables)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
-  mysql-maybe-show-privilege-target:
-    # SHOW DATABASES | SHOW VIEW
-    - match: \b(?i:databases)\b
-      scope: keyword.other.sql
-    - match: \b(?i:view)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
-  mysql-user-grant-privileges:
-    # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
-    - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
-      scope: keyword.other.sql
-      push: inside-grant-with-option-clause
-
 ###[ LIKE PREDICATES ]#########################################################
 
   inside-like-single-quoted-string-without-escape:
@@ -3955,6 +3955,11 @@ contexts:
     - match: (?=')
       set: [column-alias-name-meta, single-quoted-identifier-part]
 
+  role-names:
+    - meta_prepend: true
+    - match: (?=')
+      push: [role-name-meta, user-identifier]
+
   user-identifier:
     - meta_prepend: true
     - match: (?=')
@@ -3970,11 +3975,6 @@ contexts:
       captures:
         1: punctuation.accessor.at.sql
       set: mysql-identifier-host-part
-
-  role-names:
-    - meta_prepend: true
-    - match: (?=')
-      push: [role-name-meta, user-identifier]
 
 ###[ IDENTIFIERS ]#############################################################
 
@@ -4148,30 +4148,6 @@ contexts:
 
 ###[ OPERATORS ]###############################################################
 
-  maybe-operator:
-    # see <null-safe equal operator>
-    - meta_prepend: true
-    - match: <=>
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    # <json column path> ::= <column name> { -> | ->> } <json path>
-    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-column-path
-    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-inline-path
-    - match: ->>?
-      scope: punctuation.accessor.arrow.mysql
-      set: mysql-maybe-json-path-string
-
-  assignment-operators:
-    # <assignment operator> ::= = | :=
-    # https://dev.mysql.com/doc/refman/26.10/en/assignment-operators.html#operator_assign-value
-    - meta_append: true
-    - include: colon-equals-assignment-operators
-
-  mysql-assignment-operators-constants:
-    - include: assignment-operators
-    - match: \b{{unquoted_option_values}}\b
-      scope: string.unquoted.mysql
-
   operators:
     - meta_prepend: true
     # <null-safe equal operator> ::= '<=>'
@@ -4196,6 +4172,30 @@ contexts:
     - match: \b(?i:member)\b(?=\s+(?i:of)\b)
       scope: keyword.operator.comparison.sql
       push: maybe-predicate-of-keyword
+
+  maybe-operator:
+    # see <null-safe equal operator>
+    - meta_prepend: true
+    - match: <=>
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    # <json column path> ::= <column name> { -> | ->> } <json path>
+    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-column-path
+    # https://dev.mysql.com/doc/refman/26.10/en/json-search-functions.html#operator_json-inline-path
+    - match: ->>?
+      scope: punctuation.accessor.arrow.mysql
+      set: mysql-maybe-json-path-string
+
+  assignment-operators:
+    # <assignment operator> ::= = | :=
+    # https://dev.mysql.com/doc/refman/26.10/en/assignment-operators.html#operator_assign-value
+    - meta_append: true
+    - include: colon-equals-assignment-operators
+
+  mysql-assignment-operators-constants:
+    - include: assignment-operators
+    - match: \b{{unquoted_option_values}}\b
+      scope: string.unquoted.mysql
 
   statement-terminators:
     # $$ as custom statement delimiter, see <delimiter command>
