@@ -1281,6 +1281,16 @@ contexts:
 
 ###[ DML SET STATEMENTS ]######################################################
 
+  mysql-maybe-system-variable-member:
+    - match: (?=\s*\.)
+      set: [mysql-variable-member, maybe-identifier-accessor]
+    - include: immediately-pop
+
+  mysql-variable-member:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.other.member.sql
+    - include: immediately-pop
+
   inside-set-statement:
     # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
     - meta_prepend: true
@@ -1336,11 +1346,6 @@ contexts:
     - include: pop-before-reserved-word
     - include: default-constants
     - include: expressions
-
-  mysql-variable-member:
-    - meta_include_prototype: false
-    - meta_content_scope: variable.other.member.sql
-    - include: immediately-pop
 
   mysql-maybe-set-scope-target:
     # SET { GLOBAL | SESSION | LOCAL } TRANSACTION <transaction characteristic> [ , ... ]
@@ -2333,10 +2338,16 @@ contexts:
     # <replication filter> ::= <option name> = ( [ <expression> [ , ... ] ] )
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
-    - match: \b({{simple_identifier}})\s*(=)
-      captures:
-        1: variable.parameter.replication.mysql
-        2: keyword.operator.assignment.sql
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=)
+      push:
+        - equals-assignment-operator
+        - mysql-replication-option-name-meta
+        - inside-unquoted-identifier-part
+
+  mysql-replication-option-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.parameter.replication.mysql
+    - include: immediately-pop
 
   mysql-inside-purge-statement:
     - meta_scope: meta.statement.purge.sql
@@ -3035,10 +3046,14 @@ contexts:
     - include: mysql-maybe-library-alias
 
   mysql-maybe-library-alias:
-    - match: '{{simple_identifier}}'
-      scope: meta.alias.library.sql
-      pop: 1
+    - match: '{{simple_identifier_begin}}'
+      set: [mysql-library-alias-meta, inside-unquoted-identifier-part]
     - include: else-pop
+
+  mysql-library-alias-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.alias.library.sql
+    - include: immediately-pop
 
   mysql-soname-keywords:
     # <create loadable function statement> ::= CREATE [ AGGREGATE ] FUNCTION [ IF NOT EXISTS ]
@@ -4146,19 +4161,24 @@ contexts:
     - include: host-parameters
     # <system variable> ::= @@ [ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . ] <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
-    - match: (@@){{simple_identifier}}\b
-      scope: variable.language.sql
+    - match: (@@){{simple_identifier_begin}}
       captures:
         1: punctuation.definition.variable.sql
       push:
-        - mysql-variable-member
-        - maybe-identifier-accessor
+        - mysql-maybe-system-variable-member
+        - mysql-system-variable-name-meta
+        - inside-unquoted-identifier-part
     # <user variable> ::= @ <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
-    - match: (@){{simple_identifier}}\b
-      scope: variable.other.sql
+    - match: (@){{simple_identifier_begin}}
       captures:
         1: punctuation.definition.variable.sql
+      push: [variable-name-meta, inside-unquoted-identifier-part]
+
+  mysql-system-variable-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: variable.language.sql
+    - include: immediately-pop
 
 ###############################################################################
 
