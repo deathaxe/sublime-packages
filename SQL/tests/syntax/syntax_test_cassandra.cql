@@ -1099,14 +1099,18 @@ CREATE INDEX ON myschema.users (zip);
 CREATE INDEX todo_dates ON users (KEYS(todo));
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---                                           ^ - meta.statement
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                               ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
+--                                ^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.function-call.sql
+--                                    ^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                          ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
+--                                           ^ - meta.statement - meta.group - meta.index
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^ keyword.other.sql
 --           ^^^^^^^^^^ entity.name.struct.index.sql
 --                      ^^ keyword.other.sql
 --                               ^ punctuation.section.group.begin
---                                ^^^^ meta.function-call support.function.scalar
+--                                ^^^^ support.function.scalar
 --                                    ^ punctuation.section.arguments.begin
 --                                     ^^^^ meta.column-name
 --                                         ^ punctuation.section.arguments.end
@@ -1117,14 +1121,18 @@ CREATE INDEX todo_dates ON users (KEYS(todo));
 CREATE INDEX entries_idx ON race (ENTRIES(race_wins));
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---                                                   ^ - meta.statement
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                               ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
+--                                ^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.function-call.sql
+--                                       ^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                  ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
+--                                                   ^ - meta.statement - meta.group - meta.index
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^ keyword.other.sql
 --           ^^^^^^^^^^^ entity.name.struct.index.sql
 --                       ^^ keyword.other.sql
 --                               ^ punctuation.section.group.begin
---                                ^^^^^^^ meta.function-call support.function.scalar
+--                                ^^^^^^^ support.function.scalar
 --                                       ^ punctuation.section.arguments.begin
 --                                        ^^^^^^^^^ meta.column-name
 --                                                 ^ punctuation.section.arguments.end
@@ -1135,14 +1143,18 @@ CREATE INDEX entries_idx ON race (ENTRIES(race_wins));
 CREATE INDEX rnumbers_idx ON cycling.race_starts (FULL(rnumbers));
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---                                                               ^ - meta.statement
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                               ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
+--                                                ^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.function-call.sql
+--                                                    ^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                              ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
+--                                                               ^ - meta.statement - meta.group - meta.index
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^ keyword.other.sql
 --           ^^^^^^^^^^^^ entity.name.struct.index.sql
 --                        ^^ keyword.other.sql
 --                                               ^ punctuation.section.group.begin
---                                                ^^^^ meta.function-call support.function.scalar
+--                                                ^^^^ support.function.scalar
 --                                                    ^ punctuation.section.arguments.begin
 --                                                     ^^^^^^^^ meta.column-name
 --                                                             ^ punctuation.section.arguments.end
@@ -1151,13 +1163,23 @@ CREATE INDEX rnumbers_idx ON cycling.race_starts (FULL(rnumbers));
 
 -- CREATE INDEX <index name> ON <table name> ( <quoted column name> )
 CREATE INDEX i ON t ("c");
---                   ^^^ meta.index.sql meta.group.sql meta.column-name.sql
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                  ^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                       ^ - meta.statement - meta.group - meta.index
+--                   ^^^ meta.column-name.sql
 --                   ^ punctuation.definition.identifier.begin.sql
 --                     ^ punctuation.definition.identifier.end.sql
 
 -- CREATE INDEX <index name> ON <table name> ( <reserved word> ) (a reserved word stays a keyword)
 CREATE INDEX i ON t (JOIN);
---                   ^^^^ meta.index.sql meta.group.sql keyword.other.sql - meta.column-name
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                  ^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                        ^ - meta.statement - meta.group - meta.index
+--                   ^^^^ keyword.other.sql - meta.column-name
 
 -- CREATE INDEX <index name> ON <table name> ( <column name> )
 CREATE INDEX i ON t (b);
@@ -1180,115 +1202,124 @@ CREATE INDEX i ON t (b);
 CREATE INDEX IF NOT EXISTS i ON t (b) USING 'sai';
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---                                               ^ - meta.statement
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                                   ^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                               ^ - meta.statement - meta.index
 --^^^^ keyword.other.verb.ddl.sql
---     ^^^^^ meta.index.sql keyword.other.sql
---           ^^ meta.index.sql keyword.control.conditional.if.sql
---              ^^^ meta.index.sql keyword.operator.logical.sql
---                  ^^^^^^ meta.index.sql support.function.sql
---                         ^ meta.index.sql entity.name.struct.index.sql
---                           ^^ meta.index.sql keyword.other.sql
---                              ^ meta.index.sql meta.table-name.sql
---                                ^ meta.index.sql punctuation.section.group.begin.sql
---                                 ^ meta.index.sql meta.column-name.sql
---                                  ^ meta.index.sql punctuation.section.group.end.sql
---                                    ^^^^^ meta.index.sql
---                                          ^ meta.index.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                           ^^^ meta.index.sql meta.string.sql string.quoted.single.sql
---                                              ^ meta.index.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--     ^^^^^ keyword.other.sql
+--           ^^ keyword.control.conditional.if.sql
+--              ^^^ keyword.operator.logical.sql
+--                  ^^^^^^ support.function.sql
+--                         ^ entity.name.struct.index.sql
+--                           ^^ keyword.other.sql
+--                              ^ meta.table-name.sql
+--                                ^ punctuation.section.group.begin.sql
+--                                 ^ meta.column-name.sql
+--                                  ^ punctuation.section.group.end.sql
+--                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                           ^^^ meta.string.sql string.quoted.single.sql
+--                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                               ^ punctuation.terminator.statement.sql
 
 -- CREATE INDEX <index name> ON <table name> ( <index identifier> ) USING <index type>
 --   WITH OPTIONS = <map literal>
 CREATE INDEX i ON ks.t (b) USING 'sai' WITH OPTIONS = {'case_sensitive': 'false'};
--- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.clause.with - meta.index
---^^^^^ meta.statement.create.sql - meta.clause.with - meta.index
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause.with
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index - meta.clause.with
+--^^^^^ meta.statement.create.sql - meta.index - meta.clause.with
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group - meta.clause.with
+--                     ^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.clause.with
+--                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause.with - meta.group
 --                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
---                                                                               ^ - meta.statement - meta.clause.with
+--                                                                               ^ - meta.statement - meta.clause.with - meta.index
 --^^^^ keyword.other.verb.ddl.sql
---     ^^^^^ meta.index.sql keyword.other.sql
---           ^ meta.index.sql entity.name.struct.index.sql
---             ^^ meta.index.sql keyword.other.sql
---                ^^ meta.index.sql meta.table-name.sql
---                  ^ meta.index.sql meta.table-name.sql punctuation.accessor.dot.sql
---                   ^ meta.index.sql meta.table-name.sql
---                     ^ meta.index.sql punctuation.section.group.begin.sql
---                      ^ meta.index.sql meta.column-name.sql
---                       ^ meta.index.sql punctuation.section.group.end.sql
---                         ^^^^^ meta.index.sql keyword.other.sql
---                               ^ meta.index.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                ^^^ meta.index.sql meta.string.sql string.quoted.single.sql
---                                   ^ meta.index.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                     ^^^^ meta.index.sql keyword.other.sql
---                                          ^^^^^^^ meta.index.sql storage.modifier.cql
---                                                  ^ meta.index.sql keyword.operator.assignment.sql
---                                                    ^ meta.index.sql meta.braces.cql punctuation.section.braces.begin.sql
---                                                     ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                      ^^^^^^^^^^^^^^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql
---                                                                    ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                     ^ meta.index.sql meta.braces.cql punctuation.separator.key-value.sql
---                                                                       ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                                        ^^^^^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql
---                                                                             ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                              ^ meta.index.sql meta.braces.cql punctuation.section.braces.end.sql
+--     ^^^^^ keyword.other.sql
+--           ^ entity.name.struct.index.sql
+--             ^^ keyword.other.sql
+--                ^^ meta.table-name.sql
+--                  ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                   ^ meta.table-name.sql
+--                     ^ punctuation.section.group.begin.sql
+--                      ^ meta.column-name.sql
+--                       ^ punctuation.section.group.end.sql
+--                         ^^^^^ keyword.other.sql
+--                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                ^^^ meta.string.sql string.quoted.single.sql
+--                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                     ^^^^ keyword.other.sql
+--                                          ^^^^^^^ storage.modifier.cql
+--                                                  ^ keyword.operator.assignment.sql
+--                                                    ^ meta.braces.cql punctuation.section.braces.begin.sql
+--                                                     ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                      ^^^^^^^^^^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
+--                                                                    ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                     ^ meta.braces.cql punctuation.separator.key-value.sql
+--                                                                       ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                        ^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
+--                                                                             ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                              ^ meta.braces.cql punctuation.section.braces.end.sql
 --                                                                               ^ punctuation.terminator.statement.sql
 
 -- CREATE CUSTOM INDEX IF NOT EXISTS <index name> ON <table name> ( <index identifier> )
 --   USING <index type> WITH OPTIONS = <map literal>
 CREATE CUSTOM INDEX IF NOT EXISTS i ON t (b) USING 'StorageAttachedIndex' WITH OPTIONS = {'case_sensitive': 'false'};
--- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.clause.with - meta.index
---^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with - meta.index
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause.with
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index - meta.clause.with
+--^^^^^^^^^^^^ meta.statement.create.sql - meta.index - meta.clause.with
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group - meta.clause.with
+--                                       ^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.clause.with
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause.with - meta.group
 --                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
---                                                                                                                  ^ - meta.statement - meta.clause.with
+--                                                                                                                  ^ - meta.statement - meta.clause.with - meta.index
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^^^ keyword.other.ddl.sql - meta.index
---            ^^^^^ meta.index.sql keyword.other.sql
---                  ^^ meta.index.sql keyword.control.conditional.if.sql
---                     ^^^ meta.index.sql keyword.operator.logical.sql
---                         ^^^^^^ meta.index.sql support.function.sql
---                                ^ meta.index.sql entity.name.struct.index.sql
---                                  ^^ meta.index.sql keyword.other.sql
---                                     ^ meta.index.sql meta.table-name.sql
---                                       ^ meta.index.sql punctuation.section.group.begin.sql
---                                        ^ meta.index.sql meta.column-name.sql
---                                         ^ meta.index.sql punctuation.section.group.end.sql
---                                           ^^^^^ meta.index.sql keyword.other.sql
---                                                 ^ meta.index.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                  ^^^^^^^^^^^^^^^^^^^^ meta.index.sql meta.string.sql string.quoted.single.sql
---                                                                      ^ meta.index.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                        ^^^^ meta.index.sql keyword.other.sql
---                                                                             ^^^^^^^ meta.index.sql storage.modifier.cql
---                                                                                     ^ meta.index.sql keyword.operator.assignment.sql
---                                                                                       ^ meta.index.sql meta.braces.cql punctuation.section.braces.begin.sql
---                                                                                        ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                                                         ^^^^^^^^^^^^^^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql
---                                                                                                       ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                                        ^ meta.index.sql meta.braces.cql punctuation.separator.key-value.sql
---                                                                                                          ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                                                                           ^^^^^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql
---                                                                                                                ^ meta.index.sql meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                                                 ^ meta.index.sql meta.braces.cql punctuation.section.braces.end.sql
+--            ^^^^^ keyword.other.sql
+--                  ^^ keyword.control.conditional.if.sql
+--                     ^^^ keyword.operator.logical.sql
+--                         ^^^^^^ support.function.sql
+--                                ^ entity.name.struct.index.sql
+--                                  ^^ keyword.other.sql
+--                                     ^ meta.table-name.sql
+--                                       ^ punctuation.section.group.begin.sql
+--                                        ^ meta.column-name.sql
+--                                         ^ punctuation.section.group.end.sql
+--                                           ^^^^^ keyword.other.sql
+--                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                  ^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                        ^^^^ keyword.other.sql
+--                                                                             ^^^^^^^ storage.modifier.cql
+--                                                                                     ^ keyword.operator.assignment.sql
+--                                                                                       ^ meta.braces.cql punctuation.section.braces.begin.sql
+--                                                                                        ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                         ^^^^^^^^^^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
+--                                                                                                       ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                        ^ meta.braces.cql punctuation.separator.key-value.sql
+--                                                                                                          ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                           ^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
+--                                                                                                                ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                                 ^ meta.braces.cql punctuation.section.braces.end.sql
 --                                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- CREATE INDEX ON <table name> ( VALUES ( <column name> ) )
 CREATE INDEX ON t (VALUES(m));
 -- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
---     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---                           ^ - meta.statement
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
+--                 ^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.function-call.sql
+--                       ^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                          ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
+--                           ^ - meta.statement - meta.group - meta.index
 --^^^^ keyword.other.verb.ddl.sql
---     ^^^^^ meta.index.sql keyword.other.sql
---           ^^ meta.index.sql keyword.other.sql
---              ^ meta.index.sql meta.table-name.sql
---                ^ meta.index.sql punctuation.section.group.begin.sql
---                 ^^^^^^ meta.index.sql support.function.scalar.cql
---                       ^ meta.index.sql punctuation.section.arguments.begin.sql
---                        ^ meta.index.sql meta.column-name.sql
---                         ^ meta.index.sql punctuation.section.arguments.end.sql
---                          ^ meta.index.sql punctuation.section.group.end.sql
+--     ^^^^^ keyword.other.sql
+--           ^^ keyword.other.sql
+--              ^ meta.table-name.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^^^^^^ support.function.scalar.cql
+--                       ^ punctuation.section.arguments.begin.sql
+--                        ^ meta.column-name.sql
+--                         ^ punctuation.section.arguments.end.sql
+--                          ^ punctuation.section.group.end.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1740,16 +1771,18 @@ CREATE SEQUENCE s;
 -- CREATE TABLE IF NOT EXISTS <table name> ( <column definition> [ , ... ]
 --   , PRIMARY KEY ( <partition key> ) )
 CREATE TABLE IF NOT EXISTS userpermissions_by_userid (
--- <- meta.statement.create.sql - meta.table
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group.table-columns
+--                                                   ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--                                                    ^ meta.statement.create.sql meta.table.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --     ^^^^^ keyword.other.sql
 --           ^^ keyword.control.conditional.if
 --              ^^^ keyword.operator.logical
 --                  ^^^^^^ support.function
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct
---                                                   ^ meta.group.table-columns punctuation.section.group.begin
+--                                                   ^ punctuation.section.group.begin
     userid uuid,
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
@@ -1943,12 +1976,27 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 
 -- CREATE TABLE <table name> ( ... , PRIMARY KEY ( <reserved word> ) ) (a reserved word stays a keyword)
 CREATE TABLE t (a int, PRIMARY KEY (JOIN));
---                                  ^^^^ meta.group.partition-key.cql keyword.other.sql - meta.column-name
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group.table-columns
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.partition-key
+--                                 ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.partition-key.cql
+--                                       ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.partition-key
+--                                        ^ - meta.statement - meta.group.table-columns - meta.table
+--                                  ^^^^ keyword.other.sql - meta.column-name
 
 -- CREATE TABLE <table name> ( ... , PRIMARY KEY ( ( <column name> , <reserved word> ) , <column name> ) ) (a reserved word stays a keyword)
 CREATE TABLE t (a int, PRIMARY KEY ((a, JOIN), b));
---                                   ^ meta.group.partition-key.cql meta.column-name.sql
---                                      ^^^^ meta.group.partition-key.cql keyword.other.sql - meta.column-name
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group.table-columns
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.partition-key
+--                                 ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.partition-key.cql
+--                                           ^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.sql - meta.group.partition-key
+--                                               ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--                                                ^ - meta.statement - meta.group.table-columns - meta.table
+--                                   ^ meta.column-name.sql
+--                                      ^^^^ keyword.other.sql - meta.column-name
 
 -- CREATE TABLE IF NOT EXISTS <table name> ( <column name> <cql type> PRIMARY KEY
 --   , <column definition> )
@@ -2393,20 +2441,23 @@ CREATE TABLE t (k int PRIMARY KEY, v text STATIC MASKED WITH mask_inner(1, null)
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause
 --                                                      ^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql - meta.function-call
---                                                           ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql meta.function-call.sql
---                                                                              ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql punctuation.separator.sequence.sql - meta.clause
+--                                                           ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql meta.function-call.sql - meta.column-name
+--                                                                     ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql meta.function-call.sql meta.group.sql
+--                                                                              ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause.with - meta.function-call
+--                                                                              ^ punctuation.separator.sequence.sql - meta.clause
 --                                 ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                   ^^^^ storage.type.sql
 --                                        ^^^^^^ storage.modifier.cql
 --                                               ^^^^^^ storage.modifier.cql - meta.column-name
 --                                                      ^^^^ keyword.other.sql - support
---                                                           ^^^^^^^^^^ - meta.column-name
 --                                                                         ^^^^ constant.language.null.sql
   w date MASKED WITH DEFAULT);
--- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause.with
 --^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause
 --              ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql
---                          ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql punctuation.section.group.end.sql - meta.clause
+--                          ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause.with
+--                           ^ - meta.statement - meta.group.table-columns - meta.table
+--                          ^ punctuation.section.group.end.sql - meta.clause
 --                           ^ punctuation.terminator.statement.sql - meta.statement
 --^ meta.column-name.sql variable.other.member.declaration.sql
 --  ^^^^ storage.type.sql
@@ -2503,13 +2554,14 @@ CREATE TRIGGER "Tr" ON t USING 'c';
 
 -- CREATE TYPE <udt name> ( <field definition> [ , <field definition> ... ] )
 CREATE TYPE user_defined_type (
--- <- meta.statement.create.sql - meta.type
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.type
 --^^^^^ meta.statement.create.sql - meta.type
---     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.group.table-columns
+--                            ^ meta.statement.create.sql meta.type.sql meta.group.table-columns.sql
 --^^^^ keyword.other.verb.ddl.sql
 --     ^^^^ keyword.other
 --          ^^^^^^^^^^^^^^^^^ entity.name.type
---                            ^ meta.group punctuation.section.group.begin
+--                            ^ punctuation.section.group.begin
     type1 timestamp,
 -- <- meta.statement.create.sql meta.type.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
@@ -2707,7 +2759,10 @@ DELETE b, m['k'] FROM t USING TIMESTAMP 123 WHERE a = 1 IF EXISTS;
 
 -- DELETE <selection> <reserved word> FROM <table name> WHERE ... (a reserved word stays a keyword)
 DELETE a JOIN FROM t WHERE k = 1;
---       ^^^^ meta.statement.delete.sql keyword.other.sql - meta.column-name
+-- <- meta.statement.delete.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                              ^ - meta.statement
+--       ^^^^ keyword.other.sql - meta.column-name
 
 -- DELETE FROM <table name> WHERE <where clause> IF <condition> AND <condition>
 DELETE FROM t WHERE a = 1 IF b = 2 AND c > 3;
@@ -2876,14 +2931,14 @@ DROP INDEX IF EXISTS ks.i;
 -- <- meta.statement.drop.sql keyword.other.verb.ddl.sql - meta.index
 --^^^ meta.statement.drop.sql - meta.index
 --   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
---                       ^ - meta.statement
+--                       ^ - meta.statement - meta.index
 --^^ keyword.other.verb.ddl.sql
---   ^^^^^ meta.index.sql keyword.other.sql
---         ^^ meta.index.sql keyword.control.conditional.if.sql
---            ^^^^^^ meta.index.sql support.function.sql
---                   ^^ meta.index.sql meta.index-name.sql
---                     ^ meta.index.sql meta.index-name.sql punctuation.accessor.dot.sql
---                      ^ meta.index.sql meta.index-name.sql
+--   ^^^^^ keyword.other.sql
+--         ^^ keyword.control.conditional.if.sql
+--            ^^^^^^ support.function.sql
+--                   ^^ meta.index-name.sql
+--                     ^ meta.index-name.sql punctuation.accessor.dot.sql
+--                      ^ meta.index-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -3376,9 +3431,10 @@ INSERT INTO something_by_someid (someid, someset)
 --                                       ^^^^^^^ meta.column-name.sql
 --                                              ^ punctuation.section.group.end.sql
 VALUES (22f7244c-c6d7-4bd7-aeac-a886c4242cd8,{'item1','item2','item3'});
--- <- meta.statement.insert.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
---                                                                     ^ - meta.statement
+-- <- meta.statement.insert.sql keyword.other.sql - meta.group
+--^^^^^ meta.statement.insert.sql - meta.group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                                                     ^ - meta.statement - meta.group
 --^^^^ keyword.other.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.numeric.uuid.cql
@@ -3391,7 +3447,7 @@ VALUES (22f7244c-c6d7-4bd7-aeac-a886c4242cd8,{'item1','item2','item3'});
 --                                                           ^ punctuation.separator.sequence
 --                                                            ^^^^^^^ string.quoted.single
 --                                                                   ^ punctuation.section.braces.end
---                                                                    ^ meta.group punctuation.section.group.end
+--                                                                    ^ punctuation.section.group.end
 --                                                                     ^ punctuation.terminator.statement
 
 -- INSERT INTO <table name> ( <column name> [ , ... ] ) VALUES ( <term> [ , ... ] ) USING TTL
@@ -3567,8 +3623,17 @@ INSERT INTO t (a) VALUES (?) USING TIMESTAMP ?;
 
 -- INSERT INTO <table> ( <column> ) VALUES ( { <identifier> : <term> , <quoted identifier> : <term> } )
 INSERT INTO t (u) VALUES ({name: 'x', "Age": 3});
---                         ^^^^ meta.mapping.key.cql string.unquoted.cql
---                                    ^^^^^ meta.mapping.key.cql - string
+-- <- meta.statement.insert.sql keyword.other.verb.dml.sql - meta.group.table-columns
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group.table-columns
+--            ^^^ meta.statement.insert.sql meta.group.table-columns.sql
+--               ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                       ^^ meta.statement.insert.sql meta.group.sql - meta.mapping.key
+--                         ^^^^ meta.statement.insert.sql meta.group.sql meta.mapping.key.cql
+--                             ^^^^^^^ meta.statement.insert.sql meta.group.sql - meta.mapping.key
+--                                    ^^^^^ meta.statement.insert.sql meta.group.sql meta.mapping.key.cql - string
+--                                         ^^^^^ meta.statement.insert.sql meta.group.sql - meta.mapping.key
+--                                              ^ - meta.statement - meta.group
+--                         ^^^^ string.unquoted.cql
 --                                    ^ punctuation.definition.identifier.begin.sql
 --                                        ^ punctuation.definition.identifier.end.sql
 --                                         ^ punctuation.separator.key-value
@@ -3742,15 +3807,18 @@ REVOKE MODIFY ON MBEAN 'org.apache.cassandra.db:type=Tables' FROM r;
 -- SELECT <selector> , token ( <column name> ) , <selector> FROM <table name>
 --   WHERE <where clause> LIMIT <integer>
 select someid, token(someid), something
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function-call
+--^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--             ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                  ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                          ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^^^ meta.column-name
 --           ^ punctuation.separator.sequence
---             ^^^^^ meta.function-call support.function
---                  ^ meta.function-call meta.group punctuation.section.arguments.begin
---                   ^^^^^^ meta.function-call meta.group meta.column-name
---                         ^ meta.function-call meta.group punctuation.section.arguments.end
+--             ^^^^^ support.function
+--                  ^ punctuation.section.arguments.begin
+--                   ^^^^^^ meta.column-name
+--                         ^ punctuation.section.arguments.end
 --                          ^ punctuation.separator.sequence
 --                            ^^^^^^^^^ meta.column-name
 from something_by_someid
@@ -3861,14 +3929,20 @@ USE killrvideo;
 
 -- SELECT uuid ( ) , now ( ) , * FROM <table name>
 select uuid(), now(), *
--- <- meta.statement.select.sql keyword.other.verb.dml.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--           ^^ meta.statement.select.sql - meta.function-call - meta.group
+--             ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                  ^^^ meta.statement.select.sql - meta.function-call - meta.group
 --^^^^ keyword.other.verb.dml.sql
---     ^^^^ meta.function-call support.function.scalar
+--     ^^^^ support.function.scalar
 --         ^ punctuation.section.arguments.begin.sql
 --          ^ punctuation.section.arguments.end.sql
 --           ^ punctuation.separator.sequence
---             ^^^ meta.function-call support.function
+--             ^^^ support.function
 --                ^ punctuation.section.arguments.begin.sql
 --                 ^ punctuation.section.arguments.end.sql
 --                  ^ punctuation.separator.sequence
@@ -4000,29 +4074,34 @@ FROM ruling_stewards
 --^^ keyword.other.sql
 --   ^^^^^^^^^^^^^^^ meta.table-name.sql
 WHERE (steward_name, king) = ('Boromir', 'Brego');
--- <- meta.statement.select.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                               ^ - meta.statement
+-- <- meta.statement.select.sql keyword.other.sql - meta.group
+--^^^^ meta.statement.select.sql - meta.group
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                        ^^^ meta.statement.select.sql - meta.group
+--                           ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                               ^ - meta.statement - meta.group
 --^^^ keyword.other.sql
---    ^ meta.group punctuation.section.group.begin
---     ^^^^^^^^^^^^ meta.group meta.column-name
---                 ^ meta.group punctuation.separator.sequence
---                   ^^^^ meta.group meta.column-name
---                       ^ meta.group punctuation.section.group.end
+--    ^ punctuation.section.group.begin
+--     ^^^^^^^^^^^^ meta.column-name
+--                 ^ punctuation.separator.sequence
+--                   ^^^^ meta.column-name
+--                       ^ punctuation.section.group.end
 --                         ^ keyword.operator.comparison
---                           ^ meta.group punctuation.section.group.begin
---                            ^^^^^^^^^ meta.group string.quoted.single
---                                     ^ meta.group punctuation.separator.sequence
---                                       ^^^^^^^ meta.group string.quoted.single
---                                              ^ meta.group punctuation.section.group.end
+--                           ^ punctuation.section.group.begin
+--                            ^^^^^^^^^ string.quoted.single
+--                                     ^ punctuation.separator.sequence
+--                                       ^^^^^^^ string.quoted.single
+--                                              ^ punctuation.section.group.end
 --                                               ^ punctuation.terminator.statement
 
 -- SELECT WRITETIME ( <column name> ) FROM <table name> WHERE <where clause>
 SELECT WRITETIME (first_name)
--- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--               ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --^^^^ keyword.other.verb.dml.sql
---     ^^^^^^^^^ meta.function-call support.function
+--     ^^^^^^^^^ support.function
 --               ^ punctuation.section.arguments.begin.sql
 --                ^^^^^^^^^^ meta.column-name.sql
 --                          ^ punctuation.section.arguments.end.sql
@@ -4045,10 +4124,12 @@ WHERE last_name = 'Jones';
 
 -- SELECT TTL ( <column name> ) FROM <table name> WHERE <where clause>
 SELECT TTL(race_name)
--- <- meta.statement.select.sql keyword.other.verb.dml.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--        ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --^^^^ keyword.other.verb.dml.sql
---     ^^^ meta.function-call support.function
+--     ^^^ support.function
 --        ^ punctuation.section.arguments.begin.sql
 --         ^^^^^^^^^ meta.column-name.sql
 --                  ^ punctuation.section.arguments.end.sql
@@ -4100,15 +4181,18 @@ select json name, checkin_id, timestamp from checkin;
 
 -- SELECT <selector> , ... , toJson ( <column name> ) FROM <table name>
 select name, checkin_id, toJson(timestamp) from checkin;
--- <- meta.statement.select.sql keyword.other.verb.dml.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                       ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                             ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                        ^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                     ^ - meta.statement
 --^^^^ keyword.other.verb.dml.sql
 --     ^^^^ meta.column-name.sql
 --         ^ punctuation.separator.sequence.sql
 --           ^^^^^^^^^^ meta.column-name.sql
 --                     ^ punctuation.separator.sequence.sql
---                       ^^^^^^ meta.function-call support.function
+--                       ^^^^^^ support.function
 --                             ^ punctuation.section.arguments.begin.sql
 --                              ^^^^^^^^^ storage.type.sql
 --                                       ^ punctuation.section.arguments.end.sql
