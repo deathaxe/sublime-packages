@@ -4256,6 +4256,17 @@ SELECT * FROM t WHERE k = :"Key" AND c = :c;
 --                               ^^^ keyword.operator.logical.sql
 --                                       ^^ variable.other.constant.cql
 
+-- SELECT <delimited identifier> FROM <delimited identifier>
+SELECT "a""b" FROM "t""""u";
+--     ^^^^^^ meta.column-name.sql
+--     ^ punctuation.definition.identifier.begin.sql
+--       ^^ constant.character.escape.sql
+--          ^ punctuation.definition.identifier.end.sql
+--                 ^^^^^^^^ meta.table-name.sql
+--                   ^^^^ constant.character.escape.sql
+--                        ^ punctuation.definition.identifier.end.sql
+--                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------

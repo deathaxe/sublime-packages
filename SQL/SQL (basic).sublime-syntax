@@ -9860,6 +9860,10 @@ contexts:
   inside-double-quoted-identifier-part:
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
+    # <doublequote symbol> ::= ""
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#doublequote-symbol
+    - match: \"\"
+      scope: constant.character.escape.sql
     - match: \"
       scope: punctuation.definition.identifier.end.sql
       pop: 1

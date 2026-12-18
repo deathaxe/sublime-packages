@@ -7367,11 +7367,6 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  inside-double-quoted-identifier-part:
-    - meta_prepend: true
-    - match: \"\"
-      scope: constant.character.escape.tsql
-
   identifier-part:
     - meta_prepend: true
     # <column name> ::= { DELETED | INSERTED | <table name> } . { * | <column name> } | $action

@@ -15624,6 +15624,17 @@ SELECT s."T"::m(1) FROM t;
 --          ^^ punctuation.accessor.double-colon.sql
 --            ^ meta.function-call.sql support.function.sql
 
+-- SELECT <delimited identifier> FROM <delimited identifier>
+SELECT "a""b" FROM "t""""u";
+--     ^^^^^^ meta.column-name.sql
+--     ^ punctuation.definition.identifier.begin.sql
+--       ^^ constant.character.escape.sql
+--          ^ punctuation.definition.identifier.end.sql
+--                 ^^^^^^^^ meta.table-name.sql
+--                   ^^^^ constant.character.escape.sql
+--                        ^ punctuation.definition.identifier.end.sql
+--                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
