@@ -15184,6 +15184,28 @@ REVOKE r FROM bob GRANTED BY admin;
 --                           ^^^^^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
+-- REVOKE { ADMIN | INHERIT | SET } OPTION FOR <role name> FROM <role specification>
+REVOKE INHERIT OPTION FOR r FROM bob;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                  ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^ keyword.other.verb.dcl.sql
+--     ^^^^^^^ keyword.other.sql
+--             ^^^^^^ keyword.other.sql
+--                    ^^^ keyword.other.sql
+--                        ^ meta.other-name.sql
+--                          ^^^^ keyword.other.sql
+--                               ^^^ meta.role-name.sql
+REVOKE SET OPTION FOR r FROM bob;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^ keyword.other.verb.dcl.sql
+--     ^^^ keyword.other.sql
+--         ^^^^^^ keyword.other.sql
+--                ^^^ keyword.other.sql
+--                    ^ meta.other-name.sql
+--                      ^^^^ keyword.other.sql
+--                           ^^^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SELECT statements
 -- ----------------------------------------------------------------------------

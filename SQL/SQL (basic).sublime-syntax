@@ -5524,7 +5524,7 @@ contexts:
     # <revoke option extension> ::= GRANT OPTION FOR | HIERARCHY OPTION FOR
     # (ADMIN OPTION FOR belongs to <revoke role statement>)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-option-extension
-    - match: \b(?i:grant|hierarchy|admin)\b
+    - match: \b{{grant_option_kinds}}\b
       scope: keyword.other.sql
       set: maybe-revoke-option-for-keyword
     - include: else-pop
