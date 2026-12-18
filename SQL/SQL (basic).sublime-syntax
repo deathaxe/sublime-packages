@@ -5464,8 +5464,12 @@ contexts:
     # <grant role statement> ::= GRANT <role name> [ { , <role name> }... ]
     #   TO <grantee> [ { , <grantee> }... ] [ WITH ADMIN OPTION ] [ GRANTED BY <grantor> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
-    - include: grant
-    - include: other-names
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-grantee-list
+        - expect-grantee
+    - include: user-management-expressions
 
 ###[ REVOKE STATEMENTS ]#######################################################
 
@@ -5476,7 +5480,7 @@ contexts:
       scope: keyword.other.verb.dcl.sql
       set:
         - revoke-meta
-        - revoke
+        - inside-revoke-statement
         - maybe-revoke-option-extension
 
   maybe-revoke-option-extension:
@@ -5495,7 +5499,7 @@ contexts:
       scope: keyword.other.sql
     - include: else-pop
 
-  revoke:
+  inside-revoke-statement:
     # <revoke privilege statement> ::= REVOKE [ <revoke option extension> ] <privileges>
     #   FROM <grantee> [ { , <grantee> }... ] [ GRANTED BY <grantor> ] <drop behavior>
     # <revoke role statement> ::= REVOKE [ ADMIN OPTION FOR ] <role name>
@@ -5503,16 +5507,12 @@ contexts:
     #   [ GRANTED BY <grantor> ] <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-privilege-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-role-statement
-    - include: revoke-from-clauses
-    - include: grant
-    - include: other-names
-
-  revoke-from-clauses:
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       push:
         - maybe-grantee-list
         - expect-grantee
+    - include: user-management-expressions
 
   revoke-meta:
     - meta_include_prototype: false
@@ -7864,14 +7864,45 @@ contexts:
         - inside-group
         - maybe-statement
 
+###[ OTHER EXPRESSIONS ]#######################################################
+
+  interval-literals:
+    # <interval literal> ::= INTERVAL [ <sign> ] <interval string> <interval qualifier>
+    # <interval string> ::= <string literal>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-literal
+    - match: \b(?i:interval)\b
+      scope: storage.type.sql
+      push:
+        - maybe-interval-literal-qualifier
+        - maybe-single-string
+        - maybe-sign
+
+  maybe-interval-literal-qualifier:
+    - include: interval-qualifiers
+    - include: else-pop
+
+  interval-qualifiers:
+    - match: \b{{interval_qualifier}}
+      scope: keyword.other.unit.sql
+      pop: 1
+
+  maybe-sign:
+    # <sign> ::= + | -
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sign
+    - match: '[-+]'
+      scope: keyword.operator.arithmetic.sql
+      pop: 1
+    - include: else-pop
+
+  sign-operators:
+    # see <sign>
+    - match: '[-+]'
+      scope: keyword.operator.arithmetic.sql
+
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
-  grant:
+  user-management-expressions:
     - include: comma-separators
-    - include: grant-to-clauses
-    # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name>
-    #   | ...
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
     - include: grant-on-clauses
     # <grantor> ::= CURRENT_USER | CURRENT_ROLE
     # (GRANTED BY <grantor> belongs to GRANT and REVOKE)
@@ -7891,6 +7922,7 @@ contexts:
         - inside-grant-with-clause
     - include: user-privileges
     - include: pop-before-reserved-word
+    - include: other-names
 
   grant-on-clauses:
     - match: \b(?i:on)\b
@@ -7913,6 +7945,9 @@ contexts:
     # (lists of objects: PostgreSQL)
     - match: \b{{grant_object_type_prefixes}}\b
       scope: keyword.other.sql
+    # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name>
+    #   | ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
     - match: \b{{grant_object_types}}\b
       scope: keyword.other.sql
       set: maybe-other-name
@@ -7926,13 +7961,6 @@ contexts:
       set:
         - maybe-table-name-sequence
         - expect-table-name
-
-  grant-to-clauses:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-grantee-list
-        - expect-grantee
 
   expect-grantee:
     # <grantee> ::= PUBLIC | <role name>
@@ -8021,7 +8049,7 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       push: expect-role-name
 
-  to-user-names:
+  to-user-clauses:
     # used by MySQL and PostgreSQL
     # TO <grantee> of other statements (PostgreSQL CREATE POLICY, MySQL RENAME USER)
     - match: \b(?i:to)\b
@@ -8029,41 +8057,6 @@ contexts:
       push:
         - maybe-grantee-list
         - expect-grantee
-
-###[ OTHER EXPRESSIONS ]#######################################################
-
-  interval-literals:
-    # <interval literal> ::= INTERVAL [ <sign> ] <interval string> <interval qualifier>
-    # <interval string> ::= <string literal>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-literal
-    - match: \b(?i:interval)\b
-      scope: storage.type.sql
-      push:
-        - maybe-interval-literal-qualifier
-        - maybe-single-string
-        - maybe-sign
-
-  maybe-interval-literal-qualifier:
-    - include: interval-qualifiers
-    - include: else-pop
-
-  interval-qualifiers:
-    - match: \b{{interval_qualifier}}
-      scope: keyword.other.unit.sql
-      pop: 1
-
-  maybe-sign:
-    # <sign> ::= + | -
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sign
-    - match: '[-+]'
-      scope: keyword.operator.arithmetic.sql
-      pop: 1
-    - include: else-pop
-
-  sign-operators:
-    # see <sign>
-    - match: '[-+]'
-      scope: keyword.operator.arithmetic.sql
 
 ###[ IF EXISTS PREDICATES ]####################################################
 

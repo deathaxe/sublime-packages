@@ -619,7 +619,7 @@ contexts:
     #   | WITH CHECK ( <expression> )
     # see <create policy statement>, <alter policy statement>
     # https://www.postgresql.org/docs/current/sql-createpolicy.html
-    - include: to-user-names
+    - include: to-user-clauses
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: maybe-group
@@ -4080,7 +4080,7 @@ contexts:
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
-  grant:
+  user-management-expressions:
     # <grant statement> ::= GRANT { <privilege> [ , ... ] | ALL [ PRIVILEGES ] }
     #   ON <grant object> TO <role specification> [ , ... ] [ WITH GRANT OPTION ]
     #   [ GRANTED BY <role specification> ]

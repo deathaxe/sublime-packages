@@ -6768,7 +6768,7 @@ contexts:
 
 ###[ USER MANAGEMENT EXPRESSIONS ]#############################################
 
-  grant:
+  user-management-expressions:
     # <grant statement> ::= GRANT <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
     #   TO <role name> [ , ... ] [ WITH GRANT OPTION ] [ AS <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql

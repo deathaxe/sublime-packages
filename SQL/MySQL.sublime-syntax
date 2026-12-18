@@ -2053,7 +2053,6 @@ contexts:
     #   | GRANT <role name> [ , ... ] TO <role name> [ , ... ] [ WITH ADMIN OPTION ]
     # https://dev.mysql.com/doc/refman/26.10/en/grant.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
-    - meta_prepend: true
     - match: \b(?i:grant)\b
       scope: keyword.other.verb.dcl.sql
       set:
@@ -2221,7 +2220,7 @@ contexts:
     - include: else-pop
 
   mysql-maybe-rename-user:
-    - include: to-user-names
+    - include: to-user-clauses
     - include: maybe-role-name-list
 
   mysql-rename-meta:
@@ -2384,7 +2383,6 @@ contexts:
     #   | REVOKE [ IF EXISTS ] <role name> [ , ... ] FROM <role name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/revoke.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/revoke
-    - meta_prepend: true
     - match: \b(?i:revoke)\b
       scope: keyword.other.verb.dcl.sql
       set:
