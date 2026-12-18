@@ -15345,6 +15345,118 @@ SELECT U&"d\0061t" UESCAPE '!' , U&'x' UESCAPE '#' FROM U&"t" ;
 --                                                      ^^^ meta.table-name.sql punctuation.definition.identifier.begin.sql
 --                                                         ^ meta.table-name.sql
 
+-- SELECT <Unicode delimited identifier> , <Unicode character string literal>  (escape character \)
+SELECT U&"d\0061--\+000061\\" , U&'d\0061--\+000061\\' ;
+--     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--         ^^^^^ meta.column-name.sql constant.character.escape.sql
+--              ^^ meta.column-name.sql - comment
+--                ^^^^^^^^ meta.column-name.sql constant.character.escape.sql
+--                        ^^ meta.column-name.sql constant.character.escape.sql
+--                          ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                              ^^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                       ^^ meta.string.sql string.quoted.single.sql - comment
+--                                         ^^^^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                 ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- SELECT <Unicode delimited identifier> UESCAPE '\' , <Unicode character string literal> UESCAPE '\'
+SELECT U&"\0061" UESCAPE '\' , U&'\0061' UESCAPE '\' ;
+--     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--        ^^^^^ meta.column-name.sql constant.character.escape.sql
+--             ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--               ^^^^^^^ meta.column-name.sql keyword.other.sql
+--                       ^ meta.column-name.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                        ^ meta.column-name.sql meta.string.sql string.quoted.single.sql - constant.character.escape
+--                         ^ meta.column-name.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                             ^^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                ^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                       ^^^^^^^ keyword.other.sql
+--                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                ^ meta.string.sql string.quoted.single.sql - constant.character.escape
+--                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                   ^ punctuation.terminator.statement.sql
+
+-- SELECT <Unicode delimited identifier> UESCAPE '!' , <Unicode character string literal> UESCAPE '#'
+SELECT U&"d!0061--!+000061!!\0061" UESCAPE '!' , U&'d#0061--#+000061##\0061' UESCAPE '#' ;
+--     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--         ^^^^^ meta.column-name.sql constant.character.escape.sql
+--              ^^ meta.column-name.sql - comment
+--                ^^^^^^^^ meta.column-name.sql constant.character.escape.sql
+--                        ^^ meta.column-name.sql constant.character.escape.sql
+--                          ^^^^^ meta.column-name.sql - constant.character.escape
+--                               ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                                 ^^^^^^^ meta.column-name.sql keyword.other.sql
+--                                         ^ meta.column-name.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                          ^ meta.column-name.sql meta.string.sql string.quoted.single.sql - constant.character.escape
+--                                           ^ meta.column-name.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                               ^^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                   ^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                        ^^ meta.string.sql string.quoted.single.sql - comment
+--                                                          ^^^^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                  ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                    ^^^^^ meta.string.sql string.quoted.single.sql - constant.character.escape
+--                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                           ^^^^^^^ keyword.other.sql
+--                                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                    ^ meta.string.sql string.quoted.single.sql - constant.character.escape
+--                                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                       ^ punctuation.terminator.statement.sql
+
+-- SELECT <Unicode delimited identifier> UESCAPE '#' , <Unicode character string literal> UESCAPE '!'
+SELECT U&"d#0061--#+000061##\0061" UESCAPE '#' , U&'d!0061--!+000061!!\0061' UESCAPE '!' ;
+--     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--         ^^^^^ meta.column-name.sql constant.character.escape.sql
+--              ^^ meta.column-name.sql - comment
+--                ^^^^^^^^ meta.column-name.sql constant.character.escape.sql
+--                        ^^ meta.column-name.sql constant.character.escape.sql
+--                          ^^^^^ meta.column-name.sql - constant.character.escape
+--                               ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                                 ^^^^^^^ meta.column-name.sql keyword.other.sql
+--                                         ^ meta.column-name.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                          ^ meta.column-name.sql meta.string.sql string.quoted.single.sql - constant.character.escape
+--                                           ^ meta.column-name.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                               ^^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                   ^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                        ^^ meta.string.sql string.quoted.single.sql - comment
+--                                                          ^^^^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                  ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                    ^^^^^ meta.string.sql string.quoted.single.sql - constant.character.escape
+--                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                           ^^^^^^^ keyword.other.sql
+--                                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                    ^ meta.string.sql string.quoted.single.sql - constant.character.escape
+--                                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                       ^ punctuation.terminator.statement.sql
+
+-- SELECT <Unicode delimited identifier> UESCAPE '$' , <Unicode character string literal> UESCAPE '$'  (other escape characters)
+SELECT U&"d$0061!0061#0061\0061--" UESCAPE '$' , U&'d$0061!0061#0061\0061--' UESCAPE '$' ;
+--     ^^^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--        ^^^^^^^^^^^^^^^^^^^^^^^ meta.column-name.sql - constant.character.escape - comment
+--                               ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                                 ^^^^^^^ meta.column-name.sql keyword.other.sql
+--                                         ^ meta.column-name.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                          ^ meta.column-name.sql meta.string.sql string.quoted.single.sql - constant.character.escape
+--                                           ^ meta.column-name.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                               ^^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql - constant.character.escape - comment
+--                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                           ^^^^^^^ keyword.other.sql
+--                                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                    ^ meta.string.sql string.quoted.single.sql - constant.character.escape
+--                                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                       ^ punctuation.terminator.statement.sql
+
+-- SELECT <column name> LIKE_REGEX <Unicode character string literal> FROM <table name>
+SELECT a LIKE_REGEX U&'\0061' FROM t ;
+--                  ^^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                     ^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                            ^^^^ keyword.other.sql - meta.string
+--                                   ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( <JSON table exists column definition> ,
 --     <JSON table regular column definition> , <JSON table nested columns> ) ) AS <correlation name>
 --   <JSON table exists column definition> ::= <column name> <data type> EXISTS [ PATH <path> ]

@@ -9855,11 +9855,29 @@ contexts:
     #   " <Unicode escape specifier>
     # <Unicode delimiter body> ::= <delimited identifier body>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-delimited-identifier
+    # Unicode literals take the escape character of their UESCAPE clause:
+    # branches per escape character, like LIKE predicates (see
+    # <Unicode escape specifier>)
+    - match: (?=(?i:U&)\")
+      branch_point: unicode-delimited-identifier
+      branch:
+        - unicode-delimited-identifier-with-backslash-escape
+        - unicode-delimited-identifier-with-exclamation-escape
+        - unicode-delimited-identifier-with-hash-escape
+        - unicode-delimited-identifier-with-unknown-escape
+      pop: 1
+
+  unicode-delimited-identifier-with-backslash-escape:
     - match: (?i:U&)\"
       scope: punctuation.definition.identifier.begin.sql
       set:
-        - maybe-unicode-escape-specifier
-        - inside-double-quoted-identifier-part
+        - maybe-unicode-delimited-identifier-uescape-backslash
+        - inside-unicode-delimited-identifier-part-backslash-escape
+
+  inside-unicode-delimited-identifier-part-backslash-escape:
+    - meta_include_prototype: false
+    - include: unicode-backslash-escapes
+    - include: inside-double-quoted-identifier-part
 
   inside-double-quoted-identifier-part:
     # note: may contain foreign variable interpolation
@@ -9872,6 +9890,62 @@ contexts:
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
+
+  maybe-unicode-delimited-identifier-uescape-backslash:
+    # without a UESCAPE clause the escape character is \
+    - match: \b(?i:uescape)\b
+      scope: keyword.other.sql
+      set: unicode-delimited-identifier-uescape-backslash
+    - include: else-pop
+
+  unicode-delimited-identifier-uescape-backslash:
+    - include: unicode-uescape-backslash
+    - include: unicode-delimited-identifier-else-fail
+
+  unicode-delimited-identifier-else-fail:
+    - match: (?=\S)
+      fail: unicode-delimited-identifier
+
+  unicode-delimited-identifier-with-exclamation-escape:
+    - match: (?i:U&)\"
+      scope: punctuation.definition.identifier.begin.sql
+      set:
+        - unicode-delimited-identifier-uescape-exclamation
+        - maybe-unicode-uescape-keyword
+        - inside-unicode-delimited-identifier-part-exclamation-escape
+
+  inside-unicode-delimited-identifier-part-exclamation-escape:
+    - meta_include_prototype: false
+    - include: unicode-exclamation-escapes
+    - include: inside-double-quoted-identifier-part
+
+  unicode-delimited-identifier-uescape-exclamation:
+    - include: unicode-uescape-exclamation
+    - include: unicode-delimited-identifier-else-fail
+
+  unicode-delimited-identifier-with-hash-escape:
+    - match: (?i:U&)\"
+      scope: punctuation.definition.identifier.begin.sql
+      set:
+        - unicode-delimited-identifier-uescape-hash
+        - maybe-unicode-uescape-keyword
+        - inside-unicode-delimited-identifier-part-hash-escape
+
+  inside-unicode-delimited-identifier-part-hash-escape:
+    - meta_include_prototype: false
+    - include: unicode-hash-escapes
+    - include: inside-double-quoted-identifier-part
+
+  unicode-delimited-identifier-uescape-hash:
+    - include: unicode-uescape-hash
+    - include: unicode-delimited-identifier-else-fail
+
+  unicode-delimited-identifier-with-unknown-escape:
+    - match: (?i:U&)\"
+      scope: punctuation.definition.identifier.begin.sql
+      set:
+        - maybe-unicode-escape-specifier
+        - inside-double-quoted-identifier-part
 
   single-identifier:
     # <identifier chain> ::= <identifier> [ { . <identifier> }... ]
@@ -10110,21 +10184,34 @@ contexts:
     #   [ { <separator> ' [ <Unicode representation> ... ] ' }... ]
     #   <Unicode escape specifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
-    - match: \b(?i:U&)\'
-      scope: punctuation.definition.string.begin.sql
-      push:
-        - maybe-unicode-escape-specifier
-        - inside-single-quoted-string
+    - match: (?=\b(?i:U&)\')
+      push: single-quoted-unicode-string
 
   single-quoted-unicode-string:
-    # used by ANSI SQL and PostgreSQL
-    # see <Unicode character string literal>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
-    - match: \b(?i:U&)\'
+    # Unicode literals take the escape character of their UESCAPE clause:
+    # branches per escape character, like LIKE predicates (see
+    # <Unicode escape specifier>)
+    - match: (?=(?i:U&)\')
+      branch_point: unicode-character-string-literal
+      branch:
+        - unicode-character-string-literal-with-backslash-escape
+        - unicode-character-string-literal-with-exclamation-escape
+        - unicode-character-string-literal-with-hash-escape
+        - unicode-character-string-literal-with-unknown-escape
+      pop: 1
+
+  unicode-character-string-literal-with-backslash-escape:
+    - match: (?i:U&)\'
       scope: punctuation.definition.string.begin.sql
       set:
-        - maybe-unicode-escape-specifier
-        - inside-single-quoted-string
+        - maybe-unicode-character-string-literal-uescape-backslash
+        - inside-single-quoted-unicode-string-backslash-escape
+
+  inside-single-quoted-unicode-string-backslash-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.single.sql
+    - include: unicode-backslash-escapes
+    - include: inside-single-quoted-string
 
   inside-single-quoted-string:
     - meta_include_prototype: false
@@ -10150,6 +10237,117 @@ contexts:
       scope: constant.character.escape.sql
 
   string-prototype: []
+
+  unicode-backslash-escapes:
+    # <Unicode escape value> ::= <Unicode 4 digit escape value>
+    #   | <Unicode 6 digit escape value> | <Unicode character escape value>
+    # <Unicode 4 digit escape value> ::= <Unicode escape character> <hexit>{4}
+    # <Unicode 6 digit escape value> ::= <Unicode escape character> + <hexit>{6}
+    # <Unicode character escape value> ::= <Unicode escape character> <Unicode escape character>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-escape-value
+    - match: \\(?:\h{4}|\+\h{6}|\\)
+      scope: constant.character.escape.sql
+
+  maybe-unicode-character-string-literal-uescape-backslash:
+    # without a UESCAPE clause the escape character is \
+    - match: \b(?i:uescape)\b
+      scope: keyword.other.sql
+      set: unicode-character-string-literal-uescape-backslash
+    - include: else-pop
+
+  maybe-unicode-uescape-keyword:
+    - match: \b(?i:uescape)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  unicode-character-string-literal-uescape-backslash:
+    - include: unicode-uescape-backslash
+    - include: unicode-character-string-literal-else-fail
+
+  unicode-character-string-literal-else-fail:
+    - match: (?=\S)
+      fail: unicode-character-string-literal
+
+  unicode-uescape-backslash:
+    # see <Unicode escape specifier>: UESCAPE '\'
+    - match: (\')\\(\')
+      scope: meta.string.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: punctuation.definition.string.end.sql
+      pop: 1
+
+  unicode-character-string-literal-with-exclamation-escape:
+    - match: (?i:U&)\'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - unicode-character-string-literal-uescape-exclamation
+        - maybe-unicode-uescape-keyword
+        - inside-single-quoted-unicode-string-exclamation-escape
+
+  inside-single-quoted-unicode-string-exclamation-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.single.sql
+    - include: unicode-exclamation-escapes
+    - include: inside-single-quoted-string
+
+  unicode-exclamation-escapes:
+    # see <Unicode escape value>
+    - match: '!(?:\h{4}|\+\h{6}|!)'
+      scope: constant.character.escape.sql
+
+  unicode-character-string-literal-uescape-exclamation:
+    - include: unicode-uescape-exclamation
+    - include: unicode-character-string-literal-else-fail
+
+  unicode-uescape-exclamation:
+    # see <Unicode escape specifier>: UESCAPE '!'
+    - match: (\')!(\')
+      scope: meta.string.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: punctuation.definition.string.end.sql
+      pop: 1
+
+  unicode-character-string-literal-with-hash-escape:
+    - match: (?i:U&)\'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - unicode-character-string-literal-uescape-hash
+        - maybe-unicode-uescape-keyword
+        - inside-single-quoted-unicode-string-hash-escape
+
+  inside-single-quoted-unicode-string-hash-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.single.sql
+    - include: unicode-hash-escapes
+    - include: inside-single-quoted-string
+
+  unicode-hash-escapes:
+    # see <Unicode escape value>
+    - match: '#(?:\h{4}|\+\h{6}|#)'
+      scope: constant.character.escape.sql
+
+  unicode-character-string-literal-uescape-hash:
+    - include: unicode-uescape-hash
+    - include: unicode-character-string-literal-else-fail
+
+  unicode-uescape-hash:
+    # see <Unicode escape specifier>: UESCAPE '#'
+    - match: (\')#(\')
+      scope: meta.string.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: punctuation.definition.string.end.sql
+      pop: 1
+
+  unicode-character-string-literal-with-unknown-escape:
+    - match: (?i:U&)\'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - maybe-unicode-escape-specifier
+        - inside-single-quoted-string
 
   maybe-unicode-escape-specifier:
     # <Unicode escape specifier> ::= [ UESCAPE ' <Unicode escape character> ' ]
