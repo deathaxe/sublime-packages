@@ -12677,7 +12677,7 @@ SELECT * FROM GRAPH_TABLE (g MATCH (a) (-[e]-> (x) WHERE x.h > 1){1,3} (b)
 --                                                          ^^^ keyword.other.graph.sql
 --                                                              ^^^^^^ keyword.other.graph.sql
 --                                                                     ^ punctuation.section.group.begin.sql
---                                                                      ^ meta.column-name.sql
+--                                                                      ^ variable.other.graph.sql
 --                                                                       ^ punctuation.section.group.end.sql
 --                                                                         ^^^^^^^ keyword.other.graph.sql
 --                                                                                 ^ punctuation.section.group.begin.sql
@@ -13931,11 +13931,11 @@ SELECT * FROM GRAPH_TABLE (g MATCH ANY 2 (a)-[e]->{2}(b) ONE ROW PER STEP (v, e,
 --                                                               ^^^ keyword.other.graph.sql
 --                                                                   ^^^^ keyword.other.graph.sql
 --                                                                        ^ punctuation.section.group.begin.sql
---                                                                         ^ meta.column-name.sql
+--                                                                         ^ variable.other.graph.sql
 --                                                                          ^ punctuation.separator.sequence.sql
---                                                                            ^ meta.column-name.sql
+--                                                                            ^ variable.other.graph.sql
 --                                                                             ^ punctuation.separator.sequence.sql
---                                                                               ^ meta.column-name.sql
+--                                                                               ^ variable.other.graph.sql
 --                                                                                ^ punctuation.section.group.end.sql
 --                                                                                  ^^^^^^^ keyword.other.graph.sql
 --                                                                                          ^ punctuation.section.group.begin.sql
@@ -13947,6 +13947,46 @@ SELECT * FROM GRAPH_TABLE (g MATCH ANY 2 (a)-[e]->{2}(b) ONE ROW PER STEP (v, e,
 --                                                                                                  ^^ keyword.operator.assignment.as.sql
 --                                                                                                     ^^ meta.alias.table.sql
 --                                                                                                       ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM GRAPH_TABLE ( <property graph reference> MATCH <path variable> =
+--   <path pattern expression> , <path variable> = <path pattern expression>
+--   ONE ROW PER VERTEX ( <element variable> ) IN ( <path variable> , <path variable> )
+--   <graph table columns clause> )
+SELECT * FROM GRAPH_TABLE (g MATCH p = (a)-[e]->(b), q = (a)->(c) ONE ROW PER VERTEX (v) IN (p, q) COLUMNS (v.id)) AS gt;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                      ^ punctuation.terminator.statement.sql - meta.statement
+--            ^^^^^^^^^^^ support.function.sql
+--                        ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                 ^ variable.other.graph.sql
+--                                                   ^ variable.other.graph.sql
+--                                                                ^^^ keyword.other.graph.sql
+--                                                                    ^^^ keyword.other.graph.sql
+--                                                                        ^^^ keyword.other.graph.sql
+--                                                                            ^^^^^^ keyword.other.graph.sql
+--                                                                                   ^ meta.function-call.sql meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                                                                                    ^ meta.function-call.sql meta.group.sql meta.group.sql variable.other.graph.sql
+--                                                                                     ^ meta.function-call.sql meta.group.sql meta.group.sql punctuation.section.group.end.sql
+--                                                                                       ^^ keyword.other.graph.sql
+--                                                                                          ^ meta.function-call.sql meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                                                                                           ^ meta.function-call.sql meta.group.sql meta.group.sql variable.other.graph.sql
+--                                                                                            ^ meta.function-call.sql meta.group.sql meta.group.sql punctuation.separator.sequence.sql
+--                                                                                              ^ meta.function-call.sql meta.group.sql meta.group.sql variable.other.graph.sql
+--                                                                                               ^ meta.function-call.sql meta.group.sql meta.group.sql punctuation.section.group.end.sql
+--                                                                                                 ^^^^^^^ meta.function-call.sql meta.group.sql keyword.other.graph.sql
+--                                                                                                               ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                                                                                 ^^ keyword.operator.assignment.as.sql
+--                                                                                                                    ^^ meta.alias.table.sql
+
+-- SELECT * FROM GRAPH_TABLE ( <property graph reference> MATCH <path pattern expression>
+--   ONE ROW PER VERTEX ( <element variable>
+SELECT * FROM GRAPH_TABLE (g MATCH (a) ONE ROW PER VERTEX (v;
+-- <- meta.statement.select.sql keyword.other.verb.dml.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+--                                                 ^^^^^^ meta.function-call.sql meta.group.sql keyword.other.graph.sql
+--                                                        ^ meta.function-call.sql meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                                                         ^ meta.function-call.sql meta.group.sql meta.group.sql variable.other.graph.sql
 
 -- SELECT * FROM GRAPH_TABLE ( <property graph reference> MATCH SHORTEST <number of paths>
 --   GROUPS <path pattern expression> <graph table columns clause> )

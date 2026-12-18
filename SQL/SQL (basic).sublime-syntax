@@ -7293,12 +7293,34 @@ contexts:
     - include: graph-element-pattern-fillers
 
   inside-graph-table-rows-clause:
-    - match: \b(?i:row|per)\b
+    - match: \b(?i:row|per|match)\b
       scope: keyword.other.graph.sql
-    - match: \b(?i:match|vertex|step)\b
+    - match: \b(?i:vertex|step)\b
       scope: keyword.other.graph.sql
-      set: maybe-column-name-list
+      set:
+        - maybe-graph-table-rows-in-clause
+        - maybe-graph-variable-list
     - include: else-pop
+
+  maybe-graph-table-rows-in-clause:
+    - match: \b(?i:in)\b
+      scope: keyword.other.graph.sql
+      set: maybe-graph-variable-list
+    - include: else-pop
+
+  maybe-graph-variable-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-graph-variable-list
+    - include: else-pop
+
+  inside-graph-variable-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - match: '{{simple_identifier}}'
+      scope: variable.other.graph.sql
 
   maybe-graph-table-column-list:
     - match: \(
