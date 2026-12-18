@@ -11025,21 +11025,18 @@ DEALLOCATE PREPARE stmt ;
 --                                            ^ punctuation.terminator.statement.sql
 
 -- <local variable declaration> ::= DECLARE <variable name> <anchored data type> DEFAULT <value>
---   (ROW TYPE OF <column name>)
-    DECLARE var ROW TYPE OF `column` DEFAULT 0;
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
---                                            ^ - meta.statement
+--   (ROW TYPE OF <table name>)
+    DECLARE rec ROW TYPE OF t1 DEFAULT 0;
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^ variable.other.sql
 --              ^^^ keyword.other.sql
 --                  ^^^^ keyword.other.sql
 --                       ^^ keyword.other.sql
---                          ^^^^^^^^ meta.column-name.sql
---                          ^ punctuation.definition.identifier.begin.sql
---                                 ^ punctuation.definition.identifier.end.sql
---                                   ^^^^^^^ keyword.other.sql
---                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                            ^ punctuation.terminator.statement.sql
+--                          ^^ meta.table-name.sql - meta.column-name
+--                             ^^^^^^^ keyword.other.sql
+--                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <local variable declaration> ::= DECLARE <variable name> <row type>
     DECLARE r ROW (c1 INT, c2 VARCHAR(10));

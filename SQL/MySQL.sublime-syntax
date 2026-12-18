@@ -1853,6 +1853,7 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-variable#type-of-row-type-of
     - match: (?i:row)\b(?=\s+(?i:type)\b)
       scope: keyword.other.sql
+      set: mysql-maybe-row-type-keyword
     - match: (?i:type)\b
       scope: keyword.other.sql
       set:
@@ -1909,6 +1910,16 @@ contexts:
         - variable-name-meta
         - maybe-identifier-accessor
         - identifier-part
+
+  mysql-maybe-row-type-keyword:
+    # see <anchored data type>
+    - match: (?i:type)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-default-value
+        - expect-table-name
+        - mysql-maybe-type-of-keyword
+    - include: else-pop
 
   mysql-maybe-type-of-keyword:
     - match: (?i:of)\b
