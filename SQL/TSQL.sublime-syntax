@@ -5286,12 +5286,12 @@ contexts:
     # <try catch statement> ::= BEGIN TRY { <statement> | <statement list> } END TRY
     #   BEGIN CATCH [ { <statement> | <statement list> } ] END CATCH
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
-    # (the lookahead tells BEGIN TRY from BEGIN ... END blocks)
-    - match: \b(?i:begin)\b(?=\s+(?i:try|catch)\b)
-      scope: keyword.control.exception.sql
-      set:
-        - tsql-inside-try-catch-block
-        - tsql-maybe-try-catch-keyword
+    # (the keyword pair tells BEGIN TRY from BEGIN ... END blocks)
+    - match: \b(?i:(begin)\s+(try|catch))\b
+      captures:
+        1: keyword.control.exception.sql
+        2: keyword.control.exception.tsql
+      set: tsql-inside-try-catch-block
     - include: tsql-end-try-catch-keywords
     # <begin end block> ::= BEGIN { <statement> | <statement list> } END
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-end-transact-sql
@@ -5343,15 +5343,10 @@ contexts:
 
   tsql-end-try-catch-keywords:
     # END TRY | END CATCH without matching BEGIN
-    - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
-      scope: keyword.control.exception.sql
-      push: tsql-maybe-try-catch-keyword
-
-  tsql-maybe-try-catch-keyword:
-    - match: \b(?i:try|catch)\b
-      scope: keyword.control.exception.tsql
-      pop: 1
-    - include: else-pop
+    - match: \b(?i:(end)\s+(try|catch))\b
+      captures:
+        1: keyword.control.exception.sql
+        2: keyword.control.exception.tsql
 
   tsql-if-statement:
     # <if statement> ::= IF <expression> { <statement> | <statement list> }
@@ -5433,20 +5428,15 @@ contexts:
 
   tsql-inside-try-catch-block:
     - meta_scope: meta.block.sql
-    - match: \b(?i:end)\b(?=\s+(?i:try|catch)\b)
-      scope: keyword.control.exception.sql
-      push: tsql-maybe-try-catch-block-end-keyword
+    - match: \b(?i:(end)\s+(try|catch))\b
+      captures:
+        1: keyword.control.exception.sql
+        2: keyword.control.exception.tsql
+      pop: 1
     - include: tsql-pop-before-go
     - include: statement-terminators
     - match: (?=\S)
       push: [tsql-try-catch-statement-list-item, maybe-query-expression-group]
-
-  tsql-maybe-try-catch-block-end-keyword:
-    # pops the block as well
-    - match: \b(?i:try|catch)\b
-      scope: keyword.control.exception.tsql
-      pop: 2
-    - include: else-pop
 
   tsql-try-catch-statement-list-item:
     # a statement of a TRY or CATCH block
@@ -5885,13 +5875,14 @@ contexts:
     # <end conversation statement> ::= END CONVERSATION <conversation handle>
     #   [ WITH ERROR = <failure code> DESCRIPTION = <failure text> | WITH CLEANUP ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/end-conversation-transact-sql
-    # (the lookahead tells it from the END of a block)
-    - match: \b(?i:end)\b(?=\s+(?i:conversation)\b)
-      scope: keyword.other.verb.session.sql
+    # (the keyword pair tells it from the END of a block)
+    - match: \b(?i:(end)\s+(conversation))\b
+      captures:
+        1: keyword.other.verb.session.sql
+        2: keyword.other.tsql
       set:
         - tsql-conversation-meta
         - tsql-inside-end-conversation-statement
-        - tsql-maybe-conversation-statement-keyword
     # <move conversation statement> ::= MOVE CONVERSATION <conversation handle>
     #   TO <conversation group id>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/move-conversation-transact-sql
@@ -6159,19 +6150,23 @@ contexts:
     #   [ , ... ] | ALL } ON { <object name> | DATABASE | ALL SERVER }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/enable-trigger-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/disable-trigger-transact-sql
-    # (the lookahead tells the statements from columns named enable or disable)
-    - match: \b(?i:enable)\b(?=\s+(?i:trigger)\b)
-      scope: keyword.other.verb.ddl.sql
+    # (the keyword pair tells the statements from columns named enable or disable)
+    - match: \b(?i:(enable)\s+(trigger))\b
+      captures:
+        1: keyword.other.verb.ddl.sql
+        2: keyword.other.sql
       set:
         - tsql-enable-meta
         - pop-before-next-token
-        - tsql-inside-enable-trigger-clause
-    - match: \b(?i:disable)\b(?=\s+(?i:trigger)\b)
-      scope: keyword.other.verb.ddl.sql
+        - tsql-maybe-trigger-name-list
+    - match: \b(?i:(disable)\s+(trigger))\b
+      captures:
+        1: keyword.other.verb.ddl.sql
+        2: keyword.other.sql
       set:
         - tsql-disable-meta
         - pop-before-next-token
-        - tsql-inside-enable-trigger-clause
+        - tsql-maybe-trigger-name-list
 
   tsql-disable-meta:
     - meta_include_prototype: false
@@ -6182,12 +6177,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.enable.sql
     - include: immediately-pop
-
-  tsql-inside-enable-trigger-clause:
-    - match: \b(?i:trigger)\b
-      scope: keyword.other.sql
-      set: tsql-maybe-trigger-name-list
-    - include: else-pop
 
   tsql-maybe-trigger-name-list:
     # see <enable trigger statement>: { <trigger name> [ , ... ] | ALL } ON <target>
