@@ -1826,6 +1826,15 @@ ALTER SERVER s OWNER TO joe;
 --                      ^^^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- ALTER SERVER <name> OPTIONS ( ADD <delimited option> <value> , SET <name> . <delimited option> <value> )
+ALTER SERVER s OPTIONS (ADD "host" 'x', SET toast."y" 'z');
+--                          ^^^^^^ variable.parameter.psql
+--                          ^ punctuation.definition.identifier.begin.sql
+--                               ^ punctuation.definition.identifier.end.sql
+--                                          ^^^^^^^^^ variable.parameter.psql
+--                                               ^ punctuation.accessor.dot.sql
+--                                                ^ punctuation.definition.identifier.begin.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER STATISTICS statements
 -- ----------------------------------------------------------------------------
@@ -2916,6 +2925,13 @@ ALTER TABLE t ALTER a SET
 --  ^^^^ keyword.other.sql
 --       ^^^^ storage.type.sql
 --           ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <name> ALTER COLUMN <name> SET COMPRESSION <delimited compression method>
+ALTER TABLE t ALTER COLUMN c SET COMPRESSION "pglz";
+--                                           ^^^^^^ constant.other.compression.psql
+--                                           ^ punctuation.definition.identifier.begin.sql
+--                                                ^ punctuation.definition.identifier.end.sql
+--                                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
@@ -4635,6 +4651,13 @@ CREATE AGGREGATE a (int) (SFUNC = f, STYPE = int, SSPACE = 64);
 --                                                           ^ punctuation.section.group.end.sql
 --                                                            ^ punctuation.terminator.statement.sql
 
+-- CREATE AGGREGATE <name> ( <type> ) ( <delimited parameter> = <function name> , STYPE = <type> )
+CREATE AGGREGATE a (int) ("sfunc" = f, STYPE = int);
+--                        ^^^^^^^ variable.parameter.psql
+--                        ^ punctuation.definition.identifier.begin.sql
+--                                ^ keyword.operator.assignment.sql
+--                                     ^^^^^ variable.parameter.psql
+
 -- ----------------------------------------------------------------------------
 -- CREATE ASSERTION statements
 -- ----------------------------------------------------------------------------
@@ -4965,6 +4988,13 @@ CREATE EVENT TRIGGER e ON;
 --                   ^ entity.name.struct.other.sql
 --                     ^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- CREATE EVENT TRIGGER <name> ON <delimited event> EXECUTE FUNCTION <function name> ( )
+CREATE EVENT TRIGGER t ON "ddl_command_start" EXECUTE FUNCTION f();
+--                        ^^^^^^^^^^^^^^^^^^^ constant.language.psql
+--                        ^ punctuation.definition.identifier.begin.sql
+--                                          ^ punctuation.definition.identifier.end.sql
+--                                            ^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE EXTENSION statements
@@ -12136,6 +12166,14 @@ DO $$ BEGIN BEGIN NULL END blk; SELECT 1; END $$;
 --                                        ^^^ keyword.control.flow.end.sql
 --                                            ^^ punctuation.section.block.end.psql
 --                                              ^ punctuation.terminator.statement.sql
+
+-- DO $$ BEGIN << <label name> >> LOOP ... END LOOP ; END $$
+DO $$ BEGIN <<"my lbl">> LOOP EXIT; END LOOP; END $$;
+--          ^^^^^^^^^^^^ entity.name.label.sql
+--          ^^ punctuation.definition.label.begin.psql
+--            ^^^^^^^^ - punctuation.definition.identifier
+--                    ^^ punctuation.definition.label.end.psql
+--                       ^^^^ keyword.control.loop.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements

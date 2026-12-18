@@ -126,11 +126,12 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:add|set|drop)\b
       scope: keyword.other.sql
-    - match: (?:({{simple_identifier}})(\.))?{{simple_identifier}}
-      scope: variable.parameter.psql
-      captures:
-        2: punctuation.accessor.dot.sql
-      push: pgsql-inside-parameter-value
+    - match: '{{identifier_begin}}'
+      push:
+        - pgsql-inside-parameter-value
+        - pgsql-parameter-name-meta
+        - maybe-identifier-accessor
+        - identifier-part
     - include: expressions-or-column-names
 
   pgsql-inside-parameter-value:
@@ -140,6 +141,11 @@ contexts:
     - include: expressions-or-column-names
     # <reserved keyword> (def_arg of the PostgreSQL grammar)
     - include: reserved-words
+
+  pgsql-parameter-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: variable.parameter.psql
+    - include: immediately-pop
 
   pgsql-inside-create-definition-statement:
     # rest of CREATE AGGREGATE | OPERATOR | TEXT SEARCH ... statements: see <definition>
@@ -164,9 +170,11 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
-    - match: '{{simple_identifier}}'
-      scope: variable.parameter.psql
-      push: pgsql-maybe-definition-value
+    - match: '{{identifier_begin}}'
+      push:
+        - pgsql-maybe-definition-value
+        - pgsql-parameter-name-meta
+        - identifier-part
 
   pgsql-maybe-definition-value:
     - match: '='
@@ -343,10 +351,14 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-maybe-event-name:
-    - match: '{{simple_identifier}}'
-      scope: constant.language.psql
-      pop: 1
+    - match: '{{identifier_begin}}'
+      set: [pgsql-event-name-meta, identifier-part]
     - include: else-pop
+
+  pgsql-event-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.language.psql
+    - include: immediately-pop
 
 ###[ DDL CREATE FOREIGN DATA WRAPPER STATEMENTS ]##############################
 
@@ -1065,8 +1077,13 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
-    - match: '{{simple_identifier}}'
-      scope: storage.modifier.psql
+    - match: '{{simple_identifier_begin}}'
+      push: [pgsql-option-name-meta, inside-unquoted-identifier-part]
+
+  pgsql-option-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: storage.modifier.psql
+    - include: immediately-pop
 
 ###[ DDL CREATE SUBSCRIPTION STATEMENTS ]######################################
 
@@ -3366,10 +3383,14 @@ contexts:
       pop: 1
     - match: (?=\b(?i:using)\b)
       pop: 1
-    - match: '{{simple_identifier}}'
-      scope: constant.other.condition.psql
-      pop: 1
+    - match: '{{simple_identifier_begin}}'
+      set: [pgsql-condition-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
+
+  pgsql-condition-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.other.condition.psql
+    - include: immediately-pop
 
   inside-return-statement:
     # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
@@ -3391,11 +3412,17 @@ contexts:
   pgsql-statement-labels:
     # see <block>, <loop statement>: << <label name> >>
     # (labels precede blocks and loops, which they name)
-    - match: (<<)\s*({{simple_identifier}})\s*(>>)
-      captures:
-        1: punctuation.definition.label.begin.psql
-        2: entity.name.label.sql
-        3: punctuation.definition.label.end.psql
+    - match: <<
+      scope: punctuation.definition.label.begin.psql
+      push: pgsql-inside-statement-label
+
+  pgsql-inside-statement-label:
+    - meta_include_prototype: false
+    - meta_scope: entity.name.label.sql
+    - match: '>>'
+      scope: punctuation.definition.label.end.psql
+      pop: 1
+    - include: identifier-prototype
 
 ###[ COPY STATEMENTS ]#########################################################
 
@@ -3671,8 +3698,8 @@ contexts:
     - include: comma-separators
     - include: onoff-constants
     - include: literals-and-variables
-    - match: '{{simple_identifier}}'
-      scope: storage.modifier.psql
+    - match: '{{simple_identifier_begin}}'
+      push: [pgsql-option-name-meta, inside-unquoted-identifier-part]
 
 ###[ NOTIFY STATEMENTS ]#######################################################
 
@@ -3877,10 +3904,14 @@ contexts:
         2: storage.modifier.psql
 
   pgsql-maybe-column-compression-method:
-    - match: '{{simple_identifier}}'
-      scope: constant.other.compression.psql
-      pop: 1
+    - match: '{{identifier_begin}}'
+      set: [pgsql-compression-method-name-meta, identifier-part]
     - include: else-pop
+
+  pgsql-compression-method-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.other.compression.psql
+    - include: immediately-pop
 
   pgsql-maybe-column-storage-mode:
     - match: \b{{column_storage_modes}}\b
