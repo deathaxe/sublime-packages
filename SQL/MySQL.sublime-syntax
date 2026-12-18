@@ -1500,7 +1500,7 @@ contexts:
     #   SET <assignment list> [ WHERE <expression> ] [ ORDER BY ... ] [ LIMIT <row count> ]
     # https://dev.mysql.com/doc/refman/26.10/en/update.html
     - meta_prepend: true
-    - match: \b{{update_modifiers}}\b
+    - match: \b(?i:low_priority|ignore)\b
       scope: storage.modifier.mysql
 
   inside-update-statement:
@@ -4364,7 +4364,6 @@ variables:
 
   # token lists extracted from context patterns
   delete_modifiers: (?i:low_priority|quick|ignore)
-  update_modifiers: (?i:low_priority|ignore)
   insert_modifiers: (?i:low_priority|delayed|high_priority|ignore)
   index_kinds: (?i:foreign|fulltext|spatial|unique)
   index_option_keywords: (?i:ignored|key_block_size|engine_attribute|secondary_engine_attribute)

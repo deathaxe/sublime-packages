@@ -206,7 +206,7 @@ contexts:
       push:
         - with-clause-meta
         - cql-inside-user-options-with-clause
-    - match: \b{{user_option_keywords}}\b
+    - match: \b(?i:superuser|nosuperuser)\b
       scope: storage.modifier.cql
     - include: else-pop
 
@@ -590,7 +590,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#list-users-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#list-permissions-statement
     # (LIST is no reserved word: a column may be named list)
-    - match: \b(?i:list)\b(?=\s+(?i:{{list_statement_targets}}|all|alter|create|drop|describe|{{cql_permissions}}|{{object_privilege_actions}})\b)
+    - match: \b(?i:list)\b(?=\s+(?i:{{list_statement_targets}}|all|alter|create|drop|describe|{{additional_privilege_keywords}}|{{object_privilege_actions}})\b)
       scope: keyword.other.verb.session.sql
       set:
         - cql-list-meta
@@ -1086,8 +1086,6 @@ variables:
   parameterized_types: (?i:frozen|list|map|set|tuple|vector)
   cql_scalar_functions: (?i:now|tojson|token|ttl|uuid|writetime)
   index_identifier_functions: (?i:keys|values|entries|full)
-  cql_permissions: (?i:modify|authorize|unmask|select_masked|permissions?)
-  additional_privilege_keywords: '{{cql_permissions}}'
+  additional_privilege_keywords: (?i:modify|authorize|unmask|select_masked|permissions?)
   list_statement_targets: (?i:roles|users)
   role_option_keywords: (?i:password|login|superuser|options)
-  user_option_keywords: (?i:superuser|nosuperuser)

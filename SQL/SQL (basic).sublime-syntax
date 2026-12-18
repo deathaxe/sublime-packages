@@ -4809,7 +4809,7 @@ contexts:
       set:
         - maybe-single-string
         - maybe-sqlstate-value-keyword
-    - match: \b{{psm_condition_values}}\b
+    - match: \b(?i:sqlexception|sqlwarning)\b
       scope: constant.language.condition.sql
       pop: 1
     - match: \b(?i:not)\b
@@ -6229,7 +6229,7 @@ contexts:
   maybe-referential-action:
     # <referential action> ::= CASCADE | SET NULL | SET DEFAULT | RESTRICT | NO ACTION
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-action
-    - match: \b{{referential_action_modifiers}}\b
+    - match: \b(?i:cascade|restrict)\b
       scope: storage.modifier.sql
       pop: 1
     - match: \b(?i:no)\b
@@ -6747,7 +6747,7 @@ contexts:
       push: maybe-char-length-units
 
   maybe-char-length-units:
-    - match: \b{{char_length_units}}\b
+    - match: \b(?i:characters|octets)\b
       scope: keyword.other.unit.sql
       pop: 1
     - include: else-pop
@@ -8005,7 +8005,7 @@ contexts:
         - maybe-function-signature
         - expect-function-name
     # (lists of objects: PostgreSQL)
-    - match: \b{{grant_object_type_prefixes}}\b
+    - match: \b(?i:character|property)\b
       scope: keyword.other.sql
     # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name>
     #   | ...
@@ -8709,7 +8709,7 @@ contexts:
     - match: \b{{json_clause_keywords}}\b
       scope: keyword.other.json.sql
     - include: json-input-clauses
-    - match: \b{{json_clause_prefixes}}\b
+    - match: \b(?i:empty|for)\b
       scope: keyword.other.json.sql
       push: maybe-json-clause-keyword
     - match: \b(?i:keep|omit)\b
@@ -11134,9 +11134,8 @@ variables:
   # (routines: routine_types)
   grant_object_types: |-
     (?xi: domain | collation | set | translation | type | sequence | graph )
-  # CHARACTER SET, PROPERTY GRAPH, SPECIFIC { FUNCTION | PROCEDURE | ROUTINE | METHOD },
+  # SPECIFIC { FUNCTION | PROCEDURE | ROUTINE | METHOD },
   # [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
-  grant_object_type_prefixes: (?i:character|property)
   # see <routine type>
   routine_types: (?i:routine|function|procedure|method)
   routine_type_modifiers: (?i:specific|instance|static|constructor)
@@ -11144,7 +11143,6 @@ variables:
   psm_labeled_statements: (?i:begin|loop|while|repeat|for)
   # END <loop keyword> of the loops a dialect has
   psm_end_loop_keywords: (?i:loop|while|repeat|for)
-  psm_condition_values: (?i:sqlexception|sqlwarning)
   alter_column_action_targets: (?i:default|expression|identity|scope)
   set_clause_list_end: (?i:returning|output|option|when)
   cte_cycle_keywords: (?i:cycle|set|to|default|using)
@@ -11160,17 +11158,13 @@ variables:
   rank_function_types: (?i:rank|dense_rank|percent_rank|cume_dist)
   special_argument_functions: (?i:position|substring|trim|overlay|char(?:acter)?_length)
   special_function_argument_keywords: (?i:from|for|in|placing|leading|trailing|both|similar|escape)
-  char_length_units: (?i:characters|octets)
   regex_functions: (?i:substring_regex|occurrences_regex|position_regex|translate_regex)
   regex_function_keywords: (?i:flag|in|with|from|occurrence|group|all)
   json_clause_keywords: |-
     (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
-  # <JSON query empty behavior> and ORDINALITY
-  json_clause_prefixes: (?i:empty|for)
   json_clause_arguments: (?i:array|object|ordinality)
   json_behavior_events: (?i:null|empty|error)
   json_wrapper_modifiers: (?i:conditional|unconditional|array)
-  referential_action_modifiers: (?i:cascade|restrict)
   object_privilege_actions: (?i:select|insert|update|delete|truncate|references|usage|trigger|under|execute)
   # privileges which are no statements (<action>, dialects extend additional_privilege_keywords)
   privilege_keywords: (?i:references|usage|trigger|under)
