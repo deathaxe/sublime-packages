@@ -7181,9 +7181,11 @@ contexts:
         - expect-returns-keyword
 
   expect-returns-keyword:
+    - meta_include_prototype: false
     - match: \b(?i:returns)\b
       scope: keyword.other.ddl.sql
       pop: 1
+    - include: immediately-pop
 
   expect-returns-type:
     # see <null-call clause>
