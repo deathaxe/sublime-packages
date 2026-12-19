@@ -2569,7 +2569,7 @@ contexts:
     # see <create trigger statement>: AS { <statement> [ ; ] [ ... ] | <external name clause> }
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set: routine-statement
+      set: routine-statement-list
 
   maybe-trigger-event-list:
     # see <create trigger statement>: { FOR | AFTER | INSTEAD OF }
@@ -2813,7 +2813,7 @@ contexts:
 
 ###[ DDL ROUTINE BODIES ]######################################################
 
-  routine-statement:
+  routine-statement-list:
     # (AS <external name clause> of CLR procedures, functions and triggers)
     - meta_prepend: true
     - include: tsql-external-name-clauses

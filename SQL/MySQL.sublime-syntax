@@ -191,13 +191,10 @@ contexts:
     # <create javascript library statement> ::= [ COMMENT <string literal> ]
     #   AS { <javascript routine body> | <library code> }
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
-    - include: mysql-expect-javascript-routine-body
-    - include: mysql-inside-create-library-common-statement
-
-  mysql-expect-javascript-routine-body:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: mysql-maybe-javascript-routine-body
+    - include: mysql-inside-create-library-common-statement
 
   mysql-inside-create-library-common-statement:
     - match: \b(?i:as)\b
@@ -3196,7 +3193,7 @@ contexts:
     #   compound statement)
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     - match: (?=\()
-      set: expect-function-body
+      set: [function-body-meta, routine-body]
     - include: mysql-soname-keywords
     - match: \b(?i:language)\b
       scope: storage.modifier.sql
