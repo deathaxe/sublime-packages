@@ -3195,6 +3195,7 @@ contexts:
     - include: pgsql-foreach-statement
     - include: pgsql-raise-statement
     - include: while-statement
+    - include: psm-control-statement
 
   procedural-statement-list-item:
     # a statement of a function body or of a PL/pgSQL block
@@ -3208,10 +3209,6 @@ contexts:
         - pgsql-assignment
         - pgsql-maybe-assignment-operator
         - pgsql-assignment-target
-
-  control-keywords:
-    - meta_prepend: true
-    - include: psm-control-keywords
 
   pgsql-statement-labels:
     # see <block>, <loop statement>: << <label name> >>

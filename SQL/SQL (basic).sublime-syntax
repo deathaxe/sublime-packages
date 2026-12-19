@@ -28,7 +28,6 @@ contexts:
     - include: pop-before-terminator
     - include: statement
     - include: control-statement
-    - include: control-keywords
     - include: dml-clauses
     - include: sql-fragments
 
@@ -4422,6 +4421,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-control-statement
     # (CALL is a statement of all lists; SQL/PSM adds <compound statement> and the
     # statements of psm-statements, dialects prepend their control statements)
+    - match: \b(?i:end)\b(?!\s+(?i:conversation)\b)
+      scope: keyword.control.flow.end.sql
+      pop: 1
+    - match: \b(?i:else)\b
+      scope: keyword.control.conditional.else.sql
+      set: else-statement-meta
     - include: compound-statement
     - include: return-statement
 
@@ -4503,32 +4508,29 @@ contexts:
     - include: pop-before-terminator
     - include: control-statement
     - include: statement
-    - include: control-keywords
     - include: sql-fragments
-
-  control-keywords:
-    # keywords of control statements forming a statement list item of their own: ELSE of IF
-    # statements, END without its statement (partial or broken code); dialects with SQL/PSM
-    # keywords prepend psm-control-keywords
-    - match: \b(?i:else)\b
-      scope: keyword.control.conditional.else.sql
-      set: else-statement-meta
-    - match: \b(?i:end)\b
-      scope: keyword.control.flow.end.sql
-      pop: 1
 
   else-statement-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.conditional.else.sql
     - include: immediately-pop
 
-  psm-control-keywords:
+  psm-control-statement:
     # used by AnsiSQL, MySQL and PostgreSQL
     # see <if statement>, <case statement>, <loop statement>, <while statement>,
-    # <repeat statement>, <for statement>
-    # (each one ends its statement list item)
-    - include: psm-end-keywords
-    - include: then-keyword
+    # <repeat statement>, <for statement>: END IF, END CASE,
+    # END { LOOP | WHILE | REPEAT | FOR } [ <label name> ]
+    # (END alone ends a compound statement, so these are one keyword each)
+    - match: \b(?i:end\s+if)\b
+      scope: keyword.control.conditional.endif.sql
+      pop: 1
+    - match: \b(?i:end\s+case)\b
+      scope: keyword.control.conditional.end.sql
+      pop: 1
+    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
+      scope: keyword.control.loop.end.sql
+      set: maybe-label-name
+    # see <elseif statement>: ELSEIF <search condition> THEN
     - match: \b{{elseif_keywords}}\b
       scope: keyword.control.conditional.elseif.sql
       set:
@@ -4546,26 +4548,12 @@ contexts:
       set:
         - until-statement-meta
         - search-condition
+    - include: then-keyword
 
   elseif-statement-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.conditional.elseif.sql
     - include: immediately-pop
-
-  psm-end-keywords:
-    # see <if statement>, <case statement>, <loop statement>, <while statement>,
-    # <repeat statement>, <for statement>: END IF, END CASE,
-    # END { LOOP | WHILE | REPEAT | FOR } [ <label name> ]
-    # (END alone ends a compound statement, so these are one keyword each)
-    - match: \b(?i:end\s+if)\b
-      scope: keyword.control.conditional.endif.sql
-      pop: 1
-    - match: \b(?i:end\s+case)\b
-      scope: keyword.control.conditional.end.sql
-      pop: 1
-    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
-      scope: keyword.control.loop.end.sql
-      set: maybe-label-name
 
   maybe-label-name:
     # the label follows on the same line

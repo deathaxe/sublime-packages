@@ -1856,6 +1856,7 @@ contexts:
     # <compound statement> ::= [ <label name> : ] BEGIN [ <statement list> ] END [ <label name> ]
     # https://dev.mysql.com/doc/refman/26.10/en/begin-end.html
     - meta_prepend: true
+    - include: statement-labels
     - include: case-statement
     - include: if-statement
     - include: leave-statement
@@ -1863,11 +1864,7 @@ contexts:
     - include: repeat-statement
     - include: signal-statement
     - include: while-statement
-    - include: statement-labels
-
-  control-keywords:
-    - meta_prepend: true
-    - include: psm-control-keywords
+    - include: psm-control-statement
 
 ###[ DECLARE STATEMENTS ]######################################################
 

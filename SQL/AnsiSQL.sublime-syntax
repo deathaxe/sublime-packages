@@ -88,6 +88,7 @@ contexts:
 
   control-statement:
     - meta_prepend: true
+    - include: statement-labels
     - include: case-statement
     - include: for-statement
     - include: if-statement
@@ -96,11 +97,7 @@ contexts:
     - include: repeat-statement
     - include: signal-statement
     - include: while-statement
-    - include: statement-labels
-
-  control-keywords:
-    - meta_prepend: true
-    - include: psm-control-keywords
+    - include: psm-control-statement
 
 ###[ DECLARE STATEMENTS ]######################################################
 
