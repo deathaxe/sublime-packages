@@ -2190,10 +2190,9 @@ contexts:
 ###[ RENAME STATEMENTS ]#######################################################
 
   mysql-rename-statement:
-    # <rename user statement> ::= RENAME USER <role name> TO <role name>
-    #   [ , <role name> TO <role name> ] ...
+    # <rename statement> ::= <rename table statement> | <rename user statement>
+    # https://dev.mysql.com/doc/refman/26.10/en/rename-table.html
     # https://dev.mysql.com/doc/refman/26.10/en/rename-user.html
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/rename-user
     - match: \b(?i:rename)\b
       scope: keyword.other.verb.ddl.sql
       set:
@@ -2201,16 +2200,54 @@ contexts:
         - mysql-maybe-rename-target
 
   mysql-maybe-rename-target:
-    - match: \b(?i:user)\b
-      scope: keyword.other.authorization.sql
+    # <rename table statement> ::= RENAME TABLE <table name> TO <table name>
+    #   [ , <table name> TO <table name> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/rename-table.html
+    - match: \b(?i:table)\b
+      scope: keyword.other.sql
       set:
-        - mysql-maybe-rename-user
+        - mysql-maybe-rename-table-list
+        - mysql-maybe-rename-table-to
+        - expect-table-name
+    # <rename user statement> ::= RENAME USER <role name> TO <role name>
+    #   [ , <role name> TO <role name> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/rename-user.html
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/rename-user
+    - match: \b(?i:user)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-maybe-rename-user-list
+        - mysql-maybe-rename-user-to
         - expect-role-name
     - include: else-pop
 
-  mysql-maybe-rename-user:
-    - include: to-grantee-clauses
-    - include: maybe-role-name-list
+  mysql-maybe-rename-table-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - mysql-maybe-rename-table-to
+        - expect-table-name
+    - include: else-pop
+
+  mysql-maybe-rename-table-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: expect-table-name
+    - include: else-pop
+
+  mysql-maybe-rename-user-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - mysql-maybe-rename-user-to
+        - expect-role-name
+    - include: else-pop
+
+  mysql-maybe-rename-user-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: expect-role-name
+    - include: else-pop
 
   mysql-rename-meta:
     - meta_include_prototype: false

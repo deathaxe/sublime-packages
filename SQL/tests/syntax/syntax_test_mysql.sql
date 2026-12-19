@@ -15230,7 +15230,7 @@ RENAME USER
 -- ^^^^^^^^^ meta.statement.rename.sql
 -- ^^^ keyword.other.verb.ddl.sql
 --    ^ - keyword
---     ^^^^ keyword.other.authorization.sql
+--     ^^^^ keyword.other.sql
 --         ^ - keyword
 
 -- RENAME USER <account name> TO <account name> , <account name> TO <account name>
@@ -15240,7 +15240,7 @@ RENAME USER 'donald' TO 'duck'@'localhost', 'mickey' TO 'mouse'@'localhost';
 --                                                                         ^ - meta.statement
 -- ^^^ keyword.other.verb.ddl.sql
 --    ^ - keyword
---     ^^^^ keyword.other.authorization.sql
+--     ^^^^ keyword.other.sql
 --         ^ - keyword
 --          ^^^^^^^^ meta.role-name.sql
 --          ^ punctuation.definition.identifier.begin.sql
@@ -15264,6 +15264,40 @@ RENAME USER 'donald' TO 'duck'@'localhost', 'mickey' TO 'mouse'@'localhost';
 --                                                              ^ punctuation.definition.identifier.begin.sql
 --                                                                        ^ punctuation.definition.identifier.end.sql
 --                                                                         ^ punctuation.terminator.statement.sql
+
+-- RENAME USER <account name> TO <account name> (PUBLIC is a name)
+RENAME USER a TO public ;
+-- <- meta.statement.rename.sql keyword.other.verb.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.rename.sql
+--                      ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^ keyword.other.sql
+--          ^ meta.role-name.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^ meta.role-name.sql - constant
+
+-- RENAME TABLE (incomplete)
+RENAME TABLE
+-- <- meta.statement.rename.sql keyword.other.verb.ddl.sql
+-- ^^^^^^^^^ meta.statement.rename.sql - meta.statement.table
+--     ^^^^^ keyword.other.sql
+
+-- RENAME TABLE <table name> TO <table name> , <table name> TO <table name>
+RENAME TABLE a TO b, db.c TO db.d;
+-- <- meta.statement.rename.sql keyword.other.verb.ddl.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.rename.sql - meta.statement.table
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^ keyword.other.sql
+--           ^ meta.table-name.sql
+--             ^^ keyword.other.sql
+--                ^ meta.table-name.sql
+--                 ^ punctuation.separator.sequence.sql
+--                   ^^ meta.table-name.sql
+--                     ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                      ^ meta.table-name.sql
+--                        ^^ keyword.other.sql
+--                           ^^ meta.table-name.sql
+--                             ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                              ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
 -- REPLACE statements

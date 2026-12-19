@@ -5962,7 +5962,7 @@ contexts:
     - include: else-pop
 
   to-grantee-clauses:
-    # TO <grantee> [ , ... ] (GRANT, PostgreSQL CREATE POLICY, MySQL RENAME USER)
+    # TO <grantee> [ , ... ] (GRANT, PostgreSQL CREATE POLICY)
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       push:
