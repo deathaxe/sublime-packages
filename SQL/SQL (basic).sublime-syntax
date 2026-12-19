@@ -4533,14 +4533,12 @@ contexts:
       scope: keyword.control.conditional.elseif.sql
       set:
         - elseif-statement-meta
-        - maybe-then-keyword
         - search-condition
     # see <case statement>: WHEN <search condition> | <when operand list> THEN
     - match: \b(?i:when)\b
       scope: keyword.control.conditional.when.sql
       set:
         - when-statement-meta
-        - maybe-then-keyword
         - search-condition
     # see <repeat statement>: UNTIL <search condition>
     - match: \b(?i:until)\b
@@ -4656,18 +4654,12 @@ contexts:
       scope: keyword.control.conditional.if.sql
       set:
         - if-statement-meta
-        - maybe-then-keyword
         - search-condition
 
   if-statement-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.conditional.if.sql
     - include: immediately-pop
-
-  maybe-then-keyword:
-    # THEN ending the condition of IF, ELSEIF and WHEN (missing in broken code)
-    - include: then-keyword
-    - include: else-pop
 
   leave-statement:
     # used by AnsiSQL and MySQL
@@ -4873,7 +4865,7 @@ contexts:
     # see <search condition>
     # (the condition of a control statement ends before THEN, DO or END, not at calls like
     # LEFT ( ... ))
-    - include: pop-before-then
+    - include: then-keyword
     - include: pop-before-do
     - include: pop-before-end
     - include: pop-before-reserved-word-except-call
@@ -10818,10 +10810,6 @@ contexts:
 
   pop-before-terminator:
     - match: (?=;)
-      pop: 1
-
-  pop-before-then:
-    - match: (?=\b(?i:then)\b)
       pop: 1
 
   pop-before-when:
