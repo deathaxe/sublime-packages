@@ -17172,15 +17172,15 @@ SELECT * FROM t WHERE a ~ '^x' AND b !~* 'y';
 --              ^^^^^ keyword.other.sql
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
---                        ^ meta.string.regexp.psql punctuation.definition.string.begin.sql
---                         ^^ meta.string.regexp.psql source.regexp
---                           ^ meta.string.regexp.psql punctuation.definition.string.end.sql
+--                        ^^^^ meta.string.regexp.psql string.quoted.single.psql
+--                        ^ punctuation.definition.string.begin.sql
+--                           ^ punctuation.definition.string.end.sql
 --                             ^^^ keyword.operator.logical.sql
 --                                 ^ meta.column-name.sql
 --                                   ^^^ keyword.operator.comparison.sql
---                                       ^ meta.string.regexp.psql punctuation.definition.string.begin.sql
---                                        ^ meta.string.regexp.psql source.regexp
---                                         ^ meta.string.regexp.psql punctuation.definition.string.end.sql
+--                                       ^^^ meta.string.regexp.psql string.quoted.single.psql
+--                                       ^ punctuation.definition.string.begin.sql
+--                                         ^ punctuation.definition.string.end.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- WITH <query name> AS MATERIALIZED ( <query expression> ) ,

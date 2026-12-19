@@ -4494,11 +4494,9 @@ contexts:
 
   pgsql-inside-regexp-string:
     - meta_include_prototype: false
-    - meta_scope: meta.string.regexp.psql
+    - meta_scope: meta.string.regexp.psql string.quoted.single.psql
     - include: single-quoted-pattern-end
-    - match: ''
-      embed: scope:source.regexp
-      escape: (?=\')
+    - include: string-prototype
 
   maybe-operator:
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
