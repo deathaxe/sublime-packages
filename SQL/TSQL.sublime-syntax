@@ -2813,6 +2813,15 @@ contexts:
 
 ###[ DDL ROUTINE BODIES ]######################################################
 
+  routine-body:
+    # <create procedure statement> ::= CREATE [ OR ALTER ] { PROC | PROCEDURE } <procedure name>
+    #   ... AS { [ BEGIN ] <sql statement> [ ; ] [ ... ] [ END ] }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
+    # (a body runs to the end of the batch: BEGIN ... END is a statement of its list)
+    - meta_prepend: true
+    - match: (?=\b(?i:begin)\b)
+      set: routine-statement-list
+
   routine-statement-list:
     # (AS <external name clause> of CLR procedures, functions and triggers)
     - meta_prepend: true

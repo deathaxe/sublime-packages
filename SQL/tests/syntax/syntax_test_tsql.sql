@@ -2763,7 +2763,7 @@ ALTER PARTITION SCHEME ps NEXT USED fg3;
 -- ----------------------------------------------------------------------------
 
 -- ALTER PROC <procedure name> <procedure parameter> , <procedure parameter> OUTPUT
---   AS BEGIN END
+--   AS BEGIN END GO
 ALTER PROC CreateOrAlterDemo
 -- <- meta.statement.alter.sql keyword.other.verb.ddl.sql - meta.function
 --^^^^ meta.statement.alter.sql - meta.function
@@ -2791,6 +2791,8 @@ BEGIN
 END
 -- <- meta.statement.alter.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
 --^ meta.statement.alter.sql meta.function.body.sql meta.block.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement.alter - meta.function
 
 -- ----------------------------------------------------------------------------
 -- ALTER PROPERTY GRAPH statements
@@ -10439,6 +10441,27 @@ END
 --^ keyword.control.flow.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
+
+-- CREATE PROCEDURE <procedure name> AS BEGIN <sql statement> END [ ; ] <sql statement> ... GO
+CREATE PROCEDURE p AS BEGIN SELECT 1 END; SELECT 2
+-- <- meta.statement.create.sql keyword.other.verb.ddl.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^^^^ meta.statement.create.sql meta.function.sql
+--                    ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                          ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--                                   ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                                      ^^ meta.statement.create.sql meta.function.body.sql - meta.block - meta.statement.select
+--                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.block
+--                    ^^^^^ keyword.control.flow.begin.sql
+--                                   ^^^ keyword.control.flow.end.sql
+--                                      ^ punctuation.terminator.statement.sql
+--                                        ^^^^^^ keyword.other.verb.dml.sql
+SELECT 3
+-- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.verb.dml.sql
+GO
+-- <- keyword.control.flow.go.tsql - meta.statement.create - meta.function
 
 -- CREATE PROCEDURE <schema name> . <procedure name> <procedure parameter> , <procedure parameter>
 --   AS <select statement>
