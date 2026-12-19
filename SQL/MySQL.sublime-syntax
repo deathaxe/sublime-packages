@@ -389,7 +389,7 @@ contexts:
         - role-meta
         - mysql-user-option-list
         - mysql-maybe-create-user-name-list
-        - mysql-maybe-user-identification
+        - mysql-maybe-authentication-option
         - expect-role-name-declaration
         - maybe-if-exists-clause
 
@@ -397,7 +397,7 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push:
-        - mysql-maybe-user-identification
+        - mysql-maybe-authentication-option
         - expect-role-name-declaration
     - include: else-pop
 
@@ -968,7 +968,7 @@ contexts:
         - role-meta
         - mysql-user-option-list
         - mysql-maybe-user-identification-list
-        - mysql-maybe-user-identification
+        - mysql-maybe-authentication-option
         - expect-role-name
         - maybe-if-exists-clause
 
@@ -1640,6 +1640,63 @@ contexts:
       scope: keyword.other.dml.sql
       pop: 1
 
+###[ ACCESS CONTROL STATEMENTS ]###############################################
+
+  inside-revoke-statement:
+    # <revoke statement> ::=
+    #     REVOKE [ IF EXISTS ] <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ]
+    #     ON [ <object type> ] <privilege level> FROM <role name> [ , ... ]
+    #     [ IGNORE UNKNOWN USER ]
+    #   | REVOKE [ IF EXISTS ] ALL [ PRIVILEGES ] , GRANT OPTION FROM <role name> [ , ... ]
+    #   | REVOKE [ IF EXISTS ] PROXY ON <role name> FROM <role name> [ , ... ]
+    #   | REVOKE [ IF EXISTS ] <role name> [ , ... ] FROM <role name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/revoke.html
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/revoke
+    - meta_prepend: true
+    - match: \b(?i:ignore)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-ignore-unknown-user-keyword
+
+  inside-access-control-statement:
+    # <grant statement> ::= GRANT <access control statement>
+    # <access control statement> ::=
+    #     <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ]
+    #     ON [ <object type> ] <privilege level> TO <role name> [ , ... ]
+    #     [ WITH GRANT OPTION ] [ AS <role name> [ WITH ROLE ... ] ]
+    #   | PROXY ON <role name> TO <role name> [ , ... ] [ WITH GRANT OPTION ]
+    #   | <role name> [ , ... ] TO <role name> [ , ... ] [ WITH ADMIN OPTION ]
+    # <object type> ::= TABLE | FUNCTION | PROCEDURE | PACKAGE | LIBRARY
+    # <privilege level> ::= * | *.* | <database name> .* | <database name> . <table name>
+    #   | <table name> | <database name> . <routine name>
+    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
+    - meta_prepend: true
+    - match: \b(?i:proxy)\b
+      scope: keyword.other.dcl.sql
+      push: mysql-maybe-proxy-on-keyword
+    # (the wildcard levels * and *.*; <database name> .* is a table name)
+    - match: (\*)\s*(?:(\.)\s*(\*))?
+      scope: meta.other-name.sql
+      captures:
+        1: constant.other.wildcard.asterisk.sql
+        2: punctuation.accessor.dot.sql
+        3: constant.other.wildcard.asterisk.sql
+    - include: grant-as-clauses
+
+  mysql-maybe-proxy-on-keyword:
+    # PROXY ON <role name> (the role name: role-names of inside-access-control-statement)
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+  mysql-maybe-ignore-unknown-user-keyword:
+    - match: \b(?i:unknown)\b
+      scope: keyword.other.sql
+    - match: \b(?i:user)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
   mysql-administration-statement:
@@ -2054,86 +2111,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ GRANT STATEMENTS ]########################################################
-
-  grant-statement:
-    # <grant statement> ::=
-    #     GRANT <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ]
-    #     ON [ <object type> ] <privilege level> TO <role name> [ , ... ]
-    #     [ WITH GRANT OPTION ] [ AS <role name> [ WITH ROLE ... ] ]
-    #   | GRANT PROXY ON <role name> TO <role name> [ , ... ] [ WITH GRANT OPTION ]
-    #   | GRANT <role name> [ , ... ] TO <role name> [ , ... ] [ WITH ADMIN OPTION ]
-    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
-    - match: \b(?i:grant)\b
-      scope: keyword.other.verb.dcl.sql
-      set:
-        - grant-meta
-        - mysql-maybe-grant-option-list
-        - mysql-grant-to-user
-        - mysql-grant-target
-
-  mysql-grant-target:
-    # grant proxy on name to user
-    - match: \b(?i:proxy)\b
-      scope: keyword.other.dcl.sql
-      set: mysql-grant-on-user
-    # grant operation on, grant role names to
-    - match: (?=\S)
-      set: mysql-grant-operation-list
-
-  mysql-grant-on-user:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-    - include: expect-role-name
-
-  mysql-grant-operation-list:
-    # (inline: privileges and roles end before TO, WITH or the next GRANT, not at
-    # reserved words like SELECT or UPDATE, which are privileges)
-    - match: (?=[;)]|\b{{grant_operations_end}}\b)
-      pop: 1
-    - include: mysql-privilege-or-role-name-list
-
-  mysql-privilege-or-role-name-list:
-    # <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ] ON <privilege level>
-    #   | <role name> [ , ... ]
-    - include: mysql-on-privilege-level
-    - include: comma-separators
-    - include: user-privileges
-    - include: reserved-words
-    - include: role-names
-
-  mysql-grant-to-user:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-    - include: mysql-expect-user-identification-list
-
-  mysql-maybe-grant-option-list:
-    # <grant with clause> ::= WITH <with option> ...
-    # <with option> ::= GRANT OPTION | ADMIN OPTION | <resource option>
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - mysql-inside-grant-with-clause
-    # AS <role name>
-    #   [ WITH ROLE
-    #   { DEFAULT | NONE | ALL [ EXCEPT <role name> [ , ... ] ] | <role name> [ , ... ] } ]
-    - include: grant-as-clauses
-    - include: else-pop
-
-  mysql-inside-grant-with-clause:
-    - match: \b(?i:role)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-set-role-list
-        - maybe-default-constant
-    - include: mysql-user-grant-privileges
-    - include: mysql-user-resource-option-names
-    - include: numbers
-    - include: else-pop
-
 ###[ LOCK STATEMENTS ]#########################################################
 
   mysql-lock-statement:
@@ -2232,7 +2209,7 @@ contexts:
     - include: else-pop
 
   mysql-maybe-rename-user:
-    - include: to-user-clauses
+    - include: to-grantee-clauses
     - include: maybe-role-name-list
 
   mysql-rename-meta:
@@ -2388,56 +2365,6 @@ contexts:
     - match: \b{{replication_targets}}\b
       scope: keyword.other.sql
     - include: else-pop
-
-###[ REVOKE STATEMENTS ]#######################################################
-
-  revoke-statement:
-    # <revoke statement> ::=
-    #     REVOKE [ IF EXISTS ] <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ]
-    #     ON [ <object type> ] <privilege level> FROM <role name> [ , ... ]
-    #     [ IGNORE UNKNOWN USER ]
-    #   | REVOKE [ IF EXISTS ] ALL [ PRIVILEGES ] , GRANT OPTION FROM <role name> [ , ... ]
-    #   | REVOKE [ IF EXISTS ] PROXY ON <role name> FROM <role name> [ , ... ]
-    #   | REVOKE [ IF EXISTS ] <role name> [ , ... ] FROM <role name> [ , ... ]
-    # https://dev.mysql.com/doc/refman/26.10/en/revoke.html
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/revoke
-    - match: \b(?i:revoke)\b
-      scope: keyword.other.verb.dcl.sql
-      set:
-        - revoke-meta
-        - mysql-maybe-revoke-option-list
-        - mysql-revoke-privilege-list
-        - maybe-if-exists-clause
-
-  mysql-maybe-revoke-option-list:
-    - match: \b(?i:for|from)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-role-name-list
-        - expect-role-name
-    # IGNORE UNKNOWN USER
-    - match: \b(?i:ignore)\b
-      scope: keyword.other.sql
-      push: mysql-maybe-ignore-unknown-user-keyword
-    - include: else-pop
-
-  mysql-maybe-ignore-unknown-user-keyword:
-    - match: \b(?i:unknown)\b
-      scope: keyword.other.sql
-    - match: \b(?i:user)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  mysql-revoke-privilege-list:
-    # (inline: privileges end before FOR, FROM or IGNORE, not at reserved words
-    # like SELECT or UPDATE, which are privileges)
-    - match: (?=[;)]|\b(?i:for|from|ignore)\b)
-      pop: 1
-    - match: \b(?i:proxy)\b
-      scope: keyword.other.dcl.sql
-      push: mysql-grant-on-user
-    - include: mysql-privilege-or-role-name-list
 
 ###[ SHOW STATEMENTS ]#########################################################
 
@@ -2653,6 +2580,307 @@ contexts:
     - match: \b(?i:columns)\b(?=\s*\()
       scope: keyword.other.sql
       push: column-declaration-list
+
+###[ ACCESS CONTROL EXPRESSIONS ]##############################################
+
+  inside-grant-with-clause:
+    # <grant with clause> ::= WITH <with option> ...
+    # <with option> ::= GRANT OPTION | ADMIN OPTION | <resource option>
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
+    # AS <role name> [ WITH ROLE
+    #   { DEFAULT | NONE | ALL [ EXCEPT <role name> [ , ... ] ] | <role name> [ , ... ] } ]
+    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
+    - meta_prepend: true
+    - include: mysql-set-role
+    - include: mysql-user-grant-privileges
+    - include: mysql-user-resource-option-names
+    - include: numbers
+
+  mysql-maybe-for-user:
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: expect-role-name
+    - include: else-pop
+
+  mysql-maybe-user-assignment:
+    - match: =
+      scope: keyword.operator.assignment.sql
+      set: expect-role-name
+    - include: else-pop
+
+  mysql-maybe-user-identification-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - mysql-maybe-authentication-option
+        - expect-role-name
+    - include: else-pop
+
+  mysql-maybe-authentication-option:
+    - include: mysql-authentication-options
+    - include: else-pop
+
+  mysql-user-option-list:
+    - include: mysql-user-account-options
+    - include: mysql-user-default-role-options
+    - include: mysql-user-password-options
+    - include: mysql-user-resource-options
+    - include: mysql-user-tls-options
+    - include: mysql-comment-keywords
+    - include: mysql-time-units
+    - include: numbers
+    - include: strings
+    - include: pop-before-reserved-word
+
+  mysql-user-account-options:
+    # <account lock option> ::= ACCOUNT LOCK | ACCOUNT UNLOCK
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    - match: \b(?i:account)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:unlock|lock)\b
+      scope: constant.language.sql
+    # [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
+    - match: \b(?i:attribute)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-comment-value
+
+  mysql-user-default-role-options:
+    # DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
+      push: mysql-inside-user-default-role-clause
+
+  mysql-inside-user-default-role-clause:
+    # <user default role clause> ::= DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
+    - match: \b(?i:role)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-role-name-list
+        - mysql-expect-role-name-or-all
+    - include: else-pop
+
+  mysql-expect-role-name-or-all:
+    - include: all-constant
+    - include: none-constant
+    - include: expect-role-name
+
+  mysql-user-password-options:
+    # <password option> ::= PASSWORD EXPIRE [ DEFAULT | NEVER | INTERVAL <unsigned integer> DAY ]
+    #   | PASSWORD HISTORY { DEFAULT | <unsigned integer> }
+    #   | PASSWORD REUSE INTERVAL { DEFAULT | <unsigned integer> DAY }
+    #   | PASSWORD REQUIRE CURRENT [ DEFAULT | OPTIONAL ]
+    #   | FAILED_LOGIN_ATTEMPTS <unsigned integer>
+    #   | PASSWORD_LOCK_TIME { <unsigned integer> | UNBOUNDED }
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    - match: \b(?i:password)\b
+      scope: keyword.other.sql
+      push: mysql-inside-user-password-clause
+    - match: \b(?i:failed_login_attempts|password_lock_time)\b
+      scope: keyword.other.ddl.sql
+    - match: \b(?i:unbounded)\b
+      scope: constant.language.sql
+    # <alter user statement> ... [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
+    - match: \b(?i:replace)\b
+      scope: keyword.other.sql
+    - match: \b(?i:retain)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-retain-current-password-keyword
+
+  mysql-inside-user-password-clause:
+    - match: \b(?i:expire|history|reuse|require)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-user-password-option-value
+    - include: else-pop
+
+  mysql-maybe-user-password-option-value:
+    # PASSWORD REUSE INTERVAL and PASSWORD REQUIRE CURRENT precede the value
+    - include: mysql-intervals
+    - match: \b(?i:current)\b
+      scope: keyword.other.sql
+    - match: \b(?i:never|optional)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: default-constants
+    - include: else-pop
+
+  mysql-maybe-retain-current-password-keyword:
+    - match: \b(?i:current)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:password)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
+
+  mysql-user-resource-options:
+    # <user resource clause> ::= WITH <resource option> ...
+    # <resource option> ::= MAX_QUERIES_PER_HOUR <count> | MAX_UPDATES_PER_HOUR <count>
+    #   | MAX_CONNECTIONS_PER_HOUR <count> | MAX_USER_CONNECTIONS <count>
+    #   | MAX_STATEMENT_TIME <seconds>
+    # <seconds> ::= <exact numeric literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - mysql-inside-user-resource-with-clause
+
+  mysql-inside-user-resource-with-clause:
+    - include: mysql-user-resource-option-names
+    - include: numbers
+    - include: else-pop
+
+  mysql-user-resource-option-names:
+    - match: \b{{user_resource_options}}\b
+      scope: constant.language.sql
+
+  mysql-user-tls-options:
+    # <tls requirement> ::= REQUIRE { NONE | <tls option> [ [ AND ] <tls option> ] ... }
+    # <tls option> ::= SSL | X509 | CIPHER <string literal> | ISSUER <string literal>
+    #   | SUBJECT <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    - match: \b(?i:require)\b
+      scope: keyword.other.sql
+    - match: \b(?i:and)\b
+      scope: keyword.operator.logical.sql
+    - match: \b{{user_tls_options}}\b
+      scope: constant.language.sql
+    - include: none-constants
+
+  maybe-grantee-list:
+    # <role name> [ <authentication option> ] [ , ... ] (MariaDB GRANT)
+    - meta_prepend: true
+    - include: mysql-authentication-options
+
+  mysql-authentication-options:
+    # <authentication option> ::= IDENTIFIED BY <string literal> | IDENTIFIED BY RANDOM PASSWORD
+    #   | IDENTIFIED BY PASSWORD <string literal>
+    #   | IDENTIFIED { WITH | VIA } <authentication rule> [ OR <authentication rule> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    - match: \b(?i:identified)\b
+      scope: keyword.other.sql
+      push: mysql-inside-user-identified-clause
+
+  mysql-inside-user-identified-clause:
+    - include: mysql-user-auth-by
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-maybe-user-auth-or-list
+        - mysql-maybe-authentication-rule
+        - with-clause-meta
+        - maybe-other-name
+    - match: \b(?i:via)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-maybe-user-auth-list
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: else-pop
+
+  mysql-maybe-user-auth-list:
+    # used by CREATE/ALTER user
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: mysql-maybe-user-auth-or-list
+
+  mysql-maybe-user-auth-or-list:
+    - match: \b(?i:or)\b
+      scope: keyword.operator.logical.sql
+      push:
+        - mysql-maybe-authentication-rule
+        - maybe-other-name
+    - include: else-pop
+
+  mysql-maybe-authentication-rule:
+    # <authentication rule> ::= <plugin name>
+    #   [ { USING | AS } { <string literal> | PASSWORD ( <string literal> ) }
+    #   | BY <string literal> | BY RANDOM PASSWORD ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user#authentication-options
+    - include: mysql-user-auth-by
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: mysql-maybe-authentication-rule-value
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-authentication-rule-value
+    - include: else-pop
+
+  mysql-maybe-authentication-rule-value:
+    - match: \b(?i:password)\b
+      scope: support.function.sql
+      set: maybe-function-call-argument-list
+    - include: maybe-single-string
+
+  mysql-user-auth-by:
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-user-auth-string
+
+  mysql-maybe-user-auth-string:
+    # <string literal> | RANDOM PASSWORD | PASSWORD <string literal>
+    - match: \b(?i:random)\b
+      scope: storage.modifier.mysql
+      set: mysql-maybe-user-random-password
+    - match: \b(?i:password)\b
+      scope: storage.modifier.sql
+    - include: maybe-single-string
+
+  mysql-maybe-user-random-password:
+    - match: \b(?i:password)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  user-privileges:
+    # <privilege type> ::= ALTER | ALTER ROUTINE | CREATE ROUTINE | CREATE TABLESPACE
+    #   | CREATE TEMPORARY TABLES | EVENT | FILE | INDEX | LOCK TABLES | PROCESS | RELOAD
+    #   | REPLICATION CLIENT | REPLICATION SLAVE | SHOW DATABASES | SHOW VIEW | SHUTDOWN | SUPER
+    #   | <dynamic privilege> | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
+    - meta_append: true
+    # (the object words take the scopes of the LOCK TABLES and SHOW statements)
+    - match: \b(?i:lock)\b
+      scope: keyword.other.verb.tcl.sql
+      push: maybe-privilege-target-keyword
+    - match: \b(?i:show)\b
+      scope: keyword.other.verb.session.sql
+      push: mysql-maybe-show-privilege-target
+    - match: \b(?i:shutdown)\b
+      scope: keyword.other.verb.admin.sql
+    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | FLUSH_TABLES
+    #   | SET_ANY_DEFINER | SYSTEM_USER | ...
+    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
+    - match: \b{{dynamic_privileges}}\b
+      scope: constant.language.sql
+    - include: mysql-user-grant-privileges
+
+  maybe-privilege-target-keyword:
+    # CREATE TEMPORARY TABLES, LOCK TABLES
+    - meta_prepend: true
+    - match: \b(?i:tables)\b
+      scope: keyword.other.sql
+
+  mysql-maybe-show-privilege-target:
+    # SHOW DATABASES | SHOW VIEW
+    - match: \b(?i:databases)\b
+      scope: keyword.other.sql
+    - match: \b(?i:view)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+  mysql-user-grant-privileges:
+    # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
+    - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
+      scope: keyword.other.sql
+      push: inside-grant-with-option-clause
 
 ###[ ALGORITHM EXPRESSIONS ]###################################################
 
@@ -3521,332 +3749,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ USER MANAGEMENT EXPRESSIONS ]#############################################
-
-  user-privileges:
-    # <privilege type> ::= ALTER | ALTER ROUTINE | CREATE ROUTINE | CREATE TABLESPACE
-    #   | CREATE TEMPORARY TABLES | EVENT | FILE | INDEX | LOCK TABLES | PROCESS | RELOAD
-    #   | REPLICATION CLIENT | REPLICATION SLAVE | SHOW DATABASES | SHOW VIEW | SHUTDOWN | SUPER
-    #   | <dynamic privilege> | ...
-    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
-    - meta_append: true
-    # (the object words take the scopes of the LOCK TABLES and SHOW statements)
-    - match: \b(?i:lock)\b
-      scope: keyword.other.verb.tcl.sql
-      push: mysql-maybe-lock-privilege-target
-    - match: \b(?i:show)\b
-      scope: keyword.other.verb.session.sql
-      push: mysql-maybe-show-privilege-target
-    - match: \b(?i:shutdown)\b
-      scope: keyword.other.verb.admin.sql
-    # <dynamic privilege> ::= APPLICATION_PASSWORD_ADMIN | BACKUP_ADMIN | FLUSH_TABLES
-    #   | SET_ANY_DEFINER | SYSTEM_USER | ...
-    # https://dev.mysql.com/doc/refman/26.10/en/privileges-provided.html
-    - match: \b{{dynamic_privileges}}\b
-      scope: constant.language.sql
-    - include: mysql-user-grant-privileges
-
-  maybe-privilege-target-keyword:
-    # CREATE TEMPORARY TABLES
-    - meta_prepend: true
-    - match: \b(?i:tables)\b
-      scope: keyword.other.sql
-
-  mysql-maybe-lock-privilege-target:
-    # LOCK TABLES
-    - match: \b(?i:tables)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
-  mysql-maybe-show-privilege-target:
-    # SHOW DATABASES | SHOW VIEW
-    - match: \b(?i:databases)\b
-      scope: keyword.other.sql
-    - match: \b(?i:view)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
-  mysql-user-grant-privileges:
-    # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
-    - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
-      scope: keyword.other.sql
-      push: inside-grant-with-option-clause
-
-  mysql-expect-user-identification-list:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set:
-        - mysql-maybe-user-identification-list
-        - mysql-maybe-user-identification
-        - expect-role-name
-
-  mysql-maybe-user-identification-list:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - mysql-maybe-user-identification
-        - expect-role-name
-    - include: else-pop
-
-  mysql-maybe-user-identification:
-    # <authentication option> ::= IDENTIFIED BY <string literal> | IDENTIFIED BY RANDOM PASSWORD
-    #   | IDENTIFIED BY PASSWORD <string literal>
-    #   | IDENTIFIED { WITH | VIA } <authentication rule> [ OR <authentication rule> ] ...
-    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    - match: \b(?i:identified)\b
-      scope: keyword.other.sql
-      set: mysql-inside-user-identified-clause
-    - include: else-pop
-
-  mysql-inside-user-identified-clause:
-    - include: mysql-user-auth-by
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-maybe-user-auth-or-list
-        - mysql-maybe-authentication-rule
-        - with-clause-meta
-        - maybe-other-name
-    - match: \b(?i:via)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-maybe-user-auth-list
-        - mysql-maybe-authentication-rule
-        - maybe-other-name
-    - include: else-pop
-
-  mysql-maybe-user-auth-list:
-    # used by CREATE/ALTER user
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - mysql-maybe-authentication-rule
-        - maybe-other-name
-    - include: mysql-maybe-user-auth-or-list
-
-  mysql-maybe-user-auth-or-list:
-    - match: \b(?i:or)\b
-      scope: keyword.operator.logical.sql
-      push:
-        - mysql-maybe-authentication-rule
-        - maybe-other-name
-    - include: else-pop
-
-  mysql-maybe-authentication-rule:
-    # <authentication rule> ::= <plugin name>
-    #   [ { USING | AS } { <string literal> | PASSWORD ( <string literal> ) }
-    #   | BY <string literal> | BY RANDOM PASSWORD ]
-    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user#authentication-options
-    - include: mysql-user-auth-by
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: mysql-maybe-authentication-rule-value
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      set: mysql-maybe-authentication-rule-value
-    - include: else-pop
-
-  mysql-maybe-authentication-rule-value:
-    - match: \b(?i:password)\b
-      scope: support.function.sql
-      set: maybe-function-call-argument-list
-    - include: maybe-single-string
-
-  mysql-user-auth-by:
-    - match: \b(?i:by)\b
-      scope: keyword.other.sql
-      set: mysql-maybe-user-auth-string
-
-  mysql-maybe-user-auth-string:
-    # <string literal> | RANDOM PASSWORD | PASSWORD <string literal>
-    - match: \b(?i:random)\b
-      scope: storage.modifier.mysql
-      set: mysql-maybe-user-random-password
-    - match: \b(?i:password)\b
-      scope: storage.modifier.sql
-    - include: maybe-single-string
-
-  mysql-maybe-user-random-password:
-    - match: \b(?i:password)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-admin:
-    - match: \b(?i:admin)\b
-      scope: keyword.other.ddl.sql
-      pop: 1
-    - include: else-pop
-
-  mysql-maybe-for-user:
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      set: expect-role-name
-    - include: else-pop
-
-  mysql-maybe-user-assignment:
-    - match: =
-      scope: keyword.operator.assignment.sql
-      set: expect-role-name
-    - include: else-pop
-
-  mysql-on-privilege-level:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      set: mysql-maybe-privilege-level
-
-  mysql-maybe-privilege-level:
-    # <object type> ::= TABLE | EVENT | FUNCTION | LIBRARY | PROCEDURE
-    # <privilege level> ::= * | *.* | <database name> .* | <database name> . <table name>
-    #   | <table name> | <database name> . <routine name>
-    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
-    # object type
-    - match: \b{{privilege_object_types}}\b
-      scope: keyword.other.sql
-    # wildcard privilege level
-    - match: (\*)\s*(?:(\.)\s*(\*))?
-      scope: meta.other-name.sql
-      captures:
-        1: constant.other.wildcard.asterisk.sql
-        2: punctuation.accessor.dot.sql
-        3: constant.other.wildcard.asterisk.sql
-      pop: 1
-    # named privilege level: database, table or method
-    - include: maybe-other-name
-
-  mysql-user-option-list:
-    - include: mysql-user-account-options
-    - include: mysql-user-default-role-options
-    - include: mysql-user-password-options
-    - include: mysql-user-resource-options
-    - include: mysql-user-tls-options
-    - include: mysql-comment-keywords
-    - include: mysql-time-units
-    - include: numbers
-    - include: strings
-    - include: pop-before-reserved-word
-
-  mysql-user-account-options:
-    # <account lock option> ::= ACCOUNT LOCK | ACCOUNT UNLOCK
-    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    - match: \b(?i:account)\b
-      scope: keyword.other.ddl.sql
-    - match: \b(?i:unlock|lock)\b
-      scope: constant.language.sql
-    # [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
-    - match: \b(?i:attribute)\b
-      scope: variable.parameter.sql
-      push: mysql-maybe-comment-value
-
-  mysql-user-default-role-options:
-    # DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
-    - match: \b(?i:default)\b
-      scope: keyword.other.sql
-      push: mysql-inside-user-default-role-clause
-
-  mysql-inside-user-default-role-clause:
-    # <user default role clause> ::= DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
-    - match: \b(?i:role)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-role-name-list
-        - mysql-expect-role-name-or-all
-    - include: else-pop
-
-  mysql-expect-role-name-or-all:
-    - include: all-constant
-    - include: none-constant
-    - include: expect-role-name
-
-  mysql-user-password-options:
-    # <password option> ::= PASSWORD EXPIRE [ DEFAULT | NEVER | INTERVAL <unsigned integer> DAY ]
-    #   | PASSWORD HISTORY { DEFAULT | <unsigned integer> }
-    #   | PASSWORD REUSE INTERVAL { DEFAULT | <unsigned integer> DAY }
-    #   | PASSWORD REQUIRE CURRENT [ DEFAULT | OPTIONAL ]
-    #   | FAILED_LOGIN_ATTEMPTS <unsigned integer>
-    #   | PASSWORD_LOCK_TIME { <unsigned integer> | UNBOUNDED }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    - match: \b(?i:password)\b
-      scope: keyword.other.sql
-      push: mysql-inside-user-password-clause
-    - match: \b(?i:failed_login_attempts|password_lock_time)\b
-      scope: keyword.other.ddl.sql
-    - match: \b(?i:unbounded)\b
-      scope: constant.language.sql
-    # <alter user statement> ... [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
-    - match: \b(?i:replace)\b
-      scope: keyword.other.sql
-    - match: \b(?i:retain)\b
-      scope: keyword.other.sql
-      push: mysql-maybe-retain-current-password-keyword
-
-  mysql-inside-user-password-clause:
-    - match: \b(?i:expire|history|reuse|require)\b
-      scope: keyword.other.sql
-      set: mysql-maybe-user-password-option-value
-    - include: else-pop
-
-  mysql-maybe-user-password-option-value:
-    # PASSWORD REUSE INTERVAL and PASSWORD REQUIRE CURRENT precede the value
-    - include: mysql-intervals
-    - match: \b(?i:current)\b
-      scope: keyword.other.sql
-    - match: \b(?i:never|optional)\b
-      scope: constant.language.sql
-      pop: 1
-    - include: default-constants
-    - include: else-pop
-
-  mysql-maybe-retain-current-password-keyword:
-    - match: \b(?i:current)\b
-      scope: storage.modifier.mysql
-    - match: \b(?i:password)\b
-      scope: storage.modifier.mysql
-      pop: 1
-    - include: else-pop
-
-  mysql-user-resource-options:
-    # <user resource clause> ::= WITH <resource option> ...
-    # <resource option> ::= MAX_QUERIES_PER_HOUR <count> | MAX_UPDATES_PER_HOUR <count>
-    #   | MAX_CONNECTIONS_PER_HOUR <count> | MAX_USER_CONNECTIONS <count>
-    #   | MAX_STATEMENT_TIME <seconds>
-    # <seconds> ::= <exact numeric literal>
-    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - mysql-inside-user-resource-with-clause
-
-  mysql-inside-user-resource-with-clause:
-    - include: mysql-user-resource-option-names
-    - include: numbers
-    - include: else-pop
-
-  mysql-user-resource-option-names:
-    - match: \b{{user_resource_options}}\b
-      scope: constant.language.sql
-
-  mysql-user-tls-options:
-    # <tls requirement> ::= REQUIRE { NONE | <tls option> [ [ AND ] <tls option> ] ... }
-    # <tls option> ::= SSL | X509 | CIPHER <string literal> | ISSUER <string literal>
-    #   | SUBJECT <string literal>
-    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
-    - match: \b(?i:require)\b
-      scope: keyword.other.sql
-    - match: \b(?i:and)\b
-      scope: keyword.operator.logical.sql
-    - match: \b{{user_tls_options}}\b
-      scope: constant.language.sql
-    - include: none-constants
-
 ###[ LIKE PREDICATES ]#########################################################
 
   inside-like-single-quoted-string-without-escape:
@@ -4250,8 +4152,8 @@ variables:
     | option_tracker_(?:observer|updater) | replication_applier | resource_group_user
     | sensitive_variables_observer | set_any_definer | show_routine | skip_query_rewrite
     | system_user | transaction_gtid_tag )
-  grant_operations_end: (?i:grant|to|with)
-  privilege_object_types: (?i:table|function|procedure|package|library)
+  # <object type> of GRANT (TABLE and routine types: base)
+  grant_object_types: (?i:package|library)
   user_resource_options: |-
     (?xi: max_queries_per_hour | max_updates_per_hour
     | max_connections_per_hour | max_user_connections

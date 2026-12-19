@@ -21888,6 +21888,22 @@ REVOKE ALTER ANY SECURITY POLICY FROM u;
 --                        ^^^^^^ keyword.other.ddl.sql
 --                                    ^ meta.role-name.sql
 
+-- REVOKE <permission> ON <securable> TO <principal> , <principal> CASCADE AS <principal> ;
+REVOKE SELECT ON t TO u1, u2 CASCADE AS r;
+-- <- meta.statement.revoke.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                       ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^ keyword.other.verb.dml.sql
+--            ^^ keyword.other.sql
+--               ^ meta.table-name.sql
+--                 ^^ keyword.other.sql
+--                    ^^ meta.role-name.sql
+--                      ^ punctuation.separator.sequence.sql
+--                        ^^ meta.role-name.sql
+--                           ^^^^^^^ keyword.other.sql
+--                                   ^^ keyword.operator.assignment.as.sql
+--                                      ^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements
 -- ----------------------------------------------------------------------------

@@ -10400,7 +10400,7 @@ GRANT r TO u WITH ADMIN OPTION;
 --           ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                            ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.dcl.sql
---    ^ meta.other-name.sql
+--    ^ meta.role-name.sql
 --      ^^ keyword.other.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
@@ -10527,9 +10527,9 @@ GRANT r1, r2 TO u;
 --^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --               ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^ meta.other-name.sql
+--    ^^ meta.role-name.sql
 --      ^ punctuation.separator.sequence.sql
---        ^^ meta.other-name.sql
+--        ^^ meta.role-name.sql
 --           ^^ keyword.other.sql
 --              ^ meta.role-name.sql
 --               ^ punctuation.terminator.statement.sql
@@ -10593,9 +10593,9 @@ GRANT r1, r2 TO u GRANTED BY CURRENT_USER;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                       ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^ meta.other-name.sql
+--    ^^ meta.role-name.sql
 --      ^ punctuation.separator.sequence.sql
---        ^^ meta.other-name.sql
+--        ^^ meta.role-name.sql
 --           ^^ keyword.other.sql
 --              ^ meta.role-name.sql
 --                ^^^^^^^ keyword.other.dcl.sql
@@ -10608,7 +10608,7 @@ GRANT r TO u GRANTED
 -- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --^^^ keyword.other.verb.dcl.sql
---    ^ meta.other-name.sql
+--    ^ meta.role-name.sql
 --      ^^ keyword.other.sql
 --         ^ meta.role-name.sql
 --           ^^^^^^^ keyword.other.dcl.sql
@@ -11341,7 +11341,7 @@ REVOKE r FROM u CASCADE;
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                     ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^ meta.other-name.sql
+--     ^ meta.role-name.sql
 --       ^^^^ keyword.other.sql
 --            ^ meta.role-name.sql
 --              ^^^^^^^ keyword.other.sql
@@ -11356,7 +11356,7 @@ REVOKE ADMIN OPTION FOR r FROM u RESTRICT;
 --     ^^^^^ keyword.other.sql
 --           ^^^^^^ keyword.other.sql
 --                  ^^^ keyword.other.sql
---                      ^ meta.other-name.sql
+--                      ^ meta.role-name.sql
 --                        ^^^^ keyword.other.sql
 --                             ^ meta.role-name.sql
 --                               ^^^^^^^^ keyword.other.sql
@@ -11385,7 +11385,7 @@ REVOKE r FROM u1, u2 GRANTED BY CURRENT_ROLE CASCADE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                                  ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^ meta.other-name.sql
+--     ^ meta.role-name.sql
 --       ^^^^ keyword.other.sql
 --            ^^ meta.role-name.sql
 --              ^ punctuation.separator.sequence.sql
@@ -11395,6 +11395,18 @@ REVOKE r FROM u1, u2 GRANTED BY CURRENT_ROLE CASCADE;
 --                              ^^^^^^^^^^^^ support.function.user.sql
 --                                           ^^^^^^^ keyword.other.sql
 --                                                  ^ punctuation.terminator.statement.sql
+
+-- REVOKE <role revoked> FROM <grantee> , PUBLIC CASCADE
+REVOKE r FROM u, PUBLIC CASCADE;
+-- <- meta.statement.revoke.sql keyword.other.verb.dcl.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                             ^ punctuation.terminator.statement.sql - meta.statement
+--     ^ meta.role-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.role-name.sql
+--             ^ punctuation.separator.sequence.sql
+--               ^^^^^^ constant.language.public.sql
+--                      ^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements

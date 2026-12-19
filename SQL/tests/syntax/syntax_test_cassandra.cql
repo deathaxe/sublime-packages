@@ -3219,7 +3219,7 @@ GRANT r1 TO r2;
 --^^^^^^^^^^^^ meta.statement.grant.sql
 --            ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^^ meta.other-name.sql
+--    ^^ meta.role-name.sql
 --       ^^ keyword.other.sql
 --          ^^ meta.role-name.sql
 --            ^ punctuation.terminator.statement.sql
@@ -3297,10 +3297,13 @@ GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE k TO r;
 
 -- GRANT EXECUTE ON FUNCTION <function name> ( <cql type> ) TO <role name>
 GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
--- <- meta.statement.grant.sql keyword.other.verb.dcl.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
---                                      ^ - meta.statement
---^^^ keyword.other.verb.dcl.sql
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql - meta.function
+--^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
+--               ^^^^^^^^^ meta.statement.grant.sql meta.function.sql
+--                        ^^^^ meta.statement.grant.sql meta.function.identifier.sql
+--                            ^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql
+--                                 ^^^^^ meta.statement.grant.sql - meta.function
+--                                      ^ punctuation.terminator.statement.sql - meta.statement
 --    ^^^^^^^ keyword.other.verb.control.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.sql
@@ -3312,7 +3315,6 @@ GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 --                                ^ punctuation.section.group.end.sql
 --                                  ^^ keyword.other.sql
 --                                     ^ meta.role-name.sql
---                                      ^ punctuation.terminator.statement.sql
 
 -- GRANT ALL PERMISSIONS ON ALL KEYSPACES TO <role name>
 GRANT ALL
@@ -3737,7 +3739,7 @@ REVOKE r1 FROM r2;
 --^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --               ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^^ meta.other-name.sql
+--     ^^ meta.role-name.sql
 --        ^^^^ keyword.other.sql
 --             ^^ meta.role-name.sql
 --               ^ punctuation.terminator.statement.sql

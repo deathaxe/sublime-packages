@@ -631,7 +631,7 @@ contexts:
     #   | WITH CHECK ( <expression> )
     # see <create policy statement>, <alter policy statement>
     # https://www.postgresql.org/docs/current/sql-createpolicy.html
-    - include: to-user-clauses
+    - include: to-grantee-clauses
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: maybe-group
@@ -3872,6 +3872,99 @@ contexts:
     - match: \]
       scope: punctuation.section.brackets.end.psql
 
+###[ ACCESS CONTROL EXPRESSIONS ]##############################################
+
+  inside-grant-on-clause:
+    # <grant on clause> ::= ON { <grant object> | <abbreviated grant object> }
+    # <grant object> ::= [ TABLE ] <table name> [ , ... ]
+    #   | ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES } IN SCHEMA <schema name>
+    #   | { DATABASE | DOMAIN | FOREIGN DATA WRAPPER | FOREIGN SERVER | FUNCTION | PROCEDURE
+    #   | ROUTINE | LANGUAGE | LARGE OBJECT | PARAMETER | SCHEMA | SEQUENCE | TABLESPACE | TYPE }
+    #   <object name> [ , ... ]
+    # https://www.postgresql.org/docs/current/sql-grant.html
+    - meta_prepend: true
+    - match: \b(?i:all)\b
+      scope: keyword.other.sql
+      set: pgsql-inside-grant-on-all-clause
+    # <abbreviated grant object> ::= TABLES | SEQUENCES | FUNCTIONS | ROUTINES | TYPES | SCHEMAS
+    # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
+    - match: \b(?:{{plural_object_types}}|(?i:types|schemas))\b
+      scope: keyword.other.sql
+      pop: 1
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.sql
+      set: pgsql-inside-grant-on-foreign-clause
+    - match: \b(?i:large)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-large-object-keyword
+
+  pgsql-inside-grant-on-all-clause:
+    # ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES }
+    #   IN SCHEMA <schema name> [ , ... ]
+    - match: \b{{plural_object_types}}\b
+      scope: keyword.other.sql
+    - match: \b(?i:in)\b
+      scope: keyword.other.sql
+    - match: \b(?i:schema)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-database-name-list
+        - expect-database-name
+    - include: else-pop
+
+  pgsql-inside-grant-on-foreign-clause:
+    # FOREIGN DATA WRAPPER | FOREIGN SERVER
+    - match: \b(?i:data)\b
+      scope: keyword.other.sql
+    - match: \b(?i:wrapper|server)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-other-name-list
+        - maybe-other-name
+    - include: else-pop
+
+  pgsql-maybe-large-object-keyword:
+    # LARGE OBJECT <large object oid> [ , ... ]
+    - match: \b(?i:object)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-large-object-oid-list
+    - include: else-pop
+
+  pgsql-maybe-large-object-oid-list:
+    - include: numbers
+    - include: comma-separators
+    - include: else-pop
+
+  inside-grant-with-option-clause:
+    # <grant with option clause> ::= WITH { GRANT | ADMIN | INHERIT | SET }
+    #   { OPTION | TRUE | FALSE }
+    # https://www.postgresql.org/docs/current/sql-grant.html
+    - meta_prepend: true
+    - match: \b(?i:true|false)\b
+      scope: constant.language.boolean.psql
+      pop: 1
+
+  user-privileges:
+    # <grant statement> ::= GRANT { <privilege> [ , ... ] | ALL [ PRIVILEGES ] }
+    #   ON <grant object> TO <role specification> [ , ... ] [ WITH GRANT OPTION ]
+    #   [ GRANTED BY <role specification> ]
+    #   | GRANT <role name> [ , ... ] TO <role specification> [ , ... ]
+    #   [ WITH { ADMIN | INHERIT | SET } { OPTION | TRUE | FALSE } ] [ GRANTED BY ... ]
+    # <privilege> ::= SELECT | INSERT | UPDATE | DELETE | TRUNCATE | REFERENCES | TRIGGER
+    #   | MAINTAIN | USAGE | CREATE | CONNECT | TEMPORARY | TEMP | EXECUTE | SET | ALTER SYSTEM
+    # https://www.postgresql.org/docs/current/sql-grant.html
+    - meta_prepend: true
+    # (the privilege takes the scope of the SET statement)
+    - match: \b(?i:set)\b
+      scope: keyword.other.verb.session.sql
+
+  maybe-privilege-target-keyword:
+    # ALTER SYSTEM (the privilege takes the scopes of the ALTER SYSTEM statement)
+    # https://www.postgresql.org/docs/current/sql-grant.html
+    - meta_prepend: true
+    - match: \b(?i:system)\b
+      scope: keyword.other.sql
+
 ###[ COLUMN EXPRESSIONS ]######################################################
 
   column-modifiers:
@@ -4103,98 +4196,6 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
-
-###[ USER MANAGEMENT EXPRESSIONS ]#############################################
-
-  user-management-expressions:
-    # <grant statement> ::= GRANT { <privilege> [ , ... ] | ALL [ PRIVILEGES ] }
-    #   ON <grant object> TO <role specification> [ , ... ] [ WITH GRANT OPTION ]
-    #   [ GRANTED BY <role specification> ]
-    #   | GRANT <role name> [ , ... ] TO <role specification> [ , ... ]
-    #   [ WITH { ADMIN | INHERIT | SET } { OPTION | TRUE | FALSE } ] [ GRANTED BY ... ]
-    # <privilege> ::= SELECT | INSERT | UPDATE | DELETE | TRUNCATE | REFERENCES | TRIGGER
-    #   | MAINTAIN | USAGE | CREATE | CONNECT | TEMPORARY | TEMP | EXECUTE | SET | ALTER SYSTEM
-    # https://www.postgresql.org/docs/current/sql-grant.html
-    - meta_prepend: true
-    - match: \b(?i:set)\b
-      scope: keyword.other.verb.session.sql
-
-  inside-grant-on-clause:
-    # <grant on clause> ::= ON { <grant object> | <abbreviated grant object> }
-    # <grant object> ::= [ TABLE ] <table name> [ , ... ]
-    #   | ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES } IN SCHEMA <schema name>
-    #   | { DATABASE | DOMAIN | FOREIGN DATA WRAPPER | FOREIGN SERVER | FUNCTION | PROCEDURE
-    #   | ROUTINE | LANGUAGE | LARGE OBJECT | PARAMETER | SCHEMA | SEQUENCE | TABLESPACE | TYPE }
-    #   <object name> [ , ... ]
-    # https://www.postgresql.org/docs/current/sql-grant.html
-    - meta_prepend: true
-    - match: \b(?i:all)\b
-      scope: keyword.other.sql
-      set: pgsql-inside-grant-on-all-clause
-    # <abbreviated grant object> ::= TABLES | SEQUENCES | FUNCTIONS | ROUTINES | TYPES | SCHEMAS
-    # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
-    - match: \b(?:{{plural_object_types}}|(?i:types|schemas))\b
-      scope: keyword.other.sql
-      pop: 1
-    - match: \b(?i:foreign)\b
-      scope: keyword.other.sql
-      set: pgsql-inside-grant-on-foreign-clause
-    - match: \b(?i:large)\b
-      scope: keyword.other.sql
-      set: pgsql-maybe-large-object-keyword
-
-  pgsql-inside-grant-on-all-clause:
-    # ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES }
-    #   IN SCHEMA <schema name> [ , ... ]
-    - match: \b{{plural_object_types}}\b
-      scope: keyword.other.sql
-    - match: \b(?i:in)\b
-      scope: keyword.other.sql
-    - match: \b(?i:schema)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-database-name-list
-        - expect-database-name
-    - include: else-pop
-
-  pgsql-inside-grant-on-foreign-clause:
-    # FOREIGN DATA WRAPPER | FOREIGN SERVER
-    - match: \b(?i:data)\b
-      scope: keyword.other.sql
-    - match: \b(?i:wrapper|server)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-other-name-list
-        - maybe-other-name
-    - include: else-pop
-
-  pgsql-maybe-large-object-keyword:
-    # LARGE OBJECT <large object oid> [ , ... ]
-    - match: \b(?i:object)\b
-      scope: keyword.other.sql
-      set: pgsql-maybe-large-object-oid-list
-    - include: else-pop
-
-  pgsql-maybe-large-object-oid-list:
-    - include: numbers
-    - include: comma-separators
-    - include: else-pop
-
-  inside-grant-with-option-clause:
-    # <grant with option clause> ::= WITH { GRANT | ADMIN | INHERIT | SET }
-    #   { OPTION | TRUE | FALSE }
-    # https://www.postgresql.org/docs/current/sql-grant.html
-    - meta_prepend: true
-    - match: \b(?i:true|false)\b
-      scope: constant.language.boolean.psql
-      pop: 1
-
-  maybe-privilege-target-keyword:
-    # ALTER SYSTEM (the privilege takes the scopes of the ALTER SYSTEM statement)
-    # https://www.postgresql.org/docs/current/sql-grant.html
-    - meta_prepend: true
-    - match: \b(?i:system)\b
-      scope: keyword.other.sql
 
 ###[ IF EXISTS PREDICATES ]####################################################
 

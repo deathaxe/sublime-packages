@@ -4195,6 +4195,109 @@ contexts:
     - meta_scope: meta.clause.without.sql
     - include: immediately-pop
 
+###[ ACCESS CONTROL STATEMENTS ]###############################################
+
+  grant-statement:
+    # <grant statement> ::= <grant privilege statement> | <grant role statement>
+    # <grant privilege statement> ::= GRANT <privileges> TO <grantee> [ { , <grantee> }... ]
+    #   [ WITH HIERARCHY OPTION ] [ WITH GRANT OPTION ] [ GRANTED BY <grantor> ]
+    # <privileges> ::= <object privileges> ON <object name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-privilege-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#privileges
+    - match: \b(?i:grant)\b
+      scope: keyword.other.verb.dcl.sql
+      set:
+        - grant-meta
+        - inside-grant-statement
+
+  grant-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.grant.sql
+    - include: immediately-pop
+
+  inside-grant-statement:
+    # <grant role statement> ::= GRANT <role name> [ { , <role name> }... ]
+    #   TO <grantee> [ { , <grantee> }... ] [ WITH ADMIN OPTION ] [ GRANTED BY <grantor> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
+    - include: to-grantee-clauses
+    - include: inside-access-control-statement
+
+  revoke-statement:
+    # <revoke statement> ::= <revoke privilege statement> | <revoke role statement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-statement
+    - match: \b(?i:revoke)\b
+      scope: keyword.other.verb.dcl.sql
+      set:
+        - revoke-meta
+        - inside-revoke-statement
+        - maybe-revoke-option-extension
+        - maybe-if-exists-clause
+
+  inside-revoke-statement:
+    # <revoke privilege statement> ::= REVOKE [ <revoke option extension> ] <privileges>
+    #   FROM <grantee> [ { , <grantee> }... ] [ GRANTED BY <grantor> ] <drop behavior>
+    # <revoke role statement> ::= REVOKE [ ADMIN OPTION FOR ] <role name>
+    #   [ { , <role name> }... ] FROM <grantee> [ { , <grantee> }... ]
+    #   [ GRANTED BY <grantor> ] <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-privilege-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-role-statement
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-grantee-list
+        - expect-grantee
+    - include: inside-access-control-statement
+
+  inside-access-control-statement:
+    # <access control statement> ::= { <object privileges> ON <object name>
+    #   | <role name> [ , ... ] } [ WITH { GRANT | HIERARCHY | ADMIN } OPTION ]
+    #   [ GRANTED BY <grantor> ] [ <drop behavior> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-privilege-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
+    # (the rest of GRANT and REVOKE, T-SQL DENY; TO | FROM <grantee> lists are their own)
+    - include: comma-separators
+    - include: grant-on-clauses
+    # <grantor> ::= CURRENT_USER | CURRENT_ROLE
+    # (GRANTED BY <grantor> belongs to GRANT and REVOKE)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantor
+    - match: \b(?i:granted)\b
+      scope: keyword.other.dcl.sql
+      push: inside-granted-by-clause
+    # see <drop behavior> (of REVOKE)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
+    - include: behaviors
+    # see <grant privilege statement>, <grant role statement>
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - inside-grant-with-clause
+    - include: user-privileges
+    - include: pop-before-reserved-word
+    # see <grant role statement>, <revoke role statement>
+    - include: role-names
+
+  maybe-revoke-option-extension:
+    # <revoke option extension> ::= GRANT OPTION FOR | HIERARCHY OPTION FOR
+    # (ADMIN OPTION FOR belongs to <revoke role statement>)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-option-extension
+    - match: \b{{grant_option_kinds}}\b
+      scope: keyword.other.sql
+      set: maybe-revoke-option-for-keyword
+    - include: else-pop
+
+  maybe-revoke-option-for-keyword:
+    - match: \b(?i:option)\b
+      scope: keyword.other.sql
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+  revoke-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.revoke.sql
+    - include: immediately-pop
+
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
   shutdown-meta:
@@ -5374,85 +5477,6 @@ contexts:
     - meta_scope: meta.statement.prepare.sql
     - include: immediately-pop
 
-###[ GRANT STATEMENTS ]########################################################
-
-  grant-statement:
-    # <grant statement> ::= <grant privilege statement> | <grant role statement>
-    # <grant privilege statement> ::= GRANT <privileges> TO <grantee> [ { , <grantee> }... ]
-    #   [ WITH HIERARCHY OPTION ] [ WITH GRANT OPTION ] [ GRANTED BY <grantor> ]
-    # <privileges> ::= <object privileges> ON <object name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-privilege-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#privileges
-    - match: \b(?i:grant)\b
-      scope: keyword.other.verb.dcl.sql
-      set:
-        - grant-meta
-        - inside-grant-statement
-
-  grant-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.grant.sql
-    - include: immediately-pop
-
-  inside-grant-statement:
-    # <grant role statement> ::= GRANT <role name> [ { , <role name> }... ]
-    #   TO <grantee> [ { , <grantee> }... ] [ WITH ADMIN OPTION ] [ GRANTED BY <grantor> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-grantee-list
-        - expect-grantee
-    - include: user-management-expressions
-
-###[ REVOKE STATEMENTS ]#######################################################
-
-  revoke-statement:
-    # <revoke statement> ::= <revoke privilege statement> | <revoke role statement>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-statement
-    - match: \b(?i:revoke)\b
-      scope: keyword.other.verb.dcl.sql
-      set:
-        - revoke-meta
-        - inside-revoke-statement
-        - maybe-revoke-option-extension
-
-  inside-revoke-statement:
-    # <revoke privilege statement> ::= REVOKE [ <revoke option extension> ] <privileges>
-    #   FROM <grantee> [ { , <grantee> }... ] [ GRANTED BY <grantor> ] <drop behavior>
-    # <revoke role statement> ::= REVOKE [ ADMIN OPTION FOR ] <role name>
-    #   [ { , <role name> }... ] FROM <grantee> [ { , <grantee> }... ]
-    #   [ GRANTED BY <grantor> ] <drop behavior>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-privilege-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-role-statement
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-grantee-list
-        - expect-grantee
-    - include: user-management-expressions
-
-  maybe-revoke-option-extension:
-    # <revoke option extension> ::= GRANT OPTION FOR | HIERARCHY OPTION FOR
-    # (ADMIN OPTION FOR belongs to <revoke role statement>)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#revoke-option-extension
-    - match: \b{{grant_option_kinds}}\b
-      scope: keyword.other.sql
-      set: maybe-revoke-option-for-keyword
-    - include: else-pop
-
-  maybe-revoke-option-for-keyword:
-    - match: \b(?i:option)\b
-      scope: keyword.other.sql
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-    - include: else-pop
-
-  revoke-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.revoke.sql
-    - include: immediately-pop
-
 ###[ TRANSACTION STATEMENTS ]##################################################
 
   transaction-statement:
@@ -5864,6 +5888,141 @@ contexts:
     - include: sort-order-keywords
     - include: expressions-or-column-names
     - include: reserved-words
+
+###[ ACCESS CONTROL EXPRESSIONS ]##############################################
+
+  grant-as-clauses:
+    # used by MySQL and T-SQL
+    # <grant as clause> ::= AS <role name>
+    # (the grantor of GRANT, not ISO: MySQL, T-SQL)
+    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#as-principal
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-role-name
+
+  grant-on-clauses:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: inside-grant-on-clause
+
+  inside-grant-on-clause:
+    # <grant on clause> ::= ON <object name>
+    # see <specific routine designator>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
+    - match: \b{{routine_type_modifiers}}\b
+      scope: keyword.other.sql
+    - match: \b{{routine_types}}\b
+      scope: keyword.other.sql
+      set:
+        - maybe-for-type-clause
+        - function-meta
+        - maybe-function-signature
+        - expect-function-signature-name
+    # (lists of objects: PostgreSQL)
+    - match: \b(?i:character|property)\b
+      scope: keyword.other.sql
+    # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name>
+    #   | ...
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
+    # (lists of names: PostgreSQL)
+    - match: \b{{grant_object_types}}\b
+      scope: keyword.other.sql
+      set:
+        - maybe-other-name-list
+        - maybe-other-name
+    # target tables
+    - match: \b(?i:table)\b
+      scope: keyword.other.sql
+    - match: (?=\S)
+      set:
+        - maybe-table-name-sequence
+        - expect-table-name
+
+  inside-grant-with-clause:
+    # WITH { GRANT | HIERARCHY | ADMIN } OPTION
+    - match: \b{{grant_option_kinds}}\b
+      scope: keyword.other.sql
+      set: inside-grant-with-option-clause
+    - include: else-pop
+
+  inside-grant-with-option-clause:
+    # <grant with option clause> ::= WITH { GRANT | HIERARCHY | ADMIN } OPTION
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-privilege-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
+    - match: \b(?i:option)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  inside-granted-by-clause:
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      set: expect-role-name
+    - include: else-pop
+
+  to-grantee-clauses:
+    # TO <grantee> [ , ... ] (GRANT, PostgreSQL CREATE POLICY, MySQL RENAME USER)
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-grantee-list
+        - expect-grantee
+
+  maybe-grantee-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-grantee
+    - include: else-pop
+
+  expect-grantee:
+    # <grantee> ::= PUBLIC | <role name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantee
+    - match: \b(?i:public)\b
+      scope: constant.language.public.sql
+      pop: 1
+    - include: expect-role-name
+
+  user-privileges:
+    # <object privileges> ::= ALL PRIVILEGES | <action> [ { , <action> }... ]
+    # <action> ::= SELECT | SELECT ( <column name list> )
+    #   | DELETE | INSERT [ ( <column name list> ) ]
+    #   | UPDATE [ ( <column name list> ) ] | REFERENCES [ ( <column name list> ) ]
+    #   | USAGE | TRIGGER | UNDER | EXECUTE
+    # (ALL without PRIVILEGES, TRUNCATE and ALTER | CREATE | DROP ... are vendor extensions)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-privileges
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#action
+    - include: column-name-lists
+    - match: \b(?i:all)\b
+      scope: keyword.other.sql
+      push: maybe-all-privileges-keyword
+    # privileges named after the statement they allow take its scopes: the verb, then the
+    # object type as in DDL statements
+    - match: \b(?i:alter|create|drop)\b
+      scope: keyword.other.verb.ddl.sql
+      push: maybe-privilege-target-keyword
+    - match: \b(?i:select|insert|update|delete|truncate)\b
+      scope: keyword.other.verb.dml.sql
+    - match: \b(?i:execute)\b
+      scope: keyword.other.verb.control.sql
+      push: maybe-privilege-target-keyword
+    # privileges which are no statements
+    - match: \b(?:{{privilege_keywords}}|{{additional_privilege_keywords}})\b
+      scope: keyword.other.sql
+
+  maybe-all-privileges-keyword:
+    - match: \b(?i:privileges)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-privilege-target-keyword:
+    # the object type of ALTER | CREATE | DROP | EXECUTE <object type> privileges
+    - include: ddl-target-modifiers
+    - match: \b(?:{{ddl_target_other}}|{{ddl_target_function}}|(?i:index|table))\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -7874,165 +8033,6 @@ contexts:
       scope: keyword.other.unit.sql
       pop: 1
 
-###[ USER MANAGEMENT EXPRESSIONS ]#############################################
-
-  user-management-expressions:
-    - include: comma-separators
-    - include: grant-on-clauses
-    # <grantor> ::= CURRENT_USER | CURRENT_ROLE
-    # (GRANTED BY <grantor> belongs to GRANT and REVOKE)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantor
-    - match: \b(?i:granted)\b
-      scope: keyword.other.dcl.sql
-      push: inside-granted-by-clause
-    # see <drop behavior> (of REVOKE)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
-    - match: \b{{drop_behaviors}}\b
-      scope: keyword.other.sql
-    # see <grant privilege statement>, <grant role statement>
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-grant-with-clause
-    - include: user-privileges
-    - include: pop-before-reserved-word
-    - include: other-names
-
-  grant-as-clauses:
-    # used by MySQL and T-SQL
-    # <grant as clause> ::= AS <role name>
-    # (the grantor of GRANT, not ISO: MySQL, T-SQL)
-    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#as-principal
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: expect-role-name
-
-  grant-on-clauses:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: inside-grant-on-clause
-
-  inside-grant-on-clause:
-    # <grant on clause> ::= ON <object name>
-    # see <specific routine designator>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
-    - match: \b{{routine_type_modifiers}}\b
-      scope: keyword.other.sql
-    - match: \b{{routine_types}}\b
-      scope: keyword.other.sql
-      set:
-        - maybe-for-type-clause
-        - function-meta
-        - maybe-function-signature
-        - expect-function-signature-name
-    # (lists of objects: PostgreSQL)
-    - match: \b(?i:character|property)\b
-      scope: keyword.other.sql
-    # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name>
-    #   | ...
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
-    - match: \b{{grant_object_types}}\b
-      scope: keyword.other.sql
-      set: maybe-other-name
-    # target tables
-    - match: \b(?i:table)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-table-name-sequence
-        - expect-table-name
-    - match: (?=\S)
-      set:
-        - maybe-table-name-sequence
-        - expect-table-name
-
-  inside-grant-with-clause:
-    # WITH { GRANT | HIERARCHY | ADMIN } OPTION
-    - match: \b{{grant_option_kinds}}\b
-      scope: keyword.other.sql
-      set: inside-grant-with-option-clause
-    - include: else-pop
-
-  inside-grant-with-option-clause:
-    # <grant with option clause> ::= WITH { GRANT | HIERARCHY | ADMIN } OPTION
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-privilege-statement
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grant-role-statement
-    - match: \b(?i:option)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  inside-granted-by-clause:
-    - match: \b(?i:by)\b
-      scope: keyword.other.sql
-      set: expect-role-name
-    - include: else-pop
-
-  user-privileges:
-    # <object privileges> ::= ALL PRIVILEGES | <action> [ { , <action> }... ]
-    # <action> ::= SELECT | SELECT ( <column name list> )
-    #   | DELETE | INSERT [ ( <column name list> ) ]
-    #   | UPDATE [ ( <column name list> ) ] | REFERENCES [ ( <column name list> ) ]
-    #   | USAGE | TRIGGER | UNDER | EXECUTE
-    # (ALL without PRIVILEGES, TRUNCATE and ALTER | CREATE | DROP ... are vendor extensions)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-privileges
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#action
-    - include: column-name-lists
-    - match: \b(?i:all)\b
-      scope: keyword.other.sql
-      push: maybe-all-privileges-keyword
-    # privileges named after the statement they allow take its scopes: the verb, then the
-    # object type as in DDL statements
-    - match: \b(?i:alter|create|drop)\b
-      scope: keyword.other.verb.ddl.sql
-      push: maybe-privilege-target-keyword
-    - match: \b(?i:select|insert|update|delete|truncate)\b
-      scope: keyword.other.verb.dml.sql
-    - match: \b(?i:execute)\b
-      scope: keyword.other.verb.control.sql
-      push: maybe-privilege-target-keyword
-    # privileges which are no statements
-    - match: \b(?:{{privilege_keywords}}|{{additional_privilege_keywords}})\b
-      scope: keyword.other.sql
-
-  maybe-all-privileges-keyword:
-    - match: \b(?i:privileges)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-privilege-target-keyword:
-    # the object type of ALTER | CREATE | DROP | EXECUTE <object type> privileges
-    - include: ddl-target-modifiers
-    - match: \b(?:{{ddl_target_other}}|{{ddl_target_function}}|(?i:index|table))\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  to-user-clauses:
-    # used by MySQL and PostgreSQL
-    # TO <grantee> of other statements (PostgreSQL CREATE POLICY, MySQL RENAME USER)
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-grantee-list
-        - expect-grantee
-
-  maybe-grantee-list:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-grantee
-    - include: else-pop
-
-  expect-grantee:
-    # <grantee> ::= PUBLIC | <role name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantee
-    - match: \b(?i:public)\b
-      scope: constant.language.public.sql
-      pop: 1
-    - include: expect-role-name
-
 ###[ IF EXISTS PREDICATES ]####################################################
 
   exists-keywords:
@@ -9721,7 +9721,6 @@ contexts:
     - include: immediately-pop
 
   role-names:
-    # used by MySQL
     # <role name>, <user name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-name
     - match: '{{name_begin}}'

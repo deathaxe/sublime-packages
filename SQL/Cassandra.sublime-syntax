@@ -676,6 +676,63 @@ contexts:
     - meta_scope: meta.mapping.key.cql
     - include: immediately-pop
 
+###[ ACCESS CONTROL EXPRESSIONS ]##############################################
+
+  inside-grant-on-clause:
+    # <grant on clause> ::= ON <resource>
+    # <grant permission statement> ::= GRANT <permissions> ON <resource> TO <role name>
+    # <revoke permission statement> ::= REVOKE <permissions> ON <resource> FROM <role name>
+    # <resource> ::= ALL KEYSPACES | KEYSPACE <keyspace name> | [ TABLE ] <table name>
+    #   | ALL ROLES | ROLE <role name> | <grant on all functions clause>
+    #   | FUNCTION <function name> ( [ <data type> [ , <data type> ... ] ] )
+    #   | ALL MBEANS | { MBEAN | MBEANS } <string literal>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#revoke-permission-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#cql-permissions
+    - meta_prepend: true
+    - match: \b(?i:all)\b
+      scope: keyword.other.sql
+      set: cql-inside-grant-on-all-clause
+    - include: cql-keyspace-resource
+    # (the role name: role-names of inside-access-control-statement)
+    - match: \b(?i:role)\b
+      scope: keyword.other.sql
+      pop: 1
+    - match: \b(?i:mbeans?)\b
+      scope: keyword.other.ddl.sql
+      set: maybe-single-string
+
+  cql-inside-grant-on-all-clause:
+    - match: \b(?i:keyspaces|roles|mbeans)\b
+      scope: keyword.other.sql
+      pop: 1
+    - match: \b(?i:functions)\b
+      scope: keyword.other.ddl.sql
+      set: cql-inside-grant-on-all-functions-clause
+    - include: else-pop
+
+  cql-inside-grant-on-all-functions-clause:
+    # <grant on all functions clause> ::= ALL FUNCTIONS [ IN KEYSPACE <keyspace name> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
+    - match: \b(?i:in)\b
+      scope: keyword.other.sql
+    - include: cql-keyspace-resource
+    - include: else-pop
+
+  cql-keyspace-resource:
+    - match: \b(?i:keyspace)\b
+      scope: keyword.other.sql
+      set: maybe-other-name
+
+  user-privileges:
+    # <permissions> ::= ALL [ PERMISSIONS ] | <permission> [ PERMISSION ]
+    # <permission> ::= CREATE | ALTER | DROP | SELECT | MODIFY | AUTHORIZE | DESCRIBE | EXECUTE
+    #   | UNMASK | SELECT_MASKED
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#cql-permissions
+    - meta_prepend: true
+    - match: \b(?i:describe)\b
+      scope: keyword.other.verb.admin.sql
+
 ###[ COLUMN EXPRESSIONS ]######################################################
 
   inside-column-declaration-list:
@@ -777,67 +834,6 @@ contexts:
     # (the term is an expression of the definition)
     - match: \b(?i:initcond)\b
       scope: keyword.other.ddl.cql
-
-###[ USER MANAGEMENT EXPRESSIONS ]#############################################
-
-  inside-grant-on-clause:
-    # <grant on clause> ::= ON <resource>
-    # <grant permission statement> ::= GRANT <permissions> ON <resource> TO <role name>
-    # <revoke permission statement> ::= REVOKE <permissions> ON <resource> FROM <role name>
-    # <resource> ::= ALL KEYSPACES | KEYSPACE <keyspace name> | [ TABLE ] <table name>
-    #   | ALL ROLES | ROLE <role name> | <grant on all functions clause>
-    #   | FUNCTION <function name> ( [ <data type> [ , <data type> ... ] ] )
-    #   | ALL MBEANS | { MBEAN | MBEANS } <string literal>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#revoke-permission-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#cql-permissions
-    - meta_prepend: true
-    - match: \b(?i:all)\b
-      scope: keyword.other.sql
-      set: cql-inside-grant-on-all-clause
-    - include: cql-keyspace-resource
-    - match: \b(?i:role)\b
-      scope: keyword.other.sql
-      set: expect-role-name
-    - match: \b(?i:function)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-data-type-list
-        - expect-function-name
-    - match: \b(?i:mbeans?)\b
-      scope: keyword.other.ddl.sql
-      set: maybe-single-string
-
-  cql-inside-grant-on-all-clause:
-    - match: \b(?i:keyspaces|roles|mbeans)\b
-      scope: keyword.other.sql
-      pop: 1
-    - match: \b(?i:functions)\b
-      scope: keyword.other.ddl.sql
-      set: cql-inside-grant-on-all-functions-clause
-    - include: else-pop
-
-  cql-inside-grant-on-all-functions-clause:
-    # <grant on all functions clause> ::= ALL FUNCTIONS [ IN KEYSPACE <keyspace name> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
-    - match: \b(?i:in)\b
-      scope: keyword.other.sql
-    - include: cql-keyspace-resource
-    - include: else-pop
-
-  cql-keyspace-resource:
-    - match: \b(?i:keyspace)\b
-      scope: keyword.other.sql
-      set: maybe-other-name
-
-  user-privileges:
-    # <permissions> ::= ALL [ PERMISSIONS ] | <permission> [ PERMISSION ]
-    # <permission> ::= CREATE | ALTER | DROP | SELECT | MODIFY | AUTHORIZE | DESCRIBE | EXECUTE
-    #   | UNMASK | SELECT_MASKED
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#cql-permissions
-    - meta_prepend: true
-    - match: \b(?i:describe)\b
-      scope: keyword.other.verb.admin.sql
 
 ###[ RENAME CLAUSES ]##########################################################
 

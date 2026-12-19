@@ -28,6 +28,7 @@ contexts:
     - include: tsql-service-broker-statement
     - include: tsql-administration-statement
     - include: tsql-backup-statement
+    - include: tsql-deny-statement
     - include: tsql-execute-statement
     - include: tsql-print-statement
     - include: tsql-raiserror-statement
@@ -5146,6 +5147,110 @@ contexts:
     - meta_scope: entity.name.namespace.tsql
     - include: immediately-pop
 
+###[ ACCESS CONTROL STATEMENTS ]###############################################
+
+  inside-revoke-statement:
+    # <revoke statement> ::= REVOKE [ GRANT OPTION FOR ] <permission> [ , ... ]
+    #   [ ON [ <class type> :: ] <other name> ] { TO | FROM } <role name> [ , ... ]
+    #   [ CASCADE ] [ AS <role name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/revoke-transact-sql
+    - meta_prepend: true
+    - include: to-grantee-clauses
+
+  inside-access-control-statement:
+    # <grant statement> ::= GRANT <access control statement>
+    # <access control statement> ::= <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
+    #   TO <role name> [ , ... ] [ WITH GRANT OPTION ] [ AS <role name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
+    - meta_prepend: true
+    - include: tsql-securable-on-clauses
+    - include: grant-as-clauses
+
+  tsql-securable-on-clauses:
+    # ON [ <class type> :: ] <other name> of GRANT | DENY | REVOKE, ALTER AUTHORIZATION and
+    # <audit action specification>
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: tsql-qualified-identifier
+
+  tsql-qualified-identifier:
+    # <class type> ::= LOGIN | DATABASE | OBJECT | ROLE | SCHEMA | USER
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#syntax
+    - match: \b(?i:(database|schema))(::)
+      captures:
+        1: keyword.other.sql
+        2: punctuation.accessor.double-colon.tsql
+      set:
+        - database-name-meta
+        - single-identifier
+    - match: \b(?i:({{role_object_types}}))(::)
+      captures:
+        1: keyword.other.sql
+        2: punctuation.accessor.double-colon.tsql
+      set:
+        - role-name-meta
+        - single-identifier
+    - match: \b(?i:(object))(::)
+      captures:
+        1: keyword.other.sql
+        2: punctuation.accessor.double-colon.tsql
+      set: expect-table-name
+    # <class type> of Service Broker securables: CONTRACT | MESSAGE TYPE
+    #   | REMOTE SERVICE BINDING | ROUTE | SERVICE (single words take the rule below)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-service-broker-permissions-transact-sql
+    - match: \b(?i:message(?=\s+type::)|remote(?=\s+service\s+binding::)|service(?=\s+binding::))\b
+      scope: keyword.other.sql
+    # <class type> of EXTERNAL LANGUAGE | EXTERNAL MODEL securables
+    #   (GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::<language name>, GRANT EXECUTE ON
+    #   EXTERNAL MODEL::<external model name>)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql#permissions
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
+    - match: \b(?i:external(?=\s+(?:language|model)::))\b
+      scope: keyword.other.sql
+    # <class type> of application and server roles (APPLICATION ROLE | SERVER ROLE)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-principal-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
+    - match: \b(?i:(?:application|server)(?=\s+role::))\b
+      scope: keyword.other.sql
+    # <class type> of full-text and XML securables (FULLTEXT CATALOG | FULLTEXT STOPLIST
+    #   | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-search-property-list-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-xml-schema-collection-permissions-transact-sql
+    - match: |-
+        \b(?xi: fulltext(?=\s+(?:catalog|stoplist)::) | search(?=\s+property\s+list::)
+        | property(?=\s+list::) | xml(?=\s+schema\s+collection::) | schema(?=\s+collection::) )\b
+      scope: keyword.other.ddl.sql
+    # <class type> of availability groups (AVAILABILITY GROUP)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
+    - match: \b(?i:availability(?=\s+group::))\b
+      scope: keyword.other.sql
+    - match: \b(?i:(\w+))(::)
+      captures:
+        1: keyword.other.ddl.sql
+        2: punctuation.accessor.double-colon.tsql
+      set:
+        - other-name-meta
+        - single-identifier
+    # securables without class type are objects
+    - match: (?=\S)
+      set: expect-table-name
+
+  tsql-deny-statement:
+    # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
+    #   TO <role name> [ , ... ] [ CASCADE ] [ AS <role name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/deny-transact-sql
+    - match: \b(?i:deny)\b
+      scope: keyword.other.verb.dcl.sql
+      set:
+        - tsql-deny-meta
+        - inside-grant-statement
+
+  tsql-deny-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.deny.sql
+    - include: immediately-pop
+
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
   tsql-administration-statement:
@@ -5849,24 +5954,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ GRANT STATEMENTS ]########################################################
-
-  grant-statement:
-    # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
-    #   TO <role name> [ , ... ] [ CASCADE ] [ AS <role name> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/deny-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:deny)\b
-      scope: keyword.other.verb.dcl.sql
-      set:
-        - tsql-deny-meta
-        - inside-grant-statement
-
-  tsql-deny-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.deny.sql
-    - include: immediately-pop
-
 ###[ PRINT STATEMENTS ]########################################################
 
   tsql-print-statement:
@@ -6307,6 +6394,57 @@ contexts:
     # <input date>, <time zone value> ::= <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/at-time-zone-transact-sql
     - include: time-zone-expressions
+
+###[ ACCESS CONTROL EXPRESSIONS ]##############################################
+
+  user-privileges:
+    - meta_append: true
+    # <permission> ::= ALTER | CONTROL | EXECUTE EXTERNAL SCRIPT | IMPERSONATE | RECEIVE | SEND
+    #   | SHOWPLAN | TAKE OWNERSHIP | VIEW DEFINITION | VIEW SERVER STATE | ALTER ANY <object type>
+    #   | ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
+    # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
+    - match: \b(?i:receive|send)\b
+      scope: keyword.other.verb.dml.sql
+    # ANY of privileges which are no statements (VIEW ANY DEFINITION, CONNECT ANY DATABASE)
+    - match: \b(?i:any)\b
+      scope: keyword.other.sql
+      push: maybe-privilege-target-keyword
+
+  maybe-privilege-target-keyword:
+    # <securable class> of CREATE | ALTER ANY <securable class>: DATABASE SCOPED CONFIGURATION,
+    # the Service Broker CONTRACT | MESSAGE TYPE | QUEUE | REMOTE SERVICE BINDING | ROUTE
+    # | SERVICE, ALTER ANY EXTERNAL { DATA SOURCE | FILE FORMAT | JOB | LANGUAGE | LIBRARY
+    # | MODEL | STREAM }, CREATE [ ANY ] EXTERNAL { LANGUAGE | LIBRARY | MODEL } and EXECUTE ANY
+    # EXTERNAL { ENDPOINT | SCRIPT }, ALTER ANY SECURITY POLICY, ALTER ANY COLUMN MASTER KEY
+    # [ DEFINITION ], ALTER ANY COLUMN ENCRYPTION KEY and VIEW ANY COLUMN { MASTER | ENCRYPTION }
+    # KEY DEFINITION, ALTER ANY SERVER AUDIT and ALTER ANY DATABASE AUDIT, ALTER ANY [ DATABASE ]
+    # EVENT { SESSION | NOTIFICATION }, CREATE [ DATABASE ] DDL EVENT NOTIFICATION and CREATE
+    # TRACE EVENT NOTIFICATION, CREATE XML SCHEMA COLLECTION (not in
+    # ddl_target_other: ALTER TABLE ... DROP <column name> must not end at the word; TYPE is in it)
+    # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-permissions-transact-sql
+    - meta_prepend: true
+    # ALTER | CREATE | EXECUTE ANY <securable class>
+    - match: \b(?i:any)\b
+      scope: keyword.other.sql
+    - match: |-
+        (?xi)\b(?: audit | binding | column | configuration | contract | data | ddl | encryption
+          | endpoint | event | external | file | format | job | language | library | master
+          | message | model | notification | policy | queue | remote | route | script | security
+          | service | session | source | stream | trace | xml | collection )\b
+      scope: keyword.other.ddl.sql
+    # (DATABASE AUDIT | DDL | EVENT, XML SCHEMA COLLECTION: DATABASE and SCHEMA alone are
+    # schemas and end the object type)
+    - match: \b(?i:database(?=\s+(?:audit|ddl|event)\b)|schema(?=\s+collection\b))\b
+      scope: keyword.other.sql
+    # CREATE AVAILABILITY GROUP, ALTER ANY AVAILABILITY GROUP
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
+    - match: \b(?i:availability)\b
+      scope: keyword.other.sql
+      push: tsql-maybe-availability-group-keyword
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
@@ -6778,135 +6916,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: entity.name.struct.table.sql
     - include: inside-unquoted-identifier-part
-
-###[ USER MANAGEMENT EXPRESSIONS ]#############################################
-
-  user-management-expressions:
-    # <grant statement> ::= GRANT <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
-    #   TO <role name> [ , ... ] [ WITH GRANT OPTION ] [ AS <role name> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
-    - meta_prepend: true
-    - include: tsql-securable-on-clauses
-    - include: grant-as-clauses
-
-  tsql-securable-on-clauses:
-    # ON [ <class type> :: ] <other name> of GRANT | DENY | REVOKE, ALTER AUTHORIZATION and
-    # <audit action specification>
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: tsql-qualified-identifier
-
-  tsql-qualified-identifier:
-    # <class type> ::= LOGIN | DATABASE | OBJECT | ROLE | SCHEMA | USER
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#syntax
-    - match: \b(?i:(database|schema))(::)
-      captures:
-        1: keyword.other.sql
-        2: punctuation.accessor.double-colon.tsql
-      set:
-        - database-name-meta
-        - single-identifier
-    - match: \b(?i:({{role_object_types}}))(::)
-      captures:
-        1: keyword.other.sql
-        2: punctuation.accessor.double-colon.tsql
-      set:
-        - role-name-meta
-        - single-identifier
-    - match: \b(?i:(object))(::)
-      captures:
-        1: keyword.other.sql
-        2: punctuation.accessor.double-colon.tsql
-      set: expect-table-name
-    # <class type> of Service Broker securables: CONTRACT | MESSAGE TYPE
-    #   | REMOTE SERVICE BINDING | ROUTE | SERVICE (single words take the rule below)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-service-broker-permissions-transact-sql
-    - match: \b(?i:message(?=\s+type::)|remote(?=\s+service\s+binding::)|service(?=\s+binding::))\b
-      scope: keyword.other.sql
-    # <class type> of EXTERNAL LANGUAGE | EXTERNAL MODEL securables
-    #   (GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::<language name>, GRANT EXECUTE ON
-    #   EXTERNAL MODEL::<external model name>)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql#permissions
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
-    - match: \b(?i:external(?=\s+(?:language|model)::))\b
-      scope: keyword.other.sql
-    # <class type> of application and server roles (APPLICATION ROLE | SERVER ROLE)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-principal-permissions-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
-    - match: \b(?i:(?:application|server)(?=\s+role::))\b
-      scope: keyword.other.sql
-    # <class type> of full-text and XML securables (FULLTEXT CATALOG | FULLTEXT STOPLIST
-    #   | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-search-property-list-permissions-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-xml-schema-collection-permissions-transact-sql
-    - match: |-
-        \b(?xi: fulltext(?=\s+(?:catalog|stoplist)::) | search(?=\s+property\s+list::)
-        | property(?=\s+list::) | xml(?=\s+schema\s+collection::) | schema(?=\s+collection::) )\b
-      scope: keyword.other.ddl.sql
-    # <class type> of availability groups (AVAILABILITY GROUP)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
-    - match: \b(?i:availability(?=\s+group::))\b
-      scope: keyword.other.sql
-    - match: \b(?i:(\w+))(::)
-      captures:
-        1: keyword.other.ddl.sql
-        2: punctuation.accessor.double-colon.tsql
-      set:
-        - other-name-meta
-        - single-identifier
-    # securables without class type are objects
-    - match: (?=\S)
-      set: expect-table-name
-
-  user-privileges:
-    - meta_append: true
-    # <permission> ::= ALTER | CONTROL | EXECUTE EXTERNAL SCRIPT | IMPERSONATE | RECEIVE | SEND
-    #   | SHOWPLAN | TAKE OWNERSHIP | VIEW DEFINITION | VIEW SERVER STATE | ALTER ANY <object type>
-    #   | ...
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql
-    # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
-    - match: \b(?i:receive|send)\b
-      scope: keyword.other.verb.dml.sql
-    # ANY of privileges which are no statements (VIEW ANY DEFINITION, CONNECT ANY DATABASE)
-    - match: \b(?i:any)\b
-      scope: keyword.other.sql
-      push: maybe-privilege-target-keyword
-
-  maybe-privilege-target-keyword:
-    # <securable class> of CREATE | ALTER ANY <securable class>: DATABASE SCOPED CONFIGURATION,
-    # the Service Broker CONTRACT | MESSAGE TYPE | QUEUE | REMOTE SERVICE BINDING | ROUTE
-    # | SERVICE, ALTER ANY EXTERNAL { DATA SOURCE | FILE FORMAT | JOB | LANGUAGE | LIBRARY
-    # | MODEL | STREAM }, CREATE [ ANY ] EXTERNAL { LANGUAGE | LIBRARY | MODEL } and EXECUTE ANY
-    # EXTERNAL { ENDPOINT | SCRIPT }, ALTER ANY SECURITY POLICY, ALTER ANY COLUMN MASTER KEY
-    # [ DEFINITION ], ALTER ANY COLUMN ENCRYPTION KEY and VIEW ANY COLUMN { MASTER | ENCRYPTION }
-    # KEY DEFINITION, ALTER ANY SERVER AUDIT and ALTER ANY DATABASE AUDIT, ALTER ANY [ DATABASE ]
-    # EVENT { SESSION | NOTIFICATION }, CREATE [ DATABASE ] DDL EVENT NOTIFICATION and CREATE
-    # TRACE EVENT NOTIFICATION, CREATE XML SCHEMA COLLECTION (not in
-    # ddl_target_other: ALTER TABLE ... DROP <column name> must not end at the word; TYPE is in it)
-    # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-permissions-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-permissions-transact-sql
-    - meta_prepend: true
-    # ALTER | CREATE | EXECUTE ANY <securable class>
-    - match: \b(?i:any)\b
-      scope: keyword.other.sql
-    - match: |-
-        (?xi)\b(?: audit | binding | column | configuration | contract | data | ddl | encryption
-          | endpoint | event | external | file | format | job | language | library | master
-          | message | model | notification | policy | queue | remote | route | script | security
-          | service | session | source | stream | trace | xml | collection )\b
-      scope: keyword.other.ddl.sql
-    # (DATABASE AUDIT | DDL | EVENT, XML SCHEMA COLLECTION: DATABASE and SCHEMA alone are
-    # schemas and end the object type)
-    - match: \b(?i:database(?=\s+(?:audit|ddl|event)\b)|schema(?=\s+collection\b))\b
-      scope: keyword.other.sql
-    # CREATE AVAILABILITY GROUP, ALTER ANY AVAILABILITY GROUP
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
-    - match: \b(?i:availability)\b
-      scope: keyword.other.sql
-      push: tsql-maybe-availability-group-keyword
 
 ###[ WITH EXPRESSIONS ]########################################################
 

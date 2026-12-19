@@ -14325,7 +14325,7 @@ GRANT r TO bob WITH ADMIN OPTION;
 --             ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                              ^ - meta.statement
 --^^^ keyword.other.verb.dcl.sql
---    ^ meta.other-name.sql
+--    ^ meta.role-name.sql
 --      ^^ keyword.other.sql
 --         ^^^ meta.role-name.sql
 --             ^^^^ keyword.other.sql
@@ -14406,7 +14406,7 @@ GRANT r TO bob WITH INHERIT TRUE;
 --             ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                              ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.dcl.sql
---    ^ meta.other-name.sql
+--    ^ meta.role-name.sql
 --      ^^ keyword.other.sql
 --         ^^^ meta.role-name.sql
 --             ^^^^ keyword.other.sql
@@ -15861,7 +15861,7 @@ REVOKE r FROM bob GRANTED BY admin;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                ^ - meta.statement
 --^^^^ keyword.other.verb.dcl.sql
---     ^ meta.other-name.sql
+--     ^ meta.role-name.sql
 --       ^^^^ keyword.other.sql
 --            ^^^ meta.role-name.sql
 --                ^^^^^^^ keyword.other.dcl.sql
@@ -15877,7 +15877,7 @@ REVOKE INHERIT OPTION FOR r FROM bob;
 --     ^^^^^^^ keyword.other.sql
 --             ^^^^^^ keyword.other.sql
 --                    ^^^ keyword.other.sql
---                        ^ meta.other-name.sql
+--                        ^ meta.role-name.sql
 --                          ^^^^ keyword.other.sql
 --                               ^^^ meta.role-name.sql
 REVOKE SET OPTION FOR r FROM bob;
@@ -15887,7 +15887,7 @@ REVOKE SET OPTION FOR r FROM bob;
 --     ^^^ keyword.other.sql
 --         ^^^^^^ keyword.other.sql
 --                ^^^ keyword.other.sql
---                    ^ meta.other-name.sql
+--                    ^ meta.role-name.sql
 --                      ^^^^ keyword.other.sql
 --                           ^^^ meta.role-name.sql
 
