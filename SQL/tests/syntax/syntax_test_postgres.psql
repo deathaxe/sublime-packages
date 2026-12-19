@@ -14411,8 +14411,45 @@ GRANT r TO bob WITH INHERIT TRUE;
 --         ^^^ meta.role-name.sql
 --             ^^^^ keyword.other.sql
 --                  ^^^^^^^ keyword.other.sql
---                          ^^^^ constant.language.boolean.psql
+--                          ^^^^ constant.language.boolean.true.sql
 --                              ^ punctuation.terminator.statement.sql
+
+-- GRANT <role name> TO <role specification> WITH INHERIT TRUE GRANTED BY <role specification>
+GRANT r TO bob WITH INHERIT TRUE GRANTED BY admin;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql - meta.clause.with
+--^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
+--             ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
+--                              ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
+--                                               ^ punctuation.terminator.statement.sql - meta.statement
+--                  ^^^^^^^ keyword.other.sql
+--                          ^^^^ constant.language.boolean.true.sql
+--                               ^^^^^^^ keyword.other.dcl.sql
+--                                       ^^ keyword.other.sql
+--                                          ^^^^^ meta.role-name.sql
+
+-- GRANT <role name> TO <role specification> WITH SET FALSE
+GRANT r TO bob WITH SET FALSE ;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql - meta.clause.with
+--^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
+--             ^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
+--                           ^ meta.statement.grant.sql - meta.clause.with
+--                            ^ punctuation.terminator.statement.sql - meta.statement
+--    ^ meta.role-name.sql
+--      ^^ keyword.other.sql
+--         ^^^ meta.role-name.sql
+--             ^^^^ keyword.other.sql
+--                  ^^^ keyword.other.sql
+--                      ^^^^^ constant.language.boolean.false.sql
+
+-- GRANT <role name> TO <role specification> WITH ADMIN UNKNOWN (accepted: shared boolean literal)
+GRANT r TO bob WITH ADMIN UNKNOWN ;
+-- <- meta.statement.grant.sql keyword.other.verb.dcl.sql - meta.clause.with
+--^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
+--             ^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
+--                               ^ meta.statement.grant.sql - meta.clause.with
+--                                ^ punctuation.terminator.statement.sql - meta.statement
+--                  ^^^^^ keyword.other.sql
+--                        ^^^^^^^ constant.language.boolean.unknown.sql
 
 -- GRANT SELECT ON ALL TABLES IN SCHEMA <schema name> , <schema name> TO <role specification>
 GRANT SELECT ON ALL

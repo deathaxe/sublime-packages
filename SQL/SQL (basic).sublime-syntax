@@ -10002,6 +10002,17 @@ contexts:
     - match: \b(?i:unknown)\b
       scope: constant.language.boolean.unknown.sql
 
+  boolean-constant:
+    - match: \b(?i:true)\b
+      scope: constant.language.boolean.true.sql
+      pop: 1
+    - match: \b(?i:false)\b
+      scope: constant.language.boolean.false.sql
+      pop: 1
+    - match: \b(?i:unknown)\b
+      scope: constant.language.boolean.unknown.sql
+      pop: 1
+
   default-constants:
     # <default specification> ::= DEFAULT
     # DEFAULT as a value (e.g. SET var = DEFAULT, table_option = DEFAULT)

@@ -3940,9 +3940,7 @@ contexts:
     #   { OPTION | TRUE | FALSE }
     # https://www.postgresql.org/docs/current/sql-grant.html
     - meta_prepend: true
-    - match: \b(?i:true|false)\b
-      scope: constant.language.boolean.psql
-      pop: 1
+    - include: boolean-constant
 
   user-privileges:
     # <grant statement> ::= GRANT { <privilege> [ , ... ] | ALL [ PRIVILEGES ] }
