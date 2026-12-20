@@ -1858,8 +1858,7 @@ contexts:
     - include: pop-before-terminator
     - include: comma-separators
     - include: literals-and-variables
-    - match: (?=\S)
-      push: tsql-expect-filegroup-name
+    - include: tsql-filegroup-names
 
   tsql-partition-function-meta:
     - meta_include_prototype: false
@@ -7350,6 +7349,10 @@ contexts:
     - include: comments
     - match: (?=\S)
       set: [tsql-filegroup-name-meta, single-identifier]
+
+  tsql-filegroup-names:
+    - match: '{{identifier_begin}}'
+      push: [tsql-filegroup-name-meta, single-identifier]
 
   tsql-filegroup-name-meta:
     - meta_include_prototype: false
