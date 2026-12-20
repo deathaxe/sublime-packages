@@ -803,6 +803,7 @@ contexts:
 
   cql-inside-partition-key-group:
     - include: group-end
+    - include: pop-before-statement-end
     - include: comma-separators
     - include: reserved-words
     - include: column-names

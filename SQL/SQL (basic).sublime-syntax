@@ -1105,6 +1105,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#self-referencing-column-specification
     - meta_scope: meta.group.table-columns.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:ref)\b
       scope: keyword.other.ddl.sql
@@ -1113,7 +1114,6 @@ contexts:
         - expect-column-declaration-name
         - maybe-ref-is-keyword
     - include: column-modifiers
-    - include: pop-before-terminator
     - match: (?=\S)
       push:
         - inside-column-options

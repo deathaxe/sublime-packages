@@ -1250,6 +1250,7 @@ contexts:
   pgsql-inside-partition-bound-group:
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - match: \b(?i:modulus|remainder)\b
       scope: storage.modifier.psql
     - match: \b(?i:minvalue|maxvalue)\b
@@ -1393,6 +1394,7 @@ contexts:
   pgsql-inside-create-type-range-group:
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - match: \b(?i:subtype)\b
       scope: storage.modifier.psql
       push: pgsql-maybe-type-option-value

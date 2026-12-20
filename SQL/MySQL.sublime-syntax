@@ -241,6 +241,7 @@ contexts:
     # <policy argument> ::= <parameter name> (no data type)
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - match: (?=\S)
       push: expect-parameter-name
 
@@ -3176,6 +3177,7 @@ contexts:
   mysql-inside-json-duality-annotation-list:
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:no|check)\b
       scope: storage.modifier.mysql
@@ -3278,6 +3280,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: comma-separators
     - match: (?=\S)
       push:
@@ -3404,6 +3407,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - meta_scope: meta.group.partitions.sql
     - include: group-end
+    - include: pop-before-terminator
     # partition and subpartition declarations
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -3458,6 +3462,7 @@ contexts:
   mysql-inside-partition-name-list:
     - meta_scope: meta.group.partitions.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: comma-separators
     - include: reserved-words
     - include: partition-names
@@ -3772,6 +3777,7 @@ contexts:
   mysql-inside-index-name-list:
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: comma-separators
     - include: reserved-words
     - include: index-names

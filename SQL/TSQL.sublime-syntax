@@ -282,6 +282,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - include: tsql-securable-on-clauses
     - match: \b(?i:by)\b
       scope: keyword.other.sql
@@ -976,6 +977,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
     - meta_scope: meta.group.sql
     - include: group-end
+    - include: pop-before-terminator
     - match: \b(?i:set)\b
       scope: keyword.other.sql
     - match: \b(?i:action)\b
