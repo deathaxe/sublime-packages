@@ -171,13 +171,8 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
-        - pgsql-inside-operator-name-group
+        - maybe-group-end
         - pgsql-maybe-operator-name
-    - include: else-pop
-
-  pgsql-inside-operator-name-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
     - include: else-pop
 
   pgsql-with-parameter-group-clauses:

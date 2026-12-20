@@ -3626,14 +3626,9 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
-        - maybe-inside-only-table-name
+        - maybe-group-end
         - expect-table-name
     - include: expect-table-name
-
-  maybe-inside-only-table-name:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: else-pop
 
   values-row-groups:
     # <row value constructor> ::= ( <contextually typed row value constructor element> [ , ... ] )
@@ -7614,6 +7609,11 @@ contexts:
 
   maybe-group:
     - include: group
+    - include: else-pop
+
+  maybe-group-end:
+    - meta_scope: meta.group.sql
+    - include: group-end
     - include: else-pop
 
 ###[ QUERY EXPRESSION GROUPS ]#################################################
