@@ -3652,7 +3652,7 @@ contexts:
         - tsql-assembly-meta
         - inside-alter-other-statement
         - maybe-other-name
-        - maybe-alter-other-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER AUDIT STATEMENTS ]##############################################
 
@@ -3819,7 +3819,7 @@ contexts:
         - tsql-certificate-meta
         - inside-alter-other-statement
         - maybe-other-name
-        - maybe-alter-other-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER CONFIGURATION STATEMENTS ]######################################
 

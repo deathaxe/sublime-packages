@@ -60,7 +60,7 @@ contexts:
         - expect-function-characteristic-list
         - maybe-function-signature
         - expect-function-creation-name
-        - maybe-create-function-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 

@@ -405,10 +405,7 @@ contexts:
         - expect-function-characteristic-list
         - maybe-function-parameter-list
         - expect-function-creation-name
-        - maybe-create-function-if-exists-clause
-
-  maybe-create-function-if-exists-clause:
-    - include: maybe-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
@@ -961,7 +958,7 @@ contexts:
         - maybe-column-declaration-list
         - maybe-typed-table-clause
         - expect-table-creation-name
-        - maybe-create-table-if-exists-clause
+        - maybe-if-exists-clause
 
   inside-create-table-statement:
     # <system versioning clause> ::= WITH SYSTEM VERSIONING
@@ -1057,9 +1054,6 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
-
-  maybe-create-table-if-exists-clause:
-    - include: maybe-if-exists-clause
 
   maybe-typed-table-clause:
     # <typed table clause> ::= OF <user-defined type name> [ <subtable clause> ]
@@ -2136,7 +2130,7 @@ contexts:
         - inside-alter-function-statement
         - maybe-alter-function-signature
         - expect-function-signature-name
-        - maybe-alter-function-if-exists-clause
+        - maybe-if-exists-clause
 
   inside-alter-function-statement:
     # <alter routine characteristics> ::= <routine characteristic> ...
@@ -2144,9 +2138,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-characteristics
     - include: alter-common
     - include: expect-function-characteristic-list
-
-  maybe-alter-function-if-exists-clause:
-    - include: maybe-if-exists-clause
 
   maybe-alter-function-signature:
     # see <specific routine designator>: <member name> [ <data type list> ]
@@ -2185,16 +2176,13 @@ contexts:
       set:
         - inside-alter-other-statement
         - maybe-other-name
-        - maybe-alter-other-if-exists-clause
+        - maybe-if-exists-clause
 
   inside-alter-other-statement:
     # <alter other statement> ::= ALTER <object type> [ IF EXISTS ] <other name> ...
     # hook for the actions of dialect objects
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-manipulation-statement
     - include: inside-alter-common-statement
-
-  maybe-alter-other-if-exists-clause:
-    - include: maybe-if-exists-clause
 
 ###[ DDL ALTER PROPERTY GRAPH STATEMENTS ]#####################################
 
@@ -2269,16 +2257,13 @@ contexts:
         - role-meta
         - inside-alter-role-statement
         - expect-alter-role-name
-        - maybe-alter-role-if-exists-clause
+        - maybe-if-exists-clause
 
   expect-alter-role-name:
     - include: expect-role-name
 
   inside-alter-role-statement:
     - include: inside-alter-common-statement
-
-  maybe-alter-role-if-exists-clause:
-    - include: maybe-if-exists-clause
 
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
@@ -2293,16 +2278,13 @@ contexts:
         - schema-meta
         - inside-alter-schema-statement
         - expect-alter-schema-name
-        - maybe-alter-schema-if-exists-clause
+        - maybe-if-exists-clause
 
   expect-alter-schema-name:
     - include: expect-database-name
 
   inside-alter-schema-statement:
     - include: inside-alter-common-statement
-
-  maybe-alter-schema-if-exists-clause:
-    - include: maybe-if-exists-clause
 
 ###[ DDL ALTER SEQUENCE STATEMENTS ]###########################################
 

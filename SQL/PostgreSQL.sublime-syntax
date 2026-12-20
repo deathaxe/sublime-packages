@@ -2138,7 +2138,7 @@ contexts:
         - pgsql-conversion-meta
         - inside-alter-other-statement
         - maybe-other-name
-        - maybe-alter-other-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER DEFAULT PRIVILEGES STATEMENTS ]#################################
 
@@ -2310,7 +2310,7 @@ contexts:
         - language-meta
         - inside-alter-other-statement
         - maybe-other-name
-        - maybe-alter-other-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER LARGE OBJECT STATEMENTS ]#######################################
 
@@ -2562,7 +2562,7 @@ contexts:
         - statistics-meta
         - inside-alter-other-statement
         - maybe-other-name
-        - maybe-alter-other-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER SUBSCRIPTION STATEMENTS ]#######################################
 
@@ -2756,7 +2756,7 @@ contexts:
         - tablespace-meta
         - inside-alter-other-statement
         - maybe-other-name
-        - maybe-alter-other-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL ALTER TEXT SEARCH STATEMENTS ]########################################
 
@@ -2880,7 +2880,7 @@ contexts:
         - view-meta
         - inside-alter-other-statement
         - maybe-other-name
-        - maybe-alter-other-if-exists-clause
+        - maybe-if-exists-clause
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
 
