@@ -532,7 +532,7 @@ contexts:
 
   maybe-alter-target:
     - meta_prepend: true
-    - include: mysql-alter-view-option
+    - include: mysql-alter-event-or-view
     - include: mysql-alter-event
     - include: mysql-alter-library
     - include: mysql-alter-tablespace
@@ -541,7 +541,9 @@ contexts:
     - include: alter-function
     - include: alter-sequence
 
-  mysql-alter-view-option:
+###[ DDL ALTER EVENT OR VIEW STATEMENTS ]######################################
+
+  mysql-alter-event-or-view:
     # <alter view statement> ::= ALTER [ ALGORITHM = <view algorithm> ] [ <definer clause> ]
     #   [ <sql security clause> ] VIEW <view name> [ <view column list> ] AS <query expression>
     #   [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
@@ -562,14 +564,31 @@ contexts:
       set:
         - mysql-maybe-alter-definer-target
         - mysql-maybe-user-assignment
-    - match: (?=\b(?i:sql\s+security)\b)
-      set: mysql-maybe-alter-view-security
+    - match: \b(?i:sql)\b
+      scope: storage.modifier.sql
+      set:
+        - mysql-maybe-alter-view
+        - maybe-routine-characteristic-keyword
 
   mysql-maybe-alter-definer-target:
-    - match: (?=\b{{definer_view_begin}}\b)
-      set: mysql-maybe-alter-view-security
     - include: mysql-alter-event
-    - include: else-pop
+    - include: mysql-maybe-alter-view-security
+
+  mysql-maybe-alter-view-definer:
+    - match: \b(?i:definer)\b
+      scope: variable.parameter.definer.sql
+      set:
+        - mysql-maybe-alter-view-security
+        - mysql-maybe-user-assignment
+    - include: mysql-maybe-alter-view-security
+
+  mysql-maybe-alter-view-security:
+    - match: \b(?i:sql)\b
+      scope: storage.modifier.sql
+      set:
+        - mysql-maybe-alter-view
+        - maybe-routine-characteristic-keyword
+    - include: mysql-maybe-alter-view
 
 ###[ DDL ALTER EVENT STATEMENTS ]##############################################
 
@@ -970,22 +989,6 @@ contexts:
         - maybe-if-exists-clause
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
-
-  mysql-maybe-alter-view-definer:
-    - match: \b(?i:definer)\b
-      scope: variable.parameter.definer.sql
-      set:
-        - mysql-maybe-alter-view-security
-        - mysql-maybe-user-assignment
-    - include: mysql-maybe-alter-view-security
-
-  mysql-maybe-alter-view-security:
-    - match: \b(?i:sql)\b
-      scope: storage.modifier.sql
-      set:
-        - mysql-maybe-alter-view
-        - maybe-routine-characteristic-keyword
-    - include: mysql-maybe-alter-view
 
   mysql-maybe-alter-view:
     - include: ddl-target-modifiers
