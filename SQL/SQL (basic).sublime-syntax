@@ -3676,6 +3676,16 @@ contexts:
     - include: else-pop
 
   row-limiting-clauses:
+    # <fetch first clause> ::= FETCH { FIRST | NEXT } [ <fetch first quantity> ] { ROW | ROWS }
+    #   { ONLY | WITH TIES }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-clause
+    # (dml-clauses: a FETCH at the top level or in a routine body is a FETCH statement)
+    - match: \b(?i:fetch)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-fetch-first-row-keyword
+        - inside-fetch-first-clause
+        - maybe-fetch-first-orientation-keyword
     # <row limiting clause> ::= <limit clause> | <result offset clause>
     # <limit clause> ::= LIMIT { <row count> | ALL }
     # (not ISO, but supported by most dialects)
@@ -3688,23 +3698,6 @@ contexts:
     - match: \b(?i:offset)\b
       scope: keyword.other.sql
       push: maybe-offset-row-count
-    - include: fetch-first-clauses
-
-  fetch-first-clauses:
-    # <fetch first clause> ::= FETCH { FIRST | NEXT } [ <fetch first quantity> ] { ROW | ROWS }
-    #   { ONLY | WITH TIES }
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-clause
-    # (dml-clauses: a FETCH at the top level or in a routine body is a FETCH statement)
-    - match: (?=\b(?i:fetch)\b)
-      push: fetch-first-clause
-
-  fetch-first-clause:
-    - match: \b(?i:fetch)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-fetch-first-row-keyword
-        - inside-fetch-first-clause
-        - maybe-fetch-first-orientation-keyword
 
   inside-fetch-first-clause:
     # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
@@ -3774,8 +3767,12 @@ contexts:
 
   maybe-fetch-first-clause:
     # (one clause: a FETCH after it is a FETCH statement in T-SQL)
-    - match: (?=\b(?i:fetch)\b)
-      set: fetch-first-clause
+    - match: \b(?i:fetch)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-fetch-first-row-keyword
+        - inside-fetch-first-clause
+        - maybe-fetch-first-orientation-keyword
     - include: else-pop
 
 ###[ DML VALUES CLAUSES ]######################################################
