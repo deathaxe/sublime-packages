@@ -3619,10 +3619,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-table
     - match: \b(?i:only)\b
       scope: storage.modifier.sql
-      set: only-table-name
+      set: inside-only-table-name-clause
     - include: expect-table-name
 
-  only-table-name:
+  inside-only-table-name-clause:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
@@ -7692,11 +7692,12 @@ contexts:
       scope: keyword.other.dml.sql
     # <only specification> ::= ONLY ( <table name> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#only-spec
-    - match: (?=\b(?i:only)\b)
+    - match: \b(?i:only)\b
+      scope: storage.modifier.sql
       set:
         - maybe-after-table-name
         - maybe-table-alias
-        - target-table
+        - inside-only-table-name-clause
     - include: graph-table-function
     - include: table-function
     - include: table-subquery

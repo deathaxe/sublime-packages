@@ -4181,12 +4181,6 @@ contexts:
         - maybe-table-alias
         - group
 
-  pgsql-maybe-only:
-    - match: \b(?i:only)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
 ###[ IF EXISTS PREDICATES ]####################################################
 
   maybe-after-if-exists-clause:
@@ -4213,9 +4207,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      push:
-        - expect-table-name
-        - pgsql-maybe-only
+      push: target-table
 
 ###[ TYPES ]###################################################################
 
