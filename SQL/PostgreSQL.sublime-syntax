@@ -67,7 +67,7 @@ contexts:
   pgsql-create-extension:
     # see <create extension statement> (pgsql-inside-create-extension-statement)
     - match: \b(?i:extension)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       set:
         - pgsql-extension-meta
         - pgsql-inside-create-extension-statement
@@ -269,7 +269,7 @@ contexts:
     # <state data type> ::= <data type>
     # https://www.postgresql.org/docs/current/sql-createaggregate.html
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-inside-create-definition-statement
         - function-meta
@@ -293,7 +293,7 @@ contexts:
     #   FOR <source encoding> TO <dest encoding> FROM <function name>
     # https://www.postgresql.org/docs/current/sql-createconversion.html
     - match: \b(?i:conversion)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-conversion-meta
         - pgsql-inside-create-conversion-statement
@@ -407,7 +407,7 @@ contexts:
     # (CREATE | ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
     # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:options)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-maybe-parameter-group
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
@@ -425,10 +425,10 @@ contexts:
     - include: index-methods
     - include: pgsql-with-parameter-group-clauses
     - match: \b(?i:include)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - include: unique-null-treatments
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: maybe-other-name
 
   maybe-index-modifier:
@@ -445,7 +445,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createlanguage.html
     - meta_prepend: true
     - match: \b(?i:handler|inline|validator)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: expect-function-name
 
 ###[ DDL CREATE OPERATOR STATEMENTS ]##########################################
@@ -470,18 +470,18 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createopclass.html
     # https://www.postgresql.org/docs/current/sql-createopfamily.html
     - match: \b(?i:operator)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: pgsql-expect-create-operator-target
 
   pgsql-expect-create-operator-target:
     - match: \b(?i:class)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-operator-class-meta
         - pgsql-inside-create-operator-class-statement
         - expect-other-creation-name
     - match: \b(?i:family)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-operator-family-meta
         - pgsql-inside-create-operator-family-statement
@@ -500,7 +500,7 @@ contexts:
       push: pgsql-maybe-for-type-keyword
     - include: pgsql-access-method-clauses
     - match: \b(?i:family)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: maybe-other-name
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -511,7 +511,7 @@ contexts:
     - include: pop-before-statement-end
     - include: comma-separators
     - match: \b(?i:operator)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push:
         - maybe-data-type-list
         - pgsql-maybe-operator-name
@@ -524,7 +524,7 @@ contexts:
         - maybe-data-type-list
         - pgsql-maybe-unsigned-integer
     - match: \b(?i:storage)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: expect-type
     # FOR SEARCH | FOR ORDER BY <operator family name>
     - match: \b(?i:for)\b
@@ -650,7 +650,7 @@ contexts:
     #   [ WITH ( <publication parameter> [ = <expression> ] [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createpublication.html
     - match: \b(?i:publication)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-publication-meta
         - pgsql-inside-create-publication-statement
@@ -821,7 +821,7 @@ contexts:
     # <rule event> ::= SELECT | INSERT | UPDATE | DELETE
     # https://www.postgresql.org/docs/current/sql-createrule.html
     - match: \b(?i:rule)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - rule-meta
         - pgsql-inside-create-rule-statement
@@ -884,7 +884,7 @@ contexts:
 
   pgsql-maybe-rule-event:
     - match: \b(?i:select|insert|update|delete)\b
-      scope: keyword.other.verb.dml.sql
+      scope: keyword.other.verb.sql
       pop: 1
     - include: else-pop
 
@@ -1090,7 +1090,7 @@ contexts:
     # <subscription parameter> ::= <parameter name>
     # https://www.postgresql.org/docs/current/sql-createsubscription.html
     - match: \b(?i:subscription)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-subscription-meta
         - pgsql-inside-create-subscription-statement
@@ -1115,12 +1115,12 @@ contexts:
     - match: \b{{publication_list_actions}}\b(?=\s+(?i:publication)\b)
       scope: keyword.other.sql
     - match: \b(?i:publication)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push:
         - maybe-other-name-list
         - maybe-other-name
     - match: \b(?i:refresh)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: pgsql-maybe-subscription-refresh-keyword
     - include: pgsql-with-parameter-group-clauses
 
@@ -1168,7 +1168,7 @@ contexts:
     # <inherits clause> ::= INHERITS ( <table name> [ , ... ] )
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-INHERITS
     - match: \b(?i:inherits)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
     # <without oids clause> ::= WITHOUT OIDS
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-WITHOUT-OIDS
     - match: \b(?i:without)\b
@@ -1188,7 +1188,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-ON-COMMIT
     - meta_prepend: true
     - match: \b(?i:drop)\b
-      scope: keyword.other.verb.ddl.sql
+      scope: keyword.other.verb.sql
       pop: 1
 
   inside-create-table-with-clause:
@@ -1272,7 +1272,7 @@ contexts:
     # <tablespace option> ::= <parameter name>
     # https://www.postgresql.org/docs/current/sql-createtablespace.html
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - tablespace-meta
         - pgsql-inside-create-tablespace-statement
@@ -1417,7 +1417,7 @@ contexts:
     - match: \b(?i:(user)\s+(mapping))\b
       captures:
         1: keyword.other.sql
-        2: keyword.other.ddl.sql
+        2: keyword.other.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
@@ -1528,7 +1528,7 @@ contexts:
     #   ORDER BY [ <argmode> ] [ <parameter name> ] <data type> [ , ... ]
     # https://www.postgresql.org/docs/current/sql-dropaggregate.html
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-maybe-aggregate-signature-list
         - function-meta
@@ -1547,7 +1547,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropconversion.html
     - match: \b(?i:conversion)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-conversion-meta
         - inside-drop-common-statement
@@ -1559,7 +1559,7 @@ contexts:
   pgsql-drop-extension:
     # see <drop extension statement> (pgsql-inside-drop-extension-statement)
     - match: \b(?i:extension)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       set:
         - pgsql-extension-meta
         - pgsql-inside-drop-extension-statement
@@ -1657,19 +1657,19 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-dropopclass.html
     # https://www.postgresql.org/docs/current/sql-dropopfamily.html
     - match: \b(?i:operator)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: pgsql-expect-drop-operator-target
 
   pgsql-expect-drop-operator-target:
     - match: \b(?i:class)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-operator-class-meta
         - pgsql-inside-drop-operator-class-statement
         - maybe-other-name
         - maybe-if-exists-clause
     - match: \b(?i:family)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-operator-family-meta
         - pgsql-inside-drop-operator-class-statement
@@ -1717,7 +1717,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-drop-owned.html
     - match: \b(?i:owned)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       set: pgsql-maybe-owned-by-keyword
 
   pgsql-maybe-owned-by-keyword:
@@ -1749,7 +1749,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droppublication.html
     - match: \b(?i:publication)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-publication-meta
         - inside-drop-common-statement
@@ -1763,7 +1763,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droprule.html
     - match: \b(?i:rule)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - rule-meta
         - maybe-on-table-name-clause
@@ -1809,7 +1809,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropsubscription.html
     - match: \b(?i:subscription)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-subscription-meta
         - inside-drop-common-statement
@@ -1831,7 +1831,7 @@ contexts:
     # <drop tablespace statement> ::= DROP TABLESPACE [ IF EXISTS ] <tablespace name>
     # https://www.postgresql.org/docs/current/sql-droptablespace.html
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - tablespace-meta
         - inside-drop-common-statement
@@ -1875,7 +1875,7 @@ contexts:
     - match: \b(?i:(user)\s+(mapping))\b
       captures:
         1: keyword.other.sql
-        2: keyword.other.ddl.sql
+        2: keyword.other.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-drop-user-mapping-statement
@@ -1934,7 +1934,7 @@ contexts:
     # <owner to clause> ::= OWNER TO { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
     # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-OWNER-TO
     - match: \b(?i:owner)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: pgsql-inside-alter-owner-clause
     - match: \b(?i:set)\b(?!\s*=)
       scope: keyword.other.sql
@@ -1942,7 +1942,7 @@ contexts:
     # <validate constraint clause> ::= VALIDATE CONSTRAINT <constraint name>
     # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-VALIDATE-CONSTRAINT
     - match: \b(?i:validate)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: pgsql-inside-alter-validate-action
     # <enable clause> ::= { ENABLE | DISABLE } [ REPLICA | ALWAYS ] { TRIGGER | RULE } ...
     #   | { ENABLE | DISABLE | FORCE | NO FORCE } ROW LEVEL SECURITY
@@ -1959,7 +1959,7 @@ contexts:
     # <configuration parameter> ::= <variable name>
     # https://www.postgresql.org/docs/current/sql-alterdatabase.html
     - match: \b(?i:reset)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-inside-alter-reset-action
 
   pgsql-inside-alter-enable-action:
@@ -1969,7 +1969,7 @@ contexts:
       scope: keyword.other.sql
       set: pgsql-inside-alter-enable-trigger-clause
     - match: \b(?i:rule)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: maybe-other-name
     - match: \b(?i:row)\b
       scope: keyword.other.sql
@@ -2016,7 +2016,7 @@ contexts:
       scope: storage.modifier.psql
       set: expect-database-name
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: maybe-other-name
     - match: \b(?i:logged|unlogged)\b
       scope: storage.modifier.psql
@@ -2083,14 +2083,14 @@ contexts:
     #   | REFRESH COLLATION VERSION (ALTER DATABASE)
     # https://www.postgresql.org/docs/current/sql-altercollation.html
     - match: \b(?i:refresh)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: pgsql-maybe-refresh-version-keyword
 
   pgsql-maybe-refresh-version-keyword:
     - match: \b(?i:collation)\b
       scope: keyword.other.sql
     - match: \b(?i:version)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
@@ -2101,7 +2101,7 @@ contexts:
     #   { RENAME TO <aggregate name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alteraggregate.html
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - inside-alter-other-statement
         - function-meta
@@ -2133,7 +2133,7 @@ contexts:
     #   { RENAME TO <conversion name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alterconversion.html
     - match: \b(?i:conversion)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-conversion-meta
         - inside-alter-other-statement
@@ -2195,7 +2195,7 @@ contexts:
     #   | CAST ( <source data type> AS <target data type> ) | ... | VIEW <object name>
     # https://www.postgresql.org/docs/current/sql-alterextension.html
     - match: \b(?i:extension)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       set:
         - pgsql-extension-meta
         - pgsql-inside-alter-extension-statement
@@ -2203,7 +2203,7 @@ contexts:
 
   pgsql-inside-alter-extension-statement:
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-expect-member-name
     - match: \b(?i:set)\b
       scope: keyword.other.sql
@@ -2278,10 +2278,10 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alterindex.html
     - meta_prepend: true
     - match: \b(?i:attach)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-inside-alter-index-attach-action
     - match: \b(?i:alter)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-inside-alter-index-alter-action
 
   pgsql-inside-alter-index-alter-action:
@@ -2345,7 +2345,7 @@ contexts:
     #   | NEGATOR = <operator> | HASHES | MERGES } [ , ... ] ) }
     # https://www.postgresql.org/docs/current/sql-alteroperator.html
     - match: \b(?i:operator)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: pgsql-expect-alter-operator-target
 
   pgsql-expect-alter-operator-target:
@@ -2362,13 +2362,13 @@ contexts:
     #   | RENAME TO <operator family name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alteropfamily.html
     - match: \b(?i:class)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-operator-class-meta
         - pgsql-inside-alter-operator-class-statement
         - maybe-other-name
     - match: \b(?i:family)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-operator-family-meta
         - pgsql-inside-alter-operator-class-statement
@@ -2383,7 +2383,7 @@ contexts:
   pgsql-inside-alter-operator-class-statement:
     - include: pgsql-access-method-clauses
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-inside-operator-class-item-list
     - include: inside-alter-common-statement
 
@@ -2428,7 +2428,7 @@ contexts:
     #   | OWNER TO <role name> | RENAME TO <publication name>
     # https://www.postgresql.org/docs/current/sql-alterpublication.html
     - match: \b(?i:publication)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-publication-meta
         - pgsql-inside-alter-publication-statement
@@ -2436,7 +2436,7 @@ contexts:
 
   pgsql-inside-alter-publication-statement:
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-inside-create-publication-for-clause
     - match: \b(?i:set)\b
       scope: keyword.other.sql
@@ -2477,7 +2477,7 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-maybe-in-database-keyword
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-maybe-group-user-keyword
     # SET | RESET actions before the role options (SET would start a statement)
     - include: alter-common
@@ -2504,7 +2504,7 @@ contexts:
     # <alter rule statement> ::= ALTER RULE <rule name> ON <table name> RENAME TO <rule name>
     # https://www.postgresql.org/docs/current/sql-alterrule.html
     - match: \b(?i:rule)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - rule-meta
         - inside-alter-other-statement
@@ -2573,7 +2573,7 @@ contexts:
     #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
     # https://www.postgresql.org/docs/current/sql-altersubscription.html
     - match: \b(?i:subscription)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - pgsql-subscription-meta
         - pgsql-inside-alter-subscription-statement
@@ -2605,17 +2605,17 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
     - match: \b(?i:rename)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-inside-alter-table-rename-action
     # <alter table action> ::= [ NO ] INHERIT <table name> | CLUSTER ON <index name>
     #   | NO FORCE ROW LEVEL SECURITY | <replica identity clause> | ...
     # (ATTACH and DETACH PARTITION: see <alter table statement>)
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:attach)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-inside-alter-table-attach-action
     - match: \b(?i:detach)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: pgsql-inside-alter-table-detach-action
     - match: \b(?i:inherit)\b
       scope: keyword.other.psql
@@ -2623,7 +2623,7 @@ contexts:
     - match: \b(?i:no)\b
       scope: keyword.other.sql
     - match: \b(?i:cluster)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: pgsql-inside-alter-table-cluster-action
     - match: \b(?i:replica)\b
       scope: keyword.other.sql
@@ -2645,7 +2645,7 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.sql
     - match: \b(?i:add)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-inside-alter-column-add-action
 
   inside-alter-column-action:
@@ -2655,10 +2655,10 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - match: \b(?i:storage)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       set: pgsql-maybe-column-storage-mode
     - match: \b(?i:compression)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       set: pgsql-maybe-column-compression-method
 
   pgsql-inside-alter-column-add-action:
@@ -2708,7 +2708,7 @@ contexts:
 
   pgsql-inside-alter-table-replica-action:
     - match: \b(?i:identity)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: pgsql-inside-replica-identity-clause
     - include: else-pop
 
@@ -2751,7 +2751,7 @@ contexts:
     #   | RESET ( <tablespace option> [ , ... ] ) }
     # https://www.postgresql.org/docs/current/sql-altertablespace.html
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - tablespace-meta
         - inside-alter-other-statement
@@ -2784,7 +2784,7 @@ contexts:
 
   pgsql-inside-alter-text-search-statement:
     - match: \b(?i:add|alter|drop)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push: pgsql-maybe-mapping-keyword
     - match: \b(?i:for)\b
       scope: keyword.other.sql
@@ -2805,7 +2805,7 @@ contexts:
 
   pgsql-maybe-mapping-keyword:
     - match: \b(?i:mapping)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       set: maybe-if-exists-clause
     - include: else-pop
 
@@ -2836,14 +2836,14 @@ contexts:
     - match: \b(?i:no)\b
       scope: storage.modifier.sql
     - match: \b(?i:depends)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: pgsql-maybe-depends-on-extension-keyword
 
   pgsql-maybe-depends-on-extension-keyword:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
     - match: \b(?i:extension)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       set: pgsql-expect-extension-name
     - include: else-pop
 
@@ -2859,7 +2859,7 @@ contexts:
     - match: \b(?i:(user)\s+(mapping))\b
       captures:
         1: keyword.other.sql
-        2: keyword.other.ddl.sql
+        2: keyword.other.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
@@ -2888,7 +2888,7 @@ contexts:
     # <comment statement> ::= COMMENT ON <comment target> IS { <string literal> | NULL }
     # https://www.postgresql.org/docs/current/sql-comment.html
     - match: \b(?i:comment)\b
-      scope: keyword.other.verb.ddl.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-inside-comment-statement
         - pgsql-maybe-comment-target
@@ -2934,7 +2934,7 @@ contexts:
       scope: keyword.other.sql
       push: expect-column-name
     - match: \b(?i:extension)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: pgsql-expect-extension-name
     - match: \b(?i:constraint)\b
       scope: keyword.other.sql
@@ -2946,7 +2946,7 @@ contexts:
         - maybe-function-signature
         - expect-function-signature-name
     - match: \b(?i:operator)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       push: pgsql-inside-comment-operator-clause
     - match: \b(?i:table)\b
       scope: keyword.other.sql
@@ -2971,7 +2971,7 @@ contexts:
 
   pgsql-inside-comment-operator-clause:
     - match: \b(?i:class|family)\b
-      scope: keyword.other.ddl.psql
+      scope: keyword.other.psql
       set: maybe-other-name
     - match: (?=\S)
       set:
@@ -2985,7 +2985,7 @@ contexts:
     #   | EXPLAIN [ ANALYZE ] [ VERBOSE ] <statement>
     # https://www.postgresql.org/docs/current/sql-explain.html
     - match: \b(?i:explain)\b
-      scope: keyword.other.verb.admin.sql
+      scope: keyword.other.verb.sql
       set:
         - explain-meta
         - pgsql-maybe-explain-target
@@ -3109,7 +3109,7 @@ contexts:
 
   pgsql-inside-on-conflict-clause:
     - match: \b(?i:conflict)\b
-      scope: keyword.other.dml.psql
+      scope: keyword.other.psql
       set: pgsql-conflict-target
     - include: else-pop
 
@@ -3143,7 +3143,7 @@ contexts:
     #   | DO UPDATE SET <set clause list> [ WHERE <expression> ]
     # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
     - match: \b(?i:nothing)\b
-      scope: keyword.other.dml.psql
+      scope: keyword.other.psql
       pop: 1
     - match: \b(?i:select)\b
       scope: keyword.other.sql
@@ -3422,7 +3422,7 @@ contexts:
     # <copy option> ::= <parameter name> [ <expression> ]
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:copy)\b
-      scope: keyword.other.verb.dml.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-inside-copy-statement
         - expect-table-name
@@ -3472,7 +3472,7 @@ contexts:
     # <code> ::= <dollar-quoted string constant>
     # https://www.postgresql.org/docs/current/sql-do.html
     - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
-      scope: keyword.other.verb.control.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-do-meta
         - pgsql-maybe-dollar-quoted-body
@@ -3511,7 +3511,7 @@ contexts:
     #   [ IN <lock mode> MODE ] [ NOWAIT ]
     # https://www.postgresql.org/docs/current/sql-lock.html
     - match: \b(?i:lock)\b
-      scope: keyword.other.verb.tcl.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-lock-meta
         - pgsql-inside-lock-statement
@@ -3565,7 +3565,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-reindex.html
     # https://www.postgresql.org/docs/current/sql-repack.html
     - match: \b{{maintenance_commands}}\b
-      scope: keyword.other.verb.admin.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-inside-maintenance-statement
         - pgsql-maybe-maintenance-option-list
@@ -3573,7 +3573,7 @@ contexts:
     # <checkpoint option> ::= FLUSH_UNLOGGED [ <expression> ] | MODE { FAST | SPREAD }
     # https://www.postgresql.org/docs/current/sql-checkpoint.html
     - match: \b(?i:checkpoint)\b
-      scope: keyword.other.verb.admin.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-maintenance-meta
         - pop-before-next-token
@@ -3582,7 +3582,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-discard.html
     - match: \b(?i:(discard)\s+({{discard_targets}}))\b
       captures:
-        1: keyword.other.verb.session.sql
+        1: keyword.other.verb.sql
         2: keyword.other.sql
       set:
         - pgsql-maintenance-meta
@@ -3699,7 +3699,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-listen.html
     # https://www.postgresql.org/docs/current/sql-unlisten.html
     - match: \b{{notification_commands}}\b
-      scope: keyword.other.verb.session.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-inside-notify-statement
         - maybe-other-name
@@ -3715,7 +3715,7 @@ contexts:
     # <perform statement> ::= PERFORM <query expression>
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL
     - match: \b(?i:perform)\b
-      scope: keyword.other.verb.control.sql
+      scope: keyword.other.verb.sql
       set: pgsql-inside-perform-statement
 
   pgsql-inside-perform-statement:
@@ -3731,7 +3731,7 @@ contexts:
     #   <view name> [ WITH [ NO ] DATA ]
     # https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html
     - match: \b(?i:refresh)\b
-      scope: keyword.other.verb.ddl.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-inside-refresh-statement
         - pgsql-maybe-refresh-target
@@ -3742,7 +3742,7 @@ contexts:
 
   pgsql-maybe-refresh-target:
     - match: \b(?i:materialized)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
     - match: \b(?i:view)\b
       scope: keyword.other.sql
       set:
@@ -3759,7 +3759,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-show.html
     # https://www.postgresql.org/docs/current/sql-reset.html
     - match: \b(?i:show|reset)\b
-      scope: keyword.other.verb.session.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-show-meta
         - pgsql-expect-setting-name
@@ -3791,7 +3791,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-begin.html
     - meta_prepend: true
     - match: \b(?i:begin)\b
-      scope: keyword.other.verb.tcl.sql
+      scope: keyword.other.verb.sql
       set:
         - transaction-meta
         - pgsql-inside-begin-statement
@@ -3808,7 +3808,7 @@ contexts:
   pgsql-inside-begin-statement:
     # see <begin statement>: [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
     - match: \b(?i:work|transaction)\b
-      scope: keyword.other.luw.sql
+      scope: keyword.other.sql
       set: maybe-transaction-characteristics
     - include: maybe-transaction-characteristics
 
@@ -3820,7 +3820,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-wait.html
     # (statements are reachable from expressions: the lookaheads keep column names)
     - match: \b(?i:wait)\b
-      scope: keyword.other.verb.admin.sql
+      scope: keyword.other.verb.sql
       set:
         - pgsql-inside-wait-statement
         - pgsql-maybe-wait-for-lsn-keyword
@@ -3946,7 +3946,7 @@ contexts:
     - meta_prepend: true
     # (the privilege takes the scope of the SET statement)
     - match: \b(?i:set)\b
-      scope: keyword.other.verb.session.sql
+      scope: keyword.other.verb.sql
 
   maybe-privilege-target-keyword:
     # ALTER SYSTEM (the privilege takes the scopes of the ALTER SYSTEM statement)
@@ -4175,7 +4175,7 @@ contexts:
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS
     - match: \b(?i:(rows)\s+(from))(?=\s*\()
       captures:
-        1: keyword.other.dml.sql
+        1: keyword.other.sql
         2: keyword.other.sql
       set:
         - maybe-table-alias

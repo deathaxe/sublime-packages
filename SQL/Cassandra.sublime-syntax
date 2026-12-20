@@ -54,7 +54,7 @@ contexts:
     #   [ FINALFUNC <function name> ] [ INITCOND <term> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-aggregate-statement
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set:
         - function-meta
         - expect-function-characteristic-list
@@ -233,7 +233,7 @@ contexts:
     # <modification statement> ::= <insert statement> | <update statement> | <delete statement>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
     - match: \b(?i:begin)\b
-      scope: keyword.other.verb.dml.sql
+      scope: keyword.other.verb.sql
       set:
         - cql-batch-meta
         - pop-before-next-token
@@ -248,7 +248,7 @@ contexts:
   cql-inside-batch-statement:
     # see <batch statement>; the modification statements are terminated inside
     - match: \b(?i:apply)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: cql-batch-end
     - include: cql-update-parameter-clauses
     - include: statement-terminators
@@ -286,7 +286,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
     - match: \b(?i:copy)\b
-      scope: keyword.other.verb.dml.sql
+      scope: keyword.other.verb.sql
       set:
         - cql-inside-copy-statement
         - cql-maybe-copy-direction
@@ -413,7 +413,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#altering-a-udt
     - meta_prepend: true
     - match: \b(?i:add)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       push:
         - expect-type
         - expect-column-declaration-name
@@ -486,7 +486,7 @@ contexts:
     # see <select statement>: [ PER PARTITION LIMIT { <unsigned integer> | <bind marker> } ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#limit-clause
     - match: \b(?i:per)\b
-      scope: keyword.other.dml.sql
+      scope: keyword.other.sql
       push: cql-maybe-per-partition-keyword
     # see <select statement>: [ ALLOW FILTERING ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#allow-filtering
@@ -587,7 +587,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#list-permissions-statement
     # (LIST is no reserved word: a column may be named list)
     - match: \b(?i:list)\b(?=\s+(?i:{{list_statement_targets}}|all|alter|create|drop|describe|{{additional_privilege_keywords}}|{{object_privilege_actions}})\b)
-      scope: keyword.other.verb.session.sql
+      scope: keyword.other.verb.sql
       set:
         - cql-list-meta
         - cql-inside-list-statement
@@ -615,7 +615,7 @@ contexts:
     # <source statement> ::= SOURCE <string literal>
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#source
     - match: \b(?i:source)\b
-      scope: keyword.other.verb.admin.sql
+      scope: keyword.other.verb.sql
       set: cql-inside-source-statement
 
   cql-inside-source-statement:
@@ -699,7 +699,7 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - match: \b(?i:mbeans?)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: maybe-single-string
 
   cql-inside-grant-on-all-clause:
@@ -707,7 +707,7 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - match: \b(?i:functions)\b
-      scope: keyword.other.ddl.sql
+      scope: keyword.other.sql
       set: cql-inside-grant-on-all-functions-clause
     - include: else-pop
 
@@ -731,7 +731,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#cql-permissions
     - meta_prepend: true
     - match: \b(?i:describe)\b
-      scope: keyword.other.verb.admin.sql
+      scope: keyword.other.verb.sql
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 

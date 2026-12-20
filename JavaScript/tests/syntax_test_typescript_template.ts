@@ -329,7 +329,7 @@ var sql = sql`
 /*            ^ - source.sql.embedded */
 
 SELECT  *,
-/* ^^^ keyword.other.verb.dml.sql */
+/* ^^^ keyword.other.verb.sql */
 /*      ^ constant.other.wildcard.asterisk.sql */
         f.id AS database_id
 /*           ^^ keyword.operator.assignment.as.sql */
