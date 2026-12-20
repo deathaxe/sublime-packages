@@ -1022,7 +1022,7 @@ contexts:
       scope: keyword.other.sql
       push:
         - maybe-table-reference-list
-        - table-or-subquery
+        - maybe-table-or-subquery
 
   maybe-delete-from-keyword:
     # <delete statement> ::= DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name>
@@ -1608,7 +1608,7 @@ contexts:
       scope: keyword.other.dml.sql
       push:
         - maybe-join-condition
-        - table-or-subquery
+        - maybe-table-or-subquery
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
@@ -3680,7 +3680,7 @@ contexts:
   mysql-maybe-on-table:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      set: table-or-subquery
+      set: maybe-table-or-subquery
     - include: else-pop
 
   mysql-table-braced-subquery-body:
@@ -3718,7 +3718,7 @@ contexts:
     - match: '{{non_reserved_begin}}(?=\S)'
       push:
         - maybe-join-condition
-        - table-or-subquery
+        - maybe-table-or-subquery
 
   mysql-multiple-table-targets:
     # <table name> [ , <table name> ] ... of multiple table DELETE and UPDATE statements

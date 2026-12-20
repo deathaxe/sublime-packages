@@ -131,7 +131,7 @@ contexts:
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
-  table-or-subquery:
+  maybe-table-or-subquery:
     - meta_prepend: true
     - include: json-table-function
 

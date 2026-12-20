@@ -2866,7 +2866,7 @@ contexts:
       pop: 1
     - match: \b(?i:using)\b
       scope: keyword.other.sql
-      push: table-or-subquery
+      push: maybe-table-or-subquery
     - include: merge-on-conditions
     # <merge when clause> ::= <merge when matched clause> | <merge when not matched clause>
     # <merge when matched clause> ::= WHEN MATCHED [ AND <search condition> ]
@@ -3379,7 +3379,7 @@ contexts:
       scope: keyword.other.sql
       push:
         - maybe-table-reference-list
-        - table-or-subquery
+        - maybe-table-or-subquery
     # see <ordering specification>
     - include: sort-order-keywords
     - include: window-clauses
@@ -3430,7 +3430,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push: table-or-subquery
+      push: maybe-table-or-subquery
     - include: else-pop
 
   order-by-keywords:
@@ -3672,7 +3672,7 @@ contexts:
       scope: keyword.other.sql
       push:
         - maybe-join-condition
-        - table-or-subquery
+        - maybe-table-or-subquery
 
   maybe-join-condition:
     # <join specification> ::= <join condition> | <named columns join>
@@ -7679,10 +7679,6 @@ contexts:
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
   maybe-table-or-subquery:
-    - include: table-or-subquery
-    - include: else-pop
-
-  table-or-subquery:
     # <table or subquery> ::= [ LATERAL ]
     #   { <table name> | ONLY ( <table name> ) | <query expression group> | <table function call>
     #   | ... } [ <table alias> ]

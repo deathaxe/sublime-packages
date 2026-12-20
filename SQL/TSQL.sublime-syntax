@@ -5076,7 +5076,7 @@ contexts:
     # (CROSS and OUTER are matched by the base rules)
     - match: \b(?i:apply)\b
       scope: keyword.other.dml.sql
-      push: table-or-subquery
+      push: maybe-table-or-subquery
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
