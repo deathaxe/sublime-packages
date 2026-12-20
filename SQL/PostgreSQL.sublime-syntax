@@ -3071,9 +3071,7 @@ contexts:
     #   [ RESTART IDENTITY | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-truncate.html
     - meta_prepend: true
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: target-table
+    - include: table-name-separators
     - include: behaviors
 
 ###[ DML CLAUSES ]#############################################################
@@ -4197,17 +4195,6 @@ contexts:
     # ( { <left type> | NONE } , <right type> ) (operator signatures)
     - meta_prepend: true
     - include: none-constants
-
-###[ ON CLAUSES ]##############################################################
-
-  on-table-name-clauses:
-    # <on table name clause> ::= ON [ ONLY ] <table name>
-    # (CREATE INDEX, CREATE | ALTER POLICY)
-    # https://www.postgresql.org/docs/current/sql-createindex.html
-    - meta_prepend: true
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: target-table
 
 ###[ TYPES ]###################################################################
 

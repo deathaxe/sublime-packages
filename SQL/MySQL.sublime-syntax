@@ -3726,7 +3726,7 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push:
         - maybe-table-alias
-        - target-table
+        - expect-table-name
 
 ###[ INDEX HINTS ]#############################################################
 

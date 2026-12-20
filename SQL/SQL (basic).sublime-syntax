@@ -2712,7 +2712,7 @@ contexts:
         - maybe-delete-from-keyword
 
   dml-delete:
-    - include: target-table-clause
+    - include: expect-target-table-clause
 
   inside-delete-statement:
     # see <delete statement>
@@ -3270,7 +3270,7 @@ contexts:
       scope: keyword.other.verb.dml.sql
       set:
         - inside-truncate-statement
-        - target-table
+        - expect-target-table-name
         - maybe-truncate-table-keyword
 
   inside-truncate-statement:
@@ -3310,7 +3310,7 @@ contexts:
         - dml-update
 
   dml-update:
-    - include: target-table-clause
+    - include: expect-target-table-clause
 
   inside-update-statement:
     # see <update statement>
@@ -3564,14 +3564,14 @@ contexts:
     - match: (?=\b(?:{{set_clause_list_end}}\b|{{with_query_begin}}))
       pop: 1
 
-  target-table-clause:
+  expect-target-table-clause:
     # <target table> [ FOR PORTION OF ... ] [ [ AS ] <table alias> ]
     # of DELETE and UPDATE statements
     - match: (?=\S)
       set:
         - maybe-table-alias
         - maybe-for-portion-of
-        - target-table
+        - expect-target-table-name
 
   maybe-for-portion-of:
     # FOR PORTION OF <period name> FROM <point in time 1> TO <point in time 2>
@@ -3610,23 +3610,6 @@ contexts:
     - include: literals-and-variables
     - include: function-calls
     - include: else-pop
-
-  target-table:
-    # <target table> ::= <table name> | ONLY ( <table name> )
-    # (ONLY without parentheses is PostgreSQL)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-table
-    - match: \b(?i:only)\b
-      scope: storage.modifier.sql
-      set: inside-only-table-name-clause
-    - include: expect-table-name
-
-  inside-only-table-name-clause:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - maybe-group-end
-        - expect-table-name
-    - include: expect-table-name
 
 ###[ DML JOIN CLAUSES ]########################################################
 
@@ -8810,21 +8793,38 @@ contexts:
     - include: reserved-words
     - include: other-names
 
-###[ ON CLAUSES ]##############################################################
+###[ ON TABLE NAME CLAUSES ]###################################################
 
   maybe-on-table-name-clause:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      set: expect-table-name
+      set: expect-target-table-name
     - include: else-pop
 
   on-table-name-clauses:
-    # <on table name clause> ::= ON <table name>
+    # <on table name clause> ::= ON <target table>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-definition
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      push: expect-table-name
+      push: expect-target-table-name
+
+  expect-target-table-name:
+    # <target table> ::= <table name> | ONLY ( <table name> )
+    # (ONLY without parentheses is PostgreSQL)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-table
+    - match: \b(?i:only)\b
+      scope: storage.modifier.sql
+      set: inside-only-table-name-clause
+    - include: expect-table-name
+
+  inside-only-table-name-clause:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-group-end
+        - expect-table-name
+    - include: expect-table-name
 
 ###[ RENAME CLAUSES ]##########################################################
 
@@ -8900,8 +8900,6 @@ contexts:
     - include: else-pop
 
   table-name-clause:
-    # see <explicit table>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
     - match: \b(?i:table)\b
       scope: keyword.other.sql
       set: expect-table-name
