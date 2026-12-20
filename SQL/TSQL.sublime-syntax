@@ -1847,8 +1847,6 @@ contexts:
     - include: else-pop
 
   tsql-maybe-filegroup-name:
-    - include: pop-before-terminator
-    - include: pop-before-statement-end
     - match: '{{identifier_begin}}'
       set: [tsql-filegroup-name-meta, single-identifier]
     - include: else-pop
@@ -4946,7 +4944,6 @@ contexts:
         - expect-table-name
 
   tsql-maybe-statistics-name:
-    - include: pop-before-statement-end
     - match: '{{identifier_begin}}'
       set: [index-name-meta, single-identifier]
     - include: else-pop
