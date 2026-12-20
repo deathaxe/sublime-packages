@@ -220,8 +220,8 @@ contexts:
     # modifiers and first words of multi-word object types
     # (GLOBAL TEMPORARY TABLE, UNIQUE INDEX, SPECIFIC FUNCTION, CHARACTER SET, ...)
     - match: |-
-        (?x)\b(?: {{ddl_target_table_modifiers}} | {{ddl_target_index_modifiers}}
-                | {{ddl_target_function_modifiers}} | {{ddl_target_other_prefixes}} )\b
+        \b(?x: {{ddl_target_table_modifiers}} | {{ddl_target_index_modifiers}}
+        | {{ddl_target_function_modifiers}} | {{ddl_target_other_prefixes}} )\b
       scope: keyword.other.sql
 
   create-with-clauses:
@@ -3351,7 +3351,7 @@ contexts:
     - match: \b(?i:grouping)\b(?!\s*\()
       scope: keyword.other.sql
       push: maybe-grouping-sets-keyword
-    - match: \b(?i:rollup|cube)\b(?=\s*\()
+    - match: \b(?i:rollup|cube)\b
       scope: keyword.other.sql
     # <from clause> ::= FROM <table reference list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-clause
@@ -3651,7 +3651,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#updatability-clause
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE
     # (the lookahead tells the clause from other FOR clauses)
-    - match: \b(?i:for)\b(?=\s+{{locking_clause_keywords}}\b)
+    - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: inside-locking-clause
     - match: \b(?i:nowait)\b
@@ -9079,7 +9079,7 @@ contexts:
 
   expect-user-defined-type:
     # reserved words are no type names
-    - match: '{{non_reserved_begin}}(?=\S)'
+    - match: '{{name_begin}}'
       set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-defined-type]
     - include: else-pop
 

@@ -92,12 +92,6 @@ contexts:
     - include: pop-before-as
     - include: tsql-with-simple-option-list
 
-  tsql-create-from-keywords:
-    # FROM of CREATE ASSEMBLY | TYPE | EXTERNAL LANGUAGE | EXTERNAL LIBRARY (without a clause
-    # scope)
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
-
 ###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
 
   tsql-create-aggregate:
@@ -140,7 +134,7 @@ contexts:
 
   tsql-inside-create-assembly-statement:
     - include: authorization-clauses
-    - include: tsql-create-from-keywords
+    - include: tsql-from-keywords
     - include: create-with-clauses
     - include: inside-create-common-statement
 
@@ -1616,7 +1610,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql
     - meta_prepend: true
     - include: authorization-clauses
-    - include: tsql-create-from-keywords
+    - include: tsql-from-keywords
     - include: tsql-option-groups
 
 ###[ DDL CREATE LIBRARY STATEMENTS ]###########################################
@@ -1638,7 +1632,7 @@ contexts:
 
   tsql-inside-create-library-statement:
     - include: authorization-clauses
-    - include: tsql-create-from-keywords
+    - include: tsql-from-keywords
     - include: tsql-option-groups
     - include: tsql-option-list-with-clauses
     - include: inside-create-common-statement
@@ -2611,7 +2605,7 @@ contexts:
     #   [ , ... ] ) }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
     - meta_prepend: true
-    - include: tsql-create-from-keywords
+    - include: tsql-from-keywords
 
 ###[ DDL CREATE USER STATEMENTS ]##############################################
 
@@ -5431,18 +5425,17 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     - match: \b(?i:mirror)\b
       scope: keyword.other.tsql
+    # see <backup statement>: TO <backup device> [ , ... ]
+    - include: tsql-to-keywords
     - include: tsql-backup-clause-list
 
   tsql-inside-restore-statement:
     - meta_scope: meta.statement.restore.sql
     # see <restore statement>: FROM <backup device> [ , ... ]
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
+    - include: tsql-from-keywords
     - include: tsql-backup-clause-list
 
   tsql-backup-clause-list:
-    # see <backup statement>: TO <backup device> [ , ... ]
-    - include: tsql-to-keywords
     # <backup device> ::= <backup device name> | <local variable>
     #   | { DISK | TAPE | URL } = { <file name> | <local variable> | 'NUL' }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
@@ -7193,6 +7186,14 @@ contexts:
         2: keyword.control.set.negation.sql
         3: constant.other.range.sql
         4: keyword.control.set.end.sql
+
+###[ KEYWORDS ]################################################################
+
+  tsql-from-keywords:
+    # FROM of CREATE ASSEMBLY | TYPE | EXTERNAL LANGUAGE | EXTERNAL LIBRARY (without a clause
+    # scope)
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
 
 ###[ TYPES ]###################################################################
 
