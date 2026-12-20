@@ -1101,13 +1101,13 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
+    - include: column-modifiers
     - match: \b(?i:ref)\b
       scope: keyword.other.ddl.sql
       push:
         - maybe-reference-generation
-        - expect-column-declaration-name
+        - expect-column-name
         - maybe-ref-is-keyword
-    - include: column-modifiers
     - match: (?=\S)
       push:
         - inside-column-options

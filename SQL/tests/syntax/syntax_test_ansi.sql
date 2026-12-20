@@ -7934,7 +7934,7 @@ CREATE TABLE t OF s.person UNDER super ( REF IS oid SYSTEM GENERATED , a WITH OP
 --                                     ^ punctuation.section.group.begin.sql
 --                                       ^^^ keyword.other.ddl.sql
 --                                           ^^ keyword.other.ddl.sql
---                                              ^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                              ^^^ meta.column-name.sql
 --                                                  ^^^^^^ storage.modifier.sql
 --                                                         ^^^^^^^^^ storage.modifier.sql
 --                                                                     ^ meta.column-name.sql - variable.other.member
@@ -8884,7 +8884,7 @@ CREATE VIEW v OF person UNDER w ( REF IS oid USER GENERATED , a WITH OPTIONS SCO
 --                            ^ meta.table-name.sql
 --                                ^^^ keyword.other.ddl.sql
 --                                    ^^ keyword.other.ddl.sql
---                                       ^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                       ^^^ meta.column-name.sql
 --                                           ^^^^ storage.modifier.sql
 --                                                ^^^^^^^^^ storage.modifier.sql
 --                                                            ^ meta.column-name.sql
