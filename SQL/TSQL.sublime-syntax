@@ -6859,11 +6859,7 @@ contexts:
   tsql-legacy-table-hints:
     # deprecated: <table name> ( <table hint> ) without WITH
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table#arguments
-    - match: |-
-        (?xi)
-        (\() \s*
-        ( {{legacy_table_hints}} )
-        \s* (\))
+    - match: (\()\s*({{legacy_table_hints}})\s*(\))
       scope: meta.group.tsql invalid.deprecated.table-hint-without-with.tsql
       captures:
         1: punctuation.section.group.begin.tsql
