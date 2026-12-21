@@ -3320,7 +3320,7 @@ contexts:
     - match: \b(?i:union|intersect|except)\b
       scope: keyword.other.sql
       push:
-        - maybe-corresponding-spec
+        - maybe-corresponding-clause
         - maybe-set-quantifier-keyword
     - include: distinct-quantifiers
     # <where clause> ::= WHERE <search condition>
@@ -3377,15 +3377,15 @@ contexts:
     - match: \b(?i:distinct)\b
       scope: keyword.other.sql
 
-  maybe-corresponding-spec:
+  maybe-corresponding-clause:
     # <corresponding specification> ::= CORRESPONDING [ BY ( <column name list> ) ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#corresponding-spec
     - match: \b(?i:corresponding)\b
       scope: keyword.other.sql
-      set: maybe-corresponding-by-keyword
+      set: maybe-by-column-name-list-clause
     - include: else-pop
 
-  maybe-corresponding-by-keyword:
+  maybe-by-column-name-list-clause:
     - match: \b(?i:by)\b
       scope: keyword.other.sql
       set: maybe-column-name-list
@@ -3417,9 +3417,9 @@ contexts:
     # GROUP BY, ORDER BY
     - match: \b(?i:group|order)\b
       scope: keyword.other.sql
-      push: maybe-dml-by-keyword
+      push: maybe-by-keyword
 
-  maybe-dml-by-keyword:
+  maybe-by-keyword:
     - match: \b(?i:by)\b
       scope: keyword.other.sql
       pop: 1
@@ -3877,7 +3877,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-order-clause
     - match: \b(?i:partition|order)\b
       scope: keyword.other.sql
-      push: maybe-window-by-keyword
+      push: maybe-by-keyword
     - include: sort-order-keywords
     # <window frame clause> ::= <window frame units> <window frame extent>
     #   [ <window frame exclusion> ]
@@ -3911,12 +3911,6 @@ contexts:
 
   maybe-current-row-keyword:
     - match: \b(?i:row)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-window-by-keyword:
-    - match: \b(?i:by)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
@@ -4118,7 +4112,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#recursive-search-order
     - match: \b(?i:depth|breadth|first)\b
       scope: keyword.other.sql
-    - include: maybe-dml-by-keyword
+    - include: maybe-by-keyword
 
   without-clause-meta:
     # a WITHOUT clause including its arguments
@@ -4193,7 +4187,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantor
     - match: \b(?i:granted)\b
       scope: keyword.other.sql
-      push: inside-granted-by-clause
+      push: maybe-by-role-name-clause
     # see <drop behavior> (of REVOKE)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-behavior
     - include: behaviors
@@ -5867,7 +5861,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  inside-granted-by-clause:
+  maybe-by-role-name-clause:
     - match: \b(?i:by)\b
       scope: keyword.other.sql
       set: expect-role-name
@@ -6851,7 +6845,7 @@ contexts:
     - include: pop-before-next-item
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
-      push: maybe-dml-by-keyword
+      push: maybe-by-keyword
     - match: \b(?i:prune|keep)\b
       scope: keyword.other.sql
       push: maybe-when-empty-keyword
@@ -7740,7 +7734,7 @@ contexts:
     - include: pop-before-terminator
     - match: \b(?i:partition|order)\b
       scope: keyword.other.sql
-      push: maybe-dml-by-keyword
+      push: maybe-by-keyword
     - match: \b{{match_recognize_keywords}}\b
       scope: keyword.other.sql
     - match: \b{{match_recognize_option_keywords}}\b

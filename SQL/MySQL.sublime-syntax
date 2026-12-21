@@ -3484,7 +3484,7 @@ contexts:
     # partition keywords
     - match: \b(?i:(?:sub)?partition)\b
       scope: keyword.other.sql
-      push: maybe-window-by-keyword
+      push: maybe-by-keyword
     - match: \b(?i:(?:sub)?partitions)\b
       scope: keyword.other.sql
     - match: \b(?i:columns)\b

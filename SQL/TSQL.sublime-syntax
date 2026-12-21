@@ -1404,7 +1404,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-asymmetric-key-transact-sql
     - match: \b(?i:encryption)\b
       scope: constant.language.with.tsql
-      push: tsql-inside-encryption-clause
+      push: tsql-maybe-by-encryption-mechanism-clause
     # see <create column master key statement>: WITH ( <option> [ , ... ] ),
     # <create column encryption key statement>: WITH VALUES ( <option> [ , ... ] ) [ , ... ]
     - include: tsql-option-groups
@@ -1523,9 +1523,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
     - match: \b(?i:encryption|decryption)\b
       scope: keyword.other.tsql
-      push: tsql-inside-encryption-clause
+      push: tsql-maybe-by-encryption-mechanism-clause
 
-  tsql-inside-encryption-clause:
+  tsql-maybe-by-encryption-mechanism-clause:
     - match: \b(?i:by)\b
       scope: keyword.other.sql
       set: tsql-maybe-encrypting-mechanism
