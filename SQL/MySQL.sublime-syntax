@@ -1203,9 +1203,7 @@ contexts:
     - match: \b(?i:into)\b
       scope: keyword.other.sql
       push: maybe-table-name-clause
-    - match: \b(?i:partition)\b
-      scope: keyword.other.sql
-      push: mysql-maybe-partition-name-list
+    - include: mysql-insert-partition-clauses
     - include: column-name-lists
     - include: set-clause
     - include: mysql-import-export-file-param-list
@@ -1570,7 +1568,7 @@ contexts:
 
   mysql-insert-partition-clauses:
     # <insert partition clause> ::= PARTITION ( <partition name> [ , ... ] )
-    # (<insert statement>, <replace statement> and <table factor>)
+    # (<insert statement>, <replace statement>, <table factor> and <load data statement>)
     # https://dev.mysql.com/doc/refman/26.10/en/partitioning-selection.html
     - match: \b(?i:partition)\b
       scope: keyword.other.sql

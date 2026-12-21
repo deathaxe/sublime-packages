@@ -3436,12 +3436,6 @@ contexts:
       scope: keyword.other.sql
       push: maybe-by-keyword
 
-  maybe-by-keyword:
-    - match: \b(?i:by)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
   sort-order-keywords:
     # <ordering specification> ::= ASC | DESC
     # <null ordering> ::= NULLS FIRST | NULLS LAST
@@ -3559,6 +3553,18 @@ contexts:
     - match: \b(?i:system|user)\b
       scope: storage.modifier.sql
     - include: maybe-value
+
+  partition-or-order-keywords:
+    # PARTITION BY, ORDER BY (window specification, MATCH_RECOGNIZE)
+    - match: \b{{partition_or_order_keywords}}\b
+      scope: keyword.other.sql
+      push: maybe-by-keyword
+
+  maybe-by-keyword:
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   set-clause-list:
     # <set clause list> ::= <set clause> [ { , <set clause> }... ]
@@ -3893,9 +3899,7 @@ contexts:
     # <window order clause> ::= ORDER BY <sort specification list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-partition-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-order-clause
-    - match: \b(?i:partition|order)\b
-      scope: keyword.other.sql
-      push: maybe-by-keyword
+    - include: partition-or-order-keywords
     - include: sort-order-keywords
     # <window frame clause> ::= <window frame units> <window frame extent>
     #   [ <window frame exclusion> ]
@@ -3958,7 +3962,7 @@ contexts:
   maybe-existing-window-name:
     # <existing window name> ::= <window name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#existing-window-name
-    - match: (?=\b(?:(?i:partition|order)|{{window_frame_units}})\b)
+    - match: (?=\b(?:{{partition_or_order_keywords}}|{{window_frame_units}})\b)
       pop: 1
     - match: '{{identifier_begin}}'
       set: [window-name-meta, single-identifier]
@@ -6861,14 +6865,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-ordering
     - include: pop-before-terminator
     - include: pop-before-next-item
-    - match: \b(?i:partition)\b
-      scope: keyword.other.sql
-      push: maybe-by-keyword
     - match: \b(?i:prune|keep)\b
       scope: keyword.other.sql
       push: maybe-when-empty-keyword
     - include: sort-order-keywords
     - include: pop-before-reserved-word-except-call
+    - include: partition-or-order-keywords
     - include: expressions-or-column-names
 
   maybe-when-empty-keyword:
@@ -7750,9 +7752,7 @@ contexts:
     - meta_scope: meta.group.match-recognize.sql
     - include: group-end
     - include: pop-before-terminator
-    - match: \b(?i:partition|order)\b
-      scope: keyword.other.sql
-      push: maybe-by-keyword
+    - include: partition-or-order-keywords
     - match: \b{{match_recognize_keywords}}\b
       scope: keyword.other.sql
     - match: \b{{match_recognize_option_keywords}}\b
@@ -10975,6 +10975,8 @@ variables:
     (?xi: row | rows | per | match | empty | matches | skip | past | to | next | first | last )
   # <row pattern rows per match>, <row pattern skip to>, SHOW | OMIT EMPTY MATCHES
   match_recognize_option_keywords: (?i:one|all|show|omit|after)
+  # <window partition clause>, <window order clause>, <row pattern recognition clause>
+  partition_or_order_keywords: (?i:partition|order)
   subquery_begin: (?i:select|with|values)
   # keywords which can't be table aliases
   table_alias_end: |-
