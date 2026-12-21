@@ -1563,8 +1563,8 @@ ALTER DATABASE AUDIT SPECIFICATION s DROP ( EXECUTE, RECEIVE, REFERENCES ON dbo.
 -- ALTER DATABASE ENCRYPTION KEY REGENERATE WITH ALGORITHM = AES_128
 ALTER DATABASE ENCRYPTION KEY REGENERATE WITH ALGORITHM = AES_128;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key - meta.schema
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.schema
---                        ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.key - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with
 --                                       ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql
 --                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.key - meta.clause
 --    ^^^^^^^^ keyword.other.sql
@@ -1579,8 +1579,8 @@ ALTER DATABASE ENCRYPTION KEY REGENERATE WITH ALGORITHM = AES_128;
 -- ALTER DATABASE ENCRYPTION KEY ENCRYPTION BY SERVER CERTIFICATE <encryptor name>
 ALTER DATABASE ENCRYPTION KEY ENCRYPTION BY SERVER CERTIFICATE MyServerCert;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key - meta.schema
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.schema
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
+--^^^^ meta.statement.alter.sql - meta.key - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
 --                                                                         ^ punctuation.terminator.statement.sql - meta.statement - meta.key
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^^^^^^ keyword.other.sql
@@ -1594,8 +1594,8 @@ ALTER DATABASE ENCRYPTION KEY ENCRYPTION BY SERVER CERTIFICATE MyServerCert;
 -- ALTER DATABASE ENCRYPTION KEY REGENERATE WITH (incomplete)
 ALTER DATABASE ENCRYPTION KEY REGENERATE WITH;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key
---                        ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with
 --                                       ^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql
 --                                           ^ - meta.statement - meta.clause.with - meta.key
 --                                       ^^^^ keyword.other.sql
@@ -7213,8 +7213,8 @@ CREATE DATABASE AUDIT SPECIFICATION s FOR SERVER AUDIT a;
 --   ENCRYPTION BY SERVER CERTIFICATE <encryptor name>
 CREATE DATABASE ENCRYPTION KEY
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key - meta.schema
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key - meta.schema
---                         ^^^ meta.statement.create.sql meta.key.sql
+--^^^^^ meta.statement.create.sql - meta.key - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
 --                         ^^^ keyword.other.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^^^^^^^^ keyword.other.sql
@@ -7237,8 +7237,8 @@ ENCRYPTION BY SERVER CERTIFICATE MyServerCert;
 --   ENCRYPTION BY SERVER ASYMMETRIC KEY <encryptor name>
 CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = TRIPLE_DES_3KEY ENCRYPTION BY SERVER ASYMMETRIC KEY ek;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key - meta.schema
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key - meta.schema
---                         ^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+--^^^^^ meta.statement.create.sql - meta.key - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
 --                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql
 --                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
 --                                                                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.key
@@ -15636,8 +15636,8 @@ DROP DATABASE AUDIT SPECIFICATION HIPAA_Audit_DB_Specification;
 -- DROP DATABASE ENCRYPTION KEY
 DROP DATABASE ENCRYPTION KEY;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key - meta.schema
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key - meta.schema
---                       ^^^ meta.statement.drop.sql meta.key.sql
+--^^^ meta.statement.drop.sql - meta.key - meta.schema
+--   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
 --                          ^ - meta.statement - meta.key
 --                       ^^^ keyword.other.sql
 --                          ^ punctuation.terminator.statement.sql - meta.statement - meta.key
@@ -15647,7 +15647,7 @@ DROP DATABASE ENCRYPTION KEY;
 -- DROP DATABASE ENCRYPTION KEY (unterminated: ends before WITH <query name> AS)
 DROP DATABASE ENCRYPTION KEY
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
---                       ^^^ meta.statement.drop.sql meta.key.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
 WITH q AS (SELECT 1 AS a) SELECT a FROM q;
 -- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql - meta.statement.drop - meta.key
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.drop - meta.key
@@ -15656,7 +15656,7 @@ WITH q AS (SELECT 1 AS a) SELECT a FROM q;
 -- DROP DATABASE ENCRYPTION KEY (unterminated: ends before GO)
 DROP DATABASE ENCRYPTION KEY
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
---                       ^^^ meta.statement.drop.sql meta.key.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement - meta.key
 

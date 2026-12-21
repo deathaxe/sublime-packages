@@ -1424,19 +1424,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-encryption-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-encryption-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-encryption-key-transact-sql
-    - match: \b(?i:database(?=\s+encryption\s+key\b))\b
-      scope: keyword.other.sql
-      set: tsql-maybe-database-encryption-key-keyword
-
-  tsql-maybe-database-encryption-key-keyword:
-    - match: \b(?i:encryption)\b
-      scope: keyword.other.sql
-    - match: \b(?i:key)\b
-      scope: keyword.other.sql
+    - match: \b(?i:(database)\s+(encryption)\s+(key)\b)
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+        3: keyword.other.sql
       set:
         - tsql-key-meta
         - tsql-inside-database-encryption-key-statement
-    - include: else-pop
 
   tsql-inside-database-encryption-key-statement:
     # <database encryption key statement> ::= <create database encryption key statement>
