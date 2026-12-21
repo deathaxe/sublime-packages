@@ -5495,7 +5495,12 @@ contexts:
         1: keyword.control.exception.sql
         2: keyword.control.exception.tsql
       set: tsql-inside-try-catch-block
-    - include: tsql-end-try-catch-keywords
+    # END TRY | END CATCH without matching BEGIN
+    - match: \b(?i:(end)\s+(try|catch))\b
+      captures:
+        1: keyword.control.exception.sql
+        2: keyword.control.exception.tsql
+      pop: 1
     # <begin end block> ::= BEGIN { <statement> | <statement list> } END
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-end-transact-sql
     # <atomic block> ::= BEGIN ATOMIC WITH ( <option> [ , ... ] )
@@ -5546,13 +5551,6 @@ contexts:
     - meta_prepend: true
     - include: tsql-with-group-clause
 
-  tsql-end-try-catch-keywords:
-    # END TRY | END CATCH without matching BEGIN
-    - match: \b(?i:(end)\s+(try|catch))\b
-      captures:
-        1: keyword.control.exception.sql
-        2: keyword.control.exception.tsql
-
   tsql-if-statement:
     # <if statement> ::= IF <expression> { <statement> | <statement list> }
     #   [ ELSE { <statement> | <statement list> } ]
@@ -5567,11 +5565,6 @@ contexts:
 
   tsql-inside-try-catch-block:
     - meta_scope: meta.block.sql
-    - match: \b(?i:(end)\s+(try|catch))\b
-      captures:
-        1: keyword.control.exception.sql
-        2: keyword.control.exception.tsql
-      pop: 1
     - include: tsql-pop-before-go
     - include: statement-terminators
     - match: (?=\S)
@@ -5579,8 +5572,11 @@ contexts:
 
   tsql-try-catch-statement-list-item:
     # a statement of a TRY or CATCH block
-    - match: (?=\b(?i:end)\b\s+(?i:try|catch)\b)
-      pop: 1
+    - match: \b(?i:(end)\s+(try|catch))\b
+      captures:
+        1: keyword.control.exception.sql
+        2: keyword.control.exception.tsql
+      pop: 2
     - include: tsql-pop-before-go
     - include: procedural-statement-list-item
 

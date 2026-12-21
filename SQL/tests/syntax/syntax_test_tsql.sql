@@ -5274,6 +5274,18 @@ END TRY
 --^ keyword.control.exception.sql
 --  ^^^ keyword.control.exception.tsql
 
+-- END TRY <query expression> ; (unmatched END TRY, bracket starts a query)
+END TRY (SELECT 1);
+--^^^^^^ - meta.block - meta.statement
+--      ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql
+--       ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--               ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement.select - meta.group
+--^ keyword.control.exception.sql
+--  ^^^ keyword.control.exception.tsql
+--       ^^^^^^ keyword.other.verb.sql
+--              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
 -- BEGIN TRY <sql statement> END TRY BEGIN CATCH <sql statement> END CATCH
 -- (statements without terminator before END TRY | CATCH)
 BEGIN TRY RETURN END TRY BEGIN CATCH RETURN END CATCH; SELECT 1;
@@ -19164,6 +19176,23 @@ SELECT (WHILE) FROM t;
 --     ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
 --      ^^^^^ - meta.statement.select - meta.group
 --      ^^^^^ keyword.control.loop.sql
+
+-- IF <expression> GO ( <query expression> ) ; (GO after a control statement)
+IF @a = 1 GO (SELECT 1);
+-- <- keyword.control.conditional.if.sql
+--^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--        ^^^ - meta.statement.conditional.if - meta.statement.select
+--           ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql
+--            ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                    ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement.select - meta.group
+-- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
+--  ^ variable.other.readwrite.sql
+--    ^ keyword.operator.comparison.sql
+--      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--        ^^ keyword.control.flow.go.tsql
+--            ^^^^^^ keyword.other.verb.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- ----------------------------------------------------------------------------
 -- INSERT statements
