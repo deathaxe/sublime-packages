@@ -955,8 +955,8 @@ ALTER SPECIFIC PROCEDURE p RESTRICT;
 -- ALTER PROPERTY GRAPH <property graph name> ADD NODE TABLES ( <vertex table definition> )
 ALTER PROPERTY GRAPH g ADD NODE TABLES (company);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.graph
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
 --                                              ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
@@ -974,8 +974,8 @@ ALTER PROPERTY GRAPH g ADD NODE TABLES (company);
 --   <drop behavior>
 ALTER PROPERTY GRAPH g DROP RELATIONSHIP TABLES (ownerof) CASCADE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.graph
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
 --                                                               ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
@@ -994,8 +994,8 @@ ALTER PROPERTY GRAPH g DROP RELATIONSHIP TABLES (ownerof) CASCADE;
 --   ALTER LABEL <label name> ADD PROPERTIES ( <derived property> )
 ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person ALTER LABEL p ADD PROPERTIES (email);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.graph
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
 --                                                                                   ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
@@ -1018,8 +1018,8 @@ ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person ALTER LABEL p ADD PROPERTIES (e
 -- ALTER PROPERTY GRAPH <property graph name> ADD VERTEX TABLES ( <vertex table definition> )
 ALTER PROPERTY GRAPH g ADD VERTEX TABLES (person KEY (id));
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.graph
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
 --                                                        ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
@@ -1040,8 +1040,8 @@ ALTER PROPERTY GRAPH g ADD VERTEX TABLES (person KEY (id));
 -- ALTER PROPERTY GRAPH <property graph name> ADD EDGE TABLES ( <edge table definition> )
 ALTER PROPERTY GRAPH g ADD EDGE TABLES (knows SOURCE person DESTINATION person);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.graph
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
 --                                                                             ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
@@ -1062,8 +1062,8 @@ ALTER PROPERTY GRAPH g ADD EDGE TABLES (knows SOURCE person DESTINATION person);
 -- ALTER PROPERTY GRAPH <property graph name> DROP VERTEX TABLES ( <element table alias> ) RESTRICT
 ALTER PROPERTY GRAPH g DROP VERTEX TABLES (person) RESTRICT;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.graph
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
 --                                                         ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
@@ -1082,8 +1082,8 @@ ALTER PROPERTY GRAPH g DROP VERTEX TABLES (person) RESTRICT;
 --   ADD LABEL <label name> PROPERTIES ( <derived property> )
 ALTER PROPERTY GRAPH g ALTER EDGE TABLE knows ADD LABEL k PROPERTIES (since);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.graph
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
 --                                                                          ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
@@ -1106,8 +1106,8 @@ ALTER PROPERTY GRAPH g ALTER EDGE TABLE knows ADD LABEL k PROPERTIES (since);
 --   DROP LABEL <label name> CASCADE
 ALTER PROPERTY GRAPH g ALTER NODE TABLE person DROP LABEL p CASCADE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.graph
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
 --                                                                 ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
@@ -1127,8 +1127,8 @@ ALTER PROPERTY GRAPH g ALTER NODE TABLE person DROP LABEL p CASCADE;
 --   ALTER LABEL <label name> DROP PROPERTIES ( <property name> ) RESTRICT
 ALTER PROPERTY GRAPH g ALTER RELATIONSHIP TABLE knows ALTER LABEL k DROP PROPERTIES (since) RESTRICT;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.graph
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
+--^^^^ meta.statement.alter.sql - meta.graph
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.graph.sql
 --                                                                                                  ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
@@ -6338,8 +6338,8 @@ CREATE PROCEDURE p() "lbl": BEGIN END;
 --   EDGE TABLES ( <edge table definition> [ , ... ] )
 CREATE PROPERTY GRAPH g
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^^ meta.statement.create.sql - meta.graph
---              ^^^^^^^ meta.statement.create.sql meta.graph.sql
+--^^^^^ meta.statement.create.sql - meta.graph
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^^^ keyword.other.sql
@@ -6422,8 +6422,8 @@ CREATE PROPERTY GRAPH g
 -- CREATE PROPERTY GRAPH <property graph name> VERTEX TABLES ( <vertex table definition> )
 CREATE PROPERTY GRAPH g VERTEX TABLES (person);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^^ meta.statement.create.sql - meta.graph
---              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql
+--^^^^^ meta.statement.create.sql - meta.graph
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql
 --                                            ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
@@ -9730,8 +9730,8 @@ DROP ORDERING FOR t RESTRICT ;
 -- DROP PROPERTY GRAPH <property graph name> RESTRICT
 DROP PROPERTY GRAPH g RESTRICT;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^ meta.statement.drop.sql - meta.graph
---            ^^^^^^^^ meta.statement.drop.sql meta.graph.sql
+--^^^ meta.statement.drop.sql - meta.graph
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.graph.sql
 --                    ^^^^^^^^ meta.statement.drop.sql - meta.graph
 --                            ^ - meta.statement
 --^^ keyword.other.verb.sql
@@ -9744,8 +9744,8 @@ DROP PROPERTY GRAPH g RESTRICT;
 -- DROP PROPERTY GRAPH <property graph name> CASCADE
 DROP PROPERTY GRAPH g CASCADE;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^ meta.statement.drop.sql - meta.graph
---            ^^^^^^^^ meta.statement.drop.sql meta.graph.sql
+--^^^ meta.statement.drop.sql - meta.graph
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.graph.sql
 --                    ^^^^^^^ meta.statement.drop.sql - meta.graph
 --                           ^ - meta.statement
 --^^ keyword.other.verb.sql
@@ -17032,8 +17032,8 @@ INSERT INTO t (a, JOIN) VALUES (1, 2);
 -- CREATE PROPERTY GRAPH <graph name> VERTEX TABLES ( <table name> PROPERTIES ( <column name> , <reserved word> ) ) (a reserved word stays a keyword)
 CREATE PROPERTY GRAPH g VERTEX TABLES (t PROPERTIES (a, JOIN));
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.graph
---^^^^^^^^^^^^^^ meta.statement.create.sql - meta.graph
---              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.group
+--^^^^^ meta.statement.create.sql - meta.graph
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.group
 --                                    ^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql
 --                                                  ^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql meta.group.sql
 --                                                           ^ meta.statement.create.sql meta.graph.sql meta.group.sql

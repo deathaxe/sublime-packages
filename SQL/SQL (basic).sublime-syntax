@@ -584,18 +584,25 @@ contexts:
   create-property-graph:
     # used by ANSI SQL
     # see <property graph definition>
-    - match: \b(?i:graph)\b
+    - match: \b(?i:property)\b
       scope: keyword.other.sql
       set:
         - graph-meta
         - inside-create-property-graph-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
+        - maybe-graph-keyword
 
   graph-meta:
     - meta_include_prototype: false
     - meta_scope: meta.graph.sql
     - include: immediately-pop
+
+  maybe-graph-keyword:
+    - match: \b(?i:graph)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   inside-create-property-graph-statement:
     - include: graph-element-tables-clauses
@@ -1868,13 +1875,14 @@ contexts:
     #   DROP PROPERTY GRAPH <property graph name> <drop behavior>
     # (IF EXISTS is an Oracle extension)
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/drop-property-graph.html
-    - match: \b(?i:graph)\b
+    - match: \b(?i:property)\b
       scope: keyword.other.sql
       set:
         - graph-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
+        - maybe-graph-keyword
 
 ###[ DDL DROP ROLE STATEMENTS ]################################################
 
@@ -2199,13 +2207,14 @@ contexts:
     # <alter property graph statement> ::= ALTER PROPERTY GRAPH <property graph name>
     #   <alter property graph action>
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/alter-property-graph.html
-    - match: \b(?i:graph)\b
+    - match: \b(?i:property)\b
       scope: keyword.other.sql
       set:
         - graph-meta
         - inside-alter-property-graph-statement
         - maybe-other-name
         - maybe-if-exists-clause
+        - maybe-graph-keyword
 
   inside-alter-property-graph-statement:
     - include: graph-element-labels-and-properties
@@ -10936,11 +10945,11 @@ variables:
   # ANSI/ISO SQL schema objects: ALTER | DROP <object type> ends ALTER statements,
   # <object type> of privileges
   ddl_target_other: |-
-    (?xi: assertion | collation | domain | graph | role | schema
+    (?xi: assertion | collation | domain | property\s+graph | role | schema
     | sequence | set | transform | translation | trigger | type | view )
   ddl_target_other_modifiers: (?i:recursive)
   # first words of multi-word object types (CHARACTER SET, PROPERTY GRAPH)
-  ddl_target_other_prefixes: (?i:property)
+  ddl_target_other_prefixes: (?!)
   # routine types of CREATE | ALTER | DROP (ISO SQL adds METHOD)
   ddl_target_routine: '{{ddl_target_function}}'
   ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?)
