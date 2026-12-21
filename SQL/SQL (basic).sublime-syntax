@@ -598,12 +598,6 @@ contexts:
     - meta_scope: meta.graph.sql
     - include: immediately-pop
 
-  maybe-graph-keyword:
-    - match: \b(?i:graph)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
   inside-create-property-graph-statement:
     - include: graph-element-tables-clauses
     - include: inside-create-common-statement
@@ -756,6 +750,12 @@ contexts:
 
   maybe-graph-vertex-table-references-clause:
     - include: column-reference-definitions
+    - include: else-pop
+
+  maybe-graph-keyword:
+    - match: \b(?i:graph)\b
+      scope: keyword.other.sql
+      pop: 1
     - include: else-pop
 
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
@@ -3483,6 +3483,53 @@ contexts:
       set: expect-cursor-name
     - include: else-pop
 
+  expect-target-table-clause:
+    # <target table> [ FOR PORTION OF ... ] [ [ AS ] <table alias> ]
+    # of DELETE and UPDATE statements
+    - match: (?=\S)
+      set:
+        - maybe-table-alias
+        - maybe-for-portion-of
+        - expect-target-table-name
+
+  maybe-for-portion-of:
+    # FOR PORTION OF <period name> FROM <point in time 1> TO <point in time 2>
+    # (see <delete statement>, <update statement>)
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: inside-target-table-for-clause
+    - include: else-pop
+
+  inside-target-table-for-clause:
+    # <target table for clause> ::= <for portion of clause>
+    - match: \b(?i:portion)\b
+      scope: keyword.other.sql
+      set: inside-for-portion-clause
+    - include: else-pop
+
+  inside-for-portion-clause:
+    - match: \b(?i:of)\b
+      scope: keyword.other.sql
+      set:
+        - inside-for-portion-of-clause
+        - maybe-other-name
+    - include: else-pop
+
+  inside-for-portion-of-clause:
+    # <for portion of clause> ::= FOR PORTION OF <period name> FROM <point in time> TO
+    #   <point in time>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
+    - match: \b(?i:from|to)\b
+      scope: keyword.operator.comparison.sql
+    # <point in time> ::= <expression> (the correlation name follows)
+    - include: pop-before-reserved-word
+    - include: groups
+    - include: operators
+    - include: interval-literals
+    - include: literals-and-variables
+    - include: function-calls
+    - include: else-pop
+
   explain-meta:
     # used by MySQL and PostgreSQL
     - meta_include_prototype: false
@@ -3562,53 +3609,6 @@ contexts:
     # (a WITH query starts the next statement, like a SELECT)
     - match: (?=\b(?:{{set_clause_list_end}}\b|{{with_query_begin}}))
       pop: 1
-
-  expect-target-table-clause:
-    # <target table> [ FOR PORTION OF ... ] [ [ AS ] <table alias> ]
-    # of DELETE and UPDATE statements
-    - match: (?=\S)
-      set:
-        - maybe-table-alias
-        - maybe-for-portion-of
-        - expect-target-table-name
-
-  maybe-for-portion-of:
-    # FOR PORTION OF <period name> FROM <point in time 1> TO <point in time 2>
-    # (see <delete statement>, <update statement>)
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      set: inside-target-table-for-clause
-    - include: else-pop
-
-  inside-target-table-for-clause:
-    # <target table for clause> ::= <for portion of clause>
-    - match: \b(?i:portion)\b
-      scope: keyword.other.sql
-      set: inside-for-portion-clause
-    - include: else-pop
-
-  inside-for-portion-clause:
-    - match: \b(?i:of)\b
-      scope: keyword.other.sql
-      set:
-        - inside-for-portion-of-clause
-        - maybe-other-name
-    - include: else-pop
-
-  inside-for-portion-of-clause:
-    # <for portion of clause> ::= FOR PORTION OF <period name> FROM <point in time> TO
-    #   <point in time>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-statement:-searched
-    - match: \b(?i:from|to)\b
-      scope: keyword.operator.comparison.sql
-    # <point in time> ::= <expression> (the correlation name follows)
-    - include: pop-before-reserved-word
-    - include: groups
-    - include: operators
-    - include: interval-literals
-    - include: literals-and-variables
-    - include: function-calls
-    - include: else-pop
 
 ###[ DML JOIN CLAUSES ]########################################################
 
@@ -3716,6 +3716,29 @@ contexts:
       scope: keyword.other.sql
       push: maybe-offset-row-count
 
+  maybe-limit-value:
+    - include: all-constant
+    - include: else-pop
+
+  maybe-offset-row-count:
+    # (T-SQL: FETCH follows OFFSET, a FETCH elsewhere ends the SELECT)
+    - match: \b(?i:rows?)\b
+      scope: keyword.other.sql
+      set: maybe-fetch-first-clause
+    - include: pop-before-reserved-word
+    - include: expressions
+    - include: else-pop
+
+  maybe-fetch-first-clause:
+    # (one clause: a FETCH after it is a FETCH statement in T-SQL)
+    - match: \b(?i:fetch)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-fetch-first-row-keyword
+        - inside-fetch-first-clause
+        - maybe-fetch-first-orientation-keyword
+    - include: else-pop
+
   inside-fetch-first-clause:
     # <fetch first quantity> ::= <fetch first row count> | <fetch first percentage>
     # <fetch first row count> ::= <simple value specification>
@@ -3767,29 +3790,6 @@ contexts:
     - match: \b(?i:ties)\b
       scope: storage.modifier.sql
       pop: 1
-    - include: else-pop
-
-  maybe-limit-value:
-    - include: all-constant
-    - include: else-pop
-
-  maybe-offset-row-count:
-    # (T-SQL: FETCH follows OFFSET, a FETCH elsewhere ends the SELECT)
-    - match: \b(?i:rows?)\b
-      scope: keyword.other.sql
-      set: maybe-fetch-first-clause
-    - include: pop-before-reserved-word
-    - include: expressions
-    - include: else-pop
-
-  maybe-fetch-first-clause:
-    # (one clause: a FETCH after it is a FETCH statement in T-SQL)
-    - match: \b(?i:fetch)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-fetch-first-row-keyword
-        - inside-fetch-first-clause
-        - maybe-fetch-first-orientation-keyword
     - include: else-pop
 
 ###[ DML VALUES CLAUSES ]######################################################
@@ -4453,68 +4453,6 @@ contexts:
     - include: statement
     - include: sql-fragments
 
-  else-statement-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.conditional.else.sql
-    - include: immediately-pop
-
-  psm-control-statement:
-    # used by AnsiSQL, MySQL and PostgreSQL
-    # see <if statement>, <case statement>, <loop statement>, <while statement>,
-    # <repeat statement>, <for statement>: END IF, END CASE,
-    # END { LOOP | WHILE | REPEAT | FOR } [ <label name> ]
-    # (END alone ends a compound statement, so these are one keyword each)
-    - match: \b(?i:end\s+if)\b
-      scope: keyword.control.conditional.endif.sql
-      pop: 1
-    - match: \b(?i:end\s+case)\b
-      scope: keyword.control.conditional.end.sql
-      pop: 1
-    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
-      scope: keyword.control.loop.end.sql
-      set: maybe-label-name
-    # see <elseif statement>: ELSEIF <search condition> THEN
-    - match: \b{{elseif_keywords}}\b
-      scope: keyword.control.conditional.elseif.sql
-      set:
-        - elseif-statement-meta
-        - search-condition
-    # see <case statement>: WHEN <search condition> | <when operand list> THEN
-    - match: \b(?i:when)\b
-      scope: keyword.control.conditional.when.sql
-      set:
-        - when-statement-meta
-        - search-condition
-    # see <repeat statement>: UNTIL <search condition>
-    - match: \b(?i:until)\b
-      scope: keyword.control.loop.sql
-      set:
-        - until-statement-meta
-        - search-condition
-    - include: then-keyword
-
-  elseif-statement-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.conditional.elseif.sql
-    - include: immediately-pop
-
-  maybe-label-name:
-    # the label follows on the same line
-    - match: (?=\b{{simple_identifier}}\s*{{ending_label_end}})
-      set: expect-label-name
-    - include: pop-at-end-of-line
-    - include: else-pop
-
-  until-statement-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.loop.until.sql
-    - include: immediately-pop
-
-  when-statement-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.conditional.when.sql
-    - include: immediately-pop
-
   maybe-begin-atomic-keyword:
     # see <compound statement>: [ [ NOT ] ATOMIC ]
     - match: \b(?i:not)\b
@@ -4527,6 +4465,11 @@ contexts:
   maybe-after-atomic-keyword:
     # hook for the options of dialect atomic blocks
     - include: else-pop
+
+  else-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.conditional.else.sql
+    - include: immediately-pop
 
   for-statement:
     # used by AnsiSQL
@@ -4609,19 +4552,6 @@ contexts:
     - match: (?=\S)
       set: expect-label-name
 
-  expect-label-name:
-    # <label name> ::= <identifier>
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [label-name-meta, single-identifier]
-
-  label-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.label-name.sql
-    - include: immediately-pop
-
   loop-statement:
     # used by AnsiSQL, MySQL and PostgreSQL
     # <loop statement> ::= [ <beginning label> : ] LOOP <statement list>
@@ -4636,6 +4566,76 @@ contexts:
   loop-statement-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.loop.sql
+    - include: immediately-pop
+
+  psm-control-statement:
+    # used by AnsiSQL, MySQL and PostgreSQL
+    # see <if statement>, <case statement>, <loop statement>, <while statement>,
+    # <repeat statement>, <for statement>: END IF, END CASE,
+    # END { LOOP | WHILE | REPEAT | FOR } [ <label name> ]
+    # (END alone ends a compound statement, so these are one keyword each)
+    - match: \b(?i:end\s+if)\b
+      scope: keyword.control.conditional.endif.sql
+      pop: 1
+    - match: \b(?i:end\s+case)\b
+      scope: keyword.control.conditional.end.sql
+      pop: 1
+    - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
+      scope: keyword.control.loop.end.sql
+      set: maybe-label-name
+    # see <elseif statement>: ELSEIF <search condition> THEN
+    - match: \b{{elseif_keywords}}\b
+      scope: keyword.control.conditional.elseif.sql
+      set:
+        - elseif-statement-meta
+        - search-condition
+    # see <case statement>: WHEN <search condition> | <when operand list> THEN
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.when.sql
+      set:
+        - when-statement-meta
+        - search-condition
+    # see <repeat statement>: UNTIL <search condition>
+    - match: \b(?i:until)\b
+      scope: keyword.control.loop.sql
+      set:
+        - until-statement-meta
+        - search-condition
+    - include: then-keyword
+
+  elseif-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.conditional.elseif.sql
+    - include: immediately-pop
+
+  maybe-label-name:
+    # the label follows on the same line
+    - match: (?=\b{{simple_identifier}}\s*{{ending_label_end}})
+      set: expect-label-name
+    - include: pop-at-end-of-line
+    - include: else-pop
+
+  expect-label-name:
+    # <label name> ::= <identifier>
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [label-name-meta, single-identifier]
+
+  label-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.label-name.sql
+    - include: immediately-pop
+
+  until-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.loop.until.sql
+    - include: immediately-pop
+
+  when-statement-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.conditional.when.sql
     - include: immediately-pop
 
   repeat-statement:
@@ -7550,11 +7550,6 @@ contexts:
     - include: sort-order-keywords
     - include: sql-fragments
 
-  group-end:
-    - match: \)
-      scope: punctuation.section.group.end.sql
-      pop: 1
-
   maybe-after-group:
     # hook: dialects prepend group suffixes (ANSI interval qualifiers)
     - include: else-pop
@@ -7567,6 +7562,11 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: else-pop
+
+  group-end:
+    - match: \)
+      scope: punctuation.section.group.end.sql
+      pop: 1
 
 ###[ QUERY EXPRESSION GROUPS ]#################################################
 
@@ -8785,12 +8785,6 @@ contexts:
 
 ###[ ON TABLE NAME CLAUSES ]###################################################
 
-  maybe-on-table-name-clause:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      set: expect-target-table-name
-    - include: else-pop
-
   on-table-name-clauses:
     # <on table name clause> ::= ON <target table>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-definition
@@ -8798,6 +8792,12 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: expect-target-table-name
+
+  maybe-on-table-name-clause:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      set: expect-target-table-name
+    - include: else-pop
 
   expect-target-table-name:
     # <target table> ::= <table name> | ONLY ( <table name> )
