@@ -5484,8 +5484,6 @@ contexts:
 
   control-statement:
     - meta_prepend: true
-    - include: tsql-if-statement
-    - include: tsql-while-statement
     # <try catch statement> ::= BEGIN TRY { <statement> | <statement list> } END TRY
     #   BEGIN CATCH [ { <statement> | <statement list> } ] END CATCH
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
@@ -5501,6 +5499,28 @@ contexts:
         1: keyword.control.exception.sql
         2: keyword.control.exception.tsql
       pop: 1
+    # <if statement> ::= IF <expression> { <statement> | <statement list> }
+    #   [ ELSE { <statement> | <statement list> } ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
+    # (a branch is one statement or a BEGIN ... END block; the meta scope covers
+    # IF <expression>, the branches and ELSE follow as items of the enclosing statement list)
+    - match: \b(?i:if)\b
+      scope: keyword.control.conditional.if.sql
+      set:
+        - if-statement-meta
+        - tsql-maybe-condition-operator
+        - tsql-expect-condition-operand
+    # <while statement> ::= WHILE <expression>
+    #   { <statement> | <statement list> | BREAK | CONTINUE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
+    # (the body is one statement or a BEGIN ... END block; the meta scope covers
+    # WHILE <expression>, the body follows as an item of the enclosing statement list)
+    - match: \b(?i:while)\b
+      scope: keyword.control.loop.sql
+      set:
+        - while-statement-meta
+        - tsql-maybe-condition-operator
+        - tsql-expect-condition-operand
     # <begin end block> ::= BEGIN { <statement> | <statement list> } END
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-end-transact-sql
     # <atomic block> ::= BEGIN ATOMIC WITH ( <option> [ , ... ] )
@@ -5521,6 +5541,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go
     - match: \b(?i:go)\b
       scope: keyword.control.flow.go.tsql
+      pop: 1
     # <goto statement> ::= GOTO <label name>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
     - match: \b(?i:goto)\b
@@ -5551,18 +5572,6 @@ contexts:
     - meta_prepend: true
     - include: tsql-with-group-clause
 
-  tsql-if-statement:
-    # <if statement> ::= IF <expression> { <statement> | <statement list> }
-    #   [ ELSE { <statement> | <statement list> } ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/if-else-transact-sql
-    # (a branch is one statement or a BEGIN ... END block; the meta scope covers
-    # IF <expression>, the branches and ELSE follow as items of the enclosing statement list)
-    - match: \b(?i:if)\b
-      scope: keyword.control.conditional.if.sql
-      set:
-        - if-statement-meta
-        - tsql-expect-condition-operand
-
   tsql-inside-try-catch-block:
     - meta_scope: meta.block.sql
     - include: tsql-pop-before-go
@@ -5579,6 +5588,39 @@ contexts:
       pop: 2
     - include: tsql-pop-before-go
     - include: procedural-statement-list-item
+
+  tsql-maybe-condition-operator:
+    # after an operand: an operator continues the condition, a bracket starts the statement,
+    # anything else ends the condition (the lookahead lists only what operators consumes)
+    - match: (?=[<>=%*/+-]|!=|\b(?i:and|or|not|in|is|between)\b)
+      push:
+        - tsql-expect-condition-operand
+        - tsql-condition-operator
+    - include: like-predicates
+    - include: else-pop
+
+  tsql-condition-operator:
+    - include: operators
+    - include: immediately-pop
+
+  tsql-expect-condition-operand:
+    # an operand of the <expression> of IF | WHILE
+    - include: exists-keywords
+    - include: not-operators
+    - include: sign-operators
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - inside-group
+        - maybe-statement
+    - match: (?=\S)
+      set: tsql-condition-operand
+
+  tsql-condition-operand:
+    # one operand (nested contexts pop before the next token: a reserved word or a bracket
+    # there follows the operand)
+    - include: expressions-or-column-names
+    - include: immediately-pop
 
   tsql-maybe-waitfor-keyword:
     # <waitfor statement> ::= WAITFOR { DELAY <time to pass> | TIME <time to execute>
@@ -5603,54 +5645,6 @@ contexts:
       scope: punctuation.separator.sequence.sql
       set: tsql-maybe-timeout-keyword
     - include: else-pop
-
-  tsql-while-statement:
-    # <while statement> ::= WHILE <expression>
-    #   { <statement> | <statement list> | BREAK | CONTINUE }
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/while-transact-sql
-    # (the body is one statement or a BEGIN ... END block; the meta scope covers
-    # WHILE <expression>, the body follows as an item of the enclosing statement list)
-    - match: \b(?i:while)\b
-      scope: keyword.control.loop.sql
-      set:
-        - while-statement-meta
-        - tsql-expect-condition-operand
-
-  tsql-expect-condition-operand:
-    # an operand of the <expression> of IF | WHILE
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - tsql-maybe-condition-operator
-        - inside-group
-        - maybe-statement
-    - include: exists-keywords
-    - include: not-operators
-    - include: sign-operators
-    - match: (?=\S)
-      set:
-        - tsql-maybe-condition-operator
-        - tsql-condition-operand
-
-  tsql-condition-operand:
-    # one operand (nested contexts pop before the next token: a reserved word or a bracket
-    # there follows the operand)
-    - include: expressions-or-column-names
-    - include: immediately-pop
-
-  tsql-maybe-condition-operator:
-    # after an operand: an operator continues the condition, a bracket starts the statement,
-    # anything else ends the condition (the lookahead lists only what operators consumes)
-    - include: like-predicates
-    - match: (?=[<>=%*/+-]|!=|\b(?i:and|or|not|in|is|between)\b)
-      set:
-        - tsql-expect-condition-operand
-        - tsql-condition-operator
-    - include: else-pop
-
-  tsql-condition-operator:
-    - include: operators
-    - include: immediately-pop
 
   tsql-label-definitions:
     # <label definition> ::= <label name> :
