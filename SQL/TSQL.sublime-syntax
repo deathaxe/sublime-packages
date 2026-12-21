@@ -155,6 +155,10 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-specification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-audit-specification-transact-sql
+    # <audit statement> ::= <create server audit statement> | <alter server audit statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
+    # <audit specification statement> ::= <create audit specification statement> | <alter audit specification statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-specification-transact-sql
     - match: \b(?i:audit(?=\s+specification\b))\b
       scope: keyword.other.sql
       set: tsql-maybe-create-audit-specification-keyword
@@ -2319,6 +2323,8 @@ contexts:
     #   ON <table name> [ <block dml operation> ]
     # <block dml operation> ::= AFTER { INSERT | UPDATE } | BEFORE { UPDATE | DELETE }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-security-policy-transact-sql
+    # <security policy statement> ::= <create security policy statement> | <alter security policy statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-security-policy-transact-sql
     - match: \b(?i:security)\b
       scope: keyword.other.sql
       set: tsql-maybe-create-security-policy-keyword
@@ -2674,6 +2680,8 @@ contexts:
     #   [ USING <pool clause> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-workload-classifier-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-workload-group-transact-sql
+    # <workload group statement> ::= <create workload group statement> | <alter workload group statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-workload-group-transact-sql
     - match: \b(?i:workload)\b
       scope: keyword.other.sql
       set: tsql-maybe-create-workload-object-type
@@ -2803,7 +2811,7 @@ contexts:
 
   routine-body:
     # <create procedure statement> ::= CREATE [ OR ALTER ] { PROC | PROCEDURE } <procedure name>
-    #   ... AS { [ BEGIN ] <sql statement> [ ; ] [ ... ] [ END ] }
+    #   ... AS { [ BEGIN ] <statement> [ ; ] [ ... ] [ END ] }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     # (a body runs to the end of the batch: BEGIN ... END is a statement of its list)
     - meta_prepend: true
@@ -6632,7 +6640,7 @@ contexts:
     - include: maybe-single-string
 
   maybe-function-parameter-list:
-    # <create procedure statement> ::= CREATE [ OR ALTER ] { PROC | PROCEDURE }
+    # see <create procedure statement>: CREATE [ OR ALTER ] { PROC | PROCEDURE }
     #   [ <schema name> . ] <procedure name> [ ; <numeric literal> ] [ <procedure parameter>
     #   [ , ... ] ]
     #   [ WITH <procedure option> [ , ... ] ] [ FOR REPLICATION ]

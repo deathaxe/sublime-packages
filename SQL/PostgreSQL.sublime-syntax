@@ -4184,7 +4184,7 @@ contexts:
 ###[ IF EXISTS PREDICATES ]####################################################
 
   maybe-after-if-exists-clause:
-    # <alter table statement> ::= ALTER TABLE [ IF EXISTS ] [ ONLY ] <table name> [ * ] ...
+    # see <alter table statement>: ALTER TABLE [ IF EXISTS ] [ ONLY ] <table name> [ * ] ...
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
     - match: \b(?i:only)\b

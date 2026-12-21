@@ -2917,7 +2917,7 @@ contexts:
     # <merge update specification> ::= UPDATE SET <set clause list>
     # <merge delete specification> ::= DELETE
     # <merge insert specification> ::= INSERT [ ( <column name list> ) ] [ <override clause> ]
-    #   VALUES <row value constructor>
+    #   VALUES <table value constructor>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-operation-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-update-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-delete-specification
@@ -3597,6 +3597,7 @@ contexts:
 
   set-clause-value:
     # <update source> ::= <expression> | <contextually typed value specification>
+    # <contextually typed value specification> ::= <default specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-source
     - include: pop-before-terminator
     - include: pop-before-comma
@@ -4583,7 +4584,7 @@ contexts:
     - match: \b(?i:end\s+{{psm_end_loop_keywords}})\b
       scope: keyword.control.loop.end.sql
       set: maybe-label-name
-    # see <elseif statement>: ELSEIF <search condition> THEN
+    # see <if statement elseif clause>: ELSEIF <search condition> THEN
     - match: \b{{elseif_keywords}}\b
       scope: keyword.control.conditional.elseif.sql
       set:
