@@ -4794,7 +4794,8 @@ CREATE CAST (bigint AS int4) WITH FUNCTION int4(bigint) AS ASSIGNMENT;
 
 -- CREATE CHARACTER SET <character set name> (no PostgreSQL statement)
 CREATE CHARACTER SET x;
---     ^^^^^^^^^^^^^^^  - meta.character-set
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^ - meta.statement.create - meta.character-set
 
 -- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements

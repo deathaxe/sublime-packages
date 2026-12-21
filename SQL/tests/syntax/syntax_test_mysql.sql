@@ -4216,7 +4216,8 @@ CREATE CAST (int AS text) WITH FUNCTION f (int);
 
 -- CREATE CHARACTER SET <character set name> (no MySQL statement)
 CREATE CHARACTER SET x;
---     ^^^^^^^^^^^^^^^ - meta.character-set
+-- ^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^ - meta.statement.create - meta.character-set
 
 -- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements

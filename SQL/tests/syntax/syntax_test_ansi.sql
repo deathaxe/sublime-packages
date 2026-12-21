@@ -2497,8 +2497,8 @@ CREATE CAST (t1 AS t2) WITH STATIC METHOD meth FOR me AS ASSIGNMENT;
 -- CREATE CHARACTER SET <character set name> AS GET <character set specification>
 CREATE CHARACTER SET cs AS GET latin1;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.character-set
---^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.character-set
---               ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.character-set.sql
+--^^^^^ meta.statement.create.sql - meta.character-set
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.character-set.sql
 --                                   ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.sql
@@ -2513,8 +2513,8 @@ CREATE CHARACTER SET cs AS GET latin1;
 --   COLLATE <collation name>
 CREATE CHARACTER SET cs GET latin1 COLLATE c;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.character-set
---^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.character-set
---               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.character-set.sql
+--^^^^^ meta.statement.create.sql - meta.character-set
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.character-set.sql
 --                                          ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.sql
@@ -9510,8 +9510,8 @@ DROP CAST (t1 AS INTEGER) CASCADE;
 -- DROP CHARACTER SET <character set name>
 DROP CHARACTER SET cs;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.character-set
---^^^^^^^^^^^^^ meta.statement.drop.sql - meta.character-set
---             ^^^^^^ meta.statement.drop.sql meta.character-set.sql
+--^^^ meta.statement.drop.sql - meta.character-set
+--    ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.character-set.sql
 --                   ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^^ keyword.other.sql

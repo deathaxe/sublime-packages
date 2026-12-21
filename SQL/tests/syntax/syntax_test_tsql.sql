@@ -6424,7 +6424,8 @@ CREATE CERTIFICATE c AUTHORIZATION dbo FROM FILE = 'c.cer';
 
 -- CREATE CHARACTER SET <character set name> (no T-SQL statement)
 CREATE CHARACTER SET x;
---     ^^^^^^^^^^^^^^^  - meta.character-set
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^ - meta.statement.create - meta.character-set
 
 -- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements

@@ -302,13 +302,14 @@ contexts:
     # <character set source> ::= GET <character set name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-source
-    - match: \b(?i:set)\b
+    - match: \b(?i:character)\b
       scope: keyword.other.sql
       set:
         - character-set-meta
         - inside-create-character-set-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
+        - maybe-set-keyword
 
   character-set-meta:
     - meta_include_prototype: false
@@ -321,6 +322,12 @@ contexts:
       scope: keyword.other.sql
       push: maybe-other-name
     - include: inside-create-common-statement
+
+  maybe-set-keyword:
+    - match: \b(?i:set)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL CREATE COLLATION STATEMENTS ]#########################################
 
@@ -1704,13 +1711,14 @@ contexts:
     # used by ANSI SQL
     # <drop character set statement> ::= DROP CHARACTER SET <character set name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-character-set-statement
-    - match: \b(?i:set)\b
+    - match: \b(?i:character)\b
       scope: keyword.other.sql
       set:
         - character-set-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
+        - maybe-set-keyword
 
 ###[ DDL DROP COLLATION STATEMENTS ]###########################################
 
@@ -10932,7 +10940,7 @@ variables:
     | sequence | set | transform | translation | trigger | type | view )
   ddl_target_other_modifiers: (?i:recursive)
   # first words of multi-word object types (CHARACTER SET, PROPERTY GRAPH)
-  ddl_target_other_prefixes: (?i:character|property)
+  ddl_target_other_prefixes: (?i:property)
   # routine types of CREATE | ALTER | DROP (ISO SQL adds METHOD)
   ddl_target_routine: '{{ddl_target_function}}'
   ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?)

@@ -924,8 +924,8 @@ CREATE CAST (int AS text) WITH FUNCTION f (int);
 
 -- CREATE CHARACTER SET <character set name> (no Cassandra statement)
 CREATE CHARACTER SET x;
---     ^^^^^^^^^^^^^^^ - meta.character-set
---                   ^ - entity.name
+--^^^^^ meta.statement.create.sql
+--     ^^^^^^^^^^^^^^^^^ - meta.statement.create - meta.character-set
 
 -- ----------------------------------------------------------------------------
 -- CREATE COLLATION statements
