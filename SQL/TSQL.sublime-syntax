@@ -57,6 +57,7 @@ contexts:
     - include: tsql-create-contract
     - include: tsql-create-credential
     - include: tsql-create-cryptographic-provider
+    - include: tsql-create-default
     - include: tsql-create-endpoint
     - include: tsql-create-event
     - include: tsql-create-external
@@ -747,6 +748,30 @@ contexts:
   tsql-inside-create-data-source-statement:
     # <create data source statement> ::= <create external data source statement>
     - include: tsql-option-list-with-clauses
+    - include: inside-create-common-statement
+
+###[ DDL CREATE DEFAULT STATEMENTS ]###########################################
+
+  tsql-create-default:
+    # <create default statement> ::= CREATE DEFAULT <default name> AS <expression>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-default-transact-sql
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
+      set:
+        - tsql-default-meta
+        - tsql-inside-create-default-statement
+        - expect-other-creation-name
+
+  tsql-default-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.default.sql
+    - include: immediately-pop
+
+  tsql-inside-create-default-statement:
+    # see <create default statement>: AS <expression>
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: inside-expression-statement
     - include: inside-create-common-statement
 
 ###[ DDL CREATE ENDPOINT STATEMENTS ]##########################################
@@ -2865,6 +2890,7 @@ contexts:
     - include: tsql-drop-contract
     - include: tsql-drop-credential
     - include: tsql-drop-cryptographic-provider
+    - include: tsql-drop-default
     - include: tsql-drop-endpoint
     - include: tsql-drop-event
     - include: tsql-drop-external
@@ -3077,6 +3103,19 @@ contexts:
         - inside-drop-common-statement
         - maybe-other-name
     - include: else-pop
+
+###[ DDL DROP DEFAULT STATEMENTS ]#############################################
+
+  tsql-drop-default:
+    # <drop default statement> ::= DROP DEFAULT [ IF EXISTS ] <default name> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-default-transact-sql
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
+      set:
+        - tsql-default-meta
+        - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP ENDPOINT STATEMENTS ]############################################
 
@@ -6443,7 +6482,7 @@ contexts:
     # [ DEFINITION ], ALTER ANY COLUMN ENCRYPTION KEY and VIEW ANY COLUMN { MASTER | ENCRYPTION }
     # KEY DEFINITION, ALTER ANY SERVER AUDIT and ALTER ANY DATABASE AUDIT, ALTER ANY [ DATABASE ]
     # EVENT { SESSION | NOTIFICATION }, CREATE [ DATABASE ] DDL EVENT NOTIFICATION and CREATE
-    # TRACE EVENT NOTIFICATION, CREATE XML SCHEMA COLLECTION (not in
+    # TRACE EVENT NOTIFICATION, CREATE XML SCHEMA COLLECTION, CREATE DEFAULT (not in
     # ddl_target_other: ALTER TABLE ... DROP <column name> must not end at the word; TYPE is in it)
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-permissions-transact-sql
@@ -6454,7 +6493,8 @@ contexts:
     - match: \b(?i:any)\b
       scope: keyword.other.sql
     - match: |-
-        (?xi)\b(?: audit | binding | column | configuration | contract | data | ddl | encryption
+        (?xi)\b(?: audit | binding | column | configuration | contract | data | ddl | default
+          | encryption
           | endpoint | event | external | file | format | job | language | library | master
           | message | model | notification | policy | queue | remote | route | script | security
           | service | session | source | stream | trace | xml | collection )\b
@@ -7660,6 +7700,7 @@ variables:
   # <endpoint name>, <event notification name>, <event session name> ::= <other name>
   # <external model name>, <file format name>, <fulltext catalog name> ::= <other name>
   # <linked server name>, <logical file name>, <message type name> ::= <other name>
+  # <default name> ::= <other name>
   # <partition function name>, <partition scheme name>, <pool name> ::= <other name>
   # <queue name>, <remote service binding name>, <route name> ::= <other name>
   # <schema collection name>, <search property list name> ::= <other name>

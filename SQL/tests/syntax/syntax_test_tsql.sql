@@ -7554,6 +7554,74 @@ CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = TRIPLE_DES_3KEY ENCRYPTION BY SE
 --                                                                                                  ^^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE DEFAULT statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE DEFAULT <schema name> . <default name> AS <string literal>
+CREATE DEFAULT dbo.d AS 'unknown';
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.default
+--^^^^^ meta.statement.create.sql - meta.default
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
+--                               ^ - meta.statement - meta.default
+--     ^^^^^^^ keyword.other.sql
+--             ^^^ entity.name.struct.other.sql
+--                ^ punctuation.accessor.dot.sql
+--                 ^ entity.name.struct.other.sql
+--                   ^^ keyword.operator.assignment.as.sql
+--                      ^^^^^^^^^ meta.string.sql string.quoted.single.sql - meta.alias
+
+-- CREATE DEFAULT <default name> AS <unsigned integer>
+CREATE DEFAULT d AS 0;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.default
+--^^^^^ meta.statement.create.sql - meta.default
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
+--                   ^ - meta.statement - meta.default
+--     ^^^^^^^ keyword.other.sql
+--             ^ entity.name.struct.other.sql
+--               ^^ keyword.operator.assignment.as.sql
+--                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- CREATE DEFAULT <default name> AS NULL
+CREATE DEFAULT d AS NULL;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.default
+--^^^^^ meta.statement.create.sql - meta.default
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
+--                      ^ - meta.statement - meta.default
+--     ^^^^^^^ keyword.other.sql
+--             ^ entity.name.struct.other.sql
+--               ^^ keyword.operator.assignment.as.sql
+--                  ^^^^ constant.language.null.sql
+
+-- CREATE DEFAULT <default name> AS <function call>
+CREATE DEFAULT d AS getdate();
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.default
+--^^^^^ meta.statement.create.sql - meta.default
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
+--                           ^ - meta.statement - meta.default
+--     ^^^^^^^ keyword.other.sql
+--             ^ entity.name.struct.other.sql
+--               ^^ keyword.operator.assignment.as.sql
+--                  ^^^^^^^ support.function.scalar.sql
+
+-- CREATE DEFAULT <default name> AS <expression> (unterminated: ends before GO)
+CREATE DEFAULT d AS 1
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.default
+--^^^^^ meta.statement.create.sql - meta.default
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
+--     ^^^^^^^ keyword.other.sql
+--             ^ entity.name.struct.other.sql
+--                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+GO
+-- <- - meta.statement - meta.default
+
+-- CREATE DEFAULT <default name> (incomplete: ends before the next statement)
+CREATE DEFAULT d
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--     ^^^^^^^ keyword.other.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.default
+
+-- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements
 -- ----------------------------------------------------------------------------
 
@@ -15568,6 +15636,12 @@ DENY EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::Java TO u;
 --                                                         ^ meta.role-name.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
+-- DENY CREATE DEFAULT TO <role name>
+DENY CREATE DEFAULT TO a;
+-- <- meta.statement.deny.sql keyword.other.verb.sql
+--          ^^^^^^^ keyword.other.sql - meta.role-name - constant
+--                     ^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- DISABLE TRIGGER statements
 -- ----------------------------------------------------------------------------
@@ -15963,6 +16037,44 @@ DROP DATABASE ENCRYPTION KEY dek;
 --                       ^^^ meta.statement.drop.sql meta.key.sql
 --                           ^^^^ - meta.key
 --                           ^^^ - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- DROP DEFAULT statements
+-- ----------------------------------------------------------------------------
+
+-- DROP DEFAULT <default name>
+DROP DEFAULT d;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.default
+--^^^ meta.statement.drop.sql - meta.default
+--   ^^^^^^^^^ meta.statement.drop.sql meta.default.sql
+--            ^ - meta.statement - meta.default
+--   ^^^^^^^ keyword.other.sql
+--           ^ meta.other-name.sql
+
+-- DROP DEFAULT IF EXISTS <schema name> . <default name> , <default name>
+DROP DEFAULT IF EXISTS dbo.d, e;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.default
+--^^^ meta.statement.drop.sql - meta.default
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.default.sql
+--                             ^ - meta.statement - meta.default
+--   ^^^^^^^ keyword.other.sql
+--           ^^ keyword.control.conditional.if.sql
+--              ^^^^^^ support.function.sql
+--                     ^^^ meta.other-name.sql
+--                        ^ punctuation.accessor.dot.sql
+--                         ^ meta.other-name.sql
+--                          ^ punctuation.separator.sequence.sql
+--                            ^ meta.other-name.sql
+
+-- DROP DEFAULT <default name> (unterminated: ends before the next statement)
+DROP DEFAULT d
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.default
+--^^^ meta.statement.drop.sql - meta.default
+--   ^^^^^^^^^ meta.statement.drop.sql meta.default.sql
+--   ^^^^^^^ keyword.other.sql
+--           ^ meta.other-name.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.drop - meta.default
 
 -- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements
@@ -18925,6 +19037,15 @@ GRANT SELECT (master, encryption, policy, security), UPDATE (column) ON t TO u;
 --                                ^^^^^^ meta.column-name.sql
 --                                        ^^^^^^^^ meta.column-name.sql
 --                                                           ^^^^^^ meta.column-name.sql
+
+-- GRANT CREATE DEFAULT , CREATE RULE TO <role name>
+GRANT CREATE DEFAULT, CREATE RULE TO a;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.default
+--                                    ^ - meta.statement
+--           ^^^^^^^ keyword.other.sql - meta.role-name - constant
+--                    ^^^^^^ keyword.other.verb.sql
+--                                   ^ meta.role-name.sql
 
 -- ----------------------------------------------------------------------------
 -- IF statements
