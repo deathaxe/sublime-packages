@@ -48,7 +48,7 @@ contexts:
     # modifiers
     - include: ddl-target-flags
     - match: \b{{index_modifiers}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: tsql-create-aggregate
     - include: tsql-create-assembly
     - include: tsql-create-audit
@@ -104,7 +104,7 @@ contexts:
     #   EXTERNAL NAME <assembly name> [ . <class name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-aggregate-transact-sql
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - function-meta
         - tsql-inside-create-aggregate-statement
@@ -125,7 +125,7 @@ contexts:
     #   [ WITH PERMISSION_SET = { SAFE | EXTERNAL_ACCESS | UNSAFE } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-assembly-transact-sql
     - match: \b(?i:assembly)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-assembly-meta
         - tsql-inside-create-assembly-statement
@@ -164,10 +164,10 @@ contexts:
     # <audit specification statement> ::= <create audit specification statement> | <alter audit specification statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-specification-transact-sql
     - match: \b(?i:audit(?=\s+specification\b))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-audit-specification-keyword
     - match: \b(?i:audit)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-audit-meta
         - tsql-inside-create-audit-statement
@@ -219,7 +219,7 @@ contexts:
 
   tsql-maybe-create-audit-specification-keyword:
     - match: \b(?i:specification)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-audit-specification-meta
         - tsql-inside-create-audit-specification-statement
@@ -260,9 +260,9 @@ contexts:
     # <audit specification for clause> ::= FOR SERVER AUDIT <audit name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-specification-transact-sql
     - match: \b(?i:server)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
     - match: \b(?i:audit)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: else-pop
 
@@ -316,12 +316,12 @@ contexts:
     #   (options: generic option lists)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-availability-group-transact-sql
     - match: \b(?i:availability)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-availability-group-keyword
 
   tsql-maybe-create-availability-group-keyword:
     - match: \b(?i:group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-availability-group-meta
         - tsql-inside-create-availability-group-statement
@@ -343,15 +343,15 @@ contexts:
     - match: \b(?i:for|replica|on)\b
       scope: keyword.other.sql
     - match: \b(?i:database)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - maybe-database-name-list
         - expect-database-name
     - match: \b(?i:availability)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-availability-group-keyword
     - match: \b(?i:listener)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-listener-option-group
     - include: comma-separators
     - include: pop-before-statement-end
@@ -360,7 +360,7 @@ contexts:
   tsql-maybe-availability-group-keyword:
     # GROUP of AVAILABILITY GROUP
     - match: \b(?i:group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: else-pop
 
   tsql-maybe-listener-option-group:
@@ -465,7 +465,7 @@ contexts:
 
   tsql-maybe-conversation-keyword:
     - match: \b(?i:conversation)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
     - include: else-pop
 
 ###[ DDL CREATE CATALOG STATEMENTS ]###########################################
@@ -476,7 +476,7 @@ contexts:
     #   [ WITH ACCENT_SENSITIVITY = { ON | OFF } ] [ AS DEFAULT ] [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-catalog-transact-sql
     - match: \b(?i:catalog)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-catalog-meta
         - tsql-inside-create-catalog-statement
@@ -516,7 +516,7 @@ contexts:
   tsql-inside-catalog-on-clause:
     # ON FILEGROUP <filegroup>
     - match: \b(?i:filegroup)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       set: tsql-expect-filegroup-name
     - include: else-pop
 
@@ -539,7 +539,7 @@ contexts:
     #   WITH SUBJECT = <certificate subject name> [ , <option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
     - match: \b(?i:certificate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-certificate-meta
         - tsql-inside-create-certificate-statement
@@ -583,7 +583,7 @@ contexts:
       scope: storage.type.tsql
       set: tsql-maybe-string-assignment-value
     - match: \b(?i:assembly)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
 
   tsql-inside-create-certificate-with-clause:
@@ -628,7 +628,7 @@ contexts:
     #   ( { <message type name> | '[DEFAULT]' } SENT BY { INITIATOR | TARGET | ANY } [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-contract-transact-sql
     - match: \b(?i:contract)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-contract-meta
         - tsql-inside-create-contract-statement
@@ -671,7 +671,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-credential-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-scoped-credential-transact-sql
     - match: \b(?i:credential)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-credential-meta
         - tsql-inside-create-credential-statement
@@ -693,12 +693,12 @@ contexts:
     #   <cryptographic provider name> FROM FILE = <path>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-cryptographic-provider-transact-sql
     - match: \b(?i:cryptographic)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-cryptographic-provider-keyword
 
   tsql-maybe-create-cryptographic-provider-keyword:
     - match: \b(?i:provider)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-cryptographic-provider-meta
         - tsql-inside-create-cryptographic-provider-statement
@@ -727,12 +727,12 @@ contexts:
     # (options: generic option list)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-data-source-transact-sql
     - match: \b(?i:data)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-data-source-keyword
 
   tsql-maybe-create-data-source-keyword:
     - match: \b(?i:source)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-data-source-meta
         - tsql-inside-create-data-source-statement
@@ -787,7 +787,7 @@ contexts:
     #   (generic option list)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-endpoint-transact-sql
     - match: \b(?i:endpoint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-endpoint-meta
         - tsql-inside-create-endpoint-statement
@@ -870,18 +870,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-notification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
     - match: \b(?i:event)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-event-object-keyword
 
   tsql-maybe-create-event-object-keyword:
     - match: \b(?i:notification)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-event-notification-meta
         - tsql-inside-create-event-notification-statement
         - expect-other-creation-name
     - match: \b(?i:session)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-event-session-meta
         - tsql-inside-create-event-session-statement
@@ -920,7 +920,7 @@ contexts:
     # see <create event notification statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-notification-transact-sql
     - match: \b(?i:service)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -972,7 +972,7 @@ contexts:
     # <event package name> ::= <identifier>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
     - match: \b(?i:event|target)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-maybe-event-session-object-group
         - maybe-other-name
@@ -1038,7 +1038,7 @@ contexts:
     # CREATE EXTERNAL { DATA SOURCE | FILE FORMAT | LANGUAGE | LIBRARY | MODEL | RESOURCE POOL
     #   | TABLE } (see the statement of each object)
     - match: \b(?i:external)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-external-target
 
   tsql-maybe-create-external-target:
@@ -1066,12 +1066,12 @@ contexts:
     # (options: generic option list)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-file-format-transact-sql
     - match: \b(?i:file)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-file-format-keyword
 
   tsql-maybe-create-file-format-keyword:
     - match: \b(?i:format)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-file-format-meta
         - tsql-inside-create-file-format-statement
@@ -1093,7 +1093,7 @@ contexts:
   tsql-create-fulltext:
     # CREATE FULLTEXT { CATALOG | INDEX | STOPLIST } (see the statement of each object)
     - match: \b(?i:fulltext)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-fulltext-target
 
   tsql-maybe-create-fulltext-target:
@@ -1110,7 +1110,7 @@ contexts:
     #   [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-stoplist-transact-sql
     - match: \b(?i:stoplist)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-fulltext-stoplist-meta
         - tsql-inside-create-fulltext-stoplist-statement
@@ -1136,7 +1136,7 @@ contexts:
 
   tsql-maybe-system-stoplist-keyword:
     - match: \b(?i:stoplist)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: else-pop
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
@@ -1228,9 +1228,9 @@ contexts:
 
   tsql-maybe-using-xml-index-keyword:
     - match: \b(?i:xml)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-maybe-xml-index-for-clause
         - expect-index-name
@@ -1266,7 +1266,7 @@ contexts:
     #   | SEARCH PROPERTY LIST [ = ] <search property list name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-index-transact-sql
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - index-meta
         - tsql-inside-create-fulltext-index-statement
@@ -1324,7 +1324,7 @@ contexts:
   tsql-maybe-key-index-keyword:
     # KEY INDEX <index name> [ ON <catalog filegroup option> ]
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-maybe-fulltext-catalog-clause
         - expect-index-name
@@ -1352,7 +1352,7 @@ contexts:
     - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:filegroup)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       push: tsql-expect-filegroup-name
     - include: reserved-words
     - include: other-names
@@ -1371,12 +1371,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-encryption-key-transact-sql
     - match: \b(?i:column(?=\s+(?:master|encryption)\b))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-column-key-keyword
 
   tsql-maybe-create-column-key-keyword:
     - match: \b(?i:master|encryption)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: tsql-create-key
     - include: else-pop
 
@@ -1392,7 +1392,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-asymmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
     - match: \b(?i:key)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-create-key-statement
@@ -1422,7 +1422,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-asymmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
     - match: \b(?i:provider)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: tsql-assembly-or-file-source
     - include: else-pop
@@ -1457,9 +1457,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-encryption-key-transact-sql
     - match: \b(?i:(database)\s+(encryption)\s+(key)\b)
       captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
-        3: keyword.other.sql
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+        3: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-database-encryption-key-statement
@@ -1503,12 +1503,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-master-key-transact-sql
     - match: \b(?i:master)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-master-key-type
 
   tsql-maybe-master-key-type:
     - match: \b(?i:key)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-master-key-statement
@@ -1567,9 +1567,9 @@ contexts:
       scope: storage.type.tsql
       set: tsql-maybe-string-assignment-value
     - match: \b(?i:server|service|master)\b
-      scope: storage.modifier.tsql
+      scope: keyword.other.noun.sql
     - match: \b(?i:key)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -1577,15 +1577,15 @@ contexts:
     # CERTIFICATE <certificate name> | ASYMMETRIC KEY <asymmetric key name>
     #   | SYMMETRIC KEY <symmetric key name>
     - match: \b(?i:certificate)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - match: \b(?i:asymmetric|symmetric)\b
-      scope: storage.modifier.tsql
+      scope: keyword.other.noun.sql
       set: tsql-inside-asymmetric-key-clause
 
   tsql-inside-asymmetric-key-clause:
     - match: \b(?i:key)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: else-pop
 
@@ -1649,7 +1649,7 @@ contexts:
     # (file specs: generic option groups)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-library-transact-sql
     - match: \b(?i:library)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - library-meta
         - tsql-inside-create-library-statement
@@ -1672,7 +1672,7 @@ contexts:
     #   | ASYMMETRIC KEY <asymmetric key name> } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-login-transact-sql
     - match: \b(?i:login)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - tsql-inside-create-login-statement
@@ -1711,12 +1711,12 @@ contexts:
     #   | VALID_XML WITH SCHEMA COLLECTION <schema collection name> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-message-type-transact-sql
     - match: \b(?i:message)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-message-type-keyword
 
   tsql-maybe-create-message-type-keyword:
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-message-type-meta
         - tsql-inside-create-message-type-statement
@@ -1758,9 +1758,9 @@ contexts:
 
   tsql-inside-valid-xml-with-clause:
     - match: \b(?i:schema)\b
-      scope: storage.modifier.tsql
+      scope: keyword.other.noun.sql
     - match: \b(?i:collection)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: inside-with-clause
 
@@ -1779,7 +1779,7 @@ contexts:
     # (options: generic option list)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql
     - match: \b(?i:model)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-model-meta
         - tsql-inside-create-model-statement
@@ -1807,18 +1807,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-partition-function-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-partition-scheme-transact-sql
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-partition-object-type
 
   tsql-maybe-create-partition-object-type:
     - match: \b(?i:function)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-partition-function-meta
         - tsql-inside-partition-object-statement
         - expect-other-creation-name
     - match: \b(?i:scheme)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-partition-scheme-meta
         - tsql-inside-partition-object-statement
@@ -1848,7 +1848,7 @@ contexts:
     - match: \b(?i:values)\b
       scope: keyword.other.sql
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-other-name
     - match: \b(?i:split|merge)\b
       scope: keyword.other.verb.sql
@@ -1903,7 +1903,7 @@ contexts:
     # <max readers> ::= <unsigned integer>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-queue-transact-sql
     - match: \b(?i:queue)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-queue-meta
         - tsql-inside-create-queue-statement
@@ -1965,13 +1965,13 @@ contexts:
     #   WITH USER = <user name> [ , ANONYMOUS = { ON | OFF } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-remote-service-binding-transact-sql
     - match: \b(?i:remote)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-remote-service-binding-type
 
   tsql-maybe-create-remote-service-binding-type:
     - include: tsql-remote-service-keywords
     - match: \b(?i:binding)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-remote-service-binding-meta
         - tsql-inside-create-remote-service-binding-statement
@@ -1991,7 +1991,7 @@ contexts:
     # see <create remote service binding statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-remote-service-binding-transact-sql
     - match: \b(?i:service)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
     - include: else-pop
 
   tsql-remote-service-binding-with-clauses:
@@ -2023,7 +2023,7 @@ contexts:
   tsql-remote-service-keywords:
     # SERVICE of REMOTE SERVICE BINDING
     - match: \b(?i:service)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
 
 ###[ DDL CREATE RESOURCE POOL STATEMENTS ]#####################################
 
@@ -2035,12 +2035,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-resource-pool-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-resource-pool-transact-sql
     - match: \b(?i:resource)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-resource-pool-keyword
 
   tsql-maybe-create-resource-pool-keyword:
     - match: \b(?i:pool)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-resource-pool-meta
         - tsql-inside-create-resource-pool-statement
@@ -2146,7 +2146,7 @@ contexts:
     # <route lifetime> ::= <unsigned integer>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-route-transact-sql
     - match: \b(?i:route)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-route-meta
         - tsql-inside-create-route-statement
@@ -2168,7 +2168,7 @@ contexts:
     # <create rule statement> ::= CREATE RULE <rule name> AS <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-rule-transact-sql
     - match: \b(?i:rule)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - rule-meta
         - inside-create-common-statement
@@ -2256,7 +2256,7 @@ contexts:
     # see <filegroup>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql
     - match: \b(?i:filegroup)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       push: tsql-expect-filegroup-name
 
   tsql-filegroup-clause:
@@ -2320,14 +2320,14 @@ contexts:
     #   [ FROM [ <database name> . ] <search property list name> ] [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-search-property-list-transact-sql
     - match: \b(?i:search)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-property-list-keyword
 
   tsql-maybe-create-property-list-keyword:
     - match: \b(?i:property)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:list)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-search-property-list-meta
         - tsql-inside-create-search-property-list-statement
@@ -2362,12 +2362,12 @@ contexts:
     # <security policy statement> ::= <create security policy statement> | <alter security policy statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-security-policy-transact-sql
     - match: \b(?i:security)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-security-policy-keyword
 
   tsql-maybe-create-security-policy-keyword:
     - match: \b(?i:policy)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-security-policy-meta
         - tsql-inside-create-security-policy-statement
@@ -2401,7 +2401,7 @@ contexts:
     - match: \b(?i:filter|block)\b
       scope: keyword.other.sql
     - match: \b(?i:predicate)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       set:
         - tsql-maybe-block-dml-operation
         - tsql-maybe-security-predicate-on-clause
@@ -2458,7 +2458,7 @@ contexts:
     #   [ ( { <contract name> | '[DEFAULT]' } [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-service-transact-sql
     - match: \b(?i:service)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-service-meta
         - tsql-inside-create-service-statement
@@ -2488,7 +2488,7 @@ contexts:
     - match: \b(?i:add|drop)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:contract)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
     - include: reserved-words
     - include: other-names
 
@@ -2497,7 +2497,7 @@ contexts:
     # see <create service statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-service-transact-sql
     - match: \b(?i:queue)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: else-pop
 
@@ -2514,7 +2514,7 @@ contexts:
     #   [ WITH <update statistics option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-statistics-transact-sql
     - match: \b(?i:statistics)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - statistics-meta
         - tsql-inside-create-statistics-statement
@@ -2533,7 +2533,7 @@ contexts:
     #   FOR [ <server name> . ] [ <database name> . ] [ <schema name> . ] <object name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-synonym-transact-sql
     - match: \b(?i:synonym)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-synonym-meta
         - tsql-inside-create-synonym-clause
@@ -2639,7 +2639,7 @@ contexts:
   tsql-server-database-scope:
     # SERVER | DATABASE of DDL trigger, event notification and event session ON clauses
     - match: \b(?i:server|database)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       pop: 1
 
 ###[ DDL CREATE TYPE STATEMENTS ]##############################################
@@ -2663,7 +2663,7 @@ contexts:
     #   [ WITH <option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - tsql-inside-create-user-statement
@@ -2687,7 +2687,7 @@ contexts:
     # see <create user statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
     - match: \b(?i:login)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       set: expect-role-name
     - include: tsql-principal-source
     - include: else-pop
@@ -2697,7 +2697,7 @@ contexts:
     # see <create user statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql
     - match: \b(?i:login)\b
-      scope: storage.modifier.tsql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -2728,18 +2728,18 @@ contexts:
     # <workload group statement> ::= <create workload group statement> | <alter workload group statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-workload-group-transact-sql
     - match: \b(?i:workload)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-workload-object-type
 
   tsql-maybe-create-workload-object-type:
     - match: \b(?i:classifier)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-workload-classifier-meta
         - tsql-inside-create-workload-classifier-statement
         - expect-other-creation-name
     - match: \b(?i:group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-workload-group-meta
         - tsql-inside-create-workload-group-statement
@@ -2797,7 +2797,7 @@ contexts:
 
   tsql-external-pool-clause:
     - match: \b(?i:external)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
 
   tsql-workload-classifier-meta:
@@ -2817,12 +2817,12 @@ contexts:
     #   [ <schema name> . ] <schema collection name> AS <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-xml-schema-collection-transact-sql
     - match: \b(?i:schema)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-schema-collection-keyword
 
   tsql-maybe-create-schema-collection-keyword:
     - match: \b(?i:collection)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-xml-schema-collection-meta
         - tsql-inside-create-xml-schema-collection-statement
@@ -2842,7 +2842,7 @@ contexts:
   tsql-create-xml:
     # CREATE XML { INDEX | SCHEMA COLLECTION } (see the statement of each object)
     - match: \b(?i:xml)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-create-xml-target
 
   tsql-maybe-create-xml-target:
@@ -2932,7 +2932,7 @@ contexts:
     # <drop aggregate statement> ::= DROP AGGREGATE [ IF EXISTS ] <aggregate name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-aggregate-transact-sql
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - function-meta
         - expect-function-signature-name
@@ -2945,7 +2945,7 @@ contexts:
     #   [ WITH NO DEPENDENTS ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-assembly-transact-sql
     - match: \b(?i:assembly)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-assembly-meta
         - tsql-inside-drop-assembly-statement
@@ -2973,10 +2973,10 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-audit-specification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-audit-specification-transact-sql
     - match: \b(?i:audit(?=\s+specification\b))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-audit-specification-keyword
     - match: \b(?i:audit)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-audit-meta
         - inside-drop-common-statement
@@ -2984,7 +2984,7 @@ contexts:
 
   tsql-maybe-drop-audit-specification-keyword:
     - match: \b(?i:specification)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-audit-specification-meta
         - inside-drop-common-statement
@@ -2997,12 +2997,12 @@ contexts:
     # <drop availability group statement> ::= DROP AVAILABILITY GROUP <group name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-availability-group-transact-sql
     - match: \b(?i:availability)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-availability-group-keyword
 
   tsql-maybe-drop-availability-group-keyword:
     - match: \b(?i:group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-availability-group-meta
         - inside-drop-common-statement
@@ -3027,7 +3027,7 @@ contexts:
     # <drop fulltext catalog statement> ::= DROP FULLTEXT CATALOG <catalog name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-fulltext-catalog-transact-sql
     - match: \b(?i:catalog)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-catalog-meta
         - inside-drop-common-statement
@@ -3040,7 +3040,7 @@ contexts:
     # <drop certificate statement> ::= DROP CERTIFICATE <certificate name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-certificate-transact-sql
     - match: \b(?i:certificate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-certificate-meta
         - inside-drop-common-statement
@@ -3053,7 +3053,7 @@ contexts:
     # <drop contract statement> ::= DROP CONTRACT <contract name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-contract-transact-sql
     - match: \b(?i:contract)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-contract-meta
         - inside-drop-common-statement
@@ -3066,7 +3066,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-credential-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-scoped-credential-transact-sql
     - match: \b(?i:credential)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-credential-meta
         - inside-drop-common-statement
@@ -3079,12 +3079,12 @@ contexts:
     #   <cryptographic provider name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-cryptographic-provider-transact-sql
     - match: \b(?i:cryptographic)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-cryptographic-provider-keyword
 
   tsql-maybe-drop-cryptographic-provider-keyword:
     - match: \b(?i:provider)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-cryptographic-provider-meta
         - inside-drop-common-statement
@@ -3097,12 +3097,12 @@ contexts:
     # <drop external data source statement> ::= DROP EXTERNAL DATA SOURCE <data source name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-data-source-transact-sql
     - match: \b(?i:data)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-data-source-keyword
 
   tsql-maybe-drop-data-source-keyword:
     - match: \b(?i:source)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-data-source-meta
         - inside-drop-common-statement
@@ -3128,7 +3128,7 @@ contexts:
     # <drop endpoint statement> ::= DROP ENDPOINT <endpoint name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-endpoint-transact-sql
     - match: \b(?i:endpoint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-endpoint-meta
         - inside-drop-common-statement
@@ -3144,18 +3144,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-event-notification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-event-session-transact-sql
     - match: \b(?i:event)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-event-object-keyword
 
   tsql-maybe-drop-event-object-keyword:
     - match: \b(?i:notification)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-event-notification-meta
         - tsql-inside-drop-event-statement
         - maybe-other-name
     - match: \b(?i:session)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-event-session-meta
         - tsql-inside-drop-event-statement
@@ -3176,7 +3176,7 @@ contexts:
     # DROP EXTERNAL { DATA SOURCE | FILE FORMAT | LANGUAGE | LIBRARY | MODEL | RESOURCE POOL
     #   | TABLE } (see the statement of each object)
     - match: \b(?i:external)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-external-target
 
   tsql-maybe-drop-external-target:
@@ -3195,12 +3195,12 @@ contexts:
     # <drop external file format statement> ::= DROP EXTERNAL FILE FORMAT <file format name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-file-format-transact-sql
     - match: \b(?i:file)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-file-format-keyword
 
   tsql-maybe-drop-file-format-keyword:
     - match: \b(?i:format)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-file-format-meta
         - inside-drop-common-statement
@@ -3213,7 +3213,7 @@ contexts:
     # <drop fulltext stoplist statement> ::= DROP FULLTEXT STOPLIST <stoplist name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-fulltext-stoplist-transact-sql
     - match: \b(?i:stoplist)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-fulltext-stoplist-meta
         - inside-drop-common-statement
@@ -3250,12 +3250,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-encryption-key-transact-sql
     - match: \b(?i:column(?=\s+(?:master|encryption)\b))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-column-key-keyword
 
   tsql-maybe-drop-column-key-keyword:
     - match: \b(?i:master|encryption)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: tsql-drop-key
     - include: else-pop
 
@@ -3267,7 +3267,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-asymmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-symmetric-key-transact-sql
     - match: \b(?i:key)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-maybe-remove-provider-key-keyword
@@ -3290,7 +3290,7 @@ contexts:
     # <drop external language statement> ::= DROP EXTERNAL LANGUAGE <language name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-language-transact-sql
     - match: \b(?i:language)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - language-meta
         - inside-drop-common-statement
@@ -3303,7 +3303,7 @@ contexts:
     #   [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-library-transact-sql
     - match: \b(?i:library)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - library-meta
         - tsql-inside-drop-library-statement
@@ -3319,12 +3319,12 @@ contexts:
     # <drop message type statement> ::= DROP MESSAGE TYPE <message type name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-message-type-transact-sql
     - match: \b(?i:message)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-message-type-keyword
 
   tsql-maybe-drop-message-type-keyword:
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-message-type-meta
         - inside-drop-common-statement
@@ -3337,7 +3337,7 @@ contexts:
     # <drop external model statement> ::= DROP EXTERNAL MODEL <external model name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-model-transact-sql
     - match: \b(?i:model)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-model-meta
         - inside-drop-common-statement
@@ -3349,7 +3349,7 @@ contexts:
     # <drop queue statement> ::= DROP QUEUE <queue name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-queue-transact-sql
     - match: \b(?i:queue)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-queue-meta
         - inside-drop-common-statement
@@ -3362,13 +3362,13 @@ contexts:
     #   <remote service binding name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-remote-service-binding-transact-sql
     - match: \b(?i:remote)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-remote-service-binding-type
 
   tsql-maybe-drop-remote-service-binding-type:
     - include: tsql-remote-service-keywords
     - match: \b(?i:binding)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-remote-service-binding-meta
         - inside-drop-common-statement
@@ -3383,12 +3383,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-resource-pool-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-resource-pool-transact-sql
     - match: \b(?i:resource)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-resource-pool-keyword
 
   tsql-maybe-drop-resource-pool-keyword:
     - match: \b(?i:pool)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-resource-pool-meta
         - inside-drop-common-statement
@@ -3401,7 +3401,7 @@ contexts:
     # <drop route statement> ::= DROP ROUTE <route name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-route-transact-sql
     - match: \b(?i:route)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-route-meta
         - inside-drop-common-statement
@@ -3413,7 +3413,7 @@ contexts:
     # <drop rule statement> ::= DROP RULE [ IF EXISTS ] <rule name> [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-rule-transact-sql
     - match: \b(?i:rule)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - rule-meta
         - inside-drop-common-statement
@@ -3437,14 +3437,14 @@ contexts:
     #   <search property list name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-search-property-list-transact-sql
     - match: \b(?i:search)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-property-list-keyword
 
   tsql-maybe-drop-property-list-keyword:
     - match: \b(?i:property)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:list)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-search-property-list-meta
         - inside-drop-common-statement
@@ -3458,12 +3458,12 @@ contexts:
     #   [ <schema name> . ] <security policy name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-security-policy-transact-sql
     - match: \b(?i:security)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-security-policy-keyword
 
   tsql-maybe-drop-security-policy-keyword:
     - match: \b(?i:policy)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-security-policy-meta
         - inside-drop-common-statement
@@ -3479,8 +3479,8 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-sensitivity-classification-transact-sql
     - match: \b(?i:(sensitivity)\s+(classification))\b
       captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
       set:
         - tsql-sensitivity-classification-meta
         - tsql-inside-drop-sensitivity-classification-statement
@@ -3499,7 +3499,7 @@ contexts:
     # <drop service statement> ::= DROP SERVICE <service name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-service-transact-sql
     - match: \b(?i:service)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-service-meta
         - inside-drop-common-statement
@@ -3511,7 +3511,7 @@ contexts:
     # <drop synonym statement> ::= DROP SYNONYM [ IF EXISTS ] <synonym name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-synonym-transact-sql
     - match: \b(?i:synonym)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-synonym-meta
         - inside-drop-common-statement
@@ -3544,18 +3544,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-workload-classifier-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-workload-group-transact-sql
     - match: \b(?i:workload)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-workload-object-type
 
   tsql-maybe-drop-workload-object-type:
     - match: \b(?i:classifier)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-workload-classifier-meta
         - inside-drop-common-statement
         - maybe-other-name
     - match: \b(?i:group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-workload-group-meta
         - inside-drop-common-statement
@@ -3569,14 +3569,14 @@ contexts:
     #   [ <schema name> . ] <schema collection name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-xml-schema-collection-transact-sql
     - match: \b(?i:xml)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-drop-schema-collection-keyword
 
   tsql-maybe-drop-schema-collection-keyword:
     - match: \b(?i:schema)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:collection)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-xml-schema-collection-meta
         - inside-drop-common-statement
@@ -3642,7 +3642,7 @@ contexts:
     #   AS <statement> [ ; ] [ ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-trigger-transact-sql
     - match: \b(?i:trigger)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - trigger-meta
         - inside-create-trigger-statement
@@ -3658,18 +3658,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-partition-function-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-partition-scheme-transact-sql
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-partition-object-type
 
   tsql-maybe-partition-object-type:
     - match: \b(?i:function)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-partition-function-meta
         - tsql-inside-partition-object-statement
         - maybe-other-name
     - match: \b(?i:scheme)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-partition-scheme-meta
         - tsql-inside-partition-object-statement
@@ -3726,7 +3726,7 @@ contexts:
     #   [ WITH <option> [ , ... ] ] [ DROP FILE ... ] [ ADD FILE ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-assembly-transact-sql
     - match: \b(?i:assembly)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-assembly-meta
         - tsql-inside-alter-assembly-statement
@@ -3762,10 +3762,10 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-specification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-audit-specification-transact-sql
     - match: \b(?i:audit(?=\s+specification\b))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-audit-specification-keyword
     - match: \b(?i:audit)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-audit-meta
         - tsql-inside-alter-audit-statement
@@ -3794,7 +3794,7 @@ contexts:
 
   tsql-maybe-alter-audit-specification-keyword:
     - match: \b(?i:specification)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-audit-specification-meta
         - tsql-inside-alter-audit-specification-statement
@@ -3825,12 +3825,12 @@ contexts:
     #   | RESTART LISTENER <dns name> | REMOVE LISTENER <dns name> | OFFLINE }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-availability-group-transact-sql
     - match: \b(?i:availability)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-availability-group-keyword
 
   tsql-maybe-alter-availability-group-keyword:
     - match: \b(?i:group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-availability-group-meta
         - tsql-inside-alter-availability-group-statement
@@ -3883,7 +3883,7 @@ contexts:
     #   { REBUILD [ WITH ACCENT_SENSITIVITY = { ON | OFF } ] | REORGANIZE | AS DEFAULT }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-catalog-transact-sql
     - match: \b(?i:catalog)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-catalog-meta
         - tsql-inside-alter-catalog-statement
@@ -3903,7 +3903,7 @@ contexts:
     #   | WITH ACTIVE FOR BEGIN_DIALOG = { ON | OFF } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-certificate-transact-sql
     - match: \b(?i:certificate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-certificate-meta
         - tsql-inside-alter-certificate-statement
@@ -3937,7 +3937,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-configuration-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-configuration-transact-sql
     - match: \b(?i:configuration)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-configuration-meta
         - tsql-inside-alter-configuration-statement
@@ -3989,7 +3989,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-credential-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-credential-transact-sql
     - match: \b(?i:credential)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-credential-meta
         - inside-alter-other-statement
@@ -4003,12 +4003,12 @@ contexts:
     #   [ FROM FILE = <path> ] [ ENABLE | DISABLE ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-cryptographic-provider-transact-sql
     - match: \b(?i:cryptographic)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-cryptographic-provider-keyword
 
   tsql-maybe-alter-cryptographic-provider-keyword:
     - match: \b(?i:provider)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-cryptographic-provider-meta
         - tsql-inside-alter-cryptographic-provider-statement
@@ -4030,12 +4030,12 @@ contexts:
     #   | CREDENTIAL = <credential name> } [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-data-source-transact-sql
     - match: \b(?i:data)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-data-source-keyword
 
   tsql-maybe-alter-data-source-keyword:
     - match: \b(?i:source)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-data-source-meta
         - tsql-inside-alter-data-source-statement
@@ -4055,7 +4055,7 @@ contexts:
     #   [ FOR { TSQL | SERVICE_BROKER | DATABASE_MIRRORING } ( <language specific arguments> ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-endpoint-transact-sql
     - match: \b(?i:endpoint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-endpoint-meta
         - tsql-inside-alter-endpoint-statement
@@ -4079,12 +4079,12 @@ contexts:
     #   | DROP TARGET <event target specifier>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-event-session-transact-sql
     - match: \b(?i:event)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-event-session-keyword
 
   tsql-maybe-alter-event-session-keyword:
     - match: \b(?i:session)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-event-session-meta
         - tsql-inside-alter-event-session-statement
@@ -4113,7 +4113,7 @@ contexts:
     # ALTER EXTERNAL { DATA SOURCE | LANGUAGE | LIBRARY | MODEL | RESOURCE POOL }
     #   (see the statement of each object; no ALTER EXTERNAL FILE FORMAT | TABLE)
     - match: \b(?i:external)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-external-target
 
   tsql-maybe-alter-external-target:
@@ -4129,7 +4129,7 @@ contexts:
   tsql-alter-fulltext:
     # ALTER FULLTEXT { CATALOG | INDEX | STOPLIST } (see the statement of each object)
     - match: \b(?i:fulltext)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-fulltext-target
 
   tsql-maybe-alter-fulltext-target:
@@ -4146,7 +4146,7 @@ contexts:
     #   | DROP { <stopword> LANGUAGE <language term> | ALL LANGUAGE <language term> | ALL } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-stoplist-transact-sql
     - match: \b(?i:stoplist)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-fulltext-stoplist-meta
         - tsql-inside-alter-fulltext-stoplist-statement
@@ -4218,7 +4218,7 @@ contexts:
     #   [ WITH NO POPULATION ] }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-index-transact-sql
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - index-meta
         - tsql-inside-alter-fulltext-index-statement
@@ -4244,7 +4244,7 @@ contexts:
 
   tsql-maybe-alter-column-keyword:
     - match: \b(?i:column)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-column-name
     - include: else-pop
 
@@ -4263,12 +4263,12 @@ contexts:
     # (no ALTER COLUMN MASTER KEY)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-column-encryption-key-transact-sql
     - match: \b(?i:column(?=\s+encryption\b))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-column-key-keyword
 
   tsql-maybe-alter-column-key-keyword:
     - match: \b(?i:encryption)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: tsql-alter-key
     - include: else-pop
 
@@ -4281,7 +4281,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-symmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-asymmetric-key-transact-sql
     - match: \b(?i:key)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-alter-key-statement
@@ -4311,7 +4311,7 @@ contexts:
     # (<file specification> as in CREATE EXTERNAL LANGUAGE)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-language-transact-sql
     - match: \b(?i:language)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - language-meta
         - tsql-inside-alter-language-statement
@@ -4350,7 +4350,7 @@ contexts:
     #   [ , PLATFORM = { WINDOWS | LINUX } ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-library-transact-sql
     - match: \b(?i:library)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - library-meta
         - tsql-inside-alter-library-statement
@@ -4369,7 +4369,7 @@ contexts:
     # see <status option>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-login-transact-sql
     - match: \b(?i:login)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - tsql-inside-alter-login-statement
@@ -4387,7 +4387,7 @@ contexts:
     - match: \b(?i:(add|drop)\s+(credential))\b
       captures:
         1: keyword.other.verb.sql
-        2: keyword.other.sql
+        2: keyword.other.noun.sql
       set: maybe-other-name
     - include: else-pop
 
@@ -4399,12 +4399,12 @@ contexts:
     #   | VALID_XML WITH SCHEMA COLLECTION <schema collection name> }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-message-type-transact-sql
     - match: \b(?i:message)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-message-type-keyword
 
   tsql-maybe-alter-message-type-keyword:
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-message-type-meta
         - tsql-inside-alter-message-type-statement
@@ -4423,7 +4423,7 @@ contexts:
     # (the options of CREATE EXTERNAL MODEL)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-model-transact-sql
     - match: \b(?i:model)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-model-meta
         - tsql-inside-alter-model-statement
@@ -4443,7 +4443,7 @@ contexts:
     # (<queue option> as in CREATE QUEUE, also ACTIVATION ( DROP ))
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-queue-transact-sql
     - match: \b(?i:queue)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-queue-meta
         - tsql-inside-alter-queue-statement
@@ -4474,13 +4474,13 @@ contexts:
     #   WITH [ USER = <user name> ] [ , ANONYMOUS = { ON | OFF } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-remote-service-binding-transact-sql
     - match: \b(?i:remote)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-remote-service-binding-type
 
   tsql-maybe-alter-remote-service-binding-type:
     - include: tsql-remote-service-keywords
     - match: \b(?i:binding)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-remote-service-binding-meta
         - tsql-inside-alter-remote-service-binding-statement
@@ -4504,18 +4504,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-pool-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-resource-pool-transact-sql
     - match: \b(?i:resource)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-resource-object-type
 
   tsql-maybe-alter-resource-object-type:
     - match: \b(?i:governor)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-resource-governor-meta
         - pop-before-next-token
         - tsql-inside-alter-resource-governor-statement
     - match: \b(?i:pool)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-resource-pool-meta
         - tsql-inside-alter-resource-pool-statement
@@ -4590,7 +4590,7 @@ contexts:
     #   [ [ , ] MIRROR_ADDRESS = <next hop mirror address> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-route-transact-sql
     - match: \b(?i:route)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-route-meta
         - tsql-inside-alter-route-statement
@@ -4652,7 +4652,7 @@ contexts:
     #   | { AUTOGROW_SINGLE_FILE | AUTOGROW_ALL_FILES } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
     - match: \b(?i:log|file)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: tsql-filegroup-clauses
     - include: tsql-filegroup-contains-clauses
     - include: tsql-to-keywords
@@ -4672,10 +4672,10 @@ contexts:
         - expect-database-creation-name
         - tsql-maybe-assignment-operator
     - match: \b(?i:file)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-with-group
     - match: \b(?i:filegroup)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       set:
         - tsql-modify-filegroup-option-list
         - tsql-expect-filegroup-name
@@ -4699,10 +4699,10 @@ contexts:
     # see <add or modify files>, <add or modify filegroups>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
     - match: \b(?i:file)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - match: \b(?i:filegroup)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       set: tsql-expect-filegroup-name
     - include: else-pop
 
@@ -4734,14 +4734,14 @@ contexts:
     # <property int id> ::= <unsigned integer>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-search-property-list-transact-sql
     - match: \b(?i:search)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-property-list-keyword
 
   tsql-maybe-alter-property-list-keyword:
     - match: \b(?i:property)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:list)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-search-property-list-meta
         - tsql-inside-alter-search-property-list-statement
@@ -4770,12 +4770,12 @@ contexts:
     # (see <create security policy statement>)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-security-policy-transact-sql
     - match: \b(?i:security)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-security-policy-keyword
 
   tsql-maybe-alter-security-policy-keyword:
     - match: \b(?i:policy)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-security-policy-meta
         - tsql-inside-alter-security-policy-statement
@@ -4799,9 +4799,9 @@ contexts:
     # (SERVICE MASTER on one line: the master key tree takes MASTER KEY)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-master-key-transact-sql
     - match: \b(?i:service)\b(?=\s+(?i:master)\b)
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:service)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-service-meta
         - tsql-inside-alter-service-statement
@@ -4865,7 +4865,7 @@ contexts:
   tsql-inside-alter-table-switch-clause:
     - include: pop-before-statement-end
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       push: tsql-maybe-switch-target
@@ -4887,7 +4887,7 @@ contexts:
 
   tsql-maybe-alter-table-feature:
     - match: \b(?i:trigger)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-alter-table-trigger-name-list
     - match: \b(?i:change_tracking|filetable_namespace)\b
       scope: keyword.other.tsql
@@ -4981,7 +4981,7 @@ contexts:
     #   AS <select statement> [ WITH CHECK OPTION ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-view-transact-sql
     - match: \b(?i:view)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - view-meta
         - inside-create-view-statement
@@ -4995,12 +4995,12 @@ contexts:
     # (no ALTER WORKLOAD CLASSIFIER)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-workload-group-transact-sql
     - match: \b(?i:workload)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-workload-group-keyword
 
   tsql-maybe-alter-workload-group-keyword:
     - match: \b(?i:group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-workload-group-meta
         - tsql-inside-alter-workload-group-statement
@@ -5018,14 +5018,14 @@ contexts:
     #   [ <schema name> . ] <schema collection name> ADD <schema component>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-xml-schema-collection-transact-sql
     - match: \b(?i:xml)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: tsql-maybe-alter-schema-collection-keyword
 
   tsql-maybe-alter-schema-collection-keyword:
     - match: \b(?i:schema)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:collection)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-xml-schema-collection-meta
         - tsql-inside-alter-xml-schema-collection-statement
@@ -5161,7 +5161,7 @@ contexts:
     #   [ <index name> | <statistics name> ] [ WITH <update statistics option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
     - match: \b(?i:statistics)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-maybe-update-statistics-with-clause
         - tsql-maybe-statistics-name
@@ -5408,8 +5408,8 @@ contexts:
     # see <add sensitivity classification statement>: SENSITIVITY CLASSIFICATION
     - match: \b(?i:(sensitivity)\s+(classification))\b
       captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
       set:
         - tsql-sensitivity-classification-meta
         - tsql-inside-add-sensitivity-classification-statement
@@ -5462,40 +5462,40 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#syntax
     - match: \b(?i:(database|schema))(::)
       captures:
-        1: keyword.other.sql
+        1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
       set:
         - database-name-meta
         - single-identifier
     - match: \b(?i:({{role_object_types}}))(::)
       captures:
-        1: keyword.other.sql
+        1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
       set:
         - role-name-meta
         - single-identifier
     - match: \b(?i:(object))(::)
       captures:
-        1: keyword.other.sql
+        1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
       set: expect-table-name
     # <class type> of Service Broker securables: CONTRACT | MESSAGE TYPE
     #   | REMOTE SERVICE BINDING | ROUTE | SERVICE (single words take the rule below)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-service-broker-permissions-transact-sql
     - match: \b(?i:message(?=\s+type::)|remote(?=\s+service\s+binding::)|service(?=\s+binding::))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # <class type> of EXTERNAL LANGUAGE | EXTERNAL MODEL securables
     #   (GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::<language name>, GRANT EXECUTE ON
     #   EXTERNAL MODEL::<external model name>)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql#permissions
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
     - match: \b(?i:external(?=\s+(?:language|model)::))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # <class type> of application and server roles (APPLICATION ROLE | SERVER ROLE)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-principal-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
     - match: \b(?i:(?:application|server)(?=\s+role::))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # <class type> of full-text and XML securables (FULLTEXT CATALOG | FULLTEXT STOPLIST
     #   | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
@@ -5504,14 +5504,14 @@ contexts:
     - match: |-
         \b(?xi: fulltext(?=\s+(?:catalog|stoplist)::) | search(?=\s+property\s+list::)
         | property(?=\s+list::) | xml(?=\s+schema\s+collection::) | schema(?=\s+collection::) )\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # <class type> of availability groups (AVAILABILITY GROUP)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
     - match: \b(?i:availability(?=\s+group::))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:(\w+))(::)
       captures:
-        1: keyword.other.sql
+        1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
       set:
         - other-name-meta
@@ -5762,7 +5762,7 @@ contexts:
   tsql-maybe-backup-target:
     # see <backup statement>: BACKUP { DATABASE | LOG } { <database name> | <local variable> }
     - match: \b(?i:database|log)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-database-name
     - include: else-pop
 
@@ -6009,13 +6009,15 @@ contexts:
     # see <open symmetric key statement>, <close symmetric key statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/close-symmetric-key-transact-sql
-    - match: \b(?i:all|master)\b
+    - match: \b(?i:all)\b
       scope: storage.modifier.tsql
+    - match: \b(?i:master)\b
+      scope: keyword.other.noun.sql
     - match: \b(?i:symmetric)\b
-      scope: storage.modifier.tsql
+      scope: keyword.other.noun.sql
       push: tsql-inside-asymmetric-key-clause
     - match: \b(?i:keys?)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
     - include: tsql-encryption-clauses
     - include: pop-before-query
     - match: \b(?i:with)\b
@@ -6197,10 +6199,10 @@ contexts:
 
   tsql-maybe-result-sets-as-keyword:
     - match: \b(?i:object)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-table-name
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-type
     - match: \b(?i:for)\b
       scope: keyword.other.sql
@@ -6221,7 +6223,7 @@ contexts:
 
   tsql-maybe-execute-as-context-keyword:
     - match: \b(?i:login|user)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -6330,7 +6332,7 @@ contexts:
     - match: \b(?i:(end)\s+(conversation))\b
       captures:
         1: keyword.other.verb.sql
-        2: keyword.other.tsql
+        2: keyword.other.noun.sql
       set:
         - tsql-conversation-meta
         - tsql-inside-end-conversation-statement
@@ -6351,12 +6353,12 @@ contexts:
 
   tsql-expect-begin-conversation-keyword:
     - match: \b(?i:dialog)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       set:
         - tsql-inside-begin-dialog-statement
         - tsql-maybe-conversation-statement-keyword
     - match: \b(?i:conversation)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       set:
         - tsql-inside-conversation-timer-statement
         - tsql-maybe-timeout-keyword
@@ -6369,7 +6371,7 @@ contexts:
       scope: keyword.other.sql
     - include: tsql-to-keywords
     - match: \b(?i:service|contract)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-broker-service-name
     - include: tsql-conversation-with-clauses
     - include: pop-before-statement-end
@@ -6434,7 +6436,7 @@ contexts:
   tsql-inside-get-conversation-group-statement:
     # see <get conversation group statement>
     - match: \b(?i:conversation|group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: tsql-queue-from-clauses
     - include: pop-before-statement-end
     - include: sql-fragments
@@ -6465,12 +6467,12 @@ contexts:
 
   tsql-inside-send-statement:
     # see <send statement>
-    - match: \b(?i:on|conversation)\b
-      scope: keyword.other.sql
+    - match: \b(?i:conversation)\b
+      scope: keyword.other.noun.sql
     - match: \b(?i:message)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
     - match: \b(?i:type)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       push: maybe-other-name
     - include: pop-before-statement-end
     - include: sql-fragments
@@ -6478,7 +6480,7 @@ contexts:
   tsql-maybe-conversation-statement-keyword:
     # CONVERSATION of BEGIN DIALOG CONVERSATION, END | MOVE CONVERSATION
     - match: \b(?i:conversation)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -6679,7 +6681,7 @@ contexts:
     - match: \b(?i:(enable)\s+(trigger))\b
       captures:
         1: keyword.other.verb.sql
-        2: keyword.other.sql
+        2: keyword.other.noun.sql
       set:
         - tsql-enable-meta
         - pop-before-next-token
@@ -6687,7 +6689,7 @@ contexts:
     - match: \b(?i:(disable)\s+(trigger))\b
       captures:
         1: keyword.other.verb.sql
-        2: keyword.other.sql
+        2: keyword.other.noun.sql
       set:
         - tsql-disable-meta
         - pop-before-next-token
@@ -6791,15 +6793,15 @@ contexts:
           | endpoint | event | external | file | format | job | language | library | master
           | message | model | notification | policy | queue | remote | route | script | security | sensitivity
           | service | session | source | stream | trace | xml | collection )\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # (DATABASE AUDIT | DDL | EVENT, XML SCHEMA COLLECTION: DATABASE and SCHEMA alone are
     # schemas and end the object type)
     - match: \b(?i:database(?=\s+(?:audit|ddl|event)\b)|schema(?=\s+collection\b))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # CREATE AVAILABILITY GROUP, ALTER ANY AVAILABILITY GROUP
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
     - match: \b(?i:availability)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: tsql-maybe-availability-group-keyword
 
 ###[ COLUMN EXPRESSIONS ]######################################################
@@ -6820,7 +6822,7 @@ contexts:
     # <column index> ::= INDEX <index name> [ CLUSTERED | NONCLUSTERED ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - tsql-maybe-table-index-modifier
         - expect-index-name

@@ -225,7 +225,7 @@ contexts:
     - match: |-
         \b(?x: {{ddl_target_table_modifiers}} | {{ddl_target_index_modifiers}}
         | {{ddl_target_function_modifiers}} | {{ddl_target_other_prefixes}} )\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
 
   ddl-target-flags:
     - match: \b{{ddl_target_flags}}\b
@@ -258,7 +258,7 @@ contexts:
     #   CHECK ( <search condition> ) [ <constraint characteristics> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#assertion-definition
     - match: \b(?i:assertion)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - assertion-meta
         - inside-create-assertion-statement
@@ -284,7 +284,7 @@ contexts:
     # (AS IMPLICIT is a PostgreSQL extension)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-cast-definition
     - match: \b(?i:cast)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - cast-meta
         - inside-create-cast-statement
@@ -310,7 +310,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-source
     - match: \b(?i:character)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - character-set-meta
         - inside-create-character-set-statement
@@ -332,7 +332,7 @@ contexts:
 
   maybe-set-keyword:
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -346,7 +346,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#collation-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pad-characteristic
     - match: \b(?i:collation)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - collation-meta
         - inside-create-collation-statement
@@ -378,7 +378,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#domain-constraint
     - match: \b(?i:domain)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - domain-meta
         - inside-create-domain-statement
@@ -413,7 +413,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#function-specification
     # https://dev.mysql.com/doc/refman/26.10/en/create-function-loadable.html
     - match: \b{{ddl_target_routine}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - function-meta
         - expect-function-characteristic-list
@@ -429,7 +429,7 @@ contexts:
     # (not part of ISO SQL, but supported by all dialects)
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - index-meta
         - inside-create-index-statement
@@ -486,7 +486,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createlanguage.html
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql
     - match: \b(?i:language)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - language-meta
         - inside-create-language-statement
@@ -592,7 +592,7 @@ contexts:
     # used by ANSI SQL
     # see <property graph definition>
     - match: \b(?i:property)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - graph-meta
         - inside-create-property-graph-statement
@@ -618,12 +618,12 @@ contexts:
     # <edge tables clause> ::= { EDGE | RELATIONSHIP } TABLES ( <edge table definition> [ , ... ] )
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - match: \b{{graph_element_kinds}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: inside-graph-element-tables-clause
 
   inside-graph-element-tables-clause:
     - match: \b(?i:tables)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-graph-element-table-list
     - include: else-pop
 
@@ -684,7 +684,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-default-label-keyword
     - match: \b(?i:label)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-label-definition-name
     # <element table properties> ::= PROPERTIES ( <derived property> [ , ... ] )
     #   | PROPERTIES [ ARE ] ALL COLUMNS [ EXCEPT ( <column name list> ) ] | NO PROPERTIES
@@ -730,7 +730,7 @@ contexts:
 
   maybe-default-label-keyword:
     - match: \b(?i:label)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -761,7 +761,7 @@ contexts:
 
   maybe-graph-keyword:
     - match: \b(?i:graph)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -772,7 +772,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
     # (CREATE ROLE <role name> [ , ... ] is MySQL; users are roles: see role_object_types)
     - match: \b{{role_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - inside-create-role-statement
@@ -828,7 +828,7 @@ contexts:
     # (DATABASE is a schema in MySQL, PostgreSQL and T-SQL, KEYSPACE in CQL; dialects
     # listing the word in ddl_target_other prepend their options)
     - match: \b{{schema_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - schema-meta
         - inside-create-schema-statement
@@ -873,7 +873,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-option
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-data-type-option
     - match: \b(?i:sequence)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - sequence-meta
         - inside-create-sequence-statement
@@ -976,7 +976,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-scope
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-contents-source
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - table-meta
         - inside-create-table-statement
@@ -1205,7 +1205,7 @@ contexts:
     #   <user-defined type name> <transform group> ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-definition
     - match: \b(?i:transforms?)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - transform-meta
         - maybe-transform-element-list
@@ -1282,9 +1282,9 @@ contexts:
     # see <specific routine designator>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transliteration-source
     - match: \b{{routine_type_modifiers}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b{{routine_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-function-name
     - include: maybe-other-name
 
@@ -1308,7 +1308,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-event
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trigger-column-list
     - match: \b(?i:trigger)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - trigger-meta
         - inside-create-trigger-statement
@@ -1439,7 +1439,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-body
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - type-meta
         - inside-create-type-statement
@@ -1560,7 +1560,7 @@ contexts:
   method-specifications:
     - include: method-modifiers
     - match: \b(?i:method)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - function-meta
         - inside-method-specification
@@ -1589,7 +1589,9 @@ contexts:
     - include: else-pop
 
   method-modifiers:
-    - match: \b(?i:instance|static|constructor|overriding)\b
+    - match: \b(?i:instance|static|constructor)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:overriding)\b
       scope: keyword.other.sql
 
   maybe-after-type-name:
@@ -1607,7 +1609,7 @@ contexts:
     # see <create view statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
     - match: \b(?i:view)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - view-meta
         - inside-create-view-statement
@@ -1708,7 +1710,7 @@ contexts:
     # <drop assertion statement> ::= DROP ASSERTION <constraint name> [ <drop behavior> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-assertion-statement
     - match: \b(?i:assertion)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - assertion-meta
         - inside-drop-common-statement
@@ -1724,7 +1726,7 @@ contexts:
     # (IF EXISTS is a PostgreSQL extension)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-user-defined-cast-statement
     - match: \b(?i:cast)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - cast-meta
         - maybe-cast-data-type-list
@@ -1737,7 +1739,7 @@ contexts:
     # <drop character set statement> ::= DROP CHARACTER SET <character set name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-character-set-statement
     - match: \b(?i:character)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - character-set-meta
         - inside-drop-common-statement
@@ -1752,7 +1754,7 @@ contexts:
     # <drop collation statement> ::= DROP COLLATION <collation name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-collation-statement
     - match: \b(?i:collation)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - collation-meta
         - inside-drop-common-statement
@@ -1766,7 +1768,7 @@ contexts:
     # <drop domain statement> ::= DROP DOMAIN <domain name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-statement
     - match: \b(?i:domain)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - domain-meta
         - inside-drop-common-statement
@@ -1782,7 +1784,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-routine-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
     - match: \b{{ddl_target_routine}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-for-type-clause
         - inside-drop-function-statement
@@ -1848,7 +1850,7 @@ contexts:
     # (not ISO; ON <table name> is MySQL and T-SQL)
     # https://dev.mysql.com/doc/refman/26.10/en/drop-index.html
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - index-meta
         - inside-drop-index-statement
@@ -1894,7 +1896,7 @@ contexts:
     # (IF EXISTS is an Oracle extension)
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/drop-property-graph.html
     - match: \b(?i:property)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - graph-meta
         - inside-drop-common-statement
@@ -1911,7 +1913,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-role-statement
     # https://dev.mysql.com/doc/refman/26.10/en/drop-user.html
     - match: \b{{role_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - inside-drop-role-statement
@@ -1928,7 +1930,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-schema-statement
     # (DROP DATABASE | KEYSPACE see create-schema)
     - match: \b{{schema_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - schema-meta
         - inside-drop-schema-statement
@@ -1947,7 +1949,7 @@ contexts:
     #   DROP SEQUENCE <sequence name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-sequence-generator-statement
     - match: \b(?i:sequence)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - sequence-meta
         - inside-drop-common-statement
@@ -1960,7 +1962,7 @@ contexts:
     # used by PostgreSQL and T-SQL
     # DROP STATISTICS [ IF EXISTS ] <name> [ , ... ]
     - match: \b(?i:statistics)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - statistics-meta
         - inside-drop-common-statement
@@ -1973,7 +1975,7 @@ contexts:
     # <drop table statement> ::= DROP TABLE <table name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-statement
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - table-meta
         - inside-drop-table-statement
@@ -1992,7 +1994,7 @@ contexts:
     #   FOR <user-defined type name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transform-statement
     - match: \b(?i:transforms?)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - transform-meta
         - inside-drop-transform-statement
@@ -2035,7 +2037,7 @@ contexts:
     # (ON <table name> is PostgreSQL, CQL and T-SQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-trigger-statement
     - match: \b(?i:trigger)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - trigger-meta
         - inside-drop-trigger-statement
@@ -2053,7 +2055,7 @@ contexts:
     #   DROP TYPE <user-defined type name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-data-type-statement
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - type-meta
         - inside-drop-common-statement
@@ -2066,7 +2068,7 @@ contexts:
     # <drop view statement> ::= DROP VIEW <table name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-view-statement
     - match: \b(?i:view)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - view-meta
         - inside-drop-common-statement
@@ -2119,7 +2121,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-domain-default-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-default-clause
     - match: \b(?i:domain)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - domain-meta
         - inside-alter-domain-statement
@@ -2158,7 +2160,7 @@ contexts:
     #   <alter routine characteristics> <alter routine behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-routine-statement
     - match: \b{{ddl_target_routine}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - function-meta
         - inside-alter-function-statement
@@ -2185,7 +2187,7 @@ contexts:
     # (not ISO)
     # https://www.postgresql.org/docs/current/sql-alterindex.html
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - index-meta
         - inside-alter-index-statement
@@ -2226,7 +2228,7 @@ contexts:
     #   <alter property graph action>
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/alter-property-graph.html
     - match: \b(?i:property)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - graph-meta
         - inside-alter-property-graph-statement
@@ -2261,9 +2263,9 @@ contexts:
     # (Oracle implements ALTER PROPERTY GRAPH … COMPILE only)
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/alter-property-graph.html
     - match: \b{{graph_element_kinds}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:label)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-drop-behavior
         - maybe-label-definition-name
@@ -2273,7 +2275,7 @@ contexts:
         - maybe-drop-behavior
         - inside-graph-properties-clause
     - match: \b(?i:tables)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-drop-behavior
         - maybe-graph-element-table-list
@@ -2287,7 +2289,7 @@ contexts:
     # (not ISO: PostgreSQL, T-SQL, CQL; see role_object_types)
     # https://www.postgresql.org/docs/current/sql-alterrole.html
     - match: \b{{role_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - inside-alter-role-statement
@@ -2308,7 +2310,7 @@ contexts:
     # (not ISO: MySQL, PostgreSQL, T-SQL, CQL; see create-schema)
     # https://www.postgresql.org/docs/current/sql-alterschema.html
     - match: \b{{schema_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - schema-meta
         - inside-alter-schema-statement
@@ -2330,7 +2332,7 @@ contexts:
     #   { <alter sequence generator restart option> | <basic sequence generator option> } ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-sequence-generator-statement
     - match: \b(?i:sequence)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - sequence-meta
         - inside-alter-sequence-statement
@@ -2347,7 +2349,7 @@ contexts:
     # <alter table statement> ::= ALTER TABLE <table name> <alter table action>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-table-statement
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - table-meta
         - inside-alter-table-statement
@@ -2423,7 +2425,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-domain-constraint-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-constraint-definition
     - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-column-modifier
         - expect-constraint-name
@@ -2529,7 +2531,7 @@ contexts:
   alter-constraint-clause:
     # ALTER CONSTRAINT <constraint name> <constraint enforcement>
     - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-constraint-name
 
   inside-alter-table-drop-action:
@@ -2566,7 +2568,7 @@ contexts:
   column-keywords:
     # COLUMN of ADD [ COLUMN ], ALTER [ COLUMN ], DROP [ COLUMN ]
     - match: \b(?i:column)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
 
   drop-constraint-clause:
     # <drop table constraint definition> ::= DROP CONSTRAINT <constraint name> <drop behavior>
@@ -2575,7 +2577,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-constraint-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-constraint-definition
     - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-drop-behavior
         - expect-constraint-name
@@ -2594,7 +2596,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-transform-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-group
     - match: \b(?i:transforms?)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - transform-meta
         - maybe-alter-transform-action-list
@@ -2650,7 +2652,7 @@ contexts:
     # <alter type action> ::= <alter type add action> | <alter type drop action> | ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-type-statement
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - type-meta
         - inside-alter-type-statement
@@ -2681,7 +2683,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-overriding-method-specification
     - include: method-specifications
     - match: \b(?i:attribute)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-column-modifier
         - expect-type
@@ -2698,14 +2700,14 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-method-specification-designator
     - include: method-modifiers
     - match: \b(?i:method)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-drop-behavior
         - function-meta
         - maybe-function-signature
         - expect-function-signature-name
     - match: \b(?i:attribute)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-drop-behavior
         - expect-column-name
@@ -3079,7 +3081,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-constraints-mode-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name-list
     - match: \b(?i:constraints)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: inside-set-constraints-statement
     # <set schema statement> ::= SET <schema name characteristic>
     # <schema name characteristic> ::= SCHEMA <expression>
@@ -3245,7 +3247,7 @@ contexts:
 
   maybe-set-transform-group-keyword:
     - match: \b(?i:group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - expect-transform-group-name
         - maybe-group-specification-for-type
@@ -3304,7 +3306,7 @@ contexts:
   maybe-truncate-table-keyword:
     # see <truncate statement>: TABLE
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -4258,7 +4260,7 @@ contexts:
 
   maybe-connection-user-clause:
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-simple-value
     - include: else-pop
 
@@ -5228,7 +5230,7 @@ contexts:
     # <described object> ::= <statement name> | CURSOR <cursor name> STRUCTURE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#described-object
     - match: \b(?i:cursor)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-structure-keyword
         - expect-cursor-name
@@ -5416,7 +5418,7 @@ contexts:
 
   maybe-savepoint-keyword:
     - match: \b(?i:savepoint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -5769,9 +5771,9 @@ contexts:
     # see <specific routine designator>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
     - match: \b{{routine_type_modifiers}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b{{routine_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-for-type-clause
         - function-meta
@@ -5779,19 +5781,19 @@ contexts:
         - expect-function-signature-name
     # (lists of objects: PostgreSQL)
     - match: \b(?i:character|property)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name>
     #   | ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
     # (lists of names: PostgreSQL)
     - match: \b{{grant_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-other-name-list
         - maybe-other-name
     # target tables
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: (?=\S)
       set:
         - maybe-table-name-sequence
@@ -5870,7 +5872,7 @@ contexts:
 
   maybe-all-privileges-keyword:
     - match: \b(?i:privileges)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -5878,7 +5880,7 @@ contexts:
     # the object type of ALTER | CREATE | DROP | EXECUTE <object type> privileges
     - include: ddl-target-modifiers
     - match: \b(?:{{ddl_target_other}}|{{ddl_target_function}}|(?i:index|table))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -7080,7 +7082,7 @@ contexts:
 
   maybe-for-type-keyword:
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-user-defined-type-name
     - include: else-pop
 
@@ -7305,7 +7307,7 @@ contexts:
     # <derived column> ::= <expression> [ AS <column alias> ]
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-table-shape.html
     - match: \b(?i:columns)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-graph-table-column-list
 
   graph-pattern:
@@ -7462,7 +7464,7 @@ contexts:
     - match: \b(?i:row|per|match)\b
       scope: keyword.other.sql
     - match: \b(?i:vertex|step)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-graph-table-rows-in-clause
         - maybe-graph-variable-list
@@ -8361,9 +8363,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-type
     # https://www.postgresql.org/docs/current/sql-createcast.html
     - match: \b{{routine_type_modifiers}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b{{routine_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-for-type-clause
         - maybe-data-type-list
@@ -8838,12 +8840,12 @@ contexts:
       scope: keyword.other.sql
       set: expect-other-creation-name
     - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-rename-constraint-to
         - expect-constraint-name
     - match: \b(?i:column|attribute)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: '{{identifier_begin}}'
       set:
         - maybe-rename-column-to
@@ -8880,7 +8882,7 @@ contexts:
     # <explicit table> ::= TABLE <table or subquery>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-table-or-subquery
 
   maybe-table-name-clause:
@@ -8890,7 +8892,7 @@ contexts:
 
   table-name-clause:
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-table-name
 
 ###[ USING CLAUSES ]###########################################################
@@ -8981,7 +8983,7 @@ contexts:
   maybe-column:
     # used by MySQL
     - match: \b(?i:column)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 

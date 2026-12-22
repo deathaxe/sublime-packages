@@ -54,7 +54,7 @@ ALTER KEYSPACE IF EXISTS k WITH replication = {'class': 'SimpleStrategy'} AND du
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
 --                                                                                                 ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^ keyword.other.sql
+--    ^^^^^^^^ keyword.other.noun.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^^^^ support.function.sql
 --                       ^ meta.database-name.sql
@@ -82,7 +82,7 @@ ALTER KEYSPACE k
 --^^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^ keyword.other.sql
+--    ^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.database-name.sql
 WITH
 -- <- meta.statement.alter.sql meta.schema.sql meta.clause.with.sql keyword.other.sql
@@ -109,8 +109,8 @@ ALTER MATERIALIZED VIEW mv WITH comment = 'x';
 --                         ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.with.sql
 --                                           ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^^^^^ keyword.other.sql
---                 ^^^^ keyword.other.sql
+--    ^^^^^^^^^^^^ keyword.other.noun.sql
+--                 ^^^^ keyword.other.noun.sql
 --                      ^^ meta.other-name.sql
 --                         ^^^^ keyword.other.sql
 --                              ^^^^^^^ variable.parameter.sql
@@ -144,7 +144,7 @@ ALTER ROLE r WITH PASSWORD = 'y' AND SUPERUSER = false;
 --           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 --                                                    ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.sql
---    ^^^^ keyword.other.sql
+--    ^^^^ keyword.other.noun.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^ variable.parameter.sql
@@ -166,7 +166,7 @@ ALTER ROLE r WITH ACCESS FROM ALL CIDRS AND LOGIN = true;
 --           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 --                                                      ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.sql
---    ^^^^ keyword.other.sql
+--    ^^^^ keyword.other.noun.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^ variable.parameter.sql
@@ -198,7 +198,7 @@ ALTER TABLE someentity_by_somefield add usefulfield text;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                      ^ - meta.statement
 -- ^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
 --                                  ^^^ keyword.other.verb.sql
 --                                      ^^^^^^^^^^^ meta.column-name
@@ -211,7 +211,7 @@ ALTER TABLE someentity_by_somefield
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name.sql
     add usefulfield text;
 -- <- meta.statement.alter.sql meta.table.sql
@@ -228,7 +228,7 @@ ALTER TABLE someentity_by_somefield
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name.sql
     DROP unnecessaryfield;
 -- <- meta.statement.alter.sql meta.table.sql
@@ -245,7 +245,7 @@ ALTER TABLE t ADD (a int, b text);
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                               ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
 --            ^^^ keyword.other.verb.sql
 --                ^ punctuation.section.group.begin.sql
@@ -264,7 +264,7 @@ ALTER TABLE IF EXISTS t DROP (a, b);
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                 ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^^^^ support.function.sql
 --                    ^ meta.table-name.sql
@@ -283,7 +283,7 @@ ALTER TABLE t RENAME a TO b AND c TO d;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                    ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
 --            ^^^^^^ keyword.other.verb.sql
 --                   ^ meta.column-name.sql
@@ -320,7 +320,7 @@ ALTER TABLE t WITH comment = 'x' AND gc_grace_seconds = 0;
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
 --                                                       ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^^ variable.parameter.sql
@@ -341,7 +341,7 @@ ALTER TABLE t ADD IF NOT EXISTS c int;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                   ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
 --            ^^^ keyword.other.verb.sql
 --                ^^ keyword.control.conditional.if.sql
@@ -371,7 +371,7 @@ ALTER TABLE t DROP IF EXISTS c;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                            ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.sql
+--    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
 --            ^^^^ keyword.other.verb.sql
 --                 ^^ keyword.control.conditional.if.sql
@@ -458,7 +458,7 @@ ALTER TYPE ty ADD c int;
 --    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
 --                     ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^ keyword.other.sql
+--    ^^^^ keyword.other.noun.sql
 --         ^^ meta.other-name.sql
 --            ^^^ keyword.other.verb.sql
 --                ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -472,7 +472,7 @@ ALTER TYPE IF EXISTS ty ADD IF NOT EXISTS c frozen<list<text>>;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
 --                                                            ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^ keyword.other.sql
+--    ^^^^ keyword.other.noun.sql
 --         ^^ keyword.control.conditional.if.sql
 --            ^^^^^^ support.function.sql
 --                   ^^ meta.other-name.sql
@@ -497,7 +497,7 @@ ALTER TYPE ty RENAME IF EXISTS a TO b AND c TO d;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
 --                                              ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^ keyword.other.sql
+--    ^^^^ keyword.other.noun.sql
 --         ^^ meta.other-name.sql
 --            ^^^^^^ keyword.other.verb.sql
 --                   ^^ keyword.control.conditional.if.sql
@@ -524,7 +524,7 @@ ALTER USER u WITH PASSWORD 'x' SUPERUSER;
 --                            ^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
 --                                      ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^ keyword.other.sql
+--    ^^^^ keyword.other.noun.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^ variable.parameter.sql
@@ -541,7 +541,7 @@ ALTER USER IF EXISTS u NOSUPERUSER;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --                                ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^ keyword.other.sql
+--    ^^^^ keyword.other.noun.sql
 --         ^^ keyword.control.conditional.if.sql
 --            ^^^^^^ support.function.sql
 --                   ^ meta.role-name.sql
@@ -848,7 +848,7 @@ CREATE AGGREGATE a (int) SFUNC s STYPE int;
 --                      ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
 --                                        ^ - meta.statement - meta.function
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^ keyword.other.noun.sql
 --               ^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^^^ storage.type.sql
@@ -871,7 +871,7 @@ CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 --^^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
 --        ^^^^^^^ keyword.other.verb.sql
---                ^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^ keyword.other.noun.sql
 --                          ^^ keyword.control.conditional.if.sql
 --                             ^^^ keyword.operator.logical.sql
 --                                 ^^^^^^ support.function.sql
@@ -964,7 +964,7 @@ CREATE FUNCTION f (a int) CALLED ON NULL INPUT RETURNS int LANGUAGE java AS 'ret
 --                                                                          ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                                                                                     ^ - meta.statement - meta.function.body
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^ keyword.other.noun.sql
 --              ^ entity.name.function.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^ variable.parameter.sql
@@ -997,7 +997,7 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --^^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
 --        ^^^^^^^ keyword.other.verb.sql
---                ^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^ keyword.other.noun.sql
 --                         ^^ keyword.control.conditional.if.sql
 --                            ^^^ keyword.operator.logical.sql
 --                                ^^^^^^ support.function.sql
@@ -1106,7 +1106,7 @@ CREATE INDEX todo_dates ON users (KEYS(todo));
 --                                          ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
 --                                           ^ - meta.statement - meta.group - meta.index
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^ entity.name.struct.index.sql
 --                      ^^ keyword.other.sql
 --                               ^ punctuation.section.group.begin
@@ -1128,7 +1128,7 @@ CREATE INDEX entries_idx ON race (ENTRIES(race_wins));
 --                                                  ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
 --                                                   ^ - meta.statement - meta.group - meta.index
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^ entity.name.struct.index.sql
 --                       ^^ keyword.other.sql
 --                               ^ punctuation.section.group.begin
@@ -1150,7 +1150,7 @@ CREATE INDEX rnumbers_idx ON cycling.race_starts (FULL(rnumbers));
 --                                                              ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
 --                                                               ^ - meta.statement - meta.group - meta.index
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^ entity.name.struct.index.sql
 --                        ^^ keyword.other.sql
 --                                               ^ punctuation.section.group.begin
@@ -1188,7 +1188,7 @@ CREATE INDEX i ON t (b);
 --     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                     ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.index.sql
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
@@ -1207,7 +1207,7 @@ CREATE INDEX IF NOT EXISTS i ON t (b) USING 'sai';
 --                                   ^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --                                               ^ - meta.statement - meta.index
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
 --                  ^^^^^^ support.function.sql
@@ -1233,7 +1233,7 @@ CREATE INDEX i ON ks.t (b) USING 'sai' WITH OPTIONS = {'case_sensitive': 'false'
 --                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
 --                                                                               ^ - meta.statement - meta.clause.with - meta.index
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.index.sql
 --             ^^ keyword.other.sql
 --                ^^ meta.table-name.sql
@@ -1271,8 +1271,8 @@ CREATE CUSTOM INDEX IF NOT EXISTS i ON t (b) USING 'StorageAttachedIndex' WITH O
 --                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
 --                                                                                                                  ^ - meta.statement - meta.clause.with - meta.index
 --^^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.sql - meta.index
---            ^^^^^ keyword.other.sql
+--     ^^^^^^ keyword.other.noun.sql - meta.index
+--            ^^^^^ keyword.other.noun.sql
 --                  ^^ keyword.control.conditional.if.sql
 --                     ^^^ keyword.operator.logical.sql
 --                         ^^^^^^ support.function.sql
@@ -1311,7 +1311,7 @@ CREATE INDEX ON t (VALUES(m));
 --                          ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
 --                           ^ - meta.statement - meta.group - meta.index
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^ keyword.other.sql
 --              ^ meta.table-name.sql
 --                ^ punctuation.section.group.begin.sql
@@ -1358,7 +1358,7 @@ CREATE KEYSPACE k WITH replication = {'class': 'SimpleStrategy', 'replication_fa
 --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.clause.with.sql
 --                                                                                       ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^ keyword.other.noun.sql
 --              ^ entity.name.struct.database.sql
 --                ^^^^ keyword.other.sql
 --                     ^^^^^^^^^^^ variable.parameter.sql
@@ -1386,7 +1386,7 @@ CREATE KEYSPACE IF NOT EXISTS k
 --^^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^ keyword.other.noun.sql
 --              ^^ keyword.control.conditional.if.sql
 --                 ^^^ keyword.operator.logical.sql
 --                     ^^^^^^ support.function.sql
@@ -1431,8 +1431,8 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 --^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ keyword.other.sql
---                  ^^^^ keyword.other.sql
+--     ^^^^^^^^^^^^ keyword.other.noun.sql
+--                  ^^^^ keyword.other.noun.sql
 --                       ^^ keyword.control.conditional.if
 --                          ^^^ keyword.operator.logical
 --                              ^^^^^^ support.function
@@ -1488,8 +1488,8 @@ CREATE MATERIALIZED VIEW mv AS SELECT * FROM t WHERE a IS NOT NULL AND b IS NOT 
 --                                                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                                                                                                     ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ keyword.other.sql
---                  ^^^^ keyword.other.sql
+--     ^^^^^^^^^^^^ keyword.other.noun.sql
+--                  ^^^^ keyword.other.noun.sql
 --                       ^^ entity.name.struct.other.sql
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^ keyword.other.verb.sql
@@ -1524,8 +1524,8 @@ CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a IS NOT NULL AND b IS N
 --                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                                                                      ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ keyword.other.sql
---                  ^^^^ keyword.other.sql
+--     ^^^^^^^^^^^^ keyword.other.noun.sql
+--                  ^^^^ keyword.other.noun.sql
 --                       ^^ entity.name.struct.other.sql
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^ keyword.other.verb.sql
@@ -1580,8 +1580,8 @@ CREATE MATERIALIZED VIEW mv AS SELECT a FROM t WHERE a IS NOT NULL PRIMARY
 --                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                                                 ^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ keyword.other.sql
---                  ^^^^ keyword.other.sql
+--     ^^^^^^^^^^^^ keyword.other.noun.sql
+--                  ^^^^ keyword.other.noun.sql
 --                       ^^ entity.name.struct.other.sql
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^ keyword.other.verb.sql
@@ -1636,7 +1636,7 @@ CREATE ROLE r;
 --     ^^^^^^ meta.statement.create.sql meta.role.sql
 --           ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --           ^ punctuation.terminator.statement.sql
 
@@ -1648,7 +1648,7 @@ CREATE ROLE r WITH PASSWORD = 'x' AND LOGIN = true;
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --                                                ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^^^ variable.parameter.sql
@@ -1670,7 +1670,7 @@ CREATE ROLE IF NOT EXISTS r WITH SUPERUSER = true AND OPTIONS = {'k': 'v'};
 --                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --                                                                        ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^ keyword.operator.logical.sql
 --                 ^^^^^^ support.function.sql
@@ -1701,7 +1701,7 @@ CREATE ROLE r WITH HASHED PASSWORD = 'h' AND ACCESS TO DATACENTERS {'dc1', 'dc2'
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --                                                                               ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^ variable.parameter.sql
@@ -1732,7 +1732,7 @@ CREATE ROLE r WITH ACCESS
 --     ^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
 --            ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^ variable.parameter.sql
@@ -1777,7 +1777,7 @@ CREATE TABLE IF NOT EXISTS userpermissions_by_userid (
 --                                                   ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
 --                                                    ^ meta.statement.create.sql meta.table.sql
 -- ^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if
 --              ^^^ keyword.operator.logical
 --                  ^^^^^^ support.function
@@ -1843,7 +1843,7 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
 --                  ^^^^^^ support.function.sql
@@ -1887,7 +1887,7 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
 --                  ^^^^^^ support.function.sql
@@ -1933,7 +1933,7 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
 --                  ^^^^^^ support.function.sql
@@ -2005,7 +2005,7 @@ CREATE TABLE IF NOT EXISTS date_by_userid (
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
 --                  ^^^^^^ support.function.sql
@@ -2036,7 +2036,7 @@ CREATE TABLE IF NOT EXISTS someentity_by_somefield (
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
 --                  ^^^^^^ support.function.sql
@@ -2102,7 +2102,7 @@ CREATE TABLE myschema.users (
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^ entity.name.struct.table.sql
 --                   ^ entity.name.struct.table.sql punctuation.accessor.dot.sql
 --                    ^^^^^ entity.name.struct.table.sql
@@ -2172,7 +2172,7 @@ CREATE TABLE t (a int, b text, PRIMARY KEY ((a), b)) WITH CLUSTERING ORDER BY (b
 --                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --                                                                                    ^ - meta.statement - meta.clause.with - meta.table
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.table.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -2208,7 +2208,7 @@ CREATE TABLE t (a int PRIMARY KEY);
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                ^ - meta.statement - meta.table
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.table.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -2226,7 +2226,7 @@ CREATE TABLE t (a int PRIMARY KEY) WITH comment = 'x' AND gc_grace_seconds = 0;
 --                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --                                                                            ^ - meta.statement - meta.clause.with - meta.table
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.table.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -2253,7 +2253,7 @@ CREATE TABLE t (
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.table.sql
 --             ^ punctuation.section.group.begin.sql
     a ascii PRIMARY KEY,
@@ -2341,7 +2341,7 @@ CREATE TABLE t (a int PRIMARY KEY, b text STATIC, v vector<float, 3>);
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                                   ^ - meta.statement - meta.table
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.table.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -2372,7 +2372,7 @@ CREATE TABLE t (a int, b int, PRIMARY KEY (a, b)) WITH COMPACT STORAGE AND comme
 --                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --                                                                                      ^ - meta.statement - meta.clause.with - meta.table
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.table.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -2407,7 +2407,7 @@ CREATE TABLE t (a int, PRIMARY
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.table.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -2497,7 +2497,7 @@ CREATE TRIGGER IF NOT EXISTS tr ON t USING 'org.apache.cassandra.Trigger';
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --                                                                       ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^ keyword.other.sql
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^ keyword.operator.logical.sql
 --                    ^^^^^^ support.function.sql
@@ -2517,7 +2517,7 @@ CREATE TRIGGER tr ON ks.t USING 'org.apache.cassandra.triggers.AuditTrigger';
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --                                                                          ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^ keyword.other.sql
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^ keyword.other.sql
 --                   ^^ meta.table-name.sql
@@ -2536,7 +2536,7 @@ CREATE TRIGGER "Tr" ON t USING 'c';
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --                                ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^ keyword.other.sql
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
 --              ^^ entity.name.struct.other.sql
 --                ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
@@ -2608,7 +2608,7 @@ CREATE TYPE ty (a int, b text);
 --     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
 --                            ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^^ entity.name.type.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -2627,7 +2627,7 @@ CREATE TYPE IF NOT EXISTS ks.ty (a int, b frozen<list<text>>);
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
 --                                                           ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^ keyword.operator.logical.sql
 --                 ^^^^^^ support.function.sql
@@ -2660,7 +2660,7 @@ CREATE USER u;
 --     ^^^^^^ meta.statement.create.sql meta.role.sql
 --           ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --           ^ punctuation.terminator.statement.sql
 
@@ -2673,7 +2673,7 @@ CREATE USER IF NOT EXISTS u WITH PASSWORD 'x' SUPERUSER;
 --                                           ^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
 --                                                     ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^ keyword.operator.logical.sql
 --                 ^^^^^^ support.function.sql
@@ -2693,7 +2693,7 @@ CREATE USER u WITH HASHED
 --     ^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
 --            ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^ variable.parameter.sql
@@ -2815,7 +2815,7 @@ DROP AGGREGATE IF EXISTS ks.average;
 --                       ^^^^^^^^^^ meta.statement.drop.sql meta.function.identifier.sql
 --                                 ^ - meta.statement - meta.function.identifier
 --^^ keyword.other.verb.sql
---   ^^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^^ keyword.other.noun.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^^^^ support.function.sql
 --                       ^^ meta.procedure-name.sql
@@ -2833,7 +2833,7 @@ DROP AGGREGATE IF EXISTS ks.average (int);
 --                                  ^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
 --                                       ^ - meta.statement - meta.function.parameters - meta.group
 --^^ keyword.other.verb.sql
---   ^^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^^ keyword.other.noun.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^^^^ support.function.sql
 --                       ^^ meta.procedure-name.sql
@@ -2894,7 +2894,7 @@ DROP FUNCTION f (int, text);
 --              ^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
 --                         ^ - meta.statement - meta.function.parameters - meta.group
 --^^ keyword.other.verb.sql
---   ^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^ keyword.other.noun.sql
 --            ^ meta.procedure-name.sql
 --              ^ punctuation.section.group.begin.sql
 --               ^^^ storage.type.sql
@@ -2910,7 +2910,7 @@ DROP FUNCTION f
 --   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql
 --            ^ meta.statement.drop.sql meta.function.identifier.sql
 --^^ keyword.other.verb.sql
---   ^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^ keyword.other.noun.sql
 --            ^ meta.procedure-name.sql
   (int);
 -- <- meta.statement.drop.sql meta.function.sql - meta.function.parameters - meta.group
@@ -2932,7 +2932,7 @@ DROP INDEX IF EXISTS ks.i;
 --   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
 --                       ^ - meta.statement - meta.index
 --^^ keyword.other.verb.sql
---   ^^^^^ keyword.other.sql
+--   ^^^^^ keyword.other.noun.sql
 --         ^^ keyword.control.conditional.if.sql
 --            ^^^^^^ support.function.sql
 --                   ^^ meta.index-name.sql
@@ -2951,7 +2951,7 @@ DROP KEYSPACE k;
 --   ^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
 --             ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^ keyword.other.noun.sql
 --            ^ meta.database-name.sql
 --             ^ punctuation.terminator.statement.sql
 
@@ -2962,7 +2962,7 @@ DROP KEYSPACE IF EXISTS k;
 --   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
 --                       ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^ keyword.other.noun.sql
 --            ^^ keyword.control.conditional.if.sql
 --               ^^^^^^ support.function.sql
 --                      ^ meta.database-name.sql
@@ -2979,8 +2979,8 @@ DROP MATERIALIZED VIEW IF EXISTS mv;
 --                ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
 --                                 ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^^^^^^^^ keyword.other.sql
---                ^^^^ keyword.other.sql
+--   ^^^^^^^^^^^^ keyword.other.noun.sql
+--                ^^^^ keyword.other.noun.sql
 --                     ^^ keyword.control.conditional.if.sql
 --                        ^^^^^^ support.function.sql
 --                               ^^ meta.other-name.sql
@@ -2990,11 +2990,11 @@ DROP MATERIALIZED VIEW IF EXISTS mv;
 DROP
     MATERIALIZED
 --^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.view
---  ^^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^^ keyword.other.noun.sql
     VIEW
 --^^ meta.statement.drop.sql - meta.view
 --  ^^^^^ meta.statement.drop.sql meta.view.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ keyword.other.noun.sql
     IF
 --^^^^^ meta.statement.drop.sql meta.view.sql
 --  ^^ keyword.control.conditional.if.sql
@@ -3034,7 +3034,7 @@ DROP ROLE r;
 --   ^^^^^^ meta.statement.drop.sql meta.role.sql
 --         ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^ keyword.other.sql
+--   ^^^^ keyword.other.noun.sql
 --        ^ meta.role-name.sql
 --         ^ punctuation.terminator.statement.sql
 
@@ -3045,7 +3045,7 @@ DROP ROLE IF EXISTS r;
 --   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
 --                   ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^ keyword.other.sql
+--   ^^^^ keyword.other.noun.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ support.function.sql
 --                  ^ meta.role-name.sql
@@ -3070,7 +3070,7 @@ DROP TABLE t;
 --   ^^^^^^^ meta.statement.drop.sql meta.table.sql
 --          ^ - meta.statement - meta.table
 --^^ keyword.other.verb.sql
---   ^^^^^ keyword.other.sql
+--   ^^^^^ keyword.other.noun.sql
 --         ^ meta.table-name.sql
 --          ^ punctuation.terminator.statement.sql
 
@@ -3081,7 +3081,7 @@ DROP TABLE IF EXISTS userpermissions_by_userid;
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
 --                                            ^ - meta.statement
 -- ^ keyword.other.verb.sql
---   ^^^^^ keyword.other.sql
+--   ^^^^^ keyword.other.noun.sql
 --         ^^ keyword.control.conditional.if
 --            ^^^^^^ support.function
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
@@ -3116,7 +3116,7 @@ DROP TRIGGER IF EXISTS tr ON t;
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
 --                            ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^^^ keyword.other.sql
+--   ^^^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^^^^ support.function.sql
 --                     ^^ meta.other-name.sql
@@ -3131,7 +3131,7 @@ DROP TRIGGER tr ON ks.t;
 --   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
 --                     ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^^^ keyword.other.sql
+--   ^^^^^^^ keyword.other.noun.sql
 --           ^^ meta.other-name.sql
 --              ^^ keyword.other.sql
 --                 ^^ meta.table-name.sql
@@ -3145,7 +3145,7 @@ DROP TRIGGER IF EXISTS tr
 --^^^ meta.statement.drop.sql - meta.trigger
 --   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
 --^^ keyword.other.verb.sql
---   ^^^^^^^ keyword.other.sql
+--   ^^^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^^^^ support.function.sql
 --                     ^^ meta.other-name.sql
@@ -3167,7 +3167,7 @@ DROP TYPE ty;
 --   ^^^^^^^ meta.statement.drop.sql meta.type.sql
 --          ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^ keyword.other.sql
+--   ^^^^ keyword.other.noun.sql
 --        ^^ meta.other-name.sql
 --          ^ punctuation.terminator.statement.sql
 
@@ -3178,7 +3178,7 @@ DROP TYPE IF EXISTS ks.ty;
 --   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.type.sql
 --                       ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^ keyword.other.sql
+--   ^^^^ keyword.other.noun.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ support.function.sql
 --                  ^^ meta.other-name.sql
@@ -3196,7 +3196,7 @@ DROP USER iffy ;
 --^^^ meta.statement.drop.sql - meta.role
 --   ^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
 --             ^ - meta.statement
---   ^^^^ keyword.other.sql
+--   ^^^^ keyword.other.noun.sql
 --        ^^^^ meta.role-name.sql
 --             ^ punctuation.terminator.statement.sql
 
@@ -3206,7 +3206,7 @@ DROP USER IF EXISTS iffy ;
 --^^^ meta.statement.drop.sql - meta.role
 --   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
 --                       ^ - meta.statement
---   ^^^^ keyword.other.sql
+--   ^^^^ keyword.other.noun.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ support.function.sql
 --                  ^^^^ meta.role-name.sql
@@ -3252,7 +3252,7 @@ GRANT SELECT ON ALL KEYSPACES TO r;
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^ keyword.other.sql
 --              ^^^ keyword.other.sql
---                  ^^^^^^^^^ keyword.other.sql
+--                  ^^^^^^^^^ keyword.other.noun.sql
 --                            ^^ keyword.other.sql
 --                               ^ meta.role-name.sql
 --                                ^ punctuation.terminator.statement.sql
@@ -3266,7 +3266,7 @@ GRANT ALL PERMISSIONS ON KEYSPACE k TO r;
 --    ^^^ keyword.other.sql
 --        ^^^^^^^^^^^ keyword.other.sql
 --                    ^^ keyword.other.sql
---                       ^^^^^^^^ keyword.other.sql
+--                       ^^^^^^^^ keyword.other.noun.sql
 --                                ^ meta.other-name.sql
 --                                  ^^ keyword.other.sql
 --                                     ^ meta.role-name.sql
@@ -3280,7 +3280,7 @@ GRANT MODIFY ON TABLE ks.t TO r;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.sql
 --           ^^ keyword.other.sql
---              ^^^^^ keyword.other.sql
+--              ^^^^^ keyword.other.noun.sql
 --                    ^^ meta.table-name.sql
 --                      ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                       ^ meta.table-name.sql
@@ -3295,7 +3295,7 @@ GRANT UNMASK, SELECT_MASKED ON TABLE ks.t TO r;
 --                                            ^ - meta.statement
 --    ^^^^^^ keyword.other.sql
 --            ^^^^^^^^^^^^^ keyword.other.sql
---                             ^^^^^ keyword.other.sql
+--                             ^^^^^ keyword.other.noun.sql
 
 -- GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE <keyspace name> TO <role name>
 GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE k TO r;
@@ -3306,9 +3306,9 @@ GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE k TO r;
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^ keyword.other.sql
 --              ^^^ keyword.other.sql
---                  ^^^^^^^^^ keyword.other.sql
+--                  ^^^^^^^^^ keyword.other.noun.sql
 --                            ^^ keyword.other.sql
---                               ^^^^^^^^ keyword.other.sql
+--                               ^^^^^^^^ keyword.other.noun.sql
 --                                        ^ meta.other-name.sql
 --                                          ^^ keyword.other.sql
 --                                             ^ meta.role-name.sql
@@ -3325,7 +3325,7 @@ GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 --                                      ^ punctuation.terminator.statement.sql - meta.statement
 --    ^^^^^^^ keyword.other.verb.sql
 --            ^^ keyword.other.sql
---               ^^^^^^^^ keyword.other.sql
+--               ^^^^^^^^ keyword.other.noun.sql
 --                        ^^ meta.procedure-name.sql
 --                          ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                           ^ meta.procedure-name.sql
@@ -3351,7 +3351,7 @@ GRANT ALL
 -- <- meta.statement.grant.sql
 --^^^^^^^^^^^^^^ meta.statement.grant.sql
 --              ^ - meta.statement
---^^^^^^^^^ keyword.other.sql
+--^^^^^^^^^ keyword.other.noun.sql
 --          ^^ keyword.other.sql
 --             ^ meta.role-name.sql
 --              ^ punctuation.terminator.statement.sql
@@ -3669,7 +3669,7 @@ LIST ROLES;
 --^^^^^^^^ meta.statement.list.sql
 --        ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^ keyword.other.cql
+--   ^^^^^ keyword.other.noun.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- LIST ROLES OF <role name> NORECURSIVE
@@ -3678,7 +3678,7 @@ LIST ROLES OF r NORECURSIVE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.list.sql
 --                         ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^ keyword.other.cql
+--   ^^^^^ keyword.other.noun.sql
 --         ^^ keyword.other.sql
 --            ^ meta.role-name.sql
 --              ^^^^^^^^^^^ storage.modifier.cql
@@ -3690,7 +3690,7 @@ LIST USERS;
 --^^^^^^^^ meta.statement.list.sql
 --        ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^ keyword.other.cql
+--   ^^^^^ keyword.other.noun.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- LIST ALL PERMISSIONS OF <role name>
@@ -3772,7 +3772,7 @@ REVOKE DESCRIBE ON ALL ROLES FROM r;
 --     ^^^^^^^^ keyword.other.verb.sql
 --              ^^ keyword.other.sql
 --                 ^^^ keyword.other.sql
---                     ^^^^^ keyword.other.sql
+--                     ^^^^^ keyword.other.noun.sql
 --                           ^^^^ keyword.other.sql
 --                                ^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
@@ -3785,7 +3785,7 @@ REVOKE AUTHORIZE ON ROLE r1 FROM r2;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.sql
 --               ^^ keyword.other.sql
---                  ^^^^ keyword.other.sql
+--                  ^^^^ keyword.other.noun.sql
 --                       ^^ meta.role-name.sql
 --                          ^^^^ keyword.other.sql
 --                               ^^ meta.role-name.sql
@@ -3800,7 +3800,7 @@ REVOKE EXECUTE ON ALL MBEANS FROM r;
 --     ^^^^^^^ keyword.other.verb.sql
 --             ^^ keyword.other.sql
 --                ^^^ keyword.other.sql
---                    ^^^^^^ keyword.other.sql
+--                    ^^^^^^ keyword.other.noun.sql
 --                           ^^^^ keyword.other.sql
 --                                ^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
@@ -3813,7 +3813,7 @@ REVOKE MODIFY ON MBEAN 'org.apache.cassandra.db:type=Tables' FROM r;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.sql
 --            ^^ keyword.other.sql
---               ^^^^^ keyword.other.sql
+--               ^^^^^ keyword.other.noun.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -4451,7 +4451,7 @@ TRUNCATE TABLE t;
 --^^^^^^^^^^^^^^ meta.statement.truncate.sql
 --              ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
---       ^^^^^ keyword.other.sql
+--       ^^^^^ keyword.other.noun.sql
 --             ^ meta.table-name.sql
 --              ^ punctuation.terminator.statement.sql
 

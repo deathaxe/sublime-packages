@@ -119,7 +119,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-event
     - match: \b(?i:event)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-event-meta
         - mysql-inside-create-event-statement
@@ -162,7 +162,7 @@ contexts:
     #   [ COMMENT <string literal> ] AS <library code>
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
     - match: \b(?i:library)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - library-meta
         - mysql-inside-create-library-statement
@@ -223,7 +223,7 @@ contexts:
     #   | CURRENT_USER_IN ( <role name> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/create-masking-policy.html
     - match: \b(?i:policy)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - policy-meta
         - inside-create-common-statement
@@ -315,7 +315,7 @@ contexts:
     #   | ENGINE_ATTRIBUTE [ = ] <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/create-tablespace.html
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tablespace-meta
         - mysql-inside-tablespace-statement
@@ -353,13 +353,13 @@ contexts:
     # <logfile group name> ::= <other name>
     # https://dev.mysql.com/doc/refman/26.10/en/create-tablespace.html
     - match: \b(?i:logfile|group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: maybe-other-name
 
   mysql-maybe-datafile-keyword:
     # { ADD | DROP } DATAFILE <file name>
     - match: \b(?i:datafile)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -382,7 +382,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - mysql-user-option-list
@@ -460,7 +460,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/drop-event.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/drop/drop-event
     - match: \b(?i:event)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-event-meta
         - expect-event-name
@@ -487,7 +487,7 @@ contexts:
     # <drop library statement> ::= DROP LIBRARY [ IF EXISTS ] <library name>
     # https://dev.mysql.com/doc/refman/26.10/en/drop-library.html
     - match: \b(?i:library)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - library-meta
         - inside-drop-common-statement
@@ -500,7 +500,7 @@ contexts:
     # <drop masking policy statement> ::= DROP MASKING POLICY [ IF EXISTS ] <policy name>
     # https://dev.mysql.com/doc/refman/26.10/en/drop-masking-policy.html
     - match: \b(?i:policy)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - policy-meta
         - inside-drop-common-statement
@@ -523,7 +523,7 @@ contexts:
     #   [ ENGINE [ = ] <engine name> ]
     # https://dev.mysql.com/doc/refman/26.10/en/drop-tablespace.html
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tablespace-meta
         - mysql-inside-tablespace-statement
@@ -603,7 +603,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
     # https://mariadb.com/docs/server/server-usage/triggers-events/event-scheduler/alter-event
     - match: \b(?i:event)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-event-meta
         - mysql-inside-create-event-statement
@@ -619,7 +619,7 @@ contexts:
     #   | RELOAD TLS [ FOR CHANNEL <channel name> ] [ NO ROLLBACK ON ERROR ] | RELOAD KEYRING
     # https://dev.mysql.com/doc/refman/26.10/en/alter-instance.html
     - match: \b(?i:instance)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-instance-meta
         - mysql-inside-alter-instance-statement
@@ -628,7 +628,7 @@ contexts:
     - match: \b(?i:enable|disable|rotate|reload)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:channel)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-other-name
     - match: \b(?i:innodb|redo_log|binlog|master|key|tls|keyring|for|no|rollback|on|error)\b
       scope: keyword.other.sql
@@ -645,7 +645,7 @@ contexts:
     # <alter library statement> ::= ALTER LIBRARY <library name> COMMENT <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-library.html
     - match: \b(?i:library)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - library-meta
         - mysql-inside-alter-library-statement
@@ -694,12 +694,12 @@ contexts:
     #   [ ENABLE | DISABLE [ FORCE ] ]
     # https://dev.mysql.com/doc/refman/26.10/en/alter-resource-group.html
     - match: \b(?i:resource)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-alter-resource-group-keyword
 
   mysql-maybe-alter-resource-group-keyword:
     - match: \b(?i:group)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-resource-group-meta
         - mysql-inside-alter-resource-group-statement
@@ -843,7 +843,13 @@ contexts:
     # see <alter option>: ADD [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ]
     #   [ <index name> ] [ <index method clause> ] ( <key part> [ , ... ] )
     #   [ <index option> ... ]
-    - match: \b{{index_kinds}}\b
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-alter-table-add-foreign-key-keyword
+    - match: \b(?i:fulltext|spatial)\b
+      scope: keyword.other.noun.sql
+      set: mysql-alter-table-add-index-kind
+    - match: \b(?i:unique)\b
       scope: keyword.other.sql
       set: mysql-alter-table-add-index-kind
 
@@ -854,9 +860,18 @@ contexts:
         - mysql-inside-alter-table-add-index-action
         - expect-index-name
 
+  mysql-maybe-alter-table-add-foreign-key-keyword:
+    - match: \b(?i:key)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-inside-alter-table-add-index-action
+        - expect-index-name
+        - maybe-if-exists-clause
+    - include: mysql-alter-table-add-index-kind
+
   mysql-alter-table-add-index-key:
     - match: \b(?i:index|key)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-inside-alter-table-add-index-action
         - expect-index-name
@@ -876,7 +891,7 @@ contexts:
 
   mysql-alter-table-add-partition:
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-maybe-partition-declaration-list
         - maybe-if-exists-clause
@@ -885,7 +900,7 @@ contexts:
     # <period definition> ::= PERIOD FOR SYSTEM_TIME ( <column name> , <column name> )
     # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
     - match: \b(?i:period)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-column-name-list
         - mysql-maybe-period-for-system-time-keyword
@@ -926,8 +941,13 @@ contexts:
         - maybe-column
 
   mysql-alter-table-drop-constraint:
-    - match: \b(?i:check|constraint)\b
+    - match: \b(?i:check)\b
       scope: keyword.other.sql
+      set:
+        - expect-constraint-name
+        - maybe-if-exists-clause
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.noun.sql
       set:
         - expect-constraint-name
         - maybe-if-exists-clause
@@ -939,7 +959,7 @@ contexts:
     - match: \b(?i:foreign)\b
       scope: keyword.other.sql
     - match: \b(?i:index|key)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - expect-index-name
         - maybe-if-exists-clause
@@ -953,7 +973,7 @@ contexts:
 
   mysql-alter-table-drop-partition:
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-alter-partition-name-list
         - maybe-if-exists-clause
@@ -990,14 +1010,14 @@ contexts:
 
   mysql-alter-table-rename-column:
     - match: \b(?i:column)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-rename-column-to
         - expect-column-name
 
   mysql-alter-table-rename-index:
     - match: \b(?i:index|key)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-maybe-rename-index-to
         - expect-index-name
@@ -1019,10 +1039,10 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.other.sql
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: expect-partition-name
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: expect-table-name
     - include: character-set-clauses
     - include: collate-clauses
@@ -1036,10 +1056,13 @@ contexts:
 
   mysql-inside-alter-table-partition-action:
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: mysql-alter-partition-name-list
-    - match: \b(?i:partitioning|tablespace)\b
+    - match: \b(?i:partitioning)\b
       scope: keyword.other.sql
+      pop: 1
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -1060,7 +1083,7 @@ contexts:
   mysql-maybe-keys-keyword:
     # (KEYS is reserved: no name, however often it occurs)
     - match: \b(?i:keys)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: else-pop
 
   mysql-maybe-partitioning-keyword:
@@ -1078,7 +1101,7 @@ contexts:
     #   [ <tablespace option> ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/alter-tablespace.html
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tablespace-meta
         - mysql-inside-tablespace-statement
@@ -1098,7 +1121,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/alter-user
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - mysql-inside-alter-user-statement
@@ -1170,7 +1193,7 @@ contexts:
   mysql-alter-view:
     # see <alter view statement>, <alter json duality view statement>
     - match: \b(?i:view)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - view-meta
         - mysql-inside-alter-view-statement
@@ -1285,7 +1308,7 @@ contexts:
 
   mysql-inside-explain-for-clause:
     - match: \b(?i:schema|database)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-database-name
     - match: \b(?i:connection)\b
       scope: keyword.other.sql
@@ -1864,7 +1887,7 @@ contexts:
     - match: \b(?i:unknown)\b
       scope: keyword.other.sql
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -1985,7 +2008,7 @@ contexts:
 
   mysql-maybe-import-target:
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       pop: 1
@@ -1993,10 +2016,10 @@ contexts:
 
   mysql-maybe-install-target:
     - match: \b(?i:component)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.noun.sql
       pop: 1
     - match: \b(?i:plugin)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.noun.sql
       set:
         - maybe-other-name
         - maybe-if-exists-clause
@@ -2243,7 +2266,7 @@ contexts:
     - match: \b{{flush_options}}\b
       scope: keyword.other.sql
     - match: \b(?i:tables?)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: mysql-inside-flush-tables-statement
     - include: mysql-channel-options
     - include: comma-separators
@@ -2308,10 +2331,10 @@ contexts:
     # <lock instance statement> ::= LOCK INSTANCE FOR BACKUP
     # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
     - match: \b(?i:instance)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-instance-for-backup-keyword
     - match: \b(?i:tables?)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: mysql-lock-tables-list
     - include: else-pop
 
@@ -2353,7 +2376,7 @@ contexts:
     # <unlock instance statement> ::= UNLOCK INSTANCE
     # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
     - match: \b(?i:instance|tables?)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -2374,7 +2397,7 @@ contexts:
     #   [ , <table name> TO <table name> ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/rename-table.html
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-maybe-rename-table-list
         - mysql-maybe-rename-table-to
@@ -2384,7 +2407,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/rename-user.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/rename-user
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-maybe-rename-user-list
         - mysql-maybe-rename-user-to
@@ -2529,7 +2552,7 @@ contexts:
 
   mysql-inside-channel-for-clause:
     - match: \b(?i:channel)\b
-      scope: keyword.other.mysql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-channel-name
     - include: else-pop
 
@@ -2611,24 +2634,26 @@ contexts:
     #   { FROM | IN } <table name> [ { FROM | IN } <database name> ] [ <like or where> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-columns.html
     - match: \b(?i:columns|fields)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-show-from-table
     # <show index statement> ::= SHOW [ EXTENDED ] { INDEX | INDEXES | KEYS }
     #   { FROM | IN } <table name> [ { FROM | IN } <database name> ] [ WHERE <expression> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-index.html
     - match: \b(?i:index|indexes|keys)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-show-from-table
     # <show table status statement> ::= SHOW TABLE STATUS [ { FROM | IN } <database name> ]
     #   [ <like or where> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-table-status.html
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # <show engine statement> ::= SHOW ENGINE <engine name> { STATUS | MUTEX }
     # https://dev.mysql.com/doc/refman/26.10/en/show-engine.html
     - match: \b(?i:engine)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: mysql-maybe-engine-name
+    - match: \b{{show_object_targets}}\b
+      scope: keyword.other.noun.sql
     - match: \b{{show_targets}}\b
       scope: keyword.other.sql
     - match: \b(?i:from|in)\b
@@ -2670,16 +2695,16 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-event.html
     # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-create-event
     - match: \b(?i:event)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-event-name
 
   mysql-show-create-other:
     # <show create masking policy statement> ::= SHOW CREATE MASKING POLICY <policy name>
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-masking-policy.html
     - match: \b(?i:masking)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: '{{simple_identifier}}'
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
 
   mysql-show-create-user:
@@ -2687,7 +2712,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/show-create-user.html
     # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-create-user
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-role-name
 
   mysql-show-database-name:
@@ -2863,7 +2888,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     - match: \b(?i:role)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-role-name-list
         - mysql-expect-role-name-or-all
@@ -3075,14 +3100,14 @@ contexts:
     # CREATE TEMPORARY TABLES, LOCK TABLES
     - meta_prepend: true
     - match: \b(?i:tables)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
 
   mysql-maybe-show-privilege-target:
     # SHOW DATABASES | SHOW VIEW
     - match: \b(?i:databases)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:view)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: else-pop
 
   mysql-user-grant-privileges:
@@ -3168,8 +3193,11 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
     - include: constraint-clauses
     - include: mysql-alter-table-add-index-key
-    - match: \b{{ddl_target_index_modifiers}}\b
+    - match: \b(?i:unique)\b
       scope: keyword.other.sql
+      set: mysql-alter-table-add-index-kind
+    - match: \b{{ddl_target_index_modifiers}}\b
+      scope: keyword.other.noun.sql
       set: mysql-alter-table-add-index-kind
 
 ###[ EVENT EXPRESSIONS ]#######################################################
@@ -3545,7 +3573,7 @@ contexts:
 
   mysql-inside-index-parser-with-clause:
     - match: \b(?i:parser)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: else-pop
 
@@ -3619,7 +3647,7 @@ contexts:
 
   mysql-maybe-partition:
     - match: \b(?i:(?:sub)?partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: else-pop
 
   mysql-maybe-partition-name-list:
@@ -3655,7 +3683,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/partitioning-types.html
     # partition keywords
     - match: \b(?i:(?:sub)?partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-by-keyword
     - match: \b(?i:(?:sub)?partitions)\b
       scope: keyword.other.sql
@@ -3917,7 +3945,7 @@ contexts:
     - match: \b(?i:(force|ignore|use)\s+(index|key))\b
       captures:
         1: keyword.other.sql
-        2: keyword.other.sql
+        2: keyword.other.noun.sql
       push:
         - mysql-maybe-next-index-hint
         - mysql-maybe-index-name-list
@@ -4399,7 +4427,6 @@ variables:
 ###[ DATA DEFINITION ]#########################################################
 
   database_option_keywords: (?i:character|default|encryption|read)
-  index_kinds: (?i:foreign|fulltext|spatial|unique)
   index_methods: (?i:btree|hash|rtree)
   index_option_keywords: (?i:key_block_size|engine_attribute|secondary_engine_attribute)
   insert_methods: (?i:no|first|last)
@@ -4547,11 +4574,13 @@ variables:
     (?xi: binary | filter | group_replication | logs | replica | replication | slave | source
     | to )
   show_modifiers: (?i:extended|full|global|session)
+  show_object_targets: |-
+    (?xi: character | charset | collation | databases | engines | event | events | function
+    | library | plugins | procedure | schemas | set | tables | triggers )
   show_targets: |-
-    (?xi: binary | binlog | character | charset | collation | databases | engines | errors
-    | event | events | function | library | log | logs | mutex | open | plugins | privileges
-    | procedure | processlist | profile | profiles | relay | relaylog | replica | replicas
-    | schemas | set | status | tables | triggers | variables | warnings )
+    (?xi: binary | binlog | errors | log | logs | mutex | open | privileges | processlist
+    | profile | profiles | relay | relaylog | replica | replicas | status | variables
+    | warnings )
 
 ###[ QUERIES ]#################################################################
 

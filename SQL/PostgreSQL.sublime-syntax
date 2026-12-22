@@ -39,7 +39,7 @@ contexts:
     # (CONSTRAINT is an object type of ALTER | DROP ... CONSTRAINT, but a modifier here)
     - meta_prepend: true
     - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: pgsql-create-access-method
     - include: pgsql-create-aggregate
     - include: pgsql-create-conversion
@@ -67,7 +67,7 @@ contexts:
   pgsql-create-extension:
     # see <create extension statement> (pgsql-inside-create-extension-statement)
     - match: \b(?i:extension)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-extension-meta
         - pgsql-inside-create-extension-statement
@@ -233,12 +233,12 @@ contexts:
     #   TYPE { TABLE | INDEX } HANDLER <function name>
     # https://www.postgresql.org/docs/current/sql-create-access-method.html
     - match: \b(?i:access)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-create-access-method-keyword
 
   pgsql-maybe-create-access-method-keyword:
     - match: \b(?i:method)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-access-method-meta
         - pgsql-inside-create-access-method-statement
@@ -272,7 +272,7 @@ contexts:
     # <state data type> ::= <data type>
     # https://www.postgresql.org/docs/current/sql-createaggregate.html
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-inside-create-definition-statement
         - function-meta
@@ -296,7 +296,7 @@ contexts:
     #   FOR <source encoding> TO <dest encoding> FROM <function name>
     # https://www.postgresql.org/docs/current/sql-createconversion.html
     - match: \b(?i:conversion)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-conversion-meta
         - pgsql-inside-create-conversion-statement
@@ -325,12 +325,12 @@ contexts:
     # <filter value> ::= <string literal>
     # https://www.postgresql.org/docs/current/sql-createeventtrigger.html
     - match: \b(?i:event)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-event-trigger-keyword
 
   pgsql-maybe-event-trigger-keyword:
     - match: \b(?i:trigger)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - trigger-meta
         - pgsql-inside-create-event-trigger-statement
@@ -368,7 +368,7 @@ contexts:
     #   [ OPTIONS ( <option name> <expression> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createforeigndatawrapper.html
     - match: \b(?i:wrapper)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-foreign-data-wrapper-meta
         - pgsql-inside-create-foreign-data-wrapper-statement
@@ -431,7 +431,7 @@ contexts:
       scope: keyword.other.sql
     - include: unique-null-treatments
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-other-name
 
   maybe-index-modifier:
@@ -473,18 +473,18 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createopclass.html
     # https://www.postgresql.org/docs/current/sql-createopfamily.html
     - match: \b(?i:operator)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-expect-create-operator-target
 
   pgsql-expect-create-operator-target:
     - match: \b(?i:class)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-operator-class-meta
         - pgsql-inside-create-operator-class-statement
         - expect-other-creation-name
     - match: \b(?i:family)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-operator-family-meta
         - pgsql-inside-create-operator-family-statement
@@ -503,7 +503,7 @@ contexts:
       push: pgsql-maybe-for-type-keyword
     - include: pgsql-access-method-clauses
     - match: \b(?i:family)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       push: maybe-other-name
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -514,13 +514,13 @@ contexts:
     - include: pop-before-statement-end
     - include: comma-separators
     - match: \b(?i:operator)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       push:
         - maybe-data-type-list
         - pgsql-maybe-operator-name
         - pgsql-maybe-unsigned-integer
     - match: \b(?i:function)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - maybe-data-type-list
         - expect-function-name
@@ -542,7 +542,7 @@ contexts:
 
   pgsql-maybe-for-type-keyword:
     - match: \b(?i:type)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-type
     - include: else-pop
 
@@ -588,7 +588,7 @@ contexts:
     # (CREATE | ALTER SUBSCRIPTION, CREATE | ALTER | DROP USER MAPPING)
     # https://www.postgresql.org/docs/current/sql-createusermapping.html
     - match: \b(?i:server)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-other-name
 
 ###[ DDL CREATE POLICY STATEMENTS ]############################################
@@ -600,7 +600,7 @@ contexts:
     #   [ USING ( <expression> ) ] [ WITH CHECK ( <expression> ) ]
     # https://www.postgresql.org/docs/current/sql-createpolicy.html
     - match: \b(?i:policy)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - policy-meta
         - pgsql-inside-create-policy-statement
@@ -653,7 +653,7 @@ contexts:
     #   [ WITH ( <publication parameter> [ = <expression> ] [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createpublication.html
     - match: \b(?i:publication)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-publication-meta
         - pgsql-inside-create-publication-statement
@@ -672,16 +672,16 @@ contexts:
       scope: keyword.other.sql
       set: pgsql-inside-publication-all-clause
     - match: \b(?i:tables)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-inside-publication-tables-in-clause
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-publication-object-list
     - include: else-pop
 
   pgsql-inside-publication-all-clause:
     - match: \b(?i:tables|sequences)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-publication-object-list
     - include: else-pop
 
@@ -726,7 +726,7 @@ contexts:
     # <table object> ::= [ ONLY ] <table name> [ * ]
     # https://www.postgresql.org/docs/current/sql-createpublication.html
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - include: pgsql-only-modifiers
     - include: wildcard-identifiers
     - match: \b(?i:where)\b
@@ -742,7 +742,7 @@ contexts:
     - match: \b(?i:in)\b
       scope: keyword.other.sql
     - match: \b(?i:schema)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-publication-schema-list
     - include: else-pop
 
@@ -826,7 +826,7 @@ contexts:
     # <rule event> ::= SELECT | INSERT | UPDATE | DELETE
     # https://www.postgresql.org/docs/current/sql-createrule.html
     - match: \b(?i:rule)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - rule-meta
         - pgsql-inside-create-rule-statement
@@ -1003,7 +1003,7 @@ contexts:
     #   [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-createserver.html
     - match: \b(?i:server)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-server-meta
         - pgsql-inside-create-server-statement
@@ -1014,16 +1014,16 @@ contexts:
     - match: \b(?i:type|version)\b
       scope: keyword.other.sql
     - match: \b(?i:foreign)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: pgsql-maybe-foreign-data-wrapper-keyword
     - include: pgsql-options-clauses
     - include: inside-create-common-statement
 
   pgsql-maybe-foreign-data-wrapper-keyword:
     - match: \b(?i:data)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:wrapper)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: else-pop
 
@@ -1041,7 +1041,7 @@ contexts:
     # <statistics kind> ::= NDISTINCT | DEPENDENCIES | MCV
     # https://www.postgresql.org/docs/current/sql-createstatistics.html
     - match: \b(?i:statistics)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - statistics-meta
         - pgsql-inside-create-statistics-statement
@@ -1095,7 +1095,7 @@ contexts:
     # <subscription parameter> ::= <parameter name>
     # https://www.postgresql.org/docs/current/sql-createsubscription.html
     - match: \b(?i:subscription)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-subscription-meta
         - pgsql-inside-create-subscription-statement
@@ -1120,7 +1120,7 @@ contexts:
     - match: \b{{publication_list_actions}}\b(?=\s+(?i:publication)\b)
       scope: keyword.other.verb.sql
     - match: \b(?i:publication)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       push:
         - maybe-other-name-list
         - maybe-other-name
@@ -1135,7 +1135,7 @@ contexts:
     # <refresh option> ::= <parameter name>
     # https://www.postgresql.org/docs/current/sql-altersubscription.html
     - match: \b(?i:publication|sequences)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -1184,7 +1184,10 @@ contexts:
     # see <tablespace clause>
     # <table access method clause> ::= USING <access method name>
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-TABLESPACE
-    - match: \b(?i:tablespace|using)\b
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.noun.sql
+      push: maybe-other-name
+    - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: maybe-other-name
 
@@ -1277,7 +1280,7 @@ contexts:
     # <tablespace option> ::= <parameter name>
     # https://www.postgresql.org/docs/current/sql-createtablespace.html
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tablespace-meta
         - pgsql-inside-create-tablespace-statement
@@ -1302,7 +1305,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtsparser.html
     # https://www.postgresql.org/docs/current/sql-createtstemplate.html
     - match: \b{{text_search_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-text-search-meta
         - pgsql-inside-create-definition-statement
@@ -1326,7 +1329,7 @@ contexts:
 
   pgsql-transform-language-clause:
     - match: \b(?i:language)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-function-language-name
 
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
@@ -1364,7 +1367,7 @@ contexts:
   pgsql-inside-triggered-execute-clause:
     # see <triggered execute clause>
     - match: \b(?i:function|procedure)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: inside-create-common-statement
     - include: else-pop
 
@@ -1421,8 +1424,8 @@ contexts:
     # (CREATE USER without MAPPING is a role: see create-role)
     - match: \b(?i:(user)\s+(mapping))\b
       captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
@@ -1510,12 +1513,12 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-drop-access-method.html
     - match: \b(?i:access)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-drop-access-method-keyword
 
   pgsql-maybe-drop-access-method-keyword:
     - match: \b(?i:method)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-access-method-meta
         - inside-drop-common-statement
@@ -1533,7 +1536,7 @@ contexts:
     #   ORDER BY [ <argmode> ] [ <parameter name> ] <data type> [ , ... ]
     # https://www.postgresql.org/docs/current/sql-dropaggregate.html
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-maybe-aggregate-signature-list
         - function-meta
@@ -1552,7 +1555,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropconversion.html
     - match: \b(?i:conversion)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-conversion-meta
         - inside-drop-common-statement
@@ -1564,7 +1567,7 @@ contexts:
   pgsql-drop-extension:
     # see <drop extension statement> (pgsql-inside-drop-extension-statement)
     - match: \b(?i:extension)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-extension-meta
         - pgsql-inside-drop-extension-statement
@@ -1588,7 +1591,7 @@ contexts:
     #   <foreign data wrapper name> [ , ... ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropforeigndatawrapper.html
     - match: \b(?i:wrapper)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-foreign-data-wrapper-meta
         - inside-drop-common-statement
@@ -1644,7 +1647,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droplanguage.html
     - match: \b(?i:language)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - language-meta
         - inside-drop-common-statement
@@ -1662,19 +1665,19 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-dropopclass.html
     # https://www.postgresql.org/docs/current/sql-dropopfamily.html
     - match: \b(?i:operator)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-expect-drop-operator-target
 
   pgsql-expect-drop-operator-target:
     - match: \b(?i:class)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-operator-class-meta
         - pgsql-inside-drop-operator-class-statement
         - maybe-other-name
         - maybe-if-exists-clause
     - match: \b(?i:family)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-operator-family-meta
         - pgsql-inside-drop-operator-class-statement
@@ -1740,7 +1743,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droppolicy.html
     - match: \b(?i:policy)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - policy-meta
         - maybe-on-table-name-clause
@@ -1754,7 +1757,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droppublication.html
     - match: \b(?i:publication)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-publication-meta
         - inside-drop-common-statement
@@ -1768,7 +1771,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-droprule.html
     - match: \b(?i:rule)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - rule-meta
         - maybe-on-table-name-clause
@@ -1800,7 +1803,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropserver.html
     - match: \b(?i:server)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-server-meta
         - inside-drop-common-statement
@@ -1814,7 +1817,7 @@ contexts:
     #   [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-dropsubscription.html
     - match: \b(?i:subscription)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-subscription-meta
         - inside-drop-common-statement
@@ -1836,7 +1839,7 @@ contexts:
     # <drop tablespace statement> ::= DROP TABLESPACE [ IF EXISTS ] <tablespace name>
     # https://www.postgresql.org/docs/current/sql-droptablespace.html
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tablespace-meta
         - inside-drop-common-statement
@@ -1854,7 +1857,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-droptsparser.html
     # https://www.postgresql.org/docs/current/sql-droptstemplate.html
     - match: \b{{text_search_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-text-search-meta
         - inside-drop-common-statement
@@ -1879,8 +1882,8 @@ contexts:
     # (DROP USER without MAPPING is a role: see drop-role)
     - match: \b(?i:(user)\s+(mapping))\b
       captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-drop-user-mapping-statement
@@ -1971,10 +1974,10 @@ contexts:
     - match: \b(?i:replica|always)\b
       scope: storage.modifier.psql
     - match: \b(?i:trigger)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-inside-alter-enable-trigger-clause
     - match: \b(?i:rule)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - match: \b(?i:row)\b
       scope: keyword.other.sql
@@ -2018,16 +2021,16 @@ contexts:
     #   | SET WITHOUT { OIDS | CLUSTER } | ...
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:schema)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-database-name
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - match: \b(?i:logged|unlogged)\b
       scope: storage.modifier.psql
       pop: 1
     - match: \b(?i:access)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       set: pgsql-inside-alter-access-method-clause
     - match: \b(?i:without)\b
       scope: keyword.other.sql
@@ -2063,7 +2066,7 @@ contexts:
 
   pgsql-inside-alter-access-method-clause:
     - match: \b(?i:method)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-alter-access-method-name
     - include: else-pop
 
@@ -2093,7 +2096,7 @@ contexts:
 
   pgsql-maybe-refresh-version-keyword:
     - match: \b(?i:collation)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:version)\b
       scope: keyword.other.sql
       pop: 1
@@ -2106,7 +2109,7 @@ contexts:
     #   { RENAME TO <aggregate name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alteraggregate.html
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - inside-alter-other-statement
         - function-meta
@@ -2121,7 +2124,7 @@ contexts:
     #   | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-altercollation.html
     - match: \b(?i:collation)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - collation-meta
         - pgsql-inside-alter-collation-statement
@@ -2138,7 +2141,7 @@ contexts:
     #   { RENAME TO <conversion name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alterconversion.html
     - match: \b(?i:conversion)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-conversion-meta
         - inside-alter-other-statement
@@ -2175,7 +2178,7 @@ contexts:
 
   pgsql-maybe-for-role-keyword:
     - match: \b(?i:role|user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-grantee-list
         - expect-grantee
@@ -2183,7 +2186,7 @@ contexts:
 
   pgsql-maybe-in-schema-keyword:
     - match: \b(?i:schema)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-database-name-list
         - expect-database-name
@@ -2200,7 +2203,7 @@ contexts:
     #   | CAST ( <source data type> AS <target data type> ) | ... | VIEW <object name>
     # https://www.postgresql.org/docs/current/sql-alterextension.html
     - match: \b(?i:extension)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-extension-meta
         - pgsql-inside-alter-extension-statement
@@ -2241,7 +2244,7 @@ contexts:
     #   | OWNER TO <role name> | RENAME TO <foreign data wrapper name>
     # https://www.postgresql.org/docs/current/sql-alterforeigndatawrapper.html
     - match: \b(?i:wrapper)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-foreign-data-wrapper-meta
         - pgsql-inside-alter-foreign-data-wrapper-statement
@@ -2292,14 +2295,14 @@ contexts:
   pgsql-inside-alter-index-alter-action:
     # ALTER [ COLUMN ] <column number>
     - match: \b(?i:column)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-unsigned-integer
     - include: pgsql-maybe-unsigned-integer
 
   pgsql-inside-alter-index-attach-action:
     # ATTACH PARTITION <index name>
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-index-name
     - include: else-pop
 
@@ -2310,7 +2313,7 @@ contexts:
     #   { RENAME TO <language name> | OWNER TO <role name> }
     # https://www.postgresql.org/docs/current/sql-alterlanguage.html
     - match: \b(?i:language)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - language-meta
         - inside-alter-other-statement
@@ -2324,12 +2327,12 @@ contexts:
     #   OWNER TO <role name>
     # https://www.postgresql.org/docs/current/sql-alterlargeobject.html
     - match: \b(?i:large)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-alter-large-object-keyword
 
   pgsql-maybe-alter-large-object-keyword:
     - match: \b(?i:object)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-large-object-meta
         - inside-alter-other-statement
@@ -2350,7 +2353,7 @@ contexts:
     #   | NEGATOR = <operator> | HASHES | MERGES } [ , ... ] ) }
     # https://www.postgresql.org/docs/current/sql-alteroperator.html
     - match: \b(?i:operator)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-expect-alter-operator-target
 
   pgsql-expect-alter-operator-target:
@@ -2367,13 +2370,13 @@ contexts:
     #   | RENAME TO <operator family name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alteropfamily.html
     - match: \b(?i:class)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-operator-class-meta
         - pgsql-inside-alter-operator-class-statement
         - maybe-other-name
     - match: \b(?i:family)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-operator-family-meta
         - pgsql-inside-alter-operator-class-statement
@@ -2413,7 +2416,7 @@ contexts:
     #   [ USING ( <expression> ) ] [ WITH CHECK ( <expression> ) ]
     # https://www.postgresql.org/docs/current/sql-alterpolicy.html
     - match: \b(?i:policy)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - policy-meta
         - pgsql-inside-alter-policy-statement
@@ -2433,7 +2436,7 @@ contexts:
     #   | OWNER TO <role name> | RENAME TO <publication name>
     # https://www.postgresql.org/docs/current/sql-alterpublication.html
     - match: \b(?i:publication)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-publication-meta
         - pgsql-inside-alter-publication-statement
@@ -2491,7 +2494,7 @@ contexts:
 
   pgsql-maybe-group-user-keyword:
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-grantee-list
         - expect-role-name
@@ -2499,7 +2502,7 @@ contexts:
 
   pgsql-maybe-in-database-keyword:
     - match: \b(?i:database)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-database-name
     - include: else-pop
 
@@ -2509,7 +2512,7 @@ contexts:
     # <alter rule statement> ::= ALTER RULE <rule name> ON <table name> RENAME TO <rule name>
     # https://www.postgresql.org/docs/current/sql-alterrule.html
     - match: \b(?i:rule)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - rule-meta
         - inside-alter-other-statement
@@ -2542,7 +2545,7 @@ contexts:
     #   | OWNER TO <role name> | RENAME TO <server name>
     # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:server)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-server-meta
         - pgsql-inside-alter-server-statement
@@ -2562,7 +2565,7 @@ contexts:
     #   | SET STATISTICS { <unsigned integer> | DEFAULT } }
     # https://www.postgresql.org/docs/current/sql-alterstatistics.html
     - match: \b(?i:statistics)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - statistics-meta
         - inside-alter-other-statement
@@ -2578,7 +2581,7 @@ contexts:
     #   | REFRESH PUBLICATION [ WITH ( ... ) ] | REFRESH SEQUENCES | ENABLE | DISABLE | ... }
     # https://www.postgresql.org/docs/current/sql-altersubscription.html
     - match: \b(?i:subscription)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-subscription-meta
         - pgsql-inside-alter-subscription-statement
@@ -2601,7 +2604,7 @@ contexts:
     #   | ALL }
     # https://www.postgresql.org/docs/current/sql-altersystem.html
     - match: \b(?i:system)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: inside-alter-other-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
@@ -2689,7 +2692,7 @@ contexts:
 
   pgsql-inside-alter-table-attach-action:
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-maybe-partition-bound-spec
         - expect-table-name
@@ -2703,7 +2706,7 @@ contexts:
 
   pgsql-inside-alter-table-detach-action:
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-maybe-alter-table-detach-option
         - expect-table-name
@@ -2746,13 +2749,13 @@ contexts:
     # <replica identity using clause> ::= USING INDEX <index name>
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-index-name
     - include: else-pop
 
   pgsql-inside-alter-table-split-action:
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: expect-table-name
     - match: \b(?i:into)\b
       scope: keyword.other.sql
@@ -2767,14 +2770,14 @@ contexts:
     - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - pgsql-maybe-partition-bound-spec
         - expect-table-name
 
   pgsql-maybe-alter-table-merge-action:
     - match: \b(?i:partitions)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-inside-alter-table-merge-action
     # anything else: a MERGE statement following an unterminated ALTER TABLE
     - match: (?=\S)
@@ -2820,7 +2823,7 @@ contexts:
     #   | RESET ( <tablespace option> [ , ... ] ) }
     # https://www.postgresql.org/docs/current/sql-altertablespace.html
     - match: \b(?i:tablespace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tablespace-meta
         - inside-alter-other-statement
@@ -2845,7 +2848,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-altertsconfig.html
     # https://www.postgresql.org/docs/current/sql-altertsdictionary.html
     - match: \b{{text_search_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - pgsql-text-search-meta
         - pgsql-inside-alter-text-search-statement
@@ -2874,7 +2877,7 @@ contexts:
 
   pgsql-maybe-mapping-keyword:
     - match: \b(?i:mapping)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       set: maybe-if-exists-clause
     - include: else-pop
 
@@ -2887,7 +2890,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-altertrigger.html
     # (also ALTER EVENT TRIGGER <event trigger name> { ENABLE | DISABLE | OWNER TO | RENAME TO })
     - match: \b(?i:trigger)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - trigger-meta
         - pgsql-inside-alter-trigger-statement
@@ -2912,7 +2915,7 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
     - match: \b(?i:extension)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       set: pgsql-expect-extension-name
     - include: else-pop
 
@@ -2927,8 +2930,8 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alterusermapping.html
     - match: \b(?i:(user)\s+(mapping))\b
       captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
@@ -2944,7 +2947,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alterview.html
     # https://www.postgresql.org/docs/current/sql-altermaterializedview.html
     - match: \b(?i:view)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - view-meta
         - inside-alter-other-statement
@@ -3000,47 +3003,47 @@ contexts:
       scope: support.function.psql
       push: maybe-cast-argument-list
     - match: \b(?i:column)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: expect-column-name
     - match: \b(?i:extension)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       push: pgsql-expect-extension-name
     - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: expect-constraint-name
     - match: \b{{ddl_target_routine}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - function-meta
         - maybe-function-signature
         - expect-function-signature-name
     - match: \b(?i:operator)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       push: pgsql-inside-comment-operator-clause
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: expect-table-name
     # first words of multi-word object types
     - match: \b{{comment_target_prefixes}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     # TRANSFORM FOR <user-defined type name> LANGUAGE <language name>
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: expect-type
     - match: \b{{other_comment_target_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-other-name
     - include: else-pop
 
   pgsql-constraint-target-type:
     - match: (?i:domain)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: expect-table-name
 
   pgsql-inside-comment-operator-clause:
     - match: \b(?i:class|family)\b
-      scope: keyword.other.psql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
     - match: (?=\S)
       set:
@@ -3202,7 +3205,7 @@ contexts:
 
   pgsql-inside-conflict-on-clause:
     - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-constraint-name
     - include: else-pop
 
@@ -3603,7 +3606,7 @@ contexts:
     - match: \b(?i:only)\b
       scope: storage.modifier.psql
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:in)\b
       scope: keyword.other.sql
       push: pgsql-maybe-lock-mode
@@ -3688,22 +3691,22 @@ contexts:
       push: pgsql-inside-maintenance-using-clause
     # see <reindex statement>
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - expect-index-name
         - pgsql-maybe-concurrently-keyword
     - match: \b(?i:table)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - expect-table-name
         - pgsql-maybe-concurrently-keyword
     - match: \b(?i:schema)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - expect-database-name
         - pgsql-maybe-concurrently-keyword
     - match: \b(?i:database|system)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push:
         - maybe-other-name
         - pgsql-maybe-concurrently-keyword
@@ -3719,7 +3722,7 @@ contexts:
 
   pgsql-inside-maintenance-using-clause:
     - match: \b(?i:index)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: expect-index-name
     - include: expect-index-name
 
@@ -3842,9 +3845,9 @@ contexts:
 
   pgsql-maybe-refresh-target:
     - match: \b(?i:materialized)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:view)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-create-query-option-list
         - expect-table-name
@@ -3981,24 +3984,24 @@ contexts:
     # <abbreviated grant object> ::= TABLES | SEQUENCES | FUNCTIONS | ROUTINES | TYPES | SCHEMAS
     # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
     - match: \b(?:{{plural_object_types}}|(?i:types|schemas))\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - match: \b(?i:foreign)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-inside-grant-on-foreign-clause
     - match: \b(?i:large)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-large-object-keyword
 
   pgsql-inside-grant-on-all-clause:
     # ALL { TABLES | SEQUENCES | FUNCTIONS | PROCEDURES | ROUTINES }
     #   IN SCHEMA <schema name> [ , ... ]
     - match: \b{{plural_object_types}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:in)\b
       scope: keyword.other.sql
     - match: \b(?i:schema)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-database-name-list
         - expect-database-name
@@ -4007,9 +4010,9 @@ contexts:
   pgsql-inside-grant-on-foreign-clause:
     # FOREIGN DATA WRAPPER | FOREIGN SERVER
     - match: \b(?i:data)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
     - match: \b(?i:wrapper|server)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - maybe-other-name-list
         - maybe-other-name
@@ -4018,7 +4021,7 @@ contexts:
   pgsql-maybe-large-object-keyword:
     # LARGE OBJECT <large object oid> [ , ... ]
     - match: \b(?i:object)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: pgsql-maybe-large-object-oid-list
     - include: else-pop
 
@@ -4053,7 +4056,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-grant.html
     - meta_prepend: true
     - match: \b(?i:system)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 

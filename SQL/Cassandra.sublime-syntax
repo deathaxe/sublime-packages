@@ -54,7 +54,7 @@ contexts:
     #   [ FINALFUNC <function name> ] [ INITCOND <term> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-aggregate-statement
     - match: \b(?i:aggregate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - function-meta
         - expect-function-characteristic-list
@@ -190,7 +190,7 @@ contexts:
     #   [ WITH [ HASHED ] PASSWORD <string literal> ] [ <user option> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-user-statement
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - cql-maybe-user-option-list
@@ -330,7 +330,7 @@ contexts:
     #   [ WITH [ HASHED ] PASSWORD <string literal> ] [ <user option> ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-user-statement
     - match: \b(?i:user)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - role-meta
         - cql-maybe-user-option-list
@@ -427,7 +427,7 @@ contexts:
     #   WITH <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
     - match: \b(?i:view)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - view-meta
         - cql-inside-alter-with-options-statement
@@ -594,7 +594,7 @@ contexts:
 
   cql-inside-list-statement:
     - match: \b{{list_statement_targets}}\b
-      scope: keyword.other.cql
+      scope: keyword.other.noun.sql
     - match: \b(?i:of)\b
       scope: keyword.other.sql
       push: expect-role-name
@@ -696,18 +696,18 @@ contexts:
     - include: cql-keyspace-resource
     # (the role name: role-names of inside-access-control-statement)
     - match: \b(?i:role)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - match: \b(?i:mbeans?)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-single-string
 
   cql-inside-grant-on-all-clause:
     - match: \b(?i:keyspaces|roles|mbeans)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - match: \b(?i:functions)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: cql-inside-grant-on-all-functions-clause
     - include: else-pop
 
@@ -721,7 +721,7 @@ contexts:
 
   cql-keyspace-resource:
     - match: \b(?i:keyspace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-other-name
 
   user-privileges:
