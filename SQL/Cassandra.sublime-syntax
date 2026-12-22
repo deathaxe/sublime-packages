@@ -562,7 +562,7 @@ contexts:
     # <update parameter> ::= { TIMESTAMP | TTL } { <unsigned integer> | <bind marker> }
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-parameters
     - match: \b(?i:timestamp|ttl)\b
-      scope: storage.modifier.cql
+      scope: variable.parameter.sql
     - include: logical-operators
     - include: numbers
     - include: cql-variables
@@ -869,7 +869,7 @@ contexts:
       push: cql-maybe-option-assignment
     - include: cql-hashed-password-modifiers
     - match: \b(?i:access)\b
-      scope: storage.modifier.cql
+      scope: variable.parameter.sql
       push: cql-maybe-role-access-keyword
     # see <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-table-options
@@ -905,11 +905,11 @@ contexts:
   cql-maybe-role-access-keyword:
     # ACCESS { TO | FROM } [ ALL ] { DATACENTERS | CIDRS }
     - match: \b(?i:to|from)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
     - match: \b(?i:all)\b
       scope: storage.modifier.cql
     - match: \b(?i:datacenters|cidrs)\b
-      scope: storage.modifier.cql
+      scope: variable.parameter.sql
       pop: 1
     - include: else-pop
 

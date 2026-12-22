@@ -97,7 +97,7 @@ contexts:
 
   pgsql-create-extension-option-list:
     - match: \b(?i:schema)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: expect-database-name
     - include: pgsql-extension-attributes
     - include: pop-before-terminator
@@ -252,7 +252,7 @@ contexts:
 
   pgsql-inside-create-access-method-statement:
     - match: \b(?i:type)\b
-      scope: storage.modifier.psql
+      scope: keyword.other.sql
       push: pgsql-maybe-access-method-type
     - include: pgsql-fdw-function-clauses
     - include: inside-create-common-statement
@@ -777,10 +777,10 @@ contexts:
     - meta_prepend: true
     # IN { ROLE | GROUP } <role name> [ , ... ] | { ROLE | ADMIN } <role name> [ , ... ]
     - match: \b(?i:in)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: pgsql-inside-role-in-clause
     - match: \b(?i:role|admin)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push:
         - maybe-grantee-list
         - expect-grantee
@@ -806,7 +806,7 @@ contexts:
 
   pgsql-inside-role-in-clause:
     - match: \b(?i:role|group)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       set:
         - maybe-grantee-list
         - expect-grantee
@@ -1012,7 +1012,7 @@ contexts:
 
   pgsql-inside-create-server-statement:
     - match: \b(?i:type|version)\b
-      scope: storage.modifier.psql
+      scope: keyword.other.sql
     - match: \b(?i:foreign)\b
       scope: keyword.other.sql
       push: pgsql-maybe-foreign-data-wrapper-keyword
@@ -1257,14 +1257,14 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - match: \b(?i:modulus|remainder)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
     - match: \b(?i:minvalue|maxvalue)\b
       scope: constant.language.psql
     - include: sql-fragments
 
   pgsql-maybe-partition-strategy:
     - match: \b{{partition_strategies}}\b
-      scope: storage.modifier.psql
+      scope: constant.language.psql
       pop: 1
     - include: else-pop
 
@@ -1285,10 +1285,10 @@ contexts:
 
   pgsql-inside-create-tablespace-statement:
     - match: \b(?i:owner)\b
-      scope: storage.modifier.psql
+      scope: keyword.other.sql
       push: expect-role-name
     - match: \b(?i:location)\b
-      scope: storage.modifier.psql
+      scope: keyword.other.sql
     - include: create-with-clauses
     - include: inside-create-common-statement
 
@@ -1401,10 +1401,10 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - match: \b(?i:subtype)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: pgsql-maybe-type-option-value
     - match: \b{{range_type_options}}\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
     - include: equals-assignment-operators
     - include: expressions-or-column-names
     - include: reserved-words
@@ -2018,7 +2018,7 @@ contexts:
     #   | SET WITHOUT { OIDS | CLUSTER } | ...
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:schema)\b
-      scope: storage.modifier.psql
+      scope: keyword.other.sql
       set: expect-database-name
     - match: \b(?i:tablespace)\b
       scope: keyword.other.sql
@@ -2550,7 +2550,7 @@ contexts:
 
   pgsql-inside-alter-server-statement:
     - match: \b(?i:version)\b
-      scope: storage.modifier.psql
+      scope: keyword.other.sql
     - include: pgsql-options-clauses
     - include: inside-alter-common-statement
 
@@ -3391,7 +3391,7 @@ contexts:
   pgsql-maybe-foreach-slice-clause:
     # (SLICE takes an integer constant)
     - match: \b(?i:slice)\b
-      scope: storage.modifier.psql
+      scope: keyword.other.sql
     - include: numbers
     - include: else-pop
 
@@ -3423,7 +3423,7 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
     - include: pop-before-terminator
     - match: \b{{raise_options}}\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
     - include: assignment-operators
     - include: expressions
 
@@ -4065,10 +4065,10 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html
     - meta_prepend: true
     - match: \b(?i:storage)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: pgsql-maybe-column-storage-mode
     - match: \b(?i:compression)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: pgsql-maybe-column-compression-method
 
   constraint-characteristics:
@@ -4101,6 +4101,8 @@ contexts:
   pgsql-extension-attributes:
     # VERSION <version> | CASCADE | RESTRICT
     # (see <create extension statement>, <drop extension statement>)
+    - match: \b(?i:version)\b
+      scope: variable.parameter.sql
     - match: \b{{extension_options}}\b
       scope: storage.modifier.psql
 
@@ -4211,20 +4213,23 @@ contexts:
 
   pgsql-function-attributes:
     # see <function attribute>
+    # attributes followed by a value
+    - match: \b(?i:cost|rows|external)\b
+      scope: variable.parameter.sql
     - match: \b{{function_attributes}}\b
       scope: storage.modifier.psql
     - match: \b(?i:not)\b
       scope: keyword.operator.logical.sql
     - match: \b(?i:security|parallel)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: pgsql-maybe-function-attribute-keyword
     - match: \b(?i:support)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: expect-function-name
 
   pgsql-maybe-function-attribute-keyword:
     - match: \b{{function_attribute_values}}\b
-      scope: storage.modifier.psql
+      scope: constant.language.psql
       pop: 1
     - include: else-pop
 
@@ -4613,7 +4618,7 @@ variables:
     (?xi: template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
     | icu_locale | icu_rules | collation_version | allow_connections | is_template | oid )
   enable_disable_actions: (?i:enable|disable|force)
-  extension_options: (?i:cascade|restrict|version)
+  extension_options: (?i:cascade|restrict)
   fdw_function_kinds: (?i:handler|validator|connection)
   index_methods: (?i:btree|hash|gist|spgist|gin|brin)
   # LIKE <source table> [ { INCLUDING | EXCLUDING } <like option> ... ]
@@ -4728,7 +4733,7 @@ variables:
   ending_label_end: (?:;|$)
   function_attribute_values: (?i:invoker|definer|unsafe|restricted|safe)
   function_attributes: |-
-    (?xi: immutable | stable | volatile | leakproof | strict | window | external | cost | rows )
+    (?xi: immutable | stable | volatile | leakproof | strict | window )
   # <argmode> ::= IN | OUT | INOUT | VARIADIC
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   parameter_modes: (?i:inout|in|out|variadic)

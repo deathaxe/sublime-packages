@@ -788,7 +788,7 @@ contexts:
     # see <role definition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-definition
     - match: \b(?i:admin)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       set: expect-role-name
     - include: else-pop
 
@@ -840,7 +840,7 @@ contexts:
     # (AUTHORIZATION <owner name> of other objects is a vendor extension)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-clause
     - match: \b(?i:authorization)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       push: expect-role-name
 
   maybe-schema-creation-name:
@@ -6931,6 +6931,16 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#savepoint-level-indication
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rights-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-call-clause
+    # settings followed by a value
+    - match: \b(?i:parameter)\b
+      scope: variable.parameter.sql
+      push: maybe-parameter-style-keyword
+    - match: \b(?i:dynamic)\b
+      scope: variable.parameter.sql
+      push: maybe-result-sets-keyword
+    - include: sql-security-clauses
+    - match: \b(?i:deterministic|called)\b
+      scope: storage.modifier.sql
     - match: \b{{routine_characteristic_keywords}}\b
       scope: storage.modifier.sql
       push: maybe-routine-characteristic-keyword
@@ -6945,14 +6955,14 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-body-reference
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-security-clause
     - match: \b(?i:external)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       push: maybe-external-body-keyword
     # <transform group specification> ::= TRANSFORM GROUP
     #   { <single group specification> | <multiple group specification> }
     # <single group specification> ::= <group name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group-specification
     - match: \b(?i:transform)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       push: maybe-transform-group-keyword
     # SPECIFIC <specific name>
     - match: \b(?i:specific)\b
@@ -6963,7 +6973,7 @@ contexts:
     # <language clause> ::= LANGUAGE <language name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#language-clause
     - match: \b(?i:language)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       push: maybe-function-language-name
 
   maybe-function-language-name:
@@ -6981,11 +6991,11 @@ contexts:
     # <external routine name> ::= <identifier> | <character string literal>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#external-routine-name
     - match: \b(?i:name)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       set: maybe-other-name
     - match: \b(?i:security)\b
-      scope: storage.modifier.sql
-      set: maybe-routine-characteristic-keyword
+      scope: variable.parameter.sql
+      set: maybe-security-value
     - include: else-pop
 
   maybe-null-call-keyword:
@@ -6996,15 +7006,44 @@ contexts:
       pop: 1
     - include: else-pop
 
+  maybe-parameter-style-keyword:
+    # PARAMETER STYLE { SQL | GENERAL | JAVA }
+    - match: \b(?i:style)\b
+      scope: variable.parameter.sql
+      set: maybe-parameter-style-value
+    - include: else-pop
+
+  maybe-parameter-style-value:
+    - match: \b(?i:sql|general|java)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-result-sets-keyword:
+    # DYNAMIC RESULT SETS <maximum returned result sets>
+    - match: \b(?i:result|sets)\b
+      scope: variable.parameter.sql
+    - include: else-pop
+
   maybe-routine-characteristic-keyword:
     # the further words of a <routine characteristic>
+    # { CONTAINS | NO } SQL, { READS | MODIFIES } SQL DATA
+    - match: \b(?i:sql)\b
+      scope: storage.modifier.sql
+      set: maybe-routine-data-keyword
     - match: \b{{routine_characteristic_arguments}}\b
       scope: storage.modifier.sql
     - include: else-pop
 
+  maybe-routine-data-keyword:
+    - match: \b(?i:data)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
   maybe-transform-group-keyword:
     - match: \b(?i:group)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       set:
         - maybe-group-specification-list
         - maybe-group-specification-for-type
@@ -7109,6 +7148,27 @@ contexts:
       set:
         - maybe-type-modifier
         - expect-type
+    - include: else-pop
+
+  sql-security-clauses:
+    # SQL SECURITY { INVOKER | DEFINER }
+    - match: \b(?i:sql)\b
+      scope: variable.parameter.sql
+      push: maybe-sql-security-keyword
+
+  maybe-sql-security-keyword:
+    - match: \b(?i:security)\b
+      scope: variable.parameter.sql
+      set: maybe-security-value
+    - include: else-pop
+
+  maybe-security-value:
+    # { DEFINER | INVOKER | IMPLEMENTATION DEFINED }
+    - match: \b(?i:implementation)\b
+      scope: constant.language.sql
+    - match: \b(?i:definer|invoker|defined)\b
+      scope: constant.language.sql
+      pop: 1
     - include: else-pop
 
   function-meta:
@@ -10991,12 +11051,9 @@ variables:
     (?xi: begin | return | select | insert | update | delete | merge | set | call
     | if | case | loop | repeat | while | leave | iterate | signal | resignal )
   # (JAVA: SQL/JRT parameter style)
-  routine_characteristic_arguments: |-
-    (?xi: sql | data | style | general | java | result | sets | savepoint | level | security
-    | invoker | definer | implementation | defined )
+  routine_characteristic_arguments: (?i:savepoint|level)
   routine_characteristic_keywords: |-
-    (?xi: deterministic | called | no | contains | reads | modifies | parameter | dynamic
-    | new | old | sql )
+    (?xi: no | contains | reads | modifies | new | old )
   # a single statement routine body ends with the statement or before the next DDL statement
   routine_statement_end: ;|\b(?:{{schema_statement_begin}}|(?i:rename))\b
   # SPECIFIC, [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD (see <specific routine designator>):

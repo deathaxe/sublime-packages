@@ -171,7 +171,7 @@ contexts:
 
   mysql-inside-create-library-statement:
     - match: \b(?i:language)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       set: mysql-inside-create-library-language-clause
     - include: mysql-inside-create-library-common-statement
 
@@ -426,10 +426,10 @@ contexts:
     # <sql security clause> ::= SQL SECURITY { DEFINER | INVOKER }
     # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
     - match: \b(?i:sql)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-create-view
-        - maybe-routine-characteristic-keyword
+        - maybe-sql-security-keyword
     - include: mysql-maybe-create-view
 
   mysql-maybe-create-view:
@@ -568,10 +568,10 @@ contexts:
         - mysql-maybe-alter-definer-target
         - mysql-maybe-user-assignment
     - match: \b(?i:sql)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-alter-view
-        - maybe-routine-characteristic-keyword
+        - maybe-sql-security-keyword
 
   mysql-maybe-alter-definer-target:
     - include: mysql-alter-event
@@ -587,10 +587,10 @@ contexts:
 
   mysql-maybe-alter-view-security:
     - match: \b(?i:sql)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-alter-view
-        - maybe-routine-characteristic-keyword
+        - maybe-sql-security-keyword
     - include: mysql-maybe-alter-view
 
 ###[ DDL ALTER EVENT STATEMENTS ]##############################################
@@ -1387,18 +1387,18 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
     - include: character-set-clauses
     - match: \b{{load_data_format_keywords}}\b
-      scope: storage.modifier.mysql
+      scope: keyword.other.mysql
     - match: \b(?i:optionally)\b
       scope: storage.modifier.mysql
     - match: \b{{load_data_separator_keywords}}\b
-      scope: keyword.other.mysql
+      scope: variable.parameter.sql
       push: mysql-inside-import-export-by-clause
     - include: numbers
     - include: pop-before-reserved-word
 
   mysql-inside-import-export-by-clause:
     - match: \b(?i:by)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: maybe-single-string
     - include: else-pop
 
@@ -2100,7 +2100,7 @@ contexts:
 
   mysql-maybe-type-declaration-index-by:
     - match: (?i:index)\b
-      scope: storage.modifier.table.sql
+      scope: keyword.other.sql
       set: mysql-inside-type-declaration-index-by-clause
     - include: else-pop
 
@@ -2108,7 +2108,7 @@ contexts:
     # <type declaration index by clause> ::= INDEX BY <data type>
     # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-type#associative-arrays
     - match: (?i:by)\b
-      scope: storage.modifier.table.sql
+      scope: keyword.other.sql
       set: expect-type
     - include: else-pop
 
@@ -2186,7 +2186,7 @@ contexts:
     # see <condition value>
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
     - match: \b(?i:sqlstate)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       push: maybe-value
 
   mysql-maybe-type-of-keyword:
@@ -3373,7 +3373,7 @@ contexts:
       set: [function-body-meta, routine-body]
     - include: mysql-soname-keywords
     - match: \b(?i:language)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       set: mysql-inside-function-language-clause
 
   mysql-inside-function-language-clause:
@@ -3482,12 +3482,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-function-loadable.html
     - match: \b(?i:soname)\b
       scope: keyword.other.sql
-
-  maybe-routine-characteristic-keyword:
-    # see <sql security clause>
-    - meta_prepend: true
-    - match: \b(?i:definer|invoker)\b
-      scope: constant.language.user.sql
 
   maybe-parameter-modifier:
     # <parameter mode> ::= IN | OUT | INOUT | IN OUT

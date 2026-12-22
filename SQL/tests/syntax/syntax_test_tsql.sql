@@ -2341,7 +2341,7 @@ ALTER EXTERNAL LANGUAGE Java AUTHORIZATION dbo
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^^^^ keyword.other.sql
 --                      ^^^^ meta.other-name.sql
---                           ^^^^^^^^^^^^^ storage.modifier.sql
+--                           ^^^^^^^^^^^^^ keyword.other.sql
 --                                         ^^^ meta.role-name.sql
     ADD (CONTENT = '/opt/java.tar.gz', FILE_NAME = 'java.so', PLATFORM = LINUX);
 -- <- meta.statement.alter.sql meta.language.sql - meta.group
@@ -2431,7 +2431,7 @@ ALTER EXTERNAL LIBRARY lib AUTHORIZATION dbo
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^^^ keyword.other.sql
 --                     ^^^ meta.other-name.sql
---                         ^^^^^^^^^^^^^ storage.modifier.sql
+--                         ^^^^^^^^^^^^^ keyword.other.sql
 --                                       ^^^ meta.role-name.sql
     SET (CONTENT = NONE, PLATFORM = LINUX) WITH (LANGUAGE = 'Python');
 -- <- meta.statement.alter.sql meta.library.sql - meta.group
@@ -6631,7 +6631,7 @@ CREATE ASSEMBLY a AUTHORIZATION dbo FROM 'a.dll';
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^^^^^^^^^^ storage.modifier.sql
+--                ^^^^^^^^^^^^^ keyword.other.sql
 --                              ^^^ meta.role-name.sql
 --                                  ^^^^ keyword.other.sql
 --                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -6707,7 +6707,7 @@ CREATE ASYMMETRIC KEY k AUTHORIZATION dbo FROM PROVIDER p;
 --     ^^^^^^^^^^ keyword.other.sql
 --                ^^^ keyword.other.sql
 --                    ^ entity.name.struct.other.sql
---                      ^^^^^^^^^^^^^ storage.modifier.sql
+--                      ^^^^^^^^^^^^^ keyword.other.sql
 --                                    ^^^ meta.role-name.sql
 --                                        ^^^^ keyword.other.sql
 --                                             ^^^^^^^^ storage.type.tsql
@@ -7173,7 +7173,7 @@ CREATE CERTIFICATE c AUTHORIZATION dbo FROM FILE = 'c.cer';
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.sql
 --                 ^ entity.name.struct.other.sql
---                   ^^^^^^^^^^^^^ storage.modifier.sql
+--                   ^^^^^^^^^^^^^ keyword.other.sql
 --                                 ^^^ meta.role-name.sql
 --                                     ^^^^ keyword.other.sql
 --                                          ^^^^ storage.type.tsql
@@ -7411,7 +7411,7 @@ CREATE CONTRACT [//a/c] AUTHORIZATION dbo
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.contract.sql - meta.group
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^^^^^ entity.name.struct.other.sql
---                      ^^^^^^^^^^^^^ storage.modifier.sql
+--                      ^^^^^^^^^^^^^ keyword.other.sql
 --                                    ^^^ meta.role-name.sql
     ([//a/m] SENT BY TARGET,
 -- <- meta.statement.create.sql meta.contract.sql - meta.group
@@ -8111,7 +8111,7 @@ CREATE ENDPOINT ep AUTHORIZATION l STATE = STARTED AS TCP (LISTENER_PORT = 7022,
 --                                                                                                                                                                                                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.endpoint
 --     ^^^^^^^^ keyword.other.sql
 --              ^^ entity.name.struct.other.sql
---                 ^^^^^^^^^^^^^ storage.modifier.sql
+--                 ^^^^^^^^^^^^^ keyword.other.sql
 --                               ^ meta.role-name.sql
 --                                 ^^^^^ keyword.other.sql
 --                                       ^ keyword.operator.assignment.sql
@@ -8684,7 +8684,7 @@ CREATE EXTERNAL LANGUAGE [Java] AUTHORIZATION dbo
 --                       ^^^^^^ entity.name.struct.other.sql
 --                       ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
 --                            ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
---                              ^^^^^^^^^^^^^ storage.modifier.sql
+--                              ^^^^^^^^^^^^^ keyword.other.sql
 --                                            ^^^ meta.role-name.sql
     FROM (CONTENT = 0x504B, FILE_NAME = 'java.dll', PLATFORM = WINDOWS),
 -- <- meta.statement.create.sql meta.language.sql - meta.group
@@ -8782,7 +8782,7 @@ CREATE EXTERNAL LIBRARY [lib] AUTHORIZATION dbo
 --                      ^^^^^ entity.name.struct.other.sql
 --                      ^ entity.name.struct.other.sql punctuation.definition.identifier.begin.sql
 --                          ^ entity.name.struct.other.sql punctuation.definition.identifier.end.sql
---                            ^^^^^^^^^^^^^ storage.modifier.sql
+--                            ^^^^^^^^^^^^^ keyword.other.sql
 --                                          ^^^ meta.role-name.sql
     FROM (CONTENT = 0x504B, PLATFORM = WINDOWS), (CONTENT = '/lib.tar.gz', PLATFORM = LINUX)
 -- <- meta.statement.create.sql meta.library.sql - meta.group
@@ -8876,7 +8876,7 @@ CREATE EXTERNAL MODEL m AUTHORIZATION u WITH (LOCATION = 'C:\m', API_FORMAT = 'O
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^^^ keyword.other.sql
 --                    ^ entity.name.struct.other.sql
---                      ^^^^^^^^^^^^^ storage.modifier.sql
+--                      ^^^^^^^^^^^^^ keyword.other.sql
 --                                    ^ meta.role-name.sql
 --                                      ^^^^ keyword.other.sql
 --                                           ^ punctuation.section.group.begin.sql
@@ -9313,7 +9313,7 @@ CREATE FULLTEXT CATALOG ftc AS DEFAULT AUTHORIZATION dbo;
 --                      ^^^ entity.name.struct.other.sql
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^^ keyword.other.sql
---                                     ^^^^^^^^^^^^^ storage.modifier.sql
+--                                     ^^^^^^^^^^^^^ keyword.other.sql
 --                                                   ^^^ meta.role-name.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
@@ -9363,7 +9363,7 @@ CREATE FULLTEXT CATALOG ftc ON FILEGROUP fg IN PATH 'c:\x' AUTHORIZATION dbo;
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                   ^^^^ meta.string.sql string.quoted.single.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                         ^^^^^^^^^^^^^ storage.modifier.sql
+--                                                         ^^^^^^^^^^^^^ keyword.other.sql
 --                                                                       ^^^ meta.role-name.sql
 --                                                                          ^ punctuation.terminator.statement.sql
 
@@ -9387,7 +9387,7 @@ CREATE FULLTEXT STOPLIST sl FROM db.src AUTHORIZATION dbo;
 --                                                       ^ - meta.statement
 --                          ^^^^ keyword.other.sql
 --                               ^^^^^^ meta.other-name.sql
---                                      ^^^^^^^^^^^^^ storage.modifier.sql
+--                                      ^^^^^^^^^^^^^ keyword.other.sql
 --                                                    ^^^ meta.role-name.sql
 
 -- CREATE FULLTEXT STOPLIST <stoplist name> FROM SYSTEM STOPLIST AUTHORIZATION <owner name>
@@ -9399,7 +9399,7 @@ STOPLIST AUTHORIZATION dbo;
 -- <- meta.statement.create.sql meta.fulltext-stoplist.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql
 --                        ^ - meta.statement
---       ^^^^^^^^^^^^^ storage.modifier.sql
+--       ^^^^^^^^^^^^^ keyword.other.sql
 
 -- CREATE FULLTEXT STOPLIST <stoplist name> FROM SYSTEM (incomplete)
 CREATE FULLTEXT STOPLIST sl FROM SYSTEM;
@@ -10618,7 +10618,7 @@ CREATE MESSAGE TYPE [//a/m] AUTHORIZATION dbo VALIDATION = WELL_FORMED_XML;
 --     ^^^^^^^ keyword.other.sql
 --             ^^^^ keyword.other.sql
 --                  ^^^^^^^ entity.name.struct.other.sql
---                          ^^^^^^^^^^^^^ storage.modifier.sql
+--                          ^^^^^^^^^^^^^ keyword.other.sql
 --                                        ^^^ meta.role-name.sql
 --                                            ^^^^^^^^^^ keyword.other.tsql
 --                                                       ^ keyword.operator.assignment.sql
@@ -11826,7 +11826,7 @@ CREATE REMOTE SERVICE BINDING [//a/b] AUTHORIZATION dbo
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql
 --                            ^^^^^^^ entity.name.struct.other.sql
---                                    ^^^^^^^^^^^^^ storage.modifier.sql
+--                                    ^^^^^^^^^^^^^ keyword.other.sql
 --                                                  ^^^ meta.role-name.sql
     TO SERVICE N'//a/s' WITH USER = [u], ANONYMOUS = ON;
 -- <- meta.statement.create.sql meta.remote-service-binding.sql - meta.clause.with.sql
@@ -12104,7 +12104,7 @@ CREATE ROLE r AUTHORIZATION dbo;
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
---            ^^^^^^^^^^^^^ storage.modifier.sql
+--            ^^^^^^^^^^^^^ keyword.other.sql
 --                          ^^^ meta.role-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
@@ -12135,7 +12135,7 @@ CREATE ROUTE r AUTHORIZATION dbo
 --^^^^^ meta.statement.create.sql - meta.route
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.route.sql - meta.clause.with.sql
 --           ^ entity.name.struct.other.sql
---             ^^^^^^^^^^^^^ storage.modifier.sql
+--             ^^^^^^^^^^^^^ keyword.other.sql
 --                           ^^^ meta.role-name.sql
     WITH SERVICE_NAME = '//a/s', BROKER_INSTANCE = 'D8D4D268-00A3-4C62-8F91-634B89C1E315',
 -- <- meta.statement.create.sql meta.route.sql - meta.clause.with.sql
@@ -12241,7 +12241,7 @@ LIST pl FROM db.src AUTHORIZATION dbo;
 --   ^^ entity.name.struct.other.sql
 --      ^^^^ keyword.other.sql
 --           ^^^^^^ meta.other-name.sql
---                  ^^^^^^^^^^^^^ storage.modifier.sql
+--                  ^^^^^^^^^^^^^ keyword.other.sql
 --                                ^^^ meta.role-name.sql
 
 -- CREATE SEARCH (incomplete)
@@ -12901,7 +12901,7 @@ CREATE SERVER ROLE auditors AUTHORIZATION securityadmin;
 --     ^^^^^^ keyword.other.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^^^ entity.name.role.sql
---                          ^^^^^^^^^^^^^ storage.modifier.sql
+--                          ^^^^^^^^^^^^^ keyword.other.sql
 --                                        ^^^^^^^^^^^^^ meta.role-name.sql
 
 -- CREATE SERVER <server name> (no T-SQL statement: SERVER only before ROLE or AUDIT)
@@ -12935,7 +12935,7 @@ CREATE SERVICE [//a/s] AUTHORIZATION dbo ON QUEUE dbo.q
 --^^^^^ meta.statement.create.sql - meta.service
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.service.sql - meta.group
 --             ^^^^^^^ entity.name.struct.other.sql
---                     ^^^^^^^^^^^^^ storage.modifier.sql
+--                     ^^^^^^^^^^^^^ keyword.other.sql
 --                                   ^^^ meta.role-name.sql
 --                                       ^^ keyword.other.sql
 --                                          ^^^^^ storage.type.tsql
@@ -16955,7 +16955,7 @@ DROP EXTERNAL LIBRARY lib AUTHORIZATION dbo;
 --   ^^^^^^^^ keyword.other.sql
 --            ^^^^^^^ keyword.other.sql
 --                    ^^^ meta.other-name.sql
---                        ^^^^^^^^^^^^^ storage.modifier.sql
+--                        ^^^^^^^^^^^^^ keyword.other.sql
 --                                      ^^^ meta.role-name.sql
 --                                         ^ punctuation.terminator.statement.sql
 

@@ -169,10 +169,10 @@ ALTER ROLE r WITH ACCESS FROM ALL CIDRS AND LOGIN = true;
 --    ^^^^ keyword.other.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^ storage.modifier.cql
---                       ^^^^ keyword.other.sql
+--                ^^^^^^ variable.parameter.sql
+--                       ^^^^ variable.parameter.sql
 --                            ^^^ storage.modifier.cql
---                                ^^^^^ storage.modifier.cql
+--                                ^^^^^ variable.parameter.sql
 --                                      ^^^ keyword.operator.logical.sql
 --                                          ^^^^^ variable.parameter.sql
 --                                                ^ keyword.operator.assignment.sql
@@ -611,7 +611,7 @@ BEGIN UNLOGGED BATCH USING TIMESTAMP 1 INSERT INTO t (a) VALUES (1); APPLY BATCH
 --    ^^^^^^^^ storage.modifier.cql
 --             ^^^^^ keyword.other.cql
 --                   ^^^^^ keyword.other.sql
---                         ^^^^^^^^^ storage.modifier.cql
+--                         ^^^^^^^^^ variable.parameter.sql
 --                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^^^^^^ keyword.other.verb.sql
 --                                            ^^^^ keyword.other.sql
@@ -976,7 +976,7 @@ CREATE FUNCTION f (a int) CALLED ON NULL INPUT RETURNS int LANGUAGE java AS 'ret
 --                                       ^^^^^ storage.modifier.sql
 --                                             ^^^^^^^ keyword.other.sql
 --                                                     ^^^ storage.type.sql
---                                                         ^^^^^^^^ storage.modifier.sql
+--                                                         ^^^^^^^^ variable.parameter.sql
 --                                                                  ^^^^ constant.other.sql
 --                                                                       ^^ keyword.operator.assignment.as.sql
 --                                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -1027,7 +1027,7 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --                       ^^^^^ storage.modifier.sql
 --                             ^^^^^^^ keyword.other.sql
 --                                     ^^^^ storage.type.sql
---                                          ^^^^^^^^ storage.modifier.sql
+--                                          ^^^^^^^^ variable.parameter.sql
 --                                                   ^^^^ constant.other.sql
 --                                                        ^^ keyword.operator.assignment.as.sql
 --                                                           ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.begin.sql
@@ -1711,9 +1711,9 @@ CREATE ROLE r WITH HASHED PASSWORD = 'h' AND ACCESS TO DATACENTERS {'dc1', 'dc2'
 --                                    ^ meta.string.sql string.quoted.single.sql
 --                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                       ^^^ keyword.operator.logical.sql
---                                           ^^^^^^ storage.modifier.cql
---                                                  ^^ keyword.other.sql
---                                                     ^^^^^^^^^^^ storage.modifier.cql
+--                                           ^^^^^^ variable.parameter.sql
+--                                                  ^^ variable.parameter.sql
+--                                                     ^^^^^^^^^^^ variable.parameter.sql
 --                                                                 ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                                                                  ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                   ^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
@@ -1735,16 +1735,16 @@ CREATE ROLE r WITH ACCESS
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^^ storage.modifier.cql
+--                 ^^^^^^ variable.parameter.sql
   TO ALL
 -- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---^^ keyword.other.sql
+--^^ variable.parameter.sql
 --   ^^^ storage.modifier.cql
   DATACENTERS AND LOGIN
 -- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---^^^^^^^^^^^ storage.modifier.cql
+--^^^^^^^^^^^ variable.parameter.sql
 --            ^^^ keyword.operator.logical.sql
 --                ^^^^^ variable.parameter.sql
   = true;
@@ -2747,7 +2747,7 @@ DELETE b, m['k'] FROM t USING TIMESTAMP 123 WHERE a = 1 IF EXISTS;
 --               ^^^^ keyword.other.sql
 --                    ^ meta.table-name.sql
 --                      ^^^^^ keyword.other.sql
---                            ^^^^^^^^^ storage.modifier.cql
+--                            ^^^^^^^^^ variable.parameter.sql
 --                                      ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^^^^^ keyword.other.sql
 --                                                ^ meta.column-name.sql
@@ -3513,7 +3513,7 @@ USING TTL;
 --^^^^^^^ meta.statement.insert.sql
 --       ^ - meta.statement
 --^^^ keyword.other.sql
---    ^^^ storage.modifier.cql
+--    ^^^ variable.parameter.sql
 --       ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> ( <column name> ) VALUES ( <term> ) USING TTL <integer>
@@ -3532,7 +3532,7 @@ INSERT INTO t (a) VALUES (1) USING TTL 86400;
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^^^^ keyword.other.sql
---                                 ^^^ storage.modifier.cql
+--                                 ^^^ variable.parameter.sql
 --                                     ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -3615,10 +3615,10 @@ INSERT INTO t (a, b) VALUES (1, 2) IF NOT EXISTS USING TTL 86400 AND TIMESTAMP 1
 --                                    ^^^ keyword.operator.logical.sql
 --                                        ^^^^^^ support.function.sql
 --                                               ^^^^^ keyword.other.sql
---                                                     ^^^ storage.modifier.cql
+--                                                     ^^^ variable.parameter.sql
 --                                                         ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                               ^^^ keyword.operator.logical.sql
---                                                                   ^^^^^^^^^ storage.modifier.cql
+--                                                                   ^^^^^^^^^ variable.parameter.sql
 --                                                                             ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
@@ -3638,7 +3638,7 @@ INSERT INTO t (a) VALUES (?) USING TIMESTAMP ?;
 --                        ^ variable.parameter.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^^^^ keyword.other.sql
---                                 ^^^^^^^^^ storage.modifier.cql
+--                                 ^^^^^^^^^ variable.parameter.sql
 --                                           ^ variable.parameter.sql
 --                                            ^ punctuation.terminator.statement.sql
 
@@ -4471,7 +4471,7 @@ USING TTL 300
 -- <- meta.statement.update.sql keyword.other.sql
 --^^^^^^^^^^^ meta.statement.update.sql
 --^^^ keyword.other.sql
---    ^^^ storage.modifier.cql
+--    ^^^ variable.parameter.sql
 --        ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 SET race_name = 'dummy'
 -- <- meta.statement.update.sql keyword.other.verb.sql
@@ -4518,10 +4518,10 @@ UPDATE t USING TTL ? AND TIMESTAMP :ts SET a = 1 WHERE b = 2;
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
 --       ^^^^^ keyword.other.sql
---             ^^^ storage.modifier.cql
+--             ^^^ variable.parameter.sql
 --                 ^ variable.parameter.sql
 --                   ^^^ keyword.operator.logical.sql
---                       ^^^^^^^^^ storage.modifier.cql
+--                       ^^^^^^^^^ variable.parameter.sql
 --                                 ^ variable.parameter.sql punctuation.definition.variable.cql
 --                                  ^^ variable.parameter.sql
 --                                     ^^^ keyword.other.verb.sql
@@ -4589,10 +4589,10 @@ UPDATE t USING TIMESTAMP 1 AND TTL 2 SET b = 3 WHERE a = 1 IF EXISTS;
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
 --       ^^^^^ keyword.other.sql
---             ^^^^^^^^^ storage.modifier.cql
+--             ^^^^^^^^^ variable.parameter.sql
 --                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^^^ keyword.operator.logical.sql
---                             ^^^ storage.modifier.cql
+--                             ^^^ variable.parameter.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                   ^^^ keyword.other.verb.sql
 --                                       ^ meta.column-name.sql
@@ -4650,7 +4650,7 @@ UPDATE t USING
 -- <- meta.statement.update.sql
 --^^^^^^^^^^^^^^^ meta.statement.update.sql
 --               ^ - meta.statement
---^^^ storage.modifier.cql
+--^^^ variable.parameter.sql
 --    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --      ^^^ keyword.other.verb.sql
 --          ^ meta.column-name.sql
