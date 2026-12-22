@@ -3268,6 +3268,16 @@ CREATE FUNCTION f() RETURNS INT READS SQL DATA data;
 --                                        ^^^^ storage.modifier
 --                                             ^^^^^^^^^ - storage
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <data type> STATIC DISPATCH RETURN <expression>
+CREATE FUNCTION f () RETURNS INT STATIC DISPATCH RETURN 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--                               ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                               ^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                                                       ^ - meta.statement
+--                               ^^^^^^ storage.modifier.sql
+--                                      ^^^^^^^^ storage.modifier.sql
+--                                               ^^^^^^ keyword.control.flow.return.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------

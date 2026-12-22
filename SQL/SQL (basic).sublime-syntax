@@ -406,6 +406,7 @@ contexts:
     #   { <function specification> | <method specification designator> } <routine body>
     # <function specification> ::= FUNCTION <function name>
     #   <SQL parameter declaration list> <returns clause> <routine characteristics>
+    #   [ <dispatch clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-routine
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-invoked-procedure
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-invoked-function
@@ -6898,6 +6899,7 @@ contexts:
     # <returned result sets characteristic> ::= DYNAMIC RESULT SETS <maximum returned result sets>
     # <maximum returned result sets> ::= <unsigned integer>
     # <savepoint level indication> ::= NEW SAVEPOINT LEVEL | OLD SAVEPOINT LEVEL
+    # <dispatch clause> ::= STATIC DISPATCH
     # <null-call clause> ::= RETURNS NULL ON NULL INPUT | CALLED ON NULL INPUT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deterministic-characteristic
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-data-access-indication
@@ -6905,6 +6907,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-style
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returned-result-sets-characteristic
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#savepoint-level-indication
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dispatch-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-call-clause
     # settings followed by a value
     - match: \b(?i:parameter)\b
@@ -11014,9 +11017,9 @@ variables:
     (?xi: begin | return | select | insert | update | delete | merge | set | call
     | if | case | loop | repeat | while | leave | iterate | signal | resignal )
   # (JAVA: SQL/JRT parameter style)
-  routine_characteristic_arguments: (?i:savepoint|level)
+  routine_characteristic_arguments: (?i:dispatch|savepoint|level)
   routine_characteristic_keywords: |-
-    (?xi: no | contains | reads | modifies | new | old )
+    (?xi: no | contains | reads | modifies | new | old | static )
   # a single statement routine body ends with the statement or before the next DDL statement
   routine_statement_end: ;|\b(?:{{schema_statement_begin}}|(?i:rename))\b
   # SPECIFIC, [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD (see <specific routine designator>):
