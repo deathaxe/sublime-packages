@@ -2533,7 +2533,7 @@ CREATE CHARACTER SET cs GET latin1 COLLATE c;
 --                      ^^^ keyword.other.sql
 --                          ^^^^^^ meta.other-name.sql
 --                                 ^^^^^^^ keyword.other.sql
---                                         ^ support.constant.sql
+--                                         ^ constant.other.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -2651,7 +2651,7 @@ CREATE DOMAIN d AS varchar(10) DEFAULT 'x' COLLATE c1;
 --                                      ^ meta.string.sql string.quoted.single.sql
 --                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                         ^^^^^^^ keyword.other.sql
---                                                 ^^ support.constant.sql
+--                                                 ^^ constant.other.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE DOMAIN <domain name> AS <predefined type> CONSTRAINT <constraint name> <check constraint definition>
@@ -6717,9 +6717,9 @@ CREATE TABLE t (a varchar(1) CHARACTER SET s.utf8 COLLATE c, b int);
 --                                    ^ - keyword
 --                           ^^^^^^^^^ keyword.other.sql
 --                                     ^^^ keyword.other.sql
---                                         ^^^^^^ support.constant.sql
+--                                         ^^^^^^ constant.other.sql
 --                                                ^^^^^^^ keyword.other.sql
---                                                        ^ support.constant.sql
+--                                                        ^ constant.other.sql
 --                                                           ^ meta.column-name.sql variable.other.member.declaration.sql
 SELECT CAST(a AS character varying(1) CHARACTER SET utf8 COLLATE "c");
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
@@ -6727,8 +6727,8 @@ SELECT CAST(a AS character varying(1) CHARACTER SET utf8 COLLATE "c");
 --     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                                                                   ^ - meta.statement - meta.function-call - meta.group
---                                                  ^^^^ support.constant.sql - meta.column-name
---                                                                ^ support.constant.sql
+--                                                  ^^^^ constant.other.sql - meta.column-name
+--                                                                ^ constant.other.sql
 
 -- <SQL parameter declaration> ::= <parameter name> <data type> (with CHARACTER SET and COLLATE)
 CREATE FUNCTION f (a varchar(1) CHARACTER SET /* x */ utf8 COLLATE c, b int) RETURNS int RETURN 1;
@@ -6743,9 +6743,9 @@ CREATE FUNCTION f (a varchar(1) CHARACTER SET /* x */ utf8 COLLATE c, b int) RET
 --                                                                                       ^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                                                                                               ^ - meta.statement - meta.function.body
 --                                            ^^ comment.block.sql
---                                                    ^^^^ support.constant.sql
+--                                                    ^^^^ constant.other.sql
 --                                                         ^^^^^^^ keyword.other.sql
---                                                                 ^ support.constant.sql
+--                                                                 ^ constant.other.sql
 --                                                                    ^ variable.parameter.sql
 
 -- CREATE TABLE <table name> ( <column name> <data type> ( <length> [ , <scale> ] ) , ... )
@@ -12462,7 +12462,7 @@ SELECT * FROM t TABLESAMPLE BERNOULLI (10) REPEATABLE (1);
 --       ^^^^ keyword.other.sql
 --            ^ meta.table-name.sql
 --              ^^^^^^^^^^^ keyword.other.sql
---                          ^^^^^^^^^ support.constant.sql
+--                          ^^^^^^^^^ constant.other.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                       ^ punctuation.section.group.end.sql
@@ -13245,7 +13245,7 @@ SELECT * FROM t AS x TABLESAMPLE BERNOULLI (10) REPEATABLE (1) WHERE x.a = 1;
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^ meta.alias.table.sql
 --                   ^^^^^^^^^^^ keyword.other.sql
---                               ^^^^^^^^^ support.constant.sql
+--                               ^^^^^^^^^ constant.other.sql
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^ punctuation.section.group.end.sql
@@ -14198,7 +14198,7 @@ SELECT a FROM t ORDER BY a COLLATE c1;
 --                    ^^ keyword.other.sql
 --                       ^ meta.column-name.sql
 --                         ^^^^^^^ keyword.other.sql
---                                 ^^ support.constant.sql
+--                                 ^^ constant.other.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- SELECT <column name> FROM <table name> ORDER BY <column name> COLLATE <schema name> . <collation name>
@@ -14214,12 +14214,12 @@ SELECT a FROM t ORDER BY a COLLATE s."c 1";
 --                    ^^ keyword.other.sql
 --                       ^ meta.column-name.sql
 --                         ^^^^^^^ keyword.other.sql
---                                 ^ support.constant.sql
---                                  ^ support.constant.sql punctuation.accessor.dot.sql
---                                   ^ support.constant.sql punctuation.definition.identifier.begin.sql
---                                    ^ support.constant.sql
---                                      ^ support.constant.sql
---                                       ^ support.constant.sql punctuation.definition.identifier.end.sql
+--                                 ^ constant.other.sql
+--                                  ^ constant.other.sql punctuation.accessor.dot.sql
+--                                   ^ constant.other.sql punctuation.definition.identifier.begin.sql
+--                                    ^ constant.other.sql
+--                                      ^ constant.other.sql
+--                                       ^ constant.other.sql punctuation.definition.identifier.end.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM <table name> TABLESAMPLE SYSTEM ( <sample percentage> )
@@ -14232,7 +14232,7 @@ SELECT * FROM t TABLESAMPLE SYSTEM (5);
 --       ^^^^ keyword.other.sql
 --            ^ meta.table-name.sql
 --              ^^^^^^^^^^^ keyword.other.sql
---                          ^^^^^^ support.constant.sql
+--                          ^^^^^^ constant.other.sql
 --                                 ^ punctuation.section.group.begin.sql
 --                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                   ^ punctuation.section.group.end.sql
@@ -16829,7 +16829,7 @@ SELECT * FROM t WHERE a LIKE_REGEX 'x_%' FLAG 'i' || 'b' COLLATE foo || UPPER ( 
 --                                                ^^ keyword.operator.concatenation.sql
 --                                                   ^^^ meta.string.sql string.quoted.single.sql
 --                                                       ^^^^^^^ keyword.other.sql
---                                                               ^^^ support.constant.sql
+--                                                               ^^^ constant.other.sql
 --                                                                   ^^ keyword.operator.concatenation.sql
 --                                                                      ^^^^^^^^^^^^^ meta.function-call.sql
 --                                                                      ^^^^^ support.function.sql
@@ -17129,7 +17129,7 @@ SELECT CAST(a AS CHAR CHARACTER SET utf8/*d*/) FROM t/*c*/;
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                                            ^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                        ^ - meta.statement
---                                  ^^^^ support.constant.sql
+--                                  ^^^^ constant.other.sql
 --                                      ^^^^^ comment.block.sql - support
 --                                                  ^ meta.table-name.sql
 --                                                   ^^^^^ comment.block.sql - meta.table-name

@@ -4557,7 +4557,7 @@ COPY t FROM STDIN WITH (FORMAT csv);
 --                                 ^ - meta.statement - meta.clause.with
 --   ^ meta.table-name.sql
 --     ^^^^ keyword.other.sql
---          ^^^^^ support.constant.psql
+--          ^^^^^ constant.language.psql
 --                ^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
 --                      ^^^^^^ variable.parameter.sql
@@ -4605,7 +4605,7 @@ COPY t FROM PROGRAM 'zcat data.gz';
 --^^ keyword.other.verb.sql
 --   ^ meta.table-name.sql
 --     ^^^^ keyword.other.sql
---          ^^^^^^^ support.constant.psql
+--          ^^^^^^^ constant.language.psql
 --                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                   ^^^^ meta.string.sql string.quoted.single.sql
 --                        ^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -4620,7 +4620,7 @@ COPY t TO STDOUT;
 --^^ keyword.other.verb.sql
 --   ^ meta.table-name.sql
 --     ^^ keyword.other.sql
---        ^^^^^^ support.constant.psql
+--        ^^^^^^ constant.language.psql
 --              ^ punctuation.terminator.statement.sql
 
 -- COPY <table name> TO '<filename>' ( <copy option> [ , ... ] )
@@ -4653,7 +4653,7 @@ COPY (SELECT 1) TO PROGRAM 'gzip > f.gz';
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.section.group.end.sql
 --              ^^ keyword.other.sql
---                 ^^^^^^^ support.constant.psql
+--                 ^^^^^^^ constant.language.psql
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                          ^^^^ meta.string.sql string.quoted.single.sql
 --                               ^ meta.string.sql string.quoted.single.sql
@@ -4663,18 +4663,18 @@ COPY (SELECT 1) TO PROGRAM 'gzip > f.gz';
 
 -- COPY <table name> FROM STDIN ( <copy option> )
 COPY t FROM STDIN (FORMAT csv);
---          ^^^^^ support.constant.psql
+--          ^^^^^ constant.language.psql
 --                 ^^^^^^ variable.parameter.sql
 
 -- COPY <table name> TO STDOUT ( <copy option> [ , ... ] )
 COPY t TO STDOUT (HEADER, DELIMITER ',');
---        ^^^^^^ support.constant.psql
+--        ^^^^^^ constant.language.psql
 --                ^^^^^^ variable.parameter.sql
 --                        ^^^^^^^^^ variable.parameter.sql
 
 -- COPY <table name> FROM PROGRAM '<command>' ( <copy option> )
 COPY t FROM PROGRAM 'cat f' (FREEZE);
---          ^^^^^^^ support.constant.psql
+--          ^^^^^^^ constant.language.psql
 --                           ^^^^^^ variable.parameter.sql
 
 -- CREATE TABLE <table name> ( <column name> <data type> ) WITH ( <parameter name> = <value> )
@@ -10156,7 +10156,7 @@ CREATE TABLE IF NOT EXISTS public.dropzone_details
 --  ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --       ^^^^ storage.type.sql
 --            ^^^^^^^ keyword.other.sql
---                    ^^^^^^^^^^^^^^^^^^^^ support.constant.sql
+--                    ^^^^^^^^^^^^^^^^^^^^ constant.other.sql
 --                              ^ punctuation.accessor.dot.sql
 --                               ^ punctuation.definition.identifier.begin.sql
 --                                       ^ punctuation.definition.identifier.end.sql
@@ -17150,7 +17150,7 @@ SELECT * FROM t TABLESAMPLE SYSTEM (10) REPEATABLE (42);
 --       ^^^^ keyword.other.sql
 --            ^ meta.table-name.sql
 --              ^^^^^^^^^^^ keyword.other.sql
---                          ^^^^^^ support.constant.sql
+--                          ^^^^^^ constant.other.sql
 --                                 ^ punctuation.section.group.begin.sql
 --                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                    ^ punctuation.section.group.end.sql

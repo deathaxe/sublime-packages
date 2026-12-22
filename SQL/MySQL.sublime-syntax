@@ -3790,7 +3790,7 @@ contexts:
 
   mysql-engine-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: support.constant.sql
+    - meta_content_scope: constant.other.sql
     - include: immediately-pop
 
   mysql-tablespaces:

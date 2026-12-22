@@ -908,7 +908,7 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4;
 --                       ^^^^^^^^^ variable.parameter.sql
 --                                 ^^^ variable.parameter.sql
 --                                     ^ keyword.operator.assignment.sql
---                                       ^^^^^^^ support.constant.sql
+--                                       ^^^^^^^ constant.other.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> DEFAULT CHARACTER SET = <character set name> DEFAULT COLLATE = <collation name>
@@ -924,11 +924,11 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4 DEFAULT COLLATE = utf8mb4_bin;
 --                       ^^^^^^^^^ variable.parameter.sql
 --                                 ^^^ variable.parameter.sql
 --                                     ^ keyword.operator.assignment.sql
---                                       ^^^^^^^ support.constant.sql
+--                                       ^^^^^^^ constant.other.sql
 --                                               ^^^^^^^ variable.parameter.sql
 --                                                       ^^^^^^^ variable.parameter.sql
 --                                                               ^ keyword.operator.assignment.sql
---                                                                 ^^^^^^^^^^^ support.constant.sql
+--                                                                 ^^^^^^^^^^^ constant.other.sql
 --                                                                            ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> ENCRYPTION = 'Y' READ ONLY = 1
@@ -975,7 +975,7 @@ ALTER DATABASE CHARACTER SET utf8mb4;
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^^^^^ variable.parameter.sql
 --                       ^^^ variable.parameter.sql
---                           ^^^^^^^ support.constant.sql
+--                           ^^^^^^^ constant.other.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> DEFAULT COLLATE <collation name> (split over lines)
@@ -998,7 +998,7 @@ ALTER DATABASE d
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --           ^ - meta.statement
--- ^^^^^^^^^^ support.constant.sql
+-- ^^^^^^^^^^ constant.other.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1464,7 +1464,7 @@ ALTER SCHEMA schema_name
 --  ^^^^^^^^^ variable.parameter.sql
 --            ^^^ variable.parameter.sql
 --                ^ keyword.operator.assignment.sql
---                  ^^^^^^^ support.constant.sql
+--                  ^^^^^^^ constant.other.sql
 
 -- <alter database option> ::= DEFAULT CHARACTER SET = <character set name>
     DEFAULT CHARACTER SET = 'utf-16'
@@ -1474,7 +1474,7 @@ ALTER SCHEMA schema_name
 --          ^^^^^^^^^ variable.parameter.sql
 --                    ^^^ variable.parameter.sql
 --                        ^ keyword.operator.assignment.sql
---                          ^^^^^^^^ support.constant.sql
+--                          ^^^^^^^^ constant.other.sql
 
 -- <alter database option> ::= COLLATE = <collation name>
     COLLATE = 'collation'
@@ -1482,7 +1482,7 @@ ALTER SCHEMA schema_name
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --  ^^^^^^^ variable.parameter.sql
 --          ^ keyword.operator.assignment.sql
---            ^^^^^^^^^^^ support.constant.sql
+--            ^^^^^^^^^^^ constant.other.sql
 
 -- <comment option> ::= COMMENT = <string literal>
     COMMENT = 'My new database'
@@ -2737,7 +2737,7 @@ ALTER TABLE t ENGINE = InnoDB, ROW_FORMAT = COMPRESSED;
 --          ^ meta.table-name.sql
 --            ^^^^^^ variable.parameter.sql
 --                   ^ keyword.operator.assignment.sql
---                     ^^^^^^ support.constant.sql
+--                     ^^^^^^ constant.other.sql
 --                           ^ punctuation.separator.sequence.sql
 --                             ^^^^^^^^^^ variable.parameter.sql
 --                                        ^ keyword.operator.assignment.sql
@@ -3025,7 +3025,7 @@ ALTER TABLE t DISCARD TABLESPACE;
 -- <engine name> ::= <string literal>
 ALTER TABLE t ENGINE 'MyISAM';
 -- <- meta.statement.alter.sql keyword.other.verb.sql
---                    ^^^^^^^ support.constant.sql
+--                    ^^^^^^^ constant.other.sql
 
 -- ALTER TABLE <table name> ENABLE KEYS
 ALTER TABLE t ENABLE KEYS;
@@ -3291,14 +3291,14 @@ SET GLOBAL x = 1;
 ALTER USER u 2 FACTOR FINISH REGISTRATION
 SET NAMES utf8mb4;
 --  ^^^^^ meta.statement.set.sql keyword.other.sql
---        ^^^^^^^ meta.statement.set.sql support.constant.sql
+--        ^^^^^^^ meta.statement.set.sql constant.other.sql
 
 -- ALTER TABLE <table name> CONVERT TO CHARSET <charset name> COLLATE <collation name> , FORCE
 ALTER TABLE t CONVERT TO CHARSET utf8mb4 COLLATE c, FORCE;
 --                       ^^^^^^^ keyword.other.sql
---                               ^^^^^^^ support.constant.sql
+--                               ^^^^^^^ constant.other.sql
 --                                       ^^^^^^^ keyword.other.sql
---                                               ^ support.constant.sql
+--                                               ^ constant.other.sql
 --                                                  ^^^^^ keyword.other.verb.sql
 
 -- ALTER TABLE <table name> CONVERT TO CHARACTER SET split over lines
@@ -4573,7 +4573,7 @@ CREATE DATABASE IF NOT EXISTS d CHARACTER SET utf8mb4;
 --                            ^ entity.name.struct.database.sql
 --                              ^^^^^^^^^ variable.parameter.sql
 --                                        ^^^ variable.parameter.sql
---                                            ^^^^^^^ support.constant.sql
+--                                            ^^^^^^^ constant.other.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE DATABASE <database name> COLLATE <collation name> DEFAULT ENCRYPTION 'Y'
@@ -4586,7 +4586,7 @@ CREATE DATABASE d COLLATE utf8mb4_bin DEFAULT ENCRYPTION 'Y';
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.database.sql
 --                ^^^^^^^ variable.parameter.sql
---                        ^^^^^^^^^^^ support.constant.sql
+--                        ^^^^^^^^^^^ constant.other.sql
 --                                    ^^^^^^^ variable.parameter.sql
 --                                            ^^^^^^^^^^ variable.parameter.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -5106,7 +5106,7 @@ CREATE DEFINER=`root`@`%` FUNCTION `RandString`(length SMALLINT(3), initial_seed
 --                  ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.definition.parens.end.sql
 --                       ^^^^^^^ keyword.other.sql
---                               ^^^^^^^ support.constant.sql
+--                               ^^^^^^^ constant.other.sql
     CONTAINS SQL
 -- <- meta.statement.create.sql meta.function.return-value.sql
 -- ^ meta.statement.create.sql meta.function.return-value.sql
@@ -8609,7 +8609,7 @@ CREATE OR REPLACE SCHEMA schema_name
 --  ^^^^^^^^^ variable.parameter.sql
 --            ^^^ variable.parameter.sql
 --                ^ keyword.operator.assignment.sql
---                  ^^^^^^^ support.constant.sql
+--                  ^^^^^^^ constant.other.sql
 
 -- <create database option> ::= DEFAULT CHARACTER SET = <character set name>
 --   | DEFAULT CHARSET = ... | COLLATE = <collation name>
@@ -8620,7 +8620,7 @@ CREATE OR REPLACE SCHEMA schema_name
 --          ^^^^^^^^^ variable.parameter.sql
 --                    ^^^ variable.parameter.sql
 --                        ^ keyword.operator.assignment.sql
---                          ^^^^^^^^ support.constant.sql
+--                          ^^^^^^^^ constant.other.sql
     DEFAULT CHARSET=utf8
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
@@ -8632,7 +8632,7 @@ CREATE OR REPLACE SCHEMA schema_name
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --  ^^^^^^^ variable.parameter.sql
 --          ^ keyword.operator.assignment.sql
---            ^^^^^^^^^^^ support.constant.sql
+--            ^^^^^^^^^^^ constant.other.sql
 
 -- <comment option> ::= COMMENT = <string literal>
     COMMENT = 'My new database'
@@ -9234,9 +9234,9 @@ CREATE TABLE foo (col1, col2)
 --          ^^^^^^^^^ variable.parameter.sql
 --                    ^^^ variable.parameter.sql
 --                        ^ keyword.operator.assignment.sql
---                          ^ support.constant.sql punctuation.definition.identifier.begin.sql
---                           ^^^^^ support.constant.sql
---                                ^ support.constant.sql punctuation.definition.identifier.end.sql
+--                          ^ constant.other.sql punctuation.definition.identifier.begin.sql
+--                           ^^^^^ constant.other.sql
+--                                ^ constant.other.sql punctuation.definition.identifier.end.sql
 --                                 ^ punctuation.separator.sequence.sql
     CHARACTER SET = 'utf-16',
 -- <- meta.statement.create.sql meta.table.sql
@@ -9244,9 +9244,9 @@ CREATE TABLE foo (col1, col2)
 --  ^^^^^^^^^ variable.parameter.sql
 --            ^^^ variable.parameter.sql
 --                ^ keyword.operator.assignment.sql
---                  ^ support.constant.sql punctuation.definition.identifier.begin.sql
---                   ^^^^^^ support.constant.sql
---                         ^ support.constant.sql punctuation.definition.identifier.end.sql
+--                  ^ constant.other.sql punctuation.definition.identifier.begin.sql
+--                   ^^^^^^ constant.other.sql
+--                         ^ constant.other.sql punctuation.definition.identifier.end.sql
 --                          ^ punctuation.separator.sequence.sql
     CHECKSUM = 0, -- {0 | 1}
 -- <- meta.statement.create.sql meta.table.sql
@@ -10176,7 +10176,7 @@ CREATE TABLE t (a int) ENGINE=MERGE UNION=(t1,t2) INSERT_METHOD=LAST;
 --                                                                  ^ - meta.statement - meta.table
 --                     ^^^^^^ variable.parameter.sql
 --                           ^ keyword.operator.assignment.sql
---                            ^^^^^ support.constant.sql
+--                            ^^^^^ constant.other.sql
 --                                  ^^^^^ variable.parameter.sql
 --                                                ^^^^^^^^^^^^^ variable.parameter.sql
 CREATE TABLE t (a int) STORAGE ENGINE MERGE;
@@ -10186,13 +10186,13 @@ CREATE TABLE t (a int) STORAGE ENGINE MERGE;
 --             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group.table-columns
 --                                         ^ - meta.statement - meta.table
---                                    ^^^^^ support.constant.sql
+--                                    ^^^^^ constant.other.sql
 ALTER TABLE t ENGINE MERGE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                        ^ - meta.statement - meta.table
---                   ^^^^^ support.constant.sql
+--                   ^^^^^ constant.other.sql
 CREATE TABLE t (a int) PARTITION BY HASH(a) (PARTITION p0 ENGINE=MERGE);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
 -- ^^^^ meta.statement.create.sql - meta.table
@@ -10204,13 +10204,13 @@ CREATE TABLE t (a int) PARTITION BY HASH(a) (PARTITION p0 ENGINE=MERGE);
 --                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql
 --                                                                     ^ - meta.statement - meta.group.partitions - meta.table
 --                                                              ^ keyword.operator.assignment.sql
---                                                               ^^^^^ support.constant.sql
+--                                                               ^^^^^ constant.other.sql
 CREATE TABLESPACE ts ADD DATAFILE 'x' ENGINE = MERGE;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
 -- ^^^^ meta.statement.create.sql - meta.tablespace
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
 --                                                  ^ - meta.statement - meta.tablespace
---                                             ^^^^^ support.constant.sql
+--                                             ^^^^^ constant.other.sql
 
 -- <engine name> ::= <identifier> (quoted in any MySQL way)
 CREATE TABLE t (a int) ENGINE = 'InnoDB', STORAGE ENGINE `InnoDB`;
@@ -10220,8 +10220,8 @@ CREATE TABLE t (a int) ENGINE = 'InnoDB', STORAGE ENGINE `InnoDB`;
 --             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group.table-columns
 --                                                               ^ - meta.statement - meta.table
---                              ^^^^^^^^ support.constant.sql
---                                                       ^^^^^^^^ support.constant.sql
+--                              ^^^^^^^^ constant.other.sql
+--                                                       ^^^^^^^^ constant.other.sql
 
 -- <table option> ::= [ DEFAULT ] CHARSET [ = ] <character set name> | [ DEFAULT ] COLLATE [ = ] <collation name>
 CREATE TABLE t (a int) CHARSET = latin1 COLLATE latin1_bin;
@@ -10232,9 +10232,9 @@ CREATE TABLE t (a int) CHARSET = latin1 COLLATE latin1_bin;
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group.table-columns
 --                                                        ^ - meta.statement - meta.table
 --                     ^^^^^^^ variable.parameter.sql
---                               ^^^^^^ support.constant.sql
+--                               ^^^^^^ constant.other.sql
 --                                      ^^^^^^^ variable.parameter.sql
---                                              ^^^^^^^^^^ support.constant.sql
+--                                              ^^^^^^^^^^ constant.other.sql
 
 -- CREATE TABLE <table name> <query expression>
 CREATE TABLE t2 SELECT * FROM t;
@@ -10402,7 +10402,7 @@ CREATE TABLE t (c VARCHAR(10) COLLATE utf8mb4_bin);
 --                        ^^ storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
 --                            ^^^^^^^ keyword.other.sql
---                                    ^^^^^^^^^^^ support.constant.sql
+--                                    ^^^^^^^^^^^ constant.other.sql
 --                                               ^ punctuation.section.group.end.sql
 --                                                ^ punctuation.terminator.statement.sql
 
@@ -10802,9 +10802,9 @@ CREATE TABLE t (a int) ENGINE = InnoDB/*c*/ CHARACTER SET utf8mb4/*d*/;
 -- <- meta.statement.create.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                                                                    ^ - meta.statement
---                              ^^^^^^ support.constant.sql
+--                              ^^^^^^ constant.other.sql
 --                                    ^^^^^ comment.block.sql - support
---                                                        ^^^^^^^ support.constant.sql
+--                                                        ^^^^^^^ constant.other.sql
 --                                                               ^^^^^ comment.block.sql - support
 
 -- CREATE TABLE <table name> ( <column name> <data type> ) (names start with digits)
@@ -12169,7 +12169,7 @@ DEALLOCATE PREPARE stmt ;
 --                          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                            ^ punctuation.definition.parens.end.sql
 --                              ^^^^^^^ keyword.other.sql
---                                      ^^^^ support.constant.sql
+--                                      ^^^^ constant.other.sql
 --                                           ^^^^^^^ keyword.other.sql
 --                                                   ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                   ^ punctuation.definition.string.begin.sql
@@ -15142,7 +15142,7 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                              ^ meta.table-name.sql
 --                                ^^^^^^^^^ keyword.other.sql
 --                                          ^^^ keyword.other.sql
---                                              ^^^^^^^ support.constant.sql
+--                                              ^^^^^^^ constant.other.sql
 --                                                      ^^^^^^ storage.modifier.mysql
 --                                                             ^^^^^^^^^^ keyword.other.mysql
 --                                                                        ^^ keyword.other.sql
@@ -15259,7 +15259,7 @@ LOAD DATA INFILE 'f' INTO TABLE t CHARSET utf8mb4 FIELDS TERMINATED BY ',';
 --                        ^^^^^ keyword.other.sql
 --                              ^ meta.table-name.sql
 --                                ^^^^^^^ keyword.other.sql
---                                        ^^^^^^^ support.constant.sql
+--                                        ^^^^^^^ constant.other.sql
 --                                                ^^^^^^ storage.modifier.mysql
 --                                                       ^^^^^^^^^^ keyword.other.mysql
 --                                                                  ^^ keyword.other.sql
@@ -18005,7 +18005,7 @@ SELECT a COLLATE utf8mb4_bin FROM t;
 -- ^^^ keyword.other.verb.sql
 --     ^ meta.column-name.sql
 --       ^^^^^^^ keyword.other.sql
---               ^^^^^^^^^^^ support.constant.sql
+--               ^^^^^^^^^^^ constant.other.sql
 --                           ^^^^ keyword.other.sql
 --                                ^ meta.table-name.sql
 --                                 ^ punctuation.terminator.statement.sql
@@ -18267,7 +18267,7 @@ SELECT a FROM t INTO OUTFILE '/x' CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                              ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^^^^^^^^^ keyword.other.sql
 --                                          ^^^ keyword.other.sql
---                                              ^^^^^^^ support.constant.sql
+--                                              ^^^^^^^ constant.other.sql
 --                                                      ^^^^^^ storage.modifier.mysql
 --                                                             ^^^^^^^^^^ keyword.other.mysql
 --                                                                        ^^ keyword.other.sql
@@ -18301,7 +18301,7 @@ SELECT a FROM t INTO
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^ meta.statement.select.sql
 -- ^^ keyword.other.sql
---    ^^^^^^^ support.constant.sql
+--    ^^^^^^^ constant.other.sql
   LINES
 -- <- meta.statement.select.sql
 -- ^^^^ meta.statement.select.sql
@@ -19303,9 +19303,9 @@ SET NAMES utf8mb4 COLLATE utf8mb4_bin;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                   ^ - meta.statement
 --  ^^^^^ keyword.other.sql
---        ^^^^^^^ support.constant.sql
+--        ^^^^^^^ constant.other.sql
 --                ^^^^^^^ keyword.other.sql
---                        ^^^^^^^^^^^ support.constant.sql
+--                        ^^^^^^^^^^^ constant.other.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- SET CHARACTER SET DEFAULT
@@ -19335,13 +19335,13 @@ SET NAMES 'utf8mb4' COLLATE 'utf8mb4_bin';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                       ^ - meta.statement
 --  ^^^^^ keyword.other.sql
---        ^ support.constant.sql punctuation.definition.identifier.begin.sql
---         ^^^^^^^ support.constant.sql
---                ^ support.constant.sql punctuation.definition.identifier.end.sql
+--        ^ constant.other.sql punctuation.definition.identifier.begin.sql
+--         ^^^^^^^ constant.other.sql
+--                ^ constant.other.sql punctuation.definition.identifier.end.sql
 --                  ^^^^^^^ keyword.other.sql
---                          ^ support.constant.sql punctuation.definition.identifier.begin.sql
---                           ^^^^^^^^^^^ support.constant.sql
---                                      ^ support.constant.sql punctuation.definition.identifier.end.sql
+--                          ^ constant.other.sql punctuation.definition.identifier.begin.sql
+--                           ^^^^^^^^^^^ constant.other.sql
+--                                      ^ constant.other.sql punctuation.definition.identifier.end.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- SET PASSWORD = <string literal> REPLACE <string literal> RETAIN CURRENT PASSWORD
@@ -19503,7 +19503,7 @@ SHOW ENGINE INNODB STATUS;
 --                       ^ - meta.statement
 -- ^ keyword.other.verb.sql
 --   ^^^^^^ keyword.other.sql
---          ^^^^^^ support.constant.sql
+--          ^^^^^^ constant.other.sql
 --                 ^^^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -19695,7 +19695,7 @@ SHOW ENGINE INNODB STATUS;
 --                       ^ - meta.statement
 -- ^ keyword.other.verb.sql
 --   ^^^^^^ keyword.other.sql
---          ^^^^^^ support.constant.sql
+--          ^^^^^^ constant.other.sql
 --                 ^^^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -19904,7 +19904,7 @@ SHOW ENGINE INNODB MUTEX;
 --                      ^ - meta.statement
 -- ^ keyword.other.verb.sql
 --   ^^^^^^ keyword.other.sql
---          ^^^^^^ support.constant.sql
+--          ^^^^^^ constant.other.sql
 --                 ^^^^^ keyword.other.sql
 --                      ^ punctuation.terminator.statement.sql
 

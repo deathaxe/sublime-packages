@@ -3514,9 +3514,9 @@ contexts:
     # <copy source> ::= <file name> | PROGRAM <command> | STDIN | STDOUT
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:program)\b
-      scope: support.constant.psql
+      scope: constant.language.psql
     - match: \b{{copy_sources}}\b
-      scope: support.constant.psql
+      scope: constant.language.psql
       pop: 1
     - include: literals-and-variables
     - include: else-pop

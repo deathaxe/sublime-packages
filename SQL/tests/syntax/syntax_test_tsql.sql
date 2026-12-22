@@ -1530,7 +1530,7 @@ ALTER DATABASE CURRENT COLLATE Latin1_General_CI_AS;
 --                                                 ^ - meta.statement - meta.schema
 --             ^^^^^^^ keyword.other.sql - meta.database-name
 --                     ^^^^^^^ keyword.other.sql
---                             ^^^^^^^^^^^^^^^^^^^^ support.constant.sql
+--                             ^^^^^^^^^^^^^^^^^^^^ constant.other.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> ADD FILE <filespec> , <filespec> TO FILEGROUP <filegroup name>
@@ -7643,7 +7643,7 @@ COLLATE Latin1_General_CI_AS;
 -- <- meta.statement.create.sql meta.schema.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --                          ^ - meta.statement - meta.schema
---      ^^^^^^^^^^^^^^^^^^^^ support.constant.sql
+--      ^^^^^^^^^^^^^^^^^^^^ constant.other.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- CREATE DATABASE <database name> ON <filespec> , <filespec> , FILEGROUP <filegroup name>
@@ -7713,7 +7713,7 @@ CREATE DATABASE d COLLATE c WITH FILESTREAM (NON_TRANSACTED_ACCESS = OFF, DIRECT
 --                                                                                                                                                                             ^ - meta.statement - meta.clause.with - meta.schema
 --              ^ entity.name.struct.database.sql
 --                ^^^^^^^ keyword.other.sql
---                        ^ support.constant.sql
+--                        ^ constant.other.sql
 --                          ^^^^ keyword.other.sql
 --                               ^^^^^^^^^^ variable.parameter.sql
 --                                          ^ punctuation.section.group.begin.sql
@@ -9095,7 +9095,7 @@ CREATE EXTERNAL TABLE dbo.t (a varchar(10) COLLATE Latin1_General_BIN2 NOT NULL,
 --                                     ^^ storage.type.sql constant.numeric.sql
 --                                       ^ storage.type.sql punctuation.section.group.end.tsql
 --                                         ^^^^^^^ keyword.other.sql
---                                                 ^^^^^^^^^^^^^^^^^^^ support.constant.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^ constant.other.sql
 --                                                                     ^^^ keyword.operator.logical.sql
 --                                                                         ^^^^ constant.language.null.sql
 --                                                                             ^ punctuation.separator.sequence.sql
@@ -13421,7 +13421,7 @@ CREATE TABLE Customers (
 --  ^^^ variable.other.member.declaration
 --      ^^^^^^^^^^^ storage.type
 --                  ^^^^^^^ keyword.other
---                          ^^^^^^^^^^^^^^^^^^^ support.constant
+--                          ^^^^^^^^^^^^^^^^^^^ constant.other.sql
         ENCRYPTED WITH (
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
@@ -24088,7 +24088,7 @@ LEFT OUTER JOIN another_long_table_name (NOLOCK) a ON s.blah = a.blah AND ISNULL
 --                                                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                          ^ punctuation.section.arguments.end.sql
 --                                                                                                            ^^^^^^^ keyword.other
---                                                                                                                    ^^^^^^^^^^^^^^^^ support.constant
+--                                                                                                                    ^^^^^^^^^^^^^^^^ constant.other.sql
 
 -- USE <database name>
 USE MSSQLTipsDemo
@@ -28718,7 +28718,7 @@ INNER JOIN bar (NOLOCK) ON bar.Title = foo.Title COLLATE DATABASE_DEFAULT AND IS
 --                                   ^ keyword.operator.comparison
 --                                     ^^^^^^^^^ meta.column-name
 --                                               ^^^^^^^ keyword.other
---                                                       ^^^^^^^^^^^^^^^^ support.constant
+--                                                       ^^^^^^^^^^^^^^^^ constant.other.sql
 --                                                                        ^^^ keyword.operator.logical
 --                                                                            ^^^^^^ support.function
 --                                                                                  ^ punctuation.section.arguments.begin.sql

@@ -7805,7 +7805,7 @@ contexts:
     # <sample method> ::= BERNOULLI | SYSTEM
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sample-method
     - match: \w+
-      scope: support.constant.sql
+      scope: constant.other.sql
       pop: 1
     - include: else-pop
 
@@ -9138,7 +9138,7 @@ contexts:
 
   character-set-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: support.constant.sql
+    - meta_content_scope: constant.other.sql
     - include: immediately-pop
 
   expect-collation-name:
@@ -9151,7 +9151,7 @@ contexts:
 
   collation-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: support.constant.sql
+    - meta_content_scope: constant.other.sql
     - include: immediately-pop
 
   expect-column-alias-name:
