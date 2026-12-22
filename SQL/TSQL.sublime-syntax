@@ -5509,6 +5509,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
     - match: \b(?i:availability(?=\s+group\s*::))\b
       scope: keyword.other.noun.sql
+    # <class type> of keys and credentials (ASYMMETRIC KEY | SYMMETRIC KEY
+    #   | DATABASE SCOPED CREDENTIAL)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-asymmetric-key-permissions-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-scoped-credential-transact-sql
+    - match: |-
+        \b(?xi: a?symmetric(?=\s+key\s*::) | database(?=\s+scoped\s+credential\s*::)
+        | scoped(?=\s+credential\s*::) )\b
+      scope: keyword.other.noun.sql
     - match: \b(?i:(\w+))\s*(::)
       captures:
         1: keyword.other.noun.sql

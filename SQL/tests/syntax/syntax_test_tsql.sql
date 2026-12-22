@@ -19855,6 +19855,49 @@ GRANT ALTER RESOURCES, ALTER SETTINGS TO u;
 --                                    ^^ keyword.other.sql
 --                                       ^ meta.role-name.sql
 
+-- GRANT <permission> ON ASYMMETRIC KEY :: <key name> TO <principal>
+GRANT CONTROL ON ASYMMETRIC KEY::k TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^^^^ keyword.other.noun.sql
+--                          ^^^ keyword.other.noun.sql
+--                             ^^ punctuation.accessor.double-colon.tsql
+--                               ^ meta.other-name.sql
+--                                 ^^ keyword.other.sql
+--                                    ^ meta.role-name.sql
+
+-- GRANT <permission> ON SYMMETRIC KEY :: <key name> TO <principal>  (spaced)
+GRANT CONTROL ON SYMMETRIC KEY :: k TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^^^ keyword.other.noun.sql
+--                         ^^^ keyword.other.noun.sql
+--                             ^^ punctuation.accessor.double-colon.tsql
+--                                ^ meta.other-name.sql
+--                                  ^^ keyword.other.sql
+--                                     ^ meta.role-name.sql
+
+-- GRANT <permission> ON DATABASE SCOPED CREDENTIAL :: <credential name> TO <principal>
+GRANT CONTROL ON DATABASE SCOPED CREDENTIAL::c TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                 ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^^ keyword.other.noun.sql
+--                               ^^^^^^^^^^ keyword.other.noun.sql
+--                                         ^^ punctuation.accessor.double-colon.tsql
+--                                           ^ meta.other-name.sql
+--                                             ^^ keyword.other.sql
+--                                                ^ meta.role-name.sql
+
 -- GRANT <permission> ON EXTERNAL LANGUAGE :: <language name> TO <principal>  (spaced)
 GRANT CONTROL ON EXTERNAL LANGUAGE ::Java TO u;
 -- <- meta.statement.grant.sql keyword.other.verb.sql
