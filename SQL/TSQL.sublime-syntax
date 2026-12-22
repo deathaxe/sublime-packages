@@ -2568,6 +2568,15 @@ contexts:
     - match: \b(?i:filetable)\b
       scope: storage.modifier.tsql
       set: inside-create-table-statement
+    # <create graph table statement> ::= CREATE TABLE <table name>
+    #   [ ( { <column definition> | <table constraint> | <table index> } [ , ... ] ) ]
+    #   AS { NODE | EDGE } [ <on filegroup clause> ] [ WITH ( <option> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-sql-graph
+    - match: \b(?i:node|edge)\b
+      scope: storage.modifier.tsql
+      set:
+        - inside-create-table-statement
+        - tsql-maybe-filegroup
 
   inside-create-table-with-clause:
     # <create table with clause> ::= WITH ( <option> [ , ... ] )

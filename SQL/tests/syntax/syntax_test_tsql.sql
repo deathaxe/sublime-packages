@@ -13348,6 +13348,44 @@ CREATE TABLE t (b BIGINT GENERATED ALWAYS AS TRANSACTION_ID END, c BIGINT GENERA
 --                                                                                                                        ^ punctuation.section.group.end.sql
 --                                                                                                                         ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <column definition> [ , ... ] ) AS NODE ;
+CREATE TABLE Person (ID int PRIMARY KEY) AS NODE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--                                       ^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--                                       ^^ keyword.operator.assignment.as.sql
+--                                          ^^^^ storage.modifier.tsql
+
+-- CREATE TABLE <table name> AS EDGE ON { <filegroup> | "default" } ;
+CREATE TABLE likes AS EDGE ON [default] ;
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                      ^ - meta.statement - meta.table
+--                    ^^^^ storage.modifier.tsql
+--                         ^^ keyword.other.sql
+--                             ^^^^^^^ meta.filegroup-name.tsql
+
+-- CREATE TABLE <table name> ( <column definition> ) AS EDGE ON <partition scheme name> ( <column name> ) WITH ( <table option> ) ;
+CREATE TABLE f (d date) AS EDGE ON ps (d) WITH (DATA_COMPRESSION = PAGE);
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--                      ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--                                                                      ^ - meta.statement - meta.clause.with - meta.table
+--                         ^^^^ storage.modifier.tsql
+--                              ^^ keyword.other.sql
+--                                        ^^^^ keyword.other.sql
+--                                              ^^^^^^^^^^^^^^^^ constant.language.with.tsql
+
+-- CREATE TABLE <table name> AS NODE (unterminated)
+CREATE TABLE p AS NODE
+--                ^^^^ meta.statement.create.sql meta.table.sql storage.modifier.tsql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.table
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
