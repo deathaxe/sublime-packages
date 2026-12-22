@@ -1024,6 +1024,8 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.other.sql
       push: expect-table-name
+    - include: character-set-clauses
+    - include: collate-clauses
     - include: else-pop
 
   mysql-inside-alter-table-order-clause:

@@ -3048,8 +3048,8 @@ ALTER TABLE t CONVERT TO CHARACTER SET utf8mb4;
 --                                            ^ - meta.statement
 --            ^^^^^^^ keyword.other.verb.sql
 --                    ^^ keyword.other.sql - keyword.other.verb
---                       ^^^^^^^^^ variable.parameter.sql
---                                 ^^^ variable.parameter.sql
+--                       ^^^^^^^^^ keyword.other.sql
+--                                 ^^^ keyword.other.sql
 
 -- ALTER TABLE <table name> CONVERT PARTITION <partition name> TO TABLE <table name>
 ALTER TABLE t CONVERT PARTITION p TO TABLE u;
@@ -3292,6 +3292,21 @@ ALTER USER u 2 FACTOR FINISH REGISTRATION
 SET NAMES utf8mb4;
 --  ^^^^^ meta.statement.set.sql keyword.other.sql
 --        ^^^^^^^ meta.statement.set.sql support.constant.sql
+
+-- ALTER TABLE <table name> CONVERT TO CHARSET <charset name> COLLATE <collation name> , FORCE
+ALTER TABLE t CONVERT TO CHARSET utf8mb4 COLLATE c, FORCE;
+--                       ^^^^^^^ keyword.other.sql
+--                               ^^^^^^^ support.constant.sql
+--                                       ^^^^^^^ keyword.other.sql
+--                                               ^ support.constant.sql
+--                                                  ^^^^^ keyword.other.verb.sql
+
+-- ALTER TABLE <table name> CONVERT TO CHARACTER SET split over lines
+ALTER TABLE t CONVERT TO CHARACTER
+--                       ^^^^^^^^^ keyword.other.sql
+SET utf8mb4 COLLATE c;
+-- <- meta.statement.alter.sql meta.table.sql keyword.other.sql
+--          ^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
