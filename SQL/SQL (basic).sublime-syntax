@@ -2373,6 +2373,7 @@ contexts:
     #   | <add table period definition> | <add system versioning clause>
     # <add table constraint definition> ::= ADD <table constraint definition>
     # <add table period definition> ::= ADD <table period definition>
+    #   [ ADD [ COLUMN ] <column definition> ADD [ COLUMN ] <column definition> ]
     # <add system versioning clause> ::= ADD <system versioning clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-constraint-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-period-definition

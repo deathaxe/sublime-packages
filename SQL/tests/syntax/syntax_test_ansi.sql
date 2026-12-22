@@ -1712,6 +1712,20 @@ ALTER TABLE t ADD PERIOD FOR SYSTEM_TIME (s, e);
 --                                            ^ punctuation.section.group.end.sql
 --                                             ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ADD COLUMN <column definition> ADD COLUMN <column definition>
+ALTER TABLE t ADD PERIOD FOR SYSTEM_TIME (s, e) ADD COLUMN s DATE ADD COLUMN e DATE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                                                 ^ - meta.statement
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^^ storage.modifier.sql
+--                                              ^^^ keyword.other.verb.sql
+--                                                  ^^^^^^ keyword.other.noun.sql
+--                                                           ^^^^ storage.type.sql
+--                                                                ^^^ keyword.other.verb.sql
+--                                                                    ^^^^^^ keyword.other.noun.sql
+--                                                                             ^^^^ storage.type.sql
+
 -- ALTER TABLE <table name> DROP PERIOD FOR <application time period name> CASCADE
 ALTER TABLE t DROP PERIOD FOR p CASCADE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
