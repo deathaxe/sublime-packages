@@ -10529,10 +10529,10 @@ CREATE TABLE test2 (
 --                                                                      ^ punctuation.section.group.end
 --                                                                        ^^ keyword.other.sql
 --                                                                           ^^^^^^ keyword.other.verb.sql
---                                                                                  ^^^^^^^ storage.modifier.sql
+--                                                                                  ^^^^^^^ keyword.other.sql
 --                                                                                          ^^ keyword.other.sql
 --                                                                                             ^^^^^^ keyword.other.verb.sql
---                                                                                                    ^^^^^^^ storage.modifier.sql
+--                                                                                                    ^^^^^^^ keyword.other.sql
 --                                                                                                           ^ punctuation.separator.sequence
     PRIMARY KEY(test1name)
 -- <- meta.statement.create.sql meta.table.sql

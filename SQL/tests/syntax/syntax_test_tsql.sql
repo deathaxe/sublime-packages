@@ -4703,7 +4703,7 @@ ADD CONSTRAINT fk_inv_product_id
 --                   ^ - meta.statement
 --  ^^ keyword.other.sql
 --     ^^^^^^ keyword.other.verb.sql
---            ^^^^^^^ storage.modifier.sql
+--            ^^^^^^^ keyword.other.sql
 --                   ^ punctuation.terminator.statement
 
 -- ALTER TABLE <table name> WITH CHECK ADD CONSTRAINT <constraint name>
@@ -4982,8 +4982,8 @@ ALTER TABLE bought ADD CONSTRAINT ec CONNECTION (Customer TO Product) ON DELETE 
 --                                                           ^^^^^^^ meta.table-name.sql
 --                                                                    ^^ keyword.other.sql
 --                                                                       ^^^^^^ keyword.other.verb.sql - meta.statement.delete
---                                                                              ^^ storage.modifier.sql
---                                                                                 ^^^^^^ storage.modifier.sql
+--                                                                              ^^ keyword.other.sql
+--                                                                                 ^^^^^^ keyword.other.sql
 
 -- ALTER TABLE <table name> ADD CONNECTION ( <node table> TO <node table> , ... ) , CONSTRAINT <constraint name> CONNECTION ( ... ) ;
 ALTER TABLE e ADD CONNECTION (a TO b), CONSTRAINT c CONNECTION (b TO a) ON DELETE CASCADE;
@@ -4999,7 +4999,7 @@ ALTER TABLE e ADD CONNECTION (a TO b), CONSTRAINT c CONNECTION (b TO a) ON DELET
 --                                                  ^^^^^^^^^^ storage.modifier.tsql
 --                                                                   ^ meta.table-name.sql
 --                                                                      ^^ keyword.other.sql
---                                                                                ^^^^^^^ storage.modifier.sql
+--                                                                                ^^^^^^^ keyword.other.sql
 
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CONNECTION ( <node table> TO <node table> ) (unterminated)
 ALTER TABLE e ADD CONSTRAINT c CONNECTION (a TO b)
@@ -5035,7 +5035,7 @@ ALTER TABLE e ADD CONNECTION (a TO b) ON DELETE CASCADE;
 --                                                     ^ - meta.statement - meta.table
 --                                    ^^ keyword.other.sql
 --                                       ^^^^^^ keyword.other.verb.sql - meta.statement.delete
---                                              ^^^^^^^ storage.modifier.sql
+--                                              ^^^^^^^ keyword.other.sql
 
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CONNECTION (incomplete)
 ALTER TABLE e ADD CONSTRAINT c CONNECTION
@@ -13876,15 +13876,15 @@ CREATE TABLE dbo.bought (
 --                                                             ^ punctuation.section.group.end.sql
 --                                                               ^^ keyword.other.sql
 --                                                                  ^^^^^^ keyword.other.verb.sql
---                                                                         ^^^^^^^ storage.modifier.sql
+--                                                                         ^^^^^^^ keyword.other.sql
     CONNECTION (a TO b) ON DELETE NO ACTION,
 --  ^^^^^^^^^^ storage.modifier.tsql
 --              ^ meta.table-name.sql
 --                ^^ keyword.other.sql
 --                      ^^ keyword.other.sql
 --                         ^^^^^^ keyword.other.verb.sql
---                                ^^ storage.modifier.sql
---                                   ^^^^^^ storage.modifier.sql
+--                                ^^ keyword.other.sql
+--                                   ^^^^^^ keyword.other.sql
     connection int,
 --  ^^^^^^^^^^ variable.other.member.declaration.sql
 --             ^^^ storage.type.sql

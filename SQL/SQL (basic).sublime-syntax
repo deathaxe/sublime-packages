@@ -6154,10 +6154,10 @@ contexts:
     # <referential action> ::= CASCADE | SET NULL | SET DEFAULT | RESTRICT | NO ACTION
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-action
     - match: \b(?i:cascade|restrict)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       pop: 1
     - match: \b(?i:no)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       set: maybe-no-action-keyword
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
@@ -6172,7 +6172,7 @@ contexts:
 
   maybe-no-action-keyword:
     - match: \b(?i:action)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 

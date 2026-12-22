@@ -6897,7 +6897,7 @@ CREATE TABLE t (
 --                                                 ^ punctuation.section.group.end.sql
 --                                                   ^^ keyword.other.sql
 --                                                      ^^^^^^ keyword.other.verb.sql
---                                                             ^^^^^^^ storage.modifier.sql
+--                                                             ^^^^^^^ keyword.other.sql
 );
 -- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end.sql
 
@@ -7271,11 +7271,11 @@ CREATE TABLE t (a INTEGER, FOREIGN KEY (a) REFERENCES u (a) ON UPDATE NO ACTION 
 --                                                        ^ punctuation.section.group.end.sql
 --                                                          ^^ keyword.other.sql
 --                                                             ^^^^^^ keyword.other.verb.sql
---                                                                    ^^ storage.modifier.sql
---                                                                       ^^^^^^ storage.modifier.sql
+--                                                                    ^^ keyword.other.sql
+--                                                                       ^^^^^^ keyword.other.sql
 --                                                                              ^^ keyword.other.sql
 --                                                                                 ^^^^^^ keyword.other.verb.sql
---                                                                                        ^^^^^^^^ storage.modifier.sql
+--                                                                                        ^^^^^^^^ keyword.other.sql
 --                                                                                                ^ punctuation.section.group.end.sql
 --                                                                                                 ^ punctuation.terminator.statement.sql
 
@@ -7300,8 +7300,8 @@ CREATE TABLE t (a INTEGER REFERENCES u ON UPDATE SET DEFAULT ON DELETE NO ACTION
 --                                                   ^^^^^^^ constant.language.default.sql
 --                                                           ^^ keyword.other.sql
 --                                                              ^^^^^^ keyword.other.verb.sql
---                                                                     ^^ storage.modifier.sql
---                                                                        ^^^^^^ storage.modifier.sql
+--                                                                     ^^ keyword.other.sql
+--                                                                        ^^^^^^ keyword.other.sql
 --                                                                              ^ punctuation.section.group.end.sql
 --                                                                               ^ punctuation.terminator.statement.sql
 
@@ -7693,7 +7693,7 @@ CREATE TABLE t (a INTEGER, FOREIGN KEY (a) REFERENCES u (a) MATCH FULL ON DELETE
 --                                                                ^^^^ storage.modifier.sql
 --                                                                     ^^ keyword.other.sql
 --                                                                        ^^^^^^ keyword.other.verb.sql
---                                                                               ^^^^^^^ storage.modifier.sql
+--                                                                               ^^^^^^^ keyword.other.sql
 --                                                                                      ^ punctuation.section.group.end.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
 
@@ -7880,12 +7880,12 @@ DEFAULT AS IDENTITY, b INT REFERENCES u ON DELETE NO
 --                                    ^ meta.table-name.sql
 --                                      ^^ keyword.other.sql
 --                                         ^^^^^^ keyword.other.verb.sql
---                                                ^^ storage.modifier.sql
+--                                                ^^ keyword.other.sql
 ACTION);
--- <- meta.statement.create.sql meta.table.sql storage.modifier.sql
+-- <- meta.statement.create.sql meta.table.sql keyword.other.sql
 --^^^^^ meta.statement.create.sql meta.table.sql
 --     ^ - meta.statement - meta.table
---^^^^ storage.modifier.sql
+--^^^^ keyword.other.sql
 --    ^ punctuation.section.group.end.sql
 --     ^ punctuation.terminator.statement.sql
 
