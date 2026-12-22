@@ -7483,6 +7483,10 @@ contexts:
     - match: \b(?i:optimize)\b
       scope: keyword.other.sql
       push: tsql-inside-optimize-for-clause
+    # see <table partition option>
+    - match: \b(?i:partition)\b
+      scope: keyword.other.sql
+      push: tsql-maybe-partition-column-group
     # see <table hint>: INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
     #   | FORCESEEK [ ( <expression> ( <column name> [ , ... ] ) ) ]
     - match: \b(?i:index|forceseek)\b
@@ -7619,6 +7623,30 @@ contexts:
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
+
+  tsql-maybe-partition-column-group:
+    # <table partition option> ::= PARTITION ( <column name> [ , ... ]
+    #   [ RANGE [ LEFT | RIGHT ] FOR VALUES ( [ <boundary value> [ , ... ] ] ) ] )
+    # <boundary value> ::= <expression>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-partition-column-group
+    - include: else-pop
+
+  tsql-inside-partition-column-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - match: \b(?i:range|for|values)\b
+      scope: keyword.other.sql
+    - match: \b(?i:left|right)\b
+      scope: storage.modifier.tsql
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: tsql-inside-partition-object-group
+    - include: comma-separators
+    - include: column-names
 
   tsql-maybe-partitions-group:
     # ( <range> [ , ... ] ) of TRUNCATE TABLE ... PARTITIONS, UPDATE STATISTICS ... RESAMPLE

@@ -30638,3 +30638,45 @@ SELECT a FROM t WITH (NOLOCK)/* c */ WHERE a = 1;
 --              ^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
 --                           ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause
 --                           ^^^^^^^ comment.block.sql - meta.clause
+
+-- CREATE TABLE <table name> WITH ( PARTITION ( <column name> RANGE ... ) ) AS <query>
+CREATE TABLE t WITH (PARTITION (dat RANGE RIGHT FOR VALUES (1, 2))) AS SELECT 1;
+--                   ^^^^^^^^^ keyword.other.sql
+--                              ^^^ meta.column-name.sql - variable.parameter
+--                                  ^^^^^ keyword.other.sql
+--                                        ^^^^^ storage.modifier.tsql
+--                                              ^^^ keyword.other.sql
+--                                                  ^^^^^^ keyword.other.sql
+--                                                          ^ constant.numeric
+
+-- CREATE TABLE <table name> WITH ( PARTITION ( ... RANGE LEFT ... ) ) split over lines
+CREATE TABLE t WITH (PARTITION
+--                   ^^^^^^^^^ keyword.other.sql
+  (dat
+-- ^^^ meta.column-name.sql - variable.parameter
+  RANGE LEFT FOR VALUES (1)), DISTRIBUTION = ROUND_ROBIN) AS SELECT 1;
+--      ^^^^ storage.modifier.tsql
+--                            ^^^^^^^^^^^^ variable.parameter.sql
+
+-- CREATE EXTERNAL TABLE <table name> WITH ( PARTITION ( <column name> [ , ... ] ) ) AS <query>
+CREATE EXTERNAL TABLE t WITH (PARTITION (col, dat), LOCATION = 'x') AS SELECT 1;
+--                                       ^^^ meta.column-name.sql - variable.parameter
+--                                            ^^^ meta.column-name.sql - variable.parameter
+--                                                  ^^^^^^^^ variable.parameter.sql
+
+-- <table partition option> brackets, commas and boundary values
+CREATE TABLE t WITH (PARTITION (a, b RANGE FOR VALUES (1, 2))) AS SELECT 1;
+--                   ^^^^^^^^^ keyword.other.sql
+--                             ^ meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+--                               ^ meta.group.sql meta.group.sql punctuation.separator
+--                                                    ^ meta.group.sql meta.group.sql meta.group.sql punctuation.section.group.begin.sql
+
+-- <table partition option> without column list
+CREATE TABLE t WITH (PARTITION, HEAP) AS SELECT 1;
+--                   ^^^^^^^^^ keyword.other.sql
+--                            ^ punctuation.separator - meta.group meta.group
+
+-- <table partition option> unterminated, followed by a statement
+CREATE TABLE t WITH (PARTITION (a
+SELECT 1;
+--^^^^ keyword.other.verb.sql - meta.group
