@@ -19855,6 +19855,201 @@ GRANT ALTER RESOURCES, ALTER SETTINGS TO u;
 --                                    ^^ keyword.other.sql
 --                                       ^ meta.role-name.sql
 
+-- GRANT <permission> ON EXTERNAL LANGUAGE :: <language name> TO <principal>  (spaced)
+GRANT CONTROL ON EXTERNAL LANGUAGE ::Java TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                            ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^^^^ keyword.other.noun.sql
+--                                 ^^ punctuation.accessor.double-colon.tsql
+--                                   ^^^^ meta.other-name.sql
+--                                        ^^ keyword.other.sql
+--                                           ^ meta.role-name.sql
+
+-- GRANT <permission> ON SERVER ROLE :: <role name> TO <principal>  (spaced)
+GRANT CONTROL ON SERVER ROLE :: r TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                    ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^ keyword.other.noun.sql
+--                      ^^^^ keyword.other.noun.sql
+--                           ^^ punctuation.accessor.double-colon.tsql
+--                              ^ meta.role-name.sql
+--                                ^^ keyword.other.sql
+--                                   ^ meta.role-name.sql
+
+-- GRANT <permission> ON MESSAGE TYPE :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON MESSAGE TYPE :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^ keyword.other.noun.sql
+--                       ^^^^ keyword.other.noun.sql
+--                            ^^ punctuation.accessor.double-colon.tsql
+--                               ^ meta.other-name.sql
+--                                 ^^ keyword.other.sql
+--                                    ^ meta.role-name.sql
+
+-- GRANT <permission> ON REMOTE SERVICE BINDING :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON REMOTE SERVICE BINDING :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                               ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^ keyword.other.noun.sql
+--                      ^^^^^^^ keyword.other.noun.sql
+--                              ^^^^^^^ keyword.other.noun.sql
+--                                      ^^ punctuation.accessor.double-colon.tsql
+--                                         ^ meta.other-name.sql
+--                                           ^^ keyword.other.sql
+--                                              ^ meta.role-name.sql
+
+-- GRANT <permission> ON SERVICE :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON SERVICE :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^ keyword.other.noun.sql
+--                       ^^ punctuation.accessor.double-colon.tsql
+--                          ^ meta.other-name.sql
+--                            ^^ keyword.other.sql
+--                               ^ meta.role-name.sql
+
+-- GRANT <permission> ON APPLICATION ROLE :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON APPLICATION ROLE :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^^^^^ keyword.other.noun.sql
+--                           ^^^^ keyword.other.noun.sql
+--                                ^^ punctuation.accessor.double-colon.tsql
+--                                   ^ meta.role-name.sql
+--                                     ^^ keyword.other.sql
+--                                        ^ meta.role-name.sql
+
+-- GRANT <permission> ON FULLTEXT STOPLIST :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON FULLTEXT STOPLIST :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                          ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^^^^ keyword.other.noun.sql
+--                                 ^^ punctuation.accessor.double-colon.tsql
+--                                    ^ meta.other-name.sql
+--                                      ^^ keyword.other.sql
+--                                         ^ meta.role-name.sql
+
+-- GRANT <permission> ON SEARCH PROPERTY LIST :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON SEARCH PROPERTY LIST :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                             ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^ keyword.other.noun.sql
+--                      ^^^^^^^^ keyword.other.noun.sql
+--                               ^^^^ keyword.other.noun.sql
+--                                    ^^ punctuation.accessor.double-colon.tsql
+--                                       ^ meta.other-name.sql
+--                                         ^^ keyword.other.sql
+--                                            ^ meta.role-name.sql
+
+-- GRANT <permission> ON XML SCHEMA COLLECTION :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON XML SCHEMA COLLECTION :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                              ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^ keyword.other.noun.sql
+--                   ^^^^^^ keyword.other.noun.sql
+--                          ^^^^^^^^^^ keyword.other.noun.sql
+--                                     ^^ punctuation.accessor.double-colon.tsql
+--                                        ^ meta.other-name.sql
+--                                          ^^ keyword.other.sql
+--                                             ^ meta.role-name.sql
+
+-- GRANT <permission> ON SCHEMA COLLECTION :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON SCHEMA COLLECTION :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                          ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^ keyword.other.noun.sql
+--                      ^^^^^^^^^^ keyword.other.noun.sql
+--                                 ^^ punctuation.accessor.double-colon.tsql
+--                                    ^ meta.other-name.sql
+--                                      ^^ keyword.other.sql
+--                                         ^ meta.role-name.sql
+
+-- GRANT <permission> ON AVAILABILITY GROUP :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON AVAILABILITY GROUP :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^^^^^^ keyword.other.noun.sql
+--                            ^^^^^ keyword.other.noun.sql
+--                                  ^^ punctuation.accessor.double-colon.tsql
+--                                     ^ meta.other-name.sql
+--                                       ^^ keyword.other.sql
+--                                          ^ meta.role-name.sql
+
+-- GRANT <permission> ON SCHEMA :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON SCHEMA :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^ keyword.other.noun.sql
+--                      ^^ punctuation.accessor.double-colon.tsql
+--                         ^ meta.database-name.sql
+--                           ^^ keyword.other.sql
+--                              ^ meta.role-name.sql
+
+-- GRANT <permission> ON LOGIN :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON LOGIN :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^ keyword.other.noun.sql
+--                     ^^ punctuation.accessor.double-colon.tsql
+--                        ^ meta.role-name.sql
+--                          ^^ keyword.other.sql
+--                             ^ meta.role-name.sql
+
+-- GRANT <permission> ON OBJECT :: <name> TO <principal>  (spaced)
+GRANT CONTROL ON OBJECT :: x TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ keyword.other.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^ keyword.other.noun.sql
+--                      ^^ punctuation.accessor.double-colon.tsql
+--                         ^ meta.table-name.sql
+--                           ^^ keyword.other.sql
+--                              ^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- IF statements
 -- ----------------------------------------------------------------------------

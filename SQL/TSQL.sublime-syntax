@@ -5460,21 +5460,21 @@ contexts:
   tsql-qualified-identifier:
     # <class type> ::= LOGIN | DATABASE | OBJECT | ROLE | SCHEMA | USER
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#syntax
-    - match: \b(?i:(database|schema))(::)
+    - match: \b(?i:(database|schema))\s*(::)
       captures:
         1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
       set:
         - database-name-meta
         - single-identifier
-    - match: \b(?i:({{role_object_types}}))(::)
+    - match: \b(?i:({{role_object_types}}))\s*(::)
       captures:
         1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
       set:
         - role-name-meta
         - single-identifier
-    - match: \b(?i:(object))(::)
+    - match: \b(?i:(object))\s*(::)
       captures:
         1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
@@ -5482,19 +5482,19 @@ contexts:
     # <class type> of Service Broker securables: CONTRACT | MESSAGE TYPE
     #   | REMOTE SERVICE BINDING | ROUTE | SERVICE (single words take the rule below)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-service-broker-permissions-transact-sql
-    - match: \b(?i:message(?=\s+type::)|remote(?=\s+service\s+binding::)|service(?=\s+binding::))\b
+    - match: \b(?i:message(?=\s+type\s*::)|remote(?=\s+service\s+binding\s*::)|service(?=\s+binding\s*::))\b
       scope: keyword.other.noun.sql
     # <class type> of EXTERNAL LANGUAGE | EXTERNAL MODEL securables
     #   (GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::<language name>, GRANT EXECUTE ON
     #   EXTERNAL MODEL::<external model name>)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql#permissions
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
-    - match: \b(?i:external(?=\s+(?:language|model)::))\b
+    - match: \b(?i:external(?=\s+(?:language|model)\s*::))\b
       scope: keyword.other.noun.sql
     # <class type> of application and server roles (APPLICATION ROLE | SERVER ROLE)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-principal-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
-    - match: \b(?i:(?:application|server)(?=\s+role::))\b
+    - match: \b(?i:(?:application|server)(?=\s+role\s*::))\b
       scope: keyword.other.noun.sql
     # <class type> of full-text and XML securables (FULLTEXT CATALOG | FULLTEXT STOPLIST
     #   | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION)
@@ -5502,14 +5502,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-search-property-list-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-xml-schema-collection-permissions-transact-sql
     - match: |-
-        \b(?xi: fulltext(?=\s+(?:catalog|stoplist)::) | search(?=\s+property\s+list::)
-        | property(?=\s+list::) | xml(?=\s+schema\s+collection::) | schema(?=\s+collection::) )\b
+        \b(?xi: fulltext(?=\s+(?:catalog|stoplist)\s*::) | search(?=\s+property\s+list\s*::)
+        | property(?=\s+list\s*::) | xml(?=\s+schema\s+collection\s*::) | schema(?=\s+collection\s*::) )\b
       scope: keyword.other.noun.sql
     # <class type> of availability groups (AVAILABILITY GROUP)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
-    - match: \b(?i:availability(?=\s+group::))\b
+    - match: \b(?i:availability(?=\s+group\s*::))\b
       scope: keyword.other.noun.sql
-    - match: \b(?i:(\w+))(::)
+    - match: \b(?i:(\w+))\s*(::)
       captures:
         1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
