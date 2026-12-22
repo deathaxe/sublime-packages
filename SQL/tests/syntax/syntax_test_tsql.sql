@@ -3850,7 +3850,7 @@ ALTER ROUTE r WITH LIFETIME = 10
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.alter.sql - meta.route - meta.clause.with.sql
 --^^^^^^ meta.statement.select.sql - meta.statement.alter.sql - meta.route - meta.clause.with.sql
---^^^^ - constant.language.with.tsql
+--^^^^ - variable.parameter
 
 -- ----------------------------------------------------------------------------
 -- ALTER RULE statements
