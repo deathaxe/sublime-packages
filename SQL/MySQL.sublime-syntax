@@ -3039,7 +3039,7 @@ contexts:
       scope: storage.modifier.mysql
       set: mysql-maybe-user-random-password
     - match: \b(?i:password)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
     - include: maybe-single-string
 
   mysql-maybe-user-random-password:

@@ -3530,7 +3530,7 @@ ALTER USER IF EXISTS
 --  ^^^^^ meta.role-name.sql
 --        ^^^^^^^^^^ keyword.other.sql
 --                   ^^ keyword.other.sql
---                      ^^^^^^^^ storage.modifier.sql
+--                      ^^^^^^^^ variable.parameter.sql
 --                               ^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                              ^ punctuation.separator.sequence.sql
 
@@ -9859,7 +9859,7 @@ CREATE USER IF NOT EXISTS
 --             ^ punctuation.definition.identifier.end.sql
 --               ^^^^^^^^^^ keyword.other.sql
 --                          ^^ keyword.other.sql
---                             ^^^^^^^^ storage.modifier.sql
+--                             ^^^^^^^^ variable.parameter.sql
 --                                      ^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                     ^ punctuation.separator.sequence.sql
 
@@ -13783,7 +13783,7 @@ GRANT ALTER ROUTINE ON PROCEDURE *.* TO user1 IDENTIFIED BY PASSWORD 'password_h
 --                                      ^^^^^ meta.role-name.sql
 --                                            ^^^^^^^^^^ keyword.other.sql
 --                                                       ^^ keyword.other.sql
---                                                          ^^^^^^^^ storage.modifier.sql
+--                                                          ^^^^^^^^ variable.parameter.sql
 --                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                    ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
