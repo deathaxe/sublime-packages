@@ -47,6 +47,13 @@ contexts:
     - include: create-translation
     - include: create-type
 
+###[ DDL CREATE SCHEMA STATEMENTS ]############################################
+
+  inside-create-schema-statement:
+    # <create schema statement> ::= <schema definition>
+    - meta_prepend: true
+    - include: schema-character-set-or-path-clauses
+
 ###[ DDL DROP STATEMENTS ]#####################################################
 
   maybe-drop-target:

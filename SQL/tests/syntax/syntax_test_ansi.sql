@@ -6558,6 +6558,38 @@ CREATE SCHEMA AUTHORIZATION u;
 --                          ^ meta.role-name.sql
 --                           ^ punctuation.terminator.statement.sql
 
+-- CREATE SCHEMA <schema name> AUTHORIZATION <role name> DEFAULT CHARACTER SET <character set name> PATH <schema name list>
+CREATE SCHEMA s AUTHORIZATION u DEFAULT CHARACTER SET utf8 PATH a, b;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                                                                  ^ - meta.statement
+--                            ^ meta.role-name.sql
+--                              ^^^^^^^ keyword.other.sql
+--                                      ^^^^^^^^^ keyword.other.sql
+--                                                ^^^ keyword.other.sql
+--                                                    ^^^^ constant.other.sql
+--                                                         ^^^^ keyword.other.sql
+--                                                              ^ meta.database-name.sql
+--                                                               ^ punctuation.separator.sequence.sql
+--                                                                 ^ meta.database-name.sql
+
+-- CREATE SCHEMA <schema name> PATH <schema name> DEFAULT CHARACTER SET <character set name> <schema element>
+CREATE SCHEMA s PATH a DEFAULT CHARACTER SET utf8 CREATE TABLE t (a INT);
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                                                ^^^^^^^ meta.statement.create.sql - meta.schema
+--                                                       ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.schema
+--                                                                      ^ - meta.statement
+--              ^^^^ keyword.other.sql
+--                   ^ meta.database-name.sql
+--                     ^^^^^^^ keyword.other.sql
+--                             ^^^^^^^^^ keyword.other.sql
+--                                       ^^^ keyword.other.sql
+--                                           ^^^^ constant.other.sql
+--                                                ^^^^^^ keyword.other.verb.sql
+
 -- CREATE SCHEMA (incomplete: the schema name is missing)
 CREATE SCHEMA ;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema

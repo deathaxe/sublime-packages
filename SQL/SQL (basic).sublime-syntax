@@ -798,7 +798,7 @@ contexts:
 
   create-schema:
     # <schema definition> ::= CREATE SCHEMA <schema name clause>
-    #   [ <schema element> ... ]
+    #   [ <schema character set or path clause> ] [ <schema element> ... ]
     # <schema name clause> ::= <schema name> | AUTHORIZATION <role name>
     #   | <schema name> AUTHORIZATION <role name>
     # <schema element> ::= <create table statement> | <create view statement> | <domain definition>
@@ -832,6 +832,21 @@ contexts:
     - match: \b(?i:authorization)\b
       scope: keyword.other.sql
       push: expect-role-name
+
+  schema-character-set-or-path-clauses:
+    # used by ANSI SQL
+    # <schema character set or path clause> ::= DEFAULT <character set clause>
+    #   | PATH <schema name> [ , ... ] (one or both, in any order)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-character-set-or-path
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#path-specification
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
+    - match: \b(?i:path)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-database-name-list
+        - expect-database-name
+    - include: character-set-clauses
 
   maybe-schema-creation-name:
     - match: (?=\b(?i:authorization)\b)
@@ -9517,7 +9532,7 @@ contexts:
     - include: immediately-pop
 
   maybe-database-name-list:
-    # used by PostgreSQL and T-SQL
+    # used by ANSI SQL, PostgreSQL and T-SQL
     # <database name> [ , ... ] (after the first name)
     - match: ','
       scope: punctuation.separator.sequence.sql
