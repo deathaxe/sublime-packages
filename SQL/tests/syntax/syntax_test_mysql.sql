@@ -3027,6 +3027,98 @@ ALTER TABLE t ENGINE 'MyISAM';
 -- <- meta.statement.alter.sql keyword.other.verb.sql
 --                    ^^^^^^^ support.constant.sql
 
+-- ALTER TABLE <table name> ENABLE KEYS
+ALTER TABLE t ENABLE KEYS;
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                       ^ - meta.statement
+--            ^^^^^^ keyword.other.verb.sql
+--                   ^^^^ keyword.other.sql - keyword.other.verb
+
+-- ALTER TABLE <table name> DISABLE KEYS , FORCE
+ALTER TABLE t DISABLE KEYS, FORCE;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                               ^ - meta.statement
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^ keyword.other.sql - keyword.other.verb
+--                          ^^^^^ keyword.other.verb.sql
+
+-- ALTER TABLE <table name> CONVERT TO CHARACTER SET <charset name>
+ALTER TABLE t CONVERT TO CHARACTER SET utf8mb4;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                            ^ - meta.statement
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^ keyword.other.sql - keyword.other.verb
+--                       ^^^^^^^^^ variable.parameter.sql
+--                                 ^^^ variable.parameter.sql
+
+-- ALTER TABLE <table name> CONVERT PARTITION <partition name> TO TABLE <table name>
+ALTER TABLE t CONVERT PARTITION p TO TABLE u;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                          ^ - meta.statement
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^^^^^^ keyword.other.sql - keyword.other.verb
+--                              ^ meta.partition-name.sql
+--                                ^^ keyword.other.sql - keyword.other.verb
+--                                   ^^^^^ keyword.other.sql - keyword.other.verb
+--                                         ^ meta.table-name.sql
+
+-- ALTER TABLE <table name> ORDER BY <column name> [ ASC | DESC ] , ...
+ALTER TABLE t ORDER BY a DESC, b;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                              ^ - meta.statement
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^ keyword.other.sql - keyword.other.verb
+--                     ^ meta.column-name.sql
+--                       ^^^^ keyword.other.sql - keyword.other.verb
+--                             ^ meta.column-name.sql
+
+-- ALTER TABLE <table name> UPGRADE PARTITIONING
+ALTER TABLE t UPGRADE PARTITIONING;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                ^ - meta.statement
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^^^^^^^^^ keyword.other.sql - keyword.other.verb
+
+-- ALTER TABLE <table name> TRUNCATE PARTITION <partition name>
+ALTER TABLE t TRUNCATE PARTITION p;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                ^ - meta.statement
+--            ^^^^^^^^ keyword.other.verb.sql
+--                     ^^^^^^^^^ keyword.other.sql - keyword.other.verb
+--                               ^ meta.partition-name.sql
+
+-- ALTER TABLE <table name> ENABLE (incomplete) , FORCE
+ALTER TABLE t ENABLE, FORCE;
+--                    ^^^^^ keyword.other.verb.sql
+
+-- ALTER TABLE <table name> UPGRADE (incomplete) , FORCE
+ALTER TABLE t UPGRADE, FORCE;
+--                     ^^^^^ keyword.other.verb.sql
+
+-- ALTER TABLE <table name> ORDER BY <column name> , ... (unterminated)
+ALTER TABLE t ORDER BY a, b
+--                      ^ punctuation.separator.sequence.sql
+--                        ^ meta.column-name.sql
+SELECT 1;
+-- <- keyword.other.verb.sql - meta.statement.alter
+
+-- ALTER TABLE <table name> ORDER BY (unterminated, followed by BEGIN)
+ALTER TABLE t ORDER BY a
+--                     ^ meta.column-name.sql
+BEGIN;
+-- <- - meta.statement.alter - meta.column-name
+
+-- ALTER TABLE <table name> ENABLE KEYS (KEYS is reserved)
+ALTER TABLE t ENABLE KEYS keys;
+--                   ^^^^ keyword.other.sql
+--                        ^^^^ keyword.other.sql
+
+-- ALTER TABLE <table name> UPGRADE PARTITIONING (one keyword only)
+ALTER TABLE t UPGRADE PARTITIONING partitioning;
+--                    ^^^^^^^^^^^^ keyword.other.sql
+--                                 ^^^^^^^^^^^^ - keyword.other
+
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------

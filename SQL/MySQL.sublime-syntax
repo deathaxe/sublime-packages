@@ -696,6 +696,25 @@ contexts:
     - match: \b(?i:rename)\b
       scope: keyword.other.verb.sql
       push: mysql-alter-table-rename-target
+    # <alter option> ::= { DISABLE | ENABLE } KEYS | FORCE | UPGRADE PARTITIONING
+    #   | CONVERT TO CHARACTER SET <charset name> [ COLLATE <collation name> ]
+    #   | ORDER BY <column name> [ , ... ]
+    #   | CONVERT PARTITION <partition name> TO TABLE <table name>
+    #   | CONVERT TABLE <table name> TO <partition definition>
+    - match: \b(?i:enable|disable)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-keys-keyword
+    - match: \b(?i:force)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:upgrade)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-partitioning-keyword
+    - match: \b(?i:convert)\b
+      scope: keyword.other.verb.sql
+      push: mysql-inside-alter-table-convert-clause
+    - match: \b(?i:order)\b
+      scope: keyword.other.verb.sql
+      push: [mysql-inside-alter-table-order-clause, maybe-by-keyword]
     # drop args
     # <drop behavior> ::= CASCADE | RESTRICT
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
@@ -928,6 +947,23 @@ contexts:
         - maybe-to
         - maybe-assignment-as
 
+  mysql-inside-alter-table-convert-clause:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+    - match: \b(?i:partition)\b
+      scope: keyword.other.sql
+      push: expect-partition-name
+    - match: \b(?i:table)\b
+      scope: keyword.other.sql
+      push: expect-table-name
+    - include: else-pop
+
+  mysql-inside-alter-table-order-clause:
+    - include: sort-order-keywords
+    - include: comma-separators
+    - include: pop-before-reserved-word
+    - include: column-names
+
   mysql-inside-alter-table-partition-action:
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
@@ -949,6 +985,18 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-partition-name
+    - include: else-pop
+
+  mysql-maybe-keys-keyword:
+    # (KEYS is reserved: no name, however often it occurs)
+    - match: \b(?i:keys)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+  mysql-maybe-partitioning-keyword:
+    - match: \b(?i:partitioning)\b
+      scope: keyword.other.sql
+      pop: 1
     - include: else-pop
 
 ###[ DDL ALTER TABLESPACE STATEMENTS ]#########################################
@@ -4232,7 +4280,7 @@ variables:
   insert_methods: (?i:no|first|last)
   partition_commands: |-
     (?xi: analyze | check | coalesce | discard | exchange | import | optimize | rebuild
-    | remove | reorganize | repair )
+    | remove | reorganize | repair | truncate )
   partition_parameters: (?i:max_rows|min_rows|nodegroup)
   partition_types: (?i:hash|range|list)
   table_parameters: |-
