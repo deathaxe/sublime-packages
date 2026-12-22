@@ -3895,8 +3895,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-order-clause
     - include: partition-or-order-keywords
     - include: sort-order-keywords
-    # <window frame clause> ::= <window frame units> <window frame extent>
-    #   [ <window frame exclusion> ]
+    # <window frame clause> ::= [ <row pattern measures> ] <window frame units>
+    #   <window frame extent> [ <window frame exclusion> ] [ <row pattern common syntax> ]
     # <window frame units> ::= ROWS | RANGE | GROUPS
     # <window frame extent> ::= <window frame start> | <window frame between>
     # <window frame start> ::= UNBOUNDED PRECEDING | <window frame preceding> | CURRENT ROW
@@ -7741,16 +7741,38 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: partition-or-order-keywords
-    - match: \b{{match_recognize_keywords}}\b
-      scope: keyword.other.sql
-    - match: \b{{match_recognize_option_keywords}}\b
-      scope: keyword.other.sql
-      push: maybe-match-recognize-option-keyword
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
         - with-clause-meta
         - inside-match-recognize-with-clause
+    - include: row-pattern-clauses
+    - include: sort-order-keywords
+    - include: expressions-or-column-names
+    - include: reserved-words
+
+  inside-match-recognize-with-clause:
+    # <match recognize with clause> ::= WITH UNMATCHED ROWS
+    # see <row pattern rows per match>: ALL ROWS PER MATCH WITH UNMATCHED ROWS
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-empty-match-handling
+    - match: \b(?i:unmatched)\b
+      scope: storage.modifier.sql
+    - include: maybe-rows
+
+  row-pattern-clauses:
+    # used by MATCH_RECOGNIZE and window specifications of ANSI SQL
+    # <row pattern clause> ::= <row pattern measures> | <row pattern common syntax>
+    # <row pattern measures> ::= MEASURES <expression> AS <column name> [ , ... ]
+    # <row pattern common syntax> ::= [ AFTER MATCH <row pattern skip to> ] [ INITIAL | SEEK ]
+    #   PATTERN ( <row pattern> ) [ SUBSET <row pattern subset item> [ , ... ] ]
+    #   DEFINE <row pattern definition list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-measures
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-common-syntax
+    - match: \b{{match_recognize_keywords}}\b
+      scope: keyword.other.sql
+    - match: \b{{match_recognize_option_keywords}}\b
+      scope: keyword.other.sql
+      push: maybe-match-recognize-option-keyword
     - match: \b(?i:pattern)\b
       scope: keyword.other.sql
       push: maybe-row-pattern-group
@@ -7772,17 +7794,6 @@ contexts:
         - maybe-assignment-as
         - row-pattern-variable-meta
         - single-identifier
-    - include: sort-order-keywords
-    - include: expressions-or-column-names
-    - include: reserved-words
-
-  inside-match-recognize-with-clause:
-    # <match recognize with clause> ::= WITH UNMATCHED ROWS
-    # see <row pattern rows per match>: ALL ROWS PER MATCH WITH UNMATCHED ROWS
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-empty-match-handling
-    - match: \b(?i:unmatched)\b
-      scope: storage.modifier.sql
-    - include: maybe-rows
 
   maybe-match-recognize-option-keyword:
     # <row pattern rows per match> ::= ONE ROW PER MATCH | ALL ROWS PER MATCH

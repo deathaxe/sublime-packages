@@ -91,6 +91,19 @@ contexts:
     - meta_prepend: true
     - include: join-clauses
 
+###[ DML WINDOW CLAUSES ]######################################################
+
+  inside-window-specification:
+    # see <window specification details>
+    - meta_prepend: true
+    - include: row-pattern-clauses
+
+  maybe-existing-window-name:
+    # (MEASURES starts the <window frame clause>)
+    - meta_prepend: true
+    - match: (?=\b(?i:measures)\b)
+      pop: 1
+
 ###[ CONTROL STATEMENTS ]######################################################
 
   control-statement:

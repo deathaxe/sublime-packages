@@ -15746,6 +15746,59 @@ UNION
 --              ^ punctuation.section.group.end.sql
 --               ^ punctuation.terminator.statement.sql
 
+-- <window definition> ::= <window name> AS ( MEASURES <row pattern measure list> <window frame units> <window frame extent> <row pattern common syntax> )
+SELECT 1 FROM t WINDOW w AS (MEASURES FIRST(c) AS d ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING AFTER MATCH SKIP TO NEXT ROW SEEK PATTERN (A B+) SUBSET U = (A, B) DEFINE B AS x > 1);
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                          ^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                    ^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql support.function.sql
+--                                         ^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.group meta.group
+--                                                                                                                                     ^^^^^^ meta.statement.select.sql meta.group.sql meta.group.row-pattern.sql - meta.function-call
+--                                                                                                                                           ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.group meta.group
+--                                                                                                                                                       ^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.function-call
+--                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
+--                                                                                                                                                                                ^ - meta.statement
+--                     ^ entity.name.window.sql
+--                           ^^^^^^^^ keyword.other.sql
+--                                             ^^ keyword.operator.assignment.as.sql
+--                                                ^ meta.alias.column.sql
+--                                                  ^^^^ keyword.other.sql
+--                                                       ^^^^^^^ keyword.other.sql
+--                                                                                           ^^^^^ keyword.other.sql
+--                                                                                                 ^^^^^ keyword.other.sql
+--                                                                                                       ^^^^ keyword.other.sql
+--                                                                                                            ^^ keyword.other.sql
+--                                                                                                               ^^^^ keyword.other.sql
+--                                                                                                                    ^^^ keyword.other.sql
+--                                                                                                                        ^^^^ keyword.other.sql
+--                                                                                                                             ^^^^^^^ keyword.other.sql
+--                                                                                                                                      ^ variable.other.pattern.sql
+--                                                                                                                                        ^ variable.other.pattern.sql
+--                                                                                                                                         ^ keyword.operator.quantifier.sql
+--                                                                                                                                            ^^^^^^ keyword.other.sql
+--                                                                                                                                                   ^ variable.other.pattern.sql
+--                                                                                                                                                     ^ keyword.operator.assignment.sql
+--                                                                                                                                                        ^ variable.other.pattern.sql
+--                                                                                                                                                           ^ variable.other.pattern.sql
+--                                                                                                                                                              ^^^^^^ keyword.other.sql
+--                                                                                                                                                                     ^ variable.other.pattern.sql
+--                                                                                                                                                                       ^^ keyword.operator.assignment.as.sql
+--                                                                                                                                                                          ^ meta.column-name.sql
+
+-- <window function> ::= <window function type> OVER ( <window order clause> MEASURES <row pattern measure list> <window frame units> <window frame extent> PATTERN ( <row pattern> ) DEFINE <row pattern definition> )
+SELECT d OVER (ORDER BY a MEASURES LAST(c) AS d ROWS CURRENT ROW PATTERN (A) DEFINE A AS b > 1) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                       ^^^ meta.statement.select.sql meta.group.sql meta.group.row-pattern.sql - meta.function-call
+--                                                                          ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
+--                                                                                             ^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                                                    ^ - meta.statement
+--                        ^^^^^^^^ keyword.other.sql
+--                                                               ^^^^^^^ keyword.other.sql
+--                                                                           ^^^^^^ keyword.other.sql
+--                                                                                  ^ variable.other.pattern.sql
+
 -- <window clause> ::= WINDOW <window definition> , <window definition>
 SELECT SUM(x) OVER w2 FROM t WINDOW w1 AS (PARTITION BY a), w2 AS (w1 ORDER BY b);
 -- <- meta.statement.select.sql keyword.other.verb.sql
