@@ -13313,6 +13313,91 @@ DROP LANGUAGE l;
 --             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP MATERIALIZED VIEW statements
+-- ----------------------------------------------------------------------------
+
+-- DROP MATERIALIZED VIEW <view name> [ , ... ]
+DROP MATERIALIZED VIEW foo, bar, "baz";
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.view
+--                ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                                    ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^^^^^^^^^ keyword.other.sql
+--                ^^^^ keyword.other.sql
+--                     ^^^ meta.other-name.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^^ meta.other-name.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^^^^^ meta.other-name.sql
+--                               ^ punctuation.definition.identifier.begin.sql
+--                                   ^ punctuation.definition.identifier.end.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- DROP MATERIALIZED VIEW <view name> [ , ... ] CASCADE
+DROP MATERIALIZED VIEW IF EXISTS foo, bar, baz CASCADE;
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.view
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                                             ^^^^^^^ meta.statement.drop.sql - meta.view
+--                                                    ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^^^^^^^^^ keyword.other.sql
+--                ^^^^ keyword.other.sql
+--                     ^^ keyword.control.conditional.if.sql
+--                        ^^^^^^ support.function.sql
+--                               ^^^ meta.other-name.sql
+--                                  ^ punctuation.separator.sequence.sql
+--                                    ^^^ meta.other-name.sql
+--                                       ^ punctuation.separator.sequence.sql
+--                                         ^^^ meta.other-name.sql
+--                                             ^^^^^^^ keyword.other.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- DROP MATERIALIZED VIEW <view name> [ , ... ] RESTRICT
+DROP MATERIALIZED VIEW IF EXISTS foo, bar, baz RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.view
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                                             ^^^^^^^^ meta.statement.drop.sql - meta.view
+--                                                     ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^^^^^^^^^ keyword.other.sql
+--                ^^^^ keyword.other.sql
+--                     ^^ keyword.control.conditional.if.sql
+--                        ^^^^^^ support.function.sql
+--                               ^^^ meta.other-name.sql
+--                                  ^ punctuation.separator.sequence.sql
+--                                    ^^^ meta.other-name.sql
+--                                       ^ punctuation.separator.sequence.sql
+--                                         ^^^ meta.other-name.sql
+--                                             ^^^^^^^^ keyword.other.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+DROP
+    MATERIALIZED
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.view
+--  ^^^^^^^^^^^^ keyword.other.sql
+    VIEW
+--^^ meta.statement.drop.sql - meta.view
+--  ^^^^^ meta.statement.drop.sql meta.view.sql
+--  ^^^^ keyword.other.sql
+    IF
+--^^^^^ meta.statement.drop.sql meta.view.sql
+--  ^^ keyword.control.conditional.if.sql
+    EXISTS
+--^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--  ^^^^^^ support.function.sql
+    foo
+--^^^^^^ meta.statement.drop.sql meta.view.sql
+--  ^^^ meta.other-name.sql
+    CASCADE;
+--^^ meta.statement.drop.sql meta.view.sql
+--  ^^^^^^^ meta.statement.drop.sql - meta.view
+--  ^^^^^^^ keyword.other.sql
+--         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP OPERATOR statements
 -- ----------------------------------------------------------------------------
 
@@ -13860,6 +13945,34 @@ DROP USER mapper;
 --   ^^^^ keyword.other.sql
 --        ^^^^^^ meta.role-name.sql
 --              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP VIEW statements
+-- ----------------------------------------------------------------------------
+
+-- DROP VIEW <view name>
+DROP VIEW foo;
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--           ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^ keyword.other.sql
+--        ^^^ meta.other-name.sql
+--           ^ punctuation.terminator.statement.sql
+
+-- DROP VIEW <view name>
+DROP VIEW IF EXISTS foo;
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                     ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^ keyword.other.sql
+--        ^^ keyword.control.conditional.if.sql
+--           ^^^^^^ support.function.sql
+--                  ^^^ meta.other-name.sql
+--                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- EXECUTE statements

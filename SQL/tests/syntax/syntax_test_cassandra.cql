@@ -2986,6 +2986,26 @@ DROP MATERIALIZED VIEW IF EXISTS mv;
 --                               ^^ meta.other-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
+-- DROP MATERIALIZED VIEW IF EXISTS <view name>
+DROP
+    MATERIALIZED
+--^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.view
+--  ^^^^^^^^^^^^ keyword.other.sql
+    VIEW
+--^^ meta.statement.drop.sql - meta.view
+--  ^^^^^ meta.statement.drop.sql meta.view.sql
+--  ^^^^ keyword.other.sql
+    IF
+--^^^^^ meta.statement.drop.sql meta.view.sql
+--  ^^ keyword.control.conditional.if.sql
+    EXISTS
+--^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--  ^^^^^^ support.function.sql
+    foo;
+--^^^^^ meta.statement.drop.sql meta.view.sql
+--  ^^^ meta.other-name.sql
+--     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP ORDERING statements
 -- ----------------------------------------------------------------------------
