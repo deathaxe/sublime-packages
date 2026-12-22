@@ -26359,7 +26359,7 @@ SELECT * FROM t WITH (FORCESEEK);
 --            ^ meta.table-name.sql
 --              ^^^^ keyword.other.sql
 --                   ^ punctuation.section.group.begin.sql
---                    ^^^^^^^^^ variable.parameter.sql
+--                    ^^^^^^^^^ storage.modifier.tsql
 --                             ^ punctuation.section.group.end.sql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -27206,7 +27206,7 @@ SELECT a FROM t WITH (
 -- <- meta.statement.select.sql meta.clause.with.sql
 --^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
 --            ^ - meta.statement - meta.clause.with
---  ^^^^^^^^^ variable.parameter.sql
+--  ^^^^^^^^^ storage.modifier.tsql
 --           ^ punctuation.section.group.end.sql
 --            ^ punctuation.terminator.statement.sql
 
@@ -30685,3 +30685,12 @@ SELECT 1;
 CREATE TABLE t WITH (HEAP, DISTRIBUTION = ROUND_ROBIN) AS SELECT 1;
 --                   ^^^^ storage.modifier.tsql
 --                         ^^^^^^^^^^^^ variable.parameter.sql
+
+-- <table hint> ::= FORCESEEK is a flag without arguments
+SELECT * FROM t WITH (FORCESEEK);
+--                    ^^^^^^^^^ storage.modifier.tsql
+
+-- CHANGETABLE ( CHANGES <table name> , <last sync version> , FORCESEEK )
+SELECT * FROM CHANGETABLE(CHANGES t, 1, FORCESEEK) AS c;
+--                        ^^^^^^^ keyword.other.sql
+--                                      ^^^^^^^^^ storage.modifier.tsql

@@ -7233,6 +7233,8 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - match: \b{{table_function_keywords}}\b
       scope: keyword.other.sql
+    - match: \b(?i:forceseek)\b
+      scope: storage.modifier.tsql
     # see <predict function>: named arguments
     - match: \b(?i:data|model)\b
       scope: variable.parameter.sql
@@ -7489,7 +7491,7 @@ contexts:
       push: tsql-maybe-partition-column-group
     # see <table hint>: INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
     #   | FORCESEEK [ ( <expression> ( <column name> [ , ... ] ) ) ]
-    - match: \b(?i:index|forceseek)\b
+    - match: \b(?i:index\b|forceseek\b(?=\s*\())
       scope: variable.parameter.sql
       push: tsql-maybe-index-hint-value
     # see <governor action>
@@ -8122,7 +8124,7 @@ variables:
     (?xi: (?: current_ | session_ | system_ )? user )
   datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)
   datepart_names: (?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)
-  table_function_keywords: (?i:changes|forceseek|language|version)
+  table_function_keywords: (?i:changes|language|version)
   table_valued_functions: |-
     (?xi: openquery | string_split | generate_series | changetable | containstable
     | freetexttable )
@@ -8223,7 +8225,7 @@ variables:
     | unlimited | value | when_supported | windows )
   # options without a value (table hints, BACKUP | RESTORE, routine options)
   option_flags: |-
-    (?xi: {{legacy_table_hints}} | copy_only | dependents | encryption | forcescan
+    (?xi: {{legacy_table_hints}} | copy_only | dependents | encryption | forcescan | forceseek
     | heap | holdlock | native_compilation | no | noformat | noinit | norecovery | noskip
     | population | recompile | schemabinding | view_metadata )
   # <updatability clause> words of cursor declarations
