@@ -10086,7 +10086,7 @@ contexts:
     # MySQL <library code>)
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
-    - match: \$({{dollar_quote_tag}})\$
+    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
       scope: punctuation.definition.string.begin.sql
       push: inside-dollar-quoted-string
 
@@ -10096,14 +10096,14 @@ contexts:
     # MySQL <library code>)
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
-    - match: \$({{dollar_quote_tag}})\$
+    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: inside-dollar-quoted-string
 
   inside-dollar-quoted-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.dollar.sql
-    - match: \$(\1)\$
+    - match: '{{dollar_quote}}(\1){{dollar_quote}}'
       scope: punctuation.definition.string.end.sql
       pop: 1
 
@@ -10920,6 +10920,7 @@ variables:
 
   # Quotation marks: may be overidden for embedding in quoted strings
   backtick_quote: \`
+  dollar_quote: \$
   double_quote: \"
   single_quote: \'
 

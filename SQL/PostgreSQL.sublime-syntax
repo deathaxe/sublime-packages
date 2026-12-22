@@ -3471,7 +3471,7 @@ contexts:
     # <do statement> ::= DO [ LANGUAGE <language name> ] <code>
     # <code> ::= <dollar-quoted string constant>
     # https://www.postgresql.org/docs/current/sql-do.html
-    - match: \b(?i:do)\b(?=\s*(?:\$|\b(?i:language)\b|$))
+    - match: \b(?i:do)\b(?=\s*(?:{{dollar_quote}}|\b(?i:language)\b|$))
       scope: keyword.other.verb.sql
       set:
         - pgsql-do-meta
@@ -4101,11 +4101,11 @@ contexts:
     # <tag> ::= <identifier>
     # <string content> ::= <character> ...
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
-    - match: \$(\w*)\$
+    - match: '{{dollar_quote}}(\w*){{dollar_quote}}'
       scope: meta.block.psql punctuation.section.block.begin.psql
       embed: pgsql-dollar-quoted-body
       embed_scope: meta.block.psql
-      escape: \$\1\$
+      escape: '{{dollar_quote}}\1{{dollar_quote}}'
       escape_captures:
         0: meta.block.psql punctuation.section.block.end.psql
 
@@ -4488,7 +4488,7 @@ contexts:
     # positional parameters of prepared statements and functions
     # <positional parameter> ::= $ <unsigned integer>
     # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-PARAMETERS-POSITIONAL
-    - match: (\$)\d+\b
+    - match: ({{dollar_quote}})\d+\b
       scope: variable.parameter.sql
       captures:
         1: punctuation.definition.variable.sql

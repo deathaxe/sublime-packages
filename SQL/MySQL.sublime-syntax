@@ -3233,7 +3233,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/stored-routines-js.html
     # note: JavaScript is not embedded, because it embeds SQL itself and the cycle
     #       exceeds the recursion limit in syntaxes embedding SQL via with_prototype
-    - match: (\$(\w*)\$)
+    - match: ({{dollar_quote}}(\w*){{dollar_quote}})
       scope: meta.block.mysql punctuation.section.block.begin.mysql
       set: mysql-inside-javascript-routine-body
     - match: '{{single_quote}}'
@@ -3255,7 +3255,7 @@ contexts:
   mysql-inside-javascript-routine-body:
     - meta_include_prototype: false
     - meta_content_scope: meta.block.mysql source.js.embedded.sql
-    - match: \$\2\$
+    - match: '{{dollar_quote}}\2{{dollar_quote}}'
       scope: meta.block.mysql punctuation.section.block.end.mysql
       pop: 1
 
@@ -4140,7 +4140,7 @@ contexts:
   statement-terminators:
     # $$ as custom statement delimiter, see <delimiter command>
     - meta_append: true
-    - match: '\$\$'
+    - match: '{{dollar_quote}}{2}'
       scope: punctuation.terminator.mysql
 
 ###[ VARIABLES ]###############################################################
