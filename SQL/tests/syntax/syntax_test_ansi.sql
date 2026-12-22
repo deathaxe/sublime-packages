@@ -10575,6 +10575,49 @@ GRANT SELECT, UPDATE (a) ON TABLE t TO PUBLIC;
 --                                     ^^^^^^ constant.language.public.sql
 --                                           ^ punctuation.terminator.statement.sql
 
+-- GRANT SELECT ( <privilege method list> ) , UPDATE ( <privilege column list> ) ON <table name> TO <grantee>
+GRANT SELECT (INSTANCE METHOD m (INT) FOR t, SPECIFIC FUNCTION f), UPDATE (a) ON t TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^ meta.statement.grant.sql - meta.group
+--           ^^^^^^^^^^ meta.statement.grant.sql meta.group.sql - meta.function
+--                     ^^^^^^^ meta.statement.grant.sql meta.group.sql meta.function.sql
+--                            ^ meta.statement.grant.sql meta.group.sql meta.function.identifier.sql
+--                             ^ meta.statement.grant.sql meta.group.sql meta.function.sql
+--                              ^^^^^ meta.statement.grant.sql meta.group.sql meta.function.parameters.sql meta.group.sql
+--                                   ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.group.sql - meta.function
+--                                                    ^^^^^^^^^ meta.statement.grant.sql meta.group.sql meta.function.sql
+--                                                             ^ meta.statement.grant.sql meta.group.sql meta.function.identifier.sql meta.procedure-name.sql
+--                                                              ^ meta.statement.grant.sql meta.group.sql - meta.function
+--                                                               ^^^^^^^^^ meta.statement.grant.sql - meta.group
+--                                                                        ^^^ meta.statement.grant.sql meta.group.sql - meta.function
+--                                                                           ^^^^^^^^^^ meta.statement.grant.sql - meta.group
+--                                                                                     ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.sql
+--           ^ punctuation.section.group.begin.sql
+--            ^^^^^^^^ keyword.other.noun.sql
+--                     ^^^^^^ keyword.other.noun.sql
+--                            ^ meta.procedure-name.sql
+--                               ^^^ storage.type.sql
+--                                    ^^^ keyword.other.sql
+--                                        ^ support.type.sql
+--                                         ^ punctuation.separator.sequence.sql
+--                                           ^^^^^^^^ keyword.other.noun.sql
+--                                                    ^^^^^^^^ keyword.other.noun.sql
+--                                                                 ^^^^^^ keyword.other.verb.sql
+--                                                                         ^ meta.column-name.sql
+
+-- GRANT SELECT ( <privilege column list> ) , DELETE ON <table name> TO <grantee>
+GRANT SELECT (a, b), DELETE ON t TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^ meta.statement.grant.sql - meta.group
+--           ^^^^^^ meta.statement.grant.sql meta.group.sql - meta.function
+--                 ^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.group
+--                                   ^ - meta.statement
+--    ^^^^^^ keyword.other.verb.sql
+--            ^ meta.column-name.sql
+--               ^ meta.column-name.sql
+--                   ^^^^^^ keyword.other.verb.sql
+
 -- GRANT EXECUTE ON SPECIFIC FUNCTION <specific name> TO <grantee>
 GRANT EXECUTE ON SPECIFIC FUNCTION f1 TO u;
 -- <- meta.statement.grant.sql keyword.other.verb.sql - meta.function

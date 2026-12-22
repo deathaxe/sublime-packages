@@ -134,6 +134,12 @@ contexts:
     - include: table-value-constructors
     - include: time-zone-expressions
 
+###[ ACCESS CONTROL EXPRESSIONS ]##############################################
+
+  user-privileges:
+    - meta_prepend: true
+    - include: select-privileges
+
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
   inside-function-call-argument-list:

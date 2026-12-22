@@ -5818,7 +5818,7 @@ contexts:
 
   user-privileges:
     # <object privileges> ::= ALL PRIVILEGES | <action> [ { , <action> }... ]
-    # <action> ::= SELECT | SELECT ( <column name list> )
+    # <action> ::= SELECT | SELECT ( <column name list> ) | SELECT ( <privilege method list> )
     #   | DELETE | INSERT [ ( <column name list> ) ]
     #   | UPDATE [ ( <column name list> ) ] | REFERENCES [ ( <column name list> ) ]
     #   | USAGE | TRIGGER | UNDER | EXECUTE
@@ -5856,6 +5856,35 @@ contexts:
       scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
+
+  select-privileges:
+    # used by ANSI SQL
+    # see <action>
+    - match: \b(?i:select)\b
+      scope: keyword.other.verb.sql
+      push: maybe-privilege-method-list
+
+  maybe-privilege-method-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-privilege-method-list
+    - include: else-pop
+
+  inside-privilege-method-list:
+    # <privilege method list> ::= <specific routine designator> [ , ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#privilege-method-list
+    # (or a <column name list>)
+    - meta_scope: meta.group.sql
+    - match: \b{{routine_type_modifiers}}\b
+      scope: keyword.other.noun.sql
+    - match: \b{{routine_types}}\b
+      scope: keyword.other.noun.sql
+      push:
+        - maybe-for-type-clause
+        - function-meta
+        - maybe-function-signature
+        - expect-function-signature-name
+    - include: inside-column-name-list
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
