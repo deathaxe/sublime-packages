@@ -27173,6 +27173,243 @@ SET TRANSACTION
 --  ^^^^^^^^ constant.language.transaction.tsql
 --          ^ punctuation.terminator.statement.sql
 
+-- SET ANSI_DEFAULTS { ON | OFF }
+SET ANSI_DEFAULTS ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                  ^ - meta.statement
+--  ^^^^^^^^^^^^^ constant.language.switch.tsql
+--                ^^ constant.language.boolean.true.sql
+
+-- SET ANSI_NULL_DFLT_OFF { ON | OFF }
+SET ANSI_NULL_DFLT_OFF ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                       ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
+--                     ^^ constant.language.boolean.true.sql
+
+-- SET ANSI_NULL_DFLT_ON { ON | OFF }
+SET ANSI_NULL_DFLT_ON ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                      ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
+--                    ^^ constant.language.boolean.true.sql
+
+-- SET ANSI_PADDING { ON | OFF }
+SET ANSI_PADDING ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                 ^ - meta.statement
+--  ^^^^^^^^^^^^ constant.language.switch.tsql
+--               ^^ constant.language.boolean.true.sql
+
+-- SET ARITHABORT { ON | OFF }
+SET ARITHABORT ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^ meta.statement.set.sql
+--               ^ - meta.statement
+--  ^^^^^^^^^^ constant.language.switch.tsql
+--             ^^ constant.language.boolean.true.sql
+
+-- SET ARITHIGNORE { ON | OFF }
+SET ARITHIGNORE ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                ^ - meta.statement
+--  ^^^^^^^^^^^ constant.language.switch.tsql
+--              ^^ constant.language.boolean.true.sql
+
+-- SET CONCAT_NULL_YIELDS_NULL { ON | OFF }
+SET CONCAT_NULL_YIELDS_NULL ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                            ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
+--                          ^^ constant.language.boolean.true.sql
+
+-- SET CURSOR_CLOSE_ON_COMMIT { ON | OFF }
+SET CURSOR_CLOSE_ON_COMMIT ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                           ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
+--                         ^^ constant.language.boolean.true.sql
+
+-- SET FMTONLY { ON | OFF }
+SET FMTONLY ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^ meta.statement.set.sql
+--            ^ - meta.statement
+--  ^^^^^^^ constant.language.switch.tsql
+--          ^^ constant.language.boolean.true.sql
+
+-- SET FORCEPLAN { ON | OFF }
+SET FORCEPLAN ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^ meta.statement.set.sql
+--              ^ - meta.statement
+--  ^^^^^^^^^ constant.language.switch.tsql
+--            ^^ constant.language.boolean.true.sql
+
+-- SET IMPLICIT_TRANSACTIONS { ON | OFF }
+SET IMPLICIT_TRANSACTIONS ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                          ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
+--                        ^^ constant.language.boolean.true.sql
+
+-- SET NUMERIC_ROUNDABORT { ON | OFF }
+SET NUMERIC_ROUNDABORT ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                       ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
+--                     ^^ constant.language.boolean.true.sql
+
+-- SET PARSEONLY { ON | OFF }
+SET PARSEONLY ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^ meta.statement.set.sql
+--              ^ - meta.statement
+--  ^^^^^^^^^ constant.language.switch.tsql
+--            ^^ constant.language.boolean.true.sql
+
+-- SET REMOTE_PROC_TRANSACTIONS { ON | OFF }
+SET REMOTE_PROC_TRANSACTIONS ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                             ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
+--                           ^^ constant.language.boolean.true.sql
+
+-- SET RESULT_SET_CACHING { ON | OFF }
+SET RESULT_SET_CACHING ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                       ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
+--                     ^^ constant.language.boolean.true.sql
+
+-- SET DATEFIRST <number>
+SET DATEFIRST 7;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.set.sql
+--             ^ - meta.statement
+--  ^^^^^^^^^ constant.language.switch.tsql
+--            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- SET DATEFORMAT <format>
+SET DATEFORMAT dmy;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                ^ - meta.statement
+--  ^^^^^^^^^^ constant.language.switch.tsql
+
+-- SET FIPS_FLAGGER <string literal>
+SET FIPS_FLAGGER 'FULL';
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                     ^ - meta.statement
+--  ^^^^^^^^^^^^ constant.language.switch.tsql
+
+-- SET LANGUAGE <language name>
+SET LANGUAGE us_english;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                     ^ - meta.statement
+--  ^^^^^^^^ constant.language.switch.tsql
+
+-- SET LOCK_TIMEOUT <number>
+SET LOCK_TIMEOUT 1800;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                   ^ - meta.statement
+--  ^^^^^^^^^^^^ constant.language.switch.tsql
+--               ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- SET QUERY_GOVERNOR_COST_LIMIT <number>
+SET QUERY_GOVERNOR_COST_LIMIT 0;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                             ^ - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.switch.tsql
+--                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- SET ROWCOUNT <number>
+SET ROWCOUNT 4;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^ meta.statement.set.sql
+--            ^ - meta.statement
+--  ^^^^^^^^ constant.language.switch.tsql
+--           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- SET TEXTSIZE <number>
+SET TEXTSIZE 2048;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^ meta.statement.set.sql
+--               ^ - meta.statement
+--  ^^^^^^^^ constant.language.switch.tsql
+--           ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- SET CONTEXT_INFO <binary constant>
+SET CONTEXT_INFO 0x01;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                   ^ - meta.statement
+--  ^^^^^^^^^^^^ constant.language.switch.tsql
+
+-- SET STATISTICS IO ON
+SET STATISTICS IO ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                  ^ - meta.statement
+--  ^^^^^^^^^^ constant.language.switch.tsql
+--             ^^ constant.language.switch.tsql
+--                ^^ constant.language.boolean.true.sql
+
+-- SET STATISTICS <statistics option> , ... OFF
+SET STATISTICS XML, PROFILE, TIME OFF;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                   ^ - meta.statement
+--  ^^^^^^^^^^ constant.language.switch.tsql
+--             ^^^ constant.language.switch.tsql
+--                ^ punctuation.separator.sequence.sql
+--                  ^^^^^^^ constant.language.switch.tsql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^^^ constant.language.switch.tsql
+--                                ^^^ constant.language.boolean.false.sql
+
+-- SET OFFSETS <offset keyword> , ... ON
+SET OFFSETS SELECT, FROM, ORDER, TABLE, PROCEDURE, STATEMENT, PARAM, EXECUTE ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                                                             ^ - meta.statement
+--  ^^^^^^^ constant.language.switch.tsql
+--          ^^^^^^ constant.language.tsql - keyword.other.verb
+--                  ^^^^ constant.language.tsql
+--                        ^^^^^ constant.language.tsql
+--                               ^^^^^ constant.language.tsql
+--                                      ^^^^^^^^^ constant.language.tsql
+--                                                 ^^^^^^^^^ constant.language.tsql
+--                                                            ^^^^^ constant.language.tsql
+--                                                                   ^^^^^^^ constant.language.tsql
+--                                                                           ^^ constant.language.boolean.true.sql
+
+-- SET STATISTICS (incomplete: ends before the next statement)
+SET STATISTICS
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.set
+
+-- SET OFFSETS (incomplete)
+SET OFFSETS;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--         ^ - meta.statement
+--  ^^^^^^^ constant.language.switch.tsql
+
 -- ----------------------------------------------------------------------------
 -- SETUSER statements
 -- ----------------------------------------------------------------------------

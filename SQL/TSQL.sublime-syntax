@@ -4984,11 +4984,24 @@ contexts:
     #   <expression>
     # <set option> ::= ANSI_NULLS | ANSI_WARNINGS | NOCOUNT | NOEXEC | QUOTED_IDENTIFIER
     #   | SHOWPLAN_ALL | SHOWPLAN_TEXT | SHOWPLAN_XML | XACT_ABORT | ...
+    # <set statistics statement> ::= SET STATISTICS <statistics option> [ , ... ] { ON | OFF }
+    # <statistics option> ::= IO | TIME | XML | PROFILE
+    # <set offsets statement> ::= SET OFFSETS <offset keyword> [ , ... ] { ON | OFF }
+    # <offset keyword> ::= SELECT | FROM | ORDER | TABLE | PROCEDURE | STATEMENT | PARAM
+    #   | EXECUTE
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statements-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-local-variable-transact-sql
     - meta_prepend: true
     - match: \b{{set_switches}}\b
       scope: constant.language.switch.tsql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-io-transact-sql
+    - match: \b(?i:statistics)\b
+      scope: constant.language.switch.tsql
+      push: tsql-maybe-statistics-option-list
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-offsets-transact-sql
+    - match: \b(?i:offsets)\b
+      scope: constant.language.switch.tsql
+      push: tsql-maybe-offset-keyword-list
     # <set identity insert statement> ::= SET IDENTITY_INSERT <table name> { ON | OFF }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-identity-insert-transact-sql
     - match: \b(?i:identity_insert)\b
@@ -5012,6 +5025,20 @@ contexts:
     - match: \b{{deadlock_priorities}}\b
       scope: constant.language.tsql
       pop: 1
+    - include: else-pop
+
+  tsql-maybe-offset-keyword-list:
+    # see <set offsets statement>
+    - match: \b{{set_offset_keywords}}\b
+      scope: constant.language.tsql
+    - include: comma-separators
+    - include: else-pop
+
+  tsql-maybe-statistics-option-list:
+    # see <set statistics statement>
+    - match: \b{{set_statistics_options}}\b
+      scope: constant.language.switch.tsql
+    - include: comma-separators
     - include: else-pop
 
 ###[ DML UPDATE STATEMENTS ]###################################################
@@ -7935,4 +7962,13 @@ variables:
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 
   deadlock_priorities: (?i:low|normal|high)
-  set_switches: (?i:nocount|ansi_nulls|quoted_identifier|xact_abort|ansi_warnings|noexec|showplan_(?:all|text|xml))
+  set_switches: |-
+    (?xi: ansi_defaults | ansi_null_dflt_(?:off|on) | ansi_nulls | ansi_padding | ansi_warnings
+    | arithabort | arithignore | concat_null_yields_null | context_info | cursor_close_on_commit
+    | datefirst | dateformat | fips_flagger | fmtonly | forceplan | implicit_transactions
+    | language | lock_timeout | nocount | noexec | numeric_roundabort | parseonly
+    | query_governor_cost_limit | quoted_identifier | remote_proc_transactions
+    | result_set_caching | rowcount | showplan_(?:all|text|xml) | textsize | xact_abort )
+  set_offset_keywords: |-
+    (?xi: select | from | order | table | procedure | statement | param | execute )
+  set_statistics_options: (?i:io|time|xml|profile)
