@@ -2074,7 +2074,7 @@ contexts:
     #   | REF CURSOR [ RETURN <data type> ] }
     # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/declare-type
     - match: (?i:type)\b
-      scope: keyword.declaration.type.sql
+      scope: keyword.other.noun.sql
       push:
         - mysql-maybe-type-declaration-type
         - mysql-maybe-type-declaration-is
@@ -2094,7 +2094,7 @@ contexts:
       scope: storage.type.struct.sql
       set: column-declaration-list
     - match: (?i:table)\b
-      scope: storage.type.table.sql
+      scope: keyword.other.noun.sql
       set:
         - mysql-maybe-type-declaration-index-by
         - maybe-type-modifier
@@ -2107,7 +2107,7 @@ contexts:
 
   mysql-maybe-ref-cursor-keyword:
     - match: (?i:cursor)\b
-      scope: storage.type.cursor.sql
+      scope: keyword.other.noun.sql
       set: mysql-maybe-type-declaration-return
     - include: else-pop
 

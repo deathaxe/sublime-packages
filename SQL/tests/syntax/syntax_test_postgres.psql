@@ -3700,7 +3700,7 @@ CLUSTER VERBOSE t;
 --  ^^^^^^^ keyword.other.verb.sql
 --          ^^ keyword.other.sql
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
---             ^^^^ support.function.psql
+--             ^^^^ keyword.other.noun.sql
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                   ^^^^^^^^^^^ meta.column-name.sql
@@ -5578,7 +5578,7 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql meta.group.sql meta.clause.without.sql
 --                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql meta.group.sql - meta.clause.without
 --  ^^^^^^^ keyword.other.sql
---          ^^^^^ storage.type.sql
+--          ^^^^^ keyword.other.noun.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
 --                 ^^^^^^ meta.column-name.sql
@@ -6212,7 +6212,7 @@ $BODY$;
 --                                               ^ meta.statement.declare.sql - meta.statement.select
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
---                 ^^^^^^ storage.type.cursor.sql
+--                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^ keyword.other.sql
 --                            ^^^^^^ keyword.other.verb.sql
 --                                   ^ constant.other.wildcard.asterisk.sql
@@ -6228,7 +6228,7 @@ $BODY$;
 --                                                    ^ meta.statement.declare.sql - meta.statement.select
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
---                 ^^^^^^ storage.type.cursor.sql
+--                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^^ storage.modifier.sql
 --                             ^^^ keyword.other.sql
 --                                 ^^^^^^ keyword.other.verb.sql
@@ -6247,7 +6247,7 @@ $BODY$;
 --                                                         ^ meta.statement.declare.sql - meta.statement.select - meta.clause.with
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
---                 ^^^^^^ storage.type.cursor.sql
+--                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^^ keyword.other.sql
 --                             ^^^^ storage.modifier.sql
 --                                  ^^^ keyword.other.sql
@@ -6267,7 +6267,7 @@ $BODY$;
 --                                                            ^ meta.statement.declare.sql - meta.statement.select - meta.clause.without
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
---                 ^^^^^^ storage.type.cursor.sql
+--                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^^^^^ keyword.other.sql
 --                                ^^^^ storage.modifier.sql
 --                                     ^^^ keyword.other.sql
@@ -6284,7 +6284,7 @@ $BODY$;
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^^^^^ storage.modifier.sql
---                            ^^^^^^ storage.type.cursor.sql
+--                            ^^^^^^ keyword.other.noun.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> ASENSITIVE SCROLL CURSOR
@@ -6295,7 +6295,7 @@ $BODY$;
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^^^^^ storage.modifier.sql
 --                            ^^^^^^ storage.modifier.sql
---                                   ^^^^^^ storage.type.cursor.sql
+--                                   ^^^^^^ keyword.other.noun.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> ASENSITIVE NO SCROLL CURSOR
@@ -6307,7 +6307,7 @@ $BODY$;
 --                 ^^^^^^^^^^ storage.modifier.sql
 --                            ^^ storage.modifier.sql
 --                               ^^^^^^ storage.modifier.sql
---                                      ^^^^^^ storage.type.cursor.sql
+--                                      ^^^^^^ keyword.other.noun.sql
 --                                            ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> INSENSITIVE CURSOR
@@ -6317,7 +6317,7 @@ $BODY$;
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^^^^^^ storage.modifier.sql
---                             ^^^^^^ storage.type.cursor.sql
+--                             ^^^^^^ keyword.other.noun.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> INSENSITIVE SCROLL CURSOR
@@ -6328,7 +6328,7 @@ $BODY$;
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^^^^^^ storage.modifier.sql
 --                             ^^^^^^ storage.modifier.sql
---                                    ^^^^^^ storage.type.cursor.sql
+--                                    ^^^^^^ keyword.other.noun.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> INSENSITIVE NO SCROLL CURSOR
@@ -6340,7 +6340,7 @@ $BODY$;
 --                 ^^^^^^^^^^^ storage.modifier.sql
 --                             ^^ storage.modifier.sql
 --                                ^^^^^^ storage.modifier.sql
---                                       ^^^^^^ storage.type.cursor.sql
+--                                       ^^^^^^ keyword.other.noun.sql
 --                                             ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY CURSOR
@@ -6350,7 +6350,7 @@ $BODY$;
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.modifier.sql
---                        ^^^^^^ storage.type.cursor.sql
+--                        ^^^^^^ keyword.other.noun.sql
 --                              ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY SCROLL CURSOR
@@ -6361,7 +6361,7 @@ $BODY$;
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^ storage.modifier.sql
---                               ^^^^^^ storage.type.cursor.sql
+--                               ^^^^^^ keyword.other.noun.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY NO SCROLL CURSOR
@@ -6373,7 +6373,7 @@ $BODY$;
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^ storage.modifier.sql
 --                           ^^^^^^ storage.modifier.sql
---                                  ^^^^^^ storage.type.cursor.sql
+--                                  ^^^^^^ keyword.other.noun.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY ASENSITIVE CURSOR
@@ -6384,7 +6384,7 @@ $BODY$;
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^ storage.modifier.sql
---                                   ^^^^^^ storage.type.cursor.sql
+--                                   ^^^^^^ keyword.other.noun.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY ASENSITIVE SCROLL CURSOR
@@ -6396,7 +6396,7 @@ $BODY$;
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^ storage.modifier.sql
 --                                   ^^^^^^ storage.modifier.sql
---                                          ^^^^^^ storage.type.cursor.sql
+--                                          ^^^^^^ keyword.other.noun.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY ASENSITIVE NO SCROLL CURSOR
@@ -6409,7 +6409,7 @@ $BODY$;
 --                        ^^^^^^^^^^ storage.modifier.sql
 --                                   ^^ storage.modifier.sql
 --                                      ^^^^^^ storage.modifier.sql
---                                             ^^^^^^ storage.type.cursor.sql
+--                                             ^^^^^^ keyword.other.noun.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY INSENSITIVE CURSOR
@@ -6420,7 +6420,7 @@ $BODY$;
 --          ^^^^^^ variable.other.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^^ storage.modifier.sql
---                                    ^^^^^^ storage.type.cursor.sql
+--                                    ^^^^^^ keyword.other.noun.sql
 --                                          ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY INSENSITIVE SCROLL CURSOR
@@ -6432,7 +6432,7 @@ $BODY$;
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^^ storage.modifier.sql
 --                                    ^^^^^^ storage.modifier.sql
---                                           ^^^^^^ storage.type.cursor.sql
+--                                           ^^^^^^ keyword.other.noun.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY INSENSITIVE NO SCROLL CURSOR
@@ -6445,7 +6445,7 @@ $BODY$;
 --                        ^^^^^^^^^^^ storage.modifier.sql
 --                                    ^^ storage.modifier.sql
 --                                       ^^^^^^ storage.modifier.sql
---                                              ^^^^^^ storage.type.cursor.sql
+--                                              ^^^^^^ keyword.other.noun.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> BINARY INSENSITIVE NO SCROLL CURSOR HOLD FOR <query expression>
@@ -6473,7 +6473,7 @@ $BODY$;
         CURSOR
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^ meta.statement.declare.sql
---      ^^^^^^ storage.type.cursor.sql
+--      ^^^^^^ keyword.other.noun.sql
         HOLD
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^ meta.statement.declare.sql
@@ -7167,7 +7167,7 @@ CREATE FUNCTION f ( ) RETURNS TABLE ( a int , b VARCHAR(10) ) RETURN NULL ;
 --                                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                                                                        ^ - meta.statement - meta.function.body
 --                    ^^^^^^^ keyword.other.sql
---                            ^^^^^ storage.type.sql
+--                            ^^^^^ keyword.other.noun.sql
 --                                  ^ punctuation.section.group.begin.sql
 --                                    ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                      ^^^ storage.type.sql

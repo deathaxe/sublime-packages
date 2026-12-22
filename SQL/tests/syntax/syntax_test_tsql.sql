@@ -31,7 +31,7 @@ DECLARE @MyTableVar table(
 --^^^^^ keyword.declaration.variable.sql
 --      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
 --       ^^^^^^^^^^ variable.other.readwrite.declaration.tsql
---                  ^^^^^ storage.type.sql
+--                  ^^^^^ keyword.other.noun.sql
 --                       ^ punctuation.section.group.begin.sql
     EmpID INT NOT NULL,
 -- <- meta.statement.declare.sql
@@ -821,7 +821,7 @@ ALTER BROKER PRIORITY p FOR CONVERSATION SET (PRIORITY_LEVEL = DEFAULT);
 --                                                                     ^ - meta.statement - meta.broker-priority - meta.group
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.noun.sql
---           ^^^^^^^^ keyword.other.sql
+--           ^^^^^^^^ keyword.other.noun.sql
 --                    ^ meta.other-name.sql
 --                      ^^^ keyword.other.sql
 --                          ^^^^^^^^^^^^ keyword.other.noun.sql
@@ -6887,7 +6887,7 @@ CREATE BROKER PRIORITY p FOR CONVERSATION;
 --                                       ^ - meta.statement - meta.broker-priority
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.noun.sql
---            ^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^ keyword.other.noun.sql
 --                     ^ entity.name.struct.other.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^^^^^^^ keyword.other.noun.sql
@@ -6900,7 +6900,7 @@ CREATE BROKER PRIORITY [//a/p] FOR CONVERSATION
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.broker-priority
 --^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
---            ^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^ keyword.other.noun.sql
 --                     ^^^^^^^ entity.name.struct.other.sql
 --                             ^^^ keyword.other.sql
 --                                 ^^^^^^^^^^^^ keyword.other.noun.sql
@@ -6965,9 +6965,9 @@ CREATE BROKER
 --^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
 --     ^^^^^^ keyword.other.noun.sql
 PRIORITY p
--- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.sql
+-- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.noun.sql
 --^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
---^^^^^^ keyword.other.sql
+--^^^^^^ keyword.other.noun.sql
 --       ^ entity.name.struct.other.sql
 FOR
 -- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.sql
@@ -8032,7 +8032,7 @@ CREATE DEFAULT dbo.d AS 'unknown';
 --^^^^^ meta.statement.create.sql - meta.default
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
 --                               ^ - meta.statement - meta.default
---     ^^^^^^^ keyword.other.sql
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^^^ entity.name.struct.other.sql
 --                ^ punctuation.accessor.dot.sql
 --                 ^ entity.name.struct.other.sql
@@ -8045,7 +8045,7 @@ CREATE DEFAULT d AS 0;
 --^^^^^ meta.statement.create.sql - meta.default
 --     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
 --                   ^ - meta.statement - meta.default
---     ^^^^^^^ keyword.other.sql
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^ entity.name.struct.other.sql
 --               ^^ keyword.operator.assignment.as.sql
 --                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -8056,7 +8056,7 @@ CREATE DEFAULT d AS NULL;
 --^^^^^ meta.statement.create.sql - meta.default
 --     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
 --                      ^ - meta.statement - meta.default
---     ^^^^^^^ keyword.other.sql
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^ entity.name.struct.other.sql
 --               ^^ keyword.operator.assignment.as.sql
 --                  ^^^^ constant.language.null.sql
@@ -8067,7 +8067,7 @@ CREATE DEFAULT d AS getdate();
 --^^^^^ meta.statement.create.sql - meta.default
 --     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
 --                           ^ - meta.statement - meta.default
---     ^^^^^^^ keyword.other.sql
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^ entity.name.struct.other.sql
 --               ^^ keyword.operator.assignment.as.sql
 --                  ^^^^^^^ support.function.scalar.sql
@@ -8077,7 +8077,7 @@ CREATE DEFAULT d AS 1
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.default
 --^^^^^ meta.statement.create.sql - meta.default
 --     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.default.sql
---     ^^^^^^^ keyword.other.sql
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^ entity.name.struct.other.sql
 --                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 GO
@@ -8086,7 +8086,7 @@ GO
 -- CREATE DEFAULT <default name> (incomplete: ends before the next statement)
 CREATE DEFAULT d
 -- <- meta.statement.create.sql keyword.other.verb.sql
---     ^^^^^^^ keyword.other.sql
+--     ^^^^^^^ keyword.other.noun.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.default
 
@@ -9432,7 +9432,7 @@ RETURNS TABLE
 -- <- meta.statement.create.sql meta.function.return-value.sql keyword.other.sql
 --^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --^^^^^ keyword.other.sql
---      ^^^^^ storage.type.sql
+--      ^^^^^ keyword.other.noun.sql
 AS
 -- <- meta.statement.create.sql meta.function.sql keyword.operator.assignment.as.sql
 RETURN
@@ -9530,7 +9530,7 @@ CREATE FUNCTION dbo.select_something (@input some_type READONLY) RETURNS TABLE
 --                                                     ^^^^^^^^ storage.modifier.tsql
 --                                                             ^ punctuation.section.group.end.sql
 --                                                               ^^^^^^^ keyword.other.sql
---                                                                       ^^^^^ storage.type.sql
+--                                                                       ^^^^^ keyword.other.noun.sql
     RETURN SELECT * FROM @input
 -- <- meta.statement.create.sql meta.function.return-value.sql - meta.function.body
 --^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
@@ -9574,7 +9574,7 @@ CREATE FUNCTION dbo.select_something_else (@input int, @another_input char(2)) R
 --                                                                          ^ storage.type.sql punctuation.section.group.end.tsql
 --                                                                           ^ punctuation.section.group.end.sql
 --                                                                             ^^^^^^^ keyword.other.sql
---                                                                                     ^^^^^ storage.type.sql
+--                                                                                     ^^^^^ keyword.other.noun.sql
     RETURN SELECT @input, @another_input
 -- <- meta.statement.create.sql meta.function.return-value.sql - meta.function.body
 --^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
@@ -9644,7 +9644,7 @@ CREATE FUNCTION f (@x INT) RETURNS TABLE AS RETURN (SELECT @x AS x)
 --                    ^^^ storage.type.sql
 --                       ^ punctuation.section.group.end.sql
 --                         ^^^^^^^ keyword.other.sql
---                                 ^^^^^ storage.type.sql
+--                                 ^^^^^ keyword.other.noun.sql
 --                                       ^^ keyword.operator.assignment.as.sql
 --                                          ^^^^^^ keyword.control.flow.return.sql
 --                                                 ^ punctuation.section.group.begin.sql
@@ -9792,7 +9792,7 @@ CREATE FUNCTION f () RETURNS @t TABLE (a INT) WITH SCHEMABINDING AS BEGIN RETURN
 --                   ^^^^^^^ keyword.other.sql
 --                           ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
 --                            ^ variable.other.readwrite.declaration.tsql
---                              ^^^^^ storage.type.sql
+--                              ^^^^^ keyword.other.noun.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                       ^^^ storage.type.sql
@@ -11418,7 +11418,7 @@ CREATE PROCEDURE p @a INT = 1, @b INT OUT, @c CURSOR VARYING OUTPUT WITH RECOMPI
 --                                       ^ punctuation.separator.sequence.sql
 --                                         ^ variable.parameter.sql punctuation.definition.variable.tsql
 --                                          ^ variable.parameter.sql
---                                            ^^^^^^ support.type.sql
+--                                            ^^^^^^ keyword.other.noun.sql
 --                                                   ^^^^^^^ storage.modifier.tsql
 --                                                           ^^^^^^ storage.modifier.tsql
 --                                                                  ^^^^ keyword.other.sql
@@ -13826,13 +13826,13 @@ CREATE TABLE Person (ID int PRIMARY KEY) AS NODE;
 --                                       ^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.table
 --                                       ^^ keyword.operator.assignment.as.sql
---                                          ^^^^ storage.modifier.tsql
+--                                          ^^^^ keyword.other.noun.sql
 
 -- CREATE TABLE <table name> AS EDGE ON { <filegroup> | "default" } ;
 CREATE TABLE likes AS EDGE ON [default] ;
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                      ^ - meta.statement - meta.table
---                    ^^^^ storage.modifier.tsql
+--                    ^^^^ keyword.other.noun.sql
 --                         ^^ keyword.other.sql
 --                             ^^^^^^^ meta.filegroup-name.tsql
 
@@ -13844,14 +13844,14 @@ CREATE TABLE f (d date) AS EDGE ON ps (d) WITH (DATA_COMPRESSION = PAGE);
 --                                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
 --                                                                      ^ - meta.statement - meta.clause.with - meta.table
---                         ^^^^ storage.modifier.tsql
+--                         ^^^^ keyword.other.noun.sql
 --                              ^^ keyword.other.sql
 --                                        ^^^^ keyword.other.sql
 --                                              ^^^^^^^^^^^^^^^^ variable.parameter.sql
 
 -- CREATE TABLE <table name> AS NODE (unterminated)
 CREATE TABLE p AS NODE
---                ^^^^ meta.statement.create.sql meta.table.sql storage.modifier.tsql
+--                ^^^^ meta.statement.create.sql meta.table.sql keyword.other.noun.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.table
 
@@ -13902,7 +13902,7 @@ CREATE TABLE dbo.bought (
 -- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql punctuation.section.group.end.sql
 --^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --       ^ - meta.statement - meta.table
---   ^^^^ storage.modifier.tsql
+--   ^^^^ keyword.other.noun.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
@@ -14296,7 +14296,7 @@ CREATE TYPE some_type AS TABLE (
 --     ^^^^ keyword.other.noun.sql
 --          ^^^^^^^^^ entity.name.type.sql
 --                    ^^ keyword.operator.assignment.as.sql
---                       ^^^^^ support.type.sql
+--                       ^^^^^ keyword.other.noun.sql
 --                             ^ punctuation.section.group.begin.sql
     some_id int,
 -- <- meta.statement.create.sql meta.type.sql
@@ -14367,7 +14367,7 @@ CREATE USER "some-name-here" FROM external provider with OBJECT_ID="ba5615a6-f2c
 --                         ^ entity.name.role.sql punctuation.definition.identifier.end.sql
 --                           ^^^^ keyword.other.sql
 --                                ^^^^^^^^ storage.modifier.tsql
---                                         ^^^^^^^^ storage.type.tsql
+--                                         ^^^^^^^^ keyword.other.noun.sql
 --                                                  ^^^^ keyword.other.sql
 --                                                       ^^^^^^^^^ variable.parameter.sql
 --                                                                ^ keyword.operator.assignment.sql
@@ -14536,7 +14536,7 @@ CREATE USER u
 -- <- meta.statement.create.sql meta.role.sql
 --^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --          ^ - meta.statement
---  ^^^^^^^^ storage.type.tsql
+--  ^^^^^^^^ keyword.other.noun.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <user name> FOR ASYMMETRIC KEY <asym key name>
@@ -15179,7 +15179,7 @@ DECLARE db_cursor CURSOR SCROLL DYNAMIC FOR
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --^^^^^ keyword.declaration.variable.sql
 --      ^^^^^^^^^ meta.cursor-name.sql
---                ^^^^^^ storage.type.cursor.sql
+--                ^^^^^^ keyword.other.noun.sql
 --                       ^^^^^^ storage.modifier.tsql
 --                              ^^^^^^^ storage.modifier.tsql
 --                                      ^^^ keyword.other.sql
@@ -15244,7 +15244,7 @@ DECLARE db_cursor CURSOR FAST_FORWARD READ_ONLY FOR
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --^^^^^ keyword.declaration.variable.sql
 --      ^^^^^^^^^ meta.cursor-name.sql
---                ^^^^^^ storage.type.cursor.sql
+--                ^^^^^^ keyword.other.noun.sql
 --                       ^^^^^^^^^^^^ storage.modifier.tsql
 --                                    ^^^^^^^^^ storage.modifier.tsql
 --                                              ^^^ keyword.other.sql
@@ -15800,7 +15800,7 @@ declare @foo table (a int, b int)
 --^^^^^ keyword.declaration.variable.sql
 --      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
 --       ^^^ variable.other.readwrite.declaration.tsql
---           ^^^^^ storage.type.sql
+--           ^^^^^ keyword.other.noun.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ meta.column-name.sql variable.other.member.declaration.sql
 --                    ^^^ storage.type.sql
@@ -15816,7 +15816,7 @@ declare @bar table (a int, b int)
 --^^^^^ keyword.declaration.variable.sql
 --      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
 --       ^^^ variable.other.readwrite.declaration.tsql
---           ^^^^^ storage.type.sql
+--           ^^^^^ keyword.other.noun.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ meta.column-name.sql variable.other.member.declaration.sql
 --                    ^^^ storage.type.sql
@@ -15832,7 +15832,7 @@ declare @inserted table (action nvarchar(10), a int, b int)
 --^^^^^ keyword.declaration.variable.sql
 --      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
 --       ^^^^^^^^ variable.other.readwrite.declaration.tsql
---                ^^^^^ storage.type.sql
+--                ^^^^^ keyword.other.noun.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                              ^^^^^^^^ storage.type.sql
@@ -15853,7 +15853,7 @@ DECLARE @t TABLE (a int INDEX ix1, INDEX ix2 CLUSTERED (a));
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                                         ^ punctuation.terminator.statement.sql - meta.statement
---         ^^^^^ storage.type.sql
+--         ^^^^^ keyword.other.noun.sql
 --               ^ punctuation.section.group.begin.sql
 --                ^ meta.column-name.sql variable.other.member.declaration.sql
 --                  ^^^ storage.type.sql
@@ -15927,7 +15927,7 @@ DECLARE @c CURSOR;
 --^^^^^ keyword.declaration.variable.sql
 --      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
 --       ^ variable.other.readwrite.declaration.tsql
---         ^^^^^^ support.type.sql
+--         ^^^^^^ keyword.other.noun.sql
 --               ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> CURSOR <cursor option> ... FOR <select statement> ;
@@ -15938,7 +15938,7 @@ DECLARE c CURSOR FORWARD_ONLY STATIC FOR SELECT a FROM t;
 --                                                      ^ - meta.statement
 --^^^^^ keyword.declaration.variable.sql
 --      ^ meta.cursor-name.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^^^^^^^^^^ storage.modifier.tsql
 --                            ^^^^^^ storage.modifier.tsql
 --                                   ^^^ keyword.other.sql
@@ -15954,7 +15954,7 @@ DECLARE c CURSOR LOCAL FOR SELECT a FROM t;
 --                                        ^ - meta.statement
 --^^^^^ keyword.declaration.variable.sql
 --      ^ meta.cursor-name.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^^^ storage.modifier.tsql
 --                     ^^^ keyword.other.sql
 --                         ^^^^^^ keyword.other.verb.sql
@@ -15968,7 +15968,7 @@ DECLARE c CURSOR KEYSET READ_ONLY FOR SELECT a FROM t
 --                                    ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --^^^^^ keyword.declaration.variable.sql
 --      ^ meta.cursor-name.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^^^^ storage.modifier.tsql
 --                      ^^^^^^^^^ storage.modifier.tsql
 --                                ^^^ keyword.other.sql
@@ -15995,7 +15995,7 @@ DECLARE c INSENSITIVE SCROLL CURSOR FOR SELECT a FROM t FOR READ_ONLY;
 --      ^ meta.cursor-name.sql
 --        ^^^^^^^^^^^ storage.modifier.sql
 --                    ^^^^^^ storage.modifier.sql
---                           ^^^^^^ storage.type.cursor.sql
+--                           ^^^^^^ keyword.other.noun.sql
 --                                  ^^^ keyword.other.sql
 --                                      ^^^^^^ keyword.other.verb.sql
 --                                             ^ meta.column-name.sql
@@ -16015,7 +16015,7 @@ DECLARE c
     CURSOR
 -- <- meta.statement.declare.sql
 --^^^^^^^^ meta.statement.declare.sql
---  ^^^^^^ storage.type.cursor.sql
+--  ^^^^^^ keyword.other.noun.sql
     FOR
 -- <- meta.statement.declare.sql
 --^^^^^ meta.statement.declare.sql
@@ -16040,7 +16040,7 @@ DECLARE @t AS TABLE (a INT);
 --      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
 --       ^ variable.other.readwrite.declaration.tsql
 --         ^^ keyword.operator.assignment.as.sql
---            ^^^^^ storage.type.sql
+--            ^^^^^ keyword.other.noun.sql
 --                  ^ punctuation.section.group.begin.sql
 --                   ^ meta.column-name.sql variable.other.member.declaration.sql
 --                     ^^^ storage.type.sql
@@ -16444,7 +16444,7 @@ DROP BROKER PRIORITY p;
 --          ^^^^^^^^^^ meta.statement.drop.sql meta.broker-priority.sql
 --                    ^ - meta.statement - meta.broker-priority
 --   ^^^^^^ keyword.other.noun.sql
---          ^^^^^^^^ keyword.other.sql
+--          ^^^^^^^^ keyword.other.noun.sql
 --                   ^ meta.other-name.sql
 --                    ^ punctuation.terminator.statement.sql
 
@@ -16742,7 +16742,7 @@ DROP DEFAULT d;
 --^^^ meta.statement.drop.sql - meta.default
 --   ^^^^^^^^^ meta.statement.drop.sql meta.default.sql
 --            ^ - meta.statement - meta.default
---   ^^^^^^^ keyword.other.sql
+--   ^^^^^^^ keyword.other.noun.sql
 --           ^ meta.other-name.sql
 
 -- DROP DEFAULT IF EXISTS <schema name> . <default name> , <default name>
@@ -16751,7 +16751,7 @@ DROP DEFAULT IF EXISTS dbo.d, e;
 --^^^ meta.statement.drop.sql - meta.default
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.default.sql
 --                             ^ - meta.statement - meta.default
---   ^^^^^^^ keyword.other.sql
+--   ^^^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^^^^ support.function.sql
 --                     ^^^ meta.other-name.sql
@@ -16765,7 +16765,7 @@ DROP DEFAULT d
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.default
 --^^^ meta.statement.drop.sql - meta.default
 --   ^^^^^^^^^ meta.statement.drop.sql meta.default.sql
---   ^^^^^^^ keyword.other.sql
+--   ^^^^^^^ keyword.other.noun.sql
 --           ^ meta.other-name.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.drop - meta.default
@@ -27997,7 +27997,7 @@ SET @c = CURSOR FOR SELECT a FROM t;
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^ variable.other.readwrite.sql
 --     ^ keyword.operator.assignment.sql
---       ^^^^^^ storage.type.cursor.sql
+--       ^^^^^^ keyword.other.noun.sql
 --              ^^^ keyword.other.sql
 --                  ^^^^^^ keyword.other.verb.sql
 --                         ^ meta.column-name.sql
@@ -28013,7 +28013,7 @@ SET @c = CURSOR SCROLL FOR SELECT a FROM t;
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^ variable.other.readwrite.sql
 --     ^ keyword.operator.assignment.sql
---       ^^^^^^ storage.type.cursor.sql
+--       ^^^^^^ keyword.other.noun.sql
 --              ^^^^^^ storage.modifier.tsql
 --                     ^^^ keyword.other.sql
 --                         ^^^^^^ keyword.other.verb.sql

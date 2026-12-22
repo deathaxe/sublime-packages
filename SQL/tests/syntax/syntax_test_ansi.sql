@@ -3159,7 +3159,7 @@ CREATE FUNCTION f ( ) RETURNS TABLE ( a INT ) RETURN TABLE ( SELECT 1 ) ;
 --                                                                     ^ meta.statement.create.sql meta.function.body.sql - meta.group
 --                                                                      ^ - meta.statement - meta.function.body
 --                                            ^^^^^^ keyword.control.flow.return.sql
---                                                   ^^^^^ keyword.declaration.sql
+--                                                   ^^^^^ keyword.other.noun.sql
 --                                                         ^ punctuation.section.group.begin.sql
 --                                                           ^^^^^^ keyword.other.verb.sql
 --                                                                    ^ punctuation.section.group.end.sql
@@ -3179,7 +3179,7 @@ CREATE FUNCTION f ( ) RETURNS TABLE ( a INT , b VARCHAR(10) ) RETURN NULL ;
 --                                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                                                                        ^ - meta.statement - meta.function.body
 --                    ^^^^^^^ keyword.other.sql
---                            ^^^^^ storage.type.sql
+--                            ^^^^^ keyword.other.noun.sql
 --                                  ^ punctuation.section.group.begin.sql
 --                                    ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                      ^^^ storage.type.sql
@@ -3399,7 +3399,7 @@ CREATE ORDERING FOR t EQUALS ONLY BY STATE ;
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql
 --                                         ^ - meta.statement - meta.ordering
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^ keyword.other.sql
 --                  ^ support.type.sql
 --                    ^^^^^^ keyword.other.sql
@@ -3458,7 +3458,7 @@ CREATE ORDERING
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.ordering
 --^^^^^ meta.statement.create.sql - meta.ordering
 --     ^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql
---     ^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^ keyword.other.noun.sql
   FOR t
 -- <- meta.statement.create.sql meta.ordering.sql
 --^^^^^^ meta.statement.create.sql meta.ordering.sql
@@ -4542,7 +4542,7 @@ BEGIN
 --      ^ variable.other.sql
 --        ^^ keyword.operator.assignment.as.sql
 --           ^ meta.cursor-name.sql
---             ^^^^^^ storage.type.cursor.sql
+--             ^^^^^^ keyword.other.noun.sql
 --                    ^^^ keyword.other.sql
 --                        ^^^^^^ keyword.other.verb.sql
 --                               ^ meta.column-name.sql
@@ -5985,7 +5985,7 @@ CREATE PROCEDURE p() BEGIN
 --        ^ variable.other.sql
 --          ^^ keyword.operator.assignment.as.sql
 --             ^ meta.cursor-name.sql
---               ^^^^^^ storage.type.cursor.sql
+--               ^^^^^^ keyword.other.noun.sql
 --                      ^^^ keyword.other.sql
 --                          ^^^^^^ keyword.other.verb.sql
 --                                        ^ meta.table-name.sql
@@ -8083,7 +8083,7 @@ CREATE TRANSLATION t FOR a TO b FROM f;
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.translation.sql
 --                                    ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ entity.name.struct.other.sql
 --                   ^^^ keyword.other.sql
 --                       ^ meta.other-name.sql
@@ -8101,7 +8101,7 @@ CREATE TRANSLATION t FOR a TO b FROM SPECIFIC FUNCTION f;
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.translation.sql
 --                                                      ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ entity.name.struct.other.sql
 --                   ^^^ keyword.other.sql
 --                       ^ meta.other-name.sql
@@ -8122,7 +8122,7 @@ CREATE TRANSLATION t FOR a TO b FROM STATIC METHOD m FOR u;
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.translation.sql
 --                                                        ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ entity.name.struct.other.sql
 --                   ^^^ keyword.other.sql
 --                       ^ meta.other-name.sql
@@ -8290,11 +8290,11 @@ CREATE TRIGGER tr AFTER DELETE ON t REFERENCING OLD ROW AS o NEW TABLE AS n FOR 
 --                                ^ meta.table-name.sql
 --                                  ^^^^^^^^^^^ keyword.other.sql
 --                                              ^^^ storage.modifier.sql
---                                                  ^^^ storage.modifier.sql
+--                                                  ^^^ keyword.other.noun.sql
 --                                                      ^^ keyword.operator.assignment.as.sql
 --                                                         ^ variable.other.sql
 --                                                           ^^^ storage.modifier.sql
---                                                               ^^^^^ storage.modifier.sql
+--                                                               ^^^^^ keyword.other.noun.sql
 --                                                                     ^^ keyword.operator.assignment.as.sql
 --                                                                        ^ variable.other.sql
 --                                                                          ^^^ keyword.other.sql
@@ -8377,11 +8377,11 @@ CREATE TRIGGER s.tr AFTER UPDATE OF a, b ON s.t REFERENCING OLD ROW AS o NEW ROW
 --                                            ^ meta.table-name.sql
 --                                              ^^^^^^^^^^^ keyword.other.sql
 --                                                          ^^^ storage.modifier.sql
---                                                              ^^^ storage.modifier.sql
+--                                                              ^^^ keyword.other.noun.sql
 --                                                                  ^^ keyword.operator.assignment.as.sql
 --                                                                     ^ variable.other.sql
 --                                                                       ^^^ storage.modifier.sql
---                                                                           ^^^ storage.modifier.sql
+--                                                                           ^^^ keyword.other.noun.sql
 --                                                                               ^^ keyword.operator.assignment.as.sql
 --                                                                                  ^ variable.other.sql
 --                                                                                    ^^^ keyword.other.sql
@@ -8430,7 +8430,7 @@ CREATE TRIGGER tr AFTER INSERT ON t REFERENCING NEW TABLE AS nt FOR EACH STATEME
 --                                ^ meta.table-name.sql
 --                                  ^^^^^^^^^^^ keyword.other.sql
 --                                              ^^^ storage.modifier.sql
---                                                  ^^^^^ storage.modifier.sql
+--                                                  ^^^^^ keyword.other.noun.sql
 --                                                        ^^ keyword.operator.assignment.as.sql
 --                                                           ^^ variable.other.sql
 --                                                              ^^^ keyword.other.sql
@@ -8509,7 +8509,7 @@ CREATE TRIGGER tr AFTER DELETE ON t REFERENCING OLD TABLE ot FOR EACH STATEMENT 
 --                                ^ meta.table-name.sql
 --                                  ^^^^^^^^^^^ keyword.other.sql
 --                                              ^^^ storage.modifier.sql
---                                                  ^^^^^ storage.modifier.sql
+--                                                  ^^^^^ keyword.other.noun.sql
 --                                                        ^^ variable.other.sql
 --                                                           ^^^ keyword.other.sql
 --                                                               ^^^^ storage.modifier.sql
@@ -8968,7 +8968,7 @@ DECLARE cur CURSOR FOR WITH c AS (SELECT 1) SELECT * FROM c;
 --                                                         ^ - meta.statement
 --^^^^^ keyword.declaration.sql
 --      ^^^ variable.other.sql
---          ^^^^^^ storage.type.cursor.sql
+--          ^^^^^^ keyword.other.noun.sql
 --                 ^^^ keyword.other.sql
 --                     ^^^^ keyword.other.sql
 --                          ^ meta.cte-table-name.sql
@@ -8995,7 +8995,7 @@ DECLARE c CURSOR WITHOUT HOLD WITH RETURN FOR SELECT a FROM t;
 --                                                           ^ - meta.statement
 --^^^^^ keyword.declaration.sql
 --      ^ variable.other.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^^^^^ keyword.other.sql
 --                       ^^^^ storage.modifier.sql
 --                            ^^^^ keyword.other.sql
@@ -9017,7 +9017,7 @@ DECLARE c CURSOR WITHOUT FOR SELECT a FROM t;
 --                                          ^ - meta.statement - meta.clause.without
 --^^^^^ keyword.declaration.sql
 --      ^ variable.other.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^^^^^ keyword.other.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^ keyword.other.verb.sql
@@ -9034,7 +9034,7 @@ DECLARE c CURSOR FOR SELECT a FROM t;
 --                                  ^ - meta.statement
 --^^^^^ keyword.declaration.sql
 --      ^ variable.other.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^ keyword.other.sql
 --                   ^^^^^^ keyword.other.verb.sql
 --                          ^ meta.column-name.sql
@@ -9051,7 +9051,7 @@ DECLARE c ASENSITIVE CURSOR FOR SELECT a FROM t;
 --^^^^^ keyword.declaration.sql
 --      ^ variable.other.sql
 --        ^^^^^^^^^^ storage.modifier.sql
---                   ^^^^^^ storage.type.cursor.sql
+--                   ^^^^^^ keyword.other.noun.sql
 --                          ^^^ keyword.other.sql
 --                              ^^^^^^ keyword.other.verb.sql
 --                                     ^ meta.column-name.sql
@@ -9074,7 +9074,7 @@ DECLARE c INSENSITIVE SCROLL CURSOR WITH HOLD WITHOUT RETURN FOR SELECT a FROM t
 --      ^ variable.other.sql
 --        ^^^^^^^^^^^ storage.modifier.sql
 --                    ^^^^^^ storage.modifier.sql
---                           ^^^^^^ storage.type.cursor.sql
+--                           ^^^^^^ keyword.other.noun.sql
 --                                  ^^^^ keyword.other.sql
 --                                       ^^^^ storage.modifier.sql
 --                                            ^^^^^^^ keyword.other.sql
@@ -9097,7 +9097,7 @@ DECLARE c SENSITIVE NO SCROLL CURSOR FOR SELECT a FROM t;
 --        ^^^^^^^^^ storage.modifier.sql
 --                  ^^ storage.modifier.sql
 --                     ^^^^^^ storage.modifier.sql
---                            ^^^^^^ storage.type.cursor.sql
+--                            ^^^^^^ keyword.other.noun.sql
 --                                   ^^^ keyword.other.sql
 --                                       ^^^^^^ keyword.other.verb.sql
 --                                              ^ meta.column-name.sql
@@ -9113,7 +9113,7 @@ DECLARE c CURSOR FOR SELECT a FROM t FOR UPDATE;
 --                                             ^ - meta.statement
 --^^^^^ keyword.declaration.sql
 --      ^ variable.other.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^ keyword.other.sql
 --                   ^^^^^^ keyword.other.verb.sql
 --                          ^ meta.column-name.sql
@@ -9131,7 +9131,7 @@ DECLARE c CURSOR FOR SELECT a FROM t FOR READ ONLY;
 --                                                ^ - meta.statement
 --^^^^^ keyword.declaration.sql
 --      ^ variable.other.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^ keyword.other.sql
 --                   ^^^^^^ keyword.other.verb.sql
 --                          ^ meta.column-name.sql
@@ -9150,7 +9150,7 @@ DECLARE c CURSOR FOR SELECT a FROM t FOR UPDATE OF a;
 --                                                  ^ - meta.statement
 --^^^^^ keyword.declaration.sql
 --      ^ variable.other.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^ keyword.other.sql
 --                   ^^^^^^ keyword.other.verb.sql
 --                          ^ meta.column-name.sql
@@ -9179,7 +9179,7 @@ DECLARE c CURSOR FOR (SELECT a FROM t);
 --                                    ^ - meta.statement
 --^^^^^ keyword.declaration.sql
 --      ^ variable.other.sql
---        ^^^^^^ storage.type.cursor.sql
+--        ^^^^^^ keyword.other.noun.sql
 --               ^^^ keyword.other.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^^^^^^ keyword.other.verb.sql
@@ -9763,7 +9763,7 @@ DROP ORDERING FOR t RESTRICT ;
 --   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.ordering.sql
 --                  ^^^^^^^^ meta.statement.drop.sql - meta.ordering
 --                            ^ - meta.statement
---   ^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^ keyword.other.noun.sql
 --            ^^^ keyword.other.sql
 --                ^ support.type.sql
 --                  ^^^^^^^^ keyword.other.sql
@@ -9964,7 +9964,7 @@ DROP TRANSLATION t;
 --   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.translation.sql
 --                ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^^^^ keyword.other.noun.sql
 --               ^ meta.other-name.sql
 --                ^ punctuation.terminator.statement.sql
 

@@ -3000,7 +3000,7 @@ contexts:
     - include: index-methods
     # targets
     - match: \b(?i:cast)\b
-      scope: support.function.psql
+      scope: keyword.other.noun.sql
       push: maybe-cast-argument-list
     - match: \b(?i:column)\b
       scope: keyword.other.noun.sql

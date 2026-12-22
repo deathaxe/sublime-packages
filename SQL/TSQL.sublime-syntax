@@ -413,7 +413,7 @@ contexts:
     # (BROKER: ddl_target_other_prefixes)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-broker-priority-transact-sql
     - match: \b(?i:priority)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-broker-priority-meta
         - tsql-inside-create-broker-priority-statement
@@ -755,7 +755,7 @@ contexts:
     # <create default statement> ::= CREATE DEFAULT <default name> AS <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-default-transact-sql
     - match: \b(?i:default)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-default-meta
         - tsql-inside-create-default-statement
@@ -1619,7 +1619,7 @@ contexts:
 
   tsql-maybe-external-provider-keyword:
     - match: \b(?i:provider)\b
-      scope: storage.type.tsql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -2568,7 +2568,7 @@ contexts:
     #   AS { NODE | EDGE } [ <on filegroup clause> ] [ WITH ( <option> [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-sql-graph
     - match: \b(?i:node|edge)\b
-      scope: storage.modifier.tsql
+      scope: keyword.other.noun.sql
       set:
         - inside-create-table-statement
         - tsql-maybe-filegroup
@@ -3015,7 +3015,7 @@ contexts:
     # <drop broker priority statement> ::= DROP BROKER PRIORITY <conversation priority name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-broker-priority-transact-sql
     - match: \b(?i:priority)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-broker-priority-meta
         - inside-drop-common-statement
@@ -3115,7 +3115,7 @@ contexts:
     # <drop default statement> ::= DROP DEFAULT [ IF EXISTS ] <default name> [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-default-transact-sql
     - match: \b(?i:default)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-default-meta
         - inside-drop-common-statement
@@ -3866,7 +3866,7 @@ contexts:
     #   (the options of <create broker priority statement>)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-broker-priority-transact-sql
     - match: \b(?i:priority)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-broker-priority-meta
         - tsql-inside-alter-broker-priority-statement
@@ -6731,7 +6731,7 @@ contexts:
     #   FOR <select statement> [ FOR { READ_ONLY | UPDATE [ OF <column name> [ , ... ] ] } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-local-variable-transact-sql
     - match: \b(?i:cursor)\b
-      scope: storage.type.cursor.sql
+      scope: keyword.other.noun.sql
       push: maybe-cursor-declaration-value
     # see <create index statement>: INCLUDE ( <column name> [ , ... ] )
     - match: \b(?i:include)\b
@@ -7792,7 +7792,7 @@ contexts:
         2: punctuation.definition.identifier.end.tsql
       set: maybe-column-declaration-list
     - match: \b(?i:table)\b
-      scope: storage.type.sql
+      scope: keyword.other.noun.sql
       set: maybe-column-declaration-list
 
   tsql-maybe-number-after-type:
@@ -7822,6 +7822,10 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: tsql-computed-column-definition
+    # <cursor type> ::= CURSOR (variables and procedure parameters)
+    - match: \b(?i:cursor)\b
+      scope: keyword.other.noun.sql
+      pop: 1
 
   maybe-type-modifier:
     - meta_prepend: true

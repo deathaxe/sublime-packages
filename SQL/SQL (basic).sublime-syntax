@@ -518,7 +518,7 @@ contexts:
     #   <user-defined type name> <ordering form>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-ordering-definition
     - match: \b(?i:ordering)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - ordering-meta
         - inside-create-ordering-statement
@@ -1260,7 +1260,7 @@ contexts:
     #   FROM <transliteration source>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transliteration-definition
     - match: \b(?i:translation)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - translation-meta
         - inside-create-translation-statement
@@ -1361,7 +1361,7 @@ contexts:
 
   maybe-transition-table-or-variable-keyword:
     - match: \b(?i:row|table)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -1512,7 +1512,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#representation
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-type-transact-sql
     - match: \b(?i:table)\b
-      scope: support.type.sql
+      scope: keyword.other.noun.sql
       set: maybe-column-declaration-list
     - match: (?=\S)
       set: inside-create-type-statement
@@ -1869,7 +1869,7 @@ contexts:
     #   <user-defined type name> <drop behavior>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-user-defined-ordering-statement
     - match: \b(?i:ordering)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - ordering-meta
         - inside-drop-common-statement
@@ -2023,7 +2023,7 @@ contexts:
     # <drop transliteration statement> ::= DROP TRANSLATION <transliteration name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transliteration-statement
     - match: \b(?i:translation)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - translation-meta
         - inside-drop-common-statement
@@ -4946,7 +4946,7 @@ contexts:
 
   cursor-declaration-type:
     - match: (?i:cursor)\b
-      scope: storage.type.cursor.sql
+      scope: keyword.other.noun.sql
       set: maybe-cursor-declaration-value
 
   maybe-cursor-declaration-value:
@@ -5701,7 +5701,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor-by-query
     # (the subquery is a group of the enclosing expression)
     - match: \b(?i:table)\b
-      scope: keyword.declaration.sql
+      scope: keyword.other.noun.sql
 
   time-zone-expressions:
     # used by ANSI SQL, PostgreSQL and T-SQL
@@ -7114,7 +7114,7 @@ contexts:
     # <returns table type> ::= TABLE <table function column list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-table-type
     - match: \b(?i:table)\b
-      scope: storage.type.sql
+      scope: keyword.other.noun.sql
       set: maybe-table-function-column-list
     - include: expect-type
 

@@ -5049,7 +5049,7 @@ CREATE FUNCTION myFunction(id INT) RETURNS TABLE
 --                            ^^^ storage.type.sql
 --                               ^ punctuation.section.group.end.sql
 --                                 ^^^^^^^ keyword.other.sql
---                                         ^^^^^ storage.type.sql
+--                                         ^^^^^ keyword.other.noun.sql
 BEGIN
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
 -- ^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -6753,7 +6753,7 @@ BEGIN
 --                                      ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.declare - meta.statement.select
 --  ^^^^^^^ keyword.declaration.sql
 --          ^ variable.other.sql
---            ^^^^^^ storage.type.cursor.sql
+--            ^^^^^^ keyword.other.noun.sql
 --                   ^^^ keyword.other.sql
 --                       ^^^^^^ keyword.other.verb.sql
 --                              ^ meta.column-name.sql
@@ -12051,13 +12051,13 @@ DEALLOCATE PREPARE stmt ;
 --                                                                    ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
 --         ^ - keyword - storage
---          ^^^^ keyword.declaration.type.sql
+--          ^^^^ keyword.other.noun.sql
 --              ^ - entity - keyword - storage
 --               ^^^^^^^ entity.name.type.sql
 --                      ^ - entity - keyword - storage
 --                       ^^ keyword.other.is.sql
 --                         ^ - keyword - storage
---                          ^^^^^ storage.type.table.sql
+--                          ^^^^^ keyword.other.noun.sql
 --                               ^ - keyword - storage
 --                                ^^ keyword.other.of.sql
 --                                  ^ - keyword - storage
@@ -12078,10 +12078,10 @@ DEALLOCATE PREPARE stmt ;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                                               ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ keyword.declaration.type.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^^^^^^ entity.name.type.sql
 --                       ^^ keyword.other.is.sql
---                          ^^^^^ storage.type.table.sql
+--                          ^^^^^ keyword.other.noun.sql
 --                                ^^ keyword.other.of.sql
 --                                   ^^^^^^ storage.type.sql
 --                                          ^^^^^ keyword.other.sql
@@ -12098,7 +12098,7 @@ DEALLOCATE PREPARE stmt ;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                                                         ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ keyword.declaration.type.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^^^^^^^ entity.name.type.sql
 --                        ^^ keyword.other.is.sql
 --                           ^^^^^^ storage.type.struct.sql
@@ -12125,23 +12125,23 @@ DEALLOCATE PREPARE stmt ;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                               ^ punctuation.terminator.statement.sql - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ keyword.declaration.type.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^ entity.name.type.sql
 --                  ^^ keyword.other.is.sql
 --                     ^^^ storage.modifier.sql
---                         ^^^^^^ storage.type.cursor.sql
+--                         ^^^^^^ keyword.other.noun.sql
 
 -- <type declaration> ::= DECLARE TYPE <type name> IS REF CURSOR RETURN <data type>
     DECLARE TYPE rc IS REF
 --  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ keyword.declaration.type.sql
+--          ^^^^ keyword.other.noun.sql
 --               ^^ entity.name.type.sql
 --                  ^^ keyword.other.is.sql
 --                     ^^^ storage.modifier.sql
     CURSOR RETURN
 --  ^^^^^^^^^^^^^ meta.statement.declare.sql
---  ^^^^^^ storage.type.cursor.sql
+--  ^^^^^^ keyword.other.noun.sql
 --         ^^^^^^ keyword.other.sql
     rec_t;
 -- <- meta.statement.declare.sql
@@ -17209,7 +17209,7 @@ SELECT
 --                                               ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^ variable.other.sql
---                 ^^^^^^ storage.type.cursor.sql
+--                 ^^^^^^ keyword.other.noun.sql
 --                        ^^^ keyword.other.sql
 --                            ^^^^^^ keyword.other.verb.sql
 --                                   ^ constant.other.wildcard.asterisk.sql
