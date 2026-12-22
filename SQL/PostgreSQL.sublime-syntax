@@ -3001,7 +3001,7 @@ contexts:
     # targets
     - match: \b(?i:cast)\b
       scope: keyword.other.noun.sql
-      push: maybe-cast-argument-list
+      push: [cast-meta, maybe-cast-data-type-list]
     - match: \b(?i:column)\b
       scope: keyword.other.noun.sql
       push: expect-column-name

@@ -3699,14 +3699,14 @@ CLUSTER VERBOSE t;
 --                                                           ^ - meta.statement
 --  ^^^^^^^ keyword.other.verb.sql
 --          ^^ keyword.other.sql
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.cast.sql
 --             ^^^^ keyword.other.noun.sql
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
---                  ^ punctuation.section.arguments.begin.sql
---                   ^^^^^^^^^^^ meta.column-name.sql
+--                  ^ punctuation.section.group.begin.sql
+--                   ^^^^^^^^^^^ support.type.sql
 --                               ^^ keyword.operator.assignment.as.sql
 --                                  ^^^^^^^^^^^ support.type.sql
---                                             ^ punctuation.section.arguments.end.sql
+--                                             ^ punctuation.section.group.end.sql
 --                                               ^^ keyword.operator.assignment.is.sql
 --                                                  ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                  ^ punctuation.definition.string.begin.sql
