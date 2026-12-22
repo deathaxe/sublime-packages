@@ -8829,10 +8829,6 @@ contexts:
 
 ###[ TABLE CLAUSES ]###########################################################
 
-  maybe-table-clause:
-    - include: table-clause
-    - include: else-pop
-
   table-clause:
     # <explicit table> ::= TABLE <table or subquery>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table

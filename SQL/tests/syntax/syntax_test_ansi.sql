@@ -9042,6 +9042,14 @@ DECLARE c CURSOR FOR SELECT a FROM t;
 --                                 ^ meta.table-name.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- DECLARE <cursor name> CURSOR FOR TABLE <table name>
+DECLARE c CURSOR FOR TABLE t;
+-- <- meta.statement.declare.sql keyword.declaration.sql
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement
+--                   ^^^^^ keyword.other.noun.sql
+--                         ^ meta.table-name.sql
+
 -- DECLARE <cursor name> ASENSITIVE CURSOR FOR <query expression>
 DECLARE c ASENSITIVE CURSOR FOR SELECT a FROM t;
 -- <- meta.statement.declare.sql keyword.declaration.sql
