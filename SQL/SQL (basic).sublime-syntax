@@ -212,7 +212,6 @@ contexts:
     - include: create-table
     - include: create-trigger
     - include: create-view
-    - include: create-other
     # see <create view statement>
     - match: \b{{ddl_target_other_modifiers}}\b
       scope: storage.modifier.sql
@@ -555,28 +554,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.ordering.sql
     - include: immediately-pop
-
-###[ DDL CREATE OTHER STATEMENTS ]#############################################
-
-  create-other:
-    # <schema element> ::= <create table statement> | <create view statement> | <domain definition>
-    #   | <character set definition> | <collation definition> | <transliteration definition>
-    #   | <assertion definition> | <create trigger statement> | <create type statement>
-    #   | <user-defined cast definition> | <user-defined ordering definition>
-    #   | <transform definition> | <schema routine> | <sequence generator definition>
-    #   | <grant statement> | <role definition>
-    # (dialect objects without a tree of their own, per verb in create_other_object_types)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-element
-    - match: \b{{create_other_object_types}}\b
-      scope: keyword.other.sql
-      set:
-        - inside-create-other-statement
-        - expect-other-creation-name
-        - maybe-if-exists-clause
-
-  inside-create-other-statement:
-    # hook for the options of dialect objects
-    - include: inside-create-common-statement
 
 ###[ DDL CREATE POLICY STATEMENTS ]############################################
 
@@ -1693,7 +1670,6 @@ contexts:
     - include: drop-table
     - include: drop-trigger
     - include: drop-view
-    - include: drop-other
     - include: else-pop
 
   inside-drop-common-statement:
@@ -1875,17 +1851,6 @@ contexts:
         - inside-drop-common-statement
         - expect-user-defined-type-name
         - maybe-for-keyword
-
-###[ DDL DROP OTHER STATEMENTS ]###############################################
-
-  drop-other:
-    # DROP <object type> <object name> (dialect objects without a grammar of their own)
-    - match: \b{{drop_other_object_types}}\b
-      scope: keyword.other.sql
-      set:
-        - inside-drop-common-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
 
 ###[ DDL DROP PROPERTY GRAPH STATEMENTS ]######################################
 
@@ -2094,7 +2059,6 @@ contexts:
     - include: ddl-target-modifiers
     - include: alter-schema
     - include: alter-table
-    - include: alter-other
     - include: else-pop
 
   inside-alter-common-statement:
@@ -2204,15 +2168,6 @@ contexts:
     - include: maybe-if-exists-clause
 
 ###[ DDL ALTER OTHER STATEMENTS ]##############################################
-
-  alter-other:
-    # ALTER <object type> <object name> <alter action> (objects without a grammar of their own)
-    - match: \b{{alter_other_object_types}}\b
-      scope: keyword.other.sql
-      set:
-        - inside-alter-other-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
 
   inside-alter-other-statement:
     # <alter other statement> ::= ALTER <object type> [ IF EXISTS ] <other name> ...
@@ -10935,12 +10890,8 @@ variables:
   # ALTER and DROP clauses of ALTER statements (ALTER | DROP <object type> start a new statement)
   alter_clause_lookahead: |-
     (?x)(?! \s+ {{ddl_target}} \b )
-  # object types of the generic ALTER | CREATE | DROP statements (alter_, create_ and
-  # drop_other_object_types), i.e. without a tree of their own (ISO SQL: none)
-  alter_other_object_types: (?!)
   # CREATE [ OR REPLACE ] (the word after OR)
   create_or_command: (?i:replace)
-  create_other_object_types: (?!)
   # <object type> ::= TABLE | INDEX | FUNCTION | PROCEDURE | VIEW | ... (ddl_target)
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
   ddl_target: |-
@@ -10968,7 +10919,6 @@ variables:
   # routine types of CREATE | ALTER | DROP (ISO SQL adds METHOD)
   ddl_target_routine: '{{ddl_target_function}}'
   ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?)
-  drop_other_object_types: (?!)
   # object types of roles: users are roles (PostgreSQL adds GROUP)
   role_object_types: (?i:role|user)
   schema_object_types: (?i:schema)
