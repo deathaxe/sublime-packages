@@ -16706,6 +16706,18 @@ SELECT data->'a'->>'b', data #>> '{a,b}', data @> '{"a":1}', tags ? 'x', $1;
 --                                                                       ^ variable.parameter.sql punctuation.definition.variable.sql
 --                                                                         ^ punctuation.terminator.statement.sql
 
+-- SELECT DISTINCT <column name> , <column name> FROM <table name>
+SELECT DISTINCT a, b FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                         ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^ keyword.other.sql
+--              ^ meta.column-name.sql
+--               ^ punctuation.separator.sequence.sql
+--                 ^ meta.column-name.sql
+--                   ^^^^ keyword.other.sql
+--                        ^ meta.table-name.sql
+
 -- SELECT DISTINCT ON ( <expression> ) <column name> FROM <table name> ORDER BY <expression>
 --   LIMIT ALL OFFSET <start>
 SELECT DISTINCT ON (a) a FROM t ORDER BY a LIMIT ALL OFFSET 5;

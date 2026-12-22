@@ -18632,6 +18632,25 @@ SELECT * FROM t1 STRAIGHT_JOIN t2 ON t1.id = t2.id;
 --                                              ^^ meta.column-name.sql
 --                                                ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM ( <table name> , <table name> NATURAL JOIN <table name> STRAIGHT_JOIN <table name> )
+SELECT * FROM (a, c NATURAL JOIN d STRAIGHT_JOIN e);
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                 ^ punctuation.terminator.statement.sql - meta.statement
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.table-name.sql
+--              ^ punctuation.separator.sequence.sql
+--                ^ meta.table-name.sql
+--                  ^^^^^^^ keyword.other.sql
+--                          ^^^^ keyword.other.sql
+--                               ^ meta.table-name.sql
+--                                 ^^^^^^^^^^^^^ keyword.other.sql
+--                                               ^ meta.table-name.sql
+--                                                ^ punctuation.section.group.end.sql
+
 -- SELECT * FROM JSON_TABLE ( <expression> , <json path> COLUMNS ( <column name> FOR ORDINALITY ,
 --   NESTED PATH <json path> COLUMNS ( <json table column> ) ) ) AS <alias>
 SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (rn FOR ORDINALITY, NESTED PATH '$.b[*]' COLUMNS (b INT PATH '$'))) AS jt;

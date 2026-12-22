@@ -10170,6 +10170,20 @@ EXECUTE s INTO a, JOIN;
 --                    ^ - meta.statement
 --                ^^^^ keyword.other.sql - meta.other-name
 
+-- EXECUTE <other name> USING CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name> , <other name>
+EXECUTE s USING CURRENT_TRANSFORM_GROUP_FOR_TYPE a.b, c;
+-- <- meta.statement.execute.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                                                     ^ punctuation.terminator.statement.sql - meta.statement
+--      ^ meta.other-name.sql
+--        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+--                                               ^ support.type.sql
+--                                                ^ support.type.sql punctuation.accessor.dot.sql
+--                                                 ^ support.type.sql
+--                                                  ^ punctuation.separator.sequence.sql
+--                                                    ^ meta.other-name.sql
+
 -- EXECUTE <SQL statement name> USING <general value specification> , <reserved word> (a reserved word stays a keyword)
 EXECUTE s USING a, JOIN;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
