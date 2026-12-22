@@ -223,7 +223,7 @@ contexts:
 
   pgsql-parameter-name-meta:
     - meta_include_prototype: false
-    - meta_scope: variable.parameter.psql
+    - meta_scope: variable.parameter.sql
     - include: immediately-pop
 
 ###[ DDL CREATE ACCESS METHOD STATEMENTS ]#####################################
@@ -3765,10 +3765,10 @@ contexts:
     - include: literals-and-variables
     # options whose value is no boolean
     - match: \b(?i:tablespace)\b
-      scope: variable.parameter.psql
+      scope: variable.parameter.sql
       push: maybe-other-name
     - match: \b{{maintenance_value_options}}\b
-      scope: variable.parameter.psql
+      scope: variable.parameter.sql
       push: pgsql-maybe-maintenance-option-value
     - match: '{{simple_identifier_begin}}'
       push: [pgsql-option-name-meta, inside-unquoted-identifier-part]

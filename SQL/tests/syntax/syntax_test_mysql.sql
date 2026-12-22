@@ -904,9 +904,9 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.database-name.sql
---               ^^^^^^^ variable.parameter.database.sql
---                       ^^^^^^^^^ variable.parameter.database.sql
---                                 ^^^ variable.parameter.database.sql
+--               ^^^^^^^ variable.parameter.sql
+--                       ^^^^^^^^^ variable.parameter.sql
+--                                 ^^^ variable.parameter.sql
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^^^^^^^ support.constant.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -920,13 +920,13 @@ ALTER DATABASE d DEFAULT CHARACTER SET = utf8mb4 DEFAULT COLLATE = utf8mb4_bin;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.database-name.sql
---               ^^^^^^^ variable.parameter.database.sql
---                       ^^^^^^^^^ variable.parameter.database.sql
---                                 ^^^ variable.parameter.database.sql
+--               ^^^^^^^ variable.parameter.sql
+--                       ^^^^^^^^^ variable.parameter.sql
+--                                 ^^^ variable.parameter.sql
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^^^^^^^ support.constant.sql
---                                               ^^^^^^^ variable.parameter.database.sql
---                                                       ^^^^^^^ variable.parameter.database.sql
+--                                               ^^^^^^^ variable.parameter.sql
+--                                                       ^^^^^^^ variable.parameter.sql
 --                                                               ^ keyword.operator.assignment.sql
 --                                                                 ^^^^^^^^^^^ support.constant.sql
 --                                                                            ^ punctuation.terminator.statement.sql
@@ -940,13 +940,13 @@ ALTER DATABASE d ENCRYPTION = 'Y' READ ONLY = 1;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.database-name.sql
---               ^^^^^^^^^^ variable.parameter.database.sql
+--               ^^^^^^^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^ meta.string.sql string.quoted.single.sql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                ^^^^ variable.parameter.database.sql
---                                     ^^^^ variable.parameter.database.sql
+--                                ^^^^ variable.parameter.sql
+--                                     ^^^^ variable.parameter.sql
 --                                          ^ keyword.operator.assignment.sql
 --                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^ punctuation.terminator.statement.sql
@@ -960,8 +960,8 @@ ALTER DATABASE d READ ONLY DEFAULT;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.database-name.sql
---               ^^^^ variable.parameter.database.sql
---                    ^^^^ variable.parameter.database.sql
+--               ^^^^ variable.parameter.sql
+--                    ^^^^ variable.parameter.sql
 --                         ^^^^^^^ constant.language.default.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -973,8 +973,8 @@ ALTER DATABASE CHARACTER SET utf8mb4;
 --                                  ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
---             ^^^^^^^^^ variable.parameter.database.sql
---                       ^^^ variable.parameter.database.sql
+--             ^^^^^^^^^ variable.parameter.sql
+--                       ^^^ variable.parameter.sql
 --                           ^^^^^^^ support.constant.sql
 --                                  ^ punctuation.terminator.statement.sql
 
@@ -989,11 +989,11 @@ ALTER DATABASE d
   DEFAULT
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^ meta.statement.alter.sql meta.schema.sql
--- ^^^^^^ variable.parameter.database.sql
+-- ^^^^^^ variable.parameter.sql
   COLLATE
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^ meta.statement.alter.sql meta.schema.sql
--- ^^^^^^ variable.parameter.database.sql
+-- ^^^^^^ variable.parameter.sql
   utf8mb4_bin;
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
@@ -1363,7 +1363,7 @@ ALTER ALGORITHM = MERGE DEFINER = CURRENT_USER JSON DUALITY VIEW cv AS
 --    ^^^^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment.sql
 --                ^^^^^ constant.language.sql
---                      ^^^^^^^ variable.parameter.definer.sql
+--                      ^^^^^^^ variable.parameter.sql
 --                              ^ keyword.operator.assignment.sql
 --                                ^^^^^^^^^^^^ support.function.user.sql
 --                                             ^^^^ keyword.other.sql
@@ -1461,8 +1461,8 @@ ALTER SCHEMA schema_name
     CHARACTER SET = 'utf-8'
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
---  ^^^^^^^^^ variable.parameter.database.sql
---            ^^^ variable.parameter.database.sql
+--  ^^^^^^^^^ variable.parameter.sql
+--            ^^^ variable.parameter.sql
 --                ^ keyword.operator.assignment.sql
 --                  ^^^^^^^ support.constant.sql
 
@@ -1470,9 +1470,9 @@ ALTER SCHEMA schema_name
     DEFAULT CHARACTER SET = 'utf-16'
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.database.sql
---          ^^^^^^^^^ variable.parameter.database.sql
---                    ^^^ variable.parameter.database.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^^^^^^ variable.parameter.sql
+--                    ^^^ variable.parameter.sql
 --                        ^ keyword.operator.assignment.sql
 --                          ^^^^^^^^ support.constant.sql
 
@@ -1480,7 +1480,7 @@ ALTER SCHEMA schema_name
     COLLATE = 'collation'
 -- <- meta.statement.alter.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.database.sql
+--  ^^^^^^^ variable.parameter.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^^^^^^^^ support.constant.sql
 
@@ -3490,7 +3490,7 @@ ALTER DEFINER = user@host EVENT event_name
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.event
 --                        ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event.sql
 -- ^^ keyword.other.verb.sql
---    ^^^^^^^ variable.parameter.definer.sql
+--    ^^^^^^^ variable.parameter.sql
 --            ^ keyword.operator.assignment.sql
 --              ^^^^^^^^^ meta.role-name.sql
 --                  ^ punctuation.accessor.at.sql
@@ -3918,7 +3918,7 @@ ALTER ALGORITHM = TEMPTABLE DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v A
 --    ^^^^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment.sql
 --                ^^^^^^^^^ constant.language.sql
---                          ^^^^^^^ variable.parameter.definer.sql
+--                          ^^^^^^^ variable.parameter.sql
 --                                  ^ keyword.operator.assignment.sql
 --                                    ^^^^^^^^^^^^ support.function.user.sql
 --                                                 ^^^ storage.modifier.sql
@@ -4025,7 +4025,7 @@ ALTER DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v AS SELECT 1;
 --                                                             ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                                                                     ^ - meta.statement
 -- ^^ keyword.other.verb.sql
---    ^^^^^^^ variable.parameter.definer.sql
+--    ^^^^^^^ variable.parameter.sql
 --            ^ keyword.operator.assignment.sql
 --              ^^^^^ meta.role-name.sql
 --                   ^ meta.role-name.sql punctuation.accessor.at.sql
@@ -4155,13 +4155,13 @@ CHANGE REPLICATION SOURCE TO SOURCE_HOST = 'h', SOURCE_PORT = 3306 FOR CHANNEL '
 --     ^^^^^^^^^^^ keyword.other.sql
 --                 ^^^^^^ keyword.other.sql
 --                        ^^ keyword.other.sql
---                           ^^^^^^^^^^^ variable.parameter.replication.mysql
+--                           ^^^^^^^^^^^ variable.parameter.sql
 --                                       ^ keyword.operator.assignment.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                          ^ meta.string.sql string.quoted.single.sql
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^ punctuation.separator.sequence.sql
---                                              ^^^^^^^^^^^ variable.parameter.replication.mysql
+--                                              ^^^^^^^^^^^ variable.parameter.sql
 --                                                          ^ keyword.operator.assignment.sql
 --                                                            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                 ^^^ keyword.other.sql
@@ -4179,7 +4179,7 @@ CHANGE REPLICATION FILTER REPLICATE_DO_DB = (db1, db2);
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.sql
 --                 ^^^^^^ keyword.other.sql
---                        ^^^^^^^^^^^^^^^ variable.parameter.replication.mysql
+--                        ^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                        ^ keyword.operator.assignment.sql
 --                                          ^ punctuation.section.group.begin.sql
 --                                           ^^^ meta.column-name.sql
@@ -4197,7 +4197,7 @@ CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 1;
 --     ^^^^^^^^^^^ keyword.other.sql
 --                 ^^^^^^ keyword.other.sql
 --                        ^^ keyword.other.sql
---                           ^^^^^^^^^^^^^^^^^^^^ variable.parameter.replication.mysql
+--                           ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                ^ keyword.operator.assignment.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                   ^ punctuation.terminator.statement.sql
@@ -4210,12 +4210,12 @@ CHANGE REPLICATION FILTER REPLICATE_DO_DB = (), REPLICATE_IGNORE_DB = (db3) FOR 
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.sql
 --                 ^^^^^^ keyword.other.sql
---                        ^^^^^^^^^^^^^^^ variable.parameter.replication.mysql
+--                        ^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                        ^ keyword.operator.assignment.sql
 --                                          ^ punctuation.section.group.begin.sql
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.separator.sequence.sql
---                                              ^^^^^^^^^^^^^^^^^^^ variable.parameter.replication.mysql
+--                                              ^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                  ^ keyword.operator.assignment.sql
 --                                                                    ^ punctuation.section.group.begin.sql
 --                                                                     ^^^ meta.column-name.sql
@@ -4571,8 +4571,8 @@ CREATE DATABASE IF NOT EXISTS d CHARACTER SET utf8mb4;
 --                 ^^^ keyword.operator.logical.sql
 --                     ^^^^^^ support.function.sql
 --                            ^ entity.name.struct.database.sql
---                              ^^^^^^^^^ variable.parameter.database.sql
---                                        ^^^ variable.parameter.database.sql
+--                              ^^^^^^^^^ variable.parameter.sql
+--                                        ^^^ variable.parameter.sql
 --                                            ^^^^^^^ support.constant.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
@@ -4585,10 +4585,10 @@ CREATE DATABASE d COLLATE utf8mb4_bin DEFAULT ENCRYPTION 'Y';
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.database.sql
---                ^^^^^^^ variable.parameter.database.sql
+--                ^^^^^^^ variable.parameter.sql
 --                        ^^^^^^^^^^^ support.constant.sql
---                                    ^^^^^^^ variable.parameter.database.sql
---                                            ^^^^^^^^^^ variable.parameter.database.sql
+--                                    ^^^^^^^ variable.parameter.sql
+--                                            ^^^^^^^^^^ variable.parameter.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                        ^ meta.string.sql string.quoted.single.sql
 --                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -4872,7 +4872,7 @@ CREATE DEFINER = CURRENT_ROLE AGGREGATE FUNCTION foo
 --                                      ^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --                                               ^^^ meta.statement.create.sql meta.function.identifier.sql
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^ variable.parameter.definer.sql
+--     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
 --               ^^^^^^^^^^^^ support.function.user.sql
 --                            ^^^^^^^^^ keyword.other.sql
@@ -5071,7 +5071,7 @@ CREATE DEFINER=`root`@`%` FUNCTION `RandString`(length SMALLINT(3), initial_seed
 --                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
 --                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^ variable.parameter.definer.sql
+--     ^^^^^^^ variable.parameter.sql
 --            ^ keyword.operator.assignment.sql
 --             ^^^^^^^^^^ meta.role-name.sql
 --             ^ punctuation.definition.identifier.begin.sql
@@ -6659,7 +6659,7 @@ CREATE DEFINER = CURRENT_USER PROCEDURE p() SQL SECURITY INVOKER SELECT 1;
 --                                                               ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --                                                                       ^ - meta.statement - meta.function.body
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^ variable.parameter.definer.sql
+--     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
 --               ^^^^^^^^^^^^ support.function.user.sql
 --                            ^^^^^^^^^ keyword.other.sql
@@ -8606,8 +8606,8 @@ CREATE OR REPLACE SCHEMA schema_name
     CHARACTER SET = 'utf-8'
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
---  ^^^^^^^^^ variable.parameter.database.sql
---            ^^^ variable.parameter.database.sql
+--  ^^^^^^^^^ variable.parameter.sql
+--            ^^^ variable.parameter.sql
 --                ^ keyword.operator.assignment.sql
 --                  ^^^^^^^ support.constant.sql
 
@@ -8616,21 +8616,21 @@ CREATE OR REPLACE SCHEMA schema_name
     DEFAULT CHARACTER SET = 'utf-16'
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.database.sql
---          ^^^^^^^^^ variable.parameter.database.sql
---                    ^^^ variable.parameter.database.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^^^^^^ variable.parameter.sql
+--                    ^^^ variable.parameter.sql
 --                        ^ keyword.operator.assignment.sql
 --                          ^^^^^^^^ support.constant.sql
     DEFAULT CHARSET=utf8
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.database.sql
---          ^^^^^^^ variable.parameter.database.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^^^^ variable.parameter.sql
 --                 ^ keyword.operator.assignment.sql
     COLLATE = 'collation'
 -- <- meta.statement.create.sql meta.schema.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
---  ^^^^^^^ variable.parameter.database.sql
+--  ^^^^^^^ variable.parameter.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^^^^^^^^ support.constant.sql
 
@@ -10976,7 +10976,7 @@ CREATE DEFINER = CURRENT_USER TRIGGER trg BEFORE INSERT ON t FOR EACH ROW SET NE
 --                                                                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.set.sql
 --                                                                                     ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^ variable.parameter.definer.sql
+--     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
 --               ^^^^^^^^^^^^ support.function.user.sql
 --                            ^^^^^^^ keyword.other.sql
@@ -11227,7 +11227,7 @@ CREATE DEFINER = CURRENT_USER TRIGGER s.tr
 --               ^^^^^^^^^^^^^ meta.statement.create.sql meta.function-call.sql - meta.trigger
 --                            ^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.function-call
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^ variable.parameter.definer.sql
+--     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
 --               ^^^^^^^^^^^^ support.function.user.sql
 --                            ^^^^^^^ keyword.other.sql
@@ -11294,7 +11294,7 @@ CREATE DEFINER = user@host EVENT event_name
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.event
 --                         ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event.sql
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^ variable.parameter.definer.sql
+--     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
 --               ^^^^^^^^^ meta.role-name.sql
 --                   ^ punctuation.accessor.at.sql
@@ -11687,7 +11687,7 @@ CREATE DEFINER = admin@localhost SQL SECURITY DEFINER VIEW v AS SELECT 1;
 --                                                              ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                                                      ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^ variable.parameter.definer.sql
+--     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
 --               ^^^^^ meta.role-name.sql
 --                    ^ meta.role-name.sql punctuation.accessor.at.sql
@@ -11835,7 +11835,7 @@ CREATE ALGORITHM = MERGE DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v A
 --     ^^^^^^^^^ variable.parameter.sql
 --               ^ keyword.operator.assignment.sql
 --                 ^^^^^ constant.language.sql
---                       ^^^^^^^ variable.parameter.definer.sql
+--                       ^^^^^^^ variable.parameter.sql
 --                               ^ keyword.operator.assignment.sql
 --                                 ^^^^^ meta.role-name.sql
 --                                      ^ meta.role-name.sql punctuation.accessor.at.sql
@@ -12461,7 +12461,7 @@ DESCRIBE FORMAT = TRADITIONAL SELECT 1;
 --                            ^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
 --                                    ^ - meta.statement
 -- ^^^^^ keyword.other.verb.sql
---       ^^^^^^ variable.parameter.explain.sql
+--       ^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment.sql
 --                ^^^^^^^^^^^ constant.language.sql
 --                            ^^^^^^ keyword.other.verb.sql
@@ -13208,7 +13208,7 @@ EXPLAIN FORMAT=JSON INTO @myselect
 -- <- meta.statement.explain.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
 -- ^^^^ keyword.other.verb.sql
---      ^^^^^^ variable.parameter.explain.sql
+--      ^^^^^^ variable.parameter.sql
 --            ^ keyword.operator.assignment.sql
 --             ^^^^ constant.language.sql
 --                  ^^^^ keyword.other.sql
@@ -13244,7 +13244,7 @@ EXPLAIN FORMAT=TREE FOR SCHEMA s1 SELECT * FROM t WHERE c2 > 50;
 --                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
 --                                                             ^ - meta.statement
 -- ^^^^ keyword.other.verb.sql
---      ^^^^^^ variable.parameter.explain.sql
+--      ^^^^^^ variable.parameter.sql
 --            ^ keyword.operator.assignment.sql
 --             ^^^^ constant.language.sql
 --                  ^^^ keyword.other.sql
@@ -13315,7 +13315,7 @@ EXPLAIN ANALYZE FORMAT=TREE SELECT * FROM t3 WHERE pk > 17;
 --                                                        ^ - meta.statement
 -- ^^^^ keyword.other.verb.sql
 --      ^^^^^^^ keyword.other.sql
---              ^^^^^^ variable.parameter.explain.sql
+--              ^^^^^^ variable.parameter.sql
 --                    ^ keyword.operator.assignment.sql
 --                     ^^^^ constant.language.sql
 --                          ^^^^^^ keyword.other.verb.sql
@@ -13336,7 +13336,7 @@ EXPLAIN ANALYZE FORMAT = JSON INTO @v SELECT 1;
 --                                            ^ - meta.statement
 -- ^^^^ keyword.other.verb.sql
 --      ^^^^^^^ keyword.other.sql
---              ^^^^^^ variable.parameter.explain.sql
+--              ^^^^^^ variable.parameter.sql
 --                     ^ keyword.operator.assignment.sql
 --                       ^^^^ constant.language.sql
 --                            ^^^^ keyword.other.sql
@@ -13451,7 +13451,7 @@ EXPLAIN
   FORMAT = TREE
 -- <- meta.statement.explain.sql
 -- ^^^^^^^^^^^^ meta.statement.explain.sql
--- ^^^^^ variable.parameter.explain.sql
+-- ^^^^^ variable.parameter.sql
 --       ^ keyword.operator.assignment.sql
 --         ^^^^ constant.language.sql
   SELECT 1;
@@ -20191,19 +20191,19 @@ START GROUP_REPLICATION USER = 'rpl', PASSWORD = 'pw', DEFAULT_AUTH = 'caching_s
 --                                                                                           ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^^^^^^^ keyword.other.sql
---                      ^^^^ variable.parameter.replication.mysql
+--                      ^^^^ variable.parameter.sql
 --                           ^ keyword.operator.assignment.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                              ^^^ meta.string.sql string.quoted.single.sql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                  ^ punctuation.separator.sequence.sql
---                                    ^^^^^^^^ variable.parameter.replication.mysql
+--                                    ^^^^^^^^ variable.parameter.sql
 --                                             ^ keyword.operator.assignment.sql
 --                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                ^^ meta.string.sql string.quoted.single.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                   ^ punctuation.separator.sequence.sql
---                                                     ^^^^^^^^^^^^ variable.parameter.replication.mysql
+--                                                     ^^^^^^^^^^^^ variable.parameter.sql
 --                                                                  ^ keyword.operator.assignment.sql
 --                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                     ^^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql

@@ -85,7 +85,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
     # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
     - match: \b(?i:definer)\b
-      scope: variable.parameter.definer.sql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-create-definer-target
         - mysql-maybe-user-assignment
@@ -260,15 +260,15 @@ contexts:
   mysql-schema-options:
     # see <create database statement>
     - match: \b{{database_option_keywords}}\b
-      scope: variable.parameter.database.sql
+      scope: variable.parameter.sql
     - match: \b(?i:charset|set)\b
-      scope: variable.parameter.database.sql
+      scope: variable.parameter.sql
       push: mysql-character-set-value
     - match: \b(?i:collate)\b
-      scope: variable.parameter.database.sql
+      scope: variable.parameter.sql
       push: mysql-collation-value
     - match: \b(?i:only)\b
-      scope: variable.parameter.database.sql
+      scope: variable.parameter.sql
       push: mysql-maybe-database-read-only-value
     - include: mysql-assignment-operators-constants
     - include: mysql-comment-keywords
@@ -416,7 +416,7 @@ contexts:
 
   mysql-maybe-create-view-definer:
     - match: \b(?i:definer)\b
-      scope: variable.parameter.definer.sql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-create-view-security
         - mysql-maybe-user-assignment
@@ -563,7 +563,7 @@ contexts:
     # see <definer clause>, <alter event statement>, <alter view statement>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
     - match: \b(?i:definer)\b
-      scope: variable.parameter.definer.sql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-alter-definer-target
         - mysql-maybe-user-assignment
@@ -579,7 +579,7 @@ contexts:
 
   mysql-maybe-alter-view-definer:
     - match: \b(?i:definer)\b
-      scope: variable.parameter.definer.sql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-alter-view-security
         - mysql-maybe-user-assignment
@@ -1274,7 +1274,7 @@ contexts:
     - match: \b(?i:analyze)\b
       scope: keyword.other.sql
     - match: \b(?i:format)\b
-      scope: variable.parameter.explain.sql
+      scope: variable.parameter.sql
     - include: mysql-assignment-operators-constants
     - include: mysql-into-clauses
     - match: \b(?i:for)\b
@@ -2549,7 +2549,7 @@ contexts:
 
   mysql-replication-option-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: variable.parameter.replication.mysql
+    - meta_content_scope: variable.parameter.sql
     - include: immediately-pop
 
   mysql-maybe-reset-target:
