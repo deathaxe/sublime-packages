@@ -958,7 +958,7 @@ contexts:
 
   cql-bind-marker-meta:
     - meta_include_prototype: false
-    - meta_scope: variable.other.constant.cql
+    - meta_scope: variable.parameter.sql
     - include: immediately-pop
 
   cql-inside-unquoted-option-name:
@@ -1023,7 +1023,7 @@ contexts:
         1: punctuation.definition.variable.cql
       push: [cql-bind-marker-meta, identifier-part]
     - match: \?
-      scope: variable.other.constant.cql
+      scope: variable.parameter.sql
 
 ###############################################################################
 

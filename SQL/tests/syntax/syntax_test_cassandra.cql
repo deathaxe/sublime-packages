@@ -3377,10 +3377,10 @@ insert into something_by_countrycode (someid, countrycode) values (:someid, :cou
 --                                                         ^^^^^^ keyword.other.sql
 --                                                                ^^^^^^^^^^^^^^^^^^^^^^^ meta.group
 --                                                                ^ punctuation.section.group.begin
---                                                                 ^^^^^^^ variable.other.constant
+--                                                                 ^^^^^^^ variable.parameter.sql
 --                                                                        ^ punctuation.separator.sequence
 --                                                                          ^ punctuation.definition.variable
---                                                                           ^^^^^^^^^^^ variable.other.constant
+--                                                                           ^^^^^^^^^^^ variable.parameter.sql
 --                                                                                      ^ punctuation.section.group.end.sql
 --                                                                                       ^ punctuation.terminator.statement
 
@@ -3635,11 +3635,11 @@ INSERT INTO t (a) VALUES (?) USING TIMESTAMP ?;
 --              ^ punctuation.section.group.end.sql
 --                ^^^^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
---                        ^ variable.other.constant.cql
+--                        ^ variable.parameter.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^^^^ keyword.other.sql
 --                                 ^^^^^^^^^ storage.modifier.cql
---                                           ^ variable.other.constant.cql
+--                                           ^ variable.parameter.sql
 --                                            ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table> ( <column> ) VALUES ( { <identifier> : <term> , <quoted identifier> : <term> } )
@@ -4295,13 +4295,13 @@ SELECT * FROM t WHERE a = :a AND b > :b ALLOW FILTERING;
 --              ^^^^^ keyword.other.sql
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
---                        ^ variable.other.constant.cql punctuation.definition.variable.cql
---                         ^ variable.other.constant.cql
+--                        ^ variable.parameter.sql punctuation.definition.variable.cql
+--                         ^ variable.parameter.sql
 --                           ^^^ keyword.operator.logical.sql
 --                               ^ meta.column-name.sql
 --                                 ^ keyword.operator.comparison.sql
---                                   ^ variable.other.constant.cql punctuation.definition.variable.cql
---                                    ^ variable.other.constant.cql
+--                                   ^ variable.parameter.sql punctuation.definition.variable.cql
+--                                    ^ variable.parameter.sql
 --                                      ^^^^^ keyword.other.cql
 --                                            ^^^^^^^^^ keyword.other.cql
 --                                                     ^ punctuation.terminator.statement.sql
@@ -4320,7 +4320,7 @@ SELECT a FROM t PER PARTITION LIMIT 2 LIMIT ?;
 --                            ^^^^^ keyword.other.sql
 --                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                    ^^^^^ keyword.other.sql
---                                          ^ variable.other.constant.cql
+--                                          ^ variable.parameter.sql
 --                                           ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM <table name> WHERE <column name> = <bind marker> ALLOW FILTERING
@@ -4335,7 +4335,7 @@ SELECT * FROM t WHERE a = ? ALLOW FILTERING;
 --              ^^^^^ keyword.other.sql
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
---                        ^ variable.other.constant.cql
+--                        ^ variable.parameter.sql
 --                          ^^^^^ keyword.other.cql
 --                                ^^^^^^^^^ keyword.other.cql
 --                                         ^ punctuation.terminator.statement.sql
@@ -4401,12 +4401,12 @@ SELECT list FROM t;
 
 -- SELECT * FROM <table name> WHERE <column> = : <quoted identifier> AND <column> = : <identifier>
 SELECT * FROM t WHERE k = :"Key" AND c = :c;
---                        ^^^^^^ variable.other.constant.cql
+--                        ^^^^^^ variable.parameter.sql
 --                        ^ punctuation.definition.variable.cql
 --                         ^ punctuation.definition.identifier.begin.sql
 --                             ^ punctuation.definition.identifier.end.sql
 --                               ^^^ keyword.operator.logical.sql
---                                       ^^ variable.other.constant.cql
+--                                       ^^ variable.parameter.sql
 
 -- SELECT <delimited identifier> FROM <delimited identifier>
 SELECT "a""b" FROM "t""""u";
@@ -4519,11 +4519,11 @@ UPDATE t USING TTL ? AND TIMESTAMP :ts SET a = 1 WHERE b = 2;
 --     ^ meta.table-name.sql
 --       ^^^^^ keyword.other.sql
 --             ^^^ storage.modifier.cql
---                 ^ variable.other.constant.cql
+--                 ^ variable.parameter.sql
 --                   ^^^ keyword.operator.logical.sql
 --                       ^^^^^^^^^ storage.modifier.cql
---                                 ^ variable.other.constant.cql punctuation.definition.variable.cql
---                                  ^^ variable.other.constant.cql
+--                                 ^ variable.parameter.sql punctuation.definition.variable.cql
+--                                  ^^ variable.parameter.sql
 --                                     ^^^ keyword.other.verb.sql
 --                                         ^ meta.column-name.sql
 --                                           ^ keyword.operator.assignment.sql

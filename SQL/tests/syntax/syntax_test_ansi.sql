@@ -10127,7 +10127,7 @@ EXECUTE INTO INTO DESCRIPTOR what USING ?;
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^^^^ meta.other-name.sql
 --                                ^^^^^ keyword.other.sql
---                                      ^ constant.other.wildcard.questionmark.sql
+--                                      ^ variable.parameter.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- EXECUTE <SQL statement name> INTO <target specification> , <reserved word> (a reserved word stays a keyword)

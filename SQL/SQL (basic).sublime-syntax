@@ -10544,7 +10544,7 @@ contexts:
     # see <dynamic parameter specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dynamic-parameter-specification
     - match: \?
-      scope: constant.other.wildcard.questionmark.sql
+      scope: variable.parameter.sql
 
   host-parameters:
     # <embedded variable name> ::= : <host identifier>
