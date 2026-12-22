@@ -5151,6 +5151,14 @@ ALTER TABLE t SET (LOCK_ESCALATION = AUTO);
 --            ^^^ keyword.other.verb.sql
 --                ^ punctuation.section.group.begin.sql
 
+-- ALTER CERTIFICATE <certificate name> REMOVE PRIVATE KEY
+ALTER CERTIFICATE c REMOVE PRIVATE KEY;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                    ^ - meta.statement
+--                  ^^^^^^ keyword.other.verb.sql
+--                         ^^^^^^^ keyword.other.sql - keyword.other.verb
+--                                 ^^^ keyword.other.sql - keyword.other.verb
+
 -- ALTER TABLE <table name> ENABLE (incomplete)
 ALTER TABLE t ENABLE
 --            ^^^^^^ keyword.other.verb.sql

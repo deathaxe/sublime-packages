@@ -3905,9 +3905,16 @@ contexts:
       scope: keyword.other.sql
       set:
         - tsql-certificate-meta
-        - inside-alter-other-statement
+        - tsql-inside-alter-certificate-statement
         - maybe-other-name
         - maybe-if-exists-clause
+
+  tsql-inside-alter-certificate-statement:
+    - match: \b(?i:remove)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:private|key)\b
+      scope: keyword.other.sql
+    - include: inside-alter-other-statement
 
 ###[ DDL ALTER CONFIGURATION STATEMENTS ]######################################
 
