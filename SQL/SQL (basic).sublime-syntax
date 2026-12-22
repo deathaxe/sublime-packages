@@ -1111,7 +1111,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#typed-table-element
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-element
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#self-referencing-column-specification
-    - meta_scope: meta.group.table-columns.sql
+    - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -5855,7 +5855,7 @@ contexts:
       set: inside-column-name-list
 
   inside-column-name-list:
-    - meta_scope: meta.group.table-columns.sql
+    - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
     - include: expressions-or-column-names
@@ -5889,7 +5889,7 @@ contexts:
         - maybe-table-element
 
   inside-column-declaration-list:
-    - meta_scope: meta.group.table-columns.sql
+    - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
     - match: ','

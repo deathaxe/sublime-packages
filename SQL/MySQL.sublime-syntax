@@ -898,7 +898,7 @@ contexts:
 
   mysql-inside-key-part-list:
     # see <key part>
-    - meta_scope: meta.group.table-columns.sql
+    - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
     - include: sort-order-keywords

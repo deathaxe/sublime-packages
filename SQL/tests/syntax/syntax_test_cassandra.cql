@@ -1773,8 +1773,8 @@ CREATE SEQUENCE s;
 CREATE TABLE IF NOT EXISTS userpermissions_by_userid (
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group.table-columns
---                                                   ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                                   ^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                                                    ^ meta.statement.create.sql meta.table.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.noun.sql
@@ -1786,14 +1786,14 @@ CREATE TABLE IF NOT EXISTS userpermissions_by_userid (
     userid uuid,
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^ meta.statement.create meta.table.sql meta.group.table-columns
+--  ^^^^^^^^^^^^^ meta.statement.create meta.table.sql meta.group
 --  ^^^^^^ meta.column-name
 --         ^^^^ storage.type
 --             ^ punctuation.separator.sequence
     permissions frozen<set<text>>,
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create meta.table.sql meta.group.table-columns
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create meta.table.sql meta.group
 --  ^^^^^^^^^^^ meta.column-name
 --              ^^^^^^ storage.type - meta.generic
 --                    ^^^^ meta.generic.cql - meta.generic meta.generic
@@ -1978,23 +1978,23 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 CREATE TABLE t (a int, PRIMARY KEY (JOIN));
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group.table-columns
---             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.partition-key
---                                 ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.partition-key.cql
---                                       ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.partition-key
---                                        ^ - meta.statement - meta.group.table-columns - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                 ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql
+--                                       ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                        ^ - meta.statement - meta.group - meta.table
 --                                  ^^^^ keyword.other.sql - meta.column-name
 
 -- CREATE TABLE <table name> ( ... , PRIMARY KEY ( ( <column name> , <reserved word> ) , <column name> ) ) (a reserved word stays a keyword)
 CREATE TABLE t (a int, PRIMARY KEY ((a, JOIN), b));
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group.table-columns
---             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.partition-key
---                                 ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.partition-key.cql
---                                           ^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.sql - meta.group.partition-key
---                                               ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
---                                                ^ - meta.statement - meta.group.table-columns - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                 ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql
+--                                           ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.group.partition-key
+--                                               ^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                ^ - meta.statement - meta.group - meta.table
 --                                   ^ meta.column-name.sql
 --                                      ^^^^ keyword.other.sql - meta.column-name
 
@@ -2014,7 +2014,7 @@ CREATE TABLE IF NOT EXISTS date_by_userid (
     userid uuid PRIMARY KEY,
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create meta.table.sql meta.group.table-columns
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create meta.table.sql meta.group
 --  ^^^^^^ meta.column-name
 --         ^^^^ storage.type
 --              ^^^^^^^ keyword.other.sql
@@ -2439,11 +2439,11 @@ CREATE TABLE t (k int PRIMARY KEY, v text STATIC MASKED WITH mask_inner(1, null)
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause
---                                                      ^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql - meta.function-call
---                                                           ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql meta.function-call.sql - meta.column-name
---                                                                     ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql meta.function-call.sql meta.group.sql
---                                                                              ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause.with - meta.function-call
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause
+--                                                      ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql - meta.function-call
+--                                                           ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.function-call.sql - meta.column-name
+--                                                                     ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.function-call.sql meta.group.sql
+--                                                                              ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.function-call
 --                                                                              ^ punctuation.separator.sequence.sql - meta.clause
 --                                 ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                   ^^^^ storage.type.sql
@@ -2452,11 +2452,11 @@ CREATE TABLE t (k int PRIMARY KEY, v text STATIC MASKED WITH mask_inner(1, null)
 --                                                      ^^^^ keyword.other.sql - support
 --                                                                         ^^^^ constant.language.null.sql
   w date MASKED WITH DEFAULT);
--- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause.with
---^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause
---              ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.clause.with.sql
---                          ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.clause.with
---                           ^ - meta.statement - meta.group.table-columns - meta.table
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause
+--              ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                          ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                           ^ - meta.statement - meta.group - meta.table
 --                          ^ punctuation.section.group.end.sql - meta.clause
 --                           ^ punctuation.terminator.statement.sql - meta.statement
 --^ meta.column-name.sql variable.other.member.declaration.sql
@@ -2556,8 +2556,8 @@ CREATE TRIGGER "Tr" ON t USING 'c';
 CREATE TYPE user_defined_type (
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.type
 --^^^^^ meta.statement.create.sql - meta.type
---     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.group.table-columns
---                            ^ meta.statement.create.sql meta.type.sql meta.group.table-columns.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.group
+--                            ^ meta.statement.create.sql meta.type.sql meta.group.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other
 --          ^^^^^^^^^^^^^^^^^ entity.name.type
@@ -3644,9 +3644,9 @@ INSERT INTO t (a) VALUES (?) USING TIMESTAMP ?;
 
 -- INSERT INTO <table> ( <column> ) VALUES ( { <identifier> : <term> , <quoted identifier> : <term> } )
 INSERT INTO t (u) VALUES ({name: 'x', "Age": 3});
--- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group.table-columns
---^^^^^^^^^^^^ meta.statement.insert.sql - meta.group.table-columns
---            ^^^ meta.statement.insert.sql meta.group.table-columns.sql
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^ meta.statement.insert.sql meta.group.sql
 --               ^^^^^^^^ meta.statement.insert.sql - meta.group
 --                       ^^ meta.statement.insert.sql meta.group.sql - meta.mapping.key
 --                         ^^^^ meta.statement.insert.sql meta.group.sql meta.mapping.key.cql
