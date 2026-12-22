@@ -4812,6 +4812,12 @@ contexts:
         - tsql-maybe-filegroup
         - with-clause-meta
         - tsql-inside-alter-table-with-clause
+    # <switch action> ::= SWITCH [ PARTITION <source partition number> ] TO <target table>
+    #   [ PARTITION <target partition number> ] [ WITH ( <low priority lock wait> ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
+    - match: \b(?i:switch)\b
+      scope: keyword.other.sql
+      push: tsql-inside-alter-table-switch-clause
     # see <edge constraint>: ADD ... , CONSTRAINT <constraint name> CONNECTION ( ... )
     - match: \b(?i:connection)\b(?=\s*\()
       scope: storage.modifier.tsql
@@ -4822,6 +4828,20 @@ contexts:
     - meta_prepend: true
     - match: (?=\b(?i:connection)\b\s*(?:\(|$))
       set: maybe-column-modifier
+
+  tsql-inside-alter-table-switch-clause:
+    - include: pop-before-statement-end
+    - match: \b(?i:partition)\b
+      scope: keyword.other.sql
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      push: tsql-maybe-switch-target
+    - include: expressions
+
+  tsql-maybe-switch-target:
+    - match: '{{name_begin}}'
+      set: [table-name-meta, single-identifier]
+    - include: else-pop
 
   tsql-inside-alter-table-with-clause:
     # <alter table with clause> ::= WITH { CHECK | NOCHECK }

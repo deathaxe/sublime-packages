@@ -4961,6 +4961,43 @@ SELECT 1;
 ALTER TABLE e ADD CONNECTION (a TO order);
 --                                 ^^^^^ keyword.other.sql - meta.table-name
 
+-- <switch action> ::= SWITCH TO <target table>
+ALTER TABLE t SWITCH TO dbo.u;
+--^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause
+--            ^^^^^^ keyword.other.sql
+--                   ^^ keyword.other.sql
+--                      ^^^^^ meta.table-name.sql
+--                           ^ punctuation.terminator.statement.sql - meta
+
+-- <switch action> ::= SWITCH [ PARTITION <number> ] TO <target table> [ PARTITION <number> ] [ WITH ( <low priority lock wait> ) ]
+ALTER TABLE t SWITCH PARTITION 1 TO u PARTITION $PARTITION.pf(2) WITH (WAIT_AT_LOW_PRIORITY (MAX_DURATION = 1 MINUTES, ABORT_AFTER_WAIT = BLOCKERS));
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause
+--                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
+--            ^^^^^^ keyword.other.sql
+--                   ^^^^^^^^^ keyword.other.sql - meta.column-name
+--                             ^ constant.numeric.value.sql
+--                                  ^ meta.table-name.sql
+--                                    ^^^^^^^^^ keyword.other.sql - meta.column-name
+--                                                                                                                                                  ^ punctuation.terminator.statement.sql - meta
+
+-- <switch action> (unterminated, followed by the next statement)
+ALTER TABLE t SWITCH PARTITION @n TO u
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                             ^^ variable.other.readwrite.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.table
+
+-- <switch action> (incomplete)
+ALTER TABLE t SWITCH TO
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.table
+
+-- <column name> (a column named switch)
+ALTER TABLE t DROP COLUMN switch;
+--                        ^^^^^^ meta.column-name.sql - keyword
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
