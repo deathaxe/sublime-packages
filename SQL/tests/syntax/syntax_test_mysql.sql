@@ -3087,6 +3087,53 @@ ALTER TABLE t TRUNCATE PARTITION p;
 --                     ^^^^^^^^^ keyword.other.sql - keyword.other.verb
 --                               ^ meta.partition-name.sql
 
+-- ALTER USER <role name> DISCARD OLD PASSWORD
+ALTER USER u DISCARD OLD PASSWORD;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                               ^ - meta.statement
+--           ^^^^^^^ keyword.other.verb.sql
+--                   ^^^ keyword.other.sql - keyword.other.verb
+--                       ^^^^^^^^ keyword.other.sql - keyword.other.verb
+
+-- ALTER USER <role name> ADD <factor> <authentication option>
+ALTER USER u ADD 2 FACTOR IDENTIFIED BY 'x' ADD 3 FACTOR IDENTIFIED BY 'y';
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                                        ^ - meta.statement
+--           ^^^ keyword.other.verb.sql
+--                 ^^^^^^ keyword.other.sql - keyword.other.verb
+--                        ^^^^^^^^^^ keyword.other.sql - keyword.other.verb
+--                                          ^^^ keyword.other.verb.sql
+
+-- ALTER USER <role name> MODIFY <factor> | DROP <factor>
+ALTER USER u MODIFY 2 FACTOR IDENTIFIED BY 'x' DROP 3 FACTOR;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                          ^ - meta.statement
+--           ^^^^^^ keyword.other.verb.sql
+--                                             ^^^^ keyword.other.verb.sql
+--                                                    ^^^^^^ keyword.other.sql - keyword.other.verb
+
+-- ALTER USER <role name> <factor> INITIATE REGISTRATION
+ALTER USER u 2 FACTOR INITIATE REGISTRATION;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                         ^ - meta.statement
+--                    ^^^^^^^^ keyword.other.verb.sql
+--                             ^^^^^^^^^^^^ keyword.other.sql - keyword.other.verb
+
+-- ALTER USER <role name> <factor> FINISH REGISTRATION SET CHALLENGE_RESPONSE AS <string>
+ALTER USER u 2 FACTOR FINISH REGISTRATION SET CHALLENGE_RESPONSE AS 'x';
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                                     ^ - meta.statement
+--                    ^^^^^^ keyword.other.verb.sql
+--                                        ^^^ keyword.other.verb.sql
+--                                            ^^^^^^^^^^^^^^^^^^ keyword.other.sql - keyword.other.verb
+--                                                               ^^ keyword.operator.assignment.as.sql
+
+-- ALTER USER <role name> <factor> UNREGISTER
+ALTER USER u 2 FACTOR UNREGISTER;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                              ^ - meta.statement
+--                    ^^^^^^^^^^ keyword.other.verb.sql
+
 -- ALTER TABLE <table name> ENABLE (incomplete) , FORCE
 ALTER TABLE t ENABLE, FORCE;
 --                    ^^^^^ keyword.other.verb.sql
@@ -3108,6 +3155,44 @@ ALTER TABLE t ORDER BY a
 BEGIN;
 -- <- - meta.statement.alter - meta.column-name
 
+-- ALTER USER <role name> DROP <factor> FACTOR split over lines
+ALTER USER u DROP
+--           ^^^^ keyword.other.verb.sql
+2 FACTOR;
+-- <- meta.statement.alter.sql meta.role.sql constant.numeric.value.sql - meta.statement.drop
+-- ^^^^^ keyword.other.sql
+
+-- ALTER USER <role name> (unterminated, followed by a DROP statement)
+ALTER USER u
+DROP TABLE t;
+-- <- keyword.other.verb.sql
+--   ^^^^^ meta.statement.drop.sql keyword.other.sql
+--         ^ meta.statement.drop.sql meta.table-name.sql
+--          ^ - meta.statement
+
+-- ALTER USER <role name> (unterminated, followed by DROP TABLE ... CASCADE)
+ALTER USER u
+DROP TABLE t CASCADE ;
+-- <- keyword.other.verb.sql
+--           ^^^^^^^ meta.statement.drop.sql keyword.other.sql
+--                  ^ meta.statement.drop.sql
+--                   ^ - meta.statement
+
+-- ALTER USER <role name> <factor> FINISH REGISTRATION SET CHALLENGE_RESPONSE split over lines
+ALTER USER u 2 FACTOR FINISH REGISTRATION SET
+--                                        ^^^ keyword.other.verb.sql
+CHALLENGE_RESPONSE AS 'x';
+-- <- meta.statement.alter.sql meta.role.sql keyword.other.sql
+--                 ^^ keyword.operator.assignment.as.sql - meta.statement.set
+
+-- ALTER USER <role name> <factor> FINISH REGISTRATION (unterminated, followed by a SET statement)
+ALTER USER u 2 FACTOR FINISH REGISTRATION
+--                           ^^^^^^^^^^^^ keyword.other.sql
+SET @a = 1;
+-- <- keyword.other.verb.sql
+--        ^ - meta.statement
+--       ^ meta.statement.set.sql constant.numeric.value.sql
+
 -- ALTER TABLE <table name> ENABLE KEYS (KEYS is reserved)
 ALTER TABLE t ENABLE KEYS keys;
 --                   ^^^^ keyword.other.sql
@@ -3118,6 +3203,34 @@ ALTER TABLE t UPGRADE PARTITIONING partitioning;
 --                    ^^^^^^^^^^^^ keyword.other.sql
 --                                 ^^^^^^^^^^^^ - keyword.other
 
+-- ALTER USER <role name> <factor> FINISH REGISTRATION (one keyword each)
+ALTER USER u 2 FACTOR FINISH REGISTRATION registration SET CHALLENGE_RESPONSE;
+--                           ^^^^^^^^^^^^ keyword.other.sql
+
+-- ALTER USER <role name> <factor> FINISH (incomplete)
+ALTER USER u 2 FACTOR FINISH ACCOUNT LOCK;
+--                           ^^^^^^^ keyword.other.sql
+
+-- ALTER USER <role name> <factor> FINISH REGISTRATION (incomplete)
+ALTER USER u 2 FACTOR FINISH REGISTRATION ACCOUNT LOCK;
+--                                        ^^^^^^^ keyword.other.sql
+
+-- ALTER USER <role name> <factor> FINISH REGISTRATION (unterminated, followed by SET @<variable>)
+ALTER USER u 2 FACTOR FINISH REGISTRATION
+SET @b = 1;
+--  ^ meta.statement.set.sql variable.other.sql punctuation.definition.variable.sql
+--   ^ meta.statement.set.sql variable.other.sql
+
+-- ALTER USER <role name> <factor> FINISH REGISTRATION (unterminated, followed by SET GLOBAL)
+ALTER USER u 2 FACTOR FINISH REGISTRATION
+SET GLOBAL x = 1;
+--  ^^^^^^ meta.statement.set.sql storage.modifier.mysql
+
+-- ALTER USER <role name> <factor> FINISH REGISTRATION (unterminated, followed by SET NAMES)
+ALTER USER u 2 FACTOR FINISH REGISTRATION
+SET NAMES utf8mb4;
+--  ^^^^^ meta.statement.set.sql keyword.other.sql
+--        ^^^^^^^ meta.statement.set.sql support.constant.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements

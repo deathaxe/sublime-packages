@@ -1031,11 +1031,64 @@ contexts:
       scope: keyword.other.sql
       set:
         - role-meta
-        - mysql-user-option-list
+        - mysql-inside-alter-user-statement
         - mysql-maybe-user-identification-list
         - mysql-maybe-authentication-option
         - expect-role-name
         - maybe-if-exists-clause
+
+  mysql-inside-alter-user-statement:
+    # <alter option> ::= DISCARD OLD PASSWORD
+    #   | { ADD | MODIFY } <factor> FACTOR <authentication option> | DROP <factor> FACTOR
+    #   | <factor> FACTOR { INITIATE REGISTRATION | UNREGISTER
+    #   | FINISH REGISTRATION SET CHALLENGE_RESPONSE AS <string literal> }
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
+    - match: \b(?i:add|modify|discard|initiate|unregister)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:drop)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-drop-factor
+    - match: \b(?i:finish)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-registration-keyword
+    - match: \b(?i:old|factor|registration|challenge_response)\b
+      scope: keyword.other.sql
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+    - include: mysql-authentication-options
+    - include: mysql-user-option-list
+
+  mysql-maybe-drop-factor:
+    # a DROP statement following an unterminated ALTER USER; a <factor> number
+    # matches none of its targets, which leaves it to the host
+    - match: (?=\S)
+      set:
+        - drop-meta
+        - pop-before-next-token
+        - maybe-drop-behavior
+        - maybe-drop-target
+
+  mysql-maybe-registration-keyword:
+    - match: \b(?i:registration)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-set-challenge-keyword
+    - include: else-pop
+
+  mysql-maybe-set-challenge-keyword:
+    - match: \b(?i:set)\b
+      scope: keyword.other.verb.sql
+      set: mysql-maybe-challenge-response
+    - include: else-pop
+
+  mysql-maybe-challenge-response:
+    - match: \b(?i:challenge_response)\b
+      scope: keyword.other.sql
+      pop: 1
+    # anything else: a SET statement following an unterminated ALTER USER
+    - match: (?=\S)
+      set:
+        - inside-set-statement
+        - maybe-set-target
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
