@@ -2978,6 +2978,12 @@ ALTER TABLE t ALTER COLUMN c SET COMPRESSION "pglz";
 --                                           ^ punctuation.definition.identifier.begin.sql
 --                                                ^ punctuation.definition.identifier.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
+-- ALTER SUBSCRIPTION <name> SKIP ( <skip option> = <value> )
+ALTER SUBSCRIPTION s SKIP (lsn = '0/0');
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                     ^ - meta.statement
+--                   ^^^^ keyword.other.verb.sql
+
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements

@@ -2580,6 +2580,11 @@ contexts:
         - maybe-other-name
 
   pgsql-inside-alter-subscription-statement:
+    # SKIP ( <skip option> = <value> )
+    # https://www.postgresql.org/docs/current/sql-altersubscription.html
+    - match: \b(?i:skip)\b
+      scope: keyword.other.verb.sql
+      push: pgsql-maybe-parameter-group
     - include: pgsql-subscription-clauses
     - include: inside-alter-common-statement
 
